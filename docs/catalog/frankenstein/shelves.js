@@ -2277,6 +2277,114 @@ const FRANKENSTEIN = {
    "weights": "library/parts/compare_g4_avg_s3.pt"
   },
   {
+   "id": "copyrot_avg_s1",
+   "declared": "copyrot_avg_s1",
+   "job": "follow",
+   "label": "Follow a neighbouring bend",
+   "shelf": "motion",
+   "status": "held",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": false,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     2
+    ],
+    "fields": [
+     "(own command / scale, 0)"
+    ],
+    "outputs": [
+     "own rotation / steady gain"
+    ],
+    "lag": 1
+   },
+   "bar": null,
+   "held": "rung 6 lead: needs an independent verdict (verification pool) before ready",
+   "density": null,
+   "metadata": "library/parts/copyrot_avg_s1.json",
+   "weights": "library/parts/copyrot_avg_s1.pt"
+  },
+  {
+   "id": "copyrot_avg_s2",
+   "declared": "copyrot_avg_s2",
+   "job": "follow",
+   "label": "Follow a neighbouring bend",
+   "shelf": "motion",
+   "status": "held",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": false,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     2
+    ],
+    "fields": [
+     "(own command / scale, 0)"
+    ],
+    "outputs": [
+     "own rotation / steady gain"
+    ],
+    "lag": 1
+   },
+   "bar": null,
+   "held": "rung 6 lead: needs an independent verdict (verification pool) before ready",
+   "density": null,
+   "metadata": "library/parts/copyrot_avg_s2.json",
+   "weights": "library/parts/copyrot_avg_s2.pt"
+  },
+  {
+   "id": "copyrot_avg_s3",
+   "declared": "copyrot_avg_s3",
+   "job": "follow",
+   "label": "Follow a neighbouring bend",
+   "shelf": "motion",
+   "status": "held",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": false,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     2
+    ],
+    "fields": [
+     "(own command / scale, 0)"
+    ],
+    "outputs": [
+     "own rotation / steady gain"
+    ],
+    "lag": 1
+   },
+   "bar": null,
+   "held": "rung 6 lead: needs an independent verdict (verification pool) before ready",
+   "density": null,
+   "metadata": "library/parts/copyrot_avg_s3.json",
+   "weights": "library/parts/copyrot_avg_s3.pt"
+  },
+  {
    "id": "effort_lp94_s1",
    "declared": "effort_lp94_s1",
    "job": "effort low-pass",

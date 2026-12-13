@@ -33,6 +33,6 @@ Against the predictions:
 - Scattered points: fine alphabets fail at every density (16 tokens: 0.08-0.46 narrow, 0.07-0.19 wide). The wide link made scattered points **worse** (bias from averaging over clumps), an unpredicted result.
 - Fine alphabets fail first: as predicted.
 
-Lookup and reuse: L98 (the match is a product: given here as a twist), L72 (the strip-wide mean is the ring-wide mean), L44 and PR 293 (finer than the sample), L08 (local-only reading costs a tick per hop; inferred, not run). New lesson L99.
+Lookup and reuse: L98 (the match is a product: given here as a twist), L72 (the strip-wide mean is the ring-wide mean), L44 and PR 293 (finer than the sample), L08 (local-only reading costs a tick per hop; inferred, not run). New lesson L102.
 
 Next: replace the hand match with a schooled second-ripple part (L98) and the exp-weighted mean with the L72 chooser; then put the strip in a creature that must remember which cue came before food (a living use of in-context recall). Pool lead submitted.

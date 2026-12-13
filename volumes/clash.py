@@ -7,14 +7,19 @@ trace recorded from it.
 A clash runs when every situation value is a number on a port the board takes as input, or on an
 internal port the board can be clamped at (CLAMPS: the node that carries the port becomes a held
 input; a ring port is clamped on every element; an arrow value clamps its x, the only part the next
-op reads). A situation holds its values from its tick on (0 before); "pulse": true sets them on that
+op reads). A ring port takes one value per element (a list as long as the ring) in a situation, and an expect
+interval may be one [lo, hi] per element, so a mis-wired element cannot hide behind a shared value.
+A situation holds its values from its tick on (0 before); "pulse": true sets them on that
 tick only; "note" is a comment. Expect rows: {port, tick, case, interval}; {port, tick, differ: [a, b],
 min_gap} (cases a and b at least min_gap apart); {port, case, flip: [t1, t2]} (the sign changes
-between the two ticks). A ring port in `expect` must hold on every element. Prose situations or rules are reported as not runnable (a
+between the two ticks); {port, case, element, arrive: [t1, t2], level} (the element first reaches
+|x| >= level between t1 and t2: stage-4 time). Any row may name one ring `element`; otherwise a ring
+port in `expect` must hold on every element. `reads` (sign | magnitude) is the sheet's note. Prose situations or rules are reported as not runnable (a
 request to the sheet's author for a checkable form), never guessed. `shares[].keep_apart` pairs written
 as "a = x, b = y" run too: the decoded ports must separate the two states.
 """
 import argparse
+from fractions import Fraction
 import copy
 import json
 import math
@@ -150,8 +155,15 @@ def _sits(sit, ports, clamps):
         for k, v in st.items():
             if k in ("tick", "pulse", "note"):
                 continue
-            x = float(v[0] if isinstance(v, list) else v)
             names = [f"{k}__{i}" for i in range(len(clamps[k]))] if k in clamps else [k]
+            ring = isinstance(v, list) and (ports or {}).get(k, {}).get("code") == "ring"
+            if ring:   # one value per element, so a mis-wired element can show (L56)
+                if len(v) != len(names):
+                    raise ValueError(f"situation {k}: {len(v)} values for {len(names)} elements")
+                for n, x in zip(names, v):
+                    vals[n] = float(x)
+                continue
+            x = float(v[0] if isinstance(v, list) else v)   # an arrow clamps its x
             for n in names:
                 vals[n] = x
         out.append((t0, pulse, vals))
@@ -192,25 +204,39 @@ def clashes(sheet, board, probes=None, clamps=None):
         cb = clamp_board(pb, {f"{k}__{i}": src for k in used for i, src in enumerate(clamps[k])})
         built = api.build(cb)["payload"]["board"]
         inputs = set(cb["modules"][cb["entry"]]["inputs"]) - {"kick", "closed"}
-        T = max(max(e.get("flip", [e.get("tick", 0)])) for e in exp) + 1
+        T = max(2*e["arrive"][1] if "arrive" in e else max(e.get("flip", [e.get("tick", 0)])) for e in exp) + 1
+        # (an arrive row runs to twice its window, so a late arrival is reported, not just missed)
         runs = [_run_case(built, inputs, c, T) for c in _sits(sit, ports, clamps)]
         ok, worst = True, []
         for e in exp:
             size = ports[e["port"]].get("size", 0)
-            if "interval" in e:
-                vals = _read(runs[e["case"]][e["tick"]], e["port"], size)
-                lo, hi = e["interval"]
-                ok &= all(lo <= x <= hi for x in vals)
+
+            def rd(case, t, e=e, size=size):
+                v = _read(runs[case][t], e["port"], size)
+                return [v[e["element"]]] if "element" in e else v   # one named joint of a ring
+            if "arrive" in e:
+                t1, t2 = e["arrive"]
+                seq = [abs(rd(e.get("case", 0), t)[0]) for t in range(T)]
+                first = next((t for t, x in enumerate(seq) if x >= e["level"]), None)
+                ok &= first is not None and t1 <= first <= t2
+                worst.append(dict(first=first, window=[t1, t2]))
+            elif "interval" in e:
+                vals = rd(e["case"], e["tick"])
+                iv = e["interval"]
+                per = iv if isinstance(iv[0], list) else [iv]*len(vals)   # per-element intervals on a ring
+                if len(per) != len(vals):
+                    raise ValueError(f"{path}: {len(per)} intervals for {len(vals)} elements of {e['port']}")
+                ok &= all(lo <= x <= hi for x, (lo, hi) in zip(vals, per))
                 worst.append([round(min(vals), 4), round(max(vals), 4)])
             elif "differ" in e:
-                a, b = (_read(runs[c][e["tick"]], e["port"], size) for c in e["differ"])
+                a, b = (rd(c, e["tick"]) for c in e["differ"])
                 gaps = [abs(x - y) for x, y in zip(a, b)]
                 ok &= min(gaps) >= e["min_gap"]
                 worst.append(dict(gap_min=round(min(gaps), 4), gaps=[round(g, 3) for g in gaps]) if size else
                              dict(gap=round(gaps[0], 4)))
             elif "flip" in e:
                 t1, t2 = e["flip"]
-                x1, x2 = (_read(runs[e.get("case", 0)][t], e["port"], size) for t in (t1, t2))
+                x1, x2 = (rd(e.get("case", 0), t) for t in (t1, t2))
                 flips = [p*q < 0 for p, q in zip(x1, x2)]
                 ok &= all(flips)
                 worst.append(dict(at=[t1, t2], x=[[round(v, 4) for v in x1], [round(v, 4) for v in x2]]))
@@ -256,12 +282,106 @@ def keep_apart(sheet, built, inputs=("s", "v")):
     return rows
 
 
+def _group(name):
+    """want__label__tag with the copy number dropped (moving-mean taps a1..a16 are one group)"""
+    return "__".join(name.split("__")[:3]).rstrip("0123456789") if "__" in name else name.rstrip("0123456789")
+
+
+def mutants(board):
+    """standard wrong builds generated from the board's structure (report-only, the hive lesson that a
+    suite is judged by the wrong builds it kills): per node group (<want>__<label>__<tag>) the first literal
+    negated and doubled and the first delayed link set to 0 and +1; per family of indexed uses (joint0..)
+    the middle member's same-typed inputs swapped and its indexed inputs read from the next index."""
+    out = []
+    for mpath, mod in board["modules"].items():
+        seen_lit, seen_del = set(), set()
+        for name, node in mod["nodes"].items():
+            ins = node.get("inputs")
+            if not isinstance(ins, list):
+                continue
+            g = _group(name)
+            for i, x in enumerate(ins):
+                if isinstance(x, dict) and "value" in x and g not in seen_lit:
+                    seen_lit.add(g)
+                    v = Fraction(x["value"])
+                    for tag, nv in (("negated", -v), ("doubled", 2*v)):
+                        if nv != v:
+                            out.append((f"{mpath}:{name} literal {x['value']} {tag}", mpath, name, i, {"value": str(nv)}))
+                if isinstance(x, dict) and "delay" in x and g not in seen_del:
+                    seen_del.add(g)
+                    for nd in sorted({0, x["delay"] + 1} - {x["delay"]}):
+                        out.append((f"{mpath}:{name} delay {x['delay']} -> {nd}", mpath, name, i, dict(x, delay=nd)))
+        fams = {}
+        for name, node in mod["nodes"].items():
+            if "use" in node and name[-1:].isdigit():
+                fams.setdefault(name.rstrip("0123456789"), []).append(int(name[len(name.rstrip("0123456789")):]))
+        for fam, ks in fams.items():
+            k = sorted(ks)[len(ks)//2]
+            name = f"{fam}{k}"
+            ins = mod["nodes"][name]["inputs"]
+            child = board["modules"][mod["nodes"][name]["use"]]["inputs"]
+            keys = sorted(ins)
+            for i, a in enumerate(keys):
+                for b in keys[i+1:]:
+                    if child[a] == child[b]:
+                        out.append((f"{mpath}:{name} inputs {a} and {b} swapped", mpath, name, "swap", (a, b)))
+            for key, src in ins.items():
+                nxt = re.sub(rf"(?<!\d){k}(?=(\.|$))", str(k + 1 if k + 1 in ks else k - 1), src)
+                if nxt != src:
+                    out.append((f"{mpath}:{name}.{key} reads {nxt} instead of {src}", mpath, name, key, nxt))
+    return out
+
+
+def _apply(board, m):
+    _, mpath, name, where, what = m
+    b = copy.deepcopy(board)
+    node = b["modules"][mpath]["nodes"][name]
+    if where == "swap":
+        x, y = what
+        node["inputs"][x], node["inputs"][y] = node["inputs"][y], node["inputs"][x]
+    else:
+        node["inputs"][where] = what
+    return b
+
+
+def mutation_report(sheet, board, limit=None, log=None):
+    """{mutant: [wants whose clash failed]}; an empty list is a survivor (a wrong build no row tells apart)"""
+    rows = {}
+    for m in mutants(board)[:limit]:
+        try:
+            r = clashes(sheet, _apply(board, m))
+        except Exception as err:      # a mutant the compiler refuses is not a test of the sheet
+            rows[m[0]] = f"refused: {str(err)[:80]}"
+            continue
+        rows[m[0]] = [x["want"] for x in r if x["status"] == "fail"]
+        if log:
+            log(f"{'killed' if rows[m[0]] else 'SURVIVED':9} {m[0]}  {rows[m[0]] or ''}")
+    return rows
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="python -m volumes.clash", description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("sheet")
     cli.add_argument("board")
+    cli.add_argument("--mutants", action="store_true", help="report which standard wrong builds the clashes kill")
+    cli.add_argument("--max", type=int, default=None, help="at most this many mutants")
     a = cli.parse_args(argv)
+    if a.mutants:
+        rep = mutation_report(json.loads(Path(a.sheet).read_bytes()), json.loads(Path(a.board).read_bytes()),
+                              a.max, log=lambda t: print(t, flush=True))
+        tried = {k: v for k, v in rep.items() if isinstance(v, list)}
+        live = [k for k, v in tried.items() if not v]
+        per = {}
+        for v in tried.values():
+            for w in v:
+                per[w] = per.get(w, 0) + 1
+        print(f"\nkilled {len(tried) - len(live)} of {len(tried)} ({len(rep) - len(tried)} refused by the compiler)")
+        for w, n in sorted(per.items()):
+            print(f"  {w:40} kills {n}")
+        for k in live:
+            print(f"question for the sheet: which clash tells apart a build where {k}?")
+        return 0
     rows = clashes(json.loads(Path(a.sheet).read_bytes()), json.loads(Path(a.board).read_bytes()))
     for r in rows:
         print(f"{r['status']:13} {r['want']:40} {r.get('why') or r.get('ranges') or r.get('separation')}")

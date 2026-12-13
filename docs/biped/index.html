@@ -72,6 +72,17 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </div>
 </div>
 </section>
+<section class="band" id="body-or-mind"><div class="wrap" style="max-width:900px">
+  <h2>Body or mind? What makes the biped hard</h2>
+  <p>Is the walker hard because of its body (joints, motors, contact with the floor) or because of what it has to sense and know? To find out, the controller was given <b>perfect knowledge</b>: the simulator's own record of where the body's weight is and how fast it moves. If the body then succeeds, the body was never the problem; knowing was.</p>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>What the creature has</th><th>With perfect knowledge</th></tr>
+    <tr><td>Kneeling toddler lifts a third palm (20 fresh starts)</td><td>Best timed script: 6 pass</td><td><b>19 pass</b>, if told its sideways drift <i>during the pause before</i> the lift; told only at the lift, none are saved</td></tr>
+    <tr><td>Standing toddler to adult shifts, lifts a foot and puts it down (144 trials, 3 gain sets)</td><td>True weight position, no speed: 0. Plan from a perfect first look, then no feedback: 0</td><td><b>144</b>. Knowledge 20 ms old: 140. 60 ms old: 54, and the toddler fails every time</td></tr>
+  </table></div>
+  <p>Going back through every obstacle since the first attempt, the early ones were mechanical and were fixed by redesigning the body: hips that could only swing backwards, an ankle at the heel, a toddler's spine folding under its big head. Each fix was a big jump (walking went from 62% to 99% when the robot became a human shape). Today, for everything the biped tries, the body can do it; the failures come from not knowing: how fast its weight moves, knowing it soon enough (sooner for a small body, whose movements are quicker), relearning its body as it grows, and noticing drift before acting. The one place nobody has checked is a real step forward in 3-D: no controller, not even one with perfect knowledge, has made this body take one yet.</p>
+  <p class="note">Simulator knowledge, no learning; the palm feedback uses one direction (the script's own weight shift) and gains chosen on 3 other starts. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/1217-biped-mechanics-or-cognition-perfect-knowledge.md">The full ledger and numbers</a>.</p>
+</div></section>
 <section class="band" id="spatial-anatomy">
 <div class="wrap">
   <h2>Spatial human anatomy</h2>

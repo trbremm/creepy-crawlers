@@ -1,0 +1,85 @@
+killed    fish/body:clock__wire__field delay 1 -> 2  ['/fish/cord/carry_vigour']
+killed    fish/body:wave__wire__in delay 1 -> 0  ['/fish/cord/carry_steer', '/fish/cord/carry_vigour']
+killed    fish/body:wave__wire__in delay 1 -> 2  ['/fish/cord/carry_steer']
+killed    fish/cord:pass_cord_modulate__delay__cq_in literal 1 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord:pass_cord_modulate__delay__cq_in literal 1 doubled  ['/fish/cord/carry_vigour']
+killed    fish/cord:pass_cord_modulate__delay__cq delay 4 -> 0  ['/fish/cord/carry_steer', '/fish/cord/carry_vigour']
+killed    fish/cord:pass_cord_modulate__delay__cq delay 4 -> 5  ['/fish/cord/carry_steer']
+killed    fish/cord:pass_cord_modulate__delay__cq literal 1 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord:pass_cord_modulate__delay__cq literal 1 doubled  ['/fish/cord/carry_vigour']
+killed    fish/cord:pass_cord_modulate__wire__g literal 1/2 negated  ['/fish/cord/carry_steer', '/fish/cord/carry_vigour']
+killed    fish/cord:pass_cord_modulate__wire__g literal 1/2 doubled  ['/fish/cord/carry_steer', '/fish/cord/carry_vigour']
+killed    fish/cord:pass_cord_modulate__wire__x delay 1 -> 0  ['/fish/cord/carry_steer']
+killed    fish/cord:pass_cord_modulate__wire__x delay 1 -> 2  ['/fish/cord/carry_steer', '/fish/cord/carry_vigour']
+killed    fish/cord:decode6 inputs cord and y swapped  ['/fish/cord/carry_steer', '/fish/cord/carry_vigour']
+killed    fish/cord:decode6.cord reads pass_cord_carry__wire__k7.out instead of pass_cord_carry__wire__k6.out  ['/fish/cord/carry_steer', '/fish/cord/carry_vigour']
+killed    fish/cord:decode6.y reads @y7 instead of @y6  ['/fish/cord/carry_steer']
+killed    fish/cord/demodulate:pass_cord_demodulate__wire__sr literal 1 negated  ['/fish/cord/carry_steer']
+killed    fish/cord/demodulate:pass_cord_demodulate__wire__sr literal 1 doubled  ['/fish/cord/carry_steer']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__mean__sp_a1 delay 1 -> 0  
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__mean__sp_a1 delay 1 -> 2  
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__sp literal 1/16 negated  ['/fish/cord/carry_steer']
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__sp literal 1/16 doubled  ['/fish/cord/carry_steer']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__mean__sq_a1 delay 1 -> 0  
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__mean__sq_a1 delay 1 -> 2  
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__sq literal 1/16 negated  ['/fish/cord/carry_steer']
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__sq literal 1/16 doubled  ['/fish/cord/carry_steer']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__divide__s literal 1/1000 doubled  
+killed    fish/cord/demodulate:pass_cord_demodulate__divide__sg literal 2 negated  ['/fish/cord/carry_steer']
+killed    fish/cord/demodulate:pass_cord_demodulate__divide__sg literal 2 doubled  ['/fish/cord/carry_steer']
+killed    fish/cord/demodulate:pass_cord_demodulate__wire__sc_k literal 3/2 negated  ['/fish/cord/carry_steer']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__wire__sc_k literal 3/2 doubled  
+killed    fish/cord/demodulate:pass_cord_demodulate__delay__vq_in literal 1 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__delay__vq_in literal 1 doubled  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__delay__vq delay 4 -> 0  ['/fish/cord/carry_vigour']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__delay__vq delay 4 -> 5  
+killed    fish/cord/demodulate:pass_cord_demodulate__delay__vq literal 1 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__delay__vq literal 1 doubled  ['/fish/cord/carry_vigour']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__mean__vp_a1 delay 1 -> 0  
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__mean__vp_a1 delay 1 -> 2  
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__vp literal 1/16 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__vp literal 1/16 doubled  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__vq_a1 delay 1 -> 0  ['/fish/cord/carry_vigour']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__mean__vq_a1 delay 1 -> 2  
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__vq literal 1/16 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__mean__vq literal 1/16 doubled  ['/fish/cord/carry_vigour']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__divide__v literal 1/1000 doubled  
+killed    fish/cord/demodulate:pass_cord_demodulate__divide__vg literal 2 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__divide__vg literal 2 doubled  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__wire__vc_c literal -3/4 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__wire__vc_c literal -3/4 doubled  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__wire__vc_k literal 3/4 negated  ['/fish/cord/carry_vigour']
+SURVIVED  fish/cord/demodulate:pass_cord_demodulate__wire__vc_k literal 3/4 doubled  
+killed    fish/cord/demodulate:pass_cord_demodulate__wire__vc literal 3/4 negated  ['/fish/cord/carry_vigour']
+killed    fish/cord/demodulate:pass_cord_demodulate__wire__vc literal 3/4 doubled  ['/fish/cord/carry_vigour']
+killed    fish/joint:bend__gain__a literal 2/5 negated  ['/fish/joint/bend']
+killed    fish/joint:bend__gain__a literal 2/5 doubled  ['/fish/joint/bend']
+killed    fish/joint:bend__gain__s literal -3/25 negated  ['/fish/joint/bend']
+killed    fish/joint:bend__gain__s literal -3/25 doubled  ['/fish/joint/bend']
+killed    fish:joint6 inputs s and v swapped  ['/fish/joint/bend']
+killed    fish:joint6 inputs s and y swapped  ['/fish/joint/bend']
+SURVIVED  fish:joint6 inputs v and y swapped  
+SURVIVED  fish:joint6.s reads cord.s7 instead of cord.s6  
+SURVIVED  fish:joint6.v reads cord.v7 instead of cord.v6  
+SURVIVED  fish:joint6.y reads body.y7 instead of body.y6  
+
+killed 48 of 64 (3 refused by the compiler)
+  /fish/cord/carry_steer                   kills 20
+  /fish/cord/carry_vigour                  kills 29
+  /fish/joint/bend                         kills 6
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__mean__sp_a1 delay 1 -> 0?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__mean__sp_a1 delay 1 -> 2?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__mean__sq_a1 delay 1 -> 0?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__mean__sq_a1 delay 1 -> 2?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__divide__s literal 1/1000 doubled?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__wire__sc_k literal 3/2 doubled?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__delay__vq delay 4 -> 5?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__mean__vp_a1 delay 1 -> 0?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__mean__vp_a1 delay 1 -> 2?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__mean__vq_a1 delay 1 -> 2?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__divide__v literal 1/1000 doubled?
+question for the sheet: which clash tells apart a build where fish/cord/demodulate:pass_cord_demodulate__wire__vc_k literal 3/4 doubled?
+question for the sheet: which clash tells apart a build where fish:joint6 inputs v and y swapped?
+question for the sheet: which clash tells apart a build where fish:joint6.s reads cord.s7 instead of cord.s6?
+question for the sheet: which clash tells apart a build where fish:joint6.v reads cord.v7 instead of cord.v6?
+question for the sheet: which clash tells apart a build where fish:joint6.y reads body.y7 instead of body.y6?
