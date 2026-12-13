@@ -32,6 +32,8 @@
         <div class="cc-row"><label for="ear">Ear</label>
           <select id="ear">
             <option value="forecastLong">Forecast the beat, then wait for silence</option>
+            <option value="softHitSure">The same, with a graded gain for the word's knocks</option>
+            <option value="soft100">A graded gain for everything</option>
             <option value="forecast">Forecast the beat, short silence</option>
             <option value="open">Any four of five knocks</option>
             <option value="silence">Wait for silence, no forecast</option>
@@ -57,8 +59,12 @@
           <tr><td>Any four of five knocks</td><td>46.1%</td><td class="bad">48.5%</td></tr>
           <tr><td>Forecast the beat, short silence</td><td>68.1%</td><td>2.5%</td></tr>
           <tr><td>Forecast the beat, then wait for silence</td><td>58.6%</td><td class="ok">0.1%</td></tr>
-          <tr><td>The same, every word said twice</td><td>77.5%</td><td class="ok">0.3%</td><td>726 requests, 120 worlds</td></tr></table>
+          <tr><td>A graded gain for everything</td><td class="bad">31.7%</td><td>0</td><td rowspan="3">1,029 sayings, 120 other worlds, 3 batches</td></tr>
+          <tr><td>Forecast and silence, on those worlds</td><td>56.4%</td><td>0.1%</td></tr>
+          <tr><td>Graded gain for the word's knocks, silence kept by a gate</td><td>61.4%</td><td>0.3%</td></tr>
+          <tr><td>Forecast and silence, every word said twice</td><td>77.5%</td><td class="ok">0.3%</td><td>726 requests, 120 worlds</td></tr></table>
         <p>The ball pays for sharing the floor with silence, not with wrong commands. It goes deaf for about six seconds after the beat changes, while the ring still expects the old beat. If the forecast were perfect it would obey 75.7%.</p>
+        <p>Turning the beat knocks down instead of off fails: each keeps a little weight, and two or three of them inside the silence break it. Weighing only the word's own knocks, and keeping the silence by a plain on-off rule, helps by five points.</p>
         <p>Two earlier designs failed first. Letting an ignored moment stand in for a knock gave 27% wrong commands. A short silence let "stop, pause, stop" be heard as "again". <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/1931-one-knock-stream-results-a-forecast-beat-and-a.md">Read the entry</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/sphero/ONE_STREAM.md">Notes for builders</a></p>
       </details>
       <p><a href="./">Back to the growing clock</a> · <a href="ear.html">Grow the four-word ear</a></p>
