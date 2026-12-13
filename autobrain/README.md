@@ -92,6 +92,8 @@ Inside the designer (`--ports key|<answers.json>:A`), the 8-example answers and 
 
 **Owner's turn (15:08-15:10):** the model to train is not a port reader but the **front door**: plain language in, the compiler's DNA (body card + wants) out. Planned language for the DNA: CUE (typed values with limits, a real checker, JSON out); first test is whether its checker catches the mistakes we already know.
 
+First test of the DNA (`autobrain/dna/schema.cue`, `python autobrain/dna/mutants.py --cue <cue>`): CUE's checker refused **13 of 13** body cards broken one thing at a time, each with a message naming the field. The designer, given the same cards, stopped on 3 and silently wrote a sheet for 10. Three cards that are well-formed but say the wrong thing (flee instead of approach, a slower beat, left and right swapped) pass, as predicted: meaning needs a round trip, not a schema. The schema and the mutants have the same author, so this shows the schema says what was meant, not that it catches mistakes nobody thought of. Log: `log/2026-12-13/1514-*`.
+
 ## What is missing, ranked by how much autonomy each buys
 
 1. **A body the rules have not seen** (this thread, next). The critters library bug already has hand boards (`volumes/boards/strip_libbug_*`). It has two needs that pull apart (food and danger), so the chooser rule P6 and the nerves-vs-hormones rule meet a second case. If the designer recovers the bug's hand design, the rules generalise. If not, the miss shows which lesson was fish-shaped.
