@@ -76,6 +76,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L40** Changing `library/fieldpart.py` changes the fly toy's board hash. **Do:** rerun `python -m volumes.toys build` and commit the bundle in the same PR; after adding parts, `python -m volumes.shelves --build`. ([toys pipeline](volumes/TOYS.md)) · fires on: `library/fieldpart.py` `library/parts/*`
 - **L41** `main` moves fast and refuses a PR that is behind it. **Do:** merge `main` in (or `update-branch`), wait for the five checks, merge at once. ([merge gate](AGENTS.md#merge-gate-on-main-owner-2026-12-12)) · fires on: `.github/workflows/*`
 - **L42** A hand scaffold in the body's Python (the fish's demodulator) lowers to declared exact board ops (`times`, `over`, delays) and replays < 1e-12. **Do:** put scaffolds in the board via `volumes/lower.py` so the wiring shows every hand rule. ([lowering](log/2026-12-13/1041-lowering-the-fish-s-hand-demodulator-into-board.md)) · fires on: `volumes/lower.py` `water/*` `~Mean\(|Delay\(
+- **L43** A capability plan written by reading the code still got 2 of 9 want lines wrong (wrong clock checkpoint, a missing quarter-turn delay); only a parity replay of the lowered board against the reference found them. **Do:** lower every plan and replay it against its source before trusting the plan or its score. ([fish plan](log/2026-12-13/1042-language-ladder-wants-sheet-and-capability-plan.md)) · fires on: `volumes/ladder/*` `volumes/ladder.py`
 
 ## Retired
 
