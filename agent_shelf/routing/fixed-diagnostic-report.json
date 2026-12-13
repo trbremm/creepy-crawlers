@@ -1,0 +1,398 @@
+{
+  "cells": {
+    "base": {
+      "hits": 12,
+      "total": 12,
+      "errors": {
+        "GAM": [],
+        "GMA": []
+      },
+      "triples": {
+        "GAM": [
+          "0-0",
+          "0-1"
+        ],
+        "GMA": [
+          "0-0",
+          "0-1"
+        ]
+      },
+      "robust_triples": [
+        "0-0",
+        "0-1"
+      ],
+      "robust_all": [
+        "0-0",
+        "0-1"
+      ],
+      "stable_wrong": [],
+      "rows": {
+        "0-0-ADD": {
+          "GAM": "ADD",
+          "GMA": "ADD"
+        },
+        "0-0-GAP": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-0-MAX": {
+          "GAM": "MAX",
+          "GMA": "MAX"
+        },
+        "0-1-ADD": {
+          "GAM": "ADD",
+          "GMA": "ADD"
+        },
+        "0-1-GAP": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-1-MAX": {
+          "GAM": "MAX",
+          "GMA": "MAX"
+        }
+      }
+    },
+    "gap": {
+      "hits": 11,
+      "total": 12,
+      "errors": {
+        "GAM": [
+          "0-0-MAX"
+        ],
+        "GMA": []
+      },
+      "triples": {
+        "GAM": [
+          "0-1"
+        ],
+        "GMA": [
+          "0-0",
+          "0-1"
+        ]
+      },
+      "robust_triples": [
+        "0-1"
+      ],
+      "robust_all": [
+        "0-1"
+      ],
+      "stable_wrong": [],
+      "rows": {
+        "0-0-ADD": {
+          "GAM": "ADD",
+          "GMA": "ADD"
+        },
+        "0-0-GAP": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-0-MAX": {
+          "GAM": "ADD",
+          "GMA": "MAX"
+        },
+        "0-1-ADD": {
+          "GAM": "ADD",
+          "GMA": "ADD"
+        },
+        "0-1-GAP": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-1-MAX": {
+          "GAM": "MAX",
+          "GMA": "MAX"
+        }
+      }
+    },
+    "max": {
+      "hits": 8,
+      "total": 12,
+      "errors": {
+        "GAM": [
+          "0-0-ADD",
+          "0-1-ADD"
+        ],
+        "GMA": [
+          "0-0-ADD",
+          "0-1-ADD"
+        ]
+      },
+      "triples": {
+        "GAM": [],
+        "GMA": []
+      },
+      "robust_triples": [],
+      "robust_all": [],
+      "stable_wrong": [
+        "0-0-ADD",
+        "0-1-ADD"
+      ],
+      "rows": {
+        "0-0-ADD": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-0-GAP": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-0-MAX": {
+          "GAM": "MAX",
+          "GMA": "MAX"
+        },
+        "0-1-ADD": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-1-GAP": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-1-MAX": {
+          "GAM": "MAX",
+          "GMA": "MAX"
+        }
+      }
+    },
+    "both": {
+      "hits": 12,
+      "total": 12,
+      "errors": {
+        "GAM": [],
+        "GMA": []
+      },
+      "triples": {
+        "GAM": [
+          "0-0",
+          "0-1"
+        ],
+        "GMA": [
+          "0-0",
+          "0-1"
+        ]
+      },
+      "robust_triples": [
+        "0-0",
+        "0-1"
+      ],
+      "robust_all": [
+        "0-0",
+        "0-1"
+      ],
+      "stable_wrong": [],
+      "rows": {
+        "0-0-ADD": {
+          "GAM": "ADD",
+          "GMA": "ADD"
+        },
+        "0-0-GAP": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-0-MAX": {
+          "GAM": "MAX",
+          "GMA": "MAX"
+        },
+        "0-1-ADD": {
+          "GAM": "ADD",
+          "GMA": "ADD"
+        },
+        "0-1-GAP": {
+          "GAM": "GAP",
+          "GMA": "GAP"
+        },
+        "0-1-MAX": {
+          "GAM": "MAX",
+          "GMA": "MAX"
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "base_to_gap": {
+      "gained": [],
+      "lost": [
+        [
+          "0-0-MAX",
+          "GAM",
+          "MAX",
+          "ADD"
+        ]
+      ],
+      "changed_wrong": []
+    },
+    "max_to_both": {
+      "gained": [
+        [
+          "0-0-ADD",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "0-0-ADD",
+          "GMA",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "0-1-ADD",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "0-1-ADD",
+          "GMA",
+          "GAP",
+          "ADD"
+        ]
+      ],
+      "lost": [],
+      "changed_wrong": []
+    },
+    "base_to_max": {
+      "gained": [],
+      "lost": [
+        [
+          "0-0-ADD",
+          "GAM",
+          "ADD",
+          "GAP"
+        ],
+        [
+          "0-0-ADD",
+          "GMA",
+          "ADD",
+          "GAP"
+        ],
+        [
+          "0-1-ADD",
+          "GAM",
+          "ADD",
+          "GAP"
+        ],
+        [
+          "0-1-ADD",
+          "GMA",
+          "ADD",
+          "GAP"
+        ]
+      ],
+      "changed_wrong": []
+    },
+    "gap_to_both": {
+      "gained": [
+        [
+          "0-0-MAX",
+          "GAM",
+          "ADD",
+          "MAX"
+        ]
+      ],
+      "lost": [],
+      "changed_wrong": []
+    }
+  },
+  "controls": {
+    "0-0-ADD": {
+      "text_11": "ADD",
+      "text_29": "ADD",
+      "text_47": "ADD",
+      "fixed_GMA": "ADD"
+    },
+    "0-0-GAP": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP"
+    },
+    "0-0-MAX": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "MAX"
+    },
+    "0-1-ADD": {
+      "text_11": "ADD",
+      "text_29": "ADD",
+      "text_47": "ADD",
+      "fixed_GMA": "ADD"
+    },
+    "0-1-GAP": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP"
+    },
+    "0-1-MAX": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "MAX"
+    }
+  },
+  "control_hits": {
+    "text_11": 4,
+    "text_29": 4,
+    "text_47": 4,
+    "fixed_GMA": 6
+  },
+  "archived_long_ADD": {
+    "0-0-ADD": {
+      "GAM": "ADD",
+      "GMA": "ADD"
+    },
+    "0-0-GAP": {
+      "GAM": "GAP",
+      "GMA": "ADD"
+    },
+    "0-0-MAX": {
+      "GAM": "MAX",
+      "GMA": "ADD"
+    },
+    "0-1-ADD": {
+      "GAM": "ADD",
+      "GMA": "ADD"
+    },
+    "0-1-GAP": {
+      "GAM": "GAP",
+      "GMA": "ADD"
+    },
+    "0-1-MAX": {
+      "GAM": "MAX",
+      "GMA": "ADD"
+    }
+  },
+  "restore_short_ADD": {
+    "gained": [
+      [
+        "0-0-GAP",
+        "GMA",
+        "ADD",
+        "GAP"
+      ],
+      [
+        "0-0-MAX",
+        "GMA",
+        "ADD",
+        "MAX"
+      ],
+      [
+        "0-1-GAP",
+        "GMA",
+        "ADD",
+        "GAP"
+      ],
+      [
+        "0-1-MAX",
+        "GMA",
+        "ADD",
+        "MAX"
+      ]
+    ],
+    "lost": [],
+    "changed_wrong": []
+  }
+}
