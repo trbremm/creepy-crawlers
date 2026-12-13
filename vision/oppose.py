@@ -7,7 +7,7 @@ JOB=probe: hand locators on the frozen shelf eye (figure_probe worlds), scored o
   hand  opp on a hand Reichardt detector per column (high-passed brightness, both neighbours): the scaffold baseline
 Also `sign`: share of ticks the column under the figure (best of shifts -1..+2, the read-out sits ~1 column round from its slice) has the
 figure's direction, on worlds where the figure moves against the background.
-  python -B vision/oppose.py   -> results/oppose_probe.json;  MED=gmed_local_sign_s1 OSUF=_sign_s1 to swap the medulla"""
+  python -B vision/oppose.py   -> results/oppose_probe.json;  MED=gmed_local_sign_s1 OSUF=_sign_s1 to swap the medulla, LAM=glam_bp_s1 the lamina"""
 import os, sys, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -40,11 +40,12 @@ def sign_acc(S, P, vfig):
 
 
 def probe():
-    res = {}; med = os.environ.get('MED'); orig = FP.E.load
-    if med: FP.E.load = lambda name, seed, *a, **k: orig(med if name == 'gmed_port_s1_c13' else name, seed, *a, **k)
+    res = {}
+    med = os.environ.get('MED') or 'gmed_port_s1_c13'
+    lam = os.environ.get('LAM') or 'glam_s2'
     for em in (1.0, 2.0, 3.0):
         for cond in ('oppose', 'moving', 'camo'):
-            rng = np.random.default_rng(2077 + int(em)); M, X, P = FP.world(96, 140, rng, cond, em); H = hand_emd(X)[:, 20:]; M, P = M[:, 20:], P[:, 20:]
+            rng = np.random.default_rng(2077 + int(em)); M, X, P = FP.world(96, 140, rng, cond, em, lamina=lam, medulla=med); H = hand_emd(X)[:, 20:]; M, P = M[:, 20:], P[:, 20:]
             vbg, vfig = FP.LAST['vbg'], FP.LAST['vfig']; opp = np.sign(vbg) != np.sign(vfig)
             r = {}
             for k, pick in locators(M, H).items():

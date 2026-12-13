@@ -10,7 +10,10 @@ first CURR steps then 1/2/3x (the medulla curriculum, LOG 12-08 17:27). Scenes: 
 figure (bar 1-1.5 columns, bright or dark) at its own velocity v_fig (sometimes equal to v_bg: camouflage); a new scene every 50-90 ticks.
 Target per column: the slide of whatever covers that column (v_fig where the figure dominates, v_bg elsewhere), / VMAX as motion.py.
 A quarter of batches are plain motion.scenes (keep the wide-field skill).
-Tests: figure_probe locators on the new medulla (moving bg, still bg, camouflage) and the old sign scores (stillmed.sign_scores).
+Tests: figure location and wide-field sign. The old arm keeps its shelf eye.
+The local arm uses LAMW for both tests. For a test-only rerun, supply the training lamina, e.g.
+  JOB=test LAMW=glam_bp_s1 LSUF=_bpsign SEED=1 python -B vision/localmed.py
+This writes results/gmed_local_bpsign_s1_test.json and preserves the training history.
   SEED=1 python -B vision/localmed.py   -> runs/gmed_local_s<seed>.pt, results/gmed_local_s<seed>.json"""
 import os, sys, json, time, math
 import numpy as np, torch
@@ -20,7 +23,8 @@ import eye as E, stack as SK, motion as MO, figure_probe as FP, stillmed as SM
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 SEED, STEPS, CURR = int(os.environ.get('SEED', '1')), int(os.environ.get('STEPS', '1500')), int(os.environ.get('CURR', '300'))
 N, BATCH, T, MS = int(os.environ.get('LN', '12')), 32, 100, [1.0, 2.0, 3.0]; LW = float(os.environ.get('LW', '1')); LSUF = os.environ.get('LSUF', '')
-LOSS, COLD, OPP = os.environ.get('LOSS', 'mse'), int(os.environ.get('COLD', '0')), float(os.environ.get('OPP', '0')); VMAX = MO.VMAX; SETTLE = 8   # rung 5b: sign loss, fresh start, share of figures moving against the bg
+LOSS, COLD, OPP = os.environ.get('LOSS', 'mse'), int(os.environ.get('COLD', '0')), float(os.environ.get('OPP', '0')); VMAX = MO.VMAX; SETTLE = 8
+LAMW, MEDW = os.environ.get('LAMW', 'glam_s2'), os.environ.get('MEDW', 'gmed_port_s{seed}_c13')   # rung 5d: lamina and warm-start medulla (e.g. glam_bp_s1, gmed_port_s{seed}_bp)   # rung 5b: sign loss, fresh start, share of figures moving against the bg
 
 
 def scenes(B, rng):
@@ -43,8 +47,8 @@ def scenes(B, rng):
 
 
 def school():
-    pl = E.load('glam_s2', 2); torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 1607); net = E.Part(SEED + 200)
-    if not COLD: net.load_state_dict(torch.load(f'{HERE}/runs/gmed_port_s{SEED}_c13.pt', map_location='cpu')['state'])
+    pl = E.load(LAMW, 2); torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 1607); net = E.Part(SEED + 200)
+    if not COLD: net.load_state_dict(torch.load(f'{HERE}/runs/{MEDW.format(seed=SEED)}.pt', map_location='cpu')['state'])
     opt = torch.optim.Adam(net.parameters(), lr=float(os.environ.get('LR', '0.003'))); hist = []; t0 = time.time()
     for step in range(1, STEPS + 1):
         m = 1.0 if step <= CURR else float(rng.choice(MS))
@@ -61,24 +65,35 @@ def school():
     E.save(net, f'gmed_local{LSUF}_s{SEED}'); return hist, (time.time() - t0) / 60
 
 
-def probe(med):
-    """figure_probe's locators with medulla `med` in place of the shelf one"""
-    orig = FP.E.load; res = {}
-    def load(name, seed, *a, **k): return orig(med if name == 'gmed_port_s1_c13' else name, seed, *a, **k)
-    FP.E.load = load
-    try:
-        for em in (1.0, 2.0, 3.0):
-            for cond in ('still', 'moving', 'camo'):
-                rng = np.random.default_rng(1077 + int(em)); M, X, P = FP.world(96, 140, rng, cond, em); M, X, P = M[:, 20:], X[:, 20:], P[:, 20:]
-                dev = np.abs(M - M.mean(-1, keepdims=True)); res[f'm{em:g}_{cond}'] = dict(raw=FP.score(dev.argmax(-1), P))
-    finally:
-        FP.E.load = orig
+def probe(med, lamina=LAMW):
+    """Run the figure locators with an explicit frozen eye pair."""
+    res = {}
+    for em in (1.0, 2.0, 3.0):
+        for cond in ('still', 'moving', 'camo'):
+            rng = np.random.default_rng(1077 + int(em))
+            M, _, P = FP.world(96, 140, rng, cond, em, lamina=lamina, medulla=med)
+            M, P = M[:, 20:], P[:, 20:]
+            dev = np.abs(M - M.mean(-1, keepdims=True))
+            res[f'm{em:g}_{cond}'] = dict(raw=FP.score(dev.argmax(-1), P))
     return res
 
 
+def evaluate(med, lamina):
+    return dict(lamina=lamina, medulla=med, figure=probe(med, lamina),
+                signs=SM.sign_scores(med, lamina))
+
+
 if __name__ == '__main__':
-    out = dict(seed=SEED, steps=STEPS, curr=CURR)
-    if os.environ.get('JOB', 'all') != 'test': out['hist'], out['minutes'] = school()
-    for name, med in (('old', f'gmed_port_s{SEED}_c13'), ('local', f'gmed_local{LSUF}_s{SEED}')):
-        out[name] = dict(figure=probe(med), signs=SM.sign_scores(med)); print(name, out[name], flush=True)
-    json.dump(out, open(f'{HERE}/results/gmed_local{LSUF}_s{SEED}.json', 'w'), indent=1)
+    out = dict(seed=SEED)
+    testing = os.environ.get('JOB') == 'test'
+    if not testing:
+        out.update(steps=STEPS, curr=CURR)
+        out['hist'], out['minutes'] = school()
+    local = f'gmed_local{LSUF}_s{SEED}'
+    out['old'] = evaluate(f'gmed_port_s{SEED}_c13', 'glam_s2')
+    out['local'] = evaluate(local, LAMW)
+    for name in ('old', 'local'):
+        print(name, out[name], flush=True)
+    suffix = '_test' if testing else ''
+    with open(f'{HERE}/results/{local}{suffix}.json', 'w') as f:
+        json.dump(out, f, indent=1)

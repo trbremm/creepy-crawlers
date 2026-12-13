@@ -50,10 +50,11 @@ class FieldPart(torch.nn.Module):
 
 
 class CloudStrip:
-    def __init__(self, slots, m, rng, sigma=None, rule='avg', loop=False):
+    def __init__(self, slots, m, rng, sigma=None, rule='avg', loop=False, m_field=None):
+        """m_field: density of the field (port) slices if different from the part slices' m (a diagnosis, log 2026-12-13)"""
         sigma = SIGMA if sigma is None else sigma; S = len(slots); self.S = S
         X, Y, Z, TH, SL, ISF, BASE, A, Bc, Gc, DEN = [], [], [], [], [], [], [], [], [], [], []
-        anyp = next(x for x in slots if x is not None); n_even = max(1, int(round(K * m)))
+        anyp = next(x for x in slots if x is not None); n_even = max(1, int(round(K * (m if m_field is None else m_field))))
         for i, p in enumerate(slots):
             if p is None:
                 off = rng.uniform(0, 2 * math.pi); th = (off + 2 * math.pi * torch.arange(n_even) / n_even).float()
