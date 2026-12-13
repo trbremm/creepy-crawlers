@@ -1,6 +1,8 @@
-import { course, createPillbug, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=scent1';
+import { course, createPillbug, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=echo1';
 import { checkEye } from './lamina.mjs';
 import { reference } from './lamina-weights.mjs';
+import { implant } from './implant.mjs';
+import { shelterMove } from './shelter-demo.mjs';
 import { gapObserver, GAP_GOAL, GAP_TRIALS } from './gap.mjs';
 import { spatialView } from './spatial-view.mjs';
 import { WHISKERS } from './terrain.mjs';
@@ -25,7 +27,14 @@ let world, bug, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now(), budget = 0, startTime = 0, frame = 0;
 let target = far, trail = [], gap;
 let readings = [], sampleTicks = 0;
-const demo = new URLSearchParams(location.search).get('scent');
+const params = new URLSearchParams(location.search);
+const demo = params.get('scent');
+const lab = params.has('lab') || demo === 'smooth' || demo === 'gap';
+$('mind').value = demo ? 'original' : lab ? 'intact' : 'extended';
+for (const field of document.querySelectorAll('.labOnly')) field.hidden = !lab;
+$('labLink').href = lab ? './index.html' : '?lab=1';
+$('labLink').textContent = lab ? 'Play the toy' : 'Compare brains in the lab';
+if (lab && !demo) $('demo').value = 'short';
 if (demo === 'smooth' || demo === 'gap') {
   $('ground').value = demo;
   $('scentMode').value = 'eye';
@@ -190,7 +199,16 @@ function draw(state) {
   P.label('25 cm', left + 0.25 * scale + 8, H - 14, { size: 16, a: 0.68 });
 }
 
+let ticks = 0, jumps = 0, lastChoice = '';
 function show(state) {
+  const e = state.echo;
+  $('echoPanel').hidden = $('mind').value === 'original';
+  $('jumpCount').textContent = String(jumps);
+  $('lastChoice').textContent = lastChoice || 'Waiting';
+  $('echoDrive').textContent = !e?.remaining ? 'Following' :
+    (e.command < 0 ? 'Turn away ' : 'Approach ') + Math.abs(e.command) + '%';
+  $('restGate').value = e?.rest ?? 0;
+  $('restValue').value = percent(e?.rest ?? 0);
   const posture = state.senses.cover ? 'Sheltered' : label[state.posture];
   if ($('posture').textContent !== posture) $('posture').textContent = posture;
   for (const [id, value, text] of [
@@ -231,14 +249,24 @@ function show(state) {
 }
 
 function restart() {
+  ticks = jumps = 0;
+  lastChoice = '';
+  if ($('demo').value !== 'manual') {
+    $('ground').value = 'smooth';
+    target = far;
+  }
   const kind = $('ground').value;
   const trial = Number($('gapTrial').value);
   world = course(kind, kind === 'gap' ? [...GAP_TRIALS, 149][trial] : 12, Number($('gapWidth').value));
   $('gapControls').hidden = kind !== 'gap';
   gap = kind === 'gap' ? gapObserver(world) : null;
-  bug = createPillbug({ world, goal: target, feelers: $('sensing').value === 'feelers',
+  const seed = kind === 'gap' ? Math.min(3, trial + 1) : 1;
+  const mode = $('mind').value;
+  document.querySelector('h1').textContent = mode === 'original' ? 'Pillbug' : 'Pillbug · BOLT brain';
+  const mind = mode === 'original' ? null : implant(seed, mode !== 'cut', mode === 'extended');
+  bug = createPillbug({ world, mind, goal: target, feelers: $('sensing').value === 'feelers',
     need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
-    scentMode: $('scentMode').value, seed: kind === 'gap' ? Math.min(3, trial + 1) : 1 });
+    scentMode: $('scentMode').value, seed });
   resetNose();
   trail = [];
   budget = startTime = 0;
@@ -261,6 +289,7 @@ function refresh() {
 function place(point) {
   if (world.stones.some(({ position, radius }) =>
     Math.hypot(point[0] - position[0], point[1] - position[1]) <= radius)) return;
+  $('demo').value = 'manual';
   bug.setGoal(point);
   resetNose();
   const state = bug.snapshot();
@@ -274,7 +303,10 @@ function updatePause() {
 }
 $('pause').addEventListener('click', () => { paused = !paused; updatePause(); });
 $('reset').addEventListener('click', restart);
+$('mind').addEventListener('change', restart);
+$('demo').addEventListener('change', restart);
 $('ground').addEventListener('change', () => {
+  $('demo').value = 'manual';
   target = $('ground').value === 'gap' ? GAP_GOAL : far;
   restart();
 });
@@ -284,8 +316,8 @@ $('camera').addEventListener('change', setCamera);
 $('azimuth').addEventListener('input', setCamera);
 $('sensing').addEventListener('change', restart);
 $('scentMode').addEventListener('change', restart);
-$('near').addEventListener('click', () => { target = near; restart(); });
-$('far').addEventListener('click', () => { target = gap ? GAP_GOAL : far; restart(); });
+$('near').addEventListener('click', () => { $('demo').value = 'manual'; target = near; restart(); });
+$('far').addEventListener('click', () => { $('demo').value = 'manual'; target = gap ? GAP_GOAL : far; restart(); });
 $('initialNeed').addEventListener('input', () => {
   $('initialNeedValue').value = percent($('initialNeed').valueAsNumber / 100);
 });
@@ -306,8 +338,19 @@ function animate(now) {
   if (!paused) {
     budget += Math.min(0.10, (now - last) / 1000);
     while (budget >= DT) {
+      if ($('demo').value !== 'manual') {
+        const point = shelterMove($('demo').value, ticks, bug.snapshot());
+        if (point) { target = point; bug.setGoal(point); resetNose(); startTime = ticks * DT; }
+      }
       bug.step();
       if (!$('nose').hidden && ++sampleTicks % Math.round(.5 / DT) === 0) chartScent(bug.snapshot());
+      ticks++;
+      const e = bug.snapshot().echo;
+      if (e?.pulse) jumps++;
+      if (e?.remaining === 70) {
+        lastChoice = (e.command < 0 ? 'Away' : 'Toward') +
+          (e.history && e.prior ? ' (repeat)' : '');
+      }
       if (gap) gap.update(bug.snapshot());
       budget -= DT;
       if (++frame % 5 === 0) {

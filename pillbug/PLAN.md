@@ -89,3 +89,8 @@ In the closed gaps, the existing simulated bumper fired at 20 ms. At the host's 
 Before using progress shortfall in a reflex on a real BOLT, measure it at the host cadence during free rolls, ramp climbs and against a compliant stop. Fit the command-to-speed scale with free rolls and compare the stalled and moving distributions. The first hardware question is whether lost progress stays distinguishable from ordinary load at the safe motor cap. [Spatial result log](../log/2026-12-12/1334-spatial-pillbug-gap-and-bolt-observation.md)
 
 The [prototype scores](results-20261212.json) cover the earlier world-aware reference.
+
+
+## BOLT memory, December 13
+
+[Play](../docs/pillbug/index.html) with four seconds of memory or [compare brains](../docs/pillbug/index.html?lab=1) on the 720 ms replay. The earlier scent links still run the original pillbug. See [the experiment](../log/2026-12-13/0151-bolt-pillbug-extends-scent-history-to-four.md) for the donor revision, interventions, measured outcomes and limits.

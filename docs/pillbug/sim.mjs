@@ -69,7 +69,7 @@ export function receptors(world, field, position, heading, feelers) {
 
 export function createPillbug({ world = course(), goal = [2.55, 0.82],
   feelers = true, need = 0.8, energy = 0.84, seed = 1, density = 16, clockAngle = 0,
-  board = frozenBoard(seed, density), avoid = true, scentMode = 'off' } = {}) {
+  board = frozenBoard(seed, density), avoid = true, scentMode = 'off', mind = null } = {}) {
   const walker = new Crawler(14, 0.95);
   const stones = world.stones ?? [];
   if (world.height) {
@@ -90,7 +90,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0;
   const energySpent = { curl: 0, walk: 0, roll: 0 };
   energy = clamp(energy);
-  let sensed, wants, reflexes;
+  let sensed, wants, reflexes, echo = null, effort = 0;
   let eye, lastScent, ticks = 0, change = 0, influence = 0;
   setGoal(goal);
 
@@ -163,7 +163,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   }
 
   function roll(steer) {
-    const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower(), heading: heading + steer };
+    const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower() * Math.abs(echo?.gainNow ?? 1), heading: heading + steer };
     const { observeEvery, dt } = twin.config;
     let travelled = 0, roughTravel = 0;
     for (let tick = 0; tick < observeEvery; tick++) {
@@ -203,7 +203,8 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
       // leaky state carries the remaining signal between touch samples.
       turnAway = clamp(0.972 * turnAway + (direct - rest - mirror + restMirror) / 12, -1, 1);
     }
-    const direction = Math.atan2(sensed.gradient[1], sensed.gradient[0]) + 2.05 * turnAway;
+    if (mind) echo = mind(sensed.scent, sensed.cover, effort);
+    const direction = Math.atan2(sensed.gradient[1], sensed.gradient[0]) + 2.05 * turnAway + (echo?.gainNow < 0 ? Math.PI : 0);
     const steer = Math.atan2(Math.sin(direction), Math.cos(direction));
     const usedRoll = Boolean(twin);
     if (usedRoll) roll(steer);
@@ -226,7 +227,9 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     }
 
     // Static muscle friction gives small commands a physical dead band.
-    const power = clamp((wants.seek - 0.065) / 0.45) * motorPower();
+    const power = clamp((wants.seek - 0.065) / 0.45) * motorPower() * Math.abs(echo?.gainNow ?? 1);
+    if (mind) effort = usedRoll ? reflexes.drive * motorPower() * Math.abs(echo.gainNow)
+      : curl === 0 ? power : 0;
     phase = (phase + TURN * 2.8 * DT * power) % TURN;
     if (!usedRoll && curl === 0 && power > 0) walk(steer, power);
 
@@ -273,6 +276,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
       goal: [...destination], distance: Math.hypot(position[0] - destination[0], position[1] - destination[1]),
       speed: norm(velocity), need, energy, energySpent: { ...energySpent },
       senses: { ...sensed, gradient: [...sensed.gradient], tips: [...sensed.tips], whiskers: [...sensed.whiskers] },
+      echo: echo && { ...echo },
       wants: { ...wants }, reflexes: { ...reflexes, turnAway },
       feet: walker.feet(), hips: walker.hip.map(p => [...p]), lift: [...walker.h],
       distanceWalked, distanceRolled, gravelRolled, switches,
