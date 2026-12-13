@@ -53,3 +53,6 @@ slice pools 2-3 columns. Next: a short-reach medulla (bar >= 0.72), then a track
 **Update 12-13 04:55 (rung 5c).** Correction: not blur. An ideal hand one-tick-change code scores the same 0.57-0.59; the lamina's one-tick
 change drops local direction (noise kept, steady pattern lost). Short-reach medullas (6) and sharper change laminas (3) fail. A band-pass
 lamina (`sharplam.py TGT=bp`, glam_bp_s1-3) restores it: 0.68-0.74 at 1-3x, 3/3 (pool lead). Next: a medulla schooled on glam_bp.
+**Update 12-13 06:20 (rung 5d).** Medulla on glam_bp (gmed_port_s{1,5,6}_bp): wide-field kept (0.84-0.96 at 1-3x) but per-column direction
+0.51-0.58, also with a per-column sign school (gmed_local_bpsign). 15 medulla schools tonight <= 0.63. Owner choice needed for rung 5:
+hand two-point correlator scaffold / two-stratum medulla / brightness contrast instead. LOG 2026-12-13 rung-5d entry.

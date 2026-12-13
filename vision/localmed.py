@@ -20,7 +20,8 @@ import eye as E, stack as SK, motion as MO, figure_probe as FP, stillmed as SM
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 SEED, STEPS, CURR = int(os.environ.get('SEED', '1')), int(os.environ.get('STEPS', '1500')), int(os.environ.get('CURR', '300'))
 N, BATCH, T, MS = int(os.environ.get('LN', '12')), 32, 100, [1.0, 2.0, 3.0]; LW = float(os.environ.get('LW', '1')); LSUF = os.environ.get('LSUF', '')
-LOSS, COLD, OPP = os.environ.get('LOSS', 'mse'), int(os.environ.get('COLD', '0')), float(os.environ.get('OPP', '0')); VMAX = MO.VMAX; SETTLE = 8   # rung 5b: sign loss, fresh start, share of figures moving against the bg
+LOSS, COLD, OPP = os.environ.get('LOSS', 'mse'), int(os.environ.get('COLD', '0')), float(os.environ.get('OPP', '0')); VMAX = MO.VMAX; SETTLE = 8
+LAMW, MEDW = os.environ.get('LAMW', 'glam_s2'), os.environ.get('MEDW', 'gmed_port_s{seed}_c13')   # rung 5d: lamina and warm-start medulla (e.g. glam_bp_s1, gmed_port_s{seed}_bp)   # rung 5b: sign loss, fresh start, share of figures moving against the bg
 
 
 def scenes(B, rng):
@@ -43,8 +44,8 @@ def scenes(B, rng):
 
 
 def school():
-    pl = E.load('glam_s2', 2); torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 1607); net = E.Part(SEED + 200)
-    if not COLD: net.load_state_dict(torch.load(f'{HERE}/runs/gmed_port_s{SEED}_c13.pt', map_location='cpu')['state'])
+    pl = E.load(LAMW, 2); torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 1607); net = E.Part(SEED + 200)
+    if not COLD: net.load_state_dict(torch.load(f'{HERE}/runs/{MEDW.format(seed=SEED)}.pt', map_location='cpu')['state'])
     opt = torch.optim.Adam(net.parameters(), lr=float(os.environ.get('LR', '0.003'))); hist = []; t0 = time.time()
     for step in range(1, STEPS + 1):
         m = 1.0 if step <= CURR else float(rng.choice(MS))
