@@ -183,11 +183,29 @@ def score(plan, lines):
                 open_questions=len(plan.get("open_questions", [])))
 
 
+LOWERING_MISSING = ("kernel", "op")
+
+
+def check_gaps(gaps, lines):
+    """Gaps the lowering emits next to a board: [{want, missing: kernel|op, name, why}]. Each becomes a work order."""
+    errors, orders = [], []
+    for g in gaps:
+        want = g.get("want")
+        need(want in lines, errors, f"lowering gap for unknown want {want!r}")
+        need(g.get("missing") in LOWERING_MISSING, errors, f"{want}: missing must be one of {LOWERING_MISSING}")
+        need(g.get("name") and g.get("why"), errors, f"{want}: a lowering gap names what is missing and why")
+        line = lines.get(want, {})
+        ports = ", ".join(line.get("senses", []) + ["->"] + line.get("acts", []))
+        orders.append(f"compiler work order: {g.get('missing')} {g.get('name')!r} for {want} ({ports}): {g.get('why')}")
+    return errors, orders
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="python -m volumes.ladder", description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = cli.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("sheet", type=Path); c.add_argument("plan", type=Path, nargs="?")
+    c.add_argument("--gaps", type=Path, help="Lowering gaps JSON the compiler wrote next to the board")
     k = sub.add_parser("canon"); k.add_argument("file", type=Path)
     a = cli.parse_args(argv)
     if a.cmd == "canon":
@@ -205,6 +223,11 @@ def main(argv=None):
         print("plan score:", ", ".join(f"{k} {v}" for k, v in sc.items()))
         for w in warnings:
             print("door warning:", w)
+    if a.gaps:
+        e3, orders = check_gaps(json.loads(a.gaps.read_text(encoding="utf-8")), lines)
+        errors += e3
+        for o in orders:
+            print(o)
     for e in errors:
         print("ERROR:", e)
     return 1 if errors else 0

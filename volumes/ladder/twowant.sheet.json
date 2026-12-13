@@ -390,6 +390,10 @@
       },
       "does": "modulate",
       "id": "send",
+      "params": {
+       "G": "1/2",
+       "quarter_ticks": 4
+      },
       "paraphrases": {
        "change": "Put only the steer on the cord.",
        "keep": "Put both wishes on the cord so each can be told apart."
@@ -480,6 +484,10 @@
       },
       "does": "demodulate",
       "id": "decode",
+      "params": {
+       "floor": "1/1000",
+       "window_ticks": 16
+      },
       "paraphrases": {
        "change": "Each joint reads one mixed value.",
        "keep": "Each joint reads steer and vigour back from its own beat."

@@ -62,5 +62,16 @@ class LadderTests(unittest.TestCase):
         self.assertTrue(any("not covered" in e for e in L.check_plan(p, self.sheet, lines)[0]))
 
 
+class GapTests(unittest.TestCase):
+    def test_lowering_gaps(self):
+        sheet = load("twowant.sheet.json")
+        _, lines = L.check_sheet(sheet)
+        ok = [dict(want="/fish/head/vigour", missing="op", name="max", why="threshold needs the eye's maximum")]
+        errors, orders = L.check_gaps(ok, lines)
+        self.assertEqual(errors, [])
+        self.assertIn("op 'max'", orders[0])
+        self.assertTrue(L.check_gaps([dict(want="/fish/tail", missing="op", name="x", why="y")], lines)[0])
+
+
 if __name__ == "__main__":
     unittest.main()
