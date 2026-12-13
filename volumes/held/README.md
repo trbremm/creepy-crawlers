@@ -10,3 +10,4 @@ in `volumes/test_strip.py`, until their parts pass the door; then they move to `
 | libbug_clock.json | wave_invert_s2 has summed links |
 | twowant_cord.json | wrelay_avg_s2 is not marked ready (pool lead on the wave relay, 2026-12-13) |
 | stretch.json | compare_g4_avg_s2 is not marked ready (the stretcher's relay line, relay_avg_s2, is) |
+| fish_twowant.json | lowered from volumes/ladder/twowant.plan.json (volumes/lower.py); wrelay_avg_s2 not ready, wave_invert_s3 summed; head lines are gaps (fish_twowant.gaps.json) |
