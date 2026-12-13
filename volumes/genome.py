@@ -140,13 +140,78 @@ def develop(g):
     return dict(genome=g,trials=trials,winner=row), d, certify(d,g["target"])
 
 
-def export(request,folder):
-    record,d,artifact = develop(gene(request))
+def variant(g, layout):
+    """Constrain development to one implementation of the requested beat."""
+    if layout == "auto":
+        return develop(g)
+    engine.require(layout in ("plain", "signed", "toggle"), "Unknown clock layout")
+    target = g["target"]
+    n = target if layout == "plain" else target // 2
+    sign = -1 if layout == "signed" else 1
+    result = fold(tuple((i, 0) for i in range(n)), g) if n >= 4 and n <= g["budget"] else None
+    engine.require(result and target == n * (1 if layout == "plain" else 2),
+                   f"No {layout} fold for period {target} within this grammar")
+    shape, moves = result
+    d = descriptor(shape, sign, toggle=layout == "toggle")
+    row = dict(cells=n, closed=True, sign=sign, moves=moves, layout=layout, **measure(d, target))
+    engine.require(row["passed"], "Requested layout failed the beat check")
+    return dict(genome=g, trials=[row], winner=row), d, certify(d, target)
+
+
+def save_growth(folder, record, d, artifact):
     folder.mkdir(parents=True,exist_ok=False)
     for name,data in [("genome",record["genome"]),("growth",record),
                       ("descriptor",d),("circuit",artifact)]:
         api.write(folder/(name+".json"),data)
+
+
+def export(request,folder,layout="auto"):
+    record,d,artifact = variant(gene(request), layout)
+    save_growth(folder, record, d, artifact)
     for r in record["trials"]:
         if r.get("passed"):
             print(f"{r['cells']} cells, sign {r['sign']:+}, {r['steps']} operations per tick")
     print("Selected",record["winner"]["cells"],"cells.",api.verify(artifact))
+
+
+def evolve(source, folder):
+    """Optimize one grown clock under the full open/closed contract."""
+    from .morph import compile_plan, DifferentBehavior, summary
+
+    record, desc, ancestor = (api.read(source/name) for name in
+                              ("growth.json", "descriptor.json", "circuit.json"))
+    g = api.read(source/"genome.json")
+    engine.require(g == record["genome"] == gene(f"Flash every {g['target']} ticks"),
+                   "Inconsistent growth recipe")
+    api.verify(ancestor)
+    engine.require(api.digest(api.build(desc)) == api.digest(ancestor), "Ancestor descriptor mismatch")
+    cases = ancestor["payload"]["cases"]
+    program = cases[0]["program"]
+    engine.require(all(c["program"] == program for c in cases), "Expected a single grown schedule")
+    engine.require(measure(desc, g["target"])["passed"], "Ancestor missed the requested beat")
+    original = best = len(program["steps"])
+    choice = "ancestor"
+    selected = (record, desc, ancestor)
+    transfer = None
+    trials = []
+    for layout in ("plain", "signed", "toggle"):
+        if layout != "plain" and (g["target"] < 8 or g["target"] % 4):
+            trials.append(dict(layout=layout, reason="No even half-length ring of at least four cells"))
+            continue
+        candidate = variant(g, layout)
+        cost = len(candidate[2]["payload"]["cases"][0]["program"]["steps"])
+        try:
+            plan = compile_plan(ancestor, candidate[2])
+        except DifferentBehavior as exc:
+            trials.append(dict(layout=layout, steps=cost, equivalent=False, reason=str(exc)))
+            continue
+        trials.append(dict(layout=layout, steps=cost, equivalent=True, evidence=summary(plan["payload"])))
+        if cost < best:
+            choice, best, selected, transfer = layout, cost, candidate, plan
+    report = dict(ancestor=ancestor["sha256"], selected=choice, before=original, after=best,
+                  criterion="fewest scheduled steps per tick, keeping ancestor on ties", trials=trials)
+    save_growth(folder, *selected)
+    api.write(folder/"selection.json", report)
+    if transfer is not None:
+        api.write(folder/"morph.json", transfer)
+    return report
