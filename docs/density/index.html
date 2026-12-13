@@ -158,6 +158,11 @@ period 2&ndash;5 chatter at 2&times; and 3&times; in 20 of 20 clouds (design per
 starting from the last best leg with more &frac12;&times; in its density mix. On new worlds the fourth-generation leg (<code>leg_field_half2_s3</code>, a lead)
 eats 11.6 / 12.4 / 8.8 at 1&times; (shelf legs 13.3 / 11.3 / 9.4) and 6.5&ndash;11.3 at 2&times;&ndash;3&times;, where the shelf legs eat 2.9&ndash;6.6.
 &frac12;&times; rose from 0&ndash;0.9 to 3.5&ndash;5.9, still about half of 1&times;. It holds 1&times;&ndash;3&times;; it does not hold &frac12;&times;.</li>
+<li class="mix"><b>Why the leg fails at &frac12;&times;</b> (13 December, traced inside the bug): each &frac12;&times; cloud makes a <i>different</i> leg that stays the same all day.
+Across 6 clouds &times; 6 worlds the cloud sets the food (cloud means 0 to 12.2), the world hardly does. Without any jitter, just turning where the 8 points sit on the ring
+moves the food from 4 to 14 (at 1&times; every turn eats 11&ndash;12). Bad samples walk slower, turn less for the same steer, pull to one side, or lift their legs too little or too much.
+One good turn eats 14.0 / 14.9 on fresh worlds (bugs A / C), more than at 1&times;. So &frac12;&times; is not beyond this leg: below 1&times; it stops behaving like its field
+and starts behaving like its particular sample, and most samples are bad. <a href="../../log/2026-12-13/1038-why-the-field-leg-fails-at-half-density-inside.md">Log</a>.</li>
 <li class="fail">The field <b>seek</b> loses in the body too (&frac12;&times; 10.4 / 8.8 / 5.9 against 9.8 / 10.1 / 8.9).</li>
 <li class="mix"><b>Swapped into the toy (lead):</b> the field relay (cord) and the field angle (twist), baked at 1&times; for the browser. On 10 held-out worlds the
 bugs eat the same at 1&times; (14.2 / 12.3 / 9.5 against 13.8 / 13.2 / 8.8), and with those modules at &frac12;&times;&ndash;3&times; they eat 12.5&ndash;15.4 / 12.3&ndash;13.0 / 9.3&ndash;9.6
