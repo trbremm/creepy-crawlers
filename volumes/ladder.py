@@ -21,6 +21,7 @@ from . import door as D, shelves as S
 ROLES = ("sense", "need", "act", "internal")
 CODES = ("dip", "arrow", "whole", "ring", "flag")
 # Function vocabulary of the sheet -> shelf jobs that may serve it, and ops (no weights) that may serve it.
+READS = ("sign", "magnitude")
 FUNCTIONS = {
     "relay": dict(jobs=("relay",), ops=()),
     "oscillate": dict(jobs=("invert", "timer"), ops=()),
@@ -98,8 +99,16 @@ def walk(scope, path, visible, errors, out):
         n_cases = len(clash.get("situations", []))
         for e in clash.get("expect", []):
             need(e.get("port") in seen, errors, f"{lid}: expect row on unknown port {e.get('port')!r}")
+            if "element" in e:       # one element of a ring port (a joint), not every element
+                need(isinstance(e["element"], int) and e["element"] >= 0, errors, f"{lid}: element is a ring index")
             if "interval" in e:      # the port lies in [lo, hi] at tick, in one case
                 ok = isinstance(e.get("tick"), int) and len(e["interval"]) == 2 and e.get("case", 0) < n_cases
+                need(e.get("reads") in READS, errors,
+                     f"{lid}: an interval says what it reads: 'sign' (only the side) or 'magnitude' (the size too); "
+                     "a sign-only interval lets a halved gain through (volumes/RESEARCH_hive_for_ir.md)")
+            elif "arrive" in e:      # element first reaches |x| >= level between ticks t1 and t2 (stage-4 time)
+                ok = (len(e["arrive"]) == 2 and e["arrive"][0] <= e["arrive"][1] and isinstance(e.get("element"), int)
+                      and isinstance(e.get("level"), (int, float)) and e.get("case", 0) < n_cases)
             elif "differ" in e:      # two cases must differ by at least min_gap at tick (catches merged readings)
                 ok = (isinstance(e.get("tick"), int) and len(e["differ"]) == 2 and max(e["differ"]) < n_cases
                       and isinstance(e.get("min_gap"), (int, float)))
@@ -107,8 +116,9 @@ def walk(scope, path, visible, errors, out):
                 ok = len(e["flip"]) == 2 and e["flip"][0] < e["flip"][1]
             else:
                 ok = False
-            need(ok, errors, f"{lid}: expect rows are interval (port, tick, interval, case), differ (port, tick, "
-                             "differ [a, b], min_gap) or flip (port, flip [t1, t2])")
+            need(ok, errors, f"{lid}: expect rows are interval (port, tick, interval, case, reads), differ (port, "
+                             "tick, differ [a, b], min_gap), flip (port, flip [t1, t2]) or arrive (port, element, "
+                             "arrive [t1, t2], level, case)")
         para = line.get("paraphrases") or {}
         need(para.get("keep") and para.get("change"), errors,
              f"{lid}: paraphrases need one that keeps the action and a near neighbour that changes it")
@@ -128,7 +138,11 @@ def check_sheet(sheet):
     for pref in sheet.get("preferences", []):
         need(pref.get("text") and pref.get("kind") in ("preference", "experimental condition"), errors,
              "a preference names its text and kind (preference or experimental condition)")
-    need(sheet.get("judged_by"), errors, "judged_by: who checked the clashes (a second reader or the owner), or 'pending'")
+    need(sheet.get("written_by"), errors, "written_by: who wrote the sheet (<agent>:<session> or owner)")
+    judge = str(sheet.get("judged_by") or "")
+    need(judge, errors, "judged_by: who checked the clashes (a second reader or the owner), or 'pending'")
+    need(judge.startswith("pending") or judge.split()[0] != sheet.get("written_by"), errors,
+         "judged_by: the sheet's own author cannot judge it (a verdict under the author's label does not count)")
     walk(sheet.get("scope", {}), "", {}, errors, lines)
     return errors, lines
 
@@ -287,7 +301,9 @@ def main(argv=None):
     errors, lines = check_sheet(sheet)
     if a.sheet.read_text(encoding="utf-8") != canon(sheet):
         errors.append(f"{a.sheet}: not in canonical form (python -m volumes.ladder canon)")
-    print(f"sheet {a.sheet}: {len(lines)} want lines, sha256 {sha(sheet)[:12]}")
+    rows = [e for line in lines.values() for e in (line.get("clash") or {}).get("expect", []) if "interval" in e]
+    print(f"sheet {a.sheet}: {len(lines)} want lines, sha256 {sha(sheet)[:12]}, "
+          f"{sum(e.get('reads') == 'sign' for e in rows)} of {len(rows)} intervals read only the sign")
     if a.plan:
         plan = json.loads(a.plan.read_text(encoding="utf-8"))
         e2, warnings, sc = check_plan(plan, sheet, lines)
