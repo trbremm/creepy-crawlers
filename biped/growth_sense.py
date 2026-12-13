@@ -374,10 +374,12 @@ def lift_cycle(tT, side_flip, amp, period=60.0):
     return frac, ('left' if swing == 'right' else 'right'), swing, a
 
 
-def practice(g, seed, T_total, sense=None, p=None, force_open=True, record_every=0.25, lifts=False):
+def practice(g, seed, T_total, sense=None, p=None, force_open=True, record_every=0.25, lifts=False, get_up=False):
     """The toddler on two feet: sway side to side with wiggles; the sense learns from its soles.
     lifts=True: slow practice of shift-lift-lower with the scaffold holding (a parent's hand), so the
-    sense also learns from one sole while the other leg is up."""
+    sense also learns from one sole while the other leg is up.
+    get_up=True: after a fall the toddler gets up (a fresh body in the stance pose, the same sense) and
+    practises on from where the cycle was, until T_total; without it, practice ends at the first fall."""
     rng = np.random.default_rng(seed)
     body = SpatialBody(morphology='human', growth=g)
     if sense is None:
@@ -389,12 +391,18 @@ def practice(g, seed, T_total, sense=None, p=None, force_open=True, record_every
     sway_T = 5 * rng.uniform(6, 10)  # slow: at an 8 T sway the pressure overshoots the weight by ~60%
     n = int(T_total * ctl.T / ctl.dt)
     hist, errs = [], []
+    t_up = 0.0
     for i in range(n):
         tT = i * ctl.dt / ctl.T
         if body.fallen():
             hist.append({'T': round(tT, 2), 'fallen': True})
-            break
-        ramp = min(1.0, tT / 2)
+            if not get_up:
+                break
+            body = SpatialBody(morphology='human', growth=g)
+            sense.bind(body)
+            ctl = Support(body, p or params_from(np.zeros(9)))
+            t_up = tT
+        ramp = min(1.0, (tT - t_up) / 2)
         extra = {j: ramp * float(np.sum(A * np.sin(w * tT + ph))) for j, (A, w, ph) in wig.items()}
         if lifts:
             k = int(tT // 60)
