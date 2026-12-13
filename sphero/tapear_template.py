@@ -69,10 +69,10 @@ def shape(t, tau, E):
     return np.where(idx < len(E), E[np.minimum(idx, len(E) - 1)], 0.)
 
 
-def pulses(r, E, k, rho=0.):
+def pulses(r, E, k, rho=0., trace=None, amin=None):
     """matching pursuit: fit the strongest knock, subtract its fitted template, fit again (up to 4 knocks).
     Overlapping knocks (a quick pair) are explained jointly instead of spoiling each other's fit."""
-    t, m = magnitude(r)
+    t, m = magnitude(r) if trace is None else (r['t'] - r['t'][0], trace)
     taus, score, _ = fit_curve(r, E, m)
     q = taus < 1 - SPAN
     sd = max(1e-6, np.std(score[q])) if q.sum() > 3 else 1.
@@ -83,8 +83,8 @@ def pulses(r, E, k, rho=0.):
         ok = (taus >= 1) & np.array([all(abs(tau - f) >= REFR for f in found) for tau in taus])
         if not ok.any(): break
         j = int(np.argmax(np.where(ok, score, -np.inf)))
-        if score[j] <= thr or r2[j] < rho: break
         e = shape(t, taus[j], E); a = (e * res).sum() / max(1e-9, (e * e).sum())
+        if (a < amin if amin is not None else score[j] <= thr) or r2[j] < rho: break
         res = res - a * e; found.append(float(taus[j]))
     return sorted(f + r['t'][0] for f in found)
 
