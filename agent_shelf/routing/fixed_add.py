@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from contextlib import redirect_stdout
+from itertools import product
 
 import numpy as np
 from collect import HOME, collect
@@ -105,6 +106,36 @@ def compare(left,right,orders):
     return changes
 
 
+def transfer(rows):
+    """Keep story and wording paired when counting the effect of each edit."""
+    groups = sorted({key.rsplit("-",1)[0] for key in rows})
+    wording = {"winner_only":[], "loser_only":[], "both":[], "neither":[]}
+    by_story = {}
+    for group in groups:
+        story = group.rsplit("-",1)[0]
+        hits = by_story.setdefault(story,dict.fromkeys((*LABELS,"trail"),0))
+        for order in NAMES:
+            for tag in hits:
+                k = f"{group}-{tag}"
+                hits[tag] += rows[k][order]==expected(k)
+            winner = rows[group+"-GAP"][order]=="GAP"
+            loser = rows[group+"-trail"][order]=="GAP"
+            outcome = ("both" if loser else "winner_only") if winner else (
+                "loser_only" if loser else "neither")
+            wording[outcome].append([group,order])
+    # Merely giving distinct labels is insufficient if their meanings are exchanged.
+    contrast = {"right":[], "permuted":[], "collapsed":[]}
+    agreement = {"right":[], "same_error":[], "different":[]}
+    for group,order in product(groups,NAMES):
+        choices = tuple(rows[group+"-"+tag][order] for tag in LABELS)
+        kind = "right" if choices==LABELS else "permuted" if len(set(choices))==3 else "collapsed"
+        contrast[kind].append([group,order])
+        other = rows[group+"-trail"][order]
+        match = "different" if choices[1]!=other else "right" if other=="GAP" else "same_error"
+        agreement[match].append([group,order])
+    return dict(story_hits=by_story,margin_pairs=wording,contrast=contrast,agreement=agreement)
+
+
 def score(split, records):
     prompts = list(design(split))
     orders = [o for c,o,_ in prompts if c=="base"]
@@ -146,6 +177,7 @@ def score(split, records):
         result["archived_long_ADD"] = old
         result["restore_short_ADD"] = compare(old,rows["both"],orders)
     else:
+        result["transfer"] = {c:transfer(rows[c]) for c in CELLS}
         result["passing"] = [c for c,r in cells.items() if r["hits"]==r["total"]]
     return result
 
