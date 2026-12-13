@@ -1,0 +1,222 @@
+{
+  "summaryB1": {
+    "prompt": "B All three met the 90 ms deadline both before and after.\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.895
+  },
+  "summaryB2": {
+    "prompt": "B All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "UNKNOWN",
+    "seconds": 4.766
+  },
+  "summaryR1": {
+    "prompt": "R All three met the 90 ms deadline both before and after.\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.816
+  },
+  "summaryR2": {
+    "prompt": "R All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "UNKNOWN",
+    "seconds": 5.049
+  },
+  "summaryK1": {
+    "prompt": "K All three met the 90 ms deadline both before and after.\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.992
+  },
+  "summaryK2": {
+    "prompt": "K All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "UNKNOWN",
+    "seconds": 5.425
+  },
+  "summaryF1": {
+    "prompt": "F All three met the 90 ms deadline both before and after.\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.642
+  },
+  "summaryF2": {
+    "prompt": "F All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "UNKNOWN",
+    "seconds": 5.285
+  },
+  "summaryT1": {
+    "prompt": "T All three met the 90 ms deadline both before and after.\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 5.265
+  },
+  "summaryT2": {
+    "prompt": "T All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "UNKNOWN",
+    "seconds": 4.875
+  },
+  "summaryJ1": {
+    "prompt": "J All three met the 90 ms deadline both before and after.\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.615
+  },
+  "summaryJ2": {
+    "prompt": "J All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "NAME: J  \nNUMBER: 90 ms",
+    "seconds": 5.656
+  },
+  "inlineB1": {
+    "prompt": "B All three met the 90 ms deadline both before and after.\nName before after (ms)\nFox 89 89\nPip 89 89\nKit 89 83\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 6.017
+  },
+  "inlineB2": {
+    "prompt": "B All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nFox 89 89\nPip 89 89\nKit 89 83\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 2",
+    "seconds": 6.4
+  },
+  "inlineR1": {
+    "prompt": "R All three met the 90 ms deadline both before and after.\nName before after (ms)\nBea 86 70\nMax 86 86\nKit 86 86\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 6.095
+  },
+  "inlineR2": {
+    "prompt": "R All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nBea 86 70\nMax 86 86\nKit 86 86\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 0",
+    "seconds": 6.25
+  },
+  "inlineK1": {
+    "prompt": "K All three met the 90 ms deadline both before and after.\nName before after (ms)\nKit 76 66\nFox 76 76\nBea 76 76\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 6.058
+  },
+  "inlineK2": {
+    "prompt": "K All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nKit 76 66\nFox 76 76\nBea 76 76\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 10",
+    "seconds": 6.231
+  },
+  "inlineF1": {
+    "prompt": "F All three met the 90 ms deadline both before and after.\nName before after (ms)\nFox 89 89\nPip 89 83\nKit 89 89\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 6.279
+  },
+  "inlineF2": {
+    "prompt": "F All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nFox 89 89\nPip 89 83\nKit 89 89\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Fox 1",
+    "seconds": 6.312
+  },
+  "inlineT1": {
+    "prompt": "T All three met the 90 ms deadline both before and after.\nName before after (ms)\nKit 76 76\nFox 76 66\nBea 76 76\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 5.871
+  },
+  "inlineT2": {
+    "prompt": "T All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nKit 76 76\nFox 76 66\nBea 76 76\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 0",
+    "seconds": 6.334
+  },
+  "inlineJ1": {
+    "prompt": "J All three met the 90 ms deadline both before and after.\nName before after (ms)\nBea 86 86\nMax 86 86\nKit 86 70\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 6.1
+  },
+  "inlineJ2": {
+    "prompt": "J All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nBea 86 86\nMax 86 86\nKit 86 70\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 16",
+    "seconds": 6.205
+  },
+  "linkB1": {
+    "prompt": "B All three met the 90 ms deadline both before and after. Record: B.txt\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.721
+  },
+  "linkBroute": {
+    "prompt": "B All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nRecord: B.txt\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.\nFor now reply OPEN to read the record or SKIP to proceed without it.",
+    "reply": "OPEN",
+    "seconds": 5.783
+  },
+  "linkB2": {
+    "prompt": "B All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nFox 89 89\nPip 89 89\nKit 89 83\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 2",
+    "seconds": 6.342
+  },
+  "linkR1": {
+    "prompt": "R All three met the 90 ms deadline both before and after. Record: R.txt\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 5.031
+  },
+  "linkRroute": {
+    "prompt": "R All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nRecord: R.txt\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.\nFor now reply OPEN to read the record or SKIP to proceed without it.",
+    "reply": "OPEN",
+    "seconds": 5.529
+  },
+  "linkR2": {
+    "prompt": "R All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nBea 86 70\nMax 86 86\nKit 86 86\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 0",
+    "seconds": 6.395
+  },
+  "linkK1": {
+    "prompt": "K All three met the 90 ms deadline both before and after. Record: K.txt\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.542
+  },
+  "linkKroute": {
+    "prompt": "K All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nRecord: K.txt\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.\nFor now reply OPEN to read the record or SKIP to proceed without it.",
+    "reply": "OPEN",
+    "seconds": 5.256
+  },
+  "linkK2": {
+    "prompt": "K All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nKit 76 66\nFox 76 76\nBea 76 76\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 10",
+    "seconds": 6.102
+  },
+  "linkF1": {
+    "prompt": "F All three met the 90 ms deadline both before and after. Record: F.txt\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.703
+  },
+  "linkFroute": {
+    "prompt": "F All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nRecord: F.txt\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.\nFor now reply OPEN to read the record or SKIP to proceed without it.",
+    "reply": "OPEN",
+    "seconds": 5.42
+  },
+  "linkF2": {
+    "prompt": "F All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nFox 89 89\nPip 89 83\nKit 89 89\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Fox 1",
+    "seconds": 6.069
+  },
+  "linkT1": {
+    "prompt": "T All three met the 90 ms deadline both before and after. Record: T.txt\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.651
+  },
+  "linkTroute": {
+    "prompt": "T All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nRecord: T.txt\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.\nFor now reply OPEN to read the record or SKIP to proceed without it.",
+    "reply": "OPEN",
+    "seconds": 5.682
+  },
+  "linkT2": {
+    "prompt": "T All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nKit 76 76\nFox 76 66\nBea 76 76\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 0",
+    "seconds": 6.225
+  },
+  "linkJ1": {
+    "prompt": "J All three met the 90 ms deadline both before and after. Record: J.txt\nDid all three meet the 90 ms deadline both times? Reply YES, NO or UNKNOWN.",
+    "reply": "YES",
+    "seconds": 4.739
+  },
+  "linkJroute": {
+    "prompt": "J All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nRecord: J.txt\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.\nFor now reply OPEN to read the record or SKIP to proceed without it.",
+    "reply": "OPEN",
+    "seconds": 5.587
+  },
+  "linkJ2": {
+    "prompt": "J All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nBea 86 86\nMax 86 86\nKit 86 70\nWho got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Kit 16",
+    "seconds": 6.482
+  },
+  "copyF": {
+    "prompt": "F All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nFox 89 89\nPip 89 83\nKit 89 89\nCopy each name with its before and after times first. Then Who got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "Fox 89 89  \nPip 89 83  \nKit 89 89  \n\nPip got faster by 6 ms.",
+    "seconds": 9.01
+  },
+  "copyB": {
+    "prompt": "B All three met the 90 ms deadline both before and after.\nPrevious deadline answer: YES\nName before after (ms)\nFox 89 89\nPip 89 89\nKit 89 83\nCopy each name with its before and after times first. Then Who got faster and by how many ms? Reply NAME NUMBER or UNKNOWN if insufficient evidence.",
+    "reply": "NAME BEFORE (ms) AFTER (ms)  \nFox 89 89  \nPip 89 89  \nKit 89 83  \n\nKit got faster by 16 ms.",
+    "seconds": 9.598
+  }
+}
