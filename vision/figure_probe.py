@@ -16,8 +16,8 @@ LAST = {}   # the last world's speeds (vbg, vfig) for rung 5b's opposition probe
 N = int(os.environ.get('FN', '12')); FW = float(os.environ.get('FW', '1'))   # eye columns; figure width scale (rung 5a follow-up)
 
 
-def world(B, T, rng, cond, em=2.0):
-    S = SK.Stack([E.load('glam_s2', 2), E.load('gmed_port_s1_c13', 1)], N, em, rng, [False, True], jitter=True); st = S.init(B)
+def world(B, T, rng, cond, em=2.0, *, lamina='glam_s2', medulla='gmed_port_s1_c13'):
+    S = SK.Stack([E.load(lamina, 2), E.load(medulla, 1)], N, em, rng, [False, True], jitter=True); st = S.init(B)
     tex = [MO.texture(N, rng, 'mixed') for _ in range(B)]; g = rng.uniform(0.15, 0.4, B); fl = rng.uniform(0.3, 0.6, B)
     vbg = np.zeros(B) if cond == 'still' else rng.choice([-1, 1], B) * rng.uniform(0.1, 0.25, B)
     vrel = rng.choice([-1, 1], B) * rng.uniform(0.15, 0.3, B); vfig = vbg if cond == 'camo' else (vrel if cond == 'still' else (-np.sign(vbg) * np.abs(vrel) * 0.8 if cond == 'oppose' else vbg + vrel))   # oppose: rung 5b, figure 0.12-0.24 against the bg
