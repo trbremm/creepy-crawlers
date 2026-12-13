@@ -2,6 +2,13 @@
  "about": "The site registry: every page in docs/, its level and rank. Edit, then run python docs/tools/site.py build. Guide: docs/style/SITE.md.",
  "levels": [
   {
+   "id": "idea",
+   "n": "",
+   "title": "The idea",
+   "line": "What the project believes, from a burnt dot to an animal that wants.",
+   "landing": false
+  },
+  {
    "id": "creatures",
    "n": "I",
    "title": "Creatures",
@@ -33,6 +40,14 @@
   }
  ],
  "pages": [
+  {
+   "path": "idea/",
+   "level": "idea",
+   "rank": "feature",
+   "title": "The idea, at six distances",
+   "blurb": "What the project believes, told from a burnt dot on wood to a small animal that wants something.",
+   "card": "style/cards/idea.svg"
+  },
   {
    "path": "bolt/",
    "level": "creatures",

@@ -35,3 +35,9 @@ Not checked: phone width and dark mode on every page (spot checks only), the liv
 
 **Next.** A poetic "idea" page (owner asked for insights in their style); fold long text on creature pages; bring page
 buttons onto `cc-btn` as pages are touched (debt item).
+
+**Added (same PR).** `docs/idea/` ("The idea, at six distances"; owner, 09:10: "Make me happy with your insights in the style"):
+six short sections (the burner, two combs, one rule, the doodle bug, the shelf, leaner not bigger), each with its own scene on
+one sticky pyrography canvas (`docs/idea/idea.js`, IntersectionObserver switches scenes). Linked from the landing verse and lede.
+Registry: a level `idea` with `"landing": false` (no card section; `site.py build` skips it). Checked: 75 pages, 0 errors;
+screenshots of all six scenes, no page errors.

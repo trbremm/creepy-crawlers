@@ -74,6 +74,8 @@ def level_html(reg, lv):
 def built_landing(reg):
     text = rd(LANDING)
     for lv in reg['levels']:
+        if lv.get('landing') is False:
+            continue
         a, b = '<!-- cc:cards %s -->' % lv['id'], '<!-- /cc:cards %s -->' % lv['id']
         i, j = text.find(a), text.find(b)
         if i < 0 or j < 0:
