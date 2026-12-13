@@ -270,7 +270,8 @@ class Trial:
     def run(self, x, seed=101, flip=False, mode='both', test=False, hip_pulse=0.,
             diagnostic=None, placement_pitch=0., landing=None, full=False, planted=None,
             hold_gains=(1., 1.), alternate_at=None,
-            first_bias_scale=1., intermediate_scales=(), extra_frame=None, ease=None):
+            first_bias_scale=1., intermediate_scales=(), extra_frame=None, ease=None,
+            third_advance=None):
         if len(intermediate_scales) and (planted is None or alternate_at is None):
             raise ValueError("Intermediate offsets require planted and alternating targets")
         if first_bias_scale != 1. and (planted is None or alternate_at is None):
@@ -341,6 +342,16 @@ class Trial:
                     targets[block] += blend[:,None]*(self.start[self.q]-targets[block])
                     kp[block] += blend*(base_kp[0]-kp[block])
                     kd[block] += blend*(base_kd[0]-kd[block])
+        if third_advance is not None:
+            if alternate_at is None or len(intermediate_scales) != 1:
+                raise ValueError("Gain advance requires exactly three lifts")
+            # Move one gain waveform 520 ms earlier. Targets retain their own clock.
+            if third_advance not in ("stiffness", "damping"):
+                raise ValueError(third_advance)
+            gain = kp if third_advance == "stiffness" else kd
+            start = 2 * swap
+            lead = round(.52 / self.dt)
+            gain[start:-lead] = gain[start+lead:].copy()
         self.clipped_ticks = 0
         for i,target in enumerate(targets):
             if alternate_at is not None and i and i % swap == 0 and i//swap < len(scales):
