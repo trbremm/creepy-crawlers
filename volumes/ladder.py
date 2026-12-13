@@ -89,9 +89,20 @@ def walk(scope, path, visible, errors, out):
         clash = line.get("clash") or {}
         need(clash.get("situations") and clash.get("expect") and clash.get("rules_out"), errors,
              f"{lid}: clash needs situations, expect (port, tick, interval) and rules_out")
+        n_cases = len(clash.get("situations", []))
         for e in clash.get("expect", []):
-            need(e.get("port") in seen and isinstance(e.get("tick"), int) and isinstance(e.get("interval"), list)
-                 and len(e["interval"]) == 2, errors, f"{lid}: expect rows need port, tick and interval")
+            need(e.get("port") in seen, errors, f"{lid}: expect row on unknown port {e.get('port')!r}")
+            if "interval" in e:      # the port lies in [lo, hi] at tick, in one case
+                ok = isinstance(e.get("tick"), int) and len(e["interval"]) == 2 and e.get("case", 0) < n_cases
+            elif "differ" in e:      # two cases must differ by at least min_gap at tick (catches merged readings)
+                ok = (isinstance(e.get("tick"), int) and len(e["differ"]) == 2 and max(e["differ"]) < n_cases
+                      and isinstance(e.get("min_gap"), (int, float)))
+            elif "flip" in e:        # x of the port changes sign between the two ticks
+                ok = len(e["flip"]) == 2 and e["flip"][0] < e["flip"][1]
+            else:
+                ok = False
+            need(ok, errors, f"{lid}: expect rows are interval (port, tick, interval, case), differ (port, tick, "
+                             "differ [a, b], min_gap) or flip (port, flip [t1, t2])")
         para = line.get("paraphrases") or {}
         need(para.get("keep") and para.get("change"), errors,
              f"{lid}: paraphrases need one that keeps the action and a near neighbour that changes it")
@@ -108,6 +119,9 @@ def check_sheet(sheet):
     errors, lines = [], {}
     need(sheet.get("format") == "wants-sheet" and sheet.get("version") == 1, errors, "expected wants-sheet version 1")
     need(isinstance(sheet.get("sentence"), str) and sheet["sentence"], errors, "keep the original sentence")
+    for pref in sheet.get("preferences", []):
+        need(pref.get("text") and pref.get("kind") in ("preference", "experimental condition"), errors,
+             "a preference names its text and kind (preference or experimental condition)")
     need(sheet.get("judged_by"), errors, "judged_by: who checked the clashes (a second reader or the owner), or 'pending'")
     walk(sheet.get("scope", {}), "", {}, errors, lines)
     return errors, lines
