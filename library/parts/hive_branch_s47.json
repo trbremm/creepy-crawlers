@@ -1,0 +1,37 @@
+{
+ "name": "hive_branch_s47",
+ "kind": "radial",
+ "job": "branch",
+ "seed": 47,
+ "port": "reply, left, right signed bits to sign after one pass",
+ "school": {
+  "script": "agent_shelf/information/branch.py --train",
+  "steps": 500,
+  "density": [
+   0.5,
+   1,
+   2,
+   3
+  ],
+  "jitter": 0.05
+ },
+ "ready": true,
+ "scores": {
+  "errors_per_800": {
+   "0.5": 0,
+   "1": 0,
+   "1.5": 0,
+   "2": 0,
+   "3": 0
+  },
+  "mismatches": {
+   "sequence": 0,
+   "mailbox": 0,
+   "archive": 0
+  },
+  "correct": 588,
+  "inverted": 406,
+  "changed_question": 768,
+  "n": 768
+ }
+}
