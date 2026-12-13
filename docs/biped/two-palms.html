@@ -1,12 +1,17 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Two hands in turn</title>
 <style>
-body{margin:2vh auto;padding:0 4%;max-width:940px;background:#101d27;color:#f6edd9;font:17px system-ui}
-h1{font-size:clamp(28px,5vw,50px);margin:0}p{color:#b4c7cd;line-height:1.5}
-button,select{cursor:pointer}canvas,input{width:100%;accent-color:#ffb765}button,select{font:inherit;padding:8px;background:#213944;color:inherit;border:1px solid #587381;border-radius:6px;margin:4px}output{white-space:nowrap}
+body{margin:0 auto 0;padding:0 4%;max-width:980px;font-size:17px}
+h1{font:700 clamp(30px,5vw,50px)/1.05 var(--serif);margin:18px 0 8px}p{color:var(--mute);line-height:1.55;max-width:68ch}
+canvas{width:100%;border-radius:12px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(58,34,21,.55)}input{width:100%}
+button,select{cursor:pointer;font:inherit;padding:7px 14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;margin:4px}
+button:hover{border-color:var(--acc);color:var(--acc)}output{white-space:nowrap}
 </style>
-<a href="./#two-palms" style="color:#71d6cd">← Biped experiments</a><h1>Two hands in turn</h1>
-<p>Simulated toddler · Moving arm in amber · Joint landmarks viewed from the front</p>
+<script src="../style/pyro.js"></script>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+<a href="./#two-palms">← Biped experiments</a><h1>Two hands in turn</h1>
+<p>Simulated toddler · Moving arm in rust red · Joint landmarks viewed from the front</p>
 <select disabled aria-label="Movement"><option>Left first · 3°</option><option>Right first · 3°</option><option>Left first · 4° control</option></select>
 <button disabled id="play">Play at half speed</button><button disabled id="first">First lift</button><button disabled id="check">Knee check</button><button disabled id="peak">Second lift</button> <output></output>
 <canvas width="960" height="490"></canvas>
@@ -15,6 +20,6 @@ button,select{cursor:pointer}canvas,input{width:100%;accent-color:#ffb765}button
 <p><b>Try the knee check.</b> At 4.348 seconds, switch between the two left-first runs. Only the planted shoulder offset during the first landing changed. At 3° the left knee still carries 6.4% of body weight. At 4° it briefly carries none. Both runs end on four supports.</p>
 <p>Seed 6711. The slider samples every 20 ms. The knee check shows an extra physics sample between frames. Across three starts and their mirror images, the 3° setting passed both supported lifts in 6 of 6 runs, the 4° setting in 2 of 6.</p>
 <p>A timed servo drives the two lifts without resetting the body. It reads joint angles and rates. It never sees the load bars.</p>
-<p><a style="color:#71d6cd" href="third-lift.html">What happens on the third lift? →</a></p>
+<p><a href="third-lift.html">What happens on the third lift? →</a></p>
 <script src="two-palms-data.js"></script>
 <script src="palm-replay.js"></script>

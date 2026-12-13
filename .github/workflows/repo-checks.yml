@@ -20,6 +20,8 @@ jobs:
         run: python debt/show.py
       - name: Verification pool (verdicts independent; new ready parts need a verified lead)
         run: python debt/pool.py check --strict
+      - name: Site health (registry, landing cards, shared shell, links, text; docs/style/SITE.md)
+        run: python docs/tools/site.py check
       - name: Hive routing offline checks
         working-directory: agent_shelf/routing
         run: |

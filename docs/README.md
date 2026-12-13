@@ -2,7 +2,9 @@
 
 Served from this `docs/` folder: Settings → Pages → Deploy from a branch → `main` / `/docs`.
 
-- `index.html`: the landing page. Brief: one button per page, each with a small hand-drawn SVG schematic, in four groups (watch it run; parts and what they make; inside a volume; read). Hand-written HTML, no build step.
+- **Start with [style/SITE.md](style/SITE.md)**: the one guide for how a page looks, reads and stays healthy (levels, voice, shared shell, templates, registry, CI check).
+- `index.html`: the landing page. A living drawing of the idea (`style/hero.js`), then one button per page in five levels (creatures, parts, inside a volume, method, side paths). The buttons are generated from `pages.json` by `python tools/site.py build`; edit the registry, not the cards.
+- `pages.json`: the registry of every page (level, rank, blurb, schematic in `style/cards/`). `style/pages.js` is generated from it for the top bar.
 - `method/index.html`: the method, briefly (moved off the landing page 2026-12-08).
 - `journal/index.html`: day by day, newest first, the good results and interesting failures with their run counts, each day linking to its log.
 - `notes/index.html`: the field notes, the development history as chapters.
@@ -22,7 +24,7 @@ The [toy backlog](TOY_BACKLOG.md) breaks the delivery check into gesture, view a
 - **Keep toys for play (owner, 2026-12-12).** Run the most complete current version. Keep controls for direct interaction with the toy. Keep version choices, component switches and comparisons in the lab.
 
 - **After a good result or an interesting failure, update the site:** a line in `journal/`, the page the result belongs to, and, for a new page, a button with a schematic on the landing page.
-- **Every sub-page has the Home button** (the `cc-home` snippet at the top of `<body>`; copy it from any sub-page).
+- **Every page loads the shared shell** (`style/site.css` after its own style, `style/site.js`): the top bar is the way home. The old `cc-home` snippet is retired.
 - **The animated or interactive part stays in view while text and controls scroll.** Make it a sticky column beside the text on wide screens, and load `style/pin.js` with `data-pin="<selector>"`: once the reader scrolls past the view, it floats in a corner pane, still running and clickable, with a button to put it away. Pages that size their canvas from its box redraw sharp, because the pane is resized, not scaled. Full-screen demos keep the stage fixed and scroll only their panel.
 - **Every toy is drawn in the owner's pyrography style** (owner, 2026-12-09): load `style/pyro.js` and draw with `Pyro.kit(ctx)` (wood ground, burnt wobbly lines, tubes with knots, stippling, hatching, threads, smudges, trails; colour only as soft washes from `Pyro.tint`). SVG schematics get class `pyro` (wobble) or sit in a `pyro-plate` box; `style/pyro.css` has the page colours. The source and what is taken from it: `style/STYLE.md`.
 - `media/`: copies of animations from `walk/results/`, plus figures from `walk/site_figs.py` (memory rings, crops of `results/fig_20261204.png`).

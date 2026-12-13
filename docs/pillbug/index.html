@@ -21,7 +21,7 @@ body {
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   margin: 0;
   overflow: hidden;
   background: var(--paper);
@@ -112,10 +112,11 @@ details p { margin: 6px 0 0 }
   .board { padding-bottom: 5px }
 }
 </style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
 </head>
-<body>
+<body data-cc-more="off">
 <header>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <h1>Pillbug &middot; BOLT brain</h1>
 </header>
 <main class="board">
