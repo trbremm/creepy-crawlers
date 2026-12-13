@@ -1,0 +1,6930 @@
+{
+ "cost": "motor",
+ "genome": {
+  "cost_memory": {
+   "prior": "wants.gait.rates",
+   "confidence_m": 0.1,
+   "horizon_m": 10,
+   "steady": 0.02,
+   "note": "typed: how many metres of experience the inherited belief is worth, and over how many metres travelled a learned rate fades back to the genome"
+  },
+  "stone_memory": {
+   "cells": 0,
+   "grow_by": 4,
+   "budget": 64,
+   "retouch_ticks": 50,
+   "note": "typed: the touch strip is born empty; it grows when a stone is touched again soon after the memory of the last touch ran out"
+  }
+ },
+ "worldSeeds": [
+  1301,
+  1409,
+  1511,
+  1607,
+  1709,
+  1811
+ ],
+ "densities": [
+  16
+ ],
+ "nursery": [
+  2003,
+  2111,
+  2221
+ ],
+ "lives": {
+  "1 full": {
+   "memory": {
+    "cost": {
+     "walk": [
+      {
+       "E": 0.019192731866949902,
+       "D": 0.10059634385157708
+      },
+      {
+       "E": 0.03682790829622967,
+       "D": 0.19383109629594614
+      }
+     ],
+     "roll": [
+      {
+       "E": 0.8600163248243782,
+       "D": 5.3214180628570995
+      },
+      {
+       "E": 0.021456081566105394,
+       "D": 0.10993733037453457
+      }
+     ]
+    },
+    "cells": 4
+   },
+   "diary": [
+    {
+     "kind": "smooth",
+     "arrived": true,
+     "spent": 0.274,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 1,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.19000000000000003
+      ],
+      "roll": [
+       0.0676546343309879,
+       0.16999999999999996
+      ]
+     }
+    },
+    {
+     "kind": "mixed",
+     "arrived": false,
+     "spent": 0.84,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.19000000000000003
+      ],
+      "roll": [
+       0.07454438572903963,
+       0.15542313385321743
+      ]
+     }
+    },
+    {
+     "kind": "gravel",
+     "arrived": true,
+     "spent": 0.504,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 1,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.18999999999999956
+      ],
+      "roll": [
+       0.07455750408634343,
+       0.20851588256924414
+      ]
+     }
+    },
+    {
+     "kind": "hills",
+     "arrived": true,
+     "spent": 0.55,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.1910465601686201,
+       0.18999999999999959
+      ],
+      "roll": [
+       0.11624475918302085,
+       0.20246049233290667
+      ]
+     }
+    },
+    {
+     "kind": "ramp",
+     "arrived": true,
+     "spent": 0.622,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19085281417686184,
+       0.18999999999999956
+      ],
+      "roll": [
+       0.16228088726587914,
+       0.1969989628437249
+      ]
+     }
+    },
+    {
+     "kind": "stones",
+     "arrived": false,
+     "spent": 0.84,
+     "cells": 4,
+     "grew": 1,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19078955687760826,
+       0.1899999999999995
+      ],
+      "roll": [
+       0.16161412515720114,
+       0.19516647796529896
+      ]
+     }
+    }
+   ]
+  },
+  "2 full": {
+   "memory": {
+    "cost": {
+     "walk": [
+      {
+       "E": 0.019354265354214407,
+       "D": 0.10125039065089257
+      },
+      {
+       "E": 0.04637438865919,
+       "D": 0.24407572978520892
+      }
+     ],
+     "roll": [
+      {
+       "E": 0.8357514964403185,
+       "D": 5.386945933912668
+      },
+      {
+       "E": 0.016999999999999998,
+       "D": 0.10000000020501743
+      }
+     ]
+    },
+    "cells": 0
+   },
+   "diary": [
+    {
+     "kind": "smooth",
+     "arrived": true,
+     "spent": 0.25,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 1,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.19000000000000003
+      ],
+      "roll": [
+       0.0631158367557562,
+       0.16999999999999996
+      ]
+     }
+    },
+    {
+     "kind": "mixed",
+     "arrived": false,
+     "spent": 0.84,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.19000000000000003
+      ],
+      "roll": [
+       0.06947798064667886,
+       0.16999999978582694
+      ]
+     }
+    },
+    {
+     "kind": "gravel",
+     "arrived": true,
+     "spent": 0.45,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.19000000000000164
+      ],
+      "roll": [
+       0.06950328801321404,
+       0.16999999979088495
+      ]
+     }
+    },
+    {
+     "kind": "hills",
+     "arrived": true,
+     "spent": 0.507,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.1915445260273668,
+       0.1900000000000017
+      ],
+      "roll": [
+       0.11306337504662373,
+       0.1699999998282758
+      ]
+     }
+    },
+    {
+     "kind": "ramp",
+     "arrived": true,
+     "spent": 0.606,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19125911466567236,
+       0.19000000000000122
+      ],
+      "roll": [
+       0.15945264638944798,
+       0.1699999998604426
+      ]
+     }
+    },
+    {
+     "kind": "stones",
+     "arrived": false,
+     "spent": 0.84,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19115250054636496,
+       0.19000000000000125
+      ],
+      "roll": [
+       0.15514384341208567,
+       0.16999999965147036
+      ]
+     }
+    }
+   ]
+  },
+  "3 full": {
+   "memory": {
+    "cost": {
+     "walk": [
+      {
+       "E": 0.019121910240044133,
+       "D": 0.1006416328423375
+      },
+      {
+       "E": 0.019412148311702338,
+       "D": 0.10216920164053853
+      }
+     ],
+     "roll": [
+      {
+       "E": 0.8385449414824034,
+       "D": 5.4069948947541535
+      },
+      {
+       "E": 0.016999999999999998,
+       "D": 0.1000000003063176
+      }
+     ]
+    },
+    "cells": 0
+   },
+   "diary": [
+    {
+     "kind": "smooth",
+     "arrived": true,
+     "spent": 0.256,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 1,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.19000000000000003
+      ],
+      "roll": [
+       0.06345080947321681,
+       0.16999999999999996
+      ]
+     }
+    },
+    {
+     "kind": "mixed",
+     "arrived": false,
+     "spent": 0.84,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.19000000000000003
+      ],
+      "roll": [
+       0.06933707816506308,
+       0.1699999997003085
+      ]
+     }
+    },
+    {
+     "kind": "gravel",
+     "arrived": true,
+     "spent": 0.488,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19000000000000003,
+       0.18999999999999975
+      ],
+      "roll": [
+       0.0693374528896504,
+       0.16999999970041482
+      ]
+     }
+    },
+    {
+     "kind": "hills",
+     "arrived": true,
+     "spent": 0.536,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19000000000000014,
+       0.1899999999999999
+      ],
+      "roll": [
+       0.11256917845708438,
+       0.16999999975404914
+      ]
+     }
+    },
+    {
+     "kind": "ramp",
+     "arrived": true,
+     "spent": 0.61,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19000000000000006,
+       0.19000000000000006
+      ],
+      "roll": [
+       0.1586231731550208,
+       0.16999999980015612
+      ]
+     }
+    },
+    {
+     "kind": "stones",
+     "arrived": false,
+     "spent": 0.84,
+     "cells": 0,
+     "grew": 0,
+     "lessons": 0,
+     "rates": {
+      "walk": [
+       0.19000000000000009,
+       0.19000000000000017
+      ],
+      "roll": [
+       0.1550852105105475,
+       0.16999999947926006
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.0651847414889402,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06500920415681632,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.049,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.062381787068222554,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.063,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06518474147143377,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.064,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06500920413990724,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.053,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.062381787052687786,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.0651847414899266,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06500920415776917,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.049,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.062381787069098145,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06518474148827344,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06500920415617198,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.049,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06238178706763112,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.064,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06518474146698507,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.064,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06500920413561029,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.053,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06238178704873976,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06518474148989026,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.06500920415773356,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.049,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.062381787069065976,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19064294462442996,
+      0.18999999999999953
+     ],
+     "roll": [
+      0.13198909446504878,
+      0.1908218464515569
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093927984138698,
+      0.190000000000001
+     ],
+     "roll": [
+      0.1276236874539238,
+      0.16999999971660634
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.049,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000022
+     ],
+     "roll": [
+      0.12683515313742674,
+      0.16999999957656212
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.063,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19064294462442713,
+      0.18999999999999953
+     ],
+     "roll": [
+      0.13198909445904877,
+      0.19082184645147468
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.064,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093927984138287,
+      0.19000000000000128
+     ],
+     "roll": [
+      0.12762368744819513,
+      0.16999999971660634
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.053,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1900000000000002,
+      0.19000000000000022
+     ],
+     "roll": [
+      0.12683515313215354,
+      0.16999999957656212
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1906429446244302,
+      0.18999999999999978
+     ],
+     "roll": [
+      0.13198909446538706,
+      0.19082184645156144
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093927984138698,
+      0.19000000000000145
+     ],
+     "roll": [
+      0.1276236874542465,
+      0.16999999971660634
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.049,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000009,
+      0.19000000000000028
+     ],
+     "roll": [
+      0.12683515313772376,
+      0.16999999957656212
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19064294462442982,
+      0.18999999999999997
+     ],
+     "roll": [
+      0.13198909446482052,
+      0.19082184645155376
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093927984138667,
+      0.19000000000000133
+     ],
+     "roll": [
+      0.12762368745370561,
+      0.16999999971660634
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.049,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000014
+     ],
+     "roll": [
+      0.1268351531372261,
+      0.16999999957656212
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.064,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19064294462442663,
+      0.18999999999999942
+     ],
+     "roll": [
+      0.13198909445752388,
+      0.1908218464514537
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.064,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093927984138176,
+      0.19000000000000122
+     ],
+     "roll": [
+      0.12762368744673927,
+      0.16999999971660634
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.053,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000009,
+      0.19000000000000017
+     ],
+     "roll": [
+      0.1268351531308133,
+      0.16999999957656212
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": 4.14,
+   "spent": 0.263,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19064294462443016,
+      0.18999999999999978
+     ],
+     "roll": [
+      0.13198909446537468,
+      0.1908218464515612
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": 4.14,
+   "spent": 0.262,
+   "walked": 0,
+   "rolled": 2.364,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.06,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.190939279841387,
+      0.19000000000000142
+     ],
+     "roll": [
+      0.12762368745423439,
+      0.16999999971660634
+     ]
+    }
+   }
+  },
+  {
+   "kind": "smooth",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": 4.24,
+   "spent": 0.251,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.049,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000017
+     ],
+     "roll": [
+      0.1268351531377132,
+      0.16999999957656212
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.938,
+   "roughRolled": 0.108,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.366,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08802120645323101,
+      1.5767736343265608
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.939,
+   "roughRolled": 0.111,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.365,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08706803752631613,
+      0.16999999966626264
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.931,
+   "roughRolled": 0.104,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.373,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08377662476135027,
+      0.15555540282717453
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.909,
+   "roughRolled": 0.108,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.392,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08935714418659,
+      1.5754839353723304
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.907,
+   "roughRolled": 0.107,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.394,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08902195895054414,
+      0.15545412402994976
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.899,
+   "roughRolled": 0.1,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.402,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08498325136205603,
+      1.4663408967219527
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.844,
+   "roughRolled": 0.112,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.46,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.09231931358347756,
+      0.1699999996411707
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.841,
+   "roughRolled": 0.111,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.463,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.09195595782677533,
+      0.16999999955618747
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.833,
+   "roughRolled": 0.1,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.471,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08837987890000384,
+      0.155699060981686
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.938,
+   "roughRolled": 0.112,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.366,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08802120645120216,
+      1.5767736343267853
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.936,
+   "roughRolled": 0.108,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.368,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08769868469363834,
+      0.15541257915962953
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.931,
+   "roughRolled": 0.104,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.373,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08377662475954938,
+      0.15555540282716612
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.898,
+   "roughRolled": 0.112,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.402,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.09005988819197595,
+      0.1554052106951523
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.896,
+   "roughRolled": 0.107,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.404,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08902075912260586,
+      0.1699999996710329
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.889,
+   "roughRolled": 0.1,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.411,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08561725823857373,
+      0.15560562003032655
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.844,
+   "roughRolled": 0.112,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.46,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.09231931358335226,
+      0.1699999996411701
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.841,
+   "roughRolled": 0.111,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.463,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.09195595782665354,
+      0.169999999556187
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.833,
+   "roughRolled": 0.1,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.471,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08837987889989074,
+      0.15569906098168537
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.938,
+   "roughRolled": 0.108,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.366,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19073724245671375,
+      0.1899999999999996
+     ],
+     "roll": [
+      0.15288955972306364,
+      1.4922023248010707
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.939,
+   "roughRolled": 0.111,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.365,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19107706909374159,
+      0.19000000000000122
+     ],
+     "roll": [
+      0.14703022879789862,
+      0.16999999934081078
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.931,
+   "roughRolled": 0.104,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.373,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000006,
+      0.19000000000000025
+     ],
+     "roll": [
+      0.14665987790130938,
+      0.15555540243696658
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.909,
+   "roughRolled": 0.108,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.392,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19073937977538305,
+      0.1899999999999996
+     ],
+     "roll": [
+      0.15340148026874428,
+      1.490776849352431
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.907,
+   "roughRolled": 0.107,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.394,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19108015408131163,
+      0.19000000000000128
+     ],
+     "roll": [
+      0.14774025711188865,
+      0.15545412376914597
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.899,
+   "roughRolled": 0.1,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.402,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000014,
+      0.19000000000000014
+     ],
+     "roll": [
+      0.147125591100783,
+      1.4663408930312034
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.844,
+   "roughRolled": 0.112,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.46,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19074474072668476,
+      0.18999999999999972
+     ],
+     "roll": [
+      0.15443217357410713,
+      0.1938530378179715
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.841,
+   "roughRolled": 0.111,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.463,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1910878970275134,
+      0.1900000000000013
+     ],
+     "roll": [
+      0.1486954416431921,
+      0.1699999992274252
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.833,
+   "roughRolled": 0.1,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.471,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000009,
+      0.19000000000000028
+     ],
+     "roll": [
+      0.14829735354454762,
+      0.15569906058719488
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.938,
+   "roughRolled": 0.112,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.366,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19073724245671364,
+      0.18999999999999986
+     ],
+     "roll": [
+      0.15288955972277402,
+      1.4922023248012926
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.936,
+   "roughRolled": 0.108,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.368,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19107706909374703,
+      0.1900000000000013
+     ],
+     "roll": [
+      0.14726555631844707,
+      0.15541257889966598
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.931,
+   "roughRolled": 0.104,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.373,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000022
+     ],
+     "roll": [
+      0.146659877901055,
+      0.15555540243695815
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.898,
+   "roughRolled": 0.112,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.402,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19074044592778697,
+      0.1899999999999993
+     ],
+     "roll": [
+      0.15365817149792035,
+      0.17744675962682852
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.896,
+   "roughRolled": 0.107,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.404,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19108169923441115,
+      0.1900000000000011
+     ],
+     "roll": [
+      0.14774160106759637,
+      0.16999999934416557
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.889,
+   "roughRolled": 0.1,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.411,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000009,
+      0.19000000000000014
+     ],
+     "roll": [
+      0.14735915432008034,
+      0.15560561963832048
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.844,
+   "roughRolled": 0.112,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.46,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19074474072668476,
+      0.1899999999999996
+     ],
+     "roll": [
+      0.15443217357409134,
+      0.19385303781797056
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.841,
+   "roughRolled": 0.111,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.463,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19108789702751341,
+      0.19000000000000128
+     ],
+     "roll": [
+      0.14869544164317683,
+      0.16999999922742473
+     ]
+    }
+   }
+  },
+  {
+   "kind": "mixed",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.833,
+   "roughRolled": 0.1,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.471,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.1900000000000002
+     ],
+     "roll": [
+      0.14829735354453372,
+      0.15569906058719427
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": 17.8,
+   "spent": 0.442,
+   "walked": 2.328,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.18999999999999984
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": 20.46,
+   "spent": 0.458,
+   "walked": 2.41,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.083,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.1899999999999997
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": 20.46,
+   "spent": 0.455,
+   "walked": 2.395,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000083
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": 17.38,
+   "spent": 0.439,
+   "walked": 2.311,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.18999999999999873
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": 20.1,
+   "spent": 0.455,
+   "walked": 2.396,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000047
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": 20.14,
+   "spent": 0.452,
+   "walked": 2.381,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000075
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": 17.82,
+   "spent": 0.443,
+   "walked": 2.329,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.18999999999999892
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": 20.48,
+   "spent": 0.458,
+   "walked": 2.41,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000195
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": 20.48,
+   "spent": 0.455,
+   "walked": 2.396,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.18999999999999936
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": 17.78,
+   "spent": 0.442,
+   "walked": 2.327,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.1899999999999995
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": 20.44,
+   "spent": 0.458,
+   "walked": 2.408,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.18999999999999947
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": 20.46,
+   "spent": 0.455,
+   "walked": 2.396,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000009
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": 17.06,
+   "spent": 0.437,
+   "walked": 2.3,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.083,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.18999999999999814
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": 19.8,
+   "spent": 0.453,
+   "walked": 2.385,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.1899999999999998
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": 19.82,
+   "spent": 0.45,
+   "walked": 2.369,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.1899999999999993
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": 17.82,
+   "spent": 0.443,
+   "walked": 2.329,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.1899999999999991
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": 20.48,
+   "spent": 0.458,
+   "walked": 2.41,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000136
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": 20.48,
+   "spent": 0.455,
+   "walked": 2.396,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.18999999999999992
+     ],
+     "roll": [
+      0.09500000000000001,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": 17.8,
+   "spent": 0.442,
+   "walked": 2.328,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19078237216557864,
+      0.1899999999999995
+     ],
+     "roll": [
+      0.16160256292376185,
+      0.19495676691871533
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": 20.46,
+   "spent": 0.458,
+   "walked": 2.41,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.083,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19114755087266103,
+      0.1900000000000007
+     ],
+     "roll": [
+      0.1551389679623415,
+      0.1699999996529858
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": 20.46,
+   "spent": 0.455,
+   "walked": 2.395,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000017,
+      0.1900000000000008
+     ],
+     "roll": [
+      0.15504887537472378,
+      0.16999999949575753
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": 17.38,
+   "spent": 0.439,
+   "walked": 2.311,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19078558018333214,
+      0.1899999999999988
+     ],
+     "roll": [
+      0.16160775116873988,
+      0.19505044426901813
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": 20.1,
+   "spent": 0.455,
+   "walked": 2.396,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19114649864160851,
+      0.19000000000000128
+     ],
+     "roll": [
+      0.15513792618695146,
+      0.16999999965330798
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": 20.14,
+   "spent": 0.452,
+   "walked": 2.381,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000006,
+      0.19000000000000075
+     ],
+     "roll": [
+      0.1550557978954575,
+      0.16999999949269404
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": 17.82,
+   "spent": 0.443,
+   "walked": 2.329,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.190782372418604,
+      0.18999999999999886
+     ],
+     "roll": [
+      0.16160256333461895,
+      0.19495677430986322
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": 20.48,
+   "spent": 0.458,
+   "walked": 2.41,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19114734100034445,
+      0.19000000000000208
+     ],
+     "roll": [
+      0.1551387603251286,
+      0.16999999965305013
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": 20.48,
+   "spent": 0.455,
+   "walked": 2.396,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000014,
+      0.18999999999999984
+     ],
+     "roll": [
+      0.15504756709502635,
+      0.16999999949633238
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": 17.78,
+   "spent": 0.442,
+   "walked": 2.327,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19078212546235607,
+      0.18999999999999928
+     ],
+     "roll": [
+      0.16160216220822052,
+      0.19494956025568744
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": 20.44,
+   "spent": 0.458,
+   "walked": 2.408,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19114745606089137,
+      0.19000000000000095
+     ],
+     "roll": [
+      0.15513887416952912,
+      0.16999999965301488
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": 20.46,
+   "spent": 0.455,
+   "walked": 2.396,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.1900000000000002
+     ],
+     "roll": [
+      0.15504923246891825,
+      0.1699999994956004
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": 17.06,
+   "spent": 0.437,
+   "walked": 2.3,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.083,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1907858757301336,
+      0.1899999999999985
+     ],
+     "roll": [
+      0.16160822705856756,
+      0.19505907127822214
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": 19.8,
+   "spent": 0.453,
+   "walked": 2.385,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19114717455027733,
+      0.19000000000000097
+     ],
+     "roll": [
+      0.15513859559472437,
+      0.16999999965310109
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": 19.82,
+   "spent": 0.45,
+   "walked": 2.369,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19,
+      0.18999999999999928
+     ],
+     "roll": [
+      0.15505785740095565,
+      0.1699999994917756
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": 17.82,
+   "spent": 0.443,
+   "walked": 2.329,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1907823723852563,
+      0.1899999999999992
+     ],
+     "roll": [
+      0.1616025632804699,
+      0.19495677333574207
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": 20.48,
+   "spent": 0.458,
+   "walked": 2.41,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1911473407746587,
+      0.19000000000000167
+     ],
+     "roll": [
+      0.15513876010180605,
+      0.16999999965305018
+     ]
+    }
+   }
+  },
+  {
+   "kind": "gravel",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": 20.48,
+   "spent": 0.455,
+   "walked": 2.396,
+   "rolled": 0,
+   "roughRolled": 0,
+   "switches": 0,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000009,
+      0.19000000000000006
+     ],
+     "roll": [
+      0.15504756687879928,
+      0.16999999949633252
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": 20.74,
+   "spent": 0.724,
+   "walked": 0.857,
+   "rolled": 1.838,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.19479479169602065,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20455311408788016,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": 19.14,
+   "spent": 0.723,
+   "walked": 0.847,
+   "rolled": 1.823,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.20735238471503975,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20493884698651205,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": 21.74,
+   "spent": 0.742,
+   "walked": 0.877,
+   "rolled": 1.83,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.21000616795801993,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20371712722222052,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0.48,
+   "rolled": 1.821,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.755,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.23885161294093263,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.2158222152942434,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0.464,
+   "rolled": 1.784,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.728,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.24330189684175546,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.22077848728438074,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0.611,
+   "rolled": 2.64,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.384,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.24589744214067705,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.1494540942672097,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": 10.98,
+   "spent": 0.665,
+   "walked": 0.331,
+   "rolled": 2.403,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.23597365356142483,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.09395846512259484,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": 10.66,
+   "spent": 0.666,
+   "walked": 0.335,
+   "rolled": 2.378,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.23477500862412323,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.095585872305608,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": 30.88,
+   "spent": 0.83,
+   "walked": 1.086,
+   "rolled": 1.462,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.082,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.2729833443613699,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.13155218680110814,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": 20.42,
+   "spent": 0.729,
+   "walked": 0.861,
+   "rolled": 1.847,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.20727768615378742,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.2044994297384522,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": 19.02,
+   "spent": 0.726,
+   "walked": 0.848,
+   "rolled": 1.827,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.20450832840925612,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.203950733507617,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": 20.4,
+   "spent": 0.736,
+   "walked": 0.861,
+   "rolled": 1.844,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.20287760783752692,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20460246677705424,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 1.404,
+   "rolled": 0.615,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.53,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.2273659399651876,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.196749004968891,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.839,
+   "walked": 1.405,
+   "rolled": 0.623,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.534,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.22052255678891539,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.19849446264423032,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.839,
+   "walked": 1.394,
+   "rolled": 0.621,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.548,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.24958845337121777,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.1964676565235888,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": 10.96,
+   "spent": 0.664,
+   "walked": 0.329,
+   "rolled": 2.403,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.23605317854682328,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.0929370559301951,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": 10.66,
+   "spent": 0.666,
+   "walked": 0.335,
+   "rolled": 2.378,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 2,
+    "rates": {
+     "walk": [
+      0.2347523929010477,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.09541453455319066,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": 31.62,
+   "spent": 0.832,
+   "walked": 1.096,
+   "rolled": 1.469,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.2789110118102877,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.1264314658560216,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": 8.68,
+   "spent": 0.544,
+   "walked": 0.227,
+   "rolled": 2.559,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1980376238910582,
+      0.18999999999999953
+     ],
+     "roll": [
+      0.1592201777441184,
+      0.1904688497344379
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": 8.14,
+   "spent": 0.537,
+   "walked": 0.203,
+   "rolled": 2.557,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1960825065991425,
+      0.19000000000000108
+     ],
+     "roll": [
+      0.15458932101504858,
+      0.16999999972203736
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": 8.4,
+   "spent": 0.532,
+   "walked": 0.201,
+   "rolled": 2.562,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19280095287699717,
+      0.19000000000000045
+     ],
+     "roll": [
+      0.15434669181205005,
+      0.1699999995850343
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": 8.56,
+   "spent": 0.527,
+   "walked": 0.214,
+   "rolled": 2.556,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19062343305827043,
+      0.18999999999999947
+     ],
+     "roll": [
+      0.1565826426654853,
+      0.19045697891991378
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": 7.92,
+   "spent": 0.518,
+   "walked": 0.186,
+   "rolled": 2.548,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1971882194952163,
+      0.19000000000000125
+     ],
+     "roll": [
+      0.15236535408001992,
+      0.1699999997220082
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": 8.34,
+   "spent": 0.518,
+   "walked": 0.195,
+   "rolled": 2.562,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000014,
+      0.19000000000000022
+     ],
+     "roll": [
+      0.15201414782001732,
+      0.16999999958525688
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": 8.2,
+   "spent": 0.548,
+   "walked": 0.187,
+   "rolled": 2.504,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19204794174395284,
+      0.18999999999999959
+     ],
+     "roll": [
+      0.16369976382619375,
+      0.19106394877143784
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": 7.88,
+   "spent": 0.55,
+   "walked": 0.177,
+   "rolled": 2.497,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.2032440899022827,
+      0.19000000000000095
+     ],
+     "roll": [
+      0.1594100595924675,
+      0.1699999997130185
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": 8.12,
+   "spent": 0.545,
+   "walked": 0.173,
+   "rolled": 2.504,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.18999999999999992,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.15924122539559976,
+      0.16999999957127807
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": 8.66,
+   "spent": 0.544,
+   "walked": 0.226,
+   "rolled": 2.558,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1980448788194252,
+      0.1899999999999994
+     ],
+     "roll": [
+      0.1591632371249745,
+      0.1904694571464213
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": 8.12,
+   "spent": 0.537,
+   "walked": 0.202,
+   "rolled": 2.557,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19696857000929432,
+      0.19000000000000114
+     ],
+     "roll": [
+      0.15453442478170298,
+      0.16999999972205465
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": 8.36,
+   "spent": 0.531,
+   "walked": 0.2,
+   "rolled": 2.561,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1928165864818087,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.15430024670275597,
+      0.16999999958501882
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": 8.54,
+   "spent": 0.517,
+   "walked": 0.209,
+   "rolled": 2.553,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19362149367237752,
+      0.18999999999999953
+     ],
+     "roll": [
+      0.15516269896263873,
+      0.190451578010148
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": 7.9,
+   "spent": 0.509,
+   "walked": 0.182,
+   "rolled": 2.546,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19975325058712665,
+      0.19000000000000142
+     ],
+     "roll": [
+      0.15096524327396013,
+      0.1699999997220566
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": 8.3,
+   "spent": 0.508,
+   "walked": 0.189,
+   "rolled": 2.56,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.18999999999999978,
+      0.19000000000000017
+     ],
+     "roll": [
+      0.15076265689426152,
+      0.1699999995853598
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": 8.2,
+   "spent": 0.548,
+   "walked": 0.187,
+   "rolled": 2.504,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19204739455416178,
+      0.1899999999999994
+     ],
+     "roll": [
+      0.16367072840793817,
+      0.1910638675924303
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": 7.88,
+   "spent": 0.549,
+   "walked": 0.177,
+   "rolled": 2.497,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.20324878685677772,
+      0.19000000000000097
+     ],
+     "roll": [
+      0.15938090986120745,
+      0.16999999971301974
+     ]
+    }
+   }
+  },
+  {
+   "kind": "hills",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": 8.12,
+   "spent": 0.544,
+   "walked": 0.173,
+   "rolled": 2.504,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.18999999999999997,
+      0.1899999999999999
+     ],
+     "roll": [
+      0.15921027413090086,
+      0.16999999957128006
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": 8.1,
+   "spent": 0.57,
+   "walked": 0.626,
+   "rolled": 1.621,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.083,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.20165686576604075,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20571127174323933,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": 8.78,
+   "spent": 0.573,
+   "walked": 0.645,
+   "rolled": 1.625,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19637168409975714,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20593807639969688,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": 8.96,
+   "spent": 0.567,
+   "walked": 0.639,
+   "rolled": 1.63,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19394197457590734,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20561281013410884,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": 13.84,
+   "spent": 0.832,
+   "walked": 0.207,
+   "rolled": 2.032,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.078,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.25963026322168953,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.17148584546975865,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0.722,
+   "rolled": 1.202,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.409,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.24505011444688682,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.202633607404218,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0.724,
+   "rolled": 1.198,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.42,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.267480178849346,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.2027202254529547,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": 9.26,
+   "spent": 0.627,
+   "walked": 0.776,
+   "rolled": 1.478,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.24430606311405106,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20403032281052166,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": 10.34,
+   "spent": 0.631,
+   "walked": 0.804,
+   "rolled": 1.483,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.22054069940725385,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20452198284036488,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": 10.38,
+   "spent": 0.628,
+   "walked": 0.803,
+   "rolled": 1.48,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.23153622545048047,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20403768066142547,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": 7.82,
+   "spent": 0.562,
+   "walked": 0.593,
+   "rolled": 1.65,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.083,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.20048434948493335,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20568601661106897,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": 8.44,
+   "spent": 0.563,
+   "walked": 0.607,
+   "rolled": 1.656,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.083,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000036,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.2058771532458957,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": 8.44,
+   "spent": 0.556,
+   "walked": 0.586,
+   "rolled": 1.67,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19390134477235307,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20617591830656282,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": 13.02,
+   "spent": 0.83,
+   "walked": 0.199,
+   "rolled": 2.043,
+   "roughRolled": 0,
+   "switches": 2,
+   "stones": 0,
+   "left": 0.072,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.2593697049990424,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.17441983655991422,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0.745,
+   "rolled": 1.203,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.382,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.2551987454684411,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20205566195542823,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0.753,
+   "rolled": 1.199,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.38,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.2543713427509659,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.2021463135734301,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": 10.02,
+   "spent": 0.662,
+   "walked": 0.839,
+   "rolled": 1.422,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.24139208011621016,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20373119361571235,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": 11.04,
+   "spent": 0.667,
+   "walked": 0.873,
+   "rolled": 1.416,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.25634076554739,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20213525426700366,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": 11.06,
+   "spent": 0.663,
+   "walked": 0.867,
+   "rolled": 1.415,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.2617546493942509,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.20231789151380045,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": 4.54,
+   "spent": 0.531,
+   "walked": 0,
+   "rolled": 2.361,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.057,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19064305076218568,
+      0.18999999999999959
+     ],
+     "roll": [
+      0.17159913984559338,
+      0.1908250420646378
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": 4.54,
+   "spent": 0.53,
+   "walked": 0,
+   "rolled": 2.359,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.054,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093970903947427,
+      0.19000000000000125
+     ],
+     "roll": [
+      0.1669822205559357,
+      0.16999999971647567
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": 4.68,
+   "spent": 0.52,
+   "walked": 0,
+   "rolled": 2.351,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.046,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.18999999999999995,
+      0.19000000000000009
+     ],
+     "roll": [
+      0.1662646369274052,
+      0.16999999957648929
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": 9.12,
+   "spent": 0.827,
+   "walked": 0.678,
+   "rolled": 1.557,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.2200480812825293,
+      0.18999999999999986
+     ],
+     "roll": [
+      0.20550448843196875,
+      0.19213597663849866
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": 8.24,
+   "spent": 0.811,
+   "walked": 0.537,
+   "rolled": 1.708,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19089062079144895,
+      0.1900000000000012
+     ],
+     "roll": [
+      0.20858130946127998,
+      0.16999999970081023
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": 9.22,
+   "spent": 0.822,
+   "walked": 0.615,
+   "rolled": 1.633,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.085,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19941291709180656,
+      0.19000000000000025
+     ],
+     "roll": [
+      0.20612741462541,
+      0.1699999995513093
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": 4.6,
+   "spent": 0.565,
+   "walked": 0,
+   "rolled": 2.36,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.056,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19064310981106092,
+      0.1899999999999995
+     ],
+     "roll": [
+      0.1767380371737121,
+      0.19082681988581834
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": 4.6,
+   "spent": 0.564,
+   "walked": 0,
+   "rolled": 2.357,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.053,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093984272272088,
+      0.1900000000000013
+     ],
+     "roll": [
+      0.17209910010913973,
+      0.16999999971643479
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": 4.76,
+   "spent": 0.556,
+   "walked": 0,
+   "rolled": 2.359,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.055,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000028,
+      0.19000000000000017
+     ],
+     "roll": [
+      0.1712701120323738,
+      0.16999999957682865
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": 4.54,
+   "spent": 0.526,
+   "walked": 0,
+   "rolled": 2.368,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.063,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19064264664069558,
+      0.18999999999999997
+     ],
+     "roll": [
+      0.17074698012229872,
+      0.19081287431161847
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": 4.54,
+   "spent": 0.525,
+   "walked": 0,
+   "rolled": 2.365,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.061,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093911670416347,
+      0.19000000000000092
+     ],
+     "roll": [
+      0.16613937023644235,
+      0.16999999971665605
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": 4.68,
+   "spent": 0.516,
+   "walked": 0,
+   "rolled": 2.358,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.054,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000006,
+      0.19000000000000009
+     ],
+     "roll": [
+      0.16540502893788572,
+      0.16999999957677644
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": 8.58,
+   "spent": 0.818,
+   "walked": 0.655,
+   "rolled": 1.57,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.084,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.23292403599622305,
+      0.18999999999999917
+     ],
+     "roll": [
+      0.2058208162771052,
+      0.19208278538206536
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": 5.06,
+   "spent": 0.791,
+   "walked": 0,
+   "rolled": 2.357,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.057,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1909420774276617,
+      0.19000000000000117
+     ],
+     "roll": [
+      0.2051707776967275,
+      0.1699999997157537
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": 8.56,
+   "spent": 0.811,
+   "walked": 0.575,
+   "rolled": 1.658,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.083,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.2038315796054971,
+      0.18999999999999992
+     ],
+     "roll": [
+      0.2067310925757573,
+      0.16999999955255846
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": 4.66,
+   "spent": 0.59,
+   "walked": 0,
+   "rolled": 2.372,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.068,
+   "grown": {
+    "cells": 4,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1906423398927399,
+      0.18999999999999956
+     ],
+     "roll": [
+      0.18003672785623545,
+      0.1908036376746717
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": 4.66,
+   "spent": 0.589,
+   "walked": 0,
+   "rolled": 2.369,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.065,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19093876183472946,
+      0.1900000000000013
+     ],
+     "roll": [
+      0.1753969059697501,
+      0.16999999971676427
+     ]
+    }
+   }
+  },
+  {
+   "kind": "ramp",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": 4.8,
+   "spent": 0.58,
+   "walked": 0,
+   "rolled": 2.353,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 0.048,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.18999999999999964,
+      0.1900000000000001
+     ],
+     "roll": [
+      0.17494713024279404,
+      0.1699999995765625
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.853,
+   "roughRolled": 0.066,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.568,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.1212666790062673,
+      0.16999999981661018
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.858,
+   "roughRolled": 0.067,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.551,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.12148880572230135,
+      0.16999999946535882
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.847,
+   "roughRolled": 0.06,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.571,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.11575209083161465,
+      0.16999999964913426
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.771,
+   "roughRolled": 0.062,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.635,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.13039928028865844,
+      0.1699999998147883
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.77,
+   "roughRolled": 0.061,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.635,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.12876169932848447,
+      0.16999999975195879
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.767,
+   "roughRolled": 0.059,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.638,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.11892864727623574,
+      0.1699999997494329
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.089,
+   "roughRolled": 0.05,
+   "switches": 1,
+   "stones": 1,
+   "left": 1.463,
+   "grown": {
+    "cells": 8,
+    "grew": 2,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.13311055401057462,
+      0.16999999958681408
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.104,
+   "roughRolled": 0.045,
+   "switches": 1,
+   "stones": 1,
+   "left": 1.467,
+   "grown": {
+    "cells": 8,
+    "grew": 2,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.13949874241244867,
+      0.16999999976471208
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.906,
+   "roughRolled": 0.009,
+   "switches": 1,
+   "stones": 14514,
+   "left": 1.611,
+   "grown": {
+    "cells": 28,
+    "grew": 7,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.08091488838282747,
+      0.16999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.851,
+   "roughRolled": 0.068,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.567,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.12113077358007782,
+      0.16999999950440464
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.855,
+   "roughRolled": 0.066,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.549,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.12045890469528957,
+      0.16999999965945814
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.845,
+   "roughRolled": 0.061,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.57,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.11527476995424377,
+      0.16999999974175997
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.24,
+   "roughRolled": 0.073,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.167,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.12868207531806705,
+      0.16999999980111383
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.239,
+   "roughRolled": 0.072,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.169,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.12791573753408178,
+      0.16999999969393095
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.232,
+   "roughRolled": 0.065,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.175,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.11851805304886646,
+      0.16999999975835658
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.42,
+   "roughRolled": 0.072,
+   "switches": 1,
+   "stones": 1,
+   "left": 1.299,
+   "grown": {
+    "cells": 12,
+    "grew": 3,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.1297761419242465,
+      0.1699999997611625
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.32,
+   "roughRolled": 0.067,
+   "switches": 1,
+   "stones": 1,
+   "left": 1.311,
+   "grown": {
+    "cells": 8,
+    "grew": 2,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.14129893857191492,
+      0.16999999939088992
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "naive",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.392,
+   "roughRolled": 0.064,
+   "switches": 1,
+   "stones": 1,
+   "left": 1.304,
+   "grown": {
+    "cells": 12,
+    "grew": 3,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "roll": [
+      0.12825515237618929,
+      0.16999999959686674
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.352,
+   "roughRolled": 0.003,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.713,
+   "grown": {
+    "cells": 32,
+    "grew": 7,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19072415804205514,
+      0.19000000000000086
+     ],
+     "roll": [
+      0.14386142066088153,
+      0.19324554013492062
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.858,
+   "roughRolled": 0.067,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.551,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19108465429363422,
+      0.19000000000000117
+     ],
+     "roll": [
+      0.1520133249307319,
+      0.169999999137588
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1301,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.847,
+   "roughRolled": 0.06,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.571,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.18999999999999997,
+      0.1900000000000001
+     ],
+     "roll": [
+      0.15136839177453698,
+      0.16999999915864533
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0.468,
+   "rolled": 0.846,
+   "roughRolled": 0.027,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.323,
+   "grown": {
+    "cells": 12,
+    "grew": 2,
+    "lessons": 1,
+    "rates": {
+     "walk": [
+      0.1955873895543097,
+      0.2086152378043595
+     ],
+     "roll": [
+      0.16050755400410277,
+      0.2480556395675552
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.77,
+   "roughRolled": 0.061,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.635,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1910989034117145,
+      0.19000000000000133
+     ],
+     "roll": [
+      0.15348313343456893,
+      0.16999999941983068
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1409,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.767,
+   "roughRolled": 0.059,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.638,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1900000000000003,
+      0.19000000000000022
+     ],
+     "roll": [
+      0.15228567897527465,
+      0.16999999925446352
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.357,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 118,
+   "left": 1.766,
+   "grown": {
+    "cells": 20,
+    "grew": 4,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1907296518689589,
+      0.190000000000001
+     ],
+     "roll": [
+      0.1460139910673557,
+      0.19340795546886957
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.104,
+   "roughRolled": 0.045,
+   "switches": 1,
+   "stones": 1,
+   "left": 1.467,
+   "grown": {
+    "cells": 8,
+    "grew": 2,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19109686540251697,
+      0.19000000000000122
+     ],
+     "roll": [
+      0.15452406324317017,
+      0.1699999994332073
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1511,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.906,
+   "roughRolled": 0.009,
+   "switches": 1,
+   "stones": 14514,
+   "left": 1.611,
+   "grown": {
+    "cells": 28,
+    "grew": 7,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000009,
+      0.19000000000000047
+     ],
+     "roll": [
+      0.14835926244917552,
+      0.16999999950469177
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.104,
+   "roughRolled": 0.003,
+   "switches": 1,
+   "stones": 8174,
+   "left": 1.488,
+   "grown": {
+    "cells": 28,
+    "grew": 6,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19074189854132276,
+      0.19000000000000034
+     ],
+     "roll": [
+      0.15021555071263173,
+      0.19376931204949221
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.855,
+   "roughRolled": 0.066,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.549,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19108323924520923,
+      0.19000000000000122
+     ],
+     "roll": [
+      0.15181317912953995,
+      0.16999999933211993
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1607,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.845,
+   "roughRolled": 0.061,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.57,
+   "grown": {
+    "cells": 4,
+    "grew": 1,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000009,
+      0.1900000000000001
+     ],
+     "roll": [
+      0.15130714821706723,
+      0.169999999251302
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.47,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.683,
+   "grown": {
+    "cells": 16,
+    "grew": 3,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19071440222106634,
+      0.19000000000000183
+     ],
+     "roll": [
+      0.14052791759175268,
+      0.19295664927598657
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.239,
+   "roughRolled": 0.072,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.169,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.1910509274064135,
+      0.19000000000000128
+     ],
+     "roll": [
+      0.15144129116740987,
+      0.16999999937646806
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1709,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.232,
+   "roughRolled": 0.065,
+   "switches": 1,
+   "stones": 0,
+   "left": 1.175,
+   "grown": {
+    "cells": 0,
+    "grew": 0,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19,
+      0.19000000000000028
+     ],
+     "roll": [
+      0.14966060824721436,
+      0.16999999928529683
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 1,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 0.972,
+   "roughRolled": 0,
+   "switches": 1,
+   "stones": 13370,
+   "left": 1.671,
+   "grown": {
+    "cells": 28,
+    "grew": 6,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19075164475833906,
+      0.19000000000000106
+     ],
+     "roll": [
+      0.15427707839985133,
+      0.19405620551389474
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 2,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.32,
+   "roughRolled": 0.067,
+   "switches": 1,
+   "stones": 1,
+   "left": 1.311,
+   "grown": {
+    "cells": 8,
+    "grew": 2,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19106573510855268,
+      0.19000000000000106
+     ],
+     "roll": [
+      0.15403604221649084,
+      0.1699999990689023
+     ]
+    }
+   }
+  },
+  {
+   "kind": "stones",
+   "arm": "lived",
+   "density": 16,
+   "world": 1811,
+   "seed": 3,
+   "arrived": null,
+   "spent": 0.84,
+   "walked": 0,
+   "rolled": 1.392,
+   "roughRolled": 0.064,
+   "switches": 1,
+   "stones": 1,
+   "left": 1.304,
+   "grown": {
+    "cells": 12,
+    "grew": 3,
+    "lessons": 0,
+    "rates": {
+     "walk": [
+      0.19000000000000003,
+      0.18999999999999992
+     ],
+     "roll": [
+      0.15222541384267158,
+      0.16999999911365105
+     ]
+    }
+   }
+  }
+ ]
+}

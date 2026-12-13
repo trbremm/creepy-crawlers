@@ -1,8 +1,9 @@
-import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=design1';
+import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=grown1';
 import { checkEye } from './lamina.mjs';
 import { reference } from './lamina-weights.mjs';
 import { implant } from './implant.mjs';
 import { designedHead } from './designed.mjs';
+import { grownHead } from './grown.mjs';
 import { designedBoard } from './designed-cells.mjs';
 import { DESIGNS } from './designed-numbers.mjs';
 import { shelterMove } from './shelter-demo.mjs';
@@ -24,6 +25,7 @@ const texture = document.createElement('canvas');
 texture.width = W;
 texture.height = H;
 const ground = Pyro.kit(texture.getContext('2d'));
+let grownBrain = null, grownMemory = null;
 let world, bug, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now(), budget = 0, startTime = 0, frame = 0;
 let target = far, trail = [], gap;
@@ -231,7 +233,7 @@ function draw(state) {
 let ticks = 0, jumps = 0, lastChoice = '';
 function show(state) {
   const e = state.echo;
-  $('echoPanel').hidden = $('mind').value === 'original' || $('wants').value === 'designed';
+  $('echoPanel').hidden = $('mind').value === 'original' || $('wants').value !== 'hand';
   $('jumpCount').textContent = String(jumps);
   $('lastChoice').textContent = lastChoice || 'Waiting';
   $('echoDrive').textContent = !e?.remaining ? 'Following' :
@@ -253,6 +255,11 @@ function show(state) {
   $('speed').textContent = state.speed.toFixed(2) + ' m/s';
   $('rollWork').textContent = (state.rollJoules * 1000).toFixed(0) + ' mJ · ' + (100 * state.heightClimbed).toFixed(1) + ' cm climbed';
   $('loadRow').hidden = $('load').hidden = !state.local;
+  $('grownRow').hidden = $('grownNote').hidden = !state.grown;
+  if (state.grown) {
+    const g = state.grown, n = x => x.toFixed(2);
+    $('grownNote').textContent = `roll ${n(g.rates.roll[0])} · walk ${n(g.rates.walk[0])} per m · uphill roll ${n(g.rates.up.roll)} · walk ${n(g.rates.up.walk)} · getting going ${n(g.switchCost)} · stone memory ${g.cells} cells`;
+  }
   if (state.local) $('load').textContent = [state.local.load, state.local.drive, state.local.legs].map(percent).join(' · ');
   $('scent').textContent = percent(state.senses.scent);
   const { scentChange, rollShift } = state.senses;
@@ -294,12 +301,17 @@ function restart() {
   gap = kind === 'gap' ? gapObserver(world) : null;
   const seed = kind === 'gap' ? Math.min(3, trial + 1) : 1;
   const mode = $('mind').value;
-  const designed = $('wants').value === 'designed';
-  document.querySelector('h1').textContent = designed ? 'Pillbug · designed wants' : mode === 'original' ? 'Pillbug' : 'Pillbug · BOLT brain';
+  const grown = $('wants').value === 'grown';
+  const designed = $('wants').value === 'designed' || grown;
+  document.querySelector('h1').textContent = grown ? 'Pillbug · grown brain' : designed ? 'Pillbug · designed wants' : mode === 'original' ? 'Pillbug' : 'Pillbug · BOLT brain';
   const mind = mode === 'original' || designed ? null : implant(seed, mode !== 'cut', mode === 'extended');
   // Designed wants: the want layer the designer wrote from the body card (autobrain/, measured costs),
   // run as its schooled cells. The hand-designed pillbug stays the default.
-  const brain = designed ? designedHead(DESIGNS.motor, designedBoard(seed, 16)) : null;
+  // Grown: born from the genome, it keeps what it learned from one trip to the next until the page reloads.
+  if (grownBrain && grown) grownMemory = grownBrain.memory();
+  if (!grown) grownMemory = null;
+  grownBrain = grown ? grownHead({ memory: grownMemory }) : null;
+  const brain = grown ? grownBrain : designed ? designedHead(DESIGNS.motor, designedBoard(seed, 16)) : null;
   bug = createPillbug({ world, mind, brain, goal: target, feelers: $('sensing').value === 'feelers',
     need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
     scentMode: $('scentMode').value, seed, rollCost: 'motor', ...loadSense($('loadSense').value) });
