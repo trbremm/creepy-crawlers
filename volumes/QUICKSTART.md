@@ -153,6 +153,16 @@ node volumes/colony_marks.cjs
 [What can this genome encode?](GENOME_LANGUAGE.md) explains the four
 gene groups, the two-sign task and the limits of the current readout.
 
+## Predict a memory before replay
+
+Try the optional [static distinction analysis](DISTINCTIONS.md) with NumPy and SymPy installed.
+
+~~~powershell
+python -m volumes predict volumes/examples/three_resting_states.json volumes/observers/three_observer.json
+~~~
+
+Change the observer's output from `signed` to `power` in a copy. The same three restoring states then give just two distinct final readings. No runner or case checks are invoked by this command.
+
 ## Watch a pulse travel
 
 ~~~powershell

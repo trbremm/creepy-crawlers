@@ -91,6 +91,7 @@ jobs:
         run: |
           (cd agent_shelf/information && python -m unittest test_doubt test_organ test_turn)
           python -m unittest language_shelf.test_relative
+          python -m transplant.visible
           python -m transplant.verify
           python -m unittest transplant.test_outside
           git diff --exit-code -- docs/transplant/records.js transplant/summary.json

@@ -1,5 +1,6 @@
 """Run the public static toy against the Python nursery and exercise room editing."""
 from pathlib import Path
+import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 from tempfile import TemporaryDirectory
@@ -91,7 +92,7 @@ if __name__=="__main__":
         try:
             with sync_playwright() as pw:
                 browser=pw.chromium.launch(channel="msedge")
-                exercise(browser,f"http://127.0.0.1:{http.server_port}/frankenbolt/rooms.html",Path(tmp)/"ref")
+                exercise(browser,sys.argv[1] if len(sys.argv)>1 else f"http://127.0.0.1:{http.server_port}/frankenbolt/rooms.html",Path(tmp)/"ref")
                 browser.close()
         finally:
             http.shutdown()

@@ -34,7 +34,7 @@ assert.equal(signs(writer.initial,true),729)
 assert.equal(signs(['neg','y'],true),729)
 assert.equal(signs(writer.sign),729)
 const all={sign,follow,third}
-const report={hash,frozen,coreBytes:source.length,initialShortcut:729}
+const report={hash,frozen,coreBytes:Buffer.byteLength(normalized),initialShortcut:729}
 for(const [key,s] of Object.entries(all)) {
   const lang=make(s), tree=writer[key]??thirdTree
   const paths=lang.compile(tree).nodes.map(n=>n.path)
