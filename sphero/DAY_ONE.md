@@ -46,7 +46,7 @@ The order comes from the twin run of [log 2026-12-13 21:59](../log/2026-12-13/21
 2. **Time to lose speed and how old a reading is.** These decide when to let go. If the stop looks like a hard brake and not a glide, write that down: the card assumes a glide.
 3. **Weakest push that moved it.** Commands under it do nothing; any rule that shrinks its command near the goal must not go below it.
 4. **Motor units per m/s.** The host assumed 200. A rule that reads its own speed barely cares; a rule that turns distance into a command does.
-5. **Itself in its own ear:** own push over resting noise, which accelerometer axis is the nose, how long until it is quiet again after a stop, and own push over a knock. Frankenbolt's "own push is about 7x a knock" ([L148](../LESSONS.md)) is the product of two guesses; this is the first measurement.
+5. **Itself in its own ear:** own push over resting noise, the direction along which a push shakes the sensor and how well pushes agree on it (the rolling ear of PR 374 assumes one fixed direction; an agreement well under 1, or a left push that points elsewhere, breaks that), how long until it is quiet again after a stop, and own push over a knock. Frankenbolt's "own push is about 7x a knock" ([L148](../LESSONS.md)) is the product of two guesses; this is the first measurement.
 6. **Sample timing** (time between readings, p95, dropouts). If the 20 ms stream does not deliver 20 ms, say so first: the tap ears were schooled on it.
 
 Things only you can see, worth a line in the folder's `notes.json` or a `NOTES.md`: did it veer; did it wobble after stopping; did the knocks feel firm; the surface.

@@ -40,6 +40,10 @@ class BodyCardChecks(unittest.TestCase):
                 self.assertAlmostEqual(card["ruler"], true["ruler"], delta=0.05)
                 self.assertLessEqual(true["floor_units"], card["floor_bracket"][1])
                 self.assertEqual(card["nose_axis"], true["nose_axis"])
+                axis = "xyz".index(true["nose_axis"])
+                self.assertGreater(abs(card["push_direction"][axis]), 0.8)
+                self.assertGreater(card["push_direction_agreement"], 0.8)
+                self.assertGreater(card["push_direction_when_turned"], 0.6)
 
     def test_browser_fit_matches_python(self):
         script = """

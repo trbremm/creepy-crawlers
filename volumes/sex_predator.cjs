@@ -44,10 +44,10 @@ function moves(g,mode='live'){
     return r<1e-9?[0,0]:[.42*(x+u)/r,.42*(y+v)/r];
   }));
 }
-function run(m,s,safe=false,mode='live',trace=null){
+function run(m,s,safe=false,mode='live',trace=null,foodThreshold=.012){
   let x=0,y=0,n=0,[fx,fy]=s.w[0],{px,py}=s;
   for(let t=0;t<80;t++){
-    const food=smell(fx-x,fy-y,.045,.012);
+    const food=smell(fx-x,fy-y,.045,foodThreshold);
     const predator=safe||mode==='blind'?4:smell(px-x,py-y,.35,.10);
     const [u,v]=m[9*food+(mode==='reverse'?8-predator:predator)];
     // The pursuer moves toward the position at the start of this tick.

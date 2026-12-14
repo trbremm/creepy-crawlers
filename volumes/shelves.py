@@ -10,6 +10,9 @@ PAGE = ROOT / "docs/catalog/frankenstein/shelves.js"
 
 # Index by the job recorded by the school. Architecture and status are separate axes.
 SHELVES = {
+    "computation": ("Comparison, routing & decoding", {
+        "reader":"Accumulate bit agreement", "branch":"Select one of two bits",
+        "raw":"Decode a byte and advance the scanner"}),
     "senses": ("Senses & perception", {
         "bearing":"Locate a light source", "range":"Estimate distance", "gap":"Find a gap by touch",
         "tentacle touch":"Sense contact along a tentacle", "tentacle touch_n16":"Sense contact on a 16-point ring"}),
@@ -54,7 +57,7 @@ MADE_OF = {
     "undeclared": "Not declared and not derivable: fix the metadata",
 }
 # Part kinds written by the volume schools under library/parts.
-VOLUME_KINDS = {"cell","ring","chain","module","ring + link rule"}
+VOLUME_KINDS = {"radial","cell","ring","chain","module","ring + link rule"}
 LINKS = ("averaged","summed","not recorded")
 
 # Entries outside library/parts. Each declares its type; boards are derived below.

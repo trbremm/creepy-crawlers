@@ -10,4 +10,4 @@ in `volumes/test_strip.py`, until their parts pass the door; then they move to `
 | libbug_clock.json | wave_invert_s2 has summed links |
 | twowant_cord.json | wrelay_avg_s2 is not marked ready (pool lead on the wave relay, 2026-12-13) |
 | stretch.json | compare_g4_avg_s2 is not marked ready (the stretcher's relay line, relay_avg_s2, is) |
-| fish_twowant2.json | lowered from volumes/ladder/twowant2.plan.json: the cord is one share_channel pass (nodes pass_cord_<stage>__…); same machine as the retired v1 board fish_twowant.json (bends were equal tick for tick; v1 retired 12-13, in git history); same parts, same gaps (fish_twowant2.gaps.json) |
+| fish_twowant2.json | the whole designed fish, lowered from volumes/ladder/twowant2.plan.json with 0 gaps (head since 12-13 19:43: bearing_s2 and steer_s2 through the ribbon kernel, vigour threshold); = water/twowant.py TwoWantFish to 2e-15. Held: bearing_s2, steer_s2 and wave_invert_s3 have summed links, wrelay_avg_s2 is not marked ready |
