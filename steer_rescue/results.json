@@ -1,0 +1,418 @@
+{
+  "downstream": {
+    "I": [
+      1,
+      1
+    ],
+    "X": [
+      0,
+      0
+    ],
+    "Z": [
+      1,
+      1
+    ],
+    "H": [
+      0,
+      0
+    ]
+  },
+  "runs": [
+    {
+      "parks": [],
+      "steps": 29,
+      "none": {
+        "alarm": 136,
+        "swap": null,
+        "turns": [],
+        "drive": [
+          17,
+          136,
+          264
+        ],
+        "motion": [
+          264,
+          136,
+          399
+        ],
+        "bad": [
+          33,
+          136,
+          392
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "wrong": {
+        "alarm": 136,
+        "swap": 137,
+        "turns": [
+          144
+        ],
+        "drive": [
+          17,
+          136,
+          392
+        ],
+        "motion": [
+          264,
+          136,
+          399
+        ],
+        "bad": [
+          15,
+          136,
+          392
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "restart": {
+        "alarm": 136,
+        "swap": 137,
+        "turns": [
+          137,
+          289
+        ],
+        "drive": [
+          66,
+          136,
+          393
+        ],
+        "motion": [
+          264,
+          136,
+          399
+        ],
+        "bad": [
+          1,
+          136,
+          136
+        ],
+        "phase": [
+          33,
+          137,
+          393
+        ]
+      },
+      "late": {
+        "alarm": 136,
+        "swap": 145,
+        "turns": [
+          152,
+          304
+        ],
+        "drive": [
+          6,
+          136,
+          296
+        ],
+        "motion": [
+          264,
+          136,
+          399
+        ],
+        "bad": [
+          2,
+          136,
+          144
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "repair": {
+        "alarm": 136,
+        "swap": 137,
+        "turns": [
+          144,
+          288
+        ],
+        "drive": [
+          3,
+          136,
+          280
+        ],
+        "motion": [
+          264,
+          136,
+          399
+        ],
+        "bad": [
+          1,
+          136,
+          136
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "wire": {
+        "alarm": 130,
+        "swap": 131,
+        "turns": [
+          136,
+          272
+        ],
+        "drive": [
+          0,
+          null,
+          null
+        ],
+        "motion": [
+          0,
+          null,
+          null
+        ],
+        "bad": [
+          0,
+          null,
+          null
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "healthy": {
+        "alarm": null,
+        "swap": null,
+        "turns": [
+          136,
+          272
+        ],
+        "drive": [
+          0,
+          null,
+          null
+        ],
+        "motion": [
+          0,
+          null,
+          null
+        ],
+        "bad": [
+          0,
+          null,
+          null
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "parks": [
+        8,
+        24,
+        80
+      ],
+      "steps": 29,
+      "none": {
+        "alarm": 160,
+        "swap": null,
+        "turns": [],
+        "drive": [
+          17,
+          160,
+          288
+        ],
+        "motion": [
+          240,
+          160,
+          399
+        ],
+        "bad": [
+          30,
+          160,
+          392
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "wrong": {
+        "alarm": 160,
+        "swap": 161,
+        "turns": [
+          168
+        ],
+        "drive": [
+          14,
+          160,
+          392
+        ],
+        "motion": [
+          240,
+          160,
+          399
+        ],
+        "bad": [
+          12,
+          160,
+          392
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "restart": {
+        "alarm": 160,
+        "swap": 161,
+        "turns": [
+          161,
+          313
+        ],
+        "drive": [
+          60,
+          160,
+          393
+        ],
+        "motion": [
+          240,
+          160,
+          399
+        ],
+        "bad": [
+          1,
+          160,
+          160
+        ],
+        "phase": [
+          30,
+          161,
+          393
+        ]
+      },
+      "late": {
+        "alarm": 160,
+        "swap": 169,
+        "turns": [
+          176,
+          328
+        ],
+        "drive": [
+          6,
+          160,
+          320
+        ],
+        "motion": [
+          240,
+          160,
+          399
+        ],
+        "bad": [
+          2,
+          160,
+          168
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "repair": {
+        "alarm": 160,
+        "swap": 161,
+        "turns": [
+          168,
+          312
+        ],
+        "drive": [
+          3,
+          160,
+          304
+        ],
+        "motion": [
+          240,
+          160,
+          399
+        ],
+        "bad": [
+          1,
+          160,
+          160
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "wire": {
+        "alarm": 154,
+        "swap": 155,
+        "turns": [
+          160,
+          296
+        ],
+        "drive": [
+          0,
+          null,
+          null
+        ],
+        "motion": [
+          0,
+          null,
+          null
+        ],
+        "bad": [
+          0,
+          null,
+          null
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      },
+      "healthy": {
+        "alarm": null,
+        "swap": null,
+        "turns": [
+          160,
+          296
+        ],
+        "drive": [
+          0,
+          null,
+          null
+        ],
+        "motion": [
+          0,
+          null,
+          null
+        ],
+        "bad": [
+          0,
+          null,
+          null
+        ],
+        "phase": [
+          0,
+          null,
+          null
+        ]
+      }
+    }
+  ]
+}
