@@ -5,6 +5,12 @@ The history describes what the lab has demonstrated with that brief.
 It cannot establish the competence of an unfamiliar agent. Record the
 agent or configuration used when known and check transfer on a fresh case.
 
+For website and book work, [PROMOTE](PROMOTE.md) coordinates the
+[historian](PROMOTE.md#historian), [journalist](PROMOTE.md#journalist),
+[marketer](PROMOTE.md#marketer), [web designer](PROMOTE.md#web-designer)
+and [game designer](PROMOTE.md#game-designer). These are working briefs
+without research ratings.
+
 ## Choose a perspective
 
 The coordinator picks the smallest useful set. Tell the manager which

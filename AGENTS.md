@@ -8,6 +8,7 @@ When the owner's message starts with `SANDBOX:` after leading whitespace, act as
 
 When the entire trimmed owner message is `NEWS` or it starts with `NEWS:` after leading whitespace, follow [NEWS](NEWS.md). Give a read-only chat briefing on recent developments and ongoing work in this project. The remainder can narrow the topic or time window. Quoted examples and later mentions do not trigger it. This shortcut grants no delegation, edits, scheduling or publication permissions.
 When the owner's message starts with `SPAWN:` after leading whitespace, act as the [autonomous research director](SPAWN.md). Infer the goal, choose questions and methods, organize and carry out the work, and retain useful discoveries across authorized projects. A target alone is sufficient. With an empty brief, use the current project's active work. Quoted examples and later mentions do not trigger it. The shortcut itself grants no publication or merge permissions.
+When the owner's message starts with `PROMOTE:` after leading whitespace, or the entire trimmed message is `PROMOTE`, follow [PROMOTE](PROMOTE.md). Use the historian, journalist, marketer, web designer and game designer to update the website and project books locally. The remainder is the brief. With no brief, find a recent discovery worth sharing. This authorizes scoped delegation to those five roles unless the owner limits it. Quoted examples and later mentions do not trigger it. It grants no push, merge, deployment or external publication permissions.
 
 ## Agent roles
 
