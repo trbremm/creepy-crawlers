@@ -19,6 +19,19 @@ with sync_playwright() as pw, TemporaryDirectory() as temp:
     for width in [1280,390]:
         tab.set_viewport_size({"width":width,"height":850})
         tab.click("#reset")
+        for start in [0, 1]:
+            if start:
+                tab.click("#source")
+            for edit, exits in [("X", [1-start, 1-start, 1, 0]), ("Z", [1, 0, 0, 0])]:
+                tab.select_option("#edit", edit)
+                for path, end in zip(["XX", "II", "ZI", "IZ"], exits):
+                    button = tab.locator(f'button[data-path="{path}"]')
+                    button.press("Enter")
+                    assert button.get_attribute("aria-pressed") == "true"
+                    assert tab.input_value("#edit") == edit
+                    assert tab.inner_text("#exit") == f"Start {start} → exit {end}"
+                    assert f"{start} → {end}" in tab.inner_text("#answer")
+        tab.click("#reset")
         tab.select_option("#edit","Z")
         assert "0 → 1" in tab.inner_text("#answer")
         for i in [0,1]:
