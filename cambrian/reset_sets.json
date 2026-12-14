@@ -1,0 +1,1488 @@
+{
+  "panel": [
+    {
+      "code": "AAAA",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 45,
+          "pairs": 2,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAA",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 2,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAA",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 2,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAB",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 45,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAB",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAB",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABA",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 45,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABA",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABA",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABB",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 45,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABB",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABB",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABC",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 271,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABC",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 381,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABC",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 68,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": "ACD"
+        },
+        {
+          "states": 5,
+          "queries": 95,
+          "pairs": 9,
+          "failure": "ADC"
+        },
+        {
+          "states": 8,
+          "queries": 177,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAA",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 45,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAA",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAA",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAB",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 45,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAB",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAB",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAC",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 271,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAC",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 348,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAC",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 68,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": "ABD"
+        },
+        {
+          "states": 5,
+          "queries": 95,
+          "pairs": 9,
+          "failure": "ADB"
+        },
+        {
+          "states": 8,
+          "queries": 177,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBA",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 45,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBA",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBA",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBB",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 45,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBB",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBB",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBC",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 271,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBC",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 381,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBC",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 68,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": "ABD"
+        },
+        {
+          "states": 5,
+          "queries": 95,
+          "pairs": 9,
+          "failure": "ADB"
+        },
+        {
+          "states": 8,
+          "queries": 177,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCA",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 271,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCA",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 381,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCA",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 68,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": "ABC"
+        },
+        {
+          "states": 5,
+          "queries": 95,
+          "pairs": 9,
+          "failure": "ACB"
+        },
+        {
+          "states": 8,
+          "queries": 177,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCB",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 271,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCB",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 348,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCB",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 68,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": "ABC"
+        },
+        {
+          "states": 5,
+          "queries": 95,
+          "pairs": 9,
+          "failure": "ACB"
+        },
+        {
+          "states": 8,
+          "queries": 177,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCC",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 271,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCC",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 68,
+      "history": [
+        {
+          "states": 8,
+          "queries": 381,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCC",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 68,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": "ABC"
+        },
+        {
+          "states": 5,
+          "queries": 95,
+          "pairs": 9,
+          "failure": "ACB"
+        },
+        {
+          "states": 8,
+          "queries": 177,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCD",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 104,
+      "history": [
+        {
+          "states": 12,
+          "queries": 271,
+          "pairs": 16,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCD",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 104,
+      "history": [
+        {
+          "states": 12,
+          "queries": 367,
+          "pairs": 16,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCD",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 104,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 16,
+          "failure": "ABC"
+        },
+        {
+          "states": 6,
+          "queries": 95,
+          "pairs": 23,
+          "failure": "ACB"
+        },
+        {
+          "states": 12,
+          "queries": 295,
+          "pairs": 16,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "deliveries",
+      "quorum": 3,
+      "policy": "sets",
+      "steps": 32,
+      "history": [
+        {
+          "states": 4,
+          "queries": 123,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "deliveries",
+      "quorum": 3,
+      "policy": "cycle",
+      "steps": 32,
+      "history": [
+        {
+          "states": 4,
+          "queries": 173,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "deliveries",
+      "quorum": 3,
+      "policy": "retain",
+      "steps": 32,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": "AAA"
+        },
+        {
+          "states": 4,
+          "queries": 73,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAA",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 2,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAA",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 2,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAA",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 2,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAB",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAB",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AAAB",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABA",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABA",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABA",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABB",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABB",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABB",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABC",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABC",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "AABC",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAA",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAA",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAA",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAB",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAB",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAB",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAC",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAC",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABAC",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBA",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBA",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBA",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBB",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBB",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBB",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 4,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBC",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBC",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABBC",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCA",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCA",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCA",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCB",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCB",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCB",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCC",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 49,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCC",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 69,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCC",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 5,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 8,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCD",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 104,
+      "history": [
+        {
+          "states": 12,
+          "queries": 453,
+          "pairs": 20,
+          "failure": "ADBC"
+        }
+      ]
+    },
+    {
+      "code": "ABCD",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 140,
+      "history": [
+        {
+          "states": 16,
+          "queries": 773,
+          "pairs": 16,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "ABCD",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 140,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 16,
+          "failure": "ABCD"
+        },
+        {
+          "states": 6,
+          "queries": 133,
+          "pairs": 19,
+          "failure": "ABDC"
+        },
+        {
+          "states": 7,
+          "queries": 177,
+          "pairs": 21,
+          "failure": "ACBD"
+        },
+        {
+          "states": 10,
+          "queries": 308,
+          "pairs": 18,
+          "failure": "ACDB"
+        },
+        {
+          "states": 11,
+          "queries": 373,
+          "pairs": 19,
+          "failure": "ADBC"
+        },
+        {
+          "states": 16,
+          "queries": 623,
+          "pairs": 16,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "deliveries",
+      "quorum": 4,
+      "policy": "sets",
+      "steps": 41,
+      "history": [
+        {
+          "states": 5,
+          "queries": 173,
+          "pairs": 5,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "deliveries",
+      "quorum": 4,
+      "policy": "cycle",
+      "steps": 41,
+      "history": [
+        {
+          "states": 5,
+          "queries": 225,
+          "pairs": 5,
+          "failure": null
+        }
+      ]
+    },
+    {
+      "code": "deliveries",
+      "quorum": 4,
+      "policy": "retain",
+      "steps": 41,
+      "history": [
+        {
+          "states": 1,
+          "queries": 21,
+          "pairs": 5,
+          "failure": "AAAA"
+        },
+        {
+          "states": 5,
+          "queries": 108,
+          "pairs": 5,
+          "failure": null
+        }
+      ]
+    }
+  ],
+  "ordered": {
+    "1": {
+      "words": 45,
+      "states": 1,
+      "ABC": 0,
+      "BAC": 0
+    },
+    "2": {
+      "words": 290,
+      "states": 5,
+      "ABC": 0,
+      "BAC": 1
+    }
+  }
+}

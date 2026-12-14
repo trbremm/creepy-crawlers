@@ -1,0 +1,326 @@
+{
+  "bench": {
+    "paths": 1331,
+    "ticks": 3993,
+    "steps": 23
+  },
+  "crate": {
+    "paths": 1331,
+    "ticks": 3993,
+    "steps": 23
+  },
+  "stale": {
+    "checked=False cancel=1": [
+      1,
+      0,
+      1,
+      0,
+      2
+    ],
+    "checked=False cancel=2": [
+      1,
+      0,
+      1,
+      0,
+      2
+    ],
+    "checked=True cancel=1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "checked=True cancel=2": [
+      1,
+      0,
+      1,
+      0,
+      2
+    ],
+    "shared=True tokens": [
+      1,
+      0
+    ],
+    "shared=False tokens": [
+      1,
+      1
+    ]
+  },
+  "workflow": {
+    "predictions": {
+      "smoke": {
+        "keyed": 1,
+        "plain": 1,
+        "local": 1
+      },
+      "overlap": {
+        "keyed": -1,
+        "plain": 0,
+        "local": 0
+      },
+      "split": {
+        "keyed": -1,
+        "plain": -1,
+        "local": 1
+      },
+      "repeat": {
+        "keyed": -1,
+        "plain": 1,
+        "local": 1
+      }
+    },
+    "traces": {
+      "smoke": {
+        "keyed": [
+          [
+            "smoke",
+            1,
+            [
+              "keyed",
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "overlap",
+            -1,
+            [
+              "keyed"
+            ]
+          ]
+        ],
+        "plain": [
+          [
+            "smoke",
+            1,
+            [
+              "keyed",
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "overlap",
+            0,
+            [
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "split",
+            -1,
+            [
+              "plain"
+            ]
+          ]
+        ],
+        "local": [
+          [
+            "smoke",
+            1,
+            [
+              "keyed",
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "overlap",
+            0,
+            [
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "split",
+            1,
+            [
+              "local"
+            ]
+          ]
+        ]
+      },
+      "coordinator": {
+        "keyed": [
+          [
+            "overlap",
+            -1,
+            [
+              "keyed"
+            ]
+          ]
+        ],
+        "plain": [
+          [
+            "overlap",
+            0,
+            [
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "split",
+            -1,
+            [
+              "plain"
+            ]
+          ]
+        ],
+        "local": [
+          [
+            "overlap",
+            0,
+            [
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "split",
+            1,
+            [
+              "local"
+            ]
+          ]
+        ]
+      },
+      "guided": {
+        "keyed": [
+          [
+            "overlap",
+            -1,
+            [
+              "keyed"
+            ]
+          ]
+        ],
+        "plain": [
+          [
+            "overlap",
+            0,
+            [
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "split",
+            -1,
+            [
+              "plain"
+            ]
+          ]
+        ],
+        "local": [
+          [
+            "overlap",
+            0,
+            [
+              "plain",
+              "local"
+            ]
+          ],
+          [
+            "split",
+            1,
+            [
+              "local"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "teacher": {
+    "numeric": {
+      "see": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101"
+      ],
+      "remember": [
+        "000",
+        "001",
+        "010",
+        "011"
+      ],
+      "pause": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101"
+      ],
+      "both": [
+        "000",
+        "001",
+        "010",
+        "011"
+      ]
+    },
+    "guided": {
+      "see": [
+        "010",
+        "101"
+      ],
+      "remember": [
+        "010",
+        "011"
+      ],
+      "pause": [
+        "010",
+        "101"
+      ],
+      "both": [
+        "010",
+        "011"
+      ]
+    }
+  },
+  "base": {
+    "raw": 78322,
+    "legal": 12,
+    "distinct": 7,
+    "exact": []
+  },
+  "expanded": {
+    "raw": 411825,
+    "legal": 40,
+    "distinct": 19,
+    "exact": [
+      "A B C union union total sign",
+      "A B union C union total sign",
+      "A B C union union total sign sign",
+      "A B union C union total sign sign",
+      "A B C union union total sign sign sign",
+      "A B union C union total sign sign sign"
+    ]
+  },
+  "elections": {
+    "cases": {
+      "disjoint": 343,
+      "overlap": 3032
+    },
+    "errors": {
+      "keyed_disjoint": 0,
+      "plain_disjoint": 0,
+      "local_disjoint": 36,
+      "keyed_overlap": 0,
+      "plain_overlap": 504,
+      "local_overlap": 576
+    },
+    "compiled_steps": {
+      "keyed": 16,
+      "plain": 12,
+      "local": 15
+    }
+  }
+}
