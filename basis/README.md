@@ -20,6 +20,7 @@ python -m basis.check
 python -m basis.permit
 python -m basis.edits
 python -m basis.limits
+python -m basis.frontier
 python -m basis.page
 ~~~
 
@@ -56,6 +57,16 @@ Grant here means request with neither veto set. The observed pair includes two t
 [Removing the literals](limits.json) reveals an exact boundary. With no constants a selector tree must return zero on 000 and one on 111. Each selector passes through one child, so induction gives both constraints at every depth. That leaves at most 64 functions. Five calls realize all 64. Supply either constant and one constraint remains, giving 128 attainable functions. Supply both and all 256 appear within **four** calls. Each constant doubles coverage here.
 
 We also tried every single unary and binary table with both constants. Four asymmetric tables tied at 150 within five calls (0010, 0100, 1011, 1101). They beat NAND's 133. Thus three inputs are necessary for a single gate type to cover the cube in this budget. The selector is one sufficient ternary gate. This does not establish uniqueness.
+
+### Can one arithmetic part build its own selector?
+
+Yes. Try **Digit** in the toy. Add A and B. Q chooses which digit of the two-bit result to expose. The low digit is XOR. The high digit is AND. The original shelf expresses this as `pick(q,both(a,b),xor(a,b))`. We compiled it, captured its table 00101001, then gave search only that table and the two free constants.
+
+**Relay** in the toy is the resulting switch. `digit(q,b,digit(q,a,b))` equals `pick(q,a,b)` on all eight inputs. Split on b. When b is zero the inner call gives q XOR a, and the outer returns q only when that value is zero. When b is one the inner call gives q AND a, and the outer returns either the complement of q or q. The result always takes a when q is one and b otherwise.
+
+[The full sweep](frontier.py) tried each of the 256 possible three-input gates as the sole gate. No gate covered more than 200 functions in two calls. Twelve covered all 256 in three. Replaying all 3,072 winning trees gave 24,576 correct row outputs. Up to port permutation and Boolean duality (invert all inputs and the output), these twelve form two families of six. Representatives 00101001 and 10011010 reached 141 and 200 functions at cost two. The first reached all 256 after 16,940 candidate visits and the second after 31,085, counting the complete third layer. See [winning tables and example genomes](frontier.json). Three calls is optimal for worst-case coverage in this single-table model with at most three inputs. This later exploratory sweep is separate from the independently verified initial experiment.
+
+The [extended shelf](extended.json) works with the same CLI. The toy loads both generations. The earlier comparisons and blind builds use the frozen four-gate shelf.
 
 ## A shortcut with two prices
 

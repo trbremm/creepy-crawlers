@@ -30,6 +30,10 @@ with sync_playwright() as pw:
         assert "next 1" in page.inner_text("#read")
         page.locator("#lab button",has_text="Compare").click()
         assert "16 of 16 equal" in page.inner_text("#lab")
+        page.locator("#examples button",has_text="Relay").click()
+        assert "next 1" in page.inner_text("#read")
+        page.click("#q")
+        assert "next 0" in page.inner_text("#read")
         assert not errors, errors
         print(width,page.title(),page.inner_text("#read"))
         page.close()

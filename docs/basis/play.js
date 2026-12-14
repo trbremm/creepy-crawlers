@@ -7,6 +7,8 @@ const bits = {a:1,b:0,q:0,old:0};
 const examples = {
   Remember: [['pick','b',0,['pick','a',1,'old']], 'A writes. B clears even when A is on. The last thread brings yesterday’s answer back.'],
   Route: [['pick','q','a','b'], 'Q chooses which book to fetch or which register to read. The address itself is supplied.'],
+  Digit: [['digit','a','b','q'], 'Add A and B. Switch Q between the low bit and the carry. What happens when both inputs are on?'],
+  Relay: [['digit','q','b',['digit','q','a','b']], 'Two digit rules route A or B. Switch Q with A and B different. Can you tell this from Route?'],
   Grant: [['pick','a',['pick','b',0,1],0], 'A asks for a worker. B says busy. This tests permission once. Who marks the worker busy?'],
   Carry: [['both','a','b'], 'A carry needs two ones. Try routing B when A is on and zero otherwise.'],
   Sum: [['xor','a','b'], 'Add two bits. This is the low bit. Use both for the carry.'],
@@ -15,6 +17,7 @@ const examples = {
 const rules = new Map(Object.entries(globalThis.SHELF)), saved = new Map(), cuts = new Set();
 const glossary = {
   pick:'If the first bit is one, take the second. Otherwise take the third.',
+  digit:'Add the first two bits. The third selects carry when one and sum when zero.',
   nand:'Zero only when both inputs are one.',
   both:'One when both inputs are one.',
   xor:'One when the inputs disagree.'
