@@ -13,6 +13,8 @@ See the [research backlog](BACKLOG.md) for current pain points, dependencies, an
 
 ## Growing readers
 
+- **Colony II (12-14).** [Ask a revealing question](docs/colony/questions.html). A compiled rule checks whether an unverified wire can affect the receiver. Next distinguish hidden drift from persistent uncertainty. [Evidence and next card](colony/SECOND.md)
+
 - **Prompt transplant (12-14).** [Two boxes](transplant/README.md) separate asking from using the answer. Preserve the final consumer when testing a new address format. [Recorded lab](docs/transplant/index.html)
 
 - **Local messengers (12-13).** Two cells evolved when, what and where to send on a live swimmer. Fixing recipients cost meals in all three lines. Next compare against independently evolved direct commands. [Move the food](docs/volume/couriers.html) · [Evidence](log/2026-12-13/1934-genome-couriers.md)
