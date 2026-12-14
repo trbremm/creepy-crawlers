@@ -1,0 +1,62 @@
+{
+  "types": {
+    "bit": [
+      "0",
+      "1"
+    ]
+  },
+  "inputs": {
+    "pin": "bit"
+  },
+  "goal": "bit",
+  "parts": [
+    {
+      "id": "I",
+      "args": [
+        "bit"
+      ],
+      "out": "bit",
+      "table": [
+        "0",
+        "1"
+      ],
+      "note": "0 goes to 0, 1 goes to 1"
+    },
+    {
+      "id": "X",
+      "args": [
+        "bit"
+      ],
+      "out": "bit",
+      "table": [
+        "1",
+        "0"
+      ],
+      "note": "0 goes to 1, 1 goes to 0"
+    },
+    {
+      "id": "Z",
+      "args": [
+        "bit"
+      ],
+      "out": "bit",
+      "table": [
+        "0",
+        "0"
+      ],
+      "note": "0 goes to 0, 1 goes to 0"
+    },
+    {
+      "id": "H",
+      "args": [
+        "bit"
+      ],
+      "out": "bit",
+      "table": [
+        "1",
+        "1"
+      ],
+      "note": "0 goes to 1, 1 goes to 1"
+    }
+  ]
+}
