@@ -79,3 +79,41 @@ python -m language_shelf.live
 The last two require CPU PyTorch and local shelf weights. Build verifies the stored descriptor and circuit. School checks reproducibility against the saved weights. The three partial text files preserve early console captures truncated by the output pipeline. Use the complete JSON replays above.
 
 **Next test — which episode does “no longer” refer to?** [Failure trace](chain.json) ends with supported=0 after following, a hungry suspension and a stop. A cold stop also gives zero. Ask for the last actual activation of this ordered pair. Compare a one-tick register, a global ever-active bit and a pair-addressed trace. Insert a distractor with the same actor but a different target, then swap only the requested target. Decide what can be recovered before training a reader. Keep the question of what counts as an interrupted episode separate from the ability to retrieve it.
+
+## Which stop counts?
+
+Try this experimental reader from the repository root.
+
+~~~sh
+python -m language_shelf.stop_repair FSGHS FSFHS FSH GHAS FSGH
+~~~
+
+Each letter is one tick. F means follow the light. G adds “unless hungry”.
+M follows the moth. S stops following the light. H and A say nothing and
+make the beetle hungry or fed. Writes arrive fed. A 1 means the latest
+stop had support from the **same active pursuit one tick earlier**.
+Silence holds the answer. A new write replaces it.
+
+Change the middle G to F. Both stories start by stopping a real pursuit.
+On the final stop the hungry beetle had already paused in one story.
+Two five-state machines that fit all 1,554 stories through tick four
+give conflicting answers. Ten more reset questions repair the table.
+An exhaustive comparison with the compiled clause and a separate register
+model covers all lengths over these six events.
+
+Try `python -m language_shelf.stop_wire --questions 1` and change 1 to 6.
+The sender reports a code for the active pair or none. The receiver
+also sees blank, ordinary write or which stop was requested. At a stop
+it indexes the previous code's answer vector, then holds through blanks.
+The compiler groups equal rows from probing the six plain follows.
+For k allowed stops in this sweep, k+1 messages suffice. All k distinct
+pairs and one inactive guarded write give the same public write from
+reset and require distinct answers to some next stop. That lower bound
+assumes a fixed code for current activity and pair, with no side channel
+from earlier ticks. The public operation has k+2 values of its own.
+Adding the moth stop breaks the old code because following the moth
+and being inactive had shared a message.
+
+The [lab entry](../log/2026-12-14/0315-relay-memory-for-delayed-language-questions.md)
+compares recursive assembly, a grammar learner and one frozen neural relay.
+No learned parser or live animal is involved.

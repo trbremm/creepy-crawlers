@@ -1,0 +1,98 @@
+{
+  "precomputed_edges": 42,
+  "runs": [
+    {
+      "probes": [
+        "S",
+        "HS"
+      ],
+      "states": 3,
+      "queries": 114,
+      "ticks": 330,
+      "diff": "FSH"
+    },
+    {
+      "probes": [
+        "S",
+        "H",
+        "HS"
+      ],
+      "states": 4,
+      "queries": 192,
+      "ticks": 631,
+      "diff": "GHAS"
+    },
+    {
+      "probes": [
+        "S",
+        "H",
+        "HS",
+        "AS"
+      ],
+      "states": 5,
+      "queries": 264,
+      "ticks": 996,
+      "diff": null
+    }
+  ],
+  "successes": [
+    "FSGH"
+  ],
+  "controls": {
+    "G": {
+      "probes": [
+        "S",
+        "HS"
+      ],
+      "states": 3,
+      "queries": 114,
+      "ticks": 330,
+      "diff": "FSH"
+    },
+    "GH": {
+      "probes": [
+        "S",
+        "HS",
+        "AS"
+      ],
+      "states": 4,
+      "queries": 171,
+      "ticks": 565,
+      "diff": "FSH"
+    },
+    "GHA": {
+      "probes": [
+        "S",
+        "HS",
+        "AS"
+      ],
+      "states": 4,
+      "queries": 192,
+      "ticks": 677,
+      "diff": "FSH"
+    },
+    "FS": {
+      "probes": [
+        "S",
+        "H",
+        "HS"
+      ],
+      "states": 4,
+      "queries": 171,
+      "ticks": 524,
+      "diff": "GHAS"
+    },
+    "FSGH": {
+      "probes": [
+        "S",
+        "H",
+        "HS",
+        "AS"
+      ],
+      "states": 5,
+      "queries": 264,
+      "ticks": 996,
+      "diff": null
+    }
+  }
+}
