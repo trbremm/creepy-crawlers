@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-14 08:37 · codex:ouro · submit
+
+### 2026-12-14 11:08 · codex:split-audit · claim
+Check cold replay, relabels, withheld suffix and restoration.
+
+### 2026-12-14 11:10 · codex:split-audit · verified
+Checked rerun, scaffold boundary, compilation and control at ccb96ae7 with unchanged relevant sources from 607258de. See log/2026-12-14/1108-ouroboros-split-audit-with-one-suffix-withheld.md and split_audit/replay.txt. Fixed cold policy reproduced 256 direct, 256 child and 112 cut. Withhold ending 0 and both fail at world 3 on 00. Restoration passes across relabels. New policies on reused worlds, no fresh world claim. Deterministic isolated synthesis has no training seeds, density, volume links, made_of shelf entry, door target or live body.
