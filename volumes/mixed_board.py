@@ -194,11 +194,11 @@ def validate(board):
 
 
 class MixedRunner:
-    def __init__(self, board):
+    def __init__(self, board, *, cell_factory=FieldRunner):
         validate(board)
         self.program = board["program"]
         self.ports = {key: kernel_ports(unit["part"]) for key, unit in board["units"].items()}
-        self.cells = {dest: FieldRunner(board["units"][op])
+        self.cells = {dest: cell_factory(board["units"][op])
                       for dest, op, _ in self.program["steps"] if op in board["units"]}
         self.reset()
 

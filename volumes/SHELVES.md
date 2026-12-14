@@ -4,6 +4,7 @@ Open [Parts by capability](../docs/catalog/frankenstein/index.html) locally. Sel
 
 | Shelf key | Jobs to look for |
 | --- | --- |
+| computation | Bit comparison, selection and byte scanning |
 | senses | Bearing, distance, gaps, tentacle contact |
 | reflexes | Feeler responses, approach braking, startle |
 | memory | Bits, hold, elapsed time, habituation |
@@ -18,6 +19,8 @@ Open [Parts by capability](../docs/catalog/frankenstein/index.html) locally. Sel
 Every entry carries `made_of`: volume, compiled, tensor, language model, geometry, hand rule, or undeclared. It is a separate axis from the shelf (the job) and the status. Library parts are volumes by their school's `kind`; anything else declares `"made_of"` in its metadata or in `OUTSIDE` in [shelves.py](shelves.py). Compiled boards under `boards/` are listed with how many nodes are frozen volume kernels and how many are geometric adapters. Volumes also carry `links`: averaged, summed or not recorded, read from the metadata's rule and runtime fields. The rule and its reason are in [PARTS.md](../PARTS.md#parts-list-datasheets).
 
 ## Query from the project root
+
+See the [transformer shelf](../transformer_shelf/README.md) for attention conversions and the hive reference monitor. These have separate replay evidence.
 
 ~~~powershell
 python -m volumes.shelves
