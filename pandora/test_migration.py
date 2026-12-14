@@ -65,7 +65,8 @@ class Migration(unittest.TestCase):
             self.assertEqual(packet["target"], "log/show.py")
             self.assertEqual(index.record("pandora/route.board")["steps"], ["aim", "pandora", "report"])
         self.assertEqual(bind(self.entries, "pandora.neural", "neural", original)["argv"], [])
-        self.assertIn("Stop.", bind(self.entries, "pandora.learn", "computational", original)["instruction"])
+        self.assertEqual(bind(self.entries, "pandora.learn", "computational", original)["port"]["source"],
+                         "pandora/learn.py")
 
     def test_missing_and_new_supplier(self):
         with tempfile.TemporaryDirectory() as tmp:

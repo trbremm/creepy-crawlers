@@ -135,6 +135,18 @@ class Pandora(unittest.TestCase):
         for name in ("../lab.py", "AGENTS.md", "python", "--help-me"):
             self.assertNotEqual(invoke("run", name).returncode, 0)
 
+    def test_project_workflow(self):
+        body = "Use IT & compare two reports. Read only. Example: RESEARCH: x"
+        message = "PROJECT: " + body
+        self.assertIn("PROJECT", reply(self.entries, "workflows")[1])
+        self.assertEqual(reply(self.entries, "PROJECT")[1], ["PROJECT.md"])
+        for request in ("  " + message, "Draft a project brief for " + body):
+            self.assertEqual(reply(self.entries, request), (message, []))
+        result = invoke("brief", "project", body, "--agent", sys.executable,
+                        "-c", "import sys; print(sys.stdin.read().strip())")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), message.encode())
+
     def test_agent_stdin(self):
         for name in FLOWS:
             if name in self.entries:
@@ -189,6 +201,10 @@ class Pandora(unittest.TestCase):
                 code, data = request("POST", "/chat", {"message": "tools"})
                 self.assertEqual(code, 200)
                 self.assertIn("log", json.loads(data)["choices"])
+                message = "PROJECT: Create Firefly using Project IT"
+                code, data = request("POST", "/chat", {"message": message})
+                self.assertEqual(code, 200)
+                self.assertEqual(json.loads(data)["answer"], message)
                 code, data = request("POST", "/chat", {"message": "mirror check"})
                 self.assertEqual(code, 200)
                 self.assertIn("Mirror", json.loads(data)["answer"])

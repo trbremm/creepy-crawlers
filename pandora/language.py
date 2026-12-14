@@ -16,6 +16,7 @@ SYNONYMS = {
     "treasurer": "treasury", "mirror": "pandora.mirror", "setup": "pandora.doctor",
 }
 DRAFTS = {
+    "project": "PROJECT",
     "news": "NEWS", "briefing": "NEWS", "research": "RESEARCH", "investigation": "SPAWN",
     "next step": "NEXT", "sandbox": "SANDBOX", "promotion": "PROMOTE",
     "continuous investigation": "ADINFINITUM", "spawn": "SPAWN", "next": "NEXT",
@@ -79,6 +80,10 @@ def route(entries, text):
         return ("Use python -m pandora hive OPERATION \"goal\" --out NEW_FOLDER "
                 "for local Qwen planning and review. Add --experiment for a live adapter. "
                 "Live adapters available here: " + (", ".join(available) or "none")), available
+    if q in ("project it", "system capabilities", "what can this machine run",
+             "what can this system run", "what can pandora run here"):
+        from .it import describe, report
+        return describe(report()), []
     if q == "freud" or q.startswith("freud "):
         from .freud import describe, inspect_check
         match = re.fullmatch(r"freud (?:check )?([01]{3})", q)

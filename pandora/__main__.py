@@ -29,12 +29,21 @@ def parser(commands=None):
     web.add_argument("--no-browser", action="store_true")
     web.add_argument("--bolt-trace", help="Open Frankenbolt and follow one local deploy JSONL file")
     terminal = sub.add_parser("chat", help="use chat in the terminal")
+    terminal.add_argument("--save-routes", metavar="NEW_FILE",
+                          help="save loaded routes and new /teach corrections on quit or EOF")
     for session in (terminal, web):
         session.add_argument("--steampunk", action="store_true",
                              help="prepare a search index for repeated queries")
     ask = sub.add_parser("ask", help="ask a question in ordinary English")
     ask.add_argument("question", nargs="+")
     ask.add_argument("--json", action="store_true")
+    learn = sub.add_parser("learn", help="replay reviewed phrases and save fallback routes")
+    learn.add_argument("examples", help="JSON list of phrase and operation pairs")
+    learn.add_argument("--out", required=True, help="new local JSON file")
+    for session in (ask, terminal, web):
+        session.add_argument("--routes", help="load local fallback routes created by learn")
+        session.add_argument("--suggest", action="store_true",
+                             help="suggest a tool from combinations of reviewed phrases")
     audit = sub.add_parser("coverage", help="count mapped levels, adapters and gaps")
     audit.add_argument("--json", action="store_true")
     audit.add_argument("--all", action="store_true", help="emit every operation and alias as JSON")
@@ -57,6 +66,9 @@ def parser(commands=None):
     ego.add_argument("price", nargs="?", default=2)
     ego.add_argument("risk", nargs="?")
     ego.add_argument("--json", action="store_true")
+    it = sub.add_parser("it", help="inspect this runtime and its compute capabilities")
+    it.add_argument("--probe", action="store_true", help="test small calculations in child processes")
+    it.add_argument("--json", action="store_true")
     check = sub.add_parser("doctor", help="check this checkout and optional dependencies")
     check.add_argument("--release", action="store_true", help="check catalog against local Git HEAD")
     ls = sub.add_parser("list", help="search paths, modules and workflows")
@@ -78,22 +90,45 @@ def parser(commands=None):
     return p
 
 
-def chat(entries):
+def chat(entries, save_routes=None):
+    from pathlib import Path
+    from .catalog import NO_MATCH, SUGGESTION
+    from .learn import replay, save
+    if save_routes and Path(save_routes).exists():
+        raise ValueError("Choose a new file for --save-routes.")
     previous = []
+    missed = None
+    changed = False
     print("Pandora · offline search. Type help or quit.")
     while True:
         try:
             line = input("> ").strip()
             if line.lower() in ("exit", "quit"):
-                return
+                break
+            parts = line.split(maxsplit=1)
+            if parts and parts[0] == "/teach":
+                if not missed or len(parts) != 2:
+                    raise ValueError("After a missed question, type /teach OPERATION.")
+                update = replay(entries, [[missed, parts[1]]])
+                entries.routes = {**getattr(entries, "routes", {}), **update}
+                changed = True
+                line = missed
+                print(f"Learned {line!r} for this session.")
+            missed = None
             answer, previous = reply(entries, line or "help", previous)
             print(answer)
+            if answer == NO_MATCH or answer.startswith(SUGGESTION):
+                missed = line
+                print("Type /teach OPERATION to correct this question.")
             for i, name in enumerate(previous, 1):
                 print(i, name)
         except EOFError:
-            return
+            break
         except (ValueError, OSError) as exc:
             print(exc)
+    if changed and save_routes:
+        save(entries.routes, save_routes)
+        print(f"Saved routes to {save_routes}")
 
 
 def main():
@@ -104,7 +139,22 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "it":
+        from .it import report, describe
+        data = report(opts.probe)
+        print(json.dumps(data, indent=2) if opts.json else describe(data))
+        return 0
     entries = catalog()
+    entries.suggest = getattr(opts, "suggest", False)
+    if opts.action == "learn":
+        from .learn import learn
+        routes = learn(entries, opts.examples, opts.out)
+        for phrase, target in routes.items():
+            print(f"{phrase} -> levels {target}")
+        return 0
+    if getattr(opts, "routes", None):
+        from .learn import load
+        entries.routes = load(entries, opts.routes)
     if opts.action == "grow":
         from .creature import target
         from .hive import run
@@ -163,7 +213,7 @@ def main():
         from .server import serve
         return serve(entries, opts.port, opts.no_browser, opts.bolt_trace)
     if opts.action == "chat":
-        return chat(entries)
+        return chat(entries, opts.save_routes)
     if opts.action == "doctor":
         report = doctor(entries, opts.release)
         print(json.dumps(report, indent=2))

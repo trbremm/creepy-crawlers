@@ -1,0 +1,344 @@
+{
+  "grid": 163,
+  "totals": {
+    "pass": 24
+  },
+  "results": [
+    {
+      "seed": 11,
+      "target": [
+        "sub",
+        "neg",
+        "sub",
+        "2"
+      ],
+      "outcome": "pass",
+      "code": "y - (x + 2)",
+      "attempts": 1907,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 11,
+      "target": [
+        "sub",
+        "abs",
+        "sub",
+        "2"
+      ],
+      "outcome": "pass",
+      "code": "abs(x - y) - 2",
+      "attempts": 9332,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 11,
+      "target": [
+        "sub",
+        "abs",
+        "mul",
+        "2"
+      ],
+      "outcome": "pass",
+      "code": "abs(2 * (x - y))",
+      "attempts": 5602,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 11,
+      "target": [
+        "add",
+        "square",
+        "add",
+        "x"
+      ],
+      "outcome": "pass",
+      "code": "x + (x + y) ** 2",
+      "attempts": 6212,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 11,
+      "target": [
+        "sub",
+        "neg",
+        "sub",
+        "y"
+      ],
+      "outcome": "pass",
+      "code": "-x",
+      "attempts": 6,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 11,
+      "target": [
+        "sub",
+        "abs",
+        "mul",
+        "x"
+      ],
+      "outcome": "pass",
+      "code": "x * abs(x - y)",
+      "attempts": 9876,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 11,
+      "target": [
+        "add",
+        "square",
+        "mul",
+        "x"
+      ],
+      "outcome": "pass",
+      "code": "x * (x + y) ** 2",
+      "attempts": 9888,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 11,
+      "target": [
+        "mul",
+        "square",
+        "add",
+        "y"
+      ],
+      "outcome": "pass",
+      "code": "y + (x * y) ** 2",
+      "attempts": 6352,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 29,
+      "target": [
+        "sub",
+        "square",
+        "sub",
+        "1"
+      ],
+      "outcome": "pass",
+      "code": "(x - y) ** 2 - 1",
+      "attempts": 9426,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 29,
+      "target": [
+        "add",
+        "neg",
+        "mul",
+        "2"
+      ],
+      "outcome": "pass",
+      "code": "-(2 * (x + y))",
+      "attempts": 5132,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 29,
+      "target": [
+        "add",
+        "neg",
+        "add",
+        "y"
+      ],
+      "outcome": "pass",
+      "code": "-x",
+      "attempts": 6,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 29,
+      "target": [
+        "mul",
+        "neg",
+        "add",
+        "1"
+      ],
+      "outcome": "pass",
+      "code": "1 - x * y",
+      "attempts": 1984,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 29,
+      "target": [
+        "mul",
+        "square",
+        "sub",
+        "y"
+      ],
+      "outcome": "pass",
+      "code": "(x * y) ** 2 - y",
+      "attempts": 9449,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 29,
+      "target": [
+        "sub",
+        "neg",
+        "add",
+        "2"
+      ],
+      "outcome": "pass",
+      "code": "y + (2 - x)",
+      "attempts": 1529,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 29,
+      "target": [
+        "mul",
+        "square",
+        "mul",
+        "y"
+      ],
+      "outcome": "pass",
+      "code": "y * (x * y) ** 2",
+      "attempts": 10028,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 29,
+      "target": [
+        "sub",
+        "neg",
+        "sub",
+        "y"
+      ],
+      "outcome": "pass",
+      "code": "-x",
+      "attempts": 6,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 47,
+      "target": [
+        "sub",
+        "neg",
+        "sub",
+        "1"
+      ],
+      "outcome": "pass",
+      "code": "y - (x + 1)",
+      "attempts": 1906,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 47,
+      "target": [
+        "add",
+        "square",
+        "sub",
+        "x"
+      ],
+      "outcome": "pass",
+      "code": "(x + y) ** 2 - x",
+      "attempts": 9388,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 47,
+      "target": [
+        "mul",
+        "abs",
+        "sub",
+        "x"
+      ],
+      "outcome": "pass",
+      "code": "abs(x * y) - x",
+      "attempts": 9353,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 47,
+      "target": [
+        "add",
+        "neg",
+        "mul",
+        "x"
+      ],
+      "outcome": "pass",
+      "code": "-(x * (x + y))",
+      "attempts": 5099,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 47,
+      "target": [
+        "mul",
+        "square",
+        "mul",
+        "2"
+      ],
+      "outcome": "pass",
+      "code": "2 * (x * y) ** 2",
+      "attempts": 10412,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 47,
+      "target": [
+        "add",
+        "neg",
+        "sub",
+        "2"
+      ],
+      "outcome": "pass",
+      "code": "-(x + (y + 2))",
+      "attempts": 4943,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 47,
+      "target": [
+        "mul",
+        "neg",
+        "add",
+        "1"
+      ],
+      "outcome": "pass",
+      "code": "1 - x * y",
+      "attempts": 1984,
+      "failed": 0,
+      "first": []
+    },
+    {
+      "seed": 47,
+      "target": [
+        "sub",
+        "abs",
+        "sub",
+        "y"
+      ],
+      "outcome": "pass",
+      "code": "abs(x - y) - y",
+      "attempts": 9329,
+      "failed": 0,
+      "first": []
+    }
+  ]
+}

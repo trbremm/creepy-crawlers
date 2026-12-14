@@ -24,7 +24,7 @@ channel, runs the genome and field relay, then passes measurements to
 the reviewer. Check
 request.json, plan.json, evidence.json and review.json separately. A failed
 choice stops before the trial. A failed review leaves existing evidence.
-Model opinions can be wrong.
+Model opinions can be wrong. [Motor interventions and limits](../log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md).
 
 Only a complete replay earns verified.json. This verifies the path to the
 motors. The [toddler regression](../log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)
@@ -62,6 +62,115 @@ Restart the server to pick up new files. The browser can read previews, replay f
 examples and prepare requests. Commands and agent launches stay in the terminal.
 Use a trusted machine because other local users can reach the port.
 
+## Teach Pandora a phrase
+
+In terminal chat, correct an unanswered question on the next line.
+Start `python -m pandora chat` and try these lines in order.
+
+~~~text
+inspect runtime backends
+/teach pandora.it
+show 1
+Inspect runtime backends?
+quit
+~~~
+
+Pandora checks the correction and immediately shows the operation.
+`show 1` opens its source. If the operation is missing, retry `/teach`
+with a valid name. Another question clears the pending correction.
+
+Corrections last for this chat by default. To keep them, start with
+`python -m pandora chat --save-routes .my-chat.json`. After a successful
+correction, quitting or reaching end of input saves all routes, including
+any loaded with `--routes`, to the new file. Reopen with
+`python -m pandora chat --routes .my-chat.json`.
+
+### Review a batch
+
+Try a question that normally gets no matches. Use a fresh output filename.
+
+~~~powershell
+python -m pandora ask "inspect runtime backends"
+python -m pandora learn pandora/routing_examples.json --out .my-routes.json
+python -m pandora ask "Inspect runtime backends?" --routes .my-routes.json
+python -m pandora chat --routes .my-routes.json
+~~~
+
+The second answer shows Project IT and its source. In chat, try **audit the
+tool inventory**, then **show 1** to open the coverage implementation.
+Use the same option with `ui`. Omit it to return to ordinary search.
+
+Copy [the examples](routing_examples.json) and add a pair for each phrase
+and intended operation. Check the target with `levels` first. Pandora
+replays each question through its own reply function with and without the
+proposed routes. A duplicate phrase, an existing answer, a missing supplier
+or a failed replay stops the whole update before writing.
+
+The table matches whole phrases, ignoring case, extra spaces and trailing
+question marks. Ordinary replies and search hits always win. Routes show
+the operation and source choices without running the tool. You judge
+whether the mapping makes sense. Replay checks that Pandora delivers it.
+Keep the file local if the questions are private.
+
+### Try a new combination
+
+~~~powershell
+python -m pandora learn pandora/suggestion_examples.json --out .combinations.json
+python -m pandora chat --routes .combinations.json --suggest
+~~~
+
+Ask **list compute backends**. Pandora has seen **inspect runtime backends**
+and two variations. One changed *inspect* to *list*, the other changed
+*runtime* to *compute*. All three led to Project IT. Pandora suggests
+`levels pandora.it` and shows its evidence. Try **list remote backends**
+to see it hold back.
+
+Enter `/teach pandora.it` immediately after a suggestion to confirm it,
+or give the operation you intended. Only explicit corrections become
+examples. Asking to inspect a suggestion leaves it unconfirmed.
+
+`--suggest` works with `ask`, `chat` and `ui`. It only runs after a miss.
+It requires two single-word substitutions in different positions with a
+shared starting phrase. Conflicting one-word neighbors or supporting
+examples veto the guess. Word combinations can change meaning, so check
+the proposed operation. Anyone using the session can see the three phrases.
+[Replay and limits](../log/2026-12-14/1654-pandora-phrase-combinations.md)
+
+## Project shortcut
+
+Try **Draft a project brief for a local notebook that compares two setup reports**.
+Or run `python -m pandora brief project "Use Project IT to list available backends"`.
+Send the resulting `PROJECT:` message to an agent in this checkout to
+[carry out the work](../PROJECT.md). Pandora chat only prepares the text.
+
+## Project IT
+
+Ask **What can this machine run?** in chat or run `python -m pandora it`.
+Pandora reports the current process, logical CPU count and the same optional
+commands and packages that setup checks. Visibility depends on how you
+started Pandora. Chat leaves calculations untested.
+
+Try these in a trusted checkout and environment.
+
+~~~sh
+python -m pandora it --probe
+python -S -m pandora it --probe
+python -m pandora it --probe --json
+~~~
+
+Each available backend gets up to 20 seconds in a separate process to
+sum the squares of 1 through 4. Python, Node, NumPy and PyTorch on CPU
+and CUDA should each return 30. The second launch skips Python site
+initialization. Watch which backends disappear while the hardware stays
+the same. An unavailable CUDA result means this PyTorch could not offer
+CUDA here. A timeout leaves the cause open.
+
+Local tools can call `pandora.it.report(run=True)` or read the JSON
+`verified` list. Check individual results in `checks` even when the command
+exits successfully. A pass establishes this small operation alone. Measure
+the actual board before choosing a backend for speed. Reports omit paths,
+hostnames and child diagnostics. Sharing is local and nothing is uploaded.
+
 ## Six levels
 
 Ask **How does Pandora work?** Then try **What is missing for Pandora?**
@@ -98,7 +207,8 @@ tool works or that a human role and a neural circuit behave alike.
 `placeholder` stops at the missing supplier and keeps the contract visible.
 New board calls with absent parts appear automatically. Declare a planned
 operation without a caller in PLANNED in [registry.py](registry.py).
-The neural router and learning update are examples of open work.
+The neural router remains open. See [learn](#teach-pandora-a-phrase) for
+reviewed phrase routing.
 
 The [Pandora part](../agent_shelf/parts/pandora.md) takes an aim and a
 record. The [routing board](route.board) feeds its finding to the report
@@ -145,6 +255,24 @@ The [tree experiment](../einstein/README.md) inspired this rule. The folders,
 angles and spacing are design choices. This favors variety across paths.
 Alphabetical distance is only a proxy for difference in purpose. Pandora
 recomputes the selection per query without learning from past clicks.
+
+### Repeated searches with SteamPunk
+
+For a long session, start `python -m pandora chat --steampunk` or
+`python -m pandora ui --steampunk`. Try `find tree scripts`, then
+`show 8`. Repeat with `find fly scripts page 2` to see how the same
+number follows the current page.
+
+[SteamPunk](steampunk.py) prepares lowercase names and descriptions and
+groups entries by kind once per session. Einstein still ranks each set
+of matches. Restart the session to pick up new catalog entries.
+
+In a [local replay](../log/2026-12-14/1514-consolidating-pandora-search-evidence.md), preparing the
+index raised the median for one search from 1.49 to 1.67 ms. For 96
+searches the median fell from 219 to 65 ms, including preparation.
+Leave the flag off for one question. Run
+`python -B -S -m pandora.steampunk_study` to compare on your checkout.
+The timer excludes catalog discovery and measures elapsed time only.
 
 ## Terminal
 
