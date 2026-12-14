@@ -1,0 +1,727 @@
+{
+  "keep": {
+    "exact": 24,
+    "rows": 96,
+    "facts": {
+      "changed": 192,
+      "missed": 0,
+      "valid": 96,
+      "spoiled": 96
+    },
+    "relations": {
+      "changed": 96,
+      "missed": 96,
+      "valid": 96,
+      "spoiled": 0
+    }
+  },
+  "local": {
+    "exact": 24,
+    "rows": 96,
+    "facts": {
+      "changed": 192,
+      "missed": 96,
+      "valid": 96,
+      "spoiled": 0
+    },
+    "relations": {
+      "changed": 96,
+      "missed": 32,
+      "valid": 96,
+      "spoiled": 64
+    }
+  },
+  "source_rule": {
+    "exact": 96,
+    "rows": 96,
+    "facts": {
+      "changed": 192,
+      "missed": 0,
+      "valid": 96,
+      "spoiled": 0
+    },
+    "relations": {
+      "changed": 96,
+      "missed": 0,
+      "valid": 96,
+      "spoiled": 0
+    }
+  },
+  "starts": {
+    "11": {
+      "pair_correct": 256,
+      "independent_false_links": 512,
+      "independent_exact": 3600,
+      "scale": 3.675067901611328,
+      "null": 11.432750701904297,
+      "rename0": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "example": {
+        "history": [
+          [
+            9,
+            8,
+            10
+          ],
+          [
+            9,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            10
+          ],
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        "wire": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "facts": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "shuffle": {
+        "exact": 0,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 72,
+          "valid": 96,
+          "spoiled": 72
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 56,
+          "valid": 96,
+          "spoiled": 56
+        }
+      },
+      "rename1": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename2": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename3": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename4": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename5": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename6": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename7": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "archive": {
+        "rows": 1728,
+        "alarms": 432,
+        "accepted": 216,
+        "bits": 4108,
+        "exact": 849,
+        "keep_bits": 3950,
+        "other_changes": 0,
+        "stable_errors": 692
+      }
+    },
+    "29": {
+      "pair_correct": 256,
+      "independent_false_links": 512,
+      "independent_exact": 3600,
+      "scale": 2.2266287803649902,
+      "null": 7.139492988586426,
+      "rename0": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "example": {
+        "history": [
+          [
+            9,
+            8,
+            10
+          ],
+          [
+            9,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            10
+          ],
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        "wire": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "facts": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "shuffle": {
+        "exact": 0,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 72,
+          "valid": 96,
+          "spoiled": 72
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 56,
+          "valid": 96,
+          "spoiled": 56
+        }
+      },
+      "rename1": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename2": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename3": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename4": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename5": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename6": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename7": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "archive": {
+        "rows": 1728,
+        "alarms": 432,
+        "accepted": 216,
+        "bits": 4112,
+        "exact": 854,
+        "keep_bits": 3942,
+        "other_changes": 0,
+        "stable_errors": 692
+      }
+    },
+    "47": {
+      "pair_correct": 256,
+      "independent_false_links": 512,
+      "independent_exact": 3600,
+      "scale": 2.821145534515381,
+      "null": 8.903362274169922,
+      "rename0": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "example": {
+        "history": [
+          [
+            9,
+            8,
+            10
+          ],
+          [
+            9,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            10
+          ],
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        "wire": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "facts": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "shuffle": {
+        "exact": 0,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 72,
+          "valid": 96,
+          "spoiled": 72
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 56,
+          "valid": 96,
+          "spoiled": 56
+        }
+      },
+      "rename1": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename2": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename3": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename4": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename5": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename6": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "rename7": {
+        "exact": 96,
+        "rows": 96,
+        "facts": {
+          "changed": 192,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        },
+        "relations": {
+          "changed": 96,
+          "missed": 0,
+          "valid": 96,
+          "spoiled": 0
+        }
+      },
+      "archive": {
+        "rows": 1728,
+        "alarms": 432,
+        "accepted": 216,
+        "bits": 4128,
+        "exact": 860,
+        "keep_bits": 3956,
+        "other_changes": 0,
+        "stable_errors": 692
+      }
+    }
+  }
+}
