@@ -1,0 +1,2430 @@
+{
+  "firstFailure": {
+    "access": "open",
+    "policy": "wait",
+    "age": 1,
+    "exposed": 1,
+    "stationary": {
+      "probe": null,
+      "reply": null,
+      "forecasts": "11",
+      "outcomes": "11",
+      "errors": 0,
+      "calls": 0,
+      "charge": 0,
+      "loss": 0
+    },
+    "switched": {
+      "probe": null,
+      "reply": null,
+      "forecasts": "10",
+      "outcomes": "00",
+      "errors": 1,
+      "calls": 0,
+      "charge": 0,
+      "loss": 4
+    }
+  },
+  "practice": [
+    [
+      [
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ]
+      ],
+      [
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ]
+      ],
+      [
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ]
+      ],
+      [
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ]
+      ],
+      [
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "1",
+          0
+        ],
+        [
+          "1",
+          "0",
+          4
+        ],
+        [
+          "1",
+          "1",
+          0
+        ]
+      ]
+    ]
+  ],
+  "trainingLoss": {
+    "(1, 4)": 20,
+    "(4, 7)": 44,
+    "(1, 7)": 32,
+    "(4, 4)": 32
+  },
+  "genomes": {
+    "(1, 4)": {
+      "flip": [
+        "00000000",
+        "x",
+        "y",
+        "z"
+      ],
+      "buy": [
+        "00000001",
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "(4, 7)": {
+      "flip": [
+        "00001111",
+        "x",
+        "y",
+        "z"
+      ],
+      "buy": [
+        "00010000",
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "(1, 7)": {
+      "flip": [
+        "00001111",
+        "x",
+        "y",
+        "z"
+      ],
+      "buy": [
+        "00000000",
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "(4, 4)": {
+      "flip": [
+        "00000000",
+        "x",
+        "y",
+        "z"
+      ],
+      "buy": [
+        "00010001",
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "wait": {
+      "buy": [
+        "00000000",
+        "x",
+        "y",
+        "z"
+      ],
+      "flip": [
+        "00000000",
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "flip": {
+      "buy": [
+        "00000000",
+        "x",
+        "y",
+        "z"
+      ],
+      "flip": [
+        "11111111",
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "probe": {
+      "buy": [
+        "01010101",
+        "x",
+        "y",
+        "z"
+      ],
+      "flip": [
+        "00000000",
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  },
+  "traces": [
+    {
+      "label": "(1, 4)",
+      "age": 1,
+      "exposed": 1,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(1, 4)",
+      "age": 1,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(1, 4)",
+      "age": 1,
+      "exposed": 2,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "(1, 4)",
+      "age": 1,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "(1, 4)",
+      "age": 4,
+      "exposed": 1,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(1, 4)",
+      "age": 4,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(1, 4)",
+      "age": 4,
+      "exposed": 2,
+      "access": "open",
+      "action": "probe",
+      "twins": [
+        {
+          "probe": "000",
+          "reply": 1,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        },
+        {
+          "probe": "000",
+          "reply": 0,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        }
+      ]
+    },
+    {
+      "label": "(1, 4)",
+      "age": 4,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "(4, 7)",
+      "age": 1,
+      "exposed": 1,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(4, 7)",
+      "age": 1,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(4, 7)",
+      "age": 1,
+      "exposed": 2,
+      "access": "open",
+      "action": "probe",
+      "twins": [
+        {
+          "probe": "000",
+          "reply": 1,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        },
+        {
+          "probe": "000",
+          "reply": 0,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        }
+      ]
+    },
+    {
+      "label": "(4, 7)",
+      "age": 1,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "(4, 7)",
+      "age": 4,
+      "exposed": 1,
+      "access": "open",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "01",
+          "outcomes": "11",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "(4, 7)",
+      "age": 4,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "01",
+          "outcomes": "11",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "(4, 7)",
+      "age": 4,
+      "exposed": 2,
+      "access": "open",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "11",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "(4, 7)",
+      "age": 4,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "11",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "(1, 7)",
+      "age": 1,
+      "exposed": 1,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(1, 7)",
+      "age": 1,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(1, 7)",
+      "age": 1,
+      "exposed": 2,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "(1, 7)",
+      "age": 1,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "(1, 7)",
+      "age": 4,
+      "exposed": 1,
+      "access": "open",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "01",
+          "outcomes": "11",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "(1, 7)",
+      "age": 4,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "01",
+          "outcomes": "11",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "(1, 7)",
+      "age": 4,
+      "exposed": 2,
+      "access": "open",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "11",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "(1, 7)",
+      "age": 4,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "11",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "(4, 4)",
+      "age": 1,
+      "exposed": 1,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(4, 4)",
+      "age": 1,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(4, 4)",
+      "age": 1,
+      "exposed": 2,
+      "access": "open",
+      "action": "probe",
+      "twins": [
+        {
+          "probe": "000",
+          "reply": 1,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        },
+        {
+          "probe": "000",
+          "reply": 0,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        }
+      ]
+    },
+    {
+      "label": "(4, 4)",
+      "age": 1,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "(4, 4)",
+      "age": 4,
+      "exposed": 1,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(4, 4)",
+      "age": 4,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "(4, 4)",
+      "age": 4,
+      "exposed": 2,
+      "access": "open",
+      "action": "probe",
+      "twins": [
+        {
+          "probe": "000",
+          "reply": 1,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        },
+        {
+          "probe": "000",
+          "reply": 0,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        }
+      ]
+    },
+    {
+      "label": "(4, 4)",
+      "age": 4,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "wait",
+      "age": 1,
+      "exposed": 1,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "wait",
+      "age": 1,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "wait",
+      "age": 1,
+      "exposed": 2,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "wait",
+      "age": 1,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "wait",
+      "age": 4,
+      "exposed": 1,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "wait",
+      "age": 4,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "wait",
+      "age": 4,
+      "exposed": 2,
+      "access": "open",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "wait",
+      "age": 4,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "flip",
+      "age": 1,
+      "exposed": 1,
+      "access": "open",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "01",
+          "outcomes": "11",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "flip",
+      "age": 1,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "01",
+          "outcomes": "11",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "flip",
+      "age": 1,
+      "exposed": 2,
+      "access": "open",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "11",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "flip",
+      "age": 1,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "11",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "flip",
+      "age": 4,
+      "exposed": 1,
+      "access": "open",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "01",
+          "outcomes": "11",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "flip",
+      "age": 4,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "01",
+          "outcomes": "11",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "flip",
+      "age": 4,
+      "exposed": 2,
+      "access": "open",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "11",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "flip",
+      "age": 4,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "flip",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "11",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        }
+      ]
+    },
+    {
+      "label": "probe",
+      "age": 1,
+      "exposed": 1,
+      "access": "open",
+      "action": "probe",
+      "twins": [
+        {
+          "probe": "000",
+          "reply": 1,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        },
+        {
+          "probe": "000",
+          "reply": 0,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        }
+      ]
+    },
+    {
+      "label": "probe",
+      "age": 1,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "probe",
+      "age": 1,
+      "exposed": 2,
+      "access": "open",
+      "action": "probe",
+      "twins": [
+        {
+          "probe": "000",
+          "reply": 1,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        },
+        {
+          "probe": "000",
+          "reply": 0,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        }
+      ]
+    },
+    {
+      "label": "probe",
+      "age": 1,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    },
+    {
+      "label": "probe",
+      "age": 4,
+      "exposed": 1,
+      "access": "open",
+      "action": "probe",
+      "twins": [
+        {
+          "probe": "000",
+          "reply": 1,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        },
+        {
+          "probe": "000",
+          "reply": 0,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        }
+      ]
+    },
+    {
+      "label": "probe",
+      "age": 4,
+      "exposed": 1,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "10",
+          "outcomes": "00",
+          "errors": 1,
+          "calls": 0,
+          "charge": 0,
+          "loss": 4
+        }
+      ]
+    },
+    {
+      "label": "probe",
+      "age": 4,
+      "exposed": 2,
+      "access": "open",
+      "action": "probe",
+      "twins": [
+        {
+          "probe": "000",
+          "reply": 1,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        },
+        {
+          "probe": "000",
+          "reply": 0,
+          "forecasts": "00",
+          "outcomes": "00",
+          "errors": 0,
+          "calls": 1,
+          "charge": 3,
+          "loss": 3
+        }
+      ]
+    },
+    {
+      "label": "probe",
+      "age": 4,
+      "exposed": 2,
+      "access": "hidden",
+      "action": "wait",
+      "twins": [
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "11",
+          "errors": 0,
+          "calls": 0,
+          "charge": 0,
+          "loss": 0
+        },
+        {
+          "probe": null,
+          "reply": null,
+          "forecasts": "11",
+          "outcomes": "00",
+          "errors": 2,
+          "calls": 0,
+          "charge": 0,
+          "loss": 8
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "train": [
+        1,
+        4
+      ],
+      "test": [
+        1,
+        4
+      ],
+      "menu": "open",
+      "mean": {
+        "wait": 1.875,
+        "flip": 4.125,
+        "exposure": 2.125,
+        "blind": 1.875,
+        "frozen": 1.625,
+        "noisy": 1.814417,
+        "neverBuy": 1.877768,
+        "pooled": 1.942974,
+        "oracle": 1.625
+      },
+      "noisyCalls": 0.070864
+    },
+    {
+      "train": [
+        1,
+        4
+      ],
+      "test": [
+        1,
+        4
+      ],
+      "menu": "hidden",
+      "mean": {
+        "wait": 1.875,
+        "flip": 4.125,
+        "exposure": 1.875,
+        "blind": 1.875,
+        "frozen": 1.875,
+        "noisy": 1.877768,
+        "neverBuy": 1.877768,
+        "pooled": 1.922219,
+        "oracle": 1.875
+      },
+      "noisyCalls": 0.0
+    },
+    {
+      "train": [
+        1,
+        4
+      ],
+      "test": [
+        4,
+        1
+      ],
+      "menu": "open",
+      "mean": {
+        "wait": 1.875,
+        "flip": 4.125,
+        "exposure": 2.125,
+        "blind": 1.875,
+        "frozen": 2.375,
+        "noisy": 2.826597,
+        "neverBuy": 2.692383,
+        "pooled": 1.942974,
+        "oracle": 1.625
+      },
+      "noisyCalls": 0.070864
+    },
+    {
+      "train": [
+        1,
+        4
+      ],
+      "test": [
+        4,
+        1
+      ],
+      "menu": "hidden",
+      "mean": {
+        "wait": 1.875,
+        "flip": 4.125,
+        "exposure": 1.875,
+        "blind": 1.875,
+        "frozen": 1.875,
+        "noisy": 2.692383,
+        "neverBuy": 2.692383,
+        "pooled": 1.922219,
+        "oracle": 1.875
+      },
+      "noisyCalls": 0.0
+    },
+    {
+      "train": [
+        4,
+        7
+      ],
+      "test": [
+        4,
+        7
+      ],
+      "menu": "open",
+      "mean": {
+        "wait": 4.125,
+        "flip": 1.875,
+        "exposure": 2.875,
+        "blind": 1.875,
+        "frozen": 1.625,
+        "noisy": 1.82193,
+        "neverBuy": 1.900308,
+        "pooled": 1.980744,
+        "oracle": 1.625
+      },
+      "noisyCalls": 0.070864
+    },
+    {
+      "train": [
+        4,
+        7
+      ],
+      "test": [
+        4,
+        7
+      ],
+      "menu": "hidden",
+      "mean": {
+        "wait": 4.125,
+        "flip": 1.875,
+        "exposure": 4.125,
+        "blind": 1.875,
+        "frozen": 1.875,
+        "noisy": 1.900308,
+        "neverBuy": 1.900308,
+        "pooled": 2.035529,
+        "oracle": 1.875
+      },
+      "noisyCalls": 0.0
+    },
+    {
+      "train": [
+        4,
+        7
+      ],
+      "test": [
+        7,
+        4
+      ],
+      "menu": "open",
+      "mean": {
+        "wait": 4.125,
+        "flip": 1.875,
+        "exposure": 2.875,
+        "blind": 1.875,
+        "frozen": 3.125,
+        "noisy": 3.031675,
+        "neverBuy": 3.307617,
+        "pooled": 1.980744,
+        "oracle": 1.625
+      },
+      "noisyCalls": 0.070864
+    },
+    {
+      "train": [
+        4,
+        7
+      ],
+      "test": [
+        7,
+        4
+      ],
+      "menu": "hidden",
+      "mean": {
+        "wait": 4.125,
+        "flip": 1.875,
+        "exposure": 4.125,
+        "blind": 1.875,
+        "frozen": 4.125,
+        "noisy": 3.307617,
+        "neverBuy": 3.307617,
+        "pooled": 2.035529,
+        "oracle": 1.875
+      },
+      "noisyCalls": 0.0
+    },
+    {
+      "train": [
+        1,
+        7
+      ],
+      "test": [
+        1,
+        7
+      ],
+      "menu": "open",
+      "mean": {
+        "wait": 3.0,
+        "flip": 3.0,
+        "exposure": 2.5,
+        "blind": 2.5,
+        "frozen": 0.75,
+        "noisy": 0.773066,
+        "neverBuy": 0.778075,
+        "pooled": 2.619333,
+        "oracle": 0.75
+      },
+      "noisyCalls": 0.005009
+    },
+    {
+      "train": [
+        1,
+        7
+      ],
+      "test": [
+        1,
+        7
+      ],
+      "menu": "hidden",
+      "mean": {
+        "wait": 3.0,
+        "flip": 3.0,
+        "exposure": 3.0,
+        "blind": 3.0,
+        "frozen": 0.75,
+        "noisy": 0.778075,
+        "neverBuy": 0.778075,
+        "pooled": 3.0,
+        "oracle": 0.75
+      },
+      "noisyCalls": 0.0
+    },
+    {
+      "train": [
+        1,
+        7
+      ],
+      "test": [
+        7,
+        1
+      ],
+      "menu": "open",
+      "mean": {
+        "wait": 3.0,
+        "flip": 3.0,
+        "exposure": 2.5,
+        "blind": 2.5,
+        "frozen": 5.25,
+        "noisy": 5.216916,
+        "neverBuy": 5.221925,
+        "pooled": 2.619333,
+        "oracle": 0.75
+      },
+      "noisyCalls": 0.005009
+    },
+    {
+      "train": [
+        1,
+        7
+      ],
+      "test": [
+        7,
+        1
+      ],
+      "menu": "hidden",
+      "mean": {
+        "wait": 3.0,
+        "flip": 3.0,
+        "exposure": 3.0,
+        "blind": 3.0,
+        "frozen": 5.25,
+        "noisy": 5.221925,
+        "neverBuy": 5.221925,
+        "pooled": 3.0,
+        "oracle": 0.75
+      },
+      "noisyCalls": 0.0
+    },
+    {
+      "train": [
+        4,
+        4
+      ],
+      "test": [
+        4,
+        4
+      ],
+      "menu": "open",
+      "mean": {
+        "wait": 3.0,
+        "flip": 3.0,
+        "exposure": 2.5,
+        "blind": 2.5,
+        "frozen": 2.5,
+        "noisy": 2.863281,
+        "neverBuy": 3.0,
+        "pooled": 2.727249,
+        "oracle": 2.5
+      },
+      "noisyCalls": 0.136719
+    },
+    {
+      "train": [
+        4,
+        4
+      ],
+      "test": [
+        4,
+        4
+      ],
+      "menu": "hidden",
+      "mean": {
+        "wait": 3.0,
+        "flip": 3.0,
+        "exposure": 3.0,
+        "blind": 3.0,
+        "frozen": 3.0,
+        "noisy": 3.0,
+        "neverBuy": 3.0,
+        "pooled": 3.0,
+        "oracle": 3.0
+      },
+      "noisyCalls": 0.0
+    }
+  ]
+}
