@@ -48,6 +48,9 @@ def identify():
     replies = [core.exchange(host, cold, p, 0, 0, 3)["decision"] for p in pairs]
     fits = [j for j in range(4) if all(bank[i][j] == replies[i] for i in (0, 1))]
     assert len(fits) == 1 and not any(all(row[j] == y for row, y in zip(bank, replies)) for j in fits)
+    assert counts == Counter(cases=1152, manual=1152, index=1152, selector=1152,
+                             both=1152, file=768, misaddressed=768)
+    assert fits == [0] and replies[2] != bank[2][0]
     print(counts, "cold", replies, "false singleton", fits)
 
 

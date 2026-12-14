@@ -31,3 +31,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-14 11:07 · codex:babel-price · submit
+
+### 2026-12-14 11:14 · codex:day14 · verified
+L199 applies. Replayed python -m babel_price.study at e7264169, matched babel_price/results.json and log/2026-12-14/1105-research-card-can-a-listener-decide-when-to-pay.md. Independently minimized errors across 4 pulse maps and 16 sender-by-pulse maps. Fair misses 5 either way, skew 6 vs 4. Repeat and discard match waiting. The priors, hypotheses, valuation and budget are supplied. Fixed enumeration on reused cases, no fresh inputs, training, live body, volume or new compiled shelf part.
