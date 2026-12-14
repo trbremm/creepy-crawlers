@@ -1,8 +1,20 @@
 # Librarian · which question is new?
 
-[Play](../docs/librarian/index.html) · [Findings](../log/2026-12-14/1008-librarian-finds-the-same-question-under.md) · [Prediction and independent reading](../log/2026-12-14/1001-prediction-librarian-inherits-an-ordering.md) · [Unabridged request](BRIEF.md) · [Next card](../log/2026-12-14/1012-next-card-librarian-receives-a-late-preference.md)
+[Play](../docs/librarian/index.html) · [Findings](../log/2026-12-14/1008-librarian-finds-the-same-question-under.md) · [Prediction and independent reading](../log/2026-12-14/1001-prediction-librarian-inherits-an-ordering.md) · [Unabridged request](BRIEF.md) · [Late choice experiment](../log/2026-12-14/1039-librarian-keeps-a-choice-until-the-request.md) · [Prediction card](../log/2026-12-14/1012-next-card-librarian-receives-a-late-preference.md)
 
 Pick **Opposite lights**, copy **Middle pair** and ask twice. Change **Compare splits** to **Prefer any split** in the lab and repeat. Every answer can flip without telling you anything new. The learned comparison puts a different question within reach. Try **Librarian’s own link** next.
+
+## Can a success reveal a mistake?
+
+[Study and replay guide](../log/2026-12-14/1117-must-librarian-sacrifice-a-choice-to-learn.md) · [Inherited reader](witness_genes.json) · [Lifetime comparison](check_inheritance.json)
+
+Ask for B on the first transfer shelf at low rent with cue 11. A and B both look successful. Only B needed the backup. The child learns to store the route it would have chosen first, then reads whether it had to use the other one. In this family that recovers what would have happened had it committed, while keeping both routes available.
+
+## When is a later choice worth buying?
+
+[Storage school and results](../log/2026-12-14/1048-librarian-decides-whether-to-buy-a-later-choice.md) · [Inherited decisions](value_genes.json) · [Transfer](value_transfer.json)
+
+A child pays for five extra bits in one quarter of the test cases. The advantage disappears when its demand cues reverse. The replay below includes both the school and a separate child process.
 
 ## Replay
 
@@ -15,7 +27,7 @@ python librarian/replay.py
 
 This checks out only named blobs from 2d5da7dab093dd3eb901e3c7cce830cdeaccff14 in a temporary directory. It compares all five earlier results, grows a new method without copying the Librarian checkpoints, tests it and compares every JSON file plus the browser genome. Independent processes run with isolated Python, site disabled, 90 seconds per module and no hardware or model calls. This is a fixed trusted experiment, not a sandbox for unknown programs. Keep assertions on. To work on new variants, use a separate output version. The browser reads no files beyond local scripts and styles.
 
-Base 114be3f9ea84873687b38638477b758f196c0999. Research tools from 37ecc159de1f09269787c12b98d2db52f89e2939 ran at project root as a procedural dependency. No edits to their implementation or Scavenger. Queue #174. Lead in [the pool](../debt/pool/2026-12-14-librarian-inherits-a-comparison-between.md). No canonical shelf changes or merge. Follow the next card for the delayed preference test. Keep its new targets separate from the witness.
+Base 114be3f9ea84873687b38638477b758f196c0999. Research tools from 37ecc159de1f09269787c12b98d2db52f89e2939 ran at project root as a procedural dependency. No edits to their implementation or Scavenger. Queue #174. Lead in [the pool](../debt/pool/2026-12-14-librarian-inherits-a-comparison-between.md). No canonical shelf changes or merge. The local follow-up tests the delayed preference on the witness and one rearrangement.
 
 ## Ports
 
