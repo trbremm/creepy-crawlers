@@ -120,7 +120,9 @@ def walk(scope, path, visible, errors, out):
                      f"{lid}: an interval says what it reads: 'sign' (only the side) or 'magnitude' (the size too); "
                      "a sign-only interval lets a halved gain through (volumes/RESEARCH_hive_for_ir.md)")
             elif "arrive" in e:      # element first reaches |x| >= level between ticks t1 and t2 (stage-4 time)
-                ok = (len(e["arrive"]) == 2 and e["arrive"][0] <= e["arrive"][1] and isinstance(e.get("element"), int)
+                ring = seen.get(e.get("port"), {}).get("code") == "ring"
+                ok = (len(e["arrive"]) == 2 and e["arrive"][0] <= e["arrive"][1]
+                      and (isinstance(e.get("element"), int) or not ring)
                       and isinstance(e.get("level"), (int, float)) and e.get("case", 0) < n_cases)
             elif "differ" in e:      # two cases must differ by at least min_gap at tick (catches merged readings)
                 ok = (isinstance(e.get("tick"), int) and len(e["differ"]) == 2 and max(e["differ"]) < n_cases

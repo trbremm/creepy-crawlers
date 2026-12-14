@@ -103,13 +103,13 @@
     "id": "head",
     "ports": {
      "bearing": {
-      "code": "dip",
+      "code": "arrow",
       "range": [
        -1,
        1
       ],
       "role": "internal",
-      "sign": "bearing seer output: where the food is, sign as bearing_s*",
+      "sign": "bearing seer output, an arrow: x = food ahead, y = food to the side (positive = the side of eye directions 1-5, as bearing_s*)",
       "tick_ms": 20
      }
     },
@@ -122,33 +122,103 @@
        "expect": [
         {
          "case": 0,
+         "component": "y",
          "interval": [
           0.05,
           1
          ],
          "port": "bearing",
          "reads": "sign",
-         "tick": 1
+         "tick": 3
         },
         {
          "case": 1,
+         "component": "y",
          "interval": [
           -1,
           -0.05
          ],
          "port": "bearing",
          "reads": "sign",
-         "tick": 1
+         "tick": 3
+        },
+        {
+         "case": 2,
+         "component": "x",
+         "interval": [
+          0.05,
+          1
+         ],
+         "port": "bearing",
+         "reads": "sign",
+         "tick": 3
+        },
+        {
+         "case": 2,
+         "component": "y",
+         "interval": [
+          -0.05,
+          0.05
+         ],
+         "port": "bearing",
+         "reads": "magnitude",
+         "tick": 3
         }
        ],
-       "rules_out": "a reading that reports food presence without side (both cases the same sign)",
+       "rules_out": "a reading that reports food presence without side (cases 0 and 1 the same sign), or that calls food straight ahead a side (case 2)",
        "situations": [
         {
-         "eye": "one food blob 3 directions right of ahead",
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "one food blob 3 directions right of ahead",
          "tick": 0
         },
         {
-         "eye": "the mirror image: 3 directions left",
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0
+         ],
+         "note": "the mirror image",
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.3,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "food straight ahead",
          "tick": 0
         }
        ]
@@ -177,7 +247,7 @@
          ],
          "port": "s",
          "reads": "sign",
-         "tick": 2
+         "tick": 3
         },
         {
          "case": 1,
@@ -187,17 +257,32 @@
          ],
          "port": "s",
          "reads": "sign",
-         "tick": 2
+         "tick": 3
+        },
+        {
+         "arrive": [
+          0,
+          2
+         ],
+         "case": 0,
+         "level": 0.05,
+         "port": "s"
         }
        ],
-       "rules_out": "turning away from food (sign swapped)",
+       "rules_out": "turning away from food (sign swapped), or turning too late (a deadline: by tick 2; sooner is fine)",
        "situations": [
         {
-         "bearing": 0.5,
+         "bearing": [
+          0,
+          0.5
+         ],
          "tick": 0
         },
         {
-         "bearing": -0.5,
+         "bearing": [
+          0,
+          -0.5
+         ],
          "tick": 0
         }
        ]
@@ -237,16 +322,126 @@
          "port": "v",
          "reads": "magnitude",
          "tick": 0
-        }
-       ],
-       "rules_out": "constant vigour (arm fixed in water/twowant.py)",
-       "situations": [
+        },
         {
-         "eye": "food at max intensity 0.3 anywhere",
+         "case": 2,
+         "interval": [
+          0.9,
+          1.1
+         ],
+         "port": "v",
+         "reads": "magnitude",
          "tick": 0
         },
         {
-         "eye": "empty, all 0",
+         "case": 3,
+         "interval": [
+          0.9,
+          1.1
+         ],
+         "port": "v",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 4,
+         "interval": [
+          0.3,
+          0.5
+         ],
+         "port": "v",
+         "reads": "magnitude",
+         "tick": 0
+        }
+       ],
+       "rules_out": "constant vigour, vigour that reads the eye's mean (case 2), or a sight level outside .03 to .07 (cases 3, 4; the hand fish's 1/20)",
+       "situations": [
+        {
+         "eye": [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+         ],
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "one blob: the peak, not the mean, says food is in sight",
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.07,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "faint food still counts",
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "fainter than that is nothing",
          "tick": 0
         }
        ]
