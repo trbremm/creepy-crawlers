@@ -1,0 +1,230 @@
+{
+  "probe_0": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "probe_1": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "authorization": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "fair": {
+    "fixed_misses": {
+      "00": 10,
+      "01": 15,
+      "10": 5,
+      "11": 10
+    },
+    "n": 20,
+    "fee_1": {
+      "plan": [
+        [
+          1,
+          0
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        0
+      ],
+      "totals": {
+        "wait": {
+          "misses": 5,
+          "purchases": 0,
+          "loss": 100
+        },
+        "repeat": {
+          "misses": 5,
+          "purchases": 20,
+          "loss": 120
+        },
+        "discard": {
+          "misses": 5,
+          "purchases": 20,
+          "loss": 120
+        },
+        "ask": {
+          "misses": 5,
+          "purchases": 20,
+          "loss": 120
+        },
+        "gate": {
+          "misses": 5,
+          "purchases": 0,
+          "loss": 100
+        }
+      }
+    },
+    "fee_2": {
+      "plan": [
+        [
+          1,
+          0
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        0
+      ],
+      "totals": {
+        "wait": {
+          "misses": 5,
+          "purchases": 0,
+          "loss": 100
+        },
+        "repeat": {
+          "misses": 5,
+          "purchases": 20,
+          "loss": 140
+        },
+        "discard": {
+          "misses": 5,
+          "purchases": 20,
+          "loss": 140
+        },
+        "ask": {
+          "misses": 5,
+          "purchases": 20,
+          "loss": 140
+        },
+        "gate": {
+          "misses": 5,
+          "purchases": 0,
+          "loss": 100
+        }
+      }
+    }
+  },
+  "skew": {
+    "fixed_misses": {
+      "00": 12,
+      "01": 14,
+      "10": 6,
+      "11": 8
+    },
+    "n": 20,
+    "fee_1": {
+      "plan": [
+        [
+          1,
+          0
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        1
+      ],
+      "totals": {
+        "wait": {
+          "misses": 6,
+          "purchases": 0,
+          "loss": 120
+        },
+        "repeat": {
+          "misses": 6,
+          "purchases": 20,
+          "loss": 140
+        },
+        "discard": {
+          "misses": 6,
+          "purchases": 20,
+          "loss": 140
+        },
+        "ask": {
+          "misses": 4,
+          "purchases": 20,
+          "loss": 100
+        },
+        "gate": {
+          "misses": 4,
+          "purchases": 20,
+          "loss": 100
+        }
+      }
+    },
+    "fee_2": {
+      "plan": [
+        [
+          1,
+          0
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        0
+      ],
+      "totals": {
+        "wait": {
+          "misses": 6,
+          "purchases": 0,
+          "loss": 120
+        },
+        "repeat": {
+          "misses": 6,
+          "purchases": 20,
+          "loss": 160
+        },
+        "discard": {
+          "misses": 6,
+          "purchases": 20,
+          "loss": 160
+        },
+        "ask": {
+          "misses": 4,
+          "purchases": 20,
+          "loss": 120
+        },
+        "gate": {
+          "misses": 6,
+          "purchases": 0,
+          "loss": 120
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+## 2026-12-14 10:56 — Prediction for a Babel translator at a delayed socket
+
+Queue #176. Sources b6b09c6d and 794c5abf. The lookup for mirror address payload found no matching lesson. Use the actual Babel word and Symbiont calibrate. An inverted address and inverted payload should compensate only on opposite pairs. If equal pairs agree too, the socket boundaries may be interchangeable. First remove both edits. Compare the calibrated native program with the same placements supplied by the frozen translator, the wrong placements and restoration. Hold the private challenge, request and memory constant. Swap physical sides independently. Preserve silence. No learned routing claim.

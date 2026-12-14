@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who can turn a bit over? · Creepy crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+.cc-side h2,.cc-side p{margin:0} .cc-side h2{font:700 24px var(--serif)}
+.cc-side section{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.cc-side{min-width:0} #residents>div{margin-top:8px}
+.cc-btn:disabled{opacity:.5;cursor:default}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#caption{background:var(--panel);padding:10px 14px;font-size:17px}
+#score{font-weight:bold;font-variant-numeric:tabular-nums}
+select{max-width:100%;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px}
+#trace{margin:4px 0;padding-left:22px;font-variant-numeric:tabular-nums}
+</style>
+<link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
+</head><body><main class="cc-wide">
+<p class="cc-kicker">Colony observatory · <a href="questions.html">Choose a question</a> · <a href="lab.html">Compare ways of asking</a></p>
+<h1 class="cc-title">Who can turn a bit over?</h1>
+<p class="cc-lede">A lights up when two bits differ. B needs to hear when they agree. Add a neighbour and watch the empty socket ask for help.</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<canvas id="board" width="1440" height="880" aria-label="Two beetles, a translation socket and the neighbours it asks"></canvas>
+<div id="caption"><div id="score" aria-live="polite"></div><div class="cc-row"><button class="cc-btn" id="pause">Pause</button><button class="cc-btn" id="step">Step</button><span id="event"></span></div></div>
+</div>
+<div class="cc-side">
+<div class="cc-row" id="bits"></div>
+<p id="goal"></p>
+<section><h2>Invite a neighbour</h2>
+<div class="cc-row"><select id="kind" aria-label="New neighbour">
+<option value="10">Flipper · 10</option><option value="11">False offer · 11</option><option value="01">Echo · 01</option><option value="twin">Twin flipper · 10</option><option value="helper">Handmade helper · 10</option></select>
+<button class="cc-btn primary" id="add">Add</button></div>
+<div id="residents"></div>
+<p id="binding"></p>
+<div class="cc-row"><button class="cc-btn" id="cut">Cut bond</button><button class="cc-btn" id="search">Ask again</button>
+<button class="cc-btn" id="talk" aria-pressed="true">Messages on</button></div>
+<label>Price per message <output id="rate"></output> <input type="range" min="0" max="40" value="1" id="price"></label>
+</section>
+<section><h2>Look inside</h2>
+<div class="cc-row"><label for="lens">View</label><select id="lens"></select></div>
+<div id="description"></div>
+<details open><summary>Last exchange</summary><ol id="trace"></ol></details>
+</section>
+<section><h2>Grow a copy</h2>
+<p>Compile a bond, remove its neighbours, then regrow the saved tree. Try the copy as one neighbour in a larger colony.</p>
+<div class="cc-row"><button class="cc-btn" id="compile">Compile</button><button class="cc-btn" id="grow">Regrow</button><button class="cc-btn" id="expand">Expand</button><button class="cc-btn" id="reuse">Join larger colony</button></div>
+<div id="copy" aria-live="polite"></div><pre id="tree"></pre>
+</section>
+<div class="cc-note">These tiny genomes are truth tables. Read a pair of digits as replies to 0 and 1. People supplied the rules for asking and testing. <a href="lab.html">Try a misleading offer in the lab.</a></div>
+<div><button class="cc-btn" id="reset">Start over</button></div>
+</div></div></main>
+<script src="../style/pyro.js"></script><script src="colony.js"></script><script src="view.js"></script>
+<script src="../style/pin.js" data-pin=".cc-stage"></script></body></html>

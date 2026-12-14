@@ -1,0 +1,109 @@
+{
+  "value": 1,
+  "goal": 1,
+  "link": "M",
+  "cost": 3,
+  "events": [
+    {
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        0
+      ],
+      "output": 0,
+      "cost": 0
+    },
+    {
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "epoch": 0,
+      "tick": 2,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "epoch": 0,
+      "tick": 2,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 2
+    },
+    {
+      "epoch": 0,
+      "tick": 3,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "epoch": 0,
+      "tick": 3,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 3
+    },
+    {
+      "epoch": 0,
+      "tick": 3,
+      "kind": "bind",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 3
+    }
+  ],
+  "genome": [
+    "0111",
+    [
+      "11",
+      [
+        "0110",
+        "x",
+        "y"
+      ]
+    ],
+    "z"
+  ],
+  "vector": "11111111"
+}
