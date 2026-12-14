@@ -1,0 +1,3657 @@
+[
+  {
+    "name": "known",
+    "descriptor": {
+      "version": 1,
+      "entry": "loop",
+      "description": "Smooth feedback with cubic braking. All ports are scalar.",
+      "modules": {
+        "loop": {
+          "inputs": {
+            "pulse": "scalar",
+            "gain": "scalar"
+          },
+          "parameters": {
+            "brake": "-1/4"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                {
+                  "from": "state.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "slow": {
+              "op": "mul",
+              "inputs": [
+                "square.out",
+                {
+                  "value": {
+                    "param": "brake"
+                  }
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "@gain",
+                "slow.out"
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                "factor.out"
+              ]
+            },
+            "state": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@pulse"
+              ]
+            }
+          },
+          "outputs": {
+            "reading": {
+              "type": "scalar",
+              "source": "state.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "weak",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "9/10"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": 1
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 1,
+              "port": "reading",
+              "equals": "13/20"
+            }
+          ]
+        },
+        {
+          "name": "strong",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "29/25"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "reading",
+              "equals": "4/5"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "pulse": "pulse",
+      "constants": {
+        "gain": "29/25"
+      },
+      "output": "reading",
+      "radius": "2/5",
+      "starts": [
+        "1/1000",
+        "1/1000000000000",
+        0,
+        "-1/10"
+      ]
+    },
+    "report": {
+      "map": "-x**3/4 + 29*x/25",
+      "readout": "x",
+      "radius": "2/5",
+      "fixed": [
+        {
+          "state": "-4/5",
+          "reading": "-4/5",
+          "restoring": true,
+          "slope": "17/25"
+        },
+        {
+          "state": "0",
+          "reading": "0",
+          "restoring": false,
+          "slope": "29/25"
+        },
+        {
+          "state": "4/5",
+          "reading": "4/5",
+          "restoring": true,
+          "slope": "17/25"
+        }
+      ],
+      "restoring": 2,
+      "distinguishable": 2,
+      "separated_readings": [
+        "-4/5",
+        "4/5"
+      ],
+      "predictions": [
+        {
+          "pulse": "1/1000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            42,
+            42
+          ]
+        },
+        {
+          "pulse": "1/1000000000000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            181,
+            181
+          ]
+        },
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        },
+        {
+          "pulse": "-1/10",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            10,
+            11
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "weak",
+    "descriptor": {
+      "version": 1,
+      "entry": "loop",
+      "description": "Smooth feedback with cubic braking. All ports are scalar.",
+      "modules": {
+        "loop": {
+          "inputs": {
+            "pulse": "scalar",
+            "gain": "scalar"
+          },
+          "parameters": {
+            "brake": "-1/4"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                {
+                  "from": "state.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "slow": {
+              "op": "mul",
+              "inputs": [
+                "square.out",
+                {
+                  "value": {
+                    "param": "brake"
+                  }
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "@gain",
+                "slow.out"
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                "factor.out"
+              ]
+            },
+            "state": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@pulse"
+              ]
+            }
+          },
+          "outputs": {
+            "reading": {
+              "type": "scalar",
+              "source": "state.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "weak",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "9/10"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": 1
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 1,
+              "port": "reading",
+              "equals": "13/20"
+            }
+          ]
+        },
+        {
+          "name": "strong",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "29/25"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "reading",
+              "equals": "4/5"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "pulse": "pulse",
+      "constants": {
+        "gain": "9/10"
+      },
+      "output": "reading",
+      "radius": "1/40",
+      "starts": [
+        "1/10000",
+        "-19/20",
+        0,
+        "-456819/1000000",
+        "-390236/1000000",
+        "437091/1000000",
+        "907444/1000000",
+        "434624/1000000",
+        "681926/1000000",
+        "781188/1000000",
+        "866461/1000000",
+        "430268/1000000",
+        "274559/1000000",
+        "-807895/1000000",
+        "961495/1000000",
+        "295655/1000000",
+        "395514/1000000",
+        "765635/1000000",
+        "566167/1000000",
+        "-321040/1000000",
+        "66321/1000000",
+        "300297/1000000",
+        "674870/1000000",
+        "-982216/1000000",
+        "-444399/1000000",
+        "-675391/1000000",
+        "724192/1000000"
+      ]
+    },
+    "report": {
+      "map": "-x**3/4 + 9*x/10",
+      "readout": "x",
+      "radius": "1/40",
+      "fixed": [
+        {
+          "state": "0",
+          "reading": "0",
+          "restoring": true,
+          "slope": "9/10"
+        }
+      ],
+      "restoring": 1,
+      "distinguishable": 1,
+      "separated_readings": [
+        "0"
+      ],
+      "predictions": [
+        {
+          "pulse": "1/10000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-19/20",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            29
+          ]
+        },
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-456819/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            26,
+            26
+          ]
+        },
+        {
+          "pulse": "-97559/250000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            25,
+            25
+          ]
+        },
+        {
+          "pulse": "437091/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            25,
+            26
+          ]
+        },
+        {
+          "pulse": "226861/250000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            29
+          ]
+        },
+        {
+          "pulse": "6791/15625",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            25,
+            26
+          ]
+        },
+        {
+          "pulse": "340963/500000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            27,
+            28
+          ]
+        },
+        {
+          "pulse": "195297/250000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            28
+          ]
+        },
+        {
+          "pulse": "866461/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            29
+          ]
+        },
+        {
+          "pulse": "107567/250000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            25,
+            26
+          ]
+        },
+        {
+          "pulse": "274559/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            22,
+            22
+          ]
+        },
+        {
+          "pulse": "-161579/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            28
+          ]
+        },
+        {
+          "pulse": "192299/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            29
+          ]
+        },
+        {
+          "pulse": "59131/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            23,
+            23
+          ]
+        },
+        {
+          "pulse": "197757/500000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            25,
+            25
+          ]
+        },
+        {
+          "pulse": "153127/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            28
+          ]
+        },
+        {
+          "pulse": "566167/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            27,
+            27
+          ]
+        },
+        {
+          "pulse": "-4013/12500",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            23,
+            24
+          ]
+        },
+        {
+          "pulse": "66321/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            10,
+            10
+          ]
+        },
+        {
+          "pulse": "300297/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            23,
+            23
+          ]
+        },
+        {
+          "pulse": "67487/100000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            27,
+            28
+          ]
+        },
+        {
+          "pulse": "-122777/125000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            29
+          ]
+        },
+        {
+          "pulse": "-444399/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            26,
+            26
+          ]
+        },
+        {
+          "pulse": "-675391/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            27,
+            28
+          ]
+        },
+        {
+          "pulse": "22631/31250",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            28,
+            28
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "critical",
+    "descriptor": {
+      "version": 1,
+      "entry": "loop",
+      "description": "Smooth feedback with cubic braking. All ports are scalar.",
+      "modules": {
+        "loop": {
+          "inputs": {
+            "pulse": "scalar",
+            "gain": "scalar"
+          },
+          "parameters": {
+            "brake": "-1/4"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                {
+                  "from": "state.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "slow": {
+              "op": "mul",
+              "inputs": [
+                "square.out",
+                {
+                  "value": {
+                    "param": "brake"
+                  }
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "@gain",
+                "slow.out"
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                "factor.out"
+              ]
+            },
+            "state": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@pulse"
+              ]
+            }
+          },
+          "outputs": {
+            "reading": {
+              "type": "scalar",
+              "source": "state.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "weak",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "9/10"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": 1
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 1,
+              "port": "reading",
+              "equals": "13/20"
+            }
+          ]
+        },
+        {
+          "name": "strong",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "29/25"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "reading",
+              "equals": "4/5"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "pulse": "pulse",
+      "constants": {
+        "gain": 1
+      },
+      "output": "reading",
+      "radius": "1/40",
+      "starts": [
+        "1/10000",
+        "-19/20",
+        0,
+        "-456819/1000000",
+        "-390236/1000000",
+        "437091/1000000",
+        "907444/1000000",
+        "434624/1000000",
+        "681926/1000000",
+        "781188/1000000",
+        "866461/1000000",
+        "430268/1000000",
+        "274559/1000000",
+        "-807895/1000000",
+        "961495/1000000",
+        "295655/1000000",
+        "395514/1000000",
+        "765635/1000000",
+        "566167/1000000",
+        "-321040/1000000",
+        "66321/1000000",
+        "300297/1000000",
+        "674870/1000000",
+        "-982216/1000000",
+        "-444399/1000000",
+        "-675391/1000000",
+        "724192/1000000"
+      ]
+    },
+    "report": {
+      "map": "-x**3/4 + x",
+      "readout": "x",
+      "radius": "1/40",
+      "fixed": [
+        {
+          "state": "0",
+          "reading": "0",
+          "restoring": true,
+          "slope": "1"
+        }
+      ],
+      "restoring": 1,
+      "distinguishable": 1,
+      "separated_readings": [
+        "0"
+      ],
+      "predictions": [
+        {
+          "pulse": "1/10000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-19/20",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3191,
+            3195
+          ]
+        },
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-456819/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3185,
+            3188
+          ]
+        },
+        {
+          "pulse": "-97559/250000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3182,
+            3185
+          ]
+        },
+        {
+          "pulse": "437091/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3184,
+            3187
+          ]
+        },
+        {
+          "pulse": "226861/250000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3190,
+            3195
+          ]
+        },
+        {
+          "pulse": "6791/15625",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3184,
+            3187
+          ]
+        },
+        {
+          "pulse": "340963/500000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3189,
+            3193
+          ]
+        },
+        {
+          "pulse": "195297/250000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3190,
+            3194
+          ]
+        },
+        {
+          "pulse": "866461/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3190,
+            3194
+          ]
+        },
+        {
+          "pulse": "107567/250000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3184,
+            3187
+          ]
+        },
+        {
+          "pulse": "274559/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3169,
+            3172
+          ]
+        },
+        {
+          "pulse": "-161579/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3190,
+            3194
+          ]
+        },
+        {
+          "pulse": "192299/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3191,
+            3195
+          ]
+        },
+        {
+          "pulse": "59131/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3172,
+            3175
+          ]
+        },
+        {
+          "pulse": "197757/500000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3182,
+            3185
+          ]
+        },
+        {
+          "pulse": "153127/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3190,
+            3194
+          ]
+        },
+        {
+          "pulse": "566167/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3188,
+            3191
+          ]
+        },
+        {
+          "pulse": "-4013/12500",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3176,
+            3179
+          ]
+        },
+        {
+          "pulse": "66321/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            2744,
+            2745
+          ]
+        },
+        {
+          "pulse": "300297/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3173,
+            3176
+          ]
+        },
+        {
+          "pulse": "67487/100000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3189,
+            3193
+          ]
+        },
+        {
+          "pulse": "-122777/125000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3191,
+            3195
+          ]
+        },
+        {
+          "pulse": "-444399/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3184,
+            3188
+          ]
+        },
+        {
+          "pulse": "-675391/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3189,
+            3193
+          ]
+        },
+        {
+          "pulse": "22631/31250",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            3190,
+            3193
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "slow",
+    "descriptor": {
+      "version": 1,
+      "entry": "loop",
+      "description": "Smooth feedback with cubic braking. All ports are scalar.",
+      "modules": {
+        "loop": {
+          "inputs": {
+            "pulse": "scalar",
+            "gain": "scalar"
+          },
+          "parameters": {
+            "brake": "-1/4"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                {
+                  "from": "state.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "slow": {
+              "op": "mul",
+              "inputs": [
+                "square.out",
+                {
+                  "value": {
+                    "param": "brake"
+                  }
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "@gain",
+                "slow.out"
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                "factor.out"
+              ]
+            },
+            "state": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@pulse"
+              ]
+            }
+          },
+          "outputs": {
+            "reading": {
+              "type": "scalar",
+              "source": "state.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "weak",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "9/10"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": 1
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 1,
+              "port": "reading",
+              "equals": "13/20"
+            }
+          ]
+        },
+        {
+          "name": "strong",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "29/25"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "reading",
+              "equals": "4/5"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "pulse": "pulse",
+      "constants": {
+        "gain": "101/100"
+      },
+      "output": "reading",
+      "radius": "1/40",
+      "starts": [
+        "1/10000",
+        "-19/20",
+        0,
+        "-456819/1000000",
+        "-390236/1000000",
+        "437091/1000000",
+        "907444/1000000",
+        "434624/1000000",
+        "681926/1000000",
+        "781188/1000000",
+        "866461/1000000",
+        "430268/1000000",
+        "274559/1000000",
+        "-807895/1000000",
+        "961495/1000000",
+        "295655/1000000",
+        "395514/1000000",
+        "765635/1000000",
+        "566167/1000000",
+        "-321040/1000000",
+        "66321/1000000",
+        "300297/1000000",
+        "674870/1000000",
+        "-982216/1000000",
+        "-444399/1000000",
+        "-675391/1000000",
+        "724192/1000000"
+      ]
+    },
+    "report": {
+      "map": "-x**3/4 + 101*x/100",
+      "readout": "x",
+      "radius": "1/40",
+      "fixed": [
+        {
+          "state": "-1/5",
+          "reading": "-1/5",
+          "restoring": true,
+          "slope": "49/50"
+        },
+        {
+          "state": "0",
+          "reading": "0",
+          "restoring": false,
+          "slope": "101/100"
+        },
+        {
+          "state": "1/5",
+          "reading": "1/5",
+          "restoring": true,
+          "slope": "49/50"
+        }
+      ],
+      "restoring": 2,
+      "distinguishable": 2,
+      "separated_readings": [
+        "-1/5",
+        "1/5"
+      ],
+      "predictions": [
+        {
+          "pulse": "1/10000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            822,
+            823
+          ]
+        },
+        {
+          "pulse": "-19/20",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            73,
+            74
+          ]
+        },
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        },
+        {
+          "pulse": "-456819/1000000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            66,
+            66
+          ]
+        },
+        {
+          "pulse": "-97559/250000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            62,
+            62
+          ]
+        },
+        {
+          "pulse": "437091/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            65,
+            65
+          ]
+        },
+        {
+          "pulse": "226861/250000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            73,
+            74
+          ]
+        },
+        {
+          "pulse": "6791/15625",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            65,
+            65
+          ]
+        },
+        {
+          "pulse": "340963/500000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            71,
+            72
+          ]
+        },
+        {
+          "pulse": "195297/250000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            72,
+            73
+          ]
+        },
+        {
+          "pulse": "866461/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            73,
+            73
+          ]
+        },
+        {
+          "pulse": "107567/250000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            65,
+            65
+          ]
+        },
+        {
+          "pulse": "274559/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            40,
+            40
+          ]
+        },
+        {
+          "pulse": "-161579/200000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            72,
+            73
+          ]
+        },
+        {
+          "pulse": "192299/200000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            73,
+            74
+          ]
+        },
+        {
+          "pulse": "59131/200000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            47,
+            47
+          ]
+        },
+        {
+          "pulse": "197757/500000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            62,
+            62
+          ]
+        },
+        {
+          "pulse": "153127/200000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            72,
+            73
+          ]
+        },
+        {
+          "pulse": "566167/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            70,
+            70
+          ]
+        },
+        {
+          "pulse": "-4013/12500",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            53,
+            53
+          ]
+        },
+        {
+          "pulse": "66321/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            164,
+            164
+          ]
+        },
+        {
+          "pulse": "300297/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            48,
+            48
+          ]
+        },
+        {
+          "pulse": "67487/100000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            71,
+            72
+          ]
+        },
+        {
+          "pulse": "-122777/125000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            73,
+            74
+          ]
+        },
+        {
+          "pulse": "-444399/1000000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            65,
+            66
+          ]
+        },
+        {
+          "pulse": "-675391/1000000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            71,
+            72
+          ]
+        },
+        {
+          "pulse": "22631/31250",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            72,
+            72
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "fast",
+    "descriptor": {
+      "version": 1,
+      "entry": "loop",
+      "description": "Smooth feedback with cubic braking. All ports are scalar.",
+      "modules": {
+        "loop": {
+          "inputs": {
+            "pulse": "scalar",
+            "gain": "scalar"
+          },
+          "parameters": {
+            "brake": "-1/4"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                {
+                  "from": "state.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "slow": {
+              "op": "mul",
+              "inputs": [
+                "square.out",
+                {
+                  "value": {
+                    "param": "brake"
+                  }
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "@gain",
+                "slow.out"
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                "factor.out"
+              ]
+            },
+            "state": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@pulse"
+              ]
+            }
+          },
+          "outputs": {
+            "reading": {
+              "type": "scalar",
+              "source": "state.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "weak",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "9/10"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": 1
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 1,
+              "port": "reading",
+              "equals": "13/20"
+            }
+          ]
+        },
+        {
+          "name": "strong",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "29/25"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "reading",
+              "equals": "4/5"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "pulse": "pulse",
+      "constants": {
+        "gain": "121/100"
+      },
+      "output": "reading",
+      "radius": "1/40",
+      "starts": [
+        "1/10000",
+        "-19/20",
+        0,
+        "-456819/1000000",
+        "-390236/1000000",
+        "437091/1000000",
+        "907444/1000000",
+        "434624/1000000",
+        "681926/1000000",
+        "781188/1000000",
+        "866461/1000000",
+        "430268/1000000",
+        "274559/1000000",
+        "-807895/1000000",
+        "961495/1000000",
+        "295655/1000000",
+        "395514/1000000",
+        "765635/1000000",
+        "566167/1000000",
+        "-321040/1000000",
+        "66321/1000000",
+        "300297/1000000",
+        "674870/1000000",
+        "-982216/1000000",
+        "-444399/1000000",
+        "-675391/1000000",
+        "724192/1000000"
+      ]
+    },
+    "report": {
+      "map": "-x**3/4 + 121*x/100",
+      "readout": "x",
+      "radius": "1/40",
+      "fixed": [
+        {
+          "state": "-sqrt(21)/5",
+          "reading": "-sqrt(21)/5",
+          "restoring": true,
+          "slope": "29/50"
+        },
+        {
+          "state": "0",
+          "reading": "0",
+          "restoring": false,
+          "slope": "121/100"
+        },
+        {
+          "state": "sqrt(21)/5",
+          "reading": "sqrt(21)/5",
+          "restoring": true,
+          "slope": "29/50"
+        }
+      ],
+      "restoring": 2,
+      "distinguishable": 2,
+      "separated_readings": [
+        "-sqrt(21)/5",
+        "sqrt(21)/5"
+      ],
+      "predictions": [
+        {
+          "pulse": "1/10000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            53,
+            54
+          ]
+        },
+        {
+          "pulse": "-19/20",
+          "limit": -0.916515138991168,
+          "reading": -0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            1,
+            1
+          ]
+        },
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        },
+        {
+          "pulse": "-456819/1000000",
+          "limit": -0.916515138991168,
+          "reading": -0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            9,
+            9
+          ]
+        },
+        {
+          "pulse": "-97559/250000",
+          "limit": -0.916515138991168,
+          "reading": -0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            10,
+            10
+          ]
+        },
+        {
+          "pulse": "437091/1000000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            9,
+            10
+          ]
+        },
+        {
+          "pulse": "226861/250000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "6791/15625",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            9,
+            10
+          ]
+        },
+        {
+          "pulse": "340963/500000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            6,
+            6
+          ]
+        },
+        {
+          "pulse": "195297/250000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            4,
+            4
+          ]
+        },
+        {
+          "pulse": "866461/1000000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            2,
+            2
+          ]
+        },
+        {
+          "pulse": "107567/250000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            9,
+            10
+          ]
+        },
+        {
+          "pulse": "274559/1000000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            12,
+            12
+          ]
+        },
+        {
+          "pulse": "-161579/200000",
+          "limit": -0.916515138991168,
+          "reading": -0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            4,
+            4
+          ]
+        },
+        {
+          "pulse": "192299/200000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            1,
+            2
+          ]
+        },
+        {
+          "pulse": "59131/200000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            11,
+            12
+          ]
+        },
+        {
+          "pulse": "197757/500000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            10,
+            10
+          ]
+        },
+        {
+          "pulse": "153127/200000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            4,
+            5
+          ]
+        },
+        {
+          "pulse": "566167/1000000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            7,
+            8
+          ]
+        },
+        {
+          "pulse": "-4013/12500",
+          "limit": -0.916515138991168,
+          "reading": -0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            11,
+            11
+          ]
+        },
+        {
+          "pulse": "66321/1000000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            19,
+            20
+          ]
+        },
+        {
+          "pulse": "300297/1000000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            11,
+            12
+          ]
+        },
+        {
+          "pulse": "67487/100000",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            6,
+            6
+          ]
+        },
+        {
+          "pulse": "-122777/125000",
+          "limit": -0.916515138991168,
+          "reading": -0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            2,
+            2
+          ]
+        },
+        {
+          "pulse": "-444399/1000000",
+          "limit": -0.916515138991168,
+          "reading": -0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            9,
+            9
+          ]
+        },
+        {
+          "pulse": "-675391/1000000",
+          "limit": -0.916515138991168,
+          "reading": -0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            6,
+            6
+          ]
+        },
+        {
+          "pulse": "22631/31250",
+          "limit": 0.916515138991168,
+          "reading": 0.916515138991168,
+          "restoring": true,
+          "ticks": [
+            5,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "coarse",
+    "descriptor": {
+      "version": 1,
+      "entry": "loop",
+      "description": "Smooth feedback with cubic braking. All ports are scalar.",
+      "modules": {
+        "loop": {
+          "inputs": {
+            "pulse": "scalar",
+            "gain": "scalar"
+          },
+          "parameters": {
+            "brake": "-1/4"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                {
+                  "from": "state.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "slow": {
+              "op": "mul",
+              "inputs": [
+                "square.out",
+                {
+                  "value": {
+                    "param": "brake"
+                  }
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "@gain",
+                "slow.out"
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                "factor.out"
+              ]
+            },
+            "state": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@pulse"
+              ]
+            }
+          },
+          "outputs": {
+            "reading": {
+              "type": "scalar",
+              "source": "state.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "weak",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "9/10"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": 1
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 1,
+              "port": "reading",
+              "equals": "13/20"
+            }
+          ]
+        },
+        {
+          "name": "strong",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "29/25"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "reading",
+              "equals": "4/5"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "pulse": "pulse",
+      "constants": {
+        "gain": "101/100"
+      },
+      "output": "reading",
+      "radius": "1/4",
+      "starts": [
+        "1/10000",
+        "-19/20",
+        0,
+        "-456819/1000000",
+        "-390236/1000000",
+        "437091/1000000",
+        "907444/1000000",
+        "434624/1000000",
+        "681926/1000000",
+        "781188/1000000",
+        "866461/1000000",
+        "430268/1000000",
+        "274559/1000000",
+        "-807895/1000000",
+        "961495/1000000",
+        "295655/1000000",
+        "395514/1000000",
+        "765635/1000000",
+        "566167/1000000",
+        "-321040/1000000",
+        "66321/1000000",
+        "300297/1000000",
+        "674870/1000000",
+        "-982216/1000000",
+        "-444399/1000000",
+        "-675391/1000000",
+        "724192/1000000"
+      ]
+    },
+    "report": {
+      "map": "-x**3/4 + 101*x/100",
+      "readout": "x",
+      "radius": "1/4",
+      "fixed": [
+        {
+          "state": "-1/5",
+          "reading": "-1/5",
+          "restoring": true,
+          "slope": "49/50"
+        },
+        {
+          "state": "0",
+          "reading": "0",
+          "restoring": false,
+          "slope": "101/100"
+        },
+        {
+          "state": "1/5",
+          "reading": "1/5",
+          "restoring": true,
+          "slope": "49/50"
+        }
+      ],
+      "restoring": 2,
+      "distinguishable": 1,
+      "separated_readings": [
+        "-1/5"
+      ],
+      "predictions": [
+        {
+          "pulse": "1/10000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-19/20",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            8,
+            8
+          ]
+        },
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        },
+        {
+          "pulse": "-456819/1000000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            1,
+            1
+          ]
+        },
+        {
+          "pulse": "-97559/250000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "437091/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "226861/250000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            7,
+            8
+          ]
+        },
+        {
+          "pulse": "6791/15625",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "340963/500000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            6,
+            6
+          ]
+        },
+        {
+          "pulse": "195297/250000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            7,
+            7
+          ]
+        },
+        {
+          "pulse": "866461/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            7,
+            8
+          ]
+        },
+        {
+          "pulse": "107567/250000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "274559/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-161579/200000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            7,
+            8
+          ]
+        },
+        {
+          "pulse": "192299/200000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            8,
+            8
+          ]
+        },
+        {
+          "pulse": "59131/200000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "197757/500000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "153127/200000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            7,
+            7
+          ]
+        },
+        {
+          "pulse": "566167/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            4,
+            4
+          ]
+        },
+        {
+          "pulse": "-4013/12500",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "66321/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "300297/1000000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "67487/100000",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            6,
+            6
+          ]
+        },
+        {
+          "pulse": "-122777/125000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            8,
+            8
+          ]
+        },
+        {
+          "pulse": "-444399/1000000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-675391/1000000",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": true,
+          "ticks": [
+            6,
+            6
+          ]
+        },
+        {
+          "pulse": "22631/31250",
+          "limit": 0.2,
+          "reading": 0.2,
+          "restoring": true,
+          "ticks": [
+            7,
+            7
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "neutral",
+    "descriptor": {
+      "version": 1,
+      "entry": "loop",
+      "description": "Smooth feedback with cubic braking. All ports are scalar.",
+      "modules": {
+        "loop": {
+          "inputs": {
+            "pulse": "scalar",
+            "gain": "scalar"
+          },
+          "parameters": {
+            "brake": "-1/4"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                {
+                  "from": "state.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "slow": {
+              "op": "mul",
+              "inputs": [
+                "square.out",
+                {
+                  "value": {
+                    "param": "brake"
+                  }
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "@gain",
+                "slow.out"
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "state.out",
+                  "delay": 1
+                },
+                "factor.out"
+              ]
+            },
+            "state": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@pulse"
+              ]
+            }
+          },
+          "outputs": {
+            "reading": {
+              "type": "scalar",
+              "source": "state.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "weak",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "9/10"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": 1
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 1,
+              "port": "reading",
+              "equals": "13/20"
+            }
+          ]
+        },
+        {
+          "name": "strong",
+          "ticks": 4,
+          "inputs": {
+            "gain": {
+              "default": "29/25"
+            },
+            "pulse": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "reading",
+              "equals": "4/5"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "pulse": "pulse",
+      "constants": {
+        "gain": 1
+      },
+      "output": "reading",
+      "radius": "2/5",
+      "starts": [
+        0,
+        "-1/5",
+        "3/4"
+      ],
+      "parameters": {
+        "brake": 0
+      }
+    },
+    "report": {
+      "map": "x",
+      "readout": "x",
+      "radius": "2/5",
+      "fixed": "continuum",
+      "restoring": 0,
+      "distinguishable": 0,
+      "separated_readings": [],
+      "predictions": [
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        },
+        {
+          "pulse": "-1/5",
+          "limit": -0.2,
+          "reading": -0.2,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        },
+        {
+          "pulse": "3/4",
+          "limit": 0.75,
+          "reading": 0.75,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        }
+      ]
+    }
+  },
+  {
+    "name": "signed",
+    "descriptor": {
+      "version": 1,
+      "entry": "cell",
+      "modules": {
+        "cell": {
+          "inputs": {
+            "kick": "scalar"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "value.out",
+                  "delay": 1
+                },
+                {
+                  "from": "value.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "inner": {
+              "op": "add",
+              "inputs": [
+                "square.out",
+                {
+                  "value": "-9/100"
+                }
+              ]
+            },
+            "outer": {
+              "op": "add",
+              "inputs": [
+                "square.out",
+                {
+                  "value": "-16/25"
+                }
+              ]
+            },
+            "product": {
+              "op": "mul",
+              "inputs": [
+                "inner.out",
+                "outer.out"
+              ]
+            },
+            "brake": {
+              "op": "mul",
+              "inputs": [
+                "product.out",
+                {
+                  "value": "-1/5"
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "brake.out",
+                {
+                  "value": 1
+                }
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                "factor.out",
+                {
+                  "from": "value.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "value": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@kick"
+              ]
+            },
+            "magnitude_squared": {
+              "op": "mul",
+              "inputs": [
+                "value.out",
+                "value.out"
+              ]
+            }
+          },
+          "outputs": {
+            "signed": {
+              "type": "scalar",
+              "source": "value.out"
+            },
+            "power": {
+              "type": "scalar",
+              "source": "magnitude_squared.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "rest",
+          "ticks": 4,
+          "inputs": {
+            "kick": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "signed",
+              "equals": "4/5"
+            },
+            {
+              "tick": 3,
+              "port": "power",
+              "equals": "16/25"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "constants": {},
+      "pulse": "kick",
+      "output": "signed",
+      "radius": "1/40",
+      "starts": [
+        "2999/10000",
+        "3001/10000",
+        "-3001/10000",
+        "3/10",
+        0,
+        "-456819/1000000",
+        "-390236/1000000",
+        "437091/1000000",
+        "907444/1000000",
+        "434624/1000000",
+        "681926/1000000",
+        "781188/1000000",
+        "866461/1000000",
+        "430268/1000000",
+        "274559/1000000",
+        "-807895/1000000",
+        "961495/1000000",
+        "295655/1000000",
+        "395514/1000000",
+        "765635/1000000",
+        "566167/1000000",
+        "-321040/1000000",
+        "66321/1000000",
+        "300297/1000000",
+        "674870/1000000",
+        "-982216/1000000",
+        "-444399/1000000",
+        "-675391/1000000",
+        "724192/1000000"
+      ]
+    },
+    "report": {
+      "map": "-x**5/5 + 73*x**3/500 + 3089*x/3125",
+      "readout": "x",
+      "radius": "1/40",
+      "fixed": [
+        {
+          "state": "-4/5",
+          "reading": "-4/5",
+          "restoring": true,
+          "slope": "537/625"
+        },
+        {
+          "state": "-3/10",
+          "reading": "-3/10",
+          "restoring": false,
+          "slope": "5099/5000"
+        },
+        {
+          "state": "0",
+          "reading": "0",
+          "restoring": true,
+          "slope": "3089/3125"
+        },
+        {
+          "state": "3/10",
+          "reading": "3/10",
+          "restoring": false,
+          "slope": "5099/5000"
+        },
+        {
+          "state": "4/5",
+          "reading": "4/5",
+          "restoring": true,
+          "slope": "537/625"
+        }
+      ],
+      "restoring": 3,
+      "distinguishable": 3,
+      "separated_readings": [
+        "-4/5",
+        "0",
+        "4/5"
+      ],
+      "predictions": [
+        {
+          "pulse": "2999/10000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            586,
+            587
+          ]
+        },
+        {
+          "pulse": "3001/10000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            397,
+            398
+          ]
+        },
+        {
+          "pulse": "-3001/10000",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            397,
+            398
+          ]
+        },
+        {
+          "pulse": "3/10",
+          "limit": 0.3,
+          "reading": 0.3,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        },
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-456819/1000000",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            45,
+            45
+          ]
+        },
+        {
+          "pulse": "-97559/250000",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            65,
+            66
+          ]
+        },
+        {
+          "pulse": "437091/1000000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            49,
+            50
+          ]
+        },
+        {
+          "pulse": "226861/250000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            7,
+            8
+          ]
+        },
+        {
+          "pulse": "6791/15625",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            50,
+            51
+          ]
+        },
+        {
+          "pulse": "340963/500000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            15,
+            15
+          ]
+        },
+        {
+          "pulse": "195297/250000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "866461/1000000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            6,
+            6
+          ]
+        },
+        {
+          "pulse": "107567/250000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            51,
+            52
+          ]
+        },
+        {
+          "pulse": "274559/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            299,
+            299
+          ]
+        },
+        {
+          "pulse": "-161579/200000",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "192299/200000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            9,
+            9
+          ]
+        },
+        {
+          "pulse": "59131/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            393,
+            394
+          ]
+        },
+        {
+          "pulse": "197757/500000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            63,
+            63
+          ]
+        },
+        {
+          "pulse": "153127/200000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            3,
+            3
+          ]
+        },
+        {
+          "pulse": "566167/1000000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            28,
+            28
+          ]
+        },
+        {
+          "pulse": "-4013/12500",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            128,
+            129
+          ]
+        },
+        {
+          "pulse": "66321/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            87,
+            87
+          ]
+        },
+        {
+          "pulse": "300297/1000000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            341,
+            343
+          ]
+        },
+        {
+          "pulse": "67487/100000",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            16,
+            16
+          ]
+        },
+        {
+          "pulse": "-122777/125000",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            9,
+            10
+          ]
+        },
+        {
+          "pulse": "-444399/1000000",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            48,
+            48
+          ]
+        },
+        {
+          "pulse": "-675391/1000000",
+          "limit": -0.8,
+          "reading": -0.8,
+          "restoring": true,
+          "ticks": [
+            16,
+            16
+          ]
+        },
+        {
+          "pulse": "22631/31250",
+          "limit": 0.8,
+          "reading": 0.8,
+          "restoring": true,
+          "ticks": [
+            10,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "power",
+    "descriptor": {
+      "version": 1,
+      "entry": "cell",
+      "modules": {
+        "cell": {
+          "inputs": {
+            "kick": "scalar"
+          },
+          "nodes": {
+            "square": {
+              "op": "mul",
+              "inputs": [
+                {
+                  "from": "value.out",
+                  "delay": 1
+                },
+                {
+                  "from": "value.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "inner": {
+              "op": "add",
+              "inputs": [
+                "square.out",
+                {
+                  "value": "-9/100"
+                }
+              ]
+            },
+            "outer": {
+              "op": "add",
+              "inputs": [
+                "square.out",
+                {
+                  "value": "-16/25"
+                }
+              ]
+            },
+            "product": {
+              "op": "mul",
+              "inputs": [
+                "inner.out",
+                "outer.out"
+              ]
+            },
+            "brake": {
+              "op": "mul",
+              "inputs": [
+                "product.out",
+                {
+                  "value": "-1/5"
+                }
+              ]
+            },
+            "factor": {
+              "op": "add",
+              "inputs": [
+                "brake.out",
+                {
+                  "value": 1
+                }
+              ]
+            },
+            "echo": {
+              "op": "mul",
+              "inputs": [
+                "factor.out",
+                {
+                  "from": "value.out",
+                  "delay": 1
+                }
+              ]
+            },
+            "value": {
+              "op": "add",
+              "inputs": [
+                "echo.out",
+                "@kick"
+              ]
+            },
+            "magnitude_squared": {
+              "op": "mul",
+              "inputs": [
+                "value.out",
+                "value.out"
+              ]
+            }
+          },
+          "outputs": {
+            "signed": {
+              "type": "scalar",
+              "source": "value.out"
+            },
+            "power": {
+              "type": "scalar",
+              "source": "magnitude_squared.out"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "name": "rest",
+          "ticks": 4,
+          "inputs": {
+            "kick": {
+              "default": 0,
+              "at": {
+                "0": "4/5"
+              }
+            }
+          },
+          "checks": [
+            {
+              "tick": 3,
+              "port": "signed",
+              "equals": "4/5"
+            },
+            {
+              "tick": 3,
+              "port": "power",
+              "equals": "16/25"
+            }
+          ]
+        }
+      ]
+    },
+    "observer": {
+      "constants": {},
+      "pulse": "kick",
+      "output": "power",
+      "radius": "1/40",
+      "starts": [
+        "2999/10000",
+        "3001/10000",
+        "-3001/10000",
+        "3/10",
+        0,
+        "-456819/1000000",
+        "-390236/1000000",
+        "437091/1000000",
+        "907444/1000000",
+        "434624/1000000",
+        "681926/1000000",
+        "781188/1000000",
+        "866461/1000000",
+        "430268/1000000",
+        "274559/1000000",
+        "-807895/1000000",
+        "961495/1000000",
+        "295655/1000000",
+        "395514/1000000",
+        "765635/1000000",
+        "566167/1000000",
+        "-321040/1000000",
+        "66321/1000000",
+        "300297/1000000",
+        "674870/1000000",
+        "-982216/1000000",
+        "-444399/1000000",
+        "-675391/1000000",
+        "724192/1000000"
+      ]
+    },
+    "report": {
+      "map": "-x**5/5 + 73*x**3/500 + 3089*x/3125",
+      "readout": "x**2",
+      "radius": "1/40",
+      "fixed": [
+        {
+          "state": "-4/5",
+          "reading": "16/25",
+          "restoring": true,
+          "slope": "537/625"
+        },
+        {
+          "state": "-3/10",
+          "reading": "9/100",
+          "restoring": false,
+          "slope": "5099/5000"
+        },
+        {
+          "state": "0",
+          "reading": "0",
+          "restoring": true,
+          "slope": "3089/3125"
+        },
+        {
+          "state": "3/10",
+          "reading": "9/100",
+          "restoring": false,
+          "slope": "5099/5000"
+        },
+        {
+          "state": "4/5",
+          "reading": "16/25",
+          "restoring": true,
+          "slope": "537/625"
+        }
+      ],
+      "restoring": 3,
+      "distinguishable": 2,
+      "separated_readings": [
+        "0",
+        "16/25"
+      ],
+      "predictions": [
+        {
+          "pulse": "2999/10000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            411,
+            412
+          ]
+        },
+        {
+          "pulse": "3001/10000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            400,
+            402
+          ]
+        },
+        {
+          "pulse": "-3001/10000",
+          "limit": -0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            400,
+            402
+          ]
+        },
+        {
+          "pulse": "3/10",
+          "limit": 0.3,
+          "reading": 0.09,
+          "restoring": false,
+          "ticks": null,
+          "reason": "no restoring destination"
+        },
+        {
+          "pulse": "0",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "-456819/1000000",
+          "limit": -0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            48,
+            49
+          ]
+        },
+        {
+          "pulse": "-97559/250000",
+          "limit": -0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            68,
+            69
+          ]
+        },
+        {
+          "pulse": "437091/1000000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            53,
+            53
+          ]
+        },
+        {
+          "pulse": "226861/250000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            10,
+            11
+          ]
+        },
+        {
+          "pulse": "6791/15625",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            53,
+            54
+          ]
+        },
+        {
+          "pulse": "340963/500000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            18,
+            19
+          ]
+        },
+        {
+          "pulse": "195297/250000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            2,
+            2
+          ]
+        },
+        {
+          "pulse": "866461/1000000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            8,
+            9
+          ]
+        },
+        {
+          "pulse": "107567/250000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            55,
+            55
+          ]
+        },
+        {
+          "pulse": "274559/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            124,
+            124
+          ]
+        },
+        {
+          "pulse": "-161579/200000",
+          "limit": -0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "192299/200000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            11,
+            12
+          ]
+        },
+        {
+          "pulse": "59131/200000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            218,
+            218
+          ]
+        },
+        {
+          "pulse": "197757/500000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            66,
+            67
+          ]
+        },
+        {
+          "pulse": "153127/200000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            6,
+            6
+          ]
+        },
+        {
+          "pulse": "566167/1000000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            31,
+            31
+          ]
+        },
+        {
+          "pulse": "-4013/12500",
+          "limit": -0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            132,
+            133
+          ]
+        },
+        {
+          "pulse": "66321/1000000",
+          "limit": 0.0,
+          "reading": 0.0,
+          "restoring": true,
+          "ticks": [
+            0,
+            0
+          ]
+        },
+        {
+          "pulse": "300297/1000000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            345,
+            346
+          ]
+        },
+        {
+          "pulse": "67487/100000",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            19,
+            19
+          ]
+        },
+        {
+          "pulse": "-122777/125000",
+          "limit": -0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            12,
+            12
+          ]
+        },
+        {
+          "pulse": "-444399/1000000",
+          "limit": -0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            51,
+            52
+          ]
+        },
+        {
+          "pulse": "-675391/1000000",
+          "limit": -0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            19,
+            19
+          ]
+        },
+        {
+          "pulse": "22631/31250",
+          "limit": 0.8,
+          "reading": 0.64,
+          "restoring": true,
+          "ticks": [
+            13,
+            13
+          ]
+        }
+      ]
+    }
+  }
+]
