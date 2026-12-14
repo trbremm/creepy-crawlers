@@ -1,5 +1,7 @@
 # Which wire can disappear?
 
+[How much history does the relay need?](HISTORY.md) follows the counterexample through ten ticks and constructs minimum finite diagrams for three readers.
+
 Put a finger over the lower wire. Can the upper reader tell?
 
 ~~~text
