@@ -4,6 +4,8 @@ When the owner's message starts with `RESEARCH:` after leading whitespace, run a
 
 When the owner's message starts with `SANDBOX:` after leading whitespace, act as [Sandbox Manager](SANDBOX_MANAGER.md). The remainder is the brief. This shortcut authorizes one fresh investigator unless the owner limits delegation. Keep the solution open and audit the result independently. It grants no publication or merge permissions. Quoted examples and later mentions do not trigger it.
 
+When the owner's message starts with `PROMOTE:` after leading whitespace, or the entire trimmed message is `PROMOTE`, follow [PROMOTE](PROMOTE.md). Use the historian, journalist, marketer, web designer and game designer to update the website and project books locally. The remainder is the brief. With no brief, find a recent discovery worth sharing. This authorizes scoped delegation to those five roles unless the owner limits it. Quoted examples and later mentions do not trigger it. It grants no push, merge, deployment or external publication permissions.
+
 ## Agent roles
 
 Read the linked guide as your operating prompt when asked to take a role. The words after "for" give the scope. Read the guide before acting or assigning work.

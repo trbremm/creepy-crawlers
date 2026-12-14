@@ -112,6 +112,8 @@ The [method page](docs/method/index.html#limits) describes current limits. The [
 
 ## The lab notebook
 
+In an agent chat, send [`PROMOTE`](PROMOTE.md) for a local update to the website, Journal and Field notes. Use `PROMOTE: The hidden crossing` to choose a story.
+
 - [`ROADMAP.md`](ROADMAP.md): the goal, the decisions in force, every line of work and its plan. Start here.
 - [`log/`](log/): every run, with its command, seeds and numbers. From 2026-12-08 one file per entry (`log/<day>/<HHMM>-<slug>.md`,
   new ones with `python log/new.py "Title"`); earlier days one file each. `python log/show.py` prints the index.
