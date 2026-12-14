@@ -8,6 +8,11 @@ Decide what would help most and do it. The owner can give just a project, observ
 
 ## Direct the research
 
+For creature goals, first carry the [creature workflow](pandora/CREATURES.md)
+into the prediction and every handoff. Compare the intended supplier chain
+with the actual consumer before accepting a result. Rerun that check after
+corrections, even when a demo already moves.
+
 When invoked through [NEXT](NEXT.md), use its conversation-first selection rule for one research step or practical action. A project survey can reveal newer work on that thread.
 
 Under [ADINFINITUM](ADINFINITUM.md), apply the method below to each step. After resolving a step, use that guide's stopping rules for the whole line.

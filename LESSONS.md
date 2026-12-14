@@ -84,6 +84,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L208** A walking toddler bypassed its intended brain. **Do:** swap the hive choice, cut communication in the developed genome and disconnect the field. Check delivered motor forces and pose before crediting those suppliers. Score walking separately. ([toddler](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)) · fires on: `pandora/*` `biped/toddler_*`
+
 - **L80** Perfect knowledge separates body from mind: given its true sideways drift during the hold, the kneeling toddler's third lift passed 19/20 fresh starts (clocks 6/20); upright toddler 144/144 with true COM, 0/144 without velocity. **Do:** try a new body skill with an oracle first: pass = school a sense. ([oracle](log/2026-12-13/1217-biped-mechanics-or-cognition-perfect-knowledge.md)) · fires on: `biped/*` `~oracle`
 - **L33** Single-seed and two-machine results have misled us. **Do:** 3 seeds per learned arm, count early failures, and name which cases selected the model and which tested it. ([CLAUDE.md](CLAUDE.md#working-agreement-lab-notebook), [n = 2](log/2026-12-12/2106-toy-bot-commit-broke-the-compiler-fly-replay.md)) · fires on: `*school*.py` `debt/pool/*`
 - **L34** Submitters have ticked pool boxes their evidence does not meet (seeds, fresh worlds on a one-start result). **Do:** tick only what the Claim's numbers show; verifiers check every ticked box against the evidence, not the tick. ([second lamp lead](debt/pool/2026-12-13-a-second-lamp-can-take-over-pursuit-by.md), [pool](debt/pool/README.md#criteria)) · fires on: `debt/pool/*`
