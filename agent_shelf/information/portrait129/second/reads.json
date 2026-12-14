@@ -1,0 +1,338 @@
+[
+  {
+    "id": "A-ordered",
+    "parts": [
+      "Head toward the food",
+      "Head away from the hunter",
+      "Grow with short steps",
+      "Place copies far away",
+      "Use short docking reach",
+      "Keep firing gain low"
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    "routed": false,
+    "mixed": [
+      0,
+      1,
+      0,
+      3,
+      1,
+      1,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "A-mixed",
+    "parts": [
+      "Use short docking reach",
+      "Head away from the hunter",
+      "Place copies far away",
+      "Keep firing gain low",
+      "Head toward the food",
+      "Grow with short steps"
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    "routed": false,
+    "mixed": [
+      0,
+      1,
+      0,
+      3,
+      1,
+      1,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "A-swap",
+    "parts": [
+      "Use short docking reach",
+      "Head toward the hunter",
+      "Place copies far away",
+      "Keep firing gain low",
+      "Head away from the food",
+      "Grow with short steps"
+    ],
+    "target": [
+      0,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "routed": false,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      1,
+      1,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "A-stride",
+    "parts": [
+      "Use short docking reach",
+      "Head away from the hunter",
+      "Place copies far away",
+      "Keep firing gain low",
+      "Head toward the food",
+      "Grow with long steps"
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    "routed": false,
+    "mixed": [
+      0,
+      1,
+      0,
+      3,
+      1,
+      1,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "B-ordered",
+    "parts": [
+      "Steer left of the food",
+      "Steer right of the hunter",
+      "Grow with long steps",
+      "Place copies nearby",
+      "Use long docking reach",
+      "Keep firing gain high"
+    ],
+    "target": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ],
+    "routed": false,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "B-mixed",
+    "parts": [
+      "Use long docking reach",
+      "Steer right of the hunter",
+      "Place copies nearby",
+      "Keep firing gain high",
+      "Steer left of the food",
+      "Grow with long steps"
+    ],
+    "target": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ],
+    "routed": false,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "B-swap",
+    "parts": [
+      "Use long docking reach",
+      "Steer left of the hunter",
+      "Place copies nearby",
+      "Keep firing gain high",
+      "Steer right of the food",
+      "Grow with long steps"
+    ],
+    "target": [
+      0,
+      1,
+      3,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "routed": false,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      3,
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "B-stride",
+    "parts": [
+      "Use long docking reach",
+      "Steer right of the hunter",
+      "Place copies nearby",
+      "Keep firing gain high",
+      "Steer left of the food",
+      "Grow with short steps"
+    ],
+    "target": [
+      0,
+      1,
+      1,
+      3,
+      0,
+      0,
+      1,
+      1
+    ],
+    "routed": false,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ]
+  }
+]
