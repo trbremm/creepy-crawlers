@@ -6,6 +6,8 @@
 
 **Grounded follow clause and path (12-14, exploratory).** [Port card and replay](language_shelf/README.md) · [verified pair](language_shelf/pair/circuit.json). Ordered entity IDs, voice, guard, stop and world state to delayed role queries and pursuit. Two copies preserve child records and test a shared middle ID. 10,368/10,368 scripted pair checks with frozen tag seed 11. Restricted grammar and actor-bound pronoun supplied. Prior support lasts one tick before a stop.
 
+**[Nuclear relations](volumes/RELATIONS.md) (12-14, finite flag ports).** Cross and erase generate the four one-bit maps. An addressed pair supplies all 16 binary functions. Three existing hive selectors matched 64/64 outputs each. Keep the source tree for edits. [Toy](docs/volume/relations.html) · [Evidence](log/2026-12-14/0226-what-survives-folding-a-relation-into-a-part.md)
+
 **Held lead** · [Fly rhythm](log/2026-12-12/2210-fly-rhythm-reaches-synthetic-bolt-taps.md), rhythm_s1–3. Pulse and seconds in, short, long and alternating evidence out. Three trained radial readers passed the flight API with a supplied three-gap history. All accepted local fragments of scrambled rhythms. [Toy](docs/volume/rhythm.html)
 
 Started 2026-12-07 (owner: "Agreed", to keeping a one-line datasheet per part, after the sphere results). The goal is to design a brain

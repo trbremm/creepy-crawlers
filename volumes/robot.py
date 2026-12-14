@@ -4,6 +4,7 @@ from typing import Callable
 
 from . import artifacts, engine, genome
 from .engine import keys, name, require, scalar
+from .relations import relation
 from .genome import node
 
 
@@ -75,6 +76,7 @@ class Part:
 
 
 PARTS = {
+    "relation": Part({"bit": "flag"}, {"answer": "flag"}, relation),
     "clock": Part({}, {"tick": "flag"}, clock),
     "limits": Part({"x": "m"}, {"low": "flag", "high": "flag"}, limits),
     "memory": Part({"set": "flag", "clear": "flag"}, {"reverse": "flag"}, memory),

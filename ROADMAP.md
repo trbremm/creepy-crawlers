@@ -73,6 +73,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 **12-14 · [Robot genome shelf](volumes/robots/README.md).** The listening genome now refolds while parked. [A one-tick lag survives the fold](log/2026-12-14/0232-growing-listening-frankenbolt-from-robot-genes.md) when the carrier is on A. The separate direct BOLT worker passed offline replay. Physical sensing and motor timing remain open.
 
+**Nuclear relations (12-14).** [Finite flag shelf](volumes/RELATIONS.md) and [crossing toy](docs/volume/relations.html). Endpoint tables compose recursively. Keeping child addresses matters for later interventions. First comparison complete. Next question concerns delays and reset.
+
 ### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
 - **Ready parts** (datasheets in `PARTS.md`):
   - adder and subtractor chains through the labelled port, exact in random boards up to 64 bits;
