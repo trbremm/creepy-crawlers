@@ -1,0 +1,45 @@
+{
+ "format": "hand-reference",
+ "note": "The web spinner as a person wired it, in the version the toy page docs/spider/ runs by default (bearing_s1, steer_s1, keep_c13_avg_s3; the page also offers the hand keeper and four other KEEP seeds). Written as want lines AFTER the body card spider.body.json; no designer was run. Port names follow the designer's convention where the function is the same (s = steer); the rest keep the brain's own names. Two learned jobs (walk to a light, keep a spacing); everything that decides, orders, remembers or resets is a hand rule.",
+ "source": "docs/spider/spider.js Spider.step, pickGap, widestGap (port of spider/web.py Spider.run, pick_gap); docs/spider/engine.js Seer, Keep, Strip, Ribbon (port of library/vision.py Seer, library/port.py Strip); docs/spider/parts.json (part names, consts); docs/spider/index.html (default keeper); library/parts/keep_c13_avg_s3.json; spider/keep_school.py and spider/choose_school.py headers",
+ "lines": [
+  {"want": "/spider/hub/pick_gap", "does": "choose", "senses": ["radii_at_hub", "heading"], "acts": ["goal"],
+   "by": ["hand op: sort the radii directions, take the middle of the widest gap, ties (1e-3 * cos) to the one most ahead; with no radius yet, the heading itself", "tried and failed as parts: GAP ring (0 of 8) and CHOOSE ring (0 of 4), spider/gap_school.py, choose_school.py"]},
+  {"want": "/spider/hub/hold_goal", "does": "hold", "senses": ["goal", "mode"], "acts": ["goal"],
+   "by": ["hand op: the goal is picked once at the hub and kept for the whole trip out (one gap per trip; seeing all gaps at once made bundles of 29-63 radii)"]},
+  {"want": "/spider/head/show_goal", "does": "project", "senses": ["goal", "position", "heading", "mode"], "acts": ["eye"],
+   "by": ["hand op: the goal is drawn onto the eye ring as a light 30 m out at brightness 0.8 (modes out, toframe); in mode home the eye is shown the hub instead"]},
+  {"want": "/spider/head/locate", "does": "locate", "senses": ["eye"], "acts": ["m"],
+   "by": ["part bearing_s1 {'ring_slices': 12, 'loop': true}", "geometry: the same part run on the mirrored ring and mirrored back, the two averaged", "hand op: arrow m = first moment of the bearing ring (2/N sum o cos, sin)"]},
+  {"want": "/spider/head/turn", "does": "turn_toward", "senses": ["m"], "acts": ["s"],
+   "by": ["part steer_s1 {'chain_slices': 2}, read at slice 1; hears the arrow of the tick before"]},
+  {"want": "/spider/head/forget", "does": "reset", "senses": ["mode"], "acts": ["m", "s"],
+   "by": ["hand op: a fresh Seer (zero state in eye, mirror eye, steer, arrow) at every change of leg: after the about-face at the frame and on reaching the hub"]},
+  {"want": "/spider/side/keep", "does": "keep_beside", "senses": ["feelers"], "acts": ["s"],
+   "by": ["cell keep_c13_avg_s3 (schooled on the hand rule keep_teacher: slant and distance of the line through the two touches, KA 1.5, KD 1.5, spacing 0.45 m; DAgger, density 1 first then 1x-3x; 1 of 3 seeds ready), strip [F(side, front-right), P, P], steer = arrow x of slice 1", "state made fresh when the spiral starts"]},
+  {"want": "/spider/body/sequence", "does": "sequence", "senses": ["outside", "hub_dist", "radii_at_hub", "frame_ahead"], "acts": ["mode"],
+   "by": ["hand op: out -> home when outside; home -> out when hub_dist < 0.15 and the widest gap >= 36 deg, else -> toframe; toframe -> spiral when frame_ahead < 0.45; spiral -> done when hub_dist < 1.3 or outside; stuck after 30000 ticks"]},
+  {"want": "/spider/body/select", "does": "choose", "senses": ["mode", "s"], "acts": ["steer"],
+   "by": ["hand op: a switch, not a mix: the Seer's steer in out, home, toframe; the KEEP cell's steer in spiral; clipped to +-1. Only one of the two parts runs in each mode"]},
+  {"want": "/spider/frame/turn_round", "does": "reflex", "senses": ["outside", "frame_ahead", "mode"], "acts": ["turn_jump", "thread"],
+   "by": ["hand op: on stepping over the frame, attach the radius (hub -> here) and turn by pi; on the last trip, 0.45 m before the frame, turn left by pi/2 (frame now on the right) and glue the spiral's first end to the nearest frame point"]},
+  {"want": "/spider/side/glue", "does": "gate", "senses": ["mode", "t_spiral"], "acts": ["thread"],
+   "by": ["hand op: gluing to crossed radii is switched on 25 ticks after the spiral starts (SETTLE), so the turn onto the spiral leaves no glue point", "world: the crossing test, one glue point per radius in a row, taut thread between glue points"]}
+ ],
+ "new_verbs": [
+  {"verb": "project", "means": "draw an internal goal onto a sense's port so a part that only knows how to follow that sense can be reused"},
+  {"verb": "keep_beside", "means": "steer so a line felt on one side stays parallel at a set distance (regulate, neither toward nor away)"},
+  {"verb": "sequence", "means": "switch between behaviours in a fixed order when world events say one is finished"},
+  {"verb": "reset", "means": "zero a part's state at a boundary so it does not carry the last task into the next"},
+  {"verb": "reflex", "means": "a one-shot fixed action fired by an event, not a signal"},
+  {"verb": "gate", "means": "let an action through only after a time or in a mode"}
+ ],
+ "not_on_card": [
+  "goal: the world point 30 m out that the spider decided to walk to (an intention)",
+  "mode: out | home | toframe | spiral | done | stuck (the sequencer's state)",
+  "m: the bearing arrow (and o, the bearing ring) inside the Seer",
+  "position: world x, y, needed to draw the goal on the eye (the card has only hub_dist and heading)",
+  "t_spiral: the tick the spiral started (a timer)"
+ ],
+ "not_lines": "no clock, no travelling wave, no cord, no legs, no vigour: the body is one point with one steer. No mixing of wants: the steers are switched by mode. No learned memory: the radii directions are kept by the world/sequencer, the spiral's memory is the thread itself (the feelers read the turn before). The KEEP spacing 0.45 m is baked into the schooled cell (the page's spacing slider only works for the hand keeper). The hub's 'eye' in mode home is the shelf eye fed the hub as a light, not a separate sense."
+}

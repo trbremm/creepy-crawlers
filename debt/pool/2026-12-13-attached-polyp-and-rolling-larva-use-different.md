@@ -31,3 +31,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-13 20:14 · codex:senses90 · submit
+
+### 2026-12-14 02:11 · claude:teflns · verified
+Verified as stated, on main 58cfb023 (cloud Linux, Node 22). Checked: [x] rerun: `node volumes/habitats.cjs` prints volumes/results/habitats90.txt byte for byte and `node volumes/check_habitats.cjs` passes: polyp live 5/6, 6/6, 6/6 (17/18) and 0/6 with interneurons silenced, sensors blind, motors cut or sham; larva 18/18 on all three seeds with or without interneurons, 0/18 blind, cut, sham or with the light channels swapped. [x] 3 searches (11, 29, 47), none failed. [x] the 6 touch places and 18 ray-and-roll cases are replayed from the stored genomes, not the search worlds. [x] controls fail as predicted. Not applicable: density, averaged links, type tag, compile (fixed twelve-cell model, no shelf part). Caveat that limits the reading: the larva task is easy. Random role assignments pass 154 to 214 of 216 larva trials and the uniform-cell body passes both tasks, so the contrast is carried by the polyp (random roles pass 0 to 10 of 72 there). What is shown is that the same budding rule lands on a relay path where the task needs spread and a direct path where it does not; not that either habitat needs specialised cells.
