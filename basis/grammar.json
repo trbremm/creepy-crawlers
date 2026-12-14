@@ -1,0 +1,46 @@
+{
+  "gates": {
+    "nand": {
+      "inputs": [
+        "bit",
+        "bit"
+      ],
+      "output": "bit",
+      "table": "1110"
+    },
+    "xor": {
+      "inputs": [
+        "bit",
+        "bit"
+      ],
+      "output": "bit",
+      "table": "0110"
+    },
+    "both": {
+      "inputs": [
+        "bit",
+        "bit"
+      ],
+      "output": "bit",
+      "table": "0001"
+    },
+    "pick": {
+      "inputs": [
+        "bit",
+        "bit",
+        "bit"
+      ],
+      "output": "bit",
+      "table": "01010011"
+    }
+  },
+  "leaves": [
+    0,
+    1,
+    "input name",
+    "old"
+  ],
+  "old": "previous output, initially zero",
+  "network": "ordered cells, ~name reads preceding tick of any cell, initially zero",
+  "call": "[name, *ordered children]"
+}
