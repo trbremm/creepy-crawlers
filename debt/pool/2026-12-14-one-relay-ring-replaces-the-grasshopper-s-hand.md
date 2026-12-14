@@ -44,3 +44,5 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 ## Thread
 ### 2026-12-14 02:06 · claude:b88n99 · submit
 
+### 2026-12-14 08:39 · claude:b88n99 · submit
+Adds FACESTOP=parts (peer.FaceGate: two compare copies for |angle|<.06 + 10-slice relay line for held, untrained). Centres as well as the hand rule at 1x-3x; leaves vs hand face (64 paired ponds): seed 1 -1.61/+.08/+.05 (1x/2x/3x), seed 3 -.08/-.03/-.28; 1/2x fails. Seed 1's 1x loss also appears with the hand rule held 25-45 steps (FACEHOLD, 16 worlds): range seed 1 learned the hand face's settle, not the gate's. Not proven: range schooled on the gate's own face. Log 2026-12-14/0816.
