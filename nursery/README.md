@@ -4,6 +4,12 @@ Double-click **Wake-FrankenBOLT.cmd** in the project root on Windows, or run `py
 
 For a new home, use a directory that doesn't exist yet. With no existing Python environment, install NumPy in a virtual environment first. [First physical contact](BODY.md) uses a separate fresh home and the original SB- BOLT recorder. **Leave that home untouched until the owner is present.** Opening an empty home with wake starts simulation. For hardware use create followed directly by observe. Never run wake between them.
 
+## Browser toy
+
+Open [The light rooms](../docs/frankenbolt/rooms.html) directly or from the site. The browser has its own individual per origin. Save rooms by name, or mirror the floor and lamp while keeping the learner. Storage is local to this browser. Use one tab. Clearing site data removes its individual and saved rooms. This lightweight port keeps 160 frames and 40 events. Use the Python nursery for archival journals, checkpoint files and organ transfers.
+
+The JavaScript model uses the same 160 physics substeps, four-step clock output, forecast updates and shadow gates. The lamp falls by 15 lux per cm from its peak. At the right endpoint, 480 lux reproduces the default Python gradient. Jitter uses a different deterministic generator. The ice brush sets the model's grip coefficient to 0.018 to make slip visible. A stop prevents entry to its column. The observer schedules trials every 16 steps when using the pooled predictor or when a recent error exceeds 8 lux. A trial retires after 24 scored moves without a win. Manual controls in the development lab turn off automatic adoption. Run `python -m nursery.check_rooms` with Edge and Playwright for the website checks.
+
 ## Something to try
 
 1. Watch 16 steps under the lamp. The clock reverses every four steps. The seed averages the change in light. Watch how the two directions cancel.

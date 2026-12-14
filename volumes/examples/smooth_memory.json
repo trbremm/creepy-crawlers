@@ -1,0 +1,24 @@
+{
+  "version": 1, "entry": "loop",
+  "description": "Smooth feedback with cubic braking. All ports are scalar.",
+  "modules": {
+    "loop": {
+      "inputs": {"pulse":"scalar","gain":"scalar"},
+      "parameters": {"brake":"-1/4"},
+      "nodes": {
+        "square":{"op":"mul","inputs":[{"from":"state.out","delay":1},{"from":"state.out","delay":1}]},
+        "slow":{"op":"mul","inputs":["square.out",{"value":{"param":"brake"}}]},
+        "factor":{"op":"add","inputs":["@gain","slow.out"]},
+        "echo":{"op":"mul","inputs":[{"from":"state.out","delay":1},"factor.out"]},
+        "state":{"op":"add","inputs":["echo.out","@pulse"]}
+      },
+      "outputs":{"reading":{"type":"scalar","source":"state.out"}}
+    }
+  },
+  "cases":[
+    {"name":"weak","ticks":4,"inputs":{"gain":{"default":"9/10"},"pulse":{"default":0,"at":{"0":1}}},
+     "checks":[{"tick":1,"port":"reading","equals":"13/20"}]},
+    {"name":"strong","ticks":4,"inputs":{"gain":{"default":"29/25"},"pulse":{"default":0,"at":{"0":"4/5"}}},
+     "checks":[{"tick":3,"port":"reading","equals":"4/5"}]}
+  ]
+}

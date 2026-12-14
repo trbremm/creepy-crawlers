@@ -1,0 +1,21 @@
+{
+  "version":1,"entry":"cell",
+  "modules":{"cell":{
+    "inputs":{"kick":"scalar"},
+    "nodes":{
+      "square":{"op":"mul","inputs":[{"from":"value.out","delay":1},{"from":"value.out","delay":1}]},
+      "inner":{"op":"add","inputs":["square.out",{"value":"-9/100"}]},
+      "outer":{"op":"add","inputs":["square.out",{"value":"-16/25"}]},
+      "product":{"op":"mul","inputs":["inner.out","outer.out"]},
+      "brake":{"op":"mul","inputs":["product.out",{"value":"-1/5"}]},
+      "factor":{"op":"add","inputs":["brake.out",{"value":1}]},
+      "echo":{"op":"mul","inputs":["factor.out",{"from":"value.out","delay":1}]},
+      "value":{"op":"add","inputs":["echo.out","@kick"]},
+      "magnitude_squared":{"op":"mul","inputs":["value.out","value.out"]}
+    },
+    "outputs":{"signed":{"type":"scalar","source":"value.out"},
+               "power":{"type":"scalar","source":"magnitude_squared.out"}}
+  }},
+  "cases":[{"name":"rest","ticks":4,"inputs":{"kick":{"default":0,"at":{"0":"4/5"}}},
+            "checks":[{"tick":3,"port":"signed","equals":"4/5"},{"tick":3,"port":"power","equals":"16/25"}]}]
+}
