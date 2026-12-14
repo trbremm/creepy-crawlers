@@ -98,6 +98,7 @@ jobs:
           python -m unittest descartes.test_doubt
           python volumes/check_moire_width.py
           python volumes/check_moire_genome.py
+          node volumes/hive_tm/program.cjs
           python mendel/bank.py check
           python -m unittest mendel.test_bank
           (cd agent_shelf/lanterns && python -B -m unittest)

@@ -35,7 +35,7 @@ Reviewed main 456b027a (#416) and the additions through 81b6dcc9 on
 #417's f8cfb7ca. The public grammar, light rooms and smooth memory
 controls passed at desktop and phone sizes. The late Librarian replay
 reconstructed all artifacts. Exact quickstarts gave two latch cases
-and 120 fly arrows with zero maximum error. L196 reaches the grammar
+and 120 fly arrows with zero maximum error. L196 reaches the Librarian
 line and L201 reaches the grating and Mendel readers through lookup.
 No change to the active toddler experiment or school readiness.
 
@@ -57,3 +57,41 @@ No change to the active toddler experiment or school readiness.
   unittest mendel.test_bank and the routing tests in repo-checks.yml.
   Visit the energy dial, timeline, zeta, memory tiers and the three
   tentacle comparisons. Reject any replay drift or dead control.
+
+### Follow-up on bae096e1
+
+#417 deployed. Tried all seven pages at 390 and 1280 and followed
+the timeline destinations. All seven journal anchors work. The
+crossing still uses the source link while #176 works on the toy.
+
+The integrated colony and tape code also supports two previously
+local replays. With NumPy, torch and Node from the root run
+
+~~~sh
+python -m volumes.hive_ca.check
+python -m volumes.hive_tm.check
+node volumes/hive_tm/program.cjs
+python -m volumes.hive_tm.ribbon --compare
+~~~
+
+Both source and joined runs gave the same contrasts. For each of Life
+and HighLife seeds 29 and 47 reproduced all 512 patches and 64 boards
+each. Seed 11 had 141 links but one trace and zero perfect boards.
+See [cell trials](../2026-12-13/2331-hive-ca.md). All three counter
+readers compiled 19,683 single-output assignments. The compiler sums
+indicators for nine cases. This is finite enumeration. The separate
+ribbon control with tapes 1 and 3 halted at tick 57 with a half twist
+and gave zero ticks within the budget with straight wiring.
+See [counter trials](../2026-12-13/2354-hive-tm.md).
+
+Try node volumes/hive_tm/play.cjs. Type four then run. Compare
+cut, four, run 6 with join, reset, run. The connected head halts
+after writing four ones. In node volumes/hive_ca/play.cjs change
+seed with 11 or 29, reset and hit Enter. Tried both consoles.
+
+[Meadow attention controls](../../decide/ATTENTION_GATES.md) passed
+12 tests in decide at source and here. Python emits a ResourceWarning
+from the pre-existing library/lib.py meta file reader. These are frozen
+replays with saved measurements. No retraining or replacement of
+the default meadow gate. Run python -B -m unittest test_caution
+test_fear_cross test_gate_transplant test_attention_gates in decide.
