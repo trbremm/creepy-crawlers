@@ -96,3 +96,17 @@ python -m transplant.verify
 ```
 
 Local dependency came from the owner's checkout, outside the subtree. Model and Smol tokenizer hashes matched [the pinned setup](../agent_shelf/dish/setup_dish.py). SmolLM2-135M base ran eval on CUDA, torch 2.6.0+cu124, transformers 4.53.3, highest logit among four single-token symbols. Qwen3-1.7B Q8_0 ran through llama.cpp CPU b13171 on private loopback, four threads, one slot, context 1024, prefix cache, seed 1, temperature zero, one grammar-constrained token. No sampling sweep. The models use different tokenizers. JSONL includes exact sent text, token count, action, expected value and elapsed milliseconds. Timing includes caching and contention and excludes startup. Summary changes compare AB to full and XY to tag. Rival counts exclude equal-action boards. No external model services or weight updates.
+
+## Can a few questions identify the reader?
+
+Select **Try two readers that agree**, then **Reveal**, **Swap positions**
+and **Reveal** again. The goal and the answers inside the boxes stay fixed.
+Smol and Qwen initially give the same wrong answer. Only Smol changes its
+mind. Every displayed choice is a recorded first move.
+
+Run `python -m transplant.outside` to repeat the leave-one-behavior-out
+comparison with the Cambrian question chooser. See the [limits and
+controls](../log/2026-12-14/0416-when-the-library-agrees-on-a-wrong-answer.md).
+The verifier preserves the original digest of PREDICTIONS.md, which used
+Windows cp1252 decoding before UTF-8 hashing. All other manifest entries
+use UTF-8. No model is needed for either check.

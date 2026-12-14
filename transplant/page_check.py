@@ -1,5 +1,6 @@
 """Exercise the actual page, including every saved first move."""
 from pathlib import Path
+import sys
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
@@ -7,7 +8,7 @@ with sync_playwright() as pw:
     page=browser.new_page(viewport=dict(width=1200,height=880))
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.goto((Path(__file__).resolve().parents[1]/'docs/transplant/index.html').as_uri())
+    page.goto(sys.argv[1] if len(sys.argv) > 1 else (Path(__file__).resolve().parents[1]/'docs/transplant/index.html').as_uri())
     page.set_default_timeout(4000)
     page.locator('#guess button').first.click()
     assert 'Recorded A.' in page.inner_text('#feedback')
@@ -29,7 +30,8 @@ with sync_playwright() as pw:
     page.click('#guess button:last-child')
     page.click('#truth button:last-child')
     assert 'Asked again' in page.inner_text('#outcome')
-    page.screenshot(path=str(Path.home()/'AppData/Local/Temp/transplant-view.png'))
+    if len(sys.argv) > 2:
+        page.screenshot(path=sys.argv[2])
     page.set_viewport_size(dict(width=390,height=844))
     page.click('#reset')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -43,6 +45,14 @@ with sync_playwright() as pw:
         }
       }return true
     }""")
+    page.click('#compare')
+    page.click('#guess button:last-child')
+    assert 'Recorded 1.' in page.inner_text('#feedback') and 'Qwen chose 1.' in page.inner_text('#feedback')
+    assert 'Y=0 X=? Goal=X' in page.inner_text('#prompt')
+    page.click('#swap')
+    page.click('#guess button:last-child')
+    assert 'Recorded X.' in page.inner_text('#feedback') and 'Qwen chose 1.' in page.inner_text('#feedback')
+    assert 'X=? Y=0 Goal=X' in page.inner_text('#prompt')
     assert not errors,errors
     browser.close()
     print('Replay and controls passed')

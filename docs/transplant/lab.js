@@ -74,6 +74,7 @@ el('goal').onchange=e=>{target=+e.target.value;update()};
 el('swap').onclick=()=>{flip=!flip;update()};
 el('injure').onclick=()=>choose(names[el('arm').value].startsWith('XY')?'wrong':'crossed');
 el('heal').onclick=()=>choose(names[el('arm').value].startsWith('XY')?'tag':'repair');
+el('compare').onclick=()=>{target=0;values=['?','0'];flip=true;el('world').value='smol';choose('original')};
 el('covered').onclick=()=>{target=1;values=['?','?'];flip=false;choose('tag')};
 el('reset').onclick=()=>{target=0;values=['0','1'];flip=false;el('world').value='smol';choose('full')};
 update();
