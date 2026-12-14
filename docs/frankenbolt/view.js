@@ -24,22 +24,28 @@ function controls(){
   $('skip').disabled=lamp.skip;
   $('skip').textContent=lamp.skip?'Skipping…':'Skip one';
   $('source').textContent=lamp.auto?'Auto · 8 → 12 → 8 ticks. Try skipping a flash, or take over the rhythm.':'One flash every '+lamp.interval+' ticks. The ball only sees the flashes.';
+  if(lamp.auto && lamp.shifted)$('source').textContent='Flashes at 1, 9 and 17. Back to Auto at tick 24. Watch the detector move at 49.';
 }
 function tick(){
   const b=world.brain,t=b.t+1;
+  if(lamp.shifted && t===24){
+    if(lamp.auto)lamp.next=t;
+    lamp.shifted=false;
+    controls();
+  }
   const skip=lamp.skip && t===lamp.next;
   const prior=b.ring.body.map(({id,x,y})=>({id,x,y}));
   r=world.tick(lamp.sample(t));
   rows.push(r);if(rows.length>32)rows.shift();
   count+=+r.beat;hits+=+(r.beat&&r.pred);wrong+=+(r.pred&&!r.beat);
-  $('score').textContent=hits+' of '+count+'   ·   '+wrong+' extra pushes';
+  $('score').textContent=hits+' of '+count+'   ·   '+wrong+' extra '+(window.CompiledTwin?'predictions':'pushes');
   if(t===0){
-    note('Four cells. The first push lands.');
+    note(r.beat?'Four cells. The first push lands.':'The first push comes before the beacon.');
     tell('Following the beacon','Two laps per push','Watch the sign flip on the left. Only a positive return to A drives the ball.');
   }
   if(skip)note('The beacon skipped a flash.');
   if(r.surprise){
-    note(r.pred?'Push without a flash.':'Flash without a push.');
+    note(r.pred?'Prediction without a flash.':'Flash without a prediction.');
     tell('Surprise',r.pred?'An empty beat':'An unexpected flash','One error opens the growth gate. Frankenbolt waits for two equal gaps before changing shape.');
   }
   if(r.plan && r.plan.at===t){
@@ -50,7 +56,7 @@ function tick(){
     const e=r.edit;
     editAt=t;oldBody=prior;
     const desc=e.to>e.from?'Extended':e.to<e.from?'Tucked in':'Kept';
-    note(desc+' · '+e.from+' → '+e.to+' cells. Pulse on '+e.after.id+'.');
+    note(desc+' · '+e.from+' → '+e.to+' cells. Pulse on '+e.after.id+'. Detector on '+e.join.path[0]+'.');
     tell('Live edit',e.join.flip?'Reversed the loop':desc+' the loop',
       'Pulse on '+e.after.id+'. The seam is now '+e.join.seam+'. No pause. Route '+e.join.path.split('').join(' → ')+'.');
   }
@@ -58,11 +64,12 @@ function tick(){
     note('Waiting '+(b.hold+1)+' ticks for phase.');
   }
   if((t-news>=9 || (r.beat && r.pred && !b.error && !r.plan && !r.edit && !r.hold && t-news>=4)) && r.beat&&r.pred){
-    tell('In step','A push on the beat','One pulse is circulating through '+r.n+' cells. Change the beacon to see whether it can keep up.');
+    tell('In step',r.parked?'The clock is still listening':'A push on the beat','One pulse is circulating through '+r.n+' cells. Change the beacon to see whether it can keep up.');
   }
   if(lamp.auto && t===132)note('The automatic changes are complete.');
   if(skip)controls();
-  canvas.setAttribute('aria-label','Tick '+t+', '+r.n+' cells, pulse on '+r.packet.id+', '+(r.pred?'push':'coast')+', '+(r.beat?'flash':'dark'));
+  if(r.word)note('Heard “'+r.word+'”. '+(r.parked?'Brake on.':'Free to roll.'));
+  canvas.setAttribute('aria-label','Tick '+t+', '+r.n+' cells, pulse on '+r.packet.id+', '+(r.parked?'parked':r.drive?'push':'coast')+', '+(r.beat?'flash':'dark'));
   then=performance.now();
   draw(playing&&!reduced?0:1);
 }
@@ -127,7 +134,7 @@ function lens(progress){
 }
 function bolt(x,y,rotation){
   P.smudge(x,y+24,47,10,{a:.42});
-  if(r.pred)P.smudge(x,y,48,42,{tint:'ember',a:.55});
+  if(r.drive)P.smudge(x,y,48,42,{tint:'ember',a:.55});
   P.ball(x,y,28,{seed:58,wash:tint('ash',.14)});
   ctx.save();ctx.translate(x,y);ctx.rotate(rotation);
   P.curve([[-27,0],[-13,-11],[13,-11],[27,0]],{w:2});
@@ -135,14 +142,14 @@ function bolt(x,y,rotation){
   P.circle(0,0,23,{a:.44});ctx.restore();
   P.ball(x-11,y+4,6);P.ball(x+10,y+4,6);
   for(const i of [-1,1])P.knot(x+10*i+2*world.dir,y+4,3);
-  if(r.pred)P.arrow(x+world.dir*37,y,x+world.dir*68,y,{w:2.5});
+  if(r.drive)P.arrow(x+world.dir*37,y,x+world.dir*68,y,{w:2.5});
 }
 function draw(f){
   P.ground(820,560,12);lens(f);
   label('Tick '+r.t,608,48,29,'center');
-  light(512,121,r.beat,'Beacon','ash');light(704,121,r.pred,'Push','ember');
+  light(512,121,r.beat,'Beacon','ash');light(704,121,!!r.drive,'Push','ember');
   P.seg(446,208,776,208,{a:.4});
-  label(r.hold?'Holding phase':r.surprise?'Surprise':r.edit?'Refolding':r.pred?'In step':'Coasting',608,247,28,'center');
+  label(r.parked?'Parked':r.hold?'Holding phase':r.surprise?'Surprise':r.edit?'Refolding':r.pred?'In step':'Coasting',608,247,28,'center');
   label('Latest gap  ·  '+(r.gap??'—')+' ticks',608,288,21,'center');
   label('Ring period  ·  '+(r.n*2)+' ticks',608,319,21,'center');
   for(let i=0;i<2;i++)P.seg(35,398+i*6,785,398+i*6,{w:1.4});
@@ -155,7 +162,8 @@ function draw(f){
     if(row?.surprise){
       P.seg(px-5,523,px+5,533,{w:2});P.seg(px+5,523,px-5,533,{w:2});
     }
-    for(const [name,y,tone] of [['beat',456,'ash'],['pred',499,'ember']]){
+    if(row?.parked&&row.pred)P.circle(px,499,8,{w:2});
+    for(const [name,y,tone] of [['beat',456,'ash'],['drive',499,'ember']]){
       if(row?.[name]) P.ball(px,y,8,{wash:tint(tone,.75)});
       else P.knot(px,y,1.8,row?.hold?.95:.33);
     }
@@ -167,14 +175,16 @@ function play(on){
   playing=on;then=performance.now();$('pause').textContent=on?'Pause':'Play';
   if(!on)draw(1);
 }
-function restart(on){
-  world=new Franken.World('position');lamp=new Franken.Lamp();
+function restart(on,shifted=false){
+  world=window.CompiledTwin?new CompiledTwin():new Franken.World('position');lamp=new Franken.Lamp();
+  if(shifted){lamp.next=1;lamp.shifted=true}
   rows=[];notes=[];hits=count=wrong=0;editAt=-20;
   controls();tick();play(on);
 }
 $('pause').onclick=()=>play(!playing);
 $('step').onclick=()=>{play(false);tick()};
 $('restart').onclick=()=>restart(true);
+$('shift').onclick=()=>restart(true,true);
 $('skip').onclick=()=>{lamp.skip=true;controls()};
 for(const b of buttons)b.onclick=()=>{lamp.set(+b.dataset.n,r.t);controls()};
 $('auto').onclick=()=>{lamp.set(r.t>=24&&r.t<84?12:8,r.t);lamp.auto=true;controls()};

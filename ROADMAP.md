@@ -71,7 +71,7 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 ## Lines of work
 
-**12-14 · [Robot genome shelf](volumes/robots/README.md).** The listening genome now refolds while parked. [A one-tick lag survives the fold](log/2026-12-14/0232-growing-listening-frankenbolt-from-robot-genes.md) when the carrier is on A. The separate direct BOLT worker passed offline replay. Physical sensing and motor timing remain open.
+**12-14 · [Robot genome shelf](volumes/robots/README.md).** The listening genome now refolds while parked. [Moving the detector](log/2026-12-14/1220-repairing-frankenbolt-phase-at-the-clock-join.md) corrected the recurring timing miss in 48 simulated histories, up from 36 aligned runs. The separate direct BOLT worker passed offline replay. Physical sensing and motor timing remain open.
 
 ### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
 - **Ready parts** (datasheets in `PARTS.md`):
