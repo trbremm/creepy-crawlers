@@ -92,3 +92,4 @@ jobs:
           python -m unittest agent_shelf.test_compose agent_shelf.test_workflow test_git_lab
           node vernier/check_page.mjs > /dev/null
           python volumes/check_distinction_universe.py > /dev/null
+          node decide/check_food_attention.cjs 21 12 > /dev/null   # listening tree; broke unseen when the site shell arrived (log 2026-12-14 housekeeping)
