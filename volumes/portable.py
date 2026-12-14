@@ -41,7 +41,10 @@ def kernel_layout(part):
     w = part["weights"]
     n = w["n"]
     if part["kernel"] == "strip":
-        writes = [[(w["fin"][k], tuple(w["fu"][k]))] if w["isf"][k] else [] for k in range(n)]
+        # A field point's value is its write; a cell point with a write (ribbon exports,
+        # volumes/ribbon.py) adds it to its tanh drive on the same tick.
+        writes = [[(w["fin"][k], tuple(w["fu"][k]))] if w["isf"][k] or w["fin"][k] >= 0 else []
+                  for k in range(n)]
         out = part["out_slice"]
     else:
         two = part["kernel"] == "fly_field_adder"
@@ -76,6 +79,8 @@ class FieldRunner:
         self.fields = [j for j in range(n) if w["isf"][j]]
         self.cells = [j for j in range(n) if not w["isf"][j]]
         self.readout = [(j, r) for j, r in enumerate(readout) if r is not None]
+        self.rc = tuple(float(x) for x in w.get("rc", (0., 0.)))   # readout constant (ribbon exports)
+        require(len(self.rc) == 2, "Expected a readout constant pair")
         self.links = [[] for _ in range(n)]
         sparse = w["W"]
         for i,j,gain in zip(sparse["i"], sparse["j"], sparse["w"], strict=True):
@@ -105,10 +110,14 @@ class FieldRunner:
                 value = value+x[0]*u[0]+x[1]*u[1]
             new[k] = value
         for k in self.cells:
-            drive = sum(weight*old[j] for j,weight in self.links[k])
+            direct = 0.
+            for i, u in self.writes[k]:
+                x = drives[i]
+                direct = direct+x[0]*u[0]+x[1]*u[1]
+            drive = sum((weight*old[j] for j,weight in self.links[k]), direct)
             new[k] = (1-a)*old[k]+a*math.tanh(w["A"][k]*old[k]+drive+w["base"][k])
         self.states[dest] = new
-        out = tuple(sum(new[k]*r[axis] for k, r in self.readout) for axis in (0,1))
+        out = tuple(sum((new[k]*r[axis] for k, r in self.readout), self.rc[axis]) for axis in (0,1))
         return (out[0],0.) if self.dip else out
 
     def tap(self, slice_, dest=None):

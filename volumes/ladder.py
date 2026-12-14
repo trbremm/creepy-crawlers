@@ -97,8 +97,18 @@ def walk(scope, path, visible, errors, out):
         need(clash.get("situations") and clash.get("expect") and clash.get("rules_out"), errors,
              f"{lid}: clash needs situations, expect (port, tick, interval) and rules_out")
         n_cases = len(clash.get("situations", []))
+        for st in clash.get("situations", []):
+            for k, v in st.items():
+                code = seen.get(k, {}).get("code")
+                if isinstance(v, list) and code == "ring":
+                    need(len(v) == seen[k].get("size"), errors, f"{lid}: situation {k} needs one value per element")
+                if isinstance(v, list) and code == "arrow":
+                    need(len(v) == 2, errors, f"{lid}: situation {k} is an arrow [x, y]")
         for e in clash.get("expect", []):
             need(e.get("port") in seen, errors, f"{lid}: expect row on unknown port {e.get('port')!r}")
+            if "component" in e:     # one component of an arrow port: x (ahead, the phase's real part) or y (side)
+                need(seen.get(e.get("port"), {}).get("code") == "arrow" and e["component"] in ("x", "y"), errors,
+                     f"{lid}: component x or y reads one part of an arrow port")
             if "element" in e:       # one element of a ring port (a joint), not every element
                 need(isinstance(e["element"], int) and e["element"] >= 0, errors, f"{lid}: element is a ring index")
             if "interval" in e:      # the port lies in [lo, hi] at tick, in one case
@@ -110,7 +120,9 @@ def walk(scope, path, visible, errors, out):
                      f"{lid}: an interval says what it reads: 'sign' (only the side) or 'magnitude' (the size too); "
                      "a sign-only interval lets a halved gain through (volumes/RESEARCH_hive_for_ir.md)")
             elif "arrive" in e:      # element first reaches |x| >= level between ticks t1 and t2 (stage-4 time)
-                ok = (len(e["arrive"]) == 2 and e["arrive"][0] <= e["arrive"][1] and isinstance(e.get("element"), int)
+                ring = seen.get(e.get("port"), {}).get("code") == "ring"
+                ok = (len(e["arrive"]) == 2 and e["arrive"][0] <= e["arrive"][1]
+                      and (isinstance(e.get("element"), int) or not ring)
                       and isinstance(e.get("level"), (int, float)) and e.get("case", 0) < n_cases)
             elif "differ" in e:      # two cases must differ by at least min_gap at tick (catches merged readings)
                 ok = (isinstance(e.get("tick"), int) and len(e["differ"]) == 2 and max(e["differ"]) < n_cases

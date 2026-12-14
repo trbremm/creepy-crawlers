@@ -81,6 +81,17 @@ class LadderTests(unittest.TestCase):
         ex["interval"][3] = [.5, .1]
         self.assertTrue(L.check_sheet(s)[0])
 
+    def test_arrow_component_and_ring_situation(self):
+        s = copy.deepcopy(self.sheet)
+        wave = s["scope"]["scopes"][1]["wants"][1]["clash"]
+        wave["expect"].append(dict(port="c", case=0, tick=4, component="y", interval=[-1, 1], reads="sign"))
+        self.assertEqual(L.check_sheet(s)[0], [])
+        wave["expect"][-1]["port"] = "y"                 # a ring port has no component
+        self.assertTrue(any("component" in e for e in L.check_sheet(s)[0]))
+        s = copy.deepcopy(self.sheet)
+        s["scope"]["scopes"][3]["wants"][0]["clash"]["situations"][3]["y"] = [0.1] * 11
+        self.assertTrue(any("one value per element" in e for e in L.check_sheet(s)[0]))
+
     def test_author_cannot_judge_own_sheet(self):
         s = copy.deepcopy(self.sheet)
         s["judged_by"] = s["written_by"] + " 12-13"

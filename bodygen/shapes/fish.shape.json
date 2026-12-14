@@ -1,0 +1,12 @@
+{
+ "format": "body-shape",
+ "version": 1,
+ "name": "fish",
+ "card": "autobrain/bodies/fish.body.json",
+ "written_by": "claude:ntibv3",
+ "note": "The geometry the body card does not hold. With these numbers the grown body equals water.fish(12) piece for piece (bodygen/check.cjs). Lengths in metres.",
+ "unit_m": 1,
+ "head": {"length": 0.5, "width": 0.25},
+ "spine": {"piece_length": 0.25, "tail_fin": 3.0, "axis": "plain"},
+ "mounts": {"eye": {"radius": 0}}
+}

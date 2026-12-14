@@ -1,0 +1,516 @@
+{
+ "signed": "claude:rqoi0l",
+ "batches": [
+  71000,
+  72000,
+  73000
+ ],
+ "once": {
+  "supplied": {
+   "byBatch": [
+    [
+     90,
+     0
+    ],
+    [
+     90,
+     0
+    ],
+    [
+     88.5,
+     0
+    ]
+   ],
+   "all": {
+    "n": 1026,
+    "obeyed": 89.5,
+    "wrong": 0
+   },
+   "beat8": {
+    "n": 547,
+    "obeyed": 89.4,
+    "wrong": 0
+   },
+   "change": {
+    "n": 175,
+    "obeyed": 92,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 88.2,
+    "wrong": 0
+   }
+  },
+  "forecastLong": {
+   "byBatch": [
+    [
+     59,
+     0
+    ],
+    [
+     58.8,
+     0.3
+    ],
+    [
+     61.4,
+     0.3
+    ]
+   ],
+   "all": {
+    "n": 1026,
+    "obeyed": 59.7,
+    "wrong": 0.2
+   },
+   "beat8": {
+    "n": 547,
+    "obeyed": 66,
+    "wrong": 0
+   },
+   "change": {
+    "n": 175,
+    "obeyed": 19.4,
+    "wrong": 0.6
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 71.7,
+    "wrong": 0.3
+   }
+  },
+  "soft100": {
+   "byBatch": [
+    [
+     32.4,
+     0.3
+    ],
+    [
+     32.4,
+     0.3
+    ],
+    [
+     32.3,
+     0
+    ]
+   ],
+   "all": {
+    "n": 1026,
+    "obeyed": 32.4,
+    "wrong": 0.2
+   },
+   "beat8": {
+    "n": 547,
+    "obeyed": 31.6,
+    "wrong": 0
+   },
+   "change": {
+    "n": 175,
+    "obeyed": 15.4,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 43.4,
+    "wrong": 0.7
+   }
+  },
+  "soft150": {
+   "byBatch": [
+    [
+     39.5,
+     0
+    ],
+    [
+     41.2,
+     0.3
+    ],
+    [
+     39.5,
+     0
+    ]
+   ],
+   "all": {
+    "n": 1026,
+    "obeyed": 40.1,
+    "wrong": 0.1
+   },
+   "beat8": {
+    "n": 547,
+    "obeyed": 41.5,
+    "wrong": 0
+   },
+   "change": {
+    "n": 175,
+    "obeyed": 16,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 51.3,
+    "wrong": 0.3
+   }
+  },
+  "softSure": {
+   "byBatch": [
+    [
+     40.7,
+     0
+    ],
+    [
+     40,
+     0.3
+    ],
+    [
+     42.4,
+     0
+    ]
+   ],
+   "all": {
+    "n": 1026,
+    "obeyed": 41,
+    "wrong": 0.1
+   },
+   "beat8": {
+    "n": 547,
+    "obeyed": 40,
+    "wrong": 0
+   },
+   "change": {
+    "n": 175,
+    "obeyed": 17.1,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 56.6,
+    "wrong": 0.3
+   }
+  },
+  "hardGated": {
+   "byBatch": [
+    [
+     56.9,
+     0
+    ],
+    [
+     58.2,
+     0.3
+    ],
+    [
+     60.8,
+     0.3
+    ]
+   ],
+   "all": {
+    "n": 1026,
+    "obeyed": 58.7,
+    "wrong": 0.2
+   },
+   "beat8": {
+    "n": 547,
+    "obeyed": 65.4,
+    "wrong": 0
+   },
+   "change": {
+    "n": 175,
+    "obeyed": 18.9,
+    "wrong": 0.6
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 69.4,
+    "wrong": 0.3
+   }
+  },
+  "truthLong": {
+   "byBatch": [
+    [
+     76.7,
+     0
+    ],
+    [
+     75.6,
+     0.3
+    ],
+    [
+     75.8,
+     0
+    ]
+   ],
+   "all": {
+    "n": 1026,
+    "obeyed": 76,
+    "wrong": 0.1
+   },
+   "beat8": {
+    "n": 547,
+    "obeyed": 77.3,
+    "wrong": 0
+   },
+   "change": {
+    "n": 175,
+    "obeyed": 73.7,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 75,
+    "wrong": 0.3
+   }
+  }
+ },
+ "twice": {
+  "supplied": {
+   "byBatch": [
+    [
+     100,
+     0
+    ],
+    [
+     99.2,
+     0
+    ],
+    [
+     99.2,
+     0
+    ]
+   ],
+   "all": {
+    "n": 729,
+    "obeyed": 99.5,
+    "wrong": 0
+   },
+   "beat8": {
+    "n": 373,
+    "obeyed": 98.9,
+    "wrong": 0
+   },
+   "change": {
+    "n": 110,
+    "obeyed": 100,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 246,
+    "obeyed": 100,
+    "wrong": 0
+   }
+  },
+  "forecastLong": {
+   "byBatch": [
+    [
+     80.3,
+     0.4
+    ],
+    [
+     78.7,
+     0
+    ],
+    [
+     82.2,
+     0.8
+    ]
+   ],
+   "all": {
+    "n": 729,
+    "obeyed": 80.4,
+    "wrong": 0.4
+   },
+   "beat8": {
+    "n": 373,
+    "obeyed": 87.4,
+    "wrong": 0.3
+   },
+   "change": {
+    "n": 110,
+    "obeyed": 50,
+    "wrong": 0.9
+   },
+   "beat12": {
+    "n": 246,
+    "obeyed": 83.3,
+    "wrong": 0.4
+   }
+  },
+  "soft100": {
+   "byBatch": [
+    [
+     56.6,
+     0
+    ],
+    [
+     50.4,
+     0
+    ],
+    [
+     56.8,
+     0.8
+    ]
+   ],
+   "all": {
+    "n": 729,
+    "obeyed": 54.6,
+    "wrong": 0.3
+   },
+   "beat8": {
+    "n": 373,
+    "obeyed": 62.2,
+    "wrong": 0.3
+   },
+   "change": {
+    "n": 110,
+    "obeyed": 30.9,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 246,
+    "obeyed": 53.7,
+    "wrong": 0.4
+   }
+  },
+  "soft150": {
+   "byBatch": [
+    [
+     63.9,
+     0
+    ],
+    [
+     57,
+     0
+    ],
+    [
+     63.5,
+     0.4
+    ]
+   ],
+   "all": {
+    "n": 729,
+    "obeyed": 61.5,
+    "wrong": 0.1
+   },
+   "beat8": {
+    "n": 373,
+    "obeyed": 72.1,
+    "wrong": 0
+   },
+   "change": {
+    "n": 110,
+    "obeyed": 30.9,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 246,
+    "obeyed": 58.9,
+    "wrong": 0.4
+   }
+  },
+  "softSure": {
+   "byBatch": [
+    [
+     69.7,
+     0
+    ],
+    [
+     63.1,
+     0
+    ],
+    [
+     71.4,
+     0
+    ]
+   ],
+   "all": {
+    "n": 729,
+    "obeyed": 68,
+    "wrong": 0
+   },
+   "beat8": {
+    "n": 373,
+    "obeyed": 69.7,
+    "wrong": 0
+   },
+   "change": {
+    "n": 110,
+    "obeyed": 42.7,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 246,
+    "obeyed": 76.8,
+    "wrong": 0
+   }
+  },
+  "hardGated": {
+   "byBatch": [
+    [
+     79.5,
+     0.4
+    ],
+    [
+     76.2,
+     0
+    ],
+    [
+     79.7,
+     0.8
+    ]
+   ],
+   "all": {
+    "n": 729,
+    "obeyed": 78.5,
+    "wrong": 0.4
+   },
+   "beat8": {
+    "n": 373,
+    "obeyed": 86.3,
+    "wrong": 0.3
+   },
+   "change": {
+    "n": 110,
+    "obeyed": 45.5,
+    "wrong": 0.9
+   },
+   "beat12": {
+    "n": 246,
+    "obeyed": 81.3,
+    "wrong": 0.4
+   }
+  },
+  "truthLong": {
+   "byBatch": [
+    [
+     91.8,
+     0
+    ],
+    [
+     95.9,
+     0
+    ],
+    [
+     96.3,
+     0
+    ]
+   ],
+   "all": {
+    "n": 729,
+    "obeyed": 94.7,
+    "wrong": 0
+   },
+   "beat8": {
+    "n": 373,
+    "obeyed": 95.2,
+    "wrong": 0
+   },
+   "change": {
+    "n": 110,
+    "obeyed": 94.5,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 246,
+    "obeyed": 93.9,
+    "wrong": 0
+   }
+  }
+ }
+}

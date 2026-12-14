@@ -1,0 +1,444 @@
+{
+ "signed": "claude:rqoi0l",
+ "batches": [
+  81000,
+  82000,
+  83000
+ ],
+ "once": {
+  "supplied": {
+   "byBatch": [
+    [
+     91,
+     0
+    ],
+    [
+     92.5,
+     0
+    ],
+    [
+     92.4,
+     0
+    ]
+   ],
+   "all": {
+    "n": 1029,
+    "obeyed": 91.9,
+    "wrong": 0
+   },
+   "beat8": {
+    "n": 553,
+    "obeyed": 92,
+    "wrong": 0
+   },
+   "change": {
+    "n": 172,
+    "obeyed": 94.2,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 90.5,
+    "wrong": 0
+   }
+  },
+  "forecastLong": {
+   "byBatch": [
+    [
+     53.1,
+     0
+    ],
+    [
+     59.1,
+     0
+    ],
+    [
+     56.9,
+     0.3
+    ]
+   ],
+   "all": {
+    "n": 1029,
+    "obeyed": 56.4,
+    "wrong": 0.1
+   },
+   "beat8": {
+    "n": 553,
+    "obeyed": 59.9,
+    "wrong": 0.2
+   },
+   "change": {
+    "n": 172,
+    "obeyed": 23.8,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 68.4,
+    "wrong": 0
+   }
+  },
+  "soft100": {
+   "byBatch": [
+    [
+     31.5,
+     0
+    ],
+    [
+     30.1,
+     0
+    ],
+    [
+     33.4,
+     0
+    ]
+   ],
+   "all": {
+    "n": 1029,
+    "obeyed": 31.7,
+    "wrong": 0
+   },
+   "beat8": {
+    "n": 553,
+    "obeyed": 30.7,
+    "wrong": 0
+   },
+   "change": {
+    "n": 172,
+    "obeyed": 20.9,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 39.5,
+    "wrong": 0
+   }
+  },
+  "softHit": {
+   "byBatch": [
+    [
+     60.1,
+     0.3
+    ],
+    [
+     65.8,
+     0
+    ],
+    [
+     62.5,
+     0.9
+    ]
+   ],
+   "all": {
+    "n": 1029,
+    "obeyed": 62.8,
+    "wrong": 0.4
+   },
+   "beat8": {
+    "n": 553,
+    "obeyed": 68.7,
+    "wrong": 0.7
+   },
+   "change": {
+    "n": 172,
+    "obeyed": 26.2,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 72.7,
+    "wrong": 0
+   }
+  },
+  "softHitSure": {
+   "byBatch": [
+    [
+     58.9,
+     0.3
+    ],
+    [
+     64.3,
+     0
+    ],
+    [
+     61,
+     0.6
+    ]
+   ],
+   "all": {
+    "n": 1029,
+    "obeyed": 61.4,
+    "wrong": 0.3
+   },
+   "beat8": {
+    "n": 553,
+    "obeyed": 67.3,
+    "wrong": 0.5
+   },
+   "change": {
+    "n": 172,
+    "obeyed": 25.6,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 71.1,
+    "wrong": 0
+   }
+  },
+  "truthLong": {
+   "byBatch": [
+    [
+     71.1,
+     0
+    ],
+    [
+     76.2,
+     0
+    ],
+    [
+     76.2,
+     0.3
+    ]
+   ],
+   "all": {
+    "n": 1029,
+    "obeyed": 74.5,
+    "wrong": 0.1
+   },
+   "beat8": {
+    "n": 553,
+    "obeyed": 75.4,
+    "wrong": 0.2
+   },
+   "change": {
+    "n": 172,
+    "obeyed": 72.7,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 304,
+    "obeyed": 74,
+    "wrong": 0
+   }
+  }
+ },
+ "twice": {
+  "supplied": {
+   "byBatch": [
+    [
+     99.6,
+     0
+    ],
+    [
+     99.6,
+     0
+    ],
+    [
+     99.2,
+     0
+    ]
+   ],
+   "all": {
+    "n": 726,
+    "obeyed": 99.4,
+    "wrong": 0
+   },
+   "beat8": {
+    "n": 369,
+    "obeyed": 99.5,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 239,
+    "obeyed": 99.6,
+    "wrong": 0
+   },
+   "change": {
+    "n": 118,
+    "obeyed": 99.2,
+    "wrong": 0
+   }
+  },
+  "forecastLong": {
+   "byBatch": [
+    [
+     76.9,
+     0.4
+    ],
+    [
+     80.9,
+     0
+    ],
+    [
+     79.4,
+     0.4
+    ]
+   ],
+   "all": {
+    "n": 726,
+    "obeyed": 79.1,
+    "wrong": 0.3
+   },
+   "beat8": {
+    "n": 369,
+    "obeyed": 85.6,
+    "wrong": 0.3
+   },
+   "beat12": {
+    "n": 239,
+    "obeyed": 87,
+    "wrong": 0.4
+   },
+   "change": {
+    "n": 118,
+    "obeyed": 42.4,
+    "wrong": 0
+   }
+  },
+  "soft100": {
+   "byBatch": [
+    [
+     53.7,
+     0
+    ],
+    [
+     57.7,
+     0
+    ],
+    [
+     46.9,
+     0.4
+    ]
+   ],
+   "all": {
+    "n": 726,
+    "obeyed": 52.8,
+    "wrong": 0.1
+   },
+   "beat8": {
+    "n": 369,
+    "obeyed": 60.4,
+    "wrong": 0
+   },
+   "beat12": {
+    "n": 239,
+    "obeyed": 52.3,
+    "wrong": 0
+   },
+   "change": {
+    "n": 118,
+    "obeyed": 29.7,
+    "wrong": 0.8
+   }
+  },
+  "softHit": {
+   "byBatch": [
+    [
+     79.3,
+     0.8
+    ],
+    [
+     84.2,
+     0
+    ],
+    [
+     80.2,
+     1.6
+    ]
+   ],
+   "all": {
+    "n": 726,
+    "obeyed": 81.3,
+    "wrong": 0.8
+   },
+   "beat8": {
+    "n": 369,
+    "obeyed": 88.9,
+    "wrong": 0.8
+   },
+   "beat12": {
+    "n": 239,
+    "obeyed": 87.9,
+    "wrong": 0.8
+   },
+   "change": {
+    "n": 118,
+    "obeyed": 44.1,
+    "wrong": 0.8
+   }
+  },
+  "softHitSure": {
+   "byBatch": [
+    [
+     78.9,
+     0.8
+    ],
+    [
+     84.2,
+     0
+    ],
+    [
+     80.2,
+     1.6
+    ]
+   ],
+   "all": {
+    "n": 726,
+    "obeyed": 81.1,
+    "wrong": 0.8
+   },
+   "beat8": {
+    "n": 369,
+    "obeyed": 88.6,
+    "wrong": 0.8
+   },
+   "beat12": {
+    "n": 239,
+    "obeyed": 87.9,
+    "wrong": 0.8
+   },
+   "change": {
+    "n": 118,
+    "obeyed": 44.1,
+    "wrong": 0.8
+   }
+  },
+  "truthLong": {
+   "byBatch": [
+    [
+     92.6,
+     0
+    ],
+    [
+     92.1,
+     0
+    ],
+    [
+     94.2,
+     0.4
+    ]
+   ],
+   "all": {
+    "n": 726,
+    "obeyed": 93,
+    "wrong": 0.1
+   },
+   "beat8": {
+    "n": 369,
+    "obeyed": 92.7,
+    "wrong": 0.3
+   },
+   "beat12": {
+    "n": 239,
+    "obeyed": 92.5,
+    "wrong": 0
+   },
+   "change": {
+    "n": 118,
+    "obeyed": 94.9,
+    "wrong": 0
+   }
+  }
+ }
+}

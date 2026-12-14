@@ -1,0 +1,22 @@
+delay 3 ticks. counts out of four messages
+shape       prior first second both sum intensity-trace total-energy
+separate    1 2 2 4 3 1 1
+  -1 -1 ->  -7.071  -7.071    squared sum 100
+  -1 +1 ->  -7.071  +7.071    squared sum 100
+  +1 -1 ->  +7.071  -7.071    squared sum 100
+  +1 +1 ->  +7.071  +7.071    squared sum 100
+identical   1 3 3 3 3 2 2
+  -1 -1 -> -10.000 -10.000    squared sum 200
+  -1 +1 ->  +0.000  +0.000    squared sum 0
+  +1 -1 ->  +0.000  +0.000    squared sum 0
+  +1 +1 -> +10.000 +10.000    squared sum 200
+overlap     1 3 3 4 2 2 1
+  -1 -1 -> -10.000  +0.000    squared sum 100
+  -1 +1 ->  +0.000 -10.000    squared sum 100
+  +1 -1 ->  +0.000 +10.000    squared sum 100
+  +1 +1 -> +10.000  +0.000    squared sum 100
+rotated     1 4 4 4 4 2 1
+  -1 -1 ->  -8.000  -6.000    squared sum 100
+  -1 +1 ->  +6.000  -8.000    squared sum 100
+  +1 -1 ->  -6.000  +8.000    squared sum 100
+  +1 +1 ->  +8.000  +6.000    squared sum 100

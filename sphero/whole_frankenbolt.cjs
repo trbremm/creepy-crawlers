@@ -14,7 +14,7 @@ const {Whole, Lamp, ARMS} = globalThis.FrankenWhole, weights = globalThis.TapEar
 const TICKS = 133;
 
 function one(opts) {
-  const w = new Whole({...opts, weights}), lamp = new Lamp(), rows = [], plan = opts.schedule;
+  const w = new Whole({weights, ...opts}), lamp = new Lamp(), rows = [], plan = opts.schedule;
   const knocks = plan && new Set(plan.knocks);
   for (let t = 0; t < (plan ? plan.ticks : TICKS); t++) {
     const r = w.tick(plan ? knocks.has(t) : lamp.sample(t)); delete r.trace; rows.push(r);

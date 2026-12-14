@@ -52,6 +52,8 @@ API void field_step(Board* board, const double* drives, double* output) {
             for (int i = 0; i < arity; ++i) x[i] = port(ports[arity*c+i]);
             double* h = board->state.data() + (fly * cells + c) * neurons;
             double next[neurons];
+            current[out_width*c] = readout_const[0];
+            if constexpr (out_width == 2) current[out_width*c+1] = readout_const[1];
             for (int k = 0; k < neurons; ++k) {
                 if (field[k]) {
                     double value = 0.0;
@@ -62,7 +64,12 @@ API void field_step(Board* board, const double* drives, double* output) {
                     }
                     next[k] = value;
                 } else {
-                    double sum = 0.0;
+                    double sum = 0.0;   // a cell point's own write (ribbon exports) drives it directly
+                    for (int e = write_offsets[k]; e < write_offsets[k+1]; ++e) {
+                        const double* in = x[write_input[e]];
+                        sum += in[0]*write_u[2*e];
+                        if (in_width[write_input[e]] == 2) sum += in[1]*write_u[2*e+1];
+                    }
                     for (int e = offsets[k]; e < offsets[k+1]; ++e)
                         sum += weights[e] * h[sources[e]];
                     next[k] = (1-alpha)*h[k] + alpha*std::tanh(gain[k]*h[k] + sum + bias[k]);

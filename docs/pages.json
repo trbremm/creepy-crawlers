@@ -71,7 +71,7 @@
    "level": "creatures",
    "rank": "feature",
    "title": "Can it hear over itself?",
-   "blurb": "Its own push is seven times louder than a knock. Change how Frankenbolt listens and see if it still notices a new beat.",
+   "blurb": "Its own push is seven times louder than a knock. Change how Frankenbolt listens, change the beat, then knock Stop and Here.",
    "card": "style/cards/frankenbolt-whole.svg",
    "question": "Can a ball hear the floor over its own pushes?"
   },
@@ -98,6 +98,14 @@
    "title": "The missing knock",
    "blurb": "Teach Frankenbolt four words without ever saying one whole.",
    "card": "style/cards/frankenbolt-ear.svg"
+  },
+  {
+   "path": "frankenbolt/rollear.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Was that me?",
+   "blurb": "Knock on the floor while the ball pushes itself. One ear hears every push as a knock. The other listens across its own push.",
+   "card": "style/cards/frankenbolt-rollear.svg"
   },
   {
    "path": "frankenbolt/onestream.html",
@@ -172,6 +180,15 @@
    "question": "Does the same shelf work under water?"
   },
   {
+   "path": "bodygen/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Grow a body",
+   "blurb": "A fish whose body and brain grow from one description. Stretch it, mirror its joints, and let it try its own tail before it hunts.",
+   "card": "style/cards/bodygen.svg",
+   "question": "What must a brain be told about the body it wakes up in?"
+  },
+  {
    "path": "hopper/",
    "level": "creatures",
    "rank": "card",
@@ -179,6 +196,15 @@
    "blurb": "It sways its head to judge a distance, then loads its jump to match.",
    "card": "style/cards/hopper.svg",
    "question": "Can peering judge how far to jump?"
+  },
+  {
+   "path": "bolt/bodycard.html",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Meet a new ball",
+   "blurb": "A ball you have never met writes its own body card from a few pushes. One number it cannot find alone.",
+   "card": "style/cards/bolt-bodycard.svg",
+   "question": "What can a body learn about itself by pushing?"
   },
   {
    "path": "bolt/echo.html",
@@ -520,6 +546,15 @@
    "blurb": "Tap twice. Two rings hear the gap once, move their own contacts, and keep your beat after you stop.",
    "card": "style/cards/volume-learnbeat.svg",
    "question": "Can a circuit change its own wiring to learn a rhythm?"
+  },
+  {
+   "path": "volume/checkerboard.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A clock on a checkerboard",
+   "blurb": "A spark on a grid changes colour at every step, so a grown clock can only keep even beats. One slow link fixes it.",
+   "card": "style/cards/volume-checkerboard.svg",
+   "question": "Why can't a grown clock keep an odd beat?"
   },
   {
    "path": "volume/couriers.html",

@@ -1,0 +1,552 @@
+{
+  "tags": {
+    "learned-11": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "learned-29": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "learned-47": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "anchor-11": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "anchor-29": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "anchor-47": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "none-11": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "none-29": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "none-47": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "samples": {
+    "balanced": {
+      "n": 48,
+      "changed": 24,
+      "majority_hits": 24,
+      "stable_hits": 24,
+      "info": 0.0,
+      "unguarded_true": 72,
+      "old_true": 144,
+      "unguarded_inconsistent": 72,
+      "models": {
+        "learned-11": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "balanced": 1.0,
+          "accepted": 24,
+          "accepted_true": 72,
+          "accepted_inconsistent": 0,
+          "rollback_true": 144,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 24,
+            "fn": 24,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 1.0
+        },
+        "learned-29": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "balanced": 1.0,
+          "accepted": 24,
+          "accepted_true": 72,
+          "accepted_inconsistent": 0,
+          "rollback_true": 144,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 24,
+            "fn": 24,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 1.0
+        },
+        "learned-47": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "balanced": 1.0,
+          "accepted": 24,
+          "accepted_true": 72,
+          "accepted_inconsistent": 0,
+          "rollback_true": 144,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 24,
+            "fn": 24,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 1.0
+        },
+        "anchor-11": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "balanced": 1.0
+        },
+        "anchor-29": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "balanced": 1.0
+        },
+        "anchor-47": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "balanced": 1.0
+        },
+        "none-11": {
+          "tp": 14,
+          "fp": 14,
+          "fn": 10,
+          "tn": 10,
+          "balanced": 0.5
+        },
+        "none-29": {
+          "tp": 12,
+          "fp": 12,
+          "fn": 12,
+          "tn": 12,
+          "balanced": 0.5
+        },
+        "none-47": {
+          "tp": 11,
+          "fp": 11,
+          "fn": 13,
+          "tn": 13,
+          "balanced": 0.5
+        }
+      }
+    },
+    "archive": {
+      "n": 1152,
+      "changed": 24,
+      "majority_hits": 1128,
+      "stable_hits": 1128,
+      "info": 0.03372697588495743,
+      "unguarded_true": 3372,
+      "old_true": 3420,
+      "unguarded_inconsistent": 72,
+      "models": {
+        "learned-11": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1128,
+          "balanced": 1.0,
+          "accepted": 1128,
+          "accepted_true": 3360,
+          "accepted_inconsistent": 0,
+          "rollback_true": 3420,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 1128,
+            "fn": 24,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.14609425012013588
+        },
+        "learned-29": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1128,
+          "balanced": 1.0,
+          "accepted": 1128,
+          "accepted_true": 3360,
+          "accepted_inconsistent": 0,
+          "rollback_true": 3420,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 1128,
+            "fn": 24,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.14609425012013588
+        },
+        "learned-47": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1128,
+          "balanced": 1.0,
+          "accepted": 1128,
+          "accepted_true": 3360,
+          "accepted_inconsistent": 0,
+          "rollback_true": 3420,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 1128,
+            "fn": 24,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.14609425012013588
+        },
+        "anchor-11": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1128,
+          "balanced": 1.0
+        },
+        "anchor-29": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1128,
+          "balanced": 1.0
+        },
+        "anchor-47": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1128,
+          "balanced": 1.0
+        },
+        "none-11": {
+          "tp": 18,
+          "fp": 666,
+          "fn": 6,
+          "tn": 462,
+          "balanced": 0.5797872340425532
+        },
+        "none-29": {
+          "tp": 12,
+          "fp": 564,
+          "fn": 12,
+          "tn": 564,
+          "balanced": 0.5
+        },
+        "none-47": {
+          "tp": 9,
+          "fp": 522,
+          "fn": 15,
+          "tn": 606,
+          "balanced": 0.45611702127659576
+        }
+      }
+    },
+    "transfer": {
+      "n": 576,
+      "changed": 152,
+      "majority_hits": 536,
+      "stable_hits": 424,
+      "info": 0.5298556506555965,
+      "unguarded_true": 1156,
+      "old_true": 1284,
+      "unguarded_inconsistent": 456,
+      "models": {
+        "learned-11": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 0,
+          "tn": 424,
+          "balanced": 1.0,
+          "accepted": 424,
+          "accepted_true": 992,
+          "accepted_inconsistent": 0,
+          "rollback_true": 1284,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 424,
+            "fn": 152,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.832558239674567
+        },
+        "learned-29": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 0,
+          "tn": 424,
+          "balanced": 1.0,
+          "accepted": 424,
+          "accepted_true": 992,
+          "accepted_inconsistent": 0,
+          "rollback_true": 1284,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 424,
+            "fn": 152,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.832558239674567
+        },
+        "learned-47": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 0,
+          "tn": 424,
+          "balanced": 1.0,
+          "accepted": 424,
+          "accepted_true": 992,
+          "accepted_inconsistent": 0,
+          "rollback_true": 1284,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 424,
+            "fn": 152,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.832558239674567
+        },
+        "anchor-11": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 0,
+          "tn": 424,
+          "balanced": 1.0
+        },
+        "anchor-29": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 0,
+          "tn": 424,
+          "balanced": 1.0
+        },
+        "anchor-47": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 0,
+          "tn": 424,
+          "balanced": 1.0
+        },
+        "none-11": {
+          "tp": 26,
+          "fp": 308,
+          "fn": 126,
+          "tn": 116,
+          "balanced": 0.22231876861966238
+        },
+        "none-29": {
+          "tp": 68,
+          "fp": 208,
+          "fn": 84,
+          "tn": 216,
+          "balanced": 0.47840119165839123
+        },
+        "none-47": {
+          "tp": 65,
+          "fp": 208,
+          "fn": 87,
+          "tn": 216,
+          "balanced": 0.4685327706057597
+        }
+      }
+    },
+    "fresh": {
+      "n": 864,
+      "changed": 224,
+      "majority_hits": 764,
+      "stable_hits": 640,
+      "info": 0.42469827290549755,
+      "unguarded_true": 1760,
+      "old_true": 1908,
+      "unguarded_inconsistent": 672,
+      "models": {
+        "learned-11": {
+          "tp": 224,
+          "fp": 0,
+          "fn": 0,
+          "tn": 640,
+          "balanced": 1.0,
+          "accepted": 640,
+          "accepted_true": 1498,
+          "accepted_inconsistent": 0,
+          "rollback_true": 1908,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 640,
+            "fn": 224,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.8256265261578957
+        },
+        "learned-29": {
+          "tp": 224,
+          "fp": 0,
+          "fn": 0,
+          "tn": 640,
+          "balanced": 1.0,
+          "accepted": 640,
+          "accepted_true": 1498,
+          "accepted_inconsistent": 0,
+          "rollback_true": 1908,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 640,
+            "fn": 224,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.8256265261578957
+        },
+        "learned-47": {
+          "tp": 224,
+          "fp": 0,
+          "fn": 0,
+          "tn": 640,
+          "balanced": 1.0,
+          "accepted": 640,
+          "accepted_true": 1498,
+          "accepted_inconsistent": 0,
+          "rollback_true": 1908,
+          "rollback_inconsistent": 0,
+          "tag_flip": {
+            "tp": 0,
+            "fp": 640,
+            "fn": 224,
+            "tn": 0,
+            "balanced": 0.0
+          },
+          "info": 0.8256265261578957
+        },
+        "anchor-11": {
+          "tp": 224,
+          "fp": 0,
+          "fn": 0,
+          "tn": 640,
+          "balanced": 1.0
+        },
+        "anchor-29": {
+          "tp": 224,
+          "fp": 0,
+          "fn": 0,
+          "tn": 640,
+          "balanced": 1.0
+        },
+        "anchor-47": {
+          "tp": 224,
+          "fp": 0,
+          "fn": 0,
+          "tn": 640,
+          "balanced": 1.0
+        },
+        "none-11": {
+          "tp": 64,
+          "fp": 448,
+          "fn": 160,
+          "tn": 192,
+          "balanced": 0.2928571428571428
+        },
+        "none-29": {
+          "tp": 114,
+          "fp": 298,
+          "fn": 110,
+          "tn": 342,
+          "balanced": 0.5216517857142857
+        },
+        "none-47": {
+          "tp": 110,
+          "fp": 292,
+          "fn": 114,
+          "tn": 348,
+          "balanced": 0.5174107142857143
+        }
+      }
+    }
+  }
+}
