@@ -121,6 +121,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L103** Two odd histories passed 4,096 continuations each while their averaged state failed all of them in two clouds. **Do:** test the replacement state itself through multiple future steps before merging equivalent histories. ([Frozen replay](agent_shelf/EMERGENCE.md)) · fires on: `agent_shelf/emergence/*` `agent_shelf/information/*`
 
 - **L104** One extra zero on 001 opened a full eight-cue path to 010 in six parity clouds. Advancing both opened none. **Do:** test relative timing with a task-preserving cue and charge its tick before mixing states. ([Paths](agent_shelf/PATHS.md)) · fires on: `agent_shelf/emergence/*` `autobrain/*`
+- **L191** The same 16 states took 405 volume steps in discovery order and five when named by future replies, with all 32 transitions preserved. **Do:** try changing state codes before adding gates. ([Ouroboros](ouroboros/README.md)) · fires on: `basis/*` `cambrian/*` `ouroboros/*`
 - **L190** A translator between two formats filters errors by kind: the hive's genome handed to a body card lost its 4 tissue bits and their misreadings, yet each misread wish became a vetted card and a fish that swam at the hunter (0 of 16). **Do:** count what each direction of a hand-over drops. ([joint](joint/README.md)) · fires on: `joint/*` `~translat`
 
 ## Retired
