@@ -31,15 +31,27 @@ def replay():
             (tmp/folder).mkdir(exist_ok=True)
             (tmp/folder/"__init__.py").touch()
         for p in (ROOT/"librarian").glob("*.py"):
+            if p.name=="value_child.py":
+                continue
             shutil.copyfile(p,tmp/"librarian"/p.name)
         modules = ["scavenger."+m for m in UPSTREAM]+[
-            "librarian.grow","librarian.test","librarian.addresses","librarian.inherit", "librarian.late"]
+            "librarian.grow","librarian.test","librarian.addresses","librarian.inherit", "librarian.late", "librarian.value_school", "librarian.value_child"]
         for mod in modules:
+            if mod=="librarian.value_child":
+                # Keep the new evaluation code out of school, and the school out of the child.
+                for suffix in ("py","json"):
+                    f = tmp/"librarian"/("value_school."+suffix)
+                    if suffix=="json" and f.read_text()!=(ROOT/"librarian"/f.name).read_text():
+                        raise ValueError("development trace changed")
+                    f.unlink()
+                shutil.copyfile(ROOT/"librarian/value_child.py",tmp/"librarian/value_child.py")
             print("Replaying",mod,flush=True)
             subprocess.run([sys.executable,"-I","-S","-B","-c",
                             "import sys,runpy;sys.path.insert(0,'.');runpy.run_module(sys.argv[1],run_name='__main__')",
                             mod],cwd=tmp,timeout=90,check=True)
         for src in [*(ROOT/"librarian").glob("*.json"),ROOT/"docs/librarian/genome.js"]:
+            if src.name=="value_school.json":
+                continue  # verified before child deployment
             if (tmp/src.relative_to(ROOT)).read_text()!=src.read_text():
                 raise ValueError(f"replay differs at {src}")
         print("Reconstructed every Librarian artifact and verified the upstream replay.")

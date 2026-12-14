@@ -4,6 +4,12 @@
 
 Pick **Opposite lights**, copy **Middle pair** and ask twice. Change **Compare splits** to **Prefer any split** in the lab and repeat. Every answer can flip without telling you anything new. The learned comparison puts a different question within reach. Try **Librarian’s own link** next.
 
+## When is a later choice worth buying?
+
+[Storage school and results](../log/2026-12-14/1048-librarian-decides-whether-to-buy-a-later-choice.md) · [Inherited decisions](value_genes.json) · [Transfer](value_transfer.json)
+
+A child pays for five extra bits in one quarter of the test cases. The advantage disappears when its demand cues reverse. The replay below includes both the school and a separate child process.
+
 ## Replay
 
 From the repository root with Git and Python 3.13, standard library only. If needed fetch the pinned object first.
