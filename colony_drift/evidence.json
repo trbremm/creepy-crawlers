@@ -1,0 +1,1162 @@
+{
+  "stale": {
+    "history": [
+      {
+        "row": [
+          0,
+          0,
+          0
+        ],
+        "y": 1,
+        "pass": true
+      },
+      {
+        "row": [
+          0,
+          1,
+          0
+        ],
+        "y": 0,
+        "pass": true
+      }
+    ],
+    "next": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "index": -1,
+      "calls": 0
+    },
+    "live": "01010101"
+  },
+  "priceGate": [
+    "0111",
+    [
+      "10",
+      "x"
+    ],
+    "y"
+  ],
+  "compiled": {
+    "correct": 4,
+    "total": 4,
+    "misses": [],
+    "vector": "1101",
+    "steps": 7
+  },
+  "totals": {
+    "open": {
+      "wait": {
+        "errors": 6,
+        "calls": 0,
+        "charge": 0,
+        "loss": 24
+      },
+      "always": {
+        "errors": 0,
+        "calls": 8,
+        "charge": 24,
+        "loss": 24
+      },
+      "young": {
+        "errors": 3,
+        "calls": 4,
+        "charge": 12,
+        "loss": 24
+      },
+      "old": {
+        "errors": 3,
+        "calls": 4,
+        "charge": 12,
+        "loss": 24
+      },
+      "exposure": {
+        "errors": 2,
+        "calls": 4,
+        "charge": 12,
+        "loss": 20
+      }
+    },
+    "hidden": {
+      "wait": {
+        "errors": 6,
+        "calls": 0,
+        "charge": 0,
+        "loss": 24
+      },
+      "always": {
+        "errors": 6,
+        "calls": 8,
+        "charge": 24,
+        "loss": 48
+      },
+      "young": {
+        "errors": 6,
+        "calls": 4,
+        "charge": 12,
+        "loss": 36
+      },
+      "old": {
+        "errors": 6,
+        "calls": 4,
+        "charge": 12,
+        "loss": 36
+      },
+      "exposure": {
+        "errors": 6,
+        "calls": 0,
+        "charge": 0,
+        "loss": 24
+      }
+    }
+  },
+  "traces": [
+    {
+      "access": "open",
+      "policy": "wait",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "open",
+      "policy": "wait",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "open",
+      "policy": "wait",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "open",
+      "policy": "wait",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "open",
+      "policy": "always",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "always",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "always",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "always",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "young",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "young",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "young",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "open",
+      "policy": "young",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "open",
+      "policy": "old",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "open",
+      "policy": "old",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "open",
+      "policy": "old",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "old",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "exposure",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "open",
+      "policy": "exposure",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "open",
+      "policy": "exposure",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "open",
+      "policy": "exposure",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": "000",
+        "reply": 1,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "000",
+        "reply": 0,
+        "forecasts": "00",
+        "outcomes": "00",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "wait",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "wait",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "wait",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "wait",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "always",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 1,
+        "charge": 3,
+        "loss": 7
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "always",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 1,
+        "charge": 3,
+        "loss": 11
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "always",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 1,
+        "charge": 3,
+        "loss": 7
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "always",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 1,
+        "charge": 3,
+        "loss": 11
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "young",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 1,
+        "charge": 3,
+        "loss": 7
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "young",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 1,
+        "charge": 3,
+        "loss": 11
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "young",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "young",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "old",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "old",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "old",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 1,
+        "charge": 3,
+        "loss": 7
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "old",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 1,
+        "charge": 3,
+        "loss": 3
+      },
+      "switched": {
+        "probe": "010",
+        "reply": 0,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 1,
+        "charge": 3,
+        "loss": 11
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "exposure",
+      "age": 1,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "exposure",
+      "age": 1,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "exposure",
+      "age": 4,
+      "exposed": 1,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "10",
+        "outcomes": "00",
+        "errors": 1,
+        "calls": 0,
+        "charge": 0,
+        "loss": 4
+      }
+    },
+    {
+      "access": "hidden",
+      "policy": "exposure",
+      "age": 4,
+      "exposed": 2,
+      "stationary": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "11",
+        "errors": 0,
+        "calls": 0,
+        "charge": 0,
+        "loss": 0
+      },
+      "switched": {
+        "probe": null,
+        "reply": null,
+        "forecasts": "11",
+        "outcomes": "00",
+        "errors": 2,
+        "calls": 0,
+        "charge": 0,
+        "loss": 8
+      }
+    }
+  ]
+}
