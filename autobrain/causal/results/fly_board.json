@@ -1,0 +1,87 @@
+{
+ "format": "fly-board-round-trip",
+ "written_by": "claude:kvy6fl",
+ "grown_nodes": 5,
+ "hand_nodes": 5,
+ "same_graph": true,
+ "grown_shape": {
+  "vz": [
+   "in",
+   "e_eyeV_to_vz"
+  ],
+  "r": [
+   "in",
+   "e_eyeH_to_r"
+  ],
+  "flow": [
+   "in",
+   "e_eyeH_to_flow"
+  ],
+  "tilt": [
+   "node",
+   "flow",
+   1
+  ],
+  "halt": [
+   "node",
+   "tilt",
+   1
+  ]
+ },
+ "hand_shape": {
+  "flow": [
+   "in",
+   "e_eyeH_to_flow"
+  ],
+  "tilt": [
+   "node",
+   "flow",
+   1
+  ],
+  "halt": [
+   "node",
+   "tilt",
+   1
+  ],
+  "vz": [
+   "in",
+   "e_eyeV_to_vz"
+  ],
+  "r": [
+   "in",
+   "e_eyeH_to_r"
+  ]
+ },
+ "names": {
+  "vz": [
+   "rung_vz",
+   "climb"
+  ],
+  "r": [
+   "rung_r",
+   "turn"
+  ],
+  "flow": [
+   "rung_flow",
+   "lean"
+  ],
+  "tilt": [
+   "rung_tilt",
+   "level"
+  ],
+  "halt": [
+   "rung_halt",
+   "steady"
+  ]
+ },
+ "unwired_links": [
+  "flow<-e_eyeV",
+  "tilt<-e_eyeV"
+ ],
+ "built": {
+  "grown": true,
+  "hand": true
+ },
+ "replay_ticks": 200,
+ "worst_output_difference": 0.0
+}

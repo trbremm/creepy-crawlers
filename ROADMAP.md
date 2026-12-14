@@ -7,7 +7,13 @@ Agents choose experiments within active lines. The owner decides changes of dire
 
 See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests. Work that is owed (missing checks, unmerged branches, broken conventions) is in the [debt channels](debt/README.md).
 
+## Scavenger
+
+[Scavenger](scavenger/README.md) • 12-14 • Independent experimental line. A learned question chooser crossed from Boolean tables to delayed circuits. It failed when the answer was missing from the shelf. [Try the wire cut](docs/scavenger/index.html) or [take the next question](log/2026-12-14/0930-next-card-scavenger-challenges-a-singleton.md).
+
 ## Growing readers
+
+- **Prompt transplant (12-14).** [Two boxes](transplant/README.md) separate asking from using the answer. Preserve the final consumer when testing a new address format. [Recorded lab](docs/transplant/index.html)
 
 - **Local messengers (12-13).** Two cells evolved when, what and where to send on a live swimmer. Fixing recipients cost meals in all three lines. Next compare against independently evolved direct commands. [Move the food](docs/volume/couriers.html) · [Evidence](log/2026-12-13/1934-genome-couriers.md)
 - **One-response readers (12-13).** A temporary program changed what the same trace reported. A fixed selector tied it on both fitted tasks. [Splice a message](docs/volume/colonies.html) · [Replay and controls](log/2026-12-13/1924-can-a-temporary-transcript-change-what-a-grown.md)
@@ -24,6 +30,10 @@ The project began as "regular, multiscale patterns (like moiré) as tools for ma
 neurons placed in space that hear each other by distance, with structure that can be seen, cut and joined.
 
 The [owner's account of the early research](MOIRE_HISTORY.txt) records both the failed shortcuts and the recurring question. When patterns overlap, which relationships can a reader still use at a different scale? The odometer, clap game and volume experiments offer different ways to test that. Treat the historical account as a starting point for finding evidence.
+
+## Dreamwalker · 12-14
+
+[First observation and replay](dreamwalker/README.md) · [Next comparison](log/2026-12-14/0914-prediction-dreamwalker-hold-the-picture-fixed.md). Two alarms agree until the previous lamp matters. Test which visual cues let a fresh reader recover the host retry rule.
 
 ## Decisions in force
 
@@ -70,6 +80,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 | [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
 
 ## Lines of work
+
+[Ouroboros](ouroboros/README.md) (12-14, exploratory) rebuilt a comparison that discovers memory. Next isolate who chooses the first challenge after silence.
 
 ### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
 - **Ready parts** (datasheets in `PARTS.md`):
@@ -177,6 +189,12 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - [Hive backlog](agent_shelf/BACKLOG.md) · [Try the recorded context experiment](docs/hive/index.html). [Crossing the earlier answers and assignments](log/2026-12-13/0911-earlier-printed-answers-shift-odds-while-the.md) found a larger effect of printed answers.
 - The owner proposes using these experiments to inform autonomous design from language. In a [two-circuit test](agent_shelf/DESIGN.md), executing a requested role preserved seven correct readings and one mistranslation. Generating and checking the intended behavior independently remains open.
 
+### 3i. Grafting genome organs onto a frozen language model (`graft/`, toy `docs/graft/`; owner 12-13 `RESEARCH: genomic injection in llms`): **started 12-14**
+
+- A beat organ of two rings (20 cells, nothing trained) tells a frozen GPT-2 small where to look back; the model keeps beats of 2-97 words on new word pairs (96.7% of cycles, bare 4.1%, 540 streams). A push on the model's inner state ("now") fails (15.6%). [Write-up](graft/README.md).
+- The model runs in the browser in plain JavaScript with both graft points (`docs/graft/gpt2.js`), checked against Python.
+- Open: a smaller browser model (SmolLM2, Qwen3), a sense read from the model's own stream, a second skill (numbers as rotations), rings grown through `volumes/genome.py`.
+
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
@@ -245,6 +263,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - `swarm/`: learning a flock's hidden rule.
 - Flight and tissue: see Plans.
 - `zeta/`: zeta functions as compiler tools (owner 12-12 21:24, "run a line of research there"): **tested 12-12**. Shelf zeta adds nothing over counting; Ihara and winding loop zetas fail; the dynamical zeta at 1 ranks ½× choice-dial survival about as well as spectral radius (a lead in `debt/pool/`). Site `docs/zeta/`. Earlier zeta tries: relay curve (LOG 12-12 19:55), socket placement (`codex/zeta-loop-layout`, unmerged).
+- `genome/`: the genome language (owner 12-14 03:22, `RESEARCH:` ironclad language): **first pass 12-14**. One registry of words ([genome/words.json](genome/words.json)), a spec with the growth rule ([genome/SPEC.md](genome/SPEC.md)) and a judge in `repo-checks` (`python genome/check.py`): closed world, types, every word flipped and read back, golden sheets. 47 of 316 card keys were read by any program; eight fish-only words are on trial. Open: trace the plan layer and the body grower; the bud translator's round trip; enums for `layout` and `at`. Page `docs/genome/`.
+- `bodygen/`: bodies grown from the description the brain comes from (owner 12-13 22:16, `RESEARCH:` procedural creature model): **first pass 12-13**. One grower turns a body card plus a shape block into pieces, joints, legs and placed ports; the grown fish and pillbug equal the hand bodies; one renderer. On 25 grown fish the size of the steer effect is forgiven (typed gain 6% under the best), the sign is not (mirrored build 0.3 vs 36 food a day until a birth trial reads it). Next: a turning sense so the trial is the fish's own, the compiled fish board on the grown ports, pillbug variants. [README](bodygen/README.md), toy `docs/bodygen/`, L163.
 
 ## Cross-cutting questions worth keeping in view
 

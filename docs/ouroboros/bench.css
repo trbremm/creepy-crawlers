@@ -1,0 +1,17 @@
+#bench{max-width:1180px;margin:2em auto;padding:0 4%}
+#bench .cc-stage{background:none;box-shadow:none}
+#plate{border-radius:14px;overflow:hidden}
+#bench .cc-side{min-width:0}
+#bench h2,#bench p{margin:0 0 .45em}
+#bench .cc-lede{margin-bottom:1.2em}
+#bench .cc-row{margin:.65em 0}
+#bench fieldset{margin:0;padding:0;border:0;min-width:0}
+#bench label{display:block;margin:.5em 0}
+#bench select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);padding:.3em;border-radius:6px;max-width:100%}
+#bench section{border-top:1px solid var(--line);padding-top:.6em}
+#bench pre,#bench output{white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+#bench output{font-size:1.2em}
+#bench button:disabled,#bench fieldset:disabled{opacity:.55}
+#bench summary{cursor:pointer}
+#bench td,#bench th{padding:.1em .45em;text-align:left}
+#bench #rows{max-height:14em;overflow:auto}

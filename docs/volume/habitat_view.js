@@ -1,11 +1,27 @@
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
 ctx.scale(2,2)
 const P=Pyro.kit(ctx),{sin,cos,PI}=Math
-let pond=true,b,paused=false,probe=null,ray=null,remaining=0,path=[]
+const inherited=typeof learningGenes!=='undefined'
+let pond=true,b,paused=false,probe=null,ray=null,remaining=0,path=[],life=null
 const water=()=>Number($('power').value)/100
-function reset(){
+function reset(run=false){
   const k=pond?'polyp':'larva'
-  b=Habitats.create(habitatGenes[k],k,'live',.46)
+  life=inherited&&run===true?{world:Seasons.course(7358531,k),fuel:12,hits:0}:null
+  const genes=inherited?{...habitatGenes[k],learning:learningGenes[k]}:habitatGenes[k]
+  b=Habitats.create(genes,k,'live',life?life.world.roll:.46)
+  b.net.plastic.enabled=!inherited
+  if(inherited){
+    $('practice').textContent=pond?'Touch the middle and watch the motor bars fall. The receptors here stay fixed.':'Try dim light. When both eyes have adjusted, press Dark. Watch the motor bars fade while the eyes remember.'
+    $('hint').textContent=pond?'An approaching ripple can precede a collision. Shortening costs energy, but staying tall can cost more.':'The current pushes against the swimmer. Swimming toward light reduces the energy it loses.'
+    $('lesson').textContent='Cells inherit a rule for changing sensitivity. The changes themselves start at zero.'
+    $('genes').tBodies[0].innerHTML=['R','I','M'].map((role,i)=>{
+      const cells=b.net.cells.filter(c=>c.role===role),rule=genes.learning[role]
+      const count=cells.filter(c=>c.learn).length
+      return '<tr><td>'+['Sense','Relay','Motor'][i]+'</td><td>'+count+'/'+cells.length+
+        '</td><td>'+(count?Math.round(rule.rate*100)+'%':'—')+'</td><td>'+
+        (count?(2**rule.half).toFixed(1)+' ticks':'—')+'</td></tr>'
+    }).join('')
+  }
   remaining=0;probe=null;ray=null;path=[]
   draw()
 }
@@ -16,6 +32,8 @@ function choose(p){
   $('title').textContent=p?'A foot on a leaf':'A turning eyespot'
   $('hint').textContent=p?'Touch the column at any height. Follow the contraction down to the foot. Try a lighter touch as it recovers.':'Tap around the swimmer to aim distant light. The view travels with the larva. Watch the two eyes roll in and out of the light.'
   $('strength').textContent=p?'Pressure':'Brightness'
+  $('faint').textContent=p?'Faint tap · 2%':'Dim light · 3%'
+  $('practice').textContent=p?'Try a faint tap. Wait for the probe to lift and tap again. Which part wakes up first?':'Try dim light. Each eye learns as it rolls into shadow. Aim the light elsewhere, then turn up the brightness.'
   $('power').value=p?87:85
   $('action').textContent=p?'Touch middle':'Aim light'
   $('clear').textContent=p?'Lift':'Dark'
@@ -24,7 +42,19 @@ function choose(p){
   reset()
 }
 function tick(){
-  if(pond){
+  if(life){
+    if(life.fuel<=0)return
+    const duration=life.world.events[0].duration,i=b.t%duration
+    const e=life.world.events[Math.floor(b.t/duration)]
+    if(!e){takeOver();draw();return}
+    if(!pond){path.push(b.xyz);if(path.length>110)path.shift()}
+    probe=pond?e.cue:null;remaining=pond?Math.max(0,8-i):0;ray=pond?null:e.cue
+    $('power').value=Math.round(e.power*100)
+    const result=Seasons.advance(b,e,i)
+    life.obstacle=pond&&e.danger&&i<17?{x:360+34*(i-10),y:322-76*e.clearance}:null
+    life.hits+=+result.hit;life.fuel-=result.loss
+    if(life.fuel<=0){paused=true;$('pause').textContent='Resume'}
+  }else if(pond){
     b.step(remaining>0?probe:null,water())
     if(remaining>0)remaining--
   }else{
@@ -108,7 +138,7 @@ function larva(){
   $('reading').textContent=(ray?'Heading error '+Math.round(Math.acos(Math.max(-1,Math.min(1,Habitats.dot(h,ray))))*180/PI)+'°':'Dark water')+' · Light '+[0,1].map(i=>Math.round(100*(b.input[i]||0))+'%').join(' / ')
 }
 function draw(){
-  P.ground(720,470)
+  P.ground(720,inherited?550:470)
   P.wash(c=>c.rect(0,0,720,354),'sea',.10)
   ctx.save();ctx.beginPath();ctx.rect(0,0,720,354);ctx.clip()
   for(let i=0;i<44;i++){
@@ -117,6 +147,10 @@ function draw(){
     P.thread([x,y],[x+19+i%7*4,y],{a:.18,seed:i})
   }
   if(pond)hydra();else larva()
+  if(life?.obstacle){
+    const {x,y}=life.obstacle
+    P.tube([[x-46,y-17],[x-12,y-11],[x,y-6],[x+23,y-13]],[2,5,6,2],{seed:95})
+  }
   ctx.restore()
   P.seg(0,354,720,354,{a:.52})
   const cells=b.net.cells,X=i=>52+i*56
@@ -133,23 +167,56 @@ function draw(){
   names.forEach((v,i)=>P.label(v,24+672*(i+.5)/names.length,454,{size:16,align:'center'}))
   $('clock').textContent='Tick '+b.t
   $('amount').textContent=$('power').value+'%'
+  if(inherited){
+    $('life').textContent=life&&life.fuel>0?'Take over':'Run a life'
+    $('fuel').textContent=life?(life.fuel>0?'Reserve '+life.fuel.toFixed(2)+(pond?' · Hits '+life.hits:''):'Life ended at tick '+b.t):'Free play'
+    $('gain').textContent='Shared pool '+(100*b.net.plastic.level).toFixed(1)+'% of capacity'
+    cells.forEach(c=>{
+      const x=X(c.id),y=496
+      P.seg(x-12,y,x+12,y,{a:.46,w:1})
+      if(!c.learn)return
+      P.seg(x,y-20,x,y+20,{a:.24,w:1})
+      const end=y-20*Math.sign(c.memory)*Math.sqrt(Math.abs(c.memory)/6)
+      P.seg(x,y,x,end,{w:6,a:.78})
+      P.knot(x,end,3)
+    })
+    P.label('Remembered change     ↑ more sensitive      ↓ less sensitive',360,540,{align:'center',size:16})
+    return
+  }
+  $('gain').textContent=names.map((name,i)=>{
+    const receptor=cells.find(c=>c.read&&c.patch===i)
+    return name+' '+receptor.sensitivity.toFixed(1)+'×'
+  }).join(' · ')
+}
+function takeOver(){
+  life=null
 }
 function stimulate(y,x){
+  takeOver()
   if(pond){probe=Math.max(.1,Math.min(2.9,(322-y)/76));remaining=8}
   else{const a=Math.atan2(y-176,x-360);ray=[cos(a),sin(a),0]}
   tick()
 }
 canvas.onpointerdown=e=>{
-  const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)*470/r.height
+  const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)*canvas.height/2/r.height
   if(y<354)stimulate(y,(e.clientX-r.left)*720/r.width)
 }
 $('pond').onclick=()=>choose(true)
 $('sea').onclick=()=>choose(false)
 $('action').onclick=()=>pond?stimulate(216,360):stimulate(ray&&ray[1]<0?310:38,410)
-$('clear').onclick=()=>{remaining=0;ray=null;tick()}
+$('faint').onclick=()=>{
+  $('power').value=pond?2:3
+  $('action').click()
+}
+$('forget').onclick=()=>{b.net.forget();draw()}
+$('clear').onclick=()=>{takeOver();remaining=0;ray=null;tick()}
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause'}
 $('step').onclick=()=>{paused=true;$('pause').textContent='Resume';tick()}
 $('reset').onclick=reset
-$('power').oninput=draw
-choose(true)
+$('power').oninput=()=>{takeOver();draw()}
+if(inherited)$('life').onclick=()=>{
+  if(life&&life.fuel>0){takeOver();draw();return}
+  reset(true);paused=false;$('pause').textContent='Pause'
+}
+choose(!inherited)
 setInterval(()=>{if(!paused)tick()},115)

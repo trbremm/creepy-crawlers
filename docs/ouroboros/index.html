@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a creature learn to notice? · Ouroboros</title>
+<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main id="bench">
+<p class="cc-kicker">Ouroboros · live observatory</p>
+<h1 class="cc-title">Can a creature learn to notice?</h1>
+<p class="cc-lede">Two trails end in silence. Try the same step after each. If only one answers, the creature needs a way to tell its pasts apart.</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<div id="plate"><canvas id="ring" width="720" height="510" aria-label="The creature follows the investigation around a ring. Below it are the input, world and copied replies."></canvas></div>
+<div class="cc-row">
+<button class="cc-btn" id="run">Run</button>
+<button class="cc-btn" id="step">Step</button>
+<button class="cc-btn" id="reset">Reset</button>
+<button class="cc-btn" id="replay">Replay</button>
+<span id="count"></span>
+</div>
+<output id="note" aria-live="polite"></output>
+</div>
+<aside class="cc-side">
+<section>
+<h2>Choose a world</h2>
+<select id="world" aria-label="World to investigate"></select>
+<p id="hint"></p>
+<div id="lab"></div>
+</section>
+<section>
+<h2>What needs remembering?</h2>
+<p id="questions"></p>
+<div id="rows"></div>
+</section>
+<section>
+<h2>Try the copy</h2>
+<p id="report" aria-live="polite"></p>
+<fieldset id="play" disabled>
+<div class="cc-row">
+<button class="cc-btn" id="zero">Send 0</button>
+<button class="cc-btn" id="one">Send 1</button>
+<button class="cc-btn" id="clear">Clear trail</button>
+</div>
+<label>Test against <select id="target"></select></label>
+<div id="fault"></div>
+<button class="cc-btn" id="again">Investigate this world</button>
+</fieldset>
+</section>
+<details class="cc-more-text">
+<summary>From the shelf to the genome</summary>
+<p>Start with 0, 1 and <b>pick</b>. The first bit chooses the second when high and the third when low. A search builds a rule for spotting different replies. That rule decides when to separate trails. Each distinct future can then get a state in the copy.</p>
+<p>The investigator supplies resets, search, questions and the clock. Each ~ reads a cell one tick ago, starting at zero. The input is x.</p>
+<pre id="genome"></pre>
+<details><summary>Unfold into individual choices</summary>
+<pre id="anatomy"></pre></details>
+<p><a href="../basis/">Play with the original shelf</a></p>
+</details>
+<a href="lab.html">Open the lab to cut a thread or remove the observer</a>
+<a href="metabolism.html">Ouroboros II · Can curiosity pay for itself?</a>
+</aside>
+</div>
+</main>
+<script src="../style/pyro.js"></script>
+<script type="module" src="view.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script>
+</body></html>

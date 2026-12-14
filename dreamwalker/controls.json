@@ -1,0 +1,467 @@
+{
+  "runs": [
+    {
+      "prior": true,
+      "events": [
+        {
+          "t": 47,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 4
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.0866688053009423
+          }
+        },
+        {
+          "t": 48,
+          "sense": {
+            "beat": true
+          },
+          "internal": {
+            "pred": true,
+            "surprise": false,
+            "edit": null,
+            "plan": {
+              "target": 12,
+              "at": 48
+            },
+            "n": 4
+          },
+          "motor": {
+            "drive": 0.72
+          },
+          "simulatorOnly": {
+            "x": 1.133297305364393
+          }
+        },
+        {
+          "t": 49,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": {
+              "at": 48,
+              "from": 4,
+              "to": 6,
+              "before": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "inherited": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "after": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "hold": 0
+            },
+            "plan": null,
+            "n": 6
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.1850358073244314
+          }
+        },
+        {
+          "t": 50,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 6
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.2038215681777098
+          }
+        }
+      ]
+    },
+    {
+      "prior": true,
+      "events": [
+        {
+          "t": 47,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 4
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.0866688053009423
+          }
+        },
+        {
+          "t": 48,
+          "sense": {
+            "beat": true
+          },
+          "internal": {
+            "pred": true,
+            "surprise": false,
+            "edit": null,
+            "plan": {
+              "target": 12,
+              "at": 48
+            },
+            "n": 4
+          },
+          "motor": {
+            "drive": 0.72
+          },
+          "simulatorOnly": {
+            "x": 1.133297305364393
+          }
+        },
+        {
+          "t": 49,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": {
+              "at": 48,
+              "from": 4,
+              "to": 6,
+              "before": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "inherited": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "after": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "hold": 0
+            },
+            "plan": null,
+            "n": 6
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.1850358073244314
+          }
+        },
+        {
+          "t": 50,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 6
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.2038215681777098
+          }
+        }
+      ]
+    },
+    {
+      "prior": true,
+      "events": [
+        {
+          "t": 47,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 4
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.0866688053009423
+          }
+        },
+        {
+          "t": 48,
+          "sense": {
+            "beat": true
+          },
+          "internal": {
+            "pred": true,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 4
+          },
+          "motor": {
+            "drive": 0.72
+          },
+          "simulatorOnly": {
+            "x": 1.133297305364393
+          }
+        },
+        {
+          "t": 49,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 4
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.1850358073244314
+          }
+        },
+        {
+          "t": 50,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 4
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.2038215681777098
+          }
+        }
+      ]
+    },
+    {
+      "prior": true,
+      "events": [
+        {
+          "t": 47,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 4
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.0866688053009423
+          }
+        },
+        {
+          "t": 48,
+          "sense": {
+            "beat": true
+          },
+          "internal": {
+            "pred": true,
+            "surprise": false,
+            "edit": null,
+            "plan": {
+              "target": 12,
+              "at": 48
+            },
+            "n": 4
+          },
+          "motor": {
+            "drive": 0.72
+          },
+          "simulatorOnly": {
+            "x": 1.133297305364393
+          }
+        },
+        {
+          "t": 49,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": {
+              "at": 48,
+              "from": 4,
+              "to": 6,
+              "before": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "inherited": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "after": {
+                "id": "B",
+                "v": 1,
+                "i": 1,
+                "phase": 1
+              },
+              "hold": 0
+            },
+            "plan": null,
+            "n": 6
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.1850358073244314
+          }
+        },
+        {
+          "t": 50,
+          "sense": {
+            "beat": false
+          },
+          "internal": {
+            "pred": false,
+            "surprise": false,
+            "edit": null,
+            "plan": null,
+            "n": 6
+          },
+          "motor": {
+            "drive": 0
+          },
+          "simulatorOnly": {
+            "x": 1.2038215681777098
+          }
+        }
+      ]
+    }
+  ],
+  "challengeRows": [
+    {
+      "mode": "child",
+      "response": "111101",
+      "flags": "100011",
+      "tick": 5
+    },
+    {
+      "mode": "cutEcho",
+      "response": "111101",
+      "flags": "111101",
+      "tick": 2
+    },
+    {
+      "mode": "rescue",
+      "response": "111101",
+      "flags": "100011",
+      "tick": 5
+    }
+  ],
+  "checks": [
+    {
+      "word": "110100011",
+      "results": [
+        [
+          "101110010",
+          3
+        ],
+        [
+          "110100011",
+          2
+        ]
+      ]
+    },
+    {
+      "word": "1110100",
+      "results": [
+        [
+          "1001110",
+          4
+        ],
+        [
+          "1110100",
+          2
+        ]
+      ]
+    },
+    {
+      "word": "1011010",
+      "results": [
+        [
+          "1110111",
+          2
+        ],
+        [
+          "1011010",
+          3
+        ]
+      ]
+    }
+  ]
+}

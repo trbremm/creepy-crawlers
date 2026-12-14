@@ -1,0 +1,115 @@
+trees 710 {
+  build: 394,
+  copy: 8,
+  rent: 46,
+  read: 52,
+  execute: 20,
+  tally: 52,
+  wire: 17,
+  filter: 56,
+  miss: 400,
+  gate: 1,
+  compare: 4,
+  ask: 120
+} [ 2 ]
+lookup 730 {
+  build: 394,
+  copy: 8,
+  rent: 46,
+  read: 52,
+  tally: 52,
+  wire: 17,
+  filter: 56,
+  miss: 400,
+  gate: 1,
+  compare: 4,
+  ask: 120
+} [ 2 ]
+interrupt 686 {
+  build: 394,
+  copy: 8,
+  rent: 50,
+  read: 56,
+  execute: 24,
+  tally: 56,
+  wire: 17,
+  filter: 64,
+  miss: 400,
+  gate: 1,
+  compare: 4,
+  ask: 120
+} [ 2 ]
+keep pending true {
+  kind: 'Ask',
+  x: 2,
+  guess: null,
+  answer: 1,
+  source: 'split',
+  delta: -152,
+  note: 'Bought a split. 1 remain.'
+}
+keep pending false {
+  kind: 'Wait',
+  x: 1,
+  guess: 1,
+  answer: null,
+  source: '2 of 2',
+  delta: -7,
+  note: 'Prediction sealed until the batch returns.'
+}
+{
+  compact: false,
+  world: 'long',
+  mode: 'active',
+  word: '00000000',
+  sensed: '00000000'
+}
+{
+  compact: false,
+  world: 'long',
+  mode: 'passive',
+  word: '00000000',
+  sensed: '00000000'
+}
+{
+  compact: false,
+  world: 'inverse',
+  mode: 'active',
+  word: '01110000',
+  sensed: '11111000'
+}
+{
+  compact: false,
+  world: 'inverse',
+  mode: 'passive',
+  word: '00000000',
+  sensed: '11111111'
+}
+{
+  compact: true,
+  world: 'long',
+  mode: 'active',
+  word: '00000000',
+  sensed: '00000000'
+}
+{
+  compact: true,
+  world: 'long',
+  mode: 'passive',
+  word: '00000000',
+  sensed: '00000000'
+}
+{
+  compact: true,
+  world: 'inverse',
+  mode: 'active',
+  word: '01110000',
+  sensed: '11111000'
+}
+{
+  compact: true,
+  world: 'inverse',
+  mode: 'passive',
+  word: '00000000',
+  sensed: '11111111'
+}

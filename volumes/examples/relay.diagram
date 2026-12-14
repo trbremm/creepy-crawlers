@@ -1,0 +1,12 @@
+relay
+part Tail x
+    x~ -> R -> tip
+    tip => out
+
+part wire signal
+    signal -> R -> head
+    head -> R -> direct
+    head -> Tail -> delayed
+    head => first
+    direct => second
+    delayed => extra_tick

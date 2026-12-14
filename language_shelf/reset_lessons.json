@@ -1,0 +1,70 @@
+{
+  "edges": 48,
+  "latest": [
+    {
+      "seed": "",
+      "states": 1,
+      "queries": 72,
+      "ticks": 136,
+      "diff": "LFQ"
+    },
+    {
+      "seed": "LFQ",
+      "states": 4,
+      "queries": 322,
+      "ticks": 1197,
+      "diff": "RAS"
+    },
+    {
+      "seed": "RAS",
+      "states": 4,
+      "queries": 322,
+      "ticks": 1197,
+      "diff": "LFQ"
+    },
+    {
+      "seed": "LFQ",
+      "states": 4,
+      "queries": 322,
+      "ticks": 1197,
+      "diff": "RAS"
+    }
+  ],
+  "comparisons": [
+    {
+      "seed": "LFQ.RAS",
+      "states": 4,
+      "queries": 438,
+      "ticks": 2131,
+      "diff": "RAS"
+    },
+    {
+      "seed": "LFQ|RAS",
+      "states": 6,
+      "queries": 650,
+      "ticks": 3179,
+      "diff": null
+    },
+    {
+      "seed": "LF.RA",
+      "states": 4,
+      "queries": 380,
+      "ticks": 1606,
+      "diff": "RAS"
+    },
+    {
+      "seed": "LF|RA",
+      "states": 6,
+      "queries": 564,
+      "ticks": 2398,
+      "diff": null
+    },
+    {
+      "seed": "RA|LF",
+      "states": 6,
+      "queries": 564,
+      "ticks": 2398,
+      "diff": null
+    }
+  ]
+}

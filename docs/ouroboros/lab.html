@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take away the observer · Ouroboros</title>
+<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body data-lab>
+<main id="bench">
+<p class="cc-kicker">Ouroboros · comparison lab</p>
+<h1 class="cc-title">Take away the observer</h1>
+<p class="cc-lede">Run the same world with three ways to compare replies. Then interrupt the copy’s memory. Which change lets a mistake slip through?</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<div id="plate"><canvas id="ring" width="720" height="510" aria-label="The creature follows the investigation around a ring. Below it are the input, world and copied replies."></canvas></div>
+<div class="cc-row">
+<button class="cc-btn" id="run">Run</button>
+<button class="cc-btn" id="step">Step</button>
+<button class="cc-btn" id="reset">Reset</button>
+<button class="cc-btn" id="replay">Replay</button>
+<span id="count"></span>
+</div>
+<output id="note" aria-live="polite"></output>
+</div>
+<aside class="cc-side">
+<section>
+<h2>Choose a world</h2>
+<select id="world" aria-label="World to investigate"></select>
+<p id="hint"></p>
+<label>Observer <select id="arm"><option value="child">G1 · rebuilt</option><option value="raw">G0 · original</option><option value="cut">Removed · always merge</option></select></label>
+<details><summary>Compare live runs on 1001010</summary><div id="compare"></div><p>Each run starts cold. The final column counts wrong bits on this one trail with memory intact.</p></details>
+</section>
+<section>
+<h2>What needs remembering?</h2>
+<p id="questions"></p>
+<div id="rows"></div>
+</section>
+<section>
+<h2>Try the copy</h2>
+<p id="report" aria-live="polite"></p>
+<fieldset id="play" disabled>
+<div class="cc-row">
+<button class="cc-btn" id="zero">Send 0</button>
+<button class="cc-btn" id="one">Send 1</button>
+<button class="cc-btn" id="clear">Clear trail</button>
+</div>
+<label>Test against <select id="target"></select></label>
+<label><input id="damage" type="checkbox"> Cut memory writes to zero</label>
+<button class="cc-btn" id="again">Investigate this world</button>
+</fieldset>
+</section>
+<section>
+<h2>Give it one more question</h2>
+<p>Choose Four steps late and finish the run. The rebuilt observer joins its one-step echo to its difference rule. It watches the world’s lamp from step two. Its first alarm buys one new search using the trail so far.</p>
+<label>Alarm <select id="alarm"><option value="child">Echo + difference</option><option value="cutEcho">Forget the last lamp</option><option value="cutSplit">Cut the difference rule</option><option value="error">Compare with prediction</option></select></label>
+<label><input id="compact" type="checkbox" checked> Name states by future answers</label>
+<button class="cc-btn" id="retry">Retry on this trail</button>
+<p>Each retry starts from the original experiment. Use the same world and intact copy. Try forgetting the last lamp with the inverted world. Unfold the genome below with each naming choice.</p>
+</section>
+<details class="cc-more-text">
+<summary>From the shelf to the genome</summary>
+<p>Start with 0, 1 and <b>pick</b>. The first bit chooses the second when high and the third when low. A search builds a rule for spotting different replies. That rule decides when to separate trails. Each distinct future can then get a state in the copy.</p>
+<p>The investigator supplies resets, search, questions and the clock. Each ~ reads a cell one tick ago, starting at zero. The input is x.</p>
+<pre id="genome"></pre>
+<details><summary>Unfold into individual choices</summary>
+<pre id="anatomy"></pre></details>
+<p><a href="../basis/">Play with the original shelf</a></p>
+</details>
+<a href="./">Return to the observatory</a>
+<section id="panels">
+<h2>One question for three jobs</h2>
+<p>Two earlier panels lit up as 0011 and 1100. A new one arrives. Place 0 can be sampled before jobs at 1, 2 and 3. Each job pays 500. A miss costs 1,000.</p>
+<label>Correction <select id="clock"><option>After all three</option><option>After each</option></select></label>
+<label>Question price <input id="price" type="number" min="0" max="3000" value="1200"></label>
+<p>Mean change in reserve across both possible panels. Each starts with 5,000.</p>
+<pre id="profit"></pre>
+<p>Every place splits this pair. Try one fixed question to see what the search itself costs.</p>
+</section>
+<a href="metabolism.html">Ouroboros II · Can curiosity pay for itself?</a>
+</aside>
+</div>
+
+</main>
+<script src="../style/pyro.js"></script>
+<script type="module" src="view.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script>
+<script type="module">
+import {predict} from './panel.js'
+const clock=document.querySelector('#clock'), price=document.querySelector('#price')
+function compare(){
+  const pair=['0011','1100']
+  const rows=[]
+  for(const mode of ['active','passive','fixed','direct','idle']){
+    let net=0
+    for(const t of pair){
+      const r=predict(pair,x=>+t[x],5000,mode,{immediate:clock.selectedIndex===1,ask:Math.max(0,+price.value)})
+      net+=r.credit-5000+r.outputs.reduce((sum,g,i)=>sum+(g===+t[i+1]?500:-500),0)
+    }
+    rows.push(({active:'Search',passive:'Wait for feedback',fixed:'Always ask 0',direct:'Buy job 1 alone',idle:'Rest'})[mode].padEnd(19)+net/2)
+  }
+  document.querySelector('#profit').textContent=rows.join('\n')
+}
+clock.onchange=price.oninput=compare
+compare()
+</script>
+</body></html>

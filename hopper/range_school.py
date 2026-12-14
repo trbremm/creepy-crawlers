@@ -5,6 +5,7 @@ board gives: scenes rendered for that eye, run through the frozen parts at upstr
 eye seed k (as the medulla stands on its lamina).
 Density rule (owner 12-08): links averaged, each batch at a new density m in 0.5-3 (copies jittered 0.05); 300 steps at 1x first.
 Loss: every tick from WARM on (a range that holds through the sway), target one tick late.
+  SEED=1 python hopper/range_school.py   (SWAY=ring TAG=_ring: schooled on the ring sway, hopper/peer.py RingSway)
   SEED=1 python hopper/range_school.py   -> library/parts/range_avg_s1.{pt,json}, hopper/results/range_s1.json"""
 import os, sys, json, time
 import numpy as np, torch
@@ -22,11 +23,13 @@ os.makedirs(f'{HERE}/results', exist_ok=True); os.makedirs(f'{HERE}/cache', exis
 
 
 def data(m_up, n, seed_tag, off=0.1):
-    fn = f'{HERE}/cache/D_eye{EYE}_m{m_up:g}_{seed_tag}_{n}_pre{PRE[1]}.pt'
+    fn = f'{HERE}/cache/D_eye{EYE}_m{m_up:g}_{seed_tag}_{n}_pre{PRE[1]}{"_ring" if P.SWAY == "ring" else ""}.pt'
     if os.path.exists(fn): return torch.load(fn)
     rng = np.random.default_rng([EYE, int(10 * m_up), 1 if seed_tag == 'train' else 2]); xs, ds, Ds = [], [], []
     for k in range(0, n, 256):
-        pre = int(rng.integers(PRE[0], PRE[1] + 1)); x, d = P.scenes(256, rng, T, off=off, pre=pre); Ds.append(P.parallax(EYE, torch.tensor(x), m_up, rng, pre=pre)); ds.append(torch.tensor(d, dtype=torch.float32))
+        pre = int(rng.integers(PRE[0], PRE[1] + 1)); lat, seams = None, None
+        if P.SWAY == 'ring': u, seams = P.RingSway(256, m_up, rng).trace(T); lat = P.ring_lat(u, T * P.SUBP)      # SWAY=ring: the body's own ring sway
+        x, d = P.scenes(256, rng, T, off=off, pre=pre, lat_eye=lat); Ds.append(P.parallax(EYE, torch.tensor(x), m_up, rng, pre=pre, seams=seams)); ds.append(torch.tensor(d, dtype=torch.float32))
     out = (torch.cat(Ds, 1).T.contiguous(), torch.cat(ds)); torch.save(out, fn); return out          # D [n, T], d [n]
 
 
@@ -68,7 +71,7 @@ def main():
     meta = dict(kind='cell', job='range', seed=SEED, eye=f'chi_mirpair_s{EYE}', rule='averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)',
                 runtime='library/density.py DenseStrip(norm=True)',
                 port=dict(slots=LAY, out_slices=[OUT], out_code='dip (arrow x)', fields=['rectified parallax (D, 0) from hopper/peer.py'], outputs=['range code c = (d - 6 m) / 5 m']),
-                stands_on=dict(eye=f'chi_mirpair_s{EYE} (N {P.N})', delay=f'{P.DELAY_PART} x {P.NDELAY}', diff=P.DIFF_PART, GY=P.GY, SEAMLAG=P.SEAMLAG, sway=dict(period_brain_ticks=P.PB, subp=P.SUBP, amp_m=P.AMP)),
+                stands_on=dict(sway=P.SWAY if P.SWAY == 'sine' else dict(kind='ring', part=P.RING_PART, n=P.NRING, kseam=P.KSEAM, gsw=P.GSW, norm=P.NORM), eye=f'chi_mirpair_s{EYE} (N {P.N})', delay=f'{P.DELAY_PART} x {P.NDELAY}', diff=P.DIFF_PART, GY=P.GY, SEAMLAG=P.SEAMLAG, sine=dict(period_brain_ticks=P.PB, subp=P.SUBP, amp_m=P.AMP)),
                 school=dict(script='hopper/range_school.py', env=dict(SEED=SEED, EYE=EYE, STEPS=STEPS, BATCH=BATCH, TAG=TAG), steps=STEPS, teacher='range code of the true distance, every tick after WARM (one tick late is the same constant)', warm=WARM, pre_eye_ticks=PRE,
                             scenes='leaf 2-10 m, bearing offset +-0.1 rad, eye settled 20-200 ticks on the still scene first, sway +-0.6 m, period 1.44 s; upstream parts at density 1, 2 and 3'),
                 scores=sc, ready=ready, bar=f'median |range error| <= {BAR_MED} m and 90th percentile <= {BAR_P90} m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x',

@@ -1,0 +1,203 @@
+{
+  "mirror": {
+    "normal": "10",
+    "injury": "00",
+    "restored": "10"
+  },
+  "packet": "R intact 0110, m alone held zero 0101, restored 0110. S intact 0110, m alone held zero 0110, restored 0110",
+  "forecast": [
+    [
+      [
+        "110100011",
+        2
+      ],
+      [
+        "110100011",
+        2
+      ]
+    ],
+    [
+      [
+        "101110010",
+        3
+      ],
+      [
+        "110100011",
+        2
+      ]
+    ]
+  ],
+  "replay": [
+    {
+      "t": 46,
+      "sense": {
+        "beat": false
+      },
+      "internal": {
+        "pred": false,
+        "surprise": false,
+        "edit": null,
+        "plan": null,
+        "n": 4
+      },
+      "motor": {
+        "drive": 0
+      },
+      "simulatorOnly": {
+        "x": 1.0865502547746309
+      }
+    },
+    {
+      "t": 47,
+      "sense": {
+        "beat": false
+      },
+      "internal": {
+        "pred": false,
+        "surprise": false,
+        "edit": null,
+        "plan": null,
+        "n": 4
+      },
+      "motor": {
+        "drive": 0
+      },
+      "simulatorOnly": {
+        "x": 1.0866688053009423
+      }
+    },
+    {
+      "t": 48,
+      "sense": {
+        "beat": true
+      },
+      "internal": {
+        "pred": true,
+        "surprise": false,
+        "edit": null,
+        "plan": {
+          "target": 12,
+          "at": 48
+        },
+        "n": 4
+      },
+      "motor": {
+        "drive": 0.72
+      },
+      "simulatorOnly": {
+        "x": 1.133297305364393
+      }
+    },
+    {
+      "t": 49,
+      "sense": {
+        "beat": false
+      },
+      "internal": {
+        "pred": false,
+        "surprise": false,
+        "edit": {
+          "at": 48,
+          "from": 4,
+          "to": 6,
+          "before": {
+            "id": "B",
+            "v": 1,
+            "i": 1,
+            "phase": 1
+          },
+          "inherited": {
+            "id": "B",
+            "v": 1,
+            "i": 1,
+            "phase": 1
+          },
+          "after": {
+            "id": "B",
+            "v": 1,
+            "i": 1,
+            "phase": 1
+          },
+          "hold": 0
+        },
+        "plan": null,
+        "n": 6
+      },
+      "motor": {
+        "drive": 0
+      },
+      "simulatorOnly": {
+        "x": 1.1850358073244314
+      }
+    },
+    {
+      "t": 50,
+      "sense": {
+        "beat": false
+      },
+      "internal": {
+        "pred": false,
+        "surprise": false,
+        "edit": null,
+        "plan": null,
+        "n": 6
+      },
+      "motor": {
+        "drive": 0
+      },
+      "simulatorOnly": {
+        "x": 1.2038215681777098
+      }
+    }
+  ],
+  "graft": {
+    "position": 26,
+    "layer": 15,
+    "base": "01YY01YY",
+    "self": "01YY01YY",
+    "opposite": "10YY10YY",
+    "control": "01YY01YY",
+    "control_token": "\n"
+  },
+  "changed": [
+    1,
+    2,
+    5,
+    6
+  ],
+  "growth": [
+    {
+      "condition": "sham",
+      "rememberedError": true,
+      "plan": {
+        "target": 12,
+        "at": 48
+      },
+      "sites": 6
+    },
+    {
+      "condition": "intact",
+      "rememberedError": true,
+      "plan": {
+        "target": 12,
+        "at": 48
+      },
+      "sites": 6
+    },
+    {
+      "condition": "clear earlier error",
+      "rememberedError": true,
+      "plan": null,
+      "sites": 4
+    },
+    {
+      "condition": "restore",
+      "rememberedError": true,
+      "plan": {
+        "target": 12,
+        "at": 48
+      },
+      "sites": 6
+    }
+  ]
+}

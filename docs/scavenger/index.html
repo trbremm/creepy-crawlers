@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scavenger · Which question splits the pair?</title>
+<meta name="description" content="Probe a hidden gate, grow its circuit and put it to work choosing the next question.">
+<style>
+.cc-side p{margin:0}
+.cc-side .cc-btn:disabled{opacity:.42;cursor:default}
+.cc-side select,.cc-side input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;font-size:16px;max-width:100%}
+.cc-side input{width:5ch;font-family:var(--mono)}
+#probe .cc-btn{flex:1;padding-inline:8px;font-family:var(--mono)}
+#stage{cursor:pointer}
+#tree{font:15px/1.6 var(--mono);white-space:pre-wrap}
+#library{margin:0;padding:0;list-style:none}
+#library li{padding:.5em 0;border-bottom:1px solid var(--line)}
+#library button{margin-right:8px}
+#challenge input{width:100%;box-sizing:border-box}
+#challenge pre,#challenge samp{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 var(--mono)}
+#challenge output{display:block;margin:.75em 0}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+<p class="cc-kicker">Scavenger observatory · Experimental shelf</p>
+<h1 class="cc-title">Which question splits the pair?</h1>
+<p class="cc-lede">One of two little circuits is hiding under the board. Touch a column to ask for its answer. Can you tell which circuit it is in one move?</p>
+<div class="cc-toy">
+<div class="cc-stage"><canvas id="stage" width="1280" height="984" aria-label="Four possible questions. The two rows of beads show what each circuit would answer."></canvas></div>
+<div class="cc-side">
+<div class="cc-controls">
+<div class="cc-row"><label for="pair">Territory</label><select id="pair">
+<option>Last light</option><option>Crossed wires</option><option>Twins</option><option>Your own pair</option>
+</select><button class="cc-btn" id="reset">Retry</button></div>
+<form hidden id="custom">
+<p>Write each circuit’s replies in order, from 00 to 11.</p>
+<div class="cc-row"><label>A <input required maxlength="4" pattern="[01]{4}" value="0011" id="a"></label>
+<label>B <input required maxlength="4" pattern="[01]{4}" value="0101" id="b"></label>
+<button class="cc-btn">Hide one</button></div>
+</form>
+<div class="cc-row" id="probe"></div>
+<button class="cc-btn primary" id="ask">Let Scavenger ask</button>
+<p id="report" role="status"></p>
+<div class="cc-row"><button class="cc-btn" id="compile">Compile &amp; check</button>
+<button class="cc-btn" id="keep">Shelve</button></div>
+<details id="anatomy"><summary>Inside the candidate</summary><pre id="tree"></pre></details>
+</div>
+<p><b>Try 00, then 11.</b> In Last light the two rivals disagree only at the end. Compile the survivor and put it on the shelf. Try it as the question picker in Crossed wires.</p>
+<div><b>Your shelf</b><ul id="library"></ul></div>
+<details class="cc-more-text" id="lab">
+<summary>Lab · Remove and restore inheritance</summary>
+<p>Keep the same hidden circuit. Try the first move with and without the inherited picker. Each switch clears the board.</p>
+<div class="cc-row"><button class="cc-btn" id="remove">Remove picker</button><button class="cc-btn" id="restore">Restore picker</button></div>
+<p id="compare"></p>
+<p>The supplied parent uses XOR. It lights up when the predicted replies differ. Scavenger takes the first lit column still unasked. Without a light it takes the first open column. Try shelving a circuit that lights up at the wrong moment.</p>
+</details>
+<div class="cc-note">This toy runs a small JavaScript model. A four-bit genome gives the leaves of three selectors. The checker reads the hidden table separately. The native volume compiler and the search for a picker run in the research experiment. Here you choose which parts to inherit. Reloading clears your shelf.</div>
+<details class="cc-more-text" id="four">
+<summary>Lab · The wire that looked expendable</summary>
+<p>Four suspects, two questions. Each column gives their predictions. Can you leave two suspects either way? This little case runs separately from the board above.</p>
+<pre id="matrix"></pre>
+<div class="cc-row"><button class="cc-btn" id="cut">Cut A–C</button>
+<button class="cc-btn" id="order">Swap B and C</button></div>
+<p id="decision" aria-live="polite"></p>
+<p>The inherited rule compares A with B, C with D, and A with C. It accepts a column when both pairs differ, or when both pairs match internally but disagree across the pairs. The cut makes the third comparison always say “same”.</p>
+<p>In the recorded memory experiment both versions first scored 278 out of 280. Rearranging the candidates lowered the cut version to 264 in eight orderings. The intact version kept its score through all 24. This panel runs the smaller four-column test in JavaScript.</p>
+</details>
+<details class="cc-more-text" id="challenge">
+<summary>Lab · Can you fool a silent copy?</summary>
+<p>Imagine a lamp that flashes only when it sees a secret string of bits. Scavenger asks 110000, then 1000000 if needed. Ouroboros expects silence or a delay of four, five or six ticks. Sometimes just one explanation fits and it’s wrong.</p>
+<p>Give each surviving lamp one more question from a cold start. Try silence, then the trail. They take exactly as long. Change the secret length and try again.</p>
+<label>Secret length <select><option value="5">Five bits</option><option value="6">Six bits</option></select></label>
+<div class="cc-row"><button class="cc-btn" data-bits="000000000000000000000000000000000">Silence</button>
+<button class="cc-btn" data-bits="0100010">Seven ticks</button>
+<button class="cc-btn" data-bits="000010001100101001110101101111100">Follow the trail</button></div>
+<label>Your question <input value="0100010" maxlength="64" inputmode="numeric" spellcheck="false"></label>
+<output aria-live="polite"></output>
+<pre></pre>
+<details><summary>Which secrets gave themselves away?</summary><samp></samp></details>
+<p>Each step after the fourth can finish one five-bit string. The trail visits all 29 that still looked silent. It also exposes a lamp that looked like a five-tick delay. A mismatch rules out a guess. It leaves the real cause open.</p>
+<p>The lab simulates the replies in JavaScript. The first questions come from the frozen experiment. The researchers supplied the possible secrets and built the trail.</p>
+</details>
+<p><a href="../genome/">The genome language</a> · <a href="../journal/#d2026-12-14">Journal</a></p>
+</div>
+</div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+<script src="board.js"></script>
+<script src="four.js"></script>
+<script src="challenge.js"></script>
+</body>
+</html>

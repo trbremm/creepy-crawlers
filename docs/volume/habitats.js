@@ -30,8 +30,41 @@ const Habitats=(K=>{
       c.dead=lost.has(c.id)||mode===c.role
       c.read='RU'.includes(c.role)
       c.write='MU'.includes(c.role)
-      c.fatigue=0
+      c.fatigue=0; c.sensitivity=1; c.peak=0
       if(c.write)weights[c.patch]++
+    }
+    // Slow calibration is private to this individual. The frozen search and
+    // interventions start with plasticity disabled, as in the original study.
+    const plastic={enabled:false,level:0,tape:null,clock:0,mute:false,lock:false,noDecay:false}
+    // Fate selects a gene cassette. Phase further restricts expression within a fate.
+    if(g.learning)for(const c of cells){
+      c.gene=g.learning[c.role]
+      c.learn=cos(3*c.phase)>c.gene.gate
+      c.memory=0
+      c.sensitivity=2**c.gene.base
+    }
+    function forget(){
+      plastic.level=0
+      for(const c of cells){
+        c.sensitivity=c.gene?2**c.gene.base:1
+        c.peak=0
+        c.memory=0
+      }
+    }
+    function adapt(c,x){
+      const rule=c.gene
+      if(!c.learn || plastic.lock)return
+      if(!plastic.noDecay)c.memory*=rule.retain
+      // One local sample per burst. Read yesterday's pool before any cell secretes.
+      if(x>.0001)c.peak=max(x,c.peak)
+      else if(c.peak>0){
+        const signal=plastic.tape?plastic.tape[plastic.clock%plastic.tape.length]:plastic.level
+        const target=rule.bias+rule.slope*Math.log2(c.peak)+
+          (plastic.mute?0:rule.receive*signal)
+        c.memory+=rule.rate*(max(-6,min(6,target))-c.memory)
+        c.peak=0
+      }
+      c.sensitivity=2**max(-2,min(4,rule.base+c.memory))
     }
     function step(inputs){
       const out=new Array(n).fill(0)
@@ -45,15 +78,30 @@ const Habitats=(K=>{
         }
         const field=sum/max(1,c.incoming.length)
         const local=c.read&&mode!=='blind'?inputs[c.patch]*scale:0
-        const rise=clamp(g.gain*local+g.relay*field-g.threshold-c.fatigue)
+        if(c.gene && !c.dead)adapt(c,c.read?local:field)
+        else if(plastic.enabled && c.read && !c.dead){
+          if(local>0)c.peak=max(c.peak,local)
+          else if(c.peak>0){
+            // Half a step towards unit peak drive in log space, after release.
+            c.sensitivity=max(.25,min(16,Math.sqrt(c.sensitivity/(g.gain*c.peak))))
+            c.peak=0
+          }
+        }
+        const rise=clamp(g.gain*c.sensitivity*local+g.relay*field*(c.gene?c.sensitivity:1)-g.threshold-c.fatigue)
         c.next=c.dead?0:g.hold*c.signal+(1-g.hold)*rise
         c.fatigue=.8*c.fatigue+g.adapt*c.next
         if(c.write && mode!=='motor')out[c.patch]+=c.next/weights[c.patch]
       }
       for(const c of cells)c.signal=c.next
+      if(g.learning){
+        let release=0
+        for(const c of cells)release+=c.gene.release*c.signal
+        plastic.level+=g.learning.mix*(release/cells.length-plastic.level)
+        plastic.clock++
+      }
       return out
     }
-    return {cells,step}
+    return {cells,step,plastic,forget}
   }
   function create(g,kind,mode='live',roll=0,rnd){
     const polyp=kind==='polyp', net=grow(g,polyp?3:2,mode,rnd)
