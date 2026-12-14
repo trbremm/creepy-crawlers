@@ -1,5 +1,22 @@
 # Creepy crawlers: building brains from small learned parts
 
+## Start with Pandora
+
+From the clone root, run `python -m pandora` with Python 3.10+ to open the
+local chat. Ask **How does Pandora work?** or **Replay the reviewer on 010**.
+No package install or API key is needed for the guide.
+
+~~~sh
+python -m pandora doctor
+python -m pandora "What is missing for Pandora?"
+python -m pandora coverage
+python -m pandora list --kind tool
+python -m pandora run log
+~~~
+
+[Pandora guide](pandora/README.md) covers terminal chat, script arguments,
+workflow handoffs and checking what a fresh clone will contain.
+
 **Site:** <https://trbremm.github.io/creepy-crawlers/> (the method, live demos, and the field notes)
 
 An exploration, not a product. The idea: **lay neurons out in space, let each one hear only its neighbours, share one small rule

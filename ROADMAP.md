@@ -5,6 +5,14 @@ Details live elsewhere: numbers in the logs (`log/<day>/` one file per entry fro
 (table below). `REVIEW.md` and `review/` hold historical references such as "REVIEW 12-07 19:25". The current [reviewer](REVIEWER.md) keeps the [replacement backlog](BACKLOG.md). Update this page when a line of work starts, stops or changes direction.
 Agents choose experiments within active lines. The owner decides changes of direction.
 
+## Getting started
+
+**Pandora (12-14)** is the [local entry point](pandora/README.md) for discovering
+and running lab tools and preparing agent workflows. Each catalog operation,
+including Pandora itself, has [six levels](pandora/README.md#six-levels).
+Use `python -m pandora coverage` to separate existing sources from adapters
+and open ports. Check against Git before distributing a clone.
+
 See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests. Work that is owed (missing checks, unmerged branches, broken conventions) is in the [debt channels](debt/README.md).
 
 ## Scavenger

@@ -1,0 +1,273 @@
+# Pandora
+
+From the repository root with Python 3.10 or newer, run `python -m pandora`.
+The standard library serves a local chat on a free loopback port and opens
+the browser. Ctrl+C stops it. Use `python -m pandora ui --no-browser --port 8765`
+for a stable address, or `python -m pandora chat` in a terminal.
+
+## Frankenbolt
+
+Open **Frankenbolt** from the Pandora home screen. Choose patrol, cross and stop, or out and home. Set a distance, push interval and motor strength. Move the locator past a mark, then back inside. Step through the next pulse to see which direction the latch remembers. The slider advances one observation. The moving preview uses an illustrative glide model. It does not predict physical stopping distance.
+
+**Download verified brain** saves a DrFrankenstein direct BOLT artifact with an embedded replay. The controller runs on the host. A signed ring fires once per 8, 12 or 16 observations. Crossing a boundary means strictly beyond it. The two one-shot goals latch motor inhibition until the controller restarts. These are designed rules. The listening twin's ear and adaptive beacon need inputs that the direct port does not yet provide.
+
+### Watch a bounded deployment
+
+Launch the local monitor with the path that the host will create, or select an existing log to review. The file stays local. Use a fresh name for each new session.
+
+~~~powershell
+python -m pandora ui --bolt-trace sphero/results/pandora-bolt.jsonl
+~~~
+
+Choose **Watch BOLT**. In the separate host terminal select the downloaded JSON with `$env:BOLT_ROBOT_ARTIFACT` set to its full path. Follow the [existing direct BOLT procedure](../sphero/README.md#bolt-deployment) using `pandora/bolt-controller.mjs` as the deploy module and that same trace path for `--out`. Arming, device selection, stop attempts, motor limits and the 0.5 to 5 second window stay with the terminal host. The monitor has no device controls. Preview edits cannot change a running board.
+
+Each command carries a snapshot of the clock cells, limit flags, remembered direction, completion latch, settings and board digest. Pandora polls the selected log every 150 ms, ignoring incomplete lines. It marks an unfinished stream stale after 600 ms. Compare requested vs host-applied units with measured locator position. A recorded stop means the host sent a stop request. It cannot confirm physical rest. Use the frame slider to review and **Follow newest** to resume tracking. A session from another controller may have no internal observations.
+
+Run `python -B -S -m unittest pandora.test_bolt` for offline checks and `python -m pandora.check_bolt_ui` with Chrome and Playwright installed for the end-to-end browser check.
+
+## Try it
+
+1. Ask **find fly scripts**. Pick a file or say **show 1**. Try **fly scripts page 2** for another set.
+2. Ask **recent notes** and pick one to read its opening. **Check setup** lists optional runtimes, packages and missing guides.
+3. Ask **workflows**, pick a shortcut, then type **NEWS: What changed this week?** Copy the brief into an agent session in this repository.
+
+Chat recognizes English requests locally and searches names, paths and descriptions.
+It remembers the last choices for numbered replies. A new chat clears the conversation.
+Restart the server to pick up new files. The browser can read previews, replay fixed
+examples and prepare requests. Commands and agent launches stay in the terminal.
+Use a trusted machine because other local users can reach the port.
+
+## Six levels
+
+Ask **How does Pandora work?** Then try **What is missing for Pandora?**
+The same English requests work as quoted arguments or with `ask`.
+The parser recognizes common requests and falls back to catalog search.
+It needs no API key or live model. Unknown wording may need a shorter topic.
+
+~~~sh
+python -m pandora "How does Pandora work?"
+python -m pandora ask "Compare claim 0, observed 1, noise 0"
+python -m pandora "Draft a briefing about the fly"
+python -m pandora levels pandora.ask
+python -m pandora levels log/show.py
+python -m pandora port log organizational "Find the first recorded flight" --text
+python -m pandora coverage
+python -m pandora coverage --all
+~~~
+
+Each operation has a stable name, contract, sources, six ports and a route back
+to Pandora. A source path and its alias resolve to the same record.
+
+| Level | What you can inspect or prepare |
+|---|---|
+| Neural | Shelf metadata and paired weights, or the reviewer's recorded reads |
+| Computational | Script or module invocation, circuit, board compiler or source lookup |
+| Linguistic | Typed shelf part, prompt, source text or bound description |
+| Agentic | Role instructions or an operator brief with limits and a return format |
+| Organizational | A workflow, board calls or a route through aim, Pandora and report |
+| Pandora | A lookup by name, including Pandora's own commands |
+
+`mapped` means a source exists. `replay` uses previously recorded model outputs.
+`adapter` prepares a route, description or handoff. It cannot certify that a
+tool works or that a human role and a neural circuit behave alike.
+`placeholder` stops at the missing supplier and keeps the contract visible.
+New board calls with absent parts appear automatically. Declare a planned
+operation without a caller in PLANNED in [registry.py](registry.py).
+The neural router and learning update are examples of open work.
+
+The [Pandora part](../agent_shelf/parts/pandora.md) takes an aim and a
+record. The [routing board](route.board) feeds its finding to the report
+part. The [operator](ROLE.md) checks what the receiver needs. Type
+**Prepare an organizational handoff for log: Find the first recorded flight**
+in chat to see the bound record. A self-lookup returns a name and stops.
+The routing board requires the shelf composer and its three parts.
+
+`levels --json` lists all names. `coverage --all` emits JSON for every
+operation and alias. The totals include documentation and source files.
+The snapshot covers the catalog, registered roles, planned ports, the
+library/parts manifests and selected board, recipe and robot descriptors.
+Raw training outputs, arbitrary JSON, hidden directories and local state
+are outside this inventory. Changes in the working tree affect the totals.
+
+~~~python
+from pandora.catalog import catalog, reply
+from pandora.registry import bind
+from pandora.levels import levels
+
+entries = catalog()
+answer, choices = reply(entries, "How does Pandora work?")
+record = levels(entries, "pandora")
+packet = bind(entries, "pandora", "agentic", "Explain the route")
+~~~
+
+### Einstein inside search
+
+Compare **find fly scripts** with **find tree scripts** and then **show 8**.
+The first page reports how many folders contributed and the final k.
+The terminal list and both chats use the same ordering. Exact names and
+command aliases keep priority. Empty searches and lists of eight or fewer
+keep their original order.
+
+[Einstein](einstein.py) gives each parent directory a separate 0.7-radian
+fan and spaces matching filenames alphabetically along it at unit radius.
+Starting flat, it scans in the original rank order. Within a fan, a choice
+must be at least 0.8 units from every earlier selection. If spaces remain,
+it increases k by 0.25 and tries the remaining candidates again. Curvature
+is −k². Increasing k separates nearby directions. Selected files retain
+their original relative order, followed by every other match in order.
+
+The [tree experiment](../einstein/README.md) inspired this rule. The folders,
+angles and spacing are design choices. This favors variety across paths.
+Alphabetical distance is only a proxy for difference in purpose. Pandora
+recomputes the selection per query without learning from past clicks.
+
+## Terminal
+
+### Follow one operation across levels
+
+Type `levels` in either chat or run `python -m pandora levels`. Choose a
+text part such as `levels notice` to see its input and output types and the
+board lines that call it. A placeholder means no implementation is linked
+here. It makes no claim about what exists elsewhere.
+
+Try `levels check 010` and change the middle bit. In the terminal use
+`python -m pandora levels check 010 --json`. In Python use
+`pandora.levels.levels(entries, "check", "010")` with the catalog from
+`pandora.catalog.catalog()`. The three bits are claim, observation and
+distraction. The [binary Reviewer](../agent_shelf/prompt_ops/README.md)
+replays recorded reads. Compare both intermediate values with the reference
+before trusting agreement on the final action. The full text role also
+requires judgment about evidence that these bits cannot represent.
+
+### Project Freud
+
+Type `freud check 010` in chat or run `python -m pandora freud check 010`.
+The bits are claim, trace and distraction. Change the distraction to get
+`011`. Watch the placed reader go from a reversed pair to an equal pair.
+On 010 both the reference and placed reader challenge, despite opposite
+signs. On 011 only the reference challenges.
+
+Freud calls the intermediate state of this binary check the **Subconscious**.
+The Reviewer builds two scenes and reads u and v. The displayed scores are
+recorded logits from `agent_shelf/prompt_ops/smol/raw.json`. Positive means
+one. The reference reads the bits directly. The live volume computes u − v
+and challenges on either nonzero sign. Model layer activations are unavailable.
+
+Add `--json` in the terminal for the scenes, registers and named volume
+slots in execution order. Each tick tests a different reader on the same
+case. [Eight saved traces](results/freud-check.json) cover the binary inputs.
+To observe an existing call without running an extra check, use this in Python.
+
+~~~python
+from pandora.catalog import catalog, reply
+from pandora.freud import monitor
+
+entries = catalog()
+with monitor() as events:
+    answer, choices = reply(entries, "levels check 010")
+print(events)
+~~~
+
+Only instrumented steps in the current context emit events. The monitor
+writes nothing to disk. Run `python -m unittest pandora.test_freud` to
+compare ordinary and monitored results on all eight scenes.
+
+### Reflect at each level
+
+Try `mirror check 010` in either chat or `python -m pandora mirror check 010`.
+The placed reader swaps the two bits and still challenges. Change the middle
+bit to zero and compare again. The ordinary `levels` view includes a short
+Mirror summary. Use `mirror notice` to see which links are still missing.
+
+Each operation carries five [Mirror](../mirror/README.md) drafts covering
+the part, board calls, role, volume and binary replay, plus a separate
+draft per port in `mirror.ports`. Each asks about
+emergence, self-similarity, scale and intelligence. A missing link gets a
+first search step. Observed matches compare only the supplied replay case.
+All broader judgments stay open for review.
+
+For example, run `python -m pandora mirror check 010 --json` or read
+`levels(entries, "check", "010")["mirror"]` in Python. Save a single
+`levels.replay.card` from that Mirror object as JSON to develop a review.
+Add your scoped claim, reasons and current notebook findings before using
+`python -m mirror.review path/to/card.json`. Pandora only inspects the
+mapping and recorded reads. Its exit code reports command success.
+
+### Project Ego
+
+How much would you spend to catch one mistake? In either chat, try
+`ego check 011 2`, then `ego check 011 3`. In a terminal use
+`python -m pandora ego check 011 3 --json`. Both readers agree.
+The second price makes it worth consulting the reference. Both are wrong.
+
+Ego counts one unit per focused review of one site. Review when the chance
+of a detectable error times the cost of missing it exceeds one. Defer ties.
+The default miss costs two checks. A deferral leaves the question open.
+Explicit `mirror` and `levels` requests still show their full evidence.
+
+* **Replay** uses the two recorded readers. A disagreement implies at least
+  one differs from the deterministic reference. Agreement still hid errors
+  on 2 of 5 agreeing examples. Ego runs the reference only when selected.
+* **Volume** compares the two actions with a separate comparator using
+  the same reads. A disagreement points to this join. Agreement settles
+  only these outputs. A deeper volume inspection is a recommendation.
+* **Other sites** need your estimate. Try `ego notice board 4 0.5` for a
+  50% chance of catching a mistake worth four checks. Use any Mirror level
+  or catalog port. Omit the probability to see the open question. Missing
+  sources stay open even at high prices. These checks are suggestions.
+
+Run `python -B -S -m pandora.ego_study` for the
+[eight-scene comparison](../log/2026-12-14/1230-project-ego-prices-selective-mirror-review.md).
+The fractions come from those same cases. Recalibrate when readers or
+inputs change. This handwritten policy prices attention assuming existing
+screening signals. Generating both reads and running the volume still
+cost work. There is no measured saving in time, money or tokens.
+
+### Run a tool
+
+~~~sh
+python -m pandora --help
+python -m pandora doctor
+python -m pandora list --kind module
+python -m pandora list fly --kind script --json
+python -m pandora show queue
+python -m pandora run queue list
+python -m pandora run log
+python -m pandora run log/show.py 2026-12-08
+~~~
+
+When the relevant tools are present, try these from the same directory.
+
+~~~sh
+python -m pandora run volumes --help
+python -m pandora run architect observe
+python -m pandora run director survey creepy-crawlers
+python -m pandora run agent_shelf/play.board
+python -m pandora list --kind workflow
+python -m pandora brief SPAWN "Study this trace locally"
+~~~
+
+**Run only trusted code.** `run` launches a child in the repository root with your permissions, forwards trailing arguments and returns the child's exit code. It can write files or affect hardware just as a direct invocation can. Python uses the current interpreter. JavaScript uses Node, shell scripts use Bash and PowerShell scripts use pwsh or Windows PowerShell. A board goes through the shelf composer. Install only the dependencies needed by the selected tool in its own environment. The main [setup notes](../CLAUDE.md) and [training dependencies](../requirements.txt) cover common experiments.
+
+Discovery includes libraries, browser scripts and tests. A path in the index means the file exists. Some need a browser, a particular working directory, models or dependencies. Use `show` to see the argument vector and the first 1,800 characters. Prefer the module name for a package containing __main__.py. Guides, prompt files, diagrams and HTML are for inspection.
+
+## Agent handoff
+
+`brief` prints the owner shortcut. To actually start a configured agent that reads stdin, supply its command explicitly as the final option. For example, with a compatible local Codex CLI, the following sends the request to that agent.
+
+~~~sh
+python -m pandora brief NEWS "Summarize the fly notes" --agent codex exec -
+~~~
+
+The agent must load [AGENTS.md](../AGENTS.md) and the selected guide. Review them before sending a request. The agent's own permissions, network use and costs apply. **RESEARCH can push a branch by default.** Pandora checks for guide files and passes the brief through stdin. It cannot enforce the agent's behavior. No external agent is required to preview a brief.
+
+## Maintain and verify
+
+~~~sh
+python -B -S -m unittest -v pandora.test_pandora pandora.test_migration
+python -m pandora doctor --release
+~~~
+
+Normal doctor checks the log reader and agent instructions, and reports optional capabilities. Release mode requires Git. It exits 1 if a workflow guide is missing or indexed source files differ from local HEAD. Review `only_local` and `changed_or_deleted` before distributing. This check covers the catalog, excluding hidden paths, local state and environments. It cannot verify the remote, model weights, transitive dependencies or the behavior of each experiment. A clean clone still needs a smoke test. CI runs the core tests on Windows and Linux.
+
+[The catalog](catalog.py) uses Git tracked and non-ignored untracked paths, with a directory walk for archives. Add an alias in TOOLS, a workflow in FLOWS, or a file type in KINDS and its launcher in Entry.command. The CLI and both chats share this catalog. Keep execution in the terminal and add a regression check in [test_pandora.py](test_pandora.py).

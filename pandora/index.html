@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pandora · Creepy Crawlers</title>
+<link rel="stylesheet" href="/pyro.css">
+<script defer src="/pyro.js"></script>
+<script defer src="/app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,serif;height:100vh;height:100dvh;display:grid;grid-template-columns:clamp(240px,25vw,340px) 1fr}
+aside{padding:5vh 2.5vw;overflow:auto;border-right:1px solid var(--line);background:repeating-linear-gradient(175deg,transparent 0 8px,#a4672010 9px 10px)}
+a,button,input{color:inherit;font:inherit}
+button,a{cursor:pointer}
+button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;text-align:left}
+button:hover,a:hover{color:var(--acc);border-color:var(--acc)}
+small,header,nav,footer{font:600 13px/1.5 system-ui;color:var(--mute)}
+small{letter-spacing:.13em;text-transform:uppercase;font-size:11px}
+h1,h2{font-weight:400;line-height:1.04;margin:10px 0 20px;letter-spacing:-.04em}
+h1{font-size:clamp(40px,4vw,60px)}
+h2{font-size:clamp(32px,3.8vw,56px);max-width:16em}
+svg{display:block;width:100%;height:min(24vh,200px);margin:2vh 0 5vh}
+nav{display:grid;gap:8px;margin:12px 0 24px}
+main{min-height:0;min-width:0;display:grid;grid-template-rows:auto 1fr auto;padding:0 6vw}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+header span:before{content:'●';color:var(--ok);margin-right:8px}
+#thread{overflow:auto;padding:5vh 0;scrollbar-width:thin}
+section,article,form,footer{max-width:760px;margin:auto}
+article{padding:15px 0;overflow-wrap:anywhere}
+article p{margin:6px 0;white-space:pre-wrap}
+article.user{text-align:right;color:var(--acc)}
+article button,section button{margin:4px 6px 4px 0;font:14px/1.5 system-ui;overflow-wrap:anywhere;max-width:100%}
+article button{display:block}
+article.detail p{font:14px/1.55 monospace}
+form{display:flex;gap:8px;background:var(--panel);border:1px solid var(--dim);padding:8px;border-radius:14px}
+input{flex:1;min-width:0;background:transparent;border:0;padding:6px}
+form button,form button:hover{background:var(--ink);color:var(--bg);font:600 14px system-ui}
+footer{padding:10px 0 18px;font-size:12px;font-weight:400}
+@media(max-width:720px){
+body{grid-template-columns:100%;grid-template-rows:auto 1fr}
+aside{padding:12px 5vw 0;border:none}
+aside small,aside svg,#count{display:none}
+h1{font-size:32px;margin:0}
+nav{display:flex;flex-wrap:wrap;margin:10px 0 0}
+nav button{padding:6px 9px}
+main{padding:0 5vw}header{padding:10px 0}#thread{padding:22px 0}
+}
+</style>
+<body>
+<aside>
+<small>Creepy Crawlers</small>
+<h1>Pandora</h1>
+<svg class="pyro" viewBox="0 0 220 170" fill="none" stroke="currentColor" aria-hidden="true">
+<defs>
+<pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke-width="1.6"/></pattern>
+<g id="half">
+<path d="M106 41Q99 4 66 8M103 39Q93 10 69 10M96 62L69 48 53 21 41 18M93 65L66 50 53 23M88 85L56 80 28 98 18 98M89 89L56 83 29 99M89 110L62 126 55 154 42 160M89 115L64 128 55 155" stroke-width="1.8"/>
+<path fill="url(#grain)" d="M108 74Q68 67 86 124Q93 143 108 146Z"/>
+<path d="M105 78Q77 73 87 111M103 85Q84 81 89 115M104 94L104 136M82 88L58 82M86 113L64 126"/>
+<g fill="currentColor"><circle cx="67" cy="49" r="3"/><circle cx="56" cy="82" r="3"/><circle cx="63" cy="127" r="3"/><circle cx="65" cy="8" r="2"/></g>
+</g></defs>
+<circle cx="110" cy="87" r="71" stroke-dasharray="1 5"/>
+<use href="#half"/><use href="#half" transform="translate(220) scale(-1 1)"/>
+<path fill="url(#grain)" stroke-width="2" d="M93 49Q110 18 127 49L110 45Z M86 71Q88 41 110 48Q132 42 134 71Q110 64 86 71Z"/>
+<path d="M89 65Q100 43 122 53M95 60L113 50" stroke-width="2"/>
+</svg>
+<small>Explore the lab</small>
+<nav><button data-q="tools">Tools</button><button data-q="modules">Modules</button><button data-q="workflows">Workflows</button><button data-q="boards">Text boards</button><button data-q="recent notes">Recent notes</button><button data-q="doctor">Check setup</button></nav>
+<small id="count"></small>
+</aside>
+<main>
+<header><span>Offline guide</span><a class="cc-home" href="/">New chat</a></header>
+<div id="thread" role="log" aria-live="polite">
+<section><small>Pandora</small>
+<h2>What would you like to explore?</h2>
+<p><a href="/bolt">Frankenbolt · Design a behavior and watch its mind →</a></p>
+<p>Ask in plain English. Follow an operation through its parts, try a recorded case or prepare a handoff.</p>
+<button data-q="How does Pandora work?">Trace Pandora</button>
+<button data-q="What is still missing?">Check coverage</button>
+<button data-q="Replay the reviewer on 010">Review 010</button>
+<button data-q="find fly scripts">Find fly scripts</button>
+<button data-q="show log/show.py">Read the log tool</button>
+<button data-q="NEWS: What changed this week?">Draft a briefing request</button>
+</section>
+</div>
+<div>
+<form><input required maxlength="4000" aria-label="Message Pandora" autocomplete="off" placeholder="How does Pandora work?"><button>Send ↑</button></form>
+<footer>Offline guide. Run commands in your terminal. Reload to clear the conversation.</footer>
+</div>
+</main>
+</body></html>
