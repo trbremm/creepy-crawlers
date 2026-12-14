@@ -1,5 +1,8 @@
 """Run from the root with Chrome and Playwright installed."""
 from functools import partial
+import sys
+import json
+from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright
@@ -20,7 +23,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory='docs')) as 
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         for path in ('', 'lab.html'):
-            page.goto(f'http://127.0.0.1:{server.server_port}/dreamwalker/{path}')
+            base = sys.argv[1] if len(sys.argv)>1 else f'http://127.0.0.1:{server.server_port}/dreamwalker/'
+            page.goto(base+path)
             assert not errors, errors
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             if not path:
@@ -39,6 +43,16 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory='docs')) as 
             page.select_option('#level',label='Mathematics')
             assert '0110[11] = 0' in page.inner_text('#detail')
             if path:
+                saved = json.loads(Path('nursery_reader/replay.json').read_text())
+                for i, key in enumerate(('first', 'second')):
+                    page.select_option('#room', index=i)
+                    for row in saved[key]['trace']:
+                        page.locator('#turns').get_by_text(row['pair'], exact=True).click()
+                        assert f"{row['delta']:.3f}" in page.inner_text('#samples')
+                        expected = row['ask'] or row['rules'][0]
+                        assert expected in page.inner_text('#finding')
+                    page.locator('#turns').get_by_text('Reset', exact=True).click()
+                    assert '16 rules' in page.inner_text('#finding')
                 page.check('#cut')
                 assert 'rings' in page.inner_text('#caption')
                 page.uncheck('#cut')
