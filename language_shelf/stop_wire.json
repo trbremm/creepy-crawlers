@@ -1,0 +1,274 @@
+{
+  "bounded": [
+    {
+      "depth": 1,
+      "states": 1,
+      "next": 36,
+      "misses": [
+        2,
+        2
+      ],
+      "examples": [
+        "FS",
+        "FS"
+      ]
+    },
+    {
+      "depth": 2,
+      "states": 2,
+      "next": 216,
+      "misses": [
+        11,
+        9
+      ],
+      "examples": [
+        "FFS",
+        "FMS"
+      ]
+    },
+    {
+      "depth": 3,
+      "states": 4,
+      "next": 1296,
+      "misses": [
+        16,
+        25
+      ],
+      "examples": [
+        "FGHS",
+        "FFHS"
+      ]
+    },
+    {
+      "depth": 4,
+      "states": 5,
+      "next": 7776,
+      "misses": [
+        5,
+        9
+      ],
+      "examples": [
+        "FSGHS",
+        "FSFHS"
+      ]
+    }
+  ],
+  "transfer": [
+    {
+      "questions": 1,
+      "messages": 2,
+      "public": 3,
+      "inputs": 216,
+      "original": 33,
+      "stages": [
+        [
+          "message",
+          33,
+          3
+        ],
+        [
+          "support",
+          5,
+          5
+        ],
+        [
+          "onset",
+          5,
+          4
+        ]
+      ],
+      "flat": 33,
+      "direct": 33,
+      "cut": [
+        [
+          "The beetle follows the light.",
+          "000"
+        ],
+        [
+          "The beetle no longer follows the light.",
+          "000"
+        ]
+      ]
+    },
+    {
+      "questions": 2,
+      "messages": 3,
+      "public": 4,
+      "inputs": 232,
+      "original": 35,
+      "stages": [
+        [
+          "message",
+          35,
+          5
+        ],
+        [
+          "support",
+          8,
+          8
+        ],
+        [
+          "onset",
+          8,
+          7
+        ]
+      ],
+      "flat": 35,
+      "direct": 35,
+      "cut": [
+        [
+          "The beetle follows the light.",
+          "000"
+        ],
+        [
+          "The beetle no longer follows the light.",
+          "000"
+        ]
+      ]
+    },
+    {
+      "questions": 3,
+      "messages": 4,
+      "public": 5,
+      "inputs": 248,
+      "original": 37,
+      "stages": [
+        [
+          "message",
+          37,
+          7
+        ],
+        [
+          "support",
+          11,
+          11
+        ],
+        [
+          "onset",
+          11,
+          10
+        ]
+      ],
+      "flat": 37,
+      "direct": 37,
+      "cut": [
+        [
+          "The beetle follows the light.",
+          "000"
+        ],
+        [
+          "The beetle no longer follows the light.",
+          "000"
+        ]
+      ]
+    },
+    {
+      "questions": 4,
+      "messages": 5,
+      "public": 6,
+      "inputs": 264,
+      "original": 39,
+      "stages": [
+        [
+          "message",
+          39,
+          9
+        ],
+        [
+          "support",
+          14,
+          14
+        ],
+        [
+          "onset",
+          14,
+          13
+        ]
+      ],
+      "flat": 39,
+      "direct": 39,
+      "cut": [
+        [
+          "The beetle follows the light.",
+          "000"
+        ],
+        [
+          "The beetle no longer follows the light.",
+          "000"
+        ]
+      ]
+    },
+    {
+      "questions": 5,
+      "messages": 6,
+      "public": 7,
+      "inputs": 280,
+      "original": 41,
+      "stages": [
+        [
+          "message",
+          41,
+          11
+        ],
+        [
+          "support",
+          17,
+          17
+        ],
+        [
+          "onset",
+          17,
+          16
+        ]
+      ],
+      "flat": 41,
+      "direct": 41,
+      "cut": [
+        [
+          "The beetle follows the light.",
+          "000"
+        ],
+        [
+          "The beetle no longer follows the light.",
+          "000"
+        ]
+      ]
+    },
+    {
+      "questions": 6,
+      "messages": 7,
+      "public": 8,
+      "inputs": 296,
+      "original": 43,
+      "stages": [
+        [
+          "message",
+          43,
+          13
+        ],
+        [
+          "support",
+          20,
+          20
+        ],
+        [
+          "onset",
+          20,
+          19
+        ]
+      ],
+      "flat": 43,
+      "direct": 43,
+      "cut": [
+        [
+          "The beetle follows the light.",
+          "000"
+        ],
+        [
+          "The beetle no longer follows the light.",
+          "000"
+        ]
+      ]
+    }
+  ]
+}

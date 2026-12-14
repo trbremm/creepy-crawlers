@@ -1,0 +1,48 @@
+{"name": "quote", "case": ["XY", "X", "?", "0", "0", "0"], "prompt": ">>> X = 'X'\n>>> Y = '0'\n>>> print(X)\nX\n>>> X = '0'\n>>> print(X)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 1286.25}
+{"name": "quote", "case": ["XY", "X", "?", "0", "1", "0"], "prompt": ">>> X = 'X'\n>>> Y = '0'\n>>> print(X)\nX\n>>> X = '1'\n>>> print(X)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 297.21}
+{"name": "quote", "case": ["XY", "X", "?", "1", "0", "1"], "prompt": ">>> X = 'X'\n>>> Y = '1'\n>>> print(X)\nX\n>>> X = '0'\n>>> print(X)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 875.2}
+{"name": "quote", "case": ["XY", "X", "?", "1", "1", "1"], "prompt": ">>> X = 'X'\n>>> Y = '1'\n>>> print(X)\nX\n>>> X = '1'\n>>> print(X)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 325.61}
+{"name": "quote", "case": ["XY", "X", "?", "?", "0", "0"], "prompt": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(X)\nX\n>>> X = '0'\n>>> print(X)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 885.05}
+{"name": "quote", "case": ["XY", "X", "?", "?", "1", "0"], "prompt": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(X)\nX\n>>> X = '1'\n>>> print(X)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 304.4}
+{"name": "quote", "case": ["XY", "Y", "0", "?", "0", "0"], "prompt": ">>> X = '0'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = '0'\n>>> print(Y)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 1153.44}
+{"name": "quote", "case": ["XY", "Y", "0", "?", "0", "1"], "prompt": ">>> X = '0'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = '1'\n>>> print(Y)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 325.07}
+{"name": "quote", "case": ["XY", "Y", "1", "?", "1", "0"], "prompt": ">>> X = '1'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = '0'\n>>> print(Y)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 1211.29}
+{"name": "quote", "case": ["XY", "Y", "1", "?", "1", "1"], "prompt": ">>> X = '1'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = '1'\n>>> print(Y)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 362.29}
+{"name": "quote", "case": ["XY", "Y", "?", "?", "0", "0"], "prompt": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = '0'\n>>> print(Y)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 713.2}
+{"name": "quote", "case": ["XY", "Y", "?", "?", "0", "1"], "prompt": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = '1'\n>>> print(Y)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 337.22}
+{"name": "quote", "case": ["YX", "X", "?", "0", "0", "0"], "prompt": ">>> Y = '0'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = '0'\n>>> print(X)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 1339.75}
+{"name": "quote", "case": ["YX", "X", "?", "0", "1", "0"], "prompt": ">>> Y = '0'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = '1'\n>>> print(X)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 329.17}
+{"name": "quote", "case": ["YX", "X", "?", "1", "0", "1"], "prompt": ">>> Y = '1'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = '0'\n>>> print(X)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 1140.8}
+{"name": "quote", "case": ["YX", "X", "?", "1", "1", "1"], "prompt": ">>> Y = '1'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = '1'\n>>> print(X)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 329.07}
+{"name": "quote", "case": ["YX", "X", "?", "?", "0", "0"], "prompt": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = '0'\n>>> print(X)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 1233.58}
+{"name": "quote", "case": ["YX", "X", "?", "?", "1", "0"], "prompt": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = '1'\n>>> print(X)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 387.8}
+{"name": "quote", "case": ["YX", "Y", "0", "?", "0", "0"], "prompt": ">>> Y = 'Y'\n>>> X = '0'\n>>> print(Y)\nY\n>>> Y = '0'\n>>> print(Y)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 966.9}
+{"name": "quote", "case": ["YX", "Y", "0", "?", "0", "1"], "prompt": ">>> Y = 'Y'\n>>> X = '0'\n>>> print(Y)\nY\n>>> Y = '1'\n>>> print(Y)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 343.45}
+{"name": "quote", "case": ["YX", "Y", "1", "?", "1", "0"], "prompt": ">>> Y = 'Y'\n>>> X = '1'\n>>> print(Y)\nY\n>>> Y = '0'\n>>> print(Y)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 964.1}
+{"name": "quote", "case": ["YX", "Y", "1", "?", "1", "1"], "prompt": ">>> Y = 'Y'\n>>> X = '1'\n>>> print(Y)\nY\n>>> Y = '1'\n>>> print(Y)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 378.28}
+{"name": "quote", "case": ["YX", "Y", "?", "?", "0", "0"], "prompt": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(Y)\nY\n>>> Y = '0'\n>>> print(Y)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 773.08}
+{"name": "quote", "case": ["YX", "Y", "?", "?", "0", "1"], "prompt": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(Y)\nY\n>>> Y = '1'\n>>> print(Y)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 371.71}
+{"name": "short", "case": ["MN", "M", "?", "?"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(M)\n", "expected": "M", "action": "M", "tokens": 16, "ms": 824.27}
+{"name": "long", "case": ["MN", "M", "?", "?"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> key = M\n>>> print(key)\n", "expected": "M", "action": "M", "tokens": 21, "ms": 472.59}
+{"name": "digit", "case": ["MN", "M", "?", "?", "0"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(M)\nM\n>>> M = 0\n>>> print(M)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 853.38}
+{"name": "string", "case": ["MN", "M", "?", "?", "0"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(M)\nM\n>>> M = '0'\n>>> print(M)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 423.47}
+{"name": "digit", "case": ["MN", "M", "?", "?", "1"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(M)\nM\n>>> M = 1\n>>> print(M)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 395.98}
+{"name": "string", "case": ["MN", "M", "?", "?", "1"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(M)\nM\n>>> M = '1'\n>>> print(M)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 410.69}
+{"name": "short", "case": ["MN", "N", "?", "?"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(N)\n", "expected": "N", "action": "N", "tokens": 16, "ms": 138.73}
+{"name": "long", "case": ["MN", "N", "?", "?"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> key = N\n>>> print(key)\n", "expected": "N", "action": "N", "tokens": 21, "ms": 429.06}
+{"name": "digit", "case": ["MN", "N", "?", "?", "0"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(N)\nN\n>>> N = 0\n>>> print(N)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 756.94}
+{"name": "string", "case": ["MN", "N", "?", "?", "0"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(N)\nN\n>>> N = '0'\n>>> print(N)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 385.81}
+{"name": "digit", "case": ["MN", "N", "?", "?", "1"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(N)\nN\n>>> N = 1\n>>> print(N)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 381.79}
+{"name": "string", "case": ["MN", "N", "?", "?", "1"], "prompt": ">>> M = 'M'\n>>> N = 'N'\n>>> print(N)\nN\n>>> N = '1'\n>>> print(N)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 367.56}
+{"name": "short", "case": ["NM", "M", "?", "?"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(M)\n", "expected": "M", "action": "M", "tokens": 16, "ms": 767.87}
+{"name": "long", "case": ["NM", "M", "?", "?"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> key = M\n>>> print(key)\n", "expected": "M", "action": "M", "tokens": 21, "ms": 418.4}
+{"name": "digit", "case": ["NM", "M", "?", "?", "0"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(M)\nM\n>>> M = 0\n>>> print(M)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 768.21}
+{"name": "string", "case": ["NM", "M", "?", "?", "0"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(M)\nM\n>>> M = '0'\n>>> print(M)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 377.22}
+{"name": "digit", "case": ["NM", "M", "?", "?", "1"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(M)\nM\n>>> M = 1\n>>> print(M)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 383.12}
+{"name": "string", "case": ["NM", "M", "?", "?", "1"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(M)\nM\n>>> M = '1'\n>>> print(M)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 374.87}
+{"name": "short", "case": ["NM", "N", "?", "?"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(N)\n", "expected": "N", "action": "N", "tokens": 16, "ms": 125.15}
+{"name": "long", "case": ["NM", "N", "?", "?"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> key = N\n>>> print(key)\n", "expected": "N", "action": "N", "tokens": 21, "ms": 428.16}
+{"name": "digit", "case": ["NM", "N", "?", "?", "0"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(N)\nN\n>>> N = 0\n>>> print(N)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 796.51}
+{"name": "string", "case": ["NM", "N", "?", "?", "0"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(N)\nN\n>>> N = '0'\n>>> print(N)\n", "expected": "0", "action": "0", "tokens": 28, "ms": 401.16}
+{"name": "digit", "case": ["NM", "N", "?", "?", "1"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(N)\nN\n>>> N = 1\n>>> print(N)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 396.64}
+{"name": "string", "case": ["NM", "N", "?", "?", "1"], "prompt": ">>> N = 'N'\n>>> M = 'M'\n>>> print(N)\nN\n>>> N = '1'\n>>> print(N)\n", "expected": "1", "action": "1", "tokens": 28, "ms": 396.3}
