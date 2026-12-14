@@ -13,7 +13,7 @@ function encounter(p,t,immediate,ask,mode){
   assert.equal(r.outputs.length,3)
   return {net:r.credit-5000+1500-1000*errors,errors}
 }
-function settle(...args){
+export function settle(...args){
   return encounter(...args).net
 }
 function random(seed){
@@ -28,7 +28,13 @@ function bin(p,model,bill){
   }
   return k
 }
-function train(log,search){
+export const flat={fn:'0000',cols:[]}
+export function candidates(fn){
+  return Array.from({length:15},(_,i)=>({fn,cols:[0,1,2,3].filter(j=>(i+1)>>j&1)}))
+}
+export const complete=[flat,...family.flatMap(candidates)]
+
+export function fitMenu(log,menu,copy=0,inspect=null){
   let cost=log.length*11 // eight bits, arm, balance, random choice
   const bill=n=>cost+=n
   let best
@@ -41,6 +47,7 @@ function train(log,search){
       g[0]++;g[1]+=y;g[2]+=y*y
       bill(10) // row access, price adjustment, count and moments
     }
+    if(inspect) inspect(groups)
     m.values=groups.map(group=>group.map(([n,sum,sq])=>{
       bill(6)
       if(!n) return null
@@ -50,20 +57,18 @@ function train(log,search){
     bill(1)
     if(!best || m.loss<best.loss) best=m
   }
-  fit('0000',[])
-  if(search) for(const fn of family) for(let mask=1;mask<16;mask++)
-    fit(fn,[0,1,2,3].filter(i=>mask>>i&1))
-  best.cost=cost
+  for(const {fn,cols} of menu) fit(fn,cols)
+  best.cost=cost+copy
   return best
 }
-function decide(p,m,price){
+export function decide(p,m,price){
   let cost=4 // two estimates, subtraction, comparison
   const k=bin(p,m,n=>cost+=n)
   const [wait,buy]=m.values[k]
   return {mode:buy!==null && wait!==null && buy-wait>price?'active':'passive',cost}
 }
 const arms=['passive','fixed','active','clockPrice','frozen','repriced']
-export function run(seed,immediate,checkpoint=null){
+export function sample(seed,immediate){
   const rng=random(seed*7919), shuffle=[...pairs]
   for(let i=119;i>0;i--){
     const j=Math.floor(rng()*(i+1))
@@ -77,7 +82,13 @@ export function run(seed,immediate,checkpoint=null){
     log.push({p,arm,net,errors})
     for(const a of arms) totals[a]+=arms.indexOf(a)<3?settle(p,t,immediate,1200,a):net
   }
-  const m=train(log,true),blind=train(log,false)
+  return {log,test,totals}
+}
+
+export function run(seed,immediate,checkpoint=null,inherited=null,deploy=null){
+  const {log,test,totals}=sample(seed,immediate)
+  const m=inherited?fitMenu(log,[inherited],inherited.fn.length+2*inherited.cols.length):fitMenu(log,complete)
+  const blind=fitMenu(log,[flat])
   for(const a of arms.slice(3)) totals[a]-=a==='clockPrice'?blind.cost:m.cost
   // The evaluator supplies error counts for retrospective repricing only.
   if(checkpoint){
@@ -90,12 +101,18 @@ export function run(seed,immediate,checkpoint=null){
     }
     checkpoint.push({fn:m.fn,cols:m.cols,receipts})
   }
+  const policy=deploy?.(m)
   const opening={...totals}, blocks=[]
   for(const price of [200,1200]){
     const scores=Object.fromEntries(arms.map(a=>[a,0]))
     const buys={}
     for(const p of test) for(const t of p) for(const a of arms){
-      const d=arms.indexOf(a)<3?{mode:a,cost:0}:decide(p,a==='clockPrice'?blind:m,a==='frozen'?1200:price)
+      let d=arms.indexOf(a)<3?{mode:a,cost:0}:decide(p,a==='clockPrice'?blind:m,a==='frozen'?1200:price)
+      if(policy && a==='repriced'){
+        const actual=policy(p,price)
+        assert.equal(actual.mode,d.mode)
+        d=actual
+      }
       scores[a]+=settle(p,t,immediate,price,d.mode)-d.cost
       buys[a]=(buys[a]??0)+Number(d.mode!=='passive')
     }

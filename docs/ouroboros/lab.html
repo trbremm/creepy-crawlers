@@ -91,6 +91,26 @@
 <p>Rest skips all jobs. The other profiles predict 3,600 lights each. Totals exclude training and preparing the rules.</p>
 <a href="dial.html">Try the energy dial</a>
 </section>
+<section id="family">
+<h2>Can the children pay for another search?</h2>
+<p>Replay a family that inherits where to look. Count its earnings against children who use the price and the clock alone. The parent’s search comes out of the balance first.</p>
+<label>Family corrections <select id="family-clock"><option>After three jobs</option><option>After each job</option></select></label>
+<label>Children so far · <b id="how-many">9</b><input style="width:100%" id="children" type="range" min="1" max="12" value="9"></label>
+<label><input id="skip-reads" type="checkbox" checked> Skip comparisons once the decision is clear</label>
+<progress id="budget" aria-label="Surplus towards a full search" style="width:100%"></progress>
+<output id="funds"></output>
+<p>The bar fills at the cost of a full search. Compare child eight with nine.</p>
+<h3>Spend it on one more life</h3>
+<label><input type="checkbox" id="exchange" checked> Exchange the first two wires</label>
+<label>Search <select id="scope"><option>Keep the old addresses</option><option selected>Try four sets of addresses</option><option>Start again from scratch</option></select></label>
+<p id="fee"></p>
+<div class="cc-row"><button class="cc-btn" id="invest">Spend and replay</button><button class="cc-btn" id="rewind-family">Undo purchase</button></div>
+<output id="settled" aria-live="polite"></output>
+<details><summary>What is on the bill?</summary>
+<p>These recorded trials use 12 sets of panels. Each life replays two prices 100 times. One credit is a unit in the model. The balance can start negative. Replaying a purchase needs enough surplus for its entire fit. Changing a control restores the balance before that purchase.</p>
+<p>The extra life always uses corrections after three jobs. Its training and test panels stay fixed. Only the wires seen by the buyer move. You choose the search. All three alternatives use the same eager reading cost per column. A new search can afford to run and still lose money.</p>
+<a href="https://github.com/trbremm/creepy-crawlers/blob/main/ouroboros/ENERGY.md">Follow the receipts</a>
+</details></section>
 </aside>
 </div>
 
@@ -118,4 +138,5 @@ clock.onchange=price.oninput=compare
 compare()
 </script>
 <script type="module" src="dial-lab.js"></script>
+<script type="module" src="family-lab.js"></script>
 </body></html>
