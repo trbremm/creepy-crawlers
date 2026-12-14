@@ -74,7 +74,8 @@ for (const [offset,period] of [[0,12],[1,12],[2,12],[0,16]]) {
   if (period===12) {
     const packet = b[49].p.packet;
     assert.deepEqual([packet.id,packet.v], [['B',1],['A',1],['B',-1]][offset]);
-    assert.equal(pushes(b)[0],offset===1 ? 61 : 60);
+    assert.equal(packet.phase,1);
+    assert.deepEqual(pushes(b),[60,72,84]);
   } else assert.ok(edits.some(([,n])=>n===8));
   console.log(JSON.stringify({offset,period,edits,resumed:pushes(b)}));
 }

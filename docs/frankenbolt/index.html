@@ -39,18 +39,21 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 </figure>
 <aside>
 <p><a href="rooms.html">Build a light room</a> · <a href="whole.html">Can it hear over itself?</a> · <a href="motion.html">Try your phone</a> · <a href="ear.html">Grow a listening ear</a> · <a href="onestream.html">Talk over the beat</a></p>
+<p class="compiled-link"><a href="compiled.html">Park the ball with four knocks →</a></p>
+<p><a href="whole.html">Can it hear over itself?</a> · <a href="motion.html">Try your phone</a> · <a href="ear.html">Grow a listening ear</a> · <a href="onestream.html">Talk over the beat</a></p>
 <small>Change the beacon</small>
 <h2>Set the next interval</h2>
 <div class="row"><button id="auto">Auto</button><button data-n="8">8</button><button data-n="12">12</button><button data-n="16">16</button><button id="skip">Skip one</button></div>
+<p><button id="shift">Restart one tick late</button></p>
 <p id="source"></p>
 <p><a href="https://github.com/trbremm/creepy-crawlers/tree/research/bolt-nursery/nursery">Wake a local FrankenBOLT</a> and see which light forecast survives until tomorrow.</p>
 <article id="change"><small id="state"></small><h2 id="title"></h2><p id="reason"></p></article>
 <article><small>Field notes &nbsp; / &nbsp; tick</small><ul id="events"></ul></article>
 <details><summary>How to follow the pulse</summary>
-<p>Frankenbolt pushes when a positive pulse reaches A. The beacon flashes independently. A cross marks a disagreement. A single skipped beat usually leaves the ring alone.</p>
+<p>Frankenbolt pushes when a positive pulse reaches the detector at the top left. It starts on A. The beacon flashes independently. A cross marks a disagreement. A single skipped beat usually leaves the ring alone.</p>
 <p>Three slashes mark the seam that changes + to − and back. Two matching gaps after a surprise can reshape the loop. Watch at tick 101. The pulse stays on D while the arrows reverse and the seam moves above it. Step to 108 to see the next push.</p>
 <p>Auto starts with eight ticks, slows after tick 24 and speeds up after 84. Manual intervals take effect from the last scheduled flash, or next tick if overdue. Replay starts a new animal.</p>
-<p>This simulation uses a handwritten fold rule. It tries to put the occupied cell just after A without stopping the pulse. If the pulse is on A itself the rule can miss. The ball chooses its push before it reads the flash.</p>
+<p>Restart one tick late shifts the first three flashes to 1, 9 and 17. The normal schedule resumes at 24. At tick 49 the pulse is on A, so the handwritten fold rule gives D the detector and keeps the pulse on A. Watch them meet the next flash at 60. The ball chooses its push before it reads the flash.</p>
 <p><a href="../volume/genome.html">Grow a clock from scratch</a></p></details>
 </aside></section></main>
 <script src="../style/pyro.js"></script><script src="parts.js"></script><script src="live.js"></script><script src="view.js"></script>

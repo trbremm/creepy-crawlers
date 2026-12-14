@@ -18,5 +18,8 @@ for await (const line of createInterface({ input: process.stdin, crlfDelay: Infi
   if (!keys.every(key => Number.isFinite(command?.[key]))) {
     throw new TypeError('Expected finite ' + keys.join(' and '));
   }
-  process.stdout.write(JSON.stringify(Object.fromEntries(keys.map(k => [k, command[k]]))) + '\n');
+  const reply = Object.fromEntries(keys.map(k => [k, command[k]]));
+  // The host logs requested values but applies only the two motor channels.
+  if (process.argv[3] === 'deploy' && controller.traceMind === true) reply.mind = command.mind;
+  process.stdout.write(JSON.stringify(reply) + '\n');
 }

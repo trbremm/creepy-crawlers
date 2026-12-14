@@ -1,0 +1,21 @@
+{
+  "version":1,
+  "imports":{"a":{"source":"flash every 8 ticks"},"b":{"source":"flash every 12 ticks"}},
+  "entry":"pair",
+  "modules":{"pair":{
+    "inputs":{"cut":"flag"},
+    "nodes":{
+      "fast":{"use":"a","inputs":{"open":"@cut"}},
+      "slow":{"use":"b","inputs":{"open":{"value":false}}},
+      "both":{"op":"mul","inputs":["fast.flash","slow.flash"]}
+    },
+    "outputs":{
+      "fast":{"type":"scalar","source":"fast.flash"},
+      "slow":{"type":"scalar","source":"slow.flash"},
+      "both":{"type":"scalar","source":"both.out"}
+    }
+  }},
+  "cases":[{"name":"unbroken","ticks":25,"inputs":{"cut":{"default":false}},
+    "checks":[{"tick":0,"port":"both","equals":1},{"tick":8,"port":"both","equals":0},
+              {"tick":12,"port":"both","equals":0},{"tick":24,"port":"both","equals":1}]}]
+}

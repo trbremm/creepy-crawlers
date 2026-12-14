@@ -11,7 +11,9 @@ node sphero/play_robot.mjs
 node sphero/play_robot.mjs 24 12 39 57 1
 ~~~
 
-The arguments set the first flash of the new rhythm, its period (8, 12 or 16), the stop and here ticks, and the offset of the **earlier** flashes (0–7). The default offset is zero. Both runs receive identical flashes from tick 24. Both hear incomplete four-knock words at 39 and 57. The first carries a positive pulse on B through the fold and pushes at 60. The second carries it on A and keeps pushing one tick late. Try offset 2 for a negative pulse on B.
+The arguments set the first flash of the new rhythm, its period (8, 12 or 16), the stop and here ticks, and the offset of the **earlier** flashes (0–7). The default offset is zero. Both runs receive identical flashes from tick 24. Both hear incomplete four-knock words at 39 and 57. The first carries a positive pulse on B through the fold. The second carries it on A and moves the detector to D. Both push at 60, 72 and 84. Try offset 5 for a negative pulse on A.
+
+In the [compiled twin](../../docs/frankenbolt/compiled.html), choose **Restart one tick late**. The first three flashes move to 1, 9 and 17. Watch the top left cell at tick 49. The preceding cell takes over detection when the old detector is occupied, so the carrier is one step into its new lap. The forecast already issued on the edit tick stands. Run `node sphero/check_clock_alignment.mjs` to check the next four intervals across all eight offsets, three periods and both parking conditions. [Timing investigation](../../log/2026-12-14/1220-repairing-frankenbolt-phase-at-the-clock-join.md)
 
 ~~~powershell
 python -m volumes robot volumes/robots/listening.json --out my-listener.json

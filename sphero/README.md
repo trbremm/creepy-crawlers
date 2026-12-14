@@ -137,6 +137,8 @@ After measuring direction and drive response, use `controller --arm --address AD
 
 ### BOLT deployment
 
+The [Pandora editor and monitor](../pandora/README.md#frankenbolt) builds direct boards and displays their internal clock, memory and motor requests from a selected deployment log. Its optional worker is `pandora/bolt-controller.mjs`.
+
 Use `python sphero/hardware.py deploy --help` for the direct port. The earlier pulse and speed/heading controller modes are commissioning references. Deployment requires an exact BOLT address, a new output file, explicit arming and a JavaScript module exporting `createController()`. Its callback receives `(sample, frame)` with device `accelerometer`, `attitude`, the previous applied `command` and the existing planar observations. Check odometry with stabilization off before relying on it.
 
 Return `{left, right}` in signed motor units. Positive drives forward, negative reverses and zero switches that motor off. The host rounds and caps each side independently at 30 by default. An explicit `--motor-limit` accepts 1 through 255. The trace records requested and applied values. The board owns balance and steering. There is no speed, yaw or upright correction in the host.

@@ -47,6 +47,13 @@ def main():
     parser = argparse.ArgumentParser(prog="python -m volumes", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("catalog", help="List brain recipes, import sources and robot ports")
+    make = commands.add_parser("make", help="Build a named brain, drawing, recipe, board or robot")
+    make.add_argument("source")
+    make.add_argument("--out", type=Path, required=True)
+    make.add_argument("--reference", type=Path)
+    pack = commands.add_parser("pack", help="Build and test a standalone DrFrankenstein source kit")
+    pack.add_argument("--out", type=Path, required=True)
     robot = commands.add_parser("robot", help="List robot parts or compile a robot genome")
     robot.add_argument("genome", nargs="?", type=Path)
     robot.add_argument("--out", type=Path)
@@ -92,6 +99,27 @@ def main():
 
     errors = (OSError, ValueError, KeyError, TypeError, AttributeError)
     try:
+        if args.command == "pack":
+            from .kit import pack
+            pack(args.out)
+            return
+        if args.command == "catalog":
+            from .builder import HERE, RECIPES
+            from .robot import catalog
+            print(json.dumps(dict(recipes=RECIPES, robot=catalog(),
+                                  simulated_bodies=api.read(HERE/"body_ports.json"),
+                                  imports=["latch", "reflex", "reflex_history_buffer", "insulation",
+                                           "frankenbolt", "bolt_direct", "flash every 8 ticks", "relation/X",
+                                           "hive/{life,highlife,counter,alternate}_{11,29,47}"],
+                                  checkpoint_index="python -m volumes.shelves"), indent=2))
+            return
+        if args.command == "make":
+            from .builder import make
+            artifact = make(args.source, api.read(args.reference) if args.reference else None)
+            message = api.verify(artifact)
+            api.write(args.out, artifact)
+            print(f"Built {args.out} | {message} | {artifact['sha256']}")
+            return
         if args.command == "robot":
             from .robot import catalog, compile_robot
             if args.genome is None and args.out is None:
