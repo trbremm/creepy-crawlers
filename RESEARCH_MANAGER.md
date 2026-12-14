@@ -1,5 +1,7 @@
 # Research Manager
 
+**Replaced on 2026-12-14 by the [research card](RESEARCH_CARD.md) (owner's decision). Kept as history and for the [specialist registry](PROJECT_SPECIALISTS.md) links. The Treasurer role and its token ledger are retired; its question survives as one line before a costly extension (step 5 of the card).**
+
 Start with `RESEARCH: Can a creature keep a bearing through an occlusion?`
 Optionally add a limit or stopping point, for example `Spend up to 15 minutes. Stop after one replay.`
 

@@ -1,6 +1,6 @@
 # Research card
 
-**Status: proposed 2026-12-14, beside [Research Manager](RESEARCH_MANAGER.md).** `RESEARCH:` still means the Research Manager guide until the owner decides. A run that uses this guide instead says so in its first line. Evidence and the side-by-side comparison: [docs/workflow/](docs/workflow/index.html#card), [results](log/2026-12-14/0835-prediction-a-research-run-that-must-say-its.md).
+**In force since 2026-12-14 for every agent (owner's decision): this is the procedure behind `RESEARCH:`.** It replaces [Research Manager](RESEARCH_MANAGER.md), which stays as history. Start with `RESEARCH: Can a creature keep a bearing through an occlusion?`, optionally with a limit or stopping point. The prefix authorizes scoped delegation to fresh readers and specialist advisers unless the owner limits it; it grants no extra publication or merge permissions. Working alone is fine: say which judgments came from one agent. Evidence and the comparison with the old procedure: [docs/workflow/](docs/workflow/index.html#card), [results](log/2026-12-14/0835-prediction-a-research-run-that-must-say-its.md).
 
 A research run is built like the project's creatures. It is grown from a short card written by needs. It is finished when a reader who sees only the result can say the question back. In between, a wide generator of rivals is coupled to one narrow test that can fail.
 

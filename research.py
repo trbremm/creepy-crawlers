@@ -1,6 +1,6 @@
 """The research card: a research run grown from a short card that must say its question back (RESEARCH_CARD.md).
 
-Proposed on 2026-12-14 beside the RESEARCH: procedure of RESEARCH_MANAGER.md; in force only for runs that choose it.
+The procedure behind RESEARCH: for every agent since 2026-12-14 (owner's decision); it replaced RESEARCH_MANAGER.md.
 
    python research.py start "<the owner's words>" [--by claude:abc123] [--title "Short title"]
         -> a new prediction entry (log/new.py) holding the card: the owner's words split into clauses,
