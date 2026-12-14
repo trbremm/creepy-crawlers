@@ -33,7 +33,7 @@ def replay():
         for p in (ROOT/"librarian").glob("*.py"):
             shutil.copyfile(p,tmp/"librarian"/p.name)
         modules = ["scavenger."+m for m in UPSTREAM]+[
-            "librarian.grow","librarian.test","librarian.addresses","librarian.inherit"]
+            "librarian.grow","librarian.test","librarian.addresses","librarian.inherit", "librarian.late"]
         for mod in modules:
             print("Replaying",mod,flush=True)
             subprocess.run([sys.executable,"-I","-S","-B","-c",
