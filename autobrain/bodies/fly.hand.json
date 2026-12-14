@@ -1,0 +1,45 @@
+{
+ "format": "hand-reference",
+ "note": "The flying fruit fly's flight board as a person wired it (fly/fly.py Brain, Brake, Eye, NormEye; the toy docs/fly/index.html runs the same board with its defaults: field adders, landing brake on, normalizer cell on the eyes), written as want lines AFTER the body card and without any designer run. Port names: senses and actions as on fly.body.json; internal arrows keep the board's own names (eh, ev, lean, level, steady, climb, turn, g, u, eh_g). Every adder and cell is one port tick late, so the order of the lines is also a latency budget: halteres 1 tick from the wings, tilt 2, flow and the eye arrow 3, the eye part itself more.",
+ "source": "fly/fly.py lines 165-293 and 319-342 (Eye, Adders, turn, Cell, Brake, Brain.__call__, NormEye, load_sum, make); docs/fly/index.html lines 296-355 (the page's Brain, Brake, default options) and the head of docs/fly/fly_parts.js (the gains W, constants, per-seed adder / eye / loom / nangle weights)",
+ "lines": [
+  {"want": "/fly/head/locate", "does": "locate", "senses": ["eyeH"], "acts": ["eh"],
+   "by": ["part chi_mirpair_s{seed} (the shelf's mirror-paired bearing eye, run on the ring and on its mirror image, the two answers averaged)", "cell norm_avg_s{seed} (schooled normalizer: any arrow -> unit arrow; toy default, NORM=1 in Python; else hand scalar EYECAL or nothing)"]},
+  {"want": "/fly/head/locate_up", "does": "locate", "senses": ["eyeV"], "acts": ["ev"],
+   "by": ["part chi_mirpair_s{seed} (the SAME eye part on the sagittal ring)", "cell norm_avg_s{seed}"]},
+  {"want": "/fly/head/loom", "does": "want_level", "senses": ["loom"], "acts": ["g"],
+   "by": ["cell loom_avg_s{seed} (schooled on a hand ramp: g = 1 beyond 10 cm, 0 at 1 cm)"]},
+  {"want": "/fly/head/brake_angle", "does": "modulate", "senses": ["g"], "acts": ["u"],
+   "by": ["part nangle_avg3x_s2 (shelf number-to-angle cell: g -> control arrow at arccos g)"]},
+  {"want": "/fly/head/arrive", "does": "arrive", "senses": ["eh", "u"], "acts": ["eh_g"],
+   "by": ["geometry: twist join, eh turned by +angle(u) and by -angle(u) (the control mirrored)", "part sum_avg_s{seed} (one more arrow adder: R(+phi) eh + R(-phi) eh = 2 g eh)", "hand op: x 0.5"]},
+  {"want": "/fly/body/lean", "does": "add", "senses": ["eh_g", "flow"], "acts": ["lean"],
+   "by": ["part fsum_L1H3_s{seed} (arrow adder as a field part; sum_avg_s{seed} in Python by default)", "geometry: half-turn seam on flow (subtract)", "hand gains GE 0.37 on the eye arrow, GF 1.2 on flow"]},
+  {"want": "/fly/body/level", "does": "add", "senses": ["lean", "tilt"], "acts": ["level"],
+   "by": ["part arrow adder (same part, second copy)", "geometry: half-turn seam on tilt"]},
+  {"want": "/fly/body/steady", "does": "add", "senses": ["level", "halt"], "acts": ["steady"],
+   "by": ["part arrow adder (third copy)", "geometry: half-turn seam on halt", "hand gain GH 0.04"]},
+  {"want": "/fly/body/climb", "does": "add", "senses": ["ev", "u", "vz"], "acts": ["climb"],
+   "by": ["hand op: take the up component of ev as a one-component arrow, gain GZ 0.5", "geometry: one twist by u (x component becomes g x eye-up: the brake also slows the climb)", "geometry: half-turn seam on vz, hand gain GV 0.6", "part arrow adder (fourth copy)"]},
+  {"want": "/fly/head/turn", "does": "turn_toward", "senses": ["eh", "r"], "acts": ["turn"],
+   "by": ["hand op: take the left component of eh as a one-component arrow, gain GY 0.5", "geometry: half-turn seam on r, hand gain GR 0.02", "part arrow adder (fifth copy)"]},
+  {"want": "/fly/wing/hinge_attitude", "does": "split", "senses": ["steady"], "acts": ["phi0", "stroke"],
+   "by": ["hand op: phi0 = -KP steady_x (KP 0.1, clip +-0.6); roll difference dr = -KR steady_y (KR 0.022), stroke = phi (1 -/+ dr), clip 0..3"]},
+  {"want": "/fly/wing/hinge_lift", "does": "trim", "senses": ["climb", "cz"], "acts": ["stroke"],
+   "by": ["hand op: phi = PHI_HOVER sqrt(max(1 + KZ climb_x, 0) / cz), KZ 0.6: hover amplitude is a constant offset, and lift is raised by 1 / cos(tilt) read from the true attitude (floor 0.3)"]},
+  {"want": "/fly/wing/hinge_yaw", "does": "relay", "senses": ["turn"], "acts": ["yaw"],
+   "by": ["hand op: yaw = KY turn_x (KY 1.0, clip +-1)"]}
+ ],
+ "new_verbs": [
+  {"verb": "split", "means": "one arrow's two components drive two different actuators (x -> stroke position, y -> left/right amplitude difference)"},
+  {"verb": "trim", "means": "add a constant operating point (the hover amplitude) and correct it by a body state (tilt) before the command reaches the actuator"}
+ ],
+ "not_on_card": [
+  "cz: cosine of the body's tilt, read from the true attitude matrix in the hinge (derivable from the tilt arrow, but the board does not use the tilt sense for it)",
+  "eh, ev: bearing arrows (ahead, left) and (ahead, up) made by the eye part; the card only has the raw rings",
+  "g, u, eh_g: brake level, its control arrow, the eye arrow scaled by g",
+  "lean, level, steady, climb, turn: the five adder outputs",
+  "the true fruit distance: used only by the exact-brake control (brake='exact'), not by the trained brake"
+ ],
+ "not_lines": "no clock, no travelling wave, no cord, no per-limb stepping, no chooser, no memory beyond the one-tick port lag and the cells' own settling state; the wingbeat is inside the physics. One need at a time (fruit): hovering is what the same chain does when the eye arrow is zero or cancelled by flow. The eleven numbers GE GF GH GZ GV GY GR KP KR KZ KY are hand-set (a gain school, fly/gainschool.py, found nothing better). Lab options left out: FLOW=eye / eye_halt / eye_copy (efference copy cell), CALIB sleep probe, gusts, the social / rejoin and rhythm boards that sit on top of this one, ADDER=hand (walk/flight.py's HoverController, no board)."
+}
