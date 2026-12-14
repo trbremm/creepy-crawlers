@@ -1,0 +1,64 @@
+{
+ "format": "body-card-overlay",
+ "version": 1,
+ "name": "hopper",
+ "written_by": "blind writer (body card only)",
+ "moved_by": {
+  "own": [
+   {"by": "legs"}
+  ],
+  "sway_pos": [
+   {"by": "sway"}
+  ],
+  "spring": [
+   {"by": "extensor"},
+   {"by": "release"}
+  ],
+  "eyes": [
+   {"by": "turn", "part": "y"},
+   {"by": "sway_pos", "part": "y"},
+   {"by": "own", "part": "x", "through": "sum"},
+   {"by": "own", "part": "y", "through": "difference"},
+   {"by": "release", "part": "x"}
+  ],
+  "facets": [
+   {"by": "turn", "part": "y"},
+   {"by": "sway_pos", "part": "y"},
+   {"by": "own", "part": "x", "through": "sum"},
+   {"by": "own", "part": "y", "through": "difference"},
+   {"by": "release", "part": "x"}
+  ],
+  "shore": [
+   {"by": "own", "through": "sum"},
+   {"by": "turn"},
+   {"by": "sway_pos"},
+   {"by": "release"}
+  ]
+ },
+ "needs": [
+  {"what": "water", "sensed_by": "shore", "approach": false},
+  {"what": "leaf", "sensed_by": "eyes", "approach": true},
+  {"what": "face the leaf", "keep": "facets", "at": [1, 0]},
+  {"what": "distance to the leaf", "sensed_by": "facets", "after": "face the leaf"},
+  {"what": "jump length", "keep": "spring", "at": {"need": "distance to the leaf"}, "after": "distance to the leaf"},
+  {"what": "let go", "keep": "spring", "at": 0, "after": "jump length"}
+ ],
+ "cannot_say": [
+  {"what": "The body's place and heading have no sense on the card. Walking, turning and the jump all move the eyes, facets and shore through them; the links are written from the nearest thing on the card instead (own for walking, the turn action for heading, the release action for the flight), so three different middle states are missing from the chain."},
+  {"what": "The jump moves the body by the amount in spring at the moment of release (v^2 = g x stored range, 45 degrees, along the heading). 'eyes moved by release' cannot say that how far it moves is set by another sense (spring), nor that the move is one ballistic shot with no control until landing."},
+  {"what": "release and extensor move spring in opposite ways: extensor raises it at 10 m/s x drive, release drops it to 0 at once. moved_by has no sign, rate or 'resets'."},
+  {"what": "own is a ring of six legs, not a pair; 'sum' is used for both sides stepping together (forward) and 'difference' for left against right (curving). Legs only move the body while a foot is down (lift part of own), which the link cannot say."},
+  {"what": "The facet ring carries two things about the leaf: where the bump is (bearing, part y) and how wide it is (nearness). 'part': 'x' is used here for nearness, but width is not an ahead/behind direction."},
+  {"what": "Distance is not in any one facet reading: it is how much the bump shifts per metre of sway_pos (parallax). A link 'facets moved by sway_pos' says the shift exists, not that its size is the quantity wanted."},
+  {"what": "'distance to the leaf' is a need to know a number, neither approach nor keep. It needs the head to swing back and forth (a sine of 0.6 m, 1.44 s, about 2.5 sways); 'keep sway_pos at' takes a fixed target or a sense to track, not an oscillation, so the need is written with no approach and no keep."},
+  {"what": "No sense on the card says a need is done: none says the body faces the leaf (0.06 rad for 10 ticks is a number, not a sense), none holds the measured distance, none says the spring equals it, none says airborne or landed. All done_when are left out."},
+  {"what": "'face the leaf' is written as keep facets at [1, 0] meaning the bump on the column straight ahead; the ring's values are brightnesses, so the target is a direction read from the ring, not a value of the sense. It must hold with sway_pos at 0, which cannot be said in the same need."},
+  {"what": "When the sequence starts: face, measure, load, let go happen only when shore is 1 and the leaf is on another island; when the leaf is on the same island the leaf need is met by walking alone. 'after' gives order but no condition, and whether the leaf's island is the one stood on has no sense on the card."},
+  {"what": "'water: approach false' is true while walking but the jump deliberately crosses water; the need is really 'do not land in water' (splash costs 5 s), and no sense reports what is under the landing point."},
+  {"what": "'let go' (keep spring at 0) contradicts 'jump length' unless read strictly in order; it also holds only for one instant, and release must not be given while turning, swaying or walking."},
+  {"what": "The stance must be still during turn, sway and loading (walk and the peering rhythm never run at the same time); no keep on 'own' is written because the card gives no resting value for it."},
+  {"what": "Two clocks (20 ms physics, 60 ms for peering and charging) and noise on the jump (3 percent range, 2 degrees heading) are outside these words."},
+  {"what": "The leaf moves by itself after 20 s and is removed when eaten within 1.5 m; these change eyes and facets with no cause on the card."},
+  {"what": "eyes and facets see the same leaf and are moved by the same things; the words cannot say they are two views of one cause rather than two independent senses, nor which serves which need beyond the sensed_by and keep fields."}
+ ]
+}
