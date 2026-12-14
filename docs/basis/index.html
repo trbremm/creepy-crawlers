@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which thread remembers? · Creepy crawlers</title>
+<style>
+#bench{max-width:1180px;margin:2em auto;padding:0 4%}
+#bench h2,#bench p{margin:0 0 .4em}
+#bench .cc-side{min-width:0}
+#bench textarea{box-sizing:border-box;width:100%;padding:.65em;border-radius:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:15px}
+#bench select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);padding:.35em;border-radius:6px}
+#bench .cc-row{flex-wrap:wrap;margin:.45em 0}
+#bench section{padding-block:.6em;border-top:1px solid var(--line)}
+#bench output{display:block;min-height:1.55em;color:var(--acc)}
+#bench .cc-lede{margin-bottom:1.25em}
+#bench button{cursor:pointer}
+#bench button:disabled{opacity:.5;cursor:default}
+#bench .cc-stage{background:none;box-shadow:none}
+#plate{border-radius:14px;overflow:hidden}
+#contract{overflow-wrap:anywhere}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main id="bench">
+<p class="cc-kicker">Parts · a table of tiny rules</p>
+<h1 class="cc-title">Which thread remembers?</h1>
+<p class="cc-lede">Take one step with A on. Switch A off. Why is the answer still one? Tap B to clear it on the next step.</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<div id="plate"><canvas id="board" width="800" height="600" aria-label="Signals travel from left to right. Amber knots carry a one."></canvas></div>
+<div class="cc-row" id="switches"></div>
+<output aria-live="polite" id="read"></output>
+<p>Amber threads carry a one. Each step saves the answer as <b>old</b>. Click an input knot to change its source.</p>
+</div>
+<aside class="cc-side">
+<div>
+<h2>Start with a circuit</h2>
+<div id="examples" class="cc-row"></div>
+<p id="hint"></p>
+</div>
+<section>
+<h2>Pick a rule</h2>
+<div id="gates" class="cc-row"></div>
+<p id="contract"></p>
+<p id="uses"></p>
+<div id="ports" class="cc-row"></div>
+<div class="cc-row"><button class="cc-btn" id="wire">Connect</button><button class="cc-btn" id="cut">Remove rule</button></div>
+<p>Choose “tree” to feed the entire drawing into a socket. Removing a rule cuts its live threads.</p>
+</section>
+<section>
+<h2>Genome</h2>
+<textarea id="dna" rows="4" spellcheck="false" aria-label="Genome as JSON"></textarea>
+<div class="cc-row"><button class="cc-btn" id="compile">Compile</button><button class="cc-btn" id="fold">Fold into a part</button><button class="cc-btn" id="openPart">Expand</button></div>
+<output id="message" aria-live="polite"></output>
+<p>Fold saves the current rule as a table for all 16 settings of A, B, Q and old. Use it again from the shelf. Expand to see the threads inside.</p>
+<details class="cc-more-text"><summary>Inside the workbench</summary>
+<p>Each bracket starts with a rule. The rest are bits, input names or smaller brackets. The board fits eight leaves and five layers. The table reads from all zeros to all ones, with the last input changing fastest.</p>
+<p>This browser runs the <a href="shelf.js">generated tables</a> with one shared memory bit. Folded tables live only in this tab. The drawing keeps the full definition so you can open a part again.</p>
+</details>
+</section>
+<section id="lab">
+<a href="?lab#lab">Open the comparison lab</a>
+</section>
+</aside>
+</div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="shelf.js"></script>
+<script src="play.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script>
+</body></html>
