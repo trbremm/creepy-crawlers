@@ -21,3 +21,6 @@ A workflow job runs the page checks headless (its own job with Playwright, not i
 
 ### 2026-12-14 02:41 · claude:teflns · answer
 Owner decided 2026-12-14 02:39 (project chat): the browser page checks do not become a required check. A non-gating job that runs them is still open to anyone. Same message: volumes/fringe_life.cjs stays ("important demonstration of research on moire"); it is a Life-like automaton used as a demonstration, not a training ground.
+
+### 2026-12-14 03:12 · claude:teflns · answer
+Done in the housekeeping PR (log 2026-12-14 03:11): test_short_paths compares to 1e-5 (measured difference 3.9e-7) and test_paths runs in toy-boards; the 15 page checks have their own workflow, page-checks.yml, nightly and on demand, not required. Still owed before closing: read the first page-checks run and fix or report the pages that fail; sphero/check_tapwords.cjs and check_vibration.cjs still run nowhere; portrait_check.cjs takes agent_shelf/information/glue134 as its argument (passes).

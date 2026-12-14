@@ -36,7 +36,8 @@ jobs:
       - name: Rebuild and verify the toy boards
         run: python -m volumes.toys check
       # Integrator pass 2026-12-14: Codex's volume-to-attention ports (PR 382) need torch, which only this job installs.
-      - name: Transformer shelf replays (frozen volume computations ported to attention heads)
+      - name: Transformer shelf and parity path replays (the two torch replays of PRs 323 and 382)
         run: |
           python -m unittest transformer_shelf.test_channel transformer_shelf.test_reference
           python -m transformer_shelf.check
+          python -m unittest agent_shelf.emergence.test_paths   # parity paths; endpoints compared to 1e-5 (L38)

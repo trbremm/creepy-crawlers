@@ -25,7 +25,8 @@ class PathChecks(unittest.TestCase):
         for seed,net in models():
             for fit in read("stages")[str(seed)]:
                 nodes = torch.tensor(fit[0]["nodes"])
-                self.assertTrue(torch.equal(nodes[[0,-1]],endpoints(net)["00"]))
+                # float32 endpoints move ~4e-7 between torch builds (LESSONS L38)
+                self.assertTrue(torch.allclose(nodes[[0,-1]],endpoints(net)["00"],rtol=0,atol=1e-5))
                 for i in range(len(nodes)-1):
                     result = cover(net,nodes[i:i+2],1)
                     self.assertEqual(result["unresolved"],0)
