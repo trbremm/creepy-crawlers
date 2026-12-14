@@ -68,7 +68,7 @@ function decide(p,m,price){
   return {mode:buy!==null && wait!==null && buy-wait>price?'active':'passive',cost}
 }
 const arms=['passive','fixed','active','clockPrice','frozen','repriced']
-export function run(seed,immediate,checkpoint=null,inherited=null){
+export function run(seed,immediate,checkpoint=null,inherited=null,deploy=null){
   const rng=random(seed*7919), shuffle=[...pairs]
   for(let i=119;i>0;i--){
     const j=Math.floor(rng()*(i+1))
@@ -95,12 +95,18 @@ export function run(seed,immediate,checkpoint=null,inherited=null){
     }
     checkpoint.push({fn:m.fn,cols:m.cols,receipts})
   }
+  const policy=deploy?.(m)
   const opening={...totals}, blocks=[]
   for(const price of [200,1200]){
     const scores=Object.fromEntries(arms.map(a=>[a,0]))
     const buys={}
     for(const p of test) for(const t of p) for(const a of arms){
-      const d=arms.indexOf(a)<3?{mode:a,cost:0}:decide(p,a==='clockPrice'?blind:m,a==='frozen'?1200:price)
+      let d=arms.indexOf(a)<3?{mode:a,cost:0}:decide(p,a==='clockPrice'?blind:m,a==='frozen'?1200:price)
+      if(policy && a==='repriced'){
+        const actual=policy(p,price)
+        assert.equal(actual.mode,d.mode)
+        d=actual
+      }
       scores[a]+=settle(p,t,immediate,price,d.mode)-d.cost
       buys[a]=(buys[a]??0)+Number(d.mode!=='passive')
     }
