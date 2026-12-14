@@ -1,0 +1,3 @@
+## 2026-12-14 08:43 — Can an inherited echo ask after silence
+
+Follow #167. Reuse cambrian.inquiry.Scientist and the actual acquired echo after silence. One six-bit probe. Generate all words with no nominated pulse. Compare singleton silent, plus up to six echo compositions filtered by the 30 probes, and exact uniform chance. Predict no question in the singleton, detection of both four and five tick delays with chains, almost no gain on all 32 withheld exact five-symbol triggers. Track misleading unique diagnoses and alarm timing separately. A pulse supplied in the earlier pilot makes this a follow-up, never a blind discovery of that pulse. Stop before training any new proposer.
