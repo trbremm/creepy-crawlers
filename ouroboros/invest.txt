@@ -1,0 +1,106 @@
+120 teacher episodes, gross outlay 119260 receipts 180000 Map(4) { '01' => -13290, '00' => -19482, '11' => 1180, '10' => -2868 } [ 'pick', 'a', 'b', 0 ] 68
+1200 batch {
+  n: 210,
+  asks: 28,
+  falseBuy: 0,
+  missed: 0,
+  errors: 126,
+  learned: 136920,
+  active: 45990,
+  passive: 130760
+}
+1200 instant {
+  n: 210,
+  asks: 0,
+  falseBuy: 0,
+  missed: 0,
+  errors: 98,
+  learned: 200340,
+  active: 45990,
+  passive: 202440
+}
+200 batch {
+  n: 210,
+  asks: 28,
+  falseBuy: 0,
+  missed: 84,
+  errors: 126,
+  learned: 164920,
+  active: 255990,
+  passive: 130760
+}
+200 instant {
+  n: 210,
+  asks: 0,
+  falseBuy: 0,
+  missed: 98,
+  errors: 98,
+  learned: 200340,
+  active: 255990,
+  passive: 202440
+}
+unrelated 1680 -356552 -126000
+{
+  credit: 0,
+  limit: 8,
+  restore: undefined,
+  depth: [ 0, 0 ],
+  errors: 1.5,
+  net: -96
+}
+{
+  credit: 1400,
+  limit: 8,
+  restore: undefined,
+  depth: [ 1, 1 ],
+  errors: 1.5,
+  net: -1412
+}
+{
+  credit: 2700,
+  limit: 8,
+  restore: undefined,
+  depth: [ 2, 2 ],
+  errors: 1,
+  net: -2172
+}
+{
+  credit: 4000,
+  limit: 8,
+  restore: undefined,
+  depth: [ 3, 3 ],
+  errors: 0.5,
+  net: -2904
+}
+{
+  credit: 6000,
+  limit: 8,
+  restore: undefined,
+  depth: [ 4, 4 ],
+  errors: 0,
+  net: -3622
+}
+{
+  credit: 6000,
+  limit: 2,
+  restore: undefined,
+  depth: [ 2, 2 ],
+  errors: 1,
+  net: -2172
+}
+{
+  credit: 2700,
+  limit: 8,
+  restore: 'keep',
+  depth: [ 2, 4 ],
+  errors: 0,
+  net: -3622
+}
+{
+  credit: 2700,
+  limit: 8,
+  restore: 'erase',
+  depth: [ 2, 3 ],
+  errors: 1.5,
+  net: -4060
+}

@@ -1,0 +1,191 @@
+gate [ 'pick', 'a', 'b', 0 ] offers 68 panels [
+  [ '0000', '1111' ],
+  [ '0011', '1100' ],
+  [ '0101', '1010' ],
+  [ '0100', '1011' ],
+  [ '0010', '1101' ]
+]
+batch active mean net 219 errors 0 asks 1
+batch value mean net 210 errors 0 asks 1
+batch passive mean net -76 errors 1.5 asks 0
+batch fixed mean net 239 errors 0 asks 1
+batch random mean net 239 errors 0 asks 1
+batch cache mean net -1209 errors 1.5 asks 1
+batch direct mean net -709 errors 1 asks 1
+batch discard mean net -1297 errors 1.5 asks 1
+batch shuffle mean net -1279 errors 1.5 asks 1
+batch coin mean net -4 errors 1.5 asks 0
+batch zero mean net -4 errors 1.5 asks 0
+batch idle mean net 0 errors 0 asks 0
+instant active mean net 219 errors 0 asks 1
+instant value mean net 927 errors 0.5 asks 0
+instant passive mean net 936 errors 0.5 asks 0
+instant fixed mean net 239 errors 0 asks 1
+instant random mean net 239 errors 0 asks 1
+instant cache mean net -1209 errors 1.5 asks 1
+instant direct mean net -709 errors 1 asks 1
+instant discard mean net -285 errors 0.5 asks 1
+instant shuffle mean net -773 errors 1 asks 1
+instant coin mean net -4 errors 1.5 asks 0
+instant zero mean net -4 errors 1.5 asks 0
+instant idle mean net 0 errors 0 asks 0
+uncorrelated active mean net -1278.5 errors 1.5 asks 1
+uncorrelated value mean net -1287.5 errors 1.5 asks 1
+uncorrelated passive mean net -75 errors 1.5 asks 0
+uncorrelated fixed mean net -1258.5 errors 1.5 asks 1
+uncorrelated random mean net -884 errors 1.125 asks 1
+uncorrelated cache mean net -1209 errors 1.5 asks 1
+uncorrelated direct mean net -709 errors 1 asks 1
+uncorrelated discard mean net -1296 errors 1.5 asks 1
+uncorrelated shuffle mean net -1278.5 errors 1.5 asks 1
+uncorrelated coin mean net -4 errors 1.5 asks 0
+uncorrelated zero mean net -4 errors 1.5 asks 0
+uncorrelated idle mean net 0 errors 0 asks 0
+exception active mean net -781 errors 1 asks 1
+exception value mean net -790 errors 1 asks 1
+exception passive mean net -76 errors 1.5 asks 0
+exception fixed mean net -761 errors 1 asks 1
+exception random mean net -1010 errors 1.25 asks 1
+exception cache mean net -1209 errors 1.5 asks 1
+exception direct mean net -709 errors 1 asks 1
+exception discard mean net -1297 errors 1.5 asks 1
+exception shuffle mean net -1279 errors 1.5 asks 1
+exception coin mean net -4 errors 1.5 asks 0
+exception zero mean net -4 errors 1.5 asks 0
+exception idle mean net 0 errors 0 asks 0
+high rent active mean net -561 errors 0 asks 1
+high rent value mean net -570 errors 0 asks 1
+high rent passive mean net -1324 errors 1.5 asks 0
+high rent fixed mean net -541 errors 0 asks 1
+high rent random mean net -541 errors 0 asks 1
+high rent cache mean net -1209 errors 1.5 asks 1
+high rent direct mean net -709 errors 1 asks 1
+high rent discard mean net -2545 errors 1.5 asks 1
+high rent shuffle mean net -2059 errors 1.5 asks 1
+high rent coin mean net -4 errors 1.5 asks 0
+high rent zero mean net -4 errors 1.5 asks 0
+high rent idle mean net 0 errors 0 asks 0
+cheap active mean net 1219 errors 0 asks 1
+cheap value mean net 1210 errors 0 asks 1
+cheap passive mean net -76 errors 1.5 asks 0
+cheap fixed mean net 1239 errors 0 asks 1
+cheap random mean net 1239 errors 0 asks 1
+cheap cache mean net -209 errors 1.5 asks 1
+cheap direct mean net 291 errors 1 asks 1
+cheap discard mean net -297 errors 1.5 asks 1
+cheap shuffle mean net -279 errors 1.5 asks 1
+cheap coin mean net -4 errors 1.5 asks 0
+cheap zero mean net -4 errors 1.5 asks 0
+cheap idle mean net 0 errors 0 asks 0
+uncurated active mean net 84.5 errors 0.75 asks 0.5
+uncurated value mean net 80 errors 0.75 asks 0.5
+uncurated passive mean net -63 errors 1.5 asks 0
+uncurated fixed mean net 94.5 errors 0.75 asks 0.5
+uncurated random mean net 94.5 errors 0.75 asks 0.5
+uncurated cache mean net -1209 errors 1.5 asks 1
+uncurated direct mean net -709 errors 1 asks 1
+uncurated discard mean net -673.5 errors 1.5 asks 0.5
+uncurated shuffle mean net -664.5 errors 1.5 asks 0.5
+uncurated coin mean net -4 errors 1.5 asks 0
+uncurated zero mean net -4 errors 1.5 asks 0
+uncurated idle mean net 0 errors 0 asks 0
+all pairs active mean net 219 errors 0 asks 1
+all pairs value mean net 653 errors 0.6 asks 0.13333333333333333
+all pairs passive mean net 622.667 errors 0.8 asks 0
+all pairs fixed mean net -170.867 errors 0.4 asks 1
+all pairs random mean net -71.133 errors 0.3 asks 1
+all pairs cache mean net -1209 errors 1.5 asks 1
+all pairs direct mean net -709 errors 1 asks 1
+all pairs discard mean net -598.333 errors 0.8 asks 1
+all pairs shuffle mean net -579.667 errors 0.8 asks 1
+all pairs coin mean net -4 errors 1.5 asks 0
+all pairs zero mean net -4 errors 1.5 asks 0
+all pairs idle mean net 0 errors 0 asks 0
+all immediate active mean net 219 errors 0 asks 1
+all immediate value mean net 955 errors 0.467 asks 0
+all immediate passive mean net 964 errors 0.467 asks 0
+all immediate fixed mean net -0.2 errors 0.233 asks 1
+all immediate random mean net 23.733 errors 0.208 asks 1
+all immediate cache mean net -1209 errors 1.5 asks 1
+all immediate direct mean net -709 errors 1 asks 1
+all immediate discard mean net -257 errors 0.467 asks 1
+all immediate shuffle mean net -575.667 errors 0.8 asks 1
+all immediate coin mean net -4 errors 1.5 asks 0
+all immediate zero mean net -4 errors 1.5 asks 0
+all immediate idle mean net 0 errors 0 asks 0
+sample {
+  outputs: [ 1, 0, 0 ],
+  costs: {
+    receive: 8,
+    write: 8,
+    dedup: 4,
+    maintenance: 20,
+    authorize: 1,
+    read: 11,
+    tally: 11,
+    compare: 4,
+    purchase: 1201,
+    filter: 10,
+    feedback: 3
+  },
+  q: 0,
+  credit: 219,
+  errors: 0,
+  end: 1719
+}
+{
+  start: 1300,
+  n: 80,
+  enabled: 40,
+  lost: 0,
+  sums: {
+    active: { asks: 80, errors: 0, second: 17520 },
+    removed: { asks: 40, errors: 60, second: 5720 },
+    withdraw: { asks: 40, errors: 60, second: 5720 },
+    subsidy: { asks: 80, errors: 0, second: 17520 },
+    local: { asks: 0, errors: 120, second: -6080 },
+    delayed: { asks: 0, errors: 120, second: -6080 }
+  }
+}
+{
+  start: 1500,
+  n: 80,
+  enabled: 40,
+  lost: 0,
+  sums: {
+    active: { asks: 80, errors: 0, second: 17520 },
+    removed: { asks: 40, errors: 60, second: 5720 },
+    withdraw: { asks: 40, errors: 60, second: 5720 },
+    subsidy: { asks: 80, errors: 0, second: 17520 },
+    local: { asks: 0, errors: 120, second: -6080 },
+    delayed: { asks: 0, errors: 120, second: -6080 }
+  }
+}
+{
+  start: 2500,
+  n: 80,
+  enabled: 8,
+  lost: 0,
+  sums: {
+    active: { asks: 80, errors: 0, second: 17520 },
+    removed: { asks: 72, errors: 12, second: 15160 },
+    withdraw: { asks: 72, errors: 12, second: 15160 },
+    subsidy: { asks: 80, errors: 0, second: 17520 },
+    local: { asks: 0, errors: 120, second: -6080 },
+    delayed: { asks: 0, errors: 120, second: -6080 }
+  }
+}
+{
+  start: 5000,
+  n: 80,
+  enabled: 0,
+  lost: 0,
+  sums: {
+    active: { asks: 80, errors: 0, second: 17520 },
+    removed: { asks: 80, errors: 0, second: 17520 },
+    withdraw: { asks: 80, errors: 0, second: 17520 },
+    subsidy: { asks: 80, errors: 0, second: 17520 },
+    local: { asks: 80, errors: 0, second: 17520 },
+    delayed: { asks: 80, errors: 0, second: 17520 }
+  }
+}
