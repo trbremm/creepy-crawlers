@@ -1,0 +1,15 @@
+{
+ "format": "body-shape",
+ "version": 1,
+ "name": "pillbug",
+ "card": "autobrain/bodies/pillbug.body.json",
+ "written_by": "claude:ntibv3",
+ "note": "The geometry the body card does not hold. With these numbers the grown walker has the hips of new Crawler(14, 0.95) (docs/pillbug/sim.mjs). Lengths in body units; unit_m is sim.mjs WALK_UNIT. Feeler and whisker places are the numbers the card's layout sentences give in metres, divided by unit_m.",
+ "unit_m": 0.036,
+ "spine": {"piece_length": 0.8, "width": 0.95, "axis": "plain"},
+ "limbs": {"length": 1.0},
+ "mounts": {
+  "tips": {"ahead": 6.667, "side": 1.278},
+  "whiskers": {"rays": [{"angle": 0.23, "reach": 7.222}, {"angle": -0.23, "reach": 7.222}, {"angle": 1.18, "reach": 5.278}, {"angle": -1.18, "reach": 5.278}]}
+ }
+}
