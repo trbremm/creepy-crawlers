@@ -1,0 +1,8 @@
+{
+  "id": "volume-replay-v1",
+  "input": "volumes/*.py",
+  "steps": ["reverse-imports", "attach-contracts", "select-unittest", "flag-scripts", "review"],
+  "reach": "transitive",
+  "evidence": "relations-replay",
+  "preserve": ["No writes to project inputs", "Separate replay from live evidence", "Keep unknown dependencies visible"]
+}
