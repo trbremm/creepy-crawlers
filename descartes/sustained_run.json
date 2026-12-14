@@ -1,0 +1,881 @@
+{
+  "11": {
+    "episode": {
+      "before": {
+        "echo": {
+          "random": 0.2208984375,
+          "live": 508,
+          "replay": 508,
+          "live_only": 4,
+          "replay_only": 4
+        },
+        "sham": {
+          "random": 0.2197265625,
+          "live": 506,
+          "replay": 505,
+          "live_only": 6,
+          "replay_only": 5
+        }
+      },
+      "during": {
+        "echo": {
+          "random": 0.3572265625,
+          "live": 496,
+          "replay": 95,
+          "live_only": 402,
+          "replay_only": 1
+        },
+        "sham": {
+          "random": 0.2185546875,
+          "live": 500,
+          "replay": 499,
+          "live_only": 12,
+          "replay_only": 11
+        }
+      },
+      "after": {
+        "echo": {
+          "random": 0.2193359375,
+          "live": 506,
+          "replay": 504,
+          "live_only": 8,
+          "replay_only": 6
+        },
+        "sham": {
+          "random": 0.2162109375,
+          "live": 502,
+          "replay": 504,
+          "live_only": 8,
+          "replay_only": 10
+        }
+      },
+      "example": {
+        "trial": 0,
+        "tick": 47,
+        "side": "R",
+        "use": "!        !   !    !!!   !    !!   !!    !!    !   !   !!!!!! !!   !     !!!   !            !  !   ",
+        "report": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR?RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "replay": "RRRRRRRRRRRRRR??????????RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+      }
+    },
+    "earlier": {
+      "before": {
+        "echo": {
+          "random": 0.01953125,
+          "live": 506,
+          "replay": 505,
+          "live_only": 6,
+          "replay_only": 5
+        },
+        "sham": {
+          "random": 0.01796875,
+          "live": 508,
+          "replay": 503,
+          "live_only": 9,
+          "replay_only": 4
+        }
+      },
+      "during": {
+        "echo": {
+          "random": 0.233203125,
+          "live": 354,
+          "replay": 2,
+          "live_only": 353,
+          "replay_only": 1
+        },
+        "sham": {
+          "random": 0.0189453125,
+          "live": 505,
+          "replay": 507,
+          "live_only": 5,
+          "replay_only": 7
+        }
+      },
+      "after": {
+        "echo": {
+          "random": 0.0185546875,
+          "live": 504,
+          "replay": 504,
+          "live_only": 6,
+          "replay_only": 6
+        },
+        "sham": {
+          "random": 0.0193359375,
+          "live": 503,
+          "replay": 502,
+          "live_only": 9,
+          "replay_only": 8
+        }
+      },
+      "example": {
+        "trial": 0,
+        "tick": 47,
+        "side": "R",
+        "use": "           !      !!!       !!     !!     !!      !!                                    !!        ",
+        "report": "RRRRRRRRRRRRRRRRRR??RRRRRRRR?RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "replay": "RRRRRRRRRRRR????????????????????????????????????????????RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+      }
+    },
+    "controls": {
+      "steady": 0.20712890625,
+      "live": {
+        "n": 1024,
+        "median": 6.0,
+        "missed": 0,
+        "old8": 7,
+        "new8": 948,
+        "keep32": 1020,
+        "switch32": 1021,
+        "cut10": 25,
+        "first": {
+          "trial": 0,
+          "tick": 51,
+          "initial": "R",
+          "commands": "RRHBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBRWWBWBH",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "RR...LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": "RR......................................."
+        },
+        "failure": {
+          "trial": 27,
+          "tick": 41,
+          "initial": "R",
+          "commands": "WWBWBWBWBWWBWBWHWBHBWBWBWBWBWWBWBWBWBWWWB",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "......LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": ".................................R......."
+        }
+      },
+      "replay": {
+        "n": 1024,
+        "median": 6.0,
+        "missed": 0,
+        "old8": 0,
+        "new8": 930,
+        "keep32": 1019,
+        "switch32": 1023,
+        "cut10": 35,
+        "first": {
+          "trial": 0,
+          "tick": 51,
+          "initial": "R",
+          "commands": "WBWBHHBWRRRRWHWBWBWBRBWBWBWBWBWHRWBWBWBWB",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "..LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": "........................................."
+        },
+        "failure": {
+          "trial": 86,
+          "tick": 63,
+          "initial": "R",
+          "commands": "WBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBBHBWB",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "R...LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": "RRRRRR................................RR."
+        }
+      },
+      "lags": {
+        "0": {
+          "random_fraction": 1.0,
+          "live": {
+            "correct32": 0,
+            "stable10": 0,
+            "both32": 1024,
+            "wrong32": 0,
+            "changed": 0.5691453887195121,
+            "first": "RRRRRR???????????????????????????????????"
+          },
+          "replay": {
+            "correct32": 0,
+            "stable10": 0,
+            "both32": 1024,
+            "wrong32": 0,
+            "changed": 0.7279677972560976,
+            "first": "RR???????????????????????????????????????"
+          }
+        },
+        "1": {
+          "random_fraction": 0.0,
+          "live": {
+            "correct32": 1024,
+            "stable10": 1024,
+            "both32": 0,
+            "wrong32": 0,
+            "changed": 0.4597703887195122,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1024,
+            "stable10": 1023,
+            "both32": 0,
+            "wrong32": 0,
+            "changed": 0.5651438643292683,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "2": {
+          "random_fraction": 0.35439453125,
+          "live": {
+            "correct32": 1021,
+            "stable10": 999,
+            "both32": 3,
+            "wrong32": 0,
+            "changed": 0.5342987804878049,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1017,
+            "stable10": 990,
+            "both32": 7,
+            "wrong32": 0,
+            "changed": 0.6170207698170732,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "4": {
+          "random_fraction": 0.3041015625,
+          "live": {
+            "correct32": 1024,
+            "stable10": 1003,
+            "both32": 0,
+            "wrong32": 0,
+            "changed": 0.5383479420731707,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1023,
+            "stable10": 1000,
+            "both32": 1,
+            "wrong32": 0,
+            "changed": 0.6091606326219512,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "6": {
+          "random_fraction": 0.2455078125,
+          "live": {
+            "correct32": 1021,
+            "stable10": 1000,
+            "both32": 3,
+            "wrong32": 0,
+            "changed": 0.5446598704268293,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1020,
+            "stable10": 1003,
+            "both32": 4,
+            "wrong32": 0,
+            "changed": 0.5989186356707317,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "8": {
+          "random_fraction": 0.208984375,
+          "live": {
+            "correct32": 1019,
+            "stable10": 1002,
+            "both32": 5,
+            "wrong32": 0,
+            "changed": 0.5483755716463414,
+            "first": "RRRRRRR??RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1022,
+            "stable10": 1006,
+            "both32": 2,
+            "wrong32": 0,
+            "changed": 0.5872951600609756,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        }
+      }
+    }
+  },
+  "29": {
+    "episode": {
+      "before": {
+        "echo": {
+          "random": 0.216796875,
+          "live": 507,
+          "replay": 506,
+          "live_only": 6,
+          "replay_only": 5
+        },
+        "sham": {
+          "random": 0.2103515625,
+          "live": 504,
+          "replay": 508,
+          "live_only": 4,
+          "replay_only": 8
+        }
+      },
+      "during": {
+        "echo": {
+          "random": 0.334765625,
+          "live": 501,
+          "replay": 104,
+          "live_only": 398,
+          "replay_only": 1
+        },
+        "sham": {
+          "random": 0.208984375,
+          "live": 498,
+          "replay": 504,
+          "live_only": 7,
+          "replay_only": 13
+        }
+      },
+      "after": {
+        "echo": {
+          "random": 0.21953125,
+          "live": 507,
+          "replay": 501,
+          "live_only": 11,
+          "replay_only": 5
+        },
+        "sham": {
+          "random": 0.2345703125,
+          "live": 505,
+          "replay": 505,
+          "live_only": 7,
+          "replay_only": 7
+        }
+      },
+      "example": {
+        "trial": 0,
+        "tick": 47,
+        "side": "R",
+        "use": "!        !    !    !    !    !!   !!    !!    !    !    !!!!    !!  !!  !!!  !             !  !   ",
+        "report": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "replay": "RRRRRRRRRRRRRR??????????RRRRRRRRR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+      }
+    },
+    "earlier": {
+      "before": {
+        "echo": {
+          "random": 0.0197265625,
+          "live": 505,
+          "replay": 506,
+          "live_only": 5,
+          "replay_only": 6
+        },
+        "sham": {
+          "random": 0.0181640625,
+          "live": 507,
+          "replay": 505,
+          "live_only": 7,
+          "replay_only": 5
+        }
+      },
+      "during": {
+        "echo": {
+          "random": 0.2056640625,
+          "live": 386,
+          "replay": 3,
+          "live_only": 383,
+          "replay_only": 0
+        },
+        "sham": {
+          "random": 0.019921875,
+          "live": 501,
+          "replay": 505,
+          "live_only": 7,
+          "replay_only": 11
+        }
+      },
+      "after": {
+        "echo": {
+          "random": 0.023046875,
+          "live": 502,
+          "replay": 502,
+          "live_only": 7,
+          "replay_only": 7
+        },
+        "sham": {
+          "random": 0.0201171875,
+          "live": 504,
+          "replay": 505,
+          "live_only": 7,
+          "replay_only": 8
+        }
+      },
+      "example": {
+        "trial": 0,
+        "tick": 47,
+        "side": "R",
+        "use": "           !       !       !!     !!      !!      !!                                    !!        ",
+        "report": "RRRRRRRRRRRRRRRRRRRRRRRRRRR?RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "replay": "RRRRRRRRRRRR????????????????????????????????????????????RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+      }
+    },
+    "controls": {
+      "steady": 0.2041015625,
+      "live": {
+        "n": 1024,
+        "median": 6.0,
+        "missed": 0,
+        "old8": 6,
+        "new8": 953,
+        "keep32": 1020,
+        "switch32": 1020,
+        "cut10": 24,
+        "first": {
+          "trial": 0,
+          "tick": 51,
+          "initial": "R",
+          "commands": "BHBHBHBHBHBHBHBHBHBHBHBHWBHBHBHBHBRBHBHBH",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "R....LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": "R........................................"
+        },
+        "failure": {
+          "trial": 27,
+          "tick": 41,
+          "initial": "R",
+          "commands": "HWWBRBHBHBHBHBHHWBHBHBHBHBHBHWHBBHBHBHWWB",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "........LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": ".................................R......."
+        }
+      },
+      "replay": {
+        "n": 1024,
+        "median": 6.0,
+        "missed": 0,
+        "old8": 0,
+        "new8": 948,
+        "keep32": 1019,
+        "switch32": 1021,
+        "cut10": 33,
+        "first": {
+          "trial": 0,
+          "tick": 51,
+          "initial": "R",
+          "commands": "HBHBHHBHRRRRWHWBHBHBRBWHBWHBHBHHRBHBRRBRW",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "..LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": ".......................................R."
+        },
+        "failure": {
+          "trial": 0,
+          "tick": 51,
+          "initial": "R",
+          "commands": "HBHBHHBHRRRRWHWBHBHBRBWHBWHBHBHHRBHBRRBRW",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "..LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": ".......................................R."
+        }
+      },
+      "lags": {
+        "0": {
+          "random_fraction": 1.0,
+          "live": {
+            "correct32": 0,
+            "stable10": 0,
+            "both32": 1024,
+            "wrong32": 0,
+            "changed": 0.5659060594512195,
+            "first": "RRRRRRR??????????????????????????????????"
+          },
+          "replay": {
+            "correct32": 0,
+            "stable10": 0,
+            "both32": 1024,
+            "wrong32": 0,
+            "changed": 0.7321598704268293,
+            "first": "RR???????????????????????????????????????"
+          }
+        },
+        "1": {
+          "random_fraction": 0.0,
+          "live": {
+            "correct32": 1024,
+            "stable10": 1024,
+            "both32": 0,
+            "wrong32": 0,
+            "changed": 0.4681545350609756,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1024,
+            "stable10": 1024,
+            "both32": 0,
+            "wrong32": 0,
+            "changed": 0.5764815167682927,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "2": {
+          "random_fraction": 0.3318359375,
+          "live": {
+            "correct32": 1023,
+            "stable10": 1006,
+            "both32": 1,
+            "wrong32": 0,
+            "changed": 0.5174828506097561,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1020,
+            "stable10": 998,
+            "both32": 4,
+            "wrong32": 0,
+            "changed": 0.6232374237804879,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "4": {
+          "random_fraction": 0.33271484375,
+          "live": {
+            "correct32": 1021,
+            "stable10": 987,
+            "both32": 3,
+            "wrong32": 0,
+            "changed": 0.5321312881097561,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1020,
+            "stable10": 997,
+            "both32": 4,
+            "wrong32": 0,
+            "changed": 0.6231659679878049,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "6": {
+          "random_fraction": 0.282421875,
+          "live": {
+            "correct32": 1021,
+            "stable10": 999,
+            "both32": 3,
+            "wrong32": 0,
+            "changed": 0.5325600228658537,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1022,
+            "stable10": 1001,
+            "both32": 2,
+            "wrong32": 0,
+            "changed": 0.6151391006097561,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "8": {
+          "random_fraction": 0.24638671875,
+          "live": {
+            "correct32": 1023,
+            "stable10": 1008,
+            "both32": 1,
+            "wrong32": 0,
+            "changed": 0.5306545350609756,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1024,
+            "stable10": 1008,
+            "both32": 0,
+            "wrong32": 0,
+            "changed": 0.6067073170731707,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        }
+      }
+    }
+  },
+  "47": {
+    "episode": {
+      "before": {
+        "echo": {
+          "random": 0.152734375,
+          "live": 510,
+          "replay": 507,
+          "live_only": 5,
+          "replay_only": 2
+        },
+        "sham": {
+          "random": 0.1474609375,
+          "live": 508,
+          "replay": 505,
+          "live_only": 7,
+          "replay_only": 4
+        }
+      },
+      "during": {
+        "echo": {
+          "random": 0.319921875,
+          "live": 488,
+          "replay": 65,
+          "live_only": 427,
+          "replay_only": 4
+        },
+        "sham": {
+          "random": 0.1626953125,
+          "live": 501,
+          "replay": 509,
+          "live_only": 1,
+          "replay_only": 9
+        }
+      },
+      "after": {
+        "echo": {
+          "random": 0.1685546875,
+          "live": 507,
+          "replay": 506,
+          "live_only": 6,
+          "replay_only": 5
+        },
+        "sham": {
+          "random": 0.159375,
+          "live": 503,
+          "replay": 507,
+          "live_only": 5,
+          "replay_only": 9
+        }
+      },
+      "example": {
+        "trial": 0,
+        "tick": 47,
+        "side": "R",
+        "use": "!        !    !!   !    !!   !!   !!    !!    !    !!      !    !!  !!       !    !        !      ",
+        "report": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "replay": "RRRRRRRRRRRR????????????RRRRRRRRRRRRRRRRRRR????????????RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+      }
+    },
+    "earlier": {
+      "before": {
+        "echo": {
+          "random": 0.019921875,
+          "live": 507,
+          "replay": 506,
+          "live_only": 6,
+          "replay_only": 5
+        },
+        "sham": {
+          "random": 0.01796875,
+          "live": 510,
+          "replay": 507,
+          "live_only": 5,
+          "replay_only": 2
+        }
+      },
+      "during": {
+        "echo": {
+          "random": 0.2359375,
+          "live": 421,
+          "replay": 3,
+          "live_only": 420,
+          "replay_only": 2
+        },
+        "sham": {
+          "random": 0.01875,
+          "live": 506,
+          "replay": 505,
+          "live_only": 7,
+          "replay_only": 6
+        }
+      },
+      "after": {
+        "echo": {
+          "random": 0.019140625,
+          "live": 504,
+          "replay": 506,
+          "live_only": 5,
+          "replay_only": 7
+        },
+        "sham": {
+          "random": 0.0205078125,
+          "live": 505,
+          "replay": 504,
+          "live_only": 7,
+          "replay_only": 6
+        }
+      },
+      "example": {
+        "trial": 0,
+        "tick": 47,
+        "side": "R",
+        "use": "           !      !!!       !!     !!     !!      !!                                    !!        ",
+        "report": "RRRRRRRRRRRRRRRRRRR?RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "replay": "RRRRRRRRRRRR????????????????????????????????????????????RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+      }
+    },
+    "controls": {
+      "steady": 0.15634765625,
+      "live": {
+        "n": 1024,
+        "median": 7.0,
+        "missed": 0,
+        "old8": 8,
+        "new8": 973,
+        "keep32": 1020,
+        "switch32": 1023,
+        "cut10": 23,
+        "first": {
+          "trial": 0,
+          "tick": 51,
+          "initial": "R",
+          "commands": "BWBWBWBWBWBWBWBWBWBWBWBWWBWBWBWBWBWWBWBWB",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "R....LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": "R........................................"
+        },
+        "failure": {
+          "trial": 27,
+          "tick": 41,
+          "initial": "R",
+          "commands": "WWBWBWBWBWWBWBWHWBHBWBWBWBWBWWBWBWBWBWWWB",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "......LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": ".................................R......."
+        }
+      },
+      "replay": {
+        "n": 1024,
+        "median": 6.0,
+        "missed": 0,
+        "old8": 0,
+        "new8": 967,
+        "keep32": 1021,
+        "switch32": 1020,
+        "cut10": 34,
+        "first": {
+          "trial": 0,
+          "tick": 51,
+          "initial": "R",
+          "commands": "WBWBWHBWRRRRWHWBWBWBWBWBWBWBWBWHRWBWBWBWB",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "..LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": "........................................."
+        },
+        "failure": {
+          "trial": 86,
+          "tick": 63,
+          "initial": "R",
+          "commands": "WBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBW",
+          "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+          "switch": "R...LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "cut": "RRRRRR.................................R."
+        }
+      },
+      "lags": {
+        "0": {
+          "random_fraction": 1.0,
+          "live": {
+            "correct32": 0,
+            "stable10": 0,
+            "both32": 1024,
+            "wrong32": 0,
+            "changed": 0.6038729039634146,
+            "first": "RRRRRRR??????????????????????????????????"
+          },
+          "replay": {
+            "correct32": 0,
+            "stable10": 0,
+            "both32": 1024,
+            "wrong32": 0,
+            "changed": 0.7239662728658537,
+            "first": "RR???????????????????????????????????????"
+          }
+        },
+        "1": {
+          "random_fraction": 0.0,
+          "live": {
+            "correct32": 1024,
+            "stable10": 1024,
+            "both32": 0,
+            "wrong32": 0,
+            "changed": 0.4420969893292683,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1024,
+            "stable10": 1024,
+            "both32": 0,
+            "wrong32": 0,
+            "changed": 0.5394197789634146,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "2": {
+          "random_fraction": 0.30966796875,
+          "live": {
+            "correct32": 1017,
+            "stable10": 991,
+            "both32": 7,
+            "wrong32": 0,
+            "changed": 0.537133193597561,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1018,
+            "stable10": 987,
+            "both32": 6,
+            "wrong32": 0,
+            "changed": 0.596751143292683,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "4": {
+          "random_fraction": 0.2638671875,
+          "live": {
+            "correct32": 1019,
+            "stable10": 999,
+            "both32": 5,
+            "wrong32": 0,
+            "changed": 0.5405392530487805,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1022,
+            "stable10": 1002,
+            "both32": 2,
+            "wrong32": 0,
+            "changed": 0.5906774009146342,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "6": {
+          "random_fraction": 0.21474609375,
+          "live": {
+            "correct32": 1021,
+            "stable10": 1009,
+            "both32": 3,
+            "wrong32": 0,
+            "changed": 0.5431116615853658,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1021,
+            "stable10": 999,
+            "both32": 3,
+            "wrong32": 0,
+            "changed": 0.5765053353658537,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        },
+        "8": {
+          "random_fraction": 0.18212890625,
+          "live": {
+            "correct32": 1022,
+            "stable10": 1003,
+            "both32": 2,
+            "wrong32": 0,
+            "changed": 0.5403248856707317,
+            "first": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          },
+          "replay": {
+            "correct32": 1021,
+            "stable10": 997,
+            "both32": 3,
+            "wrong32": 0,
+            "changed": 0.5706221417682927,
+            "first": "RR???RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        }
+      }
+    }
+  }
+}

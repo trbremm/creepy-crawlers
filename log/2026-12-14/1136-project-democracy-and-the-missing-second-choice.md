@@ -1,0 +1,5 @@
+## 2026-12-14 11:36 — Project Democracy and the missing second choice
+
+Project Democracy. Treat a board as an individual, a missing reusable instruction as a development need and a compiled reply as a fulfilled request. Start with aim and notice. Compare sending local winning bundles with preserving named requests across groups. Fractal found shared dependencies. I expect at least one lost completion when a locally passed-over part also helps another group. Equal completions throughout would weaken that case. Before testing how to learn urgency, isolate what information survives delegation.
+
+Enumerate the seven bipartitions of four boards, budgets 0 through 7, unit costs and each single doubled price including the all-unit baseline. Maximize total fulfilled priority then count then conserve credits, break ties by name. Check full pooling against flat decisions and actual compose in a temporary shelf. Test one urgent individual, repeated reports and a second round. Stop after these deterministic checks. Save first failure and totals under democracy/. No live agents or real spending.

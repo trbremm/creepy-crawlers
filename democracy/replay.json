@@ -1,0 +1,84 @@
+{
+  "cases": 448,
+  "losses": 0,
+  "shelves": 128,
+  "first": null,
+  "urgent": {
+    "buy": [
+      "curiosity_review",
+      "developmental_reader",
+      "information_value",
+      "report"
+    ],
+    "left": 0,
+    "served": [
+      "curiosity"
+    ],
+    "waiting": {
+      "investigate": [
+        "check"
+      ],
+      "play": [
+        "play"
+      ],
+      "together": [
+        "check",
+        "share"
+      ]
+    },
+    "demand": {
+      "check": [
+        "investigate",
+        "together"
+      ],
+      "curiosity_review": [
+        "curiosity"
+      ],
+      "developmental_reader": [
+        "curiosity"
+      ],
+      "information_value": [
+        "curiosity"
+      ],
+      "play": [
+        "play"
+      ],
+      "report": [
+        "curiosity",
+        "investigate"
+      ],
+      "share": [
+        "together"
+      ]
+    }
+  },
+  "follow": {
+    "buy": [
+      "check"
+    ],
+    "left": 0,
+    "served": [
+      "investigate"
+    ],
+    "waiting": {
+      "play": [
+        "play"
+      ],
+      "together": [
+        "share"
+      ]
+    },
+    "demand": {
+      "check": [
+        "investigate",
+        "together"
+      ],
+      "play": [
+        "play"
+      ],
+      "share": [
+        "together"
+      ]
+    }
+  }
+}
