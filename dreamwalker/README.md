@@ -56,3 +56,19 @@ The [first screenshot](before.png) reader reconstructed Lamp → Stored, Lamp an
 * The brief's I–XXIII remain the program. This card tests one distinction. Larger circuits, learning to choose interventions, free-form questions, general developmental tracking, full diagram round trips and controlled human comparisons remain open. No verified replacement or school claim.
 
 The card guide and tool were taken unchanged from 37ecc159. Isolation and dedicated publication follow the workspace instruction. The newer card replaces a separate Treasurer with the cost decision in the prediction entry. No branch merge or site publication.
+
+## Which wheel slipped?
+
+[Open the wheels](http://127.0.0.1:8769/dreamwalker/wheels.html) on the same local server. Press **Fool the listener** and **Hear the sound-alike**. The first family with offsets 6 and 3 sounds like the second with straight wheels. Both return ash, pine and pine. The listener has no family label. At question zero, your fourth answer changes from pine to oak.
+
+The browser composes the frozen donors from their complete primitive tables and the saved dictionaries. It evaluates the three pick trees directly with Ouroboros read. The separate volume replay compiles those same trees. Run the following at the repository root with Node and CPU PyTorch installed.
+
+~~~sh
+python -B graft_diagnosis/replay.py
+python -B -m graft_diagnosis.veto
+python -B -m graft_diagnosis.child
+python -B -m graft_diagnosis.export --check
+python -B -m graft_diagnosis.browser
+~~~
+
+The last check compares the browser with the original neural assembly and the compiled child across all 192 settings. See [the three remaining collisions](../log/2026-12-14/1222-can-a-child-reject-unfamiliar-grafts-without-a.md). Regenerate the child with the child command plus --save, then export without --check.
