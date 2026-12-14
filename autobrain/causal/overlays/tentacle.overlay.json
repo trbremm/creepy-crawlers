@@ -1,0 +1,42 @@
+{
+ "format": "body-card-overlay",
+ "version": 1,
+ "name": "tentacle",
+ "written_by": "blind writer (body card only)",
+ "moved_by": {
+  "bend": [{"by": "muscles", "through": "difference"}],
+  "depth_bend": [{"by": "depth_muscles", "through": "difference"}, {"by": "joint_load"}],
+  "twist": [{"by": "twist_muscles", "through": "difference"}],
+  "sucker_on": [{"by": "suckers"}],
+  "touch": [{"by": "bend"}, {"by": "depth_bend"}, {"by": "prey_at"}],
+  "skin": [{"by": "prey_at"}, {"by": "bend"}, {"by": "depth_bend"}, {"by": "twist"}],
+  "side_load": [{"by": "touch"}],
+  "joint_load": [{"by": "bend"}, {"by": "depth_bend"}],
+  "prey_at": [{"by": "bend"}]
+ },
+ "needs": [
+  {"what": "prey", "sensed_by": "prey_at", "approach": true, "done_when": "touch"},
+  {"what": "grip", "keep": "sucker_on", "at": "touch", "after": "prey"},
+  {"what": "wrap", "sensed_by": "skin", "approach": true, "after": "grip"},
+  {"what": "mouth", "keep": "prey_at", "at": "mouth_at", "after": "grip"},
+  {"what": "let go", "keep": "sucker_on", "at": 0, "after": "mouth"},
+  {"what": "own arm and other arms", "keep": "joint_load", "at": 0}
+ ],
+ "cannot_say": [
+  {"what": "prey_at is moved by bend only while the prey is held (touch and sucker_on both up on the same segment); a free fish is moved by its own swimming, which has no sense or action on the card. The words have no 'only while'."},
+  {"what": "depth_bend moves the prey's depth (the third number of prey_at) and decides whether the arm meets the prey at all; 'part' has only x and y, so that link is left out of prey_at."},
+  {"what": "bend, depth_bend and twist are angles moved by their rates; bend speed is readable but is not a sense on the card, so the rate link is left out. Muscles set torque, not angle: the angle follows through that unseen speed, against stiffness, damping and water drag."},
+  {"what": "the sum of a muscle pair stiffens the joint; no sense on the card reports stiffness, so 'through: sum' has nothing to point at."},
+  {"what": "the links run along the line: a joint's bend moves every segment beyond it (towards the tip), not the segments before it; touch at segment k is moved by bend at joints 0..k. The words have no place along the line and no direction root-to-tip."},
+  {"what": "contact also bends the arm back: touch and skin pressure push bend and depth_bend, and a struggling held fish pulls on them. Only the arm-on-arm push (joint_load on depth_bend) is written; the two-way loop between bend and touch cannot be said without a cycle."},
+  {"what": "suckers do not make contact, they keep it: adhesion stops touch from falling to 0 and is what makes prey_at follow bend. That is a condition on other links, not a link."},
+  {"what": "touch, skin and side_load are three readings of one contact force (size, side, sideways moment); none causes the others. side_load <- touch is the nearest name on the card, not a real cause. Which side skin reads (+/-) is set by twist and by which side the prey lies on; side is not an x or y part."},
+  {"what": "touch and joint_load are also moved by walls, floor, roof and other arms, which have no sense or action on the card."},
+  {"what": "mouth_at is a constant; nothing moves it. prey_at is given by the simulator, not by an organ, and carries depth and velocity that an arrow of two loses."},
+  {"what": "grip has a deadline: a touched fish is lost after 1 s out of contact or beyond 1.6 m from the hole. 'keep' has no time limit and no 'do not lose'."},
+  {"what": "wrap (curl round the prey so skin pressure is on many places and both sides) is a shape to hold, but the card gives no target pressure, so it is written old-style as approach on skin; no sense says wrap or grip is done."},
+  {"what": "mouth is done when the prey is eaten (within 0.2 m plus its radius); no sense on the card says eaten, so done_when is left out. 'let go' is inferred from the card's own cannot_say and may be unnecessary if eating removes the prey."},
+  {"what": "'own arm and other arms' is only an upper bound (do not press), and must yield to nothing else; joint_load reports only depth-joint pushes, so in-plane self-contact has no sense to keep at 0."},
+  {"what": "with several arms the needs are shared (one prey, one mouth, four arms); the words cannot say which arm takes which prey."}
+ ]
+}
