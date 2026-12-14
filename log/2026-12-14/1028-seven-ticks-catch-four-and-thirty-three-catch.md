@@ -47,4 +47,3 @@ Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 Proposed next card using the script from 18ca3dc8.
 
 `python research.py start "What is the shortest single challenge that exposes all remaining triggers when either width five or six is possible? Keep the four true diagnoses." --by codex:echo-challenge`
-

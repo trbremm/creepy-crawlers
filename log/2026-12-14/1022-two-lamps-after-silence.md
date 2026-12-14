@@ -45,4 +45,3 @@ Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 Proposed next card using the research tool from 18ca3dc8, not an owner request.
 
 `python research.py start "Can a third challenge reject the five-bit triggers that fooled the two delay questions? Retain the four true delay-family diagnoses and compare against a fixed challenge." --by codex:echo-selector`
-

@@ -16,6 +16,9 @@
 #library{margin:0;padding:0;list-style:none}
 #library li{padding:.5em 0;border-bottom:1px solid var(--line)}
 #library button{margin-right:8px}
+#challenge input{width:100%;box-sizing:border-box}
+#challenge pre,#challenge samp{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 var(--mono)}
+#challenge output{display:block;margin:.75em 0}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
@@ -65,6 +68,21 @@
 <p>The inherited rule compares A with B, C with D, and A with C. It accepts a column when both pairs differ, or when both pairs match internally but disagree across the pairs. The cut makes the third comparison always say “same”.</p>
 <p>In the recorded memory experiment both versions first scored 278 out of 280. Rearranging the candidates lowered the cut version to 264 in eight orderings. The intact version kept its score through all 24. This panel runs the smaller four-column test in JavaScript.</p>
 </details>
+<details class="cc-more-text" id="challenge">
+<summary>Lab · Can you fool a silent copy?</summary>
+<p>Imagine a lamp that flashes only when it sees a secret string of bits. Scavenger asks 110000, then 1000000 if needed. Ouroboros expects silence or a delay of four, five or six ticks. Sometimes just one explanation fits and it’s wrong.</p>
+<p>Give each surviving lamp one more question from a cold start. Try silence, then the trail. They take exactly as long. Change the secret length and try again.</p>
+<label>Secret length <select><option value="5">Five bits</option><option value="6">Six bits</option></select></label>
+<div class="cc-row"><button class="cc-btn" data-bits="000000000000000000000000000000000">Silence</button>
+<button class="cc-btn" data-bits="0100010">Seven ticks</button>
+<button class="cc-btn" data-bits="000010001100101001110101101111100">Follow the trail</button></div>
+<label>Your question <input value="0100010" maxlength="64" inputmode="numeric" spellcheck="false"></label>
+<output aria-live="polite"></output>
+<pre></pre>
+<details><summary>Which secrets gave themselves away?</summary><samp></samp></details>
+<p>Each step after the fourth can finish one five-bit string. The trail visits all 29 that still looked silent. It also exposes a lamp that looked like a five-tick delay. A mismatch rules out a guess. It leaves the real cause open.</p>
+<p>The lab simulates the replies in JavaScript. The first questions come from the frozen experiment. The researchers supplied the possible secrets and built the trail.</p>
+</details>
 <p><a href="../genome/">The genome language</a> · <a href="../journal/#d2026-12-14">Journal</a></p>
 </div>
 </div>
@@ -73,5 +91,6 @@
 <script src="../style/pin.js" data-pin="#stage"></script>
 <script src="board.js"></script>
 <script src="four.js"></script>
+<script src="challenge.js"></script>
 </body>
 </html>
