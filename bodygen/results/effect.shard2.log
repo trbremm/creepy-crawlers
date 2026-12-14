@@ -1,0 +1,7 @@
+reference (hand fish, typed gain 0.12): one unit of steer turns 3.540 rad/s, 0.331 rad/m, speed 10.69 m/s
+ 2 n10 L0.32 fin1.7 head0.46 | gain typed 0.12 rule 0.144 rate 0.155 curve 0.165 tuned 0.240 | food typed 37.3 rule 42.0 rate 42.8 curve 44.4 shuf 42.6 tuned 42.8 | mirror typed 0.4 curve 43.9 | cord 0.87 [428s]
+ 6 n20 L0.16 fin3.8 head0.80 | gain typed 0.12 rule 0.072 rate 0.147 curve 0.098 tuned 0.180 | food typed 29.6 rule 20.9 rate 31.0 curve 28.3 shuf 29.5 tuned 30.8 | mirror typed 0.2 curve 28.0 | cord 0.90 [654s]
+10 n 8 L0.17 fin2.6 head0.88 | gain typed 0.12 rule 0.180 rate 0.428 curve 0.095 tuned 0.180 | food typed 17.1 rule 18.0 rate 14.3 curve 15.8 shuf 16.8 tuned 18.0 | mirror typed 0.1 curve 15.6 | cord 0.92 [799s]
+14 n 8 L0.30 fin4.2 head0.83 | gain typed 0.12 rule 0.180 rate 0.183 curve 0.129 tuned 0.120 | food typed 32.9 rule 35.9 rate 38.2 curve 33.0 shuf 37.1 tuned 32.9 | mirror typed 0.2 curve 32.9 | cord 0.90 [930s]
+18 n24 L0.22 fin5.0 head0.73 | gain typed 0.12 rule 0.060 rate 0.153 curve 0.139 tuned 0.180 | food typed 39.0 rule 17.7 rate 42.0 curve 43.4 shuf 38.9 tuned 45.2 | mirror typed 0.3 curve 44.3 | cord 0.91 [1150s]
+22 n10 L0.28 fin4.5 head0.39 | gain typed 0.12 rule 0.144 rate 0.138 curve 0.147 tuned 0.120 | food typed 36.9 rule 40.2 rate 40.2 curve 40.3 shuf 33.3 tuned 36.9 | mirror typed 0.3 curve 41.5 | cord 0.86 [1290s]
