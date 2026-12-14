@@ -71,6 +71,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 ## Lines of work
 
+**Nuclear relations (12-14).** [Finite flag shelf](volumes/RELATIONS.md) and [crossing toy](docs/volume/relations.html). Endpoint tables compose recursively. Keeping child addresses matters for later interventions. First comparison complete. Next question concerns delays and reset.
+
 ### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
 - **Ready parts** (datasheets in `PARTS.md`):
   - adder and subtractor chains through the labelled port, exact in random boards up to 64 bits;

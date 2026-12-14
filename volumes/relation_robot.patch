@@ -1,0 +1,10 @@
+--- a/volumes/robot.py
++++ b/volumes/robot.py
+@@ -6,2 +6,3 @@
+ from .engine import keys, name, require, scalar
++from .relations import relation
+ from .genome import node
+@@ -77,2 +78,3 @@
+ PARTS = {
++    "relation": Part({"bit": "flag"}, {"answer": "flag"}, relation),
+     "clock": Part({}, {"tick": "flag"}, clock),
