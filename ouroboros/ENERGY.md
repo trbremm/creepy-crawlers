@@ -17,3 +17,9 @@ Step once. With immediate corrections and a reading price of 700, the decision c
 Run `node ouroboros/train_energy.mjs` to verify the complete original learning replay digest and the generated checkpoint. Use `--json` for all 24 records and `--save` to rebuild the checkpoint. Run `node ouroboros/check_energy.mjs` to check the original sweep totals, compare each action to full evaluation and exercise integer caps. Run `python ouroboros/energy_browser.py http://127.0.0.1:8743/ouroboros/` with Chrome and Playwright. Earlier checks are in browser.py and metabolism_browser.py.
 
 The ledger covers deployment across all pairs, including training pairs. The results are exploratory. Before promoting a replacement, test independently chosen prices and recipients and account for transferring the checkpoint.
+
+## What can a child afford?
+
+Run `node ouroboros/inherit_energy.mjs` to fit fresh returns using the parent's comparison and three addresses. Run `node ouroboros/lazy_energy.mjs` to let a compiled tree stop reading as soon as the purchase is settled. The batch family's ninth child covers a new full search. It finds the same rule again. The immediate family never covers one.
+
+Try `node moving_jobs/replay.mjs` and compare rows 0 and 1 for the inherited and triples arms. The first leaves the feature wires in place. The second swaps 0 and 1, leaving the prediction jobs untouched. Keeping the old addresses pays in the first case and loses in the second. The cheaper search tests four triples and hands the winner to another child. An external experimenter still chooses when to search. See the [transfer test](../log/2026-12-14/1213-moving-job-addresses.md) and [shared school](../log/2026-12-14/1217-replaying-an-address-search-through-one-energy.md).

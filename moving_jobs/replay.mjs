@@ -1,7 +1,7 @@
+import {family} from '../ouroboros/lazy_energy.mjs'
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-import {run} from '../ouroboros/energy_school.mjs'
-import {predict} from '../docs/ouroboros/panel.js'
-import {mirror,original} from '../docs/ouroboros/learner.js'
+import {run,sample,fitMenu,decide,settle,flat,candidates,complete} from '../ouroboros/energy_school.mjs'
 
 // Preserve the physical pair, orientation, predictor and feedback. Swap two
 // feature wires at both ports. Do not re-sort either row after the swap.
@@ -12,88 +12,37 @@ function view(pair,swap) {
     return bits.join('')
   })
 }
-function settle(p,t,arm,ask) {
-  const r=predict(p,x=>+t[x],5000,arm?'active':'passive',{immediate:false,ask})
-  return r.credit-5000+1500-1000*r.outputs.filter((v,j)=>v!==+t[j+1]).length
+// Stop the family as soon as its surplus can back any of the search arms.
+function reserve(rows){
+  for(const row of rows) if(row.balance>=row.cost) return row
+  throw Error('insufficient surplus')
 }
-
-// The original school keeps its sampler and fitter private. Mirror just the
-// batch experiment and check models, costs, purchases and scores against run.
-function sample(seed) {
-  let x=seed*7919
-  function random() {
-    x^=x<<13
-    x^=x>>>17
-    x^=x<<5
-    return (x>>>0)/4294967296
-  }
-  const rows=Array.from({length:16},(_,i)=>i.toString(2).padStart(4,'0'))
-  const pairs=rows.flatMap(a=>rows.filter(b=>a<b).map(b=>[a,b]))
-  for(let i=pairs.length-1;i>0;i--){
-    const j=Math.floor(random()*(i+1))
-    ;[pairs[i],pairs[j]]=[pairs[j],pairs[i]]
-  }
-  const log=Array.from({length:1024},()=>{
-    const p=pairs[Math.floor(random()*60)],t=p[+(random()<.5)],arm=+(random()<.5)
-    return {p,arm,net:settle(p,t,arm,1200)}
-  })
-  return {log,test:pairs.slice(60)}
-}
-
-function count(p,{fn,cols}) {
-  return cols.reduce((n,i)=>n+Number(fn[2*Number(p[0][i])+Number(p[1][i])]),0)
-}
-const flat={fn:'0000',cols:[]}
-const subsets=Array.from({length:15},(_,i)=>[0,1,2,3].filter(j=>(i+1)>>j&1))
-const candidates=fn=>subsets.map(cols=>({fn,cols}))
-const family=mirror(original).layers.at(-1).filter(t=>t[0]==='0')
-const parent=run(1,false).m
-const gene={fn:parent.fn,cols:parent.cols}
+assert.throws(()=>reserve([{balance:9,cost:10}]),/insufficient/)
+const funded=reserve(family(false))
+const {balance:startingBalance,gene}=funded
+assert.equal(funded.seed,21)
 const menus={
   price:[[flat],0],
   inherited:[[gene],10],
-  full:[[flat,...family.flatMap(candidates)],0],
+  full:[complete,0],
   subsets:[[flat,...candidates(gene.fn)],4],
   triples:[candidates(gene.fn).filter(m=>m.cols.length===gene.cols.length),10]
 }
-function train(log,[menu,copy]) {
-  let best,cost=copy+11*log.length
-  for(const m of menu){
-    const groups=Array.from({length:m.cols.length+1},()=>[[0,0,0],[0,0,0]])
-    for(const {p,arm,net} of log){
-      const g=groups[count(p,m)][arm],y=net+arm*1200
-      g[0]++
-      g[1]+=y
-      g[2]+=y*y
-    }
-    cost+=log.length*(10+4*m.cols.length)+12*groups.length+1
-    let loss=0
-    const values=groups.map(group=>group.map(([n,sum,sq])=>{
-      if(!n) return null
-      loss+=sq-sum*sum/n
-      return sum/n
-    }))
-    if(!best || loss<best.loss) best={...m,loss,values}
-  }
-  return {...best,cost}
-}
-
 function evaluate({log,test},swap,menu) {
-  const m=train(log.map(r=>({...r,p:view(r.p,swap)})),menu)
+  const m=fitMenu(log.map(({p,arm,net})=>({p:view(p,swap),arm,net})),...menu)
   const blocks=[200,1200].map(ask=>{
     let score=0,buys=0
     for(const p of test) for(const t of p) {
-      const [wait,buy]=m.values[count(view(p,swap),m)]
-      const arm=+(buy!==null && wait!==null && buy-wait>ask)
-      buys+=arm
-      score+=settle(p,t,arm,ask)-4-4*m.cols.length
+      const {mode,cost}=decide(view(p,swap),m,ask)
+      buys+=Number(mode==='active')
+      score+=settle(p,t,false,ask,mode)-cost
     }
     return {score,buys}
   })
   return {m,blocks,held:100*(blocks[0].score+blocks[1].score)}
 }
 
-const first=sample(25)
+const first=sample(25,false)
 const intact=evaluate(first,0,menus.inherited)
 const moved=evaluate(first,1,menus.inherited)
 const detail=process.argv.includes('--rows')
@@ -104,11 +53,11 @@ function parity(trial,model,reference,arm) {
   assert.deepEqual(trial.m,model)
   assert.deepEqual(trial.blocks,reference.blocks.map(b=>({score:b.scores[arm],buys:b.buys[arm]})))
 }
-const startingBalance=2474986 // child nine, lazy_energy.mjs
+
 const transfer=new Map()
 const rows=[]
 for(let seed=25;seed<=37;seed++){
-  const data=sample(seed),full=run(seed,false),old=run(seed,false,null,gene)
+  const data=sample(seed,false),full=run(seed,false),old=run(seed,false,null,gene)
   if(seed===25) assert.equal(full.vsPrice,-1956008)
   for(const swap of [0,1,2,3]){
     const arms={...menus}
@@ -147,7 +96,10 @@ for(const row of rows){
 }
 assert.equal(rows[1].triples.net,245935)
 assert.equal(rows.find(r=>r.seed===32 && r.swap===1).triples.net,-167065)
-if(detail) for(const row of rows) console.log(JSON.stringify(row))
+const record=rows.map(row=>JSON.stringify(row)+'\n').join('')
+assert.equal(createHash('sha256').update(record).digest('hex'),
+  '4bbdaa53da497c6c1ddfdf06db203f594e3ba8624897caf45ae384087705bd7f')
+if(detail) process.stdout.write(record)
 if(!detail) console.table(rows.filter(r=>r.seed===25).flatMap(r=>Object.keys(menus).slice(1).map(arm=>({
   swap:r.swap,arm,...r[arm],buys:r[arm].buys.join('/')
 }))))
