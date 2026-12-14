@@ -1,0 +1,49 @@
+"""Run from a checkout containing the pinned Scavenger Git object."""
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+PIN = "2d5da7dab093dd3eb901e3c7cce830cdeaccff14"
+UPSTREAM = "school shelf transfer challenge audit".split()
+
+
+def replay():
+    if not __debug__:
+        raise RuntimeError("replay requires assertions")
+    with tempfile.TemporaryDirectory() as name:
+        tmp = Path(name)
+        for pattern in ("basis/language.py","basis/extended.json","volumes/*.py",
+                        "cambrian/inquiry.py","agent_shelf/information/report.json"):
+            for p in ROOT.glob(pattern):
+                dest = tmp/p.relative_to(ROOT)
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(p,dest)
+        for file in ("grow.py","v1.json","actions.json","experience.json",
+                     *(x+ext for x in UPSTREAM for ext in (".py",".json") if x not in ("school","shelf") or ext==".py")):
+            dest = tmp/"scavenger"/file
+            dest.parent.mkdir(exist_ok=True)
+            dest.write_bytes(subprocess.check_output(
+                ["git","show",f"{PIN}:scavenger/{file}"],cwd=ROOT,timeout=15))
+        for folder in ("scavenger","librarian"):
+            (tmp/folder).mkdir(exist_ok=True)
+            (tmp/folder/"__init__.py").touch()
+        for p in (ROOT/"librarian").glob("*.py"):
+            shutil.copyfile(p,tmp/"librarian"/p.name)
+        modules = ["scavenger."+m for m in UPSTREAM]+[
+            "librarian.grow","librarian.test","librarian.addresses","librarian.inherit"]
+        for mod in modules:
+            print("Replaying",mod,flush=True)
+            subprocess.run([sys.executable,"-I","-S","-B","-c",
+                            "import sys,runpy;sys.path.insert(0,'.');runpy.run_module(sys.argv[1],run_name='__main__')",
+                            mod],cwd=tmp,timeout=90,check=True)
+        for src in [*(ROOT/"librarian").glob("*.json"),ROOT/"docs/librarian/genome.js"]:
+            if (tmp/src.relative_to(ROOT)).read_text()!=src.read_text():
+                raise ValueError(f"replay differs at {src}")
+        print("Reconstructed every Librarian artifact and verified the upstream replay.")
+
+
+if __name__=="__main__":
+    replay()
