@@ -38,8 +38,18 @@ jobs:
         run: |
           node bodygen/check.cjs
           python bodygen/build_page.py --check
+<<<<<<< HEAD
       - name: Genome language (one word registry, closed world, one meaning per word, golden sheets; genome/SPEC.md)
         run: python genome/check.py --report /tmp/genome-conformance.json
+=======
+      - name: The body read backwards (autobrain/causal/) counts, board round trip, page rules replay Python
+        run: |
+          python autobrain/causal/regrow.py > /dev/null
+          python autobrain/causal/fly_board.py
+          python autobrain/causal/build_page.py
+          node docs/autobrain/check_chain.cjs
+          git diff --exit-code -- autobrain/causal/results docs/autobrain/chain-data.js
+>>>>>>> origin/main
       - name: Hive routing offline checks
         working-directory: agent_shelf/routing
         run: |

@@ -1,0 +1,2336 @@
+{
+ "format": "causal-regrow",
+ "written_by": "claude:kvy6fl",
+ "totals": {
+  "before": {
+   "grown": 6,
+   "match": 5,
+   "wiring_only": 0,
+   "by_verb": 5,
+   "unmatched_grown": 1,
+   "feed_edges": 4,
+   "feed_edges_kept": 4
+  },
+  "chain": {
+   "grown": 65,
+   "match": 17,
+   "wiring_only": 11,
+   "by_verb": 28,
+   "unmatched_grown": 37,
+   "feed_edges": 14,
+   "feed_edges_kept": 12
+  },
+  "flat": {
+   "grown": 51,
+   "match": 14,
+   "wiring_only": 6,
+   "by_verb": 26,
+   "unmatched_grown": 31,
+   "feed_edges": 8,
+   "feed_edges_kept": 5
+  },
+  "hand_lines": 89,
+  "overlay_links": 87,
+  "overlay_needs": 30
+ },
+ "creatures": [
+  {
+   "name": "hopper",
+   "hand_lines": 17,
+   "designer_stopped": null,
+   "overlay": {
+    "links": 18,
+    "needs": 6,
+    "keep": 3,
+    "after": 3,
+    "cannot_say": 16
+   },
+   "before": {
+    "grown": 6,
+    "match": 5,
+    "wiring_only": 0,
+    "by_verb": 5,
+    "unmatched_grown": 1,
+    "feed_edges": 4,
+    "feed_edges_kept": 4,
+    "marks": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/hopper/head/arrive"
+    ]
+   },
+   "chain": {
+    "grown": 15,
+    "match": 6,
+    "wiring_only": 2,
+    "by_verb": 9,
+    "unmatched_grown": 7,
+    "feed_edges": 5,
+    "feed_edges_kept": 4,
+    "marks": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     0,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/hopper/head/arrive",
+     "/hopper/body/drive_facets",
+     "/hopper/body/rung_sway_pos",
+     "/hopper/body/rung_own",
+     "/hopper/body/rung_spring",
+     "/hopper/body/drive_spring",
+     "/hopper/head/sequence"
+    ],
+    "lines": [
+     {
+      "want": "/hopper/head/locate_facets",
+      "does": "locate",
+      "senses": [
+       "facets"
+      ],
+      "acts": [
+       "e_facets"
+      ]
+     },
+     {
+      "want": "/hopper/body/drive_facets",
+      "does": "relay",
+      "senses": [
+       "e_facets"
+      ],
+      "acts": [
+       "turn",
+       "release"
+      ]
+     },
+     {
+      "want": "/hopper/body/rung_sway_pos",
+      "does": "add",
+      "senses": [
+       "e_facets",
+       "sway_pos"
+      ],
+      "acts": [
+       "w_sway_pos"
+      ]
+     },
+     {
+      "want": "/hopper/body/drive_sway_pos",
+      "does": "relay",
+      "senses": [
+       "w_sway_pos"
+      ],
+      "acts": [
+       "sway"
+      ]
+     },
+     {
+      "want": "/hopper/body/rung_own",
+      "does": "add",
+      "senses": [
+       "e_facets",
+       "own"
+      ],
+      "acts": [
+       "w_own"
+      ]
+     },
+     {
+      "want": "/hopper/body/drive_own",
+      "does": "relay",
+      "senses": [
+       "w_own"
+      ],
+      "acts": [
+       "legs"
+      ]
+     },
+     {
+      "want": "/hopper/body/rung_spring",
+      "does": "add",
+      "senses": [
+       "m_distance_to_the_leaf",
+       "spring"
+      ],
+      "acts": [
+       "w_spring"
+      ]
+     },
+     {
+      "want": "/hopper/body/drive_spring",
+      "does": "relay",
+      "senses": [
+       "w_spring"
+      ],
+      "acts": [
+       "extensor",
+       "release"
+      ]
+     },
+     {
+      "want": "/hopper/head/sequence",
+      "does": "sequence",
+      "senses": [],
+      "acts": [
+       "mode"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'water': no rule (neither approach nor keep on a sense of the card)",
+     "need 'face the leaf' enters at facets",
+     "need 'distance to the leaf': no rule (neither approach nor keep on a sense of the card)",
+     "need 'jump length' enters at spring",
+     "need 'let go' enters at spring"
+    ]
+   },
+   "flat": {
+    "grown": 11,
+    "match": 6,
+    "wiring_only": 0,
+    "by_verb": 8,
+    "unmatched_grown": 5,
+    "feed_edges": 4,
+    "feed_edges_kept": 4,
+    "marks": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/hopper/head/arrive",
+     "/hopper/body/drive_facets",
+     "/hopper/body/keep_spring",
+     "/hopper/body/drive_spring",
+     "/hopper/head/sequence"
+    ],
+    "lines": [
+     {
+      "want": "/hopper/head/locate_facets",
+      "does": "locate",
+      "senses": [
+       "facets"
+      ],
+      "acts": [
+       "e_facets"
+      ]
+     },
+     {
+      "want": "/hopper/body/drive_facets",
+      "does": "relay",
+      "senses": [
+       "e_facets"
+      ],
+      "acts": [
+       "turn",
+       "sway",
+       "legs",
+       "release"
+      ]
+     },
+     {
+      "want": "/hopper/body/keep_spring",
+      "does": "add",
+      "senses": [
+       "m_distance_to_the_leaf",
+       "spring"
+      ],
+      "acts": [
+       "w_spring"
+      ]
+     },
+     {
+      "want": "/hopper/body/drive_spring",
+      "does": "relay",
+      "senses": [
+       "w_spring"
+      ],
+      "acts": [
+       "extensor",
+       "release"
+      ]
+     },
+     {
+      "want": "/hopper/head/sequence",
+      "does": "sequence",
+      "senses": [],
+      "acts": [
+       "mode"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'water': no rule (neither approach nor keep on a sense of the card)",
+     "need 'face the leaf' enters at facets",
+     "need 'distance to the leaf': no rule (neither approach nor keep on a sense of the card)",
+     "need 'jump length' enters at spring",
+     "need 'let go' enters at spring"
+    ]
+   },
+   "hand": [
+    {
+     "want": "/hopper/head/turn",
+     "does": "turn_toward",
+     "mark": 2
+    },
+    {
+     "want": "/hopper/body/clock",
+     "does": "oscillate",
+     "mark": 2
+    },
+    {
+     "want": "/hopper/body/wave",
+     "does": "travel_wave",
+     "mark": 2
+    },
+    {
+     "want": "/hopper/cord/carry_steer",
+     "does": "relay",
+     "mark": 2
+    },
+    {
+     "want": "/hopper/leg/step",
+     "does": "step",
+     "mark": 2
+    },
+    {
+     "want": "/hopper/leg/twist",
+     "does": "steer_gain",
+     "mark": 1
+    },
+    {
+     "want": "/hopper/head/sequence",
+     "does": "sequence",
+     "mark": 0
+    },
+    {
+     "want": "/hopper/head/locate",
+     "does": "locate",
+     "mark": 2
+    },
+    {
+     "want": "/hopper/head/face",
+     "does": "turn_toward",
+     "mark": 0
+    },
+    {
+     "want": "/hopper/head/sway",
+     "does": "oscillate",
+     "mark": 1
+    },
+    {
+     "want": "/hopper/peer/delay",
+     "does": "delay",
+     "mark": 0
+    },
+    {
+     "want": "/hopper/peer/parallax",
+     "does": "add",
+     "mark": 0
+    },
+    {
+     "want": "/hopper/peer/rectify",
+     "does": "demodulate",
+     "mark": 0
+    },
+    {
+     "want": "/hopper/peer/range",
+     "does": "range",
+     "mark": 0
+    },
+    {
+     "want": "/hopper/peer/keep",
+     "does": "hold",
+     "mark": 0
+    },
+    {
+     "want": "/hopper/jump/charge",
+     "does": "add",
+     "mark": 0
+    },
+    {
+     "want": "/hopper/jump/release",
+     "does": "trigger",
+     "mark": 0
+    }
+   ]
+  },
+  {
+   "name": "spider",
+   "hand_lines": 11,
+   "designer_stopped": "TypeError: unsupported operand type(s) for //: 'NoneType' and 'int'",
+   "overlay": {
+    "links": 10,
+    "needs": 3,
+    "keep": 1,
+    "after": 2,
+    "cannot_say": 14
+   },
+   "before": {
+    "grown": 0,
+    "match": 0,
+    "wiring_only": 0,
+    "by_verb": 0,
+    "unmatched_grown": 0,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": []
+   },
+   "chain": {
+    "grown": 7,
+    "match": 1,
+    "wiring_only": 2,
+    "by_verb": 2,
+    "unmatched_grown": 4,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "extra": [
+     "/spider/body/rung_hub_dist",
+     "/spider/body/rung_heading",
+     "/spider/body/drive_heading",
+     "/spider/head/sequence"
+    ],
+    "lines": [
+     {
+      "want": "/spider/head/locate_eye",
+      "does": "locate",
+      "senses": [
+       "eye"
+      ],
+      "acts": [
+       "e_eye"
+      ]
+     },
+     {
+      "want": "/spider/body/rung_hub_dist",
+      "does": "add",
+      "senses": [
+       "e_eye",
+       "hub_dist"
+      ],
+      "acts": [
+       "w_hub_dist"
+      ]
+     },
+     {
+      "want": "/spider/body/rung_feelers",
+      "does": "add",
+      "senses": [
+       "feelers"
+      ],
+      "acts": [
+       "w_feelers"
+      ]
+     },
+     {
+      "want": "/spider/body/drive_feelers",
+      "does": "relay",
+      "senses": [
+       "w_feelers"
+      ],
+      "acts": [
+       "thread"
+      ]
+     },
+     {
+      "want": "/spider/body/rung_heading",
+      "does": "add",
+      "senses": [
+       "e_eye",
+       "w_hub_dist",
+       "w_feelers",
+       "heading"
+      ],
+      "acts": [
+       "w_heading"
+      ]
+     },
+     {
+      "want": "/spider/body/drive_heading",
+      "does": "relay",
+      "senses": [
+       "w_heading"
+      ],
+      "acts": [
+       "steer",
+       "turn_jump"
+      ]
+     },
+     {
+      "want": "/spider/head/sequence",
+      "does": "sequence",
+      "senses": [
+       "outside",
+       "hub_dist"
+      ],
+      "acts": [
+       "mode"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'frame' enters at eye",
+     "need 'hub' enters at eye",
+     "need 'spiral spacing' enters at feelers"
+    ]
+   },
+   "flat": {
+    "grown": 5,
+    "match": 1,
+    "wiring_only": 1,
+    "by_verb": 2,
+    "unmatched_grown": 3,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/spider/body/drive_eye",
+     "/spider/body/drive_feelers",
+     "/spider/head/sequence"
+    ],
+    "lines": [
+     {
+      "want": "/spider/head/locate_eye",
+      "does": "locate",
+      "senses": [
+       "eye"
+      ],
+      "acts": [
+       "e_eye"
+      ]
+     },
+     {
+      "want": "/spider/body/drive_eye",
+      "does": "relay",
+      "senses": [
+       "e_eye"
+      ],
+      "acts": [
+       "steer",
+       "turn_jump"
+      ]
+     },
+     {
+      "want": "/spider/body/keep_feelers",
+      "does": "add",
+      "senses": [
+       "feelers"
+      ],
+      "acts": [
+       "w_feelers"
+      ]
+     },
+     {
+      "want": "/spider/body/drive_feelers",
+      "does": "relay",
+      "senses": [
+       "w_feelers"
+      ],
+      "acts": [
+       "steer",
+       "turn_jump",
+       "thread"
+      ]
+     },
+     {
+      "want": "/spider/head/sequence",
+      "does": "sequence",
+      "senses": [
+       "outside",
+       "hub_dist"
+      ],
+      "acts": [
+       "mode"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'frame' enters at eye",
+     "need 'hub' enters at eye",
+     "need 'spiral spacing' enters at feelers"
+    ]
+   },
+   "hand": [
+    {
+     "want": "/spider/hub/pick_gap",
+     "does": "choose",
+     "mark": 0
+    },
+    {
+     "want": "/spider/hub/hold_goal",
+     "does": "hold",
+     "mark": 0
+    },
+    {
+     "want": "/spider/head/show_goal",
+     "does": "project",
+     "mark": 0
+    },
+    {
+     "want": "/spider/head/locate",
+     "does": "locate",
+     "mark": 2
+    },
+    {
+     "want": "/spider/head/turn",
+     "does": "turn_toward",
+     "mark": 0
+    },
+    {
+     "want": "/spider/head/forget",
+     "does": "reset",
+     "mark": 0
+    },
+    {
+     "want": "/spider/side/keep",
+     "does": "keep_beside",
+     "mark": 1
+    },
+    {
+     "want": "/spider/body/sequence",
+     "does": "sequence",
+     "mark": 0
+    },
+    {
+     "want": "/spider/body/select",
+     "does": "choose",
+     "mark": 0
+    },
+    {
+     "want": "/spider/frame/turn_round",
+     "does": "reflex",
+     "mark": 0
+    },
+    {
+     "want": "/spider/side/glue",
+     "does": "gate",
+     "mark": 1
+    }
+   ]
+  },
+  {
+   "name": "fly",
+   "hand_lines": 13,
+   "designer_stopped": "KeyError: None",
+   "overlay": {
+    "links": 13,
+    "needs": 5,
+    "keep": 3,
+    "after": 0,
+    "cannot_say": 15
+   },
+   "before": {
+    "grown": 0,
+    "match": 0,
+    "wiring_only": 0,
+    "by_verb": 0,
+    "unmatched_grown": 0,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": []
+   },
+   "chain": {
+    "grown": 10,
+    "match": 7,
+    "wiring_only": 3,
+    "by_verb": 7,
+    "unmatched_grown": 0,
+    "feed_edges": 7,
+    "feed_edges_kept": 7,
+    "marks": [
+     2,
+     2,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     2
+    ],
+    "extra": [],
+    "lines": [
+     {
+      "want": "/fly/head/locate_eyeH",
+      "does": "locate",
+      "senses": [
+       "eyeH"
+      ],
+      "acts": [
+       "e_eyeH"
+      ]
+     },
+     {
+      "want": "/fly/head/locate_eyeV",
+      "does": "locate",
+      "senses": [
+       "eyeV"
+      ],
+      "acts": [
+       "e_eyeV"
+      ]
+     },
+     {
+      "want": "/fly/body/rung_vz",
+      "does": "add",
+      "senses": [
+       "e_eyeV",
+       "vz"
+      ],
+      "acts": [
+       "w_vz"
+      ]
+     },
+     {
+      "want": "/fly/body/drive_vz",
+      "does": "relay",
+      "senses": [
+       "w_vz"
+      ],
+      "acts": [
+       "stroke"
+      ]
+     },
+     {
+      "want": "/fly/body/rung_r",
+      "does": "add",
+      "senses": [
+       "e_eyeH",
+       "r"
+      ],
+      "acts": [
+       "w_r"
+      ]
+     },
+     {
+      "want": "/fly/body/drive_r",
+      "does": "relay",
+      "senses": [
+       "w_r"
+      ],
+      "acts": [
+       "yaw"
+      ]
+     },
+     {
+      "want": "/fly/body/rung_flow",
+      "does": "add",
+      "senses": [
+       "e_eyeH",
+       "e_eyeV",
+       "flow"
+      ],
+      "acts": [
+       "w_flow"
+      ]
+     },
+     {
+      "want": "/fly/body/rung_tilt",
+      "does": "add",
+      "senses": [
+       "e_eyeV",
+       "w_flow",
+       "tilt"
+      ],
+      "acts": [
+       "w_tilt"
+      ]
+     },
+     {
+      "want": "/fly/body/rung_halt",
+      "does": "add",
+      "senses": [
+       "w_tilt",
+       "halt"
+      ],
+      "acts": [
+       "w_halt"
+      ]
+     },
+     {
+      "want": "/fly/body/drive_halt",
+      "does": "relay",
+      "senses": [
+       "w_halt"
+      ],
+      "acts": [
+       "phi0",
+       "stroke"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'upright' enters at tilt",
+     "need 'weight carried' enters at vz",
+     "need 'fruit' enters at eyeH",
+     "need 'fruit' enters at eyeV",
+     "need 'soft landing' enters at flow",
+     "need 'floor and walls': no rule (neither approach nor keep on a sense of the card)"
+    ]
+   },
+   "flat": {
+    "grown": 10,
+    "match": 5,
+    "wiring_only": 2,
+    "by_verb": 6,
+    "unmatched_grown": 3,
+    "feed_edges": 3,
+    "feed_edges_kept": 1,
+    "marks": [
+     2,
+     2,
+     0,
+     0,
+     0,
+     2,
+     2,
+     0,
+     2,
+     0,
+     1,
+     1,
+     0
+    ],
+    "extra": [
+     "/fly/body/drive_eyeH",
+     "/fly/body/drive_eyeV",
+     "/fly/body/drive_flow"
+    ],
+    "lines": [
+     {
+      "want": "/fly/head/locate_eyeH",
+      "does": "locate",
+      "senses": [
+       "eyeH"
+      ],
+      "acts": [
+       "e_eyeH"
+      ]
+     },
+     {
+      "want": "/fly/head/locate_eyeV",
+      "does": "locate",
+      "senses": [
+       "eyeV"
+      ],
+      "acts": [
+       "e_eyeV"
+      ]
+     },
+     {
+      "want": "/fly/body/keep_tilt",
+      "does": "add",
+      "senses": [
+       "tilt"
+      ],
+      "acts": [
+       "w_tilt"
+      ]
+     },
+     {
+      "want": "/fly/body/drive_tilt",
+      "does": "relay",
+      "senses": [
+       "w_tilt"
+      ],
+      "acts": [
+       "phi0",
+       "stroke"
+      ]
+     },
+     {
+      "want": "/fly/body/keep_vz",
+      "does": "add",
+      "senses": [
+       "vz"
+      ],
+      "acts": [
+       "w_vz"
+      ]
+     },
+     {
+      "want": "/fly/body/drive_vz",
+      "does": "relay",
+      "senses": [
+       "w_vz"
+      ],
+      "acts": [
+       "stroke"
+      ]
+     },
+     {
+      "want": "/fly/body/drive_eyeH",
+      "does": "relay",
+      "senses": [
+       "e_eyeH"
+      ],
+      "acts": [
+       "yaw",
+       "phi0",
+       "stroke"
+      ]
+     },
+     {
+      "want": "/fly/body/drive_eyeV",
+      "does": "relay",
+      "senses": [
+       "e_eyeV"
+      ],
+      "acts": [
+       "phi0",
+       "stroke"
+      ]
+     },
+     {
+      "want": "/fly/body/keep_flow",
+      "does": "add",
+      "senses": [
+       "flow"
+      ],
+      "acts": [
+       "w_flow"
+      ]
+     },
+     {
+      "want": "/fly/body/drive_flow",
+      "does": "relay",
+      "senses": [
+       "w_flow"
+      ],
+      "acts": [
+       "phi0",
+       "stroke"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'upright' enters at tilt",
+     "need 'weight carried' enters at vz",
+     "need 'fruit' enters at eyeH",
+     "need 'fruit' enters at eyeV",
+     "need 'soft landing' enters at flow",
+     "need 'floor and walls': no rule (neither approach nor keep on a sense of the card)"
+    ]
+   },
+   "hand": [
+    {
+     "want": "/fly/head/locate",
+     "does": "locate",
+     "mark": 2
+    },
+    {
+     "want": "/fly/head/locate_up",
+     "does": "locate",
+     "mark": 2
+    },
+    {
+     "want": "/fly/head/loom",
+     "does": "want_level",
+     "mark": 0
+    },
+    {
+     "want": "/fly/head/brake_angle",
+     "does": "modulate",
+     "mark": 0
+    },
+    {
+     "want": "/fly/head/arrive",
+     "does": "arrive",
+     "mark": 0
+    },
+    {
+     "want": "/fly/body/lean",
+     "does": "add",
+     "mark": 2
+    },
+    {
+     "want": "/fly/body/level",
+     "does": "add",
+     "mark": 2
+    },
+    {
+     "want": "/fly/body/steady",
+     "does": "add",
+     "mark": 2
+    },
+    {
+     "want": "/fly/body/climb",
+     "does": "add",
+     "mark": 2
+    },
+    {
+     "want": "/fly/head/turn",
+     "does": "turn_toward",
+     "mark": 1
+    },
+    {
+     "want": "/fly/wing/hinge_attitude",
+     "does": "split",
+     "mark": 1
+    },
+    {
+     "want": "/fly/wing/hinge_lift",
+     "does": "trim",
+     "mark": 1
+    },
+    {
+     "want": "/fly/wing/hinge_yaw",
+     "does": "relay",
+     "mark": 2
+    }
+   ]
+  },
+  {
+   "name": "bolt",
+   "hand_lines": 21,
+   "designer_stopped": "KeyError: 'wave_amp'",
+   "overlay": {
+    "links": 12,
+    "needs": 6,
+    "keep": 2,
+    "after": 1,
+    "cannot_say": 17
+   },
+   "before": {
+    "grown": 0,
+    "match": 0,
+    "wiring_only": 0,
+    "by_verb": 0,
+    "unmatched_grown": 0,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": []
+   },
+   "chain": {
+    "grown": 9,
+    "match": 1,
+    "wiring_only": 1,
+    "by_verb": 2,
+    "unmatched_grown": 7,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/bolt/body/rung_drive_watts",
+     "/bolt/body/drive_drive_watts",
+     "/bolt/body/rung_gyro",
+     "/bolt/body/drive_gyro",
+     "/bolt/body/rung_encoder",
+     "/bolt/body/drive_encoder",
+     "/bolt/head/sequence"
+    ],
+    "lines": [
+     {
+      "want": "/bolt/body/rung_vibration",
+      "does": "add",
+      "senses": [
+       "vibration"
+      ],
+      "acts": [
+       "w_vibration"
+      ]
+     },
+     {
+      "want": "/bolt/body/rung_drive_watts",
+      "does": "add",
+      "senses": [
+       "drive_watts"
+      ],
+      "acts": [
+       "w_drive_watts"
+      ]
+     },
+     {
+      "want": "/bolt/body/drive_drive_watts",
+      "does": "relay",
+      "senses": [
+       "w_drive_watts"
+      ],
+      "acts": [
+       "motors"
+      ]
+     },
+     {
+      "want": "/bolt/body/rung_pose",
+      "does": "add",
+      "senses": [
+       "w_vibration",
+       "pose"
+      ],
+      "acts": [
+       "w_pose"
+      ]
+     },
+     {
+      "want": "/bolt/body/rung_gyro",
+      "does": "add",
+      "senses": [
+       "w_pose",
+       "gyro"
+      ],
+      "acts": [
+       "w_gyro"
+      ]
+     },
+     {
+      "want": "/bolt/body/drive_gyro",
+      "does": "relay",
+      "senses": [
+       "w_gyro"
+      ],
+      "acts": [
+       "motors"
+      ]
+     },
+     {
+      "want": "/bolt/body/rung_encoder",
+      "does": "add",
+      "senses": [
+       "w_vibration",
+       "w_drive_watts",
+       "w_pose",
+       "encoder"
+      ],
+      "acts": [
+       "w_encoder"
+      ]
+     },
+     {
+      "want": "/bolt/body/drive_encoder",
+      "does": "relay",
+      "senses": [
+       "w_encoder"
+      ],
+      "acts": [
+       "motors"
+      ]
+     },
+     {
+      "want": "/bolt/head/sequence",
+      "does": "sequence",
+      "senses": [],
+      "acts": [
+       "mode"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'target' enters at goal",
+     "need 'still on target' enters at encoder",
+     "need 'thumper' enters at vibration",
+     "need 'stone': no rule (neither approach nor keep on a sense of the card)",
+     "need 'upset': no rule (neither approach nor keep on a sense of the card)",
+     "need 'energy' enters at drive_watts",
+     "rung goal: no action can be reached from it, not grown"
+    ]
+   },
+   "flat": {
+    "grown": 8,
+    "match": 0,
+    "wiring_only": 1,
+    "by_verb": 2,
+    "unmatched_grown": 7,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/bolt/body/keep_goal",
+     "/bolt/body/keep_encoder",
+     "/bolt/body/drive_encoder",
+     "/bolt/body/drive_vibration",
+     "/bolt/body/keep_drive_watts",
+     "/bolt/body/drive_drive_watts",
+     "/bolt/head/sequence"
+    ],
+    "lines": [
+     {
+      "want": "/bolt/body/keep_goal",
+      "does": "add",
+      "senses": [
+       "goal"
+      ],
+      "acts": [
+       "w_goal"
+      ]
+     },
+     {
+      "want": "/bolt/body/keep_encoder",
+      "does": "add",
+      "senses": [
+       "encoder"
+      ],
+      "acts": [
+       "w_encoder"
+      ]
+     },
+     {
+      "want": "/bolt/body/drive_encoder",
+      "does": "relay",
+      "senses": [
+       "w_encoder"
+      ],
+      "acts": [
+       "motors"
+      ]
+     },
+     {
+      "want": "/bolt/body/keep_vibration",
+      "does": "add",
+      "senses": [
+       "vibration"
+      ],
+      "acts": [
+       "w_vibration"
+      ]
+     },
+     {
+      "want": "/bolt/body/drive_vibration",
+      "does": "relay",
+      "senses": [
+       "w_vibration"
+      ],
+      "acts": [
+       "motors"
+      ]
+     },
+     {
+      "want": "/bolt/body/keep_drive_watts",
+      "does": "add",
+      "senses": [
+       "drive_watts"
+      ],
+      "acts": [
+       "w_drive_watts"
+      ]
+     },
+     {
+      "want": "/bolt/body/drive_drive_watts",
+      "does": "relay",
+      "senses": [
+       "w_drive_watts"
+      ],
+      "acts": [
+       "motors"
+      ]
+     },
+     {
+      "want": "/bolt/head/sequence",
+      "does": "sequence",
+      "senses": [],
+      "acts": [
+       "mode"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'target' enters at goal",
+     "need 'still on target' enters at encoder",
+     "need 'thumper' enters at vibration",
+     "need 'stone': no rule (neither approach nor keep on a sense of the card)",
+     "need 'upset': no rule (neither approach nor keep on a sense of the card)",
+     "need 'energy' enters at drive_watts"
+    ]
+   },
+   "hand": [
+    {
+     "want": "/bolt/ear/demodulate",
+     "does": "demodulate",
+     "mark": 1
+    },
+    {
+     "want": "/bolt/ear/count_phase",
+     "does": "unwrap",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/map/write_sound",
+     "does": "hold",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/map/recall_sound",
+     "does": "relay",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/head/locate",
+     "does": "locate",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/map/travel",
+     "does": "hold",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/map/warn",
+     "does": "hold",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/head/detour",
+     "does": "choose",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/body/stuck",
+     "does": "want_level",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/body/back_away",
+     "does": "turn_away",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/head/which_end",
+     "does": "choose",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/head/recall",
+     "does": "hold",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/head/shift_goal",
+     "does": "add",
+     "mark": 2
+    },
+    {
+     "want": "/bolt/head/anticipate",
+     "does": "extrapolate",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/head/turn",
+     "does": "turn_toward",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/body/startle_write",
+     "does": "hold",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/body/ease",
+     "does": "modulate",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/body/midroll",
+     "does": "counter",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/body/pace",
+     "does": "want_level",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/body/calibrate",
+     "does": "steer_gain",
+     "mark": 0
+    },
+    {
+     "want": "/bolt/body/afford",
+     "does": "multiply",
+     "mark": 0
+    }
+   ]
+  },
+  {
+   "name": "biped",
+   "hand_lines": 9,
+   "designer_stopped": "KeyError: 'wave_amp'",
+   "overlay": {
+    "links": 18,
+    "needs": 4,
+    "keep": 3,
+    "after": 0,
+    "cannot_say": 13
+   },
+   "before": {
+    "grown": 0,
+    "match": 0,
+    "wiring_only": 0,
+    "by_verb": 0,
+    "unmatched_grown": 0,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": []
+   },
+   "chain": {
+    "grown": 11,
+    "match": 1,
+    "wiring_only": 0,
+    "by_verb": 3,
+    "unmatched_grown": 10,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/biped/body/rung_height",
+     "/biped/body/rung_x",
+     "/biped/body/drive_com",
+     "/biped/body/rung_knee",
+     "/biped/body/drive_knee",
+     "/biped/body/rung_pitch",
+     "/biped/body/drive_pitch",
+     "/biped/body/rung_slope",
+     "/biped/body/rung_thigh",
+     "/biped/body/drive_thigh"
+    ],
+    "lines": [
+     {
+      "want": "/biped/body/rung_height",
+      "does": "add",
+      "senses": [
+       "height"
+      ],
+      "acts": [
+       "w_height"
+      ]
+     },
+     {
+      "want": "/biped/body/rung_x",
+      "does": "add",
+      "senses": [
+       "x"
+      ],
+      "acts": [
+       "w_x"
+      ]
+     },
+     {
+      "want": "/biped/body/rung_com",
+      "does": "add",
+      "senses": [
+       "w_x",
+       "speed_cmd",
+       "com"
+      ],
+      "acts": [
+       "w_com"
+      ]
+     },
+     {
+      "want": "/biped/body/drive_com",
+      "does": "relay",
+      "senses": [
+       "w_com"
+      ],
+      "acts": [
+       "legs"
+      ]
+     },
+     {
+      "want": "/biped/body/rung_knee",
+      "does": "add",
+      "senses": [
+       "w_height",
+       "knee"
+      ],
+      "acts": [
+       "w_knee"
+      ]
+     },
+     {
+      "want": "/biped/body/drive_knee",
+      "does": "relay",
+      "senses": [
+       "w_knee"
+      ],
+      "acts": [
+       "legs"
+      ]
+     },
+     {
+      "want": "/biped/body/rung_pitch",
+      "does": "add",
+      "senses": [
+       "w_com",
+       "pitch"
+      ],
+      "acts": [
+       "w_pitch"
+      ]
+     },
+     {
+      "want": "/biped/body/drive_pitch",
+      "does": "relay",
+      "senses": [
+       "w_pitch"
+      ],
+      "acts": [
+       "legs",
+       "arms"
+      ]
+     },
+     {
+      "want": "/biped/body/rung_slope",
+      "does": "add",
+      "senses": [
+       "w_com",
+       "slope"
+      ],
+      "acts": [
+       "w_slope"
+      ]
+     },
+     {
+      "want": "/biped/body/rung_thigh",
+      "does": "add",
+      "senses": [
+       "w_height",
+       "w_com",
+       "thigh"
+      ],
+      "acts": [
+       "w_thigh"
+      ]
+     },
+     {
+      "want": "/biped/body/drive_thigh",
+      "does": "relay",
+      "senses": [
+       "w_thigh"
+      ],
+      "acts": [
+       "legs"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'upright' enters at pitch",
+     "need 'trunk up' enters at height",
+     "need 'commanded speed' enters at com",
+     "need 'mark' enters at x"
+    ]
+   },
+   "flat": {
+    "grown": 8,
+    "match": 1,
+    "wiring_only": 0,
+    "by_verb": 3,
+    "unmatched_grown": 7,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/biped/body/keep_pitch",
+     "/biped/body/drive_pitch",
+     "/biped/body/keep_height",
+     "/biped/body/drive_height",
+     "/biped/body/drive_com",
+     "/biped/body/keep_x",
+     "/biped/body/drive_x"
+    ],
+    "lines": [
+     {
+      "want": "/biped/body/keep_pitch",
+      "does": "add",
+      "senses": [
+       "pitch"
+      ],
+      "acts": [
+       "w_pitch"
+      ]
+     },
+     {
+      "want": "/biped/body/drive_pitch",
+      "does": "relay",
+      "senses": [
+       "w_pitch"
+      ],
+      "acts": [
+       "legs",
+       "arms"
+      ]
+     },
+     {
+      "want": "/biped/body/keep_height",
+      "does": "add",
+      "senses": [
+       "height"
+      ],
+      "acts": [
+       "w_height"
+      ]
+     },
+     {
+      "want": "/biped/body/drive_height",
+      "does": "relay",
+      "senses": [
+       "w_height"
+      ],
+      "acts": [
+       "legs"
+      ]
+     },
+     {
+      "want": "/biped/body/keep_com",
+      "does": "add",
+      "senses": [
+       "speed_cmd",
+       "com"
+      ],
+      "acts": [
+       "w_com"
+      ]
+     },
+     {
+      "want": "/biped/body/drive_com",
+      "does": "relay",
+      "senses": [
+       "w_com"
+      ],
+      "acts": [
+       "legs",
+       "arms"
+      ]
+     },
+     {
+      "want": "/biped/body/keep_x",
+      "does": "add",
+      "senses": [
+       "x"
+      ],
+      "acts": [
+       "w_x"
+      ]
+     },
+     {
+      "want": "/biped/body/drive_x",
+      "does": "relay",
+      "senses": [
+       "w_x"
+      ],
+      "acts": [
+       "legs",
+       "arms"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'upright' enters at pitch",
+     "need 'trunk up' enters at height",
+     "need 'commanded speed' enters at com",
+     "need 'mark' enters at x"
+    ]
+   },
+   "hand": [
+    {
+     "want": "/biped/leg/clock",
+     "does": "time_since",
+     "mark": 0
+    },
+    {
+     "want": "/biped/leg/swap",
+     "does": "choose",
+     "mark": 0
+    },
+    {
+     "want": "/biped/leg/fold",
+     "does": "choose",
+     "mark": 0
+    },
+    {
+     "want": "/biped/body/place",
+     "does": "add",
+     "mark": 2
+    },
+    {
+     "want": "/biped/leg/step",
+     "does": "step",
+     "mark": 0
+    },
+    {
+     "want": "/biped/leg/stance",
+     "does": "posture",
+     "mark": 0
+    },
+    {
+     "want": "/biped/arm/balance",
+     "does": "mix",
+     "mark": 0
+    },
+    {
+     "want": "/biped/joint/servo",
+     "does": "add",
+     "mark": 0
+    },
+    {
+     "want": "/biped/arm/servo",
+     "does": "add",
+     "mark": 0
+    }
+   ]
+  },
+  {
+   "name": "tentacle",
+   "hand_lines": 18,
+   "designer_stopped": "KeyError: 'wave_amp'",
+   "overlay": {
+    "links": 16,
+    "needs": 6,
+    "keep": 4,
+    "after": 4,
+    "cannot_say": 15
+   },
+   "before": {
+    "grown": 0,
+    "match": 0,
+    "wiring_only": 0,
+    "by_verb": 0,
+    "unmatched_grown": 0,
+    "feed_edges": 0,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": []
+   },
+   "chain": {
+    "grown": 13,
+    "match": 1,
+    "wiring_only": 3,
+    "by_verb": 5,
+    "unmatched_grown": 9,
+    "feed_edges": 2,
+    "feed_edges_kept": 1,
+    "marks": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/tentacle/head/locate_sucker_on",
+     "/tentacle/head/locate_joint_load",
+     "/tentacle/body/rung_depth_bend",
+     "/tentacle/body/drive_depth_bend",
+     "/tentacle/body/rung_twist",
+     "/tentacle/body/drive_twist",
+     "/tentacle/body/rung_joint_load",
+     "/tentacle/body/drive_bend",
+     "/tentacle/head/sequence"
+    ],
+    "lines": [
+     {
+      "want": "/tentacle/head/locate_sucker_on",
+      "does": "locate",
+      "senses": [
+       "sucker_on"
+      ],
+      "acts": [
+       "e_sucker_on"
+      ]
+     },
+     {
+      "want": "/tentacle/head/locate_skin",
+      "does": "locate",
+      "senses": [
+       "skin"
+      ],
+      "acts": [
+       "e_skin"
+      ]
+     },
+     {
+      "want": "/tentacle/head/locate_joint_load",
+      "does": "locate",
+      "senses": [
+       "joint_load"
+      ],
+      "acts": [
+       "e_joint_load"
+      ]
+     },
+     {
+      "want": "/tentacle/body/drive_sucker_on",
+      "does": "relay",
+      "senses": [
+       "e_sucker_on"
+      ],
+      "acts": [
+       "suckers"
+      ]
+     },
+     {
+      "want": "/tentacle/body/rung_prey_at",
+      "does": "add",
+      "senses": [
+       "e_skin",
+       "mouth_at",
+       "prey_at"
+      ],
+      "acts": [
+       "w_prey_at"
+      ]
+     },
+     {
+      "want": "/tentacle/body/rung_depth_bend",
+      "does": "add",
+      "senses": [
+       "e_skin",
+       "e_joint_load",
+       "depth_bend"
+      ],
+      "acts": [
+       "w_depth_bend"
+      ]
+     },
+     {
+      "want": "/tentacle/body/drive_depth_bend",
+      "does": "relay",
+      "senses": [
+       "w_depth_bend"
+      ],
+      "acts": [
+       "depth_muscles"
+      ]
+     },
+     {
+      "want": "/tentacle/body/rung_twist",
+      "does": "add",
+      "senses": [
+       "e_skin",
+       "twist"
+      ],
+      "acts": [
+       "w_twist"
+      ]
+     },
+     {
+      "want": "/tentacle/body/drive_twist",
+      "does": "relay",
+      "senses": [
+       "w_twist"
+      ],
+      "acts": [
+       "twist_muscles"
+      ]
+     },
+     {
+      "want": "/tentacle/body/rung_joint_load",
+      "does": "add",
+      "senses": [
+       "w_depth_bend",
+       "joint_load"
+      ],
+      "acts": [
+       "w_joint_load"
+      ]
+     },
+     {
+      "want": "/tentacle/body/rung_bend",
+      "does": "add",
+      "senses": [
+       "e_skin",
+       "e_joint_load",
+       "w_prey_at",
+       "w_joint_load",
+       "bend"
+      ],
+      "acts": [
+       "w_bend"
+      ]
+     },
+     {
+      "want": "/tentacle/body/drive_bend",
+      "does": "relay",
+      "senses": [
+       "w_bend"
+      ],
+      "acts": [
+       "muscles"
+      ]
+     },
+     {
+      "want": "/tentacle/head/sequence",
+      "does": "sequence",
+      "senses": [
+       "touch"
+      ],
+      "acts": [
+       "mode"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'prey' enters at prey_at",
+     "need 'grip' enters at sucker_on",
+     "need 'wrap' enters at skin",
+     "need 'mouth' enters at prey_at",
+     "need 'let go' enters at sucker_on",
+     "need 'own arm and other arms' enters at joint_load"
+    ]
+   },
+   "flat": {
+    "grown": 9,
+    "match": 1,
+    "wiring_only": 2,
+    "by_verb": 5,
+    "unmatched_grown": 6,
+    "feed_edges": 1,
+    "feed_edges_kept": 0,
+    "marks": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": [
+     "/tentacle/head/locate_sucker_on",
+     "/tentacle/head/locate_joint_load",
+     "/tentacle/body/drive_prey_at",
+     "/tentacle/body/drive_skin",
+     "/tentacle/body/drive_joint_load",
+     "/tentacle/head/sequence"
+    ],
+    "lines": [
+     {
+      "want": "/tentacle/head/locate_sucker_on",
+      "does": "locate",
+      "senses": [
+       "sucker_on"
+      ],
+      "acts": [
+       "e_sucker_on"
+      ]
+     },
+     {
+      "want": "/tentacle/head/locate_skin",
+      "does": "locate",
+      "senses": [
+       "skin"
+      ],
+      "acts": [
+       "e_skin"
+      ]
+     },
+     {
+      "want": "/tentacle/head/locate_joint_load",
+      "does": "locate",
+      "senses": [
+       "joint_load"
+      ],
+      "acts": [
+       "e_joint_load"
+      ]
+     },
+     {
+      "want": "/tentacle/body/keep_prey_at",
+      "does": "add",
+      "senses": [
+       "mouth_at",
+       "prey_at"
+      ],
+      "acts": [
+       "w_prey_at"
+      ]
+     },
+     {
+      "want": "/tentacle/body/drive_prey_at",
+      "does": "relay",
+      "senses": [
+       "w_prey_at"
+      ],
+      "acts": [
+       "muscles"
+      ]
+     },
+     {
+      "want": "/tentacle/body/drive_sucker_on",
+      "does": "relay",
+      "senses": [
+       "e_sucker_on"
+      ],
+      "acts": [
+       "suckers"
+      ]
+     },
+     {
+      "want": "/tentacle/body/drive_skin",
+      "does": "relay",
+      "senses": [
+       "e_skin"
+      ],
+      "acts": [
+       "muscles",
+       "depth_muscles",
+       "twist_muscles"
+      ]
+     },
+     {
+      "want": "/tentacle/body/drive_joint_load",
+      "does": "relay",
+      "senses": [
+       "e_joint_load"
+      ],
+      "acts": [
+       "muscles",
+       "depth_muscles"
+      ]
+     },
+     {
+      "want": "/tentacle/head/sequence",
+      "does": "sequence",
+      "senses": [
+       "touch"
+      ],
+      "acts": [
+       "mode"
+      ]
+     }
+    ],
+    "trace": [
+     "need 'prey' enters at prey_at",
+     "need 'grip' enters at sucker_on",
+     "need 'wrap' enters at skin",
+     "need 'mouth' enters at prey_at",
+     "need 'let go' enters at sucker_on",
+     "need 'own arm and other arms' enters at joint_load"
+    ]
+   },
+   "hand": [
+    {
+     "want": "/tentacle/arms/claim",
+     "does": "choose",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/head/locate",
+     "does": "locate",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/arm/stage",
+     "does": "sequence",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/arm/wait",
+     "does": "hold",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/arm/carry",
+     "does": "arrive",
+     "mark": 1
+    },
+    {
+     "want": "/tentacle/arm/error",
+     "does": "locate",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/root/side",
+     "does": "mirror",
+     "mark": 1
+    },
+    {
+     "want": "/tentacle/root/anchor",
+     "does": "re_anchor",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/segment/reach",
+     "does": "reach",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/cord/carry_steer",
+     "does": "relay",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/skin/feel",
+     "does": "locate",
+     "mark": 2
+    },
+    {
+     "want": "/tentacle/segment/wrap",
+     "does": "curl_round",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/grip/site",
+     "does": "hand_over",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/grip/suckers",
+     "does": "grip",
+     "mark": 1
+    },
+    {
+     "want": "/tentacle/self/effort",
+     "does": "want_level",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/depth/reach",
+     "does": "turn_toward",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/depth/yield",
+     "does": "turn_away",
+     "mark": 0
+    },
+    {
+     "want": "/tentacle/twist/align",
+     "does": "turn_toward",
+     "mark": 0
+    }
+   ]
+  }
+ ]
+}
