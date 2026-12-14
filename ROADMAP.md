@@ -179,6 +179,12 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - [Hive backlog](agent_shelf/BACKLOG.md) · [Try the recorded context experiment](docs/hive/index.html). [Crossing the earlier answers and assignments](log/2026-12-13/0911-earlier-printed-answers-shift-odds-while-the.md) found a larger effect of printed answers.
 - The owner proposes using these experiments to inform autonomous design from language. In a [two-circuit test](agent_shelf/DESIGN.md), executing a requested role preserved seven correct readings and one mistranslation. Generating and checking the intended behavior independently remains open.
 
+### 3i. Grafting genome organs onto a frozen language model (`graft/`, toy `docs/graft/`; owner 12-13 `RESEARCH: genomic injection in llms`): **started 12-14**
+
+- A beat organ of two rings (20 cells, nothing trained) tells a frozen GPT-2 small where to look back; the model keeps beats of 2-97 words on new word pairs (96.7% of cycles, bare 4.1%, 540 streams). A push on the model's inner state ("now") fails (15.6%). [Write-up](graft/README.md).
+- The model runs in the browser in plain JavaScript with both graft points (`docs/graft/gpt2.js`), checked against Python.
+- Open: a smaller browser model (SmolLM2, Qwen3), a sense read from the model's own stream, a second skill (numbers as rotations), rings grown through `volumes/genome.py`.
+
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
