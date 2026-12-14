@@ -1,0 +1,141 @@
+{
+  "steps": 40,
+  "checks": {
+    "late": 4608,
+    "crossed_errors": 768,
+    "replacements": 1296,
+    "position_edits": 6
+  },
+  "classes": {
+    "states": 31,
+    "alphabet": 52,
+    "action": 5,
+    "roles": 7,
+    "full": 31
+  },
+  "varied": {
+    "states": 43,
+    "alphabet": 304,
+    "action": 5,
+    "roles": 7,
+    "full": 43
+  },
+  "trace": [
+    [
+      "The beetle follows the light unless it is hungry.",
+      {
+        "valid": 1,
+        "actor": 0,
+        "target": 1,
+        "guard": 1,
+        "stopped": 0,
+        "suspended": 1,
+        "supported": 0,
+        "thenActive": 0,
+        "active": 0,
+        "who": 0,
+        "where": 2
+      },
+      {
+        "valid": 1,
+        "actor": 0,
+        "target": 1,
+        "guard": 1,
+        "stopped": 0,
+        "suspended": 0,
+        "supported": 0,
+        "thenActive": 0,
+        "active": 1,
+        "who": 1,
+        "where": 7
+      }
+    ],
+    [
+      "The beetle no longer follows the light.",
+      {
+        "valid": 1,
+        "actor": 0,
+        "target": 1,
+        "guard": 0,
+        "stopped": 1,
+        "suspended": 0,
+        "supported": 1,
+        "thenActive": 0,
+        "active": 0,
+        "who": 0,
+        "where": 2
+      },
+      {
+        "valid": 1,
+        "actor": 0,
+        "target": 1,
+        "guard": 0,
+        "stopped": 1,
+        "suspended": 0,
+        "supported": 1,
+        "thenActive": 0,
+        "active": 0,
+        "who": 1,
+        "where": 7
+      }
+    ],
+    [
+      "The light follows the beetle unless it is hungry.",
+      {
+        "valid": 1,
+        "actor": 1,
+        "target": 0,
+        "guard": 1,
+        "stopped": 0,
+        "suspended": 1,
+        "supported": 0,
+        "thenActive": 0,
+        "active": 0,
+        "who": 1,
+        "where": 7
+      },
+      {
+        "valid": 1,
+        "actor": 1,
+        "target": 0,
+        "guard": 1,
+        "stopped": 0,
+        "suspended": 1,
+        "supported": 0,
+        "thenActive": 0,
+        "active": 0,
+        "who": 0,
+        "where": 2
+      }
+    ],
+    [
+      "The beetle follows the moth unless it is hungry.",
+      {
+        "valid": 1,
+        "actor": 0,
+        "target": 2,
+        "guard": 1,
+        "stopped": 0,
+        "suspended": 1,
+        "supported": 0,
+        "thenActive": 0,
+        "active": 0,
+        "who": 0,
+        "where": 2
+      },
+      {
+        "valid": 1,
+        "actor": 0,
+        "target": 2,
+        "guard": 1,
+        "stopped": 0,
+        "suspended": 0,
+        "supported": 0,
+        "thenActive": 0,
+        "active": 1,
+        "who": 2,
+        "where": -4
+      }
+    ]
+  ]
+}
