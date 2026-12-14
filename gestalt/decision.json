@@ -1,0 +1,47 @@
+{
+  "entry": "organ",
+  "modules": {
+    "minimum": {
+      "inputs": ["a","b","left","right"],
+      "genes": {
+        "negative": ["mul","@b",-1],
+        "difference": ["add","@a","negative.out"],
+        "sign": ["clip","difference.out",1],
+        "square": ["mul","sign.out","sign.out"],
+        "positive": ["add","sign.out","square.out"],
+        "higher": ["nonzero","positive.out"],
+        "loss": ["select","higher.out","@b","@a"],
+        "action": ["select","higher.out","@right","@left"]
+      },
+      "outputs": {"loss":"loss.out","action":"action.out"}
+    },
+    "terminal": {
+      "inputs": ["zero","one","wrong","pause"],
+      "genes": {
+        "mass": ["add","@zero","@one"],
+        "miss": ["mul","@one","@wrong"],
+        "false": ["mul","@zero","@wrong"],
+        "wait": ["mul","mass.out","@pause"],
+        "act": ["use","minimum","miss.out","false.out",0,1],
+        "best": ["use","minimum","act.loss","wait.out","act.action",2]
+      },
+      "outputs": {"loss":"best.loss","action":"best.action"}
+    },
+    "organ": {
+      "inputs": ["a","b","c","d","fee","wrong","pause"],
+      "genes": {
+        "zero": ["add","@a","@c"],
+        "one": ["add","@b","@d"],
+        "mass": ["add","zero.out","one.out"],
+        "now": ["use","terminal","zero.out","one.out","@wrong","@pause"],
+        "low": ["use","terminal","@a","@b","@wrong","@pause"],
+        "high": ["use","terminal","@c","@d","@wrong","@pause"],
+        "bill": ["mul","@fee","mass.out"],
+        "later": ["add","low.loss","high.loss"],
+        "ask": ["add","bill.out","later.out"],
+        "choose": ["use","minimum","now.loss","ask.out","now.action",3]
+      },
+      "outputs": {"choice":"choose.action","low":"low.action","high":"high.action","loss":"choose.loss"}
+    }
+  }
+}
