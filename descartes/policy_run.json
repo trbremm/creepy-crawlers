@@ -1,0 +1,527 @@
+{
+  "11": {
+    "steady": 0.043359375,
+    "live": {
+      "n": 512,
+      "median": 6.0,
+      "missed": 0,
+      "old8": 0,
+      "new8": 511,
+      "keep32": 512,
+      "switch32": 511,
+      "cut10": 17,
+      "first": {
+        "trial": 0,
+        "tick": 56,
+        "initial": "L",
+        "commands": "WWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWB",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "......RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": ".......R................................."
+      },
+      "failure": {
+        "trial": 3,
+        "tick": 49,
+        "initial": "L",
+        "commands": "WBBWBWBWBWBWBWBWBWBWBWBWBWBWHBWBWBWBWBWBW",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L......RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "L...............................R........"
+      }
+    },
+    "replay": {
+      "n": 512,
+      "median": 6.0,
+      "missed": 0,
+      "old8": 0,
+      "new8": 508,
+      "keep32": 509,
+      "switch32": 510,
+      "cut10": 20,
+      "first": {
+        "trial": 0,
+        "tick": 56,
+        "initial": "L",
+        "commands": "BWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWBWB",
+        "keep": "LLLLLLL?LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "LLLL.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "LLLL...RR................................"
+      },
+      "failure": {
+        "trial": 3,
+        "tick": 49,
+        "initial": "L",
+        "commands": "WBWBWBWBWBWBWWBWBWBWBWBWBWBWBWBWBWBWBWBWB",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L.....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "L..............................R........."
+      }
+    },
+    "lags": {
+      "0": {
+        "random_fraction": 1.0,
+        "live": {
+          "correct32": 0,
+          "stable10": 0,
+          "both32": 512,
+          "wrong32": 0,
+          "changed": 0.6691120426829268,
+          "first": "LLLLL????????????????????????????????????"
+        },
+        "replay": {
+          "correct32": 0,
+          "stable10": 0,
+          "both32": 512,
+          "wrong32": 0,
+          "changed": 0.7058879573170732,
+          "first": "LLLLL????????????????????????????????????"
+        }
+      },
+      "1": {
+        "random_fraction": 0.0,
+        "live": {
+          "correct32": 512,
+          "stable10": 512,
+          "both32": 0,
+          "wrong32": 0,
+          "changed": 0.16339557926829268,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 512,
+          "stable10": 512,
+          "both32": 0,
+          "wrong32": 0,
+          "changed": 0.4705125762195122,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "2": {
+        "random_fraction": 0.2744140625,
+        "live": {
+          "correct32": 504,
+          "stable10": 464,
+          "both32": 8,
+          "wrong32": 0,
+          "changed": 0.5414443597560976,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 506,
+          "stable10": 462,
+          "both32": 6,
+          "wrong32": 0,
+          "changed": 0.5648342225609756,
+          "first": "LLLLLL??LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "4": {
+        "random_fraction": 0.2158203125,
+        "live": {
+          "correct32": 505,
+          "stable10": 470,
+          "both32": 7,
+          "wrong32": 0,
+          "changed": 0.5408250762195121,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 499,
+          "stable10": 461,
+          "both32": 13,
+          "wrong32": 0,
+          "changed": 0.5553544207317073,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "6": {
+        "random_fraction": 0.19375,
+        "live": {
+          "correct32": 507,
+          "stable10": 484,
+          "both32": 5,
+          "wrong32": 0,
+          "changed": 0.5426352896341463,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 504,
+          "stable10": 479,
+          "both32": 8,
+          "wrong32": 0,
+          "changed": 0.5460651676829268,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "8": {
+        "random_fraction": 0.1669921875,
+        "live": {
+          "correct32": 509,
+          "stable10": 482,
+          "both32": 3,
+          "wrong32": 0,
+          "changed": 0.5607374237804879,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 505,
+          "stable10": 485,
+          "both32": 7,
+          "wrong32": 0,
+          "changed": 0.5388243140243902,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      }
+    }
+  },
+  "29": {
+    "steady": 0.0935546875,
+    "live": {
+      "n": 512,
+      "median": 6.0,
+      "missed": 0,
+      "old8": 1,
+      "new8": 489,
+      "keep32": 511,
+      "switch32": 510,
+      "cut10": 12,
+      "first": {
+        "trial": 0,
+        "tick": 56,
+        "initial": "L",
+        "commands": "RRBHWHRRWWBHBHBHBHBHBHBHBHBHBHBHBHBHBHBHB",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "L........................................"
+      },
+      "failure": {
+        "trial": 11,
+        "tick": 53,
+        "initial": "R",
+        "commands": "HBHBHBHBHBHBHBBRWWHBHBHBHBWHBHBHBHBHBHBHB",
+        "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "switch": "R....LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "cut": "R....................................LL.."
+      }
+    },
+    "replay": {
+      "n": 512,
+      "median": 6.0,
+      "missed": 0,
+      "old8": 0,
+      "new8": 497,
+      "keep32": 510,
+      "switch32": 510,
+      "cut10": 21,
+      "first": {
+        "trial": 0,
+        "tick": 56,
+        "initial": "L",
+        "commands": "BHBHBHBHBHBHBHBHBHBHBHBHBHBHBHBHBHBHBHBHB",
+        "keep": "LLLLLLL?LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "LLLL.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "LLLL...RR................................"
+      },
+      "failure": {
+        "trial": 3,
+        "tick": 49,
+        "initial": "L",
+        "commands": "BHBHBHBHBHBHBHBHBHBHBHBRHBHBHBBHBHBHBHBHB",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": ".....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "..............................?R........."
+      }
+    },
+    "lags": {
+      "0": {
+        "random_fraction": 1.0,
+        "live": {
+          "correct32": 0,
+          "stable10": 0,
+          "both32": 512,
+          "wrong32": 0,
+          "changed": 0.641673018292683,
+          "first": "LLLLLL???????????????????????????????????"
+        },
+        "replay": {
+          "correct32": 0,
+          "stable10": 0,
+          "both32": 512,
+          "wrong32": 0,
+          "changed": 0.7203220274390244,
+          "first": "LLLLL????????????????????????????????????"
+        }
+      },
+      "1": {
+        "random_fraction": 0.0,
+        "live": {
+          "correct32": 512,
+          "stable10": 512,
+          "both32": 0,
+          "wrong32": 0,
+          "changed": 0.3097846798780488,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 512,
+          "stable10": 512,
+          "both32": 0,
+          "wrong32": 0,
+          "changed": 0.5257717225609756,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "2": {
+        "random_fraction": 0.2705078125,
+        "live": {
+          "correct32": 507,
+          "stable10": 487,
+          "both32": 5,
+          "wrong32": 0,
+          "changed": 0.5151009908536586,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 504,
+          "stable10": 480,
+          "both32": 8,
+          "wrong32": 0,
+          "changed": 0.5853182164634146,
+          "first": "LLLLL???LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "4": {
+        "random_fraction": 0.27265625,
+        "live": {
+          "correct32": 508,
+          "stable10": 485,
+          "both32": 4,
+          "wrong32": 0,
+          "changed": 0.5369664634146342,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 508,
+          "stable10": 490,
+          "both32": 4,
+          "wrong32": 0,
+          "changed": 0.5755525914634146,
+          "first": "LLLLL???LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "6": {
+        "random_fraction": 0.247265625,
+        "live": {
+          "correct32": 511,
+          "stable10": 486,
+          "both32": 1,
+          "wrong32": 0,
+          "changed": 0.5393006859756098,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 508,
+          "stable10": 486,
+          "both32": 4,
+          "wrong32": 0,
+          "changed": 0.582983993902439,
+          "first": "LLLLL???LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "8": {
+        "random_fraction": 0.210546875,
+        "live": {
+          "correct32": 510,
+          "stable10": 495,
+          "both32": 2,
+          "wrong32": 0,
+          "changed": 0.540110518292683,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 506,
+          "stable10": 491,
+          "both32": 6,
+          "wrong32": 0,
+          "changed": 0.5753144054878049,
+          "first": "LLLLL???LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      }
+    }
+  },
+  "47": {
+    "steady": 0.922265625,
+    "live": {
+      "n": 512,
+      "median": 7.0,
+      "missed": 0,
+      "old8": 2,
+      "new8": 377,
+      "keep32": 511,
+      "switch32": 512,
+      "cut10": 19,
+      "first": {
+        "trial": 0,
+        "tick": 56,
+        "initial": "L",
+        "commands": "RRWWBHBRWWHWBWWWHWBBBWBBHRHWBHHHRRWHHRBRH",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L.......RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "L........................................"
+      },
+      "failure": {
+        "trial": 3,
+        "tick": 49,
+        "initial": "L",
+        "commands": "RWBWBWWBRBBHBBWBHRHWHHHWHBHRHHWRRWRRHHHHW",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "......RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": ".................................R......."
+      }
+    },
+    "replay": {
+      "n": 512,
+      "median": 8.0,
+      "missed": 0,
+      "old8": 3,
+      "new8": 263,
+      "keep32": 512,
+      "switch32": 510,
+      "cut10": 17,
+      "first": {
+        "trial": 0,
+        "tick": 56,
+        "initial": "L",
+        "commands": "RHHRWWBWWRHHBBWRWRBRWWRHHRWBWRRHWWWWHHBBR",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L.......RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "L........................................"
+      },
+      "failure": {
+        "trial": 3,
+        "tick": 49,
+        "initial": "L",
+        "commands": "WRBWHBRHHBHWHWWBWBHRWWWRHWWRRHBHHRRRHWBHB",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L.........RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "L..............................R........."
+      }
+    },
+    "lags": {
+      "0": {
+        "random_fraction": 0.5,
+        "live": {
+          "correct32": 0,
+          "stable10": 0,
+          "both32": 512,
+          "wrong32": 0,
+          "changed": 0.3086890243902439,
+          "first": "LLLLLLLLL????????????????????????????????"
+        },
+        "replay": {
+          "correct32": 0,
+          "stable10": 0,
+          "both32": 512,
+          "wrong32": 0,
+          "changed": 0.7298018292682927,
+          "first": "LLLLLLLL?????????????????????????????????"
+        }
+      },
+      "1": {
+        "random_fraction": 0.915234375,
+        "live": {
+          "correct32": 512,
+          "stable10": 512,
+          "both32": 0,
+          "wrong32": 0,
+          "changed": 0.08469893292682927,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 512,
+          "stable10": 512,
+          "both32": 0,
+          "wrong32": 0,
+          "changed": 0.7419493140243902,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "2": {
+        "random_fraction": 0.9197265625,
+        "live": {
+          "correct32": 510,
+          "stable10": 501,
+          "both32": 2,
+          "wrong32": 0,
+          "changed": 0.08836699695121951,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 507,
+          "stable10": 494,
+          "both32": 5,
+          "wrong32": 0,
+          "changed": 0.7415205792682927,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "4": {
+        "random_fraction": 0.925,
+        "live": {
+          "correct32": 512,
+          "stable10": 504,
+          "both32": 0,
+          "wrong32": 0,
+          "changed": 0.08846227134146341,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 510,
+          "stable10": 508,
+          "both32": 2,
+          "wrong32": 0,
+          "changed": 0.7435213414634146,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "6": {
+        "random_fraction": 0.9208984375,
+        "live": {
+          "correct32": 507,
+          "stable10": 504,
+          "both32": 5,
+          "wrong32": 0,
+          "changed": 0.09246379573170732,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 509,
+          "stable10": 501,
+          "both32": 3,
+          "wrong32": 0,
+          "changed": 0.7425685975609756,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      },
+      "8": {
+        "random_fraction": 0.9314453125,
+        "live": {
+          "correct32": 510,
+          "stable10": 508,
+          "both32": 2,
+          "wrong32": 0,
+          "changed": 0.0896532012195122,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "replay": {
+          "correct32": 512,
+          "stable10": 505,
+          "both32": 0,
+          "wrong32": 0,
+          "changed": 0.7429020579268293,
+          "first": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+Before seeing the design I expect learned conventions to depend on the pair. Keeping each language model and task intact while changing only the correspondence between message symbols should harm performance and undoing the change should restore it. If arbitrary correspondences work equally well, suspect a bypass or a supplied solution.
+
+After hearing Astra's prediction, before opening implementation. If the alphabet is small, enumerate every rewiring at evaluation. Measure accuracy, compare permutations with equal numbers of displaced symbols, and invert them before the receiver. A structured code can have two equally large disruptions with different effects because some substitutions preserve one answer. A comparison that averages over all shuffles can hide that.
