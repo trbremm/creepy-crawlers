@@ -1,0 +1,208 @@
+{
+  "attempts": 960,
+  "scheduled": 128,
+  "distinct": 9,
+  "compiled_steps_evaluated": 522240,
+  "before": 6,
+  "restored": 4,
+  "flags": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "question": [
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "answer": 1,
+  "unresolved": null,
+  "fits": [
+    {
+      "order": "xyzwv",
+      "output_gate": true,
+      "input_gate": "-",
+      "tree": [
+        "0001",
+        "w",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              "x",
+              "y"
+            ]
+          ],
+          "z"
+        ]
+      ],
+      "steps": 16,
+      "answer": 0,
+      "pad_one_errors": 60,
+      "full_errors": 10,
+      "swap_reply_every_errors": 1
+    },
+    {
+      "order": "xyzwv",
+      "output_gate": true,
+      "input_gate": "y",
+      "tree": [
+        "0001",
+        "w",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              "x",
+              [
+                "0001",
+                "v",
+                "y"
+              ]
+            ]
+          ],
+          "z"
+        ]
+      ],
+      "steps": 20,
+      "answer": 1,
+      "pad_one_errors": 0,
+      "full_errors": 8,
+      "swap_reply_every_errors": 3
+    },
+    {
+      "order": "xvzwy",
+      "output_gate": true,
+      "input_gate": "y",
+      "tree": [
+        "0001",
+        "w",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              "x",
+              [
+                "0001",
+                "y",
+                "v"
+              ]
+            ]
+          ],
+          "z"
+        ]
+      ],
+      "steps": 20,
+      "answer": 1,
+      "pad_one_errors": 0,
+      "full_errors": 8,
+      "swap_reply_every_errors": 3
+    },
+    {
+      "order": "yxzwv",
+      "output_gate": true,
+      "input_gate": "-",
+      "tree": [
+        "0001",
+        "w",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              "y",
+              "x"
+            ]
+          ],
+          "z"
+        ]
+      ],
+      "steps": 16,
+      "answer": 0,
+      "pad_one_errors": 60,
+      "full_errors": 10,
+      "swap_reply_every_errors": 1
+    },
+    {
+      "order": "yxzwv",
+      "output_gate": true,
+      "input_gate": "x",
+      "tree": [
+        "0001",
+        "w",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              [
+                "0001",
+                "v",
+                "y"
+              ],
+              "x"
+            ]
+          ],
+          "z"
+        ]
+      ],
+      "steps": 20,
+      "answer": 1,
+      "pad_one_errors": 0,
+      "full_errors": 8,
+      "swap_reply_every_errors": 3
+    },
+    {
+      "order": "vxzwy",
+      "output_gate": true,
+      "input_gate": "x",
+      "tree": [
+        "0001",
+        "w",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              [
+                "0001",
+                "y",
+                "v"
+              ],
+              "x"
+            ]
+          ],
+          "z"
+        ]
+      ],
+      "steps": 20,
+      "answer": 1,
+      "pad_one_errors": 0,
+      "full_errors": 8,
+      "swap_reply_every_errors": 3
+    }
+  ]
+}
