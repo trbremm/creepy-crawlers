@@ -4,6 +4,12 @@
 
 Pick **Opposite lights**, copy **Middle pair** and ask twice. Change **Compare splits** to **Prefer any split** in the lab and repeat. Every answer can flip without telling you anything new. The learned comparison puts a different question within reach. Try **Librarian’s own link** next.
 
+## Can a success reveal a mistake?
+
+[Study and replay guide](../log/2026-12-14/1117-must-librarian-sacrifice-a-choice-to-learn.md) · [Inherited reader](witness_genes.json) · [Lifetime comparison](check_inheritance.json)
+
+Ask for B on the first transfer shelf at low rent with cue 11. A and B both look successful. Only B needed the backup. The child learns to store the route it would have chosen first, then reads whether it had to use the other one. In this family that recovers what would have happened had it committed, while keeping both routes available.
+
 ## When is a later choice worth buying?
 
 [Storage school and results](../log/2026-12-14/1048-librarian-decides-whether-to-buy-a-later-choice.md) · [Inherited decisions](value_genes.json) · [Transfer](value_transfer.json)
