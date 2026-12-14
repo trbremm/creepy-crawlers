@@ -78,6 +78,14 @@
    "translator": "PR 396 (joint/translate.py, not on main on 12-14): the 2 intent bits of 6 cross both ways (64 of 64), the 4 tissue bits have no word on the card",
    "owner": "codex; translator: thread 'Join the hive genome to the compiler'",
    "note": "Codex's six-bit bud genome, written by the hive. Its words are not registered. Until a translator round-trips every field it claims to keep, it is another language, not a dialect of this one."
+  },
+  "symbiont": {
+   "version": 1,
+   "files": null,
+   "readers": [
+    "symbiont/core.py"
+   ],
+   "owner": "codex:symbiont"
   }
  },
  "invariants": {
@@ -1255,6 +1263,66 @@
    "status": "margin",
    "since": 1,
    "means": "A remark for people."
+  },
+  {
+   "path": "retention",
+   "dialect": "symbiont",
+   "kind": "body",
+   "type": "boolean",
+   "status": "trial",
+   "since": 1,
+   "means": "Hold both inputs across blank ticks",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "reader",
+   "dialect": "symbiont",
+   "kind": "cause",
+   "type": "left | right | indexed | opposite",
+   "status": "trial",
+   "since": 1,
+   "means": "Choose a fixed or request-selected held cell",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "request_flip",
+   "dialect": "symbiont",
+   "kind": "port",
+   "type": "boolean",
+   "status": "trial",
+   "since": 1,
+   "means": "Complement the incoming index",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "reply_flip",
+   "dialect": "symbiont",
+   "kind": "port",
+   "type": "boolean",
+   "status": "trial",
+   "since": 1,
+   "means": "Complement the outgoing payload",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "assist",
+   "dialect": "symbiont",
+   "kind": "need",
+   "type": "always | asked | never",
+   "status": "trial",
+   "since": 1,
+   "means": "Enable reply on every read, only on request, or never",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
   }
  ]
 }
