@@ -1,0 +1,46 @@
+frozen (16, 0, 0, 9) {'choice': 3, 'low': 0, 'high': 1, 'loss': 25}
+population  cases faults missed ordinary local pooled flipped invert always
+low 25 9 1 72 71 33 217 128 33
+single 2008 2008 864 16064 13996 8920 11160 0 8920
+1001 01020405070
+1101 00102405070
+1111 00102405070
+1000 01020405070
+0110 00103405070
+0000 01023405070
+0001 01023405070
+0100 00103405070
+0111 00103405070
+0010 01023405070
+0011 01023405070
+0101 00103405070
+1011 01020405070
+1100 00102405070
+1110 00102405070
+1010 01020405070
+Matching worlds after 10 extra ticks per path 64
+Matching worlds after 11 extra ticks 32 including 16 twins
+1101 masks (235, 187) (20, 68)
+training 432 distinct 232 fresh faults 65304
+full check exact 65536/65536, masked anchor missed 16/16 twins
+fee cap train_mean fresh_errors fresh_pauses normal_errors balanced_mean forced_full
+  0  12      0.000            0            0             0         0.000       0.000
+  1  12      8.938            0            0             0         6.992       6.992
+  2  12     17.875            0            0             0        13.984      13.984
+  4   0     30.000            0        65304             0        30.000      27.968
+ 10   0     30.000            0        65304             0        30.000      69.921
+ 30   0     30.000            0        65304             0        30.000     209.764
+tick price 4 calibration faults per arm 216 held out 65088
+mean fault ticks pin=5.875 broad=1.968 test=1.984
+outcome clock cap errors_on_faults balanced_cost
+pin pin 0 0 30.0
+pin broad 12 0 27.9686
+broad pin 3 8008 14.4155
+broad broad 4 3945 14.1647
+test-only best cost, cap, match action, mismatch action 14.1647 4 0 1
+disjoint calibration caps 4 4 3 3 4 4 3 4
+common broad faults 63576 subtle faults 216 pause 30
+cap low high broad_misses broad_mean subtle_misses subtle_mean
+4 0 1 3841 14.1555 124 37.4167
+3 0 1 7808 14.4058 145 37.963
+12 0 1 0 27.9663 0 35.75

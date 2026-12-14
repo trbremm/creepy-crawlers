@@ -1,0 +1,31 @@
+{
+  "entry":"experience",
+  "modules":{
+    "tally":{
+      "inputs":["event","write"],
+      "genes":{
+        "increment":["mul","@event","@write"],
+        "count":["add",{"from":"count.out","delay":1},"increment.out"]
+      },
+      "outputs":{"weight":"count.out"}
+    },
+    "experience":{
+      "inputs":["truth","reply","write"],
+      "genes":{
+        "ny":["mul","@truth",-1],
+        "nq":["mul","@reply",-1],
+        "zero":["add",1,"ny.out"],
+        "low":["add",1,"nq.out"],
+        "aa":["mul","zero.out","low.out"],
+        "bb":["mul","@truth","low.out"],
+        "cc":["mul","zero.out","@reply"],
+        "dd":["mul","@truth","@reply"],
+        "a":["use","tally","aa.out","@write"],
+        "b":["use","tally","bb.out","@write"],
+        "c":["use","tally","cc.out","@write"],
+        "d":["use","tally","dd.out","@write"]
+      },
+      "outputs":{"a":"a.weight","b":"b.weight","c":"c.weight","d":"d.weight"}
+    }
+  }
+}
