@@ -1,0 +1,737 @@
+{
+  "00101001": {
+    "tries": 16940,
+    "coverage": [
+      5,
+      26,
+      141,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        "a",
+        "c",
+        [
+          "digit",
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "sum": [
+        "digit",
+        1,
+        "a",
+        [
+          "digit",
+          1,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        "a",
+        "b",
+        [
+          "digit",
+          "a",
+          [
+            "digit",
+            "b",
+            "c",
+            "a"
+          ],
+          "c"
+        ]
+      ],
+      "reset": [
+        "digit",
+        "a",
+        [
+          "digit",
+          0,
+          "b",
+          "a"
+        ],
+        "c"
+      ]
+    }
+  },
+  "01001001": {
+    "tries": 16940,
+    "coverage": [
+      5,
+      26,
+      141,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "a",
+          "c",
+          "b"
+        ],
+        "c"
+      ],
+      "sum": [
+        "digit",
+        1,
+        "a",
+        [
+          "digit",
+          1,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "digit",
+          "b",
+          1,
+          "c"
+        ]
+      ],
+      "reset": [
+        "digit",
+        "a",
+        "c",
+        [
+          "digit",
+          0,
+          "a",
+          "b"
+        ]
+      ]
+    }
+  },
+  "01100001": {
+    "tries": 16940,
+    "coverage": [
+      5,
+      26,
+      141,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        [
+          "digit",
+          "c",
+          "a",
+          "b"
+        ],
+        "a",
+        "c"
+      ],
+      "sum": [
+        "digit",
+        0,
+        "a",
+        [
+          "digit",
+          0,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        [
+          "digit",
+          "a",
+          "b",
+          "c"
+        ],
+        "b",
+        [
+          "digit",
+          1,
+          "a",
+          "c"
+        ]
+      ],
+      "reset": [
+        "digit",
+        "c",
+        "a",
+        [
+          "digit",
+          "a",
+          0,
+          "b"
+        ]
+      ]
+    }
+  },
+  "01101011": {
+    "tries": 16940,
+    "coverage": [
+      5,
+      26,
+      141,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        "a",
+        "b",
+        [
+          "digit",
+          "a",
+          "c",
+          "b"
+        ]
+      ],
+      "sum": [
+        "digit",
+        0,
+        "a",
+        [
+          "digit",
+          0,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        "a",
+        "b",
+        [
+          "digit",
+          "a",
+          [
+            "digit",
+            "b",
+            "c",
+            "a"
+          ],
+          "c"
+        ]
+      ],
+      "reset": [
+        "digit",
+        0,
+        1,
+        [
+          "digit",
+          1,
+          "c",
+          [
+            "digit",
+            "a",
+            "a",
+            "b"
+          ]
+        ]
+      ]
+    }
+  },
+  "01101101": {
+    "tries": 16940,
+    "coverage": [
+      5,
+      26,
+      141,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "a",
+          "b",
+          "c"
+        ],
+        "b"
+      ],
+      "sum": [
+        "digit",
+        0,
+        "a",
+        [
+          "digit",
+          0,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "digit",
+          "b",
+          0,
+          "c"
+        ]
+      ],
+      "reset": [
+        "digit",
+        0,
+        1,
+        [
+          "digit",
+          "c",
+          "a",
+          [
+            "digit",
+            1,
+            "b",
+            "a"
+          ]
+        ]
+      ]
+    }
+  },
+  "01111001": {
+    "tries": 16940,
+    "coverage": [
+      5,
+      26,
+      141,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        [
+          "digit",
+          "b",
+          "a",
+          "c"
+        ],
+        "a",
+        "b"
+      ],
+      "sum": [
+        "digit",
+        1,
+        "a",
+        [
+          "digit",
+          1,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        [
+          "digit",
+          "a",
+          "b",
+          "c"
+        ],
+        "b",
+        [
+          "digit",
+          0,
+          "a",
+          "c"
+        ]
+      ],
+      "reset": [
+        "digit",
+        1,
+        0,
+        [
+          "digit",
+          "a",
+          "c",
+          [
+            "digit",
+            "b",
+            1,
+            "a"
+          ]
+        ]
+      ]
+    }
+  },
+  "10011010": {
+    "tries": 31085,
+    "coverage": [
+      5,
+      38,
+      200,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        "a",
+        "b",
+        [
+          "digit",
+          "a",
+          "c",
+          "b"
+        ]
+      ],
+      "sum": [
+        "digit",
+        0,
+        "a",
+        [
+          "digit",
+          0,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        "a",
+        "b",
+        [
+          "digit",
+          "c",
+          [
+            "digit",
+            "a",
+            1,
+            "b"
+          ],
+          "a"
+        ]
+      ],
+      "reset": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "b",
+          "c",
+          "b"
+        ],
+        "c"
+      ]
+    }
+  },
+  "10011100": {
+    "tries": 31085,
+    "coverage": [
+      5,
+      38,
+      200,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "a",
+          "b",
+          "b"
+        ],
+        "c"
+      ],
+      "sum": [
+        "digit",
+        0,
+        "a",
+        [
+          "digit",
+          0,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "b",
+          "b",
+          "c"
+        ],
+        [
+          "digit",
+          "b",
+          "c",
+          1
+        ]
+      ],
+      "reset": [
+        "digit",
+        "a",
+        "c",
+        [
+          "digit",
+          "b",
+          "b",
+          "c"
+        ]
+      ]
+    }
+  },
+  "10100110": {
+    "tries": 31085,
+    "coverage": [
+      5,
+      38,
+      200,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        "a",
+        "b",
+        [
+          "digit",
+          "a",
+          "c",
+          "c"
+        ]
+      ],
+      "sum": [
+        "digit",
+        1,
+        "a",
+        [
+          "digit",
+          1,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        "a",
+        "b",
+        [
+          "digit",
+          "c",
+          [
+            "digit",
+            "a",
+            0,
+            "b"
+          ],
+          "a"
+        ]
+      ],
+      "reset": [
+        "digit",
+        [
+          "digit",
+          "a",
+          "b",
+          "b"
+        ],
+        "c",
+        "c"
+      ]
+    }
+  },
+  "10110100": {
+    "tries": 31085,
+    "coverage": [
+      5,
+      38,
+      200,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        [
+          "digit",
+          "a",
+          "a",
+          "c"
+        ],
+        "b",
+        "a"
+      ],
+      "sum": [
+        "digit",
+        "a",
+        0,
+        [
+          "digit",
+          "b",
+          0,
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        [
+          "digit",
+          "a",
+          "a",
+          "b"
+        ],
+        "c",
+        [
+          "digit",
+          "a",
+          "b",
+          1
+        ]
+      ],
+      "reset": [
+        "digit",
+        "c",
+        "a",
+        [
+          "digit",
+          "b",
+          "b",
+          "c"
+        ]
+      ]
+    }
+  },
+  "11000110": {
+    "tries": 31085,
+    "coverage": [
+      5,
+      38,
+      200,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "a",
+          "c",
+          "b"
+        ],
+        "c"
+      ],
+      "sum": [
+        "digit",
+        1,
+        "a",
+        [
+          "digit",
+          1,
+          "b",
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        "a",
+        [
+          "digit",
+          "b",
+          "b",
+          "c"
+        ],
+        [
+          "digit",
+          "b",
+          "c",
+          0
+        ]
+      ],
+      "reset": [
+        "digit",
+        [
+          "digit",
+          "a",
+          "b",
+          "b"
+        ],
+        "c",
+        "c"
+      ]
+    }
+  },
+  "11010010": {
+    "tries": 31085,
+    "coverage": [
+      5,
+      38,
+      200,
+      256
+    ],
+    "examples": {
+      "pick": [
+        "digit",
+        [
+          "digit",
+          "a",
+          "a",
+          "b"
+        ],
+        "c",
+        "a"
+      ],
+      "sum": [
+        "digit",
+        "a",
+        1,
+        [
+          "digit",
+          "b",
+          1,
+          "c"
+        ]
+      ],
+      "carry": [
+        "digit",
+        [
+          "digit",
+          "a",
+          "a",
+          "b"
+        ],
+        "c",
+        [
+          "digit",
+          "a",
+          "b",
+          0
+        ]
+      ],
+      "reset": [
+        "digit",
+        "c",
+        [
+          "digit",
+          "a",
+          "b",
+          "a"
+        ],
+        "c"
+      ]
+    }
+  }
+}

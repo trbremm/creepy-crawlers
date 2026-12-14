@@ -1,0 +1,126 @@
+{
+  "single_gate": {
+    "00": {
+      "coverage": 5,
+      "tries": 5,
+      "max_calls": 0
+    },
+    "01": {
+      "coverage": 5,
+      "tries": 5,
+      "max_calls": 0
+    },
+    "10": {
+      "coverage": 8,
+      "tries": 8,
+      "max_calls": 1
+    },
+    "11": {
+      "coverage": 5,
+      "tries": 5,
+      "max_calls": 0
+    },
+    "0000": {
+      "coverage": 5,
+      "tries": 25,
+      "max_calls": 0
+    },
+    "0001": {
+      "coverage": 9,
+      "tries": 81,
+      "max_calls": 2
+    },
+    "0010": {
+      "coverage": 150,
+      "tries": 2473,
+      "max_calls": 5
+    },
+    "0011": {
+      "coverage": 5,
+      "tries": 25,
+      "max_calls": 0
+    },
+    "0100": {
+      "coverage": 150,
+      "tries": 2473,
+      "max_calls": 5
+    },
+    "0101": {
+      "coverage": 5,
+      "tries": 25,
+      "max_calls": 0
+    },
+    "0110": {
+      "coverage": 16,
+      "tries": 247,
+      "max_calls": 3
+    },
+    "0111": {
+      "coverage": 9,
+      "tries": 81,
+      "max_calls": 2
+    },
+    "1000": {
+      "coverage": 133,
+      "tries": 1389,
+      "max_calls": 5
+    },
+    "1001": {
+      "coverage": 16,
+      "tries": 247,
+      "max_calls": 3
+    },
+    "1010": {
+      "coverage": 8,
+      "tries": 64,
+      "max_calls": 1
+    },
+    "1011": {
+      "coverage": 150,
+      "tries": 2473,
+      "max_calls": 5
+    },
+    "1100": {
+      "coverage": 8,
+      "tries": 64,
+      "max_calls": 1
+    },
+    "1101": {
+      "coverage": 150,
+      "tries": 2473,
+      "max_calls": 5
+    },
+    "1110": {
+      "coverage": 133,
+      "tries": 1389,
+      "max_calls": 5
+    },
+    "1111": {
+      "coverage": 5,
+      "tries": 25,
+      "max_calls": 0
+    }
+  },
+  "selector_literals": {
+    "()": {
+      "coverage": 64,
+      "tries": 34803,
+      "max_calls": 5
+    },
+    "(0,)": {
+      "coverage": 128,
+      "tries": 150208,
+      "max_calls": 5
+    },
+    "(1,)": {
+      "coverage": 128,
+      "tries": 150208,
+      "max_calls": 5
+    },
+    "(0, 1)": {
+      "coverage": 256,
+      "tries": 135548,
+      "max_calls": 4
+    }
+  }
+}
