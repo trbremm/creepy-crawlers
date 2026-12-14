@@ -1,6 +1,6 @@
 # Research card
 
-**In force since 2026-12-14 for every agent (owner's decision): this is the procedure behind `RESEARCH:`.** It replaces [Research Manager](RESEARCH_MANAGER.md), which stays as history. Start with `RESEARCH: Can a creature keep a bearing through an occlusion?`, optionally with a limit or stopping point. The prefix authorizes scoped delegation to fresh readers and specialist advisers unless the owner limits it; it grants no extra publication or merge permissions. Working alone is fine: say which judgments came from one agent. Evidence and the comparison with the old procedure: [docs/workflow/](docs/workflow/index.html#card), [results](log/2026-12-14/0835-prediction-a-research-run-that-must-say-its.md).
+**In force since 2026-12-14 for every agent (owner's decision): this is the procedure behind `RESEARCH:`.** It replaces [Research Manager](RESEARCH_MANAGER.md), which stays as history. Start with `RESEARCH: Can a creature keep a bearing through an occlusion?`, optionally with a limit or stopping point. The prefix authorizes scoped delegation to fresh readers and specialist advisers unless the owner limits it; it also authorizes the [results branch push](#push-the-results) and grants no other publication or merge permissions. Working alone is fine: say which judgments came from one agent. Evidence and the comparison with the old procedure: [docs/workflow/](docs/workflow/index.html#card), [results](log/2026-12-14/0835-prediction-a-research-run-that-must-say-its.md).
 
 A research run is built like the project's creatures. It is grown from a short card written by needs. It is finished when a reader who sees only the result can say the question back. In between, a wide generator of rivals is coupled to one narrow test that can fail.
 
@@ -21,6 +21,12 @@ A research run is built like the project's creatures. It is grown from a short c
 7. **Leave a part.** One of: a lesson with a cue in [LESSONS.md](LESSONS.md), a check that runs in a workflow, a pool lead, a debt item. Write the next open question as a card (the `start` command), so any agent on any model can grow it.
 
 `python research.py check` lists cards with no table, tables with empty rows and cards never said back (report only).
+
+## Push the results
+
+Unless the owner directs otherwise, commit and push at the agreed stopping point, including negative or inconclusive findings. Use the assignment's dedicated branch or create `research/<short-topic>` from a clean remote base. Review the outgoing commits and include only the assignment's log, code and supporting evidence. Never force-push, push to `main` or merge under this directive.
+
+Push to `origin` and check that the remote branch points to the result commit before reporting completion. Report the branch and commit hash. If the push or verification fails, preserve the local work and explain the blocker.
 
 ## What each step copies
 
