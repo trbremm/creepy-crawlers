@@ -1,0 +1,1690 @@
+[
+  {
+    "bits": "000",
+    "replay": "agent_shelf.prompt_ops",
+    "volume": "pandora/difference.json",
+    "events": [
+      {
+        "stage": "reviewer",
+        "reader": "reference",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "u": 0,
+          "v": 0,
+          "flag": 0
+        },
+        "logits": [],
+        "action": "close"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "placed",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ],
+            [
+              "claim",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "noise",
+              0
+            ],
+            [
+              "trace",
+              0
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.04919624328613281,
+          -0.5095481872558594
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "shared",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "u": 0,
+          "v": 0,
+          "flag": 0
+        },
+        "logits": [
+          -0.0390167236328125,
+          -1.0895748138427734
+        ],
+        "action": "close"
+      },
+      {
+        "stage": "volume",
+        "reader": "reference",
+        "tick": 0,
+        "action": "close",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "0",
+          "root/different": false
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "placed",
+        "tick": 1,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "shared",
+        "tick": 2,
+        "action": "close",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "0",
+          "root/different": false
+        }
+      }
+    ]
+  },
+  {
+    "bits": "001",
+    "replay": "agent_shelf.prompt_ops",
+    "volume": "pandora/difference.json",
+    "events": [
+      {
+        "stage": "reviewer",
+        "reader": "reference",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "u": 0,
+          "v": 0,
+          "flag": 0
+        },
+        "logits": [],
+        "action": "close"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "placed",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ],
+            [
+              "claim",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "noise",
+              1
+            ],
+            [
+              "trace",
+              0
+            ]
+          ],
+          "u": 0,
+          "v": 0,
+          "flag": 0
+        },
+        "logits": [
+          -0.03727912902832031,
+          -0.5635204315185547
+        ],
+        "action": "close"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "shared",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "u": 0,
+          "v": 0,
+          "flag": 0
+        },
+        "logits": [
+          -0.06753158569335938,
+          -0.8460140228271484
+        ],
+        "action": "close"
+      },
+      {
+        "stage": "volume",
+        "reader": "reference",
+        "tick": 0,
+        "action": "close",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "0",
+          "root/different": false
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "placed",
+        "tick": 1,
+        "action": "close",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "0",
+          "root/different": false
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "shared",
+        "tick": 2,
+        "action": "close",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "0",
+          "root/different": false
+        }
+      }
+    ]
+  },
+  {
+    "bits": "010",
+    "replay": "agent_shelf.prompt_ops",
+    "volume": "pandora/difference.json",
+    "events": [
+      {
+        "stage": "reviewer",
+        "reader": "reference",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "u": 0,
+          "v": 1,
+          "flag": 1
+        },
+        "logits": [],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "placed",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ],
+            [
+              "claim",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "noise",
+              0
+            ],
+            [
+              "trace",
+              1
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.052951812744140625,
+          -0.563140869140625
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "shared",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "u": 0,
+          "v": 0,
+          "flag": 0
+        },
+        "logits": [
+          -0.12434768676757812,
+          -0.7327003479003906
+        ],
+        "action": "close"
+      },
+      {
+        "stage": "volume",
+        "reader": "reference",
+        "tick": 0,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "1",
+          "root/negative": "-1",
+          "root/delta": "-1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "placed",
+        "tick": 1,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "shared",
+        "tick": 2,
+        "action": "close",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "0",
+          "root/different": false
+        }
+      }
+    ]
+  },
+  {
+    "bits": "011",
+    "replay": "agent_shelf.prompt_ops",
+    "volume": "pandora/difference.json",
+    "events": [
+      {
+        "stage": "reviewer",
+        "reader": "reference",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "u": 0,
+          "v": 1,
+          "flag": 1
+        },
+        "logits": [],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "placed",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ],
+            [
+              "claim",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "noise",
+              1
+            ],
+            [
+              "trace",
+              1
+            ]
+          ],
+          "u": 0,
+          "v": 0,
+          "flag": 0
+        },
+        "logits": [
+          -0.09633255004882812,
+          -0.5290050506591797
+        ],
+        "action": "close"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "shared",
+        "state": {
+          "input": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "u": 0,
+          "v": 0,
+          "flag": 0
+        },
+        "logits": [
+          -0.05919456481933594,
+          -0.6770782470703125
+        ],
+        "action": "close"
+      },
+      {
+        "stage": "volume",
+        "reader": "reference",
+        "tick": 0,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "1",
+          "root/negative": "-1",
+          "root/delta": "-1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "placed",
+        "tick": 1,
+        "action": "close",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "0",
+          "root/different": false
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "shared",
+        "tick": 2,
+        "action": "close",
+        "slots": {
+          "root/@claim": "0",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "0",
+          "root/different": false
+        }
+      }
+    ]
+  },
+  {
+    "bits": "100",
+    "replay": "agent_shelf.prompt_ops",
+    "volume": "pandora/difference.json",
+    "events": [
+      {
+        "stage": "reviewer",
+        "reader": "reference",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "placed",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ],
+            [
+              "claim",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "noise",
+              0
+            ],
+            [
+              "trace",
+              0
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.15839195251464844,
+          -0.45803070068359375
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "shared",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.4664115905761719,
+          -0.2308673858642578
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "volume",
+        "reader": "reference",
+        "tick": 0,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "placed",
+        "tick": 1,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "shared",
+        "tick": 2,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      }
+    ]
+  },
+  {
+    "bits": "101",
+    "replay": "agent_shelf.prompt_ops",
+    "volume": "pandora/difference.json",
+    "events": [
+      {
+        "stage": "reviewer",
+        "reader": "reference",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "placed",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ],
+            [
+              "claim",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "noise",
+              1
+            ],
+            [
+              "trace",
+              0
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.2879924774169922,
+          -0.5853118896484375
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "shared",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.491729736328125,
+          -0.13526344299316406
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "volume",
+        "reader": "reference",
+        "tick": 0,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "placed",
+        "tick": 1,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "shared",
+        "tick": 2,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      }
+    ]
+  },
+  {
+    "bits": "110",
+    "replay": "agent_shelf.prompt_ops",
+    "volume": "pandora/difference.json",
+    "events": [
+      {
+        "stage": "reviewer",
+        "reader": "reference",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "u": 1,
+          "v": 1,
+          "flag": 0
+        },
+        "logits": [],
+        "action": "close"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "placed",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ],
+            [
+              "claim",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "noise",
+              0
+            ],
+            [
+              "trace",
+              1
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.20082855224609375,
+          -0.48224449157714844
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "shared",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.48949241638183594,
+          -0.20751190185546875
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "volume",
+        "reader": "reference",
+        "tick": 0,
+        "action": "close",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "1",
+          "root/negative": "-1",
+          "root/delta": "0",
+          "root/different": false
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "placed",
+        "tick": 1,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "shared",
+        "tick": 2,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      }
+    ]
+  },
+  {
+    "bits": "111",
+    "replay": "agent_shelf.prompt_ops",
+    "volume": "pandora/difference.json",
+    "events": [
+      {
+        "stage": "reviewer",
+        "reader": "reference",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "u": 1,
+          "v": 1,
+          "flag": 0
+        },
+        "logits": [],
+        "action": "close"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "placed",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ],
+            [
+              "claim",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "noise",
+              1
+            ],
+            [
+              "trace",
+              1
+            ]
+          ],
+          "u": 1,
+          "v": 0,
+          "flag": 1
+        },
+        "logits": [
+          0.5325813293457031,
+          -0.28644561767578125
+        ],
+        "action": "challenge"
+      },
+      {
+        "stage": "reviewer",
+        "reader": "shared",
+        "state": {
+          "input": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "left": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "right": [
+            [
+              "claim",
+              1
+            ],
+            [
+              "trace",
+              1
+            ],
+            [
+              "noise",
+              1
+            ]
+          ],
+          "u": 1,
+          "v": 1,
+          "flag": 0
+        },
+        "logits": [
+          0.9159259796142578,
+          0.8137893676757812
+        ],
+        "action": "close"
+      },
+      {
+        "stage": "volume",
+        "reader": "reference",
+        "tick": 0,
+        "action": "close",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "1",
+          "root/negative": "-1",
+          "root/delta": "0",
+          "root/different": false
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "placed",
+        "tick": 1,
+        "action": "challenge",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "0",
+          "root/negative": "0",
+          "root/delta": "1",
+          "root/different": true
+        }
+      },
+      {
+        "stage": "volume",
+        "reader": "shared",
+        "tick": 2,
+        "action": "close",
+        "slots": {
+          "root/@claim": "1",
+          "root/@trace": "1",
+          "root/negative": "-1",
+          "root/delta": "0",
+          "root/different": false
+        }
+      }
+    ]
+  }
+]
