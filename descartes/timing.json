@@ -1,0 +1,353 @@
+{
+  "11": {
+    "slow": {
+      "hazard": 0.004752140040169698,
+      "old_mean8": 0.2915518805125591,
+      "keep_mean8": 0.9930507317811722,
+      "keep_reports32": 1024,
+      "old_reports8": 24,
+      "first_trial": [
+        0.9911890959186017,
+        0.03700596480539941,
+        0.05402725932601466,
+        5.721943597254269e-05,
+        0.009778872896142217,
+        0.02843265966729272,
+        0.043627423042360204,
+        9.317542239097257e-05,
+        0.0064362846221816036,
+        0.01475300437738372
+      ]
+    },
+    "fast": {
+      "hazard": 0.037570542268307756,
+      "old_mean8": 0.2615068767885823,
+      "keep_mean8": 0.9468040476832853,
+      "keep_reports32": 989,
+      "old_reports8": 20,
+      "first_trial": [
+        0.9325075930552951,
+        0.004703761254818779,
+        0.05468959324983455,
+        8.94017575940396e-05,
+        0.07404338163589318,
+        0.19158165867804625,
+        0.2682383487681559,
+        0.0007390604174388462,
+        0.05026960095738746,
+        0.10883850372538771
+      ]
+    },
+    "original": {
+      "hazard": 0.019279607712144792,
+      "old_mean8": 0.2564308578898572,
+      "keep_mean8": 0.9721815441642868,
+      "keep_reports32": 1024,
+      "old_reports8": 23,
+      "first_trial": [
+        0.964727977110916,
+        0.009259522367351296,
+        0.03692740629887399,
+        5.360116399787534e-05,
+        0.03872640188056895,
+        0.10686748883199115,
+        0.1570333041229343,
+        0.00037937634262816744,
+        0.025972466086580787,
+        0.0580359674330933
+      ]
+    },
+    "matched": {
+      "n": 256,
+      "median": 7.0,
+      "missed": 0,
+      "old8": 2,
+      "new8": 232,
+      "keep32": 255,
+      "switch32": 255,
+      "cut10": 6,
+      "first": {
+        "trial": 0,
+        "tick": 57,
+        "initial": "L",
+        "commands": "WBHWBWBWBWRWWBWBWBWBWBWBWBWHHBWBWBWBWBWBW",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "LL......................................."
+      },
+      "failure": {
+        "trial": 10,
+        "tick": 44,
+        "initial": "L",
+        "commands": "WBWBWHBWBWBWBWBWBWBWBWBWBHRHHRBWBBBBBRBBB",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "LL.....RRRRRRRRRRRRRRRRRRRRRRRR???RRRRRRR",
+        "cut": "LL.................R....................."
+      },
+      "cut_same_unique10": 0
+    },
+    "fresh": {
+      "n": 1024,
+      "median": 6.0,
+      "missed": 0,
+      "old8": 8,
+      "new8": 959,
+      "keep32": 1024,
+      "switch32": 1021,
+      "cut10": 33,
+      "first": {
+        "trial": 0,
+        "tick": 60,
+        "initial": "R",
+        "commands": "BWBWWRBHBWBWBWBWBWBWBWBWBWBWBWBWWBWBWWBWB",
+        "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "switch": "R....LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "cut": "R........................L..............."
+      },
+      "failure": {
+        "trial": 3,
+        "tick": 42,
+        "initial": "L",
+        "commands": "WHBWBWBWBWBWBWBWBWBWBWBWHHRWWBWBWBWBWBWBW",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "LL..................................L...."
+      },
+      "cut_same_unique10": 0
+    }
+  },
+  "29": {
+    "slow": {
+      "hazard": 0.005371807966124139,
+      "old_mean8": 0.287287950027793,
+      "keep_mean8": 0.9921942616043495,
+      "keep_reports32": 1024,
+      "old_reports8": 25,
+      "first_trial": [
+        0.9902756322972979,
+        0.07468992998336987,
+        0.10330630751259823,
+        0.00012821722181073874,
+        0.011344298665765749,
+        0.03236825711314732,
+        0.048918282503107674,
+        3.976884323338116e-05,
+        0.007203656992497817,
+        0.016599025714048192
+      ]
+    },
+    "fast": {
+      "hazard": 0.0386745819660481,
+      "old_mean8": 0.26249723838517225,
+      "keep_mean8": 0.9456019558317563,
+      "keep_reports32": 971,
+      "old_reports8": 19,
+      "first_trial": [
+        0.9320879891469909,
+        0.010777659617004687,
+        0.0640156570847028,
+        0.00011523306921231019,
+        0.07726036419133259,
+        0.19672864960950873,
+        0.27212887597709084,
+        0.00028547056093210287,
+        0.05126419062303137,
+        0.11146247167465398
+      ]
+    },
+    "original": {
+      "hazard": 0.019847927395049567,
+      "old_mean8": 0.25699429900490456,
+      "keep_mean8": 0.9715383629334243,
+      "keep_reports32": 1024,
+      "old_reports8": 24,
+      "first_trial": [
+        0.9645213223916884,
+        0.021101642880449273,
+        0.052964974313483994,
+        8.09450283915953e-05,
+        0.040484406652041505,
+        0.11006558459548663,
+        0.15973376154051067,
+        0.0001466464006551286,
+        0.026481687898730216,
+        0.059487513477097416
+      ]
+    },
+    "matched": {
+      "n": 256,
+      "median": 6.0,
+      "missed": 0,
+      "old8": 2,
+      "new8": 238,
+      "keep32": 254,
+      "switch32": 255,
+      "cut10": 6,
+      "first": {
+        "trial": 0,
+        "tick": 57,
+        "initial": "L",
+        "commands": "BHHWBHBHBHRBHBHBHBHBHBHBHBHHHBHBHBHBHBHBH",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "LLL...RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "LL......................................."
+      },
+      "failure": {
+        "trial": 1,
+        "tick": 49,
+        "initial": "L",
+        "commands": "BHBHBHBHBHBHBHBHBHWHBHBHBHBHBHBHBHBHBBBWW",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "L.......................................R"
+      },
+      "cut_same_unique10": 0
+    },
+    "fresh": {
+      "n": 1024,
+      "median": 6.0,
+      "missed": 0,
+      "old8": 10,
+      "new8": 961,
+      "keep32": 1024,
+      "switch32": 1019,
+      "cut10": 29,
+      "first": {
+        "trial": 0,
+        "tick": 60,
+        "initial": "R",
+        "commands": "BWBHWRBHBHBHBHBHBHBHBHBHBHBHBHBHWBHBHWHBH",
+        "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "switch": "R....LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "cut": "R........................................"
+      },
+      "failure": {
+        "trial": 84,
+        "tick": 48,
+        "initial": "R",
+        "commands": "HBHBHBHBHBHBHBHBHBHBHBHBHBHHHHBHBHHBHWHBH",
+        "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "switch": ".....LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "cut": "..................................L......"
+      },
+      "cut_same_unique10": 0
+    }
+  },
+  "47": {
+    "slow": {
+      "hazard": 0.004548457420624552,
+      "old_mean8": 0.294673925418402,
+      "keep_mean8": 0.9932890495382432,
+      "keep_reports32": 1024,
+      "old_reports8": 25,
+      "first_trial": [
+        0.991570664838724,
+        0.11399634800509363,
+        0.14816840374544152,
+        0.0010641868709031137,
+        0.01110451822392812,
+        0.031429495215573686,
+        0.04701074854788919,
+        9.285034619832404e-05,
+        0.00619305783720074,
+        0.014231282033667294
+      ]
+    },
+    "fast": {
+      "hazard": 0.03703550131790988,
+      "old_mean8": 0.26059498212597354,
+      "keep_mean8": 0.947089653030262,
+      "keep_reports32": 993,
+      "old_reports8": 21,
+      "first_trial": [
+        0.9334675665286358,
+        0.015133706717670505,
+        0.06565813140024362,
+        0.0006472411541404064,
+        0.07230159511882313,
+        0.19248763135621458,
+        0.26772057139753014,
+        0.0006861567183490132,
+        0.049722591402852394,
+        0.10802216592127566
+      ]
+    },
+    "original": {
+      "hazard": 0.018859437732317075,
+      "old_mean8": 0.25578239502011596,
+      "keep_mean8": 0.9725420915303081,
+      "keep_reports32": 1024,
+      "old_reports8": 24,
+      "first_trial": [
+        0.9655039495051181,
+        0.029713142073049613,
+        0.0610987133010462,
+        0.0005025871486738342,
+        0.03782288351315074,
+        0.10725200703581206,
+        0.15633508166580484,
+        0.0003510703359340085,
+        0.0254954885012095,
+        0.05716700430825748
+      ]
+    },
+    "matched": {
+      "n": 256,
+      "median": 7.0,
+      "missed": 0,
+      "old8": 1,
+      "new8": 239,
+      "keep32": 255,
+      "switch32": 254,
+      "cut10": 5,
+      "first": {
+        "trial": 0,
+        "tick": 57,
+        "initial": "L",
+        "commands": "RWWWBWBWBWRWWBWBWBWBWBWBWBWHHBWBWBWBWBWBW",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L..RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "L........................................"
+      },
+      "failure": {
+        "trial": 10,
+        "tick": 44,
+        "initial": "L",
+        "commands": "BBWBWHBWBWBWBWBWBWBWBWBWBWRHHRBWBBBWWBWBW",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": ".......RRRRRRRRRRRRRRRRRRRRRRRR???RRRRRRR",
+        "cut": "........................................."
+      },
+      "cut_same_unique10": 0
+    },
+    "fresh": {
+      "n": 1024,
+      "median": 7.0,
+      "missed": 0,
+      "old8": 3,
+      "new8": 982,
+      "keep32": 1024,
+      "switch32": 1022,
+      "cut10": 32,
+      "first": {
+        "trial": 0,
+        "tick": 60,
+        "initial": "R",
+        "commands": "BWBWWRBHBWBWBWBWBWBWBWBWBWBWBWBWWBWBWWBWB",
+        "keep": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "switch": "R....LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "cut": "R........................................"
+      },
+      "failure": {
+        "trial": 3,
+        "tick": 42,
+        "initial": "L",
+        "commands": "WHBWBWBWBWBWBWBWBWBWBWBWHHRWWBWBWBWBWBWBW",
+        "keep": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "switch": "L....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "cut": "LL..................................L...."
+      },
+      "cut_same_unique10": 0
+    }
+  }
+}

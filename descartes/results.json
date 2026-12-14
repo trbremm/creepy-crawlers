@@ -1,0 +1,406 @@
+{
+  "HWR": [
+    {
+      "commands": 1,
+      "immediate": {
+        "traces": 1,
+        "pairs": 9,
+        "ties": 9,
+        "tie_rate": "1",
+        "uniform_trace_tie_rate": "1",
+        "most_common": [
+          "0",
+          3
+        ]
+      },
+      "extra_hold": {
+        "traces": 2,
+        "pairs": 9,
+        "ties": 5,
+        "tie_rate": "5/9",
+        "uniform_trace_tie_rate": "1/2",
+        "most_common": [
+          "00",
+          2
+        ]
+      }
+    },
+    {
+      "commands": 2,
+      "immediate": {
+        "traces": 2,
+        "pairs": 81,
+        "ties": 53,
+        "tie_rate": "53/81",
+        "uniform_trace_tie_rate": "1/2",
+        "most_common": [
+          "00",
+          7
+        ]
+      },
+      "extra_hold": {
+        "traces": 3,
+        "pairs": 81,
+        "ties": 33,
+        "tie_rate": "11/27",
+        "uniform_trace_tie_rate": "1/3",
+        "most_common": [
+          "000",
+          5
+        ]
+      }
+    },
+    {
+      "commands": 3,
+      "immediate": {
+        "traces": 4,
+        "pairs": 729,
+        "ties": 325,
+        "tie_rate": "325/729",
+        "uniform_trace_tie_rate": "1/4",
+        "most_common": [
+          "000",
+          17
+        ]
+      },
+      "extra_hold": {
+        "traces": 5,
+        "pairs": 729,
+        "ties": 205,
+        "tie_rate": "205/729",
+        "uniform_trace_tie_rate": "1/5",
+        "most_common": [
+          "0000",
+          12
+        ]
+      }
+    },
+    {
+      "commands": 4,
+      "immediate": {
+        "traces": 7,
+        "pairs": 6561,
+        "ties": 1977,
+        "tie_rate": "659/2187",
+        "uniform_trace_tie_rate": "1/7",
+        "most_common": [
+          "0000",
+          41
+        ]
+      },
+      "extra_hold": {
+        "traces": 9,
+        "pairs": 6561,
+        "ties": 1265,
+        "tie_rate": "1265/6561",
+        "uniform_trace_tie_rate": "1/9",
+        "most_common": [
+          "00000",
+          29
+        ]
+      }
+    },
+    {
+      "commands": 5,
+      "immediate": {
+        "traces": 12,
+        "pairs": 59049,
+        "ties": 12017,
+        "tie_rate": "12017/59049",
+        "uniform_trace_tie_rate": "1/12",
+        "most_common": [
+          "00000",
+          99
+        ]
+      },
+      "extra_hold": {
+        "traces": 16,
+        "pairs": 59049,
+        "ties": 7749,
+        "tie_rate": "287/2187",
+        "uniform_trace_tie_rate": "1/16",
+        "most_common": [
+          "000000",
+          70
+        ]
+      }
+    },
+    {
+      "commands": 6,
+      "immediate": {
+        "traces": 21,
+        "pairs": 531441,
+        "ties": 72973,
+        "tie_rate": "72973/531441",
+        "uniform_trace_tie_rate": "1/21",
+        "most_common": [
+          "000000",
+          239
+        ]
+      },
+      "extra_hold": {
+        "traces": 28,
+        "pairs": 531441,
+        "ties": 47281,
+        "tie_rate": "47281/531441",
+        "uniform_trace_tie_rate": "1/28",
+        "most_common": [
+          "0000000",
+          169
+        ]
+      }
+    },
+    {
+      "commands": 7,
+      "immediate": {
+        "traces": 37,
+        "pairs": 4782969,
+        "ties": 442893,
+        "tie_rate": "147631/1594323",
+        "uniform_trace_tie_rate": "1/37",
+        "most_common": [
+          "0000000",
+          577
+        ]
+      },
+      "extra_hold": {
+        "traces": 49,
+        "pairs": 4782969,
+        "ties": 287789,
+        "tie_rate": "287789/4782969",
+        "uniform_trace_tie_rate": "1/49",
+        "most_common": [
+          "00000000",
+          408
+        ]
+      }
+    },
+    {
+      "commands": 8,
+      "immediate": {
+        "traces": 65,
+        "pairs": 43046721,
+        "ties": 2687153,
+        "tie_rate": "2687153/43046721",
+        "uniform_trace_tie_rate": "1/65",
+        "most_common": [
+          "00000000",
+          1393
+        ]
+      },
+      "extra_hold": {
+        "traces": 86,
+        "pairs": 43046721,
+        "ties": 1749153,
+        "tie_rate": "583051/14348907",
+        "uniform_trace_tie_rate": "1/86",
+        "most_common": [
+          "000000000",
+          985
+        ]
+      }
+    }
+  ],
+  "HWRB": [
+    {
+      "commands": 1,
+      "immediate": {
+        "traces": 1,
+        "pairs": 16,
+        "ties": 16,
+        "tie_rate": "1",
+        "uniform_trace_tie_rate": "1",
+        "most_common": [
+          "0",
+          4
+        ]
+      },
+      "extra_hold": {
+        "traces": 2,
+        "pairs": 16,
+        "ties": 8,
+        "tie_rate": "1/2",
+        "uniform_trace_tie_rate": "1/2",
+        "most_common": [
+          "00",
+          2
+        ]
+      }
+    },
+    {
+      "commands": 2,
+      "immediate": {
+        "traces": 2,
+        "pairs": 256,
+        "ties": 160,
+        "tie_rate": "5/8",
+        "uniform_trace_tie_rate": "1/2",
+        "most_common": [
+          "00",
+          12
+        ]
+      },
+      "extra_hold": {
+        "traces": 3,
+        "pairs": 256,
+        "ties": 88,
+        "tie_rate": "11/32",
+        "uniform_trace_tie_rate": "1/3",
+        "most_common": [
+          "000",
+          6
+        ]
+      }
+    },
+    {
+      "commands": 3,
+      "immediate": {
+        "traces": 4,
+        "pairs": 4096,
+        "ties": 1568,
+        "tie_rate": "49/128",
+        "uniform_trace_tie_rate": "1/4",
+        "most_common": [
+          "000",
+          36
+        ]
+      },
+      "extra_hold": {
+        "traces": 6,
+        "pairs": 4096,
+        "ties": 888,
+        "tie_rate": "111/512",
+        "uniform_trace_tie_rate": "1/6",
+        "most_common": [
+          "0000",
+          18
+        ]
+      }
+    },
+    {
+      "commands": 4,
+      "immediate": {
+        "traces": 8,
+        "pairs": 65536,
+        "ties": 15264,
+        "tie_rate": "477/2048",
+        "uniform_trace_tie_rate": "1/8",
+        "most_common": [
+          "0000",
+          108
+        ]
+      },
+      "extra_hold": {
+        "traces": 12,
+        "pairs": 65536,
+        "ties": 8728,
+        "tie_rate": "1091/8192",
+        "uniform_trace_tie_rate": "1/12",
+        "most_common": [
+          "00000",
+          54
+        ]
+      }
+    },
+    {
+      "commands": 5,
+      "immediate": {
+        "traces": 16,
+        "pairs": 1048576,
+        "ties": 148256,
+        "tie_rate": "4633/32768",
+        "uniform_trace_tie_rate": "1/16",
+        "most_common": [
+          "00000",
+          324
+        ]
+      },
+      "extra_hold": {
+        "traces": 24,
+        "pairs": 1048576,
+        "ties": 85048,
+        "tie_rate": "10631/131072",
+        "uniform_trace_tie_rate": "1/24",
+        "most_common": [
+          "000000",
+          162
+        ]
+      }
+    },
+    {
+      "commands": 6,
+      "immediate": {
+        "traces": 32,
+        "pairs": 16777216,
+        "ties": 1438880,
+        "tie_rate": "44965/524288",
+        "uniform_trace_tie_rate": "1/32",
+        "most_common": [
+          "000000",
+          972
+        ]
+      },
+      "extra_hold": {
+        "traces": 48,
+        "pairs": 16777216,
+        "ties": 826328,
+        "tie_rate": "103291/2097152",
+        "uniform_trace_tie_rate": "1/48",
+        "most_common": [
+          "0000000",
+          486
+        ]
+      }
+    },
+    {
+      "commands": 7,
+      "immediate": {
+        "traces": 64,
+        "pairs": 268435456,
+        "ties": 13961248,
+        "tie_rate": "436289/8388608",
+        "uniform_trace_tie_rate": "1/64",
+        "most_common": [
+          "0000000",
+          2916
+        ]
+      },
+      "extra_hold": {
+        "traces": 96,
+        "pairs": 268435456,
+        "ties": 8020728,
+        "tie_rate": "1002591/33554432",
+        "uniform_trace_tie_rate": "1/96",
+        "most_common": [
+          "00000000",
+          1458
+        ]
+      }
+    },
+    {
+      "commands": 8,
+      "immediate": {
+        "traces": 128,
+        "pairs": 4294967296,
+        "ties": 135452064,
+        "tie_rate": "4232877/134217728",
+        "uniform_trace_tie_rate": "1/128",
+        "most_common": [
+          "00000000",
+          8748
+        ]
+      },
+      "extra_hold": {
+        "traces": 192,
+        "pairs": 4294967296,
+        "ties": 77826968,
+        "tie_rate": "9728371/536870912",
+        "uniform_trace_tie_rate": "1/192",
+        "most_common": [
+          "000000000",
+          4374
+        ]
+      }
+    }
+  ]
+}
