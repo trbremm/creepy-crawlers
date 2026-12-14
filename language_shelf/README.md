@@ -117,3 +117,16 @@ and being inactive had shared a message.
 The [lab entry](../log/2026-12-14/0315-relay-memory-for-delayed-language-questions.md)
 compares recursive assembly, a grammar learner and one frozen neural relay.
 No learned parser or live animal is involved.
+
+### Two lessons on paths that never meet
+
+~~~sh
+python -S -m language_shelf.reset_replay LFQ RAS LF.RAS FSH GHAS
+~~~
+
+Each word starts fresh. The first reader accepts LFQ or RAS on the third tick.
+A dot uses up a tick. The second reader answers the beetle question above.
+Teaching the first reader only its latest mistake made it forget the other
+one. Giving it LF and RA with a reset between them let it discover how both
+ended. The saved readers run without that extra event. The [comparison](../log/2026-12-14/0326-reset-between-incompatible-lessons.md)
+includes the simpler route when the source table is available.
