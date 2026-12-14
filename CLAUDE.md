@@ -1,5 +1,7 @@
 # Volumetric networks: handoff
 
+For `ADINFINITUM` alone or a leading `ADINFINITUM:`, follow the [owner message rules](AGENTS.md) and [ADINFINITUM](ADINFINITUM.md) to stay on one line until completion, an owner limit or a roadblock.
+
 @AGENTS.md
 
 For `NEWS` alone or a leading `NEWS:`, follow [NEWS](NEWS.md) for a read-only update on recent findings and ongoing work.
