@@ -1,0 +1,40 @@
+{
+ "format": "body-card-overlay", "version": 1, "name": "bolt", "written_by": "blind writer (body card only)",
+ "moved_by": {
+  "encoder": [{"by": "motors", "part": "y", "through": "sum"}],
+  "gyro": [{"by": "motors", "through": "difference"}],
+  "accelerometer": [{"by": "motors", "part": "y", "through": "sum"}, {"by": "gyro", "part": "x"}],
+  "pose": [{"by": "encoder"}, {"by": "gyro"}],
+  "compass": [{"by": "gyro"}],
+  "light": [{"by": "pose"}],
+  "vibration": [{"by": "pose"}, {"by": "encoder"}],
+  "drive_watts": [{"by": "motors"}, {"by": "encoder"}]
+ },
+ "needs": [
+  {"what": "target", "sensed_by": "goal", "approach": true},
+  {"what": "still on target", "keep": "encoder", "at": [0, 0], "after": "target"},
+  {"what": "thumper", "sensed_by": "vibration", "approach": true},
+  {"what": "stone", "sensed_by": "encoder", "approach": false},
+  {"what": "upset", "sensed_by": "gyro", "approach": false},
+  {"what": "energy", "keep": "drive_watts", "at": 0}
+ ],
+ "cannot_say": [
+  {"what": "goal has no mover on the card: the target place is given from outside, and no sense or action of the ball changes it"},
+  {"what": "pose has six parts (place x,y, heading, velocity vx,vy, yaw rate) and `part` knows only x and y: the true links are place moved by its own velocity, velocity moved by the shell speed (encoder) turned through the heading, heading moved by the yaw rate (gyro). A link from one part of a sense to another part of the same sense cannot be written"},
+  {"what": "encoder is in the body frame and pose in the arena frame: the shell speed moves the place only after a rotation by the heading, and only while the shell grips. On the low-grip patch or against a stone the encoder moves and the pose does not; grip has no sense and no action on the card"},
+  {"what": "gyro and accelerometer are triples; `part` cannot name the third axis. Only the gyro's yaw is moved by the motor difference; its pitch and roll, and the accelerometer's z, are moved by the carriage swinging inside the shell and by knocks, which are on the card as neither sense nor action"},
+  {"what": "the accelerometer is the rate of the velocity, so by the rate rule it moves the encoder and pose velocities; written instead as moved by the motors because the motor push is the nearer cause of both. The sideways part is yaw rate times forward speed, a product of two movers, which `through` cannot say"},
+  {"what": "vibration is moved mostly by time, not by the body: a 10.05 Hz carrier and a 1 Hz swell from a thumper whose place is on the card as no sense. The body moves only its phase (distance / 4 m/s) through the place part of pose; the link by encoder is the ball's own rolling disturbing the reading, which is noise, not signal"},
+  {"what": "light depends only on the distance from the place part of pose to a fixed lamp; compass is also bent by a magnet near some places (so it is moved by place as well as by the yaw rate), and the magnet has no sense"},
+  {"what": "every link has its own delay and sampling (motors lag 0.09 s; senses 2 to 4 ticks late, sampled every 1, 2 or 5 ticks); `moved_by` has no word for how late a mover acts"},
+  {"what": "motors are one saturating pair: sum and difference share the range -255..255, so a large difference takes away sum; and when the energy budget is spent the motors move nothing"},
+  {"what": "drive_watts is moved by the size of the motor command and reduced by shell speed (back-emf), with an idle floor of 0.38 W; neither sum nor difference is the right `through` (it is closer to the squares of each motor)"},
+  {"what": "need target: `approach` with sensed_by goal assumes the sense points; goal is a place in arena coordinates and the bearing must be worked out from goal and pose together. A keep of pose at goal cannot be written because pose has six parts and goal two. Either end of the ball may lead"},
+  {"what": "need still on target: arrival is within 0.018 m (course) or 0.07 m (twin) and nearly still; no sense on the card says 'arrived', so neither target nor this need has a done_when"},
+  {"what": "need thumper: one reading of vibration gives no direction; the ball must read at several places and compare phases, i.e. move in order to sense and remember places. `approach` cannot say that, and no sense says when it is done"},
+  {"what": "need stone: a stone is not sensed until hit (the encoder shows shell speed that the pose velocity does not follow); avoiding it is a memory of places, not a turning away from a signal. The same encoder-against-pose mismatch also means the slick patch, so the sense does not tell the two apart"},
+  {"what": "need upset: slips, brushes and sideways nudges are disturbances to recover from, not things to avoid; the true statement is 'return to whatever the other needs ask after a knock', and they show on accelerometer x and encoder-against-pose as much as on gyro"},
+  {"what": "need energy: the real need is that the running sum of drive_watts stays under a budget of 3, 6, 12 or 24 J; the reserve is not a sense, so `keep drive_watts at 0` only says 'draw as little as possible' and is in conflict with every need that asks for motion. It is a limit on the other needs, not a state to reach"},
+  {"what": "order: target and thumper are alternative errands (a place given, or a thumper to find), not a sequence; `after` cannot say 'one or the other'"}
+ ]
+}
