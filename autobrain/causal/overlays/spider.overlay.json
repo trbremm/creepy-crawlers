@@ -1,0 +1,36 @@
+{
+ "format": "body-card-overlay",
+ "version": 1,
+ "name": "spider",
+ "written_by": "blind writer (body card only)",
+ "moved_by": {
+  "heading": [{"by": "steer"}, {"by": "turn_jump"}],
+  "eye": [{"by": "heading", "part": "y"}, {"by": "hub_dist", "part": "x"}],
+  "hub_dist": [{"by": "heading"}],
+  "frame_ahead": [{"by": "heading"}],
+  "outside": [{"by": "frame_ahead"}],
+  "feelers": [{"by": "heading"}, {"by": "thread"}],
+  "radii_at_hub": [{"by": "thread"}]
+ },
+ "needs": [
+  {"what": "frame", "sensed_by": "eye", "approach": true, "done_when": "outside"},
+  {"what": "hub", "sensed_by": "eye", "approach": true, "after": "frame", "done_when": "hub_dist"},
+  {"what": "spiral spacing", "keep": "feelers", "at": [0.625, 0.417], "after": "hub", "done_when": "hub_dist"}
+ ],
+ "cannot_say": [
+  {"what": "The body always glides forward (0.06 m per tick, slowed to 30% at full steer). That forward travel is the true nearest cause of change in hub_dist, frame_ahead, feelers and the eye's hub brightness, but it is neither a sense nor an action on the card. The links to heading above only say which way the glide carries the body; steer's slowing of the glide has no link."},
+  {"what": "hub_dist is moved by heading only relative to the hub's bearing (heading away from the hub raises it, toward lowers it, across leaves it). The words give no sign or 'relative to' for a link; the same holds for frame_ahead (it jumps when the ray swings past a frame corner)."},
+  {"what": "eye part x moved by hub_dist is true only while the eye shows the hub (brightness 1 - distance / 15 m). When it shows the beacon, brightness is fixed and only heading moves it. The words cannot say a link that holds for one of two things a sense reports."},
+  {"what": "Which light the eye shows (hub, or a beacon in a chosen direction) is not moved by any sense or action on the card; the beacon's direction comes from the widest gap in radii_at_hub, and there is no action that places it."},
+  {"what": "outside is a threshold on position (the convex frame crossed); frame_ahead reaching 0 is the nearest named thing, but outside does not move smoothly with it, and it only resets after turn_jump and travel back in."},
+  {"what": "thread is an event that leaves a permanent trace. feelers and radii_at_hub are moved by the accumulated traces, not by the current value of thread; the place of each trace is the body's position when it fired, which has no sense. Glue during the spiral is done by the world on crossing a radius, and radii cannot be felt, so that cause has no name."},
+  {"what": "The feelers do not feel the last 2 glue points and glue is off for the first 25 ticks of the spiral: a delay between thread and feelers that a link cannot carry."},
+  {"what": "The radii need is 'no gap between neighbouring radii wider than 36 degrees'. radii_at_hub is a growing list of angles; keep ... at ... has no target that means 'widest gap under 36 degrees', so the radii need is written only as its trips (frame, then hub)."},
+  {"what": "Repetition: frame then hub is done once per radius, about 16 times, until the gaps are small. after / done_when say order once; they cannot say 'repeat until'. So 'spiral spacing' after 'hub' really means after the last trip home."},
+  {"what": "Which direction to leave the hub (the middle of the widest gap; the first radius straight ahead along heading) cannot be said: approach names the sense, not the direction chosen within it."},
+  {"what": "done_when names a sense but not its threshold: frame is done when outside = 1; hub is done when hub_dist < 0.15 m; the spiral is done when hub_dist < 1.3 m OR outside = 1 (two senses, one need). The spiral also starts not simply after hub but when, on a last outward run, frame_ahead drops under 0.45 m."},
+  {"what": "The events tied to those moments have no word: fire thread on crossing the frame, turn_jump by pi there to go home, turn_jump by pi/2 and fire thread at the spiral's start. They are single firings at an event, not a state to keep or a thing to approach."},
+  {"what": "The 'at' for spiral spacing is computed, not on the card: a parallel thread 0.45 m to the right gives side feeler 1 - 0.45/1.2 = 0.625 and front-right feeler 1 - (0.45 / cos 50 deg)/1.2 = 0.417. feelers is a same-side pair, not an arrow, so [x, y] is borrowed: the two readings together give distance and their mismatch gives slant, which part/through (x, y, sum, difference) only half fit. On the first lap the thread is the frame, later the previous turn; the words do not tell them apart."},
+  {"what": "The spiral must never cross itself and must be wound with the hub on the left (right-handed). No word says 'never cross' or gives a handedness."}
+ ]
+}

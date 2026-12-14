@@ -1,0 +1,44 @@
+{
+ "format": "body-card-overlay",
+ "version": 1,
+ "name": "biped",
+ "written_by": "blind writer (body card only)",
+ "moved_by": {
+  "thigh": [{"by": "legs"}],
+  "knee": [{"by": "legs"}],
+  "ankle": [{"by": "legs"}],
+  "shoulder": [{"by": "arms"}],
+  "touch": [{"by": "thigh"}, {"by": "knee"}, {"by": "ankle"}, {"by": "height"}],
+  "height": [{"by": "knee"}, {"by": "thigh"}],
+  "pitch": [{"by": "legs"}, {"by": "arms", "through": "sum"}],
+  "com": [
+   {"by": "thigh", "part": "x"},
+   {"by": "pitch", "part": "x"},
+   {"by": "legs", "part": "y"},
+   {"by": "slope", "part": "y"}
+  ],
+  "x": [{"by": "com"}],
+  "slope": [{"by": "x"}]
+ },
+ "needs": [
+  {"what": "upright", "keep": "pitch", "at": 0},
+  {"what": "trunk up", "keep": "height", "at": 1.18},
+  {"what": "commanded speed", "keep": "com", "at": "speed_cmd"},
+  {"what": "mark", "sensed_by": "x", "approach": true, "optional": true}
+ ],
+ "cannot_say": [
+  {"what": "Which motors of 'legs' move which sense: thigh is moved by the two hip motors (slots 1 and 4 of the ring of six), knee by the knee motors (2, 5), ankle by the ankle motors (3, 6), each leg by its own three. 'through' offers only all, sum or difference, so the slot cannot be named."},
+  {"what": "Every link from 'legs' is a torque, so it moves the RATE of the angle (alphad, kneed, ankled, shd, pitchd), and the rate moves the angle. The rates ride with their senses and have no names of their own on the card, so 'angle moved by its rate, rate moved by motor' collapses to 'angle moved by motor'."},
+  {"what": "The links depend on touch. With a foot on the floor (stance) that leg's hip torque turns the trunk (pitch), its knee sets height, and its ankle and hip push the centre of mass (com speed); with the foot in the air (swing) the same motors only move that leg's own thigh, knee and ankle. With no foot down nothing on the card moves height or com speed: gravity does. A link that holds only while another sense is 1 cannot be written."},
+  {"what": "Each leg is its own copy: right thigh, knee and ankle decide right touch, left decide left. A pair mover acting element by element on a pair sense (not as sum, not as difference) cannot be said. Likewise only the stance leg's thigh and knee set height and com-ahead-of-ankle."},
+  {"what": "com has two different quantities as its parts: x = how far the centre of mass is ahead of each ankle (itself one number per leg), y = its forward speed. The speed moves the offset, and the offset, through gravity, moves the speed (inverted pendulum: mass ahead of the ankle falls forward faster and faster). Both are links from one part of com to the other part of com; 'through' cannot name a part of an arrow mover, so they are left out. For the same reason 'x moved by com' means only the speed part of com."},
+  {"what": "Gravity, which pulls height down, tips pitch and drives the pendulum, has no sense and no action on the card (slope reports only its tilt). The push and load of the world's extras have none either. The floor has only the 0/1 touch: no force, no heel/toe split, so where under the foot the ground pushes cannot be named, though ankle torque moves it."},
+  {"what": "slope is moved by x only in worlds where the tilt starts at some x; in the toy run it is 0 and nothing moves it. speed_cmd is moved by nothing on the card: it is set from outside."},
+  {"what": "Arms move pitch only by reaction (60 N m against a 35 kg trunk) and move the centre of mass a little by carrying 3.5 kg each; both effects are small beside the legs. Strength of a link cannot be said."},
+  {"what": "Upright is a bound, not a set point: |pitch| < 1 rad and trunk centre above 0.73 m, every tick, forever, and it outranks the others. 'keep pitch at 0' and 'keep height at 1.18' (standing height) are the nearest set points; walking legitimately leans and bobs around them. 'keep inside [lo, hi]' and 'this need is never done and comes first' cannot be said."},
+  {"what": "The speed need holds only the y part (forward speed) of com at speed_cmd; 'at' for an arrow is [x, y] or a whole sense, so tracking one part of an arrow against a one-number sense cannot be said."},
+  {"what": "The mark is a number given by the caller, not a sense on the card, so 'keep x at the mark' has no name to put after 'at'; it stays old style. Arriving means x equals the mark and then stepping in place (speed zero, still upright); no sense on the card says 'arrived', so there is no done_when, and 'then step in place' cannot be said. The mark and the commanded speed are alternatives for the same motion, not steps in an order."},
+  {"what": "Holding speed and balance needs a need the card does not list and no sense reports directly: put the next foot down ahead of the centre of mass by an amount that depends on lean and speed (com part x at touch-down). It is a value wanted only at one instant, the moment touch goes 0 to 1, and 'keep' has no 'at the moment when'."},
+  {"what": "The two legs do the same thing half a stride apart (about 190 ticks, timed by touch-down, not by a clock). 'The same link, later, on the other copy' cannot be said."}
+ ]
+}

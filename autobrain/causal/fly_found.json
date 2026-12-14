@@ -1,0 +1,28 @@
+{
+ "format": "found-numbers",
+ "version": 1,
+ "name": "fly",
+ "note": "The second kind of gene: what the lineage found, not what the body says. One number per link of the grown chain and per muscle, copied from the hand fly (fly/fly.py W; a gain school there found nothing better). A link of the chain with no number here is not wired. Signs are part of the number (L163: a port's sign is measured, not derived).",
+ "source": "fly/fly.py W defaults",
+ "wants": {
+  "flow<-e_eyeH": {"gain": 0.37, "hand_name": "GE"},
+  "vz<-e_eyeV": {"gain": 0.5, "hand_name": "GZ"},
+  "r<-e_eyeH": {"gain": 0.5, "hand_name": "GY"},
+  "tilt<-w_flow": {"gain": 1.0},
+  "halt<-w_tilt": {"gain": 1.0}
+ },
+ "own": {
+  "flow": {"gain": 1.2, "hand_name": "GF"},
+  "tilt": {"gain": 1.0},
+  "halt": {"gain": 0.04, "hand_name": "GH"},
+  "vz": {"gain": 0.6, "hand_name": "GV"},
+  "r": {"gain": 0.02, "hand_name": "GR"}
+ },
+ "muscles": {
+  "phi0<-w_halt": {"gain": -0.1, "hand_name": "KP", "clip": [-0.6, 0.6]},
+  "stroke<-w_halt": {"gain": -0.022, "hand_name": "KR", "through": "difference"},
+  "stroke<-w_vz": {"gain": 0.6, "hand_name": "KZ", "through": "sum"},
+  "yaw<-w_r": {"gain": 1.0, "hand_name": "KY", "clip": [-1, 1]}
+ },
+ "scaffold": "The wing hinge itself stays the hand formula of fly/fly.py (lift grows with the square of the stroke, so phi = PHI_HOVER sqrt((1 + KZ climb) / cos tilt); left and right stroke = phi (1 -/+ difference)). The chain says which want goes to which muscle and through sum or difference; it does not derive the square root."
+}
