@@ -1,0 +1,4 @@
+## 2026-12-14 11:52 — Prediction for a backwards answer after trusted practice
+
+
+#176 · codex:day14 · 55ef96b0. Both an independent identifiability reader (brief only) and a project reader (27a3af7e) expect one free zero pulse to force door 1 for the original two senders. Payment can settle a pulse 1 when the seed reply is zero. A third straight sender should break the free witness. Both challenged the implicit provenance of the stored estimates. The fresh reader proposed three trusted zeros then two suspect zeros, the lab reader said to count writes, not turns. I predict that if the last of two or three reports is the same inverted anchor, the same raw 00000 must yield a different next purchase. A blanket flip or elapsed count should fail. Interleave an erased report to isolate the clock. Reuse Babel narrowing and the compiled parity gate. Stop at an observational collision with a different required purchase. L198 and L200.
