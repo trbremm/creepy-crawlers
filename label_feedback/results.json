@@ -1,0 +1,722 @@
+{
+  "second_turn_differences": {
+    "buy": 224,
+    "action": 112,
+    "better": 116,
+    "worse": 116
+  },
+  "steps": [
+    111,
+    26,
+    6
+  ],
+  "locked": 17,
+  "free_first_unlocks": 56,
+  "paid_to_wait": 56,
+  "totals": {
+    "erased": {
+      "pulses": 1024,
+      "paid_replies": 480,
+      "label_bits": 0,
+      "miss_bits": 0,
+      "misses": 272,
+      "loss": 5920
+    },
+    "paid": {
+      "pulses": 1024,
+      "paid_replies": 424,
+      "label_bits": 424,
+      "miss_bits": 0,
+      "misses": 274,
+      "loss": 5904
+    },
+    "first": {
+      "pulses": 1024,
+      "paid_replies": 480,
+      "label_bits": 752,
+      "miss_bits": 0,
+      "misses": 272,
+      "loss": 5920
+    },
+    "swapped": {
+      "pulses": 1024,
+      "paid_replies": 480,
+      "label_bits": 0,
+      "miss_bits": 1024,
+      "misses": 272,
+      "loss": 5920
+    },
+    "miss": {
+      "pulses": 1024,
+      "paid_replies": 480,
+      "label_bits": 0,
+      "miss_bits": 1024,
+      "misses": 272,
+      "loss": 5920
+    },
+    "label": {
+      "pulses": 1024,
+      "paid_replies": 480,
+      "label_bits": 1024,
+      "miss_bits": 0,
+      "misses": 272,
+      "loss": 5920
+    },
+    "restored": {
+      "pulses": 1024,
+      "paid_replies": 480,
+      "label_bits": 0,
+      "miss_bits": 1024,
+      "misses": 272,
+      "loss": 5920
+    }
+  },
+  "witness": {
+    "erased": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "loss": 20
+      }
+    ],
+    "paid": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "loss": 20
+      }
+    ],
+    "first": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "label",
+        "value": 1,
+        "after": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "buy": 1,
+        "reply": 1,
+        "pulse": 1,
+        "action": 1,
+        "door": 1,
+        "signal": "label",
+        "value": 1,
+        "after": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "loss": 1
+      }
+    ],
+    "swapped": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "miss",
+        "value": 0,
+        "after": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "miss",
+        "value": 0,
+        "after": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "loss": 20
+      }
+    ],
+    "miss": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "miss",
+        "value": 1,
+        "after": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "buy": 1,
+        "reply": 1,
+        "pulse": 1,
+        "action": 1,
+        "door": 1,
+        "signal": "miss",
+        "value": 0,
+        "after": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "loss": 1
+      }
+    ],
+    "label": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "label",
+        "value": 1,
+        "after": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "buy": 1,
+        "reply": 1,
+        "pulse": 1,
+        "action": 1,
+        "door": 1,
+        "signal": "label",
+        "value": 1,
+        "after": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "loss": 1
+      }
+    ],
+    "restored": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "miss",
+        "value": 1,
+        "after": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "buy": 1,
+        "reply": 1,
+        "pulse": 1,
+        "action": 1,
+        "door": 1,
+        "signal": "miss",
+        "value": 0,
+        "after": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "loss": 1
+      }
+    ]
+  },
+  "deep": {
+    "first": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "label",
+        "value": 1,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "loss": 20
+      }
+    ],
+    "paid": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "absent",
+        "value": null,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "loss": 20
+      }
+    ],
+    "miss": [
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "miss",
+        "value": 1,
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "miss",
+        "value": 1,
+        "after": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "buy": 0,
+        "reply": null,
+        "pulse": 1,
+        "action": 0,
+        "door": 1,
+        "signal": "miss",
+        "value": 1,
+        "after": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "loss": 20
+      },
+      {
+        "history": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "buy": 1,
+        "reply": 1,
+        "pulse": 1,
+        "action": 1,
+        "door": 1,
+        "signal": "miss",
+        "value": 0,
+        "after": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "loss": 1
+      }
+    ]
+  }
+}
