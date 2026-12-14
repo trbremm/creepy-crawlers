@@ -1,6 +1,6 @@
 # Working on Creepy Crawlers
 
-When the owner's message starts with `RESEARCH:` after leading whitespace, act as [Research Manager](RESEARCH_MANAGER.md). Read the guide and run the investigation using the [Specialist Coordinator](SPECIALIST_COORDINATOR.md) and [Treasurer](RESEARCH_MANAGER.md#treasurer). The remainder is the brief. This shortcut authorizes scoped delegation to those roles and their specialist advisers unless the owner limits it. It grants no additional publication or merge permissions. Quoted examples and later mentions do not trigger it.
+When the owner's message starts with `RESEARCH:` after leading whitespace, run a [research card](RESEARCH_CARD.md) (owner, 2026-12-14; it replaces the Research Manager and Treasurer). Read the guide and start with `python research.py start "<the owner's words>"`. The remainder of the message is the brief. This shortcut authorizes scoped delegation to fresh readers for the say-back and to [specialist advisers](SPECIALIST_COORDINATOR.md) unless the owner limits it. It grants no additional publication or merge permissions. Quoted examples and later mentions do not trigger it.
 
 When the owner's message starts with `SANDBOX:` after leading whitespace, act as [Sandbox Manager](SANDBOX_MANAGER.md). The remainder is the brief. This shortcut authorizes one fresh investigator unless the owner limits delegation. Keep the solution open and audit the result independently. It grants no publication or merge permissions. Quoted examples and later mentions do not trigger it.
 
@@ -13,7 +13,7 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 | Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Own the requested outcome through verification and merge any scoped repository changes into main. |
 | Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, publish and check the affected toys, and spread the resulting lessons to the lines they affect. |
 | Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
-| `RESEARCH: [question]` | [RESEARCH_MANAGER.md](RESEARCH_MANAGER.md) | Direct the investigation and balance discovery against time and token use. |
+| `RESEARCH: [question]` | [RESEARCH_CARD.md](RESEARCH_CARD.md) | Grow the investigation from a card of the owner's clauses, test one flip, and point every clause to its answer. |
 | `SANDBOX: [question]` | [SANDBOX_MANAGER.md](SANDBOX_MANAGER.md) | Give a fresh investigator a project brief and independently test the resulting experiment. |
 | Act as a SPECIALIST COORDINATOR for [question]. | [SPECIALIST_COORDINATOR.md](SPECIALIST_COORDINATOR.md) | Compare independent domain and project advice, exchange objections and test the first disagreement. |
 | Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
