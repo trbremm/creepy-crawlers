@@ -1,0 +1,63 @@
+{
+  "xor": {
+    "tree": [
+      "nand",
+      [
+        "nand",
+        "a",
+        [
+          "nand",
+          1,
+          "b"
+        ]
+      ],
+      [
+        "nand",
+        "b",
+        [
+          "nand",
+          1,
+          "a"
+        ]
+      ]
+    ],
+    "calls": 5,
+    "first": 134,
+    "layer_end": 150,
+    "steps": 21
+  },
+  "both": {
+    "tree": [
+      "nand",
+      1,
+      [
+        "nand",
+        "a",
+        "b"
+      ]
+    ],
+    "calls": 2,
+    "first": 39,
+    "layer_end": 96,
+    "steps": 9
+  },
+  "pick": {
+    "tree": [
+      "xor",
+      "c",
+      [
+        "both",
+        "a",
+        [
+          "xor",
+          "b",
+          "c"
+        ]
+      ]
+    ],
+    "calls": 3,
+    "first": 1114,
+    "layer_end": 1947,
+    "steps": 15
+  }
+}
