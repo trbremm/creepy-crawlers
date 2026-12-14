@@ -11,7 +11,7 @@ Investigator proposal, open. `RESEARCH: Can the listener estimate whether to buy
 <!-- card -->
 | # | kind | the owner's words |
 |---|---|---|
-| 1 | keep | Can the listener estimate whether to buy seed 1 from past door outcomes without a supplied door prior? |
+| 1 | need | Can the listener estimate whether to buy seed 1 from past door outcomes without a supplied door prior? |
 <!-- /card -->
 
 Estimate a prior from past labeled doors, keeping the sender family fixed. Alternatively, ask whether the sender itself changed. Begin with stationary doors. Compare fixed mirror, empirical odds and supplied odds. Freeze the history window before testing new sequences. Predict that stale history can trigger wasteful purchases after a return to fair odds. Stop on the first purchase that increases expected loss.
