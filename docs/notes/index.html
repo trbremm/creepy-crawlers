@@ -224,6 +224,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <li><a href="#ribbon">A volume with no ends</a></li>
   <li><a href="#failed">What did not work</a></li>
   <li><a href="#how">How it is built</a></li>
+  <li><a href="#crossing">Why keep the middle?</a></li>
 </ol>
 </nav>
 
@@ -421,9 +422,20 @@ turn = np.clip(dr - dl, -1, 1)</code></pre>
 <p>Everything, including the dated lab notebook with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Start with <code>LOG.md</code> (today; earlier days in <code>log/</code>); the walking work is in <code>walk/</code>.</p>
 </section>
 
+<section class="ch" id="crossing">
+<p class="num">Chapter 14 · 14 December</p>
+<h2>Why keep the middle?</h2>
+<p>In the <a href="#halves">first crossed wires</a> experiment, we changed which legs each half of a crawler drove and watched where it went. A smaller puzzle came later. If two paths always take us to the same place, can we throw one away?</p>
+<p>Trace a thread through two crossings. You finish on the side where you started. A straight thread does the same job. If all we can do is attach another piece at the end, we can safely draw both paths as a single straight line.</p>
+<p>Now reach halfway in and put the signal on rail zero. The straight path leaves it there. The second crossing carries it to rail one. The shortcut erased the very place where we wanted to put a finger.</p>
+<div class="honest"><b>Try to fool the test.</b> In <a href="../volume/relations.html">The hidden crossing</a>, choose <b>Flip</b> instead. Both paths switch sides. Does that mean a flip can never tell two matching paths apart?</div>
+<p>Try <b>Zero first</b> and <b>Zero last</b>. Left alone, both paths always finish at zero. Flip after the signal reaches zero and it escapes to one. Flip before it gets there and the last join wipes out the change.</p>
+<p>That gave us a question to ask before replacing a part. <b>Where will we want to touch it later?</b> The toy draws the short answer below the full path and keeps the joins in the saved tree. The <a href="../journal/#crossing">count for all 120 pairs</a> comes from checking both inputs by hand-coded rules. No training was involved.</p>
+</section>
+
 <footer>
 <p>Field notes, updated as the exploration goes on. Numbers come from the result files in the repository; each claim says how many seeds it rests on. Written with Claude (Claude Code for the experiments, Claude on claude.ai as the reviewer).</p>
-<p>Last updated 2026-12-08.</p>
+<p>Last updated 2026-12-14.</p>
 </footer>
 </div>
 </body>

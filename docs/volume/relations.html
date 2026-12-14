@@ -36,13 +36,22 @@ code{overflow-wrap:anywhere}
 <main>
 <header><small>RELATION SHELF &nbsp; / &nbsp; 01</small>
 <h1>The hidden crossing</h1>
-<p>Two twists bring you home. What happens if you take hold of the thread halfway?</p></header>
+<p>Two twists bring you home. Can you spot them by changing the signal halfway?</p></header>
 <section>
 <figure>
 <div id="stage"><canvas aria-label="Two tracks through editable joins and their folded result"></canvas></div>
 <figcaption><b id="answer" aria-live="polite"></b><p id="explain"></p></figcaption>
 </figure>
 <aside>
+<article><h2>Find the twists</h2>
+<p>Choose <b>Flip</b>. Switch between these paths and watch the exit. Try <b>Force 0</b> in the same spot.</p>
+<div class="row"><label>After <select id="cut"></select></label><select aria-label="Intervention" id="edit"><option value="I">Leave alone</option><option value="X">Flip</option><option value="Z">Force 0</option><option value="H">Force 1</option></select></div>
+<div class="row"><button data-path="XX">Two twists</button><button data-path="II">Straight</button></div>
+<p>Now a join sends both tracks to zero. Can a flip survive if you move that join from before the flip to after it?</p>
+<div class="row"><button data-path="ZI">Zero first</button><button data-path="IZ">Zero last</button></div>
+<b id="exit" aria-live="polite"></b>
+<p><a href="../notes/#crossing">Why keep the middle?</a></p>
+</article>
 <article><h2>Send a signal</h2>
 <select id="world" aria-label="Interpret the rails"><option>Bit arithmetic</option><option>Beetle heading</option><option>Truth of a sentence</option></select>
 <div class="row"><button id="source"></button><button id="send">Send again ↗</button></div>
@@ -52,11 +61,6 @@ Tap a span on the wood or cycle its letter below.
 <div class="row" id="path"></div>
 <p><b>I</b> keeps a side. <b>X</b> crosses over. <b>Z</b> sends both sides to 0. <b>H</b> sends both to 1.</p>
 <div class="row"><button id="double">Double the path</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
-</article>
-<article><h2>Reach inside</h2>
-<p>Start with two Xs. Force the middle to 0 and watch the exit. Now change both Xs to Is. Where does the same signal land?</p>
-<div class="row"><label>After <select id="cut"></select></label><select aria-label="Intervention" id="edit"><option value="I">Leave alone</option><option value="X">Flip</option><option value="Z">Force 0</option><option value="H">Force 1</option></select></div>
-<p>Try a flip instead. Then put a Z on either side of the cut. Which position lets the flip through?</p>
 </article>
 <article><h2>Grow a family</h2>
 <p>Doubling copies the letters and puts a fresh cut between the twins. Change just one grandchild. The lower thread shows what the ends can tell you. Its two destinations are enough to join it to another path.</p>
@@ -88,6 +92,7 @@ function change(w,c=cut,e=edit){
 }
 function set(w,c,e){
   word=w;cut=c;edit=e
+  for(const button of presets)button.setAttribute('aria-pressed',button.dataset.path===word)
   $('edit').value=e
   $('cut').replaceChildren(...Array.from({length:w.length-1},(_,i)=>new Option(i+1,i+1)))
   $('cut').value=c
@@ -105,6 +110,7 @@ function cycle(i){change(word.slice(0,i)+kinds[(kinds.indexOf(word[i])+1)%4]+wor
 function refresh(){
   const t=tree(word), result=fold(t), domain=$('world').selectedIndex, n=names[domain]
   $('source').textContent='Start at '+n[bit]+' ⇄'
+  $('exit').textContent='Start '+n[bit]+' → exit '+n[result[bit]]
   $('answer').textContent=n[bit]+' → '+n[result[bit]]+'   ·   '+(result[0]===result[1]?'The start is lost.':'The start can be recovered.')
   $('explain').textContent='Rail 0 ends at '+result[0]+'. Rail 1 ends at '+result[1]+'. '+(word.length>2?'Each arch holds a smaller path.':'')
   $('reading').textContent=(domain===0?'Modulo two. ':domain===1?'One axis. ':'Start with “the lamp is lit”. ')+[...t.flat(Infinity)].map(k=>verbs[domain][kinds.indexOf(k)]).join(' → ')
@@ -172,6 +178,8 @@ canvas.onclick=e=>{
   if(i===cut)change(word,cut,kinds[(kinds.indexOf(edit)+1)%4])
   else cycle(i>cut?i-1:i)
 }
+const presets=document.querySelectorAll('button[data-path]')
+for(const button of presets)button.onclick=()=>change(button.dataset.path,1,edit)
 $('source').onclick=()=>{bit=1-bit;refresh()}
 $('send').onclick=$('world').onchange=refresh
 $('edit').onchange=$('cut').onchange=()=>change(word,+$('cut').value,$('edit').value)
