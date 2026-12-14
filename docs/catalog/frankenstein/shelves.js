@@ -11052,6 +11052,78 @@ const FRANKENSTEIN = {
    "weights": "library/parts/override_field_s3.pt"
   },
   {
+   "id": "range_avg_ring_s1",
+   "declared": "range_avg_ring_s1",
+   "job": "range",
+   "label": "Estimate distance",
+   "shelf": "senses",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": false,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "dip (arrow x)",
+    "fields": [
+     "rectified parallax (D, 0) from hopper/peer.py"
+    ],
+    "outputs": [
+     "range code c = (d - 6 m) / 5 m"
+    ]
+   },
+   "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/range_avg_ring_s1.json",
+   "weights": "library/parts/range_avg_ring_s1.pt"
+  },
+  {
+   "id": "range_avg_ring_s3",
+   "declared": "range_avg_ring_s3",
+   "job": "range",
+   "label": "Estimate distance",
+   "shelf": "senses",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": false,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "dip (arrow x)",
+    "fields": [
+     "rectified parallax (D, 0) from hopper/peer.py"
+    ],
+    "outputs": [
+     "range code c = (d - 6 m) / 5 m"
+    ]
+   },
+   "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/range_avg_ring_s3.json",
+   "weights": "library/parts/range_avg_ring_s3.pt"
+  },
+  {
    "id": "range_avg_v1_s1",
    "declared": "range_avg_v1_s1",
    "job": "range",
