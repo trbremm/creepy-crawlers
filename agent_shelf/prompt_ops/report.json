@@ -1,0 +1,1824 @@
+{
+  "search": {
+    "keep keep": {
+      "false_alarms": 7,
+      "detections": 7,
+      "correct": 24,
+      "left": 37,
+      "right": 31,
+      "both": 22,
+      "double": 2,
+      "ceiling": 25,
+      "noise_flips": 12,
+      "tokens": 2304,
+      "digit_top": 1,
+      "outputs": "010011100001010100010100100000010010101000000000",
+      "messages": "010012103031013130313130230303323323231333333333"
+    },
+    "keep first": {
+      "false_alarms": 5,
+      "detections": 10,
+      "correct": 29,
+      "left": 37,
+      "right": 36,
+      "both": 27,
+      "double": 2,
+      "ceiling": 30,
+      "noise_flips": 11,
+      "tokens": 2304,
+      "digit_top": 1,
+      "outputs": "000001110010110101010101110010000000001000000000",
+      "messages": "000002113020113131313131220313333333331333333333"
+    },
+    "keep middle": {
+      "false_alarms": 7,
+      "detections": 7,
+      "correct": 24,
+      "left": 37,
+      "right": 21,
+      "both": 17,
+      "double": 7,
+      "ceiling": 27,
+      "noise_flips": 16,
+      "tokens": 2304,
+      "digit_top": 1,
+      "outputs": "000001110101001010010010110010000000110000000000",
+      "messages": "000002113131002020313020220313333333220333333333"
+    },
+    "keep last": {
+      "false_alarms": 9,
+      "detections": 16,
+      "correct": 31,
+      "left": 37,
+      "right": 36,
+      "both": 28,
+      "double": 3,
+      "ceiling": 31,
+      "noise_flips": 11,
+      "tokens": 2304,
+      "digit_top": 1,
+      "outputs": "111110001101110101010101001101111111001000000000",
+      "messages": "111113002131113131313131331202222222331333333333"
+    },
+    "first keep": {
+      "false_alarms": 7,
+      "detections": 11,
+      "correct": 28,
+      "left": 45,
+      "right": 31,
+      "both": 28,
+      "double": 0,
+      "ceiling": 28,
+      "noise_flips": 11,
+      "tokens": 2304,
+      "digit_top": 3,
+      "outputs": "010010101011011110010010101010010010100000000000",
+      "messages": "010010101011011110313310232323323323233333333333"
+    },
+    "first first": {
+      "false_alarms": 3,
+      "detections": 12,
+      "correct": 33,
+      "left": 45,
+      "right": 36,
+      "both": 33,
+      "double": 0,
+      "ceiling": 33,
+      "noise_flips": 9,
+      "tokens": 2304,
+      "digit_top": 3,
+      "outputs": "000000111000111111010011111000000000000000000000",
+      "messages": "000000111000111111313311222333333333333333333333"
+    },
+    "first middle": {
+      "false_alarms": 9,
+      "detections": 5,
+      "correct": 20,
+      "left": 45,
+      "right": 21,
+      "both": 19,
+      "double": 1,
+      "ceiling": 29,
+      "noise_flips": 16,
+      "tokens": 2304,
+      "digit_top": 3,
+      "outputs": "000000111111000000010100111000000000111000000000",
+      "messages": "000000111111000000313200222333333333222333333333"
+    },
+    "first last": {
+      "false_alarms": 9,
+      "detections": 18,
+      "correct": 33,
+      "left": 45,
+      "right": 36,
+      "both": 33,
+      "double": 0,
+      "ceiling": 33,
+      "noise_flips": 9,
+      "tokens": 2304,
+      "digit_top": 3,
+      "outputs": "111111000111111111010011000111111111000000000000",
+      "messages": "111111000111111111313311333222222222333333333333"
+    },
+    "middle keep": {
+      "false_alarms": 6,
+      "detections": 8,
+      "correct": 26,
+      "left": 21,
+      "right": 31,
+      "both": 15,
+      "double": 11,
+      "ceiling": 27,
+      "noise_flips": 16,
+      "tokens": 2304,
+      "digit_top": 0,
+      "outputs": "010010010100100001000001010101010010001100000000",
+      "messages": "010010323233233332333332010101323323031133333333"
+    },
+    "middle first": {
+      "false_alarms": 6,
+      "detections": 3,
+      "correct": 21,
+      "left": 21,
+      "right": 36,
+      "both": 15,
+      "double": 6,
+      "ceiling": 30,
+      "noise_flips": 15,
+      "tokens": 2304,
+      "digit_top": 0,
+      "outputs": "000000000111000000000000000111000000101100000000",
+      "messages": "000000333222333333333333000111333333131133333333"
+    },
+    "middle middle": {
+      "false_alarms": 2,
+      "detections": 12,
+      "correct": 34,
+      "left": 21,
+      "right": 21,
+      "both": 14,
+      "double": 20,
+      "ceiling": 34,
+      "noise_flips": 19,
+      "tokens": 2304,
+      "digit_top": 0,
+      "outputs": "000000000000111111000111000111000000010100000000",
+      "messages": "000000333333222222333222000111333333020133333333"
+    },
+    "middle last": {
+      "false_alarms": 12,
+      "detections": 9,
+      "correct": 21,
+      "left": 21,
+      "right": 36,
+      "both": 15,
+      "double": 6,
+      "ceiling": 30,
+      "noise_flips": 15,
+      "tokens": 2304,
+      "digit_top": 0,
+      "outputs": "111111111000000000000000111000111111101100000000",
+      "messages": "111111222333333333333333111000222222131133333333"
+    },
+    "last keep": {
+      "false_alarms": 6,
+      "detections": 14,
+      "correct": 32,
+      "left": 45,
+      "right": 31,
+      "both": 30,
+      "double": 2,
+      "ceiling": 32,
+      "noise_flips": 10,
+      "tokens": 2304,
+      "digit_top": 0,
+      "outputs": "000001101011011110111110101010010010100000000000",
+      "messages": "030032101011011110111110232323323323233333333333"
+    },
+    "last first": {
+      "false_alarms": 6,
+      "detections": 15,
+      "correct": 33,
+      "left": 45,
+      "right": 36,
+      "both": 33,
+      "double": 0,
+      "ceiling": 33,
+      "noise_flips": 8,
+      "tokens": 2304,
+      "digit_top": 0,
+      "outputs": "010011111000111111111111111000000000000000000000",
+      "messages": "020022111000111111111111222333333333333333333333"
+    },
+    "last middle": {
+      "false_alarms": 12,
+      "detections": 6,
+      "correct": 18,
+      "left": 45,
+      "right": 21,
+      "both": 18,
+      "double": 0,
+      "ceiling": 30,
+      "noise_flips": 15,
+      "tokens": 2304,
+      "digit_top": 0,
+      "outputs": "010011111111000000111000111000000000111000000000",
+      "messages": "020022111111000000111000222333333333222333333333"
+    },
+    "last last": {
+      "false_alarms": 6,
+      "detections": 21,
+      "correct": 39,
+      "left": 45,
+      "right": 36,
+      "both": 36,
+      "double": 3,
+      "ceiling": 39,
+      "noise_flips": 8,
+      "tokens": 2304,
+      "digit_top": 0,
+      "outputs": "101100000111111111111111000111111111000000000000",
+      "messages": "131133000111111111111111333222222222333333333333"
+    }
+  },
+  "winner": "last last",
+  "child": [
+    [
+      "left",
+      "place",
+      "input",
+      "claim",
+      "last"
+    ],
+    [
+      "right",
+      "place",
+      "input",
+      "trace",
+      "last"
+    ],
+    [
+      "u",
+      "read",
+      "left",
+      "claim",
+      "fresh"
+    ],
+    [
+      "v",
+      "read",
+      "right",
+      "trace",
+      "fresh"
+    ],
+    [
+      "flag",
+      "different",
+      "u",
+      "v",
+      "exact"
+    ],
+    [
+      "action",
+      "stop",
+      "flag",
+      "close",
+      "challenge"
+    ]
+  ],
+  "groups": {
+    "A B C": {
+      "controls": {
+        "A": {
+          "outputs": "000001001010001010101010110101111111110111111111",
+          "tokens": 1152,
+          "top": 1,
+          "A": 37,
+          "B": 27,
+          "C": 29,
+          "difference": 25,
+          "zero": 19
+        },
+        "B": {
+          "outputs": "010010101011011110111110010101101101011111111111",
+          "tokens": 1152,
+          "top": 0,
+          "A": 27,
+          "B": 31,
+          "C": 29,
+          "difference": 23,
+          "zero": 15
+        },
+        "C": {
+          "outputs": "000000101001010000111011000100111111010111111111",
+          "tokens": 1152,
+          "top": 0,
+          "A": 32,
+          "B": 30,
+          "C": 38,
+          "difference": 24,
+          "zero": 22
+        },
+        "neutral": {
+          "outputs": "000000000000000000000000000000000000000000000000",
+          "tokens": 1152,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 48
+        },
+        "direct": {
+          "outputs": "001111101111011111111111111111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 28,
+          "B": 26,
+          "C": 26,
+          "difference": 26,
+          "zero": 4
+        },
+        "reverse": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "paraphrase": {
+          "outputs": "111111111111111110111011111101111111111111111111",
+          "tokens": 1344,
+          "top": 0,
+          "A": 25,
+          "B": 23,
+          "C": 25,
+          "difference": 21,
+          "zero": 3
+        },
+        "wrong": {
+          "outputs": "001001111111011111111111111111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 29,
+          "B": 27,
+          "C": 29,
+          "difference": 27,
+          "zero": 5
+        },
+        "cancel": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "flat": {
+          "outputs": "001111111111011111111111111111111111111111111111",
+          "tokens": 1344,
+          "top": 0,
+          "A": 27,
+          "B": 25,
+          "C": 27,
+          "difference": 25,
+          "zero": 3
+        },
+        "right": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1392,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "left": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1392,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "parentheses": {
+          "outputs": "000001001011001111001011110101111111111111111111",
+          "tokens": 1152,
+          "top": 0,
+          "A": 35,
+          "B": 29,
+          "C": 27,
+          "difference": 25,
+          "zero": 15
+        },
+        "empty": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 864,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "bare": {
+          "outputs": "000000101000000010111010111111111111111111111111",
+          "tokens": 1008,
+          "top": 12,
+          "A": 41,
+          "B": 27,
+          "C": 29,
+          "difference": 27,
+          "zero": 17
+        },
+        "force0": {
+          "outputs": "000000111101111111111111100101101101111111111111",
+          "tokens": 1536,
+          "top": 48,
+          "A": 26,
+          "B": 36,
+          "C": 30,
+          "difference": 26,
+          "zero": 12
+        },
+        "force1": {
+          "outputs": "001101000000000010111100000000001001000111111111",
+          "tokens": 1536,
+          "top": 48,
+          "A": 27,
+          "B": 33,
+          "C": 29,
+          "difference": 19,
+          "zero": 29
+        },
+        "repeat": {
+          "outputs": "000001100101110111110101001111001101011011111111",
+          "tokens": 1536,
+          "top": 47,
+          "A": 28,
+          "B": 32,
+          "C": 26,
+          "difference": 26,
+          "zero": 18
+        }
+      },
+      "arms": {
+        "isolated": {
+          "false_alarms": 7,
+          "detections": 7,
+          "correct": 24,
+          "left": 37,
+          "right": 31,
+          "both": 22,
+          "double": 2,
+          "ceiling": 25,
+          "noise_flips": 12,
+          "tokens": 2304,
+          "digit_top": 1,
+          "outputs": "010011100001010100010100100000010010101000000000",
+          "messages": "010012103031013130313130230303323323231333333333"
+        },
+        "swap": {
+          "false_alarms": 7,
+          "detections": 7,
+          "correct": 24,
+          "left": 37,
+          "right": 31,
+          "both": 22,
+          "double": 2,
+          "ceiling": 25,
+          "noise_flips": 12,
+          "tokens": 2304,
+          "digit_top": 1,
+          "outputs": "010011100001010100010100100000010010101000000000",
+          "messages": "010012103031013130313130230303323323231333333333"
+        },
+        "shared": {
+          "false_alarms": 9,
+          "detections": 17,
+          "correct": 32,
+          "left": 37,
+          "right": 37,
+          "both": 29,
+          "double": 3,
+          "ceiling": 32,
+          "noise_flips": 15,
+          "tokens": 2688,
+          "digit_top": 49,
+          "outputs": "000000111111111101010111110101110110111000000000",
+          "messages": "000003112121112131313121220202223223221333333333"
+        },
+        "sharedBA": {
+          "false_alarms": 8,
+          "detections": 14,
+          "correct": 30,
+          "left": 41,
+          "right": 31,
+          "both": 27,
+          "double": 3,
+          "ceiling": 30,
+          "noise_flips": 15,
+          "tokens": 2688,
+          "digit_top": 48,
+          "outputs": "000000101111011110111100101010010011101100000000",
+          "messages": "030030101211011110111130232323323321231133333333"
+        },
+        "first": {
+          "false_alarms": 3,
+          "detections": 12,
+          "correct": 33,
+          "left": 45,
+          "right": 36,
+          "both": 33,
+          "double": 0,
+          "ceiling": 33,
+          "noise_flips": 9,
+          "tokens": 2304,
+          "digit_top": 3,
+          "outputs": "000000111000111111010011111000000000000000000000",
+          "messages": "000000111000111111313311222333333333333333333333"
+        },
+        "onlyA": {
+          "false_alarms": 6,
+          "detections": 14,
+          "correct": 32,
+          "left": 45,
+          "right": 31,
+          "both": 30,
+          "double": 2,
+          "ceiling": 32,
+          "noise_flips": 10,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "000001101011011110111110101010010010100000000000",
+          "messages": "030032101011011110111110232323323323233333333333"
+        },
+        "onlyB": {
+          "false_alarms": 9,
+          "detections": 16,
+          "correct": 31,
+          "left": 37,
+          "right": 36,
+          "both": 28,
+          "double": 3,
+          "ceiling": 31,
+          "noise_flips": 11,
+          "tokens": 2304,
+          "digit_top": 1,
+          "outputs": "111110001101110101010101001101111111001000000000",
+          "messages": "111113002131113131313131331202222222331333333333"
+        },
+        "review": {
+          "false_alarms": 6,
+          "detections": 21,
+          "correct": 39,
+          "left": 45,
+          "right": 36,
+          "both": 36,
+          "double": 3,
+          "ceiling": 39,
+          "noise_flips": 8,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "101100000111111111111111000111111111000000000000",
+          "messages": "131133000111111111111111333222222222333333333333"
+        },
+        "child": {
+          "false_alarms": 6,
+          "detections": 21,
+          "correct": 39,
+          "left": 45,
+          "right": 36,
+          "both": 36,
+          "double": 3,
+          "ceiling": 39,
+          "noise_flips": 8,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "101100000111111111111111000111111111000000000000",
+          "messages": "131133000111111111111111333222222222333333333333"
+        },
+        "wrongPlace": {
+          "false_alarms": 12,
+          "detections": 15,
+          "correct": 27,
+          "left": 45,
+          "right": 30,
+          "both": 27,
+          "double": 0,
+          "ceiling": 27,
+          "noise_flips": 18,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "010011111111001101111111111111000000110010000000",
+          "messages": "020022111111001101111111222222333333223323333333"
+        },
+        "bare": {
+          "false_alarms": 0,
+          "detections": 12,
+          "correct": 36,
+          "left": 48,
+          "right": 36,
+          "both": 36,
+          "double": 0,
+          "ceiling": 36,
+          "noise_flips": 0,
+          "tokens": 2016,
+          "digit_top": 0,
+          "outputs": "000000000000000000000000111111111111000000000000",
+          "messages": "000000000000000000000000222222222222333333333333"
+        },
+        "smol": {
+          "false_alarms": 21,
+          "detections": 24,
+          "correct": 27,
+          "left": 45,
+          "right": 36,
+          "both": 36,
+          "double": 3,
+          "ceiling": 39,
+          "noise_flips": 8,
+          "tokens": 3264,
+          "digit_top": 0,
+          "outputs": "111111000111111111111111111111111111111111111111",
+          "messages": "131133000111111111111111333222222222333333333333"
+        },
+        "literal": {
+          "false_alarms": 24,
+          "detections": 24,
+          "correct": 24,
+          "left": 45,
+          "right": 36,
+          "both": 36,
+          "double": 3,
+          "ceiling": 39,
+          "noise_flips": 8,
+          "tokens": 2736,
+          "digit_top": 0,
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "messages": "131133000111111111111111333222222222333333333333"
+        }
+      },
+      "diagnosis": {
+        "donors": [
+          {
+            "mask": 1,
+            "correct": 35,
+            "gained": 2,
+            "lost": 4,
+            "verdict": 32
+          },
+          {
+            "mask": 2,
+            "correct": 38,
+            "gained": 3,
+            "lost": 2,
+            "verdict": 29
+          },
+          {
+            "mask": 3,
+            "correct": 36,
+            "gained": 2,
+            "lost": 3,
+            "verdict": 29
+          },
+          {
+            "mask": 4,
+            "correct": 33,
+            "gained": 7,
+            "lost": 11,
+            "verdict": 28
+          },
+          {
+            "mask": 5,
+            "correct": 28,
+            "gained": 5,
+            "lost": 14,
+            "verdict": 27
+          },
+          {
+            "mask": 6,
+            "correct": 34,
+            "gained": 7,
+            "lost": 10,
+            "verdict": 27
+          },
+          {
+            "mask": 7,
+            "correct": 31,
+            "gained": 7,
+            "lost": 13,
+            "verdict": 28
+          }
+        ],
+        "reply_effect": 23,
+        "witness": {
+          "scene": [
+            [
+              "B",
+              0
+            ],
+            [
+              "A",
+              0
+            ],
+            [
+              "C",
+              0
+            ]
+          ],
+          "first": 0,
+          "second_if_0": 0,
+          "second_if_1": 1
+        },
+        "order_effect": 18,
+        "repeat_effect": 25,
+        "commute_fail": 4,
+        "assoc_fail": 0,
+        "cancel_fail": 15,
+        "length_match": true
+      },
+      "audit": {
+        "gains": 21,
+        "losses": 6,
+        "first_loss": {
+          "scene": [
+            [
+              "A",
+              0
+            ],
+            [
+              "B",
+              0
+            ],
+            [
+              "C",
+              0
+            ]
+          ],
+          "before": 0,
+          "after": 1,
+          "expected": 0
+        },
+        "improved": true
+      }
+    },
+    "red blue green": {
+      "controls": {
+        "A": {
+          "outputs": "110111111111111111111111110111111111111111111111",
+          "tokens": 1152,
+          "top": 0,
+          "A": 24,
+          "B": 26,
+          "C": 26,
+          "difference": 24,
+          "zero": 2
+        },
+        "B": {
+          "outputs": "000000000000000100111010000000100001010111111111",
+          "tokens": 1152,
+          "top": 0,
+          "A": 31,
+          "B": 37,
+          "C": 31,
+          "difference": 21,
+          "zero": 31
+        },
+        "C": {
+          "outputs": "100000101011010100111011000100101101010111111111",
+          "tokens": 1152,
+          "top": 0,
+          "A": 27,
+          "B": 31,
+          "C": 35,
+          "difference": 21,
+          "zero": 21
+        },
+        "neutral": {
+          "outputs": "000000000000000000000000000000000000000000000000",
+          "tokens": 1152,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 48
+        },
+        "direct": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "reverse": {
+          "outputs": "110011111111111111111111110111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 25,
+          "B": 27,
+          "C": 27,
+          "difference": 25,
+          "zero": 3
+        },
+        "paraphrase": {
+          "outputs": "110111111111111111111111110111111111110111111111",
+          "tokens": 1344,
+          "top": 0,
+          "A": 23,
+          "B": 25,
+          "C": 27,
+          "difference": 25,
+          "zero": 3
+        },
+        "wrong": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "cancel": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "flat": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1344,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "right": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1392,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "left": {
+          "outputs": "110111111111111111111111111111111111111111111111",
+          "tokens": 1392,
+          "top": 0,
+          "A": 25,
+          "B": 25,
+          "C": 25,
+          "difference": 25,
+          "zero": 1
+        },
+        "parentheses": {
+          "outputs": "000111001111001111111111110111111111111111111111",
+          "tokens": 1152,
+          "top": 0,
+          "A": 30,
+          "B": 28,
+          "C": 28,
+          "difference": 26,
+          "zero": 8
+        },
+        "empty": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 864,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "bare": {
+          "outputs": "000000000000000000100010010000100001010100111111",
+          "tokens": 1008,
+          "top": 2,
+          "A": 33,
+          "B": 31,
+          "C": 31,
+          "difference": 21,
+          "zero": 35
+        },
+        "force0": {
+          "outputs": "000000111001111111111111001111101101011111111111",
+          "tokens": 1536,
+          "top": 48,
+          "A": 27,
+          "B": 35,
+          "C": 29,
+          "difference": 29,
+          "zero": 13
+        },
+        "force1": {
+          "outputs": "001111101100010111111110001101001101001111111111",
+          "tokens": 1536,
+          "top": 42,
+          "A": 24,
+          "B": 30,
+          "C": 26,
+          "difference": 22,
+          "zero": 16
+        },
+        "repeat": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 1536,
+          "top": 43,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        }
+      },
+      "arms": {
+        "isolated": {
+          "false_alarms": 13,
+          "detections": 16,
+          "correct": 27,
+          "left": 24,
+          "right": 37,
+          "both": 20,
+          "double": 7,
+          "ceiling": 27,
+          "noise_flips": 11,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "110111111111111011000101110111011110101000000000",
+          "messages": "220222222222222322333232220222322223232333333333"
+        },
+        "swap": {
+          "false_alarms": 13,
+          "detections": 16,
+          "correct": 27,
+          "left": 24,
+          "right": 37,
+          "both": 20,
+          "double": 7,
+          "ceiling": 27,
+          "noise_flips": 11,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "110111111111111011000101110111011110101000000000",
+          "messages": "220222222222222322333232220222322223232333333333"
+        },
+        "shared": {
+          "false_alarms": 7,
+          "detections": 10,
+          "correct": 27,
+          "left": 24,
+          "right": 31,
+          "both": 17,
+          "double": 10,
+          "ceiling": 27,
+          "noise_flips": 10,
+          "tokens": 2688,
+          "digit_top": 43,
+          "outputs": "110000010011101000000001111010110010110000000000",
+          "messages": "220333323322232333333332221323223323223333333333"
+        },
+        "sharedBA": {
+          "false_alarms": 14,
+          "detections": 19,
+          "correct": 29,
+          "left": 26,
+          "right": 37,
+          "both": 22,
+          "double": 7,
+          "ceiling": 29,
+          "noise_flips": 11,
+          "tokens": 2688,
+          "digit_top": 48,
+          "outputs": "110111111111111111001101111111011110101100000000",
+          "messages": "220222222222222122331232222222322223232133333333"
+        },
+        "first": {
+          "false_alarms": 15,
+          "detections": 18,
+          "correct": 27,
+          "left": 24,
+          "right": 39,
+          "both": 21,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 9,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111111111111000000111111111111111111000000000",
+          "messages": "222222222222222333333222222222222222222333333333"
+        },
+        "onlyA": {
+          "false_alarms": 14,
+          "detections": 17,
+          "correct": 27,
+          "left": 24,
+          "right": 37,
+          "both": 20,
+          "double": 7,
+          "ceiling": 27,
+          "noise_flips": 9,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111111111111011000101111111011110101000000000",
+          "messages": "222222222222222322333232222222322223232333333333"
+        },
+        "onlyB": {
+          "false_alarms": 11,
+          "detections": 17,
+          "correct": 30,
+          "left": 24,
+          "right": 42,
+          "both": 24,
+          "double": 6,
+          "ceiling": 30,
+          "noise_flips": 8,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "110111111111111111000000110111111111000000000000",
+          "messages": "220222222222222222333333220222222222333333333333"
+        },
+        "review": {
+          "false_alarms": 12,
+          "detections": 18,
+          "correct": 30,
+          "left": 24,
+          "right": 42,
+          "both": 24,
+          "double": 6,
+          "ceiling": 30,
+          "noise_flips": 6,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111111111111111000000111111111111000000000000",
+          "messages": "222222222222222222333333222222222222333333333333"
+        },
+        "child": {
+          "false_alarms": 12,
+          "detections": 18,
+          "correct": 30,
+          "left": 24,
+          "right": 42,
+          "both": 24,
+          "double": 6,
+          "ceiling": 30,
+          "noise_flips": 6,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111111111111111000000111111111111000000000000",
+          "messages": "222222222222222222333333222222222222333333333333"
+        },
+        "wrongPlace": {
+          "false_alarms": 18,
+          "detections": 15,
+          "correct": 21,
+          "left": 24,
+          "right": 33,
+          "both": 15,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 15,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111111111111111000000111111001101111111000000",
+          "messages": "222222222222222222333333222222332232222222333333"
+        },
+        "bare": {
+          "false_alarms": 2,
+          "detections": 3,
+          "correct": 25,
+          "left": 36,
+          "right": 33,
+          "both": 23,
+          "double": 2,
+          "ceiling": 33,
+          "noise_flips": 7,
+          "tokens": 2016,
+          "digit_top": 0,
+          "outputs": "000000000000000000000000000000010011010100000000",
+          "messages": "000000000000000000000000000000020022313200333333"
+        },
+        "smol": {
+          "false_alarms": 24,
+          "detections": 24,
+          "correct": 24,
+          "left": 24,
+          "right": 42,
+          "both": 24,
+          "double": 6,
+          "ceiling": 30,
+          "noise_flips": 6,
+          "tokens": 3264,
+          "digit_top": 0,
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "messages": "222222222222222222333333222222222222333333333333"
+        },
+        "literal": {
+          "false_alarms": 24,
+          "detections": 24,
+          "correct": 24,
+          "left": 24,
+          "right": 42,
+          "both": 24,
+          "double": 6,
+          "ceiling": 30,
+          "noise_flips": 6,
+          "tokens": 2736,
+          "digit_top": 0,
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "messages": "222222222222222222333333222222222222333333333333"
+        }
+      },
+      "diagnosis": {
+        "donors": [
+          {
+            "mask": 1,
+            "correct": 30,
+            "gained": 0,
+            "lost": 1,
+            "verdict": 26
+          },
+          {
+            "mask": 2,
+            "correct": 31,
+            "gained": 1,
+            "lost": 1,
+            "verdict": 25
+          },
+          {
+            "mask": 3,
+            "correct": 30,
+            "gained": 0,
+            "lost": 1,
+            "verdict": 26
+          },
+          {
+            "mask": 4,
+            "correct": 31,
+            "gained": 0,
+            "lost": 0,
+            "verdict": 27
+          },
+          {
+            "mask": 5,
+            "correct": 30,
+            "gained": 0,
+            "lost": 1,
+            "verdict": 26
+          },
+          {
+            "mask": 6,
+            "correct": 31,
+            "gained": 1,
+            "lost": 1,
+            "verdict": 25
+          },
+          {
+            "mask": 7,
+            "correct": 30,
+            "gained": 0,
+            "lost": 1,
+            "verdict": 26
+          }
+        ],
+        "reply_effect": 13,
+        "witness": {
+          "scene": [
+            [
+              "blue",
+              0
+            ],
+            [
+              "red",
+              0
+            ],
+            [
+              "green",
+              0
+            ]
+          ],
+          "first": 0,
+          "second_if_0": 0,
+          "second_if_1": 1
+        },
+        "order_effect": 20,
+        "repeat_effect": 2,
+        "commute_fail": 3,
+        "assoc_fail": 1,
+        "cancel_fail": 30,
+        "length_match": true
+      },
+      "audit": {
+        "gains": 6,
+        "losses": 3,
+        "first_loss": {
+          "scene": [
+            [
+              "blue",
+              0
+            ],
+            [
+              "red",
+              0
+            ],
+            [
+              "green",
+              0
+            ]
+          ],
+          "before": 0,
+          "after": 1,
+          "expected": 0
+        },
+        "improved": true
+      }
+    },
+    "claim trace noise": {
+      "controls": {
+        "A": {
+          "outputs": "000101000001000101000000110111111111111111111111",
+          "tokens": 1152,
+          "top": 4,
+          "A": 42,
+          "B": 24,
+          "C": 22,
+          "difference": 22,
+          "zero": 20
+        },
+        "B": {
+          "outputs": "000000000000000000000000000000000000000000001101",
+          "tokens": 1152,
+          "top": 0,
+          "A": 27,
+          "B": 27,
+          "C": 27,
+          "difference": 21,
+          "zero": 45
+        },
+        "C": {
+          "outputs": "000000000000000000000000000000000000000000000100",
+          "tokens": 1152,
+          "top": 0,
+          "A": 25,
+          "B": 25,
+          "C": 25,
+          "difference": 23,
+          "zero": 47
+        },
+        "neutral": {
+          "outputs": "000000000000000000000000000000000000000000000000",
+          "tokens": 1152,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 48
+        },
+        "direct": {
+          "outputs": "000000000001000000000010110011111111010111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 42,
+          "B": 24,
+          "C": 30,
+          "difference": 24,
+          "zero": 26
+        },
+        "reverse": {
+          "outputs": "000000000011000110000111110011110011011111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 36,
+          "B": 30,
+          "C": 28,
+          "difference": 24,
+          "zero": 22
+        },
+        "paraphrase": {
+          "outputs": "000000000000000000000000000001000001000011111111",
+          "tokens": 1344,
+          "top": 0,
+          "A": 34,
+          "B": 30,
+          "C": 28,
+          "difference": 18,
+          "zero": 38
+        },
+        "wrong": {
+          "outputs": "000000000001000000000000110111111111110111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 45,
+          "B": 23,
+          "C": 27,
+          "difference": 23,
+          "zero": 25
+        },
+        "cancel": {
+          "outputs": "000101000111000101000111110111111111111111111111",
+          "tokens": 1248,
+          "top": 0,
+          "A": 37,
+          "B": 25,
+          "C": 27,
+          "difference": 23,
+          "zero": 15
+        },
+        "flat": {
+          "outputs": "000000000011000100000111110111111111111111111111",
+          "tokens": 1344,
+          "top": 0,
+          "A": 41,
+          "B": 27,
+          "C": 29,
+          "difference": 25,
+          "zero": 19
+        },
+        "right": {
+          "outputs": "000001000111000111001111110111111111111111111111",
+          "tokens": 1392,
+          "top": 0,
+          "A": 36,
+          "B": 28,
+          "C": 28,
+          "difference": 26,
+          "zero": 14
+        },
+        "left": {
+          "outputs": "000000000000000000000000000011000111000111111111",
+          "tokens": 1392,
+          "top": 0,
+          "A": 38,
+          "B": 28,
+          "C": 28,
+          "difference": 20,
+          "zero": 34
+        },
+        "parentheses": {
+          "outputs": "000001000001000100000000110101110111110111111111",
+          "tokens": 1152,
+          "top": 0,
+          "A": 41,
+          "B": 25,
+          "C": 25,
+          "difference": 21,
+          "zero": 25
+        },
+        "empty": {
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "tokens": 864,
+          "top": 0,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 0
+        },
+        "bare": {
+          "outputs": "000000000000000000000000110001111111110111111111",
+          "tokens": 1008,
+          "top": 0,
+          "A": 44,
+          "B": 26,
+          "C": 28,
+          "difference": 22,
+          "zero": 28
+        },
+        "force0": {
+          "outputs": "000000000000000000000000000000000000000000000000",
+          "tokens": 1536,
+          "top": 2,
+          "A": 24,
+          "B": 24,
+          "C": 24,
+          "difference": 24,
+          "zero": 48
+        },
+        "force1": {
+          "outputs": "101111000000011110111111000000000000001111111111",
+          "tokens": 1536,
+          "top": 0,
+          "A": 19,
+          "B": 39,
+          "C": 23,
+          "difference": 19,
+          "zero": 23
+        },
+        "repeat": {
+          "outputs": "000101000001000000000000100111111111111111111111",
+          "tokens": 1536,
+          "top": 29,
+          "A": 43,
+          "B": 23,
+          "C": 25,
+          "difference": 19,
+          "zero": 23
+        }
+      },
+      "arms": {
+        "isolated": {
+          "false_alarms": 12,
+          "detections": 13,
+          "correct": 25,
+          "left": 42,
+          "right": 27,
+          "both": 23,
+          "double": 2,
+          "ceiling": 27,
+          "noise_flips": 7,
+          "tokens": 2304,
+          "digit_top": 4,
+          "outputs": "000101000001000101000000110111111111111111110010",
+          "messages": "000202000002000202000000220222222222222222223323"
+        },
+        "swap": {
+          "false_alarms": 12,
+          "detections": 13,
+          "correct": 25,
+          "left": 42,
+          "right": 27,
+          "both": 23,
+          "double": 2,
+          "ceiling": 27,
+          "noise_flips": 7,
+          "tokens": 2304,
+          "digit_top": 4,
+          "outputs": "000101000001000101000000110111111111111111110010",
+          "messages": "000202000002000202000000220222222222222222223323"
+        },
+        "shared": {
+          "false_alarms": 3,
+          "detections": 12,
+          "correct": 33,
+          "left": 42,
+          "right": 33,
+          "both": 30,
+          "double": 3,
+          "ceiling": 35,
+          "noise_flips": 7,
+          "tokens": 2688,
+          "digit_top": 4,
+          "outputs": "000000000001000001000000110111111111110000000000",
+          "messages": "000303000002000302000000220222222222223333333333"
+        },
+        "sharedBA": {
+          "false_alarms": 3,
+          "detections": 6,
+          "correct": 27,
+          "left": 36,
+          "right": 27,
+          "both": 21,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 6,
+          "tokens": 2688,
+          "digit_top": 43,
+          "outputs": "000000000000000000000000110101110000110000010000",
+          "messages": "000000000000000000000000220202220000220000023303"
+        },
+        "first": {
+          "false_alarms": 6,
+          "detections": 12,
+          "correct": 30,
+          "left": 48,
+          "right": 30,
+          "both": 30,
+          "double": 0,
+          "ceiling": 30,
+          "noise_flips": 6,
+          "tokens": 2304,
+          "digit_top": 12,
+          "outputs": "000000000000000000000000111111111111111111000000",
+          "messages": "000000000000000000000000222222222222222222333333"
+        },
+        "onlyA": {
+          "false_alarms": 18,
+          "detections": 18,
+          "correct": 24,
+          "left": 33,
+          "right": 27,
+          "both": 18,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 12,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111010011111111000000111111111111111111110010",
+          "messages": "222222020022222222000000222222222222222222223323"
+        },
+        "onlyB": {
+          "false_alarms": 15,
+          "detections": 13,
+          "correct": 22,
+          "left": 42,
+          "right": 24,
+          "both": 20,
+          "double": 2,
+          "ceiling": 26,
+          "noise_flips": 4,
+          "tokens": 2304,
+          "digit_top": 4,
+          "outputs": "000101000001000101000000110111111111111111111111",
+          "messages": "000202000002000202000000220222222222222222222222"
+        },
+        "review": {
+          "false_alarms": 21,
+          "detections": 18,
+          "correct": 21,
+          "left": 33,
+          "right": 24,
+          "both": 15,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 9,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111010011111111000000111111111111111111111111",
+          "messages": "222222020022222222000000222222222222222222222222"
+        },
+        "child": {
+          "false_alarms": 21,
+          "detections": 18,
+          "correct": 21,
+          "left": 33,
+          "right": 24,
+          "both": 15,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 9,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111010011111111000000111111111111111111111111",
+          "messages": "222222020022222222000000222222222222222222222222"
+        },
+        "wrongPlace": {
+          "false_alarms": 18,
+          "detections": 18,
+          "correct": 24,
+          "left": 33,
+          "right": 27,
+          "both": 18,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 12,
+          "tokens": 2304,
+          "digit_top": 0,
+          "outputs": "111111010011111111000000111111111111111111110010",
+          "messages": "222222020022222222000000222222222222222222223323"
+        },
+        "bare": {
+          "false_alarms": 12,
+          "detections": 9,
+          "correct": 21,
+          "left": 45,
+          "right": 24,
+          "both": 21,
+          "double": 0,
+          "ceiling": 27,
+          "noise_flips": 3,
+          "tokens": 2016,
+          "digit_top": 0,
+          "outputs": "000000000000000000000000010011111111111111111111",
+          "messages": "000000000000000000000000020022222222222222222222"
+        },
+        "smol": {
+          "false_alarms": 21,
+          "detections": 18,
+          "correct": 21,
+          "left": 33,
+          "right": 24,
+          "both": 15,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 9,
+          "tokens": 3264,
+          "digit_top": 0,
+          "outputs": "111111010011111111000000111111111111111111111111",
+          "messages": "222222020022222222000000222222222222222222222222"
+        },
+        "literal": {
+          "false_alarms": 24,
+          "detections": 24,
+          "correct": 24,
+          "left": 33,
+          "right": 24,
+          "both": 15,
+          "double": 6,
+          "ceiling": 27,
+          "noise_flips": 9,
+          "tokens": 2736,
+          "digit_top": 0,
+          "outputs": "111111111111111111111111111111111111111111111111",
+          "messages": "222222020022222222000000222222222222222222222222"
+        }
+      },
+      "diagnosis": {
+        "donors": [
+          {
+            "mask": 1,
+            "correct": 35,
+            "gained": 3,
+            "lost": 1,
+            "verdict": 35
+          },
+          {
+            "mask": 2,
+            "correct": 33,
+            "gained": 1,
+            "lost": 1,
+            "verdict": 33
+          },
+          {
+            "mask": 3,
+            "correct": 35,
+            "gained": 4,
+            "lost": 2,
+            "verdict": 33
+          },
+          {
+            "mask": 4,
+            "correct": 32,
+            "gained": 9,
+            "lost": 10,
+            "verdict": 32
+          },
+          {
+            "mask": 5,
+            "correct": 31,
+            "gained": 9,
+            "lost": 11,
+            "verdict": 31
+          },
+          {
+            "mask": 6,
+            "correct": 31,
+            "gained": 8,
+            "lost": 10,
+            "verdict": 31
+          },
+          {
+            "mask": 7,
+            "correct": 31,
+            "gained": 8,
+            "lost": 10,
+            "verdict": 31
+          }
+        ],
+        "reply_effect": 25,
+        "witness": {
+          "scene": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "first": 0,
+          "second_if_0": 0,
+          "second_if_1": 1
+        },
+        "order_effect": 8,
+        "repeat_effect": 3,
+        "commute_fail": 8,
+        "assoc_fail": 20,
+        "cancel_fail": 11,
+        "length_match": true
+      },
+      "audit": {
+        "gains": 5,
+        "losses": 9,
+        "first_loss": {
+          "scene": [
+            [
+              "claim",
+              0
+            ],
+            [
+              "trace",
+              0
+            ],
+            [
+              "noise",
+              0
+            ]
+          ],
+          "before": 0,
+          "after": 1,
+          "expected": 0
+        },
+        "improved": false
+      }
+    }
+  },
+  "transfer_pass": false,
+  "wire": {
+    "qwen": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "smol": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "literal": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "archive": {
+    "qwen": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "smol": "10113233",
+    "qwen_scores": {
+      "qwen": 7,
+      "smol": 6,
+      "literal": 4
+    },
+    "smol_scores": {
+      "qwen": 6,
+      "smol": 5,
+      "literal": 4
+    },
+    "mixed_scores": {
+      "qwen": 6,
+      "smol": 5,
+      "literal": 4
+    }
+  }
+}

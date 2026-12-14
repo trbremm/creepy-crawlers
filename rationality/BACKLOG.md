@@ -68,6 +68,8 @@ Mirror the turn and lateral component together. Forward component, length and ma
 
 ### cog-source
 
+[First routing test](../log/2026-12-14/0355-from-sensed-turn-to-the-next-lamp.md). Turn correction worked on isolated yaw. Preserve uncertainty when the same ray can represent a replacement. A tighter angle gate alone fails after translation.
+
 **Needs cog-turn.** At each real flash, compare the corrected direction with the incoming one. Route the event to a compatible history or leave it unresolved. Freeze the cadence reader. Compare a single shared register, registers fixed to retinal columns and the proposed join. Test a new lamp, a returning lamp after a head turn and [two individually unconvincing trains](../log/2026-12-13/0230-a-stranger-inherits-the-flies-steering-on-its.md). Check which history was updated before checking the steering arrow.
 
 Require a separated stranger to start with its isolated response and a returning source to keep its own response. On a shared ray preserve ambiguity. Lamp IDs belong only to scoring. If both histories decay during a turn, test retention before revising the match.
@@ -85,6 +87,8 @@ Require a separated stranger to start with its isolated response and a returning
 **Needs cog-change and cog-motion.** Compare expected and observed sensory improvement during a pause. Use [the replay rig](../pillbug/agency.mjs) with the pause at the original instant and shifted, plus a coasting body. Match initial level and direction where possible. Separate residuals on the shifted cases, preserve ambiguity on identical streams and measure what is lost when motion is shuffled. Keep the pause schedule outside the animal. This tests access to a discrepancy. To investigate agency later, vary who chooses the pause and whether its answer changes pursuit at matched cost.
 
 ### cog-viewpoint
+
+[First screen](../log/2026-12-14/0351-one-sideways-step-between-two-flashes.md). Try `node rationality/viewpoint_flash.cjs 65 .18`. Change 65 to 48 or 135 ms. The count is out of 12 bearings per side. The fly can separate size-matched alternatives on the long gap. It still needs a way to assign the result to a history.
 
 **Independent geometry screen.** Two lights at different depths on one ray → change in angular separation after one feasible sideways displacement. Borrow the [hopper's peering operation](../hopper/hopper.py), measure reachable displacement in the [flight body](../docs/fly/rhythm-world.js), then replay fixed poses through the actual twelve-column eyes. Compare zero displacement, pure yaw, both lateral signs and equal depths. Match flash phase. Report the first displacement where the measured directions separate beyond their combined error before the next useful beat. If none fits the body and clock, keep the bound and leave active looking blocked.
 
