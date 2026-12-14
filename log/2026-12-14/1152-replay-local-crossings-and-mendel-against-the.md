@@ -28,3 +28,32 @@ three score reports reconstructed from saved replies, including the
 12 questions collapsing to a single feature vector before arithmetic.
 No inference. Use the paired requests before trusting equal total
 scores (L198). The six menus reuse the same questions.
+
+### Integration handoff
+
+Reviewed main 456b027a (#416) and the additions through 81b6dcc9 on
+#417's f8cfb7ca. The public grammar, light rooms and smooth memory
+controls passed at desktop and phone sizes. The late Librarian replay
+reconstructed all artifacts. Exact quickstarts gave two latch cases
+and 120 fly arrows with zero maximum error. L196 reaches the grammar
+line and L201 reaches the grating and Mendel readers through lookup.
+No change to the active toddler experiment or school readiness.
+
+* Leave #392 (14232bc4), day14-listener 1899d35e, day14-relations
+  5a738adc and day14-audits a543e60c with #176. Once relations is
+  registered, follow the last painting at timeline/#14 into the toy.
+* 1f72d2a9 overlaps 50e84ccf including the density fix and pool
+  item. The 0819 record already covers those integrations.
+  5693a179 has no unique patch. The 14fd7150 lifecycle lab moved to
+  volumes/. The 02bada48 BOLT questions are in BACKLOG. Keep the
+  stopped extrapolation logs on 22f669d1.
+* The original 518229e2 worktree is still receiving local edits.
+  Recheck its inventory against a fresh main before copying anything.
+  The director control needs volumes.robot and volumes.relations.
+  The old research shortcut conflicts with the current research card.
+  Keep local model installs, raw drafts, moving experiments and device
+  work separate. No runtime model, hardware, scheduling or new grants.
+* After landing, run python docs/tools/site.py check, python -m
+  unittest mendel.test_bank and the routing tests in repo-checks.yml.
+  Visit the energy dial, timeline, zeta, memory tiers and the three
+  tentacle comparisons. Reject any replay drift or dead control.
