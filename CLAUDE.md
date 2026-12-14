@@ -1,6 +1,14 @@
 # Volumetric networks: handoff
 
+For `ADINFINITUM` alone or a leading `ADINFINITUM:`, follow the [owner message rules](AGENTS.md) and [ADINFINITUM](ADINFINITUM.md) to stay on one line until completion, an owner limit or a roadblock.
+
 @AGENTS.md
+
+For `NEWS` alone or a leading `NEWS:`, follow [NEWS](NEWS.md) for a read-only update on recent findings and ongoing work.
+
+For `NEXT` alone or a leading `NEXT:`, follow [NEXT](NEXT.md) to continue the current thread or choose one useful project action.
+
+For `PROMOTE` alone or a leading `PROMOTE:`, follow the same [owner message rules](AGENTS.md) and [editorial workflow](PROMOTE.md).
 
 **Before designing or training a volume, read [How to develop a new volume](DEVELOP_VOLUMES.md).** It covers choosing the shape and topology, testing both with controls, and reusing the extrapolation school's findings.
 

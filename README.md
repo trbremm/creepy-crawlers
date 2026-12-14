@@ -1,5 +1,23 @@
 # Creepy crawlers: building brains from small learned parts
 
+## Start with Pandora
+
+From the clone root, run `python -m pandora` with Python 3.10+ to open the
+local chat. Ask **How does Pandora work?** or **Replay the reviewer on 010**.
+No package install or API key is needed for the guide.
+
+~~~sh
+python -m pandora doctor
+python -m pandora "What is missing for Pandora?"
+python -m pandora coverage
+python -m pandora list --kind tool
+python -m pandora run log
+~~~
+
+[Pandora guide](pandora/README.md) covers terminal chat, script arguments,
+workflow handoffs and checking what a fresh clone will contain.
+Send [`ADINFINITUM`](ADINFINITUM.md) to keep following the same line in this session until the goal is met, a limit you set is reached or progress is blocked. For example, `ADINFINITUM: trace why the second tap disappears. Keep the hardware test for me.`
+
 **Site:** <https://trbremm.github.io/creepy-crawlers/> (the method, live demos, and the field notes)
 
 An exploration, not a product. The idea: **lay neurons out in space, let each one hear only its neighbours, share one small rule
@@ -111,6 +129,12 @@ The [method page](docs/method/index.html#limits) describes current limits. The [
 | `tissue/` | tissue classification by counting cells (paused) |
 
 ## The lab notebook
+
+Send [`NEWS`](NEWS.md) for a short update on what changed in the lab and what's still underway. Try `NEWS: BOLT since Friday` or `NEWS: what changed since your last update?` for a narrower view.
+
+Send [`NEXT`](NEXT.md) in an agent chat to carry out one useful follow-up. It continues the conversation first. In a fresh chat it picks from active project work. Use `NEXT: focus on the phone controls` to steer it.
+
+In an agent chat, send [`PROMOTE`](PROMOTE.md) for a local update to the website, Journal and Field notes. Use `PROMOTE: The hidden crossing` to choose a story.
 
 - [`ROADMAP.md`](ROADMAP.md): the goal, the decisions in force, every line of work and its plan. Start here.
 - [`log/`](log/): every run, with its command, seeds and numbers. From 2026-12-08 one file per entry (`log/<day>/<HHMM>-<slug>.md`,

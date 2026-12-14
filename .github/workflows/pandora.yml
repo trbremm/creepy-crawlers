@@ -1,0 +1,23 @@
+name: Pandora
+on:
+  push:
+    paths: ['pandora/**', 'agent_shelf/parts/**', 'agent_shelf/*.board', 'agent_shelf/compose.py', 'mirror/review.py', 'volumes/engine.py', '.github/workflows/pandora.yml', 'docs/style/pyro.*', 'log/show.py', 'lab.py']
+  pull_request:
+    paths: ['pandora/**', 'agent_shelf/parts/**', 'agent_shelf/*.board', 'agent_shelf/compose.py', 'mirror/review.py', 'volumes/engine.py', '.github/workflows/pandora.yml', 'docs/style/pyro.*', 'log/show.py', 'lab.py']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B -S -m pandora doctor
+      - run: python -B -S -m pandora coverage
+      - run: python -B -S -m unittest -v pandora.test_pandora pandora.test_migration

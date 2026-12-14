@@ -1,0 +1,62 @@
+{
+  "format": "field-criticality-report-v1",
+  "part": 2,
+  "density": 2,
+  "graph": {
+    "nodes": 5,
+    "edges": 2,
+    "cycles": [],
+    "note": "includes delayed and same-tick inter-part edges"
+  },
+  "cell": {
+    "recurrent_points": 32,
+    "total_points": 96,
+    "alpha": 0.5,
+    "input_arrows": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "converged": true,
+    "iterations": 81,
+    "fixed_point_residual": 8.080754468342555e-11,
+    "spectral_radius": 0.8104235639430823,
+    "singular_gain": 0.8226298605699491,
+    "modes_gt_one": 0,
+    "modes_near_one": 0,
+    "dominant_eigenvalues": [
+      {
+        "real": 0.8104235639430823,
+        "imag": 0.0,
+        "magnitude": 0.8104235639430823
+      },
+      {
+        "real": 0.5907709873092496,
+        "imag": 0.0,
+        "magnitude": 0.5907709873092496
+      },
+      {
+        "real": 0.5692313891830866,
+        "imag": 0.0,
+        "magnitude": 0.5692313891830866
+      },
+      {
+        "real": -0.42459885555169774,
+        "imag": 0.0004983804183358323,
+        "magnitude": 0.42459914804301346
+      },
+      {
+        "real": -0.42459885555169774,
+        "imag": -0.0004983804183358323,
+        "magnitude": 0.42459914804301346
+      }
+    ],
+    "finite_difference_max_error": 1.6516918041609152e-12
+  },
+  "scope": "One cell at clamped constant inputs, initialized from zero. Inter-part and body feedback are not linearized."
+}

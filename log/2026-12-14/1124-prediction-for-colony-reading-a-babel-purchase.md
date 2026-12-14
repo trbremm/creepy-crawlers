@@ -1,0 +1,4 @@
+## 2026-12-14 11:24 — Prediction for Colony reading a Babel purchase
+
+
+Queue #176 · codex:day14 · listener 2b3d587b and Colony 9918e92a. The community accepts equality or a guest pass. The paid listener computes equality. L198 suggests testing the position of the override. I predict that wiring pulse and reply to the two tickets and every label high to the pass fails when every label is low. Gate the result by some label high and I expect all 128 scheduled decisions to match for fewer than 26 steps. A competing account is that a zero placeholder for the unpaid reply supplies a hidden part of the decoder. Flip only that placeholder. Compare all 32 input rows including unreachable ones, cut each control, and test a guarded version. Retain the five labels and the original purchase block. No gate may see the true sender without payment.

@@ -1,6 +1,35 @@
 # Fractal · Same same but different
 
-What can two roles share while each keeps its own job? Start with a moment worth showing someone. The [combined board](together.board) lets two specialist instructions examine that same moment. One asks which question would distinguish two histories. The other traces what the reader inherited. The final storyteller still gets the original observation directly, even if the review takes a different turn.
+Fractal is part of Project Gestalt. It looks for operations that survive a change of role or scale, and for distinctions that disappear when parts become a whole.
+
+## Gestalt 01 → 02 · Ask twice
+
+After the frozen pair observer reports a label, send `010` twice without resetting. The right member hears the previous address. On the first tick it still hears the last diagnostic question. On the second it hears `010`. Keep both addresses in the key when passing the observations to [Gestalt 02](../spawn/local/gestalt-002/decision.py).
+
+For example, an intact pair predicts **01**. A stuck-high left member paired with an x clamp gives **10**. A z clamp paired with a stuck-high right member gives **00**. All three had the same initial diagnosis. The second substitution escapes the first check.
+
+The best fixed fifth question caught 6/9 unfamiliar pairs, including a tie from previously unused bus word `100`. Choosing by the full four-reply history could catch at most 7/9. Ten of 64 fixed two-question continuations caught all nine. Gestalt 02's assessment reopened all nine and left all 16 familiar pairs provisional. This is the shortest guaranteed continuation for this frozen observer and family. The host supplies the check. It detects a contradiction without identifying the fault.
+
+Run `python -B -m fractal.gestalt_check` using this checkout's local Gestalt 01 and 02 files and pinned Git object 97d2348. [Code](gestalt_check.py) · [All false labels](gestalt_check.txt). This comparison includes both members stuck high together. Gestalt 02's separate single-substitution study also considers stuck low and uses transitions to define unused questions.
+
+## Gestalt experiment · Four members, one reply
+
+[Gestalt 01](../spawn/local/gestalt-001/REPORT.md) put two Colony members behind a third copy acting as a comparator. [Fractal](gestalt.py) pairs two of those pairs under another copy. All seven use the same rule, accepting when x equals y or z is high. Grounding z makes the three parents compare their children.
+
+Send a three-bit question followed by three neutral 000 ticks. Every member accepts 000 even with one input held low. Comparing a reply with acceptance passes that reply unchanged. So when only one member receives the question, its answer travels through both parents unchanged. Repeat for all eight questions and match each time slot to the original single-member truth tables.
+
+| Inner and outer delays | Arrival ticks | Distinct public traces across 256 ordered quartets |
+|---|---|---|
+| 1 and 1 | 0, 1, 1, 2 | 112 |
+| 1 and 2 | 0, 1, 2, 3 | 256 |
+
+With equal delays, holding x low on member two or member three produced the same trace with the other three intact. With staggered delays the single-member reader recovered all 256 quartets from the public bit alone. The schedule takes 32 ticks. No minimum time claim. This finite replay assumes intact parents, known wiring, zero fill and four possible states per leaf.
+
+Run `python -B fractal/gestalt.py` from this checkout. It needs the local Gestalt 01 replay and its pinned Git object 97d2348. The [first run](gestalt-first.txt) exposed an overwritten wire. The corrected builder checks names before each stage. Reopen if neutral input can itself produce a rejection.
+
+## Workflow experiment
+
+What can two roles share while each keeps its own job? The [combined board](together.board) lets two specialist instructions examine the same moment. One asks which question would distinguish two histories. The other traces what the reader inherited. The final storyteller still gets the original observation directly, even if the review takes a different turn.
 
 Run from the lab root with Python 3.10 or later.
 

@@ -27,8 +27,8 @@ globalThis.Franken = (() => {
       steps.push([i+1,op,args.map(([s,k,v])=>[s===1?i:s,k,value(v)])]);
     }
     if(exitSeam){
-      // Move the existing inversion from the incoming to the outgoing
-      // edge of A. Both still have exactly one tick of transport.
+      // Move the inversion from the incoming to the outgoing edge of
+      // the readout site. Both still have exactly one tick of transport.
       const head=steps.find(([d])=>d===1),next=steps.find(([d])=>d===2);
       head[1]='add';head[2].push([-1,0,0]);
       next[1]='half';next[2].length=1;
@@ -60,7 +60,7 @@ globalThis.Franken = (() => {
       return {id,v,i,phase:i+((this.exitSeam && i>0 ? v>0 : v<0)?this.body.length:0)};
     }
     // At the first step after a confirmed beat, prefer a route that
-    // starts A -> occupied cell. No clock, target phase or wait counter.
+    // starts readout -> occupied cell. No clock, target phase or wait counter.
     fold(n,allowReverse=true,bend=false,orient=false){
       if(![4,6,8].includes(n)) throw Error('Unsupported body');
       const old=this.body, m=old.length, delta=Math.abs(n-m);
@@ -69,9 +69,12 @@ globalThis.Franken = (() => {
         fresh.push(cell(String.fromCharCode(65+this.serial++),-1,-1));
       const choices=[];
       // Each candidate folds a contiguous empty strip into or out of
-      // the perimeter. A stays at the origin. No packet is copied.
+      // the perimeter. No packet is copied.
       const k=old.findIndex(c=>c.v);
-      const routes=[old];
+      // The forecast for this tick is committed. The next layout needs the
+      // carrier one step past its detector. If the detector itself is occupied,
+      // bind slot zero to its predecessor before choosing the empty strip.
+      const routes=[bend && orient && k===0 ? [old.at(-1),...old.slice(0,-1)] : old];
       if(bend && k>1) routes.push([old[0],...old.slice(1,k+1).reverse(),...old.slice(k+1)]);
       for(const source of routes)for(let edge=1;edge<=Math.min(m,n);edge++){
         const path=source.slice();
@@ -101,7 +104,8 @@ globalThis.Franken = (() => {
       this.exitSeam=orient && this.body[1].v<0;
       this.steps=lower(this.body,this.exitSeam);
       this.join={edge:best.edge,flip:best.flip,moved:best.moved,bent:best.bent,
-        path:this.body.map(c=>c.id).join(''),seam:this.exitSeam?'A→'+this.body[1].id:this.body.at(-1).id+'→A'};
+        path:this.body.map(c=>c.id).join(''),seam:this.exitSeam?
+          this.body[0].id+'→'+this.body[1].id:this.body.at(-1).id+'→'+this.body[0].id};
       return true;
     }
     splice(n){

@@ -1,0 +1,6 @@
+## 2026-12-12 18:10 — Prediction for crossing flee and rest in seed 29
+
+
+Follow the selected high-scoring spatial seed 29 from 18:06. Freeze its weights and the paired plain seed 29. A plain/plain, B spatial flee/plain rest, C plain flee/spatial rest, D spatial/spatial. In each live creature both readers get that creature's current sensation. Transplant the channel after inference. Keep port and consumer delays, eyes, fear cell, rest latch, motor blend and price of death fixed. Run 128 fresh worlds 53100-53227, crossed with the two earlier body seeds for 120 s. Earlier worlds excluded. No training or teacher.
+
+I predict the spatial flee channel changes the tradeoff. B minus A and D minus C should both increase food, captures and points and decrease starvation on each board. I expect average flee effect on points greater than average rest effect. If C alone reproduces the gain instead, follow rest. If either swap changes sign with its partner or the interaction is large, keep the combination in view. Report simple effects, interaction D-B-C+A, and average effects with 95% paired bootstrap intervals resampling worlds together across both boards (10000 draws, seed 2901). Keep food, capture, starvation and life visible, with ties and losses. If D loses its advantage, report it directly. No architecture-wide inference from a single selected training seed.

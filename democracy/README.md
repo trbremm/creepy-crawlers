@@ -1,5 +1,7 @@
 # Project Democracy
 
+**[Inheritance experiment](GENOME.md)** · A cell that fell short yesterday can win the next chance to divide, even when both cells have the same energy today. Run `python -B -m democracy.verify` to replay the genome comparisons.
+
 Which capability should we develop next? Try giving four research roles a common shelf with only `aim` and `notice` installed. Each role reports what it still needs to produce a reply. A credit buys access to one existing instruction for everyone, including future rounds.
 
 Run from the lab root with Python 3.10 or later.

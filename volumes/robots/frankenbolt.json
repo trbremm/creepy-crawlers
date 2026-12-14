@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "body": "frankenbolt",
+  "genes": [
+    {"id":"beat", "part":"clock", "params":{"period":8}, "inputs":{}},
+    {"id":"edge", "part":"limits", "params":{"low":"19/50","high":"121/50"}, "inputs":{"x":"@x_m"}},
+    {"id":"heading", "part":"memory", "inputs":{"set":"edge.high","clear":"edge.low"}},
+    {"id":"push", "part":"stroke", "inputs":{"tick":"beat.tick","reverse":"heading.reverse"}},
+    {"id":"brake", "part":"inhibit", "inputs":{"drive":"push.drive","stop":"@park"}},
+    {"id":"roll", "part":"speed", "params":{"mps":"18/25"}, "inputs":{"drive":"brake.drive"}}
+  ],
+  "outputs": {"drive_mps":"roll.speed"},
+  "cases": [{
+    "name":"parked_turn", "ticks":17,
+    "inputs":{"x_m":{"default":1,"at":{"3":3}}, "park":{"default":false,"at":{"8":true}}},
+    "checks":[
+      {"tick":0,"port":"drive_mps","equals":"18/25"},
+      {"tick":8,"port":"drive_mps","equals":0},
+      {"tick":16,"port":"drive_mps","equals":"-18/25"}
+    ]
+  }]
+}

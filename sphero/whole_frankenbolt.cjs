@@ -8,7 +8,9 @@ const docs = path.join(__dirname, '..', 'docs');
 globalThis.TapEar = require(path.join(docs, 'bolt', 'tapear.js'));
 require(path.join(docs, 'bolt', 'tapear-weights.js'));
 require(path.join(docs, 'frankenbolt', 'parts.js'));
-require(path.join(docs, 'frankenbolt', 'live.js'));
+// The round-two evidence predates the occupied-detector repair.
+if (process.env.CC_WHOLE_WORDS_CLOCK === '20261213') require('./results/whole_words_clock_20261213.cjs');
+else require(path.join(docs, 'frankenbolt', 'live.js'));
 require(path.join(docs, 'frankenbolt', 'whole.js'));
 const {Whole, Lamp, ARMS} = globalThis.FrankenWhole, weights = globalThis.TapEarWeights.hard;
 const TICKS = 133;

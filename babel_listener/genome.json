@@ -1,0 +1,131 @@
+{
+  "gates": {
+    "pick": "01010011",
+    "same": "01",
+    "mirror": "10",
+    "parity": "0110",
+    "vote": "00010111"
+  },
+  "before": {
+    "inputs": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "cells": {
+      "any3": [
+        "pick",
+        "a",
+        1,
+        [
+          "pick",
+          "b",
+          1,
+          "c"
+        ]
+      ],
+      "all3": [
+        "pick",
+        "a",
+        [
+          "pick",
+          "b",
+          "c",
+          0
+        ],
+        0
+      ],
+      "mid3": [
+        "vote",
+        "a",
+        "b",
+        "c"
+      ],
+      "mid": [
+        "pick",
+        "d",
+        [
+          "pick",
+          "e",
+          "any3",
+          "mid3"
+        ],
+        [
+          "pick",
+          "e",
+          "mid3",
+          "all3"
+        ]
+      ],
+      "some": [
+        "pick",
+        "d",
+        1,
+        [
+          "pick",
+          "e",
+          1,
+          "any3"
+        ]
+      ],
+      "every": [
+        "pick",
+        "d",
+        [
+          "pick",
+          "e",
+          "all3",
+          0
+        ],
+        0
+      ],
+      "buy": [
+        "pick",
+        "every",
+        0,
+        "mid"
+      ]
+    },
+    "outputs": [
+      "buy",
+      "some",
+      "every"
+    ]
+  },
+  "after": {
+    "inputs": [
+      "buy",
+      "low",
+      "high",
+      "reply",
+      "pulse"
+    ],
+    "cells": {
+      "paid": [
+        "mirror",
+        [
+          "parity",
+          "pulse",
+          "reply"
+        ]
+      ],
+      "free": [
+        "pick",
+        "pulse",
+        "high",
+        "low"
+      ],
+      "door": [
+        "pick",
+        "buy",
+        "paid",
+        "free"
+      ]
+    },
+    "outputs": [
+      "door"
+    ]
+  }
+}

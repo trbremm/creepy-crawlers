@@ -1,0 +1,65 @@
+{
+  "format": "field-criticality-report-v1",
+  "part": 3,
+  "density": 2,
+  "graph": {
+    "nodes": 5,
+    "edges": 2,
+    "cycles": [],
+    "note": "includes delayed and same-tick inter-part edges"
+  },
+  "cell": {
+    "recurrent_points": 32,
+    "total_points": 96,
+    "alpha": 0.5,
+    "input_arrows": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "converged": true,
+    "period": 2,
+    "iterations": 290,
+    "fixed_point_residual": 0.3625341733319257,
+    "periodic_residual": 8.086482872204925e-11,
+    "spectrum_horizon_ticks": 2,
+    "spectral_radius": 0.8528843167976203,
+    "singular_gain": 0.8607572789871443,
+    "modes_gt_one": 0,
+    "modes_near_one": 0,
+    "dominant_eigenvalues": [
+      {
+        "real": 0.8528843167976203,
+        "imag": 0.0,
+        "magnitude": 0.8528843167976203
+      },
+      {
+        "real": 0.660927823882634,
+        "imag": 0.0,
+        "magnitude": 0.660927823882634
+      },
+      {
+        "real": 0.5609237671332368,
+        "imag": 0.0,
+        "magnitude": 0.5609237671332368
+      },
+      {
+        "real": 0.24329795734068474,
+        "imag": 0.0,
+        "magnitude": 0.24329795734068474
+      },
+      {
+        "real": 0.1927186097099799,
+        "imag": 0.0,
+        "magnitude": 0.1927186097099799
+      }
+    ],
+    "finite_difference_max_error": 4.0140712368602616e-11
+  },
+  "scope": "One cell at clamped constant inputs, initialized from zero; spectrum is over the reported period. Inter-part and body feedback are not linearized."
+}

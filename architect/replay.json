@@ -1,0 +1,97 @@
+{
+  "head": "ea38743a106c95e24ad063978ac99adb279aa114",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "scope": "Parent thread during tests only, excluding suite loading and child processes",
+  "sha256": {
+    "volumes/relations.py": "650eae0cfea2a0cd06c64102c337e82949cfb981f15d762f9967c6d9d6ceb4d4",
+    "volumes/test_relations.py": "60a01e797949777d99156140d5066f05f11febd0795113320ba0f7903fa2d2c7",
+    "volumes/test_robot.py": "471c302ec44164715882da335094c99d89db805fab59fd0aa9b1e885887d3011",
+    "volumes/test_robot_live.py": "3a980de092a3433188f9212ded7e82dc16646ede1abc8c8a187ee9b5464b91a8",
+    "volumes/test_artifacts.py": "107b6ebfe30a7374962bc0caeca932784de697582573797b4ee3ec06ef724942",
+    "volumes/test_diagrams.py": "28c7d4efc719efb26ac6910dc4abde69e1ae2f5a7a82c696b1526f89005084d3",
+    "volumes/test_mixed.py": "f0a0221c92db10db7a9155faf561b5973f246b2cca62dfbdd9b5cd80b51d7cbc",
+    "volumes/test_morph.py": "1080a6689373a09060f894ca27678493f23ab01981335b6c400d14d33884a889",
+    "volumes/test_tensor_ir.py": "b438207489060ac6d1f345addda3540bef574502fd66a82c48e9773ac47216d6",
+    "volumes/test_pascal_director.py": "30ebf89dea12e278522fb81de220d6cb7f3efc42ac758803d387221fa615bcc9"
+  },
+  "suites": {
+    "relations": {
+      "tests": 6,
+      "skipped": [],
+      "failures": [],
+      "success": true,
+      "calls": [
+        "<genexpr>",
+        "closure",
+        "copy_at",
+        "descriptor",
+        "fold",
+        "graft",
+        "indexed",
+        "join",
+        "leaves",
+        "plan",
+        "relation",
+        "table"
+      ]
+    },
+    "robot": {
+      "tests": 5,
+      "skipped": [],
+      "failures": [],
+      "success": true,
+      "calls": []
+    },
+    "robot_live": {
+      "tests": 5,
+      "skipped": [],
+      "failures": [],
+      "success": true,
+      "calls": []
+    },
+    "artifacts": {
+      "tests": 12,
+      "skipped": [],
+      "failures": [],
+      "success": true,
+      "calls": []
+    },
+    "diagrams": {
+      "tests": 4,
+      "skipped": [],
+      "failures": [],
+      "success": true,
+      "calls": []
+    },
+    "mixed": {
+      "tests": 5,
+      "skipped": [
+        "volumes.test_mixed.MixedTests.test_native_batch"
+      ],
+      "failures": [],
+      "success": true,
+      "calls": []
+    },
+    "morph": {
+      "tests": 6,
+      "skipped": [],
+      "failures": [],
+      "success": true,
+      "calls": []
+    },
+    "tensor_ir": {
+      "tests": 4,
+      "skipped": [],
+      "failures": [],
+      "success": true,
+      "calls": []
+    },
+    "pascal_director": {
+      "tests": 2,
+      "skipped": [],
+      "failures": [],
+      "success": true,
+      "calls": []
+    }
+  }
+}

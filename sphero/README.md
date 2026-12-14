@@ -1,5 +1,7 @@
 # Sphero virtual twin
 
+Try the [robot genome shelf](../volumes/robots/README.md) to compile the fixed Frankenbolt experiment and replay direct BOLT commands offline.
+
 [Knock twice](../docs/bolt/echo.html) runs the planar BOLT listener offline. See the [sensor and wheel interface, school and tests](../cns/BOLT.md).
 
 Try the [mapped thumper](../docs/bolt/index.html) with **Plant thumper**, then **Return**. For a stationary robot, start with [First listen](ARRIVAL.md).
@@ -134,6 +136,8 @@ After measuring direction and drive response, use `controller --arm --address AD
 - With no robot connected, run `python -m unittest sphero.check_hardware` and `node --test sphero/check.mjs`. These exercise the port with an isolated fake transport and replay the existing twin controller through the same cross-process interface.
 
 ### BOLT deployment
+
+The [Pandora editor and monitor](../pandora/README.md#frankenbolt) builds direct boards and displays their internal clock, memory and motor requests from a selected deployment log. Its optional worker is `pandora/bolt-controller.mjs`.
 
 Use `python sphero/hardware.py deploy --help` for the direct port. The earlier pulse and speed/heading controller modes are commissioning references. Deployment requires an exact BOLT address, a new output file, explicit arming and a JavaScript module exporting `createController()`. Its callback receives `(sample, frame)` with device `accelerometer`, `attitude`, the previous applied `command` and the existing planar observations. Check odometry with stabilization off before relying on it.
 

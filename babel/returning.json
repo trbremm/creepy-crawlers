@@ -1,0 +1,40 @@
+{
+  "gains": {
+    "(0, None)": "1/8",
+    "(1, None)": "1/8",
+    "(0, 0)": "1/16",
+    "(1, 0)": "1/8",
+    "(0, 1)": "1/8",
+    "(1, 1)": "1/16"
+  },
+  "off select": {
+    "n": 64,
+    "misses": 8,
+    "buys": 64,
+    "loss32": 448
+  },
+  "right none": {
+    "n": 64,
+    "misses": 14,
+    "buys": 0,
+    "loss32": 448
+  },
+  "right all": {
+    "n": 64,
+    "misses": 8,
+    "buys": 64,
+    "loss32": 448
+  },
+  "right select": {
+    "n": 64,
+    "misses": 10,
+    "buys": 32,
+    "loss32": 416
+  },
+  "wrong select": {
+    "n": 64,
+    "misses": 14,
+    "buys": 32,
+    "loss32": 544
+  }
+}

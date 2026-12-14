@@ -16,6 +16,7 @@ function mutate(r,base) {
     if(!base||r()<.012) g[key]=lo+r()*(hi-lo);
     else g[key]=max(lo,min(hi,base[key]+(r()<.22?(r()+r()-1)*.18*(hi-lo):0)));
   }
+  if(base?.council)g.council=require('./claims.cjs').inherit(r,base.council);
   return g;
 }
 function cell(g,id,parent,x,y,dir,phase,e){
@@ -49,6 +50,9 @@ function expressReplacement(rule, traffic, previous) {
   return !!rule && rule.polarity*(rule.change ? traffic-previous : traffic) > rule.threshold;
 }
 function live(g,w,mode='live',meter=null,trace=null,stock=26,audit=null,trial=null){
+  const fraction=g.council?.fraction??.5;
+  if(!Number.isFinite(fraction)||fraction<0||fraction>1)throw Error('Invalid council fraction');
+  const regulator=g.council && require('./claims.cjs');
   const flux=mode==='lean' ? .36 : mode==='rich' ? .72 : .54;
   let cells=[cell(g,0,-1,0,0,g.heading,g.phase,1.8)];
   let x=0,y=0,h=0,food=0,[fx,fy]=w[0],bank=stock,nextId=1,spent=0;
@@ -113,13 +117,17 @@ function live(g,w,mode='live',meter=null,trace=null,stock=26,audit=null,trial=nu
         maxSpan=max(maxSpan,(c.x-d.x)**2+(c.y-d.y)**2);
     }
     const supply=claims?min(bank,flux):0;
+    const winner=regulator && cells.length ? regulator.elect(g,cells,supply,mode,meter?.votes) : null;
     bank-=supply;
     let deaths=0;
     for(const c of cells){
       c.signal=c.next; c.age++; c.dir+=g.spin*c.scent;
-      c.e+=supply*c.claim/claims;
+      if(g.council){
+        c.e+=regulator.allocation(c,winner,supply,claims,fraction);
+      }else c.e+=supply*c.claim/claims;
       const cost=min(c.e,.052+.006*g.step+.003*c.incoming.length+.02*abs(g.spin*c.scent));
       spent+=cost;c.e-=cost;
+      if(regulator)regulator.accumulate(g,c);
       if(c.e<=0) deaths++;
     }
     if(deaths){
@@ -135,6 +143,7 @@ function live(g,w,mode='live',meter=null,trace=null,stock=26,audit=null,trial=nu
     if(mode!=='sterile') for(let i=0;i<before;i++){
       const c=cells[i];
       if(c.e>=g.divide && bud(g,c,cells,nextId)){
+        if(g.council)c.wait=0;
         nextId++;spent+=.22;
       }
     }

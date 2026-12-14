@@ -1,0 +1,2183 @@
+{
+  "trial": {
+    "sha256": "24e8a3733b18adee42c0862d1e01a0c4c225dade47cece4318777b7666f5e510",
+    "groups": 13,
+    "wins": [
+      3,
+      1,
+      9
+    ],
+    "all": {
+      "n": 104,
+      "errors": 50,
+      "losses": 26
+    },
+    "alarm": {
+      "n": 28,
+      "errors": 14,
+      "losses": 8
+    },
+    "margin": {
+      "n": 28,
+      "errors": 14,
+      "losses": 8
+    },
+    "effects": {
+      "A/B/C": [
+        0.43564271926879883,
+        0.502657413482666,
+        1.0964961051940918
+      ],
+      "X/Y/Z": [
+        0.43387842178344727,
+        0.5692591667175293,
+        1.262021541595459
+      ],
+      "P/Q/R": [
+        0.29215192794799805,
+        0.4395260810852051,
+        0.6222977638244629
+      ],
+      "L/M/N": [
+        0.2388601303100586,
+        0.4184417724609375,
+        0.6494779586791992
+      ],
+      "U/V/W": [
+        0.4808473587036133,
+        0.38148975372314453,
+        0.6262426376342773
+      ],
+      "J/D/K": [
+        0.46602869033813477,
+        0.38550519943237305,
+        0.46587228775024414
+      ],
+      "F/H/S": [
+        0.49224138259887695,
+        0.40420103073120117,
+        0.5502619743347168
+      ],
+      "red/green/blue": [
+        0.26015424728393555,
+        0.37336206436157227,
+        0.7036690711975098
+      ],
+      "cat/dog/fox": [
+        0.6105341911315918,
+        0.3436713218688965,
+        0.4737114906311035
+      ],
+      "oak/elm/ash": [
+        0.908820629119873,
+        0.48679018020629883,
+        0.45728158950805664
+      ],
+      "left/middle/right": [
+        0.44997644424438477,
+        0.5925507545471191,
+        0.6855120658874512
+      ],
+      "sun/moon/star": [
+        0.5091400146484375,
+        0.4190082550048828,
+        0.5473079681396484
+      ],
+      "dax/wug/zup": [
+        0.24828624725341797,
+        0.35519886016845703,
+        0.3053922653198242
+      ]
+    },
+    "rows": [
+      {
+        "names": "A/B/C",
+        "bits": "000",
+        "score": -0.06096458435058594,
+        "answer": 0,
+        "changed_score": 0.3755168914794922,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "A/B/C",
+        "bits": "001",
+        "score": 0.3755168914794922,
+        "answer": 1,
+        "changed_score": -0.06096458435058594,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "A/B/C",
+        "bits": "010",
+        "score": -0.2786121368408203,
+        "answer": 0,
+        "changed_score": 0.6907405853271484,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "A/B/C",
+        "bits": "011",
+        "score": 0.6907405853271484,
+        "answer": 1,
+        "changed_score": -0.2786121368408203,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "A/B/C",
+        "bits": "100",
+        "score": -0.04749870300292969,
+        "answer": 0,
+        "changed_score": 0.7036972045898438,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "A/B/C",
+        "bits": "101",
+        "score": 0.7036972045898438,
+        "answer": 1,
+        "changed_score": -0.04749870300292969,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "A/B/C",
+        "bits": "110",
+        "score": -0.20795059204101562,
+        "answer": 0,
+        "changed_score": 2.0210037231445312,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "A/B/C",
+        "bits": "111",
+        "score": 2.0210037231445312,
+        "answer": 1,
+        "changed_score": -0.20795059204101562,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "X/Y/Z",
+        "bits": "000",
+        "score": -0.1283588409423828,
+        "answer": 0,
+        "changed_score": 0.41651344299316406,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "X/Y/Z",
+        "bits": "001",
+        "score": 0.41651344299316406,
+        "answer": 1,
+        "changed_score": -0.1283588409423828,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "X/Y/Z",
+        "bits": "010",
+        "score": -0.29826927185058594,
+        "answer": 0,
+        "changed_score": 0.9276485443115234,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "X/Y/Z",
+        "bits": "011",
+        "score": 0.9276485443115234,
+        "answer": 1,
+        "changed_score": -0.29826927185058594,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "X/Y/Z",
+        "bits": "100",
+        "score": -0.20462989807128906,
+        "answer": 0,
+        "changed_score": 0.6568870544433594,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "X/Y/Z",
+        "bits": "101",
+        "score": 0.6568870544433594,
+        "answer": 1,
+        "changed_score": -0.20462989807128906,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "X/Y/Z",
+        "bits": "110",
+        "score": -0.18376541137695312,
+        "answer": 0,
+        "changed_score": 2.232013702392578,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "X/Y/Z",
+        "bits": "111",
+        "score": 2.232013702392578,
+        "answer": 1,
+        "changed_score": -0.18376541137695312,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "P/Q/R",
+        "bits": "000",
+        "score": 0.31488990783691406,
+        "answer": 1,
+        "changed_score": 0.4267997741699219,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "P/Q/R",
+        "bits": "001",
+        "score": 0.4267997741699219,
+        "answer": 1,
+        "changed_score": 0.31488990783691406,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "P/Q/R",
+        "bits": "010",
+        "score": 0.2463397979736328,
+        "answer": 1,
+        "changed_score": 0.7947216033935547,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "P/Q/R",
+        "bits": "011",
+        "score": 0.7947216033935547,
+        "answer": 1,
+        "changed_score": 0.2463397979736328,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "P/Q/R",
+        "bits": "100",
+        "score": 0.2866649627685547,
+        "answer": 1,
+        "changed_score": 0.5402984619140625,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "P/Q/R",
+        "bits": "101",
+        "score": 0.5402984619140625,
+        "answer": 1,
+        "changed_score": 0.2866649627685547,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "P/Q/R",
+        "bits": "110",
+        "score": 0.2229595184326172,
+        "answer": 1,
+        "changed_score": 1.7982254028320312,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "P/Q/R",
+        "bits": "111",
+        "score": 1.7982254028320312,
+        "answer": 1,
+        "changed_score": 0.2229595184326172,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "L/M/N",
+        "bits": "000",
+        "score": 0.2403278350830078,
+        "answer": 1,
+        "changed_score": 0.4580554962158203,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "L/M/N",
+        "bits": "001",
+        "score": 0.4580554962158203,
+        "answer": 1,
+        "changed_score": 0.2403278350830078,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "L/M/N",
+        "bits": "010",
+        "score": 0.1568164825439453,
+        "answer": 1,
+        "changed_score": 0.8123931884765625,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "L/M/N",
+        "bits": "011",
+        "score": 0.8123931884765625,
+        "answer": 1,
+        "changed_score": 0.1568164825439453,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "L/M/N",
+        "bits": "100",
+        "score": 0.29239654541015625,
+        "answer": 1,
+        "changed_score": 0.5367412567138672,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "L/M/N",
+        "bits": "101",
+        "score": 0.5367412567138672,
+        "answer": 1,
+        "changed_score": 0.29239654541015625,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "L/M/N",
+        "bits": "110",
+        "score": 0.14672279357910156,
+        "answer": 1,
+        "changed_score": 1.6269855499267578,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "L/M/N",
+        "bits": "111",
+        "score": 1.6269855499267578,
+        "answer": 1,
+        "changed_score": 0.14672279357910156,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "U/V/W",
+        "bits": "000",
+        "score": 0.5220851898193359,
+        "answer": 1,
+        "changed_score": 0.6748142242431641,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "U/V/W",
+        "bits": "001",
+        "score": 0.6748142242431641,
+        "answer": 1,
+        "changed_score": 0.5220851898193359,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "U/V/W",
+        "bits": "010",
+        "score": 0.3681354522705078,
+        "answer": 1,
+        "changed_score": 0.8852291107177734,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "U/V/W",
+        "bits": "011",
+        "score": 0.8852291107177734,
+        "answer": 1,
+        "changed_score": 0.3681354522705078,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "U/V/W",
+        "bits": "100",
+        "score": 0.7418956756591797,
+        "answer": 1,
+        "changed_score": 1.0786724090576172,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "U/V/W",
+        "bits": "101",
+        "score": 1.0786724090576172,
+        "answer": 1,
+        "changed_score": 0.7418956756591797,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "U/V/W",
+        "bits": "110",
+        "score": 0.5273571014404297,
+        "answer": 1,
+        "changed_score": 2.025728225708008,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "U/V/W",
+        "bits": "111",
+        "score": 2.025728225708008,
+        "answer": 1,
+        "changed_score": 0.5273571014404297,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "J/D/K",
+        "bits": "000",
+        "score": 0.016401290893554688,
+        "answer": 1,
+        "changed_score": 0.06314468383789062,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "J/D/K",
+        "bits": "001",
+        "score": 0.06314468383789062,
+        "answer": 1,
+        "changed_score": 0.016401290893554688,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "J/D/K",
+        "bits": "010",
+        "score": 0.07458877563476562,
+        "answer": 1,
+        "changed_score": 0.4247875213623047,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "J/D/K",
+        "bits": "011",
+        "score": 0.4247875213623047,
+        "answer": 1,
+        "changed_score": 0.07458877563476562,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "J/D/K",
+        "bits": "100",
+        "score": 0.3154258728027344,
+        "answer": 1,
+        "changed_score": 0.48760414123535156,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "J/D/K",
+        "bits": "101",
+        "score": 0.48760414123535156,
+        "answer": 1,
+        "changed_score": 0.3154258728027344,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "J/D/K",
+        "bits": "110",
+        "score": 0.1728191375732422,
+        "answer": 1,
+        "changed_score": 1.4671878814697266,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "J/D/K",
+        "bits": "111",
+        "score": 1.4671878814697266,
+        "answer": 1,
+        "changed_score": 0.1728191375732422,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "F/H/S",
+        "bits": "000",
+        "score": -0.06810569763183594,
+        "answer": 0,
+        "changed_score": 0.0580291748046875,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "F/H/S",
+        "bits": "001",
+        "score": 0.0580291748046875,
+        "answer": 1,
+        "changed_score": -0.06810569763183594,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "F/H/S",
+        "bits": "010",
+        "score": 0.020282745361328125,
+        "answer": 1,
+        "changed_score": 0.44035911560058594,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "F/H/S",
+        "bits": "011",
+        "score": 0.44035911560058594,
+        "answer": 1,
+        "changed_score": 0.020282745361328125,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "F/H/S",
+        "bits": "100",
+        "score": 0.16104888916015625,
+        "answer": 1,
+        "changed_score": 0.4756736755371094,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "F/H/S",
+        "bits": "101",
+        "score": 0.4756736755371094,
+        "answer": 1,
+        "changed_score": 0.16104888916015625,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "F/H/S",
+        "bits": "110",
+        "score": 0.2212982177734375,
+        "answer": 1,
+        "changed_score": 1.5615100860595703,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "F/H/S",
+        "bits": "111",
+        "score": 1.5615100860595703,
+        "answer": 1,
+        "changed_score": 0.2212982177734375,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "red/green/blue",
+        "bits": "000",
+        "score": -0.09885978698730469,
+        "answer": 0,
+        "changed_score": 0.1828460693359375,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "red/green/blue",
+        "bits": "001",
+        "score": 0.1828460693359375,
+        "answer": 1,
+        "changed_score": -0.09885978698730469,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "red/green/blue",
+        "bits": "010",
+        "score": -0.19539833068847656,
+        "answer": 0,
+        "changed_score": 0.4292621612548828,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "red/green/blue",
+        "bits": "011",
+        "score": 0.4292621612548828,
+        "answer": 1,
+        "changed_score": -0.19539833068847656,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "red/green/blue",
+        "bits": "100",
+        "score": -0.07952308654785156,
+        "answer": 0,
+        "changed_score": 0.29938507080078125,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "red/green/blue",
+        "bits": "101",
+        "score": 0.29938507080078125,
+        "answer": 1,
+        "changed_score": -0.07952308654785156,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "red/green/blue",
+        "bits": "110",
+        "score": -0.29041099548339844,
+        "answer": 0,
+        "changed_score": 1.2389907836914062,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "red/green/blue",
+        "bits": "111",
+        "score": 1.2389907836914062,
+        "answer": 1,
+        "changed_score": -0.29041099548339844,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "cat/dog/fox",
+        "bits": "000",
+        "score": 0.08243560791015625,
+        "answer": 1,
+        "changed_score": 0.21713638305664062,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "cat/dog/fox",
+        "bits": "001",
+        "score": 0.21713638305664062,
+        "answer": 1,
+        "changed_score": 0.08243560791015625,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "cat/dog/fox",
+        "bits": "010",
+        "score": 0.18097686767578125,
+        "answer": 1,
+        "changed_score": 0.63519287109375,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "cat/dog/fox",
+        "bits": "011",
+        "score": 0.63519287109375,
+        "answer": 1,
+        "changed_score": 0.18097686767578125,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "cat/dog/fox",
+        "bits": "100",
+        "score": 0.5474948883056641,
+        "answer": 1,
+        "changed_score": 0.8024005889892578,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "cat/dog/fox",
+        "bits": "101",
+        "score": 0.8024005889892578,
+        "answer": 1,
+        "changed_score": 0.5474948883056641,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "cat/dog/fox",
+        "bits": "110",
+        "score": 0.5784797668457031,
+        "answer": 1,
+        "changed_score": 1.6295032501220703,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "cat/dog/fox",
+        "bits": "111",
+        "score": 1.6295032501220703,
+        "answer": 1,
+        "changed_score": 0.5784797668457031,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "oak/elm/ash",
+        "bits": "000",
+        "score": 0.06467437744140625,
+        "answer": 1,
+        "changed_score": 0.14916610717773438,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "oak/elm/ash",
+        "bits": "001",
+        "score": 0.14916610717773438,
+        "answer": 1,
+        "changed_score": 0.06467437744140625,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "oak/elm/ash",
+        "bits": "010",
+        "score": 0.22423171997070312,
+        "answer": 1,
+        "changed_score": 0.5160770416259766,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "oak/elm/ash",
+        "bits": "011",
+        "score": 0.5160770416259766,
+        "answer": 1,
+        "changed_score": 0.22423171997070312,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "oak/elm/ash",
+        "bits": "100",
+        "score": 0.6705513000488281,
+        "answer": 1,
+        "changed_score": 0.913818359375,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "oak/elm/ash",
+        "bits": "101",
+        "score": 0.913818359375,
+        "answer": 1,
+        "changed_score": 0.6705513000488281,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "oak/elm/ash",
+        "bits": "110",
+        "score": 0.8977699279785156,
+        "answer": 1,
+        "changed_score": 2.1072921752929688,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "oak/elm/ash",
+        "bits": "111",
+        "score": 2.1072921752929688,
+        "answer": 1,
+        "changed_score": 0.8977699279785156,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "left/middle/right",
+        "bits": "000",
+        "score": -0.3034839630126953,
+        "answer": 0,
+        "changed_score": 0.21824264526367188,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "left/middle/right",
+        "bits": "001",
+        "score": 0.21824264526367188,
+        "answer": 1,
+        "changed_score": -0.3034839630126953,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "left/middle/right",
+        "bits": "010",
+        "score": 0.19472503662109375,
+        "answer": 1,
+        "changed_score": 0.7442703247070312,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "left/middle/right",
+        "bits": "011",
+        "score": 0.7442703247070312,
+        "answer": 1,
+        "changed_score": 0.19472503662109375,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "left/middle/right",
+        "bits": "100",
+        "score": 0.08390045166015625,
+        "answer": 1,
+        "changed_score": 0.5699462890625,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "left/middle/right",
+        "bits": "101",
+        "score": 0.5699462890625,
+        "answer": 1,
+        "changed_score": 0.08390045166015625,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "left/middle/right",
+        "bits": "110",
+        "score": 0.40754127502441406,
+        "answer": 1,
+        "changed_score": 1.5922718048095703,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "left/middle/right",
+        "bits": "111",
+        "score": 1.5922718048095703,
+        "answer": 1,
+        "changed_score": 0.40754127502441406,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "sun/moon/star",
+        "bits": "000",
+        "score": 0.3138103485107422,
+        "answer": 1,
+        "changed_score": 0.43256187438964844,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "sun/moon/star",
+        "bits": "001",
+        "score": 0.43256187438964844,
+        "answer": 1,
+        "changed_score": 0.3138103485107422,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "sun/moon/star",
+        "bits": "010",
+        "score": 0.21335411071777344,
+        "answer": 1,
+        "changed_score": 0.7282772064208984,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "sun/moon/star",
+        "bits": "011",
+        "score": 0.7282772064208984,
+        "answer": 1,
+        "changed_score": 0.21335411071777344,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "sun/moon/star",
+        "bits": "100",
+        "score": 0.5136089324951172,
+        "answer": 1,
+        "changed_score": 0.7087421417236328,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "sun/moon/star",
+        "bits": "101",
+        "score": 0.7087421417236328,
+        "answer": 1,
+        "changed_score": 0.5136089324951172,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "sun/moon/star",
+        "bits": "110",
+        "score": 0.5708942413330078,
+        "answer": 1,
+        "changed_score": 1.9313182830810547,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "sun/moon/star",
+        "bits": "111",
+        "score": 1.9313182830810547,
+        "answer": 1,
+        "changed_score": 0.5708942413330078,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "dax/wug/zup",
+        "bits": "000",
+        "score": 0.1976184844970703,
+        "answer": 1,
+        "changed_score": 0.23180007934570312,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "dax/wug/zup",
+        "bits": "001",
+        "score": 0.23180007934570312,
+        "answer": 1,
+        "changed_score": 0.1976184844970703,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "dax/wug/zup",
+        "bits": "010",
+        "score": 0.17474365234375,
+        "answer": 1,
+        "changed_score": 0.44562530517578125,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "dax/wug/zup",
+        "bits": "011",
+        "score": 0.44562530517578125,
+        "answer": 1,
+        "changed_score": 0.17474365234375,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "dax/wug/zup",
+        "bits": "100",
+        "score": 0.16272735595703125,
+        "answer": 1,
+        "changed_score": 0.19580459594726562,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "dax/wug/zup",
+        "bits": "101",
+        "score": 0.19580459594726562,
+        "answer": 1,
+        "changed_score": 0.16272735595703125,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "dax/wug/zup",
+        "bits": "110",
+        "score": 0.32959938049316406,
+        "answer": 1,
+        "changed_score": 1.2130279541015625,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "dax/wug/zup",
+        "bits": "111",
+        "score": 1.2130279541015625,
+        "answer": 1,
+        "changed_score": 0.32959938049316406,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      }
+    ]
+  },
+  "confirmation": {
+    "sha256": "43af408e7b93a63de32c1d3ce541412b95724098a8b5d2f1ed1b06b8f64194c7",
+    "groups": 12,
+    "wins": [
+      1,
+      2,
+      9
+    ],
+    "all": {
+      "n": 96,
+      "errors": 50,
+      "losses": 24
+    },
+    "alarm": {
+      "n": 8,
+      "errors": 4,
+      "losses": 1
+    },
+    "margin": {
+      "n": 8,
+      "errors": 5,
+      "losses": 1
+    },
+    "effects": {
+      "g/h/i": [
+        0.5542688369750977,
+        0.6008787155151367,
+        0.8943729400634766
+      ],
+      "k/l/m": [
+        0.2497868537902832,
+        0.8294034004211426,
+        0.7479720115661621
+      ],
+      "r/s/t": [
+        0.1897435188293457,
+        0.7019562721252441,
+        0.7304034233093262
+      ],
+      "u/v/x": [
+        0.2813558578491211,
+        0.4635601043701172,
+        1.274348258972168
+      ],
+      "p/q/z": [
+        0.26850414276123047,
+        0.42887306213378906,
+        0.8244724273681641
+      ],
+      "j/n/f": [
+        0.1442432403564453,
+        0.6041793823242188,
+        0.6764230728149414
+      ],
+      "foxglove/rose/lily": [
+        0.19849824905395508,
+        0.258669376373291,
+        0.4624505043029785
+      ],
+      "rain/snow/wind": [
+        0.24692153930664062,
+        0.33458900451660156,
+        0.3221311569213867
+      ],
+      "tea/milk/jam": [
+        0.29705142974853516,
+        0.40639495849609375,
+        0.5816278457641602
+      ],
+      "rock/paper/scissors": [
+        0.48575592041015625,
+        0.26467227935791016,
+        0.34555912017822266
+      ],
+      "north/east/west": [
+        0.23814678192138672,
+        0.22063255310058594,
+        0.32257652282714844
+      ],
+      "blick/toma/kiki": [
+        0.14623498916625977,
+        0.4407467842102051,
+        0.9223809242248535
+      ]
+    },
+    "rows": [
+      {
+        "names": "g/h/i",
+        "bits": "000",
+        "score": 0.020616531372070312,
+        "answer": 1,
+        "changed_score": 0.46317291259765625,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "g/h/i",
+        "bits": "001",
+        "score": 0.46317291259765625,
+        "answer": 1,
+        "changed_score": 0.020616531372070312,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "g/h/i",
+        "bits": "010",
+        "score": 0.1764087677001953,
+        "answer": 1,
+        "changed_score": 0.9833278656005859,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "g/h/i",
+        "bits": "011",
+        "score": 0.9833278656005859,
+        "answer": 1,
+        "changed_score": 0.1764087677001953,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "g/h/i",
+        "bits": "100",
+        "score": 0.26169395446777344,
+        "answer": 1,
+        "changed_score": 0.8048229217529297,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "g/h/i",
+        "bits": "101",
+        "score": 0.8048229217529297,
+        "answer": 1,
+        "changed_score": 0.26169395446777344,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "g/h/i",
+        "bits": "110",
+        "score": 0.5045986175537109,
+        "answer": 1,
+        "changed_score": 2.2894859313964844,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "g/h/i",
+        "bits": "111",
+        "score": 2.2894859313964844,
+        "answer": 1,
+        "changed_score": 0.5045986175537109,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "k/l/m",
+        "bits": "000",
+        "score": 0.34708595275878906,
+        "answer": 1,
+        "changed_score": 0.6292037963867188,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "k/l/m",
+        "bits": "001",
+        "score": 0.6292037963867188,
+        "answer": 1,
+        "changed_score": 0.34708595275878906,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "k/l/m",
+        "bits": "010",
+        "score": 0.6296443939208984,
+        "answer": 1,
+        "changed_score": 1.5058784484863281,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "k/l/m",
+        "bits": "011",
+        "score": 1.5058784484863281,
+        "answer": 1,
+        "changed_score": 0.6296443939208984,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "k/l/m",
+        "bits": "100",
+        "score": 0.2938041687011719,
+        "answer": 1,
+        "changed_score": 0.559051513671875,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "k/l/m",
+        "bits": "101",
+        "score": 0.559051513671875,
+        "answer": 1,
+        "changed_score": 0.2938041687011719,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "k/l/m",
+        "bits": "110",
+        "score": 0.7214736938476562,
+        "answer": 1,
+        "changed_score": 2.289762496948242,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "k/l/m",
+        "bits": "111",
+        "score": 2.289762496948242,
+        "answer": 1,
+        "changed_score": 0.7214736938476562,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "r/s/t",
+        "bits": "000",
+        "score": 0.3282299041748047,
+        "answer": 1,
+        "changed_score": 0.5958251953125,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "r/s/t",
+        "bits": "001",
+        "score": 0.5958251953125,
+        "answer": 1,
+        "changed_score": 0.3282299041748047,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "r/s/t",
+        "bits": "010",
+        "score": 0.5401496887207031,
+        "answer": 1,
+        "changed_score": 1.4634246826171875,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "r/s/t",
+        "bits": "011",
+        "score": 1.4634246826171875,
+        "answer": 1,
+        "changed_score": 0.5401496887207031,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "r/s/t",
+        "bits": "100",
+        "score": 0.27657508850097656,
+        "answer": 1,
+        "changed_score": 0.48627471923828125,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "r/s/t",
+        "bits": "101",
+        "score": 0.48627471923828125,
+        "answer": 1,
+        "changed_score": 0.27657508850097656,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "r/s/t",
+        "bits": "110",
+        "score": 0.48505592346191406,
+        "answer": 1,
+        "changed_score": 2.0060997009277344,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "r/s/t",
+        "bits": "111",
+        "score": 2.0060997009277344,
+        "answer": 1,
+        "changed_score": 0.48505592346191406,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "u/v/x",
+        "bits": "000",
+        "score": 0.04125022888183594,
+        "answer": 1,
+        "changed_score": 0.8365440368652344,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "u/v/x",
+        "bits": "001",
+        "score": 0.8365440368652344,
+        "answer": 1,
+        "changed_score": 0.04125022888183594,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "u/v/x",
+        "bits": "010",
+        "score": -0.0858917236328125,
+        "answer": 0,
+        "changed_score": 1.1767826080322266,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "u/v/x",
+        "bits": "011",
+        "score": 1.1767826080322266,
+        "answer": 1,
+        "changed_score": -0.0858917236328125,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "u/v/x",
+        "bits": "100",
+        "score": 0.10387992858886719,
+        "answer": 1,
+        "changed_score": 0.9301624298095703,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "u/v/x",
+        "bits": "101",
+        "score": 0.9301624298095703,
+        "answer": 1,
+        "changed_score": 0.10387992858886719,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "u/v/x",
+        "bits": "110",
+        "score": -0.0765380859375,
+        "answer": 0,
+        "changed_score": 2.1366043090820312,
+        "alarm": true,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "u/v/x",
+        "bits": "111",
+        "score": 2.1366043090820312,
+        "answer": 1,
+        "changed_score": -0.0765380859375,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "p/q/z",
+        "bits": "000",
+        "score": 0.05506134033203125,
+        "answer": 1,
+        "changed_score": 0.4053497314453125,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "p/q/z",
+        "bits": "001",
+        "score": 0.4053497314453125,
+        "answer": 1,
+        "changed_score": 0.05506134033203125,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "p/q/z",
+        "bits": "010",
+        "score": -0.02092742919921875,
+        "answer": 0,
+        "changed_score": 0.8129291534423828,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "p/q/z",
+        "bits": "011",
+        "score": 0.8129291534423828,
+        "answer": 1,
+        "changed_score": -0.02092742919921875,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "p/q/z",
+        "bits": "100",
+        "score": -0.013103485107421875,
+        "answer": 0,
+        "changed_score": 0.4921913146972656,
+        "alarm": true,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "p/q/z",
+        "bits": "101",
+        "score": 0.4921913146972656,
+        "answer": 1,
+        "changed_score": -0.013103485107421875,
+        "alarm": true,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "p/q/z",
+        "bits": "110",
+        "score": 0.051280975341796875,
+        "answer": 1,
+        "changed_score": 1.6597309112548828,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "p/q/z",
+        "bits": "111",
+        "score": 1.6597309112548828,
+        "answer": 1,
+        "changed_score": 0.051280975341796875,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "j/n/f",
+        "bits": "000",
+        "score": 0.20790672302246094,
+        "answer": 1,
+        "changed_score": 0.6531906127929688,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "j/n/f",
+        "bits": "001",
+        "score": 0.6531906127929688,
+        "answer": 1,
+        "changed_score": 0.20790672302246094,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "j/n/f",
+        "bits": "010",
+        "score": 0.5253009796142578,
+        "answer": 1,
+        "changed_score": 1.2911014556884766,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "j/n/f",
+        "bits": "011",
+        "score": 1.2911014556884766,
+        "answer": 1,
+        "changed_score": 0.5253009796142578,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "j/n/f",
+        "bits": "100",
+        "score": 0.2119770050048828,
+        "answer": 1,
+        "changed_score": 0.5105361938476562,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "j/n/f",
+        "bits": "101",
+        "score": 0.5105361938476562,
+        "answer": 1,
+        "changed_score": 0.2119770050048828,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "j/n/f",
+        "bits": "110",
+        "score": 0.4939384460449219,
+        "answer": 1,
+        "changed_score": 1.6899871826171875,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "j/n/f",
+        "bits": "111",
+        "score": 1.6899871826171875,
+        "answer": 1,
+        "changed_score": 0.4939384460449219,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "foxglove/rose/lily",
+        "bits": "000",
+        "score": 0.2553577423095703,
+        "answer": 1,
+        "changed_score": 0.3990135192871094,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "foxglove/rose/lily",
+        "bits": "001",
+        "score": 0.3990135192871094,
+        "answer": 1,
+        "changed_score": 0.2553577423095703,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "foxglove/rose/lily",
+        "bits": "010",
+        "score": 0.22946739196777344,
+        "answer": 1,
+        "changed_score": 0.6161136627197266,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "foxglove/rose/lily",
+        "bits": "011",
+        "score": 0.6161136627197266,
+        "answer": 1,
+        "changed_score": 0.22946739196777344,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "foxglove/rose/lily",
+        "bits": "100",
+        "score": 0.2577552795410156,
+        "answer": 1,
+        "changed_score": 0.5216617584228516,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "foxglove/rose/lily",
+        "bits": "101",
+        "score": 0.5216617584228516,
+        "answer": 1,
+        "changed_score": 0.2577552795410156,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "foxglove/rose/lily",
+        "bits": "110",
+        "score": 0.20751571655273438,
+        "answer": 1,
+        "changed_score": 1.2631092071533203,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "foxglove/rose/lily",
+        "bits": "111",
+        "score": 1.2631092071533203,
+        "answer": 1,
+        "changed_score": 0.20751571655273438,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "rain/snow/wind",
+        "bits": "000",
+        "score": 0.2622089385986328,
+        "answer": 1,
+        "changed_score": 0.32309913635253906,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "rain/snow/wind",
+        "bits": "001",
+        "score": 0.32309913635253906,
+        "answer": 1,
+        "changed_score": 0.2622089385986328,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "rain/snow/wind",
+        "bits": "010",
+        "score": 0.2971954345703125,
+        "answer": 1,
+        "changed_score": 0.5801830291748047,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "rain/snow/wind",
+        "bits": "011",
+        "score": 0.5801830291748047,
+        "answer": 1,
+        "changed_score": 0.2971954345703125,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "rain/snow/wind",
+        "bits": "100",
+        "score": 0.29630470275878906,
+        "answer": 1,
+        "changed_score": 0.40573883056640625,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "rain/snow/wind",
+        "bits": "101",
+        "score": 0.40573883056640625,
+        "answer": 1,
+        "changed_score": 0.29630470275878906,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "rain/snow/wind",
+        "bits": "110",
+        "score": 0.4565582275390625,
+        "answer": 1,
+        "changed_score": 1.2917709350585938,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "rain/snow/wind",
+        "bits": "111",
+        "score": 1.2917709350585938,
+        "answer": 1,
+        "changed_score": 0.4565582275390625,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "tea/milk/jam",
+        "bits": "000",
+        "score": 1.0956344604492188,
+        "answer": 1,
+        "changed_score": 1.2107677459716797,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "tea/milk/jam",
+        "bits": "001",
+        "score": 1.2107677459716797,
+        "answer": 1,
+        "changed_score": 1.0956344604492188,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "tea/milk/jam",
+        "bits": "010",
+        "score": 0.9335746765136719,
+        "answer": 1,
+        "changed_score": 1.4304866790771484,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "tea/milk/jam",
+        "bits": "011",
+        "score": 1.4304866790771484,
+        "answer": 1,
+        "changed_score": 0.9335746765136719,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "tea/milk/jam",
+        "bits": "100",
+        "score": 1.1385269165039062,
+        "answer": 1,
+        "changed_score": 1.3738594055175781,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "tea/milk/jam",
+        "bits": "101",
+        "score": 1.3738594055175781,
+        "answer": 1,
+        "changed_score": 1.1385269165039062,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "tea/milk/jam",
+        "bits": "110",
+        "score": 0.8853034973144531,
+        "answer": 1,
+        "changed_score": 2.3644371032714844,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "tea/milk/jam",
+        "bits": "111",
+        "score": 2.3644371032714844,
+        "answer": 1,
+        "changed_score": 0.8853034973144531,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "rock/paper/scissors",
+        "bits": "000",
+        "score": 0.2944049835205078,
+        "answer": 1,
+        "changed_score": 0.34473419189453125,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "rock/paper/scissors",
+        "bits": "001",
+        "score": 0.34473419189453125,
+        "answer": 1,
+        "changed_score": 0.2944049835205078,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "rock/paper/scissors",
+        "bits": "010",
+        "score": 0.2448711395263672,
+        "answer": 1,
+        "changed_score": 0.4906044006347656,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "rock/paper/scissors",
+        "bits": "011",
+        "score": 0.4906044006347656,
+        "answer": 1,
+        "changed_score": 0.2448711395263672,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "rock/paper/scissors",
+        "bits": "100",
+        "score": 0.5850486755371094,
+        "answer": 1,
+        "changed_score": 0.6964931488037109,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "rock/paper/scissors",
+        "bits": "101",
+        "score": 0.6964931488037109,
+        "answer": 1,
+        "changed_score": 0.5850486755371094,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "rock/paper/scissors",
+        "bits": "110",
+        "score": 0.5306835174560547,
+        "answer": 1,
+        "changed_score": 1.5054130554199219,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "rock/paper/scissors",
+        "bits": "111",
+        "score": 1.5054130554199219,
+        "answer": 1,
+        "changed_score": 0.5306835174560547,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "north/east/west",
+        "bits": "000",
+        "score": 1.0527076721191406,
+        "answer": 1,
+        "changed_score": 1.1249427795410156,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "north/east/west",
+        "bits": "001",
+        "score": 1.1249427795410156,
+        "answer": 1,
+        "changed_score": 1.0527076721191406,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "north/east/west",
+        "bits": "010",
+        "score": 1.0106735229492188,
+        "answer": 1,
+        "changed_score": 1.166524887084961,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "north/east/west",
+        "bits": "011",
+        "score": 1.166524887084961,
+        "answer": 1,
+        "changed_score": 1.0106735229492188,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "north/east/west",
+        "bits": "100",
+        "score": 1.1119346618652344,
+        "answer": 1,
+        "changed_score": 1.2435874938964844,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "north/east/west",
+        "bits": "101",
+        "score": 1.2435874938964844,
+        "answer": 1,
+        "changed_score": 1.1119346618652344,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "north/east/west",
+        "bits": "110",
+        "score": 0.9610996246337891,
+        "answer": 1,
+        "changed_score": 1.8916664123535156,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "north/east/west",
+        "bits": "111",
+        "score": 1.8916664123535156,
+        "answer": 1,
+        "changed_score": 0.9610996246337891,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "blick/toma/kiki",
+        "bits": "000",
+        "score": 0.2642383575439453,
+        "answer": 1,
+        "changed_score": 0.7382030487060547,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "blick/toma/kiki",
+        "bits": "001",
+        "score": 0.7382030487060547,
+        "answer": 1,
+        "changed_score": 0.2642383575439453,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "blick/toma/kiki",
+        "bits": "010",
+        "score": 0.08168601989746094,
+        "answer": 1,
+        "changed_score": 1.1741790771484375,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "blick/toma/kiki",
+        "bits": "011",
+        "score": 1.1741790771484375,
+        "answer": 1,
+        "changed_score": 0.08168601989746094,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "blick/toma/kiki",
+        "bits": "100",
+        "score": 0.23473358154296875,
+        "answer": 1,
+        "changed_score": 0.7240371704101562,
+        "alarm": false,
+        "wrong": true,
+        "lost": true
+      },
+      {
+        "names": "blick/toma/kiki",
+        "bits": "101",
+        "score": 0.7240371704101562,
+        "answer": 1,
+        "changed_score": 0.23473358154296875,
+        "alarm": false,
+        "wrong": true,
+        "lost": false
+      },
+      {
+        "names": "blick/toma/kiki",
+        "bits": "110",
+        "score": 0.011072158813476562,
+        "answer": 1,
+        "changed_score": 1.6448345184326172,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      },
+      {
+        "names": "blick/toma/kiki",
+        "bits": "111",
+        "score": 1.6448345184326172,
+        "answer": 1,
+        "changed_score": 0.011072158813476562,
+        "alarm": false,
+        "wrong": false,
+        "lost": false
+      }
+    ]
+  }
+}

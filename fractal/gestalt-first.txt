@@ -1,0 +1,6 @@
+First run with pqr, stu, uvw. The repeated u overwrote the second stage's third wire. Invalid staggered control.
+outer delay 1 distinct 112 decoded 0 of 256
+first collision (('ok', 'ok', 'x', 'ok'), ('ok', 'x', 'ok', 'ok'), '11111111010111110001111110111111')
+outer delay 2 distinct 144 decoded 16 of 256
+first collision (('ok', 'ok', 'ok', 'ok'), ('ok', 'ok', 'ok', 'z'), '11111111000011000000110011111111')
+AssertionError: len(seen) == decoded == 256

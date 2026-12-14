@@ -6,8 +6,13 @@ A useful distinction is **what survives copying**. The cells of a child volume i
 
 ## There are several languages here
 
+- [Robot genomes](robots/README.md) name a body, reusable parts, wiring and replay checks. The scalar schedule can receive flags from a [refolding pulse ring and a growing knock ear](robots/README.md#grow-the-listening-frankenbolt) through a linked Node runtime.
+
+- [Relation trees](RELATIONS.md) give robot flag ports a composable gene. A child can be grafted by occurrence. The compiled boundary alone cannot answer later interior edits.
+
 - [Pulse development](genome.py) grows and folds lattice rings. It searches over bends and closure sign. Its [scalar backend](engine.py) also knows exact rational arithmetic, flags, selection, clipping, thresholding, latches and delayed links. Having a backend instruction does not make it a heritable growth rule.
 - [Buds](genome_buds.cjs) express resource competition, local division, rotation, contact formation and death. The [movement](genome_capacity.cjs) and [hunger](genome_hunger.cjs) experiments attach observation and action through a supplied interface.
+- [Democracy](../democracy/GENOME.md) adds an optional `council` locus to buds. Cells accumulate their energy deficit, receive neighboring claims and pass a bid up the living family tree. The fraction of supply awarded to the winner can mutate. Existing genomes retain their proportional allocation.
 - [Colonies](genome_colonies.cjs) add 3D growth, whole-group replication and inherited phase modulation. This is a separate experimental interpreter. Its genomes cannot yet run as compiler artifacts, import a learned shelf part or plug themselves into the hungry creature. Its fixed construction budget replaces the older living metabolism.
 
 ## Read a colony genome

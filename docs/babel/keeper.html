@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will the keeper ask again? · Babel</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+.cc-side{min-width:0}.cc-side p,.cc-side h2{margin:0}
+#plate{border-radius:16px;overflow:hidden}
+#result{display:block;min-height:3em;font-size:1.12em;margin-top:.7em}
+#trail{padding-left:1.6em;margin-top:.25em;font-variant-numeric:tabular-nums}
+#lab select{font:inherit;max-width:100%;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3em}
+#lab label{display:grid;gap:.22em}
+@media(max-width:860px){#lab{padding-bottom:36vh}}
+</style>
+<link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
+</head><body><main class="cc-wide" id="lab">
+<p class="cc-kicker"><a href="./">Babel</a> · live lab</p>
+<h1 class="cc-title">Will the keeper ask again?</h1>
+<p class="cc-lede">Hide a seed behind a door. The keeper can buy one extra signal from the scout. What happens when only paying customers find out if they were right?</p>
+<div class="cc-toy"><div class="cc-stage">
+<div id="plate"><canvas width="1320" height="840" aria-label="The keeper’s five memories and the door it picked"></canvas></div>
+<output id="result" aria-live="polite"></output>
+</div><aside class="cc-side">
+<h2>Hide the next seed</h2>
+<div class="cc-row"><button id="left" class="cc-btn primary">Left · 0</button><button id="right" class="cc-btn primary">Right · 1</button><button id="reset" class="cc-btn">Start over</button></div>
+<p>Try <b>Right</b> twice. Start over, set feedback to <b>Only after paying</b> and try the same two doors. Watch the oldest bead.</p>
+<label>Feedback after each turn<select id="feedback"><option value="hit">Tell it hit or miss</option><option value="paid">Only after paying</option><option value="flip">Swap hit and miss</option><option value="none">Say nothing</option></select></label>
+<label>Scout<select id="scout"><option value="one">Always sends 1</option><option value="mirror">Sends the opposite door</option></select></label>
+<label>Practice doors, oldest first<select id="start"><option>00011</option><option>10001</option><option>00000</option><option>00111</option><option>11111</option></select></label>
+<p id="cost"></p><ol id="trail" reversed></ol>
+<details class="cc-more-text"><summary>What can it know?</summary>
+<p>The scout sends one pulse per seed. Before that pulse the keeper may ask what the scout would send for a seed on the right. A reply of 0 identifies a mirror. A reply of 1 identifies the constant scout.</p>
+<p>The keeper sees its own last choice. With just two doors a miss points to the other one. No feedback leaves its five beads untouched. Changing practice starts a fresh keeper. Other controls affect the next encounter.</p>
+<p>Try 00011 and 10001 with the same scout. Both have two ones. Hide a seed on the right twice. Which keeper drops a one first?</p>
+<p>The compiled board runs here. A hand-built rule makes the purchase. A search wired <a href="../colony/">Colony</a> into the door choice. The lab supplies practice, messages and scoring. One question costs 1 and a miss costs 20.</p>
+<table class="cc-claims"><tr><th>Offline check</th><th>Result</th></tr>
+<tr><td>Stuck with paid feedback</td><td>17 of 32 starts</td></tr>
+<tr><td>Hit or miss matches full answers</td><td>512 of 512 two-turn trials</td></tr></table>
+</details></aside></div></main>
+<script src="../style/pyro.js"></script><script src="keeper-board.js"></script><script src="keeper.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script></body></html>

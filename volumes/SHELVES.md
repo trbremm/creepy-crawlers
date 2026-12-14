@@ -1,5 +1,7 @@
 # DrFrankenstein parts shelves
 
+The [robot shelf](robots/README.md) compiles typed sensor, clock, memory and motor genes. Run `python -m volumes robot` for its machine-readable inventory.
+
 Open [Parts by capability](../docs/catalog/frankenstein/index.html) locally. Select a shelf, search by name or signal, then expand a checkpoint for its recorded port, school criterion and file paths. The original [visual catalog](../docs/catalog/index.html) still shows individual neural layouts.
 
 | Shelf key | Jobs to look for |

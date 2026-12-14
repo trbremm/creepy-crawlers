@@ -5,7 +5,17 @@ Details live elsewhere: numbers in the logs (`log/<day>/` one file per entry fro
 (table below). `REVIEW.md` and `review/` hold historical references such as "REVIEW 12-07 19:25". The current [reviewer](REVIEWER.md) keeps the [replacement backlog](BACKLOG.md). Update this page when a line of work starts, stops or changes direction.
 Agents choose experiments within active lines. The owner decides changes of direction.
 
+## Getting started
+
+**Pandora (12-14)** is the [local entry point](pandora/README.md) for discovering
+and running lab tools and preparing agent workflows. Each catalog operation,
+including Pandora itself, has [six levels](pandora/README.md#six-levels).
+Use `python -m pandora coverage` to separate existing sources from adapters
+and open ports. Check against Git before distributing a clone.
+
 See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests. Work that is owed (missing checks, unmerged branches, broken conventions) is in the [debt channels](debt/README.md).
+
+**[Curators](curators/README.md) (12-14)** groups Mendel, DARWIN and Librarian by the evidence they maintain. [Project RobinHood](robinhood/README.md) probes black-box behavior for them. First replay found that changing a neighbour exposed a fragile read but gave no direction for correction.
 
 ## Scavenger
 
@@ -87,7 +97,16 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 ## Lines of work
 
+**Gestalt · Fractal (12-14).** [Same same but different](fractal/README.md). Find shared actions across roles and scales. A single Colony reader identified all 256 four-member configurations through one collective reply with staggered delays. Equal delays left 112 distinct traces. [Workflow comparison](fractal/README.md#workflow-experiment).
+**[Project DARWIN](darwin/README.md)** maintains the [bestiary](docs/bestiary/index.html). Check the composition, the measured version and its limits against saved runs. First pass on 12-14 added the fruit fly.
+**Project Democracy (12-14).** [Local and global development budgets](democracy/README.md) · [Inherited bids](democracy/GENOME.md). A bud can remember energy shortfalls and compete through its family tree. Memory changed birth counts in two lineages. Redirecting neighbor claims sometimes improved feeding. Which neighbors actually benefit from a birth?
+
 [Ouroboros](ouroboros/README.md) (12-14, exploratory) rebuilt a comparison that discovers memory. Next isolate who chooses the first challenge after silence.
+
+**12-14 · [Robot genome shelf](volumes/robots/README.md).** The listening genome now refolds while parked. [A one-tick lag survives the fold](log/2026-12-14/0232-growing-listening-frankenbolt-from-robot-genes.md) when the carrier is on A. The separate direct BOLT worker passed offline replay. Physical sensing and motor timing remain open.
+**12-14 · [Robot genome shelf](volumes/robots/README.md).** The listening genome now refolds while parked. [Moving the detector](log/2026-12-14/1220-repairing-frankenbolt-phase-at-the-clock-join.md) corrected the recurring timing miss in 48 simulated histories, up from 36 aligned runs. The separate direct BOLT worker passed offline replay. Physical sensing and motor timing remain open.
+
+**Nuclear relations (12-14).** [Finite flag shelf](volumes/RELATIONS.md) and [crossing toy](docs/volume/relations.html). Endpoint tables compose recursively. Keeping child addresses matters for later interventions. First comparison complete. Next question concerns delays and reset.
 
 ### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
 - **Ready parts** (datasheets in `PARTS.md`):
@@ -271,6 +290,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - `zeta/`: zeta functions as compiler tools (owner 12-12 21:24, "run a line of research there"): **tested 12-12**. Shelf zeta adds nothing over counting; Ihara and winding loop zetas fail; the dynamical zeta at 1 ranks ½× choice-dial survival about as well as spectral radius (a lead in `debt/pool/`). Site `docs/zeta/`. Earlier zeta tries: relay curve (LOG 12-12 19:55), socket placement (`codex/zeta-loop-layout`, unmerged).
 - `genome/`: the genome language (owner 12-14 03:22, `RESEARCH:` ironclad language): **first pass 12-14**. One registry of words ([genome/words.json](genome/words.json)), a spec with the growth rule ([genome/SPEC.md](genome/SPEC.md)) and a judge in `repo-checks` (`python genome/check.py`): closed world, types, every word flipped and read back, golden sheets. 47 of 316 card keys were read by any program; eight fish-only words are on trial. Open: trace the plan layer and the body grower; the bud translator's round trip; enums for `layout` and `at`. Page `docs/genome/`.
 - `bodygen/`: bodies grown from the description the brain comes from (owner 12-13 22:16, `RESEARCH:` procedural creature model): **first pass 12-13**. One grower turns a body card plus a shape block into pieces, joints, legs and placed ports; the grown fish and pillbug equal the hand bodies; one renderer. On 25 grown fish the size of the steer effect is forgiven (typed gain 6% under the best), the sign is not (mirrored build 0.3 vs 36 food a day until a birth trial reads it). Next: a turning sense so the trial is the fish's own, the compiled fish board on the grown ports, pillbug variants. [README](bodygen/README.md), toy `docs/bodygen/`, L163.
+
+**[Project Mendel](mendel/README.md) (12-14).** The local genome bank separates recipes, builds and measured behavior. Two grating recipes agreed after every single shared edit. Changing repeat and opening together exposed their width difference.
 
 **Languages from shelves (12-14).** [Generator and evidence](shelf_grammar/README.md) · [Silence](docs/grammar/index.html#silence). First finite transfer complete. [Future probes](shelf_grammar/MEMORY.md) discovered when two quiet writes need separate states. A delayed readout required a verifier counterexample. Which distinctions survive a change of reader?
 
