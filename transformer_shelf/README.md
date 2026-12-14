@@ -1,5 +1,14 @@
 # Transformer shelf
 
+## What survives the next genome edit?
+
+In the [message lab](../docs/volume/reread.html?lab), try design 4 with now11.
+Toggle stride, then bypass the pair. [Notebook and replay](../agent_shelf/information/reread140/README.md)
+cover the frozen prose writer, small communication schools and shortest
+counterexamples in the colony interpreter.
+
+[Geometric socket replay](socket_probe.py) with [two calibration symbols](../log/2026-12-14/0200-can-a-geometric-socket-carry-the-private-hive.md).
+
 ## Detect a changed reference before decoding
 
 The [frozen monitor](reference.py) retains one bit alongside the two
