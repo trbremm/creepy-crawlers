@@ -70,6 +70,16 @@
 <p><a href="../basis/">Play with the original shelf</a></p>
 </details>
 <a href="./">Return to the observatory</a>
+<section id="panels">
+<h2>One question for three jobs</h2>
+<p>Two earlier panels lit up as 0011 and 1100. A new one arrives. Place 0 can be sampled before jobs at 1, 2 and 3. Each job pays 500. A miss costs 1,000.</p>
+<label>Correction <select id="clock"><option>After all three</option><option>After each</option></select></label>
+<label>Question price <input id="price" type="number" min="0" max="3000" value="1200"></label>
+<p>Mean change in reserve across both possible panels. Each starts with 5,000.</p>
+<pre id="profit"></pre>
+<p>Every place splits this pair. Try one fixed question to see what the search itself costs.</p>
+</section>
+<a href="metabolism.html">Ouroboros II · Can curiosity pay for itself?</a>
 </aside>
 </div>
 
@@ -77,4 +87,23 @@
 <script src="../style/pyro.js"></script>
 <script type="module" src="view.js"></script>
 <script src="../style/pin.js" data-pin="#plate"></script>
+<script type="module">
+import {predict} from './panel.js'
+const clock=document.querySelector('#clock'), price=document.querySelector('#price')
+function compare(){
+  const pair=['0011','1100']
+  const rows=[]
+  for(const mode of ['active','passive','fixed','direct','idle']){
+    let net=0
+    for(const t of pair){
+      const r=predict(pair,x=>+t[x],5000,mode,{immediate:clock.selectedIndex===1,ask:Math.max(0,+price.value)})
+      net+=r.credit-5000+r.outputs.reduce((sum,g,i)=>sum+(g===+t[i+1]?500:-500),0)
+    }
+    rows.push(({active:'Search',passive:'Wait for feedback',fixed:'Always ask 0',direct:'Buy job 1 alone',idle:'Rest'})[mode].padEnd(19)+net/2)
+  }
+  document.querySelector('#profit').textContent=rows.join('\n')
+}
+clock.onchange=price.oninput=compare
+compare()
+</script>
 </body></html>
