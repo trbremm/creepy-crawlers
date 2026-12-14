@@ -94,6 +94,18 @@ class Routing(unittest.TestCase):
         self.assertEqual(reply(self.entries, "inspect runtime backends"),
                          reply(self.entries, "levels pandora.it"))
 
+    def test_index_preserves_suggestion_and_abstention(self):
+        learn(self.entries, ROOT / "pandora/suggestion_examples.json", self.out)
+        args = ("--suggest", "--routes", str(self.out))
+        lines = "list compute backends\nlist remote backends\nquit\n"
+        plain = self.chat(lines, *args)
+        indexed = self.chat(lines, "--steampunk", *args)
+        for result in (plain, indexed):
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.count(SUGGESTION + "levels pandora.it"), 1)
+            self.assertEqual(result.stdout.count(NO_MATCH), 1)
+        self.assertEqual(plain.stdout, indexed.stdout)
+
     def test_suggestion_is_correctable_and_never_saved_implicitly(self):
         learn(self.entries, ROOT / "pandora/suggestion_examples.json", self.out)
         args = ("--suggest", "--routes", str(self.out), "--save-routes", str(self.examples))

@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'pandora/**'
+      - 'monkeys/**'
+      - 'PROJECT.md'
       - 'agent_shelf/parts/**'
       - 'agent_shelf/*.board'
       - 'agent_shelf/compose.py'
@@ -24,6 +26,8 @@ on:
   pull_request:
     paths:
       - 'pandora/**'
+      - 'monkeys/**'
+      - 'PROJECT.md'
       - 'agent_shelf/parts/**'
       - 'agent_shelf/*.board'
       - 'agent_shelf/compose.py'
@@ -59,6 +63,12 @@ jobs:
       - run: python -B -S -m pandora doctor
       - run: python -B -S -m pandora coverage
       - run: python -B -S -m unittest -v pandora.test_pandora pandora.test_migration pandora.test_hive agent_shelf.test_compose
+      - run: python -B -S -m unittest -v pandora.test_it pandora.test_learn pandora.test_steampunk pandora.test_einstein
+      - name: Replay Monkeys with an offscreen editor
+        if: matrix.os == 'windows-latest' && matrix.python == '3.13'
+        run: |
+          python -m pip install -r monkeys/requirements.txt
+          python -B -m unittest discover -s monkeys -t .
   creature:
     runs-on: ubuntu-latest
     steps:
