@@ -13,6 +13,7 @@
   "belief": "what is inherited and then revised in life"
  },
  "dialects": {
+  "babel-word": {"version":1,"files":"babel/word.json","closed":true,"readers":["babel/check.py"],"owner":"codex:babel-word"},
   "body-card": {
    "version": 1,
    "files": "autobrain/bodies/*.body.json",
@@ -78,6 +79,14 @@
    "translator": "PR 396 (joint/translate.py, not on main on 12-14): the 2 intent bits of 6 cross both ways (64 of 64), the 4 tissue bits have no word on the card",
    "owner": "codex; translator: thread 'Join the hive genome to the compiler'",
    "note": "Codex's six-bit bud genome, written by the hive. Its words are not registered. Until a translator round-trips every field it claims to keep, it is another language, not a dialect of this one."
+  },
+  "symbiont": {
+   "version": 1,
+   "files": null,
+   "readers": [
+    "symbiont/core.py"
+   ],
+   "owner": "codex:symbiont"
   }
  },
  "invariants": {
@@ -130,6 +139,13 @@
   }
  ],
  "words": [
+  {"path": "speaker", "dialect": "babel-word", "kind": "belief", "type": "basis expression", "status": "trial", "since": 1, "means": "Expression from a private bit to the pulse.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
+  {"path": "listener", "dialect": "babel-word", "kind": "belief", "type": "basis expression", "status": "trial", "since": 1, "means": "Expression from a received pulse to a door.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
+  {"path": "language", "dialect": "babel-word", "kind": "belief", "type": "map", "status": "trial", "since": 1, "means": "Local basis gate tables available to both compilers.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
+  {"path": "development", "dialect": "babel-word", "kind": "belief", "type": "map", "status": "trial", "since": 1, "means": "Initial tables, proposal seed, limit and neutral acceptance.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
+  {"path": "stranger", "dialect": "babel-word", "kind": "belief", "type": "basis expression", "status": "trial", "since": 1, "means": "Independently grown replacement speaker expression.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
+  {"path": "adapter", "dialect": "babel-word", "kind": "belief", "type": "basis expression", "status": "trial", "since": 1, "means": "Expression applied between stranger and listener.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
+
   {
    "path": "format",
    "dialect": "body-card",
@@ -1255,6 +1271,66 @@
    "status": "margin",
    "since": 1,
    "means": "A remark for people."
+  },
+  {
+   "path": "retention",
+   "dialect": "symbiont",
+   "kind": "body",
+   "type": "boolean",
+   "status": "trial",
+   "since": 1,
+   "means": "Hold both inputs across blank ticks",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "reader",
+   "dialect": "symbiont",
+   "kind": "cause",
+   "type": "left | right | indexed | opposite",
+   "status": "trial",
+   "since": 1,
+   "means": "Choose a fixed or request-selected held cell",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "request_flip",
+   "dialect": "symbiont",
+   "kind": "port",
+   "type": "boolean",
+   "status": "trial",
+   "since": 1,
+   "means": "Complement the incoming index",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "reply_flip",
+   "dialect": "symbiont",
+   "kind": "port",
+   "type": "boolean",
+   "status": "trial",
+   "since": 1,
+   "means": "Complement the outgoing payload",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "assist",
+   "dialect": "symbiont",
+   "kind": "need",
+   "type": "always | asked | never",
+   "status": "trial",
+   "since": 1,
+   "means": "Enable reply on every read, only on request, or never",
+   "owner": "codex:symbiont",
+   "review_by": "2027-01-14",
+   "lacks": "Evidence beyond two binary sources"
   }
  ]
 }
