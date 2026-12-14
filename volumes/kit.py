@@ -12,7 +12,7 @@ from . import artifacts, builder
 from .engine import require
 
 ROOT = builder.HERE.parent
-MODULES = """__main__ artifact fly_artifact fly_full_runner godot_board drf artifacts builder diagrams engine field_board genome kit memory_classes
+MODULES = """__main__ artifact fly_artifact fly_full_runner emit_js godot_board drf artifacts builder diagrams engine field_board genome kit memory_classes
 mixed_board mixed_native morph native_board portable relations robot robot_live shelves
 tensor_ir test_builder""".split()
 ASSETS = """
