@@ -138,3 +138,9 @@ Separate #164 at 0b917f02 has a new page and frozen model records. Check
 its reader against the original records and page before integrating.
 Keep source records distinct from model reruns. This pass spent local CPU
 and existing CI only. No new funded training budget or standing jobs.
+
+Integration base 1467eff3 (#400 merged after five green checks). Research
+revision 79c72dde on codex/quorum-questions. Rerun the thirteen tests above,
+`node rationality/check_viewpoint.cjs` and `python docs/tools/site.py check`.
+Check [the journal](https://trbremm.github.io/creepy-crawlers/journal/)
+for the two lessons after publication.
