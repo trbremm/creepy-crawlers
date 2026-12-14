@@ -1,0 +1,530 @@
+{
+  "first": {
+    "trace": [
+      {
+        "pair": "00",
+        "age": 4,
+        "delta": -21.049,
+        "y": 0,
+        "rules": [
+          "0000",
+          "0001",
+          "0010",
+          "0011",
+          "0100",
+          "0101",
+          "0110",
+          "0111"
+        ],
+        "ask": "01"
+      },
+      {
+        "pair": "11",
+        "age": 4,
+        "delta": 21.773,
+        "y": 1,
+        "rules": [
+          "0001",
+          "0011",
+          "0101",
+          "0111"
+        ],
+        "ask": "01"
+      },
+      {
+        "pair": "01",
+        "age": 4,
+        "delta": 21.69,
+        "y": 1,
+        "rules": [
+          "0101",
+          "0111"
+        ],
+        "ask": "10"
+      },
+      {
+        "pair": "10",
+        "age": 4,
+        "delta": -20.966,
+        "y": 0,
+        "rules": [
+          "0101"
+        ],
+        "ask": null
+      }
+    ],
+    "table": "0101",
+    "fresh": [
+      {
+        "seed": 71,
+        "age": 4,
+        "pair": "10",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 5,
+        "pair": "00",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 6,
+        "pair": "01",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 7,
+        "pair": "11",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 8,
+        "pair": "10",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 9,
+        "pair": "01",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 10,
+        "pair": "10",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 11,
+        "pair": "00",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 12,
+        "pair": "01",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 13,
+        "pair": "11",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 14,
+        "pair": "10",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 4,
+        "pair": "10",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 5,
+        "pair": "00",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 6,
+        "pair": "01",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 7,
+        "pair": "11",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 8,
+        "pair": "10",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 9,
+        "pair": "01",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 10,
+        "pair": "10",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 11,
+        "pair": "00",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 12,
+        "pair": "01",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 13,
+        "pair": "11",
+        "predicted": 1,
+        "swapped": 1,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 14,
+        "pair": "10",
+        "predicted": 0,
+        "swapped": 0,
+        "actual": 0
+      }
+    ],
+    "cases": {
+      "free": {
+        "accepted": 1,
+        "delta": 21.402,
+        "predicted": 1,
+        "actual": 1
+      },
+      "blocked": {
+        "accepted": 1,
+        "delta": 0.074,
+        "predicted": 1,
+        "actual": 0
+      },
+      "shade": {
+        "accepted": 1,
+        "delta": -78.598,
+        "predicted": 1,
+        "actual": 0
+      },
+      "refused": {
+        "accepted": 0,
+        "delta": 0.073,
+        "predicted": null,
+        "actual": 0
+      }
+    },
+    "hits": {
+      "predicted": 22,
+      "swapped": 22
+    }
+  },
+  "second": {
+    "trace": [
+      {
+        "pair": "00",
+        "age": 4,
+        "delta": -21.524,
+        "y": 0,
+        "rules": [
+          "0000",
+          "0001",
+          "0010",
+          "0011",
+          "0100",
+          "0101",
+          "0110",
+          "0111"
+        ],
+        "ask": "01"
+      },
+      {
+        "pair": "11",
+        "age": 4,
+        "delta": 21.215,
+        "y": 1,
+        "rules": [
+          "0001",
+          "0011",
+          "0101",
+          "0111"
+        ],
+        "ask": "01"
+      },
+      {
+        "pair": "01",
+        "age": 4,
+        "delta": -21.524,
+        "y": 0,
+        "rules": [
+          "0001",
+          "0011"
+        ],
+        "ask": "10"
+      },
+      {
+        "pair": "10",
+        "age": 4,
+        "delta": 21.215,
+        "y": 1,
+        "rules": [
+          "0011"
+        ],
+        "ask": null
+      }
+    ],
+    "table": "0011",
+    "fresh": [
+      {
+        "seed": 71,
+        "age": 4,
+        "pair": "10",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 5,
+        "pair": "00",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 6,
+        "pair": "01",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 7,
+        "pair": "11",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 8,
+        "pair": "10",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 9,
+        "pair": "01",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 10,
+        "pair": "10",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 11,
+        "pair": "00",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 12,
+        "pair": "01",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 71,
+        "age": 13,
+        "pair": "11",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 71,
+        "age": 14,
+        "pair": "10",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 4,
+        "pair": "10",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 5,
+        "pair": "00",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 6,
+        "pair": "01",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 7,
+        "pair": "11",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 8,
+        "pair": "10",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 9,
+        "pair": "01",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 10,
+        "pair": "10",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 11,
+        "pair": "00",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 12,
+        "pair": "01",
+        "predicted": 0,
+        "swapped": 1,
+        "actual": 0
+      },
+      {
+        "seed": 83,
+        "age": 13,
+        "pair": "11",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      },
+      {
+        "seed": 83,
+        "age": 14,
+        "pair": "10",
+        "predicted": 1,
+        "swapped": 0,
+        "actual": 1
+      }
+    ],
+    "cases": {
+      "free": {
+        "accepted": 1,
+        "delta": -21.611,
+        "predicted": 0,
+        "actual": 0
+      },
+      "blocked": {
+        "accepted": 1,
+        "delta": -21.611,
+        "predicted": 0,
+        "actual": 0
+      },
+      "shade": {
+        "accepted": 1,
+        "delta": -21.611,
+        "predicted": 0,
+        "actual": 0
+      },
+      "refused": {
+        "accepted": 0,
+        "delta": -21.611,
+        "predicted": null,
+        "actual": 0
+      }
+    },
+    "hits": {
+      "predicted": 22,
+      "swapped": 0
+    }
+  }
+}
