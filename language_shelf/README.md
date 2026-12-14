@@ -79,3 +79,7 @@ python -m language_shelf.live
 The last two require CPU PyTorch and local shelf weights. Build verifies the stored descriptor and circuit. School checks reproducibility against the saved weights. The three partial text files preserve early console captures truncated by the output pipeline. Use the complete JSON replays above.
 
 **Next test — which episode does “no longer” refer to?** [Failure trace](chain.json) ends with supported=0 after following, a hungry suspension and a stop. A cold stop also gives zero. Ask for the last actual activation of this ordered pair. Compare a one-tick register, a global ever-active bit and a pair-addressed trace. Insert a distractor with the same actor but a different target, then swap only the requested target. Decide what can be recovered before training a reader. Keep the question of what counts as an interrupted episode separate from the ability to retrieve it.
+
+## Follow-up — which pursuit came back?
+
+[Try the compiled interruption and fresh-start comparison](EPISODES.md). A delayed stop can distinguish two pursuits with identical participants. Change the referring words or forget the first pursuit.

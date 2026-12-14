@@ -1,0 +1,176 @@
+{
+  "steps": 173,
+  "classes": {
+    "weather": {
+      "reachable": 2,
+      "activity": 1,
+      "past": 2,
+      "progress": 1,
+      "full": 2
+    },
+    "edits": {
+      "reachable": 64,
+      "activity": 3,
+      "weather_same_states": 2,
+      "wire_checks": 896,
+      "witness": [
+        [
+          "stop",
+          0,
+          "",
+          "000"
+        ]
+      ],
+      "past": 3,
+      "progress": 4,
+      "full": 64
+    }
+  },
+  "readers": {
+    "rows": 576,
+    "messages": {
+      "activity": 1,
+      "tick": 1,
+      "global_ever": 6,
+      "participant": 66,
+      "relationship": 66,
+      "connection": 2,
+      "episode": 288
+    },
+    "collisions": {
+      "activity": [
+        1,
+        1,
+        1
+      ],
+      "tick": [
+        1,
+        1,
+        1
+      ],
+      "global_ever": [
+        6,
+        6,
+        6
+      ],
+      "participant": [
+        0,
+        66,
+        36
+      ],
+      "relationship": [
+        0,
+        66,
+        36
+      ],
+      "connection": [
+        2,
+        2,
+        0
+      ],
+      "episode": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "triples": {
+    "rows": 216,
+    "messages": 72,
+    "conflicts": 6,
+    "witness": [
+      [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    ]
+  },
+  "references": {
+    "11": 864,
+    "29": 864,
+    "47": 864
+  },
+  "swaps": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  ]
+}
