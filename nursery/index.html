@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrankenBOLT · The light nursery</title>
+<link rel="stylesheet" href="/style/pyro.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.45 Georgia,serif}
+main{width:min(1140px,94%);margin:1.6rem auto 5rem}
+h1,h2,p{margin:0}h1{font-size:clamp(2.5rem,5vw,4.2rem);line-height:1;letter-spacing:-.05em}
+h2{font-size:1.38rem;line-height:1.15}p{margin:.5rem 0 .85rem}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:clamp(15px,3vw,40px);align-items:start}
+section,aside{min-width:0}section{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px}
+aside>div{border-top:1px solid var(--line);padding:16px 0}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+small,.read,label,button,select,table,summary,li{font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+small{display:block;color:var(--mute);margin:.55rem 0}
+.kicker{font:bold 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+#safety{color:var(--ok);letter-spacing:.08em}#status{font-weight:bold;color:var(--acc)}
+#drive{margin:10px 0 0;min-height:1.5em}
+#meters{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;text-align:center;color:var(--mute)}
+#meters div+div{border-left:1px solid var(--line)}
+#meters b{display:block;font:normal clamp(1.2rem,2.1vw,1.8rem) Georgia;color:var(--ink)}
+button,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;min-height:38px;padding:7px 12px;cursor:pointer}
+button:hover:enabled,select:hover{border-color:var(--acc)}
+#run,#activate:enabled{color:var(--panel);background:var(--acc);min-width:84px;font-weight:600}
+:disabled{opacity:.52;cursor:default}
+fieldset{padding:0;border:none;min-width:0;margin:0}
+label{cursor:pointer;display:flex;gap:6px;align-items:center;padding:5px 0}
+input{accent-color:var(--acc);margin:0}
+input[type=checkbox]{width:17px;height:17px}
+input[type=range]{width:100%;cursor:ew-resize}
+select{flex:1}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:5px 0;border-bottom:1px dotted var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--mute)}
+tr.current{color:var(--acc);font-weight:bold}
+summary{cursor:pointer;color:var(--acc);font-weight:600;padding:6px 0}
+#log{padding:0;list-style:none;overflow-wrap:anywhere}
+li{margin:8px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#notice{color:var(--acc)}
+@media(min-width:801px) and (min-height:670px){section{position:sticky;top:10px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}section{padding:8px}main{margin:1rem auto}.row{gap:6px}}
+@media(max-width:470px){#meters{font-size:12px}button{padding:6px 8px}#meters b{font-size:1.12rem}}
+</style>
+<link rel="stylesheet" href="/style/site.css">
+<script src="/style/pyro.js"></script>
+<script>window.CC_PAGES={pages:[]}</script>
+<script src="/style/site.js" defer></script>
+</head>
+<body data-cc="bare"><main>
+<div class="row between kicker"><span>FrankenBOLT &nbsp; / &nbsp; Nursery</span><span id="safety">Physical drive disabled</span></div>
+<h1>Which way is brighter?</h1>
+<p>Watch the ball move. Can it predict the change in light if you move the lamp to the other side?</p>
+<div class="grid">
+<section>
+<div class="row between read" style="margin:0 0 10px"><span id="status">Opening the nursery…</span><span id="age"></span></div>
+<canvas id="board" width="1360" height="800" aria-label="BOLT on a track with the recent path, light readings and signed prediction errors"></canvas>
+<div id="meters" class="read">
+<div>Light · lx<b id="light">—</b></div><div>Forecast Δ<b id="prediction">—</b></div>
+<div>Error · lx<b id="error">—</b></div><div>Shadow Δ<b id="trial">—</b></div>
+</div>
+<div class="row between">
+<div class="row"><button id="run" disabled>Wake</button><button id="step" disabled>One step</button></div>
+<span id="position" class="read"></span>
+</div>
+<div id="drive" class="read"></div>
+<div id="notice" role="status"></div>
+</section>
+<aside>
+<div id="room">
+<h2>Change the room</h2>
+<fieldset id="controls" disabled>
+<label>Lighting <select id="slope"><option value="1">Brighter on the right</option><option value="-1">Brighter on the left</option><option value="0">Even light</option></select></label>
+<label><input type="checkbox" id="shade">Draw a shade</label>
+<label><input type="checkbox" id="blocked">Block the ball</label>
+<label><input type="checkbox" id="delay">Delay the light reading</label>
+<label><input type="checkbox" id="missing">Unplug the light sensor</label>
+<label><input type="checkbox" id="passive">Refuse movement</label>
+</fieldset>
+<small id="hint">Changes take effect on the next step. Every step stays in this individual’s history.</small>
+</div>
+<div>
+<h2>Inside the predictor</h2>
+<p id="anatomy"></p>
+<table><thead><tr><th>Memory</th><th>Samples</th><th>Mean Δ · lx</th></tr></thead><tbody id="memory"></tbody></table>
+<small id="identity"></small>
+<details><summary>Trace the last signal</summary><p id="path"></p>
+<small>The four cells form a loop. The compiler tests three laps. A pulse flips the requested direction. Only the simulator can accept that request.</small></details>
+<details id="organs"><summary>Organ certificates</summary><pre id="cert"></pre></details>
+</div>
+<div>
+<h2>Development lab</h2>
+<p>Try a memory for each direction. Once it wins, delay the light reading. Would using the previous command help?</p>
+<div class="row"><button id="shadow">Start shadow</button><button id="activate">Activate</button><button id="retire">Retire</button></div>
+<small id="comparison"></small><details id="candidate"><summary>Why this change?</summary><pre id="reason"></pre></details>
+<small>Start after eight moving light pairs. The lab scores frozen copies while the active predictor keeps learning. The shadow has no motor connection. It must win on replay and on eight or more fresh pairs with at least two in each direction.</small>
+<div class="row"><button id="checkpoint">Checkpoint</button><button id="restore">Restore prior organ</button></div>
+<small>Restoring brings back the earlier anatomy and memory. The lifetime continues.</small>
+</div>
+<div>
+<h2>Replay the last steps</h2>
+<label for="scrub" id="range"></label>
+<input id="scrub" type="range" min="0" max="0" value="0">
+<div class="row"><button id="replay">Play recording</button><button id="latest">Return to present</button></div>
+<small>The board follows the recording. The memory table shows the present. Replay leaves the individual untouched.</small>
+</div>
+<details><summary>Open the selected step</summary>
+<small>The inherited clock reverses the requested direction every four steps. The predictor uses the accepted command and previous light changes. Error is observed change minus forecast. The traces show up to 48 steps. Gaps mark missing values.</small>
+<pre id="sample"></pre></details>
+<div><h2>Life history</h2><ol id="log"></ol></div>
+</aside>
+</div></main>
+<script src="/style/pin.js" data-pin="#board"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const show=(id,text)=>$(id).textContent=text;
+const g=$('board').getContext('2d'), P=Pyro.kit(g);
+g.scale(2,2);
+const fmt=(n,sign=false)=>Number.isFinite(n)?(sign&&n>0?'+':'')+String(+n.toFixed(2)):'—';
+const clamp=(x,low,high)=>Math.max(low,Math.min(x,high));
+let state, awake=false, busy=false, cursor=null, playing=false;
+const simulated=()=>state?.source==='simulation';
+const switches=['shade','blocked','delay','missing','passive'];
+function settings(){
+  return {slope:Number($('slope').value),...Object.fromEntries(switches.map(k=>[k,$(k).checked]))};
+}
+function draw(history,room){
+  const last=history.at(-1), track=x=>340+21*clamp(x,-12,12);
+  P.ground(680,400,8);
+  const x=track(last?.x??0), lamp=340+235*(room?.slope||0);
+  if(room){
+    P.smudge(lamp,98,220,170,{tint:room.shade?'ash':'ochre',a:.38});
+    P.wash(c=>{c.moveTo(lamp-30,44);c.lineTo(lamp+30,44);c.lineTo(lamp+160,187);c.lineTo(lamp-160,187)},'ochre',room.shade?.035:.14);
+    P.tube([[lamp,0],[lamp,19]],3);
+    P.ball(lamp,43,12,{wash:Pyro.tint('ochre',.48)});
+    const hood=[[lamp-12,16],[lamp+12,16],[lamp+34,43],[lamp-34,43]];
+    P.hatchPoly(hood,{gap:3,cross:.45}); P.nervous(hood,{close:true});
+    if(room.shade)P.tube([[lamp-44,58],[lamp+44,58]],4);
+    else for(let j=-2;j<=2;j++)P.seg(lamp+13*j,59-2*j*j,lamp+22*j,77-4*j*j,{a:.46});
+  }
+  const front=[[27,190],[637,190],[637,210],[27,210]];
+  P.hatchPoly(front,{gap:4,cross:.36});P.nervous(front,{close:true});
+  P.nervous([[27,190],[50,157],[657,157],[637,190]],{close:true});
+  P.hatchPoly([[637,190],[657,157],[657,177],[637,210]],{gap:2});
+  for(let i=-12;i<=12;i++)P.seg(track(i)-6,189,track(i)+(i%3?-2:4),i%3?183:173,{a:.58});
+  P.trail(history.slice(-14).filter(r=>r.x!=null).map(r=>[track(r.x),172]),{w:6,tint:'rust'});
+  P.scribble(x,174,48,{flat:.12,n:70,a:.2});
+  P.ball(x,124,50,{n:980,w:2.1,wash:Pyro.tint('ash',.08)});
+  P.circle(x,124,49,{ry:14,rot:-.2,a:.57});
+  P.circle(x,124,45,{a:.48,seed:9});
+  P.plate(x-24,98,48,48);
+  for(let j=0;j<8;j++)for(let i=0;i<8;i++){
+    const on=last?.light!=null&&j*8+i<Math.round(last.light*64/600);
+    P.knot(x-21+i*6,143-j*6,on?2.3:1.3,on?.86:.22);
+  }
+  if(last?.accepted)P.arrow(x+54*Math.sign(last.accepted),126,x+82*Math.sign(last.accepted),126,{w:2.5});
+  const rows=history.slice(-48);
+  function trace(key,name,mid,extent,tint){
+    P.label(name,22,mid+4,{size:19,bold:true});
+    P.thread([110,mid],[651,mid],{sag:0,a:.44});
+    let prior;
+    rows.forEach((r,i)=>{
+      const xx=650-11.4*(rows.length-1-i), val=r[key];
+      if(!Number.isFinite(val)){prior=null;return}
+      const yy=mid-31*clamp((val-(key==='light'?300:0))/extent,-1,1);
+      if(prior)P.line([prior,[xx,yy]],{w:2.2,col:Pyro.tint(tint,.93)});
+      P.knot(xx,yy,i===rows.length-1?3.5:1.65);
+      prior=[xx,yy];
+    });
+  }
+  P.grid(110,225,542,152,38);
+  trace('light','Light',263,300,'sea');
+  trace('error','Error',339,Math.max(1,...rows.map(r=>Math.abs(r.error||0))),'ember');
+  P.label('Up to 48 steps  ·  light 0–600 lx  ·  error centred on zero, auto-scaled',340,391,{size:15,align:'center'});
+}
+let lastRoom=null;
+function render(){
+  const s=state, h=s.history, replay=cursor!==null;
+  const rows=replay?h.slice(0,cursor+1):h, r=rows.at(-1), sh=s.shadow;
+  const enabled=simulated()&&!replay;
+  draw(rows,enabled?lastRoom:null);
+  show('status',replay?'Replay · '+r.source:simulated()?'Simulation · '+(awake?'awake':'paused'):s.source+' · stored readings');
+  show('age','Step '+(r?.age??s.age)+' · Generation '+(replay?r.generation:s.generation));
+  for(const key of ['light','prediction','error','trial'])show(key,fmt(r?.[key],key!=='light'));
+  show('position',(r?.x!=null?'x '+fmt(r.x)+' cm  ·  ':'')+'Yaw '+fmt(r?.yaw)+'°');
+  show('drive',r?'Requested '+fmt(r.requested,true)+'  →  accepted '+fmt(r.accepted,true)+' / observed change '+fmt(r.delta,true)+' lx  ·  '+(r.reason||''):'Waiting for the first reading.');
+  show('sample',r?JSON.stringify(r,null,2):'No reading yet.');
+  show('run',awake?'Pause':'Wake');
+  $('run').disabled=!enabled;
+  $('controls').disabled=!enabled;
+  $('step').disabled=!enabled||busy;
+  show('hint',simulated()?'Changes apply on the next step. The dots show light intensity, not physical LED output.':'This is a stored episode. The ball is a schematic. This window has no motor connection.');
+  show('path',r?'Pulse '+(r.pulse?'on':'off')+' → request '+r.requested+' → accepted '+r.accepted+
+    '. Previous command '+r.prior+'. Forecast '+fmt(r.prediction)+' lx. Measured change '+fmt(r.delta)+' lx. Error '+fmt(r.error)+' lx.':'Waiting for a pulse.');
+  $('candidate').hidden=!sh;
+  if(sh)show('reason','Largest moving error at step '+s.experiment.trigger+' · '+fmt(s.experiment.discrepancy)+' lx.\nReplay error in lx · '+s.experiment.replay.map(v=>fmt(v)).join(' → ')+'\n'+JSON.stringify(s.experiment,null,2));
+  show('anatomy',s.active==='lag'?'The previous accepted command selects the memory. One step of delay separates the command from its light reading.':s.active==='signed'?'The accepted command selects a memory. Its average change in light supplies the forecast.':'The seed uses one average change in light for every command.');
+  $('memory').replaceChildren();
+  for(const [key,name] of [['all','All commands'],['-1','Reverse'],['0','Still'],['1','Forward']]){
+    const [n,avg]=s.memory[key]||[0,0], row=$('memory').insertRow();
+    if((s.active==='pooled')===(key==='all'))row.className='current';
+    for(const v of [name,n,n?fmt(avg,true):'—'])row.insertCell().textContent=v;
+  }
+  show('identity','Current · '+s.active+' · '+String(s.id).slice(0,8)+' · '+fmt(s.bytes/1024)+' KiB / '+fmt((s.sim_ms+s.physical_ms+s.recorded_ms)/1000)+' s in '+s.source);
+  $('identity').title=s.id;
+  show('comparison',sh?'Fresh pairs '+sh.n+' · Mean absolute error in lx · Frozen baseline '+fmt(sh.base)+' / shadow '+fmt(sh.trial)+(sh.eligible?' · Ready to activate':' · Not eligible yet'):'No shadow running.');
+  const ready=h.filter(v=>v.accepted&&Number.isFinite(v.delta)).length;
+  show('shadow',ready<8&&!sh?'Start shadow ('+ready+'/8)':s.active==='signed'?'Try previous command':'Start sign shadow');
+  $('shadow').disabled=!enabled||busy||!!sh;
+  $('retire').disabled=!enabled||busy||!sh;
+  $('activate').disabled=!enabled||busy||!sh?.eligible;
+  $('restore').disabled=!enabled||busy||!!sh||!s.previous;
+  $('checkpoint').disabled=!enabled||busy;
+  const end=Math.max(0,h.length-1);
+  $('scrub').max=end;$('scrub').value=cursor??end;
+  $('scrub').disabled=!h.length||busy;
+  $('replay').disabled=!h.length||busy;
+  $('latest').disabled=!replay;
+  show('replay',playing?'Pause replay':'Play recording');
+  show('range',h.length?'Steps '+h[0].age+'–'+h[end].age+' · viewing '+r.age:'No samples yet');
+  if(!replay)renderLog(s.events);
+}
+function renderLog(events){
+  const key=JSON.stringify(events);
+  if($('log').dataset.events===key)return;
+  $('log').dataset.events=key;
+  $('log').replaceChildren();
+  for(const e of events){
+    const item=document.createElement('li'), d=document.createElement('details');
+    const title=document.createElement('summary'), body=document.createElement('pre');
+    title.textContent='Step '+e.age+' · '+e.kind;
+    body.textContent=(e.utc||'')+'\n'+(typeof e.detail==='string'?e.detail:JSON.stringify(e.detail,null,2));
+    d.append(title,body);item.append(d);$('log').append(item);
+  }
+  if(!events.length)show('log','No developmental events yet.');
+}
+async function request(cmd){
+  if(busy)return;
+  if(cmd==='tick')show('notice','');
+  for(const name of ['step','shadow','retire','activate','checkpoint','restore','scrub','replay'])$(name).disabled=true;
+  busy=true;
+  const opts=settings();
+  try{
+    const res=await fetch(cmd?'/step':'/state',cmd?{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd,...opts})
+    }:{cache:'no-store'});
+    const data=await res.json();
+    if(!res.ok||data.error)throw Error(data.error||'Could not read the individual.');
+    state=data;
+    if(!cmd){
+      awake=simulated();
+      if(awake){
+        $('slope').value=String(data.room.slope??1);
+        for(const k of switches)$(k).checked=!!data.room[k];
+        lastRoom=settings();
+      }
+    }
+    if(cmd==='activate')$('organs').open=false;
+    if(!simulated())awake=false;
+    if(cmd==='tick')lastRoom=opts;
+    if(cmd==='shadow')show('notice','Shadow started. Continue stepping to score fresh pairs.');
+    if(cmd!=='tick'&&cmd!=='shadow')show('notice',cmd?cmd+' · saved at step '+state.age:'');
+  }catch(err){
+    awake=false;show('notice',err.message);
+  }finally{
+    busy=false;if(state)render();
+  }
+}
+$('organs').ontoggle=async()=>{
+  if(!$('organs').open)return;
+  const list=await (await fetch('/organs')).json();
+  show('cert',list.length?JSON.stringify(list,null,2):'Only the inherited clock and pooled predictor so far.');
+};
+$('run').onclick=()=>{awake=!awake;render()};
+$('step').onclick=()=>{awake=false;request('tick')};
+for(const cmd of ['shadow','activate','retire','restore','checkpoint']){
+  $(cmd).onclick=()=>{if(cmd!=='shadow')awake=false;request(cmd)};
+}
+$('scrub').oninput=e=>{awake=playing=false;cursor=Number(e.target.value);render()};
+$('replay').onclick=()=>{
+  awake=false;playing=!playing;
+  if(cursor===null||cursor>=state.history.length-1)cursor=0;
+  render();
+};
+$('latest').onclick=()=>{playing=false;cursor=null;render()};
+setInterval(()=>{
+  if(!state||busy||document.hidden)return;
+  if(playing){
+    if(cursor<state.history.length-1)cursor++;
+    else playing=false;
+    render();
+  }else if(awake&&cursor===null&&simulated())request('tick');
+},400);
+request();
+</script>
+</body></html>
