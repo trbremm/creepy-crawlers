@@ -27,3 +27,5 @@ Try `node moving_jobs/replay.mjs` and compare rows 0 and 1 for the inherited and
 ## Should the child spend?
 
 Run `node spend_gate/replay.mjs` for the missed move at seed 38. Compare `node receipt_witness/replay.mjs` and `node receipt_witness/term.mjs`. The latter reads one group's existing statistics instead of scanning the receipts again. It reports whether two passive returns differ where all three inherited comparisons agreed. A contradiction triggers three more fits. In this noiseless game it pays on average when one view in four has intact wiring. Changing one recorded return can fake that evidence. [Result and costs](../log/2026-12-14/1234-can-the-fit-itself-report-a-contradiction.md).
+
+In [the comparison lab](http://127.0.0.1:8743/ouroboros/lab.html#family), compare child eight and nine with a full search. Then exchange the first two wires and try the smaller fit. The browser uses fixed evidence for this comparison. Run `node ouroboros/family_lab.mjs` to check the record or add `--save` to regenerate it.
