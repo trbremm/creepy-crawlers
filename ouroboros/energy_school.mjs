@@ -34,7 +34,7 @@ export function candidates(fn){
 }
 export const complete=[flat,...family.flatMap(candidates)]
 
-export function fitMenu(log,menu,copy=0){
+export function fitMenu(log,menu,copy=0,inspect=null){
   let cost=log.length*11 // eight bits, arm, balance, random choice
   const bill=n=>cost+=n
   let best
@@ -47,6 +47,7 @@ export function fitMenu(log,menu,copy=0){
       g[0]++;g[1]+=y;g[2]+=y*y
       bill(10) // row access, price adjustment, count and moments
     }
+    if(inspect) inspect(groups)
     m.values=groups.map(group=>group.map(([n,sum,sq])=>{
       bill(6)
       if(!n) return null

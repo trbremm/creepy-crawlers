@@ -1,36 +1,10 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {family} from '../ouroboros/lazy_energy.mjs'
-import {sample, fitMenu, flat, candidates, decide, settle} from '../ouroboros/energy_school.mjs'
+import {sample, fitMenu, flat, candidates} from '../ouroboros/energy_school.mjs'
 import {scan} from './scan.mjs'
 
-// Evaluation adapters for c952ed4e. Same interface as moving_jobs/trials.mjs.
-function reserve(rows) {
-  for (const row of rows) if (row.balance >= row.cost) return row
-  throw Error('unfunded')
-}
-function view(pair, swap) {
-  return pair.map(row => {
-    const bits = [...row]
-    ;[bits[0], bits[swap]] = [bits[swap], bits[0]]
-    return bits.join('')
-  })
-}
-function receipts(log, swap) {
-  return log.map(({p, arm, net}) => ({p: view(p, swap), arm, net}))
-}
-function score(test, swap, m) {
-  const blocks = [200, 1200].map(price => {
-    let buys = 0, total = 0
-    for (const pair of test) for (const truth of pair) {
-      const {mode, cost} = decide(view(pair, swap), m, price)
-      buys += Number(mode === 'active')
-      total += settle(pair, truth, false, price, mode) - cost
-    }
-    return {buys, total}
-  })
-  return {buys: blocks.map(b => b.buys), held: 100 * (blocks[0].total + blocks[1].total)}
-}
+import {reserve, score, receipts, extendFit} from '../moving_jobs/trials.mjs'
 
 const {gene, balance, seed: fundingSeed} = reserve(family(false))
 assert.equal(fundingSeed, 21)
@@ -41,23 +15,13 @@ const triples = candidates(gene.fn).filter(m => m.cols.length === gene.cols.leng
 const others = triples.filter(m => m.cols.join() !== gene.cols.join())
 assert.equal(others.length, 3)
 
-function extendFit(log, base, audit) {
-  let best = base, cost = base.cost + audit.cost
-  if (audit.extend) {
-    const other = fitMenu(log, others)
-    cost += other.cost - 11 * log.length // share collection, pay three fits
-    if (other.loss < best.loss) best = other
-  }
-  return {...best, cost}
-}
-
 function trial(data, swap) {
   const log = receipts(data.log, swap)
   const never = fitMenu(log, [gene], copy)
   const short = scan(log, gene, 32), full = scan(log, gene)
   const models = {
     price: fitMenu(log, [flat]), never, always: fitMenu(log, triples, copy),
-    short: extendFit(log, never, short), full: extendFit(log, never, full)
+    short: extendFit(log, never, short, others), full: extendFit(log, never, full, others)
   }
   for (const [name, audit] of Object.entries({short, full})) {
     const reference = audit.extend ? models.always : never

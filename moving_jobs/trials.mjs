@@ -1,4 +1,4 @@
-import {decide,settle} from '../ouroboros/energy_school.mjs'
+import {decide,settle,fitMenu} from '../ouroboros/energy_school.mjs'
 
 // Preserve the physical pair, orientation, predictor and feedback. Swap two
 // feature wires at both ports. Do not re-sort either row after the swap.
@@ -29,4 +29,15 @@ export function score(test,swap,m){
     return {score,buys}
   })
   return {blocks,buys:blocks.map(b=>b.buys),held:100*(blocks[0].score+blocks[1].score)}
+}
+
+// The first fit paid the 11-unit receipt collection charge.
+export function extendFit(log, base, audit, others) {
+  let best = base, cost = base.cost + audit.cost
+  if (audit.extend) {
+    const other = fitMenu(log, others)
+    cost += other.cost - 11 * log.length // share collection, pay three fits
+    if (other.loss < best.loss) best = other
+  }
+  return {...best, cost}
 }

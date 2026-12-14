@@ -4,7 +4,7 @@ import {grow, read} from '../docs/ouroboros/learner.js'
 import {family} from '../ouroboros/lazy_energy.mjs'
 import {run, sample, fitMenu, flat, candidates} from '../ouroboros/energy_school.mjs'
 
-import {reserve,score,receipts} from '../moving_jobs/trials.mjs'
+import {reserve,score,receipts,extendFit} from '../moving_jobs/trials.mjs'
 
 const {balance, gene, seed: fundingSeed} = reserve(family(false))
 assert.equal(fundingSeed, 21)
@@ -36,15 +36,7 @@ assert(spend(rule, rule.threshold + 1))
 
 function adaptive(log, inherited) {
   const extend = spend(rule, inherited.loss)
-  let m = inherited, cost = inherited.cost + overhead
-  if (extend) {
-    const rest = fitMenu(log, others)
-    // The same 11 units per receipt were paid when fitting the first triple.
-    // Allocate the first candidate's comparison slot here to the final choice.
-    cost += rest.cost - 11 * log.length
-    if (rest.loss < inherited.loss) m = rest
-  }
-  return {extend, model: {...m, cost}}
+  return {extend, model: extendFit(log, inherited, {extend, cost: overhead}, others)}
 }
 
 function trial(data, swap) {
