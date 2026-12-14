@@ -87,6 +87,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 ## Lines of work
 
+**Gestalt · Fractal (12-14).** [Same same but different](fractal/README.md). Find shared actions across roles and scales. A single Colony reader identified all 256 four-member configurations through one collective reply with staggered delays. Equal delays left 112 distinct traces. [Workflow comparison](fractal/README.md#workflow-experiment).
+
 [Ouroboros](ouroboros/README.md) (12-14, exploratory) rebuilt a comparison that discovers memory. Next isolate who chooses the first challenge after silence.
 
 ### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
