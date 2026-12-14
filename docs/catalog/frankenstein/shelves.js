@@ -1,6 +1,7 @@
 const FRANKENSTEIN = {
  "version": 2,
  "shelves": {
+  "computation": "Comparison, routing & decoding",
   "senses": "Senses & perception",
   "reflexes": "Reflexes & protection",
   "memory": "Memory & time",
@@ -6980,6 +6981,276 @@ const FRANKENSTEIN = {
    },
    "metadata": "library/parts/habit_world_t30_cb6_s3.json",
    "weights": "library/parts/habit_world_t30_cb6_s3.pt"
+  },
+  {
+   "id": "hive_branch_s11",
+   "declared": "hive_branch_s11",
+   "job": "branch",
+   "label": "Select one of two bits",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 11,
+   "port": "reply, left, right signed bits to sign after one pass",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 800 local cases per seed",
+     "1": "0 errors in 800 local cases per seed",
+     "1.5": "0 errors in 800 local cases per seed",
+     "2": "0 errors in 800 local cases per seed",
+     "3": "0 errors in 800 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_branch_s11.json",
+   "weights": "library/parts/hive_branch_s11.pt"
+  },
+  {
+   "id": "hive_branch_s29",
+   "declared": "hive_branch_s29",
+   "job": "branch",
+   "label": "Select one of two bits",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 29,
+   "port": "reply, left, right signed bits to sign after one pass",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 800 local cases per seed",
+     "1": "0 errors in 800 local cases per seed",
+     "1.5": "0 errors in 800 local cases per seed",
+     "2": "0 errors in 800 local cases per seed",
+     "3": "0 errors in 800 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_branch_s29.json",
+   "weights": "library/parts/hive_branch_s29.pt"
+  },
+  {
+   "id": "hive_branch_s47",
+   "declared": "hive_branch_s47",
+   "job": "branch",
+   "label": "Select one of two bits",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 47,
+   "port": "reply, left, right signed bits to sign after one pass",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 800 local cases per seed",
+     "1": "0 errors in 800 local cases per seed",
+     "1.5": "0 errors in 800 local cases per seed",
+     "2": "0 errors in 800 local cases per seed",
+     "3": "0 errors in 800 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_branch_s47.json",
+   "weights": "library/parts/hive_branch_s47.pt"
+  },
+  {
+   "id": "hive_raw_s11",
+   "declared": "hive_raw_s11",
+   "job": "raw",
+   "label": "Decode a byte and advance the scanner",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 11,
+   "port": "ASCII byte and prior phase to next phase and tape pulse",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 6080 local cases per seed",
+     "1": "0 errors in 6080 local cases per seed",
+     "1.5": "0 errors in 6080 local cases per seed",
+     "2": "0 errors in 6080 local cases per seed",
+     "3": "0 errors in 6080 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_raw_s11.json",
+   "weights": "library/parts/hive_raw_s11.pt"
+  },
+  {
+   "id": "hive_raw_s29",
+   "declared": "hive_raw_s29",
+   "job": "raw",
+   "label": "Decode a byte and advance the scanner",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 29,
+   "port": "ASCII byte and prior phase to next phase and tape pulse",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 6080 local cases per seed",
+     "1": "0 errors in 6080 local cases per seed",
+     "1.5": "0 errors in 6080 local cases per seed",
+     "2": "0 errors in 6080 local cases per seed",
+     "3": "0 errors in 6080 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_raw_s29.json",
+   "weights": "library/parts/hive_raw_s29.pt"
+  },
+  {
+   "id": "hive_raw_s47",
+   "declared": "hive_raw_s47",
+   "job": "raw",
+   "label": "Decode a byte and advance the scanner",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 47,
+   "port": "ASCII byte and prior phase to next phase and tape pulse",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 6080 local cases per seed",
+     "1": "0 errors in 6080 local cases per seed",
+     "1.5": "0 errors in 6080 local cases per seed",
+     "2": "0 errors in 6080 local cases per seed",
+     "3": "0 errors in 6080 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_raw_s47.json",
+   "weights": "library/parts/hive_raw_s47.pt"
+  },
+  {
+   "id": "hive_reader_s11",
+   "declared": "hive_reader_s11",
+   "job": "reader",
+   "label": "Accumulate bit agreement",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 11,
+   "port": "prior agreement, row bit, query bit -> sign. Reset to one per request",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 800 local cases per seed",
+     "1": "0 errors in 800 local cases per seed",
+     "1.5": "0 errors in 800 local cases per seed",
+     "2": "0 errors in 800 local cases per seed",
+     "3": "0 errors in 800 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_reader_s11.json",
+   "weights": "library/parts/hive_reader_s11.pt"
+  },
+  {
+   "id": "hive_reader_s29",
+   "declared": "hive_reader_s29",
+   "job": "reader",
+   "label": "Accumulate bit agreement",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 29,
+   "port": "prior agreement, row bit, query bit -> sign. Reset to one per request",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 800 local cases per seed",
+     "1": "0 errors in 800 local cases per seed",
+     "1.5": "0 errors in 800 local cases per seed",
+     "2": "0 errors in 800 local cases per seed",
+     "3": "0 errors in 800 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_reader_s29.json",
+   "weights": "library/parts/hive_reader_s29.pt"
+  },
+  {
+   "id": "hive_reader_s47",
+   "declared": "hive_reader_s47",
+   "job": "reader",
+   "label": "Accumulate bit agreement",
+   "shelf": "computation",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "not recorded",
+   "hand_inputs": [],
+   "kind": "radial",
+   "field": false,
+   "seed": 47,
+   "port": "prior agreement, row bit, query bit -> sign. Reset to one per request",
+   "bar": null,
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "0 errors in 800 local cases per seed",
+     "1": "0 errors in 800 local cases per seed",
+     "1.5": "0 errors in 800 local cases per seed",
+     "2": "0 errors in 800 local cases per seed",
+     "3": "0 errors in 800 local cases per seed"
+    },
+    "seeds": "11, 29, 47"
+   },
+   "metadata": "library/parts/hive_reader_s47.json",
+   "weights": "library/parts/hive_reader_s47.pt"
   },
   {
    "id": "hold_d97_avg_s1",
