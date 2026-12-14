@@ -83,3 +83,16 @@ agent_shelf/dish/.venv/Scripts/python.exe -m agent_shelf.prompt_ops.surfaces age
 ~~~
 
 The school reads the original smol directory. Compare fresh/raw.json separately by prompt before replacing any evidence. One local CUDA run, torch 2.6.0+cu124, 3,608 distinct prompts, 97,748 input tokens, 45.4 s including loading. One next-token distribution each, no sampled continuations. Table costs count logical calls without cache reuse. [Datasheets and workflow](SHELF.md) · [Prediction and review](../../log/2026-12-14/0230-prompt-ops.md).
+
+### Which question can be skipped?
+
+Run `python -m agent_shelf.prompt_ops.questions`. The two isolated answers
+are always read. Either conversational follow-up can be replayed using
+the cached first reply. A fitted tree stops when every remaining example
+agrees on all four readings, including mistakes.
+
+On the 144 recorded scenes, giving the selector the vocabulary reduced
+the total from 567 calls to 482. Even a fixed priority per vocabulary
+with early stopping took just 483. The shortcut failed silently on three
+rows when each assignment order was held out in turn. Keep both follow-ups
+for unfamiliar cases. [Controls and costs](../../log/2026-12-14/0331-which-reviewer-questions-can-be-skipped.md)
