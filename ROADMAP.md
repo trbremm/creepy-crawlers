@@ -95,6 +95,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 ## Lines of work
 
+**Gestalt · Fractal (12-14).** [Same same but different](fractal/README.md). Find shared actions across roles and scales. A single Colony reader identified all 256 four-member configurations through one collective reply with staggered delays. Equal delays left 112 distinct traces. [Workflow comparison](fractal/README.md#workflow-experiment).
+
 [Ouroboros](ouroboros/README.md) (12-14, exploratory) rebuilt a comparison that discovers memory. Next isolate who chooses the first challenge after silence.
 
 **12-14 · [Robot genome shelf](volumes/robots/README.md).** The listening genome now refolds while parked. [A one-tick lag survives the fold](log/2026-12-14/0232-growing-listening-frankenbolt-from-robot-genes.md) when the carrier is on A. The separate direct BOLT worker passed offline replay. Physical sensing and motor timing remain open.

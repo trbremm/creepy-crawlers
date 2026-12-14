@@ -1,0 +1,19 @@
+Fifth probe catches by address 000..111: [3, 3, 6, 6, 6, 6, 3, 3]
+Unused addresses: [1, 4, 5, 7]
+Invisible to every fifth probe: []
+Conflicting checks for ('ok', 'ok') [('high', 'x'), ('z', 'high')]
+Conflicting checks for ('ok', 'x') [('high', 'ok'), ('high', 'z')]
+Best label-dependent fifth check: 7 of 9
+1 extra ticks: 6 of 9, 4 best of 8
+2 extra ticks: 9 of 9, 10 best of 64
+Fixed check: 010 010
+Gestalt 02 assessment: 9 reopen, 16 provisional
+('high', 'high') read as ('ok', 'y') expected (0, 0) received (1, 1)
+('high', 'ok') read as ('ok', 'x') expected (0, 1) received (1, 0)
+('high', 'x') read as ('ok', 'ok') expected (0, 1) received (1, 0)
+('high', 'y') read as ('z', 'ok') expected (0, 1) received (1, 1)
+('high', 'z') read as ('ok', 'x') expected (0, 1) received (0, 0)
+('ok', 'high') read as ('z', 'ok') expected (0, 1) received (0, 0)
+('x', 'high') read as ('x', 'ok') expected (1, 1) received (0, 0)
+('y', 'high') read as ('y', 'ok') expected (0, 0) received (1, 1)
+('z', 'high') read as ('ok', 'ok') expected (0, 1) received (0, 0)
