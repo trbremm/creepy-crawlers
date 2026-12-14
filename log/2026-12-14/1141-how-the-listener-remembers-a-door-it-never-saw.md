@@ -1,7 +1,7 @@
 ## 2026-12-14 11:41 — How the listener remembers a door it never saw
 
 <!-- Lookup for this title (python lookup.py <words> for more):
-  lesson L148 Your own act can drown the world: Frankenbolt's push is 7x a knock, the beat never changed (0/20); copy, shutter or copy-schooled ears 0-3/20, three hand fixes 13/20. Taking the babbled own-push 
+  lesson L148 Your own act can drown the world: Frankenbolt's push is 7x a knock, the beat never changed (0/20); copy, shutter or copy-schooled ears 0-3/20, three hand fixes 13/20. Taking the babbled own-push
   lesson L199 Identifying both senders left 15/20 correct doors at fair odds but gained two at 3/5. **Do:** price changes to the next action against the best fixed response before buying a split. ([Door odds])
 Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
