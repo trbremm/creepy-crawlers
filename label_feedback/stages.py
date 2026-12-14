@@ -8,8 +8,8 @@ from volumes.engine import Runner, prepare, value_as
 from .memory import GENE, grow
 
 
-def split(program, decision, late):
-    """Call step(early_values, provide_late). A delayed late input is legal."""
+def partition(program, decision, late):
+    """Return the two ordered slices. Delayed late inputs are legal."""
     width, depth, steps, _, outputs = prepare(program, [])
     inputs = program["inputs"]
     late = set(late)
@@ -24,6 +24,15 @@ def split(program, decision, late):
         raise ValueError("decision uses a current late input")
     first = [s for s in steps if s[0] in required]
     last = [s for s in steps if s[0] not in required]
+    return first, last
+
+
+def split(program, decision, late):
+    width, depth, _, _, outputs = prepare(program, [])
+    inputs = program["inputs"]
+    late = set(late)
+    buy = program["outputs"][decision][0]
+    first, last = partition(program, decision, late)
     left = Runner(width, depth, first, [buy])
     right = Runner(width, depth, last, outputs)
     # Both slices share one tick and the previous tick's values in the same ring.
