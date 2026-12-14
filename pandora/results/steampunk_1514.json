@@ -1,0 +1,112 @@
+{
+  "entries": 3526,
+  "cycle": [
+    "find fly scripts",
+    "find tree scripts",
+    "find router scripts",
+    "find volume scripts",
+    "find check scripts",
+    "find arm scripts"
+  ],
+  "meter": null,
+  "single": {
+    "questions": 1,
+    "pairs": [
+      {
+        "ordinary": {
+          "ms": 1.4893
+        },
+        "indexed": {
+          "ms": 1.7704
+        }
+      },
+      {
+        "indexed": {
+          "ms": 2.2477
+        },
+        "ordinary": {
+          "ms": 1.5916
+        }
+      },
+      {
+        "ordinary": {
+          "ms": 1.4935
+        },
+        "indexed": {
+          "ms": 1.67
+        }
+      },
+      {
+        "indexed": {
+          "ms": 1.537
+        },
+        "ordinary": {
+          "ms": 1.4838
+        }
+      },
+      {
+        "ordinary": {
+          "ms": 1.4924
+        },
+        "indexed": {
+          "ms": 1.5279
+        }
+      }
+    ],
+    "median_ms": {
+      "ordinary": 1.4924,
+      "indexed": 1.67
+    },
+    "break_even_power_ratio": 0.8936526946107785
+  },
+  "sustained": {
+    "questions": 96,
+    "pairs": [
+      {
+        "ordinary": {
+          "ms": 172.1006
+        },
+        "indexed": {
+          "ms": 50.5479
+        }
+      },
+      {
+        "indexed": {
+          "ms": 65.1224
+        },
+        "ordinary": {
+          "ms": 237.5072
+        }
+      },
+      {
+        "ordinary": {
+          "ms": 218.8384
+        },
+        "indexed": {
+          "ms": 81.0295
+        }
+      },
+      {
+        "indexed": {
+          "ms": 77.6579
+        },
+        "ordinary": {
+          "ms": 220.1714
+        }
+      },
+      {
+        "ordinary": {
+          "ms": 187.4708
+        },
+        "indexed": {
+          "ms": 51.0554
+        }
+      }
+    ],
+    "median_ms": {
+      "ordinary": 218.8384,
+      "indexed": 65.1224
+    },
+    "break_even_power_ratio": 3.3604166922594993
+  }
+}

@@ -21,13 +21,14 @@ ROLES = {
 }
 # Candidates without a working supplier. Retire a declaration when a source takes its place.
 PLANNED = {
-    "pandora.learn": "Reviewed routing examples -> validated routing update",
     "pandora.neural": "Request representation -> operation choice with abstention",
 }
 SELF = {
+    "learn": "Reviewed phrases -> replay-checked fallback routes for unanswered questions",
     "grow": "Creature goal -> local hive, genome, field relay, live interventions and replay",
     "verify": "Saved creature run -> check suppliers and repeat physics",
     "hive": "Catalog operation and goal -> local Qwen plan, optional neural experiment and review",
+    "it": "Local runtime -> visible dependencies and optional compute checks",
     "ask": "Natural language -> local reply and choices",
     "chat": "Conversation -> terminal replies",
     "ui": "Local conversation -> browser replies",

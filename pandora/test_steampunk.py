@@ -16,7 +16,13 @@ class SteamPunk(unittest.TestCase):
             self.assertEqual(search(entries, term, "script"), hits)
             for page in range(1, (len(hits) + 7) // 8 + 2):
                 message = f"find {term} scripts page {page}"
-                self.assertEqual(reply(entries, message), reply(plain, message))
+                indexed = reply(entries, message)
+                ordinary = reply(plain, message)
+                self.assertEqual(indexed, ordinary)
+                if len(indexed[1]) == 8:
+                    preview = reply(entries, "show 8", indexed[1])
+                    self.assertEqual(preview, reply(plain, "show 8", ordinary[1]))
+                    self.assertIn(hits[page * 8 - 1].name, preview[0])
         for query in ("", "FLY board", "pandora", "no-such-thing", "research"):
             self.assertEqual(search(entries, query), search(plain, query))
 

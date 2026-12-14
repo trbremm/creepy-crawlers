@@ -2,7 +2,7 @@
 from collections import Counter
 from dataclasses import dataclass, asdict
 from functools import cached_property
-from importlib.util import find_spec
+from .it import dependencies
 import os
 from pathlib import Path
 import re
@@ -13,6 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 FLOWS = {
     "SPAWN": ("SPAWN.md", "Direct an investigation or build something locally."),
+    "PROJECT": ("PROJECT.md", "Use or create a project and reuse or build Pandora capabilities."),
     "NEWS": ("NEWS.md", "Get a read-only research briefing."),
     "NEXT": ("NEXT.md", "Take one practical step."),
     "ADINFINITUM": ("ADINFINITUM.md", "Follow a line through successive verified steps."),
@@ -163,10 +164,7 @@ def doctor(entries, release=False):
         "python": sys.version.split()[0],
         "counts": dict(sorted(Counter(e.kind for e in entries.values()).items())),
         "missing_workflows": sorted(FLOWS.keys() - entries.keys()),
-        "optional_commands": {n: bool(shutil.which(n)) for n in
-                              ("git", "node", "bash", "pwsh", "powershell")},
-        "optional_packages": {n: bool(find_spec(n)) for n in
-                              ("numpy", "torch", "matplotlib", "gymnasium", "mujoco")},
+        **dependencies(),
     }
     if release:
         def git(*args):
@@ -198,7 +196,11 @@ def preview(entry, limit=1800):
         return stream.read(limit).strip()
 
 
-def reply(entries, message, previous=()):
+NO_MATCH = "No matches here. Try a shorter topic, “workflows” or “doctor”."
+SUGGESTION = "Possible match from reviewed phrases. To inspect it, type "
+
+
+def reply(entries, message, previous=(), *, routes=None):
     """Return display text and explicit choices for the next turn."""
     text = message.strip()
     lower = text.lower().rstrip("?")
@@ -226,6 +228,7 @@ def reply(entries, message, previous=()):
                 f"{k} {'found' if v else 'missing'}" for k, v in report[key].items()))
         if report["missing_workflows"]:
             lines.append("Missing guides · " + ", ".join(report["missing_workflows"]))
+        lines.append("Ask Project IT about system capabilities.")
         return "\n".join(lines), []
     if lower in ("recent", "recent notes", "latest", "what's new"):
         notes = sorted((n for n in entries if re.match(r"log/20\d\d-", n) and n.endswith(".md")),
@@ -268,7 +271,21 @@ def reply(entries, message, previous=()):
     if not hits:
         if kind == "workflow":
             return "No matching workflow guides in this checkout. Try doctor for missing guides.", []
-        return "No matches here. Try a shorter topic, “workflows” or “doctor”.", []
+        if routes is None:
+            routes = getattr(entries, "routes", {})
+        if routes:
+            from .learn import normalize, suggest
+            from .language import trace as describe_route
+            target = routes.get(normalize(text))
+            if target:
+                return describe_route(entries, target)
+            if getattr(entries, "suggest", False):
+                guess = suggest(routes, text)
+                if guess:
+                    operation, examples = guess
+                    return (SUGGESTION + f"levels {operation}"
+                            + "\nBased on " + ", ".join(repr(p) for p in examples)), []
+        return NO_MATCH, []
     if offset >= len(hits):
         return "Past the last result. Try the first page.", []
     summary = f"Showing {offset+1}–{min(len(hits), offset+8)} of {len(hits)} matches"

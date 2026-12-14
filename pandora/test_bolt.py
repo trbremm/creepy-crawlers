@@ -43,8 +43,14 @@ class BoltTests(unittest.TestCase):
                 if queue.maxsize==1:
                     return fixture.packet(queue,timeout)
                 return take(queue,timeout)
-            with patch.dict(os.environ,BOLT_ROBOT_ARTIFACT=str(artifact)), \
-                 hardware.worker('pandora/bolt-controller.mjs','deploy') as step, \
+            # Restoring all of os.environ drops empty Git config values on Windows.
+            key = 'BOLT_ROBOT_ARTIFACT'
+            if key in os.environ:
+                self.addCleanup(os.environ.__setitem__, key, os.environ[key])
+            else:
+                self.addCleanup(os.environ.pop, key, None)
+            os.environ[key] = str(artifact)
+            with hardware.worker('pandora/bolt-controller.mjs','deploy') as step, \
                  log.open('x') as out, patch.object(hardware,'take',side_effect=receive), \
                  patch.object(hardware.time,'monotonic',return_value=100.1):
                 hardware.emit(out,dict(event='session',mode='deploy',address='private'))
