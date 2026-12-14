@@ -1,0 +1,10 @@
+## 2026-12-14 12:33 — Pandora edits and watches a direct Frankenbolt brain
+
+
+[Open and connect](../../pandora/README.md#frankenbolt) / [Compiler adapter](../../pandora/bolt.py) / [Shared runtime](../../pandora/brain.mjs) / [Worker](../../pandora/bolt-controller.mjs)
+
+NEXT practical step. The deployment consumer accepts signed motor pairs at the direct locator port. The listening twin instead reads an arena position, beacon and phrases. Built a local Pandora view around the direct board. No fabricated ear or beacon signal. The browser builds in memory and downloads a verified artifact. The terminal host remains the only device operator. The worker opts into a mind field in requested commands. The same schedule supplies the two motors and observed slots. The monitor reads the selected JSONL, showing request, host-applied values, locator and last frame state. A stop request cannot confirm the physical ball stopped.
+
+Windows, Python 3.13, Node 22, Chrome. python -B -S -m unittest pandora.test_pandora sphero.check_hardware passed 19 tests. python -B -S -m unittest pandora.test_bolt passed 2 including 36 settings combinations and a synthetic 10-frame sensor fixture through run_body, worker, host limit, final neutral and log. python -B -m pandora.check_bolt_ui passed at 1280 and 390. Browser test downloaded a return brain, fed the real worker synthetic positions and followed its session in the browser. At frame 8 request -18/-18 became -10/-10 under the test host cap. At 9 the remembered return stopped both. Both layouts scrubbed and resumed. First the test used a predicate blocked by Pandora CSP. Used locator assertions without changing CSP. Then the mobile floating figure intercepted controls. Pinning only the canvas fixed that.
+
+Serving the editor locally at http://127.0.0.1:8774/bolt with --bolt-trace sphero/results/pandora-bolt.jsonl. Trace waiting. No physical session launched. Preview glide is illustrative, goals are designed scaffolding. Next check when real data exists is matching direction and the applied pulse to measured motion with stabilization off. Continuous listening would require its own hardware input adapter.

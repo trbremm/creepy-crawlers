@@ -1,0 +1,68 @@
+"""Offline checks for the direct BOLT editor, worker and trace reader."""
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from pandora.bolt import compile_goal, snapshot
+from sphero import hardware
+from sphero.check_hardware import Fixture, raw
+
+
+class BoltTests(unittest.TestCase):
+    def test_goal_matrix(self):
+        for goal in ('patrol','reach','return'):
+            for distance in (5,50):
+                for period in (8,12,16):
+                    for power in (1,30):
+                        board=compile_goal(dict(goal=goal,distance=distance,period=period,power=power))
+                        self.assertEqual(len(board['payload']['cases'][0]['checks']),8)
+        for key,bad in [('goal','run'),('distance',0),('period',7),('power',31),('power',True)]:
+            data=dict(goal='return',distance=20,period=8,power=10)
+            data[key]=bad
+            with self.assertRaises(ValueError):
+                compile_goal(data)
+
+    def test_worker_trace(self):
+        with TemporaryDirectory() as folder:
+            artifact=Path(folder)/'controller.json'
+            log=Path(folder)/'run.jsonl'
+            board=compile_goal(dict(goal='return',distance=20,period=8,power=18))
+            artifact.write_text(json.dumps(board))
+            self.assertEqual(snapshot(log)['status'],'waiting')
+            fixture=Fixture([(100+i*.01,raw(0,y)) for i,y in enumerate([0,-1,20,21,0,0,0,0,0,-1])])
+            fixture.toy.set_stabilization=lambda _:None
+            fixture.toy.set_raw_motors=lambda *args:fixture.calls.append(args)
+            args=SimpleNamespace(seconds=2,mode='deploy',motor_limit=10)
+            # Replace only the toy queue. The JS worker still receives normal replies.
+            take=hardware.take
+            def receive(queue,timeout):
+                if queue.maxsize==1:
+                    return fixture.packet(queue,timeout)
+                return take(queue,timeout)
+            with patch.dict(os.environ,BOLT_ROBOT_ARTIFACT=str(artifact)), \
+                 hardware.worker('pandora/bolt-controller.mjs','deploy') as step, \
+                 log.open('x') as out, patch.object(hardware,'take',side_effect=receive), \
+                 patch.object(hardware.time,'monotonic',return_value=100.1):
+                hardware.emit(out,dict(event='session',mode='deploy',address='private'))
+                with self.assertRaisesRegex(TimeoutError,'fixture stream ended'):
+                    hardware.run_body(fixture.open(),args,out,step)
+            data=snapshot(log)
+            self.assertEqual(data['status'],'ended')
+            self.assertNotIn('private',json.dumps(data))
+            frames=data['frames']
+            self.assertEqual(len(frames),10)
+            self.assertFalse(frames[1]['mind']['done'])
+            self.assertFalse(frames[2]['mind']['reverse'])
+            self.assertTrue(frames[3]['mind']['reverse'])
+            self.assertEqual(frames[8]['left'],-18)
+            self.assertEqual(frames[8]['applied']['left'],-10)
+            self.assertTrue(frames[9]['mind']['done'])
+            self.assertEqual(fixture.calls[-2],(0,0,0,0))
+            with log.open('a') as out:
+                out.write('{"event":')
+            self.assertEqual(snapshot(log),data)
+
