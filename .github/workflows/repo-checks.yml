@@ -67,6 +67,10 @@ jobs:
             echo "== volumes/check_$f.cjs"; node volumes/check_$f.cjs > /dev/null
           done
           git diff --exit-code -- volumes/results docs/volume   # a replay that rewrites its record differently is a failure
+      - name: Robot genes, internal steering edits and prompt operations
+        run: |
+          python -m unittest volumes.test_robot volumes.test_robot_live volumes.test_relations volumes.test_relation_steering
+          python -m unittest agent_shelf.prompt_ops.test_school
       - name: Frankenbolt replays (ring, folds, tap ears, trust loops, whole animal, rolling ear, one stream) and BOLT body card
         run: |
           for f in check_frankenbolt.mjs check_phase_fold.mjs check_phase_orientation.mjs check_tapwords_fresh.cjs check_tap_overlap.cjs check_tap_geometry.cjs check_weak.cjs check_trust.cjs check_trust_confirmation.cjs check_whole.cjs check_whole_words.cjs check_onestream.mjs check-rollear.cjs; do

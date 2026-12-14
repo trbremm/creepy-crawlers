@@ -1,7 +1,7 @@
 ## 2026-12-14 02:13 — Integrator pass after PR 325: Codex's genome creatures and Frankenbolt replays enter CI
 
 <!-- Lookup for this title (python lookup.py <words> for more):
-  reflex L102 (you changed added line matches ~induction|in-context|attention) A volume can recall in context like a transformer (a strip carries the past one slice per tick; a content-weighted mean reads it), but only while its links are wider than the gaps 
+  reflex L102 (you changed added line matches ~induction|in-context|attention) A volume can recall in context like a transformer (a strip carries the past one slice per tick; a content-weighted mean reads it), but only while its links are wider than the gaps
   reflex L124 (you changed added line matches ~recency|reversal|attention|recall) Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.
   reflex L33 (you changed debt/pool/2026-12-13-attached-polyp-and-rolling-larva-use-different.md) Single-seed and two-machine results have misled us. **Do:** 3 seeds per learned arm, count early failures, and name which cases selected the model and which tested it. ([CLAUDE.md]
 Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
