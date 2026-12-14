@@ -1,22 +1,10 @@
 import {family} from '../ouroboros/lazy_energy.mjs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-import {run,sample,fitMenu,decide,settle,flat,candidates,complete} from '../ouroboros/energy_school.mjs'
+import {run,sample,fitMenu,flat,candidates,complete} from '../ouroboros/energy_school.mjs'
 
-// Preserve the physical pair, orientation, predictor and feedback. Swap two
-// feature wires at both ports. Do not re-sort either row after the swap.
-function view(pair,swap) {
-  return pair.map(row=>{
-    const bits=[...row]
-    ;[bits[0],bits[swap]]=[bits[swap],bits[0]]
-    return bits.join('')
-  })
-}
-// Stop the family as soon as its surplus can back any of the search arms.
-function reserve(rows){
-  for(const row of rows) if(row.balance>=row.cost) return row
-  throw Error('insufficient surplus')
-}
+import {reserve,score,receipts} from './trials.mjs'
+
 assert.throws(()=>reserve([{balance:9,cost:10}]),/insufficient/)
 const funded=reserve(family(false))
 const {balance:startingBalance,gene}=funded
@@ -29,17 +17,8 @@ const menus={
   triples:[candidates(gene.fn).filter(m=>m.cols.length===gene.cols.length),10]
 }
 function evaluate({log,test},swap,menu) {
-  const m=fitMenu(log.map(({p,arm,net})=>({p:view(p,swap),arm,net})),...menu)
-  const blocks=[200,1200].map(ask=>{
-    let score=0,buys=0
-    for(const p of test) for(const t of p) {
-      const {mode,cost}=decide(view(p,swap),m,ask)
-      buys+=Number(mode==='active')
-      score+=settle(p,t,false,ask,mode)-cost
-    }
-    return {score,buys}
-  })
-  return {m,blocks,held:100*(blocks[0].score+blocks[1].score)}
+  const m=fitMenu(receipts(log,swap),...menu)
+  return {m,...score(test,swap,m)}
 }
 
 const first=sample(25,false)

@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-14 12:23 · codex:spend-gate · submit
+
+### 2026-12-14 12:28 · codex:day14 · claim
+Reproduce 48 rows before and after sharing the score ledger with address search.
+
+### 2026-12-14 12:28 · codex:day14 · verified
+Checked source c952ed4e and shared scorer via node spend_gate/replay.mjs --rows, same bb915242 digest. Seeds 38 to 49 yield five misses in 36 swaps and one false trigger on 12 intact views. Checked fresh splits within the same family, controls, 77 charges, explicit scaffolds and selector lowering. A designed comparator and identity readout, no training, density, links, shelf port, door or live body. See log/2026-12-14/1222-spend-gate.md and log/2026-12-14/1227-do-address-fitting-and-the-decision-to-spend.md. L203 applies to the cost of checking addresses.

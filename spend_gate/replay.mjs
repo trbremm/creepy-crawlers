@@ -2,39 +2,11 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {grow, read} from '../docs/ouroboros/learner.js'
 import {family} from '../ouroboros/lazy_energy.mjs'
-import {run, sample, fitMenu, flat, candidates, decide, settle} from '../ouroboros/energy_school.mjs'
+import {run, sample, fitMenu, flat, candidates} from '../ouroboros/energy_school.mjs'
 
-// Environment only. Preserve the order of the physical panels.
-function view(pair, swap) {
-  return pair.map(row => {
-    const bits = [...row]
-    ;[bits[0], bits[swap]] = [bits[swap], bits[0]]
-    return bits.join('')
-  })
-}
+import {reserve,score,receipts} from '../moving_jobs/trials.mjs'
 
-function score(test, swap, model) {
-  const blocks = [200, 1200].map(price => {
-    let buys = 0, credit = 0
-    for (const pair of test) for (const truth of pair) {
-      const {mode, cost} = decide(view(pair, swap), model, price)
-      buys += Number(mode === 'active')
-      credit += settle(pair, truth, false, price, mode) - cost
-    }
-    return {buys, credit}
-  })
-  return {buys: blocks.map(b => b.buys), held: 100 * (blocks[0].credit + blocks[1].credit)}
-}
-
-function receipts(log, swap) {
-  return log.map(({p, arm, net}) => ({p: view(p, swap), arm, net}))
-}
-
-function firstReserve() {
-  for (const row of family(false)) if (row.balance >= row.cost) return row
-  throw Error('unfunded')
-}
-const {balance, gene, seed: fundingSeed} = firstReserve()
+const {balance, gene, seed: fundingSeed} = reserve(family(false))
 assert.equal(fundingSeed, 21)
 assert.equal(balance, 2474986)
 const copy = gene.fn.length + gene.cols.length * 2
