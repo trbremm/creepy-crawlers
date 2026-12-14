@@ -1,0 +1,3750 @@
+{
+ "format": "genome-conformance",
+ "version": 1,
+ "written_by": "genome/check.py",
+ "words": {
+  "body-card:core": 27,
+  "body-card:margin": 8,
+  "body-card:trial": 25,
+  "pulse-gene:core": 7,
+  "vernier-gene:core": 4,
+  "body-shape:core": 2,
+  "body-shape:trial": 7,
+  "body-shape:margin": 2,
+  "lived-genome:trial": 6,
+  "lived-genome:margin": 4,
+  "lived-genome:core": 2
+ },
+ "cards": 10,
+ "conform": [
+  "fish",
+  "libbug",
+  "pillbug",
+  "pillbug_motor"
+ ],
+ "keys": {
+  "distinct": 316,
+  "margin": 256,
+  "read_by_designer": 47
+ },
+ "flips": {
+  "format": {
+   "tried": 0,
+   "changed": 0,
+   "refused": 0,
+   "said_back": 0,
+   "on": [],
+   "examples": []
+  },
+  "version": {
+   "tried": 5,
+   "changed": 0,
+   "refused": 0,
+   "said_back": 0,
+   "on": [],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 1,
+     "now": 3,
+     "port": null,
+     "result": "same sheet. A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": 1,
+     "now": 3,
+     "port": null,
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": 1,
+     "now": 3,
+     "port": null,
+     "result": "same sheet. A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": 1,
+     "now": 3,
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 1,
+     "now": 3,
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "name": {
+   "tried": 5,
+   "changed": 5,
+   "refused": 0,
+   "said_back": 5,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "fish",
+     "now": "fish_x",
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "hopper",
+     "now": "hopper_x",
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "libbug",
+     "now": "libbug_x",
+     "port": null,
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "pillbug",
+     "now": "pillbug_x",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "pillbug_motor",
+     "now": "pillbug_motor_x",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "sentence": {
+   "tried": 5,
+   "changed": 5,
+   "refused": 0,
+   "said_back": 5,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "A fish that steers toward food it sees and swims harder while food is in sight.",
+     "now": "A fish that steers toward food it sees and swims harder while food is in sight. (changed)",
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "A six-legged grasshopper on a pond of islands that walks toward a leaf it sees and, when water lies between, turns to face the leaf, sways its head to judge the distance, loads a spring to match it and jumps.",
+     "now": "A six-legged grasshopper on a pond of islands that walks toward a leaf it sees and, when water lies between, turns to face the leaf, sways its head to judge the distance, loads a spring to match it and jumps. (changed)",
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "A six-segment bug with two eyes and twelve legs that walks toward food it sees.",
+     "now": "A six-segment bug with two eyes and twelve legs that walks toward food it sees. (changed)",
+     "port": null,
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "A fourteen-legged bug that smells its shelter, can walk there on its legs or curl into a ball and roll there, and pays energy for every metre.",
+     "now": "A fourteen-legged bug that smells its shelter, can walk there on its legs or curl into a ball and roll there, and pays energy for every metre. (changed)",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "A fourteen-legged bug that smells its shelter, can walk there on its legs or curl into a ball and roll there, and pays energy for every metre.",
+     "now": "A fourteen-legged bug that smells its shelter, can walk there on its legs or curl into a ball and roll there, and pays energy for every metre. (changed)",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "tick_ms": {
+   "tried": 5,
+   "changed": 5,
+   "refused": 0,
+   "said_back": 5,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 20,
+     "now": 22,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": 20,
+     "now": 22,
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": 20,
+     "now": 22,
+     "port": null,
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": 20,
+     "now": 22,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 20,
+     "now": 22,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "body.segments": {
+   "tried": 5,
+   "changed": 2,
+   "refused": 3,
+   "said_back": 2,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 12,
+     "now": 14,
+     "port": null,
+     "result": "A body that undulates, over 14 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": 3,
+     "now": 5,
+     "port": null,
+     "result": "A body that walks, over 5 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": 6,
+     "now": 8,
+     "port": null,
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    },
+    {
+     "card": "pillbug",
+     "was": 7,
+     "now": 9,
+     "port": null,
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 7,
+     "now": 9,
+     "port": null,
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    }
+   ]
+  },
+  "body.head": {
+   "tried": 0,
+   "changed": 0,
+   "refused": 0,
+   "said_back": 0,
+   "on": [],
+   "examples": []
+  },
+  "body.mirror": {
+   "tried": 5,
+   "changed": 0,
+   "refused": 0,
+   "said_back": 0,
+   "on": [],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "left-right",
+     "now": "none",
+     "port": null,
+     "result": "same sheet. A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "left-right",
+     "now": "none",
+     "port": null,
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "left-right",
+     "now": "none",
+     "port": null,
+     "result": "same sheet. A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "left-right",
+     "now": "none",
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "left-right",
+     "now": "none",
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "body.locomotion": {
+   "tried": 5,
+   "changed": 1,
+   "refused": 4,
+   "said_back": 0,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "undulate",
+     "now": "walk",
+     "port": null,
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    },
+    {
+     "card": "hopper",
+     "was": "walk",
+     "now": "undulate",
+     "port": null,
+     "result": "the designer stops: KeyError: 'wave_amp'"
+    },
+    {
+     "card": "libbug",
+     "was": "walk",
+     "now": "undulate",
+     "port": null,
+     "result": "refused by the judge: I3: an undulating body gives wave_amp and steer_gain"
+    },
+    {
+     "card": "pillbug",
+     "was": "walk",
+     "now": "undulate",
+     "port": null,
+     "result": "refused by the judge: I3: an undulating body gives wave_amp and steer_gain"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "walk",
+     "now": "undulate",
+     "port": null,
+     "result": "refused by the judge: I3: an undulating body gives wave_amp and steer_gain"
+    }
+   ]
+  },
+  "body.legs_per_segment": {
+   "tried": 4,
+   "changed": 0,
+   "refused": 3,
+   "said_back": 0,
+   "on": [
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "hopper",
+     "was": 2,
+     "now": 4,
+     "port": null,
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": 2,
+     "now": 4,
+     "port": null,
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    },
+    {
+     "card": "pillbug",
+     "was": 2,
+     "now": 4,
+     "port": null,
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 2,
+     "now": 4,
+     "port": null,
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    }
+   ]
+  },
+  "body.gaits": {
+   "tried": 3,
+   "changed": 3,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "hopper",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "hopper",
+     "was": [
+      "walk",
+      "jump"
+     ],
+     "now": [
+      "walk"
+     ],
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      "walk",
+      "roll"
+     ],
+     "now": [
+      "walk"
+     ],
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward nothing.",
+     "lines": 3
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      "walk",
+      "roll"
+     ],
+     "now": [
+      "walk"
+     ],
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward nothing.",
+     "lines": 3
+    }
+   ]
+  },
+  "senses.*.code": {
+   "tried": 25,
+   "changed": 6,
+   "refused": 19,
+   "said_back": 6,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "ring",
+     "now": "pair",
+     "port": "eye",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "hopper",
+     "was": "pair",
+     "now": "ring",
+     "port": "eyes",
+     "result": "A body that walks, on 6 legs, on a beat of 16 ticks, turns toward nothing, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 4
+    },
+    {
+     "card": "hopper",
+     "was": "ring",
+     "now": "pair",
+     "port": "facets",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "ring",
+     "now": "pair",
+     "port": "own",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "dip",
+     "now": "ring",
+     "port": "shore",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "dip",
+     "now": "ring",
+     "port": "spring",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "dip",
+     "now": "ring",
+     "port": "sway_pos",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "pair",
+     "now": "ring",
+     "port": "eyes",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "libbug",
+     "was": "ring",
+     "now": "pair",
+     "port": "own",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "arrow",
+     "now": "ring",
+     "port": "gradient",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "dip",
+     "now": "ring",
+     "port": "scent",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "dip",
+     "now": "ring",
+     "port": "cover",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "dip",
+     "now": "ring",
+     "port": "contact",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "pair",
+     "now": "ring",
+     "port": "tips",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "ring",
+     "now": "pair",
+     "port": "whiskers",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "ring",
+     "now": "pair",
+     "port": "own",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "dip",
+     "now": "ring",
+     "port": "load",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "arrow",
+     "now": "ring",
+     "port": "gradient",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "dip",
+     "now": "ring",
+     "port": "scent",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "dip",
+     "now": "ring",
+     "port": "cover",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "dip",
+     "now": "ring",
+     "port": "contact",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "pair",
+     "now": "ring",
+     "port": "tips",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "ring",
+     "now": "pair",
+     "port": "whiskers",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "ring",
+     "now": "pair",
+     "port": "own",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "dip",
+     "now": "ring",
+     "port": "load",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    }
+   ]
+  },
+  "senses.*.size": {
+   "tried": 25,
+   "changed": 12,
+   "refused": 13,
+   "said_back": 12,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 12,
+     "now": 14,
+     "port": "eye",
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": 2,
+     "now": 4,
+     "port": "eyes",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 24,
+     "now": 26,
+     "port": "facets",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 6,
+     "now": 8,
+     "port": "own",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 1,
+     "now": 3,
+     "port": "shore",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 1,
+     "now": 3,
+     "port": "spring",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 1,
+     "now": 3,
+     "port": "sway_pos",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": 2,
+     "now": 4,
+     "port": "eyes",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "libbug",
+     "was": 12,
+     "now": 14,
+     "port": "own",
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": 2,
+     "now": 4,
+     "port": "gradient",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": 1,
+     "now": 3,
+     "port": "scent",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": 1,
+     "now": 3,
+     "port": "cover",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": 1,
+     "now": 3,
+     "port": "contact",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": 2,
+     "now": 4,
+     "port": "tips",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": 4,
+     "now": 6,
+     "port": "whiskers",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": 14,
+     "now": 16,
+     "port": "own",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": 1,
+     "now": 3,
+     "port": "load",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 2,
+     "now": 4,
+     "port": "gradient",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 1,
+     "now": 3,
+     "port": "scent",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 1,
+     "now": 3,
+     "port": "cover",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 1,
+     "now": 3,
+     "port": "contact",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 2,
+     "now": 4,
+     "port": "tips",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 4,
+     "now": 6,
+     "port": "whiskers",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 14,
+     "now": 16,
+     "port": "own",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 1,
+     "now": 3,
+     "port": "load",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    }
+   ]
+  },
+  "senses.*.range": {
+   "tried": 25,
+   "changed": 25,
+   "refused": 0,
+   "said_back": 25,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "eye",
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "eyes",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      0.05,
+      0.65
+     ],
+     "now": [
+      0.05,
+      0.8
+     ],
+     "port": "facets",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "own",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "shore",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      0,
+      30
+     ],
+     "now": [
+      0,
+      37.5
+     ],
+     "port": "spring",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      -0.6,
+      0.6
+     ],
+     "now": [
+      -0.6,
+      0.9
+     ],
+     "port": "sway_pos",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "eyes",
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "libbug",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "own",
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      -0.09,
+      0.09
+     ],
+     "now": [
+      -0.09,
+      0.135
+     ],
+     "port": "gradient",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "scent",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "cover",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "contact",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "tips",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "whiskers",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "own",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "load",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      -0.09,
+      0.09
+     ],
+     "now": [
+      -0.09,
+      0.135
+     ],
+     "port": "gradient",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "scent",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "cover",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "contact",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "tips",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "whiskers",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "own",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "load",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "senses.*.sign": {
+   "tried": 25,
+   "changed": 25,
+   "refused": 0,
+   "said_back": 25,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "intensity of food seen in each of 12 directions, 0 = nothing",
+     "now": "intensity of food seen in each of 12 directions, 0 = nothing (changed)",
+     "port": "eye",
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "brightness of the leaf in the left and the right eye: (1 - dist/15 m) x cos(angle off the eye's axis), 0 = nothing",
+     "now": "brightness of the leaf in the left and the right eye: (1 - dist/15 m) x cos(angle off the eye's axis), 0 = nothing (changed)",
+     "port": "eyes",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "brightness per column: 0.05 background + 0.6 x a bump at the leaf's bearing; the bump is wider when the leaf is nearer (leaf radius 0.4 m)",
+     "now": "brightness per column: 0.05 background + 0.6 x a bump at the leaf's bearing; the bump is wider when the leaf is nearer (leaf radius 0.4 m) (changed)",
+     "port": "facets",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "per leg (swing angle / AMAX 0.6, 2 lift - 1); legs 2i left, 2i+1 right",
+     "now": "per leg (swing angle / AMAX 0.6, 2 lift - 1); legs 2i left, 2i+1 right (changed)",
+     "port": "own",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "1 when the point 1 m straight ahead of the head is water while the head is on an island",
+     "now": "1 when the point 1 m straight ahead of the head is water while the head is on an island (changed)",
+     "port": "shore",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "metres the catapult would throw the body if released now (0 = slack); in practice 0.3 to about 10",
+     "now": "metres the catapult would throw the body if released now (0 = slack); in practice 0.3 to about 10 (changed)",
+     "port": "spring",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "sideways offset of the head in metres, + = left",
+     "now": "sideways offset of the head in metres, + = left (changed)",
+     "port": "sway_pos",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "brightness of food in the left and the right eye",
+     "now": "brightness of food in the left and the right eye (changed)",
+     "port": "eyes",
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "libbug",
+     "was": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right",
+     "now": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right (changed)",
+     "port": "own",
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "(+ = more shelter scent ahead, + = more to the left)",
+     "now": "(+ = more shelter scent ahead, + = more to the left) (changed)",
+     "port": "gradient",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "exp(-distance to the shelter in metres): 1 at the shelter",
+     "now": "exp(-distance to the shelter in metres): 1 at the shelter (changed)",
+     "port": "scent",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "1 when the body is under the shelter (within 0.085 m)",
+     "now": "1 when the body is under the shelter (within 0.085 m) (changed)",
+     "port": "cover",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "roughness of the ground under the body: 0 smooth, 1 gravel",
+     "now": "roughness of the ground under the body: 0 smooth, 1 gravel (changed)",
+     "port": "contact",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "roughness under the left and the right feeler tip",
+     "now": "roughness under the left and the right feeler tip (changed)",
+     "port": "tips",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "pressure per whisker: 0 free, 1 touching a stone; order front-left, front-right, side-left, side-right",
+     "now": "pressure per whisker: 0 free, 1 touching a stone; order front-left, front-right, side-left, side-right (changed)",
+     "port": "whiskers",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right",
+     "now": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right (changed)",
+     "port": "own",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "what the motors push beyond accelerating the body's own mass and its drag (PR 329); + = working against a slope",
+     "now": "what the motors push beyond accelerating the body's own mass and its drag (PR 329); + = working against a slope (changed)",
+     "port": "load",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "(+ = more shelter scent ahead, + = more to the left)",
+     "now": "(+ = more shelter scent ahead, + = more to the left) (changed)",
+     "port": "gradient",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "exp(-distance to the shelter in metres): 1 at the shelter",
+     "now": "exp(-distance to the shelter in metres): 1 at the shelter (changed)",
+     "port": "scent",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "1 when the body is under the shelter (within 0.085 m)",
+     "now": "1 when the body is under the shelter (within 0.085 m) (changed)",
+     "port": "cover",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "roughness of the ground under the body: 0 smooth, 1 gravel",
+     "now": "roughness of the ground under the body: 0 smooth, 1 gravel (changed)",
+     "port": "contact",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "roughness under the left and the right feeler tip",
+     "now": "roughness under the left and the right feeler tip (changed)",
+     "port": "tips",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "pressure per whisker: 0 free, 1 touching a stone; order front-left, front-right, side-left, side-right",
+     "now": "pressure per whisker: 0 free, 1 touching a stone; order front-left, front-right, side-left, side-right (changed)",
+     "port": "whiskers",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right",
+     "now": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right (changed)",
+     "port": "own",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "what the motors push beyond accelerating the body's own mass and its drag (PR 329); + = working against a slope",
+     "now": "what the motors push beyond accelerating the body's own mass and its drag (PR 329); + = working against a slope (changed)",
+     "port": "load",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "senses.*.at": {
+   "tried": 25,
+   "changed": 4,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "eye",
+     "result": "same sheet. A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "eyes",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "facets",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "legs",
+     "now": "legs (changed)",
+     "port": "own",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "shore",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "hind legs",
+     "now": "hind legs (changed)",
+     "port": "spring",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "sway_pos",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "eyes",
+     "result": "same sheet. A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "libbug",
+     "was": "legs",
+     "now": "legs (changed)",
+     "port": "own",
+     "result": "same sheet. A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "gradient",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "scent",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "cover",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "contact",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "tips",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "whiskers",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "legs",
+     "now": "legs (changed)",
+     "port": "own",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "load",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "gradient",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "scent",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "cover",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "contact",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "tips",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "whiskers",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "legs",
+     "now": "legs (changed)",
+     "port": "own",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "load",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "actions.*.code": {
+   "tried": 13,
+   "changed": 5,
+   "refused": 8,
+   "said_back": 5,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "ring",
+     "now": "pair",
+     "port": "bends",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "hopper",
+     "was": "ring",
+     "now": "pair",
+     "port": "legs",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "dip",
+     "now": "ring",
+     "port": "turn",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "dip",
+     "now": "ring",
+     "port": "sway",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "dip",
+     "now": "ring",
+     "port": "extensor",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "dip",
+     "now": "ring",
+     "port": "release",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "ring",
+     "now": "pair",
+     "port": "legs",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "ring",
+     "now": "pair",
+     "port": "legs",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "dip",
+     "now": "ring",
+     "port": "curl",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": "arrow",
+     "now": "ring",
+     "port": "drive",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "ring",
+     "now": "pair",
+     "port": "legs",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "dip",
+     "now": "ring",
+     "port": "curl",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "arrow",
+     "now": "ring",
+     "port": "drive",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    }
+   ]
+  },
+  "actions.*.size": {
+   "tried": 13,
+   "changed": 6,
+   "refused": 7,
+   "said_back": 6,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 12,
+     "now": 14,
+     "port": "bends",
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": 6,
+     "now": 8,
+     "port": "legs",
+     "result": "A body that walks, over 3 joints, on 8 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 1,
+     "now": 3,
+     "port": "turn",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 1,
+     "now": 3,
+     "port": "sway",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 1,
+     "now": 3,
+     "port": "extensor",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": 1,
+     "now": 3,
+     "port": "release",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": 12,
+     "now": 14,
+     "port": "legs",
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    },
+    {
+     "card": "pillbug",
+     "was": 14,
+     "now": 16,
+     "port": "legs",
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    },
+    {
+     "card": "pillbug",
+     "was": 1,
+     "now": 3,
+     "port": "curl",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug",
+     "was": 2,
+     "now": 4,
+     "port": "drive",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 14,
+     "now": 16,
+     "port": "legs",
+     "result": "refused by the judge: I2: a walker states its legs per segment and has one leg action entry per leg"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 1,
+     "now": 3,
+     "port": "curl",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 2,
+     "now": 4,
+     "port": "drive",
+     "result": "refused by the judge: I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+    }
+   ]
+  },
+  "actions.*.range": {
+   "tried": 13,
+   "changed": 13,
+   "refused": 0,
+   "said_back": 13,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "bends",
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "legs",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      -2,
+      2
+     ],
+     "now": [
+      -2,
+      3.0
+     ],
+     "port": "turn",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      -0.6,
+      0.6
+     ],
+     "now": [
+      -0.6,
+      0.9
+     ],
+     "port": "sway",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "extensor",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "release",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "legs",
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "legs",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "curl",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "drive",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "legs",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      0,
+      1
+     ],
+     "now": [
+      0,
+      1.25
+     ],
+     "port": "curl",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": [
+      -1,
+      1
+     ],
+     "now": [
+      -1,
+      1.5
+     ],
+     "port": "drive",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "actions.*.sign": {
+   "tried": 13,
+   "changed": 13,
+   "refused": 0,
+   "said_back": 13,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "radians per joint relative to the piece before (water/water.py), clipped to +-1",
+     "now": "radians per joint relative to the piece before (water/water.py), clipped to +-1 (changed)",
+     "port": "bends",
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right; swing 6 rad/s and lift 10 /s at full command",
+     "now": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right; swing 6 rad/s and lift 10 /s at full command (changed)",
+     "port": "legs",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "turn in place, rad/s, + = left (counter-clockwise); the legs are not used for it",
+     "now": "turn in place, rad/s, + = left (counter-clockwise); the legs are not used for it (changed)",
+     "port": "turn",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "sideways head offset in metres, + = left; the body stays put",
+     "now": "sideways head offset in metres, + = left; the body stays put (changed)",
+     "port": "sway",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "catapult loading drive: the stored range grows by 10 m/s x drive",
+     "now": "catapult loading drive: the stored range grows by 10 m/s x drive (changed)",
+     "port": "extensor",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "1 = let the catapult go: take-off at 45 degrees along the heading, v^2 = g x stored range, no control in the air",
+     "now": "1 = let the catapult go: take-off at 45 degrees along the heading, v^2 = g x stored range, no control in the air (changed)",
+     "port": "release",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right",
+     "now": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right (changed)",
+     "port": "legs",
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right",
+     "now": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right (changed)",
+     "port": "legs",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "shell closure wanted: 0 open (on its legs), 1 closed (a ball)",
+     "now": "shell closure wanted: 0 open (on its legs), 1 closed (a ball) (changed)",
+     "port": "curl",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "rolling command when closed: (speed, heading) as an arrow in the world frame",
+     "now": "rolling command when closed: (speed, heading) as an arrow in the world frame (changed)",
+     "port": "drive",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right",
+     "now": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right (changed)",
+     "port": "legs",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "shell closure wanted: 0 open (on its legs), 1 closed (a ball)",
+     "now": "shell closure wanted: 0 open (on its legs), 1 closed (a ball) (changed)",
+     "port": "curl",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "rolling command when closed: (speed, heading) as an arrow in the world frame",
+     "now": "rolling command when closed: (speed, heading) as an arrow in the world frame (changed)",
+     "port": "drive",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "actions.*.at": {
+   "tried": 13,
+   "changed": 4,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "joints",
+     "now": "joints (changed)",
+     "port": "bends",
+     "result": "same sheet. A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "legs",
+     "now": "legs (changed)",
+     "port": "legs",
+     "result": "the designer stops: KeyError: 'wave_amp'"
+    },
+    {
+     "card": "hopper",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "turn",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "sway",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "hind legs",
+     "now": "hind legs (changed)",
+     "port": "extensor",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "hind legs",
+     "now": "hind legs (changed)",
+     "port": "release",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "legs",
+     "now": "legs (changed)",
+     "port": "legs",
+     "result": "the designer stops: KeyError: 'wave_amp'"
+    },
+    {
+     "card": "pillbug",
+     "was": "legs",
+     "now": "legs (changed)",
+     "port": "legs",
+     "result": "the designer stops: KeyError: 'wave_amp'"
+    },
+    {
+     "card": "pillbug",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "curl",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "drive",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "legs",
+     "now": "legs (changed)",
+     "port": "legs",
+     "result": "the designer stops: KeyError: 'wave_amp'"
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "curl",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "drive",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "senses.*.layout": {
+   "tried": 10,
+   "changed": 5,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "directions around the head, mirror-paired",
+     "now": "changed",
+     "port": "eye",
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward nothing, hurries while it senses it.",
+     "lines": 5
+    },
+    {
+     "card": "hopper",
+     "was": "left and right eye, a mirror pair looking 45 degrees to each side; sees to 15 m",
+     "now": "changed",
+     "port": "eyes",
+     "result": "A body that walks, on 6 legs, on a beat of 16 ticks, turns toward nothing, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 4
+    },
+    {
+     "card": "hopper",
+     "was": "24 columns evenly round the head (column i looks 15 i degrees to the left of straight ahead); the ring rides the head's sideways sway",
+     "now": "changed",
+     "port": "facets",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "left and right eye, a mirror pair",
+     "now": "changed",
+     "port": "eyes",
+     "result": "A body that walks, on 12 legs, on a beat of 16 ticks, turns toward nothing.",
+     "lines": 3
+    },
+    {
+     "card": "pillbug",
+     "was": "an arrow in the body's frame: scent ahead minus behind, scent left minus right, over 0.045 m arms",
+     "now": "changed",
+     "port": "gradient",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "left and right feeler tip, a mirror pair, 0.24 m ahead and 0.046 m to each side",
+     "now": "changed",
+     "port": "tips",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "four whiskers by direction: two near ahead (+-0.23 rad, reach 0.26 m), two to the sides (+-1.18 rad, reach 0.19 m); left-right mirror pairs",
+     "now": "changed",
+     "port": "whiskers",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 7
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "an arrow in the body's frame: scent ahead minus behind, scent left minus right, over 0.045 m arms",
+     "now": "changed",
+     "port": "gradient",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "left and right feeler tip, a mirror pair, 0.24 m ahead and 0.046 m to each side",
+     "now": "changed",
+     "port": "tips",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "four whiskers by direction: two near ahead (+-0.23 rad, reach 0.26 m), two to the sides (+-1.18 rad, reach 0.19 m); left-right mirror pairs",
+     "now": "changed",
+     "port": "whiskers",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 7
+    }
+   ]
+  },
+  "senses.*.moves_with": {
+   "tried": 11,
+   "changed": 0,
+   "refused": 0,
+   "said_back": 0,
+   "on": [],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "eye",
+     "result": "same sheet. A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "eyes",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "facets",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "shore",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "head",
+     "now": "head (changed)",
+     "port": "eyes",
+     "result": "same sheet. A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "gradient",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "tips",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "whiskers",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "gradient",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "tips",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "body",
+     "now": "body (changed)",
+     "port": "whiskers",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "senses.*.proprio": {
+   "tried": 8,
+   "changed": 4,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "hopper",
+     "was": true,
+     "now": false,
+     "port": "own",
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": true,
+     "now": false,
+     "port": "spring",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": true,
+     "now": false,
+     "port": "sway_pos",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": true,
+     "now": false,
+     "port": "own",
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": true,
+     "now": false,
+     "port": "own",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": true,
+     "now": false,
+     "port": "load",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": true,
+     "now": false,
+     "port": "own",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": true,
+     "now": false,
+     "port": "load",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "senses.*.reports": {
+   "tried": 20,
+   "changed": 6,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "food",
+     "now": "food (changed)",
+     "port": "eye",
+     "result": "same sheet. A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "leaf",
+     "now": "leaf (changed)",
+     "port": "eyes",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "leaf",
+     "now": "leaf (changed)",
+     "port": "facets",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "water",
+     "now": "water (changed)",
+     "port": "shore",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "stored jump",
+     "now": "stored jump (changed)",
+     "port": "spring",
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "food",
+     "now": "food (changed)",
+     "port": "eyes",
+     "result": "same sheet. A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "shelter",
+     "now": "shelter (changed)",
+     "port": "gradient",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "shelter",
+     "now": "shelter (changed)",
+     "port": "scent",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "shelter",
+     "now": "shelter (changed)",
+     "port": "cover",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "rough ground",
+     "now": "rough ground (changed)",
+     "port": "contact",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "rough ground",
+     "now": "rough ground (changed)",
+     "port": "tips",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "stone",
+     "now": "stone (changed)",
+     "port": "whiskers",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "climb",
+     "now": "climb (changed)",
+     "port": "load",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "shelter",
+     "now": "shelter (changed)",
+     "port": "gradient",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "shelter",
+     "now": "shelter (changed)",
+     "port": "scent",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "shelter",
+     "now": "shelter (changed)",
+     "port": "cover",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "rough ground",
+     "now": "rough ground (changed)",
+     "port": "contact",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "rough ground",
+     "now": "rough ground (changed)",
+     "port": "tips",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "stone",
+     "now": "stone (changed)",
+     "port": "whiskers",
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "climb",
+     "now": "climb (changed)",
+     "port": "load",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "senses.*.optional": {
+   "tried": 2,
+   "changed": 2,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "pillbug",
+     "was": true,
+     "now": false,
+     "port": "load",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": true,
+     "now": false,
+     "port": "load",
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "needs[].what": {
+   "tried": 12,
+   "changed": 7,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "food",
+     "now": "food (changed)",
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "leaf",
+     "now": "leaf (changed)",
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "water",
+     "now": "water (changed)",
+     "port": null,
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "distance to the leaf",
+     "now": "distance to the leaf (changed)",
+     "port": null,
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "jump length",
+     "now": "jump length (changed)",
+     "port": null,
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "food",
+     "now": "food (changed)",
+     "port": null,
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": "shelter",
+     "now": "shelter (changed)",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "stone",
+     "now": "stone (changed)",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": "energy",
+     "now": "energy (changed)",
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "shelter",
+     "now": "shelter (changed)",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "stone",
+     "now": "stone (changed)",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "energy",
+     "now": "energy (changed)",
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "needs[].sensed_by": {
+   "tried": 11,
+   "changed": 9,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "hopper",
+     "was": "eyes",
+     "now": "facets",
+     "port": null,
+     "result": "A body that walks, on 6 legs, on a beat of 16 ticks, turns toward nothing, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 4
+    },
+    {
+     "card": "hopper",
+     "was": "shore",
+     "now": "eyes",
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": "facets",
+     "now": "eyes",
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": "spring",
+     "now": "eyes",
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": "eyes",
+     "now": "own",
+     "port": null,
+     "result": "A body that walks, on 12 legs, on a beat of 16 ticks, turns toward nothing.",
+     "lines": 3
+    },
+    {
+     "card": "pillbug",
+     "was": "gradient",
+     "now": "scent",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward nothing, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 8
+    },
+    {
+     "card": "pillbug",
+     "was": "whiskers",
+     "now": "gradient",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 7
+    },
+    {
+     "card": "pillbug",
+     "was": "contact",
+     "now": "gradient",
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "gradient",
+     "now": "scent",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward nothing, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 8
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "whiskers",
+     "now": "gradient",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 7
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "contact",
+     "now": "gradient",
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "needs[].approach": {
+   "tried": 10,
+   "changed": 7,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": true,
+     "now": false,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward nothing, hurries while it senses it.",
+     "lines": 5
+    },
+    {
+     "card": "hopper",
+     "was": true,
+     "now": false,
+     "port": null,
+     "result": "A body that walks, on 6 legs, on a beat of 16 ticks, turns toward nothing, turns away from what presses on it, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "hopper",
+     "was": false,
+     "now": true,
+     "port": null,
+     "result": "same sheet. A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": true,
+     "now": false,
+     "port": null,
+     "result": "A body that walks, on 12 legs, on a beat of 16 ticks, turns toward nothing.",
+     "lines": 3
+    },
+    {
+     "card": "pillbug",
+     "was": true,
+     "now": false,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward nothing, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 8
+    },
+    {
+     "card": "pillbug",
+     "was": false,
+     "now": true,
+     "port": null,
+     "result": "A body that walks, over 7 joints, on 14 legs, on a beat of 16 ticks, turns toward what it senses, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug",
+     "was": false,
+     "now": true,
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": true,
+     "now": false,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward nothing, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 8
+    },
+    {
+     "card": "pillbug_motor",
+     "was": false,
+     "now": true,
+     "port": null,
+     "result": "A body that walks, over 7 joints, on 14 legs, on a beat of 16 ticks, turns toward what it senses, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": false,
+     "now": true,
+     "port": null,
+     "result": "same sheet. A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "needs[].arousal": {
+   "tried": 1,
+   "changed": 1,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "fish"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": "while sensed",
+     "now": "(absent)",
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 6
+    }
+   ]
+  },
+  "needs[].arrive": {
+   "tried": 2,
+   "changed": 2,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "pillbug",
+     "was": "cover",
+     "now": "gradient",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'gradient' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": "cover",
+     "now": "gradient",
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'gradient' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "needs[].economy": {
+   "tried": 2,
+   "changed": 2,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "pillbug",
+     "was": true,
+     "now": false,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, stops when its sense 'cover' fires.",
+     "lines": 7
+    },
+    {
+     "card": "pillbug_motor",
+     "was": true,
+     "now": false,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, stops when its sense 'cover' fires.",
+     "lines": 7
+    }
+   ]
+  },
+  "numbers.beat_ticks": {
+   "tried": 5,
+   "changed": 5,
+   "refused": 0,
+   "said_back": 5,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 16,
+     "now": 18,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 18 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": 16,
+     "now": 18,
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 18 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": 16,
+     "now": 18,
+     "port": null,
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 18 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": 16,
+     "now": 18,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 18 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 16,
+     "now": 18,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 18 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "numbers.steer_max": {
+   "tried": 5,
+   "changed": 5,
+   "refused": 0,
+   "said_back": 5,
+   "on": [
+    "fish",
+    "hopper",
+    "libbug",
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 1.5,
+     "now": 1.875,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    },
+    {
+     "card": "hopper",
+     "was": 1.0,
+     "now": 1.25,
+     "port": null,
+     "result": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+     "lines": 6
+    },
+    {
+     "card": "libbug",
+     "was": 1.0,
+     "now": 1.25,
+     "port": null,
+     "result": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+     "lines": 5
+    },
+    {
+     "card": "pillbug",
+     "was": 1.0,
+     "now": 1.25,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 1.0,
+     "now": 1.25,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "numbers.wave_amp": {
+   "tried": 1,
+   "changed": 1,
+   "refused": 0,
+   "said_back": 1,
+   "on": [
+    "fish"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 0.4,
+     "now": 0.5,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    }
+   ]
+  },
+  "numbers.steer_gain": {
+   "tried": 1,
+   "changed": 1,
+   "refused": 0,
+   "said_back": 1,
+   "on": [
+    "fish"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 0.12,
+     "now": 0.15,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    }
+   ]
+  },
+  "numbers.vigour.full": {
+   "tried": 1,
+   "changed": 1,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "fish"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 1.0,
+     "now": 1.25,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    }
+   ]
+  },
+  "numbers.vigour.cruise": {
+   "tried": 1,
+   "changed": 1,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "fish"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 0.4,
+     "now": 0.5,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    }
+   ]
+  },
+  "numbers.vigour.max": {
+   "tried": 1,
+   "changed": 1,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "fish"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 1.5,
+     "now": 1.875,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    }
+   ]
+  },
+  "numbers.food_seen_level": {
+   "tried": 1,
+   "changed": 1,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "fish"
+   ],
+   "examples": [
+    {
+     "card": "fish",
+     "was": 0.3,
+     "now": 0.375,
+     "port": null,
+     "result": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+     "lines": 8
+    }
+   ]
+  },
+  "numbers.costs.walk_per_m": {
+   "tried": 2,
+   "changed": 2,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "pillbug",
+     "was": 0.19,
+     "now": 0.2375,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 0.19,
+     "now": 0.2375,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "numbers.costs.roll_per_m": {
+   "tried": 2,
+   "changed": 2,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "pillbug",
+     "was": 0.095,
+     "now": 0.11875,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 0.1134,
+     "now": 0.14175,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  },
+  "numbers.costs.curl_once": {
+   "tried": 2,
+   "changed": 2,
+   "refused": 0,
+   "said_back": 0,
+   "on": [
+    "pillbug"
+   ],
+   "examples": [
+    {
+     "card": "pillbug",
+     "was": 0.045,
+     "now": 0.05625,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    },
+    {
+     "card": "pillbug_motor",
+     "was": 0.045,
+     "now": 0.05625,
+     "port": null,
+     "result": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+     "lines": 9
+    }
+   ]
+  }
+ },
+ "said_back": {
+  "words": 16,
+  "of": 43,
+  "not_stated": [
+   "actions.*.at",
+   "body.gaits",
+   "body.legs_per_segment",
+   "body.locomotion",
+   "body.mirror",
+   "needs[].approach",
+   "needs[].arousal",
+   "needs[].arrive",
+   "needs[].economy",
+   "needs[].sensed_by",
+   "needs[].what",
+   "numbers.costs.curl_once",
+   "numbers.costs.roll_per_m",
+   "numbers.costs.walk_per_m",
+   "numbers.food_seen_level",
+   "numbers.vigour.cruise",
+   "numbers.vigour.full",
+   "numbers.vigour.max",
+   "senses.*.at",
+   "senses.*.layout",
+   "senses.*.moves_with",
+   "senses.*.optional",
+   "senses.*.proprio",
+   "senses.*.reports",
+   "version"
+  ]
+ },
+ "sentences": {
+  "fish": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward what it senses, hurries while it senses it.",
+  "hopper": "A body that walks, over 3 joints, on 6 legs, on a beat of 16 ticks, turns toward what it senses, stops when its sense 'the world eats the leaf when the head is within 1.5 m while on its legs' fires.",
+  "libbug": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+  "pillbug": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
+  "pillbug_motor": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires."
+ },
+ "golden": {
+  "biped": {
+   "sheet": "264cd3536e73",
+   "stopped": "KeyError: 'wave_amp'",
+   "lines": null,
+   "exact": null,
+   "phantoms": null
+  },
+  "bolt": {
+   "sheet": "264cd3536e73",
+   "stopped": "KeyError: 'wave_amp'",
+   "lines": null,
+   "exact": null,
+   "phantoms": null
+  },
+  "fish": {
+   "sheet": "39b7b70a7d3f",
+   "stopped": null,
+   "lines": 8,
+   "exact": 8,
+   "phantoms": 0
+  },
+  "fly": {
+   "sheet": "02740da83efa",
+   "stopped": "KeyError: None",
+   "lines": null,
+   "exact": null,
+   "phantoms": null
+  },
+  "hopper": {
+   "sheet": "98a0eddcdf24",
+   "stopped": null,
+   "lines": 6,
+   "exact": 5,
+   "phantoms": 1
+  },
+  "libbug": {
+   "sheet": "38511a3e9721",
+   "stopped": null,
+   "lines": 5,
+   "exact": 5,
+   "phantoms": 0
+  },
+  "pillbug": {
+   "sheet": "c35a5e75c0e1",
+   "stopped": null,
+   "lines": 9,
+   "exact": 2,
+   "phantoms": 2
+  },
+  "pillbug_motor": {
+   "sheet": "32171321f73d",
+   "stopped": null,
+   "lines": 9,
+   "exact": 2,
+   "phantoms": 2
+  },
+  "spider": {
+   "sheet": "9d6b35bec5d8",
+   "stopped": "TypeError: unsupported operand type(s) for //: 'NoneType' and 'int'",
+   "lines": null,
+   "exact": null,
+   "phantoms": null
+  },
+  "tentacle": {
+   "sheet": "264cd3536e73",
+   "stopped": "KeyError: 'wave_amp'",
+   "lines": null,
+   "exact": null,
+   "phantoms": null
+  }
+ },
+ "misused": {
+  "body.head": [
+   "biped",
+   "bolt",
+   "spider",
+   "tentacle"
+  ],
+  "body.locomotion": [
+   "bolt",
+   "fly",
+   "spider",
+   "tentacle"
+  ],
+  "body.legs_per_segment": [
+   "fly"
+  ],
+  "senses.*.code": [
+   "bolt",
+   "spider"
+  ],
+  "senses.*.size": [
+   "spider"
+  ],
+  "actions.*.code": [
+   "spider"
+  ],
+  "needs[].sensed_by": [
+   "fly"
+  ],
+  "needs[].approach": [
+   "hopper",
+   "spider"
+  ],
+  "needs[].arrive": [
+   "biped",
+   "bolt",
+   "hopper",
+   "tentacle"
+  ],
+  "numbers.beat_ticks": [
+   "spider",
+   "tentacle"
+  ],
+  "numbers.steer_max": [
+   "biped"
+  ]
+ },
+ "known_mistakes": {
+  "malformed": 13,
+  "refused": 13,
+  "wrong_meaning": 3,
+  "wrong_meaning_pass_form": 3,
+  "wrong_meaning_said_back_differs": 3,
+  "rows": [
+   {
+    "why": "a pair of eyes given 3 entries",
+    "wellformed": false,
+    "form": "I1: a pair has 2 values, a dip 1, an arrow 2, a ring at least 3"
+   },
+   {
+    "why": "the need is sensed by a sense the body lacks",
+    "wellformed": false,
+    "form": "needs[].sensed_by: \"nose\" is not sense"
+   },
+   {
+    "why": "a walker with no legs per segment",
+    "wellformed": false,
+    "form": "I2: a walker states its legs per segment and has one leg action entry per leg"
+   },
+   {
+    "why": "12 legs written as 10 leg actions",
+    "wellformed": false,
+    "form": "I2: a walker states its legs per segment and has one leg action entry per leg"
+   },
+   {
+    "why": "an undulating body without its wave amplitude",
+    "wellformed": false,
+    "form": "I3: an undulating body gives wave_amp and steer_gain"
+   },
+   {
+    "why": "arousal while sensed, but no vigour levels",
+    "wellformed": false,
+    "form": "I4: a need with arousal gives vigour levels with cruise < full <= max and a seen level between 0 and 1"
+   },
+   {
+    "why": "a range written backwards",
+    "wellformed": false,
+    "form": "senses.*.range: [1, 0] is not range"
+   },
+   {
+    "why": "an odd beat (a ring can only beat with an even period)",
+    "wellformed": false,
+    "form": "I5: the beat is even and at least 4 ticks"
+   },
+   {
+    "why": "no needs at all",
+    "wellformed": false,
+    "form": "I6: at least one need"
+   },
+   {
+    "why": "a port with no sign",
+    "wellformed": false,
+    "form": "actions.*.sign: \"\" is not prose"
+   },
+   {
+    "why": "a port code outside the vocabulary ('eye')",
+    "wellformed": false,
+    "form": "senses.*.code: \"eye\" is not one of ring | pair | dip | arrow"
+   },
+   {
+    "why": "a gait the compiler does not know ('swim')",
+    "wellformed": false,
+    "form": "body.locomotion: \"swim\" is not one of undulate | walk"
+   },
+   {
+    "why": "cruise vigour above full",
+    "wellformed": false,
+    "form": "I4: a need with arousal gives vigour levels with cruise < full <= max and a seen level between 0 and 1"
+   },
+   {
+    "why": "flees food instead of approaching it",
+    "wellformed": true,
+    "form": "passes",
+    "said_back": "A body that undulates, over 12 joints, on a beat of 16 ticks, turns toward nothing, hurries while it senses it.",
+    "differs": true
+   },
+   {
+    "why": "beat twice as slow (32 ticks)",
+    "wellformed": true,
+    "form": "passes",
+    "said_back": "A body that undulates, over 12 joints, on a beat of 32 ticks, turns toward what it senses, hurries while it senses it.",
+    "differs": true
+   },
+   {
+    "why": "eyes and legs swapped left for right in the sign text",
+    "wellformed": true,
+    "form": "passes",
+    "said_back": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
+    "differs": true
+   }
+  ]
+ },
+ "genes": 206,
+ "front_door": {
+  "requests": 35,
+  "right_kept": 23,
+  "wrong": 210,
+  "wrong_kept": 0,
+  "l140_kept": false
+ },
+ "overdue": [],
+ "notes": [
+  "biped: outside the core in 3 place(s), e.g. body.head: \"top\" is not one of front",
+  "bolt: outside the core in 8 place(s), e.g. body.head: \"none: the drive axis has a forward direction (th) is not one of front",
+  "fly: outside the core in 3 place(s), e.g. body.locomotion: \"fly\" is not one of undulate | walk",
+  "hopper: outside the core in 3 place(s), e.g. needs[].approach: \"neither: a quantity to be measured (by swaying th is not bool",
+  "spider: outside the core in 9 place(s), e.g. body.head: \"none: a kinematic point with a heading; legs are  is not one of front",
+  "tentacle: outside the core in 4 place(s), e.g. body.head: \"none\" is not one of front"
+ ],
+ "fails": []
+}
