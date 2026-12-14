@@ -4,7 +4,7 @@ import numpy as np
 import torch
 import volume_reader as v
 from volume_reader import b, d, lib
-from raw_volume_geometry import RADII, CENTRES, links
+from raw_volume_geometry import RADII, CENTRES, DENSITIES, links
 
 torch.set_num_threads(1)
 STEPS = 650
