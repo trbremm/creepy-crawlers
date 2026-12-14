@@ -40,3 +40,4 @@ jobs:
         run: |
           python -m unittest transformer_shelf.test_channel transformer_shelf.test_reference
           python -m transformer_shelf.check
+          python -m unittest agent_shelf.prompt_ops.test_school
