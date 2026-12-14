@@ -5,7 +5,7 @@ global.window = global;
 global.location = {search: ''};
 const page = read('index.html');
 for (const [, file] of page.matchAll(/<script src="([^"]+\.js)"/g)) {
-  if (!/pyro|results|pin\.js/.test(file)) vm.runInThisContext(read(file), {filename:file});
+  if (!/pyro|results|pin\.js|site\.js/.test(file)) vm.runInThisContext(read(file), {filename:file});
 }
 vm.runInThisContext(page.slice(page.indexOf('const P = window.DECIDE_PARTS'), page.indexOf('const cv =')));
 const assert = require('node:assert/strict');

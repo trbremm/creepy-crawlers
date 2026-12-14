@@ -25,7 +25,7 @@ import os, re, sys, glob, json, datetime, fnmatch, subprocess
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LESSONS = os.path.join(ROOT, 'LESSONS.md')
-CAP = 80          # active lessons; past this, merge or retire before adding (LESSONS.md "Keeping it short")
+CAP = 120         # active lessons; past this, merge or retire before adding (LESSONS.md "Keeping it short")
 LINE_MAX = 420    # characters per lesson line, links included
 STOP = set('a an and are as at be by can do does for from has have how in into is it its not of on or the this that to was '
            'were what when where which with why will without one two new our we you'.split())
