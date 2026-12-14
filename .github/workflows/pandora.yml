@@ -1,9 +1,47 @@
 name: Pandora
 on:
   push:
-    paths: ['pandora/**', 'agent_shelf/parts/**', 'agent_shelf/*.board', 'agent_shelf/compose.py', 'mirror/review.py', 'volumes/engine.py', '.github/workflows/pandora.yml', 'docs/style/pyro.*', 'log/show.py', 'lab.py']
+    paths:
+      - 'pandora/**'
+      - 'agent_shelf/parts/**'
+      - 'agent_shelf/*.board'
+      - 'agent_shelf/compose.py'
+      - 'mirror/review.py'
+      - 'volumes/engine.py'
+      - '.github/workflows/pandora.yml'
+      - 'docs/style/pyro.*'
+      - 'log/show.py'
+      - 'lab.py'
+      - 'agent_shelf/dish/words.py'
+      - 'biped/toddler_*.py'
+      - 'biped/human_spatial.xml'
+      - 'volumes/genome_colonies.cjs'
+      - 'volumes/results/genome_colonies.json'
+      - 'volumes/field_board.py'
+      - 'volumes/portable.py'
+      - 'volumes/boards/relay*.json'
+      - 'library/parts/relay_avg_s3.*'
   pull_request:
-    paths: ['pandora/**', 'agent_shelf/parts/**', 'agent_shelf/*.board', 'agent_shelf/compose.py', 'mirror/review.py', 'volumes/engine.py', '.github/workflows/pandora.yml', 'docs/style/pyro.*', 'log/show.py', 'lab.py']
+    paths:
+      - 'pandora/**'
+      - 'agent_shelf/parts/**'
+      - 'agent_shelf/*.board'
+      - 'agent_shelf/compose.py'
+      - 'mirror/review.py'
+      - 'volumes/engine.py'
+      - '.github/workflows/pandora.yml'
+      - 'docs/style/pyro.*'
+      - 'log/show.py'
+      - 'lab.py'
+      - 'agent_shelf/dish/words.py'
+      - 'biped/toddler_*.py'
+      - 'biped/human_spatial.xml'
+      - 'volumes/genome_colonies.cjs'
+      - 'volumes/results/genome_colonies.json'
+      - 'volumes/field_board.py'
+      - 'volumes/portable.py'
+      - 'volumes/boards/relay*.json'
+      - 'library/parts/relay_avg_s3.*'
 permissions:
   contents: read
 jobs:
@@ -20,4 +58,17 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -B -S -m pandora doctor
       - run: python -B -S -m pandora coverage
-      - run: python -B -S -m unittest -v pandora.test_pandora pandora.test_migration
+      - run: python -B -S -m unittest -v pandora.test_pandora pandora.test_migration pandora.test_hive agent_shelf.test_compose
+  creature:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy mujoco==3.3.7
+      - name: Replay the colony and relay on the supported toddler with fixture decisions
+        run: python -B -m unittest -v pandora.test_creature
