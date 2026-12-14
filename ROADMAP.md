@@ -87,6 +87,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 ## Lines of work
 
+**[Project DARWIN](darwin/README.md)** maintains the [bestiary](docs/bestiary/index.html). Check the composition, the measured version and its limits against saved runs. First pass on 12-14 added the fruit fly.
+
 [Ouroboros](ouroboros/README.md) (12-14, exploratory) rebuilt a comparison that discovers memory. Next isolate who chooses the first challenge after silence.
 
 ### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
