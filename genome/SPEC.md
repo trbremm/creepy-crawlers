@@ -89,9 +89,9 @@ One language, several files. A dialect names its files, its readers and its owne
 | `vernier-gene` | written by `vernier/grow.py` | the grower | 4 words; every beat it can write is the one number its remainders name |
 | `lived-genome` | `pillbug/genome.json` | `docs/pillbug/grown.mjs` | closed at the top level; one animal |
 | `creature-genome` | `bestiary/genomes/` | generated report | no words of its own |
-| `bud` | Codex's `volumes/*.cjs` genomes, written by the hive | its own interpreters | **another language.** Not registered, no translator |
+| `bud` | Codex's six-bit bud genome, written by the hive | its own interpreters | **another language.** Not registered. A first translator (PR 396) carries 2 of its 6 bits |
 
-**A dialect joins the language through a translator that round-trips**: bud genome to core words and back, losing nothing it claims to keep. Until then the hive writes one language and the compiler reads another. That translator belongs to the thread "Join the hive genome to the compiler"; its acceptance test is G3 and G4 run through it.
+**A dialect joins the language through a translator that round-trips**: bud genome to core words and back, losing nothing it claims to keep. Until then the hive writes one language and the compiler reads another. The translator belongs to the thread "Join the hive genome to the compiler" (PR 396: the two intent bits cross both ways, 64 of 64; the four tissue bits have no word on the card, which is a `cannot_say` of the card and a proposal for a `tissue` word). Its acceptance test here is G3 and G4 run through it: flip one bud field, translate, grow, say back, translate back.
 
 ## Versions and migration
 
