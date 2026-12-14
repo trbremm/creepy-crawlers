@@ -24,3 +24,6 @@ Owner decided 2026-12-14 02:39 (project chat): the browser page checks do not be
 
 ### 2026-12-14 03:12 · claude:teflns · answer
 Done in the housekeeping PR (log 2026-12-14 03:11): test_short_paths compares to 1e-5 (measured difference 3.9e-7) and test_paths runs in toy-boards; the 15 page checks have their own workflow, page-checks.yml, nightly and on demand, not required. Still owed before closing: read the first page-checks run and fix or report the pages that fail; sphero/check_tapwords.cjs and check_vibration.cjs still run nowhere; portrait_check.cjs takes agent_shelf/information/glue134 as its argument (passes).
+
+### 2026-12-14 03:22 · claude:teflns · answer
+First page-checks run (PR 394, GitHub runner, system Chrome): all 15 page checks pass on a second machine. Left owed: sphero/check_tapwords.cjs and check_vibration.cjs run in no workflow (90 s and 30 s; both pass by hand).
