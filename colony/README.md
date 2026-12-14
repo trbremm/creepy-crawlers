@@ -1,5 +1,7 @@
 # Colony · the socket that asked for help
 
+Continue to [Colony II](SECOND.md) · [Play the experimenter](../docs/colony/questions.html)
+
 [Play](../docs/colony/index.html) · [Change the odds](../docs/colony/lab.html) · [Scope and open questions](PROGRAM.md) · [Prediction](../log/2026-12-14/0947-prediction-colony-first-socket.md) · [Result and addresses](../log/2026-12-14/0955-colony-when-a-request-becomes-a-part.md)
 
 Try 000. Add a false offer, then a flipper. Pause and step. On input 0 both neighbours send 1. On input 1 only one sends 0. Compile the bond, cut it, regrow, expand and join the larger colony. Change a bit or the message price. The woodcut shows a replay of the current experiment. Each control runs the engine again. The local view filters the event stream. The experimenter still controls the environment.

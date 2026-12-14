@@ -8,7 +8,7 @@
 </style>
 <link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
 </head><body><main class="cc-wide">
-<p class="cc-kicker"><a href="./">Colony observatory</a> · live lab</p>
+<p class="cc-kicker"><a href="./">Colony observatory</a> · live lab · <a href="questions.html">Try a question</a></p>
 <h1 class="cc-title">Can you trust an offer?</h1>
 <p class="cc-lede">Two neighbours offer the same service. One always says yes. How much is it worth spending to catch the mistake?</p>
 <div class="cc-toy"><div class="cc-stage">
@@ -21,6 +21,14 @@
 <h2>Who supplies the answer?</h2>
 <p>In the assisted row we give the socket one deterministic helper (10). In the independent search it tests the two neighbours (11 and 10) itself. The rules for testing and selecting are handmade.</p>
 <p>The offer row trusts an advertisement. The last row shuts off messages. All rows use the same target, (x = y) OR z. An answer can match by accident when z is on.</p>
+<h2>Which question worked?</h2>
+<p>Recorded trials from Colony II. Each socket first tried 000. We gave it one more trial per neighbour. Counts show how many of 120 arrival orders led to a board that passed all eight cases.</p>
+<table class="cc-claims"><thead><tr><th>Next choice</th><th>000 first</th><th>111 first</th></tr></thead>
+<tbody><tr><td>Repeat</td><td>0</td><td>0</td></tr><tr><td>Next unused row</td><td>0</td><td>0</td></tr>
+<tr><td>New wire</td><td>120</td><td>0</td></tr><tr><td>Rival predictions</td><td>120</td><td>120</td></tr>
+<tr><td>Inherited gate</td><td>120</td><td>120</td></tr></tbody></table>
+<p>The columns reverse the menu, keeping the initial trial fixed. A uniform draw succeeded one time in four. The original prescribed 010 also solved all orders. Allowing eight attempts rescued simple enumeration.</p>
+<p><a href="questions.html">Try 011 after 000</a> and watch a new wire tell the receiver nothing.</p>
 <a href="./">Try one input at a time →</a>
 </div></div></main>
 <script src="../style/pyro.js"></script><script src="colony.js"></script>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which question comes next? · Creepy crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+.cc-side h2,.cc-side p{margin:0} .cc-side h2{font:700 23px var(--serif)}
+.cc-side section{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.cc-side{min-width:0} .cc-btn:disabled{opacity:.5;cursor:default}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#caption{background:var(--panel);padding:10px 14px;font-size:17px}
+#status{font-weight:bold;font-variant-numeric:tabular-nums}
+select{max-width:100%;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px}
+#trace{margin:4px 0;padding-left:22px;font-variant-numeric:tabular-nums}
+#board{cursor:crosshair}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
+</head><body><main class="cc-wide">
+<p class="cc-kicker">Colony observatory II · <a href="./">First colony</a> · <a href="lab.html">Lab</a></p>
+<h1 class="cc-title">Which question comes next?</h1>
+<p class="cc-lede">A neighbour says one when it hears zero. Will it always say one? Try <b>000</b> first. Guess the next question before the beetle picks it.</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<canvas id="board" width="1440" height="880" aria-label="Select a three-bit question. The rings below show which neighbours still fit the replies."></canvas>
+<div id="caption" aria-live="polite">
+<div id="status"></div><div id="message"></div>
+<div class="cc-row"><button class="cc-btn primary" id="choose">Pick a question</button><button class="cc-btn" id="ask">Try 000</button><span id="cost"></span></div>
+</div></div>
+<div class="cc-side">
+<div class="cc-row"><label>View <select id="lens">
+<option value="mind">Experimenter</option><option value="animal">Creature</option><option value="observer">Observer</option></select></label>
+<button class="cc-btn" id="reset">Start over</button></div>
+<p id="knowledge"></p>
+<div class="cc-row"><label>Your pick <select id="pick"></select></label><span id="guess"></span></div>
+<p id="taskText"></p>
+<details open><summary>Field notes</summary><ol id="trace"></ol></details>
+<section><h2>Change the world</h2>
+<p id="hint">Switch to Observer to see or change the hidden neighbour.</p>
+<div id="hiddenWorld">
+<label>Neighbour <select id="provider"><option value="11">Always one</option><option value="10">Flipper</option>
+<option value="01">Echo</option><option value="00">Always zero</option><option value="off">Absent</option></select></label>
+<div class="cc-row"><button id="new" class="cc-btn">New stranger</button>
+<label><input type="checkbox" id="lie">Flip next reply</label></div>
+<p id="truth"></p></div>
+<label>Allow <select id="access"><option value="all">All eight questions</option><option value="masked">Only hidden outcomes</option><option value="same">Only matching pairs</option><option value="diff">Only unequal pairs</option></select></label>
+<label><input type="checkbox" id="blind">Hide the reply. Show only the verdict.</label>
+<label>Budget <output id="budgetVal"></output> <input type="range" min="0" max="64" id="budget" value="32"></label>
+<label>Price per trial <output id="priceVal"></output> <input type="range" min="1" max="12" id="price" value="1"></label>
+<button id="task" class="cc-btn">Switch task and clear notes</button>
+</section>
+<section><h2>Borrow a method</h2>
+<p>Invite a specialist. Its colony charges one unit per possible question it checks. Cut the line to use the local beetle again.</p>
+<div class="cc-row"><button id="connect" class="cc-btn">Invite specialist</button><button id="cut" class="cc-btn">Disconnect</button></div>
+<div class="cc-row"><button id="save" class="cc-btn">Save genome</button><button id="grow" class="cc-btn">Grow fresh colony</button></div>
+<button id="hatch" class="cc-btn">Hatch a novice</button>
+<p>A novice tries any new wire. Allow only hidden outcomes and let it spend one trial. Watch its rule change, then save it and grow a new colony.</p>
+<pre id="tree"></pre>
+</section>
+<details class="cc-note"><summary>How to fool the beetle</summary>
+<p>Start over. In Observer, choose Flipper and try 000. Switch the same neighbour to Always zero. Pick a question and try it. Now retest 000. What changed?</p>
+<p>The four possibilities below the beetles assume a steady neighbour. Read each pair as its replies to zero and one. A new reply can replace the old one for that same input. A hidden outcome can reveal a reply without testing whether it helps.</p>
+<p>The selector runs a gate tree. We supply the possible questions, the bookkeeping, the verdict and the choice between ties. A copy takes the tree alone into a new colony.</p></details>
+</div></div></main>
+<script src="../style/pyro.js"></script><script src="colony.js"></script><script src="inquiry.js"></script><script src="questions.js"></script>
+<script src="../style/pin.js" data-pin=".cc-stage"></script></body></html>

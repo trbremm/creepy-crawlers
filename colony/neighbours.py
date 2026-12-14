@@ -14,14 +14,20 @@ HERE = Path(__file__).parent
 
 def run():
     data = json.loads((HERE/'evidence.json').read_text())
+    hypotheses, queries = exchange(data['dreamwalker'], data['scavenger']['columns'], json.loads((HERE/'community.json').read_text()))
+    assert hypotheses == {'M':['1100','1101','1110','1111'], 'K':['1010','1011']}
+    assert queries == [[2,0,[2,3]]]
+    return dict(dreamwalker=[DREAM,hypotheses],scavenger=[SCAV,queries],symbiont=measure())
+
+
+def exchange(subjects, columns, tree):
     root = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
     mind = subprocess.check_output(['git','show',DREAM+':docs/dreamwalker/mind.js'],cwd=root)
-    script = mind.decode('utf8') + '\nconst subjects=' + json.dumps(data['dreamwalker']) + """
+    script = mind.decode('utf8') + '\nconst subjects=' + json.dumps(subjects) + """
 console.log(JSON.stringify(Object.fromEntries(Object.entries(subjects).map(([k,v])=>[k,infer(v)]))))
 """
     hypotheses = json.loads(subprocess.check_output(['node','--input-type=module'],
                                                      input=script.encode(),timeout=10))
-    assert hypotheses == {'M':['1100','1101','1110','1111'], 'K':['1010','1011']}
     with tempfile.TemporaryDirectory() as d:
         path = Path(d)/'port.zip'
         subprocess.run(['git','archive','--format=zip','-o',str(path),SCAV,'scavenger/*.py',
@@ -30,7 +36,7 @@ console.log(JSON.stringify(Object.fromEntries(Object.entries(subjects).map(([k,v
             files.extractall(d)
         # Query the detached compiled board, never the independent answer key.
         from .study import port
-        ask = port(json.loads((HERE/'community.json').read_text()))
+        ask = port(tree)
         from itertools import product
         rows = list(product([0,1],repeat=3))
         code = """from scavenger.grow import trial
@@ -43,13 +49,12 @@ def query(i):
 print(json.dumps(trial(columns, query, {}, teacher=True),default=list))
 """
         result = subprocess.run([sys.executable,'-B','-c',code],cwd=d,text=True,
-            input=json.dumps(data['scavenger']['columns'])+'\n'+json.dumps([ask(*r) for r in rows]),
+            input=json.dumps(columns)+'\n'+json.dumps([ask(*r) for r in rows]),
             stdout=subprocess.PIPE,timeout=15,check=True)
         lines = result.stdout.splitlines()
-        assert json.loads(lines[-1]) == [[2,0,[2,3]]]
+
         assert all(ask(*rows[int(i)])==event[1] for i,event in zip(lines[:-1],json.loads(lines[-1])))
-    return dict(dreamwalker=[DREAM,hypotheses],scavenger=[SCAV,json.loads(lines[-1])],
-                symbiont=measure())
+    return hypotheses, json.loads(lines[-1])
 
 
 if __name__ == '__main__':
