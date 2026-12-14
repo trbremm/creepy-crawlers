@@ -10,6 +10,8 @@
 
 **Hive reader and selector (12-13).** [Reader school](agent_shelf/information/volume_reader.py) · [reader checkpoint](library/parts/hive_reader_s11.pt) · [selector school](agent_shelf/information/branch.py) · [selector checkpoint](library/parts/hive_branch_s11.pt) · [verification](log/2026-12-13/2243-hive-volume-reader.md). Three starts each, 11/29/47, all passed. A radial cell takes prior agreement and two aligned bits, sign after one pass. Reset to one, repeat for 256 bits on each of three rows. Three frozen selector passes carry the named bit. Selector also takes a reply and two branch bits to the selected bit in one pass, exact on all 2,000 depth-two genomes with all four reply sequences. With selector 11, each reader found the correct line and value on 3,168/3,168 tests. Requires distinct names, packed ASCII and supplied values.
 
+**[Nuclear relations](volumes/RELATIONS.md) (12-14, finite flag ports).** Cross and erase generate the four one-bit maps. An addressed pair supplies all 16 binary functions. Three existing hive selectors matched 64/64 outputs each. Keep the source tree for edits. [Toy](docs/volume/relations.html) · [Evidence](log/2026-12-14/0226-what-survives-folding-a-relation-into-a-part.md)
+
 **Held lead** · [Fly rhythm](log/2026-12-12/2210-fly-rhythm-reaches-synthetic-bolt-taps.md), rhythm_s1–3. Pulse and seconds in, short, long and alternating evidence out. Three trained radial readers passed the flight API with a supplied three-gap history. All accepted local fragments of scrambled rhythms. [Toy](docs/volume/rhythm.html)
 
 Started 2026-12-07 (owner: "Agreed", to keeping a one-line datasheet per part, after the sphere results). The goal is to design a brain
