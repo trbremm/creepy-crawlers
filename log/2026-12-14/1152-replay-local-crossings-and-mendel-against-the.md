@@ -21,3 +21,10 @@ Restored the shelf index for the available consumers. All four boards
 compose and both composition tests pass. L166 puts the games and
 Mendel into CI. Keep unfinished local studies and the other integrator's
 listener, steering, relations and audit branches in their own workspaces.
+
+The local December 13 winner probe fills a gap in the integrated
+routing study. All 16 offline tests passed at source and here. All
+three score reports reconstructed from saved replies, including the
+12 questions collapsing to a single feature vector before arithmetic.
+No inference. Use the paired requests before trusting equal total
+scores (L198). The six menus reuse the same questions.

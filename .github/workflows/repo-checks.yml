@@ -56,7 +56,7 @@ jobs:
         working-directory: agent_shelf/routing
         run: |
           pip install numpy
-          python -m unittest test_channel test_director test_intent test_triples test_fixed_add test_wiring_choice
+          python -m unittest test_channel test_director test_intent test_triples test_fixed_add test_wiring_choice test_margins
       - name: Leaf coverage and finite geometry
         run: python -m unittest agent_shelf.information.test_breadth
       - name: Hive criticality, growth, primitive frontier and reversal replays

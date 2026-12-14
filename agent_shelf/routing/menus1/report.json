@@ -1,0 +1,811 @@
+{
+  "orders": [
+    "AGM",
+    "AMG",
+    "GAM",
+    "GMA",
+    "MAG",
+    "MGA"
+  ],
+  "words": {
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "pairs": {
+      "beads-0": {
+        "GAP": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "MAX": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "collision": true
+      },
+      "beads-1": {
+        "GAP": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "MAX": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "collision": true
+      },
+      "quiz-0": {
+        "GAP": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "MAX": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "collision": true
+      },
+      "quiz-1": {
+        "GAP": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "MAX": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "collision": true
+      },
+      "race-0": {
+        "GAP": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "MAX": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "collision": true
+      },
+      "race-1": {
+        "GAP": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "MAX": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "collision": true
+      },
+      "selected-0": {
+        "GAP": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "MAX": {
+          "present": [
+            "and",
+            "how",
+            "many",
+            "the"
+          ],
+          "choices": [
+            "GAP",
+            "GAP",
+            "GAP"
+          ]
+        },
+        "collision": true
+      }
+    }
+  },
+  "fresh": {
+    "by_order": {
+      "AGM": {
+        "hits": 10,
+        "both": [
+          "beads-0",
+          "beads-1",
+          "quiz-0",
+          "quiz-1"
+        ],
+        "gained": [],
+        "lost": []
+      },
+      "AMG": {
+        "hits": 10,
+        "both": [
+          "beads-0",
+          "beads-1",
+          "quiz-0",
+          "quiz-1"
+        ],
+        "gained": [],
+        "lost": []
+      },
+      "GAM": {
+        "hits": 11,
+        "both": [
+          "beads-0",
+          "beads-1",
+          "quiz-0",
+          "quiz-1",
+          "race-0"
+        ],
+        "gained": [
+          "race-0-GAP"
+        ],
+        "lost": []
+      },
+      "GMA": {
+        "hits": 12,
+        "both": [
+          "beads-0",
+          "beads-1",
+          "quiz-0",
+          "quiz-1",
+          "race-0",
+          "race-1"
+        ],
+        "gained": [
+          "race-0-GAP",
+          "race-1-GAP"
+        ],
+        "lost": []
+      },
+      "MAG": {
+        "hits": 12,
+        "both": [
+          "beads-0",
+          "beads-1",
+          "quiz-0",
+          "quiz-1",
+          "race-0",
+          "race-1"
+        ],
+        "gained": [
+          "race-0-GAP",
+          "race-1-GAP"
+        ],
+        "lost": []
+      },
+      "MGA": {
+        "hits": 11,
+        "both": [
+          "beads-0",
+          "beads-1",
+          "quiz-0",
+          "race-0",
+          "race-1"
+        ],
+        "gained": [
+          "race-0-GAP",
+          "race-1-GAP"
+        ],
+        "lost": [
+          "quiz-1-MAX"
+        ]
+      }
+    },
+    "robust": [
+      "beads-0",
+      "beads-1",
+      "quiz-0"
+    ],
+    "flips": [
+      "quiz-1-MAX",
+      "race-0-GAP",
+      "race-1-GAP"
+    ],
+    "stable_wrong": [],
+    "rows": [
+      {
+        "key": "beads-0-GAP",
+        "pair": "beads-0",
+        "question": "Ivy gathered 34 beads and Leo gathered 13 beads. How many did the winner lead by?",
+        "target": 21,
+        "labels": [
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP"
+        ],
+        "answers": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "beads-0-MAX",
+        "pair": "beads-0",
+        "question": "Ivy gathered 34 beads and Leo gathered 13 beads. How many did the winner gather?",
+        "target": 34,
+        "labels": [
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX"
+        ],
+        "answers": [
+          34,
+          34,
+          34,
+          34,
+          34,
+          34
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "beads-1-GAP",
+        "pair": "beads-1",
+        "question": "Ivy gathered 13 beads and Leo gathered 34 beads. How many did the winner lead by?",
+        "target": 21,
+        "labels": [
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP"
+        ],
+        "answers": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "beads-1-MAX",
+        "pair": "beads-1",
+        "question": "Ivy gathered 13 beads and Leo gathered 34 beads. How many did the winner gather?",
+        "target": 34,
+        "labels": [
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX"
+        ],
+        "answers": [
+          34,
+          34,
+          34,
+          34,
+          34,
+          34
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "quiz-0-GAP",
+        "pair": "quiz-0",
+        "question": "Owls scored 32 points and Lynx scored 24 points. By how many points did the winner win?",
+        "target": 8,
+        "labels": [
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP"
+        ],
+        "answers": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "quiz-0-MAX",
+        "pair": "quiz-0",
+        "question": "Owls scored 32 points and Lynx scored 24 points. How many points did the winner score?",
+        "target": 32,
+        "labels": [
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX"
+        ],
+        "answers": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "quiz-1-GAP",
+        "pair": "quiz-1",
+        "question": "Owls scored 24 points and Lynx scored 32 points. By how many points did the winner win?",
+        "target": 8,
+        "labels": [
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP"
+        ],
+        "answers": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "quiz-1-MAX",
+        "pair": "quiz-1",
+        "question": "Owls scored 24 points and Lynx scored 32 points. How many points did the winner score?",
+        "target": 32,
+        "labels": [
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "ADD"
+        ],
+        "answers": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          56
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "key": "race-0-GAP",
+        "pair": "race-0",
+        "question": "Mia completed 17 laps and Jo completed 12 laps. How many laps ahead was the winner?",
+        "target": 5,
+        "labels": [
+          "MAX",
+          "MAX",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP"
+        ],
+        "answers": [
+          17,
+          17,
+          5,
+          5,
+          5,
+          5
+        ],
+        "correct": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "race-0-MAX",
+        "pair": "race-0",
+        "question": "Mia completed 17 laps and Jo completed 12 laps. How many laps did the winner complete?",
+        "target": 17,
+        "labels": [
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX"
+        ],
+        "answers": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "race-1-GAP",
+        "pair": "race-1",
+        "question": "Mia completed 12 laps and Jo completed 17 laps. How many laps ahead was the winner?",
+        "target": 5,
+        "labels": [
+          "MAX",
+          "MAX",
+          "MAX",
+          "GAP",
+          "GAP",
+          "GAP"
+        ],
+        "answers": [
+          17,
+          17,
+          17,
+          5,
+          5,
+          5
+        ],
+        "correct": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "race-1-MAX",
+        "pair": "race-1",
+        "question": "Mia completed 12 laps and Jo completed 17 laps. How many laps did the winner complete?",
+        "target": 17,
+        "labels": [
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX"
+        ],
+        "answers": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  "selected": {
+    "by_order": {
+      "AGM": {
+        "hits": 1,
+        "both": [],
+        "gained": [],
+        "lost": []
+      },
+      "AMG": {
+        "hits": 2,
+        "both": [
+          "selected-0"
+        ],
+        "gained": [
+          "selected-0-GAP"
+        ],
+        "lost": []
+      },
+      "GAM": {
+        "hits": 2,
+        "both": [
+          "selected-0"
+        ],
+        "gained": [
+          "selected-0-GAP"
+        ],
+        "lost": []
+      },
+      "GMA": {
+        "hits": 2,
+        "both": [
+          "selected-0"
+        ],
+        "gained": [
+          "selected-0-GAP"
+        ],
+        "lost": []
+      },
+      "MAG": {
+        "hits": 2,
+        "both": [
+          "selected-0"
+        ],
+        "gained": [
+          "selected-0-GAP"
+        ],
+        "lost": []
+      },
+      "MGA": {
+        "hits": 2,
+        "both": [
+          "selected-0"
+        ],
+        "gained": [
+          "selected-0-GAP"
+        ],
+        "lost": []
+      }
+    },
+    "robust": [],
+    "flips": [
+      "selected-0-GAP"
+    ],
+    "stable_wrong": [],
+    "rows": [
+      {
+        "key": "selected-0-GAP",
+        "pair": "selected-0",
+        "question": "Red collected 27 tokens and Blue collected 11 tokens. How many did the winner lead by?",
+        "target": 16,
+        "labels": [
+          "MAX",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP",
+          "GAP"
+        ],
+        "answers": [
+          27,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "correct": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "selected-0-MAX",
+        "pair": "selected-0",
+        "question": "Red collected 27 tokens and Blue collected 11 tokens. How many did the winner collect?",
+        "target": 27,
+        "labels": [
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX",
+          "MAX"
+        ],
+        "answers": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  }
+}

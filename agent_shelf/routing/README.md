@@ -87,3 +87,38 @@ python -B score_intent.py intent_repeat
 ~~~
 
 Each label route uses one local call per question, the same cost as each numerical control. The word networks and keyword baseline use no LLM calls. Do not mix the two menu orders into a vote. The grammar always lists ADD first, so this test isolates menu reversal in the prompt only.
+
+## Does the hive preserve the difference between winning and winning by?
+
+The [December 7 board experiments](../../log/2026-12-07.md#L837) give a reason to inspect what crosses a join. Even choosing the better sign for each pair put only 6/182 mixed joins above the 90% bar. Parts trained with a [common meaning for carry](../../log/2026-12-07.md#L876) cleared that bar on 40/40 boards at 16 and 32 bits and 39/40 at 64 bits. Four of six training starts supplied those parts. In the hive, the comparable question is whether two requests needing different actions still look different to the next part.
+
+* [Specialist selection](../../log/2026-12-12/1727-hive-router-ties-its-strongest-fixed-reader-on.md) tied the fixed maximum reader at best on transfer. [Digit constraints](../../log/2026-12-12/1737-digits-only-can-turn-rejected-hive-replies-into.md) turned 29 rejections into 24 mistakes and five hits. Count paired successes and track individual changes even if totals tie.
+* [Identity joins](../../log/2026-12-12/1747-hive-chooses-an-operation-before-verified.md) already copied the chosen operation faithfully. Leave the verified Python calculation in place and perturb only the input to the reader.
+
+Replay from this directory with NumPy. These commands print the reports without writing over evidence.
+
+~~~powershell
+python -B margins.py score menus1
+python -B margins.py score-cross cross1
+python -B question_cut.py score cut1 menus1
+python -B -m unittest test_margins test_intent test_director test_channel
+~~~
+
+For another local run with the dish installed, use unused directory names.
+
+~~~powershell
+python -B margins.py collect menus_repeat
+python -B margins.py cross cross_repeat
+python -B question_cut.py collect cut_repeat
+python -B question_cut.py score cut_repeat menus_repeat
+~~~
+
+A, G and M stand for ADD, GAP and MAX in the prompt. The decoder grammar always uses AGM. Each file suffix indexes the menu in its own experiment, starting at zero. The scorer verifies the prompt, grammar and token count. Each full question uses one greedy call per order. No votes. The original token pair stays separate from three new stories. The two winner assignments within each story and six orders are repeated conditions on one frozen checkpoint.
+
+The [cross](cross1/report.json) swaps number pairs between two stories sharing the exact question. The [cut](cut1/report.json) sends only the second sentence to Qwen. A handwritten split uses the known two-sentence format. The calculator still receives the original numbers. Identical questions share a recorded reading, including one shared by the selected and fresh groups. This cut cannot handle a request that depends on the missing context.
+
+### What the reader lost
+
+On the [six-order replay](menus1/report.json), look at race-1-GAP. Mia completed 12 laps and Jo completed 17. The reader answered MAX in the first three menus and GAP in the other three. The calculator follows that choice exactly, returning 17 or 5. Swapping the numbers changed the third choice. The word classifiers never saw the swap or even the difference between the two questions. All 12 inputs reduced to the same feature vector.
+
+Cutting out the story made two equally accurate readers behave differently. In AGM the shortened questions all gave MAX. In MGA the margin questions gave GAP and the count questions gave ADD. That distinction is worth saving. Remapping ADD to MAX based on these results would hide the absence of real addition questions in this probe. Test all three operations before deciding whether a different join could help.

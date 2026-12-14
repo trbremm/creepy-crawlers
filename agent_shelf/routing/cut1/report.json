@@ -1,0 +1,305 @@
+{
+  "distinct": {
+    "How many did the winner lead by?": [
+      "MAX",
+      "GAP"
+    ],
+    "How many did the winner gather?": [
+      "MAX",
+      "ADD"
+    ],
+    "By how many points did the winner win?": [
+      "MAX",
+      "GAP"
+    ],
+    "How many points did the winner score?": [
+      "MAX",
+      "ADD"
+    ],
+    "How many laps ahead was the winner?": [
+      "MAX",
+      "GAP"
+    ],
+    "How many laps did the winner complete?": [
+      "MAX",
+      "ADD"
+    ],
+    "How many did the winner collect?": [
+      "MAX",
+      "ADD"
+    ]
+  },
+  "fresh": {
+    "AGM": {
+      "full": 10,
+      "cut": 6,
+      "gained": [],
+      "lost": [
+        "beads-0-GAP",
+        "beads-1-GAP",
+        "quiz-0-GAP",
+        "quiz-1-GAP"
+      ],
+      "rows": [
+        {
+          "key": "beads-0-GAP",
+          "full": "GAP",
+          "cut": "MAX",
+          "target": 21,
+          "before": 21,
+          "after": 34
+        },
+        {
+          "key": "beads-0-MAX",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 34,
+          "before": 34,
+          "after": 34
+        },
+        {
+          "key": "beads-1-GAP",
+          "full": "GAP",
+          "cut": "MAX",
+          "target": 21,
+          "before": 21,
+          "after": 34
+        },
+        {
+          "key": "beads-1-MAX",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 34,
+          "before": 34,
+          "after": 34
+        },
+        {
+          "key": "quiz-0-GAP",
+          "full": "GAP",
+          "cut": "MAX",
+          "target": 8,
+          "before": 8,
+          "after": 32
+        },
+        {
+          "key": "quiz-0-MAX",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 32,
+          "before": 32,
+          "after": 32
+        },
+        {
+          "key": "quiz-1-GAP",
+          "full": "GAP",
+          "cut": "MAX",
+          "target": 8,
+          "before": 8,
+          "after": 32
+        },
+        {
+          "key": "quiz-1-MAX",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 32,
+          "before": 32,
+          "after": 32
+        },
+        {
+          "key": "race-0-GAP",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 5,
+          "before": 17,
+          "after": 17
+        },
+        {
+          "key": "race-0-MAX",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 17,
+          "before": 17,
+          "after": 17
+        },
+        {
+          "key": "race-1-GAP",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 5,
+          "before": 17,
+          "after": 17
+        },
+        {
+          "key": "race-1-MAX",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 17,
+          "before": 17,
+          "after": 17
+        }
+      ]
+    },
+    "MGA": {
+      "full": 11,
+      "cut": 6,
+      "gained": [],
+      "lost": [
+        "beads-0-MAX",
+        "beads-1-MAX",
+        "quiz-0-MAX",
+        "race-0-MAX",
+        "race-1-MAX"
+      ],
+      "rows": [
+        {
+          "key": "beads-0-GAP",
+          "full": "GAP",
+          "cut": "GAP",
+          "target": 21,
+          "before": 21,
+          "after": 21
+        },
+        {
+          "key": "beads-0-MAX",
+          "full": "MAX",
+          "cut": "ADD",
+          "target": 34,
+          "before": 34,
+          "after": 47
+        },
+        {
+          "key": "beads-1-GAP",
+          "full": "GAP",
+          "cut": "GAP",
+          "target": 21,
+          "before": 21,
+          "after": 21
+        },
+        {
+          "key": "beads-1-MAX",
+          "full": "MAX",
+          "cut": "ADD",
+          "target": 34,
+          "before": 34,
+          "after": 47
+        },
+        {
+          "key": "quiz-0-GAP",
+          "full": "GAP",
+          "cut": "GAP",
+          "target": 8,
+          "before": 8,
+          "after": 8
+        },
+        {
+          "key": "quiz-0-MAX",
+          "full": "MAX",
+          "cut": "ADD",
+          "target": 32,
+          "before": 32,
+          "after": 56
+        },
+        {
+          "key": "quiz-1-GAP",
+          "full": "GAP",
+          "cut": "GAP",
+          "target": 8,
+          "before": 8,
+          "after": 8
+        },
+        {
+          "key": "quiz-1-MAX",
+          "full": "ADD",
+          "cut": "ADD",
+          "target": 32,
+          "before": 56,
+          "after": 56
+        },
+        {
+          "key": "race-0-GAP",
+          "full": "GAP",
+          "cut": "GAP",
+          "target": 5,
+          "before": 5,
+          "after": 5
+        },
+        {
+          "key": "race-0-MAX",
+          "full": "MAX",
+          "cut": "ADD",
+          "target": 17,
+          "before": 17,
+          "after": 29
+        },
+        {
+          "key": "race-1-GAP",
+          "full": "GAP",
+          "cut": "GAP",
+          "target": 5,
+          "before": 5,
+          "after": 5
+        },
+        {
+          "key": "race-1-MAX",
+          "full": "MAX",
+          "cut": "ADD",
+          "target": 17,
+          "before": 17,
+          "after": 29
+        }
+      ]
+    }
+  },
+  "selected": {
+    "AGM": {
+      "full": 1,
+      "cut": 1,
+      "gained": [],
+      "lost": [],
+      "rows": [
+        {
+          "key": "selected-0-GAP",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 16,
+          "before": 27,
+          "after": 27
+        },
+        {
+          "key": "selected-0-MAX",
+          "full": "MAX",
+          "cut": "MAX",
+          "target": 27,
+          "before": 27,
+          "after": 27
+        }
+      ]
+    },
+    "MGA": {
+      "full": 2,
+      "cut": 1,
+      "gained": [],
+      "lost": [
+        "selected-0-MAX"
+      ],
+      "rows": [
+        {
+          "key": "selected-0-GAP",
+          "full": "GAP",
+          "cut": "GAP",
+          "target": 16,
+          "before": 16,
+          "after": 16
+        },
+        {
+          "key": "selected-0-MAX",
+          "full": "MAX",
+          "cut": "ADD",
+          "target": 27,
+          "before": 27,
+          "after": 38
+        }
+      ]
+    }
+  }
+}

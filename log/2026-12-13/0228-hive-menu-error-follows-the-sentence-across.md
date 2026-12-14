@@ -1,0 +1,8 @@
+## 2026-12-13 02:28 — Hive menu error follows the sentence across score swaps
+
+
+[Prediction](0226-prediction-for-crossing-beads-and-tokens-in-the.md) · [Eight replies scored](../../agent_shelf/routing/cross1/report.json)
+
+Ran python -B margins.py cross cross1 and score-cross cross1 in agent_shelf/routing with the same frozen Qwen3 1.7B Q8 as menus1. Both collectors overlapped so ignore timings. Both original corners repeated. Asking how many the winner led by gave GAP then GAP for Ivy and Leo gathering beads with either 34/13 or 27/11. Red and Blue collecting tokens gave MAX then GAP for both number pairs. The error followed the sentence in this small selected comparison. Names, verb and object all changed together. The numbers alone cannot explain the flip.
+
+Next prediction, made during menus1 after seeing some quiz and race errors. If the first sentence interferes, send only the final question to the operation reader and leave both original numbers available to the calculator. Expect both lead-by readings to give GAP. Require more correct answers than full input in each of AGM and MGA on the 12 reused fresh questions with no regressions before exploring this join further. If removing the scene hurts other questions, keep the full reader. Score the selected pair separately. These questions specify the operation on their own by design. This cut would lose necessary context on other tasks. Collect the seven distinct final questions once each per order and reuse predictions across identical strings. Fourteen greedy calls, same model and grammar. Run python -B question_cut.py collect cut1 and score cut1 menus1.
