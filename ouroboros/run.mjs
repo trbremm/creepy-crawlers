@@ -1,5 +1,5 @@
-import {discover,execute,mirror,original,port} from '../docs/ouroboros/learner.mjs'
-import {changes,compose,challenge} from '../docs/ouroboros/alarm.mjs'
+import {discover,execute,mirror,original,port} from '../docs/ouroboros/learner.js'
+import {changes,compose,challenge} from '../docs/ouroboros/alarm.js'
 import assert from 'node:assert/strict'
 
 // Fixture host. Pass only reset -> output callbacks into the search.

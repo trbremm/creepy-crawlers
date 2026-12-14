@@ -150,6 +150,10 @@ if __name__ == '__main__':
     print(result['totals'])
     for name,item in result['examples'].items():
         print(name,item['scores']['child'])
-    print(result['repairs'][1])
-
-
+    recoded = json.loads(subprocess.check_output(['node','ouroboros/encoding.mjs'],cwd=ROOT))
+    for world, example in zip(('long','inverse'),recoded,strict=True):
+        frozen = json.dumps(example['cells'],separators=(',',':'))
+        for alt in (False,True):
+            start, step, cost = prepare(frozen, alt)
+            assert product(world,start,step)=={'edges':32}
+            print(world, alt, frozen, cost)

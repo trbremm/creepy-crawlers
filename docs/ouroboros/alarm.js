@@ -1,4 +1,4 @@
-import {discover,execute,mirror,original} from './learner.mjs'
+import {discover,execute,mirror,original} from './learner.js'
 
 export function changes(word) {
   return [...word].map((x,i)=>original(+x,i?+word[i-1]:0)).join('')

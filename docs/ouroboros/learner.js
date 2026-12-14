@@ -36,7 +36,7 @@ export function port(arm,tree) {
 }
 
 // Binary class index, cold start class 0. Shannon expansion with equal arms folded.
-function grow(table) {
+export function grow(table) {
   const cells = {}
   const width = Math.ceil(Math.log2(table.length))
   const names = Array.from({length:width},(_,i)=>'s'+i)
@@ -67,7 +67,7 @@ export function discover(ask,arm='child',depth=2,part=mirror(original),prefix=""
        {split:part.tree,cells:{}})
   function last(word) {
     if (!samples.has(word)) {
-      if (samples.size>=512 || word.length>12) throw Error('probe budget')
+      if (samples.size>=512 || word.length>18) throw Error('probe budget')
       samples.set(word,Number(ask(word).at(-1)))
     }
     return samples.get(word)
@@ -132,4 +132,3 @@ export function execute(cells,word,damage=false) {
   }
   return out
 }
-
