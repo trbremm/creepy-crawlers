@@ -36,6 +36,7 @@ def edit(shelf):
         outputs[share,cut] = [y["answer"] for y in trace(p,[dict(zip("abc",row)) for row in rows(3)])]
     assert outputs[True,False]==outputs[False,False]==list(map(int,shelf["pick"]))
     diff = [x for x,u,v in zip(rows(3),outputs[True,True],outputs[False,True]) if u!=v]
+    assert diff == [(1,0,1),(1,1,1)]
     return dict(different=diff,shared=outputs[True,True],copies=outputs[False,True])
 
 
