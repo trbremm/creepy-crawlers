@@ -24,7 +24,7 @@ Nine creatures. Fish, library bug and pillbug are the three the designer's rules
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fish | 8 | yes | 8 | 8 | 0 | 0 | 16: ring of 8 |
 | Library bug | 6 | yes | 5 | 5 | 0 | 0 | 16: ring of 8 |
-| Pillbug | 9 | no (2 fields) | 2 exact, 7 by job | same | 2 | 2 | 16: ring of 8 |
+| Pillbug | 9 | no (2 fields); yes since 12-14, [genome/SPEC.md](../genome/SPEC.md) | 2 exact, 7 by job | same | 2 | 2 | 16: ring of 8 |
 | Grasshopper | 17 | no | 5 | 5 | 0 (1 before bending) | 11 | 16: ring of 8; sway 72: rings 8 and 9 |
 | Spider | 11 | no | designer stops | 0 (1 by job) | 4 | 14 | none |
 | Fruit fly | 13 | no | designer stops | 0 | 3 | 12 | 5: rings 2 and 3 |

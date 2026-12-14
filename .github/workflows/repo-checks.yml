@@ -38,6 +38,8 @@ jobs:
         run: |
           node bodygen/check.cjs
           python bodygen/build_page.py --check
+      - name: Genome language (one word registry, closed world, one meaning per word, golden sheets; genome/SPEC.md)
+        run: python genome/check.py --report /tmp/genome-conformance.json
       - name: Hive routing offline checks
         working-directory: agent_shelf/routing
         run: |

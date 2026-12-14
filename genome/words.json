@@ -1,0 +1,1260 @@
+{
+ "format": "genome-words",
+ "version": 1,
+ "note": "The one place a word of the genome language exists. Spec and growth rule: genome/SPEC.md. Judge: python genome/check.py. A word is never renamed and a retired name is never reused.",
+ "kinds": {
+  "envelope": "who wrote this and what was meant",
+  "body": "what the body is made of",
+  "port": "what crosses between body and brain",
+  "need": "what must become or stay true",
+  "cause": "what moves what (no word admitted yet; PR 393 proposes moved_by)",
+  "number": "how much, where no rule can derive it",
+  "rhythm": "when: a beat written as geometry",
+  "belief": "what is inherited and then revised in life"
+ },
+ "dialects": {
+  "body-card": {
+   "version": 1,
+   "files": "autobrain/bodies/*.body.json",
+   "readers": [
+    "autobrain/design.py",
+    "autobrain/gaits.py",
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "conform": [
+    "fish",
+    "libbug",
+    "pillbug",
+    "pillbug_motor"
+   ]
+  },
+  "pulse-gene": {
+   "version": 1,
+   "files": null,
+   "readers": [
+    "volumes/genome.py"
+   ],
+   "owner": "codex (genome-fold)",
+   "note": "written by volumes/genome.py gene(); typed in autobrain/dna/schema.cue #Genome"
+  },
+  "vernier-gene": {
+   "version": 1,
+   "files": null,
+   "readers": [
+    "vernier/grow.py"
+   ],
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')"
+  },
+  "body-shape": {
+   "version": 1,
+   "files": "bodygen/shapes/*.shape.json",
+   "closed": true,
+   "readers": [
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:ntibv3 (thread 'Grow procedural bodies for compiled brains')"
+  },
+  "lived-genome": {
+   "version": 1,
+   "files": "pillbug/genome.json",
+   "closed": true,
+   "readers": [
+    "docs/pillbug/grown.mjs",
+    "pillbug/grown-export.py"
+   ],
+   "owner": "claude:in2zza (thread 'Redesign the pillbug through the compiler')"
+  },
+  "creature-genome": {
+   "version": 1,
+   "files": "bestiary/genomes/*.genome.json",
+   "generated_by": "bestiary/grow.py",
+   "note": "a generated report that points at a card and its beats; it has no words of its own"
+  },
+  "bud": {
+   "version": null,
+   "files": "volumes/genome_buds.cjs and the volumes/*.cjs interpreters after it",
+   "foreign": true,
+   "translator": null,
+   "owner": "codex; translator: thread 'Join the hive genome to the compiler'",
+   "note": "Codex's bud genome, written by the hive. Its words are not registered and nothing translates it to the core. Until a translator round-trips it, it is another language, not a dialect of this one."
+  }
+ },
+ "invariants": {
+  "I1": "a pair has 2 values, a dip 1, an arrow 2, a ring at least 3",
+  "I2": "a walker states its legs per segment and has one leg action entry per leg",
+  "I3": "an undulating body gives wave_amp and steer_gain",
+  "I4": "a need with arousal gives vigour levels with cruise < full <= max and a seen level between 0 and 1",
+  "I5": "the beat is even and at least 4 ticks",
+  "I6": "at least one need"
+ },
+ "checks": {
+  "front_door_right_kept_at_least": 0
+ },
+ "pending": [
+  {
+   "word": "moved_by",
+   "kind": "cause",
+   "proposed_in": "PR 393, autobrain/causal/GRAMMAR.md (overlay files beside the card)",
+   "by": "claude:kvy6fl",
+   "verdict": "trial, in its own dialect (causal-overlay), once merged and registered",
+   "has": "a reader (autobrain/causal/rules.py); a distinction (fly 0 -> 7 of 13 hand lines, board equal to the hand board); a rival (no-chain control 14 of 89 against 17); six overlays written blind from the body card; cards untouched, so monotone",
+   "lacks": "G6: 37 lines no hand brain has across six animals (0 on the fly), so it is scoped to regulators until a guard removes them; the rules were written after reading the hand references; no say-back"
+  },
+  {
+   "word": "keep ... at",
+   "kind": "need",
+   "proposed_in": "PR 393",
+   "by": "claude:kvy6fl",
+   "verdict": "trial after one rename",
+   "has": "the same evidence as moved_by; it would replace the trial word economy",
+   "lacks": "its target is spelled 'at', which already means where a port sits on the body (senses.*.at): one name, two meanings (check C8). Rename the target (for example 'to') before it is registered"
+  },
+  {
+   "word": "after, done_when",
+   "kind": "need",
+   "proposed_in": "PR 393 (optional order words)",
+   "by": "claude:kvy6fl",
+   "verdict": "margin until a rule reads them",
+   "has": "three animals whose hand brains have a sequence line (grasshopper, spider, tentacle)",
+   "lacks": "G2 and G3: one sequence line per 'after' is written; no flip test; the hopper card's own 'then' is a third spelling of the same idea"
+  },
+  {
+   "word": "lags",
+   "kind": "rhythm",
+   "proposed_in": "autobrain README (the checkerboard costs a clock one bit, L142)",
+   "by": "claude:e7zbqv",
+   "verdict": "margin: a proposal",
+   "has": "evidence that one slow link grows every odd beat 5 to 15",
+   "lacks": "G1 and G2: no field in any gene and no reader"
+  }
+ ],
+ "words": [
+  {
+   "path": "format",
+   "dialect": "body-card",
+   "kind": "envelope",
+   "type": "one of body-card",
+   "status": "core",
+   "since": 1,
+   "means": "Names the dialect. Chooses which words below are legal.",
+   "silent": "one legal value; the judge reads it, the designer does not",
+   "read_by_other": [
+    "genome/check.py"
+   ],
+   "required": true
+  },
+  {
+   "path": "version",
+   "dialect": "body-card",
+   "kind": "envelope",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "The dialect version this file was written in.",
+   "silent": "the judge reads it, the designer does not",
+   "read_by_other": [
+    "genome/check.py"
+   ],
+   "required": true
+  },
+  {
+   "path": "name",
+   "dialect": "body-card",
+   "kind": "envelope",
+   "type": "name",
+   "status": "core",
+   "since": 1,
+   "means": "The creature's name; becomes the root scope of the sheet.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)",
+   "required": true
+  },
+  {
+   "path": "sentence",
+   "dialect": "body-card",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "core",
+   "since": 1,
+   "means": "The intent in plain words, copied onto the sheet. It is the second statement of what was meant, which the say-back is held against.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)",
+   "required": true
+  },
+  {
+   "path": "tick_ms",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "Milliseconds per tick; stamped on every port.",
+   "unit": "ms",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)",
+   "required": true
+  },
+  {
+   "path": "written_by",
+   "dialect": "body-card",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "margin",
+   "since": 1,
+   "means": "Who wrote the card. Provenance; no program reads it."
+  },
+  {
+   "path": "source",
+   "dialect": "body-card",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "margin",
+   "since": 1,
+   "means": "What the writer had read. Provenance; no program reads it."
+  },
+  {
+   "path": "note",
+   "dialect": "body-card",
+   "kind": "envelope",
+   "type": "margin",
+   "status": "margin",
+   "since": 1,
+   "means": "A remark for people."
+  },
+  {
+   "path": "cannot_say",
+   "dialect": "body-card",
+   "kind": "envelope",
+   "type": "margin",
+   "status": "margin",
+   "since": 1,
+   "means": "What is true of the body and the language has no word for. The honest hole: written by the card's author, read by no program, counted by the bestiary."
+  },
+  {
+   "path": "body",
+   "dialect": "body-card",
+   "kind": "body",
+   "type": "block",
+   "status": "core",
+   "since": 1,
+   "means": "What the body is made of.",
+   "required": true
+  },
+  {
+   "path": "body.segments",
+   "dialect": "body-card",
+   "kind": "body",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "Pieces along the body axis. One carried copy of each want and one wave slice per piece.",
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)",
+   "required": true
+  },
+  {
+   "path": "body.head",
+   "dialect": "body-card",
+   "kind": "body",
+   "type": "one of front",
+   "status": "core",
+   "since": 1,
+   "means": "Where the senses lead. One legal value today.",
+   "silent": "one legal value",
+   "read_by_other": [
+    "docs/bodygen/grow.js"
+   ],
+   "required": true
+  },
+  {
+   "path": "body.mirror",
+   "dialect": "body-card",
+   "kind": "body",
+   "type": "one of left-right | none",
+   "status": "trial",
+   "since": 1,
+   "means": "Whether the body has a left and a right. In the plan, right legs go through a half turn.",
+   "read_by_other": [
+    "autobrain/design.py",
+    "docs/bodygen/grow.js"
+   ],
+   "silent": "no want line depends on it: only the plan layer and the body grower read it, and this judge runs neither",
+   "required": true,
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a flip test on the plan layer and on the grown body. Until then nothing checked shows that it means anything"
+  },
+  {
+   "path": "body.locomotion",
+   "dialect": "body-card",
+   "kind": "body",
+   "type": "one of undulate | walk",
+   "status": "core",
+   "since": 1,
+   "means": "How the body moves: a travelling wave along the joints, or one step line per leg. Stated twice on purpose: the leg ports and wave numbers must agree with it (I2, I3).",
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)",
+   "required": true
+  },
+  {
+   "path": "body.legs_per_segment",
+   "dialect": "body-card",
+   "kind": "body",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "Legs on each piece of a walker.",
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "body.gaits",
+   "dialect": "body-card",
+   "kind": "body",
+   "type": "list of names",
+   "status": "trial",
+   "since": 1,
+   "means": "The ways this body can move. More than one makes a choose line when a cost table is given.",
+   "flip": [
+    "walk"
+   ],
+   "rival": "autobrain README: the designer as merged wrote 3 of 9 pillbug lines without it, 9 with it",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal whose brain grows from it (the grasshopper's walk + jump stops at no cost table); the gait names are not a closed list"
+  },
+  {
+   "path": "senses",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "block",
+   "status": "core",
+   "since": 1,
+   "means": "The sense ports: every channel that crosses between body and brain in that direction.",
+   "required": true
+  },
+  {
+   "path": "senses.*.code",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "one of ring | pair | dip | arrow",
+   "status": "core",
+   "since": 1,
+   "means": "How the port encodes: a ring of directions, a mirror pair, one signed value, a two-number arrow.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "senses.*.size",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "How many values the port carries.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "senses.*.range",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "range",
+   "status": "core",
+   "since": 1,
+   "means": "Smallest and largest value. Range adapters are sized from it.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "senses.*.sign",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "core",
+   "since": 1,
+   "means": "What + means, in words. Copied to the sheet; no rule may branch on it.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "senses.*.at",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "Where on the body the port sits.",
+   "prose_branch": "the designer tests at == 'legs', 'head', 'body'",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a closed list of places instead of prose that rules compare with =="
+  },
+  {
+   "path": "actions",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "block",
+   "status": "core",
+   "since": 1,
+   "means": "The action ports: every channel that crosses between body and brain in that direction.",
+   "required": true
+  },
+  {
+   "path": "actions.*.code",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "one of ring | pair | dip | arrow",
+   "status": "core",
+   "since": 1,
+   "means": "How the port encodes: a ring of directions, a mirror pair, one signed value, a two-number arrow.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "actions.*.size",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "How many values the port carries.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "actions.*.range",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "range",
+   "status": "core",
+   "since": 1,
+   "means": "Smallest and largest value. Range adapters are sized from it.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "actions.*.sign",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "core",
+   "since": 1,
+   "means": "What + means, in words. Copied to the sheet; no rule may branch on it.",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "actions.*.at",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "Where on the body the port sits.",
+   "prose_branch": "the designer tests at == 'legs', 'head', 'body'",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a closed list of places instead of prose that rules compare with =="
+  },
+  {
+   "path": "senses.*.layout",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "How the port's values are arranged.",
+   "flip": "changed",
+   "prose_branch": "the designer tests whether the sentence contains 'mirror' or 'direction'",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "an enum (mirror-pair, directions, ...) in place of a substring test: today a rule fires on a word inside a sentence"
+  },
+  {
+   "path": "actions.*.layout",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "margin",
+   "since": 1,
+   "means": "How an action port's values are arranged; nothing reads it."
+  },
+  {
+   "path": "senses.*.moves_with",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "Which body piece carries the sense; a sense that moves with the head flags an efference copy.",
+   "read_by_other": [
+    "autobrain/design.py"
+   ],
+   "silent": "read by the plan layer, which this judge does not run",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a flip test on the plan layer"
+  },
+  {
+   "path": "actions.*.moves_with",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "margin",
+   "since": 1,
+   "means": "Nothing reads it."
+  },
+  {
+   "path": "senses.*.proprio",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "bool",
+   "status": "trial",
+   "since": 1,
+   "means": "The sense reports the body's own state (legs, joints).",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal: only the library bug's leg sense changes a sheet"
+  },
+  {
+   "path": "senses.*.reports",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "What in the world the sense reports. Matched by name against the causes in the cost table.",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "the smallest cause word: it becomes part of moved_by if that is admitted (PR 393)"
+  },
+  {
+   "path": "senses.*.optional",
+   "dialect": "body-card",
+   "kind": "port",
+   "type": "bool",
+   "status": "trial",
+   "since": 1,
+   "means": "The body may lack this sense; cost rules skip it.",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal"
+  },
+  {
+   "path": "needs",
+   "dialect": "body-card",
+   "kind": "need",
+   "type": "block",
+   "status": "core",
+   "since": 1,
+   "means": "What the animal must have. At least one.",
+   "required": true
+  },
+  {
+   "path": "needs[].what",
+   "dialect": "body-card",
+   "kind": "need",
+   "type": "prose",
+   "status": "core",
+   "since": 1,
+   "means": "The thing needed, named for people; used in sheet text.",
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "needs[].sensed_by",
+   "dialect": "body-card",
+   "kind": "need",
+   "type": "sense",
+   "status": "core",
+   "since": 1,
+   "means": "The sense port that reports it. Must be a sense of this body.",
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "needs[].approach",
+   "dialect": "body-card",
+   "kind": "need",
+   "type": "bool",
+   "status": "core",
+   "since": 1,
+   "means": "true: the brain turns the body toward it. false: it does not (keeping off needs a mirror sense).",
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)"
+  },
+  {
+   "path": "needs[].arousal",
+   "dialect": "body-card",
+   "kind": "need",
+   "type": "one of while sensed",
+   "status": "trial",
+   "since": 1,
+   "means": "Hurry while it is sensed: one want-level line.",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal: only the fish has it"
+  },
+  {
+   "path": "needs[].arrive",
+   "dialect": "body-card",
+   "kind": "need",
+   "type": "sense",
+   "status": "trial",
+   "since": 1,
+   "means": "The sense that fires when the need is met; the body stops.",
+   "rival": "without it the pillbug walks past its shelter (autobrain README)",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal. Five animals write it and one (the pillbug) means a sense: four write a sentence, and on the grasshopper the designer turns that sentence into a port no body has"
+  },
+  {
+   "path": "needs[].economy",
+   "dialect": "body-card",
+   "kind": "need",
+   "type": "bool",
+   "status": "trial",
+   "since": 1,
+   "means": "This need is a cost to keep low, not a thing to go to; it selects the gait choice.",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "it is a kept state in disguise: the keep word of PR 393 would replace it"
+  },
+  {
+   "path": "numbers",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "block",
+   "status": "core",
+   "since": 1,
+   "means": "Quantities no rule derives. Each is a debt: a number a person typed that a birth trial could measure.",
+   "required": true
+  },
+  {
+   "path": "numbers.note",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "margin",
+   "status": "margin",
+   "since": 1,
+   "means": "A remark for people."
+  },
+  {
+   "path": "numbers.beat_ticks",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "int >= 4",
+   "status": "core",
+   "since": 1,
+   "means": "Ticks per beat of the body clock. Even: a ring of n beats every 2(n+1).",
+   "unit": "ticks",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)",
+   "required": true
+  },
+  {
+   "path": "numbers.steer_max",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number > 0",
+   "status": "core",
+   "since": 1,
+   "means": "Largest steer the body follows; the range of the steer port.",
+   "unit": "steer units",
+   "said_back": true,
+   "blind": "pillbug and grasshopper cards were written before their hand brains were read; the merged designer regrew their walking lines unchanged (log 2026-12-13 16:45, 22:44)",
+   "required": true
+  },
+  {
+   "path": "numbers.wave_amp",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number > 0",
+   "status": "trial",
+   "since": 1,
+   "means": "Amplitude of the body wave at each joint.",
+   "unit": "rad",
+   "said_back": true,
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second swimmer: only the fish has it"
+  },
+  {
+   "path": "numbers.steer_gain",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number > 0",
+   "status": "trial",
+   "since": 1,
+   "means": "How much a unit of steer bends each joint.",
+   "unit": "rad per steer unit",
+   "said_back": true,
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second swimmer: only the fish has it"
+  },
+  {
+   "path": "numbers.vigour",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "block",
+   "status": "trial",
+   "since": 1,
+   "means": "Levels of the urge to move.",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second swimmer: only the fish has it"
+  },
+  {
+   "path": "numbers.vigour.full",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number",
+   "status": "trial",
+   "since": 1,
+   "means": "Vigour when the need is sensed.",
+   "unit": "vigour units",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second swimmer: only the fish has it"
+  },
+  {
+   "path": "numbers.vigour.cruise",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number",
+   "status": "trial",
+   "since": 1,
+   "means": "Vigour when it is not.",
+   "unit": "vigour units",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second swimmer: only the fish has it"
+  },
+  {
+   "path": "numbers.vigour.max",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number",
+   "status": "trial",
+   "since": 1,
+   "means": "Vigour the port's ceiling.",
+   "unit": "vigour units",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second swimmer: only the fish has it"
+  },
+  {
+   "path": "numbers.food_seen_level",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number > 0",
+   "status": "trial",
+   "since": 1,
+   "means": "Eye level above which the need counts as sensed.",
+   "unit": "eye units",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second swimmer: only the fish has it"
+  },
+  {
+   "path": "numbers.costs",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "block",
+   "status": "trial",
+   "since": 1,
+   "means": "What each gait costs. With gaits, makes the choose line and its threshold by arithmetic.",
+   "rival": "typed costs designed a pillbug that starved, 0 of 18 arrivals; measured costs 18 of 18 (autobrain README)",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal with two gaits and a cost table; measured on the body, not typed (L144)"
+  },
+  {
+   "path": "numbers.costs.walk_per_m",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number > 0",
+   "status": "trial",
+   "since": 1,
+   "means": "Reserve spent per metre in that gait.",
+   "unit": "reserve per m",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal with two gaits and a cost table; measured on the body, not typed (L144)"
+  },
+  {
+   "path": "numbers.costs.roll_per_m",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number > 0",
+   "status": "trial",
+   "since": 1,
+   "means": "Reserve spent per metre in that gait.",
+   "unit": "reserve per m",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal with two gaits and a cost table; measured on the body, not typed (L144)"
+  },
+  {
+   "path": "numbers.costs.curl_once",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "number > 0",
+   "status": "trial",
+   "since": 1,
+   "means": "Reserve spent once to change gait.",
+   "unit": "reserve",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal with two gaits and a cost table; measured on the body, not typed (L144)"
+  },
+  {
+   "path": "numbers.costs.roll_extra_per_m",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Extra cost per metre by cause; each cause is matched to the sense that reports it.",
+   "unit": "reserve per m",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal with two gaits and a cost table; measured on the body, not typed (L144)"
+  },
+  {
+   "path": "numbers.costs.blind",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Costs whose cause no sense reports; makes a test order, not a line.",
+   "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
+   "review_by": "2026-12-21",
+   "lacks": "a second animal with two gaits and a cost table; measured on the body, not typed (L144)"
+  },
+  {
+   "path": "numbers.costs.measured",
+   "dialect": "body-card",
+   "kind": "number",
+   "type": "bool",
+   "status": "margin",
+   "since": 1,
+   "means": "Whether the table was measured on the body. Nothing reads it."
+  },
+  {
+   "path": "version",
+   "dialect": "pulse-gene",
+   "kind": "rhythm",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "Dialect version.",
+   "read_by_other": [
+    "volumes/genome.py"
+   ]
+  },
+  {
+   "path": "target",
+   "dialect": "pulse-gene",
+   "kind": "rhythm",
+   "type": "int in 4..16",
+   "status": "core",
+   "since": 1,
+   "means": "The beat in ticks. Even: every lattice edge changes checkerboard colour.",
+   "read_by_other": [
+    "volumes/genome.py"
+   ]
+  },
+  {
+   "path": "bud",
+   "dialect": "pulse-gene",
+   "kind": "rhythm",
+   "type": "lattice step",
+   "status": "core",
+   "since": 1,
+   "means": "The first growth step on the square lattice.",
+   "read_by_other": [
+    "volumes/genome.py"
+   ]
+  },
+  {
+   "path": "turns",
+   "dialect": "pulse-gene",
+   "kind": "rhythm",
+   "type": "list of +1|-1",
+   "status": "core",
+   "since": 1,
+   "means": "Quarter turns the fold may use.",
+   "read_by_other": [
+    "volumes/genome.py"
+   ]
+  },
+  {
+   "path": "hinges",
+   "dialect": "pulse-gene",
+   "kind": "rhythm",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "How many bends the fold may make.",
+   "read_by_other": [
+    "volumes/genome.py"
+   ]
+  },
+  {
+   "path": "signs",
+   "dialect": "pulse-gene",
+   "kind": "rhythm",
+   "type": "list of +1|-1",
+   "status": "core",
+   "since": 1,
+   "means": "+1 a plain ring (beat = cells), -1 a seam and detector (beat = 2 x cells).",
+   "read_by_other": [
+    "volumes/genome.py"
+   ]
+  },
+  {
+   "path": "budget",
+   "dialect": "pulse-gene",
+   "kind": "rhythm",
+   "type": "int in 4..64",
+   "status": "core",
+   "since": 1,
+   "means": "Cells the grower may spend.",
+   "read_by_other": [
+    "volumes/genome.py"
+   ]
+  },
+  {
+   "path": "version",
+   "dialect": "vernier-gene",
+   "kind": "rhythm",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "Dialect version.",
+   "read_by_other": [
+    "vernier/grow.py"
+   ]
+  },
+  {
+   "path": "beat",
+   "dialect": "vernier-gene",
+   "kind": "rhythm",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "The beat in ticks: the one number in 1..p*q whose remainders are the entries.",
+   "read_by_other": [
+    "vernier/grow.py"
+   ]
+  },
+  {
+   "path": "pitches",
+   "dialect": "vernier-gene",
+   "kind": "rhythm",
+   "type": "map",
+   "status": "core",
+   "since": 1,
+   "means": "Two coprime ring sizes.",
+   "read_by_other": [
+    "vernier/grow.py"
+   ]
+  },
+  {
+   "path": "entries",
+   "dialect": "vernier-gene",
+   "kind": "rhythm",
+   "type": "map",
+   "status": "core",
+   "since": 1,
+   "means": "Where the spark re-enters each ring: beat mod pitch.",
+   "read_by_other": [
+    "vernier/grow.py"
+   ]
+  },
+  {
+   "path": "format",
+   "dialect": "body-shape",
+   "kind": "envelope",
+   "type": "one of body-shape",
+   "status": "core",
+   "since": 1,
+   "means": "Names the dialect."
+  },
+  {
+   "path": "version",
+   "dialect": "body-shape",
+   "kind": "envelope",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "Dialect version."
+  },
+  {
+   "path": "name",
+   "dialect": "body-shape",
+   "kind": "body",
+   "type": "name",
+   "status": "trial",
+   "since": 1,
+   "means": "The creature.",
+   "read_by_other": [
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:ntibv3 (thread 'Grow procedural bodies for compiled brains')",
+   "review_by": "2026-12-21",
+   "lacks": "the lengths were in no schema until this registry; the flip test is not run on it (the reader is JavaScript); children are not yet words"
+  },
+  {
+   "path": "card",
+   "dialect": "body-shape",
+   "kind": "body",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "Path of the body card this shape belongs to.",
+   "read_by_other": [
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:ntibv3 (thread 'Grow procedural bodies for compiled brains')",
+   "review_by": "2026-12-21",
+   "lacks": "the lengths were in no schema until this registry; the flip test is not run on it (the reader is JavaScript); children are not yet words"
+  },
+  {
+   "path": "written_by",
+   "dialect": "body-shape",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "margin",
+   "since": 1,
+   "means": "Provenance."
+  },
+  {
+   "path": "note",
+   "dialect": "body-shape",
+   "kind": "envelope",
+   "type": "margin",
+   "status": "margin",
+   "since": 1,
+   "means": "A remark for people."
+  },
+  {
+   "path": "unit_m",
+   "dialect": "body-shape",
+   "kind": "body",
+   "type": "number > 0",
+   "status": "trial",
+   "since": 1,
+   "means": "Metres per body unit.",
+   "read_by_other": [
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:ntibv3 (thread 'Grow procedural bodies for compiled brains')",
+   "review_by": "2026-12-21",
+   "lacks": "the lengths were in no schema until this registry; the flip test is not run on it (the reader is JavaScript); children are not yet words"
+  },
+  {
+   "path": "head",
+   "dialect": "body-shape",
+   "kind": "body",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Head length and width.",
+   "read_by_other": [
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:ntibv3 (thread 'Grow procedural bodies for compiled brains')",
+   "review_by": "2026-12-21",
+   "lacks": "the lengths were in no schema until this registry; the flip test is not run on it (the reader is JavaScript); children are not yet words"
+  },
+  {
+   "path": "spine",
+   "dialect": "body-shape",
+   "kind": "body",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Piece length, width, tail fin, axis.",
+   "read_by_other": [
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:ntibv3 (thread 'Grow procedural bodies for compiled brains')",
+   "review_by": "2026-12-21",
+   "lacks": "the lengths were in no schema until this registry; the flip test is not run on it (the reader is JavaScript); children are not yet words"
+  },
+  {
+   "path": "limbs",
+   "dialect": "body-shape",
+   "kind": "body",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Leg length.",
+   "read_by_other": [
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:ntibv3 (thread 'Grow procedural bodies for compiled brains')",
+   "review_by": "2026-12-21",
+   "lacks": "the lengths were in no schema until this registry; the flip test is not run on it (the reader is JavaScript); children are not yet words"
+  },
+  {
+   "path": "mounts",
+   "dialect": "body-shape",
+   "kind": "body",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Where each port's elements sit on the body.",
+   "read_by_other": [
+    "docs/bodygen/grow.js"
+   ],
+   "owner": "claude:ntibv3 (thread 'Grow procedural bodies for compiled brains')",
+   "review_by": "2026-12-21",
+   "lacks": "the lengths were in no schema until this registry; the flip test is not run on it (the reader is JavaScript); children are not yet words"
+  },
+  {
+   "path": "molts",
+   "dialect": "lived-genome",
+   "kind": "belief",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Sizes at which the body is regrown.",
+   "read_by_other": [
+    "pillbug/grown-probe.mjs"
+   ],
+   "owner": "claude:in2zza (thread 'Redesign the pillbug through the compiler')",
+   "review_by": "2026-12-21",
+   "lacks": "one animal; no say-back"
+  },
+  {
+   "path": "body_card",
+   "dialect": "lived-genome",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "margin",
+   "since": 1,
+   "means": "Path of the body card. A pointer for people: no program follows it."
+  },
+  {
+   "path": "wants",
+   "dialect": "lived-genome",
+   "kind": "belief",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "The designed want lines the animal is born with.",
+   "read_by_other": [
+    "docs/pillbug/grown.mjs"
+   ],
+   "owner": "claude:in2zza (thread 'Redesign the pillbug through the compiler')",
+   "review_by": "2026-12-21",
+   "lacks": "one animal; children are not yet words; no say-back"
+  },
+  {
+   "path": "beat",
+   "dialect": "lived-genome",
+   "kind": "belief",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "The walking clock as a request and a grown ring.",
+   "read_by_other": [
+    "docs/pillbug/grown.mjs"
+   ],
+   "owner": "claude:in2zza (thread 'Redesign the pillbug through the compiler')",
+   "review_by": "2026-12-21",
+   "lacks": "one animal; children are not yet words; no say-back"
+  },
+  {
+   "path": "cost_memory",
+   "dialect": "lived-genome",
+   "kind": "belief",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "The inherited belief about gait costs and how fast life revises it.",
+   "read_by_other": [
+    "docs/pillbug/grown.mjs"
+   ],
+   "owner": "claude:in2zza (thread 'Redesign the pillbug through the compiler')",
+   "review_by": "2026-12-21",
+   "lacks": "one animal; children are not yet words; no say-back"
+  },
+  {
+   "path": "stone_memory",
+   "dialect": "lived-genome",
+   "kind": "belief",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "A touch strip born empty that grows when touched again.",
+   "read_by_other": [
+    "docs/pillbug/grown.mjs"
+   ],
+   "owner": "claude:in2zza (thread 'Redesign the pillbug through the compiler')",
+   "review_by": "2026-12-21",
+   "lacks": "one animal; children are not yet words; no say-back"
+  },
+  {
+   "path": "accelerometer",
+   "dialect": "lived-genome",
+   "kind": "belief",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "How felt acceleration becomes a usual speed and a stall.",
+   "read_by_other": [
+    "docs/pillbug/grown.mjs"
+   ],
+   "owner": "claude:in2zza (thread 'Redesign the pillbug through the compiler')",
+   "review_by": "2026-12-21",
+   "lacks": "one animal; children are not yet words; no say-back"
+  },
+  {
+   "path": "arousal",
+   "dialect": "lived-genome",
+   "kind": "belief",
+   "type": "map",
+   "status": "margin",
+   "since": 1,
+   "means": "The urge to move is the need itself. Written on the genome; the grown pillbug's code does not read it."
+  },
+  {
+   "path": "format",
+   "dialect": "lived-genome",
+   "kind": "envelope",
+   "type": "one of pillbug-genome",
+   "status": "core",
+   "since": 1,
+   "means": "Dialect envelope."
+  },
+  {
+   "path": "version",
+   "dialect": "lived-genome",
+   "kind": "envelope",
+   "type": "int >= 1",
+   "status": "core",
+   "since": 1,
+   "means": "Dialect envelope."
+  },
+  {
+   "path": "written_by",
+   "dialect": "lived-genome",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "margin",
+   "since": 1,
+   "means": "Provenance."
+  },
+  {
+   "path": "note",
+   "dialect": "lived-genome",
+   "kind": "envelope",
+   "type": "margin",
+   "status": "margin",
+   "since": 1,
+   "means": "A remark for people."
+  }
+ ]
+}
