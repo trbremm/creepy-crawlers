@@ -26,3 +26,12 @@ A broader reading would require inventing and stocking the next reusable gate wi
 
 **Flip.** Use Ouroboros after its saved probes, one six-tick cold query and one seven-tick query if ambiguous. First run removal (empty gates) in lexical order. Expect two silent probes and no unique diagnoses. Restore frozen eligibility, then shift the score address by one and restore. Count unique correct, wrong, empty, tied and probe costs. Keep full observation for primary comparisons. Predict still,4,5,6 survive and learned 110000 beats removal but ties native 100000 at four correct in six total probes. Change my mind if uniform first words do as well or restoring the score does not restore the paths. No six-tick probe can separate still from lag 6. Compare learning's contribution to each decision separately.
 
+
+<!-- said back -->
+**Said back** by /root/reader, from the result alone: "Can Scavenger’s learned probe selector guide Ouroboros after 30 silent probes, distinguishing silence from four-, five- and six-tick delays with one six-bit probe and, if needed, one seven-bit probe? Keep prediction and diagnosis with Ouroboros. Compare removal, restoration, native and fixed choices for accuracy and cost. Does the benefit come from probe selection or reading the full reply? Test sensitivity to menu order and unfamiliar sources."
+
+3 of 3 clauses came back.
+- back: Can a shelf-building strategy acquired by Scavenger become a working component of Ouroboros’s discovery cycle?
+- back: Does its presence change the cost or outcome of a subsequent investigation?
+- back: Remove the acquired operation and compare.
+<!-- /said back -->
