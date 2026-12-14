@@ -120,8 +120,6 @@ class Relations(unittest.TestCase):
                 self.assertEqual(paths[swapped][1-x], 1-y)
 
     def test_inheritance(self):
-        if not Path(__file__).with_name("robot.py").exists():
-            self.skipTest("Optional robot registry absent. See RELATIONS.md")
         from .robot import compile_robot
         dna = artifacts.read(Path(__file__).parent / "robots/frankenbolt.json")
         dna["genes"].append(dict(id="seam",part="relation",inputs={"bit":"heading.reverse"},

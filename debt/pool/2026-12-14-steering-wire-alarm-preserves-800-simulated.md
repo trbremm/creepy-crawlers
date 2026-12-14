@@ -31,3 +31,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-14 11:35 · codex:steer-rescue · submit
+
+### 2026-12-14 11:38 · codex:day14 · verified
+Reproduced python -m steer_rescue at 7b8bdf59. Full JSON matches steer_rescue/results.json. Compared heading and transmitted bit, not gold actions. Tick 130 or 154 alarm, swap next tick, no missed motion. Waiting until after the push loses 264 or 240 motion samples. Checked restart, wrong side, delay and healthy in log/2026-12-14/1134-steering-rescue-after-the-first-missed-turn.md. No new training, independent starting world, new density or shelf claim. Handwritten monitor, simulated body, same starts.
