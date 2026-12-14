@@ -126,9 +126,9 @@ def main():
         meta = lib.meta(name)
         if args.train or 'scores' not in meta:
             meta.pop('name')
-            lib.save(name,lib.load(name),dict(meta,ready=passed,scores=scores))
+            lib.save(name,lib.load(name),dict(meta,school_passed=passed,scores=scores))
         else:
-            assert scores==meta['scores'] and passed==meta['ready']
+            assert scores==meta['scores'] and passed==meta['school_passed']
         if args.export and passed and seed==11:
             model = dict(weights=(r.links(np.random.default_rng(111),1) @ p['curves']).tolist(),
                          bias=p['bias'].tolist(),read=p['read'].tolist())

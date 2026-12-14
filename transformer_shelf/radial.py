@@ -1,4 +1,5 @@
 """Three radial transducers. Only geometry and frozen weights enter compilation."""
+import json
 import numpy as np
 import torch
 from torch import nn
@@ -39,8 +40,13 @@ class RadialBlock(nn.Module):
 def radial(job, seed=11):
     placement = {"reader": 109, "branch": 106, "raw": 111}[job]
     name = f"hive_{job}_s{seed}"
-    if not any(p["id"] == name for p in select(inventory(), status="ready", job=job)):
-        raise ValueError(f"No ready radial part {name}")
+    # Experimental school checkpoints are restricted to the three audited starts.
+    if seed not in (11, 29, 47) or not any(
+            p["id"] == name and p["status"] in ("experimental", "ready")
+            for p in select(inventory(), job=job)):
+        raise ValueError(f"No eligible radial part {name}")
+    if not json.loads((PARTS / (name + ".json")).read_bytes()).get("school_passed"):
+        raise ValueError(f"Missing school result for {name}")
     geometry = raw_volume_geometry if job == "raw" else branch_geometry
     basis = geometry.links(np.random.default_rng(placement), 1)
     weights = torch.load(PARTS / (name + ".pt"), map_location="cpu", weights_only=True)

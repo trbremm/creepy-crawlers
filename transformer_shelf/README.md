@@ -97,7 +97,8 @@ the unit-gain control. [Measurements and limits](../log/2026-12-14/0013-volume-t
 | [Branch](../agent_shelf/information/branch.py) | radial("branch").bits(x) | Selector, left, right to one bit. 1 chooses right. |
 | [Byte scanner](../agent_shelf/information/raw_volume.py) | radial("raw").scan(phase, byte) | Integer tensors for phase 0 to 7 and ASCII 0 to 127 to next phase and tape command. Start at 0. Tape execution remains external. |
 
-Radial seeds are 11, 29 and 47 at the schools' fixed density-one placements.
+The nine source radial checkpoints passed their local schools and remain
+experimental pending independent shelf verification. Radial seeds are 11, 29 and 47 at the schools' fixed density-one placements.
 Use float64 for direct block inputs and binary integers for bits. FieldBlock
 takes (old, drives) and returns (new, arrow). Start with zeros of width
 block.size. The runner handles reset, typed ports, one independent state per

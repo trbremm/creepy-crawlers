@@ -168,7 +168,7 @@ def main():
         meta = lib.meta(name)
         if args.train:
             meta.pop('name')
-            lib.save(name,lib.load(name),dict(meta,ready=passed,scores=scores))
+            lib.save(name,lib.load(name),dict(meta,school_passed=passed,scores=scores))
         else:
             assert passed and scores==meta['scores']
         if args.export and passed and seed==11:
