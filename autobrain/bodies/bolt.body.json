@@ -1,0 +1,182 @@
+{
+ "format": "body-card",
+ "version": 1,
+ "name": "bolt",
+ "written_by": "claude:ox8z4o",
+ "source": "BOLT's body and world only: docs/bolt/twin.js (RollingBall lines 1-136: constants, motors, floor; Twin delays), docs/bolt/sensors.js (SensorRig packets, schedule, noise), docs/bolt/thumper.js lines 1-20 (wave: the thumper's vibration field) and docs/bolt/taps.js field(), docs/bolt/recall/course.js lines 1-14 and the grep'd world lines of Runner.step (stones, start, low-grip patch, 3-tick observation delay, contact, drive budget), docs/bolt/recall/target.js, docs/bolt/recall/motor-energy.js (electric meter and budget), docs/bolt/index.html visible text, sphero/BODY.md, sphero/README.md top, sphero/bodycard.py (GUESS numbers). Written before sphero/bolt-brain.mjs, run-view.js, the recall/*.js pilots, sound-map.js, helix.js or place-memory.js were read. Admitted leak: twin.js also holds ShelfController/TrialController (a pose-to-motor steering scaffold) and a grep showed the first lines of recall/midroll.js; neither was used for this card. All numbers are the simulated twin's assumptions; no real ball has confirmed them.",
+ "sentence": "A sealed ball with two motors inside that rolls over a flat 2 m by 1.5 m floor to a place it is given or to a thumper it can only feel through the floor, on a fixed budget of motor energy.",
+ "tick_ms": 20,
+ "body": {
+  "segments": 1,
+  "head": "none: the drive axis has a forward direction (th) but both ends are alike, and the ball may roll either end first",
+  "mirror": "left-right",
+  "locomotion": "roll",
+  "shape": "sphere, radius 0.0365 m, mass 0.18 kg; an inner carriage with a left and a right motor drives the shell",
+  "limbs": 0
+ },
+ "senses": {
+  "pose": {
+   "code": "pose",
+   "size": 6,
+   "range": [-6, 6],
+   "at": "body",
+   "moves_with": "world",
+   "delay_ticks": 3,
+   "layout": "tracked motion in the arena frame: position x,y (m, 0..2 by 0..1.5), heading th (rad), velocity vx,vy (m/s), yaw rate (rad/s)",
+   "reports": "self",
+   "proprio": true,
+   "sign": "x to the right, y down the screen, th and yaw rate increase clockwise on screen; arrives 60 ms late"
+  },
+  "goal": {
+   "code": "place",
+   "size": 2,
+   "range": [0, 2],
+   "at": "world",
+   "moves_with": "world",
+   "layout": "x,y of the current target in the arena frame (m); given, not sensed by an organ",
+   "reports": "target",
+   "sign": "same axes as pose; the first observed bearing of it from the body is called the beacon bearing"
+  },
+  "vibration": {
+   "code": "dip",
+   "size": 1,
+   "range": [-1, 1],
+   "at": "body",
+   "moves_with": "body",
+   "rate_ticks": 1,
+   "reports": "thumper",
+   "sign": "instantaneous floor vibration under the ball: a 10.05 Hz carrier swelling once per second (0.4..1.0), delayed by distance / 4 m/s; on the toy's 'flat' surface loudness is 0.5 everywhere, so only the phase says where the thumper is"
+  },
+  "gyro": {
+   "code": "triple",
+   "size": 3,
+   "range": [-2000, 2000],
+   "at": "body",
+   "moves_with": "body",
+   "proprio": true,
+   "rate_ticks": 1,
+   "delay_ticks": 2,
+   "layout": "pitch, roll, yaw rate in degrees per second",
+   "sign": "yaw + = turning clockwise on screen; noise 0.7-0.9 deg/s with a small bias"
+  },
+  "accelerometer": {
+   "code": "triple",
+   "size": 3,
+   "range": [-8, 8],
+   "at": "body",
+   "moves_with": "body",
+   "proprio": true,
+   "rate_ticks": 1,
+   "delay_ticks": 3,
+   "layout": "x to the robot's right, y forward, z up, in g",
+   "sign": "+y = speeding up forward, +x = pushed to the right, z = 1 at rest; noise 0.004 g"
+  },
+  "encoder": {
+   "code": "arrow",
+   "size": 2,
+   "range": [-150, 150],
+   "at": "body",
+   "moves_with": "body",
+   "proprio": true,
+   "rate_ticks": 2,
+   "delay_ticks": 2,
+   "layout": "shell (rim) speed in the body frame: x to the right, y forward, in cm/s",
+   "sign": "+y = shell turning forward; differs from the tracked velocity when the shell slips"
+  },
+  "light": {
+   "code": "dip",
+   "size": 1,
+   "range": [0, 800],
+   "at": "body",
+   "rate_ticks": 5,
+   "delay_ticks": 3,
+   "reports": "lamp",
+   "sign": "lux: 100 + 26 / (squared distance to the lamp at (1.02, 0.64) + 0.04), brighter nearer the lamp; noise 5 lux"
+  },
+  "compass": {
+   "code": "angle",
+   "size": 1,
+   "range": [0, 360],
+   "at": "body",
+   "rate_ticks": 5,
+   "delay_ticks": 4,
+   "sign": "heading in degrees, wraps at 360; bent by up to 46 degrees near a magnet when one is present"
+  },
+  "drive_watts": {
+   "code": "dip",
+   "size": 1,
+   "range": [0, 6.5],
+   "at": "motors",
+   "proprio": true,
+   "sign": "electrical power the two motors draw right now (W); its running sum against the drive budget is the reserve left"
+  }
+ },
+ "actions": {
+  "motors": {
+   "code": "pair",
+   "size": 2,
+   "range": [-255, 255],
+   "at": "carriage",
+   "layout": "left and right raw motor power, a mirror pair, whole numbers",
+   "sign": "both + = roll forward along th; left minus right + = turn clockwise on screen; each follows its command with a 0.09 s lag"
+  }
+ },
+ "needs": [
+  {"what": "target", "sensed_by": "goal", "approach": true,
+   "arrive": "stopped on it: within 0.018 m (course) or 0.07 m (twin reach) and nearly still"},
+  {"what": "thumper", "sensed_by": "vibration", "approach": true,
+   "how": "the thumper's place is never given; one reading says nothing, so the ball must listen at several places and compare"},
+  {"what": "stone", "sensed_by": "encoder", "approach": false,
+   "how": "three stones (radius 0.082 m) are felt only by running into them: progress stalls, the shell skids or spins"},
+  {"what": "energy", "sensed_by": "drive_watts", "approach": false, "economy": true,
+   "how": "a drive budget of 3, 6, 12 or 24 J; when it is spent the motors get nothing"},
+  {"what": "upset", "sensed_by": "gyro", "approach": false,
+   "how": "slips on a low-grip patch, brushes and sideways nudges happen mid-roll and must be recovered from; nothing to steer away from"}
+ ],
+ "numbers": {
+  "note": "numbers no rule derives. The ball has no gait, so beat_ticks is not a body rhythm: it is the nearest whole number of ticks to the thumper's carrier period (4.975 ticks at 10.05 Hz); the swell is a second rhythm of 50 ticks.",
+  "beat_ticks": 5,
+  "rhythms_ticks": {"thumper_carrier": 4.975, "thumper_swell": 50},
+  "steer_max": 5.33,
+  "steer_max_note": "top yaw rate in rad/s: yaw gain 24 x full differential / damping 4.5",
+  "arena_m": [2, 1.5],
+  "start": [0.5, 1.18],
+  "top_speed_mps": 1.41,
+  "top_speed_note": "shell speed where full-power torque 0.024 N m meets the 0.017 drive loss; the toy's controllers stay under about 0.31 m/s",
+  "motor_lag_s": 0.09,
+  "observation_delay_ticks": 3,
+  "floors": {"nominal": {"grip": 0.45, "rolling_resistance": 0.012}, "slick": {"grip": 0.025, "rolling_resistance": 0.006}},
+  "slick_patch": {"x": 0.87, "y": 0.66, "rx": 0.34, "ry": 0.29},
+  "stones": {"centres": [[0.5, 0.85], [1.13, 1.04], [1.46, 0.49]], "radius_m": 0.082},
+  "thumper": {"carrier_hz": 10.05, "swell_hz": 1, "wave_speed_mps": 4, "loudness_flat": 0.5},
+  "lamp": [1.02, 0.64],
+  "electric": {"battery_v": 3.8, "winding_ohm": 4.5, "back_emf_v_per_mps": 2.4, "idle_w": 0.38, "half_track_m": 0.028},
+  "drive_budget_j": {"choices": [3, 6, 12, 24], "default": 12},
+  "real_ball_guess": {"units_per_mps": 200, "lag_s": 0.2, "loop_delay_s": 0.14, "stop_lag_s": 0.2, "noise_g": 0.008, "period_s": 0.1,
+                      "note": "sphero/bodycard.py GUESS: what the host assumes of the real robot before it measures itself; unmeasured"}
+ },
+ "cannot_say": [
+  {"field": "body.locomotion", "true": "roll (a shell driven by two motors, no limbs, no body wave)", "schema_allows": "undulate | walk",
+   "why_it_matters": "both allowed words make the designer write a rhythm and per-joint or per-leg lines; this body needs neither, only a two-number motor command"},
+  {"field": "body.head", "true": "none: either end of the drive axis can lead, and choosing which is a decision the creature makes", "schema_allows": "front",
+   "why_it_matters": "senses are not 'at the head'; reversing is as good as turning round, which changes what turn_toward should mean"},
+  {"field": "senses.pose.code / senses.goal.code", "true": "a tracked pose (place, heading, velocity) and a place in world coordinates", "schema_allows": "ring | pair | dip | arrow",
+   "why_it_matters": "the target is known as map coordinates, not as a signal on an organ; bearing and range have to be computed from two places, which no port code expresses"},
+  {"field": "senses.gyro.code / senses.accelerometer.code / senses.compass.code", "true": "three-axis readings and a wrapping angle in degrees", "schema_allows": "ring | pair | dip | arrow (arrow must be size 2)",
+   "why_it_matters": "a triple is not a ring of like cells and not a 2-arrow; the compass wraps at 360"},
+  {"field": "senses.*.rate_ticks / delay_ticks", "true": "each sense has its own sampling period (1, 2 or 5 ticks) and its own delay (2 to 4 ticks); pose is 3 ticks late; motors lag 0.09 s", "schema_allows": "one tick_ms for everything",
+   "why_it_matters": "the ball coasts: a brain that ignores delay and lag overshoots, and readings from different senses do not belong to the same instant"},
+  {"field": "needs[thumper]", "true": "approach a thing whose direction no single reading gives: the sense is one scalar and is only informative when compared across places (and the ball's own rolling disturbs it)", "schema_allows": "approach: bool with sensed_by",
+   "why_it_matters": "'approach what you sense' assumes the sense points; here the creature must move in order to sense, then remember places"},
+  {"field": "needs[stone]", "true": "avoid something that is not sensed until hit; only remembering where it was helps next time", "schema_allows": "approach: false with sensed_by a sense that reports it",
+   "why_it_matters": "there is no stone sense to turn away from; avoidance has to be a memory of places"},
+  {"field": "needs[energy], needs[upset]", "true": "a budget to spend sparingly and disturbances to recover from", "schema_allows": "approach: bool (economy and arrive are not in #Need)",
+   "why_it_matters": "neither is a thing in the world to approach or avoid"},
+  {"field": "numbers.beat_ticks", "true": "the body has no beat; the world has two rhythms, 4.975 ticks (10.05 Hz carrier) and 50 ticks (swell)", "schema_allows": "one even integer >= 4",
+   "why_it_matters": "a clock ring of period 2(n+1) cannot be 5, and the 0.05 Hz offset from 10 Hz is exactly what a fixed 5-tick listener sees as phase drift"},
+  {"field": "numbers.steer_max", "true": "5.33 rad/s yaw rate at full differential; there is no bend to limit", "schema_allows": "number > 0, read as a steer amplitude",
+   "why_it_matters": "the unit differs from the other cards (radians of bend or a unit steer)"},
+  {"field": "actions.motors.range", "true": "whole numbers -255..255, and the same pair both drives and turns (sum and difference)", "schema_allows": "pair of reals",
+   "why_it_matters": "speed and steering share one saturating channel: turning hard takes away drive"}
+ ]
+}
