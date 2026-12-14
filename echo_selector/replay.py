@@ -63,7 +63,10 @@ def main():
         for n, offset in zip((6, 7), offsets):
             menu = menus[n]
             order = menu[offset:] + menu[:offset]
-            if gates == "native":
+            if gates == "fixed":
+                word = {6: "110000", 7: "1000000"}[n]
+                assert word in order
+            elif gates == "native":
                 # Preserve the identical tie order by giving Scientist ordered indices.
                 options = dict(enumerate(rows[w] for w in order))
                 index = mind.choose(options, dict.fromkeys(options, n))
@@ -103,7 +106,7 @@ def main():
     method = frozen()
     wrong = {n: dict(zip(table, list(table.values())[1:] + list(table.values())[:1]))
              for n, table in method.items()}
-    arms = {"cut": {}, "method": method, "native": "native", "shift": wrong,
+    arms = {"cut": {}, "method": method, "native": "native", "fixed": "fixed", "shift": wrong,
             "restored": frozen(), "four_only": {4: method[4]}, "pair_only": {2: method[2]}}
     # All six-bit first positions. Seven-bit predictions depend only on the first
     # three bits. Each distinct block begins at a multiple of sixteen.
@@ -120,8 +123,16 @@ def main():
         for arm, result in data.items():
             print(arm, result["counts"])
     assert output["trace"]["cut"] == cut
-    path = Path(__file__).with_name("evidence.json")
-    data = json.dumps(output, indent=2) + "\n"
+    assert output["trace"]["fixed"] == output["trace"]["method"]
+    fixed = {label: output[label].pop("fixed")
+             for label in ("trace", "terminal", "outside", "rotated")}
+    save("evidence.json", output)
+    save("fixed.json", fixed)
+
+
+def save(filename, report):
+    path = Path(__file__).with_name(filename)
+    data = json.dumps(report, indent=2) + "\n"
     if path.exists():
         assert path.read_text() == data
     else:
