@@ -1,5 +1,7 @@
 # Volume descriptors
 
+The [DrFrankenstein brain builder](BUILDER.md) links reusable modules, builds drawings and robot genomes, and packages the compiler with its offline brains.
+
 [Pascal growth notebook](PASCAL_DIRECTOR.md) · [Simulated BOLT braking experiments](bolt_pascal/README.md)
 
 [DrFrankenstein builds and replays](QUICKSTART.md) · [Tensor wiring](TENSOR_IR.md)
