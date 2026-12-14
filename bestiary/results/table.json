@@ -383,14 +383,8 @@
      "where": "leg/step"
     }
    ],
-   "strict_vet": [
-    "body.gaits",
-    "needs.0.arrive"
-   ],
-   "loose_vet": [
-    "actions.curl.size",
-    "actions.drive.size"
-   ],
+   "strict_vet": [],
+   "loose_vet": [],
    "as_written": {
     "grown": 9,
     "exact": 2,
@@ -662,12 +656,10 @@
     }
    ],
    "strict_vet": [
-    "body.gaits",
     "needs.0.arrive"
    ],
    "loose_vet": [
-    "actions.turn.size",
-    "needs.2.approach"
+    "needs.0.arrive"
    ],
    "as_written": {
     "grown": 6,
@@ -2339,7 +2331,7 @@
    "strict_vet": [
     "body.head",
     "body.locomotion",
-    "needs.0.arrive"
+    "needs.0.note"
    ],
    "loose_vet": [
     "body.head",
