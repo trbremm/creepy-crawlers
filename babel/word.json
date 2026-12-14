@@ -1,0 +1,39 @@
+{
+  "speaker": [
+    "mirror",
+    "x"
+  ],
+  "listener": [
+    "mirror",
+    "x"
+  ],
+  "language": {
+    "same": "01",
+    "mirror": "10",
+    "parity": "0110",
+    "vote": "00010111"
+  },
+  "development": {
+    "seed": 1,
+    "start": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "limit": 64,
+    "ties": true
+  },
+  "stranger": [
+    "same",
+    "x"
+  ],
+  "adapter": [
+    "mirror",
+    "x"
+  ]
+}

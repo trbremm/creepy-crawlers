@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which pocket? · Symbiont observatory</title>
+<style>
+input{accent-color:var(--acc)}
+#history{padding-left:1.6em;font-variant-numeric:tabular-nums}
+#history li:first-child{font-weight:bold}
+select{font:inherit;color:inherit;background:var(--panel);padding:4px;border:1px solid var(--line);border-radius:6px;max-width:100%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.cc-stage p{padding:0 16px;color:#422715}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script></head>
+<body><main class="cc-wide">
+<p class="cc-kicker">Symbiont observatory · live circuit lab</p>
+<h1 class="cc-title">Which pocket?</h1>
+<p class="cc-lede">A beetle forgets two bits. Its companion holds one in each pocket. Switch to beetle B and keep socket A. Can you repair their conversation?</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<canvas id="board" width="900" height="570" aria-label="Two beetles pass an address and a reply. The highlighted pocket is the one actually read."></canvas>
+<p id="verdict" aria-live="polite"></p></div>
+<div class="cc-side">
+<div class="cc-controls">
+<div class="cc-row"><label for="host">Beetle</label><select id="host"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+<label for="adapter">Socket</label><select id="adapter"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+<div class="cc-row"><label for="pair">Pockets</label><select id="pair"><option>10</option><option>01</option><option>11</option><option>00</option></select>
+<label for="goal">Ask for</label><select id="goal"><option value="0">Left</option><option value="1">Right</option></select></div>
+<div class="cc-row"><label for="secret">Private rule</label><select id="secret"><option value="0">Keep the bit</option><option value="1">Invert it</option></select></div>
+<div class="cc-row"><label for="policy">Reply</label><select id="policy"><option value="asked">When asked</option><option value="always">Always</option><option value="never">Disconnect reply</option></select></div>
+<div class="cc-row"><label><input id="memory" type="checkbox" checked> Keep memory</label>
+<label><input id="reverse" type="checkbox"> Reverse address</label>
+<label><input id="local" type="checkbox"> Host remembers</label>
+<label><input id="stale" type="checkbox"> Stale copy</label></div>
+<div class="cc-row"><label for="guess">My prediction</label><select id="guess"><option value="">Try it</option><option>0</option><option>1</option></select></div>
+<div class="cc-row"><button class="cc-btn on" id="play">Run exchange</button>
+<button class="cc-btn" id="repair">Fit socket &amp; restore</button>
+<button class="cc-btn" id="again">Replay last</button></div>
+</div>
+<p id="status"></p>
+<ol id="history" reversed></ol>
+<details class="cc-more-text" open><summary>Inside the last exchange</summary>
+<p id="message"></p><pre id="genes"></pre>
+<p>Hosts B and D reverse the question. C and D invert the reply. Each socket was fitted with two yes or no answers. The repair button loads that saved fit. A forgetful beetle uses zero if nothing comes back.</p>
+</details>
+<details class="cc-more-text"><summary>Recorded comparisons</summary>
+<p>Try beetle B with socket C. Run 10 and then 11. The wrong socket passes the first and misses the second. Switching the pocket and flipping the answer can hide each other.</p>
+<p>In a separate experiment the same flip came from <a href="../babel/">Babel’s translator</a> or <a href="../colony/">Colony’s ticket check</a> with the last two inputs held low. Both matched all 192 exchanges when fitted. This page runs Symbiont’s own sockets.</p>
+<p id="record"></p>
+<p>The <a href="../graft/">frozen GPT-2 archive</a> tells a different story. A rule trained on zip and bang chose help in 8 of 10 other streams. It missed both chances at period 13. Always helping got all 10 right.</p>
+<p><b>Inference.</b> A pocket address only matters when the values differ. <b>Open.</b> Can a reader tell when a stored value is stale?</p>
+</details></div></div></main>
+<script src="../style/pyro.js"></script><script src="frozen.js"></script>
+<script src="lab.js"></script><script src="../style/pin.js" data-pin=".cc-stage"></script>
+</body></html>
