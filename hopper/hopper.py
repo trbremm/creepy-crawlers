@@ -122,8 +122,12 @@ def world(arm, k, seed, m=1.0, record=False):
             if kl == pond.island(head): S.update(mode='walk')
         elif mode == 'face':
             ang = math.atan2(arrow[1], arrow[0]); e.th += float(np.clip(3.0 * ang, -2.0, 2.0)) * DT; S['t'] += 1
-            S['ok'] = S.get('ok', 0) + 1 if abs(ang) < 0.06 else 0
-            if S['ok'] >= 10 or S['t'] > 200:
+            if P.FACESTOP == 'parts':                                                            # FACESTOP=parts: window + hold from shelf parts
+                if S['t'] == 1: S['fg'] = P.FaceGate(m, np.random.default_rng(3000 + seed + S.get('nface', 0))); S['nface'] = S.get('nface', 0) + 1
+                S['ok'] = 10 if S['fg'].step(ang) else 0
+            else: S['ok'] = S.get('ok', 0) + 1 if abs(ang) < 0.06 else 0
+            if S['ok'] >= int(os.environ.get('FACEHOLD', 10)) or S['t'] > 200:
+                out.setdefault('face_ang', []).append(round(abs(ang), 4)); out.setdefault('face_t', []).append(S['t'])
                 S.update(ok=0, t=0); pr.true_d = float(np.hypot(*(leaf - head)))
                 if arm == 'nopeer': S.update(mode='charge', d_est=6.0, stored=0.0); pr.diff = 1.0
                 else: S.update(mode='peer'); pr.start_peer()
@@ -165,7 +169,7 @@ def world(arm, k, seed, m=1.0, record=False):
     res = dict(eaten=out['eaten'], jumps=out['jumps'], splashes=out['splashes'], same_isl=out['same_isl'],
                land_err_med=round(float(np.median(out['land_err'])), 3) if out['land_err'] else None,
                range_abs_med=round(float(np.median(np.abs(out['range_err']))), 3) if out['range_err'] else None,
-               range_err=[round(x, 3) for x in out['range_err']], peer_ticks=out.get('peer_ticks', []), events=ev)
+               range_err=[round(x, 3) for x in out['range_err']], peer_ticks=out.get('peer_ticks', []), face_ang=out.get('face_ang', []), face_t=out.get('face_t', []), events=ev)
     if record: res.update(frames=frames, islands=pond.c.round(3).tolist())
     return res
 

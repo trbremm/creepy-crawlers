@@ -87,6 +87,24 @@ class PeerTimer:
         x = self.line.step(j)[0, -1].item(); return bool(self.c.step(np.array([(x + 1) / 2]), np.array([0.7]))[0] > 0)
 
 
+FACESTOP = os.environ.get('FACESTOP', 'hand')
+
+
+class FaceGate:
+    """when the leaf is centred, from shelf parts (log 2026-12-14): the window |angle| < .06 rad as two copies of the trained compare part
+    (a' = .5 + angle: s(a', .44) and s(.56, a')) ANDed by a third (s((s1 + s2 + 2) / 4, .75)); "held for 10 steps" as the mean of a
+    10-slice relay line fed by the AND, read by a fourth copy, s((mean + 1) / 2, .9). step(angle) -> done (bool), every physics step"""
+    def __init__(self, m=1.0, rng=None, cmp='compare_g4_avg_s1', n=10):
+        sys.path.insert(0, os.path.join(ROOT, 'memory')); import latch as LT, compare_school as CS
+        rng = rng or np.random.default_rng(0); p = lib.load(cmp); g = lib.meta(cmp)['port']['gain']
+        self.c = [CS.Comparator(p, 1, m, rng, g) for _ in range(4)]; self.line = LT.Ring(lib.load(RING_PART), n, m, int(rng.integers(1 << 30)), 1)
+    @torch.no_grad()
+    def step(self, ang):
+        a = np.array([0.5 + float(ang)]); s1 = self.c[0].step(a, np.array([0.44])); s2 = self.c[1].step(np.array([0.56]), a)
+        w = self.c[2].step((s1 + s2 + 2) / 4, np.array([0.75])); x = self.line.step(torch.tensor(w, dtype=torch.float32)).numpy()
+        return bool(self.c[3].step((x.mean(1) + 1) / 2, np.array([0.9]))[0] > 0)
+
+
 def ring_lat(u, T_eye):
     """head offset (m) at eye ticks 0..T_eye-1 from the ring's commands u [T_brain + 1, B]: linear across each brain tick's SUBP eye ticks"""
     t = np.arange(T_eye); k = t // SUBP; f = (t % SUBP + 1) / SUBP
