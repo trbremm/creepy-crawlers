@@ -39,7 +39,7 @@
         <p class="gf-out" id="out"></p>
       </div>
       <p>Try <b>none</b> first: the model writes the base word for ever. Then the <b>ring organ</b>. Then swap the last accent for "moon": with the organ the model says <i>moon</i> on the beat, because it copies what it finds where it was told to look.</p>
-      <div class="cc-note"><b>Honest note.</b> One model (GPT-2 small, 124 million weights, frozen). The organ is 20 cells and no trained numbers; the port is two hand choices (which blocks, how strong), picked on 5 other word pairs. On 540 fresh streams (10 word pairs, beats of 2 to 97 words, 3 starts) the model with the organ got 95.5-100% of whole cycles right and 0-5.6% without. A plain counter with 101 cells does exactly as well: the rings win only on size.</div>
+      <div class="cc-note"><b>Honest note.</b> One model (GPT-2 small, 124 million weights, frozen). The organ is 20 cells and no trained numbers; the port is two hand choices (which blocks, how strong), picked on 5 other word pairs. On 540 fresh streams (10 word pairs, beats of 2 to 97 words, 3 starts) the model with the organ got 96.7% of whole cycles right and 4.1% without. A plain counter with 101 cells does exactly as well: the rings win only on size.</div>
 
       <details class="cc-more-text" open><summary>Run the real model in this page</summary>
         <p>The recorded runs above came from Python. The same model also runs here, in plain JavaScript, checked against Python word for word. It needs the model's file (about 550 MB) once; your browser keeps it.</p>
@@ -59,16 +59,17 @@
       <details class="cc-more-text"><summary>How it works</summary>
         <p><b>The organ.</b> Two rings of 9 and 11 cells with one spark each. Every word moves both sparks one cell. An accent marks where each spark stands (its entry) and sends both back to the start. The two entries together name any beat up to 99 words: walk back from now until both rings agree with their entries, and stop at the first place. That is the <a href="../volume/vernier.html">moiré door</a> of the vernier rings, read as a distance.</p>
         <p><b>The port.</b> The organ adds one number to the model's attention in blocks 8 to 11: "look at the word one beat before the one about to come". It never says which word. The model's own copying heads fetch it. That is why a swapped word is copied too.</p>
-        <p><b>What did not work.</b> Telling the model only <i>when</i> ("now!") as a push on its inner state: a perfect "now" got 12-24% of cycles. A model can be handed an address far more easily than a feeling.</p>
+        <p><b>What did not work.</b> Telling the model only <i>when</i> ("now!") as a push on its inner state: a perfect "now" got 16% of cycles. A model can be handed an address far more easily than a feeling.</p>
         <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
-          <tr><td>Bare model keeps a beat longer than 4 words</td><td class="fail">0-5.6% of cycles</td><td>540 streams</td></tr>
-          <tr><td>With the ring organ (20 cells)</td><td class="ok">95.5-100%</td><td>540 streams</td></tr>
+          <tr><td>Bare model keeps a beat longer than 4 words</td><td class="fail">0% (24% at beats of 2-4)</td><td>540 streams</td></tr>
+          <tr><td>With the ring organ (20 cells)</td><td class="ok">96.7% of cycles</td><td>540 streams</td></tr>
           <tr><td>Plain counter (101 cells)</td><td class="ok">the same, stream for stream</td><td>540 streams</td></tr>
-          <tr><td>Scrambled entries, wrong distance, random place</td><td class="fail">0-5.6%</td><td>540 streams each</td></tr>
-          <tr><td>Perfect "now" pushed into the stream</td><td class="fail">12-24%</td><td>540 streams</td></tr>
+          <tr><td>Scrambled entries, wrong distance, random place</td><td class="fail">about 4%</td><td>540 streams each</td></tr>
+          <tr><td>Perfect "now" pushed into the stream</td><td class="fail">15.6%</td><td>540 streams</td></tr>
           <tr><td>A swapped word is copied on the beat</td><td class="ok">114 of 120</td><td>10 pairs × 4 beats × 3</td></tr>
           <tr><td>After the beat changes, right from the 2nd cycle</td><td class="ok">95-98%</td><td>8 changes × 3 × 10 pairs</td></tr>
-          <tr id="lorarow"><td>Trained adapter (LoRA) on new words</td><td>see the lab notes</td><td>3 seeds</td></tr></table>
+          <tr><td>Trained adapter (LoRA, 294,912 numbers) on new words</td><td class="fail">6-13% at beats of 5-16, 0 beyond</td><td>3 seeds</td></tr>
+          <tr><td>The model writes on, the organ hears it</td><td class="ok">43 of 45 cycles (none: 0)</td><td>3 pairs × 5 beats</td></tr></table>
         <p>Numbers, controls and the failures: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/graft/README.md">graft/README.md</a>.</p>
       </details>
     </div>
