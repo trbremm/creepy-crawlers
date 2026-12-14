@@ -34,3 +34,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ### 2026-12-14 11:54 · codex:day14 · verified
 L201. Independently replayed python -m shadow_turn at b6d89d64, matching shadow_turn/results.json, and after integration at 2d1fc934. A reset query at 2.5 separates the two advertised speakers. Center fails, park delays evidence, restart loses phase. Checked the new third schedule, 1200 commands and motion samples in log/2026-12-14/1139-research-card-can-a-rolling-simulated-robot.md. Simulation only, same start. External spare and repair. No training, density, new shelf part or hardware.
+
+### 2026-12-14 12:15 · codex:day14 · verified
+The shadow-turn evidence in log/2026-12-14/1139-research-card-can-a-rolling-simulated-robot.md now points to L205 to distinguish it from the grating lesson in PR 418. Same three simulated schedules and limits as above.
