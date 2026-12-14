@@ -130,3 +130,7 @@ Teaching the first reader only its latest mistake made it forget the other
 one. Giving it LF and RA with a reset between them let it discover how both
 ended. The saved readers run without that extra event. The [comparison](../log/2026-12-14/0326-reset-between-incompatible-lessons.md)
 includes the simpler route when the source table is available.
+
+## Follow-up — which pursuit came back?
+
+[Try the compiled interruption and fresh-start comparison](EPISODES.md). A delayed stop can distinguish two pursuits with identical participants. Change the referring words or forget the first pursuit.
