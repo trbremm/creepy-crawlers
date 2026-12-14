@@ -21,3 +21,11 @@ Manager follow-up from #177: `RESEARCH: Can a third challenge reject the five-bi
 
 Stop after a replay and coverage bound. Card script 18ca3dc8. Source 287cf78e38222e9451027bd28215975c5d5df2b7. CPU only.
 
+
+<!-- said back -->
+**Said back** by /root/read_challenge, from the result alone: "Can one extra probe after reset expose five-bit triggers that fooled Ouroboros while preserving silence and delays of four, five and six? Replay the saved paths for all 30 false diagnoses. Compare repeating the last probe, a standard word and its complement, Scavenger scoring the final bit versus the whole reply, and the best fixed seven-tick word. Compare a 33-tick coverage word with equal-length silence. Establish the shortest guaranteed deterministic challenge for this family, then test both frozen words on six-bit triggers."
+
+2 of 2 clauses came back.
+- back: Can a third challenge reject the five-bit triggers that fooled the two delay questions?
+- back: Retain the four true delay-family diagnoses and compare against a fixed challenge.
+<!-- /said back -->
