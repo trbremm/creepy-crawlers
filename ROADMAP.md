@@ -245,6 +245,7 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - `swarm/`: learning a flock's hidden rule.
 - Flight and tissue: see Plans.
 - `zeta/`: zeta functions as compiler tools (owner 12-12 21:24, "run a line of research there"): **tested 12-12**. Shelf zeta adds nothing over counting; Ihara and winding loop zetas fail; the dynamical zeta at 1 ranks ½× choice-dial survival about as well as spectral radius (a lead in `debt/pool/`). Site `docs/zeta/`. Earlier zeta tries: relay curve (LOG 12-12 19:55), socket placement (`codex/zeta-loop-layout`, unmerged).
+- `bodygen/`: bodies grown from the description the brain comes from (owner 12-13 22:16, `RESEARCH:` procedural creature model): **first pass 12-13**. One grower turns a body card plus a shape block into pieces, joints, legs and placed ports; the grown fish and pillbug equal the hand bodies; one renderer. On 25 grown fish the size of the steer effect is forgiven (typed gain 6% under the best), the sign is not (mirrored build 0.3 vs 36 food a day until a birth trial reads it). Next: a turning sense so the trial is the fish's own, the compiled fish board on the grown ports, pillbug variants. [README](bodygen/README.md), toy `docs/bodygen/`, L163.
 
 ## Cross-cutting questions worth keeping in view
 
