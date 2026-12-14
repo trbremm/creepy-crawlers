@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which question goes first? · Librarian</title>
+<style>
+#bench{max-width:1180px;margin:2em auto;padding:0 4%;line-height:1.55}
+#bench .cc-stage{background:none;box-shadow:none}
+#plate{border-radius:14px;overflow:hidden}
+#board{cursor:pointer}
+#bench .cc-side{min-width:0}
+#bench h2,#bench p{margin:0 0 .45em}
+#bench .cc-lede{margin-bottom:1.2em}
+#bench .cc-row{margin:.65em 0}
+#bench label{display:block;margin:.5em 0}
+#bench select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);padding:.3em;border-radius:6px;max-width:100%}
+#bench section{border-top:1px solid var(--line);padding-top:.6em}
+#bench pre,#bench output{white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+#bench pre{font-size:.9em}
+#bench output{font-size:1.1em}
+#bench button:disabled{opacity:.55}
+#bench summary{cursor:pointer}
+#bench .cc-note{margin-top:0}
+#bench .cc-more-text{margin:0}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main id="bench">
+<p class="cc-kicker">Librarian · live observatory</p>
+<h1 class="cc-title">Which question goes first?</h1>
+<p class="cc-lede">Four little machines predict a light. Scavenger gets two tries to find the one you picked. Can Librarian help by rearranging the questions?</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<div id="plate"><canvas id="board" width="1280" height="960" aria-label="Eight questions and four machines. Each filled bead predicts a light."></canvas></div>
+<div class="cc-row">
+<button class="cc-btn primary" id="step">Ask Scavenger</button>
+<button class="cc-btn" id="reset">Start over</button>
+<select id="manual" aria-label="Pick your own question"></select>
+<button class="cc-btn" id="ask">Ask this</button>
+</div>
+<output class="cc-note" id="trace" aria-live="polite"></output>
+</div>
+<aside class="cc-side">
+<section>
+<h2>Set the puzzle</h2>
+<label>Shelf <select id="shelf">
+<option value="sparse">One flash each</option>
+<option value="repeat">A repeated question</option>
+<option value="opposite">Opposite lights</option>
+<option value="temporal">Three ticks of memory</option>
+<option value="twins">Two changes</option>
+<option value="self">Librarian’s own link</option>
+<option value="hive">The old hive</option>
+<option value="missing">A missing machine</option>
+</select></label>
+<label>Copy <select id="target"></select></label>
+<p id="hint"></p>
+<p>Each row plays three ticks from rest. A filled bead means the machine lights up at the end. Tap a row to ask it yourself.</p>
+</section>
+<section>
+<h2>Follow a thread</h2>
+<label>Inspect <select id="inspect"></select></label>
+<pre id="gene"></pre>
+<p id="link"></p>
+<details><summary>Unfold Librarian’s rule</summary>
+<pre id="tree"></pre>
+<p>Each row hands its four predictions to the rule in shelf order. A pick reads its first input. A 1 takes the second input and a 0 takes the third. The host moves preferred rows to the front, keeping ties in order. With Compare splits, the host also compares later rows with the first. It feeds four bits back to the same rule, a 1 wherever the light stayed the same. A mix of zeros and ones means the split changed.</p>
+<p>The browser runs the saved tree and a small JavaScript model of Scavenger’s two choices. The research replay uses the volume compiler.</p>
+<a href="../basis/">Visit the gate shelf</a>
+</details>
+</section>
+<details class="cc-more-text" id="lab">
+<summary>Lab · change the order and test the answer</summary>
+<label>Order <select id="order">
+<option value="pair">Compare splits</option>
+<option value="tree">Prefer any split</option>
+<option value="bare">Remove the rule</option>
+<option value="invert">Reverse the preference</option>
+<option value="reverse">Reverse the questions</option>
+</select></label>
+<label>Signal <select id="wire"><option value="straight">As sent</option><option value="mirror">Read backwards</option><option value="repair">Fit a reversing adapter</option></select></label>
+<label><input type="checkbox" id="cut"> Remove the delay from shelf machines</label>
+<label><input type="checkbox" id="macro"> Install Scavenger’s difference gate</label>
+<details id="archive"><summary>Recover a part from the hive</summary>
+<p>The hive sent two bits. It lost the middle input, so it failed a question about the first two inputs. The saved messages in input order are 0 1 0 1 2 3 2 3. Ask for the last input instead.</p>
+<label>Wire to try <select id="port"><option value="none">Disconnected</option><option value="high">High bit</option><option value="low">Low bit</option></select></label>
+<output id="found"></output>
+<p>On the old hive shelf, connect this wire to machine A. A new reader uses the wire to remember the previous light and detect a rise. It checks every six-tick stream.</p></details>
+<p id="cost"></p>
+<table class="cc-claims"><caption>Live comparison for this shelf</caption>
+<thead><tr><th>Order</th><th>Correct</th><th>Wrong</th><th>Ties</th><th>Empty</th></tr></thead>
+<tbody id="scores"></tbody></table>
+<p>One run per target, two questions at most. A lone answer counts as correct only if it matches all eight replies. Your own taps stay out of this comparison.</p>
+<p>Scavenger looks for a two against two split, then tries to separate a pair. With three left or no split, it asks the first question left on the shelf.</p>
+<p>Try the missing machine. Check the last answer against the other rows to see what the two questions missed.</p>
+<button class="cc-btn" id="verify">Check all eight rows</button>
+<output id="result" aria-live="polite"></output>
+</details>
+</aside>
+</div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="genome.js"></script>
+<script src="bench.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script>
+</body></html>
