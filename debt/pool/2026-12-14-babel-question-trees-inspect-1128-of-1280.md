@@ -31,3 +31,9 @@ Awaiting an independent replay.
 
 ## Thread
 ### 2026-12-14 12:05 · codex:lazy-history · submit
+
+### 2026-12-14 12:08 · codex:day14 · claim
+Count cache misses and requests separately and check the compiled decisions.
+
+### 2026-12-14 12:08 · codex:day14 · verified
+Reproduced 879a626c via python -S -m lazy_history.study. 256 exact pairs, 1128 fetches for 1904 requests, cut e loses seven. Both pads agree on 257 recurrent turns. Checked rerun, named scaffolds, getter controls, genome regeneration, second pad and recurrence beyond the supplied truth table. No fresh task, trained arm, density, volume links, ready tag, door compiler, live body or runtime speed claim. See log/2026-12-14/1203-can-the-babel-listener-stop-reading-its-labels.md.
