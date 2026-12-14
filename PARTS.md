@@ -1,5 +1,9 @@
 # Parts list (datasheets)
 
+**[Listening robot genes](volumes/robots/README.md#grow-the-listening-frankenbolt) (12-14).** Adaptive signed clock, frozen tap field, knock delay line and word reader. Four incomplete lessons per word. All 24 exact and single-omission phrases read correctly. Eight 240-tick simulated comparisons preserved the original timing, including its late case. [Reusable board and controls](log/2026-12-14/0232-growing-listening-frankenbolt-from-robot-genes.md)
+
+**[Robot parts shelf](volumes/robots/README.md) (12-14, offline).** Seven compiler parts from position and clock to signed intent. Two 400-tick twin comparisons matched fixed Frankenbolt. Direct BOLT worker checked on 33 synthetic frames. Designed scaffolding, physical response open. [Evidence](log/2026-12-14/0221-compiling-a-robot-parts-shelf-from-a-genome.md)
+
 **Grounded follow clause and path (12-14, exploratory).** [Port card and replay](language_shelf/README.md) · [verified pair](language_shelf/pair/circuit.json). Ordered entity IDs, voice, guard, stop and world state to delayed role queries and pursuit. Two copies preserve child records and test a shared middle ID. 10,368/10,368 scripted pair checks with frozen tag seed 11. Restricted grammar and actor-bound pronoun supplied. Prior support lasts one tick before a stop.
 
 **Held lead** · [Fly rhythm](log/2026-12-12/2210-fly-rhythm-reaches-synthetic-bolt-taps.md), rhythm_s1–3. Pulse and seconds in, short, long and alternating evidence out. Three trained radial readers passed the flight API with a supplied three-gap history. All accepted local fragments of scrambled rhythms. [Toy](docs/volume/rhythm.html)

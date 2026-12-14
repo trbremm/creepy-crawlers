@@ -160,6 +160,10 @@ def verify(artifact):
     require(artifact.get("format")==FORMAT and type(artifact.get("version")) is int
             and artifact["version"]==1,"Expected DrFrankenstein volume artifact version 1")
     p = artifact["payload"]
+    if p["kind"] == "robot_live":
+        from .robot_live import verify_live
+        require(digest(p) == artifact["sha256"], "Artifact checksum mismatch")
+        return verify_live(p)
     if p["kind"] == "morph":
         from .morph import verify_plan
         require(digest(p)==artifact["sha256"],"Artifact checksum mismatch")
@@ -201,6 +205,11 @@ def verify(artifact):
 
 
 def stream(payload,rows,case_name=None):
+    if payload["kind"] == "robot_live":
+        from .robot_live import stream_live
+        require(case_name is None, "A live robot uses a single board")
+        yield from stream_live(payload, rows)
+        return
     if payload["kind"] == "morph":
         from .morph import stream as morph_stream
         require(case_name is None, "A morph plan already fixes both cases")
