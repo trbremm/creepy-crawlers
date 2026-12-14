@@ -28,7 +28,7 @@ function bin(p,model,bill){
   }
   return k
 }
-function train(log,search){
+function train(log,search,inherited){
   let cost=log.length*11 // eight bits, arm, balance, random choice
   const bill=n=>cost+=n
   let best
@@ -50,6 +50,11 @@ function train(log,search){
     bill(1)
     if(!best || m.loss<best.loss) best=m
   }
+  if(inherited){
+    fit(inherited.fn,inherited.cols)
+    best.cost=cost+inherited.fn.length+2*inherited.cols.length
+    return best
+  }
   fit('0000',[])
   if(search) for(const fn of family) for(let mask=1;mask<16;mask++)
     fit(fn,[0,1,2,3].filter(i=>mask>>i&1))
@@ -63,7 +68,7 @@ function decide(p,m,price){
   return {mode:buy!==null && wait!==null && buy-wait>price?'active':'passive',cost}
 }
 const arms=['passive','fixed','active','clockPrice','frozen','repriced']
-export function run(seed,immediate,checkpoint=null){
+export function run(seed,immediate,checkpoint=null,inherited=null){
   const rng=random(seed*7919), shuffle=[...pairs]
   for(let i=119;i>0;i--){
     const j=Math.floor(rng()*(i+1))
@@ -77,7 +82,7 @@ export function run(seed,immediate,checkpoint=null){
     log.push({p,arm,net,errors})
     for(const a of arms) totals[a]+=arms.indexOf(a)<3?settle(p,t,immediate,1200,a):net
   }
-  const m=train(log,true),blind=train(log,false)
+  const m=train(log,true,inherited),blind=train(log,false)
   for(const a of arms.slice(3)) totals[a]-=a==='clockPrice'?blind.cost:m.cost
   // The evaluator supplies error counts for retrospective repricing only.
   if(checkpoint){
