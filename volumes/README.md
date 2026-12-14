@@ -1,5 +1,7 @@
 # Volume descriptors
 
+[Shelf diagrams](DIAGRAMS.md) shows how to fold a branch into one vertex and test what happens when a delay moves past a trained relay.
+
 [Pascal growth notebook](PASCAL_DIRECTOR.md) · [Simulated BOLT braking experiments](bolt_pascal/README.md)
 
 [DrFrankenstein builds and replays](QUICKSTART.md) · [Tensor wiring](TENSOR_IR.md)

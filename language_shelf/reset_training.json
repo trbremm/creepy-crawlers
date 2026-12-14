@@ -1,0 +1,170 @@
+{
+  "fork": {
+    "latest": [
+      {
+        "seed": "",
+        "states": 1,
+        "calls": 56,
+        "ticks": 105,
+        "queries": 72,
+        "diff": "LFQ"
+      },
+      {
+        "seed": "LFQ",
+        "states": 4,
+        "calls": 253,
+        "ticks": 946,
+        "queries": 322,
+        "diff": "RAS"
+      },
+      {
+        "seed": "RAS",
+        "states": 4,
+        "calls": 253,
+        "ticks": 946,
+        "queries": 322,
+        "diff": "LFQ"
+      },
+      {
+        "seed": "LFQ",
+        "states": 4,
+        "calls": 253,
+        "ticks": 946,
+        "queries": 322,
+        "diff": "RAS"
+      }
+    ],
+    "join": [
+      {
+        "seed": "",
+        "states": 1,
+        "calls": 56,
+        "ticks": 105,
+        "queries": 72,
+        "diff": "LFQ"
+      },
+      {
+        "seed": "LFQ",
+        "states": 4,
+        "calls": 253,
+        "ticks": 946,
+        "queries": 322,
+        "diff": "RAS"
+      },
+      {
+        "seed": "LFQ|RAS",
+        "states": 6,
+        "calls": 449,
+        "ticks": 1790,
+        "queries": 650,
+        "diff": ""
+      }
+    ],
+    "trim": [
+      {
+        "seed": "",
+        "states": 1,
+        "calls": 56,
+        "ticks": 105,
+        "queries": 72,
+        "diff": "LFQ"
+      },
+      {
+        "seed": "LF",
+        "states": 4,
+        "calls": 228,
+        "ticks": 807,
+        "queries": 293,
+        "diff": "RAS"
+      },
+      {
+        "seed": "LF|RA",
+        "states": 6,
+        "calls": 375,
+        "ticks": 1376,
+        "queries": 564,
+        "diff": ""
+      }
+    ]
+  },
+  "teacher": {
+    "latest": [
+      {
+        "seed": "",
+        "states": 3,
+        "calls": 114,
+        "ticks": 330,
+        "queries": 154,
+        "diff": "FSH"
+      },
+      {
+        "seed": "FSH",
+        "states": 4,
+        "calls": 192,
+        "ticks": 631,
+        "queries": 253,
+        "diff": "GHAS"
+      },
+      {
+        "seed": "GHAS",
+        "states": 5,
+        "calls": 264,
+        "ticks": 996,
+        "queries": 345,
+        "diff": ""
+      }
+    ],
+    "join": [
+      {
+        "seed": "",
+        "states": 3,
+        "calls": 114,
+        "ticks": 330,
+        "queries": 154,
+        "diff": "FSH"
+      },
+      {
+        "seed": "FSH",
+        "states": 4,
+        "calls": 192,
+        "ticks": 631,
+        "queries": 253,
+        "diff": "GHAS"
+      },
+      {
+        "seed": "FSH|GHAS",
+        "states": 5,
+        "calls": 316,
+        "ticks": 1246,
+        "queries": 469,
+        "diff": ""
+      }
+    ],
+    "trim": [
+      {
+        "seed": "",
+        "states": 3,
+        "calls": 114,
+        "ticks": 330,
+        "queries": 154,
+        "diff": "FSH"
+      },
+      {
+        "seed": "FS",
+        "states": 4,
+        "calls": 171,
+        "ticks": 524,
+        "queries": 228,
+        "diff": "GHAS"
+      },
+      {
+        "seed": "FS|GHA",
+        "states": 5,
+        "calls": 264,
+        "ticks": 944,
+        "queries": 407,
+        "diff": ""
+      }
+    ]
+  }
+}
