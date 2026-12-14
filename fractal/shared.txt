@@ -1,0 +1,17 @@
+aim | SANDBOX_MANAGER, SPECIALIST_COORDINATOR | curiosity, investigate, play, together | 1 distinct input histories
+check | SANDBOX_MANAGER, REVIEWER | investigate, together | 1 distinct input histories
+curiosity_review | SPECIALIST_COORDINATOR | curiosity | 1 distinct input histories
+notice | REVIEWER | curiosity, investigate, play, together | 1 distinct input histories
+report | SANDBOX_MANAGER, REVIEWER, SPECIALIST_COORDINATOR | curiosity, investigate | 2 distinct input histories
+investigate -> curiosity
+  single action rejected: check expects Aim Observation Record, got ['Aim', 'Contrast', 'Development', 'Record']
+  whole path accepted: aim notice check report
+together -> curiosity
+  single action rejected: check expects Aim Observation Record, got ['Aim', 'Contrast', 'Development', 'Record']
+  whole path accepted: aim notice check report
+curiosity -> investigate
+  single action rejected: curiosity_review expects Aim Contrast Development Record, got ['Aim', 'Observation', 'Record']
+  whole path accepted: aim notice information_value developmental_reader curiosity_review report
+curiosity -> together
+  single action rejected: curiosity_review expects Aim Contrast Development Record, got ['Aim', 'Observation', 'Record']
+  whole path accepted: aim notice information_value developmental_reader curiosity_review share

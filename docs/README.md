@@ -6,6 +6,7 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 - `index.html`: the landing page. A living drawing of the idea (`style/hero.js`), then one button per page in five levels (creatures, parts, inside a volume, method, side paths). The buttons are generated from `pages.json` by `python tools/site.py build`; edit the registry, not the cards.
 - `pages.json`: the registry of every page (level, rank, blurb, schematic in `style/cards/`). `style/pages.js` is generated from it for the top bar.
 - `method/index.html`: the method, briefly (moved off the landing page 2026-12-08).
+- `timeline/index.html` shows seven interactive Journal illustrations. Edit stops in `timeline/cave.js` and drawings in `timeline/paint.js`.
 - `journal/index.html`: day by day, newest first, the good results and interesting failures with their run counts, each day linking to its log.
 - `notes/index.html`: the field notes, the development history as chapters.
 - `critters/index.html`: a **copy** of `walk/web/index.html` (the live demo). After changing the demo, copy it again: `cp walk/web/index.html docs/critters/index.html`.

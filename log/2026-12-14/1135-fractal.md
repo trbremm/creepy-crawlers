@@ -1,0 +1,3 @@
+## 2026-12-14 11:35 — Fractal finds a shared observation
+
+Chose a swap over counting similar role descriptions because the receiving instruction can reject a proposed match. Prediction recorded as fractal-actions before testing. Expected a shared report but incompatible single review swaps. All four failed alone and passed with dependencies. [First pass](../../fractal/replay.txt) repeated upstream work. Predicted that reusing the same aim and notice would remove duplicates without changing the final consumer. [Second pass](../../fractal/shared.txt) removed five extra steps across four swaps. The combined board retained Together's original share instruction. Offline composition only. [Replay and limits](../../fractal/README.md).
