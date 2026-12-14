@@ -26,3 +26,19 @@ Nearest other reading would require inventing the socket policy itself, starting
 **Test narrow.** First two creatures XOR(x,y) directly to OR(signal,z) should miss four of eight equality-or-override cases. With fixed offers change only the second probe from masked to exposed. Expect a constant liar to survive the mask and fail 010, an honest complement to transfer to unseen 110 and 100. A swapped address should fail 010 while an inherited tree survives. A failure after fresh growth or a blind consumer unable to distinguish a cut would overturn the part claim. Predict same selection loop on a three-bit provider, with higher cost. Compare central, labels and probes under one budget.
 
 **Clock.** 09:47 card. Stop after finite second-scale test, graduation comparison, playable observatory and independent checks. One more wiring demo is cheaper but cannot test detached inheritance.
+
+<!-- said back -->
+**Said back** by fresh packet reader, from the result alone: "RESEARCH: Can two genome-grown creatures that can’t solve a problem together ask for what’s missing, find a third creature that can help and become a new creature another colony can use? I’d like to see whether they can keep going and learn something else after the help goes away. Try it independently first, then see what we can exchange with Symbiont, Dreamwalker and Scavenger through their public interfaces."
+
+5 of 10 clauses came back.
+- back: Can individually incomplete genome-grown creatures discover a useful computational relationship through requests for assistance
+- lost: preserve that relationship as a genome and expose the resulting collective capability as an ordinary shelf part?
+- back: Begin with two creatures
+- lost: Do not prescribe the identity of the correct provider
+- back: Use the actual Symbiont contract wherever one has already been established
+- lost: Give a fresh independent consumer access to its external port
+- back: Then attempt to use the reconstructed community as a participant in another instance of the same experiment
+- lost: An interactive Colony observatory
+- lost: A comparison between assisted and independent development
+- back: A graduation experiment where appropriate
+<!-- /said back -->

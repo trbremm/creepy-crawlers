@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you trust an offer? · Creepy crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+.cc-side h2,.cc-side p{margin:0} .cc-side{min-width:0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+</style>
+<link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
+</head><body><main class="cc-wide">
+<p class="cc-kicker"><a href="./">Colony observatory</a> · live lab</p>
+<h1 class="cc-title">Can you trust an offer?</h1>
+<p class="cc-lede">Two neighbours offer the same service. One always says yes. How much is it worth spending to catch the mistake?</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="grid" width="1360" height="780" aria-label="Eight input triples for each way of asking"></canvas>
+</div><div class="cc-side">
+<label>Message price <output id="rate"></output> <input id="price" type="range" min="0" max="40" value="1"></label>
+<div class="cc-row"><button class="cc-btn" id="order">False offer first</button><button class="cc-btn" id="bond" aria-pressed="false">Keep bonds</button></div>
+<table class="cc-claims"><thead><tr><th>Rule</th><th>Right</th><th>Silent</th><th>Spent</th></tr></thead><tbody id="counts"></tbody></table>
+<p>Each row tries all eight inputs in order, with 32 units per turn. Keep bonds to carry the selected address forward between turns. Spending is summed over the row.</p>
+<h2>Who supplies the answer?</h2>
+<p>In the assisted row we give the socket one deterministic helper (10). In the independent search it tests the two neighbours (11 and 10) itself. The rules for testing and selecting are handmade.</p>
+<p>The offer row trusts an advertisement. The last row shuts off messages. All rows use the same target, (x = y) OR z. An answer can match by accident when z is on.</p>
+<a href="./">Try one input at a time →</a>
+</div></div></main>
+<script src="../style/pyro.js"></script><script src="colony.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ctx=$('grid').getContext('2d'), pen=Pyro.kit(ctx);ctx.scale(2,2);
+let keep=false, reverse=false;
+function test(){
+  const price=+$('price').value;
+  $('rate').textContent=price;
+  $('counts').replaceChildren();pen.ground(680,390);
+  const label=(s,x,y)=>pen.label(s,x,y,{align:'center',size:22,bold:true});
+  label('x y z',92,49);
+  const make=(id,gene)=>({id,gene,offer:true,online:true});
+  const pair=[make('false','11'),make('good','10')];
+  if(reverse)pair.reverse();
+  const rows=[['Assisted','probe',[make('helper','10')]],['Search','probe',pair],['Offer','advert',pair],['No messages','off',pair]];
+  rows.forEach(([name,mode,providers],i)=>{
+    let right=0,silent=0,spent=0,link=null;
+    const y=100+i*66;label(name,92,y+7);
+    for(let n=0;n<8;n++){
+      const bits=[n>>2,(n>>1)&1,n&1], x=204+n*62;
+      const r=Colony.run({bits,providers,price,budget:32,link:keep?link:null,mode,scale:1});
+      link=r.link;spent+=r.cost;
+      const ok=r.value===r.goal;
+      right+=ok;silent+=r.value==null;
+      if(!i)label(bits.join(''),x,49);
+      pen.ball(x,y,21,{wash:Pyro.tint(ok?'moss':'ember',.34)});
+      label(r.value==null?'–':ok?'✓':'×',x,y+8);
+    }
+    const tr=$('counts').insertRow();
+    for(const text of [name,right+'/8',silent,spent])tr.insertCell().textContent=text;
+  });
+  label('✓  right               ×  wrong               –  silent',340,363);
+}
+$('price').oninput=test;
+$('order').onclick=()=>{reverse=!reverse;$('order').textContent=reverse?'Flipper first':'False offer first';test()};
+$('bond').onclick=()=>{keep=!keep;$('bond').setAttribute('aria-pressed',keep);test()};
+test();
+</script><script src="../style/pin.js" data-pin=".cc-stage"></script></body></html>
