@@ -49,6 +49,8 @@ GEOMETRY = {   # C++ for mixed_board.geometry, same operation order
     "switch": "({0}[0] >= 0.5 ? {1} : {2})",
     "times": "Pair{{{0}[0]*{1}[0], 0.}}",
     "over": "Pair{{{0}[0]/std::max({1}[0], {2}), 0.}}",
+    "max": "Pair{{std::max({0}[0], {1}[0]), 0.}}",
+    "threshold": "Pair{{({0}[0] > {1} ? {2} : {3}), 0.}}",
 }
 
 

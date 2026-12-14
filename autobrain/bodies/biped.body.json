@@ -1,0 +1,325 @@
+{
+ "format": "body-card",
+ "version": 1,
+ "name": "biped",
+ "written_by": "claude:ox8z4o",
+ "source": "Body and world only: biped/world.py (whole file: BODY=human, ARMS=1 planar model, World.step/contacts/senses), docs/biped/index.html intro text and the frame layout of docs/biped/runs.js (run 'walk', body 'human'), biped/export_js.py lines 1-20 (frame layout, which env the toy records), biped/HUMAN_WALK.md, biped/SPATIAL.md, biped/human_spatial.xml, biped/spatial_body.py. The walking human on the toy page is the PLANAR human with arms of world.py (the 3-D human of human_spatial.xml does not walk: HUMAN_WALK.md calls its policy a first-lift diagnostic, the page says 'Walking is not shown here yet'), so this card describes the planar one. Stride period measured from the touch columns of the recorded toy run (26 strides, all 0.76 s). The brain (brain.py, board.py, layers.py, human_walk.py) was not read yet; the page's prose on how it is built was skimmed while extracting the intro and is not used here.",
+ "sentence": "A 1.75 m, 70 kg human seen from the side, with two three-jointed legs and two swinging arms, that must stay upright on two feet while walking forward at the speed it is told.",
+ "tick_ms": 2,
+ "body": {
+  "segments": 1,
+  "legs_per_segment": 2,
+  "head": "top",
+  "mirror": "left-right",
+  "locomotion": "walk",
+  "plane": "sagittal: the trunk has 3 free motions (forward x, height z, pitch); nothing can move or turn sideways",
+  "joints_per_leg": 3,
+  "arms": 2,
+  "joints_per_arm": 1,
+  "stability": "statically unstable: an inverted pendulum on feet 0.26 m long (heel 0.06 m behind the ankle, toe 0.20 m ahead); a fall is trunk centre below 0.73 m or |pitch| > 1 rad",
+  "lengths_m": {
+   "height": 1.75,
+   "hip": 0.9275,
+   "knee": 0.49875,
+   "ankle": 0.06825,
+   "shoulder": 1.4315,
+   "thigh": 0.42875,
+   "shank": 0.4305,
+   "arm": 0.77
+  },
+  "masses_kg": {
+   "trunk": 34.79,
+   "head": 5.67,
+   "thigh": 7.0,
+   "shank": 3.255,
+   "foot": 1.015,
+   "arm": 3.5
+  }
+ },
+ "senses": {
+  "pitch": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "trunk",
+   "sign": "radians, + = trunk leaning forward; beyond +-1 is a fall",
+   "proprio": true,
+   "rate": "pitchd, rad/s, also given"
+  },
+  "com": {
+   "code": "arrow",
+   "size": 2,
+   "range": [
+    -2,
+    2
+   ],
+   "at": "body",
+   "sign": "(how far the centre of mass is ahead of each ankle is comx - ank, metres, + = ahead; comv forward speed of the centre of mass, m/s, + = forward). Given by the simulator (subtree_com, subtree_linvel), not by an organ",
+   "simulator_knowledge": true,
+   "moves_with": "body"
+  },
+  "x": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    -3,
+    12
+   ],
+   "at": "body",
+   "sign": "metres along the floor in the world, + = forward (trunk x; the toy's floor is drawn from -3 to 12 m). Simulator knowledge, not an organ",
+   "simulator_knowledge": true
+  },
+  "height": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1.3
+   ],
+   "at": "trunk",
+   "sign": "trunk centre height z in metres (1.18 standing); comz also given",
+   "simulator_knowledge": true
+  },
+  "thigh": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    -0.79,
+    2.09
+   ],
+   "at": "hips",
+   "sign": "alpha per leg (right, left): the thigh's swing angle in the world, radians, + = foot ahead of the hip (hip joint angle minus pitch; hip range -45..+120 deg)",
+   "proprio": true,
+   "layout": "right leg, left leg: two copies in the same plane",
+   "rate": "alphad; raw hip angle and rate also given"
+  },
+  "knee": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    -2.62,
+    0
+   ],
+   "at": "knees",
+   "sign": "radians per leg (right, left): 0 = straight, - = bent",
+   "proprio": true,
+   "rate": "kneed"
+  },
+  "ankle": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    -0.79,
+    0.79
+   ],
+   "at": "ankles",
+   "sign": "radians per leg (right, left): + = toes up relative to the shank",
+   "proprio": true,
+   "rate": "ankled"
+  },
+  "touch": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    0,
+    1
+   ],
+   "at": "feet",
+   "sign": "1 while that foot (right, left) touches the floor, else 0; no pressure, no heel/toe split",
+   "reports": "floor"
+  },
+  "shoulder": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    -3.14,
+    3.14
+   ],
+   "at": "shoulders",
+   "sign": "radians per arm (right, left), + = arm swung forward (same axis as the hip); 0 = hanging along the trunk",
+   "proprio": true,
+   "rate": "shd"
+  },
+  "slope": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    -0.3,
+    0.3
+   ],
+   "at": "world",
+   "sign": "radians, + = uphill ahead (the world tilts gravity; 0 in the toy run)",
+   "simulator_knowledge": true,
+   "optional": true,
+   "reports": "slope"
+  },
+  "speed_cmd": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1.2
+   ],
+   "at": "outside",
+   "sign": "commanded forward speed in m/s, set by whoever runs the body (0.8 in the toy run); not a sense organ",
+   "command": true
+  }
+ },
+ "actions": {
+  "legs": {
+   "code": "ring",
+   "size": 6,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "leg joints",
+   "sign": "motor command per joint, order hip R, knee R, ankle R, hip L, knee L, ankle L; torque = command x gear (hip 300, knee 300, ankle 200 N m), + turns the joint toward + angle (hip + = thigh forward, knee + = straighten, ankle + = toes up)"
+  },
+  "arms": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "shoulders",
+   "sign": "motor command per shoulder (right, left), torque = command x 60 N m, + = swing the arm forward; arms do not collide with anything"
+  }
+ },
+ "needs": [
+  {
+   "what": "upright",
+   "sensed_by": "pitch",
+   "approach": false,
+   "kind": "keep a body state inside bounds (do not fall: trunk above 0.73 m, |pitch| < 1 rad), every tick, forever",
+   "also_sensed_by": [
+    "com",
+    "height",
+    "touch"
+   ]
+  },
+  {
+   "what": "commanded speed",
+   "sensed_by": "speed_cmd",
+   "approach": true,
+   "kind": "track a number: make com forward speed equal the command",
+   "also_sensed_by": [
+    "com"
+   ]
+  },
+  {
+   "what": "mark",
+   "sensed_by": "x",
+   "approach": true,
+   "arrive": "x equals the mark; then step in place",
+   "optional": true,
+   "kind": "a place on the line given as a number by the caller, not seen by any organ (toy run: no mark)"
+  }
+ ],
+ "numbers": {
+  "note": "numbers no rule derives. beat_ticks is MEASURED from the recorded toy run (touch onsets, 26 strides of 0.76 s at 2 ms per tick), not a design constant of the body: steps end when a foot touches down.",
+  "beat_ticks": 380,
+  "step_ticks": 190,
+  "stride_s": 0.76,
+  "steer_max": null,
+  "speed_cmd_mps": 0.8,
+  "speed_seen_mps": 0.92,
+  "double_support_fraction": 0.1,
+  "gears_Nm": {
+   "hip": 300,
+   "knee": 300,
+   "ankle": 200,
+   "shoulder": 60
+  },
+  "fall": {
+   "trunk_z_m": 0.7295,
+   "pitch_rad": 1.0
+  },
+  "foot_friction": 1.9,
+  "start_noise": 0.005,
+  "record_every_ticks": 10,
+  "world_extras": {
+   "push": "a horizontal force on the trunk for a set time (default 0.1 s)",
+   "slope": "gravity tilted by an angle, may start at some x",
+   "load": "extra kg on the trunk"
+  }
+ },
+ "cannot_say": [
+  {
+   "field": "body.head",
+   "true": "top (the head is a 5.67 kg ball above the trunk, carries no sense, and is not at the front of the direction of travel)",
+   "schema_allows": "\"front\"",
+   "why_it_matters": "designer rules that put eyes/turning at a front head and carry signals back along segments have no meaning here; the 'front' is a direction of travel, not a body end"
+  },
+  {
+   "field": "body.locomotion",
+   "true": "walk, but as balance: a two-legged inverted pendulum that falls if a step is wrong",
+   "schema_allows": "\"undulate\" | \"walk\"",
+   "why_it_matters": "'walk' in the schema means many legs under a body that cannot fall; here the stepping IS the balance, and where the foot lands must depend on the body's lean and speed"
+  },
+  {
+   "field": "body.segments / legs_per_segment / actions.legs.size",
+   "true": "1 trunk, 2 legs, each leg a chain of 3 driven joints (hip, knee, ankle): 6 leg motors, plus 2 arm motors",
+   "schema_allows": "actions size = segments x legs_per_segment (= 2); one (swing, lift) port per leg",
+   "why_it_matters": "a leg here is not one stepper with swing and lift; it is three torque motors whose roles differ between stance (carry the trunk) and swing (reach a landing place)"
+  },
+  {
+   "field": "actions.*.sign",
+   "true": "joint torques (N m through a gear), not swing/lift speeds",
+   "schema_allows": "a port with a range",
+   "why_it_matters": "torque acts on a 70 kg body with inertia; the same command gives different motion in stance and swing, so position targets need a servo the card cannot name"
+  },
+  {
+   "field": "senses.*.code",
+   "true": "signed scalars with their rates (pitch and pitchd; every joint angle with its velocity)",
+   "schema_allows": "ring | pair | dip | arrow, one value per port",
+   "why_it_matters": "balance needs 'how far off' and 'how fast' together; a dip has no sign and no code says a rate rides with a value"
+  },
+  {
+   "field": "senses.com / senses.x / senses.height / senses.slope",
+   "true": "simulator knowledge (centre of mass position and velocity, world x, gravity tilt), handed over as if sensed",
+   "schema_allows": "no field saying a sense has no organ",
+   "why_it_matters": "the page itself says the hard part is knowing, not the body; a designer must be told which inputs are free knowledge"
+  },
+  {
+   "field": "senses.speed_cmd",
+   "true": "a command from outside (speed in m/s; optionally a mark position), not a sense",
+   "schema_allows": "senses and needs only; a need must be sensed_by a sense",
+   "why_it_matters": "the creature's purpose is given to it as a number, there is nothing in the world it sees or smells"
+  },
+  {
+   "field": "needs[0]",
+   "true": "stay upright: keep pitch and height inside bounds, forever",
+   "schema_allows": "approach: true|false toward a thing",
+   "why_it_matters": "the first need is neither approaching nor avoiding a thing; it is homeostasis of a body state, and it outranks the others"
+  },
+  {
+   "field": "needs[1]",
+   "true": "track a commanded value (speed)",
+   "schema_allows": "approach: bool",
+   "why_it_matters": "a regulator with a set point, not a taxis"
+  },
+  {
+   "field": "numbers.beat_ticks",
+   "true": "380 ticks per stride (190 per step) as measured, and not fixed: a step ends at foot contact",
+   "schema_allows": "an even int >= 4 (brief: 4..16), read as a ring's period",
+   "why_it_matters": "no 2(n+1) ring of a few cells beats this slowly, and the rhythm is entrained by touch rather than free-running"
+  },
+  {
+   "field": "numbers.steer_max",
+   "true": "none: the body lives in a plane and cannot turn",
+   "schema_allows": "number > 0",
+   "why_it_matters": "there is no steer signal at all; rules that always write a turn line have nothing to act on"
+  },
+  {
+   "field": "body.mirror",
+   "true": "left-right in anatomy, but in the plane the two legs are identical overlapping copies (no sideways axis), and so are the arms",
+   "schema_allows": "\"left-right\" | \"none\"",
+   "why_it_matters": "mirror here means 'the other leg does the same half a stride later', not a sign flip across a midline"
+  }
+ ]
+}

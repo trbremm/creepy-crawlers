@@ -1,0 +1,56 @@
+{
+  "steps": 85,
+  "cases": 10368,
+  "paths": 864,
+  "same_endpoints": {
+    "0": [
+      "The beetle follows the light.",
+      "The beetle follows the moth."
+    ],
+    "1": [
+      "The beetle follows the light.",
+      "The light follows the moth."
+    ]
+  },
+  "support_limit": [
+    {
+      "valid": 1,
+      "actor": 0,
+      "target": 1,
+      "guard": 0,
+      "stopped": 0,
+      "suspended": 0,
+      "supported": 0,
+      "thenActive": 1,
+      "active": 1,
+      "who": 0,
+      "where": 2
+    },
+    {
+      "valid": 1,
+      "actor": 0,
+      "target": 1,
+      "guard": 1,
+      "stopped": 0,
+      "suspended": 1,
+      "supported": 0,
+      "thenActive": 0,
+      "active": 0,
+      "who": 0,
+      "where": 2
+    },
+    {
+      "valid": 1,
+      "actor": 0,
+      "target": 1,
+      "guard": 0,
+      "stopped": 1,
+      "suspended": 0,
+      "supported": 0,
+      "thenActive": 0,
+      "active": 0,
+      "who": 0,
+      "where": 2
+    }
+  ]
+}

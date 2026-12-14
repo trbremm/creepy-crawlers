@@ -1,0 +1,8 @@
+[
+  ["left", "place", "input", "claim", "last"],
+  ["right", "place", "input", "trace", "last"],
+  ["u", "read", "left", "claim", "fresh"],
+  ["v", "read", "right", "trace", "fresh"],
+  ["flag", "different", "u", "v", "exact"],
+  ["action", "stop", "flag", "close", "challenge"]
+]

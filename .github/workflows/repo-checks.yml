@@ -34,6 +34,10 @@ jobs:
         run: python lookup.py --pr-report "$GITHUB_EVENT_PATH" || true
       - name: Site health (registry, landing cards, shared shell, links, text; docs/style/SITE.md)
         run: python docs/tools/site.py check
+      - name: Grown bodies equal the hand bodies; the toy's runtime is current (bodygen/)
+        run: |
+          node bodygen/check.cjs
+          python bodygen/build_page.py --check
       - name: Hive routing offline checks
         working-directory: agent_shelf/routing
         run: |
@@ -46,3 +50,38 @@ jobs:
       - name: Hive history and message replays
         working-directory: agent_shelf/information
         run: python -m unittest test_crossover test_edits test_format_probe
+      # Integrator pass 2026-12-14 (log/2026-12-14/*integrator-pass*): the replays below came with PRs 323-385 and
+      # ran only on their authors' machines. Each takes under 20 s. Left out on purpose: the 15 browser page checks
+      # (python playwright), the torch replays (transformer_shelf, emergence.test_paths) and the two slow ones
+      # (sphero/check_tapwords.cjs 90 s, check_vibration.cjs 30 s); see debt/tech/2026-12-14-*page-checks*.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Genome creature replays (reader, clocks, colonies, hunger, couriers, organ swap, second nose, bodies, habitats)
+        run: |
+          python -m volumes.check_genome
+          python -m volumes.check_genome_reader
+          python -m volumes.check_organ_gene
+          python -m unittest volumes.test_memory_classes volumes.test_morph
+          for f in genome_capacity genome_colonies genome_hunger genome_graft transcripts couriers development lifecycle bodies food habitats; do
+            echo "== volumes/check_$f.cjs"; node volumes/check_$f.cjs > /dev/null
+          done
+          git diff --exit-code -- volumes/results docs/volume   # a replay that rewrites its record differently is a failure
+      - name: Frankenbolt replays (ring, folds, tap ears, trust loops, whole animal, rolling ear, one stream) and BOLT body card
+        run: |
+          for f in check_frankenbolt.mjs check_phase_fold.mjs check_phase_orientation.mjs check_tapwords_fresh.cjs check_tap_overlap.cjs check_tap_geometry.cjs check_weak.cjs check_trust.cjs check_trust_confirmation.cjs check_whole.cjs check_whole_words.cjs check_onestream.mjs check-rollear.cjs; do
+            echo "== sphero/$f"; node sphero/$f > /dev/null
+          done
+          python -m sphero.check_bodycard
+      - name: Hive organ, turn and doubt replays; hive compose and workflow; git lab; vernier page; distinction universe
+        run: |
+          (cd agent_shelf/information && python -m unittest test_doubt test_organ test_turn)
+          python -m unittest language_shelf.test_relative
+          python -m transplant.verify
+          python -m unittest transplant.test_outside
+          git diff --exit-code -- docs/transplant/records.js transplant/summary.json
+          python -m unittest cambrian.test_boards cambrian.test_discover cambrian.test_lessons
+          python -m unittest agent_shelf.prompt_ops.test_questions agent_shelf.prompt_ops.test_school.School.test_replay agent_shelf.prompt_ops.test_retention.Retention.test_replay
+          python -m unittest agent_shelf.test_compose agent_shelf.test_workflow test_git_lab
+          node vernier/check_page.mjs > /dev/null
+          python volumes/check_distinction_universe.py > /dev/null

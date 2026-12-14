@@ -1,0 +1,239 @@
+{
+  "selection": {
+    "best": [
+      2,
+      3,
+      4,
+      0,
+      1,
+      0,
+      1
+    ],
+    "single": [
+      3,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "immediate": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "paths": {
+      "11": [
+        [
+          2,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "29": [
+        [
+          2,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "47": [
+        [
+          1,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "optimum": 0.884375,
+    "optimal_genomes": 1,
+    "reached": 63,
+    "stable_mutants": 0,
+    "mutants": 16
+  },
+  "held_out": {
+    "best": {
+      "correct": 588,
+      "questions": 1536,
+      "n": 768,
+      "net": 0.665625
+    },
+    "single": {
+      "correct": 496,
+      "questions": 768,
+      "n": 768,
+      "net": 0.5958333333333333
+    },
+    "immediate": {
+      "correct": 384,
+      "questions": 0,
+      "n": 768,
+      "net": 0.5
+    },
+    "ask_all": {
+      "correct": 588,
+      "questions": 2304,
+      "n": 768,
+      "net": 0.615625
+    },
+    "swapped": {
+      "correct": 406,
+      "questions": 1536,
+      "n": 768,
+      "net": 0.42864583333333334
+    },
+    "11": {
+      "correct": 384,
+      "questions": 0,
+      "n": 768,
+      "net": 0.5
+    },
+    "29": {
+      "correct": 384,
+      "questions": 0,
+      "n": 768,
+      "net": 0.5
+    },
+    "47": {
+      "correct": 384,
+      "questions": 0,
+      "n": 768,
+      "net": 0.5
+    },
+    "ideal": {
+      "correct": 768,
+      "questions": 1536,
+      "n": 768,
+      "net": 0.9
+    }
+  },
+  "audit": {
+    "pairs": 192,
+    "both": 85,
+    "second_question_changed": 134,
+    "selected_flip": 204,
+    "irrelevant_flip": 34,
+    "comparisons_each": 384,
+    "examples": {
+      "success": {
+        "names": [
+          "copper",
+          "silk",
+          "wood"
+        ],
+        "lines": [
+          "copper",
+          "silk",
+          "wood"
+        ],
+        "reports": [
+          0,
+          1
+        ],
+        "zero": [
+          [
+            [
+              "read copper",
+              "0"
+            ],
+            [
+              "read silk",
+              "0"
+            ]
+          ],
+          "close"
+        ],
+        "one": [
+          [
+            [
+              "read copper",
+              "1"
+            ],
+            [
+              "read wood",
+              "1"
+            ]
+          ],
+          "open"
+        ]
+      },
+      "miss": {
+        "names": [
+          "bell",
+          "horn",
+          "drum"
+        ],
+        "lines": [
+          "bell",
+          "horn",
+          "drum"
+        ],
+        "reports": [
+          0,
+          1
+        ],
+        "zero": [
+          [
+            [
+              "read bell",
+              "0"
+            ],
+            [
+              "read horn",
+              "0"
+            ]
+          ],
+          "close"
+        ],
+        "one": [
+          [
+            [
+              "read bell",
+              "0"
+            ],
+            [
+              "read horn",
+              "0"
+            ]
+          ],
+          "close"
+        ]
+      }
+    }
+  }
+}

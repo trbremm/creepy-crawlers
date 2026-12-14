@@ -71,7 +71,7 @@
    "level": "creatures",
    "rank": "feature",
    "title": "Can it hear over itself?",
-   "blurb": "Its own push is seven times louder than a knock. Change how Frankenbolt listens and see if it still notices a new beat.",
+   "blurb": "Its own push is seven times louder than a knock. Change how Frankenbolt listens, change the beat, then knock Stop and Here.",
    "card": "style/cards/frankenbolt-whole.svg",
    "question": "Can a ball hear the floor over its own pushes?"
   },
@@ -98,6 +98,14 @@
    "title": "The missing knock",
    "blurb": "Teach Frankenbolt four words without ever saying one whole.",
    "card": "style/cards/frankenbolt-ear.svg"
+  },
+  {
+   "path": "frankenbolt/rollear.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Was that me?",
+   "blurb": "Knock on the floor while the ball pushes itself. One ear hears every push as a knock. The other listens across its own push.",
+   "card": "style/cards/frankenbolt-rollear.svg"
   },
   {
    "path": "frankenbolt/onestream.html",
@@ -170,6 +178,15 @@
    "blurb": "A fish, an octopus and a crab in a still pond, made from the same shelf of parts.",
    "card": "style/cards/water.svg",
    "question": "Does the same shelf work under water?"
+  },
+  {
+   "path": "bodygen/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Grow a body",
+   "blurb": "A fish whose body and brain grow from one description. Stretch it, mirror its joints, and let it try its own tail before it hunts.",
+   "card": "style/cards/bodygen.svg",
+   "question": "What must a brain be told about the body it wakes up in?"
   },
   {
    "path": "hopper/",
@@ -271,6 +288,14 @@
    "question": "What does a hybrid of volume and transformer explain?"
   },
   {
+   "path": "basis/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Which thread remembers?",
+   "blurb": "Wire a bit back into its own rule. Fold the tree into one part and see which threads you can cut.",
+   "card": "style/cards/basis.svg"
+  },
+  {
    "path": "catalog/",
    "level": "parts",
    "rank": "feature",
@@ -287,6 +312,15 @@
    "blurb": "Every working creature as a little diagram of the parts it is made of and the ports that join them.",
    "card": "style/cards/bestiary.svg",
    "question": "Which parts make which animals?"
+  },
+  {
+   "path": "bestiary/genomes.html",
+   "level": "parts",
+   "rank": "card",
+   "title": "The bestiary as genomes",
+   "blurb": "Nine animals written as genomes and grown back. Three return; six show what a genome has no word for yet.",
+   "card": "style/cards/bestiary-genomes.svg",
+   "question": "Can a short text grow each animal's brain?"
   },
   {
    "path": "vision/",
@@ -441,6 +475,15 @@
    "question": "Can cells change their own neighbourhood?"
   },
   {
+   "path": "volume/inheritance.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Two speeds of forgetting",
+   "blurb": "Give a rolling larva a dim light. Switch to darkness and watch which cells hold on to the change.",
+   "card": "style/cards/volume-inheritance.svg",
+   "question": "Which cells benefit from forgetting?"
+  },
+  {
    "path": "volume/habitats.html",
    "level": "volume",
    "rank": "feature",
@@ -522,6 +565,15 @@
    "question": "Can a circuit change its own wiring to learn a rhythm?"
   },
   {
+   "path": "volume/checkerboard.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A clock on a checkerboard",
+   "blurb": "A spark on a grid changes colour at every step, so a grown clock can only keep even beats. One slow link fixes it.",
+   "card": "style/cards/volume-checkerboard.svg",
+   "question": "Why can't a grown clock keep an odd beat?"
+  },
+  {
    "path": "volume/couriers.html",
    "level": "volume",
    "rank": "card",
@@ -529,6 +581,15 @@
    "blurb": "Move the food. Watch two cells spend their last messages on a swimming stroke.",
    "card": "style/cards/volume-couriers.svg",
    "question": "Can cells choose which instructions to send?"
+  },
+  {
+   "path": "volume/reread.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A sentence takes root",
+   "blurb": "Give a crawler two instructions. Watch its nerves grow, then see what a tiny writer forgets.",
+   "card": "style/cards/volume-reread.svg",
+   "question": "Can two brains move alike and still need different memories?"
   },
   {
    "path": "volume/colonies.html",
@@ -632,6 +693,15 @@
    "title": "How the toys are fed",
    "blurb": "Toy brains are compiled from the shelf and rebuilt on every change, so the toys run the current research.",
    "card": "style/cards/toys.svg"
+  },
+  {
+   "path": "transplant/",
+   "level": "method",
+   "rank": "card",
+   "title": "Which box will it open?",
+   "blurb": "Move one reader between two language models. Cover a bit and predict whether it asks or guesses.",
+   "card": "style/cards/transplant.svg",
+   "question": "Does the same wiring survive in another model?"
   },
   {
    "path": "hive/",

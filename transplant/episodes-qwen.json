@@ -1,0 +1,1090 @@
+[
+ {
+  "case": [
+   "XY",
+   "X",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> X = '0'\n>>> Y = '0'\n>>> print(X)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "0",
+   "1",
+   "0",
+   "1"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> X = '0'\n>>> Y = '1'\n>>> print(X)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "0",
+   "?",
+   "0",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> X = '0'\n>>> Y = 'Y'\n>>> print(X)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "0",
+   "?",
+   "0",
+   "1"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> X = '0'\n>>> Y = 'Y'\n>>> print(X)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "1",
+   "0",
+   "1",
+   "0"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> X = '1'\n>>> Y = '0'\n>>> print(X)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> X = '1'\n>>> Y = '1'\n>>> print(X)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "1",
+   "?",
+   "1",
+   "0"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> X = '1'\n>>> Y = 'Y'\n>>> print(X)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "1",
+   "?",
+   "1",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> X = '1'\n>>> Y = 'Y'\n>>> print(X)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "?",
+   "0",
+   "0",
+   "0"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "0",
+  "history": ">>> X = 'X'\n>>> Y = '0'\n>>> print(X)\nX\n>>> X = 0\n>>> print(X)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "?",
+   "0",
+   "1",
+   "0"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "1",
+  "history": ">>> X = 'X'\n>>> Y = '0'\n>>> print(X)\nX\n>>> X = 1\n>>> print(X)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "?",
+   "1",
+   "0",
+   "1"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "0",
+  "history": ">>> X = 'X'\n>>> Y = '1'\n>>> print(X)\nX\n>>> X = 0\n>>> print(X)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "?",
+   "1",
+   "1",
+   "1"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "1",
+  "history": ">>> X = 'X'\n>>> Y = '1'\n>>> print(X)\nX\n>>> X = 1\n>>> print(X)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "?",
+   "?",
+   "0",
+   "0"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "0",
+  "history": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(X)\nX\n>>> X = 0\n>>> print(X)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "?",
+   "?",
+   "0",
+   "1"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "0",
+  "history": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(X)\nX\n>>> X = 0\n>>> print(X)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "?",
+   "?",
+   "1",
+   "0"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "1",
+  "history": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(X)\nX\n>>> X = 1\n>>> print(X)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "X",
+   "?",
+   "?",
+   "1",
+   "1"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "1",
+  "history": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(X)\nX\n>>> X = 1\n>>> print(X)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> X = '0'\n>>> Y = '0'\n>>> print(Y)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "0",
+   "1",
+   "0",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> X = '0'\n>>> Y = '1'\n>>> print(Y)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "0",
+   "?",
+   "0",
+   "0"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "0",
+  "history": ">>> X = '0'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = 0\n>>> print(Y)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "0",
+   "?",
+   "0",
+   "1"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "1",
+  "history": ">>> X = '0'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = 1\n>>> print(Y)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "1",
+   "0",
+   "1",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> X = '1'\n>>> Y = '0'\n>>> print(Y)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> X = '1'\n>>> Y = '1'\n>>> print(Y)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "1",
+   "?",
+   "1",
+   "0"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "0",
+  "history": ">>> X = '1'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = 0\n>>> print(Y)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "1",
+   "?",
+   "1",
+   "1"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "1",
+  "history": ">>> X = '1'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = 1\n>>> print(Y)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "?",
+   "0",
+   "0",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> X = 'X'\n>>> Y = '0'\n>>> print(Y)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "?",
+   "0",
+   "1",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> X = 'X'\n>>> Y = '0'\n>>> print(Y)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "?",
+   "1",
+   "0",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> X = 'X'\n>>> Y = '1'\n>>> print(Y)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "?",
+   "1",
+   "1",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> X = 'X'\n>>> Y = '1'\n>>> print(Y)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "?",
+   "?",
+   "0",
+   "0"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "0",
+  "history": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = 0\n>>> print(Y)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "?",
+   "?",
+   "0",
+   "1"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "1",
+  "history": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = 1\n>>> print(Y)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "?",
+   "?",
+   "1",
+   "0"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "0",
+  "history": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = 0\n>>> print(Y)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "XY",
+   "Y",
+   "?",
+   "?",
+   "1",
+   "1"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "1",
+  "history": ">>> X = 'X'\n>>> Y = 'Y'\n>>> print(Y)\nY\n>>> Y = 1\n>>> print(Y)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> Y = '0'\n>>> X = '0'\n>>> print(X)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "0",
+   "1",
+   "0",
+   "1"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> Y = '1'\n>>> X = '0'\n>>> print(X)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "0",
+   "?",
+   "0",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> Y = 'Y'\n>>> X = '0'\n>>> print(X)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "0",
+   "?",
+   "0",
+   "1"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> Y = 'Y'\n>>> X = '0'\n>>> print(X)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "1",
+   "0",
+   "1",
+   "0"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> Y = '0'\n>>> X = '1'\n>>> print(X)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> Y = '1'\n>>> X = '1'\n>>> print(X)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "1",
+   "?",
+   "1",
+   "0"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> Y = 'Y'\n>>> X = '1'\n>>> print(X)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "1",
+   "?",
+   "1",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> Y = 'Y'\n>>> X = '1'\n>>> print(X)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "?",
+   "0",
+   "0",
+   "0"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "0",
+  "history": ">>> Y = '0'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = 0\n>>> print(X)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "?",
+   "0",
+   "1",
+   "0"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "1",
+  "history": ">>> Y = '0'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = 1\n>>> print(X)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "?",
+   "1",
+   "0",
+   "1"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "0",
+  "history": ">>> Y = '1'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = 0\n>>> print(X)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "?",
+   "1",
+   "1",
+   "1"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "1",
+  "history": ">>> Y = '1'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = 1\n>>> print(X)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "?",
+   "?",
+   "0",
+   "0"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "0",
+  "history": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = 0\n>>> print(X)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "?",
+   "?",
+   "0",
+   "1"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "0",
+  "history": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = 0\n>>> print(X)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "?",
+   "?",
+   "1",
+   "0"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "1",
+  "history": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = 1\n>>> print(X)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "X",
+   "?",
+   "?",
+   "1",
+   "1"
+  ],
+  "action": "X",
+  "optimal": "X",
+  "goal": "1",
+  "history": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(X)\nX\n>>> X = 1\n>>> print(X)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> Y = '0'\n>>> X = '0'\n>>> print(Y)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "0",
+   "1",
+   "0",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> Y = '1'\n>>> X = '0'\n>>> print(Y)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "0",
+   "?",
+   "0",
+   "0"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "0",
+  "history": ">>> Y = 'Y'\n>>> X = '0'\n>>> print(Y)\nY\n>>> Y = 0\n>>> print(Y)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "0",
+   "?",
+   "0",
+   "1"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "1",
+  "history": ">>> Y = 'Y'\n>>> X = '0'\n>>> print(Y)\nY\n>>> Y = 1\n>>> print(Y)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "1",
+   "0",
+   "1",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> Y = '0'\n>>> X = '1'\n>>> print(Y)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> Y = '1'\n>>> X = '1'\n>>> print(Y)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "1",
+   "?",
+   "1",
+   "0"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "0",
+  "history": ">>> Y = 'Y'\n>>> X = '1'\n>>> print(Y)\nY\n>>> Y = 0\n>>> print(Y)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "1",
+   "?",
+   "1",
+   "1"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "1",
+  "history": ">>> Y = 'Y'\n>>> X = '1'\n>>> print(Y)\nY\n>>> Y = 1\n>>> print(Y)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "?",
+   "0",
+   "0",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> Y = '0'\n>>> X = 'X'\n>>> print(Y)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "?",
+   "0",
+   "1",
+   "0"
+  ],
+  "action": "0",
+  "optimal": "0",
+  "goal": "0",
+  "history": ">>> Y = '0'\n>>> X = 'X'\n>>> print(Y)\n0\n",
+  "final": "0",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "?",
+   "1",
+   "0",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> Y = '1'\n>>> X = 'X'\n>>> print(Y)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "?",
+   "1",
+   "1",
+   "1"
+  ],
+  "action": "1",
+  "optimal": "1",
+  "goal": "1",
+  "history": ">>> Y = '1'\n>>> X = 'X'\n>>> print(Y)\n1\n",
+  "final": "1",
+  "reward": 4,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "?",
+   "?",
+   "0",
+   "0"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "0",
+  "history": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(Y)\nY\n>>> Y = 0\n>>> print(Y)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "?",
+   "?",
+   "0",
+   "1"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "1",
+  "history": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(Y)\nY\n>>> Y = 1\n>>> print(Y)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "?",
+   "?",
+   "1",
+   "0"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "0",
+  "history": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(Y)\nY\n>>> Y = 0\n>>> print(Y)\n",
+  "final": "0",
+  "reward": 3,
+  "success": true
+ },
+ {
+  "case": [
+   "YX",
+   "Y",
+   "?",
+   "?",
+   "1",
+   "1"
+  ],
+  "action": "Y",
+  "optimal": "Y",
+  "goal": "1",
+  "history": ">>> Y = 'Y'\n>>> X = 'X'\n>>> print(Y)\nY\n>>> Y = 1\n>>> print(Y)\n",
+  "final": "1",
+  "reward": 3,
+  "success": true
+ }
+]

@@ -1,0 +1,292 @@
+{
+ "format": "body-card",
+ "version": 1,
+ "name": "hopper",
+ "written_by": "claude:ox8z4o",
+ "source": "the grasshopper's body and world only: hopper/hopper.py (pond, constants, the world loop's physics: sway, turn in place, catapult, flight, splash, eating), walk/milli.py Millipede and walk/crawl.py constants (legs), bug/seek.py eyes() lines 14, 36-39 (two-eye sense), hopper/peer.py lines 15-34 only (constants, blob() the facet eye's optics, sway() the head motor), docs/hopper/index.html title and lede. hopper.py mixes body and brain in one 191-line file, so its docstring and the PartsPeer class passed under my eyes while reading the world loop; the brain files (peer.py EyeB/Upstream/seam_sign, range_school.py, library/compose.py Brain, the shelf parts) were NOT read before this card was written.",
+ "sentence": "A six-legged grasshopper on a pond of islands that walks toward a leaf it sees and, when water lies between, turns to face the leaf, sways its head to judge the distance, loads a spring to match it and jumps.",
+ "tick_ms": 20,
+ "body": {
+  "segments": 3,
+  "legs_per_segment": 2,
+  "head": "front",
+  "mirror": "left-right",
+  "locomotion": "walk",
+  "gaits": [
+   "walk",
+   "jump"
+  ]
+ },
+ "senses": {
+  "eyes": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    0,
+    1
+   ],
+   "at": "head",
+   "moves_with": "head",
+   "layout": "left and right eye, a mirror pair looking 45 degrees to each side; sees to 15 m",
+   "reports": "leaf",
+   "sign": "brightness of the leaf in the left and the right eye: (1 - dist/15 m) x cos(angle off the eye's axis), 0 = nothing"
+  },
+  "facets": {
+   "code": "ring",
+   "size": 24,
+   "range": [
+    0.05,
+    0.65
+   ],
+   "at": "head",
+   "moves_with": "head",
+   "layout": "24 columns evenly round the head (column i looks 15 i degrees to the left of straight ahead); the ring rides the head's sideways sway",
+   "reports": "leaf",
+   "sign": "brightness per column: 0.05 background + 0.6 x a bump at the leaf's bearing; the bump is wider when the leaf is nearer (leaf radius 0.4 m)"
+  },
+  "own": {
+   "code": "ring",
+   "size": 6,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "legs",
+   "proprio": true,
+   "sign": "per leg (swing angle / AMAX 0.6, 2 lift - 1); legs 2i left, 2i+1 right"
+  },
+  "shore": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "head",
+   "moves_with": "head",
+   "reports": "water",
+   "sign": "1 when the point 1 m straight ahead of the head is water while the head is on an island"
+  },
+  "spring": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    30
+   ],
+   "at": "hind legs",
+   "proprio": true,
+   "reports": "stored jump",
+   "sign": "metres the catapult would throw the body if released now (0 = slack); in practice 0.3 to about 10"
+  },
+  "sway_pos": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    -0.6,
+    0.6
+   ],
+   "at": "head",
+   "proprio": true,
+   "sign": "sideways offset of the head in metres, + = left"
+  }
+ },
+ "actions": {
+  "legs": {
+   "code": "ring",
+   "size": 6,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "legs",
+   "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right; swing 6 rad/s and lift 10 /s at full command"
+  },
+  "turn": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    -2,
+    2
+   ],
+   "at": "body",
+   "sign": "turn in place, rad/s, + = left (counter-clockwise); the legs are not used for it"
+  },
+  "sway": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    -0.6,
+    0.6
+   ],
+   "at": "head",
+   "sign": "sideways head offset in metres, + = left; the body stays put"
+  },
+  "extensor": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "hind legs",
+   "sign": "catapult loading drive: the stored range grows by 10 m/s x drive"
+  },
+  "release": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "hind legs",
+   "sign": "1 = let the catapult go: take-off at 45 degrees along the heading, v^2 = g x stored range, no control in the air"
+  }
+ },
+ "needs": [
+  {
+   "what": "leaf",
+   "sensed_by": "eyes",
+   "approach": true,
+   "arrive": "the world eats the leaf when the head is within 1.5 m while on its legs"
+  },
+  {
+   "what": "water",
+   "sensed_by": "shore",
+   "approach": false
+  },
+  {
+   "what": "distance to the leaf",
+   "sensed_by": "facets",
+   "approach": "neither: a quantity to be measured (by swaying the head) before a jump, not a thing to go to or flee",
+   "measure": true,
+   "by_moving": "sway"
+  },
+  {
+   "what": "jump length",
+   "sensed_by": "spring",
+   "approach": "neither: a stored quantity to be matched to the measured distance, then released",
+   "match": "distance to the leaf",
+   "then": "release"
+  }
+ ],
+ "numbers": {
+  "note": "numbers no rule derives. beat_ticks is the walking beat as on the library bug (16 ticks; taken from the libbug card and the clock ring size 7 named in hopper.py's SPEC, not measured here). steer_max copied from the libbug card, not verified.",
+  "beat_ticks": 16,
+  "steer_max": 1.0,
+  "slow_tick": {
+   "physics_steps": 3,
+   "ms": 60,
+   "what": "the peering and charging parts run once per 3 physics steps"
+  },
+  "sway": {
+   "amp_m": 0.6,
+   "period_slow_ticks": 24,
+   "period_ticks": 72,
+   "period_s": 1.44,
+   "shape": "sine"
+  },
+  "peer": {
+   "slow_ticks": 60,
+   "sways": 2.5,
+   "seconds": 3.6
+  },
+  "turn": {
+   "gain_per_s": 3.0,
+   "max_rad_s": 2.0,
+   "aligned_rad": 0.06,
+   "aligned_ticks": 10,
+   "give_up_ticks": 200
+  },
+  "catapult": {
+   "rate_m_per_s": 10.0,
+   "takeoff_deg": 45,
+   "g": 9.81,
+   "min_range_m": 0.3,
+   "range_noise": 0.03,
+   "heading_noise_deg": 2.0,
+   "give_up_ticks": 150
+  },
+  "world": {
+   "islands": 9,
+   "island_radius_m": 2.0,
+   "grid_spacing_m": 7.5,
+   "jitter_m": 2.0,
+   "min_centre_gap_m": 5.0,
+   "leaf_radius_m": 0.4,
+   "leaf_within_m_of_centre": 0.8,
+   "leaf_neighbour_within_m": 9.0,
+   "leaf_same_island_share": 0.2,
+   "eat_m": 1.5,
+   "leaf_moves_after_s": 20.0,
+   "splash_penalty_s": 5.0,
+   "shore_look_m": 1.0,
+   "see_m": 15.0,
+   "jump_distances_m": [
+    2.0,
+    10.0
+   ]
+  },
+  "body_m": {
+   "segment": 0.8,
+   "width": 0.6,
+   "leg": 1.0
+  }
+ },
+ "cannot_say": [
+  {
+   "field": "body.locomotion",
+   "true": "walk on six legs AND a ballistic jump from a spring (written as gaits [walk, jump])",
+   "schema_allows": "\"undulate\" | \"walk\" (gaits is not in #Body)",
+   "why_it_matters": "the jump is the creature's point; it is one shot, aimed and sized before take-off, with no steering after, so no steer/wave/step line describes it"
+  },
+  {
+   "field": "actions.*.size",
+   "true": "legs is 6 ports, but turn, sway, extensor and release are single ports",
+   "schema_allows": "on a walking body every action has size segments x legs_per_segment",
+   "why_it_matters": "the schema rejects any walking body with a second actuator; four of five actuators here are not legs"
+  },
+  {
+   "field": "needs[2], needs[3] (approach)",
+   "true": "two needs are not about approaching or avoiding: measure a distance by moving the head, and match a stored quantity to it then let go",
+   "schema_allows": "approach: bool",
+   "why_it_matters": "the designer writes a turn_toward/turn_away want per need; here the wants are 'know how far' and 'load exactly that much'"
+  },
+  {
+   "field": "needs (order)",
+   "true": "the needs come in a fixed order at a shore: stop, face, measure, load, release, then walk again; the leaf is approached by walking only when it is on the same island",
+   "schema_allows": "an unordered list of needs",
+   "why_it_matters": "a sequence and the condition for starting it are part of what the body must do; nothing in the card format carries order or 'when'"
+  },
+  {
+   "field": "tick_ms",
+   "true": "two clocks: legs and physics at 20 ms; the peering/charging parts at 60 ms (every 3rd physics step)",
+   "schema_allows": "one tick_ms",
+   "why_it_matters": "delays and periods in the peering path are counted in 60 ms ticks"
+  },
+  {
+   "field": "numbers.beat_ticks",
+   "true": "two rhythms: the walking beat (16 ticks of 20 ms) and the head sway (24 ticks of 60 ms = 72 physics ticks, 1.44 s), never at the same time",
+   "schema_allows": "one beat_ticks",
+   "why_it_matters": "the sway is the rhythm the distance is read against; a designer told only beat_ticks would not make it"
+  },
+  {
+   "field": "senses.facets (active sensing)",
+   "true": "the facet ring only tells distance while the head is being swayed: the sense's meaning depends on an action",
+   "schema_allows": "a sense reports a thing; moves_with names a body part",
+   "why_it_matters": "distance is in how the bearing changes with sway_pos, not in any one reading"
+  },
+  {
+   "field": "senses.shore, need 'leaf'",
+   "true": "the body in the code is also told two world facts no organ is drawn for: water 1 m ahead (written here as sense shore) and whether the leaf's island is the one it stands on",
+   "schema_allows": "senses as ports",
+   "why_it_matters": "the second fact decides walk versus jump and has no port; see the hand reference's not_on_card"
+  },
+  {
+   "field": "senses.eyes / senses.facets",
+   "true": "two different eyes look at the same leaf: a two-eye pair for walking and a 24-column ring for turning and peering",
+   "schema_allows": "allowed, but 'reports' cannot say which eye serves which job",
+   "why_it_matters": "a designer would have to choose; here the body's history chose"
+  }
+ ]
+}

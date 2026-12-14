@@ -7,6 +7,7 @@ Body: walk/milli.py at 3 segments (6 legs). Brain: shelf parts only, except the 
 Hand-written (physics and a sequencer, a probe for a later "decide" school): shore stop (water 1 m ahead of the head), turn in place
 toward the eye's arrow, the sway motor (sine, +-0.6 m, 1.44 s), the catapult (stored range grows with the extensor drive; take-off at 45 deg,
 v^2 = g x stored range), ballistic flight, landing or splash.
+SWAY=ring RANGE=range_avg_ring_s{k}: sway motor and seam from one relay ring, range part schooled on it (log 2026-12-13 22:24).
 Arms (ARMS): parts (range part seed k on eye seed k), hand (true distance, exact charge), nopeer (always a 6 m jump), walk (never jumps).
   python hopper/hopper.py eval      -> hopper/results/pond_eval<TAG>.json
   python hopper/hopper.py record    -> docs/hopper/worlds.js (worlds for the toy)"""
@@ -60,11 +61,15 @@ class PartsPeer:
         self.k, self.m, self.rng = k, m, rng or np.random.default_rng(k); self.eye = P.EyeB(ke, 1, m, self.rng)
         self.outs = []; self.rp = lib.load(nm); self.ch = DN.DenseStrip([None, lib.load(P.DIFF_PART), None], m, True, self.rng); self.hc = self.ch.zeros(1); self.diff = 1.0
     def eye_step(self, b): self.arrow = self.eye.step(np.asarray(b)[None])[0].numpy(); return self.arrow
+    def ring(self):
+        """SWAY=ring: the sway motor and seam for one peer from a newborn relay ring (hopper/peer.py RingSway)"""
+        if P.SWAY != 'ring': return
+        u, sg = P.RingSway(1, self.m, self.rng).trace(PEER_T + 1); self.lat = P.ring_lat(u, (PEER_T + 1) * P.SUBP)[:, 0]; self.seams = sg[:, 0]
     def start_peer(self):
-        self.up = P.Upstream(1, self.m, self.rng); self.rs = DN.DenseStrip([None, self.rp, self.rp], self.m, True, self.rng); self.hr = self.rs.zeros(1); self.tb = 0; self.outs = []
+        self.ring(); self.up = P.Upstream(1, self.m, self.rng); self.rs = DN.DenseStrip([None, self.rp, self.rp], self.m, True, self.rng); self.hr = self.rs.zeros(1); self.tb = 0; self.outs = []
     @torch.no_grad()
     def peer_tick(self):
-        D = P.seam_sign(self.tb) * self.up.step(torch.tensor([self.arrow[1]], dtype=torch.float32)); self.tb += 1
+        D = (P.seam_sign(self.tb) if P.SWAY == 'sine' else float(self.seams[self.tb])) * self.up.step(torch.tensor([self.arrow[1]], dtype=torch.float32)); self.tb += 1
         self.hr, ar = self.rs.step(self.hr, torch.stack([D, torch.zeros_like(D)], 1)[:, None]); c = float(ar[0, 1, 0]); self.outs.append(c); return c, float(D[0])
     def range_est(self): return float(P.uncode(np.mean(self.outs[-6:])))
     @torch.no_grad()
@@ -76,9 +81,9 @@ class PartsPeer:
 
 class HandPeer(PartsPeer):
     """true distance, exact charge comparison (the bar for the parts)"""
-    def __init__(self, k=0, m=1.0, rng=None): self.true_d = 0.0; self.outs = []; self.diff = 1.0
+    def __init__(self, k=0, m=1.0, rng=None): self.true_d = 0.0; self.outs = []; self.diff = 1.0; self.m = m; self.rng = rng or np.random.default_rng(k)
     def eye_step(self, b): self.arrow = np.array([1.0, 0.0]); return self.arrow
-    def start_peer(self): self.outs = []
+    def start_peer(self): self.ring(); self.outs = []
     def peer_tick(self): self.outs.append(float(P.code(self.true_d))); return self.outs[-1], 0.0
     def charge_tick(self, d_target, stored): o = self.diff; self.diff = float(P.code(d_target) - P.code(stored)); return o
 
@@ -96,7 +101,7 @@ def world(arm, k, seed, m=1.0, record=False):
     for t in range(steps):
         c, _ = e.shape(); head = e.to_world(c[0] + np.array([M.SEG / 2, 0])); mode = S['mode']
         # the peering eye runs every physics step (head swayed while peering)
-        sway = P.sway(S['t']) if mode == 'peer' else 0.0
+        sway = (P.sway(S['t']) if P.SWAY == 'sine' else pr.lat[min(S['t'], len(pr.lat) - 1)]) if mode == 'peer' else 0.0   # SWAY=ring: the ring's sway
         eyep = head + sway * np.array([-np.sin(e.th), np.cos(e.th)]); dv = leaf - eyep
         az = math.atan2(dv[1], dv[0]) - e.th; arrow = eye_p.eye_step(P.blob(az, np.hypot(*dv)))
         if eye_p is not pr: pr.eye_step(None)
@@ -169,15 +174,18 @@ def evaluate():
                     r = world(arm, k, 700 + w, m); rows.append(dict(arm=arm, k=k, m=m, world=w, **r)); print(json.dumps({a: b for a, b in rows[-1].items() if a != 'range_err'}), f'{time.time() - t0:.0f}s', flush=True)
     fn = f'{HERE}/results/pond_eval{os.environ.get("TAG", "")}.json'
     while os.path.exists(fn): fn = fn.replace('.json', '_r.json')
-    json.dump(dict(secs=SECS, range=RANGE, rows=rows), open(fn, 'w'), indent=1); print('wrote', fn)
+    json.dump(dict(secs=SECS, range=RANGE, sway=P.SWAY, rows=rows), open(fn, 'w'), indent=1); print('wrote', fn)
 
 
 def record():
     """worlds for the toy (docs/hopper/): the same worlds replayed by each arm; frames every 2 physics steps (25 per second)"""
-    arms = [('parts', int(os.environ.get('K', '1'))), ('hand', 0), ('nopeer', 0)]; NW = int(os.environ.get('WORLDS', '3')); out = []
+    global RANGE
+    arms = [('parts', int(os.environ.get('K', '1'))), ('ring', int(os.environ.get('K', '1'))), ('hand', 0), ('nopeer', 0)]; NW = int(os.environ.get('WORLDS', '3')); out = []
     for w in range(NW):
         for arm, k in arms:
-            r = world(arm, k or 1, 700 + w, 1.0, record=True); r.pop('range_err', None)
+            sw, rg = P.SWAY, RANGE
+            if arm == 'ring': P.SWAY, RANGE = 'ring', 'range_avg_ring_s{k}'      # sway and seam from one relay ring (log 2026-12-13 22:24)
+            r = world('parts' if arm == 'ring' else arm, k or 1, 700 + w, 1.0, record=True); r.pop('range_err', None); P.SWAY, RANGE = sw, rg
             out.append(dict(arm=arm, k=k, world=w, **r)); print(arm, k, w, {a: b for a, b in r.items() if a not in ('frames', 'islands', 'events')}, flush=True)
     os.makedirs(f'{ROOT}/docs/hopper', exist_ok=True)
     with open(f'{ROOT}/docs/hopper/worlds.js', 'w') as f:

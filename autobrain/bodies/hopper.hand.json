@@ -1,0 +1,271 @@
+{
+ "format": "hand-reference",
+ "note": "The peering grasshopper as a person wired it (hopper/hopper.py world() and PartsPeer, arm 'parts' with RANGE range_avg_v3_s{k}, k = 1: the arm docs/hopper/worlds.js was recorded from; the toy page replays those recordings, it does not run the brain). Written as want lines AFTER the body card hopper.body.json, by claude:ox8z4o; no designer was run. Port names follow the designer's convention where the job is the same (s, c, y, s_k); the peering path keeps the code's names (D, c -> here 'r' for the range code, because 'c' is the clock).",
+ "source": "hopper/hopper.py lines 22-29 (SPEC, constants), 56-74 (PartsPeer), 96-143 (the mode sequencer); hopper/peer.py (EyeB, Upstream, seam_sign); hopper/range_school.py (the range cell's school and port); library/compose.py Brain only through SPEC and the libbug hand reference (its step() was not re-read)",
+ "lines": [
+  {
+   "want": "/hopper/head/turn",
+   "does": "turn_toward",
+   "senses": [
+    "eyes"
+   ],
+   "acts": [
+    "s"
+   ],
+   "by": [
+    "part seek_v3_s3"
+   ]
+  },
+  {
+   "want": "/hopper/body/clock",
+   "does": "oscillate",
+   "senses": [],
+   "acts": [
+    "c"
+   ],
+   "by": [
+    "part wave_invert_s2 {'ring_slices': 7}"
+   ]
+  },
+  {
+   "want": "/hopper/body/wave",
+   "does": "travel_wave",
+   "senses": [
+    "c"
+   ],
+   "acts": [
+    "y"
+   ],
+   "by": [
+    "part wave_invert_s3 {'chain_slices': 3}"
+   ]
+  },
+  {
+   "want": "/hopper/cord/carry_steer",
+   "does": "relay",
+   "senses": [
+    "s"
+   ],
+   "acts": [
+    "s_k"
+   ],
+   "by": [
+    "part relay_s1 {'chain_slices': 3}"
+   ]
+  },
+  {
+   "want": "/hopper/leg/step",
+   "does": "step",
+   "senses": [
+    "y",
+    "s_k",
+    "own"
+   ],
+   "acts": [
+    "legs"
+   ],
+   "by": [
+    "op turn half (right legs, geometry)",
+    "part leg_s3 / leg_s2 (legs 0,1,4: s3; legs 2,3,5: s2)"
+   ]
+  },
+  {
+   "want": "/hopper/leg/twist",
+   "does": "steer_gain",
+   "senses": [
+    "s_k"
+   ],
+   "acts": [
+    "legs"
+   ],
+   "by": [
+    "part angle_s3",
+    "op turn by arrow (geometry)"
+   ]
+  },
+  {
+   "want": "/hopper/head/sequence",
+   "does": "sequence",
+   "senses": [
+    "shore",
+    "leaf_elsewhere",
+    "a",
+    "diff",
+    "mode_ticks"
+   ],
+   "acts": [
+    "mode"
+   ],
+   "by": [
+    "hand op: a sequencer walk -> face -> peer -> charge -> air -> walk. walk->face when shore = 1 and the leaf is on another island; face->peer when |angle of a| < 0.06 rad for 10 ticks (or 200 ticks); peer->charge after 60 slow ticks; charge->air on the trigger; air->walk on landing. The mode gates which actuator runs (legs only in walk)"
+   ]
+  },
+  {
+   "want": "/hopper/head/locate",
+   "does": "locate",
+   "senses": [
+    "facets"
+   ],
+   "acts": [
+    "a"
+   ],
+   "by": [
+    "part chi_mirpair_s1 (shelf bearing eye, 24 columns, run on the scene and its mirror image, read-outs averaged); runs every physics tick in every mode, so it is settled before peering"
+   ]
+  },
+  {
+   "want": "/hopper/head/face",
+   "does": "turn_toward",
+   "senses": [
+    "a"
+   ],
+   "acts": [
+    "turn"
+   ],
+   "by": [
+    "hand op: turn rate = clip(3 x angle of the arrow a, +-2 rad/s), in mode face only"
+   ]
+  },
+  {
+   "want": "/hopper/head/sway",
+   "does": "oscillate",
+   "senses": [],
+   "acts": [
+    "sway",
+    "sway_phase"
+   ],
+   "by": [
+    "hand op: sine motor, +-0.6 m, period 24 slow ticks (1.44 s), in mode peer only"
+   ]
+  },
+  {
+   "want": "/hopper/peer/delay",
+   "does": "delay",
+   "senses": [
+    "a"
+   ],
+   "acts": [
+    "y_late"
+   ],
+   "by": [
+    "hand op: wiring gain 8 on the arrow's sideways component a.y (the relay's noise floor is about 0.1)",
+    "part relay_avg_s3 {'chain_slices': 11} used as a delay line: 11 slices + 1 tick at the join = 12 slow ticks = half a sway"
+   ]
+  },
+  {
+   "want": "/hopper/peer/parallax",
+   "does": "add",
+   "senses": [
+    "a",
+    "y_late"
+   ],
+   "acts": [
+    "D"
+   ],
+   "by": [
+    "part sum_avg_s1 (arrow adder)",
+    "geometry: half-turn seam on the delayed input, so the adder subtracts: D = 8 a.y(now) - 8 a.y(half a sway ago)"
+   ]
+  },
+  {
+   "want": "/hopper/peer/rectify",
+   "does": "demodulate",
+   "senses": [
+    "D",
+    "sway_phase"
+   ],
+   "acts": [
+    "D_rect"
+   ],
+   "by": [
+    "geometry: a half-turn seam on the join, switched in and out by the sway motor's own phase (in while the head moves one way, out the other); lag -2 slow ticks, measured"
+   ]
+  },
+  {
+   "want": "/hopper/peer/range",
+   "does": "range",
+   "senses": [
+    "D_rect"
+   ],
+   "acts": [
+    "r"
+   ],
+   "by": [
+    "cell range_avg_v3_s1 (schooled, hopper/range_school.py: strip [field, P, P], out = arrow x of slice 1 = range code (d - 6 m) / 5 m, leaves at 2-10 m, density 0.5-3x; stands on eye seed 1)"
+   ]
+  },
+  {
+   "want": "/hopper/peer/keep",
+   "does": "hold",
+   "senses": [
+    "r",
+    "mode"
+   ],
+   "acts": [
+    "d_est"
+   ],
+   "by": [
+    "hand op: mean of the range cell's last 6 outputs at the end of peering, decoded to metres and kept as a variable through the charge"
+   ]
+  },
+  {
+   "want": "/hopper/jump/charge",
+   "does": "add",
+   "senses": [
+    "d_est",
+    "spring"
+   ],
+   "acts": [
+    "diff",
+    "extensor"
+   ],
+   "by": [
+    "hand op: both coded (x - 6) / 5 and scaled by 0.4",
+    "part sum_avg_s1 (arrow adder), spring entering with a minus sign: diff = code(d_est) - code(spring)",
+    "hand op: extensor drive = clip(2 x diff, 0, 1)"
+   ]
+  },
+  {
+   "want": "/hopper/jump/release",
+   "does": "trigger",
+   "senses": [
+    "diff",
+    "mode_ticks"
+   ],
+   "acts": [
+    "release"
+   ],
+   "by": [
+    "hand op: let go when diff <= 0.02 after the first 3 slow ticks, or after 150 physics ticks"
+   ]
+  }
+ ],
+ "new_verbs": [
+  {
+   "verb": "sequence",
+   "means": "step through a fixed order of modes, each ended by its own condition, and gate the actuators by mode"
+  },
+  {
+   "verb": "delay",
+   "means": "give out the input as it was a fixed number of ticks ago (a relay chain used for its lag, not to reach another place)"
+  },
+  {
+   "verb": "range",
+   "means": "turn the size of a rectified back-and-forth signal into a steady distance code that holds through the sway"
+  },
+  {
+   "verb": "trigger",
+   "means": "fire a one-shot action the moment a difference reaches zero"
+  }
+ ],
+ "not_on_card": [
+  "leaf_elsewhere: whether the leaf's island is not the one under the head (read from the world, kl != pond.island(head)); decides walk versus jump",
+  "mode and mode_ticks: the sequencer's state and its tick counter",
+  "a: the bearing arrow out of the facet eye (internal)",
+  "sway_phase: the sway motor's phase, i.e. which way the head is moving; the card's sway_pos is the position, a quarter period off",
+  "D, D_rect, y_late: parallax signals inside the peering chain",
+  "r and d_est: the range code and the distance latched for the jump",
+  "diff: the charge adder's output"
+ ],
+ "not_lines": "no vigour and no chooser between needs: the order is a hand sequencer (the docstring calls it a probe for a later 'decide' school). No line for the flight (ballistic, no control), for landing/splash/eating (world), or for the walker's rescue after walking into water (the world puts it back). The 'own' sense feeds the leg cells only. The eyes pair is used only for walking; the facet ring only for facing and peering. Arms hand / nopeer / walk in hopper.py are controls, not this brain. In the control arms the face turn still uses a real facet eye."
+}

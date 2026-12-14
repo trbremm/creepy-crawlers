@@ -128,7 +128,12 @@ function signal(net,word,scene,cut={}){
         const tape=external && source===cut.replace ? cut.tape : history;
         sum+=tape[k*N+e.from]*e.weight;
       }
-      history[t*N+c.id]=tanh(c.hold*history[(t-1)*N+c.id]+c.gain*sum);
+      let drive=c.hold*history[(t-1)*N+c.id]+c.gain*sum;
+      // Optional second flash, with the same receptive field as at birth.
+      const pulse=scene.pulse;
+      if(pulse && pulse.tick===t)
+        drive+=c.sense*pulse.value*max(0,1-distance(c.p,pulse.point)/1.65);
+      history[t*N+c.id]=tanh(drive);
     }
     out.push(history[t*N]);
   }

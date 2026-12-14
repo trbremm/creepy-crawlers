@@ -1,0 +1,160 @@
+{
+  "0": {
+    "tree": {
+      "grant": [
+        "pick",
+        "~busy",
+        0,
+        "claim"
+      ],
+      "busy": [
+        "pick",
+        "claim",
+        1,
+        [
+          "pick",
+          1,
+          0,
+          "old"
+        ]
+      ]
+    },
+    "checks": 13,
+    "witness": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "actual": 0,
+    "expected": 1,
+    "steps": 26
+  },
+  "1": {
+    "tree": {
+      "grant": [
+        "pick",
+        "~busy",
+        0,
+        "claim"
+      ],
+      "g0": [
+        "xor",
+        "old",
+        "grant"
+      ],
+      "carry0": [
+        "both",
+        "~g0",
+        "grant"
+      ],
+      "busy": [
+        "pick",
+        "claim",
+        1,
+        [
+          "pick",
+          [
+            "pick",
+            [
+              "xor",
+              "~g0",
+              "r0"
+            ],
+            0,
+            1
+          ],
+          0,
+          "old"
+        ]
+      ]
+    },
+    "checks": 82,
+    "witness": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+    ],
+    "actual": 0,
+    "expected": 1,
+    "steps": 50
+  },
+  "2": {
+    "tree": {
+      "grant": [
+        "pick",
+        "~busy",
+        0,
+        "claim"
+      ],
+      "g0": [
+        "xor",
+        "old",
+        "grant"
+      ],
+      "carry0": [
+        "both",
+        "~g0",
+        "grant"
+      ],
+      "g1": [
+        "xor",
+        "old",
+        "carry0"
+      ],
+      "carry1": [
+        "both",
+        "~g1",
+        "carry0"
+      ],
+      "busy": [
+        "pick",
+        "claim",
+        1,
+        [
+          "pick",
+          [
+            "pick",
+            [
+              "xor",
+              "~g1",
+              "r1"
+            ],
+            0,
+            [
+              "pick",
+              [
+                "xor",
+                "~g0",
+                "r0"
+              ],
+              0,
+              1
+            ]
+          ],
+          0,
+          "old"
+        ]
+      ]
+    },
+    "checks": 8838,
+    "witness": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      3,
+      0,
+      4,
+      0,
+      1
+    ],
+    "actual": 0,
+    "expected": 1,
+    "steps": 74
+  }
+}

@@ -9,6 +9,8 @@ See the [research backlog](BACKLOG.md) for current pain points, dependencies, an
 
 ## Growing readers
 
+- **Prompt transplant (12-14).** [Two boxes](transplant/README.md) separate asking from using the answer. Preserve the final consumer when testing a new address format. [Recorded lab](docs/transplant/index.html)
+
 - **Local messengers (12-13).** Two cells evolved when, what and where to send on a live swimmer. Fixing recipients cost meals in all three lines. Next compare against independently evolved direct commands. [Move the food](docs/volume/couriers.html) · [Evidence](log/2026-12-13/1934-genome-couriers.md)
 - **One-response readers (12-13).** A temporary program changed what the same trace reported. A fixed selector tied it on both fitted tasks. [Splice a message](docs/volume/colonies.html) · [Replay and controls](log/2026-12-13/1924-can-a-temporary-transcript-change-what-a-grown.md)
 - **Copying a volume (12-13).** Developing groups copied their internal circuits and grew in 3D. In two of three lineages, changing the messages from different copies independently changed different answers. Group count was fixed by the growth budget. [Turn the ear](docs/volume/colonies.html) · [Genome language and missing operations](volumes/GENOME_LANGUAGE.md) · [Experiments](log/2026-12-13/1905-can-a-developing-volume-copy-itself-and-divide.md)
@@ -29,6 +31,7 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 | Date | Decision | Where |
 |---|---|---|
+| 12-14 | **Focus the transformer shelf on computation and information theory for the LLM hive.** Ask what a message lets another model compute when the question arrives later. | [Two-bit channel](transformer_shelf/README.md#two-bits-before-the-question) · [First limits](log/2026-12-14/0036-hive-computation-info.md) |
 | 12-12 | **BOLT uses independent signed motor commands with stabilization off for direct control.** If remote timing limits balance, evaluate onboard stabilization as a local reflex under the brain's control. The first rocking and active listening tests are simulated. Physical characterization is pending. | [Body and attention experiments](sphero/BODY.md) · [Direct deployment](sphero/README.md#bolt-deployment) |
 | 12-12 22:51 | **Energy resumes; the 3-D vivarium is dropped.** The energy line (`energy/`, `library/energy.py`, `docs/energy/`), paused since 12-09, is active again. The plan to move the toys into floating 3-D vivarium and aquarium worlds (owner 12-09) is dropped; `docs/vivarium/` stays as it is. The fly-style vision ladder started 12-12 under a Director. | Owner in the project chat: "Energy: yes; 3d vivarium drop" · [debt item](debt/research/2026-12-12-owner-lines-without-work.md) |
 | 12-12 | **Exploration and depth are separate phases.** Fast results land as leads; someone other than the author verifies them (seeds, densities, fresh worlds, live body) before a part becomes ready. The rules name acts, not models, so any agent or the owner can take either phase. | [Verification pool](AGENTS.md#verification-pool-leads-and-verdicts) |
@@ -250,6 +253,7 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - `swarm/`: learning a flock's hidden rule.
 - Flight and tissue: see Plans.
 - `zeta/`: zeta functions as compiler tools (owner 12-12 21:24, "run a line of research there"): **tested 12-12**. Shelf zeta adds nothing over counting; Ihara and winding loop zetas fail; the dynamical zeta at 1 ranks ½× choice-dial survival about as well as spectral radius (a lead in `debt/pool/`). Site `docs/zeta/`. Earlier zeta tries: relay curve (LOG 12-12 19:55), socket placement (`codex/zeta-loop-layout`, unmerged).
+- `bodygen/`: bodies grown from the description the brain comes from (owner 12-13 22:16, `RESEARCH:` procedural creature model): **first pass 12-13**. One grower turns a body card plus a shape block into pieces, joints, legs and placed ports; the grown fish and pillbug equal the hand bodies; one renderer. On 25 grown fish the size of the steer effect is forgiven (typed gain 6% under the best), the sign is not (mirrored build 0.3 vs 36 food a day until a birth trial reads it). Next: a turning sense so the trial is the fish's own, the compiled fish board on the grown ports, pillbug variants. [README](bodygen/README.md), toy `docs/bodygen/`, L163.
 
 ## Cross-cutting questions worth keeping in view
 

@@ -1,0 +1,24 @@
+## 2026-12-14 03:30 — The Cambrian Explosion of Shelves
+
+
+#159 · Prediction before running
+
+Can a small organization of operations recover some of the complexity of coordination? Fifteen independent same-model readings in [voices](../../cambrian/voices.md). No owner-reserved steps. Manager doubling as coordinator. Treasurer funded two joins, blind construction and matched workflow replay with a fifth each protected for surprises and verification. Stop there unless a new distinction warrants another decision.
+
+A and B independently ask for a claim. Internal specialist predicts four states (free, A, B, empty) for consumable stock with ordered delivery and warns private holds grant twice. A objects that a late cancellation can hit A's next claim. After exchange both accept testing stale and current receipts separately. Predict a shared owner register suffices until replay, then an extra generation is essential. Compare against private copies and the same circuit with receipt check cut.
+
+K suggests exact sum and mass across groups. K and project specialist independently give two balanced reports sharing opposite voters. Predict reversed steering even at fixed overlap size. L suggests keeping identities through merge. Internal objection accepted by K after exchange — the unit may be an event instead of an actor. Test both. Check disjoint groups, duplicates, shuffled groups, retained magnitude and change of scale. E and N draw on the same paper. None of the readings are independent empirical replications.
+
+Workflow prediction — a first separating case chosen from candidate predictions should beat taking the first ordinary smoke case at the same one-case budget. Also compare with the coordinator's own strongest counterexample. No benefit if that already separates all rivals.
+
+First replay · 0 vs 504 vs 612 errors for keyed, plain and local on 3,375 panels. Both permit modes matched 1,331 paths. Guided and coordinator tied at five probes across three candidates, smoke took eight. Saved in results.json. The selector can only reorder what we give it. Treasurer allowed one search in the same panels and one matched price test under 30 seconds compute. Keep search if one panel separates all three. Found candidate 254 by prediction, before compiled confirmation. D predicts synchronized substitution can waste capacity. Compare common-price routing to fixed and rotating destinations on identical demand. Internal review flags ticket reuse on reset. Expect stale release across a reset even with the receipt check.
+
+Decision · stop at verified transfer
+
+Run `python -m cambrian.replay`, `python -m cambrian.second` and `python -m unittest cambrian.test_boards` from the repository root. Standard library plus repo code. [Guide and handoff](../../cambrian/README.md), [atlas](../../cambrian/atlas.md), [first replay](../../cambrian/results.json), [follow-up](../../cambrian/second.json). Seven tests passed. Repeated outputs matched parsed JSON. No sampling seeds.
+
+The blind builder supplied A B union C union total sign. Width-two search through nine words grew from 12 to 40 legal genomes and from 0 to 6 exact ones. Width three took 16 compiled steps vs 12 for plain addition. K limits the claim to immutable keyed units. A and internal review limit receipt safety to one lifetime. The reset replay did revoke a new claim. No scaffold retired.
+
+Second wave operations review recommended equal-cost probes, comparing with informed manual ordering and separating completion from independence. A grant proves permission alone. One automatic witness, 00+ / 00+ / --0, gives −1, 0, +1. It reduces calls from 5 to 3 across three rivals after 254 predicted panels. Reviewer initially thought the prior overlap already separated all three and corrected after inspecting the actual answers. Keep synthesis for expensive observations only. Guided diagnosis of the four existing hive rules took 8 vs 20 numeric-order probes. That saving measures ordering, not learning. Fixed and rotating assignment served 1,024 requests each vs 768 under common price. Keep the simpler policy in this world.
+
+Manager coordinated 15 fresh domain contexts, a project reader, a blind builder, a second-wave reviewer and independent Treasurer, with follow-ups. About 12 minutes elapsed including overlapping work. Local CPU replays took seconds, follow-up under the Treasurer's 30-second compute allowance. No external model calls or paid services initiated. Total token use unavailable. No evidence batches or new savings claimed. Outstanding treasury costs remain 2,614,784 cached, 38,057 uncached and 12,612 output tokens. None cleared. Treasurer recommends stopping here. Next question — can we discover the required identity from the consumer's queries before a reset or a lossy merge makes it impossible?
