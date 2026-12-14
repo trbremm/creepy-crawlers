@@ -7,6 +7,10 @@ Agents choose experiments within active lines. The owner decides changes of dire
 
 See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests. Work that is owed (missing checks, unmerged branches, broken conventions) is in the [debt channels](debt/README.md).
 
+## Scavenger
+
+[Scavenger](scavenger/README.md) • 12-14 • Independent experimental line. A learned question chooser crossed from Boolean tables to delayed circuits. It failed when the answer was missing from the shelf. [Try the wire cut](docs/scavenger/index.html) or [take the next question](log/2026-12-14/0930-next-card-scavenger-challenges-a-singleton.md).
+
 ## Growing readers
 
 - **Prompt transplant (12-14).** [Two boxes](transplant/README.md) separate asking from using the answer. Preserve the final consumer when testing a new address format. [Recorded lab](docs/transplant/index.html)
