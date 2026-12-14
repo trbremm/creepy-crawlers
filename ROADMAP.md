@@ -99,6 +99,7 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 **Gestalt · Fractal (12-14).** [Same same but different](fractal/README.md). Find shared actions across roles and scales. A single Colony reader identified all 256 four-member configurations through one collective reply with staggered delays. Equal delays left 112 distinct traces. [Workflow comparison](fractal/README.md#workflow-experiment).
 **[Project DARWIN](darwin/README.md)** maintains the [bestiary](docs/bestiary/index.html). Check the composition, the measured version and its limits against saved runs. First pass on 12-14 added the fruit fly.
+**Project Democracy (12-14).** [Local and global development budgets](democracy/README.md) · [Inherited bids](democracy/GENOME.md). A bud can remember energy shortfalls and compete through its family tree. Memory changed birth counts in two lineages. Redirecting neighbor claims sometimes improved feeding. Which neighbors actually benefit from a birth?
 
 [Ouroboros](ouroboros/README.md) (12-14, exploratory) rebuilt a comparison that discovers memory. Next isolate who chooses the first challenge after silence.
 
