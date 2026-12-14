@@ -1,0 +1,5 @@
+## 2026-12-14 11:53 — Democracy deficit memory changes which cell divides
+
+node democracy/deficit.cjs. With equal present energy, history swaps reversed parent 0 to 1, elapsed time gave 0 twice. Incoming claim exchange alone gave 1 then 0. Of 64 mutated genomes each, 59,55,60 retained the deficit switch. All 29395 full occupied ticks matched flat arbitration. Compared with elapsed time, birth counts changed on 0,100,91 of 128 trajectories per lineage. Rotating received claims changed 0,24,21 and raised meals on 29 from 136 to 151. See [trial table and interpretation](../../democracy/GENOME.md). The inherited signal affects development. Benefit to the sender remains unproven.
+
+python -B -m democracy.verify matched all six snapshots after sharing the allocation function and reducing along living parent links. Prior genomes retain their summaries. Optional locus in volumes/claims.cjs and volumes/genome_buds.cjs. No change to deployment. Next fork at a contested birth to check downstream benefit.

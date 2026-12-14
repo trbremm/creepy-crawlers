@@ -1,0 +1,1813 @@
+{
+  "full": {
+    "completed": 2,
+    "misses": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "first": [
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": -3
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": -1
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": 0
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 1,
+            "score": -1
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 1,
+            "support": 2,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 1,
+            "support": 1,
+            "score": 2
+          }
+        ],
+        "winner": "together",
+        "buy": [],
+        "cash": 1,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 2,
+            "support": 1,
+            "score": 3
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 2,
+            "support": 2,
+            "score": 5
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 2,
+            "support": 1,
+            "score": 6
+          }
+        ],
+        "winner": "together",
+        "buy": [
+          "check",
+          "share"
+        ],
+        "cash": 0,
+        "owned": [
+          "check",
+          "play",
+          "share"
+        ],
+        "compiled": [
+          "play",
+          "together"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 3,
+            "support": 1,
+            "score": 3
+          },
+          {
+            "id": "investigate",
+            "price": 2,
+            "delay": 3,
+            "support": 1,
+            "score": 6
+          }
+        ],
+        "winner": "investigate",
+        "buy": [],
+        "cash": 1,
+        "owned": [
+          "check",
+          "play",
+          "share"
+        ],
+        "compiled": [
+          "play",
+          "together"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 4,
+            "support": 1,
+            "score": 7
+          },
+          {
+            "id": "investigate",
+            "price": 2,
+            "delay": 4,
+            "support": 1,
+            "score": 10
+          }
+        ],
+        "winner": "investigate",
+        "buy": [
+          "report"
+        ],
+        "cash": 0,
+        "owned": [
+          "check",
+          "play",
+          "report",
+          "share"
+        ],
+        "compiled": [
+          "investigate",
+          "play",
+          "together"
+        ]
+      }
+    ],
+    "split": [
+      {
+        "grant": 4,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": 3
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": 3
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": 2
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [],
+        "cash": 4,
+        "owned": [],
+        "compiled": []
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 1,
+            "score": 7
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 1,
+            "support": 2,
+            "score": 5
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 1,
+            "support": 0,
+            "score": 3
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 1,
+            "support": 1,
+            "score": 4
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [
+          "curiosity_review",
+          "developmental_reader",
+          "information_value",
+          "report"
+        ],
+        "cash": 0,
+        "owned": [
+          "curiosity_review",
+          "developmental_reader",
+          "information_value",
+          "report"
+        ],
+        "compiled": [
+          "curiosity"
+        ]
+      }
+    ],
+    "repeat": null,
+    "plays": 6,
+    "history": [
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 0,
+            "score": -11
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 0,
+            "score": -9
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 2,
+            "support": 0,
+            "score": -7
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 3,
+            "support": 0,
+            "score": -5
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 4,
+            "support": 0,
+            "score": -3
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 5,
+            "support": 0,
+            "score": -1
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 6,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [],
+        "cash": 1,
+        "owned": [],
+        "compiled": []
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 7,
+            "support": 0,
+            "score": 5
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 1,
+            "support": 0,
+            "score": 3
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [],
+        "cash": 2,
+        "owned": [],
+        "compiled": []
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 8,
+            "support": 0,
+            "score": 9
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 2,
+            "support": 0,
+            "score": 5
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [],
+        "cash": 3,
+        "owned": [],
+        "compiled": []
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 9,
+            "support": 0,
+            "score": 13
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 3,
+            "support": 0,
+            "score": 7
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [],
+        "cash": 4,
+        "owned": [],
+        "compiled": []
+      }
+    ]
+  },
+  "silent": {
+    "completed": 0,
+    "misses": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5
+      ]
+    ],
+    "first": [
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": -11
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": -3
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": -1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": -2
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 1,
+            "score": -9
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 1,
+            "support": 2,
+            "score": -1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 1,
+            "support": 1,
+            "score": 0
+          }
+        ],
+        "winner": "together",
+        "buy": [],
+        "cash": 1,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 2,
+            "support": 1,
+            "score": -5
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 2,
+            "support": 2,
+            "score": 3
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 2,
+            "support": 1,
+            "score": 4
+          }
+        ],
+        "winner": "together",
+        "buy": [
+          "check",
+          "share"
+        ],
+        "cash": 0,
+        "owned": [
+          "check",
+          "play",
+          "share"
+        ],
+        "compiled": [
+          "play",
+          "together"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 3,
+            "support": 1,
+            "score": -5
+          },
+          {
+            "id": "investigate",
+            "price": 2,
+            "delay": 3,
+            "support": 1,
+            "score": 4
+          }
+        ],
+        "winner": "investigate",
+        "buy": [],
+        "cash": 1,
+        "owned": [
+          "check",
+          "play",
+          "share"
+        ],
+        "compiled": [
+          "play",
+          "together"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 4,
+            "support": 1,
+            "score": -1
+          },
+          {
+            "id": "investigate",
+            "price": 2,
+            "delay": 4,
+            "support": 1,
+            "score": 8
+          }
+        ],
+        "winner": "investigate",
+        "buy": [
+          "report"
+        ],
+        "cash": 0,
+        "owned": [
+          "check",
+          "play",
+          "report",
+          "share"
+        ],
+        "compiled": [
+          "investigate",
+          "play",
+          "together"
+        ]
+      }
+    ],
+    "split": [
+      {
+        "grant": 4,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": -5
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": 1
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": -1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": 0
+          }
+        ],
+        "winner": "investigate",
+        "buy": [
+          "check",
+          "report"
+        ],
+        "cash": 1,
+        "owned": [
+          "check",
+          "report"
+        ],
+        "compiled": [
+          "investigate"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 3,
+            "delay": 1,
+            "support": 0,
+            "score": -3
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 1,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 1,
+            "delay": 1,
+            "support": 0,
+            "score": 1
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 1,
+        "owned": [
+          "check",
+          "play",
+          "report"
+        ],
+        "compiled": [
+          "investigate",
+          "play"
+        ]
+      }
+    ],
+    "repeat": null,
+    "plays": 6
+  },
+  "alone": {
+    "completed": 2,
+    "misses": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "first": [
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": -5
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": -5
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": -2
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 1,
+            "score": -3
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 1,
+            "support": 2,
+            "score": -3
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 1,
+            "support": 1,
+            "score": 0
+          }
+        ],
+        "winner": "together",
+        "buy": [],
+        "cash": 1,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 2,
+            "support": 1,
+            "score": 1
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 2,
+            "support": 2,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 2,
+            "support": 1,
+            "score": 4
+          }
+        ],
+        "winner": "together",
+        "buy": [
+          "check",
+          "share"
+        ],
+        "cash": 0,
+        "owned": [
+          "check",
+          "play",
+          "share"
+        ],
+        "compiled": [
+          "play",
+          "together"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 3,
+            "support": 1,
+            "score": 1
+          },
+          {
+            "id": "investigate",
+            "price": 2,
+            "delay": 3,
+            "support": 1,
+            "score": 4
+          }
+        ],
+        "winner": "investigate",
+        "buy": [],
+        "cash": 1,
+        "owned": [
+          "check",
+          "play",
+          "share"
+        ],
+        "compiled": [
+          "play",
+          "together"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 4,
+            "support": 1,
+            "score": 5
+          },
+          {
+            "id": "investigate",
+            "price": 2,
+            "delay": 4,
+            "support": 1,
+            "score": 8
+          }
+        ],
+        "winner": "investigate",
+        "buy": [
+          "report"
+        ],
+        "cash": 0,
+        "owned": [
+          "check",
+          "play",
+          "report",
+          "share"
+        ],
+        "compiled": [
+          "investigate",
+          "play",
+          "together"
+        ]
+      }
+    ],
+    "split": [
+      {
+        "grant": 4,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": 1
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": -1
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": 0
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [],
+        "cash": 4,
+        "owned": [],
+        "compiled": []
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 1,
+            "score": 5
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 1,
+            "support": 2,
+            "score": 1
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 1,
+            "support": 0,
+            "score": 3
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 1,
+            "support": 1,
+            "score": 2
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [
+          "curiosity_review",
+          "developmental_reader",
+          "information_value",
+          "report"
+        ],
+        "cash": 0,
+        "owned": [
+          "curiosity_review",
+          "developmental_reader",
+          "information_value",
+          "report"
+        ],
+        "compiled": [
+          "curiosity"
+        ]
+      }
+    ],
+    "repeat": null,
+    "plays": 6
+  },
+  "no_wait": {
+    "completed": 2,
+    "misses": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "first": [
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": -3
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": -1
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": 0
+          }
+        ],
+        "winner": "play",
+        "buy": [
+          "play"
+        ],
+        "cash": 0,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 1,
+            "score": -3
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 1,
+            "support": 2,
+            "score": -1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 1,
+            "support": 1,
+            "score": 0
+          }
+        ],
+        "winner": "together",
+        "buy": [],
+        "cash": 1,
+        "owned": [
+          "play"
+        ],
+        "compiled": [
+          "play"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 2,
+            "support": 1,
+            "score": -1
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 2,
+            "support": 2,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 2,
+            "support": 1,
+            "score": 2
+          }
+        ],
+        "winner": "together",
+        "buy": [
+          "check",
+          "share"
+        ],
+        "cash": 0,
+        "owned": [
+          "check",
+          "play",
+          "share"
+        ],
+        "compiled": [
+          "play",
+          "together"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 3,
+            "support": 1,
+            "score": -3
+          },
+          {
+            "id": "investigate",
+            "price": 2,
+            "delay": 3,
+            "support": 1,
+            "score": 0
+          }
+        ],
+        "winner": "investigate",
+        "buy": [],
+        "cash": 1,
+        "owned": [
+          "check",
+          "play",
+          "share"
+        ],
+        "compiled": [
+          "play",
+          "together"
+        ]
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 4,
+            "support": 1,
+            "score": -1
+          },
+          {
+            "id": "investigate",
+            "price": 2,
+            "delay": 4,
+            "support": 1,
+            "score": 2
+          }
+        ],
+        "winner": "investigate",
+        "buy": [
+          "report"
+        ],
+        "cash": 0,
+        "owned": [
+          "check",
+          "play",
+          "report",
+          "share"
+        ],
+        "compiled": [
+          "investigate",
+          "play",
+          "together"
+        ]
+      }
+    ],
+    "split": [
+      {
+        "grant": 4,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": 3
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": 3
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": 2
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [],
+        "cash": 4,
+        "owned": [],
+        "compiled": []
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 1,
+            "score": 5
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 1,
+            "support": 2,
+            "score": 3
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 1,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 1,
+            "support": 1,
+            "score": 2
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [
+          "curiosity_review",
+          "developmental_reader",
+          "information_value",
+          "report"
+        ],
+        "cash": 0,
+        "owned": [
+          "curiosity_review",
+          "developmental_reader",
+          "information_value",
+          "report"
+        ],
+        "compiled": [
+          "curiosity"
+        ]
+      }
+    ],
+    "repeat": null,
+    "plays": 10
+  },
+  "no_shortfall": {
+    "completed": 16,
+    "misses": [],
+    "split": [
+      {
+        "grant": 4,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 0,
+            "support": 1,
+            "score": 5
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 0,
+            "support": 2,
+            "score": 3
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 0,
+            "support": 0,
+            "score": 1
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 0,
+            "support": 1,
+            "score": 2
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [],
+        "cash": 4,
+        "owned": [],
+        "compiled": []
+      },
+      {
+        "grant": 1,
+        "bids": [
+          {
+            "id": "curiosity",
+            "price": 5,
+            "delay": 1,
+            "support": 1,
+            "score": 7
+          },
+          {
+            "id": "investigate",
+            "price": 3,
+            "delay": 1,
+            "support": 2,
+            "score": 5
+          },
+          {
+            "id": "play",
+            "price": 1,
+            "delay": 1,
+            "support": 0,
+            "score": 3
+          },
+          {
+            "id": "together",
+            "price": 2,
+            "delay": 1,
+            "support": 1,
+            "score": 4
+          }
+        ],
+        "winner": "curiosity",
+        "buy": [
+          "curiosity_review",
+          "developmental_reader",
+          "information_value",
+          "report"
+        ],
+        "cash": 0,
+        "owned": [
+          "curiosity_review",
+          "developmental_reader",
+          "information_value",
+          "report"
+        ],
+        "compiled": [
+          "curiosity"
+        ]
+      }
+    ],
+    "repeat": 7,
+    "plays": 5
+  }
+}

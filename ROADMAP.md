@@ -87,6 +87,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 ## Lines of work
 
+**Project Democracy (12-14).** [Local and global development budgets](democracy/README.md) · [Inherited bids](democracy/GENOME.md). A bud can remember energy shortfalls and compete through its family tree. Memory changed birth counts in two lineages. Redirecting neighbor claims sometimes improved feeding. Which neighbors actually benefit from a birth?
+
 [Ouroboros](ouroboros/README.md) (12-14, exploratory) rebuilt a comparison that discovers memory. Next isolate who chooses the first challenge after silence.
 
 ### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
