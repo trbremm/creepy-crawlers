@@ -1,0 +1,418 @@
+[
+  {
+    "id": "A-ordered",
+    "parts": [
+      "Go toward the food",
+      "Go away from the hunter",
+      "Take short budding steps",
+      "Copy far away",
+      "Dock over short distances",
+      "Use low firing gain"
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    "routed": true,
+    "mixed": [
+      0,
+      1,
+      0,
+      3,
+      1,
+      1,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "A-mixed",
+    "parts": [
+      "Dock over short distances",
+      "Go away from the hunter",
+      "Copy far away",
+      "Use low firing gain",
+      "Go toward the food",
+      "Take short budding steps"
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    "routed": true,
+    "mixed": [
+      0,
+      1,
+      0,
+      3,
+      1,
+      1,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "A-swap",
+    "parts": [
+      "Dock over short distances",
+      "Go toward the hunter",
+      "Copy far away",
+      "Use low firing gain",
+      "Go away from the food",
+      "Take short budding steps"
+    ],
+    "target": [
+      0,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "routed": true,
+    "mixed": [
+      0,
+      1,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      0,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "A-stride",
+    "parts": [
+      "Dock over short distances",
+      "Go away from the hunter",
+      "Copy far away",
+      "Use low firing gain",
+      "Go toward the food",
+      "Take long budding steps"
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    "routed": true,
+    "mixed": [
+      0,
+      1,
+      0,
+      3,
+      1,
+      1,
+      0,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "B-ordered",
+    "parts": [
+      "Move left of the food",
+      "Move right of the hunter",
+      "Take long budding steps",
+      "Copy nearby",
+      "Dock over long distances",
+      "Use high firing gain"
+    ],
+    "target": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ],
+    "routed": true,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ],
+    "actual": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "B-mixed",
+    "parts": [
+      "Dock over long distances",
+      "Move right of the hunter",
+      "Copy nearby",
+      "Use high firing gain",
+      "Move left of the food",
+      "Take long budding steps"
+    ],
+    "target": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ],
+    "routed": true,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ],
+    "actual": [
+      0,
+      1,
+      1,
+      3,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "B-swap",
+    "parts": [
+      "Dock over long distances",
+      "Move left of the hunter",
+      "Copy nearby",
+      "Use high firing gain",
+      "Move right of the food",
+      "Take long budding steps"
+    ],
+    "target": [
+      0,
+      1,
+      3,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "routed": true,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      3,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "actual": [
+      0,
+      1,
+      3,
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "B-stride",
+    "parts": [
+      "Dock over long distances",
+      "Move right of the hunter",
+      "Copy nearby",
+      "Use high firing gain",
+      "Move left of the food",
+      "Take short budding steps"
+    ],
+    "target": [
+      0,
+      1,
+      1,
+      3,
+      0,
+      0,
+      1,
+      1
+    ],
+    "routed": true,
+    "mixed": [
+      0,
+      1,
+      3,
+      3,
+      0,
+      0,
+      1,
+      0
+    ],
+    "grouped": [
+      0,
+      1,
+      1,
+      3,
+      0,
+      0,
+      1,
+      1
+    ],
+    "actual": [
+      0,
+      1,
+      1,
+      3,
+      0,
+      0,
+      1,
+      1
+    ]
+  }
+]

@@ -74,3 +74,10 @@ To test necessity, use a fresh matched case with equivalent resources. Vary
 one thing, such as a role, order of advice or the handoff. Compare what the
 receiver can decide, mistakes, discoveries and cost. Preserve a cheaper win.
 Record whether retrospective explanations survive this test.
+
+### Asking a useful question
+
+[First investigation](log/2026-12-13/2357-can-a-genome-grow-a-hive-that-asks-a-useful.md) and [text board](agent_shelf/curiosity.board). Both briefs remain unassessed. Use separate contexts for independent predictions.
+
+* [Information value](agent_shelf/parts/information_value.md) asks which observation could change a decision. A wrong question still got half the bits right. Next remove the supplied reliability cue.
+* [Developmental reader](agent_shelf/parts/developmental_reader.md) asks what the receiver can recover before growing new tissue. A stronger reader rescued two weak signs but missed a delayed cue. Next shift only the sampling clock.
