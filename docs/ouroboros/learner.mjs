@@ -54,7 +54,7 @@ function grow(table) {
   return cells
 }
 
-export function discover(ask,arm='child',depth=2,part=mirror(original)) {
+export function discover(ask,arm='child',depth=2,part=mirror(original),prefix="") {
   const events=[], samples=new Map(), trace=[]
   const suffixes=['0','1'], reps=[]
   let rows=[], calls=0
@@ -81,6 +81,7 @@ export function discover(ask,arm='child',depth=2,part=mirror(original)) {
   const histories=['']
   for(let i=0;i<depth;i++) for(const h of histories.filter(h=>h.length===i))
     for(const x of bits) histories.push(h+x)
+  for(let n=depth+1;n<=prefix.length;n++) histories.push(prefix.slice(0,n))
   // Include successors so an apparent merge can contradict its own next move.
   for(let round=0;round<32;round++) {
     const border=[...new Set([...histories,...histories.flatMap(h=>bits.map(x=>h+x))])]
@@ -131,3 +132,4 @@ export function execute(cells,word,damage=false) {
   }
   return out
 }
+
