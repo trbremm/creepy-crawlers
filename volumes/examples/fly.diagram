@@ -1,0 +1,12 @@
+fly
+part flight eye flow tilt halt height vz heading yawRate
+    eye flow -> A -> lean
+    lean~ tilt -> A -> level
+    level~ halt -> A -> steady
+    height vz -> A -> climb
+    heading yawRate -> A -> turn
+    lean => lean
+    level => level
+    steady => steady
+    climb => climb
+    turn => turn

@@ -1,0 +1,331 @@
+{
+  "A B C": {
+    "classes": 12,
+    "fixed": [
+      178,
+      178
+    ],
+    "local": {
+      "calls": {
+        "4": 34,
+        "3": 14
+      },
+      "total": 178,
+      "outcomes": {
+        "exact": 48
+      },
+      "first": null
+    },
+    "transfer": {
+      "calls": {
+        "4": 34,
+        "3": 14
+      },
+      "total": 178,
+      "outcomes": {
+        "exact": 48
+      },
+      "first": null
+    },
+    "rotated": {
+      "calls": {
+        "3": 23,
+        "2": 9,
+        "4": 16
+      },
+      "total": 151,
+      "outcomes": {
+        "exact": 29,
+        "unknown": 9,
+        "wrong": 10
+      },
+      "first": [
+        [
+          [
+            "A",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "B",
+            0
+          ]
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        null
+      ]
+    },
+    "holdout": {
+      "calls": 176,
+      "silent": 2
+    },
+    "both_or_none": 192
+  },
+  "red blue green": {
+    "classes": 7,
+    "fixed": [
+      159,
+      187
+    ],
+    "local": {
+      "calls": {
+        "3": 34,
+        "4": 14
+      },
+      "total": 158,
+      "outcomes": {
+        "exact": 48
+      },
+      "first": null
+    },
+    "transfer": {
+      "calls": {
+        "3": 29,
+        "4": 19
+      },
+      "total": 163,
+      "outcomes": {
+        "exact": 33,
+        "wrong": 15
+      },
+      "first": [
+        [
+          [
+            "blue",
+            0
+          ],
+          [
+            "green",
+            0
+          ],
+          [
+            "red",
+            0
+          ]
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "rotated": {
+      "calls": {
+        "4": 29,
+        "2": 19
+      },
+      "total": 154,
+      "outcomes": {
+        "exact": 42,
+        "wrong": 6
+      },
+      "first": [
+        [
+          [
+            "blue",
+            1
+          ],
+          [
+            "green",
+            0
+          ],
+          [
+            "red",
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "holdout": {
+      "calls": 163,
+      "fallback": 2
+    },
+    "both_or_none": 192
+  },
+  "claim trace noise": {
+    "classes": 6,
+    "fixed": [
+      146,
+      146
+    ],
+    "local": {
+      "calls": {
+        "2": 23,
+        "4": 25
+      },
+      "total": 146,
+      "outcomes": {
+        "exact": 48
+      },
+      "first": null
+    },
+    "transfer": {
+      "calls": {
+        "4": 23,
+        "3": 25
+      },
+      "total": 167,
+      "outcomes": {
+        "exact": 40,
+        "wrong": 8
+      },
+      "first": [
+        [
+          [
+            "noise",
+            1
+          ],
+          [
+            "trace",
+            0
+          ],
+          [
+            "claim",
+            0
+          ]
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "rotated": {
+      "calls": {
+        "4": 23,
+        "3": 25
+      },
+      "total": 167,
+      "outcomes": {
+        "exact": 40,
+        "wrong": 8
+      },
+      "first": [
+        [
+          [
+            "noise",
+            1
+          ],
+          [
+            "trace",
+            0
+          ],
+          [
+            "claim",
+            0
+          ]
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "holdout": {
+      "calls": 145,
+      "silent": 1
+    },
+    "both_or_none": 146
+  },
+  "pooled": {
+    "classes": 14,
+    "fixed": [
+      567,
+      567
+    ],
+    "local": {
+      "calls": {
+        "4": 135,
+        "3": 9
+      },
+      "total": 567,
+      "outcomes": {
+        "exact": 144
+      },
+      "first": null
+    },
+    "transfer": {
+      "calls": {
+        "4": 76,
+        "3": 68
+      },
+      "total": 508,
+      "outcomes": {
+        "exact": 121,
+        "wrong": 23
+      },
+      "first": [
+        [
+          [
+            "blue",
+            0
+          ],
+          [
+            "green",
+            0
+          ],
+          [
+            "red",
+            0
+          ]
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ]
+    }
+  }
+}
