@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can grow here? · Creepy Crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1210px,94%);margin:18px auto 80px}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.03em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,4.4vw,60px)} h2{font-size:26px;margin:6px 0 12px}
+small,.tag{font-weight:700;color:var(--acc);letter-spacing:.13em;font-size:12px;text-transform:uppercase}
+p{margin:7px 0 12px} .muted,summary{color:var(--dim);font-size:14px}
+.stage{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;align-items:start}
+.view{position:sticky;top:10px}
+#plate{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--wood)}
+canvas{display:block;width:100%;height:auto}
+button,select,input,textarea{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 11px;max-width:100%}
+button,select,summary{cursor:pointer} button:hover,select:hover{border-color:var(--acc)}
+[aria-pressed=true],.primary{background:var(--ink);color:var(--bg)}
+textarea,pre{font:14px/1.45 Consolas,monospace;width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+textarea{resize:vertical} pre{max-height:330px;overflow:auto}
+section{padding:18px 0;border-top:1px solid var(--line)}
+section:first-child{padding-top:0;border:0}
+.row{margin:10px 0} label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.part{display:flex;gap:8px;align-items:center;border-bottom:1px dotted var(--line);padding:6px 0}
+.part button{font-size:14px;padding:5px 9px}.part span{flex:1;overflow-wrap:anywhere}
+.part input{accent-color:var(--acc);width:18px;height:18px}
+#count{font: bold 23px Georgia;color:var(--acc)}
+details{margin:12px 0} summary{font-weight:600}
+#diagnostic,#error{color:var(--ember);overflow-wrap:anywhere}
+#tick{margin-left:auto} #hint{max-width:64ch}
+@media(max-width:850px){.stage{display:block}.view{position:static}aside{margin-top:24px}header{gap:16px}}
+</style></head><body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<main>
+<header><div><small>Creepy Crawlers &nbsp; / &nbsp; Genome lab</small><h1>What can grow here?</h1></div>
+<div class="row" id="tabs"><button>Signs</button><button>Follow links</button><button>Registers</button><button>Crossings</button><button>Silence</button></div></header>
+<div class="stage">
+<div class="view">
+<div id="plate"><canvas width="1440" height="920" id="board" aria-label="Organism growing from inputs on the left to its answer on the right"></canvas></div>
+<div id="signals" class="row"></div>
+<div id="copies" hidden><label>Grow copies <input type="range" min="1" max="8" value="2" id="depth"><output id="number"></output></label></div>
+<div class="row"><button id="step" class="primary">Next tick</button><button id="reset">Clear memory</button><strong id="tick" aria-live="polite"></strong></div>
+<div class="row"><button id="discover">Discover memory &amp; fold</button><button id="lag" hidden>Add one tick of delay</button><b id="state"></b></div>
+<div id="finding" aria-live="polite"></div>
+<details id="audit" hidden><summary>Which futures separated the histories?</summary><pre id="witnesses"></pre></details>
+<p id="hint"></p><p id="diagnostic" role="status"></p>
+<details><summary>Inspect each gene and its last transition</summary><pre id="trace"></pre></details>
+</div>
+<aside>
+<section><small>01 &nbsp; The shelf</small><h2>Which parts exist?</h2>
+<p class="muted">Untick a part to remove it. Edit a rule or add your own. Each change grows the genome again from tick one.</p>
+<div id="parts"></div>
+<div class="row"><button id="new">+ Add part</button><button id="restore">Restore shelf</button></div>
+<details id="editor"><summary>Part definition</summary>
+<p class="muted">Give the part a unique id. The table follows the domain order below, last port changing fastest. For memory use one block per state with [value, next state] rows.</p>
+<pre id="domains"></pre><textarea id="part" rows="9" aria-label="Part JSON"></textarea>
+<button id="save">Apply part</button></details>
+<p id="error" role="alert"></p>
+</section>
+<section><small>02 &nbsp; The language</small><h2>What can you say?</h2>
+<div id="count"></div><p class="muted">Typed trees up to two calls deep, counting different spellings even when they agree.</p>
+<label id="browse">Try a tree <select id="trees"></select></label>
+<pre id="grammar"></pre>
+<details><summary>Generated writing guide</summary><pre id="guide"></pre></details>
+<button id="download">Save language &amp; rules</button>
+</section>
+<section><small>03 &nbsp; The genome</small><h2>Grow a different answer</h2>
+<textarea id="genome" rows="4" aria-label="Genome JSON"></textarea>
+<div class="row"><button class="primary" id="grow">Grow</button><button id="swap">Swap first two branches</button><button id="witness">Find any tree</button></div>
+<label>Local edits <select id="mutations"></select></label>
+<div class="row"><button id="fold">Fold into a part</button><button id="open">Unfold root</button></div>
+<p class="muted">Simple folding saves a snapshot of a memoryless tree. Discover memory tests a stateful tree and checks every reachable transition before saving. Unfold it to edit its branches.</p>
+<details><summary>Replace the whole shelf with JSON</summary><textarea id="raw" rows="12" aria-label="Shelf JSON"></textarea><button id="import">Load shelf</button></details>
+</section>
+</aside></div></main>
+<script src="../style/pyro.js"></script><script src="core.js"></script><script src="fold.js"></script>
+<script src="samples.js"></script><script src="silence.js"></script><script src="memory.js"></script><script src="play.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script></body></html>
