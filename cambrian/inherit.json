@@ -1,0 +1,386 @@
+{
+  "preparation": 2946,
+  "predictions": 10912,
+  "behaviors": 11,
+  "useful": [
+    "AAA",
+    "ABC",
+    "ABD",
+    "ACD",
+    "BCD",
+    "AAAA",
+    "AABC",
+    "AABD",
+    "AACD",
+    "ABCD",
+    "BBCD"
+  ],
+  "fixed": [
+    "ABC",
+    "ABD",
+    "ACD",
+    "AAAA",
+    "ABCD"
+  ],
+  "cost": {
+    "adaptive": 66,
+    "best": [
+      66,
+      [
+        "ABCD",
+        "AABC",
+        "AABD",
+        "ACD",
+        "AAAA"
+      ]
+    ],
+    "subsets": 2048
+  },
+  "unique": {
+    "adaptive": 39,
+    "best": [
+      40,
+      [
+        "ABC",
+        "ABD",
+        "ACD",
+        "AAAA",
+        "ABCD"
+      ]
+    ],
+    "subsets": 2048
+  },
+  "panel": {
+    "AAAA-3": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "AAAA-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "AAAB-3": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "AAAB-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "AABA-3": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "AABA-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "AABB-3": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "AABB-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "AABC-3": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AACD"
+      ],
+      "remaining": 1,
+      "first": "AABC-3",
+      "steps": 68,
+      "mismatch": null
+    },
+    "AABC-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABAA-3": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABAA-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABAB-3": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABAB-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABAC-3": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AAAA",
+        "AACD"
+      ],
+      "remaining": 1,
+      "first": "ABAC-3",
+      "steps": 68,
+      "mismatch": null
+    },
+    "ABAC-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABBA-3": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABBA-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABBB-3": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABBB-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABBC-3": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AAAA",
+        "AACD"
+      ],
+      "remaining": 1,
+      "first": "ABBC-3",
+      "steps": 68,
+      "mismatch": null
+    },
+    "ABBC-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABCA-3": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AACD"
+      ],
+      "remaining": 1,
+      "first": "ABCA-3",
+      "steps": 68,
+      "mismatch": null
+    },
+    "ABCA-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABCB-3": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AACD"
+      ],
+      "remaining": 1,
+      "first": "ABCB-3",
+      "steps": 68,
+      "mismatch": null
+    },
+    "ABCB-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABCC-3": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AAA",
+        "AACD"
+      ],
+      "remaining": 1,
+      "first": "ABCC-3",
+      "steps": 68,
+      "mismatch": null
+    },
+    "ABCC-4": {
+      "asked": [
+        "ABCD"
+      ],
+      "remaining": 22,
+      "first": "AAAA-3",
+      "steps": 5,
+      "mismatch": null
+    },
+    "ABCD-3": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AAA",
+        "AACD"
+      ],
+      "remaining": 1,
+      "first": "ABCD-3",
+      "steps": 104,
+      "mismatch": null
+    },
+    "ABCD-4": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AACD"
+      ],
+      "remaining": 1,
+      "first": "ABCD-4",
+      "steps": 140,
+      "mismatch": null
+    },
+    "deliveries-3": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AAA"
+      ],
+      "remaining": 1,
+      "first": "deliveries-3",
+      "steps": 32,
+      "mismatch": null
+    },
+    "deliveries-4": {
+      "asked": [
+        "ABCD",
+        "ABC",
+        "AABD",
+        "AAAA"
+      ],
+      "remaining": 1,
+      "first": "deliveries-4",
+      "steps": 41,
+      "mismatch": null
+    }
+  },
+  "outside": {
+    "asked": [
+      "ABCD"
+    ],
+    "remaining": 22,
+    "first": "AAAA-3",
+    "steps": 5,
+    "mismatch": "BAC"
+  }
+}

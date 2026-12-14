@@ -59,7 +59,7 @@ class Memory:
                      state="state.out", answer="answer.out")
 
 
-def learn(probe, depth=1):
+def learn(probe, depth=1, *, lessons=()):
     """Bounded-world observation table. No equivalence oracle. May not halt on infinite-state tasks."""
     data = {}
 
@@ -69,6 +69,12 @@ def learn(probe, depth=1):
         return data[word]
 
     access = [w for n in range(depth+1) for w in words(n)]
+    for lesson in lessons:
+        if any(c not in LETTERS for c in lesson):
+            raise ValueError(lesson)
+        for i in range(depth+1, len(lesson)+1):
+            if lesson[:i] not in access:
+                access.append(lesson[:i])
     tests = [""]
     cuts = []
 

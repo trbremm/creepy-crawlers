@@ -77,6 +77,7 @@ jobs:
         run: |
           (cd agent_shelf/information && python -m unittest test_doubt test_organ test_turn)
           python -m unittest language_shelf.test_relative
+          python -m unittest cambrian.test_boards cambrian.test_discover cambrian.test_lessons
           python -m unittest agent_shelf.prompt_ops.test_questions agent_shelf.prompt_ops.test_school.School.test_replay agent_shelf.prompt_ops.test_retention.Retention.test_replay
           python -m unittest agent_shelf.test_compose agent_shelf.test_workflow test_git_lab
           node vernier/check_page.mjs > /dev/null

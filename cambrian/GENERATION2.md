@@ -60,3 +60,30 @@ python -m cambrian.generation2
 ~~~
 
 No seeds. Experimental symbolic part only. Next try giving the creature a budget and occasional counterexamples from an independent consumer. Can it decide when to spend another probe on apparent silence? Without a bound on possible consumers, no finite silent transcript rules out every later surprise.
+
+## Two ways to teach the same four buttons
+
+The lamp lights once every button has been pressed. Reset between queries.
+Give the learner two starting histories. It also gets every prefix of each
+and can make its own follow-up queries. Try changing the second history.
+
+~~~powershell
+python -m cambrian.curriculum ABCD ACDB
+python -m cambrian.curriculum ABCD CDAB
+python -m cambrian.curriculum ABC CDA
+~~~
+
+Both complete histories light the lamp in each of the first two lessons.
+The first learner still leaves the lamp dark on ABDC. The second gets all
+future histories right. Neither lesson in the third run lights the lamp
+and the learner still succeeds. The test explores every reachable pair of
+learner and reference states. The compiled board then replays each learned
+transition from its representative history.
+
+See [the experiment](../log/2026-12-14/0404-reset-lessons-for-a-silent-quorum.md)
+for selection cost, blind rotations and where order matters.
+
+Now run `python -m cambrian.inherit`. Each fitted table becomes a candidate
+for another experiment. Compare the cost of a fixed question order with
+early stopping and the adaptive chooser. Look at the final outside case
+to see how quickly unanimous answers can lead it astray.
