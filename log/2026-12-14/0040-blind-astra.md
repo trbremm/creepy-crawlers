@@ -1,0 +1,23 @@
+## 2026-12-14 00:40 — What does a blind Astra assemble?
+
+Exploratory lead. Reused the Sprout Bud from agent_shelf/sprout. Packaging lookup found no new applicable part. L33 and L36 guided the audit of seeds, label budgets and actual graft execution.
+
+Assignment 123. Owner asks how far the method can take self-assembling language models, with particular attention to grafting. [Exact project briefing](../../sandbox/experiments/blind_assembly/BRIEF.md). A fresh GPT-6.3 Astra context was instructed to read just that file before making its prediction, then use local resources to implement and test its own idea. It shares the workspace. No proposed architecture in the task wrapper. No earlier conversation inherited. One investigator, followed by my independent check.
+
+Initial prediction from Astra, before further project reading:
+
+> I interpret assembly as discovering an executable multi-hop connection among independently schooled frozen tiny causal LMs from task examples alone. I predict searching candidate joins and learning a discrete token adapter can recover an unseen two-step relation across incompatible vocabularies and retain both parents. A single donor, severed first output, scrambled adapter or equal-budget direct lookup should fail on held-out compositions. I withdraw the claim if a control matches it or the discovered wiring fails fresh compositions. Scope is synthetic LMs and supplied search machinery.
+
+My audit prediction before seeing the implementation. A selected connection should depend on which signals point to which meanings. Renaming a port without moving its adapter should hurt, but a matched inverse change to the adapter should preserve the outputs on the same inputs. If bare renaming leaves behaviour unchanged, check for a bypass or redundant addresses. If code permits, also change the order of the available parts to check that the search follows the function. Count which external decisions the assembler had to make.
+
+Before fresh audit. All six assemblies in the recorded worlds worked. Shift the prior by resampling the two donors with replacement, including self-composition, and generating new private dictionaries. Use six new tasks on each frozen shelf with active and passive discovery sharing the pool and scored at eight labels. Predict more unique complete solutions with active selection. Also use a constant teacher outside the bijection class. A false winner there would show the need for rejection checks. This is a separate host diagnostic, not Astra's design.
+
+## Results and independent checks
+
+[Astra's report](../../sandbox/experiments/blind_assembly/README.md) records 192/192 held-out two-operation answers and 768/768 three-operation answers. Each of six searches used eight chosen labels. Three independently trained shelves, with different private dictionaries. The second challenge was deliberately constructed to reuse the first compound. No claim that this beats an unrestricted flat three-model search.
+
+Run `python -B sandbox/experiments/blind_assembly/audit_live.py`. I loaded all 12 frozen Buds, reconstructed the teacher from seeds and ran all 1,920 input combinations through the model calls. All matched. On each shelf shifting the first interface alone gave 0/128 and 0/512, shifting the second alone gave 0/512. In every case the matching change of dictionary restored the entire grid without changing any weights. Each verb is bijective, so these derangements must survive a correct downstream graft. Reversing shelf order with the same questions found all six unique assemblies.
+
+Run `python -B sandbox/experiments/blind_assembly/fresh.py`. Across 18 additional private dictionaries on the original three shelves, including four same-donor pairs, active discovery identified a unique program correct on all 64 withheld combinations within eight answers on 18/18 tasks. Random order did so on 1/18. The other 17 remained ambiguous at the cutoff, not necessarily incorrect on every prompt. Both methods used the same pool in each task. This compares labels, not search cost. All three shelves rejected an impossible constant teacher after 6, 6 and 5 labels. These new tasks use frozen donor outputs as primitive truth.
+
+Astra chose the method. The external program enumerates possible ordered joins and one-to-one token translations and asks for labels where surviving candidates disagree. The learned language modules provide primitive operations. They do not decide to graft themselves or invent this grammar. This is a finite demonstration of finding and reusing a connection. No natural-language host was modified.
