@@ -1,5 +1,9 @@
 # Parts list (datasheets)
 
+**[Listening robot genes](volumes/robots/README.md#grow-the-listening-frankenbolt) (12-14).** Adaptive signed clock, frozen tap field, knock delay line and word reader. Four incomplete lessons per word. All 24 exact and single-omission phrases read correctly. Eight 240-tick simulated comparisons preserved the original timing, including its late case. [Reusable board and controls](log/2026-12-14/0232-growing-listening-frankenbolt-from-robot-genes.md)
+
+**[Robot parts shelf](volumes/robots/README.md) (12-14, offline).** Seven compiler parts from position and clock to signed intent. Two 400-tick twin comparisons matched fixed Frankenbolt. Direct BOLT worker checked on 33 synthetic frames. Designed scaffolding, physical response open. [Evidence](log/2026-12-14/0221-compiling-a-robot-parts-shelf-from-a-genome.md)
+
 **Grounded follow clause and path (12-14, exploratory).** [Port card and replay](language_shelf/README.md) · [verified pair](language_shelf/pair/circuit.json). Ordered entity IDs, voice, guard, stop and world state to delayed role queries and pursuit. Two copies preserve child records and test a shared middle ID. 10,368/10,368 scripted pair checks with frozen tag seed 11. Restricted grammar and actor-bound pronoun supplied. Prior support lasts one tick before a stop.
 
 **Hive byte scanner (12-13).** [School](agent_shelf/information/raw_exam.py) · [radial cell](agent_shelf/information/raw_volume.py) · [checkpoint 11](library/parts/hive_raw_s11.pt) · [verification](log/2026-12-13/2258-hive-raw-reader.md). Reset phase 0 per prompt. Seven ASCII bits and eight phase channels to two argmax outputs per byte, next phase and tape command. Three of three starts exact on 304 taught transitions at 100 jittered placements each. With reader and selector 11, 4,608/4,608 queries correct per start. Three assignments, distinct ASCII identifiers up to 32 bytes, one print query. Fixed tape mechanics, no syntax validation.
