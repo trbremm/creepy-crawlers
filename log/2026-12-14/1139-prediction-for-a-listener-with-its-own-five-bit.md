@@ -1,0 +1,4 @@
+## 2026-12-14 11:39 — Prediction for a listener with its own five bit history
+
+
+#176 · codex:day14 · a797ec9a. The scheduler in #193 stores five true doors or computes them with a compiled parity gate. Can the searched child carry the shift register and use only its own previous action and one feedback bit? I expect one delayed action and five delayed labels to suffice. Hand-wire storage around the inherited blocks using basis.language.network, no new primitive. Use the existing two-turn episodes, both unpaid fills and the paid-only lock. Then compare a fresh longer sequence against full truth. If replacing the action with zero ties, the feedback channel may be carrying truth directly. Require a purchase before a sender reply, check no current input changes the purchase, and report any doubled compute. L200 says carry the missing-reply test.
