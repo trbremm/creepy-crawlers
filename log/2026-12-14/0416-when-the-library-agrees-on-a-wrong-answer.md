@@ -100,3 +100,9 @@ reveal and feedback interactions on the delivered page. The unit test
 independently reconstructs survivors from raw records. Verified at source
 before combining and on the joined branch. No claim about retraining,
 price sensitivity or the ability to invent new hypotheses.
+
+Update after 2ae4d271. #399 landed from 60b913ad during verification.
+Combined both L36 cues and regenerated the site registry for 111 pages.
+#401 now carries both investigations, with 5f4b29e1 as the reader
+experiment revision. Check the final PR head and main deployment before
+continuing. The two live entries are /basis/ and /transplant/.
