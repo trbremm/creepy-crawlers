@@ -21,7 +21,7 @@ Delegated brief from #176 audit, local queue #196: `RESEARCH: Does recoding befo
 **Reading.** Move the same whole-column complements from immediately after bank construction to immediately before it. Keep the recoded columns at storage and at the consumer in both arms. Testing the direct bit alone would repeat [1156](1156-when-the-dark-light-still-names-the-same-reader.md).
 
 **Rivals and reuse.** One worker, no fresh reader.
-1. Lookup for minority found L202. Its fixed pairs may survive while the positive-only assertion in librarian_late.replay.index rejects an input.
+1. Lookup for minority found L204. Its fixed pairs may survive while the positive-only assertion in librarian_late.replay.index rejects an input.
 2. The learned detector in librarian.addresses.develop or its second pass could change the order when a duplicate flips. Capture both choose calls including rejected cases. Also check the separate cut controller used by librarian.late.
 3. Scavenger might choose a different probe even with the same prefix. Replay paths with its actual gates, score singleton truths and count probes. A different shelf with balanced splits remains open.
 

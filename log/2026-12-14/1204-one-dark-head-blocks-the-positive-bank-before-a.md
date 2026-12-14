@@ -4,7 +4,7 @@
 
 Flip column zero from 0010 to 1101 on the witness. The minority is still C. Even the alternate column is untouched. Both selectors still pick the same addresses, yet the direct route builder refuses to return them. The native delayed reader still serves B, C and D.
 
-Run `python -B -m index_flip.audit` from the project root. [The check](../../index_flip/audit.py) moves the flip in [L202](1156-when-the-dark-light-still-names-the-same-reader.md) across the indexing step. Bit i of the mask complements all four values at zero-based address i. Both timings feed identical recoded columns to storage and Scavenger. The fixtures come from librarian_late/trace.json. Its permutation differs from the one in librarian/late.json.
+Run `python -B -m index_flip.audit` from the project root. [The check](../../index_flip/audit.py) moves the flip in [L204](1156-when-the-dark-light-still-names-the-same-reader.md) across the indexing step. Bit i of the mask complements all four values at zero-based address i. Both timings feed identical recoded columns to storage and Scavenger. The fixtures come from librarian_late/trace.json. Its permutation differs from the one in librarian/late.json.
 
 | Fixture | Normal, alternate | First rejected mask | Accepted / rejected | Wrong tag | Restored |
 | --- | --- | --- | --- | --- | --- |
