@@ -9,13 +9,18 @@ const genomes = {relay:["01","x"], toggle:["10","x"], compare:["0110","x","y"]};
 
 // The receiver sees two ordinary offers. Both can ask one store, or each
 // can ask its own store. A disturbance fixes the two bits for this round.
-function pair(kind, a, b) {
+function pair(kind, a, b, fault="none") {
+  let paused=0;
+  // A test fixture. With bypass, replication also has an unmonitored path.
+  function transmit(signal) {
+    return C.read(["0001","z",["0111",["10","x"],"y"]],[paused,+(fault==="sham"),signal]);
+  }
   function store(bit) {
     return {get gene() { return [bit ? "00" : "10","x"]; },
             flip() { bit = C.read(genomes.toggle,[bit]); }};
   }
   const left = store(a);
-  const stores = [left,kind==="shared" ? left : store(kind==="sync" ? a : b)];
+  const stores = [left,kind==="shared" ? left : store(["sync","linked"].includes(kind) ? a : b)];
   const offers = stores.map((cell,i)=>({id:["A","B"][i],offer:true,
     get gene(){return [genomes.relay[0],cell.gene];}}));
   const s = C.session(offers,{price:3,budget:32});
@@ -26,7 +31,13 @@ function pair(kind, a, b) {
       assert(s.valid(r));
       return [r.output,t.consume(r.output),+t.accept(r.output)];
     },
-    pulse(i) {stores[i].flip();},
+    isolate(bit) {paused=bit;},
+    canary() {return transmit(1);},
+    pulse(i) {
+      if(paused && fault==="frozen") return;
+      stores[i].flip();
+      if(kind==="linked" && (transmit(1) || fault==="bypass")) stores[1-i].flip();
+    },
     get cost(){return s.cost;}
   };
 }
