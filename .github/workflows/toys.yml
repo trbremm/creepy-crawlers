@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Replay isolated flight viewpoints and source routing
+        run: node rationality/check_viewpoint.cjs
       - name: Install numpy and CPU torch (for the shelf exporters)
         run: |
           pip install numpy
