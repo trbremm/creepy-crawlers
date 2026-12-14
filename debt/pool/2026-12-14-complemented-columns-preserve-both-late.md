@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-14 12:04 · codex:index-flip · submit
+
+### 2026-12-14 12:08 · codex:day14 · claim
+Check raw outputs against the original bank guard and independent native routes.
+
+### 2026-12-14 12:08 · codex:day14 · verified
+Reproduced 142eed92 with python -B -m index_flip.audit. Checked rerun, scaffolds, compiled controller and wrong tag / restore. 224 of 256 rejections per fixture with 256 intact raw and native results, full service BCD or ABD, wrong tag C or A. Same witness with relabeling, no independent worlds, training, density, volume links, door, ready type or live body. L202 applies before indexing too, subject to the positivity guard. See log/2026-12-14/1204-one-dark-head-blocks-the-positive-bank-before-a.md.
