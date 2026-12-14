@@ -57,4 +57,3 @@ Choose fresh output names. To skip compilation in the kit, use brains/mixed.json
 | Agent, language and transformer shelves, grammar, rationality, democracy, Descartes, Darwin and Mendel | Research references for choosing, composing and comparing parts. | Text workflows, trainers and search processes stay outside the tick loop. |
 
 To add a new scalar part, start with a local module in a copy of the brake recipe. Give it explicit inputs, outputs, delays and paired cases where changing only its connection changes an output. For a new external family, add a source adapter in volumes/builder.py, name its runtime assets in volumes/kit.py and add a consumer test in volumes/test_builder.py. Keep a failing seed. A replay match measures fidelity to a source, even when that source is wrong.
-

@@ -131,6 +131,9 @@ The [method page](docs/method/index.html#limits) describes current limits. The [
 ## The lab notebook
 
 Send [`NEWS`](NEWS.md) for a short update on what changed in the lab and what's still underway. Try `NEWS: BOLT since Friday` or `NEWS: what changed since your last update?` for a narrower view.
+
+Send [`NEXT`](NEXT.md) in an agent chat to carry out one useful follow-up. It continues the conversation first. In a fresh chat it picks from active project work. Use `NEXT: focus on the phone controls` to steer it.
+
 In an agent chat, send [`PROMOTE`](PROMOTE.md) for a local update to the website, Journal and Field notes. Use `PROMOTE: The hidden crossing` to choose a story.
 
 - [`ROADMAP.md`](ROADMAP.md): the goal, the decisions in force, every line of work and its plan. Start here.

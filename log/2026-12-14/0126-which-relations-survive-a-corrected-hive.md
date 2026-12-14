@@ -97,4 +97,3 @@ a shared source from coincidence when both histories match. About five
 minutes elapsed including review, one CPU school with three starts, two
 advisers and Treasurer, no new model collection. Token use unavailable.
 Both evidence batches unmatched, no credit.
-

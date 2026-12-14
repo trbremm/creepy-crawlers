@@ -65,4 +65,3 @@ class BoltTests(unittest.TestCase):
             with log.open('a') as out:
                 out.write('{"event":')
             self.assertEqual(snapshot(log),data)
-
