@@ -64,14 +64,16 @@ class RingClock:
     log 2244: 26 ticks in 260 at 1x-3x, 1.00-1.04 ticks per lap), read by three copies of the trained compare part on arrows mapped
     to 0..1: s1 = s(x0', .5), s2 = s(.5, x2'), tick = s((s1 + s2 + 2) / 4, .75) > 0 (an AND).
     The 3-tick kick at birth (the ring starts empty, a +1 on the join starts it) is the only hand input. step() -> tick [W] bool"""
-    def __init__(self, W, m=1.0, seed=0, relay=os.environ.get('HRELAY', 'relay_avg_s3'), cmp=os.environ.get('HCMP', 'compare_g4_avg_s1'), n=4):
+    def __init__(self, W, m=1.0, seed=0, relay=os.environ.get('HRELAY', 'relay_avg_s3'), cmp=os.environ.get('HCMP', 'compare_g4_avg_s1'), n=4, free=False):
         sys.path.insert(0, os.path.join(ROOT, 'memory')); import latch as LT, compare_school as CS
         rng = np.random.default_rng(500 + seed); self.ring = LT.Ring(lib.load(relay), n, m, 500 + seed, W)
         p = lib.load(cmp); g = lib.meta(cmp)['port']['gain']; self.c = [CS.Comparator(p, W, m, rng, g) for _ in range(3)]
-        self.t = 0; self.W = W; self.z = np.zeros(W)
+        self.t = 0; self.W = W; self.z = np.zeros(W); self.free = free; self.n = n
     @torch.no_grad()
     def step(self):
-        j = torch.ones(self.W) if self.t < 3 else -self.ring.last(); self.t += 1           # half-turn seam on the join (x -> -x)
+        if self.free:                                                                       # FREE: no seam, a +1/-1 pattern written once at birth circulates (lap ~ n+1.3)
+            j = torch.ones(self.W) if self.t < 3 else (-torch.ones(self.W) if self.t < self.n + 1 else self.ring.last()); self.t += 1
+        else: j = torch.ones(self.W) if self.t < 3 else -self.ring.last(); self.t += 1     # half-turn seam on the join (x -> -x)
         x = (self.ring.step(j).numpy() + 1) / 2                                            # arrows -1..1 -> 0..1, the compare part's range
         s1 = self.c[0].step(x[:, 0], self.z + 0.5); s2 = self.c[1].step(self.z + 0.5, x[:, 2])     # x0 > 0 and x2 < 0 (the rising front)
         return self.c[2].step((s1 + s2 + 2) / 4, self.z + 0.75) > 0                         # AND: both above 0
@@ -91,7 +93,8 @@ class FatigueTicks:
     works: .125 per tick vs .133 where ring B ticks once per lap. Kept for the record; Drives uses it only with FTICKS=1."""
     def __init__(self, W, m=1.0, seed=0, relay=os.environ.get('HRELAY', 'relay_avg_s3'), cmp=os.environ.get('HCMP', 'compare_g4_avg_s1'), span=None):
         sys.path.insert(0, os.path.join(ROOT, 'memory')); import latch as LT, compare_school as CS
-        self.B = RingClock(W, m, 40 + seed, relay, cmp, n=3); self.A = LT.Ring(lib.load(relay), 4, m, 600 + seed, W)
+        free = int(os.environ.get('FFREE', '0')); self.B = RingClock(W, m, 40 + seed, relay, cmp, n=6 if free else 3, free=bool(free))
+        self.A = LT.Ring(lib.load(relay), 4, m, 600 + seed, W)   # FFREE=1: seamless pacer B, lap ~7.3 (not a divisor of A's 10)
         rng = np.random.default_rng(650 + seed); p = lib.load(cmp); g = lib.meta(cmp)['port']['gain']
         self.c = [CS.Comparator(p, W, m, rng, g) for _ in range(4)]; self.t = 0; self.z = np.zeros(W)
         self.span = span if span is not None else float(os.environ.get('FSPAN', '0.25'))

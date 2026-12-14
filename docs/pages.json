@@ -297,12 +297,28 @@
    "question": "What does a hybrid of volume and transformer explain?"
   },
   {
+   "path": "librarian/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Which question goes first?",
+   "blurb": "Give Scavenger two questions to find a machine. Let Librarian rearrange the questions and see who gets found.",
+   "card": "style/cards/librarian.svg"
+  },
+  {
    "path": "ouroboros/",
    "level": "parts",
    "rank": "card",
    "title": "Can a creature learn to notice?",
    "blurb": "Grow a tiny observer. Let it follow two trails and discover when it needs to remember the difference.",
    "card": "style/cards/ouroboros.svg"
+  },
+  {
+   "path": "ouroboros/metabolism.html",
+   "level": "parts",
+   "rank": "card",
+   "title": "Can curiosity pay for itself?",
+   "blurb": "Let a creature spend its reserve on a question. Remove one of its rules and watch the next prediction.",
+   "card": "style/cards/metabolism.svg"
   },
   {
    "path": "ouroboros/lab.html",
@@ -992,6 +1008,15 @@
    "blurb": "Every word a creature's genome may use, and a judge that flips each word and reads back what the brain became.",
    "card": "style/cards/genome.svg",
    "question": "When does a word belong in the genome?"
+  },
+  {
+   "path": "scavenger/",
+   "level": "method",
+   "rank": "card",
+   "title": "Which question splits the pair?",
+   "blurb": "Ask a hidden circuit for one reply. Grow a copy and put it to work choosing Scavenger’s next question.",
+   "card": "style/cards/scavenger.svg",
+   "question": "Can a circuit choose the question that reveals another circuit?"
   }
  ]
 }
