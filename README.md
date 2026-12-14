@@ -1,5 +1,7 @@
 # Creepy crawlers: building brains from small learned parts
 
+Send [`ADINFINITUM`](ADINFINITUM.md) to keep following the same line in this session until the goal is met, a limit you set is reached or progress is blocked. For example, `ADINFINITUM: trace why the second tap disappears. Keep the hardware test for me.`
+
 **Site:** <https://trbremm.github.io/creepy-crawlers/> (the method, live demos, and the field notes)
 
 An exploration, not a product. The idea: **lay neurons out in space, let each one hear only its neighbours, share one small rule
