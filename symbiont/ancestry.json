@@ -1,0 +1,160 @@
+[
+  {
+    "parent": null,
+    "event": "seed",
+    "host": null,
+    "gene": {
+      "retention": true,
+      "reader": "left",
+      "request_flip": false,
+      "reply_flip": false,
+      "assist": "asked"
+    }
+  },
+  {
+    "parent": 0,
+    "event": "connect",
+    "host": "A",
+    "gene": {
+      "retention": true,
+      "reader": "indexed",
+      "request_flip": false,
+      "reply_flip": false,
+      "assist": "asked"
+    },
+    "teaching": {
+      "demos": [
+        [
+          [
+            0,
+            1
+          ],
+          0,
+          0
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          1,
+          1
+        ]
+      ],
+      "scores": {
+        "left": 1,
+        "right": 1,
+        "indexed": 2,
+        "opposite": 0
+      }
+    },
+    "profile": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "raw": 0,
+        "trial": 0,
+        "accepted": true,
+        "surviving": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      {
+        "pair": [
+          0,
+          0
+        ],
+        "raw": 0,
+        "trial": 0,
+        "accepted": true,
+        "surviving": [
+          [
+            false,
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "parent": 1,
+    "event": "disconnect",
+    "host": null,
+    "gene": {
+      "retention": true,
+      "reader": "indexed",
+      "request_flip": false,
+      "reply_flip": false,
+      "assist": "asked"
+    }
+  },
+  {
+    "parent": 2,
+    "event": "connect",
+    "host": "B",
+    "gene": {
+      "retention": true,
+      "reader": "indexed",
+      "request_flip": true,
+      "reply_flip": false,
+      "assist": "asked"
+    },
+    "profile": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "raw": 0,
+        "trial": 0,
+        "accepted": false,
+        "surviving": [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "pair": [
+          0,
+          0
+        ],
+        "raw": 0,
+        "trial": 0,
+        "accepted": true,
+        "surviving": [
+          [
+            true,
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "parent": 1,
+    "event": "restore",
+    "host": "A",
+    "gene": {
+      "retention": true,
+      "reader": "indexed",
+      "request_flip": false,
+      "reply_flip": false,
+      "assist": "asked"
+    }
+  }
+]

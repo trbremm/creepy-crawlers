@@ -1,0 +1,129 @@
+{
+  "status": "unresolved",
+  "id": null,
+  "board": null,
+  "vector": null,
+  "trace": [
+    {
+      "id": "N",
+      "row": "000",
+      "wire": 0,
+      "reply": null,
+      "status": "decline"
+    },
+    {
+      "id": "S",
+      "row": "000",
+      "wire": 0,
+      "reply": 0,
+      "status": "reply",
+      "y": 0,
+      "pass": false,
+      "models": [
+        "00",
+        "01"
+      ],
+      "seen": [
+        0
+      ]
+    },
+    {
+      "id": "M",
+      "row": "000",
+      "wire": 0,
+      "reply": 1,
+      "status": "reply",
+      "y": 1,
+      "pass": true,
+      "models": [
+        "10",
+        "11"
+      ],
+      "seen": [
+        0
+      ]
+    },
+    {
+      "id": "M",
+      "row": "011",
+      "wire": 1,
+      "reply": 1,
+      "status": "reply",
+      "y": 1,
+      "pass": true,
+      "models": [
+        "10",
+        "11"
+      ],
+      "seen": [
+        0
+      ]
+    },
+    {
+      "id": "K",
+      "row": "000",
+      "wire": 0,
+      "reply": 1,
+      "status": "reply",
+      "y": 1,
+      "pass": true,
+      "models": [
+        "10",
+        "11"
+      ],
+      "seen": [
+        0
+      ]
+    },
+    {
+      "id": "K",
+      "row": "011",
+      "wire": 1,
+      "reply": 0,
+      "status": "reply",
+      "y": 1,
+      "pass": true,
+      "models": [
+        "10",
+        "11"
+      ],
+      "seen": [
+        0
+      ]
+    },
+    {
+      "id": "T",
+      "row": "000",
+      "wire": 0,
+      "reply": 1,
+      "status": "reply",
+      "y": 1,
+      "pass": true,
+      "models": [
+        "10",
+        "11"
+      ],
+      "seen": [
+        0
+      ]
+    },
+    {
+      "id": "T",
+      "row": "011",
+      "wire": 1,
+      "reply": 0,
+      "status": "reply",
+      "y": 1,
+      "pass": true,
+      "models": [
+        "10",
+        "11"
+      ],
+      "seen": [
+        0
+      ]
+    }
+  ],
+  "calls": 8,
+  "overhead": 0
+}

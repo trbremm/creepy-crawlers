@@ -1,0 +1,258 @@
+{
+  "bankSteps": [
+    1280,
+    1280,
+    1280,
+    1280
+  ],
+  "counts": {
+    "intact": {
+      "n": 32,
+      "noSplit": 16,
+      "caught": 0,
+      "wrongRequest": 16,
+      "fixed10": 0,
+      "fixed11": 0,
+      "allFour": 0,
+      "swapRequest": 0,
+      "probes": 80,
+      "steps": 3200
+    },
+    "cold": {
+      "n": 32,
+      "noSplit": 0,
+      "caught": 32,
+      "wrongRequest": 32,
+      "fixed10": 16,
+      "fixed11": 32,
+      "allFour": 32,
+      "swapRequest": 32,
+      "probes": 96,
+      "steps": 3840
+    },
+    "left": {
+      "n": 32,
+      "noSplit": 16,
+      "caught": 0,
+      "wrongRequest": 0,
+      "fixed10": 0,
+      "fixed11": 0,
+      "allFour": 0,
+      "swapRequest": 32,
+      "probes": 80,
+      "steps": 3200
+    },
+    "right": {
+      "n": 32,
+      "noSplit": 16,
+      "caught": 0,
+      "wrongRequest": 0,
+      "fixed10": 0,
+      "fixed11": 0,
+      "allFour": 0,
+      "swapRequest": 32,
+      "probes": 80,
+      "steps": 3200
+    },
+    "restored": {
+      "n": 32,
+      "noSplit": 16,
+      "caught": 0,
+      "wrongRequest": 16,
+      "fixed10": 0,
+      "fixed11": 0,
+      "allFour": 0,
+      "swapRequest": 0,
+      "probes": 80,
+      "steps": 3200
+    }
+  },
+  "samples": [
+    {
+      "mode": "intact",
+      "first": [
+        "00",
+        "01"
+      ],
+      "replies": [
+        "0",
+        "0"
+      ],
+      "guess": "0011",
+      "open": [
+        "0011",
+        "0000"
+      ],
+      "next": "10",
+      "actual": "0011",
+      "oppositeRequest": "0101"
+    },
+    {
+      "mode": "intact",
+      "first": [
+        "00",
+        "10"
+      ],
+      "replies": [
+        "0",
+        "1"
+      ],
+      "guess": "0011",
+      "open": [
+        "0011"
+      ],
+      "next": null,
+      "actual": "0011",
+      "oppositeRequest": "0101"
+    },
+    {
+      "mode": "cold",
+      "first": [
+        "00",
+        "01"
+      ],
+      "replies": [
+        "0",
+        "0"
+      ],
+      "guess": "0011",
+      "open": [
+        "0011",
+        "0000"
+      ],
+      "next": "10",
+      "actual": "0000",
+      "oppositeRequest": "0000"
+    },
+    {
+      "mode": "cold",
+      "first": [
+        "00",
+        "10"
+      ],
+      "replies": [
+        "0",
+        "0"
+      ],
+      "guess": "0101",
+      "open": [
+        "0101",
+        "0000"
+      ],
+      "next": "01",
+      "actual": "0000",
+      "oppositeRequest": "0000"
+    },
+    {
+      "mode": "left",
+      "first": [
+        "00",
+        "01"
+      ],
+      "replies": [
+        "0",
+        "0"
+      ],
+      "guess": "0011",
+      "open": [
+        "0011",
+        "0000"
+      ],
+      "next": "10",
+      "actual": "0011",
+      "oppositeRequest": "0011"
+    },
+    {
+      "mode": "left",
+      "first": [
+        "00",
+        "10"
+      ],
+      "replies": [
+        "0",
+        "1"
+      ],
+      "guess": "0011",
+      "open": [
+        "0011"
+      ],
+      "next": null,
+      "actual": "0011",
+      "oppositeRequest": "0011"
+    },
+    {
+      "mode": "right",
+      "first": [
+        "00",
+        "01"
+      ],
+      "replies": [
+        "0",
+        "1"
+      ],
+      "guess": "0101",
+      "open": [
+        "0101"
+      ],
+      "next": null,
+      "actual": "0101",
+      "oppositeRequest": "0101"
+    },
+    {
+      "mode": "right",
+      "first": [
+        "00",
+        "10"
+      ],
+      "replies": [
+        "0",
+        "0"
+      ],
+      "guess": "0101",
+      "open": [
+        "0101",
+        "0000"
+      ],
+      "next": "01",
+      "actual": "0101",
+      "oppositeRequest": "0101"
+    },
+    {
+      "mode": "restored",
+      "first": [
+        "00",
+        "01"
+      ],
+      "replies": [
+        "0",
+        "0"
+      ],
+      "guess": "0011",
+      "open": [
+        "0011",
+        "0000"
+      ],
+      "next": "10",
+      "actual": "0011",
+      "oppositeRequest": "0101"
+    },
+    {
+      "mode": "restored",
+      "first": [
+        "00",
+        "10"
+      ],
+      "replies": [
+        "0",
+        "1"
+      ],
+      "guess": "0011",
+      "open": [
+        "0011"
+      ],
+      "next": null,
+      "actual": "0011",
+      "oppositeRequest": "0101"
+    }
+  ]
+}
