@@ -134,3 +134,34 @@ includes the simpler route when the source table is available.
 ## Follow-up — which pursuit came back?
 
 [Try the compiled interruption and fresh-start comparison](EPISODES.md). A delayed stop can distinguish two pursuits with identical participants. Change the referring words or forget the first pursuit.
+
+## Try moving the moth
+
+Start with the command below from the repository root. This is a simulated
+four-segment bug with frozen parts, requiring PyTorch and NumPy.
+
+~~~sh
+python -m language_shelf.eye_arrival --target 0.693 0.4 --seed 11
+python -m language_shelf.eye_arrival --target 0 0.8 --seed 11
+python -m language_shelf.arrival --x 8 --seed 11
+~~~
+
+The two numbers give the moth's forward and sideways offsets in metres.
+The beetle follows the moth. After coming within a metre it hears
+“resume the other one” and follows the light. Try the first placement.
+The simulator and the length of the two-eye vector switch at tick 1.
+Adding the brightnesses waits until tick 17. Move the moth to the side
+and both eye rules can miss it. **Switch** is when the target changes.
+**Hits** are the first arrivals at the active moth and light, in that order.
+A missing hit stays null. **Exact** compares every recorded head position
+and pair of eyes to the simulator-triggered run.
+
+The third command moves the moth farther away and compares live arrival
+with a replay of the old switch time. The old clock drops the first goal
+too soon. Its 260-tick window is shorter than the 520 ticks above.
+
+The compiler can use two states for “is anything active?” with relative
+commands and one actor. Delivering the target to the eyes requires four.
+The [experiment](../log/2026-12-14/0337-relative-pursuit-addresses-under-independent.md)
+shows which messages survived, where the second cue comes from and how
+two far lights can impersonate one near one. Experimental lead.
