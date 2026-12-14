@@ -1,0 +1,173 @@
+{
+  "same/tied/absolute": {
+    "reachable": 16,
+    "states": 3,
+    "active_split": [
+      [
+        "stop",
+        "first",
+        "000"
+      ]
+    ],
+    "stopped_split": null
+  },
+  "same/tied/relative": {
+    "reachable": 16,
+    "states": 2,
+    "active_split": null,
+    "stopped_split": null
+  },
+  "same/tied/mixed": {
+    "reachable": 16,
+    "states": 4,
+    "active_split": [
+      [
+        "stop",
+        "earlier",
+        "000"
+      ]
+    ],
+    "stopped_split": [
+      [
+        "resume",
+        "it",
+        "000"
+      ],
+      [
+        "stop",
+        "earlier",
+        "000"
+      ]
+    ]
+  },
+  "same/independent/absolute": {
+    "reachable": 16,
+    "states": 3,
+    "active_split": [
+      [
+        "stop",
+        "first",
+        "000"
+      ]
+    ],
+    "stopped_split": null
+  },
+  "same/independent/relative": {
+    "reachable": 16,
+    "states": 2,
+    "active_split": null,
+    "stopped_split": null
+  },
+  "same/independent/mixed": {
+    "reachable": 16,
+    "states": 4,
+    "active_split": [
+      [
+        "stop",
+        "earlier",
+        "000"
+      ]
+    ],
+    "stopped_split": [
+      [
+        "resume",
+        "it",
+        "000"
+      ],
+      [
+        "stop",
+        "earlier",
+        "000"
+      ]
+    ]
+  },
+  "distinct/tied/absolute": {
+    "reachable": 16,
+    "states": 3,
+    "active_split": [
+      [
+        "stop",
+        "first",
+        "000"
+      ]
+    ],
+    "stopped_split": null
+  },
+  "distinct/tied/relative": {
+    "reachable": 16,
+    "states": 2,
+    "active_split": null,
+    "stopped_split": null
+  },
+  "distinct/tied/mixed": {
+    "reachable": 16,
+    "states": 4,
+    "active_split": [
+      [
+        "stop",
+        "earlier",
+        "000"
+      ]
+    ],
+    "stopped_split": [
+      [
+        "resume",
+        "it",
+        "000"
+      ],
+      [
+        "stop",
+        "earlier",
+        "000"
+      ]
+    ]
+  },
+  "distinct/independent/absolute": {
+    "reachable": 16,
+    "states": 3,
+    "active_split": [
+      [
+        "",
+        "",
+        "001"
+      ]
+    ],
+    "stopped_split": null
+  },
+  "distinct/independent/relative": {
+    "reachable": 16,
+    "states": 4,
+    "active_split": [
+      [
+        "",
+        "",
+        "001"
+      ]
+    ],
+    "stopped_split": [
+      [
+        "resume",
+        "it",
+        "001"
+      ]
+    ]
+  },
+  "distinct/independent/mixed": {
+    "reachable": 16,
+    "states": 4,
+    "active_split": [
+      [
+        "",
+        "",
+        "001"
+      ]
+    ],
+    "stopped_split": [
+      [
+        "resume",
+        "it",
+        "001"
+      ]
+    ]
+  }
+}
