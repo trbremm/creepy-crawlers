@@ -37,8 +37,12 @@ function select(i){
   $('time').textContent=day+' December   ·   '+(i+1)+' of '+stops.length
   $('h2').textContent=title
   $('#story').textContent=story
-  $('#visit').href='../'+url
-  $('#visit').textContent=action+' ↗'
+  // Keep the crossing readable while the interactive version is on its own branch.
+  const pending=day===14 && !window.CC_PAGES?.pages.some(p=>p.path===url)
+  $('#visit').href=pending
+    ? 'https://github.com/trbremm/creepy-crawlers/blob/fa0b6b814c4ba8df4a3ac097b97c0f6a94aac96b/volumes/RELATIONS.md'
+    : '../'+url
+  $('#visit').textContent=(pending?'Read the crossing experiment':action)+' ↗'
   $('#source').href='../journal/#d'+stamp
   wall.setAttribute('aria-label',title+'. A painted cave wall with a moth following the light.')
   buttons.forEach((b,j)=>j===i?b.setAttribute('aria-current','date'):b.removeAttribute('aria-current'))

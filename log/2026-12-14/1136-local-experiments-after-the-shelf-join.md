@@ -31,3 +31,21 @@ about other apertures or costs. Preserve the negative result.
 Next recover bb881fbe by tracing its records, keeping the live feeding
 toy as the front door. Source fixture replay matched all 30 traces byte
 for byte. Expect the same on the current spatial runner, reject on drift.
+
+The joined contact runs kept the fixture, crossing and seed 11 live
+records (8/8). Limit HOLES extraction to its declaration in the newer
+world. At widths 390 and 1280 the five comparison pages and timeline
+responded. Checked all seven journal anchors. Day 14 uses the published
+fa0b6b81 note until the registry contains the relations toy.
+
+Recovered the blind protocol, its independent controls and the three
+next-lesson seeds under sandbox/experiments. Preserve original bytes
+for the two inputs in the hash manifest. Democracy's full request
+pool matched flat allocation for 448 cases and the 128 composed
+shelves replayed. Keep these experimental. A passing fixture says
+nothing about actual delegation by independent workers.
+
+At 456b027a the site builds with 138 pages. Recheck /timeline/ and
+/ouroboros/ after publication. Leave active day14 work to #176.
+Do not import the mixed original checkout wholesale. The director,
+architect and unpublished experiments need separate dependency checks.
