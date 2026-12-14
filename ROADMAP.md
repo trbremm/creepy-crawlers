@@ -9,6 +9,8 @@ See the [research backlog](BACKLOG.md) for current pain points, dependencies, an
 
 ## Growing readers
 
+- **Prompt transplant (12-14).** [Two boxes](transplant/README.md) separate asking from using the answer. Preserve the final consumer when testing a new address format. [Recorded lab](docs/transplant/index.html)
+
 - **Local messengers (12-13).** Two cells evolved when, what and where to send on a live swimmer. Fixing recipients cost meals in all three lines. Next compare against independently evolved direct commands. [Move the food](docs/volume/couriers.html) · [Evidence](log/2026-12-13/1934-genome-couriers.md)
 - **One-response readers (12-13).** A temporary program changed what the same trace reported. A fixed selector tied it on both fitted tasks. [Splice a message](docs/volume/colonies.html) · [Replay and controls](log/2026-12-13/1924-can-a-temporary-transcript-change-what-a-grown.md)
 - **Copying a volume (12-13).** Developing groups copied their internal circuits and grew in 3D. In two of three lineages, changing the messages from different copies independently changed different answers. Group count was fixed by the growth budget. [Turn the ear](docs/volume/colonies.html) · [Genome language and missing operations](volumes/GENOME_LANGUAGE.md) · [Experiments](log/2026-12-13/1905-can-a-developing-volume-copy-itself-and-divide.md)

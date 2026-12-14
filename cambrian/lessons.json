@@ -1,0 +1,1176 @@
+[
+  {
+    "code": "AAAA",
+    "quorum": 3,
+    "reference_pairs": 2,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 85,
+        "max_length": 3,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "AAAB",
+    "quorum": 3,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 85,
+        "max_length": 3,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "AABA",
+    "quorum": 3,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 85,
+        "max_length": 3,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "AABB",
+    "quorum": 3,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 85,
+        "max_length": 3,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "AABC",
+    "quorum": 3,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "ACD"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 8,
+        "queries": 491,
+        "max_length": 6,
+        "failure": {},
+        "steps": 68
+      },
+      "guided": {
+        "states": 5,
+        "queries": 95,
+        "max_length": 6,
+        "failure": {
+          "fn": "ADC"
+        },
+        "steps": 41
+      },
+      "blind": {
+        "states": 5,
+        "queries": 108,
+        "max_length": 7,
+        "failure": {
+          "fn": "ADC"
+        },
+        "steps": 41
+      }
+    }
+  },
+  {
+    "code": "ABAA",
+    "quorum": 3,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 85,
+        "max_length": 3,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABAB",
+    "quorum": 3,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 85,
+        "max_length": 3,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABAC",
+    "quorum": 3,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "ABD"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 8,
+        "queries": 491,
+        "max_length": 6,
+        "failure": {},
+        "steps": 68
+      },
+      "guided": {
+        "states": 5,
+        "queries": 95,
+        "max_length": 6,
+        "failure": {
+          "fn": "ADB"
+        },
+        "steps": 41
+      },
+      "blind": {
+        "states": 5,
+        "queries": 108,
+        "max_length": 7,
+        "failure": {
+          "fn": "ADB"
+        },
+        "steps": 41
+      }
+    }
+  },
+  {
+    "code": "ABBA",
+    "quorum": 3,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 85,
+        "max_length": 3,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABBB",
+    "quorum": 3,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 85,
+        "max_length": 3,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABBC",
+    "quorum": 3,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "ABD"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 8,
+        "queries": 491,
+        "max_length": 6,
+        "failure": {},
+        "steps": 68
+      },
+      "guided": {
+        "states": 5,
+        "queries": 95,
+        "max_length": 6,
+        "failure": {
+          "fn": "ADB"
+        },
+        "steps": 41
+      },
+      "blind": {
+        "states": 5,
+        "queries": 108,
+        "max_length": 7,
+        "failure": {
+          "fn": "ADB"
+        },
+        "steps": 41
+      }
+    }
+  },
+  {
+    "code": "ABCA",
+    "quorum": 3,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "ABC"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 8,
+        "queries": 491,
+        "max_length": 6,
+        "failure": {},
+        "steps": 68
+      },
+      "guided": {
+        "states": 5,
+        "queries": 95,
+        "max_length": 6,
+        "failure": {
+          "fn": "ACB"
+        },
+        "steps": 41
+      },
+      "blind": {
+        "states": 5,
+        "queries": 108,
+        "max_length": 7,
+        "failure": {
+          "fn": "ACB"
+        },
+        "steps": 41
+      }
+    }
+  },
+  {
+    "code": "ABCB",
+    "quorum": 3,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "ABC"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 8,
+        "queries": 491,
+        "max_length": 6,
+        "failure": {},
+        "steps": 68
+      },
+      "guided": {
+        "states": 5,
+        "queries": 95,
+        "max_length": 6,
+        "failure": {
+          "fn": "ACB"
+        },
+        "steps": 41
+      },
+      "blind": {
+        "states": 5,
+        "queries": 108,
+        "max_length": 7,
+        "failure": {
+          "fn": "ACB"
+        },
+        "steps": 41
+      }
+    }
+  },
+  {
+    "code": "ABCC",
+    "quorum": 3,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "ABC"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 8,
+        "queries": 491,
+        "max_length": 6,
+        "failure": {},
+        "steps": 68
+      },
+      "guided": {
+        "states": 5,
+        "queries": 95,
+        "max_length": 6,
+        "failure": {
+          "fn": "ACB"
+        },
+        "steps": 41
+      },
+      "blind": {
+        "states": 5,
+        "queries": 108,
+        "max_length": 7,
+        "failure": {
+          "fn": "ACB"
+        },
+        "steps": 41
+      }
+    }
+  },
+  {
+    "code": "ABCD",
+    "quorum": 3,
+    "reference_pairs": 16,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "ABC"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 12,
+        "queries": 491,
+        "max_length": 6,
+        "failure": {},
+        "steps": 104
+      },
+      "guided": {
+        "states": 6,
+        "queries": 95,
+        "max_length": 6,
+        "failure": {
+          "fn": "ACB",
+          "fp": "ADD"
+        },
+        "steps": 50
+      },
+      "blind": {
+        "states": 6,
+        "queries": 108,
+        "max_length": 7,
+        "failure": {
+          "fn": "ACB",
+          "fp": "ADD"
+        },
+        "steps": 50
+      }
+    }
+  },
+  {
+    "code": "deliveries",
+    "quorum": 3,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "AAA"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 4,
+        "queries": 223,
+        "max_length": 6,
+        "failure": {},
+        "steps": 32
+      },
+      "guided": {
+        "states": 4,
+        "queries": 73,
+        "max_length": 6,
+        "failure": {},
+        "steps": 32
+      },
+      "blind": {
+        "states": 4,
+        "queries": 83,
+        "max_length": 7,
+        "failure": {},
+        "steps": 32
+      }
+    }
+  },
+  {
+    "code": "AAAA",
+    "quorum": 4,
+    "reference_pairs": 2,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "AAAB",
+    "quorum": 4,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "AABA",
+    "quorum": 4,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "AABB",
+    "quorum": 4,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "AABC",
+    "quorum": 4,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABAA",
+    "quorum": 4,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABAB",
+    "quorum": 4,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABAC",
+    "quorum": 4,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABBA",
+    "quorum": 4,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABBB",
+    "quorum": 4,
+    "reference_pairs": 4,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABBC",
+    "quorum": 4,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABCA",
+    "quorum": 4,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABCB",
+    "quorum": 4,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABCC",
+    "quorum": 4,
+    "reference_pairs": 8,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "uniform": {
+        "states": 1,
+        "queries": 341,
+        "max_length": 4,
+        "failure": {},
+        "steps": 5
+      },
+      "guided": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {},
+        "steps": 5
+      },
+      "blind": {
+        "states": 1,
+        "queries": 33,
+        "max_length": 5,
+        "failure": {},
+        "steps": 5
+      }
+    }
+  },
+  {
+    "code": "ABCD",
+    "quorum": 4,
+    "reference_pairs": 16,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "ABCD"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 16,
+        "queries": 3971,
+        "max_length": 8,
+        "failure": {},
+        "steps": 140
+      },
+      "guided": {
+        "states": 6,
+        "queries": 133,
+        "max_length": 8,
+        "failure": {
+          "fn": "ABDC"
+        },
+        "steps": 50
+      },
+      "blind": {
+        "states": 6,
+        "queries": 133,
+        "max_length": 8,
+        "failure": {
+          "fn": "ABDC"
+        },
+        "steps": 50
+      }
+    }
+  },
+  {
+    "code": "deliveries",
+    "quorum": 4,
+    "reference_pairs": 5,
+    "results": {
+      "cold": {
+        "states": 1,
+        "queries": 21,
+        "max_length": 2,
+        "failure": {
+          "fn": "AAAA"
+        },
+        "steps": 5
+      },
+      "uniform": {
+        "states": 5,
+        "queries": 1122,
+        "max_length": 8,
+        "failure": {},
+        "steps": 41
+      },
+      "guided": {
+        "states": 5,
+        "queries": 108,
+        "max_length": 8,
+        "failure": {},
+        "steps": 41
+      },
+      "blind": {
+        "states": 5,
+        "queries": 108,
+        "max_length": 8,
+        "failure": {},
+        "steps": 41
+      }
+    }
+  }
+]

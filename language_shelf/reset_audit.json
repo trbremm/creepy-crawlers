@@ -1,0 +1,541 @@
+{
+  "fork": {
+    "latest": {
+      "runs": [
+        {
+          "seed": "",
+          "states": 1,
+          "calls": 56,
+          "ticks": 105,
+          "queries": 72,
+          "diff": "LFQ"
+        },
+        {
+          "seed": "LFQ",
+          "states": 4,
+          "calls": 253,
+          "ticks": 946,
+          "queries": 322,
+          "diff": "RAS"
+        },
+        {
+          "seed": "RAS",
+          "states": 4,
+          "calls": 253,
+          "ticks": 946,
+          "queries": 322,
+          "diff": "LFQ"
+        },
+        {
+          "seed": "LFQ",
+          "states": 4,
+          "calls": 253,
+          "ticks": 946,
+          "queries": 322,
+          "diff": "RAS"
+        }
+      ],
+      "unique": 448,
+      "source_edges": 42,
+      "table": null
+    },
+    "join": {
+      "runs": [
+        {
+          "seed": "",
+          "states": 1,
+          "calls": 56,
+          "ticks": 105,
+          "queries": 72,
+          "diff": "LFQ"
+        },
+        {
+          "seed": "LFQ",
+          "states": 4,
+          "calls": 253,
+          "ticks": 946,
+          "queries": 322,
+          "diff": "RAS"
+        },
+        {
+          "seed": "LFQ|RAS",
+          "states": 6,
+          "calls": 449,
+          "ticks": 1790,
+          "queries": 650,
+          "diff": ""
+        }
+      ],
+      "unique": 449,
+      "source_edges": 42,
+      "table": null
+    },
+    "trim": {
+      "runs": [
+        {
+          "seed": "",
+          "states": 1,
+          "calls": 56,
+          "ticks": 105,
+          "queries": 72,
+          "diff": "LFQ"
+        },
+        {
+          "seed": "LF",
+          "states": 4,
+          "calls": 228,
+          "ticks": 807,
+          "queries": 293,
+          "diff": "RAS"
+        },
+        {
+          "seed": "LF|RA",
+          "states": 6,
+          "calls": 375,
+          "ticks": 1376,
+          "queries": 564,
+          "diff": ""
+        }
+      ],
+      "unique": 375,
+      "source_edges": 42,
+      "table": {
+        "inputs": [
+          "L",
+          "F",
+          "Q",
+          "R",
+          "A",
+          "S",
+          "."
+        ],
+        "outputs": [
+          0,
+          1
+        ],
+        "moves": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "teacher": {
+    "latest": {
+      "runs": [
+        {
+          "seed": "",
+          "states": 3,
+          "calls": 114,
+          "ticks": 330,
+          "queries": 154,
+          "diff": "FSH"
+        },
+        {
+          "seed": "FSH",
+          "states": 4,
+          "calls": 192,
+          "ticks": 631,
+          "queries": 253,
+          "diff": "GHAS"
+        },
+        {
+          "seed": "GHAS",
+          "states": 5,
+          "calls": 264,
+          "ticks": 996,
+          "queries": 345,
+          "diff": ""
+        }
+      ],
+      "unique": 305,
+      "source_edges": 42,
+      "table": null
+    },
+    "join": {
+      "runs": [
+        {
+          "seed": "",
+          "states": 3,
+          "calls": 114,
+          "ticks": 330,
+          "queries": 154,
+          "diff": "FSH"
+        },
+        {
+          "seed": "FSH",
+          "states": 4,
+          "calls": 192,
+          "ticks": 631,
+          "queries": 253,
+          "diff": "GHAS"
+        },
+        {
+          "seed": "FSH|GHAS",
+          "states": 5,
+          "calls": 316,
+          "ticks": 1246,
+          "queries": 469,
+          "diff": ""
+        }
+      ],
+      "unique": 316,
+      "source_edges": 42,
+      "table": null
+    },
+    "trim": {
+      "runs": [
+        {
+          "seed": "",
+          "states": 3,
+          "calls": 114,
+          "ticks": 330,
+          "queries": 154,
+          "diff": "FSH"
+        },
+        {
+          "seed": "FS",
+          "states": 4,
+          "calls": 171,
+          "ticks": 524,
+          "queries": 228,
+          "diff": "GHAS"
+        },
+        {
+          "seed": "FS|GHA",
+          "states": 5,
+          "calls": 264,
+          "ticks": 944,
+          "queries": 407,
+          "diff": ""
+        }
+      ],
+      "unique": 264,
+      "source_edges": 42,
+      "table": {
+        "inputs": [
+          "F",
+          "G",
+          "M",
+          "S",
+          "H",
+          "A"
+        ],
+        "outputs": [
+          0,
+          1
+        ],
+        "moves": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}
