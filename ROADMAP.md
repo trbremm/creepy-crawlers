@@ -7,6 +7,11 @@ Agents choose experiments within active lines. The owner decides changes of dire
 
 ## Getting started
 
+For creature goals, [Pandora grow](pandora/CREATURES.md) connects the
+local hive, existing 3D colony genomes and a trained volumetric relay.
+The [toddler regression](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)
+checks that these reach the motors. Walking remains a separate question.
+
 **Pandora (12-14)** is the [local entry point](pandora/README.md) for discovering
 and running lab tools and preparing agent workflows. Each catalog operation,
 including Pandora itself, has [six levels](pandora/README.md#six-levels).

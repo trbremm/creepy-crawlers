@@ -63,6 +63,22 @@ def route(entries, text):
     line = re.sub(r"^(?:(?:can|could|would) you |please |i(?:'d| would) like to )+",
                   "", text.strip(), flags=re.I)
     q = line.lower().rstrip("?.!")
+    if re.match(r"^(?:use pandora to |pandora )?(?:grow|build|create|make|improve|teach)\b", q):
+        from .creature import target as creature_target
+        try:
+            body = creature_target(q)
+        except ValueError:
+            body = None
+        if body and body in entries:
+            return ("Use python -m pandora grow with the original goal in quotes and --out NEW_FOLDER. "
+                    "This checks the local hive, genome and volumetric relay in a supported toddler. "
+                    "Walking needs a separate test. Chat has not launched it.", [body])
+    if q in ("hive", "local hive", "pandora hive", "how does the local hive work"):
+        from .hive import PROJECTS
+        available = [op for op in PROJECTS if op in entries]
+        return ("Use python -m pandora hive OPERATION \"goal\" --out NEW_FOLDER "
+                "for local Qwen planning and review. Add --experiment for a live adapter. "
+                "Live adapters available here: " + (", ".join(available) or "none")), available
     if q == "freud" or q.startswith("freud "):
         from .freud import describe, inspect_check
         match = re.fullmatch(r"freud (?:check )?([01]{3})", q)

@@ -13,6 +13,17 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    grow = sub.add_parser("grow", help="run a creature goal through the local hive, genome and field board")
+    grow.add_argument("request")
+    grow.add_argument("--out", required=True, help="new directory for the audit")
+    verify = sub.add_parser("verify", help="replay a creature audit without new model calls")
+    verify.add_argument("folder")
+    verify.add_argument("--goal", help="require an exact match to the original owner goal")
+    hive = sub.add_parser("hive", help="plan and review a catalog operation with local Qwen3-1.7B")
+    hive.add_argument("operation")
+    hive.add_argument("request")
+    hive.add_argument("--out", required=True, help="new directory for the local record")
+    hive.add_argument("--experiment", action="store_true", help="run a registered neural experiment")
     web = sub.add_parser("ui", help="open local chat (default)")
     web.add_argument("--port", type=int, default=0, help="default: choose an unused port")
     web.add_argument("--no-browser", action="store_true")
@@ -94,6 +105,24 @@ def main():
         args = ["ask", *args]
     opts = p.parse_args(args)
     entries = catalog()
+    if opts.action == "grow":
+        from .creature import target
+        from .hive import run
+        run(entries, target(opts.request), opts.request, opts.out, experiment=True)
+        return 0
+    if opts.action == "verify":
+        from .hive import verify
+        if opts.goal is not None:
+            from pathlib import Path
+            recorded = json.loads((Path(opts.folder)/"request.json").read_bytes())
+            if recorded.get("request") != opts.goal:
+                p.error("This receipt belongs to a different goal.")
+        print(json.dumps(verify(opts.folder), indent=2))
+        return 0
+    if opts.action == "hive":
+        from .hive import run
+        run(entries, opts.operation, opts.request, opts.out, opts.experiment)
+        return 0
     if getattr(opts, "steampunk", False):
         from .steampunk import SearchIndex
         entries.search_index = SearchIndex(entries)
@@ -164,6 +193,11 @@ def main():
         print(json.dumps(entry.info(), indent=2))
         print(preview(entry))
         return 0
+    from .creature import PROJECTS, REFERENCES
+    if entry.path in PROJECTS:
+        p.error('Use python -m pandora grow "goal" --out NEW_FOLDER for this body.')
+    if entry.path in REFERENCES:
+        print("Reference only. This run cannot verify the creature workflow.", file=sys.stderr)
     cmd = entry.command()
     if not cmd:
         p.error("Use show to inspect this entry or brief for a workflow.")

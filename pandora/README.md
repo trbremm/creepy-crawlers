@@ -5,6 +5,31 @@ The standard library serves a local chat on a free loopback port and opens
 the browser. Ctrl+C stops it. Use `python -m pandora ui --no-browser --port 8765`
 for a stable address, or `python -m pandora chat` in a terminal.
 
+## Local hive
+
+Ask Pandora "local hive" to see live projects. In a terminal, use a new
+output directory each time. The [dish](../agent_shelf/dish/README.md)
+provides local Qwen3-1.7B Q8. Planning and review use separate contexts
+on the same weights. The model has no shell or file access.
+
+~~~powershell
+python -m pandora hive log "Design a check for duplicate observations" --out spawn/local/log-advice
+python -m pandora grow "Help a toddler walk" --out spawn/local/nursery
+python -m pandora verify spawn/local/nursery
+~~~
+
+Advice sees the goal and catalog metadata only. For [creature work](CREATURES.md),
+grow selects the body. Pandora asks the local planner to choose a sensory
+channel, runs the genome and field relay, then passes measurements to
+the reviewer. Check
+request.json, plan.json, evidence.json and review.json separately. A failed
+choice stops before the trial. A failed review leaves existing evidence.
+Model opinions can be wrong.
+
+Only a complete replay earns verified.json. This verifies the path to the
+motors. The [toddler regression](../log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)
+leaves walking untested. No arbitrary model text is executed.
+
 ## Frankenbolt
 
 Open **Frankenbolt** from the Pandora home screen. Choose patrol, cross and stop, or out and home. Set a distance, push interval and motor strength. Move the locator past a mark, then back inside. Step through the next pulse to see which direction the latch remembers. The slider advances one observation. The moving preview uses an illustrative glide model. It does not predict physical stopping distance.

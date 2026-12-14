@@ -1,5 +1,9 @@
 # Volumetric networks: handoff
 
+For creature behavior, follow the [creature workflow](pandora/CREATURES.md)
+by default. Check the local hive, genome and volumetric path through to
+the body. Keep behavior scores separate from evidence of that path.
+
 For `ADINFINITUM` alone or a leading `ADINFINITUM:`, follow the [owner message rules](AGENTS.md) and [ADINFINITUM](ADINFINITUM.md) to stay on one line until completion, an owner limit or a roadblock.
 
 @AGENTS.md

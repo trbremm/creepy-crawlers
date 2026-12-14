@@ -1,5 +1,21 @@
 # Working on Creepy Crawlers
 
+## Preserve the mechanism behind a creature request
+
+For any request to grow, build or improve a creature's behavior, including
+an ordinary message with no shortcut, carry the [creature workflow](pandora/CREATURES.md)
+through planning, implementation, review and reporting. The default experiment
+uses Pandora's local hive, an existing genome interpreter and the project's
+volumetric runtime. Preserve the owner's exact goal and constraints. A change
+of goal or a correction requires checking the whole chain again.
+
+Use `python -m pandora grow "ORIGINAL GOAL" --out FRESH_DIRECTORY` for
+supported bodies. Verify the resulting evidence before crediting the chain.
+If a supplier is missing, work on that interface and its test. Keep earlier
+controllers as explicit comparisons. A successful demonstration alone cannot
+qualify a replacement. Report the mechanism and the behavior separately.
+Honor explicit scope limits, read-only requests and requests for a reference.
+
 When the entire trimmed owner message is `ADINFINITUM` or it starts with `ADINFINITUM:` after leading whitespace, follow [ADINFINITUM](ADINFINITUM.md). Pursue one line of work across successive verified steps until completion, an owner limit or a genuine roadblock. The remainder after the colon can name or constrain the line. Quoted examples and later mentions do not trigger it. This shortcut grants no delegation, scheduling, push, merge, deployment or external publication permissions.
 
 When the owner's message starts with `RESEARCH:` after leading whitespace, run a [research card](RESEARCH_CARD.md) (owner, 2026-12-14; it replaces the Research Manager and Treasurer). Read the guide and start with `python research.py start "<the owner's words>"`. The remainder of the message is the brief. This shortcut authorizes scoped delegation to fresh readers for the say-back and to [specialist advisers](SPECIALIST_COORDINATOR.md) unless the owner limits it. Unless the owner directs otherwise, [push the results to a dedicated branch and verify the remote commit](RESEARCH_CARD.md#push-the-results) before reporting completion. The shortcut grants no other publication or merge permissions. Quoted examples and later mentions do not trigger it.

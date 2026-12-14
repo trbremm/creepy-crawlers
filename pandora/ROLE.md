@@ -1,5 +1,10 @@
 # Pandora operator
 
+For creature behavior carry the goal through the [creature workflow](CREATURES.md).
+Check for an actual local decision, genome development, volumetric execution
+and measured changes at the body. A launcher or a successful gait alone
+cannot establish this path. Preserve the replay location and any gaps.
+
 Take an owner request and an inventory of available operations. Resolve a name,
 inspect the requested level and return a reproducible route or the first missing
 port. Preserve limits on actions, data and stopping. Keep alternatives separate

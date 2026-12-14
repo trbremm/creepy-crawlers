@@ -25,6 +25,9 @@ PLANNED = {
     "pandora.neural": "Request representation -> operation choice with abstention",
 }
 SELF = {
+    "grow": "Creature goal -> local hive, genome, field relay, live interventions and replay",
+    "verify": "Saved creature run -> check suppliers and repeat physics",
+    "hive": "Catalog operation and goal -> local Qwen plan, optional neural experiment and review",
     "ask": "Natural language -> local reply and choices",
     "chat": "Conversation -> terminal replies",
     "ui": "Local conversation -> browser replies",
@@ -41,6 +44,7 @@ SELF = {
     "doctor": "Checkout -> dependency and release report",
 }
 IMPLEMENTATION = {
+    "grow": "hive", "verify": "hive",
     "ask": "language", "chat": "catalog", "ui": "server", "levels": "levels",
     "mirror": "reflection", "coverage": "registry", "port": "registry",
     "doctor": "catalog", "list": "catalog", "brief": "catalog", "show": "catalog",
@@ -168,6 +172,18 @@ class Registry:
             ports["computational"] = port("pandora/__main__.py", contract)
             ports["organizational"] = port("pandora/route.board" if self.board_ready else None,
                                            "Aim, route and report through the text shelf")
+        if op == "pandora.hive" and "agent_shelf/dish/words.py" in self.entries:
+            ports["neural"] = port("agent_shelf/dish/words.py", "Local Qwen planning and review, requires installed weights")
+        from .creature import PROJECTS, REFERENCES
+        if op in REFERENCES and e:
+            contract = "Reference only. Does not verify hive, genome and volume use."
+        if op in PROJECTS and e and "pandora/hive.py" in self.entries:
+            contract = "Goal -> hive sense choice, genome colonies, trained volume, body trials and review"
+            command = ["python", "-m", "pandora", "hive", op, "<request>", "--experiment", "--out", "<new-folder>"]
+            ports["computational"] = port(e.path, contract)
+            if "volumes/genome_colonies.cjs" in self.entries and "volumes/portable.py" in self.entries:
+                ports["neural"] = port("volumes/genome_colonies.cjs", "3D colony through volumes/portable.py relay_avg_s3. Verify with pandora grow.")
+            ports["organizational"] = port("pandora/hive.py", "Plan, evaluate the selected objective and review results")
         if op == "gestalt" and "gestalt/decision.json" in self.entries:
             ports["computational"] = port([e.path, "gestalt/decision.json"], "Handwritten decision genome and runner")
         volume = None
