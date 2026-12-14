@@ -100,6 +100,11 @@ jobs:
           node shelf_grammar/memory.cjs
           python -m shelf_grammar.clauses --verify
           git diff --exit-code -- shelf_grammar docs/grammar
+          python -m unittest descartes.test_doubt
+          python volumes/check_moire_width.py
+          python volumes/check_moire_genome.py
+          python -m fractal.inspect_roles
+          node ouroboros/check_energy.mjs
           python -m transplant.visible
           python -m transplant.verify
           python -m unittest transplant.test_outside

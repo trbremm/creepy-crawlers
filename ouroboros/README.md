@@ -1,5 +1,7 @@
 # Ouroboros • the first circle
 
+[Ouroboros II · Metabolism](METABOLISM.md) · [Ouroboros III · Energy profiles](ENERGY.md)
+
 Can a distinction become an instrument for discovering another? **Yes, on a binary split decision.** A circuit rebuilt from answers replaced that decision during a new investigation. It identified a needed memory. That memory went into a second observer that chose when to spend a retry. The direct comparison was just as accurate and cheaper. This is a verification-pool lead.
 
 [Observatory](https://trbremm.github.io/creepy-crawlers/ouroboros/) · [Lab](https://trbremm.github.io/creepy-crawlers/ouroboros/lab.html) · [18-line map and branch receipts](MAP.md) · [Frozen predictions and log](../log/2026-12-14/0832-ouroboros-finds-a-longer-question.md) · [Raw evidence](evidence.json)

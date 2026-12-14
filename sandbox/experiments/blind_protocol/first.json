@@ -1,0 +1,614 @@
+[
+  {
+    "seed": 11,
+    "sender": {
+      "train": 1.0,
+      "held": 1.0
+    },
+    "receiver": {
+      "train": 1.0,
+      "held": 1.0
+    },
+    "accuracy": {
+      "0": 0.2777777777777778,
+      "100": 0.5,
+      "500": 0.8888888888888888,
+      "1500": 0.9444444444444444,
+      "3000": 0.9444444444444444
+    },
+    "distinct": 8,
+    "by_question": [
+      1.0,
+      0.8888888888888888
+    ],
+    "shuffled_exact": 0.3333333333333333,
+    "donor_match": 0.9444444444444444,
+    "changed": 0.9444444444444444,
+    "trace": [
+      {
+        "world": [
+          0,
+          0
+        ],
+        "sender_tokens": [
+          12,
+          24
+        ],
+        "symbol": 13,
+        "receiver_tokens": [
+          23,
+          16
+        ],
+        "wanted": [
+          23,
+          16
+        ]
+      },
+      {
+        "world": [
+          0,
+          1
+        ],
+        "sender_tokens": [
+          12,
+          10
+        ],
+        "symbol": 2,
+        "receiver_tokens": [
+          23,
+          0
+        ],
+        "wanted": [
+          23,
+          0
+        ]
+      },
+      {
+        "world": [
+          0,
+          2
+        ],
+        "sender_tokens": [
+          12,
+          23
+        ],
+        "symbol": 5,
+        "receiver_tokens": [
+          23,
+          17
+        ],
+        "wanted": [
+          23,
+          17
+        ]
+      },
+      {
+        "world": [
+          1,
+          0
+        ],
+        "sender_tokens": [
+          8,
+          24
+        ],
+        "symbol": 0,
+        "receiver_tokens": [
+          4,
+          16
+        ],
+        "wanted": [
+          4,
+          16
+        ]
+      },
+      {
+        "world": [
+          1,
+          1
+        ],
+        "sender_tokens": [
+          8,
+          10
+        ],
+        "symbol": 14,
+        "receiver_tokens": [
+          4,
+          0
+        ],
+        "wanted": [
+          4,
+          0
+        ]
+      },
+      {
+        "world": [
+          1,
+          2
+        ],
+        "sender_tokens": [
+          8,
+          23
+        ],
+        "symbol": 4,
+        "receiver_tokens": [
+          4,
+          17
+        ],
+        "wanted": [
+          4,
+          17
+        ]
+      },
+      {
+        "world": [
+          2,
+          0
+        ],
+        "sender_tokens": [
+          18,
+          24
+        ],
+        "symbol": 15,
+        "receiver_tokens": [
+          9,
+          0
+        ],
+        "wanted": [
+          9,
+          16
+        ]
+      },
+      {
+        "world": [
+          2,
+          1
+        ],
+        "sender_tokens": [
+          18,
+          10
+        ],
+        "symbol": 15,
+        "receiver_tokens": [
+          9,
+          0
+        ],
+        "wanted": [
+          9,
+          0
+        ]
+      },
+      {
+        "world": [
+          2,
+          2
+        ],
+        "sender_tokens": [
+          18,
+          23
+        ],
+        "symbol": 12,
+        "receiver_tokens": [
+          9,
+          17
+        ],
+        "wanted": [
+          9,
+          17
+        ]
+      }
+    ],
+    "with_receivers": {
+      "11": 0.9444444444444444,
+      "22": 0.2777777777777778,
+      "33": 0.3888888888888889
+    }
+  },
+  {
+    "seed": 22,
+    "sender": {
+      "train": 1.0,
+      "held": 1.0
+    },
+    "receiver": {
+      "train": 1.0,
+      "held": 1.0
+    },
+    "accuracy": {
+      "0": 0.2777777777777778,
+      "100": 0.6111111111111112,
+      "500": 0.8333333333333334,
+      "1500": 0.8333333333333334,
+      "3000": 0.8888888888888888
+    },
+    "distinct": 7,
+    "by_question": [
+      1.0,
+      0.7777777777777778
+    ],
+    "shuffled_exact": 0.3333333333333333,
+    "donor_match": 0.8888888888888888,
+    "changed": 0.8703703703703703,
+    "trace": [
+      {
+        "world": [
+          0,
+          0
+        ],
+        "sender_tokens": [
+          2,
+          1
+        ],
+        "symbol": 15,
+        "receiver_tokens": [
+          21,
+          0
+        ],
+        "wanted": [
+          21,
+          0
+        ]
+      },
+      {
+        "world": [
+          0,
+          1
+        ],
+        "sender_tokens": [
+          2,
+          14
+        ],
+        "symbol": 3,
+        "receiver_tokens": [
+          21,
+          5
+        ],
+        "wanted": [
+          21,
+          5
+        ]
+      },
+      {
+        "world": [
+          0,
+          2
+        ],
+        "sender_tokens": [
+          2,
+          6
+        ],
+        "symbol": 9,
+        "receiver_tokens": [
+          21,
+          20
+        ],
+        "wanted": [
+          21,
+          20
+        ]
+      },
+      {
+        "world": [
+          1,
+          0
+        ],
+        "sender_tokens": [
+          17,
+          1
+        ],
+        "symbol": 10,
+        "receiver_tokens": [
+          3,
+          5
+        ],
+        "wanted": [
+          3,
+          0
+        ]
+      },
+      {
+        "world": [
+          1,
+          1
+        ],
+        "sender_tokens": [
+          17,
+          14
+        ],
+        "symbol": 10,
+        "receiver_tokens": [
+          3,
+          5
+        ],
+        "wanted": [
+          3,
+          5
+        ]
+      },
+      {
+        "world": [
+          1,
+          2
+        ],
+        "sender_tokens": [
+          17,
+          6
+        ],
+        "symbol": 10,
+        "receiver_tokens": [
+          3,
+          5
+        ],
+        "wanted": [
+          3,
+          20
+        ]
+      },
+      {
+        "world": [
+          2,
+          0
+        ],
+        "sender_tokens": [
+          5,
+          1
+        ],
+        "symbol": 7,
+        "receiver_tokens": [
+          7,
+          0
+        ],
+        "wanted": [
+          7,
+          0
+        ]
+      },
+      {
+        "world": [
+          2,
+          1
+        ],
+        "sender_tokens": [
+          5,
+          14
+        ],
+        "symbol": 13,
+        "receiver_tokens": [
+          7,
+          5
+        ],
+        "wanted": [
+          7,
+          5
+        ]
+      },
+      {
+        "world": [
+          2,
+          2
+        ],
+        "sender_tokens": [
+          5,
+          6
+        ],
+        "symbol": 1,
+        "receiver_tokens": [
+          7,
+          20
+        ],
+        "wanted": [
+          7,
+          20
+        ]
+      }
+    ],
+    "with_receivers": {
+      "11": 0.2222222222222222,
+      "22": 0.8888888888888888,
+      "33": 0.2777777777777778
+    }
+  },
+  {
+    "seed": 33,
+    "sender": {
+      "train": 1.0,
+      "held": 1.0
+    },
+    "receiver": {
+      "train": 1.0,
+      "held": 1.0
+    },
+    "accuracy": {
+      "0": 0.4444444444444444,
+      "100": 0.5555555555555556,
+      "500": 0.9444444444444444,
+      "1500": 0.9444444444444444,
+      "3000": 0.9444444444444444
+    },
+    "distinct": 8,
+    "by_question": [
+      1.0,
+      0.8888888888888888
+    ],
+    "shuffled_exact": 0.3333333333333333,
+    "donor_match": 0.9444444444444444,
+    "changed": 0.9444444444444444,
+    "trace": [
+      {
+        "world": [
+          0,
+          0
+        ],
+        "sender_tokens": [
+          12,
+          2
+        ],
+        "symbol": 3,
+        "receiver_tokens": [
+          9,
+          22
+        ],
+        "wanted": [
+          9,
+          22
+        ]
+      },
+      {
+        "world": [
+          0,
+          1
+        ],
+        "sender_tokens": [
+          12,
+          15
+        ],
+        "symbol": 5,
+        "receiver_tokens": [
+          9,
+          16
+        ],
+        "wanted": [
+          9,
+          16
+        ]
+      },
+      {
+        "world": [
+          0,
+          2
+        ],
+        "sender_tokens": [
+          12,
+          19
+        ],
+        "symbol": 13,
+        "receiver_tokens": [
+          9,
+          20
+        ],
+        "wanted": [
+          9,
+          20
+        ]
+      },
+      {
+        "world": [
+          1,
+          0
+        ],
+        "sender_tokens": [
+          6,
+          2
+        ],
+        "symbol": 8,
+        "receiver_tokens": [
+          11,
+          22
+        ],
+        "wanted": [
+          11,
+          22
+        ]
+      },
+      {
+        "world": [
+          1,
+          1
+        ],
+        "sender_tokens": [
+          6,
+          15
+        ],
+        "symbol": 6,
+        "receiver_tokens": [
+          11,
+          16
+        ],
+        "wanted": [
+          11,
+          16
+        ]
+      },
+      {
+        "world": [
+          1,
+          2
+        ],
+        "sender_tokens": [
+          6,
+          19
+        ],
+        "symbol": 8,
+        "receiver_tokens": [
+          11,
+          22
+        ],
+        "wanted": [
+          11,
+          20
+        ]
+      },
+      {
+        "world": [
+          2,
+          0
+        ],
+        "sender_tokens": [
+          14,
+          2
+        ],
+        "symbol": 2,
+        "receiver_tokens": [
+          19,
+          22
+        ],
+        "wanted": [
+          19,
+          22
+        ]
+      },
+      {
+        "world": [
+          2,
+          1
+        ],
+        "sender_tokens": [
+          14,
+          15
+        ],
+        "symbol": 10,
+        "receiver_tokens": [
+          19,
+          16
+        ],
+        "wanted": [
+          19,
+          16
+        ]
+      },
+      {
+        "world": [
+          2,
+          2
+        ],
+        "sender_tokens": [
+          14,
+          19
+        ],
+        "symbol": 15,
+        "receiver_tokens": [
+          19,
+          20
+        ],
+        "wanted": [
+          19,
+          20
+        ]
+      }
+    ],
+    "with_receivers": {
+      "11": 0.3333333333333333,
+      "22": 0.3888888888888889,
+      "33": 0.9444444444444444
+    }
+  }
+]
