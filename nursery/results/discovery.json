@@ -1,0 +1,106 @@
+{
+  "immediate": {
+    "table": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "probes": 30,
+    "fresh_words": 32,
+    "current_only": 32,
+    "matched": {
+      "01": "01",
+      "11": "11"
+    }
+  },
+  "delayed": {
+    "table": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    "probes": 30,
+    "fresh_words": 32,
+    "current_only": 0,
+    "matched": {
+      "01": "00",
+      "11": "01"
+    }
+  },
+  "second_shadow": {
+    "n": 16,
+    "base": 13.68630986842105,
+    "trial": 4.944277173913041,
+    "eligible": true
+  },
+  "next": [
+    -4.4673,
+    5.3586,
+    4.8183,
+    5.012,
+    4.8453,
+    -4.1682,
+    -4.4284,
+    -4.2701
+  ],
+  "proposal": {
+    "contract": {
+      "version": 1,
+      "op": "lag",
+      "state": "mean-v1",
+      "inputs": [
+        "accepted",
+        "light"
+      ],
+      "output": "delta_lux",
+      "table": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    "origin": "Ouroboros #167 via manual light adapter",
+    "memory": null
+  }
+}
