@@ -31,3 +31,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-14 11:22 · codex:babel-listener · submit
+
+### 2026-12-14 11:36 · codex:day14 · verified
+Matched babel_listener/results.json at 2b3d587b with python -m babel_listener.check and fresh-process python -S -m babel_listener.listen. All 128 choices, cuts 30, crossed 60, restoration zero. Also checked no unpaid call and both missing fills. See log/2026-12-14/1134-when-the-grandchild-forgets-the-question.md for L200 and transfer. Hand lowering, external schedule and labels. Same finite cases, no fresh inputs, training, live body, volume density or new shelf entry.

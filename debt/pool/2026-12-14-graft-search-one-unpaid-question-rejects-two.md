@@ -31,3 +31,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-14 11:30 · codex:graft-search · submit
+
+### 2026-12-14 11:36 · codex:day14 · verified
+Reproduced python -m graft_search.study at ac69d113 and the numbers in log/2026-12-14/1128-graft-search-under-a-missing-reply.md. Checked the resulting decoder through the actual listener at 248f5c55. L200 applies. Six exact fits on nine distinct rows, four after the unpaid question, two rejected each lose 60 when padding changes. No independent schedule, new volume part, density, training, live body or ready claim. Search and lookup supplied.
