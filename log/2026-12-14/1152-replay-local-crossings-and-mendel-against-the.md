@@ -95,3 +95,32 @@ from the pre-existing library/lib.py meta file reader. These are frozen
 replays with saved measurements. No retraining or replacement of
 the default meadow gate. Run python -B -m unittest test_caution
 test_fear_cross test_gate_transplant test_attention_gates in decide.
+
+### A failed fixed point
+
+The December 11 fixed point files missed two of the three fly adders.
+The later port reports replay exactly with criticality_report.py.
+Prediction before the independent check. With all inputs clamped to
+zero, the portable runner's lean port has two distinct phases on 1
+and 3 and a fixed point on 2. Compare the next three outputs in order
+at the reported tick to detect a wrong sample edge or cancelled swing.
+If they disagree, hold back the report as a predictor of the port.
+
+All three predictions matched. At ticks 516 and 290 the two phase
+differences have lengths 0.007823 and 0.012123. Seed 2 settled at
+81. Run python -m volumes.check_criticality for the portable runner
+comparison, including the saved output phases. Historical records in
+volumes/results/fly_static_* show fixed point, periodic and port
+checks in that order. Only the port files match the current CLI,
+python -m volumes.criticality_report volumes/boards/fly.json --seed 3.
+L202 reaches field board consumers. This test clamps inputs. It does
+not estimate stability in flight.
+
+The later grating studies supply a second intervention. Run
+python volumes/moire_detector.py 0 11/8 0 5 11 and then remove the
+first center (the zero after 11/8). Light drops from 72 to 0.
+The copy, union, limit, direct detector and one-way tap replays all
+matched saved text at source and here after newline normalization.
+The detector checks four exact ties and 64 edited cases. See the
+[drift limit](1145-a-moire-genome-that-copies-a-window-and-its.md).
+Keep the choice of centers external.
