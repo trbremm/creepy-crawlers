@@ -23,7 +23,7 @@ def compile_block(block, gates):
     return read, len(p["steps"])
 
 
-def grow(path=FILE):
+def grow(path=FILE, *, missing=0):
     gene = json.loads(path.read_text())
     authorize, cost1 = compile_block(gene["before"], gene["gates"])
     decode, cost2 = compile_block(gene["after"], gene["gates"])
@@ -31,7 +31,7 @@ def grow(path=FILE):
     def listen(history, ask, pulse):
         buy, low, high = authorize(history)
         # The environment services purchases before delivering the door's pulse.
-        reply = ask() if buy else 0
+        reply = ask() if buy else missing
         action, = decode((buy, low, high, reply, pulse()))
         return buy, action
 
