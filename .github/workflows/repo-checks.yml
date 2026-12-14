@@ -32,17 +32,19 @@ jobs:
       - name: PR body names what it reused (report only; owner 2026-12-13, AGENTS.md "Before you build")
         if: github.event_name == 'pull_request'
         run: python lookup.py --pr-report "$GITHUB_EVENT_PATH" || true
+      - name: The joint between the hive genome and the body card (joint/)
+        run: |
+          python -m joint.translate
+          python -m joint.build_page --check
+          node joint/check.cjs
       - name: Site health (registry, landing cards, shared shell, links, text; docs/style/SITE.md)
         run: python docs/tools/site.py check
       - name: Grown bodies equal the hand bodies; the toy's runtime is current (bodygen/)
         run: |
           node bodygen/check.cjs
           python bodygen/build_page.py --check
-      - name: The joint between the hive genome and the body card (joint/)
-        run: |
-          python -m joint.translate
-          python -m joint.build_page --check
-          node joint/check.cjs
+      - name: Genome language (one word registry, closed world, one meaning per word, golden sheets; genome/SPEC.md)
+        run: python genome/check.py --report /tmp/genome-conformance.json
       - name: The body read backwards (autobrain/causal/) counts, board round trip, page rules replay Python
         run: |
           python autobrain/causal/regrow.py > /dev/null

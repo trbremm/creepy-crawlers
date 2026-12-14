@@ -1,3 +1,6 @@
+// The words of this schema are registered in genome/words.json, which is the authority (genome/SPEC.md).
+// `python genome/check.py` judges every card in CI without cue; this file is the same core as CUE types, kept for
+// writers who have cue. A word is added there first, then here.
 // The compiler's DNA: a body card (autobrain/bodies/*.body.json) as a typed schema.
 // Owner 2026-12-13: a small model will sit "between human and compiler entrance" and write this,
 // never parts. `cue vet -d '#Body' schema.cue <card>.json` is the judge of every card it writes.
@@ -28,6 +31,9 @@ import "list"
 	sensed_by: string
 	approach:  bool
 	arousal?:  "while sensed"
+	// trial words (genome/words.json, admitted 2026-12-14): read by autobrain/gaits.py
+	arrive?:   string                  // the sense that fires when the need is met (checked below)
+	economy?:  bool                    // a cost to keep low; selects the gait choice
 }
 
 #Body: {
@@ -44,12 +50,14 @@ import "list"
 		mirror:            "left-right" | "none"
 		locomotion:        "undulate" | "walk"
 		legs_per_segment?: int & >=1
+		gaits?: [...string]                                     // trial word (genome/words.json): ways the body can move
 		if locomotion == "walk" {legs_per_segment: int & >=1}   // design G5b: one step line per leg
 	}
 	senses: [string]:  #Port
 	actions: [string]: #Port
 	needs: [...#Need] & [_, ...]                            // at least one need, or no want gets written
 	needs: [...{sensed_by: or([for k, _ in senses {k}])}]  // a need is sensed by a sense the body has
+	needs: [...{arrive?: or([for k, _ in senses {k}])}]    // ... and its arrival is a sense too, not a sentence
 	numbers: {
 		note?:      string
 		beat_ticks: int & >=4
@@ -63,9 +71,14 @@ import "list"
 	for n in needs if n.arousal != _|_ {
 		numbers: {vigour: {full: number, cruise: number & <full, max: number & >=full}, food_seen_level: number & >0 & <1}
 	}
-	// a walking body moves every leg: one leg action entry per leg
+	// a walking body moves every leg: the action that sits at the legs has one entry per leg (invariant I2).
+	// Other actions (the pillbug's curl and drive) are free: the 12-13 rule sized every action as a leg ring.
 	if body.locomotion == "walk" {
-		actions: [string]: {size: body.segments * body.legs_per_segment}
+		for k, a in actions if a.at != _|_ if a.at == "legs" {
+			actions: (k): size: body.segments * body.legs_per_segment
+		}
+		_legs: [for k, a in actions if a.at != _|_ if a.at == "legs" {k}]
+		_legs: [_, ...]
 	}
 }
 
