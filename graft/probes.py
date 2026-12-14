@@ -1,7 +1,7 @@
-"""Four probes of the index graft (rings 9 and 11, look-back in blocks 8-11, strength 10).
+"""Probes of the index graft (rings 9 and 11, look-back in blocks 8-11, strength 10).
 
-  python graft/probes.py substitute|switch|window|speak|heads   -> results/probe_<name>.json
-Set LORA=1 to add the trained LoRAs (results/lora_seed*.pt) to switch and speak.
+  python graft/probes.py substitute|switch|window|heads   -> results/probe_<name>.json
+Set LORA=1 to add the trained LoRAs (results/lora_seed*.pt) to switch.
 """
 import glob, json, os, random, sys
 import numpy as np, torch
@@ -118,34 +118,6 @@ if WHAT == "window":
             right = torch.stack(right)                # (d, pairs)
             rows.append(dict(arm=name, d=d, window=W, tokens_right=float(right.mean()), cycles=float(right.all(0).float().mean()),
                              accent_right=float(right[[i for i, t in enumerate(range(4 * d, 5 * d)) if acc[t + 1]]].mean())))
-            print(rows[-1], flush=True)
-    save(rows)
-
-if WHAT == "speak":
-    # Round trip (L140): the model writes the stream itself and the organ hears the model's own words.
-    rows = []
-    arms = [("bare", None, False), ("graft", None, True)] + [("lora %d" % i, l, False) for i, l in enumerate(loras())]
-    for d in [4, 8, 16, 40]:
-        prompt = stream(d, 3 * d, 0)
-        for name, lora, use in arms:
-            ids = torch.tensor([tokens(prompt, p) for p in PIDS])
-            events = [list(prompt) for _ in PIDS]
-            for step in range(4 * d):
-                nxt = []
-                for i in range(len(PIDS)):           # each stream has its own organ state
-                    look = graft(events[i]) if use else None
-                    with torch.no_grad():
-                        lg = model.forward(ids[i:i + 1], look=look, lora=lora)[0, -1]
-                    nxt.append(int(lg.argmax()))
-                ids = torch.cat([ids, torch.tensor(nxt)[:, None]], 1)
-                for i, n in enumerate(nxt):
-                    events[i].append(int(n != PIDS[i][0]))
-            want = stream(d, 7 * d, 0)
-            gen = ids[:, 3 * d:]
-            exact = [float(all(int(gen[i, k * d + j]) == PIDS[i][want[3 * d + k * d + j]] for j in range(d))) for i in range(len(PIDS)) for k in range(4)]
-            other = float(np.mean([[int(x) not in PIDS[i] for x in gen[i]] for i in range(len(PIDS))]))
-            rows.append(dict(arm=name, d=d, cycles_exact=float(np.mean(exact)), n_cycles=len(exact), foreign_tokens=other,
-                             sample=tok.decode(ids[0, 3 * d:3 * d + min(2 * d, 24)])))
             print(rows[-1], flush=True)
     save(rows)
 
