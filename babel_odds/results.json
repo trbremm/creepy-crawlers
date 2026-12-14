@@ -1,0 +1,402 @@
+{
+  "00111_fair_20": {
+    "paid": {
+      "misses": 5,
+      "purchases": 20,
+      "loss": 120
+    },
+    "wait": {
+      "misses": 5,
+      "purchases": 0,
+      "loss": 100
+    }
+  },
+  "policy_by_ones": {
+    "0": [
+      [
+        0,
+        0
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      0
+    ],
+    "1": [
+      [
+        1,
+        0
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      0
+    ],
+    "2": [
+      [
+        1,
+        0
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      0
+    ],
+    "3": [
+      [
+        1,
+        0
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      1
+    ],
+    "4": [
+      [
+        1,
+        1
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      1
+    ],
+    "5": [
+      [
+        1,
+        1
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      0
+    ]
+  },
+  "loss_by_ones": {
+    "0": {
+      "4": 8.0,
+      "5": 10.0,
+      "6": 12.0
+    },
+    "1": {
+      "4": 4.0,
+      "5": 5.0,
+      "6": 6.0
+    },
+    "2": {
+      "4": 4.0,
+      "5": 5.0,
+      "6": 6.0
+    },
+    "3": {
+      "4": 7.0,
+      "5": 6.0,
+      "6": 5.0
+    },
+    "4": {
+      "4": 7.0,
+      "5": 6.0,
+      "6": 5.0
+    },
+    "5": {
+      "4": 12.0,
+      "5": 10.0,
+      "6": 8.0
+    }
+  },
+  "5_to_4": {
+    "mirror": {
+      "purchases": 0.0,
+      "misses": 0.2,
+      "loss": 4.0
+    },
+    "oracle": {
+      "purchases": 0.0,
+      "misses": 0.2,
+      "loss": 4.0
+    },
+    "oracle_wait": {
+      "purchases": 0.0,
+      "misses": 0.2,
+      "loss": 4.0
+    },
+    "oracle_ask": {
+      "purchases": 1.0,
+      "misses": 0.2,
+      "loss": 5.0
+    },
+    "buy_only_estimated": {
+      "purchases": 0.46875,
+      "misses": 0.2,
+      "loss": 4.46875
+    },
+    "empirical": {
+      "purchases": 0.46875,
+      "misses": 0.265625,
+      "loss": 5.78125
+    },
+    "empirical_wait": {
+      "purchases": 0.0,
+      "misses": 0.28125,
+      "loss": 5.625
+    },
+    "empirical_ask": {
+      "purchases": 1.0,
+      "misses": 0.25625,
+      "loss": 6.125
+    }
+  },
+  "5_to_5": {
+    "mirror": {
+      "purchases": 0.0,
+      "misses": 0.25,
+      "loss": 5.0
+    },
+    "oracle": {
+      "purchases": 0.0,
+      "misses": 0.25,
+      "loss": 5.0
+    },
+    "oracle_wait": {
+      "purchases": 0.0,
+      "misses": 0.25,
+      "loss": 5.0
+    },
+    "oracle_ask": {
+      "purchases": 1.0,
+      "misses": 0.25,
+      "loss": 6.0
+    },
+    "buy_only_estimated": {
+      "purchases": 0.46875,
+      "misses": 0.25,
+      "loss": 5.46875
+    },
+    "empirical": {
+      "purchases": 0.46875,
+      "misses": 0.265625,
+      "loss": 5.78125
+    },
+    "empirical_wait": {
+      "purchases": 0.0,
+      "misses": 0.3046875,
+      "loss": 6.09375
+    },
+    "empirical_ask": {
+      "purchases": 1.0,
+      "misses": 0.2578125,
+      "loss": 6.15625
+    }
+  },
+  "5_to_6": {
+    "mirror": {
+      "purchases": 0.0,
+      "misses": 0.3,
+      "loss": 6.0
+    },
+    "oracle": {
+      "purchases": 1.0,
+      "misses": 0.2,
+      "loss": 5.0
+    },
+    "oracle_wait": {
+      "purchases": 0.0,
+      "misses": 0.3,
+      "loss": 6.0
+    },
+    "oracle_ask": {
+      "purchases": 1.0,
+      "misses": 0.2,
+      "loss": 5.0
+    },
+    "buy_only_estimated": {
+      "purchases": 0.46875,
+      "misses": 0.253125,
+      "loss": 5.53125
+    },
+    "empirical": {
+      "purchases": 0.46875,
+      "misses": 0.265625,
+      "loss": 5.78125
+    },
+    "empirical_wait": {
+      "purchases": 0.0,
+      "misses": 0.328125,
+      "loss": 6.5625
+    },
+    "empirical_ask": {
+      "purchases": 1.0,
+      "misses": 0.259375,
+      "loss": 6.1875
+    }
+  },
+  "6_to_4": {
+    "mirror": {
+      "purchases": 0.0,
+      "misses": 0.2,
+      "loss": 4.0
+    },
+    "oracle": {
+      "purchases": 0.0,
+      "misses": 0.2,
+      "loss": 4.0
+    },
+    "oracle_wait": {
+      "purchases": 0.0,
+      "misses": 0.2,
+      "loss": 4.0
+    },
+    "oracle_ask": {
+      "purchases": 1.0,
+      "misses": 0.2,
+      "loss": 5.0
+    },
+    "buy_only_estimated": {
+      "purchases": 0.6048,
+      "misses": 0.2,
+      "loss": 4.6048
+    },
+    "empirical": {
+      "purchases": 0.6048,
+      "misses": 0.293632,
+      "loss": 6.47744
+    },
+    "empirical_wait": {
+      "purchases": 0.0,
+      "misses": 0.336832,
+      "loss": 6.73664
+    },
+    "empirical_ask": {
+      "purchases": 1.0,
+      "misses": 0.270304,
+      "loss": 6.40608
+    }
+  },
+  "6_to_5": {
+    "mirror": {
+      "purchases": 0.0,
+      "misses": 0.25,
+      "loss": 5.0
+    },
+    "oracle": {
+      "purchases": 0.0,
+      "misses": 0.25,
+      "loss": 5.0
+    },
+    "oracle_wait": {
+      "purchases": 0.0,
+      "misses": 0.25,
+      "loss": 5.0
+    },
+    "oracle_ask": {
+      "purchases": 1.0,
+      "misses": 0.25,
+      "loss": 6.0
+    },
+    "buy_only_estimated": {
+      "purchases": 0.6048,
+      "misses": 0.25,
+      "loss": 5.6048
+    },
+    "empirical": {
+      "purchases": 0.6048,
+      "misses": 0.272,
+      "loss": 6.0448
+    },
+    "empirical_wait": {
+      "purchases": 0.0,
+      "misses": 0.3368,
+      "loss": 6.736
+    },
+    "empirical_ask": {
+      "purchases": 1.0,
+      "misses": 0.25256,
+      "loss": 6.0512
+    }
+  },
+  "6_to_6": {
+    "mirror": {
+      "purchases": 0.0,
+      "misses": 0.3,
+      "loss": 6.0
+    },
+    "oracle": {
+      "purchases": 1.0,
+      "misses": 0.2,
+      "loss": 5.0
+    },
+    "oracle_wait": {
+      "purchases": 0.0,
+      "misses": 0.3,
+      "loss": 6.0
+    },
+    "oracle_ask": {
+      "purchases": 1.0,
+      "misses": 0.2,
+      "loss": 5.0
+    },
+    "buy_only_estimated": {
+      "purchases": 0.6048,
+      "misses": 0.23952,
+      "loss": 5.3952
+    },
+    "empirical": {
+      "purchases": 0.6048,
+      "misses": 0.250368,
+      "loss": 5.61216
+    },
+    "empirical_wait": {
+      "purchases": 0.0,
+      "misses": 0.336768,
+      "loss": 6.73536
+    },
+    "empirical_ask": {
+      "purchases": 1.0,
+      "misses": 0.234816,
+      "loss": 5.69632
+    }
+  }
+}
