@@ -38,6 +38,11 @@ jobs:
         run: |
           node bodygen/check.cjs
           python bodygen/build_page.py --check
+      - name: The joint between the hive genome and the body card (joint/)
+        run: |
+          python -m joint.translate
+          python -m joint.build_page --check
+          node joint/check.cjs
       - name: Hive routing offline checks
         working-directory: agent_shelf/routing
         run: |

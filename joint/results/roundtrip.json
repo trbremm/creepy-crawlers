@@ -1,0 +1,156 @@
+{
+ "genome_to_card_to_genome": [
+  {
+   "rider": false,
+   "bits_back_of_64": [
+    64,
+    64,
+    0,
+    0,
+    0,
+    0
+   ],
+   "whole": 0
+  },
+  {
+   "rider": true,
+   "bits_back_of_64": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+   ],
+   "whole": 64
+  }
+ ],
+ "card_to_genome_to_card": [
+  {
+   "card": "biped",
+   "leaves": 196,
+   "kept": 0,
+   "needs": 3,
+   "needs_mapped": 0,
+   "bits": "??????",
+   "needs_lost": [
+    "upright",
+    "commanded speed",
+    "mark"
+   ]
+  },
+  {
+   "card": "bolt",
+   "leaves": 200,
+   "kept": 0,
+   "needs": 5,
+   "needs_mapped": 0,
+   "bits": "??????",
+   "needs_lost": [
+    "target",
+    "thumper",
+    "stone",
+    "energy",
+    "upset"
+   ]
+  },
+  {
+   "card": "fish",
+   "leaves": 33,
+   "kept": 2,
+   "needs": 1,
+   "needs_mapped": 1,
+   "bits": "0?????",
+   "needs_lost": []
+  },
+  {
+   "card": "fly",
+   "leaves": 185,
+   "kept": 2,
+   "needs": 3,
+   "needs_mapped": 1,
+   "bits": "0?????",
+   "needs_lost": [
+    "level flight",
+    "floor and walls"
+   ]
+  },
+  {
+   "card": "hopper",
+   "leaves": 173,
+   "kept": 0,
+   "needs": 4,
+   "needs_mapped": 0,
+   "bits": "??????",
+   "needs_lost": [
+    "leaf",
+    "water",
+    "distance to the leaf",
+    "jump length"
+   ]
+  },
+  {
+   "card": "libbug",
+   "leaves": 33,
+   "kept": 2,
+   "needs": 1,
+   "needs_mapped": 1,
+   "bits": "0?????",
+   "needs_lost": []
+  },
+  {
+   "card": "pillbug",
+   "leaves": 101,
+   "kept": 0,
+   "needs": 3,
+   "needs_mapped": 0,
+   "bits": "??????",
+   "needs_lost": [
+    "shelter",
+    "stone",
+    "energy"
+   ]
+  },
+  {
+   "card": "pillbug_motor",
+   "leaves": 102,
+   "kept": 0,
+   "needs": 3,
+   "needs_mapped": 0,
+   "bits": "??????",
+   "needs_lost": [
+    "shelter",
+    "stone",
+    "energy"
+   ]
+  },
+  {
+   "card": "spider",
+   "leaves": 167,
+   "kept": 0,
+   "needs": 5,
+   "needs_mapped": 0,
+   "bits": "??????",
+   "needs_lost": [
+    "radii: no gap between neighbouring radii wider than 36 degrees",
+    "frame",
+    "hub",
+    "thread on the right (frame on the first lap, then the turn before)",
+    "order: radii first, then the spiral, then stop"
+   ]
+  },
+  {
+   "card": "tentacle",
+   "leaves": 197,
+   "kept": 2,
+   "needs": 4,
+   "needs_mapped": 1,
+   "bits": "0?????",
+   "needs_lost": [
+    "grip",
+    "mouth",
+    "own arm and other arms"
+   ]
+  }
+ ]
+}
