@@ -1,0 +1,168 @@
+[
+  {
+    "id": "TICK",
+    "kind": "documented constraint",
+    "source": "volumes/README.md",
+    "quote": "Recursive module instances and same-tick cycles give compilation errors.",
+    "terms": "schedule, scalar, flag, Link, cycle, delayed feedback, type",
+    "paths": [
+      "volumes/engine.py",
+      "volumes/check_engine.py",
+      "volumes/schedule_report.py"
+    ],
+    "test": "volumes/check_engine.py#EngineTests.test_same_tick_cycle_through_child_module",
+    "gap": "Use python -S volumes/check_engine.py from root. Separate JavaScript parity required.",
+    "evidence": "12 passed via python -B -S volumes/check_engine.py",
+    "fingerprints": {
+      "volumes/check_engine.py": "e90e28bbe0d0eef4e50dbe859d52f3d23e9ac748be1580534d10b4497cf49796",
+      "volumes/engine.py": "9bc1c13963ff0c7783e4b558ca2620083c5d1dd098ad18341a267fe7dd26921a",
+      "volumes/schedule_report.py": "46b3c64babe1f69bd00cdc360be1f8a5b2cb4e52acc49990632a6788cadfdc27"
+    }
+  },
+  {
+    "id": "CUT",
+    "kind": "documented example",
+    "source": "volumes/RELATIONS.md",
+    "quote": "Force the middle low. The straight pair now gives 0 and the crossed pair gives 1.",
+    "terms": "relations, crossing, clamp, midpoint, graft, finite flag ports",
+    "paths": [
+      "volumes/relations.py",
+      "volumes/robot.py",
+      "volumes/check_relation_volume.py",
+      "volumes/check_relations_page.py",
+      "docs/volume/relations.html"
+    ],
+    "test": "volumes/test_relations.py#Relations.test_cuts",
+    "gap": "Finite inputs only. Check the radial replay and browser separately.",
+    "evidence": "architect/replay.json#suites.relations",
+    "fingerprints": {
+      "docs/volume/relations.html": "c822de183ce61451c2166e8ac067222976a037bd62c108a9f4dfee09910b73c1",
+      "volumes/check_relation_volume.py": "136680d23003701a3558fe22cc825242bf5cc5b1331cb577cd46d88bd17961b4",
+      "volumes/check_relations_page.py": "62114432130e14b7ea9c7584eeef9aa23e14d983a06571cd46ed38a3dd380315",
+      "volumes/relations.py": "650eae0cfea2a0cd06c64102c337e82949cfb981f15d762f9967c6d9d6ceb4d4",
+      "volumes/robot.py": "9a4721a7b9f0b6953308789ea23deec103b1f8f1c8e5cab3a72869b4b68b1d65",
+      "volumes/test_relations.py": "40438595be13556e2ed5f9290e0f62e23e16be0a272b2b7be892a3f50cee2a91"
+    }
+  },
+  {
+    "id": "BOARD",
+    "kind": "owner decision",
+    "source": "ROADMAP.md",
+    "quote": "Design a brain on purpose, like a circuit board",
+    "terms": "board, typed circuit, port, descriptor, schedule, replay",
+    "paths": [
+      "volumes/__main__.py",
+      "volumes/artifacts.py",
+      "volumes/engine.py",
+      "volumes/engine.mjs",
+      "volumes/check_engine.py",
+      "volumes/README.md",
+      ".github/workflows/volumes.yml"
+    ],
+    "gap": "Compiler checks alone cannot validate a live creature."
+  },
+  {
+    "id": "FOLD",
+    "kind": "documented constraint",
+    "source": "volumes/DIAGRAMS.md",
+    "quote": "Retain the ordered bindings, delay placement, initial state and cell identities.",
+    "terms": "fold, Tail, relay, pulse, extra_tick, quiet subtraction",
+    "paths": [
+      "volumes/diagrams.py",
+      "volumes/examples/relay.diagram",
+      "volumes/examples/fly.diagram",
+      "volumes/portable.py",
+      "volumes/field_board.py",
+      "volumes/tensor_ir.py"
+    ],
+    "test": "volumes/test_diagrams.py#Diagrams.test_fold_and_slide",
+    "gap": "Fixed traces only. A matching arrival tick leaves amplitude open.",
+    "evidence": "architect/replay.json#suites.diagrams",
+    "fingerprints": {
+      "volumes/diagrams.py": "68e6db5105f5d748d2690a9a08224db4a177cc51a50d5d0bb539c6e4a9987d30",
+      "volumes/examples/fly.diagram": "652a18a1ac7791bda83b5590fc354bbbec4b3c554e80af250152ef94d69b8818",
+      "volumes/examples/relay.diagram": "a3fff6f5091b11763701fb9b5edc22e55d7dfda02e6ac0e79ed2f7e30f3791c4",
+      "volumes/field_board.py": "ab2d79557eca92aa213634cc9676b7dc72864b05e9f77d45fda7874a3e1d30f3",
+      "volumes/portable.py": "ae46470b8e3cb5879e869a97a72ed489f38963ab5a11248a253a3f00e9204b24",
+      "volumes/tensor_ir.py": "3a947b2e370e251459e94cb01cf4aeb006d207a423e53a27de4b713c1ad0652f",
+      "volumes/test_diagrams.py": "28c7d4efc719efb26ac6910dc4abde69e1ae2f5a7a82c696b1526f89005084d3"
+    }
+  },
+  {
+    "id": "SWAP",
+    "kind": "documented example",
+    "source": "volumes/QUICKSTART.md",
+    "quote": "The packet dies and the swap preserves the silence.",
+    "terms": "morph, clock, swap, cut, live transfer, phase",
+    "paths": [
+      "volumes/morph.py",
+      "volumes/genome.py",
+      "volumes/artifacts.py"
+    ],
+    "test": "volumes/test_morph.py#SwapTests.test_every_boundary_and_cut",
+    "gap": "Finite clock cases. New alphabets and other boards need fresh checks.",
+    "evidence": "architect/replay.json#suites.morph",
+    "fingerprints": {
+      "volumes/artifacts.py": "f9a76bd512654877b66456f3713f20e036b0cade9f1b5bd8ada763869c88f4bb",
+      "volumes/genome.py": "95f356d07af8ba9768c04e7c9700c856020c80b5adeb4709d41b5e7f95b8519d",
+      "volumes/morph.py": "cc42b245e2f0df6c9486f9fdf8ccb16670173f6a2489ff4bc0800e9af7223f0e",
+      "volumes/test_morph.py": "1080a6689373a09060f894ca27678493f23ab01981335b6c400d14d33884a889"
+    }
+  },
+  {
+    "id": "DENSITY",
+    "kind": "owner decision",
+    "source": "ROADMAP.md",
+    "quote": "Volumes average, not sum.",
+    "terms": "density, field, neighbours, DenseStrip, training school",
+    "paths": [
+      "library/density.py",
+      "library/density_school.py",
+      "library/fieldpart.py",
+      "PARTS.md",
+      "CLAUDE.md"
+    ],
+    "gap": "Older summed parts remain. Check the actual checkpoint and density trials."
+  },
+  {
+    "id": "PORT",
+    "kind": "owner decision",
+    "source": "ROADMAP.md",
+    "quote": "A stateless part must follow its current input.",
+    "terms": "latching, late input, worst start, memory, reaction, fly sensing",
+    "paths": [
+      "fly/fly.py",
+      "SCHOOLS.md",
+      "PARTS.md",
+      "ribbon/loopmem.py"
+    ],
+    "gap": "Trace the selected port and distinguish intentional memory before applying."
+  },
+  {
+    "id": "HIVE",
+    "kind": "owner decision",
+    "source": "ROADMAP.md",
+    "quote": "Ask what a message lets another model compute when the question arrives later.",
+    "terms": "hive, two bits, channel, transformer shelf",
+    "paths": [
+      "transformer_shelf/README.md",
+      "log/2026-12-14/0036-hive-computation-info.md"
+    ],
+    "gap": "A finite channel result does not establish transfer to another model."
+  },
+  {
+    "id": "QUEUE",
+    "kind": "working agreement",
+    "source": "AGENTS.md",
+    "quote": "Claim the item once in the assigned worktree before starting.",
+    "terms": "coordination, shared local queue, SQLite, worktree",
+    "paths": [
+      "lab.py",
+      "git_lab.py",
+      "LAB.md",
+      "test_lab.py",
+      "test_git_lab.py"
+    ],
+    "gap": "Applies to coordinated work and deferred replacements. Never claim through Architect."
+  }
+]
