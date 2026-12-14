@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "body": "bolt_direct",
+  "genes": [
+    {"id":"beat", "part":"clock", "params":{"period":16}, "inputs":{}},
+    {"id":"edge", "part":"limits", "params":{"low":"-1/4","high":"1/4"}, "inputs":{"x":"@x_m"}},
+    {"id":"heading", "part":"memory", "inputs":{"set":"edge.high","clear":"edge.low"}},
+    {"id":"push", "part":"stroke", "inputs":{"tick":"beat.tick","reverse":"heading.reverse"}},
+    {"id":"wheels", "part":"differential", "params":{"limit":12}, "inputs":{"drive":"push.drive","turn":0}}
+  ],
+  "outputs":{"left":"wheels.left","right":"wheels.right"},
+  "cases":[{
+    "name":"relative_turn", "ticks":17,
+    "inputs":{"x_m":{"default":0,"at":{"3":"3/10"}}},
+    "checks":[
+      {"tick":0,"port":"left","equals":12},
+      {"tick":0,"port":"right","equals":12},
+      {"tick":1,"port":"left","equals":0},
+      {"tick":1,"port":"right","equals":0},
+      {"tick":16,"port":"left","equals":-12},
+      {"tick":16,"port":"right","equals":-12}
+    ]
+  }]
+}
