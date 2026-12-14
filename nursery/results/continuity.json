@@ -1,0 +1,89 @@
+{
+  "shadow": {
+    "n": 8,
+    "base": 21.414999999999996,
+    "trial": 0.11124999999998231,
+    "eligible": true
+  },
+  "reverse_shadow": {
+    "n": 8,
+    "base": 21.365499999999997,
+    "trial": 0.10249999999999915,
+    "eligible": true
+  },
+  "first_difference": 1,
+  "restart": {
+    "age": 25,
+    "prediction": 21.41471428571428,
+    "light": 321.311,
+    "delta": 21.34499999999997,
+    "error": -0.06971428571430849
+  },
+  "normal": {
+    "intact": 0.11736,
+    "swapped": 42.76636,
+    "cold": 21.3695,
+    "pooled": 21.3695,
+    "delayed": 21.39686,
+    "mean8": 9.40367
+  },
+  "reversed": {
+    "intact": 42.76636,
+    "swapped": 0.03436,
+    "cold": 21.3695,
+    "pooled": 21.3695,
+    "delayed": 21.39686,
+    "mean8": 33.39004
+  },
+  "sibling_in_A": {
+    "intact": 42.76217,
+    "swapped": 0.10846,
+    "cold": 21.3695,
+    "pooled": 21.3695,
+    "delayed": 21.39267,
+    "mean8": 33.38586
+  },
+  "transfer_1": {
+    "n": 8,
+    "base": 21.33737499999998,
+    "trial": 0.13312500000001748,
+    "eligible": true
+  },
+  "transfer_-1": {
+    "n": 8,
+    "base": 21.339374999999983,
+    "trial": 42.73187499999998,
+    "eligible": false
+  },
+  "journal": 35,
+  "recording": {
+    "model": "BOLT",
+    "source": "synthetic",
+    "samples": 120,
+    "host_hz": 10.0,
+    "median_gap_ms": 100.0,
+    "max_gap_ms": 100.0,
+    "lux_medians": [
+      300.2116800120898,
+      47.98672615662217,
+      294.7878631240326
+    ],
+    "baseline_sd_lux": 2.113281452928125
+  },
+  "31": {
+    "intact": 0.12403,
+    "swapped": 42.7304,
+    "cold": 21.3695,
+    "pooled": 21.3695,
+    "delayed": 21.3609,
+    "mean8": 9.3679
+  },
+  "56": {
+    "intact": 0.05941,
+    "swapped": 42.79841,
+    "cold": 21.3695,
+    "pooled": 21.3695,
+    "delayed": 21.42891,
+    "mean8": 9.43591
+  }
+}
