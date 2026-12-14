@@ -15,6 +15,8 @@ and open ports. Check against Git before distributing a clone.
 
 See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests. Work that is owed (missing checks, unmerged branches, broken conventions) is in the [debt channels](debt/README.md).
 
+**[Curators](curators/README.md) (12-14)** groups Mendel, DARWIN and Librarian by the evidence they maintain. [Project RobinHood](robinhood/README.md) probes black-box behavior for them. First replay found that changing a neighbour exposed a fragile read but gave no direction for correction.
+
 ## Scavenger
 
 [Scavenger](scavenger/README.md) • 12-14 • Independent experimental line. A learned question chooser crossed from Boolean tables to delayed circuits. It failed when the answer was missing from the shelf. [Try the wire cut](docs/scavenger/index.html) or [take the next question](log/2026-12-14/0930-next-card-scavenger-challenges-a-singleton.md).
