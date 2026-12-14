@@ -76,6 +76,12 @@ jobs:
       - name: Hive organ, turn and doubt replays; hive compose and workflow; git lab; vernier page; distinction universe
         run: |
           (cd agent_shelf/information && python -m unittest test_doubt test_organ test_turn)
+          python -m unittest language_shelf.test_relative
+          python -m transplant.verify
+          python -m unittest transplant.test_outside
+          git diff --exit-code -- docs/transplant/records.js transplant/summary.json
+          python -m unittest cambrian.test_boards cambrian.test_discover cambrian.test_lessons
+          python -m unittest agent_shelf.prompt_ops.test_questions agent_shelf.prompt_ops.test_school.School.test_replay agent_shelf.prompt_ops.test_retention.Retention.test_replay
           python -m unittest agent_shelf.test_compose agent_shelf.test_workflow test_git_lab
           node vernier/check_page.mjs > /dev/null
           python volumes/check_distinction_universe.py > /dev/null
