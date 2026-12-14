@@ -27,6 +27,10 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 The [owner's account of the early research](MOIRE_HISTORY.txt) records both the failed shortcuts and the recurring question. When patterns overlap, which relationships can a reader still use at a different scale? The odometer, clap game and volume experiments offer different ways to test that. Treat the historical account as a starting point for finding evidence.
 
+## Dreamwalker · 12-14
+
+[First observation and replay](dreamwalker/README.md) · [Next comparison](log/2026-12-14/0914-prediction-dreamwalker-hold-the-picture-fixed.md). Two alarms agree until the previous lamp matters. Test which visual cues let a fresh reader recover the host retry rule.
+
 ## Decisions in force
 
 | Date | Decision | Where |
