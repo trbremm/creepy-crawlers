@@ -80,6 +80,17 @@
 <p>Every place splits this pair. Try one fixed question to see what the search itself costs.</p>
 </section>
 <a href="metabolism.html">Ouroboros II · Can curiosity pay for itself?</a>
+<section id="profiles">
+<h2>How much did thinking cost?</h2>
+<p>Replay all 120 pairs of patterns with each possible answer and five prices. Each profile gets the same 1,200 rounds. Saved work compares the shortcut with checking all three places before deciding.</p>
+<label>Corrections <select id="timing"><option>After three jobs</option><option selected>After each job</option></select></label>
+<label>Cost of a mistake <select id="penalty"><option>500</option><option selected>1000</option><option>2000</option></select></label>
+<div style="overflow:auto"><table style="font-variant-numeric:tabular-nums">
+<thead><tr><th>Profile</th><th>Spent</th><th>Saved</th><th>Misses</th></tr></thead>
+<tbody id="sweep"></tbody></table></div>
+<p>Rest skips all jobs. The other profiles predict 3,600 lights each. Totals exclude training and preparing the rules.</p>
+<a href="dial.html">Try the energy dial</a>
+</section>
 </aside>
 </div>
 
@@ -106,4 +117,5 @@ function compare(){
 clock.onchange=price.oninput=compare
 compare()
 </script>
+<script type="module" src="dial-lab.js"></script>
 </body></html>
