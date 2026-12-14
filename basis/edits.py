@@ -37,7 +37,11 @@ def edit(shelf):
     assert outputs[True,False]==outputs[False,False]==list(map(int,shelf["pick"]))
     diff = [x for x,u,v in zip(rows(3),outputs[True,True],outputs[False,True]) if u!=v]
     assert diff == [(1,0,1),(1,1,1)]
-    return dict(different=diff,shared=outputs[True,True],copies=outputs[False,True])
+    # Cut just the outer edge, leaving its shared source alive.
+    edge = network({"source":"c","answer":["xor",0,["both","a",["xor","b","source"]]]},"abc",shelf)
+    local = [y["answer"] for y in trace(edge,[dict(zip("abc",row)) for row in rows(3)])]
+    assert local==outputs[False,True]
+    return dict(different=diff,edge=local,shared=outputs[True,True],copies=outputs[False,True])
 
 
 if __name__=="__main__":

@@ -93,7 +93,7 @@ def run(program, samples):
                                for (slot, typ), v in zip(program["inputs"].values(), row)])[0])
 
 
-def search(shelf, names, bound, targets=()):
+def search(shelf, names, bound, targets=(), *, literals=(0,1)):
     """Least tree cost per truth vector. All child costs strictly smaller."""
     gates = grammar(shelf)["gates"]
     samples = list(rows(len(names)))
@@ -107,8 +107,10 @@ def search(shelf, names, bound, targets=()):
             layers[cost].append(mask)
 
     full = (1 << len(samples))-1
-    keep(0, 0, 0)
-    keep(full, 0, 1)
+    for bit in literals:
+        if type(bit) is not int or bit not in (0,1):
+            raise ValueError('literal must be a bit')
+        keep(full*bit, 0, bit)
     for i, name in enumerate(names):
         keep(sum(row[i]<<j for j, row in enumerate(samples)), 0, name)
 

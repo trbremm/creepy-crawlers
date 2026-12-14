@@ -4,7 +4,7 @@
 
 Write a zero and a one. Ask for the left value while writing. On the next tick, ask for the right value. A circuit that stored its first answer says zero. The circuit that stored both values says one. This is the shortest separating history found by the volume compiler's memory explorer. Both circuits used exactly the same selector.
 
-This is an experimental front end to the existing compiler. All claims below are isolated finite tests. No part has been marked ready.
+This is an experimental front end to the existing compiler. All claims below are isolated finite tests. The [independent verdict](../debt/pool/2026-12-14-five-call-selector-trees-cover-256-ternary-bit.md) verifies the bounded coverage and cost result. No part has been marked ready.
 
 ## Run it
 
@@ -19,6 +19,7 @@ python -m basis.cost
 python -m basis.check
 python -m basis.permit
 python -m basis.edits
+python -m basis.limits
 python -m basis.page
 ~~~
 
@@ -50,6 +51,12 @@ The independent tree evaluator indexes a table. The other path recursively split
 
 Grant here means request with neither veto set. The observed pair includes two targets by construction. NAND has four table bits, selector eight. For these five tasks removing AND preserves their optimum sizes and saves 14,230 candidate visits. For coverage alone the three binary gates are attractive. Selector alone is the smallest single-table solution tested for full coverage in this budget. Beyond the bound, NAND constructs negation by repeating an argument and AND by negating NAND. De Morgan then permits a sum of minterms for any finite Boolean function. This says nothing about unbounded storage.
 
+### What did the constants do?
+
+[Removing the literals](limits.json) reveals an exact boundary. With no constants a selector tree must return zero on 000 and one on 111. Each selector passes through one child, so induction gives both constraints at every depth. That leaves at most 64 functions. Five calls realize all 64. Supply either constant and one constraint remains, giving 128 attainable functions. Supply both and all 256 appear within **four** calls. Each constant doubles coverage here.
+
+We also tried every single unary and binary table with both constants. Four asymmetric tables tied at 150 within five calls (0010, 0100, 1011, 1101). They beat NAND's 133. Thus three inputs are necessary for a single gate type to cover the cube in this budget. The selector is one sufficient ternary gate. This does not establish uniqueness.
+
 ## A shortcut with two prices
 
 [Ancestry](ancestry.json) records each search and promotion after compiled truth-table agreement. NAND supplied XOR and AND. The next search found `c XOR (a AND (b XOR c))` as a selector. Only the disagreement between payloads needs routing. Setting b=c hides every control change. With opposite payloads every control change is visible. A direct NAND search found four calls. Substitution of the promoted definitions duplicates children and costs 19 NANDs, or 77 lowered steps versus 17. Keeping the selector as one frozen table costs nine lowered steps.
@@ -80,6 +87,6 @@ Parity passed 8/8 rows per arm under a 30-call ceiling. Memory passed 4,096/4,09
 
 After main acquired the prompt retention census, [edits.py](edits.py) compiled all sixteen two-bit decoders and ran each on all four messages. Of the 256 encoders, 84 allowed a decoder of disagreement and 24 also allowed the question after resetting the first bit. This reproduces the independent contract count. [Decoder genomes and choices](edits.json) use a null second choice when reset cannot be recovered. The encoder and the decision about which question to ask remain external.
 
-Sharing the two sources of c in the selector preserves all eight ordinary replies. Clamp the outer source to zero. A shared buffer loses both copies and a duplicated buffer retains the inner one. They disagree on 101 and 111. In this experiment a source is a named cell, so cutting just the outgoing edge would be a different intervention.
+Sharing the two sources of c in the selector preserves all eight ordinary replies. Clamp the outer source to zero. A shared buffer loses both copies and a duplicated buffer retains the inner one. They disagree on 101 and 111. In this experiment a source is a named cell, so cutting just the outer edge is a different intervention. That control reproduced the duplicated buffer on all eight inputs.
 
 **Next test.** Can a compiler retain the cheapest representation for each allowed cut without enumerating every possible internal edit? Start with source cuts versus edge cuts and use these two rows as regression cases.
