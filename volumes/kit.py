@@ -17,6 +17,7 @@ mixed_board mixed_native morph native_board portable relations robot robot_live 
 tensor_ir test_builder""".split()
 ASSETS = """
 LICENSE
+library/density_status.py library/density_registry.json
 sphero/check_clock_alignment.mjs
 docs/volume/bodies.js volumes/body_ports.json volumes/genome_buds.cjs
 volumes/body_orbit_79.json volumes/check_bodies.cjs

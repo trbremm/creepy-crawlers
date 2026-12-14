@@ -82,4 +82,3 @@ def collect(path, rows=None):
 
 if __name__=="__main__":
     collect(Path(sys.argv[1]))
-

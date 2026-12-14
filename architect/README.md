@@ -21,7 +21,7 @@ $p.gaps
 $p.standalone
 ```
 
-Read commands before running them. No query executes project modules, makes edits to them, or starts an external service. No agent, queue, CI, deployment or device integration. The disposable index is `architect/__pycache__/map.json`. Git supplies tracked and nonignored untracked names. Each query hashes Python bytes, parses only changed inputs, then resolves imports afresh so additions and deletions affect unchanged consumers. Cold means a new cache, parser revision or interpreter. Concurrent writers can change files midscan. Repeat observations before relying on them.
+Read commands before running them. No query executes project modules, makes edits to them, or starts an external service. No agent, queue, CI, deployment or device integration. The disposable index is `architect/__pycache__/map.json`. Git supplies tracked and nonignored untracked names. Each query hashes Python source with CRLF normalized to LF, parses only changed inputs, then resolves imports afresh so additions and deletions affect unchanged consumers. Cold means a new cache, parser revision or interpreter. Concurrent writers can change files midscan. Repeat observations before relying on them.
 
 ## Navigate the lab
 
@@ -55,6 +55,6 @@ The scanner inventories selected source and documentation suffixes, excluding Ar
 
 ## Reproduce and inherit
 
-Read [the assignment and evaluation](handoff.md), [prediction log](../log/2026-12-14/1008-project-architect-predicts-volume-test-consumers.md) and [recorded run](replay.json). For an explicit repeat inspect [probe.py](probe.py) and the nine suites first. From the trusted lab checkout with Node available run `python -B -S -m architect.probe architect/replay-02.json` with a fresh name. This runs actual project tests including offline Node twins, worker simulations and CLI builds. Native tests depend on compiler availability. The profile covers Python calls in the parent thread during suite execution only. Review results before changing the pinned evidence in core.py or refreshing fingerprints. Keep failures and older runs.
+Read [the assignment and evaluation](handoff.md), [prediction log](../log/2026-12-14/1008-project-architect-predicts-volume-test-consumers.md) and [original run](replay-01.json) and [integration replay](replay.json). For an explicit repeat inspect [probe.py](probe.py) and the nine suites first. From the trusted lab checkout with Node available run `python -B -S -m architect.probe architect/replay-02.json` with a fresh name. This runs actual project tests including offline Node twins, worker simulations and CLI builds. Native tests depend on compiler availability. The profile covers Python calls in the parent thread during suite execution only. Review results before changing the pinned evidence in core.py or refreshing fingerprints. Keep failures and older runs.
 
 For a new assignment preserve the request in its authorized location. Write NEED, USE, KEEP and STOP with verbatim source references. Name the alternative, expected difference, disproof and smallest check before editing. Review consumer paths, run a narrow comparison and check the actual consumer. Record evidence per clause and open decisions. Add one entry to experience.json only when it changes the next decision. Recheck assumptions against a new example before extending the genome.

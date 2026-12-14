@@ -14,8 +14,8 @@
     "gap": "Use python -S volumes/check_engine.py from root. Separate JavaScript parity required.",
     "evidence": "12 passed via python -B -S volumes/check_engine.py",
     "fingerprints": {
-      "volumes/check_engine.py": "e90e28bbe0d0eef4e50dbe859d52f3d23e9ac748be1580534d10b4497cf49796",
-      "volumes/engine.py": "9bc1c13963ff0c7783e4b558ca2620083c5d1dd098ad18341a267fe7dd26921a",
+      "volumes/check_engine.py": "27b421ff3de7c99a30996735f915672b6d2f932ed69523047cf6dcb3fad730d0",
+      "volumes/engine.py": "b74eec36441ecd8dbcb82e7ad7894862a091e9ea67b41d0e176b7c2e5789e99a",
       "volumes/schedule_report.py": "46b3c64babe1f69bd00cdc360be1f8a5b2cb4e52acc49990632a6788cadfdc27"
     }
   },
@@ -36,12 +36,12 @@
     "gap": "Finite inputs only. Check the radial replay and browser separately.",
     "evidence": "architect/replay.json#suites.relations",
     "fingerprints": {
-      "docs/volume/relations.html": "c822de183ce61451c2166e8ac067222976a037bd62c108a9f4dfee09910b73c1",
+      "docs/volume/relations.html": "ad7297b4289c4b10d931db2f394de97fa409e6a7c360e527516dfa687192513b",
       "volumes/check_relation_volume.py": "136680d23003701a3558fe22cc825242bf5cc5b1331cb577cd46d88bd17961b4",
-      "volumes/check_relations_page.py": "62114432130e14b7ea9c7584eeef9aa23e14d983a06571cd46ed38a3dd380315",
+      "volumes/check_relations_page.py": "837d4cb2eae8fe86bf277dfff958b1970f2082acb9e966b29e4841eb467b807f",
       "volumes/relations.py": "650eae0cfea2a0cd06c64102c337e82949cfb981f15d762f9967c6d9d6ceb4d4",
-      "volumes/robot.py": "9a4721a7b9f0b6953308789ea23deec103b1f8f1c8e5cab3a72869b4b68b1d65",
-      "volumes/test_relations.py": "40438595be13556e2ed5f9290e0f62e23e16be0a272b2b7be892a3f50cee2a91"
+      "volumes/robot.py": "8485cec1b6dc36d045ef97e266cf96f7ad8d6cbc019d0a915815733d29333521",
+      "volumes/test_relations.py": "60a01e797949777d99156140d5066f05f11febd0795113320ba0f7903fa2d2c7"
     }
   },
   {
@@ -82,9 +82,9 @@
       "volumes/diagrams.py": "68e6db5105f5d748d2690a9a08224db4a177cc51a50d5d0bb539c6e4a9987d30",
       "volumes/examples/fly.diagram": "652a18a1ac7791bda83b5590fc354bbbec4b3c554e80af250152ef94d69b8818",
       "volumes/examples/relay.diagram": "a3fff6f5091b11763701fb9b5edc22e55d7dfda02e6ac0e79ed2f7e30f3791c4",
-      "volumes/field_board.py": "ab2d79557eca92aa213634cc9676b7dc72864b05e9f77d45fda7874a3e1d30f3",
-      "volumes/portable.py": "ae46470b8e3cb5879e869a97a72ed489f38963ab5a11248a253a3f00e9204b24",
-      "volumes/tensor_ir.py": "3a947b2e370e251459e94cb01cf4aeb006d207a423e53a27de4b713c1ad0652f",
+      "volumes/field_board.py": "c59e83827cda1d4a4af4363f474c7ce8ea0cee1e5a57bc56ce6e7c3098a7fded",
+      "volumes/portable.py": "0c7757e929a7a67ef7f11004470d567162f8d8c0cac825f0e01781513b61927e",
+      "volumes/tensor_ir.py": "4813668c6ceca3332ce849d2545429da49f0a0a22526a84eed231dd0c17ffab5",
       "volumes/test_diagrams.py": "28c7d4efc719efb26ac6910dc4abde69e1ae2f5a7a82c696b1526f89005084d3"
     }
   },
@@ -103,8 +103,8 @@
     "gap": "Finite clock cases. New alphabets and other boards need fresh checks.",
     "evidence": "architect/replay.json#suites.morph",
     "fingerprints": {
-      "volumes/artifacts.py": "f9a76bd512654877b66456f3713f20e036b0cade9f1b5bd8ada763869c88f4bb",
-      "volumes/genome.py": "95f356d07af8ba9768c04e7c9700c856020c80b5adeb4709d41b5e7f95b8519d",
+      "volumes/artifacts.py": "0695d639cabf42b75d00977714588621878043327187e4338dae8dca12e04bc8",
+      "volumes/genome.py": "0018ad06c67f156c81abbb18ef0ae3276f13c1c630bbb19a6bd676490dee8001",
       "volumes/morph.py": "cc42b245e2f0df6c9486f9fdf8ccb16670173f6a2489ff4bc0800e9af7223f0e",
       "volumes/test_morph.py": "1080a6689373a09060f894ca27678493f23ab01981335b6c400d14d33884a889"
     }

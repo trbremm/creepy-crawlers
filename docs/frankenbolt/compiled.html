@@ -41,9 +41,9 @@ a{color:#813911}details{font-size:15px}summary{cursor:pointer;font-weight:bold}
 li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 #score{font:19px Georgia,serif;color:#69381c}
 @media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:14px}main{margin-top:8px}header{gap:10px}footer{gap:5px;padding:8px}button,select{padding:8px 10px;font-size:14px}#change{min-height:0}#events{min-height:0}}
-</style><link rel="stylesheet" href="../style/site.css"></head><body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../index.html" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+</style><link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head><body>
 <main>
 <header><div><small>DrFrankenstein &nbsp; / &nbsp; Compiled twin</small><h1>Frankenbolt</h1></div>
 <div><div class="tag">Beats caught</div><output id="score"></output></div></header>
@@ -55,6 +55,7 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <select id="speed" aria-label="Playback speed"><option value="480">Slow</option><option value="215" selected>Normal</option><option value="85">Fast</option></select></footer>
 </figure>
 <aside>
+<p><a href="rooms.html">Build a light room</a> · <a href="whole.html">Can it hear over itself?</a> · <a href="motion.html">Try your phone</a> · <a href="ear.html">Grow a listening ear</a> · <a href="onestream.html">Talk over the beat</a></p>
 
 <small>Four knocks · one missing</small>
 <h2>Talk to Frankenbolt</h2>
@@ -63,12 +64,12 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <p><strong id="heard" aria-live="polite"></strong></p>
 <p>Send <b>Stop</b> and change the beacon to 12. Watch the loop grow while the ball rests.
 Send <b>Here</b> to release the brake. <b>Again</b> and <b>Me</b> leave it alone.</p>
-<article></article>
 <small>Change the beacon</small>
 <h2>Set the next interval</h2>
 <div class="row"><button id="auto">Auto</button><button data-n="8">8</button><button data-n="12">12</button><button data-n="16">16</button><button id="skip">Skip one</button></div>
 <p><button id="shift">Restart one tick late</button></p>
 <p id="source"></p>
+<p><a href="https://github.com/trbremm/creepy-crawlers/tree/research/bolt-nursery/nursery">Wake a local FrankenBOLT</a> and see which light forecast survives until tomorrow.</p>
 <article id="change"><small id="state"></small><h2 id="title"></h2><p id="reason"></p></article>
 <article><small>Field notes &nbsp; / &nbsp; tick</small><ul id="events"></ul></article>
 <details><summary>How to follow the pulse</summary>
@@ -76,10 +77,10 @@ Send <b>Here</b> to release the brake. <b>Again</b> and <b>Me</b> leave it alone
 <p>Three slashes mark the seam that changes + to − and back. Two matching gaps after a surprise can reshape the loop. Watch at tick 101. The pulse stays on D while the arrows reverse and the seam moves above it. Step to 108 to see the next push.</p>
 <p>Auto starts with eight ticks, slows after tick 24 and speeds up after 84. Manual intervals take effect from the last scheduled flash, or next tick if overdue. Replay starts a new animal.</p>
 <p>Restart one tick late shifts the first three flashes to 1, 9 and 17. The normal schedule resumes at 24. At tick 49 the pulse is on A, so the handwritten fold rule gives D the detector and keeps the pulse on A. Watch them meet the next flash at 60. The ball chooses its push before it reads the flash.</p>
-<p>A hollow circle marks a blocked push. The score counts predictions even while parked. Each button sends the first four knocks of a five-knock phrase. The ear grew from incomplete examples. A paused command advances one tick. Replay clears the two memory bits.</p><p>DrFrankenstein v2 · listening genome · 2732d1411d9b</p></details>
+<p>A hollow circle marks a blocked push. The score counts predictions even while parked. Each button sends the first four knocks of a five-knock phrase. The ear grew from incomplete examples. A paused command advances one tick. Replay clears the two memory bits.</p><p>DrFrankenstein v3 · listening genome · af1f61b67bb2</p></details>
 </aside></section></main>
 <script>if(location.protocol==='file:' && !location.pathname.includes('/docs/frankenbolt/'))
-document.querySelector('.cc-home').href='#stage';</script><script>
+document.querySelector('.cc-home')?.setAttribute('href','#stage');</script><script>
 /* pyro.js: the owner's drawing style for every toy on the site (owner, 2026-12-09: "All toys should have my drawing style").
    The style is the owner's pyrography board (docs/style/STYLE.md, owner_pyrography_spider_and_moth.jpg):
    pale wood, burnt sepia lines that wobble a little and darken where they end, legs as outlined tubes with knots at the joints,
@@ -441,6 +442,14 @@ function validate(settings, start, velocity, target) {
   }
 }
 
+function freeRollVelocity(velocity, command, config, surfaceDrag = 0, surfaceAcceleration = [0, 0]) {
+  const desired = scale(direction(command.heading), clamp(command.speed, 0, config.maxSpeed));
+  const drive = sub(scale(sub(desired, velocity), 1 / config.motorTau), scale(velocity, config.rollingDrag + surfaceDrag));
+  const magnitude = length(drive);
+  const applied = magnitude > config.traction ? scale(drive, config.traction / magnitude) : drive;
+  return add(velocity, scale(add(applied, surfaceAcceleration), config.dt));
+}
+
 function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
                              velocity = [0, 0], target = null, stones = [] } = {}) {
   const config = { ...DEFAULT, ...parameters };
@@ -493,12 +502,7 @@ function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     }
     if (!finitePair(surfaceAcceleration)) throw new TypeError('Expected finite surface acceleration');
     command = { speed: clamp(next.speed, 0, config.maxSpeed), heading: next.heading };
-    const desired = scale(direction(command.heading), command.speed);
-    const drive = sub(scale(sub(desired, robot.velocity), 1 / config.motorTau),
-                      scale(robot.velocity, config.rollingDrag + surfaceDrag));
-    const max = length(drive);
-    const applied = max > config.traction ? scale(drive, config.traction / max) : drive;
-    robot.velocity = add(robot.velocity, scale(add(applied, surfaceAcceleration), config.dt));
+    robot.velocity = freeRollVelocity(robot.velocity, command, config, surfaceDrag, surfaceAcceleration);
     let remaining = config.dt;
     let impacts = 0;
     while (remaining > EPS) {
@@ -1029,19 +1033,20 @@ globalThis.Franken = (() => {
   }
 
   // Frozen field ear: one GRU rule per direction, neighbours averaged, readout averaged. Returns p(tap just arrived) per sample.
-  function hear(W, x, dt, dirs, observe = null) {
-    const H = W.H, N = dirs.length, I = 3 + H;
+  function stream(W, dirs) {
+    const H = W.H, N = dirs.length, I = W.wih[0].length;   // I > 3 + H: an ear schooled with the efference copy
     const K = dirs.map(a => { const row = dirs.map(b => Math.exp((a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 1) / .3)); const s = row.reduce((p, c) => p + c, 0); return row.map(c => c / s); });
     let h = Array.from({length: N}, () => new Float64Array(H));
-    const out = [];
     const sig = v => 1 / (1 + Math.exp(-v));
-    for (let k = 0; k < x.length; k++) {
+    return (sample, interval, observe, cmd = 0) => {
       const next = [];
       let read = 0;
       for (let i = 0; i < N; i++) {
         const inp = new Float64Array(I);
-        const u = Math.asinh((x[k][0] * dirs[i][0] + x[k][1] * dirs[i][1] + x[k][2] * dirs[i][2]) / 2);
-        inp[0] = u; inp[1] = Math.abs(u); inp[2] = dt[k] / .1;
+        const u = Math.asinh((sample[0] * dirs[i][0] + sample[1] * dirs[i][1] + sample[2] * dirs[i][2]) / 2);
+        inp[0] = u; inp[1] = Math.abs(u); inp[2] = interval / .1;
+        if (I > 3 + H && W.arm !== 'nocopy') { inp[3 + H] = cmd * dirs[i][0]; inp[4 + H] = cmd; }   // the command as an arrow along the nose (sensor x); a control ear schooled without it never gets it
+        if (I > 5 + H) { inp[5 + H] = dirs[i][0]; inp[6 + H] = Math.abs(dirs[i][0]); }   // where the point sits: its nose component
         for (let j = 0; j < N; j++) { const w = K[i][j]; if (w > 1e-12) for (let c = 0; c < H; c++) inp[3 + c] += w * h[j][c]; }
         const gi = new Float64Array(3 * H), gh = new Float64Array(3 * H);
         for (let r = 0; r < 3 * H; r++) {
@@ -1060,10 +1065,14 @@ globalThis.Franken = (() => {
         next.push(hn);
       }
       h = next;
-      if (observe) observe(k, h);
-      out.push(sig(read + W.bout));
-    }
-    return out;
+      if (observe) observe(h);
+      return sig(read + W.bout);
+    };
+  }
+
+  function hear(W, x, dt, dirs, observe = null) {
+    const step = stream(W, dirs);
+    return x.map((row,k) => step(row, dt[k], observe && (h => observe(k,h))));
   }
 
   function pulses(times, p, thr = .5) {
@@ -1087,7 +1096,7 @@ globalThis.Franken = (() => {
     return {p, pulses: ps, goal: rhythm(ps), unit, magnitude: x.map(norm)};
   }
 
-  const api = {CLASSES, GOAL, EASY, HARD, record, ownUnits, sphere, hear, pulses, rhythm, listen, rng};
+  const api = {CLASSES, GOAL, EASY, HARD, REFRACTORY, params, rotation, record, ownUnits, sphere, stream, hear, pulses, rhythm, listen, rng};
   if (typeof module !== 'undefined') module.exports = api; else root.TapEar = api;
 })(globalThis);
 
@@ -1101,7 +1110,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.TapEarWeights;
 <script>
 (() => {
 'use strict';
-const board = {"format":"drfrankenstein-volume","version":1,"payload":{"kind":"robot_live","robot":{"body":"frankenbolt_live","genome_sha256":"089880a5ebba54db437c01c5e364ff844389e29c7f297efece6421b9420789b6","inputs":{"x_m":"m","beat":"flag","knocks":"ms[]","recording":"xyz[]"},"outputs":{"drive_mps":"m/s"},"tick_ms":200,"frame":"arena"},"organs":[{"id":"pulse","part":"adaptive_clock","params":{"mode":"position"},"inputs":{"beat":"@beat"}},{"id":"field","part":"tap_ear","inputs":{"rows":"@recording"}},{"id":"ear","part":"knock_ear","inputs":{"phrase":"@knocks","sensor":"field.detection"},"params":{"lessons":{"here":[[0,250,500,750],[0,250,500,750],[0,500,750,1000],[0,250,750,1000]],"stop":[[0,250,1450,1700],[0,250,500,1700],[0,500,1700,1950],[0,250,1700,1950]],"again":[[0,1200,1800,2050],[0,250,1450,2050],[0,1450,2050,2300],[0,250,2050,2300]],"me":[[0,250,850,1450],[0,600,850,1450],[0,850,1450,2050],[0,600,1450,2050]]}}},{"id":"stop","part":"word_is","params":{"label":"stop"},"inputs":{"word":"ear.word"}},{"id":"here","part":"word_is","params":{"label":"here"},"inputs":{"word":"ear.word"}}],"bridges":{"x_m":"@x_m","beat":"@beat","signal_2":"pulse.tick","signal_3":"stop.match","signal_4":"here.match"},"program":{"version":1,"names":["root/@x_m","root/@beat","root/@signal_2","root/@signal_3","root/@signal_4","root/park/reverse","root/edge/negative","root/edge/from_low","root/edge/from_high","root/edge/lo","root/edge/hi","root/edge/below","root/edge/above","root/edge/low","root/edge/high","root/heading/reverse","root/push/sign","root/push/drive","root/brake/drive","root/roll/speed"],"depth":2,"inputs":{"x_m":[0,"scalar"],"beat":[1,"flag"],"signal_2":[2,"flag"],"signal_3":[3,"flag"],"signal_4":[4,"flag"]},"outputs":{"drive_mps":[19,"scalar"]},"steps":[[5,"latch",[[5,1,false],[3,0,false],[4,0,false]]],[6,"half",[[0,0,"0"]]],[7,"add",[[0,0,"0"],[-1,0,"-19/50"]]],[8,"add",[[6,0,"0"],[-1,0,"121/50"]]],[9,"threshold",[[7,0,"0"],[-1,0,"0"],[-1,0,"1"]]],[10,"threshold",[[8,0,"0"],[-1,0,"0"],[-1,0,"1"]]],[11,"add",[[9,0,"0"],[-1,0,"-1"]]],[12,"add",[[10,0,"0"],[-1,0,"-1"]]],[13,"nonzero",[[11,0,"0"]]],[14,"nonzero",[[12,0,"0"]]],[15,"latch",[[15,1,false],[14,0,false],[13,0,false]]],[16,"select",[[15,0,false],[-1,0,"-1"],[-1,0,"1"]]],[17,"select",[[2,0,false],[16,0,"0"],[-1,0,"0"]]],[18,"select",[[5,0,false],[-1,0,"0"],[17,0,"0"]]],[19,"mul",[[18,0,"0"],[-1,0,"18/25"]]]]},"seed":{"version":1,"names":["root/@open","root/c0","root/c1","root/c2","root/c3","root/square","root/sum","root/lamp"],"depth":2,"inputs":{"open":[0,"flag"]},"outputs":{"flash":[7,"scalar"]},"steps":[[1,"half",[[4,1,"-1"]]],[2,"add",[[1,1,"0"],[-1,0,"0"]]],[3,"add",[[2,1,"0"],[-1,0,"0"]]],[5,"mul",[[1,0,"0"],[1,0,"0"]]],[4,"select",[[0,0,false],[-1,0,"0"],[3,1,"0"]]],[6,"add",[[5,0,"0"],[1,0,"0"]]],[7,"mul",[[6,0,"0"],[-1,0,"1/2"]]]]},"cases":[{"name":"hear_while_folding","ticks":113,"default":{"x_m":1,"beat":false},"at":{"0":{"beat":true},"8":{"beat":true},"16":{"beat":true},"24":{"beat":true},"36":{"beat":true},"39":{"knocks":[0,250,500,1700,1950]},"48":{"beat":true},"57":{"knocks":[0,250,500,750,1000]},"60":{"beat":true},"72":{"beat":true},"84":{"beat":true},"92":{"beat":true},"100":{"beat":true},"108":{"beat":true}},"checks":[{"tick":0,"port":"drive_mps","equals":0.72},{"tick":39,"port":"trace.ear.word","equals":"stop"},{"tick":40,"port":"trace.pulse.tick","equals":true},{"tick":40,"port":"drive_mps","equals":0},{"tick":49,"port":"trace.pulse.cells","equals":6},{"tick":57,"port":"trace.ear.word","equals":"here"},{"tick":60,"port":"drive_mps","equals":0.72},{"tick":101,"port":"trace.pulse.cells","equals":4},{"tick":108,"port":"drive_mps","equals":0.72}]}],"references":{"engine.mjs":"8aa4b8af947d045de1d38a06f3b9b0da308364a78b241d21dc1619e811c39414","robot_live.mjs":"443f0c3a4e1a4cb53a8d81ba449c03a46f94053616063dbf486ad7b0a52d9d4a","../docs/frankenbolt/parts.js":"b8fb1b7be9e5c7a695c6853a060d97b37bb995305af1ff8675ea34c220ee5c5a","../docs/frankenbolt/live.js":"644bf955d654b9c716d0b163f384142dbd6710da366854fccd65e5af341f85a7","../docs/frankenbolt/listening.js":"447e4194ed83297d2c554e1063da148235434cd02e6e08e457df0f44cf3cb4dc","../docs/bolt/tapear.js":"b7e722c64bc2d362e8e34ccef1d51c833b1e459d5b619ab823b72bb91963a06a","../docs/bolt/tapear-weights.js":"3cc67a68a28c0ef6e094d5bae7419a56d179909331f736c532ae028d485df978"}},"sha256":"2732d1411d9b2598c02a0b0d7d0af2ea306805e4af069141fd5a7ffabb2d43ca"}
+const board = {"format":"drfrankenstein-volume","version":1,"payload":{"kind":"robot_live","robot":{"body":"frankenbolt_live","genome_sha256":"089880a5ebba54db437c01c5e364ff844389e29c7f297efece6421b9420789b6","inputs":{"x_m":"m","beat":"flag","knocks":"ms[]","recording":"xyz[]"},"outputs":{"drive_mps":"m/s"},"tick_ms":200,"frame":"arena"},"organs":[{"id":"pulse","part":"adaptive_clock","params":{"mode":"position"},"inputs":{"beat":"@beat"}},{"id":"field","part":"tap_ear","inputs":{"rows":"@recording"}},{"id":"ear","part":"knock_ear","inputs":{"phrase":"@knocks","sensor":"field.detection"},"params":{"lessons":{"here":[[0,250,500,750],[0,250,500,750],[0,500,750,1000],[0,250,750,1000]],"stop":[[0,250,1450,1700],[0,250,500,1700],[0,500,1700,1950],[0,250,1700,1950]],"again":[[0,1200,1800,2050],[0,250,1450,2050],[0,1450,2050,2300],[0,250,2050,2300]],"me":[[0,250,850,1450],[0,600,850,1450],[0,850,1450,2050],[0,600,1450,2050]]}}},{"id":"stop","part":"word_is","params":{"label":"stop"},"inputs":{"word":"ear.word"}},{"id":"here","part":"word_is","params":{"label":"here"},"inputs":{"word":"ear.word"}}],"bridges":{"x_m":"@x_m","beat":"@beat","signal_2":"pulse.tick","signal_3":"stop.match","signal_4":"here.match"},"program":{"version":1,"names":["root/@x_m","root/@beat","root/@signal_2","root/@signal_3","root/@signal_4","root/park/reverse","root/edge/negative","root/edge/from_low","root/edge/from_high","root/edge/lo","root/edge/hi","root/edge/below","root/edge/above","root/edge/low","root/edge/high","root/heading/reverse","root/push/sign","root/push/drive","root/brake/drive","root/roll/speed"],"depth":2,"inputs":{"x_m":[0,"scalar"],"beat":[1,"flag"],"signal_2":[2,"flag"],"signal_3":[3,"flag"],"signal_4":[4,"flag"]},"outputs":{"drive_mps":[19,"scalar"]},"steps":[[5,"latch",[[5,1,false],[3,0,false],[4,0,false]]],[6,"half",[[0,0,"0"]]],[7,"add",[[0,0,"0"],[-1,0,"-19/50"]]],[8,"add",[[6,0,"0"],[-1,0,"121/50"]]],[9,"threshold",[[7,0,"0"],[-1,0,"0"],[-1,0,"1"]]],[10,"threshold",[[8,0,"0"],[-1,0,"0"],[-1,0,"1"]]],[11,"add",[[9,0,"0"],[-1,0,"-1"]]],[12,"add",[[10,0,"0"],[-1,0,"-1"]]],[13,"nonzero",[[11,0,"0"]]],[14,"nonzero",[[12,0,"0"]]],[15,"latch",[[15,1,false],[14,0,false],[13,0,false]]],[16,"select",[[15,0,false],[-1,0,"-1"],[-1,0,"1"]]],[17,"select",[[2,0,false],[16,0,"0"],[-1,0,"0"]]],[18,"select",[[5,0,false],[-1,0,"0"],[17,0,"0"]]],[19,"mul",[[18,0,"0"],[-1,0,"18/25"]]]]},"seed":{"version":1,"names":["root/@open","root/c0","root/c1","root/c2","root/c3","root/square","root/sum","root/lamp"],"depth":2,"inputs":{"open":[0,"flag"]},"outputs":{"flash":[7,"scalar"]},"steps":[[1,"half",[[4,1,"-1"]]],[2,"add",[[1,1,"0"],[-1,0,"0"]]],[3,"add",[[2,1,"0"],[-1,0,"0"]]],[5,"mul",[[1,0,"0"],[1,0,"0"]]],[4,"select",[[0,0,false],[-1,0,"0"],[3,1,"0"]]],[6,"add",[[5,0,"0"],[1,0,"0"]]],[7,"mul",[[6,0,"0"],[-1,0,"1/2"]]]]},"cases":[{"name":"hear_while_folding","ticks":113,"default":{"x_m":1,"beat":false},"at":{"0":{"beat":true},"8":{"beat":true},"16":{"beat":true},"24":{"beat":true},"36":{"beat":true},"39":{"knocks":[0,250,500,1700,1950]},"48":{"beat":true},"57":{"knocks":[0,250,500,750,1000]},"60":{"beat":true},"72":{"beat":true},"84":{"beat":true},"92":{"beat":true},"100":{"beat":true},"108":{"beat":true}},"checks":[{"tick":0,"port":"drive_mps","equals":0.72},{"tick":39,"port":"trace.ear.word","equals":"stop"},{"tick":40,"port":"trace.pulse.tick","equals":true},{"tick":40,"port":"drive_mps","equals":0},{"tick":49,"port":"trace.pulse.cells","equals":6},{"tick":57,"port":"trace.ear.word","equals":"here"},{"tick":60,"port":"drive_mps","equals":0.72},{"tick":101,"port":"trace.pulse.cells","equals":4},{"tick":108,"port":"drive_mps","equals":0.72}]}],"references":{"engine.mjs":"8aa4b8af947d045de1d38a06f3b9b0da308364a78b241d21dc1619e811c39414","robot_live.mjs":"443f0c3a4e1a4cb53a8d81ba449c03a46f94053616063dbf486ad7b0a52d9d4a","../docs/frankenbolt/parts.js":"4786e23eba90ee8e851809285f239a9e708fd943c3e522cecd4b29ffe28a9dfa","../docs/frankenbolt/live.js":"644bf955d654b9c716d0b163f384142dbd6710da366854fccd65e5af341f85a7","../docs/frankenbolt/listening.js":"447e4194ed83297d2c554e1063da148235434cd02e6e08e457df0f44cf3cb4dc","../docs/bolt/tapear.js":"a669ec7b472421ecfa33f344d0316bf3f6bda4dc5a880b080d3caeca17f2af84","../docs/bolt/tapear-weights.js":"3cc67a68a28c0ef6e094d5bae7419a56d179909331f736c532ae028d485df978"}},"sha256":"af1f61b67bb270f89737169f82634fad088ca1158c1ae441bcc6ce17d975349c"}
 ;
 const K=Knocks, Tap=TapEar, weights=TapEarWeights;
 const assert={ok(test,msg){if(!test)throw Error(msg)}};
@@ -1221,7 +1230,7 @@ function organ({part, params}, observe) {
 
 function instantiate(payload, observe) {
   const organs = payload.organs.map(g => ({...g, run:organ(g, observe)}));
-  
+
   const program = prepare(payload.program, []);
   for (const name of ['park','heading']) {
     const slot = payload.program.names.indexOf('root/'+name+'/reverse');
@@ -1560,4 +1569,4 @@ restart(!reduced);requestAnimationFrame(loop);
 })();
 
 </script>
-<script src="../style/site.js"></script></body></html>
+</body></html>
