@@ -1,5 +1,7 @@
 # Sphero virtual twin
 
+Try the [robot genome shelf](../volumes/robots/README.md) to compile the fixed Frankenbolt experiment and replay direct BOLT commands offline.
+
 [Knock twice](../docs/bolt/echo.html) runs the planar BOLT listener offline. See the [sensor and wheel interface, school and tests](../cns/BOLT.md).
 
 Try the [mapped thumper](../docs/bolt/index.html) with **Plant thumper**, then **Return**. For a stationary robot, start with [First listen](ARRIVAL.md).

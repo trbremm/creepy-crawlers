@@ -47,6 +47,9 @@ def main():
     parser = argparse.ArgumentParser(prog="python -m volumes", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
+    robot = commands.add_parser("robot", help="List robot parts or compile a robot genome")
+    robot.add_argument("genome", nargs="?", type=Path)
+    robot.add_argument("--out", type=Path)
     grow = commands.add_parser("grow", help="Develop a local pulse ring from 'Flash every N ticks'")
     grow.add_argument("request")
     grow.add_argument("--variant", choices=("auto","plain","signed","toggle"), default="auto")
@@ -89,6 +92,16 @@ def main():
 
     errors = (OSError, ValueError, KeyError, TypeError, AttributeError)
     try:
+        if args.command == "robot":
+            from .robot import catalog, compile_robot
+            if args.genome is None and args.out is None:
+                print(api.encode(catalog()))
+                return
+            require(args.genome and args.out, "Provide a genome and --out together")
+            artifact = compile_robot(api.read(args.genome))
+            api.write(args.out, artifact)
+            print(f"Built {args.out} | {api.verify(artifact)} | {artifact['sha256']}")
+            return
         if args.command == "predict":
             try:
                 import numpy
