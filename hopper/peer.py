@@ -68,6 +68,25 @@ class RingSway:
         return np.array(us), np.array(ss)
 
 
+PEERSTOP, LPEER = os.environ.get('PEERSTOP', 'count'), int(os.environ.get('LPEER', '54'))
+
+
+class PeerTimer:
+    """how long to peer from shelf parts (log 2026-12-14 03:37): the sway ring's birth kick (+1 for NRING + 1 brain ticks) also enters a
+    line of LPEER relay slices; peering ends when it arrives at the line's end, read by one copy of the trained compare part
+    s((x_end + 1) / 2, .7). The duration is the line's length (54 slices: 60 brain ticks at 1x, the hand's PEER_T; 57 slices gave 61-64 and lost leaves because
+    the range is read at another sway phase, log 2026-12-14 03:37). step() -> done (bool), per brain tick"""
+    def __init__(self, m=1.0, rng=None, cmp='compare_g4_avg_s1'):
+        sys.path.insert(0, os.path.join(ROOT, 'memory')); import latch as LT, compare_school as CS
+        rng = rng or np.random.default_rng(0); self.t = 0
+        self.line = LT.Ring(lib.load(RING_PART), LPEER, m, int(rng.integers(1 << 30)), 1)
+        self.c = CS.Comparator(lib.load(cmp), 1, m, rng, lib.meta(cmp)['port']['gain'])
+    @torch.no_grad()
+    def step(self):
+        j = torch.ones(1) if self.t < NRING + 1 else torch.zeros(1); self.t += 1
+        x = self.line.step(j)[0, -1].item(); return bool(self.c.step(np.array([(x + 1) / 2]), np.array([0.7]))[0] > 0)
+
+
 def ring_lat(u, T_eye):
     """head offset (m) at eye ticks 0..T_eye-1 from the ring's commands u [T_brain + 1, B]: linear across each brain tick's SUBP eye ticks"""
     t = np.arange(T_eye); k = t // SUBP; f = (t % SUBP + 1) / SUBP

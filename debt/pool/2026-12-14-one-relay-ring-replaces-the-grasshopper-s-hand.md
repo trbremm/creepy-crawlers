@@ -14,6 +14,9 @@ With a range cell schooled on that sway (range_avg_ring_s1, s3), on 64 paired wo
 seed 1 -0.06 / +1.12 / +0.06 / +0.48, seed 3 +0.75 / +1.34 / -0.64 / +1.28 at 1x / 2x / 3x / ½x (sem .2-.4).
 Cuts at 1x: no sway -6.8 / -6.1 leaves; seam held still -6.4 for seed 1 but -0.1 for seed 3 (seed 3 does not use the seam).
 [Log](../../log/2026-12-13/2224-grasshopper-sway-and-parallax-seam-from-one.md)
+Added before any verdict (12-14): `PEERSTOP=line` ends the peer when the ring's birth kick reaches the end of a 54-slice relay line
+(one compare copy). That replaces the hand PEER_T counter: identical at 1x (64/64 worlds, both seeds), -0.17 to +0.38 at 2x-3x (sem ~.3).
+[Log](../../log/2026-12-14/0337-grasshopper-peer-duration-from-a-relay-line.md)
 
 ## Rerun
 `SWAY=ring RANGE='range_avg_ring_s{k}' ARMS=parts KS=k MS=1,2,3,0.5 WORLDS=64 python hopper/hopper.py eval` against

@@ -22,7 +22,8 @@ import density as DN, lib, compose as CP
 import milli as M, crawl as C, seek as SKE
 DT, G = C.DT, 9.81
 NS, ISL_R, EAT, SECS, LEAF_T, SPLASH_T = 3, 2.0, 1.5, float(os.environ.get('SECS', '90')), 20.0, 5.0
-PEER_T = 60                                         # brain ticks of peering (2.5 sways)
+PEER_T = 60                                         # brain ticks of peering (2.5 sways); PEERSTOP=line: a relay line times it (hopper/peer.py PeerTimer)
+PEER_CAP = 200                                      # PEERSTOP=line: named scaffold, the longest peer (as the face phase's 200)
 RATE, TRIG, KCH = 10.0, 0.02, 0.4                   # catapult: stored range grows up to RATE m/s; trigger at diff <= TRIG; wiring gain into the adder
 RANGE = os.environ.get('RANGE', 'range_avg_v3_s{k}')
 EXACT_CHARGE = int(os.environ.get('EXACT_CHARGE', '0'))   # 1: the charge comparison exact (splits the loss between range and charge)
@@ -64,8 +65,10 @@ class PartsPeer:
     def ring(self):
         """SWAY=ring: the sway motor and seam for one peer from a newborn relay ring (hopper/peer.py RingSway)"""
         if P.SWAY != 'ring': return
-        u, sg = P.RingSway(1, self.m, self.rng).trace(PEER_T + 1); self.lat = P.ring_lat(u, (PEER_T + 1) * P.SUBP)[:, 0]; self.seams = sg[:, 0]
+        TT = (PEER_CAP if P.PEERSTOP == 'line' else PEER_T) + 1
+        u, sg = P.RingSway(1, self.m, self.rng).trace(TT); self.lat = P.ring_lat(u, TT * P.SUBP)[:, 0]; self.seams = sg[:, 0]
     def start_peer(self):
+        self.timer = P.PeerTimer(self.m, self.rng) if P.PEERSTOP == 'line' else None
         self.ring(); self.up = P.Upstream(1, self.m, self.rng); self.rs = DN.DenseStrip([None, self.rp, self.rp], self.m, True, self.rng); self.hr = self.rs.zeros(1); self.tb = 0; self.outs = []
     @torch.no_grad()
     def peer_tick(self):
@@ -83,7 +86,7 @@ class HandPeer(PartsPeer):
     """true distance, exact charge comparison (the bar for the parts)"""
     def __init__(self, k=0, m=1.0, rng=None): self.true_d = 0.0; self.outs = []; self.diff = 1.0; self.m = m; self.rng = rng or np.random.default_rng(k)
     def eye_step(self, b): self.arrow = np.array([1.0, 0.0]); return self.arrow
-    def start_peer(self): self.ring(); self.outs = []
+    def start_peer(self): self.timer = P.PeerTimer(self.m, self.rng) if P.PEERSTOP == 'line' else None; self.ring(); self.outs = []
     def peer_tick(self): self.outs.append(float(P.code(self.true_d))); return self.outs[-1], 0.0
     def charge_tick(self, d_target, stored): o = self.diff; self.diff = float(P.code(d_target) - P.code(stored)); return o
 
@@ -126,8 +129,11 @@ def world(arm, k, seed, m=1.0, record=False):
                 else: S.update(mode='peer'); pr.start_peer()
         elif mode == 'peer':
             S['t'] += 1
-            if S['t'] % P.SUBP == 0: info['c'], info['D'] = pr.peer_tick()
-            if S['t'] >= PEER_T * P.SUBP:
+            if S['t'] % P.SUBP == 0:
+                info['c'], info['D'] = pr.peer_tick(); S['done'] = pr.timer.step() if pr.timer is not None else False
+            stop = (S.get('done', False) or S['t'] >= PEER_CAP * P.SUBP) if pr.timer is not None else S['t'] >= PEER_T * P.SUBP   # PEERSTOP=line: the relay line ends the peer
+            if stop:
+                S['done'] = False; out.setdefault('peer_ticks', []).append(S['t'] // P.SUBP)
                 S.update(mode='charge', d_est=pr.range_est(), stored=0.0, t=0); pr.diff = 1.0; out['range_err'].append(S['d_est'] - pr.true_d)
         elif mode == 'charge':
             S['t'] += 1
@@ -159,7 +165,7 @@ def world(arm, k, seed, m=1.0, record=False):
     res = dict(eaten=out['eaten'], jumps=out['jumps'], splashes=out['splashes'], same_isl=out['same_isl'],
                land_err_med=round(float(np.median(out['land_err'])), 3) if out['land_err'] else None,
                range_abs_med=round(float(np.median(np.abs(out['range_err']))), 3) if out['range_err'] else None,
-               range_err=[round(x, 3) for x in out['range_err']], events=ev)
+               range_err=[round(x, 3) for x in out['range_err']], peer_ticks=out.get('peer_ticks', []), events=ev)
     if record: res.update(frames=frames, islands=pond.c.round(3).tolist())
     return res
 
