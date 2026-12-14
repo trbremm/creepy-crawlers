@@ -34,6 +34,10 @@ jobs:
         run: python lookup.py --pr-report "$GITHUB_EVENT_PATH" || true
       - name: Site health (registry, landing cards, shared shell, links, text; docs/style/SITE.md)
         run: python docs/tools/site.py check
+      - name: Grown bodies equal the hand bodies; the toy's runtime is current (bodygen/)
+        run: |
+          node bodygen/check.cjs
+          python bodygen/build_page.py --check
       - name: Hive routing offline checks
         working-directory: agent_shelf/routing
         run: |
