@@ -1,0 +1,2405 @@
+{
+  "11": {
+    "costs": {
+      "0.5": {
+        "cases": 560,
+        "stop_due": 13,
+        "false_growth": 0,
+        "missed": 0,
+        "best": 558,
+        "remaining": 761,
+        "nonempty_stop": 13
+      },
+      "2.5": {
+        "cases": 560,
+        "stop_due": 77,
+        "false_growth": 0,
+        "missed": 0,
+        "best": 558,
+        "remaining": 879,
+        "nonempty_stop": 77
+      }
+    },
+    "switches": {
+      "price_pairs": 64,
+      "price_correct": 64,
+      "need_pairs": 13,
+      "need_correct": 13
+    },
+    "examples": {
+      "price": [
+        10,
+        [
+          1,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          [
+            true,
+            7,
+            3
+          ],
+          [
+            false,
+            0,
+            3
+          ]
+        ]
+      ],
+      "need": [
+        11,
+        [
+          1,
+          2
+        ],
+        [
+          5
+        ],
+        [
+          false,
+          0,
+          0
+        ],
+        [
+          true,
+          4,
+          4
+        ]
+      ]
+    },
+    "laps": {
+      "10-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            2,
+            1,
+            4
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 990,
+            "errors": 144,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 58,
+            "errors": 72,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 6,
+            "errors": 12,
+            "witness": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 2,
+            "errors": 8,
+            "witness": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "10-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            2,
+            1
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 990,
+            "errors": 144,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 58,
+            "errors": 72,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 6,
+            "errors": 12,
+            "witness": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 2,
+            "errors": 8,
+            "witness": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 0
+          }
+        ]
+      },
+      "11-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            5,
+            8,
+            1
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 1485,
+            "errors": 180,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 97,
+            "errors": 106,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 8
+          },
+          {
+            "conflicts": 4,
+            "errors": 16,
+            "witness": [
+              [
+                0,
+                3
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "11-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            5,
+            8,
+            1
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 1485,
+            "errors": 180,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 97,
+            "errors": 106,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 8
+          },
+          {
+            "conflicts": 4,
+            "errors": 16,
+            "witness": [
+              [
+                0,
+                3
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "12-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            1,
+            2
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 2145,
+            "errors": 220,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 151,
+            "errors": 132,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 15,
+            "errors": 20,
+            "witness": [
+              [
+                0,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "12-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            1,
+            2
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 2145,
+            "errors": 220,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 151,
+            "errors": 132,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 15,
+            "errors": 20,
+            "witness": [
+              [
+                0,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "13-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            4,
+            6,
+            3
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 3003,
+            "errors": 264,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 196,
+            "errors": 176,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 6
+          },
+          {
+            "conflicts": 10,
+            "errors": 40,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 3
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "13-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            4,
+            6,
+            3
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 3003,
+            "errors": 264,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 196,
+            "errors": 176,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 6
+          },
+          {
+            "conflicts": 10,
+            "errors": 40,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 3
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      }
+    }
+  },
+  "29": {
+    "costs": {
+      "0.5": {
+        "cases": 560,
+        "stop_due": 13,
+        "false_growth": 0,
+        "missed": 0,
+        "best": 557,
+        "remaining": 762,
+        "nonempty_stop": 13
+      },
+      "2.5": {
+        "cases": 560,
+        "stop_due": 77,
+        "false_growth": 0,
+        "missed": 0,
+        "best": 557,
+        "remaining": 880,
+        "nonempty_stop": 77
+      }
+    },
+    "switches": {
+      "price_pairs": 64,
+      "price_correct": 64,
+      "need_pairs": 13,
+      "need_correct": 13
+    },
+    "examples": {
+      "price": [
+        10,
+        [
+          1,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          [
+            true,
+            5,
+            3
+          ],
+          [
+            false,
+            0,
+            3
+          ]
+        ]
+      ],
+      "need": [
+        11,
+        [
+          1,
+          2
+        ],
+        [
+          5
+        ],
+        [
+          false,
+          0,
+          0
+        ],
+        [
+          true,
+          5,
+          4
+        ]
+      ]
+    },
+    "laps": {
+      "10-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            3,
+            2,
+            1,
+            4
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 990,
+            "errors": 144,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 3
+          },
+          {
+            "conflicts": 58,
+            "errors": 72,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 6,
+            "errors": 12,
+            "witness": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 2,
+            "errors": 8,
+            "witness": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "10-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            3,
+            2,
+            1
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 990,
+            "errors": 144,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 3
+          },
+          {
+            "conflicts": 58,
+            "errors": 72,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 6,
+            "errors": 12,
+            "witness": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 2,
+            "errors": 8,
+            "witness": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 0
+          }
+        ]
+      },
+      "11-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            5,
+            8,
+            4
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 1485,
+            "errors": 180,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 97,
+            "errors": 106,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 8
+          },
+          {
+            "conflicts": 4,
+            "errors": 16,
+            "witness": [
+              [
+                0,
+                3
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "11-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            5,
+            8,
+            4
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 1485,
+            "errors": 180,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 97,
+            "errors": 106,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 8
+          },
+          {
+            "conflicts": 4,
+            "errors": 16,
+            "witness": [
+              [
+                0,
+                3
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "12-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            5,
+            1,
+            2
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 2145,
+            "errors": 220,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 151,
+            "errors": 132,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 15,
+            "errors": 20,
+            "witness": [
+              [
+                0,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "12-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            5,
+            1,
+            2
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 2145,
+            "errors": 220,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 151,
+            "errors": 132,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 15,
+            "errors": 20,
+            "witness": [
+              [
+                0,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "13-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            4,
+            6,
+            3
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 3003,
+            "errors": 264,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 196,
+            "errors": 176,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 6
+          },
+          {
+            "conflicts": 10,
+            "errors": 40,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 3
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "13-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            4,
+            6,
+            3
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 3003,
+            "errors": 264,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 196,
+            "errors": 176,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 6
+          },
+          {
+            "conflicts": 10,
+            "errors": 40,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 3
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      }
+    }
+  },
+  "47": {
+    "costs": {
+      "0.5": {
+        "cases": 560,
+        "stop_due": 13,
+        "false_growth": 0,
+        "missed": 0,
+        "best": 558,
+        "remaining": 761,
+        "nonempty_stop": 13
+      },
+      "2.5": {
+        "cases": 560,
+        "stop_due": 77,
+        "false_growth": 0,
+        "missed": 0,
+        "best": 558,
+        "remaining": 879,
+        "nonempty_stop": 77
+      }
+    },
+    "switches": {
+      "price_pairs": 64,
+      "price_correct": 64,
+      "need_pairs": 13,
+      "need_correct": 13
+    },
+    "examples": {
+      "price": [
+        10,
+        [
+          1,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          [
+            true,
+            7,
+            3
+          ],
+          [
+            false,
+            0,
+            3
+          ]
+        ]
+      ],
+      "need": [
+        11,
+        [
+          1,
+          2
+        ],
+        [
+          5
+        ],
+        [
+          false,
+          0,
+          0
+        ],
+        [
+          true,
+          4,
+          4
+        ]
+      ]
+    },
+    "laps": {
+      "10-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            4,
+            5,
+            2
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 990,
+            "errors": 144,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 58,
+            "errors": 72,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 6,
+            "errors": 24,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 2,
+            "errors": 8,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "10-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            4,
+            5
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 990,
+            "errors": 144,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 58,
+            "errors": 72,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 4
+          },
+          {
+            "conflicts": 6,
+            "errors": 24,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 2,
+            "errors": 8,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 0
+          }
+        ]
+      },
+      "11-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            3,
+            6
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 1485,
+            "errors": 180,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 97,
+            "errors": 102,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                9
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 3
+          },
+          {
+            "conflicts": 4,
+            "errors": 16,
+            "witness": [
+              [
+                0,
+                2
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 6
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "11-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            3,
+            6
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 1485,
+            "errors": 180,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 97,
+            "errors": 102,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                9
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 3
+          },
+          {
+            "conflicts": 4,
+            "errors": 16,
+            "witness": [
+              [
+                0,
+                2
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 6
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "12-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            2,
+            1
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 2145,
+            "errors": 220,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 151,
+            "errors": 132,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 16,
+            "errors": 64,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "12-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            7,
+            2,
+            1
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 2145,
+            "errors": 220,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 7
+          },
+          {
+            "conflicts": 151,
+            "errors": 132,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 2
+          },
+          {
+            "conflicts": 16,
+            "errors": 64,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "13-0.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            5,
+            1,
+            6
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 3003,
+            "errors": 264,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 196,
+            "errors": 174,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 10,
+            "errors": 40,
+            "witness": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 6
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      },
+      "13-2.5": {
+        "genome": {
+          "bud": {
+            "heads": 4,
+            "width": 8,
+            "stride": 3.0,
+            "spread": 2.5
+          },
+          "copy": [
+            "first",
+            "last"
+          ],
+          "dock": [
+            1,
+            4,
+            14
+          ],
+          "fire": 14,
+          "beats": [
+            5,
+            1,
+            6
+          ]
+        },
+        "history": [
+          {
+            "conflicts": 3003,
+            "errors": 264,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "add": 5
+          },
+          {
+            "conflicts": 196,
+            "errors": 174,
+            "witness": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 1
+          },
+          {
+            "conflicts": 10,
+            "errors": 40,
+            "witness": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "add": 6
+          },
+          {
+            "conflicts": 0,
+            "errors": 0,
+            "witness": null,
+            "add": 0
+          }
+        ]
+      }
+    }
+  }
+}

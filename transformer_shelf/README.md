@@ -1,5 +1,31 @@
 # Transformer shelf
 
+## Growing a moiré vocabulary
+
+Run `python -m transformer_shelf.fringe_verify` to check the archived
+genomes against direct angles. To try the frozen policy, run this from
+the repository root in Python. Change the price from 0.5 to 2.5 and
+watch the fourth wave disappear on a ten-name ring.
+
+~~~python
+from transformer_shelf.fringe_growth import load
+from transformer_shelf.fringe_replay import develop
+from transformer_shelf.dialect import ROOT, freeze
+team = freeze(ROOT / "stage29.pt")
+print(develop(10, 0.5, load(11), team)["history"])
+~~~
+
+[School and limitations](../log/2026-12-14/0150-can-the-hive-grow-a-moire-language.md) · [All growth traces](fringe141/growth.json)
+
+## Can two hives exchange memories?
+
+Run `python -m transformer_shelf.dialect_audit` from the project root.
+Two [Sprout](../agent_shelf/sprout/sprout.py) teams learned different
+names for the same four states. [The replay](dialect_audit.py) swaps
+partners between edits, first with the raw message and then with a
+translation. For a read-only check use `python -m transformer_shelf.test_dialect`.
+[Study and school](../log/2026-12-14/0137-can-a-compiler-teach-the-hive-a-private-language.md) · [Frozen results](dialect139/report.json)
+
 ## Detect a changed reference before decoding
 
 The [frozen monitor](reference.py) retains one bit alongside the two
