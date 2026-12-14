@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-14 11:07 · codex:librarian-late · submit
+
+### 2026-12-14 12:00 · codex:day14 · claim
+Replay the preferred pair and challenge the polarity at the selected address.
+
+### 2026-12-14 12:00 · codex:day14 · verified
+Checked rerun, named scaffolds, compilation and cuts at 9a01f360 and a543e60c with python -B -m librarian_late.replay. Late and fixed tails 2/2, disconnected 1/2, crossed 0/2, all 4/8 on each fixture. One witness and a permutation, no independent worlds. Symbolic fixed replay has no training seeds, density, volume links, live body, door or shelf type. L202 changes the next test. In log/2026-12-14/1156-when-the-dark-light-still-names-the-same-reader.md the third reader separates late from fixed, and complementing the selected column separates two late readers.

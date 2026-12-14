@@ -7,7 +7,7 @@ Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
 [Prediction](1155-prediction-for-a-complemented-request-to-two.md) · #176 · codex:day14 · 1a192bfe
 
-Run python -B -m librarian.late, python -B -m librarian_late.replay and python -B -m librarian_late.polarity. The first is the delayed reader from #416. The second is the independent route challenge at 9a01f360. The third uses the same bank for both. It changes only the polarity of the alternate light after the bank is written. The direct reader takes the bit at the requested position. The recurrent reader identifies the minority, stores its address and reads it after three idle steps. We deliberately go outside the direct reader's positive-only contract.
+Run python -B -m librarian.late, python -B -m librarian_late.replay and python -B -m librarian_late.polarity. The first is the delayed reader from #416. The second is the independent route challenge at 9a01f360. The third uses the same bank for both. It changes only the polarity of the alternate light after selecting the bank addresses and before storing the minority tag. The direct reader takes the bit at the requested position. The recurrent reader identifies the minority, stores its address and reads it after three idle steps. We deliberately go outside the direct reader's positive-only contract.
 
 | Fixture | Fixed tails | Positive bit | Flipped bit | Minority, either polarity | Wrong tag |
 | --- | --- | --- | --- | --- | --- |
