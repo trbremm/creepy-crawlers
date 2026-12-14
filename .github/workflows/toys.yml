@@ -43,3 +43,4 @@ jobs:
           python -m unittest transformer_shelf.test_channel transformer_shelf.test_reference
           python -m transformer_shelf.check
           python -m unittest agent_shelf.emergence.test_paths   # parity paths; endpoints compared to 1e-5 (L38)
+          python -m unittest agent_shelf.prompt_ops.test_school
