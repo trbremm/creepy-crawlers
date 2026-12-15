@@ -38,3 +38,23 @@ Eight equal offsets cancel every Fourier order except multiples of eight by the 
 At 60 Hz the eight-sheet result changed by less than 0.000001 turn and one sheet reached the same stop. Open loop at 60 Hz gave six turns. The signed cycle mean of −0.319349 overwhelms the +0.2 drive. The constant control explains nearly all the reversal. Moving the probe changes the bias. No general stability claim follows from this one initial condition.
 
 Fine RG at 5° gave −0.005822 and −0.005185 at 256² and 512² with 24 phases. At 256² raising the phase count to 48 and 96 gave −0.005529 and −0.005495. Temporal changes shrank but spatial convergence remains open. Sampling 24 phases for eight sheets only gives three distinct stack offsets per stack period. The original ripple rankings are unreliable. Next try a continuously rotatable split aperture and see whether the signed response follows the shear or the nearest grid axis.
+
+## 5 · Local and global boundaries, before measurement
+
+Keep the field fixed. Expand a square receiver around the original probe from half-width .025 to .8. Predict that the mean drive changes from negative to positive by .4 and stays positive. A second reversal or late crossing would disprove this. For uniform phase, a horizontal translation changes the integral of a grid only through two edge strips. The unshifted part times the cosine averages to zero. Predict that integrating the swept strips alone recovers the area mean within .0001 at 256 points per axis. Compare the full centred square as well.
+
+Separately, give depth its own dynamics. Kick sheet 8 of 33 with the initial probe reading, place an optional weak link between 12 and 13, and compare free ends to a closed ring. With unit springs I expect the weak link to change the source by time 14, but the outer ends to affect it by less than .001 until then. At time 24 expect a detectable difference above .001 between outer conditions there. Predict negligible outer sensitivity in the global mean displacement (below 1e-10) because all springs are internal. Check half steps and keep the first traces.
+
+## 6 · Early return
+
+At time 14 the end effect was .001422 at 64 Hz, already above my .001 threshold, and .001420 at 32 Hz. Keep these traces. Is the early tail tied to travel distance? Before repeating, move the kick from index 8 to 12 with all links full strength. With four extra sites each way I expect the .001 crossing to shift by 7 to 9 time units. If it barely shifts or changes by more than .25 on step refinement, doubt the travel interpretation. Check several thresholds because a discrete chain need not have a sharp front.
+
+## Boundary readout
+
+Run node boundaries.js, node return.js, node boundary-view.js and node browser-test.js --boundaries. Open outputs/Boundaries.html. In boundaries.json each wave row gives time, source displacement, displacement at 16 and 32, and spatial mean. Indices start at zero. return.json lists first absolute free versus ring differences at the source above thresholds 1e-5, .001 and .01, sampled every .125.
+
+The square at (.13,−.09) gave mean drive −.04993 at half-width .10 and +.02361 at .15. All larger sampled widths stayed positive. This is .2 plus a uniform phase average, not measured closed-loop speed. The centred global square gave .2. With s = .18 R, subtract the unshifted grid inside each translated integral. What remains is the right edge integral from right to right+s minus its left analogue, weighted by R and divided by area. The omitted term vanishes over uniform phase. Edge and area estimates agreed within .0000051 at 256. This uses the common oscillator equivalence. Instantaneous rings vary across the window and do not generally permit that shortcut.
+
+For the depth experiment each pair pulls with force proportional to displacement difference. The weak spring has stiffness .1. Closing the free chain adds a unit spring between 32 and 0. No damping. Only the initial kick comes from the moiré field, so this isolates transport and does not demonstrate a self-organizing volume. Internal forces cancel in the mean, which drifts linearly. At time 24 with ordinary links, free minus ring was −.175619 at the source and below 1e−10 in magnitude globally.
+
+At kick indices 8 and 12 the .001 crossings were 13.875 and 21.375 at all three step sizes. The delay ranged from 7.125 to 7.75 across thresholds. The early tail follows distance but no unique arrival time emerges. The midpoint step check concerns time integration only, with the discrete chain held fixed.

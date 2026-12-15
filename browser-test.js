@@ -1,8 +1,9 @@
 const {spawn}=require('node:child_process')
 const fs=require('node:fs'),path=require('node:path')
 const profile=path.resolve('work','run-'+Date.now())
-const edge=spawn(process.argv[2]||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
- ['--headless','--disable-gpu','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,require('url').pathToFileURL('index.html').href+'#test'],{stdio:'ignore'})
+const target=process.argv.includes('--boundaries')?'outputs/Boundaries.html':'index.html'
+const edge=spawn(process.argv.slice(2).find(arg=>arg!=='--boundaries')||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+ ['--headless','--disable-gpu','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,require('url').pathToFileURL(target).href+'#test'],{stdio:'ignore'})
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
 async function test(){
   const file=path.join(profile,'DevToolsActivePort')
@@ -11,7 +12,7 @@ async function test(){
   const url='http://127.0.0.1:'+port+'/json/list'
   for(let i=0;i<40;i++){
     const tabs=await (await fetch(url)).json()
-    const page=tabs.find(p=>p.url.endsWith('index.html#test'))
+    const page=tabs.find(p=>p.url.endsWith(target+'#test'))
     if(page?.title==='PANEL PASS'){console.log(page.title);return}
     if(i===39)throw Error(page?.title||'No test tab')
     await sleep(250)

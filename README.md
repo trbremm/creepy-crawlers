@@ -30,3 +30,7 @@ Difference mode keeps just C(q). Average the two grid channels to get G. Call th
     GR         G(x,y) R(x + a G(x,y), y, t)
 
 Default a = 0.18 and twist = 9°. Shifts are horizontal, deliberately breaking rotational symmetry. Depth is a stack of phase offsets z/8 with no neighbour coupling. A single sheet sees one phase. The stack probe averages a fixed location over sheets. Feedback changes the common stimulus via dt_phase/dt_seconds = 0.2 + gain × probe, with gain zero or one. There is no propagating medium or evidence here of distant synchronization.
+
+## Boundary study
+
+Run node boundaries.js and node return.js to reproduce the receiver and spring-chain measurements. Run node boundary-view.js to build outputs/Boundaries.html and node browser-test.js --boundaries for the viewer check. The new viewer replays measured traces. The original instrument still uses independent sheets. See sections 5 and 6 of NOTEBOOK.md.
