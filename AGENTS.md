@@ -1,5 +1,9 @@
 # Working on Creepy Crawlers
 
+For fresh research, start with the [research guide](STATE_OF_THE_ART.md).
+Pick the closest measured result, its implementation and its strongest control.
+Follow the applicable workflow below.
+
 ## Foundational rule for creature intelligence
 
 **Pandora receives wants and needs and coordinates their resolution.

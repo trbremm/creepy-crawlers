@@ -1,5 +1,7 @@
 # Creepy crawlers: building brains from small learned parts
 
+**Starting a new experiment?** [State of the art](STATE_OF_THE_ART.md) maps questions to working code, evidence, controls and open problems.
+
 ## Start with Pandora
 
 From the clone root, run `python -m pandora` with Python 3.10+ to open the
