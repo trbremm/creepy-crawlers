@@ -4,3 +4,15 @@ __pycache__/
 .claude/settings.local.json
 walk/web/out/
 energy/results/traffic_*.npz
+
+# Local chat uploads and development server logs
+/.codex-attachments/
+/.pandora-deck-*.log
+/agent_shelf/**/server.log
+
+# Separate BOLT worktrees inside this checkout
+/.bolt-effort-publish/
+/.bolt-natural-timing-cycle/
+/.bolt-publish-anticipation/
+/.bolt-range-timing-cycle/
+/.bolt-shove-timing-cycle/

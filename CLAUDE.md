@@ -1,14 +1,35 @@
 # Volumetric networks: handoff
 
+For creature behavior, follow the [creature workflow](pandora/CREATURES.md)
+by default. The [foundational rule](AGENTS.md#foundational-rule-for-creature-intelligence)
+uses the [Pandora pipeline](pandora/PIPELINE.md). Pandora receives wants
+and needs. The hive helps decompose them, makes tools and translates.
+Mendel handles genome operations. Verify the whole sensor-to-action
+path with the live volumetric brain and all LLMs disconnected, including
+the first choice and restart. Keep behavior scores separate from evidence
+of that path.
+
+For a leading `PROJECT:`, follow [AGENTS.md](AGENTS.md) and [PROJECT](PROJECT.md) to use or create a project with Pandora.
+
+For `NEWS` alone or a leading `NEWS:`, follow [NEWS](NEWS.md) for a read-only update on recent findings and ongoing work.
+
+Follow the `RESEARCH:` shortcut in [AGENTS.md](AGENTS.md) when the owner starts a message with that prefix.
+
+For `PROMOTE` alone or a leading `PROMOTE:`, follow the same [owner message rules](AGENTS.md) and [editorial workflow](PROMOTE.md).
+
+For `NEXT` alone or a leading `NEXT:`, follow [NEXT](NEXT.md) to continue the current thread or choose one useful project action.
+
+For `ADINFINITUM` alone or a leading `ADINFINITUM:`, follow the [owner message rules](AGENTS.md) and [ADINFINITUM](ADINFINITUM.md) to stay on one line until completion, an owner limit or a roadblock.
+
 This folder continues a long research thread (claude.ai project "Moire AI research"). The owner's stubborn idea is that emergent, regular, multiscale patterns (like moiré) can be turned into tools for machine learning. It has since grown into **volumetric networks**: neurons laid out in space, wired only to their neighbours, with structure (clusters, modules) that can be seen, cut and combined.
 
 The owner wants to understand and *see* the complexity, not ship a product. Explain results plainly and be honest about what fails. Report results with numbers and how many runs/seeds they rest on. Single-seed results have misled us before.
 
 ## Machine
 
-ASUS TUF FX505DT, Windows 11: Ryzen 7 3750H (4 cores / 8 threads), usually a GTX 1650 (4 GB). The scripts currently run on the CPU with 1 thread per process (`torch.set_num_threads(1)`), so the fastest route is **several processes in parallel**.
+ASUS TUF FX505DT, Windows 11: Ryzen 7 3750H (4 cores / 8 threads), usually a GTX 1650 (4 GB). Many training scripts use one CPU thread per process. Independent seeds can run in parallel.
 
-Adding CUDA support (`.to(device)` for the model and batches) is worthwhile for the larger runs. Check `torch.cuda.is_available()` first.
+For deployment, verify a backend against reference outputs at startup and after reset, then measure the target board, batch size and hardware. The compiled fly timings cover board execution with host-visible outputs. Physics and sensing need separate timing. [Fly replay and calibration](log/2026-12-11/2136-native-fly-replay-and-three-way-deployment.md)
 
 ## Setup (PowerShell, in this folder)
 
@@ -25,7 +46,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **`ROADMAP.md`**: the goal, the decisions in force, every line of work with its status, and links to every plan. **Start here.**
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
 - **`log/`**: every run with its numbers. `log/<day>/` holds one file per entry (from 2026-12-08), `log/<day>.md` one file per earlier day; `python log/show.py` gives the index. `LOG.md` is only a pointer now. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
-- **`REVIEW.md`** and **`review/<day>.md`**: the former reviewer's notes, kept as history only (no reviewer step since 2026-12-08).
+- **`REVIEWER.md`** and **`BACKLOG.md`**: the current reviewer role and the queue for replacing handwritten parts. **`REVIEW.md`** and **`review/<day>.md`** contain historical review notes.
 - **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page is a grid of buttons, one per page; the method is in `docs/method/`, the day-by-day journal in `docs/journal/`, the chapter-form history in `docs/notes/`.
 
 ## What is here (folders)
@@ -69,22 +90,24 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
    - Bending in ordinary space does not scale; topology and built-in curvature do.
 7. **Seams are operations** (12-07). A seam turns a loop's carry over wherever it is placed, and several seams multiply out, in volumes trained with one seam. A twisted tree branch is a NOT.
 8. **Parts join through a standard port** (12-07). With the labelled port, separately trained adders and subtractors form random boards exact to 64 bits.
-9. **A part must follow its current input** (12-07, two threads). Trained parts latch on what they saw first, which breaks joins. Training on late input or from the worst start cures it.
+9. **A stateless part must follow its current input** (12-07, two threads). Trained parts latch on what they saw first, which breaks joins. Training on late input or from the worst start cures it.
 10. **The seed picks the solution** (12-08). In the twist tree, 3 of 9 seeds fall into one failing family that shows by step 1,000.
 11. **Volumes must average, not sum** (12-08, PR 42). A part that sums over its neighbours only works at its trained point density and point places. A mean over neighbours plus a school at mixed density fixes it (relay: 100% followed from ¾× to 3× density, 3/3 seeds).
 12. **A part should be a field, not 16 neurons** (12-09). ½x failed because thinning deleted a part's unique points and left port rings uneven. Even port rings plus field parts (place and drive smooth in angle, resampled at any density; `library/fieldpart.py`) hold the adder and wave at ½x (3/3 seeds), relay 3/4; seek and ¼x still fail.
 
 ## Working agreement: mini skill schools that compound (owner, 2026-12-08)
 
-- **Think in schools.** Break every goal into small skills, each trained alone in its own small world against the standard port, frozen, put on the shelf (`library/parts/`, `PARTS.md`), and reused. Each new school stands on shelf parts and trains only what is new; creatures stack shelf skills (a spec in `library/compose.py`) instead of training monoliths. Prefer a geometric operation (ring, twist, mirror, seam, half turn) to a new school.
+- **Use handwritten rules as scaffolding.** Build a runnable reference behind the intended port. Use it as a teacher or control, then test the frozen replacement on the same port with the reference and any fallback disconnected. Compare the live body on matched worlds and record which scaffolds remain. [School guide](SCHOOLS.md#build-with-scaffolding)
+- **Separate assembly from growing the shelf.** Builders compose verified parts and geometric operations. School workers supply a reproducible school and a frozen part for the missing capability when the assignment calls for learning. Supervisors set the bar before work starts and verify the source of the live behavior. [Agent roles](SCHOOLS.md#agent-roles)
+- **Start creature schools from an emotional reaction.** Identify what the animal senses, what it needs, and what it should want as a result. Train that reaction at the standard port and test how frozen movement parts use it in the body. Prefer an existing shelf part or geometric operation wherever it already supplies a sense, computation or movement. See [AGENTS.md](AGENTS.md) for choosing the next experiment.
 - **Read `SCHOOLS.md` before designing a school.** It has the recipe, the checklist, and worked examples of how every working part was reached (what was tried, what failed, what fixed it). Site version: `docs/schools/`.
 
 ## Working agreement: autonomy and toys (owner, 2026-12-08 23:32)
 
-- **Workers are autonomous.** Pick and start your own next step without asking. Ask the owner only before changing direction (starting or dropping a line of work in `ROADMAP.md`) or changing a project rule.
+- **Workers are autonomous within the brief.** Pick and start your own next step up to its stopping point. Keep the owner's turn open when they want to try something. Follow the [text shelf](agent_shelf/README.md) for handoffs. Ask the owner before changing direction (starting or dropping a line of work in `ROADMAP.md`) or changing a project rule.
 - **Merge your own pull requests** when the result holds (a part meets its bar on fresh tests, or beats the shelf part it replaces); log failures plainly without asking. Fetch and merge `main` first; never force-push.
 - **Both computers are free:** Roland and FP-WORKSTN-007 (owner, 22:32).
-- **Every success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing machine) or a new one, replayed against Python.
+- **Every research success goes into a toy** in the same work. Use an existing toy page or a new one, replayed against Python. Exploratory sketches can stay local.
 
 ## Working agreement: the site (owner, 2026-12-08)
 
@@ -109,6 +132,8 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Working agreement: lab notebook
 
+For [open exploration](AGENTS.md#leave-room-to-play), a short entry is enough. Put a hunch or an open question at the top, then add what you tried, what you saw and how to replay it. A surprise first noticed while playing can be recorded as such. Predict the next deliberate test before running it. Keep the seed and evidence rules below for learned arms and research claims.
+
 - **Keep the log up to date: one file per entry (owner, 2026-12-08).** After every run or meaningful change, start a new entry with `python log/new.py "Title"`. It creates `log/<day>/<HHMM>-<slug>.md` with the `## <day> <HH:MM> — <title>` heading, stamped from the clock in Europe/Amsterdam time, and prints the path; write the body into that file. An entry holds:
   - what was run (command, env vars, seeds, steps), and code changes (file + one line why);
   - the numbers (copy the key lines; put long outputs in a `results/` file and link it);
@@ -117,10 +142,10 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **Why and how this avoids conflicts.** Sessions on different branches and computers never write the same file, so merging the log cannot conflict. Add to your own entry file as the work goes on; never edit another session's entry (write a new entry that cites it, e.g. "LOG 2026-12-08 05:12"). There is no shared index to update: the day folder lists entries in time order by file name.
 - **Reading the log.** `python log/show.py` lists every day and where its entries are; `python log/show.py <day>` prints that day's entries in order. Days up to 2026-12-07 are in `log/<day>.md` (one file per day; look there for "LOG.md 2026-12-01"). From 2026-12-08 they are in `log/<day>/`.
 - **Do not append to `LOG.md`.** It is now a fixed header. Sessions that started before the change may still append there; that is harmless (`.gitattributes` union-merges it). `python log/rotate.py`, run by anyone at the start of a new day, moves such entries into `log/<day>/` files; it makes the same change on any branch, so two sessions that both run it merge cleanly.
-- **There is no reviewer step any more (owner, 2026-12-08).** `REVIEW.md` and `review/<day>.md` are kept only as history, so older references such as "REVIEW 12-05 14:10" still resolve; nothing in them is an open item to act on.
+- **Use the reviewer when a result needs steering or a scaffold needs deferral.** The reviewer sends an actionable next test within the worker's assignment or records a replacement in `BACKLOG.md`. Workers continue under the existing autonomy agreement. Older references such as "REVIEW 12-05 14:10" still point to the historical notes.
 - Keep raw results as files (JSON or text) under `results/` or next to the script, not only in the chat. Never overwrite earlier result files; add a suffix instead.
-- Prefer several seeds over one. Say how many runs a claim rests on.
-- **Before running:** write the design and predictions as a log entry, then compare against them, plainly, when the results are in.
+- Use at least three independent training seeds per learned arm and count early failures. For frozen probes, identify the checkpoints and count placements, worlds and repeated readings separately. State which cases selected the model and which tested it.
+- **Before a deliberate test**, log the design and predictions, then compare against them plainly when the results are in. For play, use the short entry above.
 - **Log stamps come from the clock:** let `log/new.py` stamp the entry (or run `date` in a separate call first if you write a heading by hand). Earlier sessions stamped ahead of the clock.
 - **One shared `main` branch:** other sessions push to it. Fetch and merge before pushing; never force-push, rebase or amend. Stage your own files by name, and leave other sessions' untracked files alone unless the owner asks.
 - **Plans:** each plan is its own file next to its code, listed in `ROADMAP.md`. Mark a plan's status there when it starts, finishes or is dropped.

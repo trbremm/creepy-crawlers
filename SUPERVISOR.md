@@ -54,5 +54,5 @@ Evidence: prediction, outcome, and test scope
 Verification: commands, fixed-input and live results, and which reference or fallback was disconnected
 Remaining scaffolds: what each supplies and what would retire it
 Revision: commit SHA, branch, and worktree or PR
-Next test or blocker: one concrete item, if applicable
+Next test or blocker: one concrete item, if applicable. If the result changed the job, what did revisiting the shelf suggest or rule out?
 ```
