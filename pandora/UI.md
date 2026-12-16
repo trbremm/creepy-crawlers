@@ -9,32 +9,39 @@ through the mailbox.
 
 ## Rules
 
-1. **Stop is always in reach.** A sticky command bar at the top holds the run's state
-   and the big Start and Stop buttons. Stop is filled rust, never disabled, and sends
-   with `keepalive`. A per-body Stop sits next to each body's Start.
-2. **The live view stays on screen** while the controls scroll (project rule). Wide
-   screens: live view in a sticky left column, controls in the right column. Phones:
-   the live view pins under the command bar, bodies side by side; on short landscape
-   screens it stops pinning.
-3. **One state line, one tone.** The bar has a dot and a sentence from the server
+1. **Stop is always in reach.** A sticky command bar holds the run's state, a run clock
+   and the big Start and Stop buttons; on phones the buttons dock at the bottom under
+   the thumb. Stop is filled rust, never disabled, sends with `keepalive`, buzzes the
+   phone and answers Esc. A per-body Stop sits next to each body's Start.
+2. **One live floor, on screen while the controls scroll** (project rule). All bodies on
+   one pyrography board (`/pyro.js`: wood ground, burnt trails, stippled balls, glow =
+   drive, a thread between partners), at one scale. Wide screens: floor in a sticky left
+   column, instruments in the right column. Phones: the floor pins under the bar; on
+   short landscape screens it stops pinning. Say on the floor what its frame is.
+3. **Instruments, not just numbers.** Per body: a dial (heading needle, motor arc against
+   the cap, peak tick), a 30 s trace (speed line over a motor/cap shade) and a mode
+   ribbon with its legend. A "What happened" feed lists every change the page saw.
+4. **One state line, one tone.** The bar has a dot and a sentence from the server
    (`status`). Tones: grey idle, green live (soft pulse, none with reduced motion),
    amber busy or stopping, rust warning or unconfirmed command. Each body has a chip:
    Idle, Finding, Live, Stopping, Last run, Not in this run.
-4. **One wash per body.** Yin rust `#9b4827`, Yang sea green `#245d52`. Use it for the
+5. **One wash per body.** Yin rust `#9b4827`, Yang sea green `#245d52`. Use it for the
    body's name, trail, panel border and card edge, nowhere else. Start buttons are
    sea green for every body; Stop is rust.
-5. **Say what is not reported.** When the server sends no partner message, LED or
+6. **Say what is not reported.** When the server sends no partner message, LED or
    sense, the card says "not reported by this server" instead of hiding the row.
-6. **Numbers the eye can find.** Speed big in the panel corner; distance, time and
+7. **Numbers the eye can find.** Speed big in the panel corner; distance, time and
    motor in a strip under the plot; tabular figures; units every time.
-7. **The page never decides.** No motor, heading or behaviour input from the browser
+8. **The page never decides.** No motor, heading or behaviour input from the browser
    beyond what the server's contract allows (start, stop, cap, sense toggles). Safety
    stops and tickets live in the server; the page only shows and asks.
-8. **Phone first.** Touch targets at least 44 px, no horizontal scroll at 360 px,
+9. **Phone first.** Touch targets at least 44 px, no horizontal scroll at 360 px,
    tested at 360, 390 and 1100+ px (`pandora/test_pair_control.py` does this).
-9. **Explanations fold.** One "How to read this page" fold at the bottom; anything a
+10. **Explanations fold.** One "How to read this page" fold at the bottom; anything a
    person needs for safety (for example "Pandora keeps running when you close the
    page") stays visible.
+11. **Screen stays on** during a live run (Wake Lock, where the browser allows it).
+12. **Avoid ids the shared CSS styles** (`original.css` styles `#feed`, `#play`, `#details`, `#settings`, `#frame`, `#arena`).
 
 ## Tokens
 
