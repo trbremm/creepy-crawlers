@@ -2,6 +2,8 @@
 
 2026-12-16 · [Cross-thread findings](log/2026-12-16/1528-what-survives-and-what-gets-chosen.md). Oriented memory protected taught sequences. Recursive search found strong candidates that the judge often missed. Compare the options available with the choices made, and test whether remembering the concrete edits helps.
 
+2026-12-16 · [Talking through one air](docs/chatter/index.html). Two reward-learning talkers sharing one air (sounds add) formed codes but were both fed in 0/8 seeds, against 8/8 on a private wire. No turn-taking appeared. An own-voice copy restored 6/8. Simulated twins only; the Spark and Yang message ports still lack a learning organ ([log](log/2026-12-16/2114-interference-does-not-make-yin-and-yang-invent.md)).
+
 2026-12-16 · [Frankenbolt Horizon design](frankenbolt-horizon/README.md). The founder's delayed spatial support has three groups at minimum reach. Test whether predictions can open a useful route for later correction before scaling to eight temporal bands. Geometry checked, scaled behaviour untested.
 
 2026-12-16 · [Elastic and plastic hypervolume shelf](hyper_shelf/README.md). All 333 checkpoint adapters retained and reversed a local drive change. Elasticity alone explained most of the wave shift. A useful memory advantage remains open.
