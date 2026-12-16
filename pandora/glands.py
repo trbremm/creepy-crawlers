@@ -14,13 +14,13 @@ CONTEXT = "Those feelings should be self tuneable"
 SPAN = 32
 
 
-def dock_rows(board, temp, resume):
+def dock_rows(board, temp, resume, founders_by_target=((903,0),(906,0),(913,1),(916,1))):
     import numpy as np
     from volumes.grain import Grain
     from volumes.glands import Glands
     from volumes.endurance import Texture
     rows = []
-    for seed, target in ((903,0),(906,0),(913,1),(916,1)):
+    for seed, target in founders_by_target:
         body, gate = Grain(board,seed), Glands(board,seed+1100)
         if not resume:
             for _ in range(10):
