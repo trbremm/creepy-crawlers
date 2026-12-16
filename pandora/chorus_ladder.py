@@ -15,7 +15,7 @@ from pathlib import Path
 
 from mendel import chorus as dna
 from volumes import chorus as vol
-from .chorus import TICKS, save
+from .chorus import TICKS, same, save
 
 OP = "pandora/chorus_ladder.py"
 GOAL = "finding the right frame and/or space must be difficult, it must need a fundamental ratio/law (turtles all the way)"
@@ -70,6 +70,6 @@ def verify(folder):
     rows = json.loads((Path(folder) / "ladder.json").read_bytes())
     sample = [r for r in rows if r["points"] == 1000 and r["seed"] == 7 and r["spread"] in (0.0, .3)]
     again = [one((r["points"], r["seed"], r["arm"], r["centre"], r["spread"], r["ratio"])) for r in sample]
-    if json.loads(json.dumps(again, sort_keys=True)) != json.loads(json.dumps(sample, sort_keys=True)):
+    if not same(json.loads(json.dumps(again)), sample):
         raise ValueError("Different ladder run")
     return dict(reproduced=len(sample))
