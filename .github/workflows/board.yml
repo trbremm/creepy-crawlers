@@ -1,0 +1,66 @@
+name: Planning board
+
+# The "Astra Research Lab" board (AGENTS.md "Planning board"). Not a merge gate: it never runs on pull requests.
+# - mirror: one issue per open debt/ or pool item, closed when the item closes (repository token).
+# - project: puts issues on the user-level project and fills Status, Researcher, Priority, Research line,
+#   Dependencies and Evidence from labels and body. Needs the owner's PROJECT_TOKEN secret (classic token with
+#   the `project` and `repo` scopes); without it the job says so and stops.
+on:
+  push:
+    branches: [main]
+    paths: ['debt/**']
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      setup:
+        description: 'Create the project and its fields first'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: planning-board
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: board-mirror
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python debt/board.py labels && python debt/board.py mirror
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  project:
+    name: board-project
+    needs: [mirror]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync the project
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          SETUP: ${{ inputs.setup }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No PROJECT_TOKEN secret yet: issues are labelled, but the project board is not filled. See AGENTS.md 'Planning board'."
+            exit 0
+          fi
+          if [ "$SETUP" = "true" ]; then python debt/board.py project setup; fi
+          if [ -n "$ISSUE" ]; then python debt/board.py project sync --issue "$ISSUE"; else python debt/board.py project sync; fi

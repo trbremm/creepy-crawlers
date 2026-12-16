@@ -41,16 +41,35 @@ The direction held everywhere. The law over-predicts the regret (0.64 against 0.
 
 A wide menu (τ ≫ σ) rewards more proposals. Re-judging pays only once the set has concentrated, as the recursive sets had. One rule covers both: **propose while the contenders spread more than σ; judge harder once they don't.**
 
-**Memory: the judge is not noisy. Each life has its own best.** I predicted that a second life would cut memory regret. It made it worse in all five arms (ratio 1.27 to 1.34; over the whole menu, 1.51 → 1.93). Why:
+**Memory: I first read this as individuality, and that was wrong.** A second life made the choice worse (ratio 1.27 to 1.34). The judge's own life looked nearly perfect (gap 0.001 to 0.010 mm/s²). But that judge and its exam used the *same samples*, only with different cues. In the [Hive 3.0 test](../log/2026-12-16/2206-hive-3-0-menu-test-results-and-a-correction.md) I split each life in time. A judge built from the first half of a life picked worse than another life's whole-life judge (regret 1.91 against 1.01). The two halves of the same life prefer different recipes in 3 of 3 lives. On recall with one position missing, lives agree on their top recipes (top-8 correlation 0.83 to 0.91). They disagree on full-context recall, which the published exam averages in. So memory is mostly the same story as motion: the top recipes sit closer together than sample-to-sample noise, and the judge with more evidence wins.
 
-- Within its own life, the design judge is nearly perfect. On the recursive sets, its regret on that life's own exam masks is 0.001 to 0.010 mm/s², against 1.26 to 1.40 across lives.
-- Over the whole menu, each life's judge picks that life's own best recipe: 13, 1 and 10. The three lives want three different recipes.
-- Among the top 8 recipes, rankings agree within a life (correlation 0.92 to 0.99) but barely between lives (0.12, 0.32, 0.40).
+## The same law, applied to breeding the designers
 
-The memory exam asks for a recipe chosen on one life to serve two others, and the menu has no shared best. Adding a life's opinion only mixes in a third preference. This is a matter of individuality, not noise. A creature that chooses its memory recipe from its own experience would close this gap. A designer choosing offline for other lives cannot.
+[Predictions](../log/2026-12-16/2148-breeding-designers-with-a-fairer-judge.md) · [Results](../log/2026-12-16/2149-breeding-designers-with-a-fairer-judge-results.md) · [Code](hive.py) · [Numbers](hive.json)
+
+Hive 2.0 bred designers by ranking each one on a single child per generation. That fitness was almost pure luck. The same genome correlated with itself 0.03 across proposal seeds and 0.17 across design worlds. In the breeder's equation that gives h² close to zero. The fix is a fairer breeding judge with nothing else changed: each designer raises 16 children per generation, rotating its design world through the same 4 batch worlds. The grammar, the child budget of 6 trials and the worlds all stay the same.
+
+| Breeding judge (32 lines, 8-seed exam) | Motion | Lines better than published | Memory |
+|---|---:|---:|---:|
+| One child (published) | .3917 | – | .6879 |
+| 16 children | .3741 | 23 of 32 | .6820 |
+| 16 children, shuffled credit | .4383 | 9 | .7180 |
+| Uniform alternatives | .3708 | 25 | .6861 |
+
+The fairer judge closed 85% of the motion gap to uniform search and edged past it on memory, which was never bred on. The designers it bred lean strongly toward structural edits (gene 3.69 of 4, against 2.12). On the published 8-line exam only 4/8 lines improved, because that exam is itself one seed per fold.
+
+## Hive 3.0: what was tried and what it points to
+
+[Predictions](../log/2026-12-16/2202-hive-3-0-a-menu-from-the-hive-the-choice-from.md) · [Results](../log/2026-12-16/2206-hive-3-0-menu-test-results-and-a-correction.md) · [Code](hive3.py) · [Numbers](hive3.json)
+
+The idea was that the hive hands down its finalists as a menu, and the creature keeps the one that predicts its own life best. That would move choice into the body. The recall errors were rebuilt exactly from Mendel (replay 0.0). Every prediction failed: own choice from the first half of a life lost to the hive's single pick (1.91 against 1.01 mm/s²). Fifteen samples per life are too few for a creature to out-judge a whole other life.
+
+What survived today points to a different Hive 3.0. The hive's limit is evidence per decision, not search. That held three times: breeding on 16 children (23/32 lines), re-judging finalists on more worlds (7/8 lines), and the whole-life judge beating the half-life one. A Hive 3.0 should measure the reliability of each ranking (split-half or seed-repeat among the top contenders) and spend evaluations until the ranking is reliable, before proposing more or handing down a pick. I tested that gate next ([log](../log/2026-12-16/2221-hive-3-0-gate-re-judge-until-the-ranking-is.md), [code](gate.py), [numbers](gate.json)). Both versions failed against plain proposing when candidates come from a wide menu: a reliability gate (11.45 against 9.96 at a budget of 12) and a value-of-information judge (10.88; 9.74 against 9.64 at 24). An unreliable ranking among near-ties is cheap to get wrong, so gating on reliability wastes the budget. A gate can only pay inside a search that concentrates near the top.
+
+The improvement that held, fairer breeding, now runs inside Pandora as the `designer_fair` route: `python -m pandora verify frankenbolt-horizon/designers-fair`.
 
 ## What it rests on
 
-The data are the archived Horizon tables (`neighbour-responses.npz`: 32 training and 12 fresh motion worlds, 3 memory lives) and the frozen recursive traces (1,536 motion and 384 memory searches, 5 arms). No new worlds were grown. On main (12-16), Horizon worlds cannot be regrown: the frankenbolt words are missing from `genome/words.json`, `Tissue.kernel` clashes ([debt item](../debt/tech/)), and torch cannot be installed here. Memory has only 3 lives and 6 judge/exam orders, so its numbers count orders, not independent lives.
+The data are the archived Horizon tables (`neighbour-responses.npz`: 32 training and 12 fresh motion worlds, 3 memory lives) and the frozen recursive traces (1,536 motion and 384 memory searches, 5 arms). No new worlds were grown. When this was written, main could not regrow Horizon worlds (missing frankenbolt words, `Tissue.kernel`; [debt item](../debt/tech/2026-12-16-horizon-worlds-cannot-be-regrown-on-main.md)). After PR 430 they regrow, but motion world 9101 no longer matches its stored table (column correlations 0.73 and 0.87). Memory has only 3 lives and 6 judge/exam orders, so its numbers count orders, not independent lives.
 
     python choosing/test.py --verify
