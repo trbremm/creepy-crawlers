@@ -18,7 +18,7 @@ def core_command(core):
     # Reuse the shipped ring worker with the seam-enabled core as its only substitution.
     src=(ROOT/'pandora/rings.mjs').read_text(encoding='utf-8-sig')
     assert src.count('../volumes/curious.mjs')==1
-    if core not in ('seams','resistance','critical_stream','effort','hypercloud','drift'):raise ValueError(core)
+    if core not in ('seams','resistance','critical_stream','effort','hypercloud','drift','aster','yang'):raise ValueError(core)
     src=src.replace('../volumes/curious.mjs',f'./volumes/{core}.mjs').replace('../docs/','./docs/')
     if core=='hypercloud':
         src=src.replace('import {develop}', 'import {develop,join}').replace(

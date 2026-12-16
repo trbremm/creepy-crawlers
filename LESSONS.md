@@ -64,6 +64,10 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L52** Two pinned signals plus local averaging give unlabelled knots a 1-D coordinate (the chance a walk hits B first; 87 knots, 3 webs); all-to-all wiring collapses it, a third pin adds a direction. **Do:** count independent pinned sources as the directions a sparse averaging volume can carry. ([poles](log/2026-12-13/1006-can-two-influences-give-an-unlabelled-network.md)) · fires on: `volumes/check_poles.cjs` `fly/rhythm_handoff/modes*` `library/density.py`
 
 ## Senses
+
+- **L212** Changing every incoming channel altered 37 rolling commands. Changing only the current code at those moments preserved all 37 original commands. **Do:** cross the current signal with its history before crediting a single message. ([Prism arena](frankenbolt-prism-arena/README.md)) · fires on: `pandora/prism_arena.mjs` `pandora/prism_ir.py`
+
+- **L211** BOLT's default IR target replied bad_device_id while the secondary returned four empty bytes. **Do:** check the reply status and decode all four registers before claiming silence. Channel zero is valid. ([bench](frankenbolt-prism-ir/README.md)) · fires on: `sphero/prism_ir.py` `sphero/whole_stream.py` `sphero/whole_ports.py`
 - **L164** A reader learns its producer's timing and shape: a one-tick delay cut a reader to 29% (refit 64%); a range cell taught on a sine sway misread a triangle one by 0.9 m, refit it matched. **Do:** refit a reader on a new clock or motor rhythm; cut each operation to see which it uses. ([sway](log/2026-12-13/2224-grasshopper-sway-and-parallax-seam-from-one.md)) · fires on: `agent_shelf/information/*` `hopper/*` `~sway|efference`
 
 - **L162** A body learns by pushing only what lives in its own senses and clock: six pushes gave a hidden BOLT its speed scale, floor, lag and reading age (80/80), never its ruler or aim (stops on a mark 135, 162, 239 of 240: guess, card, card + tape). **Do:** probe your own act before a loop; ask outside for scale. ([card](log/2026-12-13/2159-bolt-body-card-results-on-80-hidden-bodies-and.md)) · fires on: `biped/*` `sphero/*` `docs/bolt/*` `~feedback|calibrat`
@@ -83,6 +87,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
 
 ## Evidence and verification
+
+- **L210** Prism's first stress control also silenced hypercloud restoring force and changed a command before any memory returned. **Do:** check intervention names down the whole call path and require identical outputs before the first eligible event. ([Prism](log/2026-12-16/1933-prism.md)) · fires on: `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py`
 
 - **L209** A single nearby phrase suggested a local tool on all four unsupported remote requests. **Do:** test an unfamiliar substitution alongside each new combination and check that a failed part leaves the editor unchanged. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`
 

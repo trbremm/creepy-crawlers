@@ -4,18 +4,20 @@ window.boltDeck=(()=>{
   const panel=$('pilot'),main=document.querySelector('main'),map=$('trail');
   const ctx=map.getContext('2d'),P=Pyro.kit(ctx);
   const paths={
+    spark:'M3 25L19 5L18 20L33 8L29 25L45 14',
     rings:'M18 5a11 11 0 1 0 0 22a11 11 0 0 0 0-22 M30 5a11 11 0 1 0 0 22a11 11 0 0 0 0-22',
     effort:'M2 16h8l5-12 6 24 6-21 6 16 4-7h9',
     soft:'M3 16Q12 -7 24 16T45 16 M3 16Q12 39 24 16T45 16 M5 16h38',
     strong:'M2 16Q7 0 13 16T24 16T35 16T46 16 M2 16Q12 40 24 16T46 16 M2 16Q12 -8 24 16T46 16',
+    aster:'M2 16H46 M24 1V31 M10 3L38 29 M10 29L38 3 M24 7a9 9 0 1 1 0 18a9 9 0 1 1 0-18',
     pair:'M21 5C12 -1 4 11 5 19S20 34 21 24Z M27 5C36 -1 44 11 43 19S28 34 27 24Z M10 13q9 0 5 9 M38 13q-9 0-5 9 M21 16h6'
   };
-  const hints={rings:'Two memory rings',effort:'Effort reshapes the seams',soft:'Gentle delayed feedback',
-    strong:'Strong delayed feedback',pair:'Twin lobes · planar inputs only'};
+  const hints={spark:'Yin · Familiar directions lose their pull faster',rings:'Two memory rings',effort:'Effort reshapes the seams',soft:'Gentle delayed feedback',
+    aster:'Experimental · predicted and felt motion',strong:'Strong delayed feedback',pair:'Twin lobes · planar inputs only'};
   const glyphs={north:['↗','North'],orientation:['◩','Tilt'],gyro:['⟳','Gyro'],odometry:['⌁','Speed'],
     accel:['↟','Accel'],light:['☼','Light'],impact:['✳','Impact'],ir:['◌','IR'],power:['ϟ','Power'],
     feedback:['⇆','Roll'],display:['▦','LED'],rings:['◎','Memory']};
-  let key='rings',state,record,example=false,clock,first=true,shown=false;
+  let key='spark',state,record,example=false,clock,first=true,shown=false;
   const tabs=[$('preview'),$('watch')];
   function view(on){
     shown=on;panel.hidden=!on;main.hidden=on;
@@ -86,11 +88,11 @@ window.boltDeck=(()=>{
   function paint(){
     if(!shown||!state)return;
     const frame=example?record.frames[+$('traceTime').value]:state.scope;
-    $('traceTitle').textContent=example?'Replay · T1 · Fatigue':state.active?'Live · Odometry ≈':frame.path.length?'Last · '+state.brains[state.brain]:'Odometry · T1';
+    $('traceTitle').textContent=example?'Replay · Yin · Fatigue':state.active?'Live · Odometry ≈':frame.path.length?'Last · '+state.brains[state.brain]:'Odometry · Yin';
     $('travel').textContent=(example?frame.cm:state.cm)+' cm';
     $('elapsed').textContent=frame.seconds.toFixed(1)+' s';
     $('playTrace').hidden=$('traceTime').hidden=!example;
-    $('example').textContent=example?'↩ T1':'↺ Sample';
+    $('example').textContent=example?'↩ Yin':'↺ Sample';
     $('replayBar').hidden=state.active||!record;
     draw(example?record.path.slice(0,frame.points):frame.path);
     for(const id of Object.keys(state.labels)){
@@ -116,6 +118,7 @@ window.boltDeck=(()=>{
     state=s;
     if(first){
       first=false;catalogue(s);
+      if(!s.brains.spark)key='rings';
       try{const id=localStorage.getItem('t1Brain');if(Object.hasOwn(s.brains,id))key=id;}catch{}
       $('physical').hidden=false;
       view(!location.hash||location.hash==='#t1');

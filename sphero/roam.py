@@ -2,7 +2,7 @@
 import argparse, json, math, subprocess, time
 from contextlib import contextmanager
 from threading import Thread
-from queue import Queue
+from queue import Empty, Queue
 from pathlib import Path
 from pandora.roam import verify, read_state, write_state, reconnect, load, ROOT
 from pandora.curious import command
@@ -11,7 +11,7 @@ from mendel import rings
 from .whole_stream import select, stream, infrared, ODOMETRY
 from .whole_ports import packet, lamps, pixel
 from .power import inspect_power, watch_power
-from .curious_t1 import LIMIT, GAIN
+from .curious_t1 import PAIR_LIMIT as LIMIT, GAIN
 from . import hardware as hw
 
 
@@ -57,23 +57,24 @@ def history(folder,board):
     return last
 
 
-def encode(intent,angle):
+def encode(intent,angle,limit=LIMIT):
     if not math.isfinite(intent['speed']):raise ValueError('invalid speed')
-    return hw.encode(dict(speed=min(LIMIT/GAIN,intent['speed']),heading=intent['heading']),GAIN,0,angle)
+    return hw.encode(dict(speed=min(min(LIMIT,limit)/GAIN,intent['speed']),heading=intent['heading']),GAIN,0,angle)
 
 
-def gate(t,v,baseline,gap,age):
+def gate(t,v,baseline,gap,age,*,continuous=False):
     if not all(map(math.isfinite,(t,v,gap,age))):raise ValueError('bad telemetry')
-    if not 0<gap<=.25 or age>.25:raise TimeoutError('stale telemetry')
+    if not continuous and (not 0<gap<=.25 or age>.25):raise TimeoutError('stale telemetry')
     # Once running, measured speed is sensory feedback. Bound the command in encode().
-    if t<.7:
+    if t<.7 or (continuous and baseline<5):
         if v>.01:raise RuntimeError('not still')
         return 'baseline'
     if baseline<5:raise RuntimeError('short baseline')
     return 'open'
 
 
-def explore(toy,frame,call,power,alerts,folder,board,parent,live=lambda *args:True,senses=None,observer=None,rotation=None):
+def explore(toy,frame,call,power,alerts,folder,board,parent,live=lambda *args:True,senses=None,observer=None,rotation=None,*,limit=LIMIT,report=None,link=None,continuous=False):
+    clock=hw.SensorClock() if continuous else None
     travel=0.
     angle=applied=0
     last=-1
@@ -96,7 +97,16 @@ def explore(toy,frame,call,power,alerts,folder,board,parent,live=lambda *args:Tr
                              **({'clockwise':90} if rotation else {}),
                              genome=board.get('memory',{}).get('gene')))
             while live():
-                ts,raw,events=frame()
+                try:
+                    ts,raw,events=frame()
+                except Empty:
+                    if not continuous:raise
+                    if not alerts.empty():raise RuntimeError('power changed')
+                    continue
+                if continuous:
+                    if time.monotonic()-ts>=hw.SAMPLE_TIMEOUT:continue
+                    sensor_t=clock.advance(ts)
+                    if sensor_t is None:continue
                 # Preserve unknown packets in the trace without inventing receptor values.
                 sensed=[e for e in events if not (e['event']=='collision_detected'
                                                   and 'undecoded' in e['value'])]
@@ -111,22 +121,29 @@ def explore(toy,frame,call,power,alerts,folder,board,parent,live=lambda *args:Tr
                 previous=sample
                 off=senses(sample) if senses else ()
                 perceived=mask(sample,off,last_light)
+                if continuous:perceived=dict(perceived,t=sensor_t)
                 if rotation:perceived=rotation(perceived)
                 if board.get('cloud',{}).get('paired'):
                     perceived=dict(perceived,ports={k:v for k,v in perceived['ports'].items()
                                                    if k in ('velocity','acceleration','speed','applied_roll')})
                 last_light=perceived['light']
+                if link is not None:link.inputs('yin',perceived)
                 result=call(dict(samples=[perceived]))
                 intent=result['rows'][0]
                 if observer:observer(t,result['state'])
                 now=time.monotonic()
                 if not alerts.empty():raise RuntimeError('power changed')
-                mode=gate(t,v,baseline,gap,now-ts)
+                mode=gate(t,v,baseline,gap,now-ts,continuous=continuous)
                 if not live(mode,travel):
                     stop()
                     mode='cancelled'
+                elif continuous and now-ts>=hw.SAMPLE_TIMEOUT:
+                    # Keep the actual feedback, never reissue an obsolete intent.
+                    saved=result['state']
+                    hw.emit(out,dict(event='late',sample=perceived,host_t=ts,age=now-ts,intent=intent))
+                    continue
                 baseline+=int(mode=='baseline')
-                motor,heading,actual=encode(intent,angle) if mode=='open' else (0,angle,hw.STOP)
+                motor,heading,actual=encode(intent,angle,limit) if mode=='open' else (0,angle,hw.STOP)
                 if rotation and motor:
                     heading=(heading+90)%360
                     actual=dict(actual,heading=math.radians(-heading)%math.tau)
@@ -136,12 +153,15 @@ def explore(toy,frame,call,power,alerts,folder,board,parent,live=lambda *args:Tr
                 elif not motor and applied:
                     stop()
                 applied=motor
+                if report:report('yin',t,v,motor,heading,mode)
                 feedback['applied_roll']=[actual['speed']*f(actual['heading']) for f in (math.cos,math.sin)]
                 still=still+1 if mode=='open' and not motor and v<.01 else 0
+                if link is not None and mode!='cancelled':
+                    intent['link']=link.outputs('yin',intent)
                 if still==4 and 'applied_matrix' not in feedback and 'matrix' in intent['actions']:
-                    feedback.update(lamps(toy,intent['actions']))
+                    if link is None:feedback.update(lamps(toy,intent['actions']))
                     feedback.update(pixel(toy,intent['actions']))
-                hw.emit(out,dict(event='frame',sample=perceived,off=sorted(off),raw=raw,events=events,intent=intent,travel_m=travel,
+                hw.emit(out,dict(event='frame',host_t=ts,sample=perceived,off=sorted(off),raw=raw,events=events,intent=intent,travel_m=travel,
                                  mode=mode,motor=motor,angle=angle,send_t=now,still=still,feedback=feedback))
                 saved=result['state']
                 if mode=='cancelled':break

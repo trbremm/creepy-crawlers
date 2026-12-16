@@ -25,6 +25,7 @@ def packet(t,raw,origin,previous,power,ir,events,feedback):
                             ('charger','charger',['NOT_CHARGING','CHARGING','CHARGED'])]:
         if power.get(key) in states:p[name]=[int(power[key]==k) for k in states]
     if ir is not None:p['ir']=values(ir,['front_left','front_right','back_left','back_right'])
+    if ir is not None and 'message' in ir:p['message']=[ir['message']]
     for e in events:
         k,v=e['event'],e['value']
         if k=='collision_detected':
@@ -58,9 +59,9 @@ def pixel(toy,a):
 
 
 def transmit(toy,a):
-    fields=integers(a['ir'],[(0,255)]+[(0,1)]*4)
-    toy.send_robot_to_robot_infrared_message(*fields)
-    return {'applied_ir':fields}
+    from .prism_ir import send
+    fields=send(toy,a['ir'])
+    return {} if fields is None else {'applied_ir':fields}
 
 
 def wheels(toy,a):

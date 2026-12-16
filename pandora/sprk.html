@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yang · SPRK+ · Pandora</title>
+<link rel="stylesheet" href="/original.css">
+<script defer src="/pyro.js"></script>
+<script defer src="/sprk.js"></script>
+<style>
+#record{background:#934119;color:white}button:disabled{opacity:.52;cursor:default}
+#arena{cursor:default}#signals{cursor:crosshair}canvas{margin-top:7px}
+#buttons{display:flex;flex-wrap:wrap;gap:8px}#power{letter-spacing:.04em}
+@media(min-width:721px){article{position:sticky;top:8px}}
+</style>
+<main>
+<header><a href="/">← Pandora</a><a href="/pair">Yin + Yang</a><div id="buttons"><button id="roll">First solo roll</button><button id="first">First recording</button><button id="open">Open JSONL</button><input type="file" id="file" hidden accept=".jsonl"><button id="save">Save JSONL</button></div></header>
+<small>Yang &nbsp; / &nbsp; Sphero SPRK+ &nbsp; / &nbsp; Sensor board</small>
+<h1>What does Yang feel during a roll?</h1>
+<p>Wake the ball and close Sphero Edu. Scan, then record. When the clock starts, gently roll the ball by hand.</p>
+<div id="settings"><button id="scan">Scan Bluetooth</button><label>SPRK+<select id="device"><option value="">Scan to find a ball</option></select></label><button id="record" disabled>Record 5 seconds</button><small>Record mode · Motors off</small></div>
+<p id="notice" role="status"></p>
+<article>
+<div class="head"><strong id="status" role="status">Opening first recording…</strong><small id="power"></small></div>
+<div class="boards">
+<div><small>Path · forward is up</small><canvas id="arena" width="720" height="420" aria-label="Estimated position and relative yaw"></canvas><p id="position"></p></div>
+<div><small>Sensor history · click to inspect</small><canvas id="signals" width="720" height="420" aria-label="Speed, acceleration magnitude and yaw over time"></canvas><p id="attitude"></p></div>
+</div>
+<div class="play"><button id="play">Play</button><input type="range" id="frame" aria-label="Observation" min="0" max="0" value="0"><button id="step">Step</button><small id="clock"></small></div>
+<p id="details"></p>
+<hr>
+<div class="head"><strong id="mind">Yang · Motion memory</strong>
+<button id="again" hidden>Try with memory</button></div>
+<p id="intent"></p><p id="forecast"></p>
+</article>
+<footer>Recording Yang updates its local memory. Replaying a file leaves it alone. Prediction error averages squared motion errors across the volume since the start of this recording. Lower is better. Position comes from the ball’s locator and can drift. The needle shows yaw relative to the first reading. Acceleration includes gravity. Saved Bluetooth recordings include the device name and address.</footer>
+</main></html>

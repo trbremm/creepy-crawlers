@@ -3,13 +3,19 @@ import math
 from functools import lru_cache
 from .roam import ROOT,load,digest,signature,reconnect,read_state
 
-BRAINS={'rings':'Rings','effort':'Fatigue','soft':'Soft cloud','strong':'Storm','pair':'Twins'}
+BRAINS={'rings':'Rings','effort':'Fatigue','soft':'Soft cloud','strong':'Storm','pair':'Twins','aster':'Aster','spark':'Spark'}
 PLANAR={'odometry','light','feedback','rings'}
 
 
 def recipe(key):
     from mendel import effort,hypercloud
     from .hypercloud import cards
+    if key=='spark':
+        from mendel.partners import yin
+        return 'effort',yin()
+    if key=='aster':
+        from mendel import aster
+        return 'aster',aster.grow(aster.write())
     if key=='effort':
         return 'effort',effort.grow(effort.write())
     return 'hypercloud',hypercloud.grow(cards()[key])
@@ -20,7 +26,7 @@ def branch(key,base=None):
     folder=(base or ROOT/'frankenbolt-console')/key
     folder.mkdir(exist_ok=True,parents=True)
     chain=digest([key,signature(board),*[(ROOT/'volumes'/f'{file}.mjs').read_text(encoding='utf-8-sig')
-        for file in ('seams','resistance','critical_stream','effort',*(['hypercloud'] if core=='hypercloud' else []))]])
+        for file in ('seams','resistance','critical_stream','effort',*(['hypercloud','aster'] if core=='aster' else ['hypercloud'] if core=='hypercloud' else []))]])
     state=None
     sessions=sorted(folder.glob('session-*'))
     for session in sessions:
