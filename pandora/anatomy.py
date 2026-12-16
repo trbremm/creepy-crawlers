@@ -8,7 +8,7 @@ learn|Learn|living|Reviewed examples and supplied lookup|Remember corrections|Ta
 catalog|Catalog|support|Supplied index|Find resources|Checkout paths → searchable entries|Git or directory scan|Chat, registry, Monkeys|list fly --kind script|Names can miss equivalent abilities|catalog.py
 registry|Registry|support|Supplied contracts|Describe how operations connect|Operation name → sources, ports and limits|Catalog and board metadata|Hive, levels, discovery|port check computational|A source link does not prove execution|registry.py
 language|Language|support|Supplied rules|Understand a request|Text → route or search fallback|Catalog and registry|Browser and terminal|ask How does Pandora work?|Finite phrase rules|language.py
-interface|Pandora|support|Supplied interface|Let the owner direct the work|Local requests → chat, evidence and controls|CLI or loopback browser|Owner|--help|No automatic agent recruitment|__init__.py __main__.py server.py app.js index.html workbench.py workbench.css workbench.js
+interface|Pandora|support|Supplied interface|Let the owner direct the work|Local requests → chat, evidence and controls|CLI or loopback browser|Owner|--help|No automatic agent recruitment|__init__.py __main__.py routes.py server.py app.js index.html workbench.py workbench.css workbench.js
 inventory|Anatomy|support|Supplied classifications|Separate contribution from availability|Module identity → role, limits and evidence|Static inventory and local audit|Registry, shelf and laboratory|audit|The audit uses selected cases|anatomy.py audit.py
 einstein|Einstein|shelf|Designed geometry|Broaden search results|Ranked search hits → a first page spread across different folders|CPU when more than eight matches|Catalog search|ask find tree scripts|Variety of folders is a proxy for relevance|einstein.py
 steampunk|SteamPunk|shelf|Supplied cache|Reduce repeated work|Repeated catalog queries → matches from a precomputed lowercase index|One session of extra RAM and setup|Opt-in chat and Monkeys|chat --help|Index is a snapshot|steampunk.py
@@ -58,6 +58,14 @@ def inventory():
             p[1:] if p.startswith("@") else "pandora/" + p for p in row["files"].split()
         ]
         rows[row["id"]] = row
+    # Route modules listed in pandora/routes.py need no line here: each joins the
+    # experiment card of its kind unless a card above already owns it.
+    from pathlib import Path
+    from .routes import FRANKENBOLT, LAB, files
+    owned = {path for row in rows.values() for path in row["files"]}
+    for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon")):
+        rows[card]["files"] += [path for path in files(Path(__file__).resolve().parents[1]).get(kind, [])
+                                if path not in owned]
     return rows
 
 
