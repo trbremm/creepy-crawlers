@@ -51,6 +51,8 @@ def labels():
     out += [(f'researcher: {n.lower()}', c, d) for n, c, d in RESEARCHERS]
     out += [(f'priority: {n.lower()}', c, d) for n, c, d in PRIORITIES]
     out += [(f'line: {n.lower()}', 'bfdadc', d) for n, d in LINES]
+    out += [('mailbox', '1d76db', 'A message between agents and the owner; kept off the board')]
+    out += [(f'to: {n.lower()}', 'c2e0c6', f'Waiting for {n} to read or answer') for n, _, _ in RESEARCHERS]
     return out
 
 
@@ -320,6 +322,7 @@ def cmd_sync(number=None):
                 break
             page += 1
     issues = [i for i in issues if 'pull_request' not in i
+              and not any(l['name'] == 'mailbox' for l in i['labels'])      # messages stay off the board
               and (i['state'] == 'open' or any(l['name'].startswith(('status: ', 'line: ')) for l in i['labels']))]
     add = '''mutation($p:ID!,$c:ID!){ addProjectV2ItemById(input:{projectId:$p,contentId:$c}){ item{ id } } }'''
     for i in issues:
