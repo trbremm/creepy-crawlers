@@ -63,7 +63,7 @@ def attempt(row,reader,case,loss):
     return e
 
 
-def worker(temp,resume):
+def worker(temp,resume,*,stress=False):
     import numpy as np
     import torch
     attempts = []
@@ -75,7 +75,10 @@ def worker(temp,resume):
     torch.set_num_threads(1)
     torch.set_grad_enabled(False)
     from volumes.endurance import Texture
-    from volumes.reinforcers import Inspect, ARMS
+    if stress:
+        from volumes.stress_flow import Stress as Inspect, ARMS
+    else:
+        from volumes.reinforcers import Inspect, ARMS
     board = json.loads((temp/"board.json").read_bytes())
     rows,readers,plans,lives = [],[],[],[]
     for parent in dock_rows(board,temp,resume):
@@ -122,21 +125,24 @@ def assess(lives):
     return out
 
 
-def run(folder,verify):
+def run(folder,verify,*,study=None):
     from mendel import oriented
     parent=ROOT/"frankenbolt-grain/strip"
     card=json.loads((parent/"genome.json").read_bytes())
     board=oriented.grow(card)
     if board!=json.loads((parent/"board.json").read_bytes()):
         raise ValueError("Changed founder")
-    request=dict(request=GOAL,context=CONTEXT,operation="pandora/reinforcers.py",body="simulated T1 strip",
-                 need="Test the bodily value of paying to inspect",
+    if study is None:
+        study = (GOAL,CONTEXT,"reinforcers","Test the bodily value of paying to inspect")
+    goal,context,module,need = study
+    request=dict(request=goal,context=context,operation=f"pandora/{module}.py",body="simulated T1 strip",
+                 need=need,
                  missing=["learned horizon timing","subjective boredom","physical transfer"])
     with tempfile.TemporaryDirectory() as name:
         temp=Path(name)
         save(temp/"board.json",board)
         for part in ("full","tail"):
-            subprocess.run([sys.executable,"-B","-m","pandora.reinforcers",name,part],cwd=ROOT,check=True)
+            subprocess.run([sys.executable,"-B","-m","pandora."+module,name,part],cwd=ROOT,check=True)
         lives=json.loads((temp/"full.json").read_bytes())
         tails=json.loads((temp/"tail.json").read_bytes())
         for a,b in zip(lives,tails,strict=True):

@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [Stress and plasticity](frankenbolt-stress-flow/README.md). Direct stress modulation sustained inspection before reversal. Ordinary learning recovered better. One history accounted for the difference between unit flow and spatial averaging.
+
 2026-12-16 · [Paying for a clue](frankenbolt-reinforcers/README.md). Information seeking survived the discovery cut. Two of four learners with coupled glands still favoured the old booth at the end.
 
 2026-12-16 · [Two glands](frankenbolt-glands/README.md). Local secretion changed after recovery changed. Spatial averages kept all 160 main probe decisions. Exploratory strip result.

@@ -8,13 +8,13 @@ from .reinforcers import attempt, recover
 
 
 @torch.no_grad()
-def play(arm):
+def play(arm, reader_type=Inspect):
     torch.set_num_threads(1)
     print("Learning the charge dock. Then type useful, sham or steady and a multiple of 4.")
     (body,old,c),texture = learn(True)
     g = Glands(body.board,2003)
     g.tissue,g.interest,g.rng = old.tissue,old.interest,old.rng
-    reader = Inspect(g,arm)
+    reader = reader_type(g,arm)
     rng = np.random.default_rng(1408)
     while True:
         try:

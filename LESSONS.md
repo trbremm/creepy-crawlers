@@ -84,6 +84,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L215** One history accounted for all 18 extra useful inspections with local rates. **Do:** find the first differing choice and measure perturbation growth under load before crediting criticality. ([stress flow](frankenbolt-stress-flow/README.md)) · fires on: `volumes/stress_flow.py` `pandora/stress_flow.py` `~stress modulation|criticality flow`
 - **L214** Buying useful clues survived removal of the progress signal. **Do:** compare ordinary contact learning and split choices by individual after reversal. ([inspection](frankenbolt-reinforcers/README.md)) · fires on: `volumes/reinforcers.py` `pandora/reinforcers.py` `~information seeking|reinforcer`
 - **L213** Two glands retuned choices, yet mean receptor gains preserved 160/160 probes. **Do:** flatten each field separately and sweep the decision boundary before crediting spatial secretion. ([glands](frankenbolt-glands/README.md)) · fires on: `volumes/glands.py` `pandora/glands.py` `~gland|secretion`
 - **L212** Repeated touch stopped useful work when leaving changed the texture. **Do:** keep repetition and the task fixed, then remove the alternative stimulation. Score physical outcomes separately. ([endurance](frankenbolt-endurance/README.md)) · fires on: `volumes/endurance.py` `pandora/endurance.py` `~boredom|novelty drive`

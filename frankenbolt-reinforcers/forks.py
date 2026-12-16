@@ -8,7 +8,11 @@ import numpy as np
 root = Path(__file__).resolve().parent
 sys.path.insert(0,str(root.parent))
 from volumes.glands import Glands
-from volumes.reinforcers import Inspect
+if sys.argv[1:]==["--stress-flow"]:
+    from volumes.stress_flow import Stress as Inspect
+    root = root.parent/"frankenbolt-stress-flow"
+else:
+    from volumes.reinforcers import Inspect
 from pandora.reinforcers import TOUCH
 
 board = json.loads((root/"result/board.json").read_bytes())
