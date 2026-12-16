@@ -123,11 +123,12 @@ for(const b of $('modes').children)b.onclick=()=>mode(b.dataset.mode);
 function pause(value){paused=value;$('pause').textContent=value?'Resume':'Pause'}
 $('pause').onclick=()=>pause(!paused);
 $('launch').onclick=()=>{world.launch();pause(false)};
+$('forget').onchange=()=>{world.forget=$('forget').checked};
 $('gap').oninput=()=>{world.gap=+$('gap').value;$('timing').value=world.gap+' / '+(200-world.gap)+' ms'};
 $('speed').onchange=()=>{world.speed=+$('speed').value};
 $('reset').onclick=()=>{
   world=makeLampFlight();mode('A');pause(false);
-  $('speed').value='.35';$('gap').value=65;$('gap').oninput();
+  $('speed').value='.35';$('gap').value=65;$('gap').oninput();$('forget').onchange();
 };
 let last=performance.now(),carry=0;
 function frame(now){
