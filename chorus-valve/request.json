@@ -1,0 +1,44 @@
+{
+ "arms": [
+  "directed",
+  "echo",
+  "random",
+  "none",
+  "full"
+ ],
+ "card": {
+  "babble": 2000,
+  "bias": 0.3,
+  "episodes": 20,
+  "format": "chorus-valve-v1",
+  "gain": 1.5,
+  "keep_oneway": 0.25,
+  "lags": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "loudness": 0.3,
+  "most": 12,
+  "noise": 0.02,
+  "points": 600,
+  "seed": 1,
+  "start": 6,
+  "target": [
+   0.35,
+   0.75
+  ]
+ },
+ "hardware": false,
+ "hive": false,
+ "operation": "pandora/chorus_valve.py",
+ "request": "But yes, run your experiment",
+ "seeds": [
+  31,
+  32,
+  33
+ ],
+ "ticks": 9000
+}
