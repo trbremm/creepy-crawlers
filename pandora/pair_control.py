@@ -19,7 +19,7 @@ class Pair:
         self.stopped = set()
         self.readings = {}
         self.status = "Ready"
-        self.limit = 10
+        self.limit = 255
         self.scopes = {}
 
     def snapshot(self):

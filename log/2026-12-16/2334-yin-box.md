@@ -1,0 +1,9 @@
+# One minute in a box
+
+Owner goal “he is in a box now, a good place to test his mapping, run 1min”. Reuse the last Yin drive and place audit and velocity ring readouts. Lookup spatial map found no exact shelf match. Predict closer ring readings at estimated returns after an excursion than at distant samples, even across opposite movement directions. Use velocity direction rather than command. Count only moving observations above 1 cm/s. Require at least 120 degrees separation, return within 5 cm after 15 cm excursion, at least 5 seconds later. Pair with a distant observation at least 15 cm away within 10 seconds of the return and within 3 cm/s of its velocity. No matched returns means inconclusive. The box supplies no measured coordinates. No change to the brain.
+
+Yin alone, existing partner-thump checkpoint, dashboard cap 255. The local timer requested Stop 60 seconds after observing the first open command. The first open to cancelled telemetry interval was 60.18 s. Final command zero, saved state matched the live checkpoint. The dashboard integration skipped one gap over 400 ms. Estimated travel 215.4 cm, median motor 24, peak 26, 10 collision notifications, 66 ear hits. Default pair cap changed to 255 at owner request. All four pandora.test_pair_control tests passed including slider defaults and Stop.
+
+Of 469 frames, 59 distinct samples qualified as possible opposite-direction returns across 472 overlapping pairs. None had any moving sample 15 cm from the anchor within the specified time window and at least five seconds after the anchor, even before velocity matching. No test of ring similarity was possible. The integrated span is not a measurement of the box. A longer run with external tracking and separated return passes could resolve this.
+
+Run python -m pandora.yin_box WINDOW_JSONL on the private window recorded with runtime 865f4929. The [aggregate](../../frankenbolt-partner-thump/yin-box.json) retains no coordinates or identifiers.

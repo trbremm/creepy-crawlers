@@ -23,6 +23,7 @@ class Controls(unittest.TestCase):
     def test_motor_range(self):
         from sphero import hardware, roam
         from .yang_roll import GAIN, RollGate
+        self.assertEqual(Remote().pair.snapshot()["limit"],255)
         intent=dict(speed=1,heading=.5)
         for limit in range(256):
             self.assertEqual(roam.encode(intent,0,limit)[0],limit)
@@ -78,6 +79,7 @@ class Controls(unittest.TestCase):
                     page.goto("http://"+server.host+"/pair")
                     page.wait_for_selector(".start:enabled")
                     self.assertLessEqual(page.evaluate("document.body.scrollWidth"),width)
+                    self.assertEqual(page.locator("#limit").input_value(),"255")
                     page.locator("#limit").fill("7")
                     self.assertEqual(page.locator("#seconds").count(),0)
                     page.click('.start[data-target="'+target+'"]')
