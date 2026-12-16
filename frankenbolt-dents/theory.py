@@ -15,8 +15,8 @@ DT = .1
 
 
 def board(kind='seams'):
-    from mendel import seams, resistance
-    m = dict(seams=seams, resistance=resistance)[kind]
+    from mendel import seams, resistance, safe_resistance
+    m = dict(seams=seams, resistance=resistance, safe=safe_resistance)[kind]
     return m.grow(m.write())
 
 
