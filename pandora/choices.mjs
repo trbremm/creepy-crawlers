@@ -8,7 +8,7 @@ let index=6;
 function diagram(choice,same){
   P.ground(1000,505,13);
   const title=(s,x,y,size=37)=>P.label(s,x,y,{align:'center',size,bold:true});
-  title('Astra',146,64);title('Pandora',504,64);title('T1',865,64);
+  title('Astra',146,64);title('Pandora',504,64);title('Yin',865,64);
   // A notebook, a small colony and a ball.
   const cover=[[61,125],[170,100],[224,214],[113,245],[61,125]];
   P.hatchPoly(cover,{gap:6});P.nervous(cover,{w:3});
@@ -72,7 +72,7 @@ function render(){
   $('answer').textContent=(same?'Choice · ':'Would choose · ')+names[winner.name];
   [...$('steps').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
   const why=[
-    'The local hive picked the opening direction before T1 took a step.',
+    'The local hive picked the opening direction before Yin took a step.',
     'Wait and left were both untried. Wait came first in the menu.',
     'Left was the only action still untried.',
     'One visit each. The tie went to wait.',
@@ -93,7 +93,7 @@ function render(){
   }));
   $('record').textContent='Recorded session '+trial.session+' · Ambient light';
   $('observed').textContent=names[trial.name]+' · '+(trial.seconds?(trial.peak_mm/10).toFixed(1)+' cm':'no drive');
-  $('measured').textContent='Light averaged '+trial.light[0].toFixed(2)+' at the start and '+trial.light[1].toFixed(2)+' at the end of the learning window. '+(trial.seconds?'The roll lasted '+trial.seconds.toFixed(2)+' seconds.':'T1 stayed still.');
+  $('measured').textContent='Light averaged '+trial.light[0].toFixed(2)+' at the start and '+trial.light[1].toFixed(2)+' at the end of the learning window. '+(trial.seconds?'The roll lasted '+trial.seconds.toFixed(2)+' seconds.':'Yin stayed still.');
   $('link').href='/bolt#run-'+trial.session;
   $('frame').value=36;plot();
 }

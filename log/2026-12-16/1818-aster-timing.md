@@ -1,0 +1,3 @@
+# Does remembering pay for its timing?
+
+Prediction before running. Aster can retime his memory receptor by the next forecast consequence of a write. Keep bend and read receptors on their old phases. Test 16 new shoeboxes 501–516, 24 seconds. Compare adaptive, credit reversed, disconnected phase feedback, steady and original glands. On the second half of each adaptive life replay its exact inputs and read sensitivities. Rotate only the learned write gains or replace them by their exact mean. Lower forecast error against both, plus an advantage against disconnected credit, would support useful timing. Check a frozen second half for retention. Separate movement from forecasting. No hardware.

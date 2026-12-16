@@ -175,10 +175,40 @@ def send_pair(toy, pair):
     toy.set_raw_motors(*channel(pair["left"]), *channel(pair["right"]))
 
 
-def run_body(body, args, trace, step):
+class SensorClock:
+    """Pause lost time beyond the volume's integration range. Never invent frames."""
+    def __init__(self):
+        self.last = None
+        self.t = 0.
+
+    def advance(self, received):
+        if not math.isfinite(received):
+            raise ValueError("Invalid reception time")
+        if self.last is not None:
+            gap = received - self.last
+            if gap <= 0:
+                return None
+            self.t += gap if gap <= .399 else PERIOD_MS / 1000
+        self.last = received
+        return self.t
+
+
+def run_body(body, args, trace, step, *, observe_sample=None, report=None, finished=None, continuous=None):
+    clock = SensorClock() if continuous else None
+    if continuous and args.mode != "controller":
+        raise ValueError("Continuous mode requires roll control")
+    latest = Lock()
     packets = Queue(maxsize=1)
 
     def receive(raw):
+        if clock:
+            with latest:
+                try:
+                    packets.get_nowait()
+                except Empty:
+                    pass
+                packets.put_nowait((time.monotonic(), raw))
+            return
         packet = (time.monotonic(), raw)
         try:
             packets.put_nowait(packet)
@@ -227,15 +257,21 @@ def run_body(body, args, trace, step):
             deadline = opened + args.seconds
             while time.monotonic() < deadline:
                 healthy()
+                if clock and not continuous():
+                    break
                 stale_at = (last_received if last_received is not None else opened) + SAMPLE_TIMEOUT
                 timeout = min(stale_at, deadline) - time.monotonic()
                 try:
-                    received, raw = take(packets, max(0, timeout))
+                    received, raw = take(packets, .1 if clock else max(0, timeout))
                 except TimeoutError:
+                    if clock:
+                        continue
                     if previous is None or stale_at <= deadline:
                         raise
                     break
                 if time.monotonic() - received >= SAMPLE_TIMEOUT:
+                    if clock:
+                        continue
                     raise TimeoutError("Observation became stale")
                 check_sample(raw)
                 if previous is None:
@@ -244,10 +280,20 @@ def run_body(body, args, trace, step):
                     continue
                 last_received = received
                 sample = observation(received - start, raw, origin, previous, command)
+                if clock:
+                    # Acceleration above uses physical time. Keep that time in the trace.
+                    sensor_t = clock.advance(received)
+                    if sensor_t is None:
+                        continue
                 if direct:
                     sample.update(accelerometer=raw["accelerometer"], attitude=raw["attitude"])
                 previous = sample
-                emit(trace, dict(event="sample", frame=frame, host_t=received, sample=sample, raw=raw))
+                row = dict(event="sample", frame=frame, host_t=received, sample=sample, raw=raw)
+                if observe_sample is not None:
+                    if clock:
+                        row["brain_t"] = sensor_t
+                    row["brain"] = observe_sample(row)
+                emit(trace, row)
                 if step is not None and time.monotonic() < deadline:
                     requested = step(sample, frame)
                     if direct:
@@ -256,6 +302,10 @@ def run_body(body, args, trace, step):
                         motor, angle, applied = encode(requested, args.gain, args.heading_zero, heading)
                     now = time.monotonic()
                     if now - received >= SAMPLE_TIMEOUT:
+                        if clock:
+                            emit(trace, dict(event="late", frame=frame, age=now-received))
+                            frame += 1
+                            continue
                         raise TimeoutError("Controller command is based on stale telemetry")
                     if now >= deadline:
                         break
@@ -281,11 +331,16 @@ def run_body(body, args, trace, step):
                         sent = True
                     command = applied
                     returned = time.monotonic()
+                    if report:
+                        report("yang", sample["t"], math.hypot(*sample["velocity"]),
+                               motor, angle, requested["gate"])
                     emit(trace, dict(event="command", frame=frame, requested=requested,
                                      applied=applied, sent=sent, motor=motor, heading_degrees=angle,
                                      send_t=now if sent else None, return_t=returned if sent else None,
                                      elapsed=returned - received))
                 frame += 1
+                if finished and finished():
+                    break
         finally:
             if direct:
                 send_pair(toy, neutral)

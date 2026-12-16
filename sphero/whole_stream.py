@@ -24,8 +24,11 @@ def select():
 
 
 def infrared(toy):
-    result=toy.get_bot_to_bot_infrared_readings()
-    return {k:int(bool(v)) for k,v in result._asdict().items()}
+    from .prism_ir import read, receptors, ORDER
+    ports=receptors(read(toy))
+    result=dict(zip(ORDER, ports["ir"]))
+    if "message" in ports:result["message"]=ports["message"][0]
+    return result
 
 
 def guarded_collision(descriptor):
@@ -39,7 +42,7 @@ def guarded_collision(descriptor):
 
 
 @contextmanager
-def stream(toy,groups=GROUPS):
+def stream(toy,groups=GROUPS,*,latest=False):
     from spherov2.commands.sensor import CollisionDetectionMethods as C, Sensor
     q=Queue()
     events=Queue()
@@ -54,7 +57,16 @@ def stream(toy,groups=GROUPS):
     def receive(values):
         q.put((time.monotonic(),values))
     def frame():
-        ts,values=q.get(timeout=.4)
+        ts,values=q.get(timeout=.1 if latest else .4)
+        if latest:
+            # Drop queued sensor snapshots, keeping discrete notifications below.
+            while True:
+                try:
+                    newer=q.get_nowait()
+                except Empty:
+                    break
+                if newer[0]>ts:
+                    ts,values=newer
         if len(values)!=len(fields):
             raise ValueError(f'packet has {len(values)} fields, expected {len(fields)}')
         raw={}

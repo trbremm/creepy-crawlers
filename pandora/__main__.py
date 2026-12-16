@@ -17,6 +17,9 @@ def parser(commands=None):
     sub = p.add_subparsers(dest="action")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
+    cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
+    cajal.add_argument("founder", choices=["spark", "yang"])
+    cajal.add_argument("channel", type=int, choices=range(8))
     from . import anatomy
     anatomy.arguments(sub)
     from .needs import arguments
@@ -25,7 +28,7 @@ def parser(commands=None):
     grow.add_argument("request")
     grow.add_argument("--out", required=True, help="new directory for the audit")
     grow.add_argument("--body", choices=["T1","Frankenbolt"], help="scope a want to a body")
-    grow.add_argument("--test", choices=["travel-memory","strain","shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread"], help="bind a previously agreed test")
+    grow.add_argument("--test", choices=["travel-memory","strain","shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread","aster","aster_glands","aster_timing","aster_resonance","aster_survival","aster_turtles","aster_turtles_port","aster_planes","aster_receptors","aster_chart","aster_atlas","prism","prism_ir","prism_arena","partner_link","voice","voice_port"], help="bind a previously agreed test")
     grow.add_argument("--from-need", type=int, help="link an unresolved need to the T1 investigation")
     grow.add_argument("--intake-only", action="store_true", help="stop after the T1 wants sheet and plan")
     grow.add_argument("--reference", action="store_true", help="explicitly run an earlier comparison route")
@@ -156,10 +159,14 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "cajal":
+        from cajal import probe
+        print(json.dumps(probe(opts.founder, opts.channel), indent=2))
+        return
     if opts.action == "communication":
         from agent_shelf.communication.runner import main as communication_main
         return communication_main(opts)
-    bolt_tests = ("shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread")
+    bolt_tests = ("shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread","aster","aster_glands","aster_timing","aster_resonance","aster_survival","aster_turtles","aster_turtles_port","aster_planes","aster_receptors","aster_chart","aster_atlas","prism","prism_ir","prism_arena","partner_link","voice","voice_port")
     if opts.action == "grow" and (opts.body == "Frankenbolt" or opts.test in bolt_tests):
         if (opts.body != "Frankenbolt" or opts.test not in bolt_tests or (opts.reference and opts.test != "lobes")
                 or opts.from_need is not None or opts.intake_only):

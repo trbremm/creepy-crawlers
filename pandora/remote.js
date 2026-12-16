@@ -48,12 +48,15 @@
   function show(s){
     state=s;
     if(!s)return;
-    if(!deck)panel.hidden=false;
+    if(!deck){
+      panel.hidden=false;
+      el('quickBrain').textContent=s.brains[s.active?s.brain:(s.brains.spark?'spark':'rings')];
+    }
     if(!s.active)lease=null;
     document.body.classList.toggle('runningT1',s.active);
     const target=s.active&&!deck?document.body:home;
     if(panel.parentNode!==target)target.append(panel);
-    msg.textContent=s.status+(!deck&&s.active&&s.brain!=='rings'?' · '+s.brains[s.brain]:'');
+    msg.textContent=s.status;
     if(!deck){
       el('distance').textContent=s.cm+' cm';
       el('openDeck').hidden=s.active;
@@ -68,7 +71,7 @@
       const s=await send(lease&&!document.hidden?{op:'pulse',lease}:null);
       if(id===seq)show(s);
     }catch{
-      if(id===seq){go.disabled=true;msg.textContent='Connection lost · check T1';}
+      if(id===seq){go.disabled=true;msg.textContent='Connection lost · check Yin';}
     }
   }
   async function action(op){
@@ -77,12 +80,12 @@
     if(op==='stop')lease=null;
     msg.textContent=op==='stop'?'Requesting stop…':'Connecting…';
     try{
-      const s=await send(op==='stop'?{op}:{op,ticket:state.ticket,brain:deck?.selected()||'rings'});
+      const s=await send(op==='stop'?{op}:{op,ticket:state.ticket,brain:deck?.selected()||(state.brains.spark?'spark':'rings')});
       if(id!==seq)return;
       if(op!=='stop'&&s.active)lease=s.lease;
       show(s);
     }catch{
-      msg.textContent='Command unconfirmed · check T1';
+      msg.textContent='Command unconfirmed · check Yin';
     }finally{if(id===seq){pending=false;clearTimeout(timer);loop();}}
   }
   go.onclick=()=>action('start');
