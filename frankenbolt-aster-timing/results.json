@@ -1,0 +1,76 @@
+{
+  "means": {
+    "adaptive": {
+      "cells": 8.125,
+      "longest": 1.03125,
+      "stalled": 6.1625,
+      "forecast": 0.0725625,
+      "secondRMSE": 0.092089,
+      "matched": {
+        "own": 0.09208904,
+        "even": 0.09045441,
+        "shifted": 0.09350846,
+        "locked": 0.09212044,
+        "meanGain": 0.91045947
+      },
+      "wins": {
+        "shifted": 13,
+        "even": 4,
+        "locked": 10
+      }
+    },
+    "lock": {
+      "cells": 8.4375,
+      "longest": 0.89375,
+      "stalled": 6.3375,
+      "forecast": 0.0701315,
+      "secondRMSE": 0.0897537
+    },
+    "reverse": {
+      "cells": 8.5,
+      "longest": 1.26875,
+      "stalled": 6.3,
+      "forecast": 0.0708099,
+      "secondRMSE": 0.0905473
+    },
+    "steady": {
+      "cells": 8.375,
+      "longest": 1.05,
+      "stalled": 5.93125,
+      "forecast": 0.0701555,
+      "secondRMSE": 0.0904325
+    },
+    "parent": {
+      "cells": 8.1875,
+      "longest": 0.95625,
+      "stalled": 6.19375,
+      "forecast": 0.0702966,
+      "secondRMSE": 0.0907764
+    },
+    "retained": {
+      "cells": 8.0625,
+      "longest": 1.2125,
+      "stalled": 6.1625,
+      "forecast": 0.0707494,
+      "secondRMSE": 0.0892453,
+      "matched": {
+        "own": 0.08924529,
+        "even": 0.08835291,
+        "shifted": 0.09058733,
+        "locked": 0.09034088,
+        "meanGain": 0.80404718
+      },
+      "wins": {
+        "shifted": 13,
+        "even": 6,
+        "locked": 11
+      }
+    }
+  },
+  "restart": true,
+  "network_attempts": 0,
+  "missing": [
+    "Physical transfer",
+    "Consequences beyond the next forecast"
+  ]
+}

@@ -1,6 +1,6 @@
 """T1 adapter checks. No Bluetooth calls."""
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from .whole_ports import packet,lamps,pixel,wheels,transmit
 from .curious_t1 import Gate
 from pandora.whole import whole,worker,samples,TRACE,json,planar
@@ -33,8 +33,9 @@ class Whole(unittest.TestCase):
         toy.multi_led_control.set_leds.assert_called_once()
         pixel(toy,a)
         toy.set_compressed_frame_player_pixel.assert_called_once_with(*a['matrix'])
-        transmit(toy,a)
-        toy.send_robot_to_robot_infrared_message.assert_called_once_with(*a['ir'])
+        with patch("sphero.prism_ir.request") as request:
+            self.assertEqual(transmit(toy,a),dict(applied_ir=[0,1,0,0,0]))
+            request.assert_called_once_with(toy,42,[0,1,0,0,0])
         with self.assertRaises(ValueError):wheels(toy,dict(a,wheels=[21,0]))
 
     def test_independent_readouts(self):

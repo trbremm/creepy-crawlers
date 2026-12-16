@@ -1,5 +1,26 @@
 # Working on Creepy Crawlers
 
+## What every Astra thread should preserve
+
+We build artificial organisms to understand how intelligence can arise.
+We also want to give curious people and future specialists an instrument
+for investigating it. A result can matter even if it never improves a score.
+Keep the path from a local change to the whole creature open to investigation.
+
+Carry these [six foundational principles](PRINCIPLES.md) into design,
+experiments, review and handoffs.
+
+- **Intelligibility.** Explain the part, its interaction with other parts and what remains surprising.
+- **Intervenability.** Let someone change one mechanism and observe the consequences.
+- **Reproducibility.** Preserve enough of the starting state, procedure and evidence to challenge a result.
+- **Composability.** Make the part usable elsewhere and state the conditions it depends on.
+- **Scientific humility.** Separate what we supplied, what we observed and what we infer.
+- **Playfulness.** Leave a way to try an idea and see what changes next.
+
+For a fresh investigation, read [the charter](PRINCIPLES.md) and choose
+the smallest experiment that makes the question visible. Keep blind
+briefs blind. Share the principles without disclosing the expected answer.
+
 For fresh research, start with the [research guide](STATE_OF_THE_ART.md).
 Pick the closest measured result, its implementation and its strongest control.
 Follow the applicable workflow below.

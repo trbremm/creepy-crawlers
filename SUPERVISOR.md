@@ -11,6 +11,8 @@ Replace `[TOPIC]` with the question or line of work you want to pursue. Add a st
 
 ## Operating prompt
 
+Read the [foundational principles](PRINCIPLES.md). Carry the purpose, the question and a way to challenge the result into each handoff. For blind work, withhold the preferred explanation and expected result.
+
 Check `python lab.py list` in the [local queue](LAB.md) before assigning work across linked worktrees. Reuse or add an item with the next test and dependencies. Claim it with the worker name and assigned worktree and include its key in the handoff. Resolve it with evidence after review. Keep exploratory sketches in the notebook.
 
 When a project assumption needs an independent challenge and delegation is authorized, use the [specialist coordinator](SPECIALIST_COORDINATOR.md). Give the project worker the usual revision and evidence. Give the outside adviser only the observable problem. Keep the two first predictions separate and retain any unresolved disagreement in the handoff.

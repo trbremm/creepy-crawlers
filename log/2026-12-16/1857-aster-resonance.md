@@ -1,0 +1,3 @@
+# Does the age of a returning trace predict its remaining influence?
+
+Before running. 16 fresh 24 s shoebox worlds, seeds 701–716. A trace sleeps until its relative roll/velocity pattern departs and returns. I expect nearer returns to carry more absolute forecast credit. Learn a smooth dependence on elapsed time. Freeze a copy at 12 s to ask if age predicts absolute influence better than a pooled estimate on later returns. Separately compare the resulting writing schedule with equal-dose steady and shifted writing. Compare action and common-packet forecasts with immediate feedback, flat age, and a time-only wakeup. A return alone does not demonstrate useful timing. No T1.

@@ -1,0 +1,3 @@
+# Which signal deserves a receptor, and where?
+
+Before running. Eight fresh shoebox worlds 1701–1708, 18 s. Compare the same adaptive material in global motor coordinates, a local projection, prior internal state, a mixed field and a local relation between prediction and trace. Expect the local body projection to help with velocity residual and the relation to help with signed memory credit. Require an advantage over a running baseline on later events for expression. At midpoint freeze copies to test generalization and exchange receptor locations on identical later events. In the twin compare expressed receptors with silent and body-only siblings. Treat prequential advantage and movement separately. No hardware.

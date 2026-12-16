@@ -14,9 +14,16 @@ from pandora.curious import command, ROOT, verify, curious, worker as replay, di
 ADDRESS='CA:F2:AA:58:97:8B'
 GAIN=936
 LIMIT=20
+PAIR_LIMIT=10
 
 
 class Gate:
+    motor_limit=LIMIT
+    gap_limit=.25
+    speed_limit=.22
+    distance_limit=.20
+    deadline=2.5
+
     def __init__(self):
         self.last=None
         self.still=0
@@ -30,21 +37,22 @@ class Gate:
         speed,angle=intent['speed'],intent['heading']
         if not all(map(math.isfinite,(t,v,d,speed,angle))):
             raise ValueError('invalid motion')
-        if self.last is not None and not 0<t-self.last<=.25:
+        if self.last is not None and not 0<t-self.last<=self.gap_limit:
             self.halt=self.halt or 'timing'
         self.last=t
-        if v>.22 or d>=.20:
+        if (self.speed_limit is not None and v>self.speed_limit) or d>=self.distance_limit:
             self.halt=self.halt or 'motion limit'
-        if t<.7:
+        settling=t<.7 or (self.gap_limit==math.inf and self.still<5)
+        if settling:
             if v>.01:
                 self.halt=self.halt or 'not still'
             self.still+=1
         elif self.still<5:
             self.halt=self.halt or 'short baseline'
-        if t>=2.5:
+        if t>=self.deadline:
             self.halt=self.halt or 'window closed'
-        allowed=0 if self.halt or t<.7 else min(LIMIT/GAIN,max(0,speed))
-        return dict(speed=allowed,heading=angle,intent=intent,gate=self.halt or ('baseline' if t<.7 else 'open'))
+        allowed=0 if self.halt or settling else min(self.motor_limit/GAIN,max(0,speed))
+        return dict(speed=allowed,heading=angle,intent=intent,gate=self.halt or ('baseline' if settling else 'open'))
 
 
 @contextmanager
