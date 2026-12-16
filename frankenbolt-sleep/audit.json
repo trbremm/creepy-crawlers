@@ -1,0 +1,116 @@
+{
+  "training": {
+    "free": {
+      "strain": 0.100761,
+      "heat": 0.0,
+      "upkeep": 7.9356136,
+      "errors": [
+        0.0315416,
+        0.0400811,
+        0.0907013
+      ]
+    },
+    "keep": {
+      "strain": 0.5128301,
+      "heat": 0.8516122,
+      "upkeep": 9.2921256,
+      "errors": [
+        0.0409728,
+        0.0538763,
+        0.0908369
+      ]
+    },
+    "uniform": {
+      "strain": 0.3921331,
+      "heat": 0.5736543,
+      "upkeep": 6.1755398,
+      "errors": [
+        0.0859123,
+        0.0500727,
+        0.0877463
+      ]
+    },
+    "adaptive": {
+      "strain": 0.3302284,
+      "heat": 0.6380376,
+      "upkeep": 6.9050139,
+      "errors": [
+        0.043127,
+        0.0366114,
+        0.0899867
+      ]
+    }
+  },
+  "sleep": {
+    "wake": {
+      "errors": [
+        0.0489881,
+        0.0317534,
+        0.089733
+      ],
+      "contacts": 31.34375,
+      "expense": 9.5071263,
+      "calibration": 0.0,
+      "lost_matches": 0,
+      "lost_fixed_matches": 0,
+      "after": 0.3361253,
+      "end_heat": 0.9536667
+    },
+    "rest": {
+      "errors": [
+        0.047976,
+        0.0339831,
+        0.0890612
+      ],
+      "contacts": 31.0625,
+      "expense": 7.5248035,
+      "calibration": 0.0,
+      "lost_matches": 0,
+      "lost_fixed_matches": 0,
+      "after": 0.2648292,
+      "end_heat": 0.7931467
+    },
+    "replay": {
+      "errors": [
+        0.0502738,
+        0.0369263,
+        0.0888586
+      ],
+      "contacts": 31.0625,
+      "expense": 7.3925829,
+      "calibration": 0.0,
+      "lost_matches": 0,
+      "lost_fixed_matches": 0,
+      "after": 0.2311184,
+      "end_heat": 0.7843367
+    },
+    "prune": {
+      "errors": [
+        0.0505655,
+        0.0361986,
+        0.0889816
+      ],
+      "contacts": 23.59375,
+      "expense": 6.3635226,
+      "calibration": 0.6277486,
+      "lost_matches": 243,
+      "lost_fixed_matches": 3,
+      "after": 0.2264541,
+      "end_heat": 0.6752349
+    },
+    "both": {
+      "errors": [
+        0.0535335,
+        0.0393611,
+        0.0887751
+      ],
+      "contacts": 23.59375,
+      "expense": 6.2235407,
+      "calibration": 0.6277486,
+      "lost_matches": 243,
+      "lost_fixed_matches": 3,
+      "after": 0.2127687,
+      "end_heat": 0.6637174
+    }
+  }
+}
