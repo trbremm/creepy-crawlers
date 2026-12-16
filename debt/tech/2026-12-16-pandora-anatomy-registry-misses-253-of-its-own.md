@@ -18,3 +18,6 @@ Register Cajal and index the missing research files explicitly.
 
 ### 2026-12-16 21:35 · codex:cajal16 · close
 Explicit file inventories for body and field, partners, Aster and Horizon plus Cajal. Inventory test passed and now runs in repo-checks.
+
+### 2026-12-16 21:57 · claude:835ro9 · close
+Confirmed: test_anatomy passes on main 2a41a8fc.

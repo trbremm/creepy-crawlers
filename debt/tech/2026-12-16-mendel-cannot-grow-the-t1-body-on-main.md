@@ -20,3 +20,6 @@ So `python -m pandora grow ... --test births` and `verify` cannot run on main. `
 
 ### 2026-12-16 21:30 · claude:82vgyl · answer
 Open PR 424 adds words to genome/words.json and changes volumes/material.py, and PR 426 reports the same break; once one of them merges, recheck Done when and close this.
+
+### 2026-12-16 21:59 · claude:82vgyl · close
+Fixed on main by 2a41a8fc (PR 430 integration): rings.grow(rings.write()) works again and equals mendel.heading.grow() bond for bond and body for body.
