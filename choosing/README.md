@@ -66,6 +66,6 @@ The fairer judge closed 85% of the motion gap to uniform search and edged past i
 
 ## What it rests on
 
-The data are the archived Horizon tables (`neighbour-responses.npz`: 32 training and 12 fresh motion worlds, 3 memory lives) and the frozen recursive traces (1,536 motion and 384 memory searches, 5 arms). No new worlds were grown. On main (12-16), Horizon worlds cannot be regrown: the frankenbolt words are missing from `genome/words.json`, `Tissue.kernel` clashes ([debt item](../debt/tech/)), and torch cannot be installed here. Memory has only 3 lives and 6 judge/exam orders, so its numbers count orders, not independent lives.
+The data are the archived Horizon tables (`neighbour-responses.npz`: 32 training and 12 fresh motion worlds, 3 memory lives) and the frozen recursive traces (1,536 motion and 384 memory searches, 5 arms). No new worlds were grown. At 50352ac6 the study could not regrow Horizon worlds: the frankenbolt words are missing from `genome/words.json`, `Tissue.kernel` clashes ([debt item](../debt/tech/)), and torch cannot be installed here. The integration restored the words and spatial kernel. These results still use the archived tables. Memory has only 3 lives and 6 judge/exam orders, so its numbers count orders, not independent lives.
 
     python choosing/test.py --verify

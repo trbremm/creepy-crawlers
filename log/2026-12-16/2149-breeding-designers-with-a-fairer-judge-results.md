@@ -2,7 +2,7 @@
 
 <!-- Lookup for this title (python lookup.py <words> for more):
   lesson L17 Judge an ES fine-tune in the world the part will live in: the fin passed its course judge and lost in the pond. **Do:** score ES on the live world with the real senses and lags. ([field fin])
-  reflex L210 (you changed choosing/hive.json) A judge with noise σ keeps τ/√(τ²+σ²) of its contenders' spread τ, so good search makes choice a coin; a gap that grows with more evidence is individuality, not noise (each memory 
+  reflex L223 (you changed choosing/hive.json) A judge with noise σ keeps τ/√(τ²+σ²) of its contenders' spread τ, so good search makes choice a coin; a gap that grows with more evidence is individuality, not noise (each memory
 Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
 
@@ -26,4 +26,4 @@ Compares against [the predictions](2148-breeding-designers-with-a-fairer-judge.m
 
 **Reading.** The designers were not bad at searching. Their breeding was nearly blind: fitness correlations of 0.03 between seeds and 0.17 between worlds put h² close to zero. The breeder's equation predicted the cure (more evidence per designer, the same worlds) and how big it would be. Uniform search is still a hair better on motion, so the designer genes carry little beyond "edit structure, leap often". Thin spots: one development table, the same 12 fresh worlds, 32 lines that share those worlds.
 
-Next: give the designer a gene for its own judging (re-judge finalists, L210), now that breeding can see what such a gene does.
+Next: give the designer a gene for its own judging (re-judge finalists, L223), now that breeding can see what such a gene does.
