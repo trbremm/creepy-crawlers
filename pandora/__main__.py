@@ -17,6 +17,9 @@ def parser(commands=None):
     sub = p.add_subparsers(dest="action")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
+    cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
+    cajal.add_argument("founder", choices=["spark", "yang"])
+    cajal.add_argument("channel", type=int, choices=range(8))
     from . import anatomy
     anatomy.arguments(sub)
     from .needs import arguments
@@ -156,6 +159,10 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "cajal":
+        from cajal import probe
+        print(json.dumps(probe(opts.founder, opts.channel), indent=2))
+        return
     if opts.action == "communication":
         from agent_shelf.communication.runner import main as communication_main
         return communication_main(opts)

@@ -13,3 +13,5 @@ Each file in pandora/ is registered under an organ (or the test names an explici
 ## Thread
 ### 2026-12-16 21:19 · claude:835ro9 · open
 
+### 2026-12-16 21:31 · codex:cajal16 · claim
+Register Cajal and index the missing research files explicitly.
