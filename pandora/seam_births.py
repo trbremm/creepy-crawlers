@@ -15,6 +15,11 @@ def stamp(board):
 
 
 def core_command(core):
+    if core == "spark_scale":
+        cmd = core_command("partner_thump")
+        cmd.insert(2, "--allow-fs-read=volumes/spark_scale.mjs")
+        cmd[-1] = cmd[-1].replace("./volumes/partner_thump.mjs", "./volumes/spark_scale.mjs")
+        return cmd
     if core == "partner_thump":
         cmd = core_command("partner_atlas")
         files = ["volumes/partner_thump.mjs", "docs/bolt/tapear.js", "docs/bolt/tapear-weights.js"]
