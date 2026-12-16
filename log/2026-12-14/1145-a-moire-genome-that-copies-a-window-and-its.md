@@ -45,3 +45,5 @@ light. This proves the open limit for a shared scalar threshold on this
 geometry, even for one copy. It does not bound other optical designs.
 The first 50-unit threshold failed at 49/195. Reopen for physical noise,
 different stripe widths or a requirement to learn the copy locations.
+
+

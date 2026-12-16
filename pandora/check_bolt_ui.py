@@ -60,6 +60,26 @@ def check(browser, server, path, width):
     assert p.inner_text('#motors')=='18 / 18'
     p.click('#follow')
     expect(p.locator('#memory')).to_have_text('Stopped')
+    with path.open('w') as out:
+        emit(out,dict(event="session",mode="pulse",sensors=["locator"],address="private"))
+        emit(out,dict(event="power",state="OK",voltage=3.9,charger="NOT_CHARGING",allowed=True))
+        for i in range(4):
+            emit(out,dict(event="sample",frame=i,host_t=i/10,raw={"attitude":{"pitch":1}},
+                          sample=dict(position=[i/1000,0],velocity=[.01,0],t=i/10)))
+        emit(out,dict(event="finished"))
+    expect(p.locator('#condition')).to_contain_text('3.90 V')
+    expect(p.locator('#position')).to_have_text('3.000 mm')
+    p.locator('#scrub').fill('0')
+    expect(p.locator('#position')).to_have_text('0.000 mm')
+    p.click('#follow')
+    expect(p.locator('#position')).to_have_text('3.000 mm')
+    with path.open('w') as out:
+        emit(out,dict(event="session",mode="deploy",sensors=["locator"]))
+        emit(out,dict(event="power",state="OK",charger="CHARGING",allowed=False))
+        emit(out,dict(event="failure",error="RuntimeError"))
+    expect(p.locator('#condition')).to_contain_text('CHARGING')
+    expect(p.locator('#source')).to_contain_text('failed')
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     p.click('#preview')
     p.wait_for_selector('#save:enabled')
     p.click('#pause')

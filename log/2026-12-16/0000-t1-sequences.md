@@ -1,0 +1,5 @@
+# Does one retrieval lead to another?
+
+"Fascinating. Move on" follows the recurring single-memory test. I expect a two-component recalled vector to collide with other memories. Keeping its distributed contact pattern alongside it may help. Compare content alone, contacts alone and their joint activation on the same histories. If contact-only wins, the added content may be redundant or destabilizing.
+
+Use every four-event window from the three earlier T1 traces. Acquire all four experiences identically. On separate copies teach retrieval orders ABCD and ACBD once. Restart with only learned deformations. Give A once and measure three uncued successors. Require each output to be closer to its intended directly cued vector than all other candidates by 1e-12 and have norm above 1e-12. Score recovered contact patterns separately. For a strict pair both copies must get all three successors. Check cutting the join, swapping its material, no launch, and whether the endpoint stops. No external selection in the loop. Shared windows are exploratory.

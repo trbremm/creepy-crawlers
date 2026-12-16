@@ -1,0 +1,3 @@
+## 2026-12-12 14:20 — Prediction for choosing the missing Python operation
+
+Expressions for labels and indices failed. New separate selection experiment, fresh allowance. Freeze everything except a menu at each missing port. Greedy Qwen3 1.7B Q8, 12 output tokens per selection, two orders of the same three options (rotate once). Test label spacing, legal index range and all-on detection. A choice counts only when correct in BOTH orders. Expect indices simplest, labels uncertain. If unstable, keep the exact evaluator and name its role. Same tasks directed by human after errors, no claim of generalization or autonomous repair.

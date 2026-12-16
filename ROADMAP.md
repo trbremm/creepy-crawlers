@@ -1,11 +1,107 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [Cross-thread findings](log/2026-12-16/1528-what-survives-and-what-gets-chosen.md). Oriented memory protected taught sequences. Recursive search found strong candidates that the judge often missed. Compare the options available with the choices made, and test whether remembering the concrete edits helps.
+
+2026-12-16 · [Frankenbolt Horizon design](frankenbolt-horizon/README.md). The founder's delayed spatial support has three groups at minimum reach. Test whether predictions can open a useful route for later correction before scaling to eight temporal bands. Geometry checked, scaled behaviour untested.
+
+2026-12-16 · [Elastic and plastic hypervolume shelf](hyper_shelf/README.md). All 333 checkpoint adapters retained and reversed a local drive change. Elasticity alone explained most of the wave shift. A useful memory advantage remains open.
+
+2026-12-16 · [Frankenbolt's hypervolume cloud](frankenbolt-cloud/README.md). Two identical lobes retained opposite histories. Local reach changed where and when tissue interacted. Symmetric histories still produced a straight path. Simulated behaviour remains sensitive to timestep.
+
+2026-12-16 · [When effort goes unanswered](frankenbolt-effort/README.md). Local fatigue shortened the longest near-standstill in two T1 shoebox comparisons. Swapping only seam signs transferred the later preference in four offline probes.
+
+2026-12-16 · [T1 in the shoebox](frankenbolt-box/README.md). Live heading requests settled near 144°. Resetting polarity alone reversed the frozen replay. Local load tracking did not sustain sensitivity to tiny differences.
+
+2026-12-16 · [Deformable seam resistance](frankenbolt-resistance/README.md). Across 1,000 births, identical histories produced identical commands. A deliberately tuned probe split one seam 481 to 519. Reversing experience could now overwrite a preference.
+
+2026-12-16 · [A direction written into the seams](frankenbolt-seams/README.md). After 20 s of silence, opposite histories separated preferences by 175.62° with plastic polarity versus 0.61° with fixed seams. The first exposure resisted reversal.
+
+2026-12-16 · [A thousand Frankenbolts](frankenbolt-births/README.md). Every first command pointed at 323°. Swapping spring endpoints flipped the quiet input. Opposite movement histories initially separated headings by a median 117°, shrinking to 0.61° after 20 seconds.
+
+2026-12-16 · [Frankenbolt's remembered roll](frankenbolt-roam/README.md). Two brake choices changed in matched replays. Physical exploration paused after invalid locator data and unreadable collision notifications.
+
+2026-12-16 · [T1 body loop](frankenbolt-whole/README.md). Integrated inertial sensors, odometry, light, power, event receptors and effector feedback. Tested a stabilized roll and stationary display. Raw wheels and IR transmission remain bench-only.
+
+2026-12-16 · [T1's curious roll](frankenbolt-curious-v2/README.md). Live motion habituation and unsigned light changes reached motor intent during a supervised physical roll. Deliberate investigation remains unproven.
+
+2026-12-16 · [Independent genome and tissue growth](frankenbolt-development/README.md). Extra tissue improved the 16-tick response in the low-threshold trial. Random attachment remained competitive, the response reversed at 32 ticks, and inherited deformation had no consistent advantage.
+
+2026-12-16 · [Random starts and growth resets](frankenbolt-simmer/README.md). Identically written starting strands diverged as the tissue bends converged. Full resets reduced anticipation. Test whether retaining only slow deformation protects the response.
+
+2026-12-16 · [One-letter growth](frankenbolt-unary-run/README.md). Identical strands folded differently. Cutting loop contacts changed two long-lived parents' subsequent writing. Redistributing the same number of marks evenly matched inherited performance on average in the longer experiment.
+
+2026-12-16 · [Two growing ends](frankenbolt-tips-run1/README.md). Local strain triggered inherited extensions at either tip. Swapping the two strands between siblings preserved the benefit on average. Useful specialisation remains open.
+
+2026-12-16 · [Frankenbolt's two-ended genome and interference trial](frankenbolt-opposition/README.md). Deformation opened signed contacts in the twin. Either sign retained a preference alone. Mendel can extend either arm while preserving earlier addresses. Independent growth of the genome remains open.
+
 The one page that says where the project stands and what could come next. The decisions below guide new work. Dates on individual work lines identify their last reported results.
 Details live elsewhere: numbers in the logs (`log/<day>/` one file per entry from 2026-12-08, `log/<day>.md` earlier; `python log/show.py` for the index), finished parts in `PARTS.md`, and each plan in its own file
 (table below). `REVIEW.md` and `review/` hold historical references such as "REVIEW 12-07 19:25". The current [reviewer](REVIEWER.md) keeps the [replacement backlog](BACKLOG.md). Update this page when a line of work starts, stops or changes direction.
 Agents choose experiments within active lines. The owner decides changes of direction.
 
 ## Getting started
+
+[Two surfaces, one volume](two-surfaces/README.md) · 16 December.
+Swapping drives reversed the order of the acquired resonance peaks.
+Mirrored interference revealed two phase relationships at once. Fixed
+mirrored material performed equally well in this isolated test.
+
+[Sharing hive context](log/2026-12-16/0000-context-regulation.md) · 16 December.
+Four addresses shared two frozen Qwen snapshots with every answer preserved.
+Delayed feedback reduced branching during noise but failed to improve accuracy.
+
+[Criticality and waves](criticality-school-01/README.md) · 16 December.
+Bending recovered a coarse temporal distinction, as did uniform damping.
+Multiple damped frequencies separated six durations in a single snapshot.
+An independent oscillator bank matched the coupled volume.
+
+[Plastic context school](log/2026-12-16/0000-plastic-context-school.md) · 16 December.
+Branching helped the compressed reader on one small vocabulary. Recursive
+phase routing found nested exceptions in a designed signal. The sensitivity
+peak moved with sample size. Criticality remains open.
+
+[When to grow](growth-pressure/README.md) · 16 December. Adjacent traces
+can identify a predictive split before saturation. A fixed-body reader
+recovered the same distinction. The benefit of growing remains open.
+
+[First molt](first-molt-gated/README.md) · 15 December. Local saturation
+can sprout a mechanical loop. Delayed coupling preserved prior responses.
+An advantage over fixed tissue remains open. [Lab](docs/frankenbolt/molt.html)
+
+[Growing hive context](log/2026-12-16/0000-growing-context.md) · 16 December.
+Follow one prompt through feedback and restart. [Branch its history](agent_shelf/communication/README.md)
+and ask which parts of an inherited correction survive a change of wording.
+The [fixed handoff school](docs/volume/hive.html) remains a comparison.
+
+[Frankenbolt reference organism](shadow-school/README.md) · 15 December.
+The [offline twins](docs/frankenbolt/shadow.html) use a trial genome and
+local plastic bonds. The learned response depends on relighting and noise.
+Selective shadow avoidance and fully volumetric motivation remain open.
+
+[Plastic seams](log/2026-12-15/0000-plastic-seams.md) · 15 December. Motion
+can change exchange between neighbours and leave an oriented trace.
+The [experimental port](volumes/plastic_port.py) is available for isolated
+schools. Transferring event order across different endings remains open.
+[Try a single contact](docs/energy/contact.html).
+
+The [paired receiver](log/2026-12-14/0000-receiver-school.md) tied a single
+mixed-delay reader on clean agreement and transferred better to rotated
+cues. Test matched-energy mode cuts and cross-talk during school.
+[Try the contacts](docs/energy/tuning.html#receiver).
+
+T1's [first deformable volume](log/2026-12-14/0000-t1-strain.md) retained a
+probe change after a timed pulse. The next open question is whether live
+field activity can supply that pulse. See the [physiology plan](pandora/PHYSIOLOGY.md).
+
+For creature goals, start with the [Pandora pipeline](pandora/PIPELINE.md)
+and the [T1 body plan](pandora/T1_BODY.md). Existing grow experiments
+with a hive planner and a trained relay remain comparisons.
+The [toddler regression](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)
+checks that these reach the motors. Walking remains a separate question.
+
+**[Project Monkeys](monkeys/README.md) (12-14)** uses Pandora to synthesize
+Python from examples in a local PySide6 editor. Run `python -m monkeys`,
+choose **Grow Python**, remember a price function and try it on a whole invoice.
 
 For creature goals, [Pandora grow](pandora/CREATURES.md) connects the
 local hive, existing 3D colony genomes and a trained volumetric relay.
@@ -19,6 +115,18 @@ and running lab tools and preparing agent workflows. Each catalog operation,
 including Pandora itself, has [six levels](pandora/README.md#six-levels).
 Use `python -m pandora coverage` to separate existing sources from adapters
 and open ports. Check against Git before distributing a clone.
+The [developmental inventory](pandora/README.md#what-contributes-to-a-decision)
+separates the living loop, infrastructure, specialists and experiments.
+Try `python -m pandora audit freud`. [The first rediscovery trials](log/2026-12-14/0000-pandora-anatomy.md)
+found that changing menu order can change the selected supplier.
+
+[Project IT](pandora/README.md#project-it) checks what the current runtime
+can use. Try `python -m pandora it --probe` for a local compute check.
+
+[Project Freud](pandora/README.md#project-freud) observes Pandora's binary
+Reviewer and volume. Try `freud check 010` to see a reversed read survive
+as the same decision.
+
 
 See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests. Work that is owed (missing checks, unmerged branches, broken conventions) is in the [debt channels](debt/README.md).
 
@@ -62,6 +170,16 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 
 | Date | Decision | Where |
 |---|---|---|
+| 12-14 | **Pandora receives wants and needs. The hive helps decompose them, builds tools and translates. Mendel handles genome operations.** Only validated genomes may carry hive contributions into brain development. The live volume must perceive, act, learn and recognise its limits with the hive disconnected. | [A to Z](pandora/PIPELINE.md) · [Rule and tests](pandora/CREATURES.md#division-of-responsibility) · [Mendel and T1](pandora/T1_BODY.md) |
+| 12-14 | **Focus the transformer shelf on computation and information theory for the LLM hive.** Ask what a message lets another model compute when the question arrives later. | [Two-bit channel](transformer_shelf/README.md#two-bits-before-the-question) · [First limits](log/2026-12-14/0036-hive-computation-info.md) |
+| 12-13 | **Develop the research workflow and LLM hive in tandem.** Try discoveries from each in the other. Whether they converge is an open question. | [Text shelf](agent_shelf/README.md#a-living-loop) · [First comparison](log/2026-12-13/1127-workflow-and-hive.md) |
+| 12-12 | **BOLT uses independent signed motor commands with stabilization off for direct control.** If remote timing limits balance, evaluate onboard stabilization as a local reflex under the brain's control. The first rocking and active listening tests are simulated. Physical characterization is pending. | [Body and attention experiments](sphero/BODY.md) · [Direct deployment](sphero/README.md#bolt-deployment) |
+| 12-12 | **Solve body and nervous-system skills in the spatial toddler, then grow both through live learning and live tuning.** Carry the same individual and its acquired state. Start with quadrupedal support while upright balance remains open. | [Toddler growth plan](biped/PLAN_toddler_growth.md) |
+| 12-11 | **Investigate distributed sensory prediction and mirror dynamics for bodily struggle.** The owner proposes a state emerging from the nervous system when sensed and predicted body activity disagree, rather than a trained struggle label. Test actual criticality, selectivity and recovery; no handwritten runtime switch. | [First geometry check](log/2026-12-11/2312-mirrored-prediction-cancels-input-but-global.md) |
+| 12-11 | **The target is general bodily struggle awareness.** Relate wanting and intended action to motor signals, resistance and actual movement; gravity is one possible influence, not the task. | [Struggle school prediction](log/2026-12-11/2301-prediction-for-general-bodily-struggle-awareness.md) |
+| 12-11 | **The nervous system must operate without hand-written scaffolding.** Learned or geometric parts must carry the sensory, predictive, motivational, selection and motor paths; simulator-derived reference data can assess schools but do not constitute a deployed sense. Existing scaffolded experiments are benchmarks, not finished creatures. | [Nervous-system path](biped/NEURAL_BODY.md) · [first neural gravity screen](log/2026-12-11/2255-prediction-for-scaffold-free-neural-gravity.md) |
+| 12-11 | **Every muscle control should have a resistance sense.** Keep intended command, opposing load and body-map movement distinct so they can inform reactions to limitations. The spatial biped has an initial simulator-force scaffold; other bodies and a learned local sense remain to be connected. | [Actuator feedback probe](log/2026-12-11/2233-spatial-actuator-opposition-and-body-map.md) |
+
 | 12-14 | **Focus the transformer shelf on computation and information theory for the LLM hive.** Ask what a message lets another model compute when the question arrives later. | [Two-bit channel](transformer_shelf/README.md#two-bits-before-the-question) · [First limits](log/2026-12-14/0036-hive-computation-info.md) |
 | 12-12 | **BOLT uses independent signed motor commands with stabilization off for direct control.** If remote timing limits balance, evaluate onboard stabilization as a local reflex under the brain's control. The first rocking and active listening tests are simulated. Physical characterization is pending. | [Body and attention experiments](sphero/BODY.md) · [Direct deployment](sphero/README.md#bolt-deployment) |
 | 12-12 22:51 | **Energy resumes; the 3-D vivarium is dropped.** The energy line (`energy/`, `library/energy.py`, `docs/energy/`), paused since 12-09, is active again. The plan to move the toys into floating 3-D vivarium and aquarium worlds (owner 12-09) is dropped; `docs/vivarium/` stays as it is. The fly-style vision ladder started 12-12 under a Director. | Owner in the project chat: "Energy: yes; 3d vivarium drop" · [debt item](debt/research/2026-12-12-owner-lines-without-work.md) |
@@ -76,6 +194,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 | 12-12 | **Review findings steer active work or queue a replacement.** Workers keep ownership of experiments. The reviewer sends a concrete next comparison when the finding changes that assignment, or records a handwritten dependency for later. | [Reviewer role](REVIEWER.md) · [Replacement backlog](BACKLOG.md) |
 | 12-08 | **Game of Life is no longer a target.** A flat-grid rule gains nothing from shape. Its lessons are carried to shape-matched parts. | LOG 12-08 05:34 |
 | 12-07 / 12-08 | **A stateless part must follow its current input.** For intentional memory, specify what writes, holds and releases it. It was found twice: latching in the composition thread, and the volumes' memory of their start in the twist tree. Test every such part with late input or a worst start. | LOG 12-07 21:16; composition branch, 12-07 20:35 |
+| 12-12 | **Use handwritten rules as teachers, controls or temporary stand-ins.** When a worker is assigned a learned replacement, the qualified run uses the frozen part at the target port with the reference and any fallback disconnected. Record the remaining scaffolds and the tests that would retire them. | [Agent roles](SCHOOLS.md#agent-roles) · [Rhythm fly handoff](log/2026-12-12/1147-blind-rhythm-fly-shelf-gap-comparison.md) |
+
 | 12-06 | **Every hand rule gets a school eventually.** Hand-built parts are probes and the bar a school must reach. | log/2026-12-06 |
 | 12-06 | **Render every new volume** for the owner (`docs/volume/` viewer). | log/2026-12-06 |
 | 12-05 | **Main creature goal: the "super bug"**, assembled from catalog units, walking (a fruit fly as blueprint); a grasshopper later. | log/2026-12-05 |
@@ -89,6 +209,7 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 | Plan | What | Status |
 |---|---|---|
 | [Pillbug](pillbug/PLAN.md) | Compose local scent and texture sensing, cover and reserve needs, and frozen desires and reflexes on the walker and rolling twin. | **Spatial gap screen 12-12.** Three checkpoints crossed a heightfield. Five of six closed-gap trials withdrew and went around. The simulated BOLT exposed an impact-sampling limit and a progress-shortfall cue. [Toy](docs/pillbug/) |
+| [Toddler growth](biped/PLAN_toddler_growth.md) | Establish support, movement and learning in one spatial toddler, then grow its body and neural fields while carrying learned state. | **12-13.** A [reference controller](log/2026-12-13/0503-toddler-returns-to-four-supports-through-twenty.md) frees either hand and recovers four supports through 20 s. [Two alternating lifts](log/2026-12-13/0602-two-supported-toddler-lifts-after-a-smaller.md) passed on six fresh mirrored starts through 14 s. The quiet tuck still falls at 8.3 s with the same gain schedule. Simulated local touch drives a small brace through a frozen field. Side-specific touch memory carries through density growth in replay, and local live tuning preserves timing during isolated elbow mass growth. |
 | [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08; **§1–2 done 12-09** (`memory/`: ring close = bit and clock by operation; ring bit school, 1 part ready; site `docs/memory/`) |
 | [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
 | `biped/` (log 2026-12-09 09:20, 10:49) | The biped again (owner 12-09: "Now we have the tools"): the 12-01 body in MuJoCo with hips that swing forward; stand, walk and walk-to-a-mark boards made of shelf arrow adders, only the wiring gains schooled. | **started 12-09**: stands and walks on shelf adders at 1x-3x (96-98% of fresh pushed worlds, steps alternate), reaches a mark (median miss 0.38 m); ½x falls. Next: speed precision, a school for the leg swap (hand rule now), a catch step for backward shoves, rough ground. **12-09 owner: layered, local, multiscale** (joint / leg / body / goal): leg layer done (each leg's clock = a shelf relay chain, hand timer retired; log 2026-12-09 leg layer); joint layer done (one shared servo form beats per-joint, 82 vs 63% up; layered board 75-87% up at 1x-3x, below the first board) and arms (owner: "add arms for balance"; backward shoves on a standing biped 43% up vs 12%, speed tracking worse; log 2026-12-09 13:57). **Human proportions** (owner 12-09, BODY=human: 1.75 m, 70 kg, Winter segment tables; log 2026-12-09 17:18): stands through all 100-150 N shoves incl. backward, layered walker 99% up at 1x-3x (robot 62%), speed 0.8 -> 0.69-0.84; arms add little. Next: re-check the slope effort layer on the human body, sudden stops; speed tracking on the layered board, school with CLOCK=delay and field adders **Effort on slopes** (12-09, owner: "walking and other movements should have an effort training, for slopes and etc"; log 2026-12-09 effort): a trained effort cell (field low-pass of felt slope + speed shortfall) makes it climb 3-6° ramps and brake down 8°; next: effort into the decision volume's fatigue, effort for the critters/vivarium ramps, steeper slopes need stronger hips or a crouched gait |
@@ -103,6 +224,32 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 | [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
 
 ## Lines of work
+
+**[Project Ego](pandora/README.md#project-ego) (12-14).** [Mirror found an order effect](log/2026-12-14/1348-mirror-ego-transfer.md). Reversing the same facts raised wrong agreements from 2/5 to 3/5. At price two, selective review beat full replay in 26 of 36 blocks, tied in five and lost in five. Which errors matter if only the final action reaches the receiver?
+
+**[Project Einstein](einstein/README.md) (12-14)** studies how intrinsic curvature changes communication. A flatter tree sometimes routes better despite more crowding. Check which receivers lie in the emission cone.
+
+**[Project Mirror](mirror/README.md) (12-14).** Check where useful behavior comes from as local rules repeat at larger scales. A flat AND matched all 256 staggered Fractal quartet traces. Can a receiver use overlapping replies without an external schedule assigning each member a slot?
+
+**[Curators](curators/README.md) (12-14)** groups Mendel, DARWIN and Librarian by the evidence they maintain. [Project RobinHood](robinhood/README.md) probes black-box behavior for them. First replay found that changing a neighbour exposed a fragile read but gave no direction for correction.
+
+**[Project DARWIN](darwin/README.md)** maintains the [bestiary](docs/bestiary/index.html). Check the composition, the measured version and its limits against saved runs. First pass on 12-14 added the fruit fly.
+
+**Project Democracy (12-14).** [Local and global development budgets](democracy/README.md) · [Inherited bids](democracy/GENOME.md). A bud can remember energy shortfalls and compete through its family tree. Memory changed birth counts in two lineages. Redirecting neighbor claims sometimes improved feeding. Which neighbors actually benefit from a birth?
+
+**Gestalt · Fractal (12-14).** [Same same but different](fractal/README.md). Find shared actions across roles and scales. A single Colony reader identified all 256 four-member configurations through one collective reply with staggered delays. Equal delays left 112 distinct traces. [Workflow comparison](fractal/README.md#workflow-experiment).
+
+**[Project Mendel](mendel/README.md) (12-14).** The local genome bank separates recipes, builds and measured behavior. Two grating recipes agreed after every single shared edit. Changing repeat and opening together exposed their width difference.
+
+The proposed next role is to write and vary candidate developmental genomes
+for Pandora. Start with [retaining the effect of an attempted roll](pandora/T1_BODY.md#first-experiment).
+
+**Languages from shelves (12-14).** [Generator and evidence](shelf_grammar/README.md) · [Silence](docs/grammar/index.html#silence). First finite transfer complete. [Future probes](shelf_grammar/MEMORY.md) discovered when two quiet writes need separate states. A delayed readout required a verifier counterexample. Which distinctions survive a change of reader?
+
+**Nuclear relations (12-14).** [Finite flag shelf](volumes/RELATIONS.md) and [crossing toy](docs/volume/relations.html). Endpoint tables compose recursively. Keeping child addresses matters for later interventions. First comparison complete. Next question concerns delays and reset.
+
+**12-14 · [Robot genome shelf](volumes/robots/README.md).** The listening genome now refolds while parked. [Moving the detector](log/2026-12-14/1220-repairing-frankenbolt-phase-at-the-clock-join.md) corrected the recurring timing miss in 48 simulated histories, up from 36 aligned runs. The separate direct BOLT worker passed offline replay. Physical sensing and motor timing remain open.
+
 
 **Gestalt · Fractal (12-14).** [Same same but different](fractal/README.md). Find shared actions across roles and scales. A single Colony reader identified all 256 four-member configurations through one collective reply with staggered delays. Equal delays left 112 distinct traces. [Workflow comparison](fractal/README.md#workflow-experiment).
 **[Project DARWIN](darwin/README.md)** maintains the [bestiary](docs/bestiary/index.html). Check the composition, the measured version and its limits against saved runs. First pass on 12-14 added the fruit fly.
@@ -185,7 +332,7 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - Feelers swept by the bug's own gait clock; touch read as an arrow at the feeler's angle; a board of mini schools: hold (2/3 ready), commit (hand rule; school 0/3 in 11 designs), override (3/3).
 - Wood-pile arena, fresh worlds, 64 days per arm: board 10.8-12.6 food, stuck 2-5%; no antenna 4.0, 61%; shelf antenna 5.6-7.3. The commit does the work; the scan adds nothing yet (fixed feelers 11.9), and without the commit scanning is worse (48% stuck). LOG 2026-12-09 00:51.
 - In the critters toy (Library bug, Scan s1-s3; JS = Python to 4e-6).
-- Next: the commit as a ring memory bit (`ribbon/PLAN_basic_volumes.md` section 1); a school that reads the scan's bearing of obstacles (go round, follow the wall).
+- A shelf ring held turn direction through contact but missed the six-tick overwrite bar and averaged 8.11 food/day against 9.89 with handwritten memory (nine matched days at 1×). Next: check the adjacent ring slice and clearing during the release gap before replacing the latch. [Ring trial](log/2026-12-11/2318-ring-turn-memory-holds-but-misses-the-overwrite.md)
 
 
 ### 3d. Memory, the first rung of refined cognition (`memory/`, site `docs/memory/`; owner 12-09: "Yes, do that"): **started 12-09**
@@ -254,6 +401,8 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - Next: a committed back-up unit lengthened by failing at the same place (memory bit / place map), or tiredness + a hold part; labels from walking starts.
 
 ### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
+- Two-fly rejoin: a frozen number-to-angle cell and twist matched 12/12 live worlds per checkpoint (3/3). With ideal observer translation and endpoint storage, two frozen eyes distinguished stationary target gaps across both tested contrasts. A moving target of different size could produce identical eye histories, so the pair still uses ideal range. Vision follow-up set aside; keep ideal range for pair-flight experiments. [Reaction](log/2026-12-11/2255-shelf-twist-replaces-the-two-fly-rejoin-rule.md) · [Range](log/2026-12-11/2303-fly-range-survives-peering-but-moving-peers-can.md)
+
 - Two-fly rejoin: a frozen number-to-angle cell and twist matched 12/12 live worlds per checkpoint (3/3). With ideal observer translation and endpoint storage, two frozen eyes distinguished stationary target gaps across both tested contrasts. A moving target of different size could produce identical eye histories, so the pair still uses ideal range. Vision follow-up set aside; keep ideal range for pair-flight experiments. [Reaction](log/2026-12-11/2255-shelf-twist-replaces-the-two-fly-rejoin-rule.md) · [Range](log/2026-12-11/2303-fly-range-survives-peering-but-moving-peers-can.md) The fixed 40 ms bearing lead is closed for this motor and ideal current range. All 18 held-out lateral exits recovered in both arms, with a paired median gain of 0 ms against the 20 ms bar. [Spacing-exit result](log/2026-12-12/0051-fly-rejoin-disturbance-result.md)
 - Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
 - Re-ranked 12-12 (thread "Replace handwritten parts with trained ones", log 2026-12-12 21:34): 1 the meadow rest latch's set/reset rule, 2 hunger and fatigue drives (counters exist; spike makers hand), 3 choosing among near-equal options (antenna commit, spider gaps), 4 rhythm fly cadence and pulse, 5 pillbug terrain/wants/gait, 6 grasshopper sway, sequencers, BOLT scripted mood. Rank 1 lead (12-12): two copies of a trained COMPARE cell write the ring bit and tie the hand rule in the meadow at 1x–3x (3 seeds); a one-cell window failed 0/9. In the verification pool.
@@ -269,10 +418,22 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 - **Terrain arena** (`docs/terrain/`, person 12-08 23:09: "bridges, ridges, canals"): a valley with a cliff ridge and pass, river, canal, three bridges, a berry hill, a moving food bloom. The danger eye (shelf bearing ring on water + half-turn seam + shelf arrow adder) cuts drownings ~85% and spreads under evolution in 3/3 runs (LOG 2026-12-09 00:40). Next: swimmers in the river (water thread), a cliff feeler, gaps for the grasshopper.
 
 ### 6b. Integration (owner 12-09 10:24: "are we integrating well new developments?"): **active**
+- **Local messengers (12-13).** Two cells evolved when, what and where to send on a live swimmer. Fixing recipients cost meals in all three lines. Next compare against independently evolved direct commands. [Move the food](docs/volume/couriers.html) · [Evidence](log/2026-12-13/1934-genome-couriers.md)
+- **One-response readers (12-13).** A temporary program changed what the same trace reported. A fixed selector tied it on both fitted tasks. [Splice a message](docs/volume/colonies.html) · [Replay and controls](log/2026-12-13/1924-can-a-temporary-transcript-change-what-a-grown.md)
+- **Copying a volume (12-13).** Developing groups copied their internal circuits and grew in 3D. In two of three lineages, changing the messages from different copies independently changed different answers. Group count was fixed by the growth budget. [Turn the ear](docs/volume/colonies.html) · [Genome language and missing operations](volumes/GENOME_LANGUAGE.md) · [Experiments](log/2026-12-13/1905-can-a-developing-volume-copy-itself-and-divide.md)
+- **Learning when to move (12-13).** A second growing population can operate the [frozen movement repertoire](log/2026-12-13/1843-what-can-a-creature-do-before-it-has-a-job.md) using only a pulse. Three controllers beat fixed timing on fresh food worlds and stayed silent when fed. Their best result was 117 successes out of 512 hungry starts. [Mirrored replay and controls](log/2026-12-13/1850-can-hunger-learn-when-to-release-a-frozen.md)
+- **Growth from one cell (12-13).** Local budding and contact rules produced compact and elongated sensory networks under food-only selection. Signals between descendants improved feeding in two of three lineages. The best feeder lost every cell in 174 of 256 trials. Sustaining a working organ remains open. [Replay and resource test](log/2026-12-13/1818-growing-a-sensory-organ-from-one-bud.md)
+- **Genome experiments (12-13).** A folded clock and a turning fork now work together. Solo flashes selected opposite tilts in reflected scenes. Moving the distractor one site broke the frozen design. The next open question is how to recognise that a mount has gone stale during a continuous signal. [Try the reader](volumes/QUICKSTART.md#grow-a-reader-that-turn) · [Evidence](log/2026-12-13/1751-growing-a-reader-that-turns-toward-a-question.md)
 - One thread checks every merge: which shelf parts each creature and toy runs, the best part on the shelf, and swaps judged on fresh worlds
   (both arms on the same worlds; no worse at 1x). Table and results: log 2026-12-09 11:29.
 - Done: arena/vivarium copy rebuilt; fruit fly toy on field adders (½x 16.6 vs 13.8, equal at 1x-3x). Declined: field wave in the fish
   (the fins limit ½x), field adders in the biped (1x falls a little more; re-school its gains first).
+- **Compiler (12-14).** The [DrFrankenstein kit](volumes/BUILDER.md) rebuilds 12 brains away from the checkout, including the dip relay joined to fly adders and a hive-controlled brake. [Offline checks](log/2026-12-14/1144-packing-the-drfrankenstein-brain-builder-across.md). Next candidate is checking physical units and cadence across imported scalar modules.
+- **Next:** Test whether directional routing still isolates the addressed receiver on an unpaired field port. Start at eight leaves with competing receivers and fresh placement jitter. Scale beyond eight only after it matches the paired control on fresh routes and live address changes. [Directional router](https://github.com/trbremm/creepy-crawlers/blob/a32e0899d9bc4c26c24bd764aa57d2ed23e8116f/log/2026-12-11/1100-integration-pass-for-recent-volume-and-creature.md)
+- **Parked:** The deformable-arm regrasp trial tied the stock controller at 16 deliveries over three worlds and improved on it in one. Keep stock as the feeding baseline. Reopen this comparison when a specific regrasp failure can be reproduced. [Regrasp trial](https://github.com/trbremm/creepy-crawlers/blob/f4fd87c2/log/2026-12-11/1517-fly-compiler-routed-tape-and-regrasp-results.md#tentacle)
+- **Parked:** Field fin and field eye swaps need a measured failure in the current body before another transfer trial.
+- **Done:** The Sphero twin distinguished sustained wall contact from free rolls and brief impacts in 27 matched trials. Hardware telemetry and calibration remain under the [Sphero commissioning line](#cross-cutting-questions-worth-keeping-in-view). [Motion-shortfall results](https://github.com/trbremm/creepy-crawlers/blob/07d380b7/log/2026-12-11/bolt-motion-shortfall.md)
+
 - Earlier queue: field fin cell, field eye, and regenerating stale toy files.
 - **Integration backlog (11 December)**
   1. **Tentacle completion with deformable contact.** Put held completion and a separate contact-loss regrasp request into the spatial arm. Compare rigid and sheared capsules on matched starts with the same controller. Score deliveries, repeated drive, premature stops, and successful regrasp after slip. The isolated bend removed 48 of 48 repeat drives, but the held wrap missed its holding criterion. [Completion tests](docs/tentacle/index.html#buffered-wrap) and [capsule feeding](docs/tentacle/index.html#capsule-feeding).
@@ -303,6 +464,14 @@ The [owner's account of the early research](MOIRE_HISTORY.txt) records both the 
 **Languages from shelves (12-14).** [Generator and evidence](shelf_grammar/README.md) · [Silence](docs/grammar/index.html#silence). First finite transfer complete. [Future probes](shelf_grammar/MEMORY.md) discovered when two quiet writes need separate states. A delayed readout required a verifier counterexample. Which distinctions survive a change of reader?
 
 ## Cross-cutting questions worth keeping in view
+
+- **Spatial biped foundation (12-11):** free pelvis, two three-axis spine joints, steerable three-axis hips and named joints/actuators. All 54 isolated actuator direction checks passed; neutral hand PD stood for 3 seconds in only 1/3 perturbed starts. Next: a spatial balance layer before gait and heading integration. [Body and limits](biped/SPATIAL.md) ? [Results](log/2026-12-11/2135-spatial-biped-body-and-actuator-checks.md). Head-mounted ideal vestibular sensors and a 24-channel relay-volume sensory map have now been screened; topology and sensor fusion remain open. [Sensor and map](log/2026-12-11/2140-vestibular-sensor-and-relay-volume-body-map.md).
+
+- **Organ retirement (12-13).** Three lines evolved repair and replacement with taste transfer. A calendar with emergency repairs beat two. Can varying the rate of wear make individual retirement timing pay? [A nose for life](docs/volume/lifecycle-lab.html) · [Evidence](log/2026-12-13/2006-when-should-a-swimmer-retire-its-nose.md)
+- **Developmental metamorphosis (12-13).** Three selected bud lineages grew paired sensors and passed a juvenile taste memory into an adult organ. Keeping the original memory and attaching the new sensors matched every trajectory. Would damage or upkeep costs separate these strategies? [A second nose](docs/volume/development-lab.html) · [Evidence](log/2026-12-13/1944-growing-a-second-nose-while-the-first-one-feeds.md)
+- **Volume compiler.** DrFrankenstein builds, checks and streams exact scalar circuits and two trained volume examples. It can [grow a cheaper clock and switch layouts mid-lap](volumes/QUICKSTART.md#replace-a-running-clock) using shared memory classes for finite scalar schedules. The relay and fly board also compile to CPU libraries. The existing fly deployment has a separate CUDA runner. [Quickstart](volumes/QUICKSTART.md) · [Compiler backlog](volumes/BACKLOG.md) · [Method](volumes/README.md) · [Scalar verification](log/2026-12-10/2223-descriptor-engine-checks-exact-circuits-across.md)
+- **Spatial tentacle feeding (live toy).** Two physical bend axes per link and independent collision switches let the arms move in depth. In three matched games, the capacitor input cut the schooled reflex's motor pulses from 834 to 500. The depth servo had the least inter-arm contact. [Body and controller comparison](docs/tentacle/index.html#spatial-feeding)
+- **Sphero bump attribution (virtual twin and Bluetooth host running, floor trials pending).** The planar twin runs matched still, approaching and receding targets with the same browser and headless physics. The PC host uses the same controller interface for SPRK+ and BOLT. Start with stationary telemetry and brief unimpeded rolls to measure axes, drive and timing. Then hold or move the same obstacle at known speeds, with fresh approach speeds and directions for the final check. [Controller interface and commissioning](sphero/README.md)
 
 - **Spatial biped foundation (12-11):** free pelvis, two three-axis spine joints, steerable hips and named joint interfaces. All 54 isolated actuator direction checks passed; neutral hand PD stood for 3 seconds in only 1/3 perturbed starts. Head-mounted vestibular sensors and a 24-channel relay-volume sensory map have been screened; matching tilt/acceleration inputs exposed the need for temporal fusion and uncertainty. Next: a spatial balance layer after the sensory uncertainty problem. [Body and limits](biped/SPATIAL.md) ? [Tilt cue test](log/2026-12-11/2151-tilt-acceleration-ambiguity-in-relay-volumes.md).
 

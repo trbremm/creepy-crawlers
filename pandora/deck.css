@@ -1,0 +1,61 @@
+#pilot{--teal:light-dark(#275d54,#99cab6);padding-bottom:2em;font-variant-numeric:tabular-nums}
+#transport,.strip{display:flex;align-items:center;gap:12px}
+#transport{padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:6}
+#transport>div,.strip small{margin-right:auto}
+#transport strong{display:block;font:normal 22px Georgia;overflow-wrap:anywhere}
+#pilot button{touch-action:manipulation}
+#transport button{min-height:50px;min-width:110px;font-size:17px;color:#fff9e8;border:none}
+#goT1{background:#285e51}
+#haltT1{background:#913824}
+#brains{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+#brains button{display:flex;flex-direction:column;align-items:center;gap:5px}
+#brains button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#brains button:disabled[aria-pressed=true]{opacity:1}
+#brains svg{width:53px;height:36px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;filter:none}
+#caption,#senseHint{font-size:14px;color:var(--mute);padding:10px 0}
+#consoleGrid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;align-items:start}
+#mapPane,#senses{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;min-width:0}
+#mapPane{position:sticky;top:95px}
+.strip{min-height:58px;padding:8px 15px}
+.strip button{padding:7px;min-width:40px;min-height:40px;line-height:1;font-size:20px}
+#example{font-size:14px;white-space:nowrap;margin-left:auto}
+#traceTime{min-width:40px}
+#travel{font:normal 23px Georgia}
+#senseList{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 10px}
+#senseList button{padding:8px 1px;display:grid;justify-items:center;gap:4px;font-size:12px;min-width:0;line-height:1.2;background:var(--bg);color:var(--mute)}
+#senseList button[aria-pressed=true]{color:var(--teal);background:var(--panel)}
+#senseList i{font:normal 23px/1 Georgia}
+#senseList output{font:11px/1.2 system-ui;min-height:14px;white-space:nowrap;letter-spacing:-.4px}
+#senseList em{height:60px;width:65%;display:flex;align-items:end;background:var(--line);mask:repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 6px)}
+#senseList u{display:block;width:100%;height:var(--level);background:currentColor;transition:height .25s}
+#senseList [aria-pressed=false] span{text-decoration:line-through}
+#senseList button.unmapped{opacity:.42}
+#senseHint{padding:12px 15px}
+@media(max-width:980px){
+ #consoleGrid{grid-template-columns:1fr}
+ #mapPane{position:relative;top:0}
+ #senseList em{height:42px}
+ #pilot{max-width:620px;margin:auto}
+}
+@media(max-width:600px){
+ body:has(#pilot:not([hidden])){padding:0 10px 25px}
+ body:has(#pilot:not([hidden])) header{padding:8px 0;gap:5px}
+ body:has(#pilot:not([hidden])) h1{font-size:28px}
+ body:has(#pilot:not([hidden])) nav button{padding:8px;font-size:13px}
+ #transport{gap:6px;padding:9px 0}
+ #transport strong{font:600 14px system-ui}
+ #transport button{min-width:74px;padding:5px;font-size:15px;min-height:45px}
+ #brains{gap:4px}
+ #brains button{padding:6px 1px;font-size:11px;gap:3px}
+ #brains svg{width:37px;height:26px}
+ #consoleGrid{gap:9px}
+ #caption,#senseHint{font-size:12px;padding:6px}
+ .strip{min-height:34px;padding:4px 9px;gap:6px}
+ .strip button{min-height:35px}
+ #travel{font-size:19px}
+ #senseList{padding:0 4px;gap:3px}
+ #senseList button{font-size:11px;gap:3px;padding:4px 0}
+ #senseList output{font-size:10px;white-space:normal}
+ #senseList em{height:30px}
+ #senseList i{font-size:19px}
+}

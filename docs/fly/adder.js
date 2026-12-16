@@ -32,6 +32,7 @@ class Adder {
   step(x, y) {
     const {a, h, alpha} = this;
     this.W.mul(h, this.tmp);
+    if (this.materialSlots) globalThis.HyperBench?.strip(h,this.tmp,this.materialSlots);
     this.inp = [x.slice(), y.slice()];
     for (let k = 0; k < a.n; k++) {
       if (a.isf[k]) {

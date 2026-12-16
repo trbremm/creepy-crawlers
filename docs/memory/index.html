@@ -60,6 +60,10 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig" id="stageBox"><canvas id="cv" aria-label="Two rings seen from above. Left: the shelf relay closed through one join (memory or clock). Right: the bit school's ring with its write slice. Under each, the last 300 ticks of one slice."></canvas></div>
     <div class="side">
+      <h3>What survives a nap?</h3>
+      <div class="row"><button id="nap">Quiet both rings</button><button id="fresh">Start fresh</button></div>
+      <div id="echo" class="note" role="status">Write + or − on the right, wait a few seconds, then quiet both rings for 50 ticks.</div>
+      <div class="note">Beads show activity. The outer arcs show the largest lasting dent in each slice. Watch the right ring’s first few ticks after waking.</div>
       <h3>Left: the relay ring (no training)</h3>
       <div class="row"><span>Join</span><button data-seam="0" class="on">plain: memory</button><button data-seam="1">half-turn seam: clock</button></div>
       <div class="row"><span>Relay</span><button data-relay="relay_avg_s3" class="on">shelf seed 3</button><button data-relay="relay_dens_norm_s2">density school seed 2</button><button data-relay="relay_avg_s2">seed 2 (fails)</button></div>
@@ -71,12 +75,15 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="row"><span>Write lasts</span><button data-wd="1">1 tick</button><button data-wd="3" class="on">3 ticks</button><button data-wd="8">8 ticks</button></div>
       <div class="row"><span>Speed</span><button data-v="1" class="on">real</button><button data-v="0.25">slow</button><button data-v="4">4×</button><button id="pause">pause</button></div>
       <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
-      <p class="note">Each ring is drawn from above: one bead per slice, its burn and wash showing the slice's arrow (ash blue = +, ember = −; the stronger, the darker). The knot with the tick marks is the join (left) or the write slice (right); a crossed band on it is the half-turn seam. The parts are the shelf's trained numbers, rebuilt in JavaScript from their learned point places; they match Python to within 1e-5 (<code>node docs/memory/check.js</code>).</p>
+      <p class="note">Each ring is drawn from above: one bead per slice, its burn and wash showing the slice's arrow (ash blue = +, ember = −; the stronger, the darker). The knot with the tick marks is the join (left) or the write slice (right); a crossed band on it is the half-turn seam. The parts are the shelf's trained numbers, rebuilt in JavaScript from their learned point places; the frozen engine without material matches Python to within 1e-5 (<code>node docs/memory/check.js</code>).</p>
     </div>
   </div>
 </div>
 </section>
 <section class="band"><div class="wrap" style="max-width:900px">
+  <h2>Two ways to remember</h2>
+  <p>The live rings now feed each point’s activity into an elastic layer. A strong bend shifts its resting shape. During a nap the activity and join go silent, while the bend settles toward that shape. On waking, the layer nudges the trained drive. The right ring’s two mirrored halves each keep their own dents. Try opposite writes and look for a short echo. Start fresh clears both kinds of memory.</p>
+  <p>Each tick advances the material by 20 ms. The school results below describe the original frozen parts. Try steering the same material in the <a href="../density/">arrow adders</a>.</p>
   <h2>Why a ring remembers, and why a seam makes it tick</h2>
   <p>A relay slice copies the slice before it one tick later. In a ring, what goes round comes back to the start and is copied again. If the relay slightly restores what it passes on (pulls weak values towards ±0.9), the ring has two resting states, all + and all −, and keeps one forever. A <b>half-turn seam</b> turns the arrow over at the join. Now every lap the sign flips, so no state can rest: the ring rings, with a period of two laps, 2(n + 1) ticks for n slices. That is the ring oscillator of electronics (an odd number of inverters in a loop), made by a seam instead of a part. One trained rule plus a choice of seam count gives either part: <b>adding a seam turns a memory into a clock</b>.</p>
   <h2 id="results">Results</h2>
@@ -399,6 +406,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <li><b>A tape</b>: the relay ring as a delay line holds the last lap of a signal; a sequence memory for rhythms and routes.</li></ul>
 </div></section>
 <script src="../style/pyro.js"></script>
+<script src="../style/hyper-slice.js"></script>
 <script src="engine.js"></script>
 <script src="parts.js"></script>
 <script src="memory.js"></script>

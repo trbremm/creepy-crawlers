@@ -10,6 +10,11 @@ import subprocess
 import sys
 from threading import Lock, Thread
 import time
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sphero.power import check_sample, inspect_power, watch_power
+
+
 
 
 PERIOD_MS = 100
@@ -191,6 +196,21 @@ def run_body(body, args, trace, step):
     last_received = None
     frame = 0
     with body as toy:
+        alerts = Queue()
+        power = inspect_power(toy)
+        emit(trace, dict(event="power", **power))
+        if step is not None:
+            if not power["allowed"]:
+                raise RuntimeError(f"Motion blocked. Battery {power['state']}, charger {power['charger']}. Check power off the cradle.")
+            watch_power(toy, alerts)
+
+        def healthy():
+            if not alerts.empty():
+                state = alerts.get_nowait()
+                emit(trace, dict(event="power", state=state, allowed=False, voltage=None, charger="UNKNOWN"))
+                raise RuntimeError("Battery changed to "+state)
+
+        healthy()
         drive = None if direct else toy.drive_control
         try:
             if direct:
@@ -206,6 +226,7 @@ def run_body(body, args, trace, step):
             opened = time.monotonic()
             deadline = opened + args.seconds
             while time.monotonic() < deadline:
+                healthy()
                 stale_at = (last_received if last_received is not None else opened) + SAMPLE_TIMEOUT
                 timeout = min(stale_at, deadline) - time.monotonic()
                 try:
@@ -216,6 +237,7 @@ def run_body(body, args, trace, step):
                     break
                 if time.monotonic() - received >= SAMPLE_TIMEOUT:
                     raise TimeoutError("Observation became stale")
+                check_sample(raw)
                 if previous is None:
                     start, origin = received, planar(raw["locator"])
                 elif received <= last_received:
@@ -237,6 +259,7 @@ def run_body(body, args, trace, step):
                         raise TimeoutError("Controller command is based on stale telemetry")
                     if now >= deadline:
                         break
+                    healthy()
                     if direct:
                         send_pair(toy, applied)
                         returned = time.monotonic()
@@ -304,9 +327,11 @@ def main():
         if mode == "pulse":
             sub.add_argument("--bearing", type=bounded(-180, 180), default=0.0,
                              help="Pulse direction in arena degrees, positive to the left")
-            sub.add_argument("--units", type=int, default=20, choices=range(1, MAX_MOTOR + 1),
+            sub.add_argument("--units", "--pulse-units", type=int, default=20, choices=range(1, MAX_MOTOR + 1),
                              metavar=f"1..{MAX_MOTOR}", help="Motor units of the push (default 20)")
-            sub.add_argument("--pulse-seconds", type=bounded(0.1, 1.5), default=0.3,
+            duration = sub.add_mutually_exclusive_group()
+            duration.add_argument("--pulse-ms", type=int, choices=(100, 200, 300))
+            duration.add_argument("--pulse-seconds", type=bounded(0.1, 1.5), default=0.3,
                              help="Length of the push; the rest of --seconds records the stop")
         if mode == "deploy":
             sub.add_argument("module", help="BOLT controller returning signed left and right motor units")
@@ -316,6 +341,8 @@ def main():
             sub.add_argument("--gain", required=True, type=bounded(1, 10000),
                              help="Calibrated motor units per metre/second")
     args = parser.parse_args()
+    if getattr(args, "pulse_ms", None) is not None:
+        args.pulse_seconds = args.pulse_ms / 1000
     if args.mode == "deploy" and not 1 <= args.motor_limit <= 255:
         parser.error("Expected motor limit in 1..255")
 
@@ -363,7 +390,19 @@ def main():
                          gain=getattr(args, "gain", None), controller=getattr(args, "module", None),
                          bearing=getattr(args, "bearing", None), units=getattr(args, "units", None),
                          pulse_seconds=getattr(args, "pulse_seconds", None)))
-        run_body(connected(toy), args, trace, step)
+        try:
+            run_body(connected(toy), args, trace, step)
+        except BaseException as exc:
+            emit(trace, dict(event="failure", error=type(exc).__name__))
+            raise
+        else:
+            emit(trace, dict(event="finished"))
+        finally:
+            try:
+                from sphero.operation import review
+                print(json.dumps(review(args.out), indent=2))
+            except Exception as exc:
+                print("Body review incomplete. Replay the recording:", exc, file=sys.stderr)
 
 
 if __name__ == "__main__":

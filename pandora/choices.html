@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who chose the seventh roll? · Pandora</title>
+<link rel="stylesheet" href="/light.css"><link rel="stylesheet" href="/choices.css">
+<script src="/pyro.js"></script>
+<body>
+<header><a class="cc-home" href="/">← Pandora</a><small>Physical replay · Motors offline</small></header>
+<h1>Who chose the seventh roll?</h1>
+<p id="lead">You gave Pandora a reason to explore. Here’s how one decision reached the floor.</p>
+<main id="lab">
+<section id="stage" class="plate">
+<div class="line"><small>Choose a trial</small><div id="steps"></div></div>
+<canvas id="loop" width="1000" height="505" aria-label="Astra provided the rules, Pandora chose an action, T1 returned light readings to Pandora."></canvas>
+<div class="line"><label><input id="signal" type="checkbox" checked> Learning progress</label><strong id="answer" aria-live="polite"></strong></div>
+<p id="why"></p>
+<div id="scores"></div>
+<p id="caption">Higher scores win. Switch off learning progress to compare the same history with the reward removed.</p>
+</section>
+<aside>
+<section class="plate">
+<small id="record"></small>
+<h2 id="observed"></h2>
+<canvas id="plot" width="700" height="270" aria-label="Ambient light over time in the actual recording"></canvas>
+<div class="line"><input type="range" id="frame" min="0" max="47" value="36" aria-label="Inspect a reading"><output id="reading"></output></div>
+<p id="measured"></p>
+<a id="link">Open recording →</a>
+</section>
+<section class="plate">
+<small>Division of work</small>
+<h2>Who did what?</h2>
+<h3>You · The goal</h3>
+<p>You chose exploration as the first want, cleared the floor and supervised seven choices.</p>
+<h3>Astra · The experiment</h3>
+<p>I wrote the learning rule and the interface to T1. I provided three possible actions, set the limits, started the series and checked the recordings. The software handled stops between trials.</p>
+<h3>Pandora · The choice</h3>
+<p>Her local hive picked forward as the opening and a learning rate of ½. Then a compiled circuit on the computer scored each option. The hive didn’t issue a fresh instruction for each roll.</p>
+<p>The circuit compared two earlier forecasts against the same new light readings. If the newer forecast did better, that action gained interest. A separate allowance favoured less tried actions.</p>
+<h3>T1 · The experience</h3>
+<p>The host translated forward and left into device headings and capped rolls at 20 units. Waiting sent no drive command. T1 supplied the measurements over Bluetooth.</p>
+<p>Light shaped the forecasts. Motion and battery readings helped the host check the run. Compass, impacts and the original BOLT pilot played no part in choosing.</p>
+</section>
+<section class="plate"><small>Experiment journal · 14 Dec 2026</small>
+<h2>One decision changed</h2>
+<p>The first six choices also occurred in the comparison. Before choice seven, every option had been tried twice. Removing progress left a tie, which the menu resolved in favour of waiting.</p>
+<p>The actual roll produced a large change in light. It happened after the decision. There is no measurement of what the light would have done if T1 had waited.</p>
+<a href="/light">Try the virtual experiment →</a></section>
+</aside>
+</main><script type="module" src="/choices.mjs"></script>
+<script src="/pin.js" data-pin="#stage"></script></body></html>

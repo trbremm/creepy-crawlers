@@ -1,0 +1,4 @@
+## 2026-12-11 21:53 — Biped delayed satisfaction and acquired memory transplant
+
+
+Prediction before training. A target that is briefly available can reward fast accurate passage through its center. Two histories with early versus late target availability should leave different pace writes. In the exam all environmental conditions including available target and start state will be identical across transplants. Swap only acquired writes; on the same body the donor gait should follow. Check presence of benefit in each training environment, wall-clock shifted reinforcement, erased eligibility, reversal and silent sockets. Use three school seeds and report all. Use the existing sagittal walker and frozen motion layers. Mark outcome preference, cue representation, exploration and the motor port explicitly.

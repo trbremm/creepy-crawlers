@@ -63,6 +63,7 @@ class Eye {   // vision/stack.Stack at density 1, run as a mirror pair
     const e = this.e, o2 = [new Float64Array(NOM), new Float64Array(NOM)];
     for (let r = 0; r < 2; r++) {
       const x = r === 0 ? b : this.mi.map(i => b[i]), h = this.h[r]; this.W.mul(h, this.tmp);
+        globalThis.HyperBench?.eye(h,this.tmp,e);
       for (let k = 0; k < e.n; k++) { const dr = x[e.col[k]] * e.gin[k] + e.bias[k]; h[k] = (1 - AL) * h[k] + AL * Math.tanh(e.A[k] * h[k] + this.tmp[k] + dr); }
       for (let k = 0; k < NOM; k++) o2[r][k] = e.c;
       for (let k = 0; k < e.n; k++) o2[r][e.col[k]] += h[k] * e.ro[k];
@@ -97,20 +98,14 @@ class Brain {
     this.eH = new Eye(S.eye, ge); this.eV = new Eye(S.eye, ge);
     if (cal === 'norm') { const nc = window.FLY_NORM.seeds[seed][m]; this.eH = new NormEye(this.eH, nc); this.eV = new NormEye(this.eV, nc); }   // sleep probe (fly/export_calib.py): eye scaled to a unit arrow, adders matched to their own 1x response
     this.B = brake ? new Brake(S, m, adder === 'exact', ga) : null; this.sc = [0, 0];
-    // field adders: the five-adder flight board as compiled from the shelf (volumes/toys.json -> compiled/flight.js, run by
-    // ../style/volumes.js); rebuilt by CI when the shelf parts change. The brake keeps the 16-point shelf adder.
-    this.board = adder === 'field' ? Volumes.board(window.VOLUME_BOARDS['fly/flight'], seed + '/' + m) : null;
-    this.A = this.board ? NAMES.map(n => this.board.cells[n]) : NAMES.map(() => adder === 'exact' ? new Exact() : new Adder(S.adder[m], AL, ga));
-    this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
+    const FA = adder === 'field' ? window.FLY_FIELD.seeds[seed][m] : null;   // field adders (fly/export_field.py; log 2026-12-09 integration): the board's 5 adders; the brake keeps the shelf adder
+    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : FA ? new Adder(FA, AL) : new Adder(S.adder[m], AL, ga)); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
   call(fly, fruit) {
     const s = senses(fly, fruit), o = this.o, sc = (v, g) => [g * v[0], g * v[1]]; this.s = s;
     const eyeIn = this.B ? sc(this.sc, 0.5) : this.eh;
     const ins = [[sc(eyeIn, W.GE), sc(s.flow, -W.GF)], [o[0], sc(s.tilt, -1)], [o[1], sc(s.halt, -W.GH)], [[W.GZ * this.ev[1], 0], [-W.GV * s.vz, 0]], [[W.GY * this.eh[1], 0], [-W.GR * s.r, 0]]];
     if (this.B) ins[3][0] = turnA(ins[3][0], this.B.u);
-    if (this.board) {   // raw senses in: the wiring gains, half-turns and the brake's twist live in the board (volumes/boards/fly_toy.json)
-      const r = this.board.step({eye: eyeIn, flow: s.flow, tilt: s.tilt, halt: s.halt, eyeH: this.eh, eyeV: this.ev, vz: s.vz, yawRate: s.r, u: this.B ? this.B.u : [1, 0]});
-      this.o = NAMES.map(n => r[n]); }
-    else this.o = this.A.map((a, i) => a.step(ins[i][0], ins[i][1]).slice());
+    this.o = this.A.map((a, i) => a.step(ins[i][0], ins[i][1]).slice());
     if (this.B) this.sc = this.B.step(s, this.eh, Math.hypot(fruit[0] - fly.p[0], fruit[1] - fly.p[1], fruit[2] - fly.p[2]));
     this.eh = this.eH.step(s.bh); this.ev = this.eV.step(s.bv);
     const O = this.o, cz = Math.max(fly.R[2][2], 0.3), cl = (x, a, b) => Math.max(a, Math.min(b, x));

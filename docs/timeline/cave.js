@@ -26,7 +26,7 @@ const buttons=stops.map(([date,title],i)=>{
     buttons[next].focus()
     select(next)
   }
-  $('#dates').append(button)
+  $('nav').append(button)
   return button
 })
 function select(i){
@@ -37,12 +37,8 @@ function select(i){
   $('time').textContent=day+' December   ·   '+(i+1)+' of '+stops.length
   $('h2').textContent=title
   $('#story').textContent=story
-  // Keep the crossing readable while the interactive version is on its own branch.
-  const pending=day===14 && !window.CC_PAGES?.pages.some(p=>p.path===url)
-  $('#visit').href=pending
-    ? 'https://github.com/trbremm/creepy-crawlers/blob/fa0b6b814c4ba8df4a3ac097b97c0f6a94aac96b/volumes/RELATIONS.md'
-    : '../'+url
-  $('#visit').textContent=(pending?'Read the crossing experiment':action)+' ↗'
+  $('#visit').href='../'+url
+  $('#visit').textContent=action+' ↗'
   $('#source').href='../journal/#d'+stamp
   wall.setAttribute('aria-label',title+'. A painted cave wall with a moth following the light.')
   buttons.forEach((b,j)=>j===i?b.setAttribute('aria-current','date'):b.removeAttribute('aria-current'))
@@ -56,6 +52,38 @@ function repaint(){
   CaveArt.paint(rock,day)
   draw(performance.now())
 }
+// An independent light-sensitive surface under the moving lamp.
+const cols=17, rows=9, loads=new Float64Array(cols*rows)
+const grid=Array.from(loads,(_,i)=>({x:(i%cols)*.32,y:Math.floor(i/cols)*.32,z:0}))
+let exposure=0, warmth=null
+function illuminate(){
+  for(let i=0;i<loads.length;i++){
+    const dx=(i%cols)/(cols-1)-light.x,dy=Math.floor(i/cols)/(rows-1)-light.y
+    loads[i]=Math.exp(-90*dx*dx-28*dy*dy)
+  }
+  warmth=HyperBench.sites(wall,loads,()=>grid)
+}
+function afterglow(w,h){
+  if(!warmth)return
+  ctx.save()
+  ctx.globalCompositeOperation='screen'
+  ctx.scale(w/(cols-1),h/(rows-1))
+  for(let i=0;i<warmth.length;i++){
+    if(warmth[i]<.0002)continue
+    const x=i%cols,y=Math.floor(i/cols)
+    const glow=ctx.createRadialGradient(x,y,0,x,y,1.65)
+    glow.addColorStop(0,'rgba(255,154,56,'+warmth[i]*7+')')
+    glow.addColorStop(1,'rgba(255,154,56,0)')
+    ctx.fillStyle=glow
+    ctx.fillRect(x-1.65,y-1.65,3.3,3.3)
+  }
+  ctx.restore()
+}
+$('[data-material]').addEventListener('materialclear',()=>{
+  warmth=null
+  exposure=0
+  if(paused)draw(performance.now())
+})
 function draw(now){
   cancelAnimationFrame(frame)
   const dt=Math.max(0,Math.min(.06,(now-last)/1000))
@@ -63,6 +91,11 @@ function draw(now){
   const w=wall.width,h=wall.height
   const t=paused?0:now/1000
   ctx.drawImage(rock,0,0)
+  if(!paused){
+    exposure+=dt
+    while(exposure>=.02){illuminate();exposure-=.02}
+  }
+  afterglow(w,h)
   const radius=Math.max(h*.97,w*.48)*(1+.012*Math.sin(5*t))
   const glow=ctx.createRadialGradient(w*light.x,h*light.y,0,w*light.x,h*light.y,radius)
   glow.addColorStop(0,'#ffda8544')
@@ -102,7 +135,7 @@ function draw(now){
 function aim(x,y){
   light.x=Math.max(.06,Math.min(.94,x))
   light.y=Math.max(.12,Math.min(.88,y))
-  if(paused){Object.assign(moth,light);draw(performance.now())}
+  if(paused){illuminate();Object.assign(moth,light);draw(performance.now())}
 }
 function point(e){
   const r=wall.getBoundingClientRect()

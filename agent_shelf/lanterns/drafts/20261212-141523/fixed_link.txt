@@ -1,0 +1,7 @@
+```python
+def link(delta, seams):
+    dr, dc = delta
+    if seams % 2 == 1:
+        dr = -dr
+    return (dr, dc)
+```

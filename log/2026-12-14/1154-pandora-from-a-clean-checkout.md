@@ -24,3 +24,4 @@ bundled browser was absent, so used the installed Chrome channel.
 The check measures discovery and handoff, not whether every experiment runs.
 Next, review the uncommitted tools and their inputs before distributing.
 Recheck workflow coverage and an actual board from a release clone.
+

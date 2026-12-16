@@ -1,0 +1,3 @@
+## 2026-12-11 23:42 — Live placement changes bend but all objects slip
+
+All 88 live episodes lost the object, with no final contact or launches. Conditioning placement changed the first bend in 36/44 pairs and the largest command difference over the full trajectory was 0.5603. The four largest initial differences included fresh16 seed 2 at the top. In the 12 distinct checkpoint/fixture combinations, fresh live capacitors held 0/12 and the steady reference field held 7/12. The all-slip floor limits inference about a viable live grip. Preconditioning was sensory only and the pressure adapter used the moving cylinder and arm taxel geometry. See energy/bolt_live_grip.py and docs/energy/results/bolt_live_grip{,_controls}_20261211.json.

@@ -1,0 +1,13 @@
+```python
+def twins(maps, pair, delta, seams):
+    def walk(grid, pos, delta):
+        return grid[pos[0] + delta[0], pos[1] + delta[1]] if pos[0] + delta[0] < len(grid) and pos[1] + delta[1] < len(grid[0]) else pos
+    
+    x1, y1 = pair[0]
+    x2, y2 = pair[1]
+    
+    new_pos1 = walk(maps[0], (x1, y1), delta)
+    new_pos2 = walk(maps[1], (x2, y2), delta)
+    
+    return (new_pos1, new_pos2)
+```

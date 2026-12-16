@@ -38,14 +38,15 @@ function drawTree(replay, offset, title) {
 function draw() {
   pen.ground(board.width, board.height);
   const replay = modelChoice.value === "school" ? routerSchoolReplay : routerReplay;
-  const views = {
-    field: [routerFieldReplay.unpaired, routerFieldReplay.radial, "Unpaired", "Radial"],
-    direction: [routerDirectionReplay.directional, routerDirectionReplay.radial, "Directional", "Radial"],
-  };
-  const [left, right, leftTitle, rightTitle] =
-    views[modelChoice.value] ?? [replay.hyp, replay.flat, "Curved", "Flat"];
+  const directional = modelChoice.value === "direction";
+  const left = directional ? routerDirectionReplay.directional : replay.hyp;
+  const right = directional ? routerDirectionReplay.radial : replay.flat;
+  const leftTitle = directional ? "Directional" : "Curved";
+  const rightTitle = directional ? "Radial" : "Flat";
   const leftLit = drawTree(left, 160, leftTitle);
   const rightLit = drawTree(right, 480, rightTitle);
+  HyperReceiver.sample(()=>[left,right].flatMap(tree=>tree.points.map((_,i)=>(tree.traces[+startAddress.value][+targetAddress.value][tickIndex]>>>i)&1)),
+    ()=>[left,right].flatMap((tree,side)=>tree.points.map(([x,y])=>({x,y,z:2*side}))));
   status.textContent = `Tick ${tickIndex}. ${leftTitle} leaves lit: ${leftLit}. ${rightTitle} leaves lit: ${rightLit}.`;
   advance.disabled = tickIndex === left.traces[0][0].length - 1;
 }
@@ -64,13 +65,4 @@ advance.addEventListener("click", () => {
   draw();
 });
 targetAddress.value = "2";
-
-function showLinkedReplay() {
-  if (location.hash === "#field-transfer") {
-    modelChoice.value = "field";
-  }
-  restart();
-}
-
-window.addEventListener("hashchange", showLinkedReplay);
-showLinkedReplay();
+draw();

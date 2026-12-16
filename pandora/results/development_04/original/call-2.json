@@ -1,0 +1,32 @@
+{
+  "role": "Convert each backlog history to two pending outputs in time order. A request seeking help counts as pending. A resolved request does not.",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. amber raises a request. blue resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"histories\": {\"amber\": [\"seeking help\", \"seeking help\"], \"blue\": [\"resolved\", \"resolved\"]}, \"feedback\": null}",
+  "limit": 110,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "amber": {
+        "type": "array",
+        "items": {
+          "type": "boolean"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "blue": {
+        "type": "array",
+        "items": {
+          "type": "boolean"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "amber",
+      "blue"
+    ],
+    "additionalProperties": false
+  },
+  "raw": "{\n  \"amber\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tfalse,\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tfalse\n  ],\n  \"blue\": [\n   \t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttrue,\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttrue\n  ]\n}"
+}

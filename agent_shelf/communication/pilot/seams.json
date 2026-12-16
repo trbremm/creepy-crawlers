@@ -1,0 +1,197 @@
+{
+  "research/sender>reader": {
+    "template": "shared",
+    "hint": "observation",
+    "sham": "D",
+    "omissions": {
+      "prediction": 3,
+      "observation": 6
+    },
+    "validation": {
+      "D": {
+        "n": 1,
+        "correct": 1,
+        "accuracy": 0.25,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "tokens": 290,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.0034482758620689655
+      },
+      "shared": {
+        "n": 1,
+        "correct": 3,
+        "accuracy": 0.75,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "tokens": 319,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.009404388714733543
+      },
+      "duplicate": {
+        "n": 1,
+        "correct": 2,
+        "accuracy": 0.5,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "tokens": 234,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.008547008547008548
+      }
+    }
+  },
+  "review/sender>reader": {
+    "template": "D",
+    "hint": "trace",
+    "sham": "shared",
+    "omissions": {
+      "trace": 6,
+      "claim": 1
+    },
+    "validation": {
+      "D": {
+        "n": 1,
+        "correct": 2,
+        "accuracy": 0.5,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "tokens": 283,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.007067137809187279
+      },
+      "shared": {
+        "n": 1,
+        "correct": 1,
+        "accuracy": 0.25,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "tokens": 312,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.003205128205128205
+      },
+      "duplicate": {
+        "n": 1,
+        "correct": 1,
+        "accuracy": 0.25,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "tokens": 224,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.004464285714285714
+      }
+    }
+  },
+  "timing/sender>reader": {
+    "template": "duplicate",
+    "hint": "after",
+    "sham": "duplicate",
+    "omissions": {
+      "after": 6,
+      "before": 5
+    },
+    "validation": {
+      "D": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tokens": 300,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.0
+      },
+      "shared": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tokens": 314,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.0
+      },
+      "duplicate": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "all_numbers_visible": 1,
+        "recoveries": 0,
+        "recovery_net": 0,
+        "by_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tokens": 229,
+        "both_values": 0,
+        "calls": 3,
+        "per_cost": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "request": "Let's do that. Birth a thousand Frankenbolts with microscopic differences in their initial deformation and see if experience can reshape their preferences. Run it.",
+  "operation": "pandora/births.py",
+  "gene": {
+    "format": "t1-ring-pair-v1",
+    "founder": {
+      "format": "frankenbolt-whole-v1",
+      "founder": "curious-t1.json",
+      "afferent_gain": 0.16,
+      "feedback_gain": 0.07,
+      "expression_gain": 0.85
+    },
+    "part": "bit_ring_b4_s2",
+    "axes": [
+      "vx",
+      "vy"
+    ],
+    "slices": 6,
+    "write_scale": 0.05,
+    "read_scale": 1.0
+  },
+  "brain": "4769ef0f135127905bd3f7e84204bbd65ffaba7e522f968eedcc8da8c888945b",
+  "births": 1000,
+  "seed": 16122026,
+  "epsilon": 1e-06
+}

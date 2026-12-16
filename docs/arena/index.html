@@ -71,6 +71,8 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <section class="band">
@@ -80,6 +82,7 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
   <div class="stage">
     <div class="fig" id="fig"><canvas id="arena" tabindex="0" aria-label="The arena from above: each bug is a coloured line with legs, food is small dots. Click a bug to watch it in the glossary."></canvas></div>
     <div class="side">
+      <div data-material="Walking clocks">Watch the clocks across the whole arena.</div>
       <div class="kpis" aria-live="off">
         <div class="kpi">Generation<b id="kGen">0</b><div class="prog"><i id="kProg"></i></div></div>
         <div class="kpi">Best this season<b id="kBest">0</b></div>
@@ -177,7 +180,18 @@ function tick() { if (I.step()) onSeasonEnd(); }
 
 $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').classList.toggle('on', playing); $('play').setAttribute('aria-pressed', playing); };
 document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { speed = +b.dataset.sp; document.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b)); });
-$('skip').onclick = () => { const g = I.gen, t0 = performance.now(); while (I.gen === g && performance.now() - t0 < 20000) I.step(); onSeasonEnd(); };
+$('skip').onclick = () => {
+  // Long material runs yield between batches so the stage remains interactive.
+  const island = I, generation = I.gen;
+  $('skip').disabled = true;
+  function batch() {
+    const start = performance.now();
+    while (I === island && I.gen === generation && performance.now()-start < 24) tick();
+    if (I === island && I.gen === generation) requestAnimationFrame(batch);
+    else $('skip').disabled = false;
+  }
+  batch();
+};
 $('reset').onclick = newRun;
 
 // ---------- the arena: fast glyphs ----------

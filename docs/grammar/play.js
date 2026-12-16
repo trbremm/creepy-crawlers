@@ -20,6 +20,7 @@ function draw(result) {
   label('Answer',688,36,19,'right')
   P.thread([30,51],[690,51],{sag:2})
   if(!result) {
+    HyperReceiver.sample(null)
     label('A branch is missing',360,215,30)
     label('Restore its part or grow another tree.',360,250,19)
     return
@@ -54,6 +55,7 @@ function draw(result) {
 function step() {
   if(!live) return
   const result=live.step(frame)
+  HyperReceiver.sample(()=>result.trace.map(t=>t.before===t.after?-1:1));
   const last=result.trace.at(-1)
   const part=stock.parts.find(p=>p.id===last.id)
   $('state').textContent=part?.states?'State '+last.after+' of 0–'+(part.states-1):''
@@ -257,3 +259,4 @@ action('download',()=>{
   setTimeout(()=>URL.revokeObjectURL(url),2000)
 })
 loadSample(location.hash==='#silence'?samples.length:1)
+

@@ -150,7 +150,7 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     };
   }
 
-  function step(next = command, { surfaceDrag = 0, surfaceAcceleration = [0, 0] } = {}) {
+  function step(next = command, { surfaceDrag = 0, surfaceAcceleration = [0, 0], restrained = false } = {}, sample = true) {
     if (!Number.isFinite(next?.speed) || !Number.isFinite(next?.heading)) {
       throw new TypeError('Expected a command with finite speed and heading');
     }
@@ -160,6 +160,7 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     if (!finitePair(surfaceAcceleration)) throw new TypeError('Expected finite surface acceleration');
     command = { speed: clamp(next.speed, 0, config.maxSpeed), heading: next.heading };
     robot.velocity = freeRollVelocity(robot.velocity, command, config, surfaceDrag, surfaceAcceleration);
+    if (restrained) robot.velocity = [0, 0];
     let remaining = config.dt;
     let impacts = 0;
     while (remaining > EPS) {
@@ -203,7 +204,7 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     }
     tick++;
     if (tick % config.observeEvery === 0) observation = observe();
-    return latest();
+    if (sample) return latest();
   }
 
   function latest() {
@@ -218,14 +219,19 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     };
   }
 
-  return { config: Object.freeze(config), observe: latest, step, snapshot,
+  function interval(next, surface, ticks) {
+    if (!Number.isSafeInteger(ticks) || ticks < 1) throw Error('Invalid interval');
+    for (let k=0; k<ticks; k++) step(next, surface, false);
+    return latest();
+  }
+  return { config: Object.freeze(config), observe: latest, step, interval, snapshot,
     contactCount: kind => counts.get(kind) ?? 0, events: () => structuredClone(events) };
 }
 
 export const TARGET_MODES = Object.freeze({ still: 0, approaching: -0.24, receding: 0.24 });
 
 export function makeBumpTrial({ mode = 'still', speed = 0.62, heading = 0,
-                                parameters = {}, seed = 11, targetSpeed = 0.24 } = {}) {
+                                parameters = {}, seed = 11, targetSpeed = 0.24, floor = null } = {}) {
   if (!Object.hasOwn(TARGET_MODES, mode) || !Number.isFinite(targetSpeed) || targetSpeed < 0 ||
       !Number.isFinite(speed) || speed < 0 || !Number.isFinite(heading)) {
     throw new RangeError('Choose a target mode, valid speed and heading');
@@ -237,11 +243,12 @@ export function makeBumpTrial({ mode = 'still', speed = 0.62, heading = 0,
   const contactX = station[0] - settings.radius - radius;
   const command = { speed, heading };
   const straight = createTwin({ parameters, start });
+  const surface = floor?.(straight);
   const steps = Math.ceil(8 / settings.dt);
   let impactTime = 0;
   for (let i = 0; i < steps; i++) {
     const previous = straight.snapshot().robot.position[0];
-    straight.step({ speed, heading: 0 });
+    straight.step({ speed, heading: 0 }, surface?.());
     const next = straight.snapshot().robot.position[0];
     if (next >= contactX && previous < contactX) {
       impactTime = (i + (contactX - previous) / (next - previous)) * settings.dt;
@@ -258,18 +265,19 @@ export function makeBumpTrial({ mode = 'still', speed = 0.62, heading = 0,
   return { mode, command, options: { parameters, seed, start, target: { position, velocity: [vx, 0], radius } } };
 }
 
-export function record(trial, controller = () => trial.command, seconds = 4) {
+export function record(trial, controller = () => trial.command, seconds = 4, floor = null) {
   if (typeof controller !== 'function' || !(seconds > 0) || !Number.isFinite(seconds)) {
     throw new TypeError('Expected a controller function and a positive duration');
   }
   const world = createTwin(trial.options);
+  const surface = floor?.(world);
   const { dt, observeEvery } = world.config;
   const observationCount = Math.round(seconds / (dt * observeEvery));
   const telemetry = [world.observe()];
   const poses = [world.snapshot()];
   for (let frame = 0; frame < observationCount; frame++) {
     const command = controller(world.observe(), frame);
-    for (let tick = 0; tick < observeEvery; tick++) world.step(command);
+    for (let tick = 0; tick < observeEvery; tick++) world.step(command, surface?.());
     telemetry.push(world.observe());
     poses.push(world.snapshot());
   }

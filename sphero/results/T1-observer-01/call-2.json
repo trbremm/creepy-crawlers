@@ -1,0 +1,7 @@
+{
+  "role": "Convert the two records to JSON arrays of booleans. Each seeking help means true. Each resolved means false. Keep the two times in order.",
+  "prompt": "drive: seeking help, seeking help. travel: resolved, resolved",
+  "limit": 50,
+  "grammar": "root ::= \"{\\\"drive\\\": [\" flag \", \" flag \"], \\\"travel\\\": [\" flag \", \" flag \"]}\"\nflag ::= \"true\" | \"false\"",
+  "raw": "{\"drive\": [true, true], \"travel\": [false, false]}"
+}

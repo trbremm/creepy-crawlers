@@ -1,0 +1,5 @@
+## 2026-12-12 13:04 — Prediction for the research body workflow
+
+A failed score can mean opposite things to the same team depending on the owner's question. I expect the first loss of information at the handoff from the brief to the next action. Preserve what the owner wants to see or decide and where the team should stop. A rival explanation is that the handoff is clear but standing autonomy or reporting instructions override it.
+
+Manual walkthrough on fixed evidence, no independent sessions. Use the December 1 offset sweep for “show me” and “is it repeatable?”, December 5 for an explicit cancellation condition, and the rhythm fly for a learned replacement request. Then switch intent midstream and try a real negative result with no interesting surprise. Reject the guidance if the two sweep briefs produce the same action, an explicit stop or qualification is lost, a sketch creates duties, or a negative result requires a silver lining. Check the source instructions for contradictions. This cannot establish how the owner experiences a session.

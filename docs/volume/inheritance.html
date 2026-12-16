@@ -26,10 +26,11 @@ a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}
 </style><link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head><body>
+
 <style>
 body{color-scheme:light}header{margin-bottom:16px}h1{font-size:clamp(34px,4.4vw,55px)}
-#animals{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-#animals button[aria-pressed=true]{background:#67371d;color:#fff4d8}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+nav button[aria-pressed=true]{background:#67371d;color:#fff4d8}
 canvas{aspect-ratio:720/550;touch-action:none;cursor:crosshair}
 figure{top:8px}aside{padding:0}article{margin-top:16px}
 #hint{font:20px/1.35 Georgia;margin:12px 0 16px}
@@ -41,7 +42,7 @@ figure{top:8px}aside{padding:0}article{margin-top:16px}
 #stats{display:flex;justify-content:space-between;margin:9px 0}
 #tip{font-size:15px}#legend{font-size:14px;margin:9px 0;color:#6b482d}
 @media(min-width:851px){section{grid-template-columns:minmax(0,1fr) 320px}figure{max-width:calc((100vh - 135px)*1.31)}}
-@media(max-width:600px){#animals button{font-size:14px;padding:7px 10px}main{width:95%}#clock{font-size:12px}#legend{font-size:13px}}
+@media(max-width:600px){nav button{font-size:14px;padding:7px 10px}main{width:95%}#clock{font-size:12px}#legend{font-size:13px}}
 </style>
 
 <style>
@@ -53,7 +54,7 @@ figure{top:8px}aside{padding:0}article{margin-top:16px}
 </style>
 <main><header><div><small>Research lead &nbsp; / &nbsp; 95 &nbsp; · &nbsp; Inherited learning</small>
 <h1>Two speeds of forgetting</h1></div><a href="habitats.html">The first senses ↗</a></header>
-<div id="animals" aria-label="Animal"><button id="pond">Pond · Hydra</button><button id="sea">Open sea · worm larva</button></div>
+<nav aria-label="Animal"><button id="pond">Pond · Hydra</button><button id="sea">Open sea · worm larva</button></nav>
 <section>
 <div><figure id="stage">
 <canvas width="1440" height="1100" aria-label="Tap the polyp or set the direction of sunlight around the larva"></canvas>
@@ -61,7 +62,8 @@ figure{top:8px}aside{padding:0}article{margin-top:16px}
 <button id="step">Step</button><button id="reset">Newborn</button><output id="clock"></output></footer>
 </figure></div>
 
-<aside><h2 id="title"></h2>
+<aside>
+<div data-material="Inherited strip">Dim the light. Clearing the strip leaves learned sensitivity intact.</div><h2 id="title"></h2>
 <p id="practice"></p><output id="fuel"></output>
 <div class="row"><button id="faint"></button><button id="forget">Forget</button></div>
 <p id="gain"></p>
@@ -81,6 +83,7 @@ figure{top:8px}aside{padding:0}article{margin-top:16px}
 <details><summary>Models and sources</summary><p id="biology"></p>
 <p>We supplied twelve cells, the possible learning operations, body mechanics and energy costs. These experiments test simulated survival. They cannot establish how real animals learn.</p></details></article></aside>
 </section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script src="../style/pyro.js"></script><script src="body-kernel.js"></script>
 <script src="habitats.js"></script><script src="habitat_genes.js"></script>
 <script src="seasons.js"></script><script src="learning_genes.js"></script>

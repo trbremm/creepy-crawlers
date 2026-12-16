@@ -4,12 +4,13 @@
 (function (root) {
   class Ring {
     constructor(d, rule) { this.d = d; this.r = rule; this.C = d.gin.length / d.n; this.h = new Float64Array(d.n); this.s = new Float64Array(d.n * this.C); }
-    reset() { this.h.fill(0); this.s.fill(0); }
+    reset() { globalThis.HyperBench?.forget(this); this.h.fill(0); this.s.fill(0); }
     step(x) {            // x[col][kind] -> read-outs [N]
       const d = this.d, r = this.r, C = this.C, h = this.h, n = d.n, u = new Float64Array(n), hn = new Float64Array(n);
+      const extra = globalThis.HyperBench?.ring(this,h,d);
       for (let k = 0; k < d.I.length; k++) u[d.I[k]] += d.w[k] * h[d.J[k]];
       for (let i = 0; i < n; i++) {
-        const xi = x[d.col[i]]; let drive = d.bias[i];
+        const xi = x[d.col[i]]; let drive = d.bias[i] + (extra ? extra[i] : 0);
         for (let c = 0; c < C; c++) drive += xi[c] * d.gin[i * C + c] * (1 + Math.tanh(this.s[i * C + c]));
         hn[i] = (1 - d.alpha[i]) * h[i] + d.alpha[i] * Math.tanh(d.A * h[i] + u[i] + drive);
         const post = (hn[i] + 1) / 2;

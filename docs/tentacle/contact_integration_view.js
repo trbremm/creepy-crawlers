@@ -19,6 +19,7 @@ function drawGame(data) {
   const games = data.runs.filter(run => run.seed === Number(controls.seed.value) &&
     String(run.dropout) === controls.dropout.value);
   const x = frame("Live four-arm feeding", 1200);
+  HyperReceiver.sample(()=>HyperReceiver.normalize(games.map(run=>HyperReceiver.peak(run.samples.map(s=>s.clash)))));
   const measures = [
     {key:"clash", title:"Time in arm contact", baseline:119},
     {key:"pulses", title:"Reflex pulses", baseline:220},
@@ -37,6 +38,8 @@ function drawGame(data) {
 
 function drawFixture(data) {
   const trial = data.fixtures[controls.scene.value];
+  HyperReceiver.sample(()=>HyperReceiver.normalize(trial.trace[0].touch.map((_,i)=>
+    HyperReceiver.peak(trial.trace.map(row=>row.touch[i])))));
   const gap = trial.scene === "gap_release";
   const x = frame("Middle hinge contact and charge", trial.trace.length - 1);
   const touchPeak = Math.max(1, ...trial.trace.map(row => Math.abs(row.touch[1])));

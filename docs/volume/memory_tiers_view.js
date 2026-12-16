@@ -10,6 +10,7 @@ function draw(data) {
   const relay = density.delays[Number(controls.relay.value)];
   const layout = controls.layout.value;
   const lengths = data.layouts[layout];
+  HyperReceiver.sample(()=>[density.fast.example,density.gated_bit.example,...lengths.map((n,i)=>lengths.indexOf(n)===i?relay.example[n]:relay.extra_24_example)].map(a=>HyperReceiver.peak(a)));
   const colours = ["ember", "sea", "plum"];
   pen.ground(canvas.width, canvas.height, 14);
 

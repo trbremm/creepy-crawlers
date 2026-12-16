@@ -21,3 +21,4 @@ screens at 390 and 1100 and pulled the spider's upper legs further into
 frame. To repeat, serve docs/ with python -m http.server --directory docs,
 open /timeline/#9, aim left, then choose each day and follow the links.
 These are illustrations of earlier work. No new training or release.
+

@@ -1,0 +1,14 @@
+## 2026-12-12 10:43 — Prediction for repositioning the future support palm
+
+The initialized tripod's hand landmark sat 32 mm from the knee midpoint. Direct interpolation from the quiet tuck only moved that landmark from 108 to 97 mm out while its rear support was disappearing. Ask whether a future support hand can relocate inward while the other palm is available. The animal can sense palm pressure and neighboring load. It needs to preserve support and should come to want to release the planted palm for the few ticks needed to place it nearer the center.
+
+Use the same toddler, floor and actuator limits. Solve the narrow four-contact target by adducting the future support shoulder 12°, keeping both rears and the other palm in the wide posture, then aligning the future support palm's contact height by shoulder pitch. Compare straight interpolation from the wide tuck, a staged trial that briefly flexes the moving shoulder and elbow while rolling the trunk slightly toward the other palm before finishing adduction, and a direct interpolation with only the moving palm's contact friction lowered to .03. Verify the effective contact coefficient and record saturation of the moving shoulder roll motor. Use seeds 11, 29 and 47 in both physical directions. Leave the opposite hand grounded, score both actual palm height and hand position relative to the knee midpoint, and retain the same scoring for unexpected floor touches.
+
+The mechanical pass condition is to finish at least 40 mm inward and within 25 mm of the new hand landmark's static target, with all four contacts carrying more than 1% body weight during at least 80% of the final samples and no unintended floor contact. The other hand must not lift or lose load and the body must stay within the previous drop and tilt limits. Predict the staged or low-friction arm moves the hand farther inward than the direct arm. Effective low friction with no improvement and repeated shoulder saturation would shift attention from contact friction toward motor authority or geometry. Finishing the inward placement would justify handing off the next palm release to an independent experiment.
+
+The timed targets and calculated static preload supply a reference behind the existing local N m torque ports. The low-friction pad comparator is a diagnostic contact perturbation. Retire the reference after a learned or geometric movement places the hand using available touch and proprioception on fresh matched cases.
+
+The initial static construction could not close the floor gap with a 12° adducted shoulder at the original 45° elbow angle. No live trials had run. For the repeat, try the fixed 40°, 35°, 30° and 25° elbow values in order and use the smallest extension that closes the gap. This gives every live arm the same narrow static goal.
+
+Run `python biped/toddler_palm_reposition_probe.py --out biped/results/toddler_palm_reposition_20261212.json`.
+

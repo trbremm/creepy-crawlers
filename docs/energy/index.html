@@ -57,6 +57,7 @@ li.win::marker{content:'✓  '}li.fail::marker{content:'✗  '}li.mix::marker{co
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="The creature's brain drawn as balls (volumes) joined by threads. Stippling shows activity, a ring shows settling time. A nudge travels along the threads as a burnt glow and fades."></canvas></div>
     <div class="side">
+<div data-material="Energy ports">Try loading twice, waiting and reversing.</div><div data-receiver="Current port values in node order, including relative body activity."></div>
       <div class="row"><span>Creature</span><button data-c="fly" class="on">fruit fly</button><button data-c="biped">biped</button><button data-c="bug">seeing bug</button></div>
       <div class="row" id="mrow"><span>Density</span></div>
       <div class="row" id="srow"><span>Nudge</span></div>
@@ -71,6 +72,16 @@ li.win::marker{content:'✓  '}li.fail::marker{content:'✗  '}li.mix::marker{co
 <section class="band" style="padding-top:0">
 <div class="wrap">
   <h2>What was measured</h2>
+  <section id="bolt-evidence">
+    <h3>Two ways to remember disagreement</h3>
+    <p>The BOLT twin compares encoder and inertial motion. Its exact counter accepts three consecutive fresh mismatches and holds an event. A frozen effort field instead has a fading memory. In the archived screen, both crossed their comparison levels in all six slick streams and stayed quiet on the 24 other streams, across three cell seeds and three placements at 1×–3×. The comparator and packet alignment were handwritten; the field was not trained on these streams.</p>
+    <p>On synthetic controls, two high samples, a quiet sample, then two highs made all nine 1× field combinations cross the diagnostic level; the consecutive counter never triggered. After a reset, the exact event cleared while the field retained activity because it has no reset input. The field is not a replacement for the held latch.</p>
+    <p>A second analysis perturbed the field's own state during those recordings. A random direction contracted after ten fresh updates in every tested case, but a direction selected for maximum one-step growth still exceeded its starting size in 126 of 270 records at 1×. When the perturbation instead entered through the actual input port, its output effect faded by the tenth update in every 1×–3× record. These are local fixed-input measurements; the 270 records repeat 30 streams across nine seed/placement combinations, and the result does not establish a critical transition or an animal's awareness.</p>
+    <div class="row"><label for="bolt-evidence-case">Recording</label> <select id="bolt-evidence-case"><option value="normal_noisy_11">Normal floor, noisy</option><option value="slick_noisy_11">Slick floor, noisy</option><option value="brief">Three-sample burst</option><option value="separated">Separated bursts</option><option value="reset">Explicit reset</option></select></div>
+    <label for="bolt-evidence-tick">Recording tick</label><input id="bolt-evidence-tick" type="range" min="0" max="1" value="0">
+    <p><output aria-live="polite">Loading recordings…</output></p>
+    <p class="note">A single frozen field seed at one 1× placement is shown. The first two cases are recorded BOLT twin streams; the others are synthetic controls. This is fixed-input replay, not live animal behavior or a criticality claim.</p>
+  </section>
   <section id="skin-budget">
     <section id="relay-recovery">
       <h3>Where is the filled part of the relay?</h3>
@@ -232,12 +243,14 @@ li.win::marker{content:'✓  '}li.fail::marker{content:'✗  '}li.mix::marker{co
 </div>
 </section>
 
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="energy_data.js"></script>
 <script src="text.js"></script>
 <script src="page.js"></script>
 <script src="leakage.js"></script>
 <script src="pruning.js"></script>
+<script src="bolt_effort_view.js"></script>
 <script src="../style/pin.js" data-pin=".stage .fig"></script>
 </body>
 </html>

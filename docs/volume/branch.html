@@ -14,17 +14,17 @@ aside,figure{min-width:0}
 textarea,#tapes{display:block;width:100%;font:16px/1.5 monospace;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--panel);white-space:pre;overflow:auto}
 #tapes{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){section{display:block}figure{position:relative;top:0}h1{font-size:2em}}
-</style>
-<link rel="stylesheet" href="../style/site.css">
+</style><script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head><body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+
 <main><h1>Which question next?</h1>
 <p>The first word chooses a report. A zero sends the hive left and a one sends it right.</p>
 <section><figure><canvas width="1200" height="800" aria-label="Dialogue tree with the chosen path in heavy ink"></canvas>
 <figcaption aria-live="polite"></figcaption></figure>
 <aside><h2>Change the message</h2>
+<div data-material="Scanner and reader">Move a line, then ask again.</div>
+<small>Each hidden bank has a ring of points in channel order. Both questions use the same material. Clear dents before the next question to remove its history.</small>
 <p>Flip bell from 0 to 1. Watch the second question move from horn to drum. A reply of 1 opens the gate.</p>
 <div id="bits"></div>
 <button id="move">Move top line to bottom</button>
@@ -44,13 +44,24 @@ textarea,#tapes{display:block;width:100%;font:16px/1.5 monospace;padding:10px;bo
 </aside></section></main>
 <script src="../style/pyro.js"></script><script src="branch.js"></script><script src="reader.js"></script><script src="raw.js"></script>
 <script>
+const previous = new WeakMap()
+function begin(model){
+  const h=previous.get(model) || new Float64Array(model.bias.length)
+  const drive=HyperBench.radial(model,h)
+  h.fill(0)
+  previous.set(model,h)
+  return {drive,h}
+}
 function bit(r,a,b,model=branch){
   const x=[r,a,b].map(v=>2*v-1)
+  const bank=begin(model)
   let score=0
   for(const cell of model.weights){
     model.read.forEach((v,j)=>{
       const drive=x.reduce((s,n,i)=>s+n*cell[i][j],model.bias[j])
-      score+=v*Math.tanh(drive)/model.weights.length
+      const activation=Math.tanh(drive+.1*bank.drive[j])/model.weights.length
+      bank.h[j]+=activation
+      score+=v*activation
     })
   }
   return Number(score>0)
@@ -79,23 +90,21 @@ $('#move').onclick=()=>{
   $('#bits').append(rows[i].row)
   draw()
 }
-const transitions=new Map()
 function pulse(state,byte){
-  const index=128*state+byte
-  if(transitions.has(index))return transitions.get(index)
+  const bank=begin(rawModel)
   const x=Array.from({length:15},(_,i)=>i<7?2*((byte>>i)&1)-1:Number(i===7+state))
   const z=new Float64Array(19)
   for(const w of rawModel.weights){
     for(let j=0;j<rawModel.bias.length;j++){
       let a=rawModel.bias[j]
       for(let k=0;k<x.length;k++)a+=x[k]*w[k][j]
-      const h=Math.tanh(a)/rawModel.weights.length
+      const h=Math.tanh(a+.1*bank.drive[j])/rawModel.weights.length
+      bank.h[j]+=h
       for(let k=0;k<z.length;k++)z[k]+=h*rawModel.read[j][k]
     }
   }
   const best=a=>a.indexOf(Math.max(...a))
   const out=[best(z.slice(0,8)),best(z.slice(8))]
-  transitions.set(index,out)
   return out
 }
 function ask(text){

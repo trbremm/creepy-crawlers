@@ -1,0 +1,184 @@
+{
+  "request": "Let's do that. Let persistent unsuccessful movement destabilise his preference through deformation itself, without us telling him to change direction. Run it in the shoebox. Keep experimenting over and over until you understand this and can use in our favor. It's risk free in the box",
+  "operation": "pandora/effort.py",
+  "stamp": "e5b40aadb8c0c76295c1f30aff1b14de7e67aa4e99e02976f7f5913aea676c90",
+  "parent": "ee96963f0d3538cead9be50fc3667153880139296594a80671da453302d6cc53",
+  "genes": [
+    {
+      "format": "effort-v1",
+      "founder": {
+        "format": "t1-load-follow-v1",
+        "founder": {
+          "format": "t1-resistance-v1",
+          "founder": {
+            "format": "t1-seam-v1",
+            "founder": {
+              "format": "t1-ring-pair-v1",
+              "founder": {
+                "format": "frankenbolt-whole-v1",
+                "founder": "curious-t1.json",
+                "afferent_gain": 0.16,
+                "feedback_gain": 0.07,
+                "expression_gain": 0.85
+              },
+              "part": "bit_ring_b4_s2",
+              "axes": [
+                "vx",
+                "vy"
+              ],
+              "slices": 6,
+              "write_scale": 0.05,
+              "read_scale": 1.0
+            },
+            "polarity": {
+              "tau_s": 1.0,
+              "threshold": 0.1,
+              "signal": "neighbour_minus_local"
+            }
+          },
+          "material": {
+            "low": 0.04,
+            "high": 0.18,
+            "fatigue_s": 2.0,
+            "recovery_s": 30.0,
+            "stiffen": 0.5
+          }
+        },
+        "follow_s": 0.65
+      },
+      "fatigue_rate": 1.5
+    },
+    {
+      "format": "effort-v1",
+      "founder": {
+        "format": "t1-load-follow-v1",
+        "founder": {
+          "format": "t1-resistance-v1",
+          "founder": {
+            "format": "t1-seam-v1",
+            "founder": {
+              "format": "t1-ring-pair-v1",
+              "founder": {
+                "format": "frankenbolt-whole-v1",
+                "founder": "curious-t1.json",
+                "afferent_gain": 0.16,
+                "feedback_gain": 0.07,
+                "expression_gain": 0.85
+              },
+              "part": "bit_ring_b4_s2",
+              "axes": [
+                "vx",
+                "vy"
+              ],
+              "slices": 6,
+              "write_scale": 0.05,
+              "read_scale": 1.0
+            },
+            "polarity": {
+              "tau_s": 1.0,
+              "threshold": 0.1,
+              "signal": "neighbour_minus_local"
+            }
+          },
+          "material": {
+            "low": 0.04,
+            "high": 0.18,
+            "fatigue_s": 2.0,
+            "recovery_s": 30.0,
+            "stiffen": 0.5
+          }
+        },
+        "follow_s": 0.65
+      },
+      "fatigue_rate": 0.0
+    },
+    {
+      "format": "effort-v1",
+      "founder": {
+        "format": "t1-load-follow-v1",
+        "founder": {
+          "format": "t1-resistance-v1",
+          "founder": {
+            "format": "t1-seam-v1",
+            "founder": {
+              "format": "t1-ring-pair-v1",
+              "founder": {
+                "format": "frankenbolt-whole-v1",
+                "founder": "curious-t1.json",
+                "afferent_gain": 0.16,
+                "feedback_gain": 0.07,
+                "expression_gain": 0.85
+              },
+              "part": "bit_ring_b4_s2",
+              "axes": [
+                "vx",
+                "vy"
+              ],
+              "slices": 6,
+              "write_scale": 0.05,
+              "read_scale": 1.0
+            },
+            "polarity": {
+              "tau_s": 1.0,
+              "threshold": 0.1,
+              "signal": "neighbour_minus_local"
+            }
+          },
+          "material": {
+            "low": 0.04,
+            "high": 0.18,
+            "fatigue_s": 2.0,
+            "recovery_s": 30.0,
+            "stiffen": 0.5
+          }
+        },
+        "follow_s": 0.65
+      },
+      "fatigue_rate": 0.0
+    },
+    {
+      "format": "effort-v1",
+      "founder": {
+        "format": "t1-load-follow-v1",
+        "founder": {
+          "format": "t1-resistance-v1",
+          "founder": {
+            "format": "t1-seam-v1",
+            "founder": {
+              "format": "t1-ring-pair-v1",
+              "founder": {
+                "format": "frankenbolt-whole-v1",
+                "founder": "curious-t1.json",
+                "afferent_gain": 0.16,
+                "feedback_gain": 0.07,
+                "expression_gain": 0.85
+              },
+              "part": "bit_ring_b4_s2",
+              "axes": [
+                "vx",
+                "vy"
+              ],
+              "slices": 6,
+              "write_scale": 0.05,
+              "read_scale": 1.0
+            },
+            "polarity": {
+              "tau_s": 1.0,
+              "threshold": 0.1,
+              "signal": "neighbour_minus_local"
+            }
+          },
+          "material": {
+            "low": 0.04,
+            "high": 0.18,
+            "fatigue_s": 2.0,
+            "recovery_s": 30.0,
+            "stiffen": 0.5
+          }
+        },
+        "follow_s": 0.65
+      },
+      "fatigue_rate": 1.5
+    }
+  ]
+}

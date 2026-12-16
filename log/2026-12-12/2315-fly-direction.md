@@ -1,0 +1,9 @@
+## 2026-12-12 23:15 — Slow turns were already visible
+
+[Prediction](2314-fly-direction-prediction.md) · [runner](../../fly/rhythm_handoff/vision_check/direction.cjs) · [counts](../../fly/rhythm_handoff/vision_check/direction.json). Run python direction.py from fly/rhythm_handoff/vision_check. Fixed upright eye, actual ommatidia, tied p1 rise detector, six reused scene settings (three mirrored pairs, seeds 1–3), 2.8 s each. Replace translational paths with constant-radius sweeps. Cross target speeds 0, ±0.1 and ±1 with distractor 0, ±4 rad/s. No missed or spurious rises. Counts below pool moving distractors only. Pairs overlap and are not independent flights.
+
+Compare the signed angle between flash arrows using cross and dot products. Straight and held use the signed first harmonic difference from the preceding millisecond. Held first rotates the past arrow using the last small mixed retinal phase step as in stagger.cjs. Shelf b1 weights absolute column differences. No simulator direction enters these readouts.
+
+All three scored 648/648 on fast adjacent pairs. At slow speed held got the sign right 648/648 but the one-degree still zone hid 626. Straight also had 648/648 raw signs, b1 556. Comparing four intervals apart instead, held and straight both got 576/576 slow directions and 288/288 stationary cases. b1 got 518/576 slow and 178/288 stationary. Worst stationary apparent turn over four intervals was 0.156 degrees held, 0.700 straight, 2.376 b1. Alignment buys margin here. Signed subtraction alone suffices for these decisions.
+
+Next replay the six moving flights and score retinal bearing change against actual line of sight at detected flashes before wiring steering. A fly turning toward food may see it move the opposite way. Check whether four intervals span a reversal. Neither world motion nor a steering benefit follows from the fixed-eye result.

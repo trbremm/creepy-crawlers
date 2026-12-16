@@ -24,10 +24,10 @@ a{color:#813911}details{font-size:15px}summary{cursor:pointer;font-weight:bold}
 li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 #score{font:19px Georgia,serif;color:#69381c}
 @media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:14px}main{margin-top:8px}header{gap:10px}footer{gap:5px;padding:8px}button,select{padding:8px 10px;font-size:14px}#change{min-height:0}#events{min-height:0}}
-</style>
-<link rel="stylesheet" href="../style/site.css">
+</style><link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head><body>
+
 <main>
 <header><div><small>Frankenbolt / BOLT simulation</small><h1>The missing knock</h1></div>
 <a href="./">Back to the growing clock</a></header>
@@ -51,6 +51,8 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <p id="reply" aria-live="polite">Try stop, then here. The fourth knock was present in every lesson.</p></article>
 <article id="faint"><small>03 / Stationary sensor twin</small>
 <h2>Did that knock happen?</h2>
+<div data-material="Tap receptors">Listen twice to the same impacts.</div>
+<p>Each direction has 12 channels. Each channel bends across the 16 directions, advancing 20 ms per sensor sample on its own simulation clock. Listen keeps those dents between phrases. Forget clears them with the lessons.</p>
 <p>Replay a word with one knock missing. Fade a second impact all the way to zero. The same background vibration stays in the room.</p>
 <div class="row"><select id="scene" aria-label="Sensor example"><option value="14629107">Again · fade 2</option><option value="13217007">Here · fade 5</option></select>
 <button id="listen">Listen</button></div>
@@ -58,7 +60,7 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <input id="gain" style="width:100%" type="range" min="0" max="150" value="100" step="5"></label></p>
 <p id="verdict" aria-live="polite">Listen grows any remaining rows first. These readings leave the motor alone.</p>
 <details><summary>How to read the trace</summary>
-<p>Dots show the frozen ear’s onset score over the last 3.2 seconds. With exactly three detections above the upper line (0.50), the ear checks which other times could complete a word. Green marks those times. It accepts the strongest compatible local peak above the lower line (0.20). A ring marks its choice.</p>
+<p>Dots show the ear’s onset score over the last 3.2 seconds. With exactly three detections above the upper line (0.50), the ear checks which other times could complete a word. Green marks those times. It accepts the strongest compatible local peak above the lower line (0.20). A ring marks its choice.</p>
 <p>The reader looks back over a whole phrase. Try Here with zero strength. What does the ear think it heard?</p></details></article>
 <article><small>Reading the board</small>
 <p>Time runs left to right. Blue dots are the knocks received. Orange centres mark the contacts they reached. A hollow contact in the winning row marks one possible gap.</p>
@@ -68,6 +70,7 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <p>Sending gives the ear one isolated phrase at exact times. It tries every alignment and speaks only for a single matching word. Try skipping opposite ends of here. Both sound the same.</p></details></article>
 </aside></section></main>
 <script src="../style/pyro.js"></script><script src="parts.js"></script><script src="live.js"></script>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js" data-reference></script>
 <script src="../bolt/tapear.js"></script><script src="../bolt/tapear-weights.js"></script>
 <script src="listening.js"></script><script src="ear.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script></body></html>

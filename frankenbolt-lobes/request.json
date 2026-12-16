@@ -1,0 +1,29 @@
+{
+  "operation": "pandora/lobes.py",
+  "request": "Build it with two lobes and explore different connection arrangements to the senses. Use simulation with noise and just let it be and see what happens in each case",
+  "columns": [
+    "x",
+    "y",
+    "vx",
+    "vy",
+    "ax",
+    "ay",
+    "left_x",
+    "left_y",
+    "right_x",
+    "right_y",
+    "intent_x",
+    "intent_y",
+    "allowed",
+    "delivered",
+    "heading",
+    "impacts"
+  ],
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "ticks": 1500,
+  "source": "log/2026-12-16/repeated-tissue/genome-256.json"
+}

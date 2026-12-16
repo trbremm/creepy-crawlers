@@ -1,0 +1,100 @@
+{
+  "model": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "seed": "Learn the local vocabulary from corrected examples. Follow your latest working rule unless corrected. Answer each question briefly. When asked for a rule, write one short reusable instruction for yourself.",
+  "age": 2,
+  "history": [
+    {
+      "question": "Before = 68. After = 82. What is moss? Reply with the number only.",
+      "answer": "82",
+      "response": "44\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "correct": false,
+      "rule": "If Before is 68 and After is 82, the difference is 14.  \nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "dropped": 0,
+      "answer_call": {
+        "text": "44\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 74,
+          "prompt_ms": 3670.035,
+          "prompt_per_token_ms": 49.59506756756757,
+          "prompt_per_second": 20.163295445411286,
+          "predicted_n": 24,
+          "predicted_ms": 2140.702,
+          "predicted_per_token_ms": 93.07400000000001,
+          "predicted_per_second": 10.744139072136148
+        },
+        "evaluated": 74,
+        "cached": 97
+      },
+      "rule_call": {
+        "text": "If Before is 68 and After is 82, the difference is 14.  \nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+        "timings": {
+          "cache_n": 97,
+          "prompt_n": 31,
+          "prompt_ms": 1751.282,
+          "prompt_per_token_ms": 56.49296774193548,
+          "prompt_per_second": 17.70131823429922,
+          "predicted_n": 42,
+          "predicted_ms": 4834.245,
+          "predicted_per_token_ms": 117.90841463414634,
+          "predicted_per_second": 8.481158898649117
+        },
+        "evaluated": 128,
+        "cached": 169
+      }
+    },
+    {
+      "question": "Before = 35. After = 74. What is moss? Reply with the number only.",
+      "answer": "74",
+      "response": "39\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "correct": false,
+      "rule": "If Before is 35 and After is 74, the difference is 39.  \nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "dropped": 0,
+      "answer_call": {
+        "text": "39\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+        "timings": {
+          "cache_n": 169,
+          "prompt_n": 36,
+          "prompt_ms": 2226.091,
+          "prompt_per_token_ms": 61.83586111111111,
+          "prompt_per_second": 16.171845625358532,
+          "predicted_n": 24,
+          "predicted_ms": 2104.765,
+          "predicted_per_token_ms": 91.51152173913043,
+          "predicted_per_second": 10.927585739975722
+        },
+        "evaluated": 205,
+        "cached": 228
+      },
+      "rule_call": {
+        "text": "If Before is 35 and After is 74, the difference is 39.  \nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+        "timings": {
+          "cache_n": 228,
+          "prompt_n": 31,
+          "prompt_ms": 1808.44,
+          "prompt_per_token_ms": 58.336774193548386,
+          "prompt_per_second": 17.141846010926542,
+          "predicted_n": 42,
+          "predicted_ms": 3841.552,
+          "predicted_per_token_ms": 93.69639024390244,
+          "predicted_per_second": 10.67276975555713
+        },
+        "evaluated": 259,
+        "cached": 300
+      }
+    }
+  ],
+  "parent": null,
+  "restore": null,
+  "saved": {
+    "id_slot": 0,
+    "filename": "pending.bin",
+    "n_saved": 300,
+    "n_written": 34411924,
+    "timings": {
+      "save_ms": 31.733
+    }
+  },
+  "prompt": "<|im_start|>system\nLearn the local vocabulary from corrected examples. Follow your latest working rule unless corrected. Answer each question briefly. When asked for a rule, write one short reusable instruction for yourself.<|im_end|>\n<|im_start|>user\nBefore = 68. After = 82. What is moss? Reply with the number only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n44\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.<|im_end|>\n<|im_start|>user\nVerified answer: 82. Write your updated working rule for the next turn.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nIf Before is 68 and After is 82, the difference is 14.  \nRule: To find the difference between Before and After, subtract the smaller number from the larger one.<|im_end|>\n<|im_start|>user\nBefore = 35. After = 74. What is moss? Reply with the number only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n39\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.<|im_end|>\n<|im_start|>user\nVerified answer: 74. Write your updated working rule for the next turn.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nIf Before is 35 and After is 74, the difference is 39.  \nRule: To find the difference between Before and After, subtract the smaller number from the larger one.<|im_end|>\n",
+  "digest": "c35b08083569bf7ab870367ccbd8ebbe59fb30897735e3a18c34518ca790adfe"
+}

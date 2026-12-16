@@ -12,6 +12,7 @@ function draw(data, updateStatus = true) {
   const tick = Number(controls.tick.value);
   const frame = trial.trace[tick];
   const active = read.frames[tick];
+  HyperReceiver.sample(()=>active.map((_,i)=>read.frames.filter(row=>row[i].patch!==undefined).length/read.frames.length));
   const sensorStrain = read.mode === "rigid" ? [0, 0] : trial.strain;
   const project = ([x, y, z]) => [290 + 2900 * x + 980 * y, 34 - 870 * z + 260 * y];
   function moved(point, joint, strain) {

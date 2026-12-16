@@ -14,3 +14,4 @@ The first CLI print failed on a Unicode arrow. Changed the arrow to ASCII.
 All eight tests passed with `python -B -S -m unittest pandora.test_pandora`.
 Next candidate is to bind a volume to the comparison alone and keep the
 two reads fixed when checking that join.
+

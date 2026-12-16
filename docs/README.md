@@ -9,6 +9,7 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 - `timeline/index.html` shows seven interactive Journal illustrations. Edit stops in `timeline/cave.js` and drawings in `timeline/paint.js`.
 - `journal/index.html`: day by day, newest first, the good results and interesting failures with their run counts, each day linking to its log.
 - `notes/index.html`: the field notes, the development history as chapters.
+- `timeline/index.html`: The painted cave. Seven interactive illustrations keyed to Journal dates. Edit the stops in `timeline/cave.js` and their drawings in `timeline/paint.js`. No build step.
 - `critters/index.html`: a **copy** of `walk/web/index.html` (the live demo). After changing the demo, copy it again: `cp walk/web/index.html docs/critters/index.html`.
 - `arena/index.html`: the evolution arena (Volume bugs compete for food; evolution picks trained seeds per slot). `arena/parts.js` is generated: after changing the toy run `python docs/arena/build.py`. `arena/run_node.js` runs the same engine headless.
 - `bolt/`: the featured toy, BOLT, a simulated twin of the Sphero robot (live arena, sound map, sensor bench, light memory, recall). Code in `sphero/`; the browser checks are `sphero/check-*-browser.py`. `sphero/` here only redirects to `bolt/` and keeps `impacts.html` (impact diagnostics).

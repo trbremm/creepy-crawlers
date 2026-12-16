@@ -1,0 +1,51 @@
+{
+  "folder": "C:\\Users\\trbre\\Projects\\creepy-crawlers\\pandora\\results\\development_03\\reversed",
+  "source": {
+    "variant": "reversed",
+    "need": 1,
+    "observation": {
+      "goal": "Show pending whenever the backlog is seeking help. blue raises a request. amber resolves it. Resolution wins simultaneous events. Target zero mismatches.",
+      "operation": "unresolved-request",
+      "expected": {
+        "mismatches": 0
+      },
+      "measurements": {
+        "mismatches": 1,
+        "trace": [
+          {
+            "event": "blue",
+            "backlog": "seeking help",
+            "indicator": true
+          },
+          {
+            "event": null,
+            "backlog": "seeking help",
+            "indicator": false
+          },
+          {
+            "event": "amber",
+            "backlog": "resolved",
+            "indicator": false
+          },
+          {
+            "event": null,
+            "backlog": "resolved",
+            "indicator": false
+          }
+        ]
+      }
+    },
+    "model": "Qwen3-1.7B Q8 local",
+    "model_hash": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "suppliers": {
+      "observer": "fixture",
+      "primitives": "volumes.robot",
+      "interpretation": "hive",
+      "wiring": "typed search",
+      "runtime": "volumes.engine"
+    }
+  },
+  "digest": "b7ec35a54d0d974af421f987097b8c92f2482befe2d152bea09cbbcdfbb8cc58",
+  "request": "how to ensure resolution wins simultaneous events? Tried ['memory'] over 3 rounds. {\"error\": \"Incomplete or unavailable component choice\"}",
+  "state": "seeking help"
+}

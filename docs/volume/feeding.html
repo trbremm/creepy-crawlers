@@ -26,6 +26,7 @@ a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}
 </style><link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head><body>
+
 <style>
 canvas{aspect-ratio:760/500;cursor:crosshair;touch-action:manipulation}
 input{width:100%;accent-color:#824120}#stats{font:16px/1.6 monospace}
@@ -33,7 +34,7 @@ input{width:100%;accent-color:#824120}#stats{font:16px/1.6 monospace}
 @media(max-width:850px){header{margin-bottom:10px}#stage{position:sticky;z-index:3}}
 </style>
 <main>
-<header><div><small>Research lead &nbsp; / &nbsp; 88 &nbsp; · &nbsp; Living colonies</small>
+<header><div><small>Field notes &nbsp; / &nbsp; 88 &nbsp; · &nbsp; Living colonies</small>
 <h1>A meal on the current</h1></div><a href="tide.html">The quiet tide pool ↗</a></header>
 <section>
 <figure id="stage">
@@ -42,6 +43,7 @@ input{width:100%;accent-color:#824120}#stats{font:16px/1.6 monospace}
 <button id="reset">Start over</button><output id="readout"></output></footer>
 </figure>
 <aside>
+<div data-material="Feeding skins">Drop a bead. Pressure changes the skin and its next contact.</div>
 <h2>Feed through the skin</h2>
 <p>A green bead feeds the ring while they touch. Watch its dark centre shrink. A halo marks contact. Each tick transfers 0.12 units of energy, up to 1.80 per bead.</p>
 <button id="bead" class="primary">Send a bead</button>
@@ -58,6 +60,7 @@ input{width:100%;accent-color:#824120}#stats{font:16px/1.6 monospace}
 <p>Activity, contractions and keeping connections all cost energy. Stretching or crushing the skin causes damage. The water carries the ring downstream even if it stays completely still.</p>
 <p>Leave the current at 100% and skip ahead sixteen generations. Does the ring still feed when the cells go quiet?</p></article>
 </aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js" data-reference></script>
 <script src="../style/pyro.js"></script><script src="tide.js"></script><script src="plankton.js"></script>
 <script src="tide_view.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>

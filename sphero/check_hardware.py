@@ -22,6 +22,9 @@ class Fixture:
         self.packets = iter(packets)
         self.calls = []
         self.toy = SimpleNamespace(
+            get_battery_voltage_state=lambda: SimpleNamespace(name="OK"),
+            get_battery_voltage=lambda: 3.9,
+            get_charger_state=lambda: 1,
             wake=lambda: self.calls.append("wake"),
             drive_control=SimpleNamespace(
                 roll_start=lambda angle, motor: self.calls.append(("roll", angle, motor)),
@@ -57,7 +60,7 @@ class Fixture:
 
 def raw(x, y):
     return dict(locator=dict(x=x, y=y), velocity=dict(x=x, y=y),
-                accelerometer=dict(x=0, y=0, z=1), attitude=dict(yaw=0))
+                accelerometer=dict(x=0, y=0, z=1), attitude=dict(yaw=0,pitch=0,roll=0))
 
 
 class HardwareChecks(unittest.TestCase):
@@ -153,7 +156,7 @@ class HardwareChecks(unittest.TestCase):
         with self.assertRaisesRegex(TimeoutError, "stream ended"):
             fixture.run(None, trace)
         self.assertEqual(fixture.calls, ["wake", hardware.SENSORS, "closed"])
-        samples = [json.loads(line)["sample"] for line in trace.getvalue().splitlines()]
+        samples = [e["sample"] for e in map(json.loads,trace.getvalue().splitlines()) if e["event"]=="sample"]
         self.assertEqual(samples[-1]["position"], [0.02, -0.01])
 
     def test_stop_after_stream_loss(self):

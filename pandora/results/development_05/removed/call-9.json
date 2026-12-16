@@ -1,0 +1,7 @@
+{
+  "role": "Choose a component to produce these outputs when an event pulse is followed by silence.",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. amber raises a request. blue resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": {\"choice\": {\"part\": \"relation\"}, \"failure\": {\"inputs\": [[true, false], [false, false]], \"actual\": false, \"expected\": true}, \"ports\": [\"amber\", \"blue\"]}, \"need\": \"target mismatches must be zero\", \"predictions\": {\"amber\": [true, true], \"blue\": [false, false]}, \"available\": {\"relation\": \"Boolean inversion of bit on this tick\"}}",
+  "limit": 32,
+  "grammar": "root ::= \"{\\\"part\\\": \\\"relation\\\"}\"",
+  "raw": "{\"part\": \"relation\"}"
+}

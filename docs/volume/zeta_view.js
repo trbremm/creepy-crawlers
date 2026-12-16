@@ -19,6 +19,7 @@ function redraw(data) {
   const wait = controls.wait.value;
   const trial = arc.trials[Number(controls.seed.value) - 1];
   const placement = arc.placements[placeIndex];
+  HyperReceiver.sample(()=>HyperReceiver.normalize(trial.example_tip[wait][placeIndex][mode].flat()));
   const extent = Math.max(...arc.points.flatMap(point => point.map(Math.abs))) + 3.2;
   const scale = 185 / extent;
   const project = ([x, y]) => [320 + x * scale, 205 - y * scale];

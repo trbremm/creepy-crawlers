@@ -137,7 +137,7 @@ function* live(g,w,mode='live',meter=null,trace=null,stock=26,audit=null,trial=n
         incoming+=src.signal;
       }
       incoming/=max(1,c.incoming.length);
-      c.next=c.send*tanh(c.scent+g.gain*incoming+(c.id===0?0:pulse));
+      c.next=c.send*tanh(c.scent+.01*(trial?.material?.point(c,c.signal)??0)+g.gain*incoming+(c.id===0?0:pulse));
       if(c.id===0){
         const local=g.bias+g.self*c.scent;
         steer=.65*tanh(local+g.gain*incoming);

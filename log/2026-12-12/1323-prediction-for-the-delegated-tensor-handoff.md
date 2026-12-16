@@ -1,0 +1,3 @@
+## 2026-12-12 13:23 — Prediction for the delegated tensor handoff
+
+Keep the owner's question about tensor volumes intact through the [text shelf](../../agent_shelf/README.md). One builder owns the toy, a reader will see the record, a reviewer checks the transfer. First reader turn picked a paired query with distinct directions. Reviewer independently proposed swapping those states before decoding. Prediction before results: aligned receiver should follow the donor in over 95% of swaps pooled across the three joins at nominal density, no query at the receiver. If reader and reviewer lose the distinction between passing a tensor and showing local geometry, clarify the handoff. This is a supervised walkthrough with shared context, not a blind benchmark.

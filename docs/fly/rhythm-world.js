@@ -8,6 +8,9 @@ window.makeLampFlight = function () {
   function launch() {
     s.fly = new Fly([-.105,0,.2],0);
     board = new Brain(1,'part','1',false,'off');
+    if (window.HyperBench) {
+      for (const cell of board.A) cell.materialSlots = [null, HyperPlaces.sum, null];
+    }
     board.eH = board.eV = {step:()=>[0,0]};
     command = s.fly.u;
     pilot = makePilot();

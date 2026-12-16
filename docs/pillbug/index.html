@@ -120,6 +120,7 @@ details p { margin: 6px 0 0 }
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js" data-reference></script>
 </head>
 <body data-cc-more="off">
 <header>
@@ -134,7 +135,38 @@ details p { margin: 6px 0 0 }
 </div>
 <aside tabindex="0" aria-label="Pillbug controls and observations">
 <p style="margin:0 0 8px"><a style="color:var(--accent)" id="labLink" href="?lab=1">Compare brains in the lab</a></p>
+<div data-material="Shell and drive">Move the shelter near, then far.</div>
 <section class="controls">
+<div class="field">
+  <label for="camera">View</label>
+  <select id="camera"><option value="relief">3D relief</option><option value="plan" selected>Overhead</option></select>
+</div>
+<div id="gapControls" hidden>
+  <div class="field">
+    <label for="gapWidth">Gap (diameters)</label>
+    <select id="gapWidth"><option value="0.85">0.85</option><option value="0.98">0.98</option><option selected value="1.05">1.05</option><option value="1.30">1.30</option><option value="1.80">1.80</option><option value="2.40">2.40</option></select>
+  </div>
+  <div class="field">
+    <label for="gapTrial">Gap trial</label>
+    <select id="gapTrial"><option value="0">Approach A</option><option value="1">Approach B</option><option value="2">Approach C</option></select>
+  </div>
+</div>
+<div class="field">
+  <label for="sensing">Ground sensing</label>
+  <select id="sensing"><option value="feelers">Feelers and contact</option><option value="contact">Contact only</option></select>
+</div>
+<div class="field">
+  <label for="initialNeed">Starting need <output id="initialNeedValue" for="initialNeed">80%</output></label>
+  <input id="initialNeed" type="range" min="0" max="100" value="80">
+</div>
+<div class="field">
+  <label for="initialReserve">Starting reserve <output id="initialReserveValue" for="initialReserve">84%</output></label>
+  <input id="initialReserve" type="range" min="0" max="100" value="84">
+</div>
+<div class="field" id="azimuthRow">
+  <label for="azimuth">Camera angle</label>
+  <input id="azimuth" type="range" min="-48" max="48" value="-14">
+</div>
 <div class="field labOnly" hidden>
   <label for="mind">Brain</label>
   <select id="mind">

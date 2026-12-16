@@ -1,0 +1,3 @@
+# Before the shoebox trial
+
+Prediction: if a seam responds to its own persistent load by matching local resistance to the load it encounters, sensitivity to small changes should recur without hand-picking a pulse. Compare the previous fatigue rule on the same recorded inputs. Count time near a threshold separately from behavioural evidence. Test opposite ±1% velocity scaling on matched short segments and the original ±1e-6 bend perturbation. A larger switch count alone is insufficient. One continuous 25 s T1 trial on the live volume followed by fixed-input replay. Treat the wall contacts as unknown. Do not mix the experimental state into ordinary runs.

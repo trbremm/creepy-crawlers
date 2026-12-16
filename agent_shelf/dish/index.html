@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The whisper dish · Creepy Crawlers</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 4vw 50px;max-width:1240px;color:#402716;background:#f7ecd5;font:17px/1.45 Georgia,serif}
+header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid #ac8a65;padding-bottom:12px}
+header,small,button,label,select,.tag,output,footer,summary{font:600 13px/1.45 system-ui}
+header,.tag{letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(34px,5vw,57px);font-weight:400;line-height:1;margin:24px 0 12px}
+h2{font-weight:400;font-size:28px;margin:12px 0}p{margin:8px 0 18px}
+button,select,input,textarea{color:inherit;background:#fff7e6;border:1px solid #a4805e;border-radius:6px;padding:8px 11px;max-width:100%}
+input,textarea{font:16px Georgia;display:block;width:100%;margin:5px 0 12px}textarea{resize:vertical;min-height:88px}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#552706;background:#edd8b6}
+button.primary,button[aria-pressed=true]{background:#502e18;color:#fff4db;border-color:#502e18}button:disabled{opacity:.52;cursor:wait}
+.grid{display:grid;grid-template-columns:1.26fr 1fr;gap:32px;margin:20px 0;align-items:start}
+canvas{display:block;width:100%;aspect-ratio:1;border:1px solid #b89773;border-radius:14px;cursor:pointer}
+.line{justify-content:flex-start;margin:11px 0}.line>*{flex:auto}
+.box,details{border-top:1px solid #bb9c78;margin-top:16px;padding-top:13px}
+input[type=range]{accent-color:#92512b;padding:0;margin:6px 0}small,footer{font-weight:400;color:#755338}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;max-height:210px;overflow:auto}
+table{width:100%;border-collapse:collapse;font:14px/1.6 system-ui;text-align:left}td,th{padding:4px 0;border-bottom:1px solid #e1ccac}
+#trace{max-height:215px;overflow:auto}#reply{white-space:pre-wrap;overflow-wrap:anywhere}
+#status{color:#894019;letter-spacing:0;text-transform:none}footer{margin-top:24px;border:0;border-top:1px solid #ac8a65;padding:14px 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:14px}body{padding:14px}nav{gap:4px}}
+</style>
+<header>Creepy Crawlers · Local laboratory <nav><button id="tensors" aria-pressed="true">Tensor ring</button><button id="texts" aria-pressed="false">Text shelf</button></nav></header>
+<main id="lab">
+<h1>The whisper dish</h1>
+<p>Four cells share one frozen model. Send a single pulse around the ring and watch each cell’s next word change.</p>
+<div class="grid">
+<section>
+<canvas width="1080" height="1080" aria-label="Four tensor cells connected clockwise. Select a cell below to see its outgoing seam."></canvas>
+<div class="line"><button class="primary" id="fire">Send pulse</button><button id="step">Step</button><button id="run">Run</button><button id="reset">Reset</button></div>
+<output id="status">Loading SmolLM2 from disk…</output>
+<details><summary>What travels around the ring?</summary>
+<p>Each tick starts with the four fixed texts. At the last token, just before block 13, each cell adds its neighbor’s signal. Its outgoing signal is the change after that block relative to the quiet run. No decoded words cross the wires.</p>
+<p>A pulse adds the difference between the pulse prompt and A at the block input. Only the last position changes. Other positions still belong to A. Short strokes in the center show the first 32 signal components. Darker cells have a larger signal.</p>
+<p>Rotation turns each adjacent pair of numbers. The ring, gain and rotations are our apparatus. The weights stay frozen. A word change alone doesn’t show understanding.</p></details>
+</section>
+<section>
+<div class="line"><label>Pulse into A<input id="pulse" maxlength="160" value="Once upon a"></label></div>
+<details id="prompts"><summary>Edit the four resting prompts</summary><div id="contexts"></div></details>
+<div class="line"><button id="apply">Apply prompts &amp; reset</button><button id="example">Original scene</button></div>
+<div class="box"><div class="tag">Inspect a cell</div>
+<div class="line" id="pick"></div>
+<h2 id="phrase">In the middle of the…</h2>
+<table><thead><tr><th>Next token</th><th>At rest</th><th>Now</th></tr></thead><tbody id="probs"></tbody></table>
+<details><summary id="signal">Outgoing signal</summary><pre id="values"></pre></details>
+<div class="line"><label><span id="edge">A → B</span> <select id="angle"><option value="0">Straight</option><option value="90">Turn 90°</option><option value="180">Turn 180°</option><option value="270">Turn 270°</option><option value="cut">Disconnect</option></select></label>
+<label>Gain · <span id="amount">0.90</span><input id="gain" type="range" min="0" max="1.25" step=".05" value=".9"></label></div>
+<small>Try cutting B → C before sending a pulse. Reset clears signals and keeps the wiring.</small>
+</div>
+<details open><summary>Trace · leading tokens</summary><div id="trace"></div>
+<div class="line"><button id="save">Save trace</button><button id="pass">Read on text shelf →</button></div></details>
+</section></div></main>
+<main id="shelf" hidden><h1>The text shelf</h1><p>Give Qwen a small record. Run a whole board in one prompt or inspect what each part passes on.</p>
+<div class="grid"><section><label>Question<textarea id="question">Which cells changed after the pulse? Give just the observed sequence.</textarea></label>
+<label>Record<textarea rows="9" id="record">Tick 0 · All cells were quiet.
+Tick 1 · A received a pulse. Its leading token was “time”.
+Tick 2 · B’s leading token became “time”.</textarea></label>
+<div class="line"><select id="board" aria-label="Board"><option>play</option><option>investigate</option><option>together</option><option>direct</option></select>
+<select id="mode" aria-label="Execution"><option>One prompt</option><option>Separate parts</option><option>Separate · keep exact question</option></select></div>
+<div class="line"><button id="ask" class="primary">Run locally</button><button id="cancel" disabled>Stop after part</button></div>
+<small>Qwen3 1.7B · CPU · up to 128 generated tokens per call. Direct skips the board. The model can misread a record. Compare its words with the trace.</small>
+</section><section><div class="tag" id="progress">Local reply</div><div id="reply"></div></section></div></main>
+<footer><span id="engine">Local files only · SmolLM2 135M + Qwen3 1.7B</span><button id="stop">Shut down lab</button></footer>
+<script src="/pyro.js"></script><script src="/app.js"></script></html>

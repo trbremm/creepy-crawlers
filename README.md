@@ -1,5 +1,7 @@
 # Creepy crawlers: building brains from small learned parts
 
+**Starting a new experiment?** [State of the art](STATE_OF_THE_ART.md) maps questions to working code, evidence, controls and open problems.
+
 ## Start with Pandora
 
 From the clone root, run `python -m pandora` with Python 3.10+ to open the
@@ -16,6 +18,25 @@ python -m pandora run log
 
 [Pandora guide](pandora/README.md) covers terminal chat, script arguments,
 workflow handoffs and checking what a fresh clone will contain.
+
+In an agent session here, try [`PROJECT: Use Project IT to show what this machine can run.`](PROJECT.md)
+Give a goal alone to let the agent find or build the project and tools.
+
+## Try the DrFrankenstein volume compiler
+
+Run these commands from the project root with Python 3.10 or later. Each output filename must be new. The trained relay and fly use bundled coefficients and recorded checks, so the portable path needs no training, GPU or installed Python packages.
+
+~~~sh
+python -m volumes build volumes/examples/latch.json --out latch.json
+python -m volumes verify latch.json
+python -m volumes build volumes/boards/relay.json --out relay.json
+python -m volumes verify relay.json
+python -m volumes build volumes/boards/fly.json --out fly.json
+python -m volumes verify fly.json
+~~~
+
+With a C++17 compiler available, run `python -m volumes native fly.json --out fly-native` to build and check a CPU library. The [volume quickstart](volumes/QUICKSTART.md) shows how to send a pulse, change a connection and inspect the resulting error.
+
 Send [`ADINFINITUM`](ADINFINITUM.md) to keep following the same line in this session until the goal is met, a limit you set is reached or progress is blocked. For example, `ADINFINITUM: trace why the second tap disappears. Keep the hardware test for me.`
 
 **Site:** <https://trbremm.github.io/creepy-crawlers/> (the method, live demos, and the field notes)
@@ -80,6 +101,10 @@ Animated explainer, running the real trained weights in the browser:
 ## The method in five steps
 
 1. **A rule.** A few numbers that say how one neuron reacts to its near neighbours.
+2. **A volume.** The same rule at every place, with no wires: each neuron is a point placed by training, and how strongly two points
+   act on each other follows their distance through one curve shared by the whole volume. (Early volumes sat on fixed grids with links
+   to their neighbours; the method has since dropped wiring.)
+
 2. **A volume.** Points share a local rule. Their layout and connections decide what each point can hear. Some volumes use distance to
    weight nearby points. Others use explicit neighbor links or ports where a signal must follow a particular path or cross a seam.
 3. **A school.** For behavior, vary a sensed cue and a need, then measure the urge they elicit. For a supporting part, test the operation its consumer needs. Freeze the part and test its contribution in the assembled board on fresh cases.
@@ -133,6 +158,8 @@ The [method page](docs/method/index.html#limits) describes current limits. The [
 Send [`NEWS`](NEWS.md) for a short update on what changed in the lab and what's still underway. Try `NEWS: BOLT since Friday` or `NEWS: what changed since your last update?` for a narrower view.
 
 Send [`NEXT`](NEXT.md) in an agent chat to carry out one useful follow-up. It continues the conversation first. In a fresh chat it picks from active project work. Use `NEXT: focus on the phone controls` to steer it.
+
+Send [`ADINFINITUM`](ADINFINITUM.md) to keep following the same line in this session until the goal is met, a limit you set is reached or progress is blocked. For example, `ADINFINITUM: trace why the second tap disappears. Keep the hardware test for me.`
 
 In an agent chat, send [`PROMOTE`](PROMOTE.md) for a local update to the website, Journal and Field notes. Use `PROMOTE: The hidden crossing` to choose a story.
 

@@ -26,6 +26,7 @@ a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}
 </style><link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head><body>
+
 <main>
 <header><div><small>DrFrankenstein &nbsp; / &nbsp; A growing circuit</small><h1>Grow a pulse</h1></div>
 <div class="row"><label>Flash every <select id="period" aria-label="Ticks between flashes"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option><option>14</option><option>16</option></select> ticks.</label>
@@ -37,17 +38,25 @@ a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}
 <button id="seed">Send pulse</button><button id="contact">Open tip</button></footer>
 </figure>
 <aside>
+<div data-material="Light-sensitive patch">Compare four and eight ticks. Can the patch relax enough to see the next flash?</div>
+<div class="row"><label>Glow <select id="glow"><option>1</option><option>2</option><option>3</option></select> ticks</label>
+<button id="burst">Run 8 periods</button></div>
+<p id="detector"></p>
+<p>The lamp drives a second, slower detector. It counts a flash when bend crosses 15% from below. Try three ticks of glow to leave a dent.</p>
 <div id="phase" class="tag"></div><h2 id="heading"></h2>
 <p id="note"></p>
 <output id="cost"></output>
 <article><small>Try it</small><h2>Catch the return</h2>
 <p>Pause and step until the pulse is one cell before the tip. Open the tip and step again. Where did the pulse go?</p>
 <p>Close the tip and send a fresh pulse. Then change the request to ten ticks. Can the chain still fold in half?</p></article>
+<p><a href="colonies.html">What if a whole cluster could copy itself?</a> Watch four populations share two flashes.</p>
 <details><summary>What does the compiler do?</summary>
 <p>DrFrankenstein grows a chain one cell at a time and tries up to two right-angle bends. The tip can dock beside the first cell. A twist reverses the pulse on its way home.</p>
 <p>This toy tests compiled candidates against your request and picks the fewest operations per tick. It draws that build and runs its scalar program. The compiler supplies the growth rules, bends and sign choices. The lamp lights only for a positive arrival.</p>
 <p><a href="../frankenbolt/index.html">Watch Frankenbolt refold this clock while rolling</a> · <a href="seams.html">Explore other seams</a></p></details>
 </aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script src="../style/pyro.js"></script><script src="genome-bank.js"></script>
 <script src="genome.js"></script><script src="../style/pin.js" data-pin="#stage"></script>
 </body></html>
+

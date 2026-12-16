@@ -1,0 +1,7 @@
+# Two surfaces, one volume
+
+Before running. Keep Frankenbolt's compiled 107-bond contact graph, add momentum and let stress change inertia locally. No growth detector, behaviour target or readout inside development. Drive two opposite surfaces with independent slow and fast pushes. Reverse the assignments on a matched copy. Predict a crossover in their preferred frequencies after a cold reset. A louder answer at every frequency would not count. Compare the same numerical transfer with a direct simulation.
+
+Then drive both surfaces with both tones. At each tone independently flip the relative phase between zero and half a cycle. Ask whether a single instantaneous pattern of local squared displacement and velocity in the undriven interior distinguishes four relationships. Use random common phases, a new observation time, noise, common frequency drift and amplitude variation. Compare fixed, matched mean, permuted, disconnected and missing surface. The reader receives supervised examples. The volume never receives a label, timing signal or target. The key question is whether material adaptation improves held-out recovery beyond fixed wave physics.
+
+Pilot seeds 61–62, then 16 fresh paired seeds 1201–1216. Compare joined waves with independent resonators of identical frequency spectrum. Single-surface exposure and broad or mixed exposure could tune differently. Self-sustaining waves, autonomous interpretation and motor behaviour are separate questions.

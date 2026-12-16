@@ -45,6 +45,8 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <section class="band">
@@ -54,6 +56,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig" id="stageBox"><canvas id="cv" aria-label="The trained chooser ring seen from above: 16 columns of points at their learned places (small washes = excitatory points, ringed plum dots = inhibitory points), the options as a wavy thread outside, each column's read-out as a burnt tick inside, and the ring's arrow from the centre."></canvas></div>
     <div class="side">
+      <div data-material="Chooser ring">Hold two options steady, then release them.</div>
       <h3>Give it options</h3>
       <div class="row"><button id="sTwo">two equal</button><button id="sThree">three equal</button><button id="sRand">random</button><button id="rel">release</button></div>
       <div class="row"><button id="flick" class="on">flicker</button><button id="noise">noise</button><button id="auto" class="on">new options after release</button></div>

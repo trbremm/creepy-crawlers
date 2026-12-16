@@ -31,8 +31,7 @@ code{overflow-wrap:anywhere}
 <script src="../style/site.js" defer></script>
 </head>
 <body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+
 <main>
 <header><small>RELATION SHELF &nbsp; / &nbsp; 01</small>
 <h1>The hidden crossing</h1>
@@ -43,6 +42,7 @@ code{overflow-wrap:anywhere}
 <figcaption><b id="answer" aria-live="polite"></b><p id="explain"></p></figcaption>
 </figure>
 <aside>
+<div data-material="Signed rails">Try loading twice, waiting and reversing.</div><div data-receiver="Start and successive rails. Zero loads negative, one positive."></div>
 <article><h2>Find the twists</h2>
 <p>Choose <b>Flip</b>. Switch between these paths and watch the exit. Try <b>Force 0</b> in the same spot.</p>
 <div class="row"><label>After <select id="cut"></select></label><select aria-label="Intervention" id="edit"><option value="I">Leave alone</option><option value="X">Flip</option><option value="Z">Force 0</option><option value="H">Force 1</option></select></div>
@@ -67,6 +67,7 @@ Tap a span on the wood or cycle its letter below.
 <p>The saved tree includes the intervention. It keeps both children even when their effects cancel.</p>
 <code id="dna"></code><div class="row"><button id="save">Save tree ↓</button><a href="seams.html">Visit the seam toy</a></div>
 </article></aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script>
 const $=id=>document.getElementById(id)
@@ -109,6 +110,8 @@ function set(w,c,e){
 function cycle(i){change(word.slice(0,i)+kinds[(kinds.indexOf(word[i])+1)%4]+word.slice(i+1))}
 function refresh(){
   const t=tree(word), result=fold(t), domain=$('world').selectedIndex, n=names[domain]
+  HyperReceiver.sample(()=>{let v=bit;return [2*v-1,...[t].flat(Infinity).map(k=>2*(v=rails[k][v])-1)];},
+    ()=>Array.from({length:[t].flat(Infinity).length+1},(_,i)=>({x:.32*i,y:0,z:0})));
   $('source').textContent='Start at '+n[bit]+' ⇄'
   $('exit').textContent='Start '+n[bit]+' → exit '+n[result[bit]]
   $('answer').textContent=n[bit]+' → '+n[result[bit]]+'   ·   '+(result[0]===result[1]?'The start is lost.':'The start can be recovered.')

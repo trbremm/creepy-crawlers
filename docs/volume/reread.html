@@ -15,14 +15,16 @@ button:hover{background:#f6d5aa}button.main{background:#843912;color:white;paddi
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}aside{min-width:0}p{margin:.65em 0 1em}
 #out{background:#eee0c7;padding:12px;border-radius:8px}#status{font-size:14px}label{display:block}
 @media(max-width:820px){section{display:block}figure{position:relative;top:0;margin-bottom:16px}}
-</style><link rel="stylesheet" href="../style/site.css"><script src="../style/site.js" defer></script></head><body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+</style><link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head><body>
+
 <main><small>CRAWLER NOTEBOOK　/　140</small><h1>A sentence takes root</h1>
 <section><figure id="stage"><canvas width="820" height="510"></canvas>
 <footer><button id="again">Replay</button><button id="next">Next world</button> <span id="clock"></span>
 <div id="stats"></div></footer></figure>
 <aside>
+<div data-material="Scent patches">Replay a chase. Four samples per scent bend before the two gradients are read. The 32-world tally uses the original sensors.</div>
 <div id="toy"><h2>Describe a crawler</h2>
 <p>Give it a rule for food and hunters, then describe its nerves. Either order works as input. Try changing just one word.</p>
 <label>First sentence<input id="a" list="words" maxlength="160" value="It pursues food but flees predators"></label>
@@ -49,6 +51,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}aside{min-width:0
 <p>Memory, hunger and growing extra tissue during the chase are outside this grammar. Valid bits can still express the wrong idea.</p></details>
 <p><a id="switch" href="?lab">Open the message lab →</a></p>
 </aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script src="../style/pyro.js"></script><script src="reread-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), E=labEngine, lab=location.search.includes('lab'),live=location.host==='127.0.0.1:8140'
@@ -78,7 +81,7 @@ function run(b){
  replay()
 }
 function replay(){
- trace=[];E.run(m,worlds[world],false,'live',trace);start=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)
+ trace=[];E.run(m,worlds[world],false,'live',trace,.012,globalThis.HyperBench);start=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)
 }
 function draw(t){
  const step=Math.floor((t-start)/88),k=Math.min(stages.length-1,step),u=Math.max(0,step-stages.length),n=Math.min(trace.length,u)

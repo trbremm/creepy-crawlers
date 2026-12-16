@@ -1,0 +1,26 @@
+{
+  "role": "Choose a component to produce these outputs when an event pulse is followed by silence. Explain its intended behavior briefly.",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. amber raises a request. blue resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": null, \"need\": \"target zero mismatches\", \"predictions\": {\"amber\": [false, false], \"blue\": [true, true]}, \"available\": {\"relation\": \"Boolean inversion of bit on this tick\", \"memory\": \"Boolean storage with set and clear inputs, clear takes priority\"}}",
+  "limit": 110,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "part": {
+        "type": "string",
+        "enum": [
+          "relation",
+          "memory"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "part",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "raw": "{\n  \"part\": \"memory\",\n  \"reason\": \"The memory component is responsible for storing and managing the state of the system. In this scenario, the memory is used to track whether the backlog is seeking help (represented by the 'target zero mismatches' condition). The Boolean inversion of bit on this tick indicates that the memory is being updated to reflect the current state of the backlog, ensuring that the system accurately represents the condition of 'target zero mismatches' as per the event pulse and silence sequence.\"\n}"
+}

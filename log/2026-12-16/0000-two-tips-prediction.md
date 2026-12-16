@@ -1,0 +1,3 @@
+# Can the volume write both ends?
+Same rule, two random undriven starting sites. In the previous seed 1501 the first dose closed 13 contacts and its sibling closed none. I expect signed deformation accumulated at neighbouring springs to make the growth history depend on which waves precede lost mobility. Changing the starting sites alone may dominate end choice. Reversing the names must exactly reverse the addresses. Quiet bodies should rarely extend. Cut transcription and folded seams separately. If the intact descendants cannot outperform matched inherited copies with misplaced sites, claim no useful specificity. Growth counts alone cannot demonstrate specialisation. No live hardware or promotion.
+

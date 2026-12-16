@@ -29,19 +29,24 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 @media(max-width:850px){.stage{display:block}.view{position:static}main{margin-top:12px}.row{gap:6px}button{padding:5px 10px}aside{margin-top:15px}#status{font-size:14px}}
 @media(max-height:680px){.view{position:static}}
 </style>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-places.js"></script>
+<script src="../style/hyper-bench.js"></script>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head>
 <body>
+
 <main>
 <h1>Who gets the next flash?</h1>
-<p class="lede">Lead · A fruit fly follows a short beat and a long one. Let one lamp start the rhythm, then let the other steal it.</p>
+<p class="lede">A fruit fly follows a short beat and a long one. Let one lamp start the rhythm, then let the other steal it.</p>
 <div class="stage">
 <div class="view">
 <div id="plate"><canvas aria-label="Live flight seen from above. Drag a lamp or tap the wood to move the nearest lamp. Use the lamp buttons to pass the beat."></canvas></div>
 <div class="row"><button id="pause">Pause</button><button id="launch">Fly again</button><button id="reset">Reset</button><output id="status"></output></div>
 </div>
 <aside>
+      <div data-material="Flight adders">Pass the flash from one lamp to the other.</div>
 <fieldset><legend>Who flashes next?</legend>
 <div class="row" id="modes">
 <button data-mode="A" aria-pressed="true">Lamp A</button><button data-mode="B" aria-pressed="false">Lamp B</button>
@@ -73,3 +78,4 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 <script src="rhythm-view.js"></script>
 <script src="../style/pin.js" data-pin="#plate"></script>
 </body></html>
+

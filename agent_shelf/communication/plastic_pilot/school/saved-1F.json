@@ -1,0 +1,37 @@
+{
+  "text": "Learn a code. Each word selects X or Y. Use the latest verified examples. Answer with one digit.\nnight zul X=4 Y=9 -> 4\nnight vep X=3 Y=8 -> 8\nday nif X=9 Y=7 -> 7\nday vep X=4 Y=5 -> 4\n",
+  "trace": {
+    "weights": {
+      "f": 0.7224999999999999,
+      "e": 0.7224999999999999,
+      "d": 0.85,
+      "c": 0.0324,
+      "b": 0.85,
+      "a": 0.7224999999999999,
+      "h": 1.0,
+      "i": 0.85,
+      "l": 0.85,
+      "g": 1.0,
+      "j": 1.0,
+      "k": 1.0
+    },
+    "split": [
+      "vep"
+    ],
+    "selected": [
+      "h",
+      "g",
+      "j",
+      "k"
+    ]
+  },
+  "slot": {
+    "id_slot": 0,
+    "filename": "1F.bin",
+    "n_saved": 74,
+    "n_written": 8488820,
+    "timings": {
+      "save_ms": 11.888
+    }
+  }
+}

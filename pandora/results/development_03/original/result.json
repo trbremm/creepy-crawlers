@@ -1,0 +1,42 @@
+{
+  "rounds": [
+    {
+      "feedback": {
+        "error": "Incomplete or unavailable component choice"
+      }
+    },
+    {
+      "proposal": {
+        "reflection": {
+          "status": "gap",
+          "evidence": "mismatches = 1",
+          "need": "target mismatches must be zero",
+          "question": "How to ensure no mismatches remain?",
+          "test": "check if all backlog states match the expected values"
+        },
+        "examples": {
+          "amber": [
+            true,
+            false
+          ],
+          "blue": [
+            true,
+            false
+          ]
+        },
+        "choice": {
+          "part": "memory",
+          "reason": "Memory is used to store the state of target mismatches, which must be zero. The 'clear' input takes priority, ensuring that the memory correctly reflects the desired state of no mismatches."
+        }
+      },
+      "feedback": {
+        "error": "amber trial at tick 2 contradicts the request lifecycle"
+      }
+    },
+    {
+      "feedback": {
+        "error": "Incomplete or unavailable component choice"
+      }
+    }
+  ]
+}

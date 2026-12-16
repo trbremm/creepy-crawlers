@@ -40,6 +40,8 @@ const Tide = (() => {
   }
   function step(b,flow=1,poke=-1,drive=null){
     const {cells,g,t,a,next,u,muscle,weight,force}=b
+    // Radial patch load, scaled to the skin's displacement limit.
+    const recoil=globalThis.HyperBench?.bank(b, u.map(x=>x/.8))
     // Each receptor samples only the displacement of its two adjacent patches.
     for(let i=0;i<C;i++){
       const c=cells[i]
@@ -78,7 +80,7 @@ const Tide = (() => {
       if(wall) hits++
       // Travelling transverse flow relative to the centre, projected onto skin.
       const current=.088*flow*Math.sin(b.wave*(x-b.x)+b.phase-b.freq*t)
-      force[i]=current*sin[i]+.4*wall*sin[i]-.24*(u[i]+.35*muscle[i])+
+      force[i]=.024*(recoil?.[i]??0)+current*sin[i]+.4*wall*sin[i]-.24*(u[i]+.35*muscle[i])+
         .13*(u[(i+1)%N]+u[(i+N-1)%N]-2*u[i])-(i===poke?.12:0)
       if(b.pressure) force[i]-=b.pressure[i]
     }

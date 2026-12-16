@@ -32,10 +32,10 @@ function organ(side,image) {
   }};
 }
 
-function hatch(id) {
+function hatch(id,material=globalThis.HyperBench) {
   const trace=[], pulses=[], path=[[0,0]], target=patches[id][0];
   let active=organ(0), pose={x:0,y:0,h:0,food:0};
-  const trial={start:0,onset:Infinity,chooser:makeChooser(data.chooser,true),
+  const trial={material,start:0,onset:Infinity,chooser:makeChooser(data.chooser,true),
     organ(launch){const v=active.step(launch);pulses.push(+v);return v;}};
   const host=live(data.motor,patches[id],'live',null,trace,26,null,trial);
   return {trace,pulses,path,target,get pose(){return pose;},get side(){return active.side;},

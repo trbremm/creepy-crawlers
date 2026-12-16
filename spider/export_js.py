@@ -20,7 +20,13 @@ def export():
                            V0=W.V0, TURN=W.TURN, D0=W.D0, LMAX=W.LMAX, FEEL_ANG=W.FEEL_ANG.tolist(), GAPMAX=W.GAPMAX, HUB_FREE=W.HUB_FREE, KA=W.KA, KD=W.KD, SETTLE=W.SETTLE),
                parts={n: part(lib.load(n)) for n in names}, keep_meta=meta, keep_order=keeps, source='spider/export_js.py from library/parts (bearing, steer: vision thread PR 36; keep: spider/keep_school.py)')
     os.makedirs(f'{HERE}/../docs/spider', exist_ok=True); path = f'{HERE}/../docs/spider/parts.json'
-    json.dump(out, open(path, 'w'), separators=(',', ':')); print('wrote', path, os.path.getsize(path), 'bytes'); return keeps
+    data = json.dumps(out, separators=(',', ':'))
+    with open(path, 'w') as f:
+        f.write(data)
+    with open(path[:-4]+'js', 'w') as f:
+        f.write('window.SpiderParts='+data+';\n')
+    print('wrote', path, os.path.getsize(path), 'bytes')
+    return keeps
 
 
 def reference(keeper, ticks=2500):

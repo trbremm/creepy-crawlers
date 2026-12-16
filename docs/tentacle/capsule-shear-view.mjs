@@ -7,9 +7,16 @@ const output = document.getElementById('measurements');
 const mesh = capsuleMesh(capsule);
 const rest = meshVolume(mesh.rings.flat(), mesh.faces);
 
-function draw() {
+const specimen = {};
+let restShear = [0,0];
+function draw(ticks=0) {
   const indentation = controls.map(input => Number(input.value) / 1000);
-  const state = platenEquilibrium(capsule, indentation);
+  // Two independent shear modes. A full bend shifts the free tip 2 mm.
+  for(let i=0;i<ticks;i++){
+    const load=indentation.map(d=>d/.015);
+    restShear=HyperBench.bank(specimen,load).map(d=>-.4*d);
+  }
+  const state = platenEquilibrium(capsule, indentation, restShear);
   const rings = mesh.rings.map(ring => ring.map(vertex => shearPoint(vertex, state.strain)));
   const volume = meshVolume(rings.flat(), mesh.faces);
   const scale = 1650;
@@ -37,9 +44,15 @@ function draw() {
   output.dataset.volumeDrift = String(drift);
 }
 
-for (const input of controls) input.addEventListener('input', draw);
+for (const input of controls) input.addEventListener('input', ()=>draw(1));
+document.getElementById('press').onclick=()=>draw(24);
+document.getElementById('settle').onclick=()=>draw(40);
+document.querySelector('[data-material]').addEventListener('materialclear',()=>{
+  restShear=[0,0];
+  draw();
+});
 document.getElementById('release').addEventListener('click', () => {
   for (const input of controls) input.value = '0';
-  draw();
+  draw(1);
 });
 draw();

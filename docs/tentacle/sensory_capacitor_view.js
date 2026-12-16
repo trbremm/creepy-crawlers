@@ -12,6 +12,7 @@ function draw(data, names) {
   const sample = scene.examples[Number(controls.strength.value)];
   const include = row => row.source === controls.source.value && row.filter === controls.filter.value;
   const match = sample.reads.find(include);
+  HyperReceiver.sample(()=>HyperReceiver.normalize([HyperReceiver.peak(sample.trace.map(r=>r.touch)),HyperReceiver.peak(sample.trace.map(r=>r.effort)),HyperReceiver.peak(match.frames.map(r=>r.charge))]));
   const scores = scene.scores.map(reads => reads.find(include));
   const tickScale = 584 / (sample.trace.length - 1);
   const x = tick => 28 + tickScale * tick;

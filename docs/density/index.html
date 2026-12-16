@@ -33,7 +33,7 @@ input[type=range]{accent-color:var(--ember);width:220px}
 .readout{border-top:1px solid var(--line);padding-top:8px;font-size:16px}
 .big{font-family:Alegreya,Georgia,serif;font-size:28px;line-height:1.1}
 .note{font-size:14px;color:var(--dim)}
-.scroll{overflow-x:auto}
+.scroll,pre{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -49,24 +49,31 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}li.ok::marker{conte
 <body>
 <section class="band">
  <div class="wrap">
-  <h1>Density: parts that are fields, not sixteen neurons</h1>
+  <h1>Density · steer two arrow adders</h1>
   <p class="lede">A trained part should keep working when its volume holds fewer or more points. Ours worked at 2× and 3× but failed at ½×.
   Controls found two geometric reasons, and both have geometric fixes. Below, the same trained arrow adder runs live at any density:
   the shelf part (16 fixed neurons, thinned by deleting some) against the new field part (a smooth field, sampled afresh).</p>
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="Two arrow adders, each drawn as three rings of points (arrow a, the part, arrow b), with their output arrow against the true sum"></canvas></div>
     <div class="side">
+      <div><b>Steer the sum</b>
+        <p class="note">Drag either dial on the right, or turn the slider. Both inputs point where you aim. Hold still, then reverse. Watch the rings around the middle points grow and fade.</p>
+        <div class="row"><input type="range" min="-180" max="180" value="0" aria-label="Direction of both arrows" id="aim"><output id="angle" for="aim">Free</output></div>
+        <div class="row"><button id="reverse">Reverse</button><button id="release">Free arrows</button></div>
+      </div>
       <div><b>Density</b> <span id="mlab" class="big">½×</span><br>
         <input id="dens" type="range" min="0" max="6" step="1" value="1" aria-label="point density"><br>
         <span class="note">¼× · ½× · ¾× · 1× · 1½× · 2× · 3× (16 points per ring = 1×)</span></div>
       <div class="row"><label>Trained seed <select id="seed"><option>1</option><option>2</option><option>3</option></select></label>
         <button id="resample">New cloud</button><button id="pause">Pause</button></div>
       <div class="readout">
-        <div>Shelf part (16 neurons): error <span id="e0" class="big">–</span></div>
-        <div>Field part (sampled field): error <span id="e1" class="big">–</span></div>
+        <div>Shelf · error <span id="e0" class="big">–</span> · dent <b id="dent0">0%</b></div>
+        <div>Field · error <span id="e1" class="big">–</span> · dent <b id="dent1">0%</b></div>
+        <p class="note">Dent shows the mean absolute shift in resting shape as a fraction of its limit. Each sampled point in the middle ring has its own elastic bend and lasting dent. New cloud clears both.</p>
         <p class="note">Error = RMS distance between the part's arrow and the true a + b (one tick late), over the last 300 ticks. The
         adders are the fly's: shelf <code>sum_avg_s*</code>, field <code>fsum_L1H3_s*</code>. Faint circles on the shelf ring are
-        neurons the thinning deleted. Replay against Python on load: <span id="replay">…</span></p>
+        neurons the thinning deleted. Frozen replay against Python on load: <span id="replay">…</span></p>
+        <p class="note">Each tick advances the material by 20 ms. The school measurements below use the original frozen parts. Try a nap in the <a href="../memory/">memory rings</a>.</p>
       </div>
     </div>
   </div>
@@ -284,6 +291,7 @@ python library/export_density.py                        # this page's parts + re
 
 <script src="../style/pyro.js"></script>
 <script src="density_parts.js"></script>
+<script src="../style/hyper-slice.js"></script>
 <script src="engine.js"></script>
 <script>
 (function () {
@@ -291,19 +299,54 @@ python library/export_density.py                        # this page's parts + re
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d'); let P = null, W = 0, H = 0;
   const rp = E.replayCheck(D); document.getElementById('replay').textContent = `shelf ${rp.shelf.toExponential(1)}, field ${rp.field.toExponential(1)} (max arrow difference)`;
   let m = 0.5, seed = 1, cloudSeed = 1, running = true, rows = [], src, srcB, tick = 0;
+  let held = null, dial = 0;
+  const aim = document.getElementById('aim'), angle = document.getElementById('angle');
+  function point(degrees) {
+    held = Math.round(degrees);
+    aim.value = held;
+    angle.textContent = held + '°';
+  }
+  aim.oninput = () => point(+aim.value);
+  document.getElementById('reverse').onclick = () => {
+    const a = held ?? Math.atan2(rows[0].prev[1], rows[0].prev[0])*180/Math.PI;
+    point(a > 0 ? a-180 : a+180);
+  };
+  document.getElementById('release').onclick = () => {
+    held = null;
+    angle.textContent = 'Free';
+  };
+  cv.style.touchAction = 'none';
+  cv.onpointerdown = cv.onpointermove = e => {
+    const box = cv.getBoundingClientRect();
+    const x = e.clientX-box.left, y = e.clientY-box.top;
+    if (e.type === 'pointerdown') {
+      if (x < .65*W) return;
+      cv.setPointerCapture(e.pointerId);
+      dial = y < H/2 ? 0 : 1;
+    }
+    if (cv.hasPointerCapture(e.pointerId)) {
+      point(Math.atan2(H/2*(dial+.55)-y, x-.84*W)*180/Math.PI);
+    }
+  };
   function build() {
+    tick = 0;
     rows = ['shelf', 'field'].map((kind, k) => {
       const part = D[kind][seed]; const pts = E.cloud(kind, part, m, 1000 * cloudSeed + 7 * k + seed, D.consts.K);
-      return { kind, part, st: new E.Strip(pts, part, D.consts), err: [], prev: [0, 0], trail: [] };
+      const st = new E.Strip(pts, part, D.consts);
+      st.attach(HyperSlice);
+      return { kind, part, st, err: [], prev: [0, 0], trail: [] };
     });
     src = new E.ArrowSource(31 + cloudSeed, 0.5); srcB = new E.ArrowSource(77 + cloudSeed, 0.5);
   }
   function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); P = Pyro.kit(ctx); }
   function step() {
-    const a = src.next(), b = srcB.next();
+    const rad = held*Math.PI/180;
+    const a = held === null ? src.next() : [.5*Math.cos(rad), .5*Math.sin(rad)];
+    const b = held === null ? srcB.next() : a;
     for (const R of rows) {
       const o = R.st.step(a, b); const e = (o[0] - R.prev[0]) ** 2 + (o[1] - R.prev[1]) ** 2;
       if (tick > 10) { R.err.push(e); if (R.err.length > 300) R.err.shift(); }
+      R.target = R.prev;
       R.prev = [a[0] + b[0], a[1] + b[1]]; R.out = o; R.a = a; R.b = b; R.trail.push(o); if (R.trail.length > 24) R.trail.shift();
     }
     tick++;
@@ -312,7 +355,7 @@ python library/export_density.py                        # this page's parts + re
     P.ground(W, H, 3); const rowH = H / 2, ringR = Math.min(W * 0.085, rowH * 0.3);
     rows.forEach((R, k) => {
       const cy = rowH * (k + 0.55), names = ['arrow a', R.kind === 'shelf' ? 'shelf part' : 'field part', 'arrow b'];
-      P.label(R.kind === 'shelf' ? 'Shelf part: 16 fixed neurons, thinned by deleting' : 'Field part: a smooth field, sampled afresh', 14, rowH * k + 22, { size: 15, bold: true });
+      P.label(k ? 'Sampled field' : 'Shelf points', 14, rowH * k + 22, { size: 15, bold: true });
       for (let s = 0; s < 3; s++) {
         const cx = W * (0.12 + 0.2 * s);
         P.circle(cx, cy, ringR * 1.15, { ry: ringR * 0.55, a: 0.35, seed: 10 * k + s });
@@ -323,6 +366,10 @@ python library/export_density.py                        # this page's parts + re
         }
         R.st.pts.forEach((q, i) => {
           if (q.s !== s) return; const hv = R.st.h[i]; const x = cx + q.x * ringR, y = cy + q.y * ringR * 0.5 - (q.z - s - 0.5) * ringR * 0.5;
+          if (s === 1) {
+            const dent = Math.abs(R.st.layer.rest[i-R.st.cnt[0]])/.35;
+            if (dent > .02) P.circle(x,y,4+7*dent,{a:.3+.6*dent,seed:i+70,w:1.2});
+          }
           P.ball(x, y, 3.6, { wash: Pyro.tint(hv > 0 ? 'ember' : 'sea', Math.min(0.85, Math.abs(hv) * 1.4)), seed: i, sa: 0.3 });
         });
         if (s !== 1) { const v = s === 0 ? R.a : R.b; if (v) P.arrow(cx, cy, cx + v[0] * ringR * 1.6, cy - v[1] * ringR * 1.6, { w: 1.6, head: 6 }); }
@@ -331,11 +378,14 @@ python library/export_density.py                        # this page's parts + re
       const dx = W * 0.84, dr = Math.min(W * 0.12, rowH * 0.36);
       P.circle(dx, cy, dr, { a: 0.3, seed: 50 + k }); P.seg(dx - dr, cy, dx + dr, cy, { a: 0.15, w: 0.8 }); P.seg(dx, cy - dr, dx, cy + dr, { a: 0.15, w: 0.8 });
       if (R.out) {
-        P.arrow(dx, cy, dx + R.prev[0] * dr, cy - R.prev[1] * dr, { a: 0.3, w: 3, head: 8 });
+        P.arrow(dx, cy, dx + R.target[0] * dr, cy - R.target[1] * dr, { a: 0.3, w: 3, head: 8 });
         P.trail(R.trail.map(o => [dx + o[0] * dr, cy - o[1] * dr]), { tint: R.kind === 'shelf' ? 'rust' : 'moss' });
         P.arrow(dx, cy, dx + R.out[0] * dr, cy - R.out[1] * dr, { w: 1.8, head: 8 });
       }
-      P.label('a + b (faint) and the part', dx, cy + dr + 16, { align: 'center', size: 12 });
+      const rest = R.st.layer.rest;
+      const mean = rest.reduce((sum,v) => sum+Math.abs(v),0)/rest.length;
+      document.getElementById('dent'+k).textContent = Math.round(100*mean/.35)+'%';
+      P.label(W < 540 ? 'Sum' : 'Drag to steer', dx, cy + dr + 16, { align: 'center', size: 12 });
       const e = R.err.length ? Math.sqrt(R.err.reduce((x, y) => x + y, 0) / R.err.length) : NaN;
       document.getElementById('e' + k).textContent = isNaN(e) ? '–' : e.toFixed(3);
     });

@@ -1,0 +1,34 @@
+{
+  "request": "Let's do that. Let persistent deformation change the polarity of the seams and see if experience can reshape the geometry that produces a preference. Run the thousand births again.",
+  "operation": "pandora/seam_births.py",
+  "gene": {
+    "format": "t1-seam-v1",
+    "founder": {
+      "format": "t1-ring-pair-v1",
+      "founder": {
+        "format": "frankenbolt-whole-v1",
+        "founder": "curious-t1.json",
+        "afferent_gain": 0.16,
+        "feedback_gain": 0.07,
+        "expression_gain": 0.85
+      },
+      "part": "bit_ring_b4_s2",
+      "axes": [
+        "vx",
+        "vy"
+      ],
+      "slices": 6,
+      "write_scale": 0.05,
+      "read_scale": 1.0
+    },
+    "polarity": {
+      "tau_s": 1.0,
+      "threshold": 0.1,
+      "signal": "neighbour_minus_local"
+    }
+  },
+  "brain": "2c9811031bb956b96748106b616968ef6df2f746f29eac116783e142f268453a",
+  "births": 1000,
+  "seed": 16122026,
+  "epsilon": 1e-06
+}

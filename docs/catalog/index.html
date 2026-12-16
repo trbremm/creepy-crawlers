@@ -81,6 +81,8 @@ footer{margin-top:44px;font-size:13.5px;color:var(--mute)}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -105,12 +107,22 @@ footer{margin-top:44px;font-size:13.5px;color:var(--mute)}
 </div>
 
 <div id="shelves"></div>
+<section id="retinal-onset" class="unit">
+<div class="sign">Seeing a flash · two frames</div>
+<p class="note">A single neuron compares the average brightness of two eye rings a millisecond apart. All three trained copies caught all 840 flashes on time in flight. They missed two or three faint rises in a wider test of 10,000 pairs. Disconnect the pulses and the hungry fly misses every meal.</p>
+</section>
+<section id="cadence" class="unit">
+<div class="sign">Fly cadence · three gaps of memory</div>
+<p class="note">Two copies of one small network read overlapping pairs of gaps. The lower score gates steering. In a replay with 48 and 113 ms gaps, seed 1 gave 0.988 evidence at 371 ms. A second short gap at 419 ms dropped it below 0.001. Alternation brought it back to 0.988 at 806 ms without a reset.</p>
+<p class="note">All three trained readers each caught 12 of 12 food lights and ignored 12 of 12 grouped lights on the same board. With the gate held open, the fly chased every decoy. The retinal pulse detector remains handwritten.</p>
+</section>
 
 <section id="bench" class="unit bench">
 <div class="sign">On the bench: a·b·c by two turns</div>
 <div class="benchgrid">
 <div id="twfig"><canvas id="twc" aria-label="Two dials and a trace: the number a turned twice, once by b's angle and once by c's"></canvas></div>
 <div class="benchtext">
+      <div data-material="Angle cells">Hold b still, then reverse its sign.</div>
 <p>Two <b>number-to-angle</b> parts from the shelf, running here in your browser with their trained weights. Each reads one number through its field slice and points its arrow at angle arccos of that number. A <b>twist join</b> turned by that arrow multiplies whatever crosses it: the arrow (a, 0) turned by arccos b comes out with x = a·b. Turned again by arccos c, it gives a·b·c. Nothing in the chain is trained to multiply; the turn does it.</p>
 <p>In the two-fly board, the same operation combines excess separation with social need to supply the urge to rejoin. <a href="../fly/#rejoin">Replay the flight comparison</a>.</p>
 <div class="ctl">

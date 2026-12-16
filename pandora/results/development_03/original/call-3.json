@@ -1,0 +1,6 @@
+{
+  "role": "Choose one component by name from relation or memory. Return only JSON with keys \"part\" (exact name) and \"reason\" (intended behavior).",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. amber raises a request. blue resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": null, \"need\": \"target zero mismatches\", \"predictions\": {\"amber\": [true, false], \"blue\": [true, false]}, \"available\": {\"relation\": \"Boolean inversion of bit on this tick\", \"memory\": \"Boolean storage with set and clear inputs, clear takes priority\"}}",
+  "limit": 128,
+  "raw": "{\"part\": \"target zero mismatches\", \"reason\": \"Target zero mismatches is intended to represent the condition where no mismatches occur, which is a logical state that may be achieved through the inversion of bits or the clearing of memory states as described in the system.\"}"
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "A",
+    "parents": [],
+    "system": "Keep one uncertainty alive. Return a single short question, no answer.",
+    "prompt": "A bell stopped ringing. You cannot see inside the box. What would you ask next?",
+    "reply": "What is inside the box?"
+  },
+  {
+    "id": "B",
+    "parents": [],
+    "system": "Keep one uncertainty alive. Return a single short question, no answer.",
+    "prompt": "After a repair the same fault may return. Which test would you request?",
+    "reply": "What test would you perform to check for recurring faults after a repair?"
+  },
+  {
+    "id": "C",
+    "parents": [
+      "A",
+      "B"
+    ],
+    "system": "Keep one uncertainty alive. Return a single short question, no answer.",
+    "prompt": "What is inside the box?\nWhat test would you perform to check for recurring faults after a repair?\nWhat single experiment would address both concerns?",
+    "reply": "How can we determine if a recurring fault is causing system instability or if a new component is faulty?"
+  },
+  {
+    "id": "D",
+    "parents": [
+      "A"
+    ],
+    "system": "Keep one uncertainty alive. Return a single short question, no answer.",
+    "prompt": "What is inside the box?\nWhat single experiment would address this concern?",
+    "reply": "How can we determine the contents of the box using a single experiment?"
+  }
+]

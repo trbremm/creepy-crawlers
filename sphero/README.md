@@ -2,6 +2,8 @@
 
 Try the [robot genome shelf](../volumes/robots/README.md) to compile the fixed Frankenbolt experiment and replay direct BOLT commands offline.
 
+Run the browser bench from the repository root with `python -m http.server 3000 --directory docs`, then open `/sphero/`. The beetle pushes the simulated ball. Choose a stationary, approaching, or receding target, vary launch speed, heading, or restitution, and scrub the sampled acceleration trace. Export saves the three trials with telemetry and simulator truth.
+
 [Knock twice](../docs/bolt/echo.html) runs the planar BOLT listener offline. See the [sensor and wheel interface, school and tests](../cns/BOLT.md).
 
 Try the [mapped thumper](../docs/bolt/index.html) with **Plant thumper**, then **Return**. For a stationary robot, start with [First listen](ARRIVAL.md).
@@ -123,6 +125,8 @@ Next, clear a level floor area and commission one robot at a time. The pulse is 
 & $spheroPython sphero/hardware.py pulse --arm --address $bolt --out bolt-pulse.jsonl
 ```
 
+Open the files under **Robot recording** in the [Sphero twin](../docs/sphero/index.html) served as described above. The JSON Lines log keeps raw sensor fields, host timestamps, requested and sent commands, and a stop record if the SDK call returns. Each output file is created exclusively.
+
 Open the files under **Robot recording** in the [Sphero impact diagnostics](../docs/sphero/impacts.html#hardware) served as described above. The JSON Lines log keeps raw sensor fields, host timestamps, requested and sent commands, and a stop record if the SDK call returns. Each output file is created exclusively.
 
 After measuring direction and drive response, use `controller --arm --address ADDRESS --gain UNITS_PER_MPS --out RUN.jsonl MODULE.mjs`. Set `--heading-zero` if a known device heading other than zero corresponds to the locator's forward axis. The module uses the same `createController()` entry point as the twin. Use independent addresses and output paths for separate controllers. Timing with both robots connected still needs a physical check.
@@ -135,6 +139,22 @@ After measuring direction and drive response, use `controller --arm --address AD
 - Pulse and heading controller runs require explicit arming, cap output at 30 device units and end within a five-second sampling window. The host attempts to stop on normal exit, interruption, stale samples, and failed controller replies. A lost Bluetooth link or blocked SDK call can delay or prevent delivery of the stop.
 - With no robot connected, run `python -m unittest sphero.check_hardware` and `node --test sphero/check.mjs`. These exercise the port with an isolated fake transport and replay the existing twin controller through the same cross-process interface.
 
+### Ambient light on BOLT
+
+Use the hardware environment with `python -B -m sphero.light observe --address ADDRESS --out NEW_FILE.jsonl`
+for a stationary recording. The same profile accepts the standard pulse
+options for an individually authorised roll. It adds the SDK ambient light
+group to the standard mask for this invocation. Pandora shows the raw
+reading against locator distance in the session replay. Missing or invalid
+values stay blank. The original Knock Twice input and control loop are
+unchanged. To test illumination independently, keep the shell stationary
+and move a shadow across it without touching it.
+
+### Original BOLT
+
+Use the [Knock Twice commissioning path](KNOCK.md) for the archived
+50 Hz pilot. The generic deployment host below uses a different cadence.
+
 ### BOLT deployment
 
 The [Pandora editor and monitor](../pandora/README.md#frankenbolt) builds direct boards and displays their internal clock, memory and motor requests from a selected deployment log. Its optional worker is `pandora/bolt-controller.mjs`.
@@ -144,3 +164,68 @@ Use `python sphero/hardware.py deploy --help` for the direct port. The earlier p
 Return `{left, right}` in signed motor units. Positive drives forward, negative reverses and zero switches that motor off. The host rounds and caps each side independently at 30 by default. An explicit `--motor-limit` accepts 1 through 255. The trace records requested and applied values. The board owns balance and steering. There is no speed, yaw or upright correction in the host.
 
 Each session requests no stabilization before the initial motor-off packet. No roll commands or automatic stabilization restoration occur in this mode. The host requests 100 ms telemetry and samples for 0.5 to 5 seconds. It attempts motor-off on exit, including failures. Transport loss can prevent delivery. Verify physical stop behavior and timing in a contained rig before free movement. [Offline checks](../log/2026-12-12/2347-direct-bolt-motor-port-offline-checks.md)
+
+### Body checks and local learning
+
+Start with `observe` after removing the robot from the cradle. It reads
+power before streaming. BOLT requires OK voltage state, a positive finite
+voltage and a NOT_CHARGING report before the host can arm. Older SPRK+
+uses its combined power report. Unknown readings block motion. The host
+subscribes to BOLT battery and charger changes on armed runs and checks
+for alerts before applying each command. A blocked SDK call or lost link
+can still delay or prevent a stop. A logged stop only records a request.
+The live BOLT power calls and notification mapping still need commissioning.
+
+The host attempts a local review after disconnecting, including failed
+sessions. Use trusted recordings and import the stationary reference first.
+Replaying an identical recording retrieves its earlier assessment. Body
+identity combines model and address. The name is local and can change.
+
+~~~powershell
+python -m sphero.operation review sphero/results/bolt-978b-still-01.jsonl sphero/results/bolt-978b-pulse-01.jsonl
+python -m sphero.operation profile
+python -m sphero.operation name 925fbb91697444b9 T1
+python -m sphero.operation profile T1
+python -m pandora ui --bolt-trace sphero/results/bolt-978b-pulse-01.jsonl
+~~~
+
+Choose **Watch BOLT** and scrub the recording. Only the terminal host can
+arm a session. The monitor can read observation, pulse, heading and direct
+logs. It shows recorded power and timing, the next diagnostic and the
+available comparison with the rolling twin. The local backlog and body
+history share the database selected by `PANDORA_NEEDS_DB`.
+
+A supplied detector asks for two consecutive samples beyond the greater
+of 2 mm and four times observed stationary drift. The 2 mm floor is a
+provisional instrument setting. Use stationary recordings only for
+`observe` baselines. Motion attribution and physical rest still need an
+external measurement. The settling estimate uses three consecutive samples
+below 10 mm/s following the stop. Effort integrates logged units between
+commands. It does not measure electrical power.
+
+For complete isolated pulses the planar twin replays the measured command
+duration and observation horizon. The personal speed multiplier uses the
+median of earlier eligible response ratios for that body, speed, motor
+setting and heading. Only good power, fresh samples, a stop request,
+sustained displacement and observed settling can contribute. Check the
+prediction errors on later trials before trusting it. It cannot change
+motor settings.
+
+### Develop a passive drive observer
+
+~~~powershell
+python -m sphero.operation develop sphero/results/bolt-978b-pulse-01.jsonl --out fresh-observer
+python -m sphero.operation verify sphero/results/bolt-978b-pulse-01.jsonl fresh-observer
+~~~
+
+Development needs the local hive. Verification reuses its recorded answers.
+A drive edge asks for evidence of travel. The physical example of an
+unanswered drive is paired with an explicitly labelled reference closure.
+The hive translates these labels and chooses a component. Typed search
+wires it and the scalar compiler checks all 64 short histories and a longer
+replay. A successful board is retained as a passive reader for the body.
+It never grants motor permission or closes the underlying physical need.
+The log contains [the first result](../log/2026-12-14/0000-bolt-operation.md).
+
+Offline checks use `python -m unittest sphero.check_hardware sphero.check_operation`.
+

@@ -1,0 +1,1 @@
+Your last-index branch reads new_board[i+1] past the end. Use modulo len(board) on both neighbours with a single rule for all indices, no ifs. Return only Python code.

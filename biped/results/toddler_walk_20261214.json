@@ -1,0 +1,781 @@
+{
+  "mujoco": "3.3.7",
+  "stride": 0.055,
+  "count": 10,
+  "runs": [
+    {
+      "seed": 103,
+      "first": "right",
+      "mode": "walk",
+      "time": 11.198,
+      "fell": false,
+      "distance": 0.4945369843319276,
+      "speed": 0.0002082810134931244,
+      "settled": true,
+      "peak_motor_fraction": 0.5757511443560809,
+      "steps": [
+        {
+          "side": "right",
+          "start": 0.03893038276001409,
+          "clearance": 0.021671074043510066,
+          "landed": true,
+          "time": 2.208,
+          "advance": 0.0546146556564209
+        },
+        {
+          "side": "left",
+          "start": 0.03849892864735649,
+          "clearance": 0.0188915246119844,
+          "landed": true,
+          "time": 3.068,
+          "advance": 0.1097985505986126
+        },
+        {
+          "side": "right",
+          "start": 0.0933810826293357,
+          "clearance": 0.018960997079967176,
+          "landed": true,
+          "time": 3.928,
+          "advance": 0.10991521713506908
+        },
+        {
+          "side": "left",
+          "start": 0.14820226434936512,
+          "clearance": 0.01902258636057974,
+          "landed": true,
+          "time": 4.788,
+          "advance": 0.11011474943891175
+        },
+        {
+          "side": "right",
+          "start": 0.20317604528085328,
+          "clearance": 0.019040544718020445,
+          "landed": true,
+          "time": 5.648,
+          "advance": 0.11014118318008906
+        },
+        {
+          "side": "left",
+          "start": 0.2581853028282691,
+          "clearance": 0.019038224764759387,
+          "landed": true,
+          "time": 6.508,
+          "advance": 0.11013185510632412
+        },
+        {
+          "side": "right",
+          "start": 0.3131849124696896,
+          "clearance": 0.019037557520895906,
+          "landed": true,
+          "time": 7.368,
+          "advance": 0.11013225187348041
+        },
+        {
+          "side": "left",
+          "start": 0.36818536902081145,
+          "clearance": 0.01903774807662754,
+          "landed": true,
+          "time": 8.228,
+          "advance": 0.11013182335761457
+        },
+        {
+          "side": "right",
+          "start": 0.42318561480666933,
+          "clearance": 0.019049077348253462,
+          "landed": true,
+          "time": 9.088,
+          "advance": 0.11013146829067816
+        },
+        {
+          "side": "left",
+          "start": 0.4781787014096597,
+          "clearance": 0.01259604390623163,
+          "landed": true,
+          "time": 9.992,
+          "advance": 0.05540040902790011
+        }
+      ],
+      "landed": 10
+    },
+    {
+      "seed": 103,
+      "first": "right",
+      "mode": "cut",
+      "time": 2.03,
+      "fell": true,
+      "distance": 0.02180745686385689,
+      "speed": 1.7290882003827945,
+      "settled": false,
+      "peak_motor_fraction": 742.4401707841923,
+      "steps": [
+        {
+          "side": "right",
+          "start": 0.03891080356338523,
+          "clearance": 0.015543516559130891,
+          "landed": true,
+          "time": 1.942,
+          "advance": 0.04454201917006722
+        }
+      ],
+      "landed": 1
+    },
+    {
+      "seed": 103,
+      "first": "right",
+      "mode": "hold",
+      "time": 1.388,
+      "fell": true,
+      "distance": -0.30256126111551873,
+      "speed": 1.6402559366786305,
+      "settled": false,
+      "peak_motor_fraction": 0.46667685210941867,
+      "steps": [],
+      "landed": 0
+    },
+    {
+      "seed": 103,
+      "first": "left",
+      "mode": "walk",
+      "time": 11.198,
+      "fell": false,
+      "distance": 0.4945369843319296,
+      "speed": 0.00020828101349351462,
+      "settled": true,
+      "peak_motor_fraction": 0.5757511443561076,
+      "steps": [
+        {
+          "side": "left",
+          "start": 0.03893038276001404,
+          "clearance": 0.021671074043509934,
+          "landed": true,
+          "time": 2.208,
+          "advance": 0.05461465565642096
+        },
+        {
+          "side": "right",
+          "start": 0.03849892864735719,
+          "clearance": 0.018891524611984324,
+          "landed": true,
+          "time": 3.068,
+          "advance": 0.1097985505986118
+        },
+        {
+          "side": "left",
+          "start": 0.0933810826293361,
+          "clearance": 0.01896099707996706,
+          "landed": true,
+          "time": 3.928,
+          "advance": 0.10991521713506862
+        },
+        {
+          "side": "right",
+          "start": 0.14820226434936495,
+          "clearance": 0.019022586360579893,
+          "landed": true,
+          "time": 4.788,
+          "advance": 0.11011474943891214
+        },
+        {
+          "side": "left",
+          "start": 0.2031760452808531,
+          "clearance": 0.019040544718020153,
+          "landed": true,
+          "time": 5.648,
+          "advance": 0.11014118318008892
+        },
+        {
+          "side": "right",
+          "start": 0.25818530282826946,
+          "clearance": 0.019038224764759054,
+          "landed": true,
+          "time": 6.508,
+          "advance": 0.11013185510632406
+        },
+        {
+          "side": "left",
+          "start": 0.31318491246968916,
+          "clearance": 0.01903755752089652,
+          "landed": true,
+          "time": 7.368,
+          "advance": 0.11013225187348097
+        },
+        {
+          "side": "right",
+          "start": 0.3681853690208116,
+          "clearance": 0.01903774807662746,
+          "landed": true,
+          "time": 8.228,
+          "advance": 0.11013182335761379
+        },
+        {
+          "side": "left",
+          "start": 0.42318561480666944,
+          "clearance": 0.019049077348253427,
+          "landed": true,
+          "time": 9.088,
+          "advance": 0.11013146829067783
+        },
+        {
+          "side": "right",
+          "start": 0.4781787014096592,
+          "clearance": 0.012596043906231882,
+          "landed": true,
+          "time": 9.992,
+          "advance": 0.05540040902790061
+        }
+      ],
+      "landed": 10
+    },
+    {
+      "seed": 103,
+      "first": "left",
+      "mode": "cut",
+      "time": 2.03,
+      "fell": true,
+      "distance": 0.02180745686380841,
+      "speed": 1.72908820038325,
+      "settled": false,
+      "peak_motor_fraction": 742.4401708184848,
+      "steps": [
+        {
+          "side": "left",
+          "start": 0.03891080356338525,
+          "clearance": 0.0155435165591466,
+          "landed": true,
+          "time": 1.942,
+          "advance": 0.0445420191700725
+        }
+      ],
+      "landed": 1
+    },
+    {
+      "seed": 103,
+      "first": "left",
+      "mode": "hold",
+      "time": 1.388,
+      "fell": true,
+      "distance": -0.30256126111552034,
+      "speed": 1.6402559366786467,
+      "settled": false,
+      "peak_motor_fraction": 0.4666768521094162,
+      "steps": [],
+      "landed": 0
+    },
+    {
+      "seed": 137,
+      "first": "right",
+      "mode": "walk",
+      "time": 11.198,
+      "fell": false,
+      "distance": 0.49453698432651877,
+      "speed": 0.0002082810120336979,
+      "settled": true,
+      "peak_motor_fraction": 0.575787421957575,
+      "steps": [
+        {
+          "side": "right",
+          "start": 0.0388640059641819,
+          "clearance": 0.02166709248230068,
+          "landed": true,
+          "time": 2.208,
+          "advance": 0.05467949572100541
+        },
+        {
+          "side": "left",
+          "start": 0.038412867445167684,
+          "clearance": 0.018920531187070683,
+          "landed": true,
+          "time": 3.068,
+          "advance": 0.10988502690911119
+        },
+        {
+          "side": "right",
+          "start": 0.09336524471397113,
+          "clearance": 0.018968087334380497,
+          "landed": true,
+          "time": 3.928,
+          "advance": 0.1099309521522235
+        },
+        {
+          "side": "left",
+          "start": 0.14819979221581991,
+          "clearance": 0.019023469526648077,
+          "landed": true,
+          "time": 4.788,
+          "advance": 0.11011723631296233
+        },
+        {
+          "side": "right",
+          "start": 0.20317570849015532,
+          "clearance": 0.019040704957623354,
+          "landed": true,
+          "time": 5.648,
+          "advance": 0.11014151641491726
+        },
+        {
+          "side": "left",
+          "start": 0.25818527422741955,
+          "clearance": 0.0190382340767393,
+          "landed": true,
+          "time": 6.508,
+          "advance": 0.11013188427281284
+        },
+        {
+          "side": "right",
+          "start": 0.31318490877314237,
+          "clearance": 0.019037559557928466,
+          "landed": true,
+          "time": 7.368,
+          "advance": 0.11013225544945388
+        },
+        {
+          "side": "left",
+          "start": 0.36818536892789966,
+          "clearance": 0.01903774803089729,
+          "landed": true,
+          "time": 8.228,
+          "advance": 0.11013182347368283
+        },
+        {
+          "side": "right",
+          "start": 0.42318561477248445,
+          "clearance": 0.01904907738224526,
+          "landed": true,
+          "time": 9.088,
+          "advance": 0.11013146832003301
+        },
+        {
+          "side": "left",
+          "start": 0.47817870141446495,
+          "clearance": 0.01259604389495032,
+          "landed": true,
+          "time": 9.992,
+          "advance": 0.05540040902399912
+        }
+      ],
+      "landed": 10
+    },
+    {
+      "seed": 137,
+      "first": "right",
+      "mode": "cut",
+      "time": 2.01,
+      "fell": true,
+      "distance": -0.010548794176759033,
+      "speed": 1.5924834611343819,
+      "settled": false,
+      "peak_motor_fraction": 796.6713333053224,
+      "steps": [
+        {
+          "side": "right",
+          "start": 0.03885026260406592,
+          "clearance": 0.016924463452018815,
+          "landed": true,
+          "time": 1.91,
+          "advance": 0.04228277567144778
+        }
+      ],
+      "landed": 1
+    },
+    {
+      "seed": 137,
+      "first": "right",
+      "mode": "hold",
+      "time": 1.302,
+      "fell": true,
+      "distance": -0.3024828048304449,
+      "speed": 1.637321603274532,
+      "settled": false,
+      "peak_motor_fraction": 0.46766141905571657,
+      "steps": [],
+      "landed": 0
+    },
+    {
+      "seed": 137,
+      "first": "left",
+      "mode": "walk",
+      "time": 11.198,
+      "fell": false,
+      "distance": 0.4945369843265201,
+      "speed": 0.00020828101203290854,
+      "settled": true,
+      "peak_motor_fraction": 0.5757874219575844,
+      "steps": [
+        {
+          "side": "left",
+          "start": 0.0388640059641812,
+          "clearance": 0.021667092482300494,
+          "landed": true,
+          "time": 2.208,
+          "advance": 0.05467949572100607
+        },
+        {
+          "side": "right",
+          "start": 0.03841286744516745,
+          "clearance": 0.018920531187070676,
+          "landed": true,
+          "time": 3.068,
+          "advance": 0.10988502690911134
+        },
+        {
+          "side": "left",
+          "start": 0.09336524471397063,
+          "clearance": 0.018968087334380525,
+          "landed": true,
+          "time": 3.928,
+          "advance": 0.10993095215222413
+        },
+        {
+          "side": "right",
+          "start": 0.14819979221581947,
+          "clearance": 0.019023469526648042,
+          "landed": true,
+          "time": 4.788,
+          "advance": 0.11011723631296277
+        },
+        {
+          "side": "left",
+          "start": 0.2031757084901551,
+          "clearance": 0.019040704957623625,
+          "landed": true,
+          "time": 5.648,
+          "advance": 0.11014151641491748
+        },
+        {
+          "side": "right",
+          "start": 0.25818527422741927,
+          "clearance": 0.01903823407673935,
+          "landed": true,
+          "time": 6.508,
+          "advance": 0.11013188427281317
+        },
+        {
+          "side": "left",
+          "start": 0.3131849087731424,
+          "clearance": 0.019037559557928484,
+          "landed": true,
+          "time": 7.368,
+          "advance": 0.11013225544945393
+        },
+        {
+          "side": "right",
+          "start": 0.3681853689278998,
+          "clearance": 0.019037748030897132,
+          "landed": true,
+          "time": 8.228,
+          "advance": 0.11013182347368261
+        },
+        {
+          "side": "left",
+          "start": 0.4231856147724842,
+          "clearance": 0.019049077382245372,
+          "landed": true,
+          "time": 9.088,
+          "advance": 0.1101314683200334
+        },
+        {
+          "side": "right",
+          "start": 0.47817870141446495,
+          "clearance": 0.012596043894950407,
+          "landed": true,
+          "time": 9.992,
+          "advance": 0.05540040902399923
+        }
+      ],
+      "landed": 10
+    },
+    {
+      "seed": 137,
+      "first": "left",
+      "mode": "cut",
+      "time": 2.01,
+      "fell": true,
+      "distance": -0.010548794186984746,
+      "speed": 1.5924834609272769,
+      "settled": false,
+      "peak_motor_fraction": 796.6713333566996,
+      "steps": [
+        {
+          "side": "left",
+          "start": 0.03885026260406587,
+          "clearance": 0.016924463451942175,
+          "landed": true,
+          "time": 1.91,
+          "advance": 0.04228277567140846
+        }
+      ],
+      "landed": 1
+    },
+    {
+      "seed": 137,
+      "first": "left",
+      "mode": "hold",
+      "time": 1.302,
+      "fell": true,
+      "distance": -0.3024828048304452,
+      "speed": 1.6373216032745352,
+      "settled": false,
+      "peak_motor_fraction": 0.4676614190557157,
+      "steps": [],
+      "landed": 0
+    },
+    {
+      "seed": 181,
+      "first": "right",
+      "mode": "walk",
+      "time": 11.198,
+      "fell": false,
+      "distance": 0.4945369843299084,
+      "speed": 0.00020828101288789406,
+      "settled": true,
+      "peak_motor_fraction": 0.5757783003588274,
+      "steps": [
+        {
+          "side": "right",
+          "start": 0.03887318393113476,
+          "clearance": 0.021667813179411848,
+          "landed": true,
+          "time": 2.208,
+          "advance": 0.05467101258122463
+        },
+        {
+          "side": "left",
+          "start": 0.03843246539486009,
+          "clearance": 0.01891777529988962,
+          "landed": true,
+          "time": 3.068,
+          "advance": 0.10986511192402074
+        },
+        {
+          "side": "right",
+          "start": 0.09336981271813521,
+          "clearance": 0.018965594401398608,
+          "landed": true,
+          "time": 3.928,
+          "advance": 0.10992645137205503
+        },
+        {
+          "side": "left",
+          "start": 0.148200213750046,
+          "clearance": 0.01902337265978131,
+          "landed": true,
+          "time": 4.788,
+          "advance": 0.11011680503451432
+        },
+        {
+          "side": "right",
+          "start": 0.20317578644505666,
+          "clearance": 0.01904066469849177,
+          "landed": true,
+          "time": 5.648,
+          "advance": 0.11014144023555025
+        },
+        {
+          "side": "left",
+          "start": 0.2581852782012799,
+          "clearance": 0.01903823332842624,
+          "landed": true,
+          "time": 6.508,
+          "advance": 0.1101318799956717
+        },
+        {
+          "side": "right",
+          "start": 0.3131849096354628,
+          "clearance": 0.01903755900009515,
+          "landed": true,
+          "time": 7.368,
+          "advance": 0.11013225464943993
+        },
+        {
+          "side": "left",
+          "start": 0.36818536890220965,
+          "clearance": 0.019037748086800366,
+          "landed": true,
+          "time": 8.228,
+          "advance": 0.11013182348666767
+        },
+        {
+          "side": "right",
+          "start": 0.42318561478606714,
+          "clearance": 0.019049077365670623,
+          "landed": true,
+          "time": 9.088,
+          "advance": 0.11013146830911574
+        },
+        {
+          "side": "left",
+          "start": 0.47817870141193053,
+          "clearance": 0.012596043901325793,
+          "landed": true,
+          "time": 9.992,
+          "advance": 0.05540040902603016
+        }
+      ],
+      "landed": 10
+    },
+    {
+      "seed": 181,
+      "first": "right",
+      "mode": "cut",
+      "time": 1.998,
+      "fell": true,
+      "distance": 0.030325102318495223,
+      "speed": 1.9664385458517224,
+      "settled": false,
+      "peak_motor_fraction": 259.1924717155989,
+      "steps": [
+        {
+          "side": "right",
+          "start": 0.0388571383450276,
+          "clearance": 0.01820234232645483,
+          "landed": true,
+          "time": 1.928,
+          "advance": 0.042462611262244876
+        }
+      ],
+      "landed": 1
+    },
+    {
+      "seed": 181,
+      "first": "right",
+      "mode": "hold",
+      "time": 1.312,
+      "fell": true,
+      "distance": -0.3037554751276863,
+      "speed": 1.6464598576397216,
+      "settled": false,
+      "peak_motor_fraction": 0.4677879246825684,
+      "steps": [],
+      "landed": 0
+    },
+    {
+      "seed": 181,
+      "first": "left",
+      "mode": "walk",
+      "time": 11.198,
+      "fell": false,
+      "distance": 0.49453698432990695,
+      "speed": 0.0002082810128876128,
+      "settled": true,
+      "peak_motor_fraction": 0.5757783003588308,
+      "steps": [
+        {
+          "side": "left",
+          "start": 0.03887318393113477,
+          "clearance": 0.02166781317941283,
+          "landed": true,
+          "time": 2.208,
+          "advance": 0.054671012581224795
+        },
+        {
+          "side": "right",
+          "start": 0.03843246539486057,
+          "clearance": 0.01891777529988944,
+          "landed": true,
+          "time": 3.068,
+          "advance": 0.10986511192401999
+        },
+        {
+          "side": "left",
+          "start": 0.09336981271813534,
+          "clearance": 0.01896559440139867,
+          "landed": true,
+          "time": 3.928,
+          "advance": 0.10992645137205505
+        },
+        {
+          "side": "right",
+          "start": 0.14820021375004594,
+          "clearance": 0.019023372659781282,
+          "landed": true,
+          "time": 4.788,
+          "advance": 0.11011680503451443
+        },
+        {
+          "side": "left",
+          "start": 0.20317578644505616,
+          "clearance": 0.019040664698491864,
+          "landed": true,
+          "time": 5.648,
+          "advance": 0.11014144023555064
+        },
+        {
+          "side": "right",
+          "start": 0.2581852782012798,
+          "clearance": 0.01903823332842633,
+          "landed": true,
+          "time": 6.508,
+          "advance": 0.11013187999567142
+        },
+        {
+          "side": "left",
+          "start": 0.31318490963546247,
+          "clearance": 0.019037559000095253,
+          "landed": true,
+          "time": 7.368,
+          "advance": 0.11013225464944004
+        },
+        {
+          "side": "right",
+          "start": 0.368185368902209,
+          "clearance": 0.0190377480868007,
+          "landed": true,
+          "time": 8.228,
+          "advance": 0.11013182348666817
+        },
+        {
+          "side": "left",
+          "start": 0.4231856147860663,
+          "clearance": 0.019049077365670537,
+          "landed": true,
+          "time": 9.088,
+          "advance": 0.11013146830911635
+        },
+        {
+          "side": "right",
+          "start": 0.4781787014119299,
+          "clearance": 0.012596043901326008,
+          "landed": true,
+          "time": 9.992,
+          "advance": 0.05540040902603088
+        }
+      ],
+      "landed": 10
+    },
+    {
+      "seed": 181,
+      "first": "left",
+      "mode": "cut",
+      "time": 1.998,
+      "fell": true,
+      "distance": 0.030325102318765066,
+      "speed": 1.9664385458387017,
+      "settled": false,
+      "peak_motor_fraction": 259.19247172921905,
+      "steps": [
+        {
+          "side": "left",
+          "start": 0.03885713834502776,
+          "clearance": 0.01820234232632012,
+          "landed": true,
+          "time": 1.928,
+          "advance": 0.042462611262131224
+        }
+      ],
+      "landed": 1
+    },
+    {
+      "seed": 181,
+      "first": "left",
+      "mode": "hold",
+      "time": 1.312,
+      "fell": true,
+      "distance": -0.3037554751276873,
+      "speed": 1.64645985763973,
+      "settled": false,
+      "peak_motor_fraction": 0.46778792468256974,
+      "steps": [],
+      "landed": 0
+    }
+  ]
+}

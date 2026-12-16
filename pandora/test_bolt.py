@@ -13,6 +13,23 @@ from sphero.check_hardware import Fixture, raw
 
 
 class BoltTests(unittest.TestCase):
+    def test_light_replay(self):
+        from sphero.check_operation import trace
+        rows = trace("pulse")
+        samples = [r for r in rows if r["event"] == "sample"]
+        for r,v in zip(samples,[0,62.75,-1,True,"1"]):
+            r["raw"]["ambient_light"]={"ambient_light":v}
+        log = b"".join(json.dumps(r).encode()+b"\n" for r in rows)
+        frames = snapshot(Path("fixture"),saved=log)["frames"]
+        self.assertEqual([r["light"] for r in frames[:6]],[0,62.75,None,None,None,None])
+
+    def test_light_profile_is_scoped(self):
+        from sphero import light
+        before=hardware.SENSORS
+        with patch("sys.argv",["light","observe"]),patch.object(hardware,"main",side_effect=lambda: self.assertEqual(hardware.SENSORS,(*before,"ambient_light"))):
+            light.main()
+        self.assertEqual(before,hardware.SENSORS)
+
     def test_goal_matrix(self):
         for goal in ('patrol','reach','return'):
             for distance in (5,50):
@@ -71,3 +88,4 @@ class BoltTests(unittest.TestCase):
             with log.open('a') as out:
                 out.write('{"event":')
             self.assertEqual(snapshot(log),data)
+

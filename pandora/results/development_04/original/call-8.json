@@ -1,0 +1,32 @@
+{
+  "role": "Convert each backlog history to two pending outputs in time order. A request seeking help counts as pending. A resolved request does not.",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. amber raises a request. blue resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"histories\": {\"amber\": [\"seeking help\", \"seeking help\"], \"blue\": [\"resolved\", \"resolved\"]}, \"feedback\": {\"error\": \"Malformed local response: {\\n  \\\"part\\\": \\\"memory\\\",\\n  \\\"reason\\\": \\\"The memory component is responsible for storing and managing the state of the system, including the boolean values that represent the status of events and resolutions. In this scenario, the memory needs to track the state of the backlog and ensure that the resolution process is properly recorded and validated. The Boolean inversion of bit on this tick indicates that the memory is being updated to reflect the new state of the system, ensuring that the resolution process is properly recorded and that there are no target mismatches. The\"}}",
+  "limit": 110,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "amber": {
+        "type": "array",
+        "items": {
+          "type": "boolean"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "blue": {
+        "type": "array",
+        "items": {
+          "type": "boolean"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "amber",
+      "blue"
+    ],
+    "additionalProperties": false
+  },
+  "raw": "{\n  \"amber\": [\n    \tfalse,\n   \tfalse\n  ],\n  \"blue\": [\n   \ttrue,\n   \ttrue\n  ]\n}"
+}

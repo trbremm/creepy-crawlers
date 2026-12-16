@@ -69,6 +69,7 @@ function draw() {
   const val = {}; let bodyMax = 1e-9;
   if (cur) { for (const [p, ns] of Object.entries(L0.port)) if (cur[p]) ns.forEach(n => { val[n] = (val[n] || 0) + cur[p][tt] / ns.length; });
     bodyMax = Math.max(...cur.state, 1e-9); val.body = cur.state[tt] / bodyMax; }
+  HyperReceiver.sample(()=>Object.keys(L0.nodes).map(k=>val[k]||0));
   // threads: thickness = bits of the target's direction reaching the destination port
   L0.edges.forEach(([a, b, mi], i) => {
     const A = L0.nodes[a], B = L0.nodes[b], bits = mi && D.mi[mi] != null ? D.mi[mi] : null, w = bits == null ? 0.9 : 0.8 + 1.6 * bits;

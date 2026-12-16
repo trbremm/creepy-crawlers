@@ -2,7 +2,6 @@
 from collections import Counter
 from dataclasses import dataclass, asdict
 from functools import cached_property
-from .it import dependencies
 import os
 from pathlib import Path
 import re
@@ -134,7 +133,6 @@ def catalog(root=ROOT):
 
 
 def search(entries, query="", kind=None, *, trace=None):
-    from .einstein import spread
     words = query.lower().split()
     def score(entry):
         name = entry.name.lower()
@@ -153,10 +151,16 @@ def search(entries, query="", kind=None, *, trace=None):
     pinned = next((i for i, e in enumerate(hits) if all(score(e)[:2])), len(hits))
     if pinned >= 8:
         return hits
+    from .einstein import spread
     ranked, stats = spread(hits[pinned:], 8 - pinned)
     if trace is not None:
         trace.update(stats, pinned=pinned)
     return hits[:pinned] + ranked
+
+
+def dependencies():
+    from .it import dependencies
+    return dependencies()
 
 
 def doctor(entries, release=False):

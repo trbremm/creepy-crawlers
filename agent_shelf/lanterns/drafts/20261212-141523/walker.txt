@@ -1,0 +1,9 @@
+def walk(grid, pos, delta):
+    row, col = pos
+    dr, dc = delta
+    new_row = row + dr
+    new_col = col + dc
+
+    if 0 <= new_row < len(grid) and 0 <= new_col < len(grid[0]) and grid[new_row][new_col] != '#':
+        return (new_row, new_col)
+    return pos

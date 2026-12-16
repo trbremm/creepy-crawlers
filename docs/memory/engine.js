@@ -32,9 +32,30 @@ class Strip {                                       // port.Strip: part slices a
     this.r = r; this.th = th; this.z = z;
   }
   state() { return new Float64Array(this.N); }
+  // The two mirrored states share the frozen strip, never the material history.
+  attach(h, Slice) {
+    this.layers ??= new WeakMap();
+    const slices = [];
+    for (let s=1; s<this.S; s++) {
+      const points = Array.from({length:this.K}, (_, k) => {
+        const i = s*this.K+k;
+        return {x:this.r[i]*this.cos[i], y:this.r[i]*this.sin[i], z:this.z[i]};
+      });
+      slices.push(new Slice(points, s*this.K));
+    }
+    this.layers.set(h, {slices, drive:this.state()});
+    return slices;
+  }
+  advance(h) {
+    const layer = this.layers?.get(h);
+    if (!layer) return;
+    for (const slice of layer.slices) slice.advance(h, layer.drive);
+    return layer.drive;
+  }
   step(h, fields) {                                 // fields [[mx, my]] per field slice -> arrows [S][2]
     const N = this.N, K = this.K, a = C.ALPHA, u = this.u;
-    for (let n = 0; n < N; n++) u[n] = this.A[n] * h[n] + this.base[n];
+    const drive = this.advance(h);
+    for (let n = 0; n < N; n++) u[n] = this.A[n] * h[n] + this.base[n] + (drive ? drive[n] : 0);
     for (let e = 0; e < this.I.length; e++) u[this.I[e]] += this.Wv[e] * h[this.J[e]];
     for (let n = 0; n < N; n++) h[n] = (1 - a) * h[n] + a * Math.tanh(u[n]);
     this.fidx.forEach((s, j) => { const f = fields[j] || [0, 0]; for (let k = 0; k < K; k++) h[s * K + k] = f[0] * Math.cos(this.FTH[k]) + f[1] * Math.sin(this.FTH[k]); });

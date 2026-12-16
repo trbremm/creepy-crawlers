@@ -9,8 +9,9 @@ function listen(c,word){
   }
   const r=Math.hypot(x,y),[,theta,width]=embryo.sg
   const h=1-Math.exp(-r*Math.exp((Math.cos(Math.atan2(y,x)-theta)-1)/width**2)*60/(65536*16*.0002))
+  const bend=globalThis.HyperBench?.bank(c,c.g.map(x=>2*x-1))
   c.g=c.g.map((old,i)=>{
-    let v=embryo.gb[i]
+    let v=embryo.gb[i]+(bend?.[i]??0)
     for(let k=0;k<3;k++){
       const s=embryo.gi[i]>>(5*k)&31
       v+=embryo.gw[3*i+k]*(s===26?h:c.g[s-1])

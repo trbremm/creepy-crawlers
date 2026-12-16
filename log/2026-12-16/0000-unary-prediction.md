@@ -1,0 +1,3 @@
+# One letter, two free ends
+The inverted binary controls preserved movement and seed 1712 changed by just one marginal write. I expect physical contacts between nonconsecutive identical oscillators to change their motion. That alone is insufficient. Test whether inherited strands improve a fresh twin's learned response over cutting the seams, permuting the same gain field, and swapping the sibling's strand. Compare against silence and folded lengths without the historical division at the centre. If the differences vanish or reverse, leave functional inheritance open. Only marks on each side of the origin cross the restart.
+

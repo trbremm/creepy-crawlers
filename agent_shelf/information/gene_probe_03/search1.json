@@ -1,0 +1,50 @@
+[
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@amber\", \"clear\": \"@amber\"}}], \"outputs\": {\"pending\": \"@amber\"}}",
+    "passed": 0
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@amber\", \"clear\": \"@amber\"}}], \"outputs\": {\"pending\": \"@blue\"}}",
+    "passed": 1
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@amber\", \"clear\": \"@amber\"}}], \"outputs\": {\"pending\": \"cell.reverse\"}}",
+    "passed": 1
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@amber\", \"clear\": \"@blue\"}}], \"outputs\": {\"pending\": \"@amber\"}}",
+    "passed": 0
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@amber\", \"clear\": \"@blue\"}}], \"outputs\": {\"pending\": \"@blue\"}}",
+    "passed": 1
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@amber\", \"clear\": \"@blue\"}}], \"outputs\": {\"pending\": \"cell.reverse\"}}",
+    "passed": 0
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@blue\", \"clear\": \"@amber\"}}], \"outputs\": {\"pending\": \"@amber\"}}",
+    "passed": 0
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@blue\", \"clear\": \"@amber\"}}], \"outputs\": {\"pending\": \"@blue\"}}",
+    "passed": 1
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@blue\", \"clear\": \"@amber\"}}], \"outputs\": {\"pending\": \"cell.reverse\"}}",
+    "passed": 2
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@blue\", \"clear\": \"@blue\"}}], \"outputs\": {\"pending\": \"@amber\"}}",
+    "passed": 0
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@blue\", \"clear\": \"@blue\"}}], \"outputs\": {\"pending\": \"@blue\"}}",
+    "passed": 1
+  },
+  {
+    "candidate": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@blue\", \"clear\": \"@blue\"}}], \"outputs\": {\"pending\": \"cell.reverse\"}}",
+    "passed": 1
+  }
+]

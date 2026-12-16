@@ -1,0 +1,26 @@
+{
+  "seed": 2,
+  "steps": 2400,
+  "scores": {
+    "0.5": {
+      "rmse_nm": 4.176599979400635,
+      "max_nm": 15.042899131774902
+    },
+    "1.0": {
+      "rmse_nm": 6.035608291625977,
+      "max_nm": 17.915443420410156
+    },
+    "2.0": {
+      "rmse_nm": 5.027525901794434,
+      "max_nm": 15.933797836303711
+    },
+    "3.0": {
+      "rmse_nm": 4.375448703765869,
+      "max_nm": 15.52420711517334
+    }
+  },
+  "ready": false,
+  "input": "raw hip angle and ideal body-frame gravity",
+  "output": "expected joint torque / 50 Nm",
+  "limit": "fixed-pose simulator labels, not an embodied sensor"
+}

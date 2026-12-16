@@ -1,0 +1,26 @@
+[
+  {
+    "name": "rename",
+    "system": "Keep one uncertainty alive. Return a single short question, no answer.",
+    "prompt": "What is inside the cabinet?\nWhat test would you perform to check for recurring faults after a repair?\nWhat single experiment would address both concerns?",
+    "reply": "How can we determine if the cabinet contains items that are causing recurring faults?"
+  },
+  {
+    "name": "repair alone",
+    "system": "Keep one uncertainty alive. Return a single short question, no answer.",
+    "prompt": "What test would you perform to check for recurring faults after a repair?\nWhat single experiment would address this concern?",
+    "reply": "How can we verify that recurring faults are indeed due to the repair and not due to other factors?"
+  },
+  {
+    "name": "change relation",
+    "system": "Keep one uncertainty alive. Return a single short question, no answer.",
+    "prompt": "Who opened the box?\nWhat test would you perform to check for recurring faults after a repair?\nWhat single experiment would address both concerns?",
+    "reply": "How can we determine if a recurring fault is causing the box to open?"
+  },
+  {
+    "name": "box alone",
+    "system": "Keep one uncertainty alive. Return a single short question, no answer.",
+    "prompt": "What is inside the box?\nWhat single experiment would address this concern?",
+    "reply": "How can we determine the contents of the box using a single experiment?"
+  }
+]

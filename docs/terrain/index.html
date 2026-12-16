@@ -62,6 +62,8 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <section class="band">
@@ -71,6 +73,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig" id="fig"><canvas id="map" tabindex="0" aria-label="The valley from above: relief, river and canal, bridges, the ridge, food dots and the bugs. Click a bug to watch its arrows."></canvas></div>
     <div class="side">
+      <div data-material="Walking clocks">Watch the clocks across the valley.</div>
       <div class="kpis">
         <div class="kpi">Generation<b id="kGen">0</b><div class="prog"><i id="kProg"></i></div></div>
         <div class="kpi">Food this season<b id="kFood">0</b></div>
@@ -157,7 +160,18 @@ const colOf = k => { const s = slotOf.get(k); return s === undefined ? (DARK.mat
 function tick() { if (I.step()) { assignColours(); if (watch && !I.bugs.includes(watch)) watch = null; drawChart(); } }
 $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').classList.toggle('on', playing); $('play').setAttribute('aria-pressed', playing); };
 document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { speed = +b.dataset.sp; document.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b)); });
-$('skip').onclick = () => { const g = I.gen, t0 = performance.now(); while (I.gen === g && performance.now() - t0 < 30000) tick(); };
+$('skip').onclick = () => {
+  // Long material runs yield between batches so the stage remains interactive.
+  const island = I, generation = I.gen;
+  $('skip').disabled = true;
+  function batch() {
+    const start = performance.now();
+    while (I === island && I.gen === generation && performance.now()-start < 24) tick();
+    if (I === island && I.gen === generation) requestAnimationFrame(batch);
+    else $('skip').disabled = false;
+  }
+  batch();
+};
 $('reset').onclick = newRun; $('oShore').onchange = newRun;
 
 // ---------- the map, in the owner's pyrography style (docs/style/pyro.js): wood board, burnt contour lines every 0.5 m, hatched

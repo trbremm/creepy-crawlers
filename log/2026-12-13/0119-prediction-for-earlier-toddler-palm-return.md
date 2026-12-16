@@ -1,0 +1,3 @@
+## 2026-12-13 01:19 — Prediction for earlier toddler palm return
+
+Principle: the returning palm can only arrest the forward drift if it arrives in time. Seed 6131 was already 12 mm forward of the start at 1.06 s. Advance only the shoulder and elbow return by 120 ms, leaving the mass shift and lift onset fixed. Compare original against early on live jitter seeds 6191, 6193, 6197 and physical reflections. Expect earlier loaded touchdown and less forward displacement at 1.20 s. Reject timing alone as a solution if we lose the supported 160 ms lift or fail the previous 3 s recovery test. Inspect later support loss even if the early comparison helps. Use the existing reference servo and frozen joint offsets. Floor force is for scoring only.

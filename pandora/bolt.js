@@ -1,5 +1,5 @@
 import * as engine from '/engine.mjs';
-import {createBrain} from '/brain.mjs';
+import {createBrain,drawMotorBrain} from '/brain.mjs';
 
 const $=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
@@ -10,52 +10,54 @@ const cm=x=>Math.round(x*100)+' cm';
 const goals={patrol:'Patrol',reach:'Cross and stop',return:'Out and home'};
 let watching=false, running=false, board, step, frames=[], x=0, velocity=0, generation=0, following=true;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawLight(row,values){
+  const end=Math.max(.1,frames.at(-1).t);
+  const x=f=>98+579*f.t/end;
+  const low=Math.floor(Math.min(...values)),high=Math.max(low+1,Math.ceil(Math.max(...values)));
+  const peak=Math.max(.1,...frames.map(f=>f.mm));
+  const cursor=x(row);
+  P.seg(cursor,50,cursor,301,{w:2,a:.5});
+  for(const [name,title,base,min,max] of [['mm','Distance from start · mm',145,0,peak],['light','Ambient light · sensor reading',297,low,high]]){
+    label(title,365,base-113,22);
+    label(max.toFixed(1),49,base-77,17);label(min.toFixed(1),49,base,17);
+    P.seg(98,base,677,base);P.seg(98,base-88,98,base);
+    let prev;
+    for(const f of frames){
+      if(!Number.isFinite(f[name])){prev=null;continue}
+      const xy=[x(f),base-85*(f[name]-min)/(max-min)];
+      if(prev)P.seg(...prev,...xy,{w:2});
+      P.knot(...xy,2);
+      if(f===row)P.ball(...xy,8,{wash:Pyro.tint('ember',.88)});
+      prev=xy;
+    }
+  }
+  label('0 s',98,332,18);label(end.toFixed(2)+' s',649,332,18);
+  label('Recorded · '+row.t.toFixed(2)+' s',360,332,18);
+}
 function draw(row,history){
   P.ground(720,360,32);
   if(!row){label('Waiting for observations',360,174,26);return}
-  const {cells,settings:s,reverse,done,tick}=row.mind;
-  const n=cells.length;
-  const pts=cells.map((_,i)=>[162+90*Math.sin(i*Math.PI*2/n),139-90*Math.cos(i*Math.PI*2/n)]);
-  P.circle(162,139,125,{a:.42});
-  for(let i=0;i<n;i++){
-    const [a,b]=pts[i], [c,d]=pts[(i+1)%n];
-    P.tube([[a,b],[c,d]],5,{seed:i});
-    P.arrow(a*.6+c*.4,b*.6+d*.4,a*.4+c*.6,b*.4+d*.6,{w:1.6});
+  if(!row.mind){
+    const light=frames.map(f=>f.light).filter(Number.isFinite);
+    if(light.length)return drawLight(row,light);
+    const ceiling=Math.max(.25,...frames.map(f=>f.mm));
+    const end=Math.max(.1,frames.at(-1).t);
+    label('Locator distance from start',360,48,25);
+    P.seg(88,86,88,275);P.seg(88,275,670,275);
+    label(ceiling.toFixed(2),45,92,16);label('mm',45,116,15);
+    label('0 s',88,306,17);label(end.toFixed(2)+' s',649,306,17);
+    let previous;
+    for(const f of history){
+      const x=88+580*f.t/end,y=275-189*f.mm/ceiling;
+      if(previous)P.seg(...previous,x,y,{w:2});
+      if(f.motor)P.ball(x,260,5,{wash:Pyro.tint('ember',.75)});
+      P.knot(x,y,2);previous=[x,y];
+    }
+    P.ball(...previous,8,{wash:Pyro.tint('ochre',.6)});
+    label('Dots below the curve mark roll requests',360,341,16);
+    return;
   }
-  cells.forEach((v,i)=>{
-    const [a,b]=pts[i];
-    if(v) P.smudge(a,b,37,37,{a:.6,tint:v>0?'ember':'ash'});
-    P.ball(a,b,18,{wash:Pyro.tint(v<0?'ash':'ember',v?.76:.06),seed:i+2});
-    if(i===0) P.circle(a,b,23,{w:2});
-    if(v) label(v>0?'+':'−',a,b+8,26);
-    else P.knot(a,b,3);
-  });
-  label(tick?'Beat':'Clock',162,137,23);
-  label(n*2+' frames',162,162,16);
-  label('Direction memory',493,38,21);
-  const dir=reverse?-1:1;
-  P.arrow(492-dir*67,86,492+dir*67,86,{w:3});
-  P.ball(492,86,25,{wash:Pyro.tint(done?'ash':'ochre',.4)});
-  P.knot(492+dir*10,82,3);
-  label(done?'Brake latched':reverse?'Back to start':'Outward',492,136,21);
-  label('Recent requests',493,177,19);
-  for(let i=0;i<20;i++){
-    const a=341+i*16, v=history[history.length-20+i]?.left;
-    P.knot(a,214,1.8);
-    if(v)P.ball(a,214-Math.sign(v)*16,6,{wash:Pyro.tint(v>0?'ember':'ash',.8)});
-  }
-  P.seg(42,294,678,294,{w:2});
-  const project=z=>360+Math.max(-.6,Math.min(.6,z))*520;
-  for(let i=-6;i<=6;i++)P.seg(360+i*52,294,360+i*52,302);
-  for(const z of [s.goal==='patrol'?-s.distance/100:0,s.distance/100]){
-    const a=project(z);
-    P.seg(a,257,a,307,{w:2});P.knot(a,257,4);label(cm(z),a,332,17);
-  }
-  const pos=project(row.x);
-  P.smudge(pos,293,25,6,{a:.45});
-  P.ball(pos,275,18,{wash:Pyro.tint('ochre',.4)});
-  P.circle(pos,275,13,{a:.6});
-  P.knot(pos+dir*7,273,3);
+  drawMotorBrain(P,row,history);
 }
 function display(i){
   const r=frames[i];
@@ -64,6 +66,17 @@ function display(i){
     for(const id of ['position','motors','memory','frame']) $(id).textContent='—';
     $('thought').textContent=watching?'No controller frames yet':'Preparing the clock…';
     $('detail').textContent=$('observed').textContent=$('sent').textContent='';
+    return;
+  }
+  if(!r.mind){
+    $('frame').textContent='Frame '+r.frame+' · '+r.t.toFixed(2)+' s';
+    $('position').textContent=r.mm.toFixed(3)+' mm';
+    $('motors').textContent=r.motor!=null?'Roll '+r.motor:r.applied?.left!=null?r.applied.left+' / '+r.applied.right:'—';
+    $('memory').textContent=r.pending==null?'—':r.pending?'Pending':'Clear';
+    $('thought').textContent=r.pending?'Waiting for evidence of travel':'Recorded body observations';
+    $('detail').textContent='Reported speed '+r.speed.toFixed(2)+' mm/s'+
+      (Number.isFinite(r.light)?' · Ambient light '+r.light.toFixed(2)+' (raw)':'');
+    $('observed').textContent=$('sent').textContent='';
     return;
   }
   const m=r.mind,s=m.settings;
@@ -148,30 +161,51 @@ $('save').onclick=()=>{
 const messages={
   unbound:'No log selected. Open the connection instructions below.',
   waiting:'Waiting for the selected session file. No samples yet.',
-  invalid:'Cannot read this session. Use a direct deployment log with the Pandora controller.',
+  invalid:'Cannot read this session. Select a hardware recording.',
   receiving:'Receiving frames from the selected deployment log.',
   stale:'No recent frames. The last observation is frozen.',
-  ended:'Host logged a stop request. The display shows recorded frames, not current motion.',
+  ended:'Session ended. These are recorded observations.',
+  failed:'Session interrupted or blocked. Check the robot before retrying.',
   offline:'Pandora is unreachable. The display is frozen.'
 };
 let polling=false;
+const recording = /^#run-(\d+)$/.exec(location.hash)?.[1];
+let replay;
+function showBody(b){
+  $('bodyReport').hidden=!b;
+  if(!b)return;
+  $('condition').textContent=(b.nickname?b.nickname+' · ':'')+b.mode+' · Battery '+b.battery+(b.volts==null?'':' · '+b.volts.toFixed(2)+' V')+
+    ' · Charger '+b.charger+(b.power_ok?'':' · Power clearance missing');
+  $('timing').textContent=b.samples+' samples · '+(b.median_ms??'—')+' ms median · Pitch '+(b.pitch??'—')+'°';
+  $('response').textContent=b.response+' · '+b.peak_mm.toFixed(3)+' mm peak';
+  $('prediction').textContent=(b.forecast?'Twin predicted '+b.forecast.predicted_mm.toFixed(2)+' mm. ':'')+
+    (b.previous==null?'':b.previous+' earlier sessions. ')+(b.stop_requested?'Stop requested. Physical stop unconfirmed.':'');
+  $('alternatives').textContent=b.hypotheses.join(' · ');
+  $('observer').textContent=b.observer?'Passive observer · '+b.observer.board:'';
+  $('nextCheck').textContent=(b.need?'Need #'+b.need+' · ':'')+b.next;
+}
 async function poll(){
   if(!watching || polling)return;
   polling=true;
   try{
-    const res=await fetch('/bolt/trace',{cache:'no-store'});
-    if(!res.ok) throw Error();
-    const data=await res.json();
+    let data=replay;
+    if(!data){
+      const res=await fetch(recording?'/recording/'+recording:'/bolt/trace',{cache:'no-store'});
+      if(!res.ok) throw Error();
+      data=await res.json();
+      if(recording)replay=data;
+    }
     if(!watching)return;
     frames=data.frames;
+    showBody(data.body);
     $('connection').textContent=messages[data.status];
-    $('source').textContent='Deployment log · '+data.status;
+    $('source').textContent=(recording?'Recording '+recording:'Deployment log')+' · '+data.status;
     $('history').hidden=!frames.length;
     $('scrub').max=Math.max(0,frames.length-1);
     if(following)$('scrub').value=$('scrub').max;
     display(+$('scrub').value);
   }catch{
-    if(watching){$('source').textContent='Disconnected';$('connection').textContent=messages.offline;}
+    if(watching){$('source').textContent='Unavailable';$('connection').textContent=recording?'Recording missing or changed. Return to the workbench to select another.':messages.offline;}
   }finally{polling=false}
 }
 function switchView(on){
@@ -187,6 +221,6 @@ $('watch').onclick=()=>switchView(true);
 $('preview').onclick=()=>switchView(false);
 $('scrub').oninput=()=>{following=false;display(+$('scrub').value)};
 $('follow').onclick=()=>{following=true;poll()};
-setInterval(()=>{if(running)advance()},100);
-setInterval(poll,150);
-build();
+setInterval(()=>{if(running&&$('pilot').hidden)advance()},100);
+if(!recording)setInterval(poll,150);
+if(recording)switchView(true);else build();

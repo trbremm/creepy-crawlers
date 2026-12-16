@@ -19,3 +19,4 @@ Both clocked and stationary versions reran all 48 previous closed-loop MuJoCo fi
 From root run node walk/tentacle_toy/multi/test_grip_wave.mjs and node walk/tentacle_toy/multi/test_moving_grip.mjs. For node walk/tentacle_toy/multi/yield_probe.mjs --phase add --fresh or --reserved and repeat each with --far. Regression mode reads the original fixtures without overwriting them. Run python walk/tentacle_toy/multi/self_sense_browser.py.
 
 Next try simultaneous competing receiver requests. Can oriented neighbouring fields favour the next loaded cup without the explicit tip preference? Test mirrored pressure ramps, equal neighbours, and a loaded tip with no further cup before routing it to suction.
+

@@ -1,5 +1,13 @@
 # Volume descriptors
 
+The [DrFrankenstein brain builder](BUILDER.md) links reusable modules, builds drawings and robot genomes, and packages the compiler with its offline brains.
+
+Draw a circuit in [shelf diagrams](DIAGRAMS.md), fold a branch into one vertex and try sliding a delay past a trained relay.
+
+Use the [Pascal growth director](PASCAL_DIRECTOR.md) to investigate where a branching relay pulse changes shape.
+
+Start with the [DrFrankenstein quickstart](QUICKSTART.md) to compile, replay and stream a latch, a trained relay or the five-cell fly board. The lower-level scripts below still accept their original formats.
+
 [Shelf diagrams](DIAGRAMS.md) shows how to fold a branch into one vertex and test what happens when a delay moves past a trained relay.
 The [DrFrankenstein brain builder](BUILDER.md) links reusable modules, builds drawings and robot genomes, and packages the compiler with its offline brains.
 
@@ -162,6 +170,30 @@ Python uses exact rational arithmetic as the reference. Both JavaScript backends
 `Compiler.elaborate()` returns a typed graph with named ports, link delays, and initial values. `schedule(graph)` lowers it to the existing version-1 execution schedule. Use `--prune-dead` to drop operations outside the dependency closure of the declared outputs. The pass follows delayed links, validates same-tick cycles across the full graph, and keeps the declared input interface.
 
 The [one-bit latch](examples/latch.json) compares two histories followed by identical input. Its write pulse reaches the latch one tick later. Pruning keeps that pulse and the stored bit, removes one unused delayed operation, and shrinks the schedule's history depth from six ticks to two.
+
+### Static feedback analysis for field boards
+
+The read-only `criticality_report.py` pass compiles a fly field descriptor, reports strongly connected inter-part components including delayed links, and analyzes the trained cell's local dynamics with its two inputs held at zero by default. Use `--input A_X A_Y B_X B_Y` to choose another constant input:
+
+```sh
+python volumes/criticality_report.py volumes/boards/fly.json --seed 1 --out fly-modes.json
+python volumes/check_criticality.py
+```
+
+Starting from zero state, the pass searches for a fixed point or period-two orbit. It reports the linearized spectral radius and largest singular value over that orbit's period, the standard output arrow at each phase, and a finite-difference derivative check. It reports no spectrum if neither orbit is found. The analysis does not modify weights or the compiled graph. Its result applies to that particular clamped input, starting state and exported point placement: it does not prove global stability, detect all attractors, or include feedback through the animal and world. [Three-checkpoint result](../log/2026-12-11/2321-static-compiler-pass-finds-fixed-and-cyclic-fly.md).
+
+For input-driven transient analysis, the BOLT replay tools use the archived exact sensory circuit and frozen shelf effort fields. They resolve a Git revision locally, read the archived data from that revision and write new outputs without overwriting existing files:
+
+```sh
+python volumes/bolt_effort_replay.py --revision 26e39a4f --out bolt-replay.json
+python volumes/bolt_effort_boundaries.py --revision 26e39a4f --out bolt-boundaries.json
+python volumes/bolt_effort_twin.py --revision 26e39a4f --out bolt-random-twin.json
+python volumes/bolt_effort_worst_direction.py --revision 26e39a4f --out bolt-singular-twin.json
+python volumes/bolt_effort_input_response.py --revision 26e39a4f --out bolt-input-twin.json
+python volumes/check_bolt_effort_replay.py
+```
+
+These are fixed-input replays, not live physical BOLT tests. The exact comparator and latch are handwritten references, and the effort field is a distinct leaky memory. The state-direction test measures one-step singular values and finite-time perturbation gain; the input-response test injects a brief signal at the actual field port. Neither test establishes a critical transition or learned bodily awareness. [Evidence comparison](../log/2026-12-11/2341-bolt-evidence-replay-exposes-distinct.md) · [state directions](../log/2026-12-11/2346-bolt-worst-local-directions-amplify-transiently.md) · [input direction](../log/2026-12-11/2348-bolt-sensory-aligned-perturbations-fade-in-the.md).
 
 Run `python volumes/schedule_report.py volumes/examples/insulation.json` for a deployment report on each pruned case. Each node lists its immediate same-tick predecessors. Nodes in a level can run together, and each node may start as soon as its own predecessors finish. This assumes one tick at a time with previous history available throughout the tick.
 

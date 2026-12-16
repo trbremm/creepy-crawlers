@@ -175,8 +175,24 @@ function play(on){
   playing=on;then=performance.now();$('pause').textContent=on?'Pause':'Play';
   if(!on)draw(1);
 }
-function restart(on,shifted=false){
+// One 20 ms material update for every four 5 ms twin steps. The track
+// feels the contact position alone. No clock or command enters the load.
+function layTrack(twin,material){
+  const step=twin.step.bind(twin);
+  let sample=0,surfaceDrag=0;
+  twin.step=cmd=>{
+    if(sample++%4===0){
+      const x=twin.observe().position[0], load=new Float64Array(29);
+      for(let i=0;i<load.length;i++) load[i]=Math.max(0,1-Math.abs(10*x-i));
+      const d=material.sites(twin,load,()=>Array.from(load,(_,i)=>({x:.2*i,y:0,z:0})));
+      surfaceDrag=2*load.reduce((sum,w,i)=>sum+w*d[i],0);
+    }
+    return step(cmd,{surfaceDrag});
+  };
+}
+function restart(on,shifted=false,material=window.HyperBench){
   world=window.CompiledTwin?new CompiledTwin():new Franken.World('position');lamp=new Franken.Lamp();
+  if(material)layTrack(world.twin,material);
   if(shifted){lamp.next=1;lamp.shifted=true}
   rows=[];notes=[];hits=count=wrong=0;editAt=-20;
   controls();tick();play(on);

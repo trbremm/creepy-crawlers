@@ -39,7 +39,30 @@ function message(stage,title,text){
   el('heading').textContent=title;
   el('note').textContent=text;
 }
+// This receiver is downstream of the signed pulse. It cannot change
+// the compiler, contact, sign or timing of the exact clock.
+let patch;
+function freshDetector(){
+  patch={remaining:0,bright:false,flashes:0,seen:0};
+  el('detector').textContent='Waiting for the first flash';
+}
+function expose(lamp){
+  if(lamp){patch.flashes++;patch.remaining=+el('glow').value;}
+  const bend=HyperBench.point(patch,Number(patch.remaining>0))/.05;
+  if(patch.remaining)patch.remaining--;
+  if(bend>=.15&&!patch.bright)patch.seen++;
+  patch.bright=bend>=.15;
+  el('detector').textContent=patch.flashes+' sent · '+patch.seen+' detected · '+(patch.bright?'lit':'dark');
+}
+document.querySelector('[data-material]').addEventListener('materialclear',()=>{patch.bright=false;});
+el('burst').onclick=()=>{
+  play(false);
+  while(points.length<build.cells||moves<build.moves.length)advance(false);
+  for(let i=0;i<8*Number(el('period').value);i++)advance(false);
+  paint();
+};
 function reset(){
+  freshDetector();
   build=choose(+el('period').value);
   next=runner(build);
   history=[]; tick=-1; points=[[0,0]]; moves=0; frame=null; open=false;
@@ -48,7 +71,7 @@ function reset(){
   message('01   /   Grow','One cell starts the chain','Each new cell buds from the last. The compiler has tested which length can produce your beat.');
   paint();
 }
-function advance(){
+function advance(render=true){
   if(points.length<build.cells){
     points.push([points.length,0]);
     message('01   /   Grow',points.length+' of '+build.cells+' cells','The new cell takes its signal from the cell before it, one tick later.');
@@ -60,6 +83,7 @@ function advance(){
   } else {
     tick++;
     frame=next(open);
+    expose(frame.lamp);
     history.push(frame.lamp);
     if(history.length>25) history.shift();
     const alive=frame.cells.some(Boolean), twisted=build.sign<0;
@@ -68,7 +92,7 @@ function advance(){
       'The tip reverses the sign. Watch the blue minus return quietly. The next lap brings a warm plus and lights the lamp.':
       'The tip keeps the sign. Each trip around the chain lights the lamp once.');
   }
-  paint();
+  if(render)paint();
 }
 function paint(){
   const joined=moves===build.moves.length;
@@ -138,7 +162,7 @@ function play(on){
 el('period').onchange=el('grow').onclick=()=>{reset();play(true)};
 el('pause').onclick=()=>play(!playing);
 el('step').onclick=()=>{play(false);advance()};
-el('seed').onclick=()=>{tick=-1;history=[];next=runner(build);advance()};
+el('seed').onclick=()=>{freshDetector();tick=-1;history=[];next=runner(build);advance()};
 el('contact').onclick=()=>{
   open=!open;
   el('contact').textContent=open?'Close tip':'Open tip';

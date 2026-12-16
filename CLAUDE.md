@@ -1,6 +1,27 @@
 # Volumetric networks: handoff
 
 For creature behavior, follow the [creature workflow](pandora/CREATURES.md)
+by default. The [foundational rule](AGENTS.md#foundational-rule-for-creature-intelligence)
+uses the [Pandora pipeline](pandora/PIPELINE.md). Pandora receives wants
+and needs. The hive helps decompose them, makes tools and translates.
+Mendel handles genome operations. Verify the whole sensor-to-action
+path with the live volumetric brain and all LLMs disconnected, including
+the first choice and restart. Keep behavior scores separate from evidence
+of that path.
+
+For a leading `PROJECT:`, follow [AGENTS.md](AGENTS.md) and [PROJECT](PROJECT.md) to use or create a project with Pandora.
+
+For `NEWS` alone or a leading `NEWS:`, follow [NEWS](NEWS.md) for a read-only update on recent findings and ongoing work.
+
+Follow the `RESEARCH:` shortcut in [AGENTS.md](AGENTS.md) when the owner starts a message with that prefix.
+
+For `PROMOTE` alone or a leading `PROMOTE:`, follow the same [owner message rules](AGENTS.md) and [editorial workflow](PROMOTE.md).
+
+For `NEXT` alone or a leading `NEXT:`, follow [NEXT](NEXT.md) to continue the current thread or choose one useful project action.
+
+For `ADINFINITUM` alone or a leading `ADINFINITUM:`, follow the [owner message rules](AGENTS.md) and [ADINFINITUM](ADINFINITUM.md) to stay on one line until completion, an owner limit or a roadblock.
+
+
 by default. Check the local hive, genome and volumetric path through to
 the body. Keep behavior scores separate from evidence of that path.
 
@@ -109,10 +130,10 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Working agreement: autonomy and toys (owner, 2026-12-08 23:32)
 
-- **Workers are autonomous.** Pick and start your own next step without asking. Ask the owner only before changing direction (starting or dropping a line of work in `ROADMAP.md`) or changing a project rule.
+- **Workers are autonomous within the brief.** Pick and start your own next step up to its stopping point. Keep the owner's turn open when they want to try something. Follow the [text shelf](agent_shelf/README.md) for handoffs. Ask the owner before changing direction (starting or dropping a line of work in `ROADMAP.md`) or changing a project rule.
 - **Merge your own pull requests** when the result holds (a part meets its bar on fresh tests, or beats the shelf part it replaces); log failures plainly without asking. Fetch and merge `main` first; never force-push.
 - **Both computers are free:** Roland and FP-WORKSTN-007 (owner, 22:32).
-- **Every success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing machine) or a new one, replayed against Python.
+- **Every research success goes into a toy** in the same work. Use an existing toy page or a new one, replayed against Python. Exploratory sketches can stay local.
 
 ## Working agreement: the site (owner, 2026-12-08)
 
@@ -140,6 +161,8 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Working agreement: lab notebook
 
+For [open exploration](AGENTS.md#leave-room-to-play), a short entry is enough. Put a hunch or an open question at the top, then add what you tried, what you saw and how to replay it. A surprise first noticed while playing can be recorded as such. Predict the next deliberate test before running it. Keep the seed and evidence rules below for learned arms and research claims.
+
 - **Keep the log up to date: one file per entry (owner, 2026-12-08).** After every run or meaningful change, start a new entry with `python log/new.py "Title"`. It creates `log/<day>/<HHMM>-<slug>.md` with the `## <day> <HH:MM> — <title>` heading, stamped from the clock in Europe/Amsterdam time, and prints the path; write the body into that file. An entry holds:
   - what was run (command, env vars, seeds, steps), and code changes (file + one line why);
   - the numbers (copy the key lines; put long outputs in a `results/` file and link it);
@@ -151,6 +174,8 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **Use the reviewer when a result needs steering or a scaffold needs deferral.** The reviewer sends an actionable next test within the worker's assignment or records a replacement in `BACKLOG.md`. Workers continue under the existing autonomy agreement. Older references such as "REVIEW 12-05 14:10" still point to the historical notes.
 - Keep raw results as files (JSON or text) under `results/` or next to the script, not only in the chat. Never overwrite earlier result files; add a suffix instead.
 - Use at least three independent training seeds per learned arm and count early failures. For frozen probes, identify the checkpoints and count placements, worlds and repeated readings separately. State which cases selected the model and which tested it.
+- **Before a deliberate test**, log the design and predictions, then compare against them plainly when the results are in. For play, use the short entry above.
+
 - **Before running:** write the design and predictions as a log entry, then compare against them, plainly, when the results are in.
 - **Log stamps come from the clock:** let `log/new.py` stamp the entry (or run `date` in a separate call first if you write a heading by hand). Earlier sessions stamped ahead of the clock.
 - **One shared `main` branch:** other sessions merge into it, only through pull requests whose required checks pass ([merge gate](AGENTS.md#merge-gate-on-main-owner-2026-12-12)). Fetch and merge before pushing; never force-push, rebase or amend. Stage your own files by name, and leave other sessions' untracked files alone unless the owner asks.

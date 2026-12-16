@@ -68,6 +68,8 @@ const Habitats=(K=>{
     }
     function step(inputs){
       const out=new Array(n).fill(0)
+      const bend=globalThis.HyperBench?.sites(cells,cells.map(c=>c.signal),
+        ()=>cells.map(c=>({x:c.x*.2,y:c.y*.2,z:0})))
       for(const c of cells){
         let sum=0
         if(c.role!=='R' && mode!=='cut'){
@@ -87,7 +89,7 @@ const Habitats=(K=>{
             c.peak=0
           }
         }
-        const rise=clamp(g.gain*c.sensitivity*local+g.relay*field*(c.gene?c.sensitivity:1)-g.threshold-c.fatigue)
+        const rise=clamp((bend?.[c.id]??0)+g.gain*c.sensitivity*local+g.relay*field*(c.gene?c.sensitivity:1)-g.threshold-c.fatigue)
         c.next=c.dead?0:g.hold*c.signal+(1-g.hold)*rise
         c.fatigue=.8*c.fatigue+g.adapt*c.next
         if(c.write && mode!=='motor')out[c.patch]+=c.next/weights[c.patch]

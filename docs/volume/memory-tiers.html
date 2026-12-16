@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fast, delay and hold memory · creepy crawlers</title>
-<link rel="stylesheet" href="../style/pyro.css">
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0 auto; max-width: 1080px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
@@ -20,7 +19,6 @@
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
-<style>main>*,.stage,section{min-width:0}select{max-width:100%}label{max-width:100%;flex-wrap:wrap}body{overflow-wrap:anywhere}table{font-size:clamp(12px,3vw,16px)}</style>
 </head>
 <body>
 <nav><a href="../">Home</a> · <a href="./">Volume viewer</a> · <a href="zeta.html">Zeta loops</a></nav>
@@ -34,6 +32,7 @@
       <label>Relay <select id="relay"><option value="0">Average seed 2</option><option value="1" selected>Average seed 3</option><option value="2">Density seed 2</option></select></label>
     </div>
     <p id="status" role="status">Loading recorded trials…</p>
+<div data-material="Memory returns">Try loading twice, waiting and reversing.</div><div data-receiver="Peak fast, gated and selected delay returns in display order."></div>
   </div>
   <section>
     <p>Two six-tick cues arrive 12 ticks apart. The fast bit accepts both. Each delay ring returns the earlier cue after traversing its slices. The gated bit keeps the first cue and accepts the second only at the explicit write at tick 342. The chart shows one recorded input pair.</p>
@@ -60,6 +59,7 @@
     <p><a href="results/capacitor_gate_20261211_reset.json">Raw capacitor trials</a></p>
   </section>
 </div>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="memory_tiers_view.js"></script>
 <script type="module" src="capacitor_gate_view.js"></script>

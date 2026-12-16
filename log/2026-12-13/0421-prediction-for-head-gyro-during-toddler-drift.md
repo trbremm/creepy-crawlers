@@ -1,0 +1,3 @@
+## 2026-12-13 04:21 — Prediction for head gyro during toddler drift
+
+The zero-pitch landing pressure trend was negative despite forward drift. A head gyro can detect rotation independently of foot placement, though neck compensation could mask it. Compare mean local gyro y from 1.80 through 2.60 s with forward displacement and the pressure trend in quiet and landing on the positive rear brace. Expect positive head pitch rate during forward drift across both. Reject as a common cue if the sign changes or is opposite to forward motion. Check physical mirror invariance, and save both lateral axes. Fresh live seeds 6541,6543,6547 plus reflections. This is observation only, no claim of direction discrimination without backward controls.

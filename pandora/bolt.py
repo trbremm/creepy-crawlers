@@ -1,11 +1,13 @@
 """Compile a bounded direct-port behavior and read a single operator-selected trace."""
 from fractions import Fraction
 import json
+import math
 from pathlib import Path
 import time
 
 from volumes import artifacts, robot
 from volumes.engine import keys, require
+from sphero.light import reading
 
 
 def compile_goal(settings):
@@ -52,13 +54,16 @@ def compile_goal(settings):
     return board
 
 
-def snapshot(path):
+def snapshot(path, *, saved=None):
     if path is None:
         return dict(status="unbound", frames=[])
     try:
-        with path.open("rb") as f:
-            raw = f.read(2_000_001)
-        age = time.time()-path.stat().st_mtime
+        if saved is None:
+            with path.open("rb") as f:
+                raw = f.read(2_000_001)
+            age = time.time()-path.stat().st_mtime
+        else:
+            raw, age = saved, float("inf")
     except FileNotFoundError:
         return dict(status="waiting", frames=[])
     require(len(raw)<=2_000_000, "Trace too large")
@@ -66,12 +71,17 @@ def snapshot(path):
     rows = [json.loads(line) for line in raw.split(b"\n")[:-1]]
     if not rows:
         return dict(status="waiting", frames=[])
-    require(rows[0].get("event")=="session" and rows[0].get("mode")=="deploy", "Expected a deploy trace")
+    mode=rows[0].get("mode")
+    require(rows[0].get("event")=="session" and mode in ("observe","pulse","controller","deploy"), "Expected a robot trace")
+    body=None
+    if "sensors" in rows[0]:
+        from sphero.operation import dashboard
+        body=dashboard(rows,raw)
     frames, samples = [], {}
     for row in rows:
         if row["event"]=="sample":
             samples[row["frame"]] = row["sample"]
-        elif row["event"]=="command":
+        elif row["event"]=="command" and mode=="deploy" and row["requested"].get("mind") is not None:
             i = row["frame"]
             mind = row["requested"].get("mind")
             require(mind is not None, "No mind data. Use the Pandora controller.")
@@ -79,5 +89,19 @@ def snapshot(path):
             frames.append(dict(frame=i, t=samples[i]["t"], x=samples[i]["position"][0],
                                mind=mind, left=row["requested"]["left"], right=row["requested"]["right"],
                                applied=row["applied"], lag=round(row["elapsed"]*1000)))
-    status = "ended" if rows[-1]["event"]=="stop" else "stale" if age>0.6 else "receiving"
-    return dict(status=status,frames=frames)
+    if body and not frames:
+        commands={r["frame"]:r for r in rows if r["event"]=="command"}
+        light={r["frame"]:reading(r.get("raw",{})) for r in rows if r["event"]=="sample"}
+        pending=(body.get("observer") or {}).get("pending",[])
+        for i,sample in samples.items():
+            command=commands.get(i,{})
+            frames.append(dict(frame=i,t=sample["t"],x=sample["position"][0],
+                light=light[i],
+                mm=math.hypot(*sample["position"])*1000,
+                speed=math.hypot(*sample["velocity"])*1000,
+                motor=command.get("motor"), applied=command.get("applied"),
+                pending=pending[i] if i<len(pending) else None))
+    last=rows[-1]["event"]
+    status = ("failed" if last=="failure" else "ended" if last in ("finished","stop")
+              else "stale" if age>0.6 else "receiving")
+    return dict(status=status,frames=frames,body=body)

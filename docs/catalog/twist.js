@@ -8,6 +8,7 @@ class Strip {                                        // port.Strip, open: slots 
   constructor(slots) {
     const K = C.K, S = slots.length, N = S * K, first = slots.find(p => p), FTH = Array.from({ length: K }, (_, k) => 2 * Math.PI * k / K);
     this.K = K; this.S = S; this.N = N; this.FTH = FTH; this.fidx = []; slots.forEach((p, i) => { if (!p) this.fidx.push(i); });
+    this.materialSlots = slots;
     const r = new Float64Array(N), th = new Float64Array(N), z = new Float64Array(N); this.A = new Float64Array(N); this.base = new Float64Array(N);
     for (let n = 0; n < N; n++) { const s = Math.floor(n / K), k = n % K, p = slots[s];
       if (p) { r[n] = p.r[k]; th[n] = p.th[k]; z[n] = p.z[k]; this.A[n] = p.A; this.base[n] = p.base[k]; } else { r[n] = C.FIELD_R; th[n] = FTH[k]; z[n] = C.FIELD_Z; } }
@@ -25,6 +26,7 @@ class Strip {                                        // port.Strip, open: slots 
   step(fields) {                                     // fields: [mx, my] per field slice -> the arrow of every slice
     const N = this.N, K = this.K, h = this.h, u = this.u, a = C.ALPHA;
     for (let n = 0; n < N; n++) u[n] = this.A[n] * h[n] + this.base[n];
+    if (this.materialSlots) globalThis.HyperBench?.strip(h,u,this.materialSlots);
     for (let e = 0; e < this.I.length; e++) u[this.I[e]] += this.W[e] * h[this.J[e]];
     for (let n = 0; n < N; n++) h[n] = (1 - a) * h[n] + a * Math.tanh(u[n]);
     this.fidx.forEach((s, j) => { const f = fields[j]; for (let k = 0; k < K; k++) h[s * K + k] = f[0] * Math.cos(this.FTH[k]) + f[1] * Math.sin(this.FTH[k]); });

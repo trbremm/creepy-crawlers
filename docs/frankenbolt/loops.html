@@ -25,10 +25,10 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 #score{font:19px Georgia,serif;color:#69381c}
 @media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:14px}main{margin-top:8px}header{gap:10px}footer{gap:5px;padding:8px}button,select{padding:8px 10px;font-size:14px}#change{min-height:0}#events{min-height:0}}
 @media(max-width:850px){html{scroll-padding-bottom:36vh}main{padding-bottom:36vh}}
-</style>
-<link rel="stylesheet" href="../style/site.css">
+</style><link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head><body>
+
 <main>
 <header><div><small>Frankenbolt / Motion bench</small><h1>Who gets trusted?</h1></div>
 <a href="motion.html">Back to the motion bench</a></header>
@@ -39,6 +39,7 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <output id="cue" aria-live="polite"></output></footer>
 </figure>
 <aside>
+<div data-material="Table vibration">Double a simulated knock. Each run starts with a fresh surface. Phone and file data bypass it.</div>
 <small>Growing ear / one sample ahead</small>
 <h2 id="result"></h2>
 <p id="info"></p>
@@ -62,6 +63,7 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <p>The traces show the impact and the next 35 samples. The score excludes the first sample. One tap can give a loop 100% of the vote even if its predictions are poor.</p>
 <p>The simulation also keeps the old ear for two knocks. It checks whether both tails surprised that ear. This alarm is calibrated on simulations alone.</p></details>
 </aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script src="../style/pyro.js"></script><script src="vibration.js"></script>
 <script src="trust.js"></script><script src="loops.js"></script><script src="capture.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script></body></html>

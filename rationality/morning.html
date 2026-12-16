@@ -46,19 +46,222 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 @media(max-width:850px){.stage{display:block}.view{position:static}main{margin-top:12px}.row{gap:6px}button{padding:5px 10px}aside{margin-top:15px}#status{font-size:14px}}
 @media(max-height:680px){.view{position:static}}
 </style>
+<script>
+// Browser port of hyper_shelf/material.py. One independent volume per physical slice.
+// Positions are the toy's sampled sites. Ten packets cover the full 100 ms support.
+(function (root) {
+'use strict';
+const clamp = (x, bound) => Math.min(bound, Math.max(-bound, x));
+const relax = -Math.expm1(-.01/.08), write = -Math.expm1(-.01/.4);
+class Slice {
+  constructor(points, offset = 0) {
+    this.offset = offset;
+    this.n = points.length;
+    this.d2 = points.map(a => Float64Array.from(points, b =>
+      (a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2));
+    this.bend = new Float64Array(this.n);
+    this.rest = new Float64Array(this.n);
+    this.sum = new Float64Array(this.n);
+    this.mass = new Float64Array(this.n);
+    this.packets = Array.from({length:10}, () => ({
+      wave:new Float64Array(this.n), shape:new Float64Array(this.n)
+    }));
+  }
+  tick(h) {
+    const {n, offset, bend, rest, sum, mass, packets, d2} = this;
+    sum.fill(0);
+    mass.fill(.25);
+    for (let k=0; k<10; k++) {
+      const {wave,shape} = packets[k];
+      for (let j=0; j<n; j++) {
+        const s = shape[j], width = .02 + .01*s;
+        const section = 1 - ((.01*(k+1)-.04-.03*s)/width)**2;
+        if (section <= 0) continue;
+        for (let i=0; i<n; i++) {
+          const reach = .65 + .25*(s + Math.abs(bend[i]));
+          const overlap = section - d2[j][i]/(reach*reach);
+          if (overlap <= 0) continue;
+          const weight = .01/width * overlap*overlap;
+          sum[i] += weight*wave[j];
+          mass[i] += weight;
+        }
+      }
+    }
+    const next = packets.pop();
+    for (let i=0; i<n; i++) {
+      const x = h[offset+i];
+      const target = clamp(rest[i]+.75*x+.25*sum[i]/mass[i], 1);
+      bend[i] += relax*(target-bend[i]);
+      const strain = bend[i]-rest[i];
+      const excess = Math.sign(strain)*Math.max(0, Math.abs(strain)-.3);
+      rest[i] = clamp(rest[i]+write*Math.abs(x)*excess, .35);
+      next.shape[i] = Math.abs(bend[i]);
+      next.wave[i] = x;
+    }
+    packets.unshift(next);
+  }
+  advance(h, drive) {
+    this.tick(h);
+    this.tick(h);
+    for (let i=0; i<this.n; i++) drive[this.offset+i] = .05*this.bend[i];
+  }
+  peak() {
+    let v = 0;
+    for (const x of this.rest) v = Math.max(v, Math.abs(x));
+    return v/.35;
+  }
+}
+root.HyperSlice = Slice;
+if (typeof module !== 'undefined') module.exports = Slice;
+})(globalThis);
+
+</script>
+<script>
+// python -m hyper_shelf.toy_places
+window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.30300527811050415, 0.6250790357589722, 0.5753335952758789, 0.5351247191429138, 0.8744440078735352, 0.45416906476020813, 0.5836394429206848, 0.6218559741973877, 0.8039456009864807, 0.14630375802516937, 0.9411032199859619, 0.8528162837028503, 0.8069212436676025, 0.9676048755645752], "th": [1.5089086294174194, -0.3696751594543457, 4.931931972503662, 3.4352612495422363, 2.1035444736480713, 3.405634880065918, 5.352401256561279, 2.704312562942505, 2.721334457397461, 0.38273295760154724, 5.791415691375732, -0.9727187156677246, 2.259694814682007, 6.004868507385254, 2.9775209426879883, 2.7515363693237305], "z": [0.48563992977142334, 0.8013749718666077, 0.5137490034103394, 0.27079451084136963, 0.4271670877933502, 0.7026363611221313, 0.6721187829971313, 0.2832810580730438, 0.7158064842224121, 0.663087010383606, 0.8383679986000061, 0.4903169274330139, 0.525016188621521, 0.3078639805316925, 0.2534964978694916, 0.5893975496292114], "bias": [0.08838, 0.85698, -0.17646, -0.14342, -0.04297, 0.69739, 0.19635, 0.07408, 0.67499, 0.15281, 0.79018, -0.30349, -0.09153, -0.09288, -0.36558, 0.04999]}, {"r": [0.9380501508712769, 0.8915860652923584, 0.9850828647613525, 0.10553956776857376, 0.9827890992164612, 0.9948262572288513, 0.10260792821645737, 0.972407877445221, 0.46770602464675903, 0.9933891296386719, 0.37303850054740906, 0.9376142621040344, 0.9845755100250244, 0.7878058552742004, 0.9928836822509766, 0.9910326600074768], "th": [1.926154375076294, 3.4657464027404785, 0.5071226954460144, 4.512765407562256, 6.773331165313721, 5.1704182624816895, 6.03417444229126, 3.4504499435424805, 3.9071755409240723, 0.6307387948036194, 0.7004927396774292, 2.772432565689087, 2.4504449367523193, 1.7892454862594604, 4.546546459197998, 4.594422340393066], "z": [0.9368259906768799, 0.8360581398010254, 0.6910948753356934, 0.17696470022201538, 0.7370680570602417, 0.05281035974621773, 0.0016312514198943973, 0.9858438968658447, 0.4550372362136841, 0.5653719305992126, 0.6841415166854858, 0.2832717001438141, 0.534393846988678, 0.17138463258743286, 0.5289292335510254, 0.4597088098526001], "bias": [-0.20231, 0.15526, 0.42937, -0.19048, 0.04484, 0.30817, -0.77785, 0.15739, 0.40967, 0.93083, -0.32194, 0.68736, -0.1944, -0.75881, -0.09827, -0.10131]}, {"r": [0.20000021159648895, 0.12107376009225845, 0.6267854571342468, 0.9187507629394531, 0.1925480216741562, 0.9034868478775024, 0.6284171938896179, 0.3636975884437561, 0.34570032358169556, 0.904288113117218, 0.3689597249031067, 0.3601928651332855, 0.17520743608474731, 0.816519021987915, 0.21754826605319977, 0.21169869601726532], "th": [-0.05387648940086365, 2.083845853805542, 5.897791862487793, 3.29939603805542, 2.236736536026001, 1.4997172355651855, 5.939515113830566, 6.17874002456665, -0.206304669380188, 1.49901282787323, 6.128012180328369, -0.21375255286693573, 0.19670365750789642, 3.5089752674102783, 0.5086249113082886, 0.33867231011390686], "z": [0.2871231436729431, 0.023146703839302063, 0.9695167541503906, 0.8680371642112732, 0.03717381879687309, 0.9764596819877625, 0.9473831653594971, 0.0801762193441391, 0.2044319212436676, 0.11988428235054016, 0.06724869459867477, 0.17683300375938416, 0.41526713967323303, 0.11856997758150101, 0.3697226941585541, 0.3392665982246399], "bias": [-0.79675, 0.42522, 1.32014, -0.35954, 0.28059, 0.2538, 1.24615, 0.05768, -0.59568, 0.16728, 0.26842, -0.42602, -0.41586, 0.00817, -0.34762, -0.40377]}], "sum": {"r": [0.9076075553894043, 0.8981571197509766, 0.8726792931556702, 0.8010706901550293, 0.7852051854133606, 0.8347212672233582, 0.9216508269309998, 0.7394875288009644, 0.7677025198936462, 0.9265428781509399, 0.866635799407959, 0.8510729074478149, 0.9216375946998596, 0.7369966506958008, 0.9289398193359375, 0.9349142909049988], "th": [1.302604079246521, -0.4285956621170044, 4.959769248962402, 4.278750419616699, 2.0629382133483887, 3.949779987335205, 4.19450569152832, 3.2407760620117188, 3.1092159748077393, 0.6051914095878601, 6.066019535064697, 0.42947134375572205, 2.235562324523926, 5.15336799621582, 2.6079814434051514, 2.240931272506714], "z": [0.43006962537765503, 0.4652917981147766, 0.43896356225013733, 0.4121294319629669, 0.4129244387149811, 0.4532622992992401, 0.47179874777793884, 0.3895331025123596, 0.5015965104103088, 0.43795841932296753, 0.43206000328063965, 0.4325348138809204, 0.42362144589424133, 0.4507720470428467, 0.46061307191848755, 0.5257828235626221]}};
+
+</script>
+<script>
+// A material belongs to the physical state, never to the shared checkpoint.
+// Consumers add the returned drive before tanh. No readout feeds back into the toy.
+(function (root) {
+  'use strict';
+  let states = new WeakMap(), total = 0, bend = 0, dent = 0;
+  const cylinder = p => p.r.map((r,i) => ({
+    x:r*Math.cos(p.th[i]), y:r*Math.sin(p.th[i]), z:p.z[i]
+  }));
+  function slices(slots) {
+    return slots.flatMap((p,i) => p ? [new HyperSlice(cylinder(p),i*p.r.length)] : []);
+  }
+  function columns(d) {
+    const out = [];
+    for (let a=0, b; a<d.n; a=b) {
+      b=a+1;
+      while (b<d.n && d.col[b]===d.col[a]) b++;
+      const points = Array.from({length:b-a}, (_,i) => ({x:d.x[a+i],y:d.y[a+i],z:d.s[a+i]}));
+      out.push(new HyperSlice(points,a));
+    }
+    return out;
+  }
+  function eye(d) {
+    const p = HyperPlaces.eyes.find(p => p.bias.every((v,i) => Math.abs(v-d.bias[i])<.00002));
+    if (!p) throw Error('Unrecognised eye geometry');
+    return slices(Array(d.n/p.r.length).fill(p));
+  }
+  function advance(key,h,make,data) {
+    let state = states.get(key);
+    if (!state) {
+      state = {layers:make(data), drive:new Float64Array(h.length)};
+      states.set(key,state);
+    }
+    for (const layer of state.layers) {
+      layer.advance(h,state.drive);
+      for (let i=0; i<layer.n; i++) {
+        bend += Math.abs(layer.bend[i]);
+        dent += Math.abs(layer.rest[i]);
+      }
+      total += layer.n;
+    }
+    return state.drive;
+  }
+  function add(h,u,make,data,scale=1) {
+    const d = advance(h,h,make,data);
+    for (let i=0; i<h.length; i++) u[i] += scale*d[i];
+  }
+  function clear() {
+    states = new WeakMap();
+    total = bend = dent = 0;
+  }
+  // The radial shelf uses a designed ring per hidden bank. The mean hidden
+  // response of the previous pass supplies load, never the decoded answer.
+  function radial(model) {
+    const n = model.bias.length;
+    const points = Array.from({length:n}, (_,i) => ({
+      x:.6*Math.cos(2*Math.PI*i/n), y:.6*Math.sin(2*Math.PI*i/n), z:.5
+    }));
+    return [new HyperSlice(points)];
+  }
+  root.HyperBench = {
+    // At .05 the second invert clock stops cycling. Both sustain .005.
+    clock:(h,u,slots) => add(h,u,slices,slots,.1),
+    strip:(h,u,slots) => add(h,u,slices,slots),
+    volume:(key,h,slots) => advance(key,h,slices,slots),
+    radial:(model,h) => advance(model,h,radial,model),
+    eye:(h,u,d) => add(h,u,eye,d),
+    ring:(ring,h,d) => advance(ring,h,columns,d),
+    forget:key => states.delete(key),
+    clear
+  };
+  if (typeof document === 'undefined') return;
+
+  function mount() {
+    const host = document.querySelector('[data-material]');
+    if (!host) return;
+    const label = host.dataset.material;
+    const tip = host.textContent;
+    // Keep host page button selectors and canvas sizing out of the instrument.
+    const ui = host.attachShadow({mode:'open'});
+    ui.innerHTML = `
+      <style>
+        :host{display:block;min-width:0;margin:6px 0;text-align:left}
+        section{font:14px/1.35 Georgia,serif;color:#482b19;background:#f5e6c9;border:1px solid #b59870;border-radius:10px;padding:8px 11px}
+        header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        strong{flex:1;font-size:16px;min-width:100px}
+        button{font:inherit;background:#fff8e9;border:1px solid #805236;border-radius:16px;padding:6px 11px;color:inherit;cursor:pointer}
+        button:hover,button:focus-visible{background:#61391e;color:#fff8e9}
+        .meter{display:grid;grid-template-columns:37px 1fr 42px;gap:7px;align-items:center}
+        output{font-variant-numeric:tabular-nums;text-align:right}
+        i{height:6px;border-radius:5px;background:#d6c3a1;overflow:hidden}
+        b{display:block;height:100%;width:0;background:#526d71}
+        #rest{background:#a45229}
+        details{margin-top:4px;font-size:13px}summary{cursor:pointer}
+      </style>
+      <section>
+        <header><strong></strong><button type="button">Clear dents</button></header>
+        <div class="meter">Bend<i><b id="bend"></b></i><output>–</output></div>
+        <div class="meter">Dent<i><b id="rest"></b></i><output>–</output></div>
+        <details><summary></summary>Activity bends each point. A strong bend shifts its resting shape and changes the next signal. Bars show mean magnitudes across active points since the last sample, relative to their limits. Clearing releases both and empties delayed signals. Recorded results use the original parts.</details>
+      </section>`;
+    ui.querySelector('strong').textContent = label;
+    ui.querySelector('summary').textContent = tip;
+    const bars = ui.querySelectorAll('b'), values = ui.querySelectorAll('output');
+    const button = ui.querySelector('button');
+    function show(i,x) {
+      bars[i].style.width = 100*x+'%';
+      values[i].textContent = (100*x).toFixed(1)+'%';
+    }
+    let timer;
+    button.onclick = () => {
+      clear(); show(0,0); show(1,0);
+      button.textContent = 'Cleared';
+      clearTimeout(timer);
+      timer = setTimeout(()=>button.textContent='Clear dents',800);
+    };
+    setInterval(() => {
+      if (!total) return;
+      show(0,bend/total); show(1,dent/(.35*total));
+      total = bend = dent = 0;
+    },150);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})(globalThis);
+
+</script>
 </head>
 <body>
 <style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
 <a class="cc-home" href="../docs/index.html" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <main>
 <h1>Who gets the next flash?</h1>
-<p class="lede">Lead · A fruit fly follows a short beat and a long one. Let one lamp start the rhythm, then let the other steal it.</p>
+<p class="lede">A fruit fly follows a short beat and a long one. Let one lamp start the rhythm, then let the other steal it.</p>
 <div class="stage">
 <div class="view">
 <div id="plate"><canvas aria-label="Live flight seen from above. Drag a lamp or tap the wood to move the nearest lamp. Use the lamp buttons to pass the beat."></canvas></div>
 <div class="row"><button id="pause">Pause</button><button id="launch">Fly again</button><button id="reset">Reset</button><output id="status"></output></div>
 </div>
 <aside>
+      <div data-material="Flight adders">Pass the flash from one lamp to the other.</div>
 <fieldset><legend>Who flashes next?</legend>
 <div class="row" id="modes">
 <button data-mode="A" aria-pressed="true">Lamp A</button><button data-mode="B" aria-pressed="false">Lamp B</button>
@@ -382,6 +585,7 @@ class Adder {
   step(x, y) {
     const {a, h, alpha} = this;
     this.W.mul(h, this.tmp);
+    if (this.materialSlots) globalThis.HyperBench?.strip(h,this.tmp,this.materialSlots);
     this.inp = [x.slice(), y.slice()];
     for (let k = 0; k < a.n; k++) {
       if (a.isf[k]) {
@@ -471,6 +675,7 @@ class Eye {   // vision/stack.Stack at density 1, run as a mirror pair
     const e = this.e, o2 = [new Float64Array(NOM), new Float64Array(NOM)];
     for (let r = 0; r < 2; r++) {
       const x = r === 0 ? b : this.mi.map(i => b[i]), h = this.h[r]; this.W.mul(h, this.tmp);
+        globalThis.HyperBench?.eye(h,this.tmp,e);
       for (let k = 0; k < e.n; k++) { const dr = x[e.col[k]] * e.gin[k] + e.bias[k]; h[k] = (1 - AL) * h[k] + AL * Math.tanh(e.A[k] * h[k] + this.tmp[k] + dr); }
       for (let k = 0; k < NOM; k++) o2[r][k] = e.c;
       for (let k = 0; k < e.n; k++) o2[r][e.col[k]] += h[k] * e.ro[k];
@@ -505,20 +710,14 @@ class Brain {
     this.eH = new Eye(S.eye, ge); this.eV = new Eye(S.eye, ge);
     if (cal === 'norm') { const nc = window.FLY_NORM.seeds[seed][m]; this.eH = new NormEye(this.eH, nc); this.eV = new NormEye(this.eV, nc); }   // sleep probe (fly/export_calib.py): eye scaled to a unit arrow, adders matched to their own 1x response
     this.B = brake ? new Brake(S, m, adder === 'exact', ga) : null; this.sc = [0, 0];
-    // field adders: the five-adder flight board as compiled from the shelf (volumes/toys.json -> compiled/flight.js, run by
-    // ../style/volumes.js); rebuilt by CI when the shelf parts change. The brake keeps the 16-point shelf adder.
-    this.board = adder === 'field' ? Volumes.board(window.VOLUME_BOARDS['fly/flight'], seed + '/' + m) : null;
-    this.A = this.board ? NAMES.map(n => this.board.cells[n]) : NAMES.map(() => adder === 'exact' ? new Exact() : new Adder(S.adder[m], AL, ga));
-    this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
+    const FA = adder === 'field' ? window.FLY_FIELD.seeds[seed][m] : null;   // field adders (fly/export_field.py; log 2026-12-09 integration): the board's 5 adders; the brake keeps the shelf adder
+    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : FA ? new Adder(FA, AL) : new Adder(S.adder[m], AL, ga)); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
   call(fly, fruit) {
     const s = senses(fly, fruit), o = this.o, sc = (v, g) => [g * v[0], g * v[1]]; this.s = s;
     const eyeIn = this.B ? sc(this.sc, 0.5) : this.eh;
     const ins = [[sc(eyeIn, W.GE), sc(s.flow, -W.GF)], [o[0], sc(s.tilt, -1)], [o[1], sc(s.halt, -W.GH)], [[W.GZ * this.ev[1], 0], [-W.GV * s.vz, 0]], [[W.GY * this.eh[1], 0], [-W.GR * s.r, 0]]];
     if (this.B) ins[3][0] = turnA(ins[3][0], this.B.u);
-    if (this.board) {   // raw senses in: the wiring gains, half-turns and the brake's twist live in the board (volumes/boards/fly_toy.json)
-      const r = this.board.step({eye: eyeIn, flow: s.flow, tilt: s.tilt, halt: s.halt, eyeH: this.eh, eyeV: this.ev, vz: s.vz, yawRate: s.r, u: this.B ? this.B.u : [1, 0]});
-      this.o = NAMES.map(n => r[n]); }
-    else this.o = this.A.map((a, i) => a.step(ins[i][0], ins[i][1]).slice());
+    this.o = this.A.map((a, i) => a.step(ins[i][0], ins[i][1]).slice());
     if (this.B) this.sc = this.B.step(s, this.eh, Math.hypot(fruit[0] - fly.p[0], fruit[1] - fly.p[1], fruit[2] - fly.p[2]));
     this.eh = this.eH.step(s.bh); this.ev = this.eV.step(s.bv);
     const O = this.o, cz = Math.max(fly.R[2][2], 0.3), cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -630,6 +829,9 @@ window.makeLampFlight = function () {
   function launch() {
     s.fly = new Fly([-.105,0,.2],0);
     board = new Brain(1,'part','1',false,'off');
+    if (window.HyperBench) {
+      for (const cell of board.A) cell.materialSlots = [null, HyperPlaces.sum, null];
+    }
     board.eH = board.eV = {step:()=>[0,0]};
     command = s.fly.u;
     pilot = makePilot();
@@ -902,3 +1104,4 @@ requestAnimationFrame(frame);
 
 </script>
 </body></html>
+

@@ -36,3 +36,4 @@ Limits and reopening. The two wholly planned operations are pandora.neural
 and pandora.learn. A learned route would need to distinguish ambiguous
 requests and abstain. A generated handoff cannot prove behavioral parity.
 Recheck the release inventory once the local tools enter Git.
+

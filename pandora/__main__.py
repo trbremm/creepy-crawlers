@@ -1,6 +1,8 @@
 """Launch Pandora, the local Creepy Crawlers workbench."""
 import argparse
 import json
+import re
+import sqlite3
 import subprocess
 import sys
 
@@ -13,9 +15,20 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    from agent_shelf.communication.runner import arguments as communication_arguments
+    communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
+    from . import anatomy
+    anatomy.arguments(sub)
+    from .needs import arguments
+    arguments(sub)
     grow = sub.add_parser("grow", help="run a creature goal through the local hive, genome and field board")
     grow.add_argument("request")
     grow.add_argument("--out", required=True, help="new directory for the audit")
+    grow.add_argument("--body", choices=["T1","Frankenbolt"], help="scope a want to a body")
+    grow.add_argument("--test", choices=["travel-memory","strain","shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread"], help="bind a previously agreed test")
+    grow.add_argument("--from-need", type=int, help="link an unresolved need to the T1 investigation")
+    grow.add_argument("--intake-only", action="store_true", help="stop after the T1 wants sheet and plan")
+    grow.add_argument("--reference", action="store_true", help="explicitly run an earlier comparison route")
     verify = sub.add_parser("verify", help="replay a creature audit without new model calls")
     verify.add_argument("folder")
     verify.add_argument("--goal", help="require an exact match to the original owner goal")
@@ -27,6 +40,8 @@ def parser(commands=None):
     web = sub.add_parser("ui", help="open local chat (default)")
     web.add_argument("--port", type=int, default=0, help="default: choose an unused port")
     web.add_argument("--no-browser", action="store_true")
+    web.add_argument("--t1-control",action="store_true",help="Allow T1 control for everyone on this viewer")
+    web.add_argument("--lan", metavar="IP/PREFIX", help="HTTPS viewer open to everyone on the specified private subnet")
     web.add_argument("--bolt-trace", help="Open Frankenbolt and follow one local deploy JSONL file")
     terminal = sub.add_parser("chat", help="use chat in the terminal")
     terminal.add_argument("--save-routes", metavar="NEW_FILE",
@@ -117,6 +132,8 @@ def chat(entries, save_routes=None):
             missed = None
             answer, previous = reply(entries, line or "help", previous)
             print(answer)
+            from .needs import observe_search
+            observe_search(line,answer)
             if answer == NO_MATCH or answer.startswith(SUGGESTION):
                 missed = line
                 print("Type /teach OPERATION to correct this question.")
@@ -139,12 +156,97 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "communication":
+        from agent_shelf.communication.runner import main as communication_main
+        return communication_main(opts)
+    bolt_tests = ("shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread")
+    if opts.action == "grow" and (opts.body == "Frankenbolt" or opts.test in bolt_tests):
+        if (opts.body != "Frankenbolt" or opts.test not in bolt_tests or (opts.reference and opts.test != "lobes")
+                or opts.from_need is not None or opts.intake_only):
+            p.error("Choose --body Frankenbolt with --test " + ", ".join(bolt_tests))
+        from importlib import import_module
+        test = "inertial_lobes" if opts.test == "lobes" and not opts.reference else opts.test
+        route = import_module("."+test, __package__)
+        print(json.dumps(route.grow(opts.request, opts.out), indent=2))
+        return 0
+    if opts.action == "grow" and opts.test == "strain":
+        if opts.reference or opts.intake_only or opts.from_need is not None:
+            p.error("The isolated material test requires its own fresh run.")
+        from . import strain
+        print(json.dumps(strain.grow(opts.request, opts.out), indent=2))
+        return 0
+    if opts.action == "grow" and (opts.body or opts.test or opts.from_need is not None or opts.intake_only or
+                                  re.search(r"\bT1\b", opts.request, re.I) or
+                                  (re.search(r"\bexploration\b", opts.request, re.I)
+                                   and re.search(r"\bfirst want\b", opts.request, re.I))):
+        if opts.reference and (opts.body or opts.test or opts.from_need is not None or opts.intake_only):
+            p.error("The reference route does not accept pipeline options.")
+        if not opts.reference:
+            from . import pipeline
+            result = pipeline.grow(opts.request, opts.out, parent=opts.from_need, intake_only=opts.intake_only,
+                                   agreed_test=opts.test)
+            print(json.dumps(result, indent=2))
+            return 0
+    if opts.action == "grow" and re.search(r"\bexploration\b", opts.request, re.I) and re.search(r"\bfirst want\b", opts.request, re.I):
+        from . import first_want
+        print(json.dumps(first_want.grow(opts.request, opts.out), indent=2))
+        return 0
+    if opts.action == "grow" and re.search(r"\bT1\b", opts.request, re.I) and re.search(r"\b(light|illumination|brightness)\b", opts.request, re.I):
+        from . import light_lab, light_view
+        receipt = light_lab.grow(opts.request, opts.out)
+        light_view.publish(opts.out, receipt)
+        print(json.dumps(receipt, indent=2))
+        return 0
+    if opts.action == "verify":
+        from pathlib import Path
+        recorded = json.loads((Path(opts.folder)/"request.json").read_bytes())
+        if recorded.get("operation") in [f"pandora/{name}.py" for name in bolt_tests]:
+            from importlib import import_module
+            route = import_module("."+recorded["operation"][8:-3], __package__)
+            if opts.goal is not None and recorded["request"] != opts.goal:
+                p.error("Different goal")
+            print(json.dumps(route.verify(opts.folder), indent=2))
+            return 0
+        if recorded.get("operation") == "pandora/strain.py":
+            from . import strain
+            if opts.goal is not None and recorded["request"] != opts.goal:
+                p.error("Different goal")
+            print(json.dumps(strain.verify(opts.folder), indent=2))
+            return 0
+        if recorded.get("operation") == "pandora/pipeline.py":
+            from . import pipeline
+            if opts.goal is not None and recorded.get("request") != opts.goal:
+                p.error("This receipt belongs to a different goal.")
+            print(json.dumps(pipeline.verify(opts.folder), indent=2))
+            return 0
+        if recorded.get("operation") == "pandora/first_want.py":
+            from . import first_want
+            if opts.goal is not None and recorded.get("request") != opts.goal:
+                p.error("This receipt belongs to a different goal.")
+            print(json.dumps(first_want.verify(opts.folder), indent=2))
+            return 0
+        if recorded.get("operation") == "pandora/light_lab.py":
+            from . import light_lab
+            if opts.goal is not None and recorded.get("request") != opts.goal:
+                p.error("This receipt belongs to a different goal.")
+            print(json.dumps(light_lab.verify(opts.folder), indent=2))
+            return 0
+    if opts.action == "grow" and re.search(r"\bT1\b", opts.request, re.I):
+        from . import t1, t1_review
+        from pathlib import Path
+        result = t1.grow(opts.request, opts.out)
+        receipt = json.loads((Path(opts.out)/"verified.json").read_bytes())
+        t1_review.inspect(opts.out, result, receipt["digest"])
+        return 0
     if opts.action == "it":
         from .it import report, describe
         data = report(opts.probe)
         print(json.dumps(data, indent=2) if opts.json else describe(data))
         return 0
     entries = catalog()
+    from . import anatomy
+    if opts.action in anatomy.VIEWS:
+        return anatomy.command(entries,opts)
     entries.suggest = getattr(opts, "suggest", False)
     if opts.action == "learn":
         from .learn import learn
@@ -155,10 +257,12 @@ def main():
     if getattr(opts, "routes", None):
         from .learn import load
         entries.routes = load(entries, opts.routes)
-    if opts.action == "grow":
-        from .creature import target
-        from .hive import run
-        run(entries, target(opts.request), opts.request, opts.out, experiment=True)
+    if opts.action == "needs":
+        from .needs import command
+        return command(entries,opts)
+    if opts.action in ("grow","hive"):
+        from .needs import run_observed
+        run_observed(entries,opts)
         return 0
     if opts.action == "verify":
         from .hive import verify
@@ -169,15 +273,13 @@ def main():
                 p.error("This receipt belongs to a different goal.")
         print(json.dumps(verify(opts.folder), indent=2))
         return 0
-    if opts.action == "hive":
-        from .hive import run
-        run(entries, opts.operation, opts.request, opts.out, opts.experiment)
-        return 0
     if getattr(opts, "steampunk", False):
         from .steampunk import SearchIndex
         entries.search_index = SearchIndex(entries)
     if opts.action == "ask":
         answer, choices = reply(entries, " ".join(opts.question))
+        from .needs import observe_search
+        observe_search(" ".join(opts.question),answer)
         if opts.json:
             print(json.dumps(dict(answer=answer, choices=choices), indent=2))
         else:
@@ -211,7 +313,7 @@ def main():
         return 0
     if opts.action == "ui":
         from .server import serve
-        return serve(entries, opts.port, opts.no_browser, opts.bolt_trace)
+        return serve(entries, opts.port, opts.no_browser, opts.bolt_trace, opts.lan, getattr(opts,'t1_control',False))
     if opts.action == "chat":
         return chat(entries, opts.save_routes)
     if opts.action == "doctor":
@@ -222,6 +324,9 @@ def main():
         return 0 if "AGENTS.md" in entries and "log/show.py" in entries else 1
     if opts.action == "list":
         results = search(entries, " ".join(opts.terms), opts.kind)
+        if not results and opts.terms:
+            from .needs import observe_search, NO_MATCH
+            observe_search(" ".join(filter(None,[opts.kind,*opts.terms])),NO_MATCH)
         if opts.json:
             print(json.dumps([e.info() for e in results], indent=2))
         else:
@@ -263,5 +368,6 @@ if __name__ == "__main__":
         sys.exit(main())
     except KeyboardInterrupt:
         sys.exit(130)
-    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+    except (ValueError, TypeError, OSError, RuntimeError, sqlite3.Error, subprocess.SubprocessError) as error:
         sys.exit(f"Pandora: {error}")
+

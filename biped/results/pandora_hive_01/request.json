@@ -1,0 +1,39 @@
+{
+  "model": "Qwen3-1.7B Q8 local",
+  "operation": "biped/toddler_hive.py",
+  "request": "Grow a toddler toward walking in the harness without scripted movements. Choose the most useful first experiment.",
+  "contract": "script -> inspect biped/toddler_hive.py",
+  "ports": {
+    "neural": {
+      "status": "mapped",
+      "source": "biped/toddler_hive.py",
+      "scope": "Local recurrent cells, fitted per experiment. No pretrained gait."
+    },
+    "computational": {
+      "status": "mapped",
+      "source": "biped/toddler_hive.py",
+      "scope": "Launch candidate, runtime requirements unchecked"
+    },
+    "linguistic": {
+      "status": "adapter",
+      "source": "pandora/registry.py",
+      "scope": "Describe the bound input and expected output"
+    },
+    "agentic": {
+      "status": "adapter",
+      "source": "pandora/ROLE.md",
+      "scope": "Draft a read-only operator brief"
+    },
+    "organizational": {
+      "status": "mapped",
+      "source": "pandora/hive.py",
+      "scope": "Plan, evaluate the selected objective and review results"
+    },
+    "pandora": {
+      "status": "adapter",
+      "source": "pandora/levels.py",
+      "scope": "levels biped/toddler_hive.py"
+    }
+  },
+  "experiment": true
+}

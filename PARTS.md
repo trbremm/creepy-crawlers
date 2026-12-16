@@ -1,6 +1,12 @@
 # Parts list (datasheets)
 
+**[By design · Horizon relative correction](frankenbolt-horizon/DESIGN-SCHOOL.md) (12-16, isolated school).** Six acceleration samples and a proposed movement to expected acceleration after 100 ms. Designed axes, learned local residual. Tested in twelve fresh simulated worlds. Transfer to live behaviour remains open.
+
+**[Elastic and plastic hypervolume shelf](hyper_shelf/README.md) (12-16, experimental).** Signed local load to delayed overlap, reversible bend and yielding rest. Derived drive adapters for all 333 paired checkpoints. Activity feedback tested on three wave strips. [Evidence](hyper_shelf/comparisons.json)
+
 **[Listening robot genes](volumes/robots/README.md#grow-the-listening-frankenbolt) (12-14).** Adaptive signed clock, frozen tap field, knock delay line and word reader. Four incomplete lessons per word. All 24 exact and single-omission phrases read correctly. Eight 240-tick simulated comparisons preserved the original timing, including its late case. [Reusable board and controls](log/2026-12-14/0232-growing-listening-frankenbolt-from-robot-genes.md)
+
+**[Nuclear relations](volumes/RELATIONS.md) (12-14, finite flag ports).** Cross and erase generate the four one-bit maps. An addressed pair supplies all 16 binary functions. Three existing hive selectors matched 64/64 outputs each. Keep the source tree for edits. [Toy](docs/volume/relations.html) · [Evidence](log/2026-12-14/0226-what-survives-folding-a-relation-into-a-part.md)
 
 **[Robot parts shelf](volumes/robots/README.md) (12-14, offline).** Seven compiler parts from position and clock to signed intent. Two 400-tick twin comparisons matched fixed Frankenbolt. Direct BOLT worker checked on 33 synthetic frames. Designed scaffolding, physical response open. [Evidence](log/2026-12-14/0221-compiling-a-robot-parts-shelf-from-a-genome.md)
 
@@ -22,6 +28,10 @@ REVIEW.md; the date in brackets is the entry to read. What comes next is in `ROA
 **Two kinds of entry:**
 - **Shape:** the geometry does the job, checked by hand with no training.
 - **Trained:** a volume learned the job.
+
+Identify any handwritten scaffold on which a result depends, including ideal senses and decision rules around the part. Record its port and whether the scaffold was active in the reported trial. List a handwritten reference as a scaffold even when it passes every fixture.
+
+For a new trained entry, link the reproducible school and frozen checkpoint, and name the declared readout and scope of its verification. Report the port result with the task-specific reference and fallback disconnected. If the part has a live consumer, report the matched body test and its remaining scaffolds separately. For a shape entry, name the arrangement or join that supplies the operation and the check that demonstrates it.
 
 The sphere showed that these can differ a lot.
 
@@ -85,6 +95,10 @@ These are reusable at their documented interfaces. Readiness on the spatial shel
 
 | Part | In | Out | Exact at | Status |
 |---|---|---|---|---|
+| [Brightness-cancelled onset](fly/rhythm_handoff/vision_check/README.md) | two 12-column rings at 1 ms | rising pulse | 899/899 on time per condition at .43, .45 and stock (.65 or 1) | ready 3/3 with b1 and s1, each 108/108 live flights. Use tied.cjs(1) |
+| [Rhythm fly bearing](fly/rhythm_handoff/bearing/README.md) | 12 columns at 1 ms | cadence-scaled forward and left | within 15 degrees on 4,999 synthetic edges per seed | ready 3/3 with p1 and s1, each 36/36 live flights. Use b1.json |
+| [Retinal onset](fly/rhythm_handoff/retina/README.md) | previous and current 12-column rings at 1 ms | boolean rising pulse | 840/840 on time, no extras, contrasts 0.65 and 1.0 | ready 3/3 with cadence s1, 36/36 flights each. Use p1.cjs. Weak synthetic rises can be missed |
+| [Fly cadence](fly/rhythm_handoff/school/README.md) | rising pulse and dt in seconds, 1 ms ticks | graded steering evidence, ≤0.2 quiet, ≥0.8 food | alternating 48–83 and 113–158 ms vs grouped, release by 320 ms | ready 3/3 seeds, each 24/24 fixed and 36/36 live on worker-01. Use s1.cjs. Seed 2 weak at 84 then 112 ms outside range |
 | **Adder, open chain** (`board_add_*`, D = 1 point cloud) | bits a, b per slice | sum bit per slice; carry along the chain | 8 bits trained; in boards to 64 | ready with the labelled port (seeds 2, 3); seed 1 failed with the label term |
 | **Subtractor, open chain** (`board_sub_*`) | bits a, b | difference bit; borrow along the chain | as the adder | as the adder |
 | **Wrap adder / seamed loop** (`modadd_cyl_*`, `twistadd_*`) | bits on a loop | sum mod 2ⁿ − 1, or 2ⁿ + 1 with a seam | 8 trained, 128 tested | ready (3/3 per geometry) |

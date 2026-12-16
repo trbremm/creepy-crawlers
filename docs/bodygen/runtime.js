@@ -529,6 +529,7 @@ class Strip {
   step(h, fields) {                                  // fields: [[mx, my]] per field slice, in order -> arrows [S][2] of the new state
     const N = this.N, K = this.K, a = KC().ALPHA, u = this.u;
     for (let n = 0; n < N; n++) u[n] = this.A[n] * h[n] + this.base[n];
+    if (this.materialSlots) globalThis.HyperBench?.clock(h,u,this.materialSlots);
     for (let e = 0; e < this.I.length; e++) u[this.I[e]] += this.Wv[e] * h[this.J[e]];
     for (let n = 0; n < N; n++) h[n] = (1 - a) * h[n] + a * Math.tanh(u[n]);
     this.fidx.forEach((s, j) => { const f = fields[j] || [0, 0]; for (let k = 0; k < K; k++) h[s * K + k] = f[0] * Math.cos(this.FTH[k]) + f[1] * Math.sin(this.FTH[k]); });
@@ -543,7 +544,7 @@ class Chain {                                        // compose.Chain: [field] p
   step(head) { const f = [head].concat(this.joins.map(i => this.prev[i - 1])); this.prev = this.st.step(this.h, f); return this.seg.map(i => this.prev[i][0]); }
 }
 class Ring {                                         // compose.Ring: n slices of an invert part closed with one field slice, kicked for n + 1 ticks
-  constructor(name, n) { this.st = new Strip([null].concat(new Array(n).fill(P.parts[name])), true); this.n = n; this.L = n + 1; this.h = this.st.state(); this.prev = new Array(n + 1).fill([0, 0]); this.t = 0; }
+  constructor(name, n) { const slots = [null, ...Array(n).fill(P.parts[name])]; this.st = new Strip(slots, true); this.st.materialSlots = slots; this.n = n; this.L = n + 1; this.h = this.st.state(); this.prev = new Array(n + 1).fill([0, 0]); this.t = 0; }
   step() { const f = this.t < this.L ? [Math.sin(Math.PI * this.t / this.L), 0] : this.prev[this.n]; this.t++; this.prev = this.st.step(this.h, [f]); return this.prev[0][0]; }
 }
 function ringEyes(head, th, food, N) {               // vision.ring_eyes: N ommatidia round the head
@@ -603,7 +604,7 @@ class Chain {                                        // compose.Chain
   step(head) { const f = [head].concat(this.joins.map(i => this.prev[i - 1])); this.prev = this.st.step(this.h, f); return this.seg.map(i => this.prev[i][0]); }
 }
 class Ring {                                         // compose.Ring
-  constructor(name, n) { this.st = new SB.Strip([null].concat(new Array(n).fill(part(name))), true); this.n = n; this.L = n + 1; this.h = this.st.state(); this.prev = new Array(n + 1).fill([0, 0]); this.t = 0; }
+  constructor(name, n) { this.st = new SB.Strip([null].concat(new Array(n).fill(part(name))), true); this.st.materialSlots = [null, ...Array(n).fill(part(name))]; this.n = n; this.L = n + 1; this.h = this.st.state(); this.prev = new Array(n + 1).fill([0, 0]); this.t = 0; }
   step() { const f = this.t < this.L ? [Math.sin(Math.PI * this.t / this.L), 0] : this.prev[this.n]; this.t++; this.prev = this.st.step(this.h, [f]); return this.prev[0][0]; }
 }
 class Cell {                                         // compose.Cell: slots from the part's metadata ('F' = field slice); one state per copy

@@ -16,7 +16,7 @@ class Chain {                                        // compose.Chain
   step(head) { const f = [head].concat(this.joins.map(i => this.prev[i - 1])); this.prev = this.st.step(this.h, f); return this.seg.map(i => this.prev[i][0]); }
 }
 class Ring {                                         // compose.Ring
-  constructor(name, n) { this.st = new SB.Strip([null].concat(new Array(n).fill(part(name))), true); this.n = n; this.L = n + 1; this.h = this.st.state(); this.prev = new Array(n + 1).fill([0, 0]); this.t = 0; }
+  constructor(name, n) { this.st = new SB.Strip([null].concat(new Array(n).fill(part(name))), true); this.st.materialSlots = [null, ...Array(n).fill(part(name))]; this.n = n; this.L = n + 1; this.h = this.st.state(); this.prev = new Array(n + 1).fill([0, 0]); this.t = 0; }
   step() { const f = this.t < this.L ? [Math.sin(Math.PI * this.t / this.L), 0] : this.prev[this.n]; this.t++; this.prev = this.st.step(this.h, [f]); return this.prev[0][0]; }
 }
 class Cell {                                         // compose.Cell: slots from the part's metadata ('F' = field slice); one state per copy

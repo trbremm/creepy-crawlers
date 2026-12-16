@@ -52,6 +52,9 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-places.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <section class="band">
@@ -62,6 +65,7 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}
   <div class="stage">
     <div class="fig"><canvas id="eyecv" aria-label="The fruit fly's trained bearing eye: twelve columns lit by a fruit, the eye's raw arrow and its calibrated arrow against the unit circle"></canvas></div>
     <div class="side">
+      <div data-material="Bearing eye">Stop the fruit and let the eye settle.</div>
       <div class="row"><span>Eye seed</span><button data-eseed="1" class="on">1</button><button data-eseed="2">2</button><button data-eseed="3">3</button></div>
       <div class="row"><button id="espin" class="on">Stop the fruit</button><label for="edist">Distance</label><input type="range" id="edist" min="3" max="40" value="15"><span id="edistv">15 cm</span></div>
       <div class="readout"><div class="big" id="er1"></div><div class="note" id="er2"></div></div>

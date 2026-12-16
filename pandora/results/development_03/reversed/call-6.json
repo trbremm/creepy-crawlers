@@ -1,0 +1,6 @@
+{
+  "role": "Choose one component by name from relation or memory. Return only JSON with keys \"part\" (exact name) and \"reason\" (intended behavior).",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. blue raises a request. amber resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": {\"error\": \"Incomplete or unavailable component choice\"}, \"need\": \"target zero mismatches\", \"predictions\": {\"amber\": [true, false], \"blue\": [true, false]}, \"available\": {\"relation\": \"Boolean inversion of bit on this tick\", \"memory\": \"Boolean storage with set and clear inputs, clear takes priority\"}}",
+  "limit": 128,
+  "raw": "```json\n{\n  \"part\": \"memory\",\n  \"reason\": \"Memory is used to store the state of 'target zero mismatches' and manage the clearing of inputs, which is necessary for the Boolean inversion described in the relation.\"\n}\n```"
+}

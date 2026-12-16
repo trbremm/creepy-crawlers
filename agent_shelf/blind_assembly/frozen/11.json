@@ -1,0 +1,615 @@
+{
+  "seed": 11,
+  "original": {
+    "A": 32,
+    "B": 32,
+    "C": 32,
+    "D": 32
+  },
+  "rounds": [
+    {
+      "target": [
+        "B",
+        "D",
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "key": [
+        0,
+        7,
+        5,
+        3,
+        4,
+        2,
+        6,
+        1
+      ],
+      "log": [
+        {
+          "row": [
+            2,
+            3,
+            2
+          ],
+          "answer": 6,
+          "remaining": 80640,
+          "orders": 16
+        },
+        {
+          "row": [
+            1,
+            2,
+            1
+          ],
+          "answer": 5,
+          "remaining": 8640,
+          "orders": 12
+        },
+        {
+          "row": [
+            2,
+            2,
+            3
+          ],
+          "answer": 0,
+          "remaining": 1440,
+          "orders": 2
+        },
+        {
+          "row": [
+            3,
+            3,
+            2
+          ],
+          "answer": 3,
+          "remaining": 240,
+          "orders": 2
+        },
+        {
+          "row": [
+            7,
+            0,
+            1
+          ],
+          "answer": 2,
+          "remaining": 48,
+          "orders": 2
+        },
+        {
+          "row": [
+            4,
+            2,
+            2
+          ],
+          "answer": 0,
+          "remaining": 6,
+          "orders": 1
+        },
+        {
+          "row": [
+            6,
+            2,
+            2
+          ],
+          "answer": 7,
+          "remaining": 2,
+          "orders": 1
+        },
+        {
+          "row": [
+            1,
+            3,
+            3
+          ],
+          "answer": 5,
+          "remaining": 1,
+          "orders": 1
+        }
+      ],
+      "passive": [
+        {
+          "row": [
+            7,
+            1,
+            1
+          ],
+          "answer": 6,
+          "remaining": 80640,
+          "orders": 16
+        },
+        {
+          "row": [
+            2,
+            3,
+            0
+          ],
+          "answer": 1,
+          "remaining": 11520,
+          "orders": 10
+        },
+        {
+          "row": [
+            4,
+            2,
+            2
+          ],
+          "answer": 0,
+          "remaining": 1440,
+          "orders": 7
+        },
+        {
+          "row": [
+            1,
+            2,
+            3
+          ],
+          "answer": 6,
+          "remaining": 216,
+          "orders": 5
+        },
+        {
+          "row": [
+            6,
+            2,
+            2
+          ],
+          "answer": 7,
+          "remaining": 36,
+          "orders": 3
+        },
+        {
+          "row": [
+            1,
+            3,
+            3
+          ],
+          "answer": 5,
+          "remaining": 12,
+          "orders": 2
+        },
+        {
+          "row": [
+            7,
+            1,
+            3
+          ],
+          "answer": 0,
+          "remaining": 6,
+          "orders": 1
+        },
+        {
+          "row": [
+            6,
+            2,
+            3
+          ],
+          "answer": 4,
+          "remaining": 6,
+          "orders": 1
+        },
+        {
+          "row": [
+            2,
+            1,
+            0
+          ],
+          "answer": 7,
+          "remaining": 6,
+          "orders": 1
+        },
+        {
+          "row": [
+            4,
+            1,
+            0
+          ],
+          "answer": 6,
+          "remaining": 2,
+          "orders": 1
+        },
+        {
+          "row": [
+            6,
+            3,
+            2
+          ],
+          "answer": 1,
+          "remaining": 1,
+          "orders": 1
+        }
+      ],
+      "passive_hits": 64,
+      "plan": [
+        "B",
+        "D",
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "dictionary": [
+        0,
+        7,
+        5,
+        3,
+        4,
+        2,
+        6,
+        1
+      ],
+      "n": 64,
+      "hits": 64,
+      "best_single": 12,
+      "cut": 11,
+      "shift": 0,
+      "identity": 37,
+      "memory": 7,
+      "case": {
+        "row": [
+          5,
+          2,
+          0
+        ],
+        "answer": 3,
+        "shifted": 2
+      }
+    },
+    {
+      "target": [
+        "E",
+        "C",
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "key": [
+        3,
+        5,
+        2,
+        1,
+        7,
+        0,
+        4,
+        6
+      ],
+      "log": [
+        {
+          "row": [
+            6,
+            1,
+            2,
+            3
+          ],
+          "answer": 4,
+          "remaining": 282240,
+          "orders": 56
+        },
+        {
+          "row": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "answer": 4,
+          "remaining": 33840,
+          "orders": 41
+        },
+        {
+          "row": [
+            6,
+            0,
+            0,
+            2
+          ],
+          "answer": 0,
+          "remaining": 4320,
+          "orders": 31
+        },
+        {
+          "row": [
+            1,
+            0,
+            0,
+            3
+          ],
+          "answer": 2,
+          "remaining": 576,
+          "orders": 20
+        },
+        {
+          "row": [
+            3,
+            1,
+            1,
+            3
+          ],
+          "answer": 0,
+          "remaining": 72,
+          "orders": 9
+        },
+        {
+          "row": [
+            0,
+            1,
+            3,
+            0
+          ],
+          "answer": 4,
+          "remaining": 8,
+          "orders": 2
+        },
+        {
+          "row": [
+            5,
+            2,
+            2,
+            0
+          ],
+          "answer": 1,
+          "remaining": 2,
+          "orders": 1
+        },
+        {
+          "row": [
+            1,
+            0,
+            1,
+            2
+          ],
+          "answer": 1,
+          "remaining": 1,
+          "orders": 1
+        }
+      ],
+      "passive": [
+        {
+          "row": [
+            5,
+            2,
+            2,
+            0
+          ],
+          "answer": 1,
+          "remaining": 282240,
+          "orders": 56
+        },
+        {
+          "row": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "answer": 2,
+          "remaining": 40320,
+          "orders": 56
+        },
+        {
+          "row": [
+            1,
+            0,
+            1,
+            2
+          ],
+          "answer": 1,
+          "remaining": 2400,
+          "orders": 20
+        },
+        {
+          "row": [
+            0,
+            0,
+            1,
+            3
+          ],
+          "answer": 5,
+          "remaining": 384,
+          "orders": 16
+        },
+        {
+          "row": [
+            7,
+            2,
+            3,
+            3
+          ],
+          "answer": 4,
+          "remaining": 72,
+          "orders": 12
+        },
+        {
+          "row": [
+            1,
+            3,
+            3,
+            1
+          ],
+          "answer": 0,
+          "remaining": 14,
+          "orders": 3
+        },
+        {
+          "row": [
+            2,
+            3,
+            3,
+            1
+          ],
+          "answer": 5,
+          "remaining": 2,
+          "orders": 1
+        },
+        {
+          "row": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "answer": 0,
+          "remaining": 2,
+          "orders": 1
+        },
+        {
+          "row": [
+            3,
+            0,
+            3,
+            2
+          ],
+          "answer": 6,
+          "remaining": 1,
+          "orders": 1
+        }
+      ],
+      "passive_hits": 256,
+      "plan": [
+        "E",
+        "C",
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "dictionary": [
+        3,
+        5,
+        2,
+        1,
+        7,
+        0,
+        4,
+        6
+      ],
+      "n": 256,
+      "hits": 256,
+      "best_single": 53,
+      "cut": 28,
+      "shift": 0,
+      "identity": 34,
+      "memory": 32,
+      "without_compound": [
+        {
+          "row": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "answer": 3,
+          "remaining": 241920,
+          "orders": 48
+        },
+        {
+          "row": [
+            5,
+            1,
+            3,
+            1
+          ],
+          "answer": 2,
+          "remaining": 28800,
+          "orders": 28
+        },
+        {
+          "row": [
+            1,
+            2,
+            0,
+            2
+          ],
+          "answer": 7,
+          "remaining": 3360,
+          "orders": 23
+        },
+        {
+          "row": [
+            3,
+            2,
+            1,
+            2
+          ],
+          "answer": 3,
+          "remaining": 456,
+          "orders": 11
+        },
+        {
+          "row": [
+            5,
+            3,
+            0,
+            3
+          ],
+          "answer": 2,
+          "remaining": 60,
+          "orders": 4
+        },
+        {
+          "row": [
+            0,
+            3,
+            3,
+            0
+          ],
+          "answer": 7,
+          "remaining": 6,
+          "orders": 1
+        },
+        {
+          "row": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "answer": 2,
+          "remaining": 2,
+          "orders": 1
+        },
+        {
+          "row": [
+            3,
+            0,
+            3,
+            2
+          ],
+          "answer": 6,
+          "remaining": 0,
+          "orders": 0
+        }
+      ],
+      "rival_hits": null,
+      "oracle_pair_upper_bound": 150,
+      "case": {
+        "row": [
+          2,
+          0,
+          0,
+          3
+        ],
+        "answer": 5,
+        "shifted": 4
+      }
+    }
+  ],
+  "retained": {
+    "A": 32,
+    "B": 32,
+    "C": 32,
+    "D": 32
+  }
+}

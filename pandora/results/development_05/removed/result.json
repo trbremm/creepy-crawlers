@@ -1,0 +1,853 @@
+{
+  "rounds": [
+    {
+      "proposal": {
+        "reflection": {
+          "status": "gap",
+          "evidence": "mismatches = 1",
+          "need": "target zero mismatches",
+          "question": "how to resolve the mismatch?",
+          "test": "check if backlog is 'resolved' for both amber and blue"
+        },
+        "examples": {
+          "amber": [
+            true,
+            true
+          ],
+          "blue": [
+            false,
+            false
+          ]
+        },
+        "choice": {
+          "part": "relation"
+        }
+      },
+      "trials": [
+        {
+          "genome": {
+            "genes": [],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "cell.answer"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "cell.answer"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                false,
+                true
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": true,
+            "expected": false
+          }
+        }
+      ],
+      "feedback": {
+        "choice": {
+          "part": "relation"
+        },
+        "failure": {
+          "inputs": [
+            [
+              true,
+              false
+            ],
+            [
+              false,
+              false
+            ]
+          ],
+          "actual": false,
+          "expected": true
+        },
+        "ports": [
+          "amber",
+          "blue"
+        ]
+      }
+    },
+    {
+      "proposal": {
+        "reflection": {
+          "status": "gap",
+          "evidence": "mismatches = 1",
+          "need": "target mismatches must be zero",
+          "question": "How to ensure no mismatches in backlog states?",
+          "test": "check if backlog states are correctly set to 'resolved' or 'seeking help'"
+        },
+        "examples": {
+          "amber": [
+            true,
+            true
+          ],
+          "blue": [
+            false,
+            false
+          ]
+        },
+        "choice": {
+          "part": "relation"
+        }
+      },
+      "trials": [
+        {
+          "genome": {
+            "genes": [],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "cell.answer"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "cell.answer"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                false,
+                true
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": true,
+            "expected": false
+          }
+        }
+      ],
+      "feedback": {
+        "choice": {
+          "part": "relation"
+        },
+        "failure": {
+          "inputs": [
+            [
+              true,
+              false
+            ],
+            [
+              false,
+              false
+            ]
+          ],
+          "actual": false,
+          "expected": true
+        },
+        "ports": [
+          "amber",
+          "blue"
+        ]
+      }
+    },
+    {
+      "proposal": {
+        "reflection": {
+          "status": "gap",
+          "evidence": "mismatches = 1",
+          "need": "target mismatches must be zero",
+          "question": "How to ensure no mismatches in backlog states?",
+          "test": "check if backlog states are correctly set to 'resolved' or 'seeking help'"
+        },
+        "examples": {
+          "amber": [
+            true,
+            true
+          ],
+          "blue": [
+            false,
+            false
+          ]
+        },
+        "choice": {
+          "part": "relation"
+        }
+      },
+      "trials": [
+        {
+          "genome": {
+            "genes": [],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@amber"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "cell.answer"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@amber"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "@blue"
+            }
+          },
+          "passed": 0,
+          "failure": {
+            "inputs": [
+              [
+                true,
+                false
+              ]
+            ],
+            "actual": false,
+            "expected": true
+          }
+        },
+        {
+          "genome": {
+            "genes": [
+              {
+                "id": "cell",
+                "part": "relation",
+                "inputs": {
+                  "bit": "@blue"
+                },
+                "params": {
+                  "tree": "X"
+                }
+              }
+            ],
+            "outputs": {
+              "pending": "cell.answer"
+            }
+          },
+          "passed": 1,
+          "failure": {
+            "inputs": [
+              [
+                false,
+                true
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "actual": true,
+            "expected": false
+          }
+        }
+      ],
+      "feedback": {
+        "choice": {
+          "part": "relation"
+        },
+        "failure": {
+          "inputs": [
+            [
+              true,
+              false
+            ],
+            [
+              false,
+              false
+            ]
+          ],
+          "actual": false,
+          "expected": true
+        },
+        "ports": [
+          "amber",
+          "blue"
+        ]
+      }
+    }
+  ]
+}

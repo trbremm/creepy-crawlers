@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .catalog import FLOWS, ROOT, TOOLS
+from .anatomy import EVIDENCE, inventory, owner_index
 
 LAYERS = ("neural", "computational", "linguistic", "agentic", "organizational", "pandora")
 PARTS = "agent_shelf/parts/"
@@ -24,6 +25,11 @@ PLANNED = {
     "pandora.neural": "Request representation -> operation choice with abstention",
 }
 SELF = {
+    "organs": "Living capabilities and their supplied infrastructure",
+    "shelf": "Specialists available on demand",
+    "laboratory": "Research library and recorded comparisons",
+    "audit": "Bounded module comparisons with explicit controls",
+    "needs": "Review local attempts, search existing capabilities and ask for help",
     "learn": "Reviewed phrases -> replay-checked fallback routes for unanswered questions",
     "grow": "Creature goal -> local hive, genome, field relay, live interventions and replay",
     "verify": "Saved creature run -> check suppliers and repeat physics",
@@ -45,6 +51,7 @@ SELF = {
     "doctor": "Checkout -> dependency and release report",
 }
 IMPLEMENTATION = {
+    "organs":"anatomy","shelf":"anatomy","laboratory":"anatomy",
     "grow": "hive", "verify": "hive",
     "ask": "language", "chat": "catalog", "ui": "server", "levels": "levels",
     "mirror": "reflection", "coverage": "registry", "port": "registry",
@@ -59,6 +66,8 @@ def port(source=None, scope="No implementation linked", status="mapped"):
 class Registry:
     def __init__(self, entries):
         self.entries = entries
+        self.cards = inventory()
+        self.owners = owner_index(self.cards)
         self.root = getattr(entries, "root", ROOT)
         self.parts = {}
         self.uses = defaultdict(list)
@@ -218,7 +227,9 @@ class Registry:
                 if isinstance(source, str) and source in self.entries:
                     command = ["python", "-m", "pandora", "show", source]
         ports["pandora"] = port("pandora/levels.py", f"levels {op}", "adapter")
-        return dict(operation=op, requested=key, source=source, contract=contract or f"Inspect {source}", ports=ports,
+        owner = self.owners.get(op) or self.owners.get(e.path if e else "")
+        development = dict(id=owner,area=self.cards[owner]["area"],evidence=EVIDENCE) if owner else None
+        return dict(operation=op, requested=key, source=source, development=development, contract=contract or f"Inspect {source}", ports=ports,
                     part=part, role=role, uses=uses, steps=self.steps.get(op, []),
                     volume=volume, replay=replay, argv=command)
 

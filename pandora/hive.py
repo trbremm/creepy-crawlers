@@ -15,9 +15,12 @@ REVIEWER = ("Review the supplied evidence independently. State the main limitati
             "sentences. No evidence means no trial. Influence does not prove walking.")
 
 
-def consult(role, prompt, limit=140):
+def consult(role, prompt, limit=140, *, grammar=None, timeout=None):
     from agent_shelf.dish.words import complete
-    answer = complete(role, prompt, 12 if role == PLANNER else limit)
+    options = {} if grammar is None else {"grammar":grammar}
+    if timeout is not None:
+        options["timeout"] = timeout
+    answer = complete(role, prompt, 12 if role == PLANNER else limit, **options)
     if not answer.strip():
         raise ValueError("Empty local response")
     return answer
@@ -108,8 +111,12 @@ def verify(out, *, creating=False):
     out = Path(out)
     def read(name):
         return json.loads((out/(name+".json")).read_bytes())
-    context, plan, review, evidence = map(read, ("request", "plan", "review", "evidence"))
+    context = read("request")
     op = context.get("operation")
+    if op == "pandora/t1.py":
+        from . import t1
+        return t1.verify(out)
+    plan, review, evidence = map(read, ("plan", "review", "evidence"))
     if op not in PROJECTS or context.get("experiment") is not True:
         raise ValueError("Unregistered experiment")
     project = import_module(PROJECTS[op])
@@ -131,3 +138,4 @@ def verify(out, *, creating=False):
     if repeated != evidence:
         raise ValueError("Live replay mismatch")
     return receipt
+

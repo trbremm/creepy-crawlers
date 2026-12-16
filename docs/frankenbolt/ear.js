@@ -19,6 +19,7 @@ function refresh(){
   draw();
 }
 function reset(){
+  HyperBench.clear();
   line=world.growEar();
   round=0;
   for(const name of names)samples.set(name,[]);
@@ -45,6 +46,60 @@ $('send').onclick=()=>{
     'No unique match. The ball keeps its previous instruction.';
   draw();
 };
+const channels=Array.from({length:TapEarWeights.hard.H},()=>new Float64Array(16));
+const sites=TapEar.sphere(16,716);
+const shell=[{r:sites.map(([x,y])=>Math.hypot(x,y)),th:sites.map(([x,y])=>Math.atan2(y,x)),z:sites.map(v=>v[2])}];
+// The deformable phrase experiment has a separate readout so the
+// compiled listener retains its original stream and frozen identity.
+  function materialHear(W, x, dt, dirs, observe = null, material = null) {
+    const H = W.H, N = dirs.length, I = 3 + H;
+    const K = dirs.map(a => { const row = dirs.map(b => Math.exp((a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 1) / .3)); const s = row.reduce((p, c) => p + c, 0); return row.map(c => c / s); });
+    let h = Array.from({length: N}, () => new Float64Array(H));
+    const out = [];
+    const sig = v => 1 / (1 + Math.exp(-v));
+    for (let k = 0; k < x.length; k++) {
+      const next = [];
+      const drive = material?.(h,dirs);
+      let read = 0;
+      for (let i = 0; i < N; i++) {
+        const inp = new Float64Array(I);
+        const u = Math.asinh((x[k][0] * dirs[i][0] + x[k][1] * dirs[i][1] + x[k][2] * dirs[i][2]) / 2);
+        inp[0] = u; inp[1] = Math.abs(u); inp[2] = dt[k] / .1;
+        for (let j = 0; j < N; j++) { const w = K[i][j]; if (w > 1e-12) for (let c = 0; c < H; c++) inp[3 + c] += w * h[j][c]; }
+        const gi = new Float64Array(3 * H), gh = new Float64Array(3 * H);
+        for (let r = 0; r < 3 * H; r++) {
+          let a = W.bih[r], b = W.bhh[r];
+          const wi = W.wih[r], wh = W.whh[r];
+          for (let c = 0; c < I; c++) a += wi[c] * inp[c];
+          for (let c = 0; c < H; c++) b += wh[c] * h[i][c];
+          gi[r] = a; gh[r] = b;
+        }
+        const hn = new Float64Array(H);
+        for (let c = 0; c < H; c++) {
+          const rg = sig(gi[c] + gh[c]), zg = sig(gi[H + c] + gh[H + c]), ng = Math.tanh(gi[2 * H + c] + rg * gh[2 * H + c] + (drive ? drive[c][i] : 0));
+          hn[c] = (1 - zg) * ng + zg * h[i][c];
+          read += W.wout[c] * hn[c] / N;
+        }
+        next.push(hn);
+      }
+      h = next;
+      if (observe) observe(k, h);
+      out.push(sig(read + W.bout));
+    }
+    return out;
+  }
+
+function materialListen(W,rows){
+  const {x,dt}=TapEar.ownUnits(rows);
+  const p=materialHear(W,x,dt,sites,null,receptors);
+  return {p,pulses:TapEar.pulses(rows.map(r=>r.t),p)};
+}
+function receptors(h){
+  return channels.map((column,c)=>{
+    for(let i=0;i<column.length;i++)column[i]=h[i][c];
+    return HyperBench.volume(column,column,shell);
+  });
+}
 function listen(){
   while(round<lessons.length)$('teach').click();
   const seed=+$('scene').value;
@@ -53,7 +108,9 @@ function listen(){
   const start=R.uniform(1.13,1.34),taps=full.map(t=>start+t/1000);
   const gains=taps.map((_,i)=>i===loss?0:i===target?+$('gain').value/100:1);
   const rec=TapEar.record('phrase',.25,seed,null,taps,gains);
-  const {p,pulses}=TapEar.listen(TapEarWeights.hard,rec.rows);
+  const {p,pulses}=new URLSearchParams(location.search).get('material')==='1'
+    ? materialListen(TapEarWeights.hard,rec.rows)
+    : TapEar.listen(TapEarWeights.hard,rec.rows);
   const times=rec.rows.map(r=>r.t*1000),hard=pulses.map(t=>t*1000);
   const mask=line.probe(hard,times),q=K.strongest(mask,p);
   const accepted=q?.score>.2;

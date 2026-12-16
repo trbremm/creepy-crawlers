@@ -26,10 +26,10 @@ label{font-weight:600;font-size:15px}select{width:100%;margin:8px 0}
 #identity,code{font:13px/1.5 monospace;overflow-wrap:anywhere}code{display:block;background:var(--panel);padding:10px;border-radius:8px}
 [hidden]{display:none!important}.compact{font-size:14px}.warning{color:var(--acc)}
 @media(max-width:800px){main{display:flex;flex-direction:column;gap:22px;margin-top:12px}figure{position:relative;top:0;width:100%}header{gap:14px}nav{gap:6px}button{padding:9px 10px}.pad{padding:10px 12px}.stats b{font-size:19px}#thought{font-size:18px}.stats{gap:4px}small{font-size:10px}}
-</style></head>
+</style><link rel="stylesheet" href="/deck.css"></head>
 <body>
 <header><div><a class="cc-home" href="/">← Pandora</a><h1>Frankenbolt</h1></div>
-<nav aria-label="Source"><button id="preview" aria-pressed="true">Try a behavior</button><button id="watch" aria-pressed="false">Watch BOLT</button></nav></header>
+<nav aria-label="Source"><button id="physical" hidden>◉ T1</button><button id="preview" aria-pressed="true">Simulator</button><button id="watch" aria-pressed="false">Log</button></nav></header>
 <main>
 <figure id="stage">
 <div class="row pad"><span id="source">Preview · no device</span><small id="frame">Building…</small></div>
@@ -59,7 +59,13 @@ label{font-weight:600;font-size:15px}select{width:100%;margin:8px 0}
 <button id="save" class="primary full" disabled>Download verified brain</button>
 <p id="identity" role="status"></p>
 </div>
-<div id="monitor" hidden><small>Direct controller</small><h2>Watch a session</h2>
+<div id="monitor" hidden><small>Body and controller</small><h2>Watch a session</h2>
+<div id="bodyReport" hidden>
+<p id="condition"></p><p id="timing"></p>
+<section><small>Intention and evidence</small><h3 id="response"></h3>
+<p id="prediction"></p><p id="alternatives"></p>
+<p id="observer"></p><p id="nextCheck" class="warning"></p></section>
+</div>
 <p id="connection" role="status"></p><p id="observed"></p><p id="sent"></p>
 <p>The ring and memories come from the same execution that requested the motor values. Applied values are host commands. The locator measures motion.</p>
 <p class="warning">This view cannot arm or stop a robot. Edits affect only the preview.</p></div>
@@ -71,5 +77,28 @@ label{font-weight:600;font-size:15px}select{width:100%;margin:8px 0}
 <code>python -m pandora ui --bolt-trace sphero/results/pandora-bolt.jsonl</code>
 <p>Sessions last at most five seconds. The final frames remain available for inspection.</p></details>
 </aside></main>
+<div id="pilot" hidden>
+  <div id="transport"><div><small>● T1 · BOLT</small><strong id="runState" role="status"></strong></div>
+    <button id="goT1" disabled>▶ Start T1</button><button id="haltT1">■ Stop</button></div>
+  <div id="brains" aria-label="Brain catalogue"></div>
+  <div id="caption"></div>
+  <div id="consoleGrid">
+    <div id="mapPane">
+      <div class="strip"><small id="traceTitle">Odometry</small><b id="travel">0 cm</b><output id="elapsed"></output></div>
+      <canvas id="trail" width="900" height="540" aria-label="Estimated path relative to the start"></canvas>
+      <div class="strip" id="replayBar"><button id="playTrace" aria-label="Play recorded path">▶</button>
+        <input type="range" min="0" max="1" value="0" id="traceTime" aria-label="Recorded time">
+        <button id="example">↺ Sample</button></div>
+    </div>
+    <div id="senses">
+      <div class="strip"><small>Mixer</small><output id="senseCount"></output>
+        <button id="cutAll" title="Mute all inputs" aria-label="Mute all inputs">⊘</button>
+        <button id="restoreAll" title="Reconnect all inputs" aria-label="Reconnect all inputs">⊕</button></div>
+      <div id="senseList"></div>
+      <div id="senseHint" role="status">Tap a channel to disconnect it. Meters show incoming signals.</div>
+    </div>
+  </div>
+</div>
 <script type="module" src="/bolt.js"></script><script data-pin="#drawing" src="/pin.js"></script>
+<script src="/deck.js"></script><script src="/remote.js"></script>
 </body></html>

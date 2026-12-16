@@ -44,7 +44,16 @@ with sync_playwright() as pw:
                 assert page.evaluate("animal.pose.food>0") == row["hit" if button == "transfer" else "other"]
                 if world == 1:
                     ref = report["example"]["transfer" if button == "transfer" else "resetTarget"]
-                    compare(page.evaluate("animal.trace"), ref["trace"])
+                    # The saved trace describes the original host, with feedback disconnected.
+                    frozen=page.evaluate("""keep=>{
+                      const a=hatch(+el('world').value,null);
+                      while(a.trace.length<40 && a.pulses.filter(Boolean).length<2)a.step();
+                      a.swap(keep);
+                      while(a.trace.length<40)a.step();
+                      return a.trace;
+                    }""",button=="transfer")
+                    compare(frozen,ref["trace"])
+                    assert frozen != page.evaluate("animal.trace")
                 if button == "transfer":
                     assert page.evaluate("""() => {
                       const twin=hatch(+el('world').value);

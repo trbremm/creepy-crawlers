@@ -12,6 +12,14 @@
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="rope">
+  <div data-material="Bridge ropes">Pull twice at one spot, release, then move along the bridge. Q and E turn the view.</div>
+  <label>Post <input id="post" type="range" min="1" max="9" value="5"></label>
+  <button id="pull">Pull</button> <button id="letGo">Release</button>
+  <div><label><input id="names" type="checkbox"> Show map labels</label></div>
+</div>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 <script>
 /* A concept sketch (owner, 2026-12-09 08:23: "I want ramps connecting different chunks of the island, with cliffs, different ground
    textures, etc. Make a sketch to show you understand"). Not a simulation: a drawing of the level layout the vivarium could have.
@@ -99,6 +107,20 @@ function banks(Q, z0, z1, seed) {   // the inside of a hollow: the walls that fa
   const n = Q.length; for (let i = 0; i < n; i++) { const a = Q[i], b = Q[(i + 1) % n], ex = b[0] - a[0], ey = b[1] - a[1], L = Math.hypot(ex, ey) || 1, nx = ey / L, ny = -ex / L; if (dep(nx, ny) < 0.02) continue;
     const quad = [pr(a[0], a[1], z1), pr(b[0], b[1], z1), pr(b[0], b[1], z0), pr(a[0], a[1], z0)]; path(quad); g.fillStyle = 'rgb(210,184,146)'; g.fill(); P.hatchPoly(quad, { gap: 3.5 * V.dpr, ang: Math.PI / 2, a: 0.55, w: 0.8 * V.dpr, seed: seed + i, view: [V.W, V.H] }); }
 }
+// A pair of rails share the strain along the bridge. End posts are fixed.
+const rails=new Float64Array(11), post=document.getElementById('post');
+function strain(count,force){
+  const load=rails.map((_,k)=>force*Math.max(0,1-Math.abs(k-post.value)/3));
+  for(let i=0;i<count;i++)rails.set(HyperBench.sites(rails,load,
+    ()=>Array.from(rails,(_,k)=>({x:.25*k,y:0,z:0}))));
+  if(still)frame(0);
+}
+document.getElementById('pull').onclick=()=>strain(16,1);
+document.getElementById('letGo').onclick=()=>strain(40,0);
+document.querySelector('[data-material]').addEventListener('materialclear',()=>{
+  rails.fill(0);
+  if(still)frame(0);
+});
 function ramp(R, seed) {
   const [x0, y0, z0, x1, y1, z1, w, kind] = R, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L * w / 2, ny = dx / L * w / 2;
   const top = [pr(x0 + nx, y0 + ny, z0), pr(x1 + nx, y1 + ny, z1), pr(x1 - nx, y1 - ny, z1), pr(x0 - nx, y0 - ny, z0)];
@@ -115,7 +137,7 @@ function ramp(R, seed) {
   path(top); g.fillStyle = kind === 'bridge' ? 'rgb(222,196,150)' : 'rgb(232,214,178)'; g.fill(); if (!bridge || kind !== 'bridge') { g.fillStyle = Pyro.tint('clay', 0.15); g.fill(); }
   const n = Math.max(3, Math.round(L / (kind === 'steps' ? 0.7 : kind === 'bridge' ? 0.8 : 1.4)));
   for (let k = 1; k < n; k++) { const u = k / n, a = pr(x0 + dx * u + nx, y0 + dy * u + ny, z0 + (z1 - z0) * u), b = pr(x0 + dx * u - nx, y0 + dy * u - ny, z0 + (z1 - z0) * u); P.line([a, b], { w: (kind === 'bridge' ? 1.1 : 0.8) * V.dpr, a: kind === 'bridge' ? 0.75 : 0.4, seed: seed + k, ends: false }); }
-  if (kind === 'bridge') for (const s of [1, -1]) { const pts = []; for (let k = 0; k <= 10; k++) { const u = k / 10; pts.push(pr(x0 + dx * u + nx * s * 1.05, y0 + dy * u + ny * s * 1.05, z0 + (z1 - z0) * u + 1.1 - 0.5 * Math.sin(u * Math.PI))); } P.line(pts, { w: 0.9 * V.dpr, a: 0.7, seed: seed + s }); for (const k of [0, 10]) P.line([pts[k], pr(x0 + dx * k / 10 + nx * s * 1.05, y0 + dy * k / 10 + ny * s * 1.05, z0 + (z1 - z0) * k / 10)], { w: 1.3 * V.dpr, a: 0.9, seed: seed + k }); }   // rope rails on posts
+  if (kind === 'bridge') for (const s of [1, -1]) { const pts = []; for (let k = 0; k <= 10; k++) { const u = k / 10; pts.push(pr(x0 + dx * u + nx * s * 1.05, y0 + dy * u + ny * s * 1.05, z0 + (z1 - z0) * u + 1.1 - (0.5 - 90*rails[k]) * Math.sin(u * Math.PI))); } if(R===RAMPS[2]){g.fillStyle=Pyro.ink(.95);g.beginPath();g.arc(...pts[+post.value],3*V.dpr,0,TAU);g.fill();} P.line(pts, { w: 0.9 * V.dpr, a: 0.7, seed: seed + s }); for (const k of [0, 10]) P.line([pts[k], pr(x0 + dx * k / 10 + nx * s * 1.05, y0 + dy * k / 10 + ny * s * 1.05, z0 + (z1 - z0) * k / 10)], { w: 1.3 * V.dpr, a: 0.9, seed: seed + k }); }   // rope rails on posts
   P.line([top[0], top[1]], { w: 1.1 * V.dpr, a: 0.85, seed, ends: false }); P.line([top[3], top[2]], { w: 1.1 * V.dpr, a: 0.85, seed: seed + 1, ends: false });
 }
 
@@ -150,6 +172,7 @@ function frame(t) {
   // the pond rains upwards: drops leave the water and rise into the dune's soil
   for (let k = 0; k < 60; k++) { const u = (t * 0.08 + hn(k * 3.3)) % 1, x = 9 + (hn(k) - 0.5) * 6, y = -9 + (hn(k + 9) - 0.5) * 5 + u * 12, z = -1.6 + u * 11, q = pr(x, y, z);
     g.fillStyle = Pyro.tint('sea', 0.75 * Math.sin(u * Math.PI)); g.beginPath(); g.ellipse(q[0], q[1], 1.6 * V.dpr, 3 * V.dpr, 0, 0, TAU); g.fill(); }
+  if(!names.checked)return;
   g.globalAlpha = 0.9;
   const lab = (s, x, y, z) => { const q = pr(x, y, z); g.font = `700 italic ${17 * V.dpr}px Georgia, serif`; const w = g.measureText(s).width; g.fillStyle = 'rgba(244,230,200,.75)'; g.fillRect(q[0] - w / 2 - 4 * V.dpr, q[1] - 15 * V.dpr, w + 8 * V.dpr, 20 * V.dpr); P.label(s, q[0], q[1], { size: 17 * V.dpr, align: 'center', bold: true }); };
   lab('meadow (ground floor)', -8, -12, 0.5); lab('dune, floating over the meadow', 9, 3, 19); lab('moss top', -2, 16, 28); lab('floating stairs', 5, 15, 21);
@@ -158,6 +181,9 @@ function frame(t) {
 }
 const SKY = { seed: 5, sky: null };
 const still = new URLSearchParams(location.search).has('still');
+const names=document.getElementById('names');
+names.checked=still;
+names.onchange=post.oninput=()=>{if(still)frame(0)};
 function loop(ts) { frame(ts / 1000); if (!still) requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 addEventListener('keydown', e => { if (e.key === 'q') ROT -= 0.2; if (e.key === 'e') ROT += 0.2; });

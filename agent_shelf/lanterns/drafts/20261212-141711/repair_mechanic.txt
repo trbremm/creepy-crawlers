@@ -1,0 +1,17 @@
+```python
+def strike(board, i):
+    new_board = list(board)
+    if i == 0:
+        new_board[i] = not new_board[i]
+        new_board[i+1] = not new_board[i+1]
+        new_board[i+2] = not new_board[i+2]
+    elif i == len(board) - 1:
+        new_board[i] = not new_board[i]
+        new_board[i-1] = not new_board[i-1]
+        new_board[i-2] = not new_board[i-2]
+    else:
+        new_board[i] = not new_board[i]
+        new_board[i-1] = not new_board[i-1]
+        new_board[i+1] = not new_board[i+1]
+    return tuple(new_board)
+```

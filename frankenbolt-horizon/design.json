@@ -1,0 +1,41 @@
+{
+  "format": "frankenbolt-horizon-design-v1",
+  "status": "offline design only",
+  "goal": "Take everything we learned about the computability of plastic hypervolumes, with all the tools, moire, zeta, Fourier, harmonics, and design a scaled up version of my design",
+  "founder": "frankenbolt-extrapolator/genome.json",
+  "lobes": 2,
+  "bands": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "shared_tiles": [
+    "stem",
+    "extrapolator"
+  ],
+  "peak_seconds": [
+    0.05,
+    0.8
+  ],
+  "width_fraction": 0.4,
+  "max_dilation": 1.25,
+  "material_dt_s": 0.005,
+  "neural_dt_s": 0.02,
+  "spatial_support": [
+    0.36,
+    0.6
+  ],
+  "history_channels": [
+    "load",
+    "stretch"
+  ],
+  "delay_weights": [
+    "uniform",
+    "finite-zeta",
+    "geometric",
+    "learned"
+  ],
+  "reference_router": "frankenbolt-tree",
+  "deployment": false
+}

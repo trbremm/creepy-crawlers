@@ -1,0 +1,3 @@
+# What if the volume is computing on several spatial and temporal scales?
+
+The one-tick timing pairs were nearly lost by the snapshot reader. Before running, compare the same sequences using one spring, the mean, the whole cloud, and four successive states from the drop forward. Add a damped momentum term in a separate linear spring model on the same adjacency. Look for an advantage from several modes over isolated resonators, one spatial mode or overdamped diffusion. Keep the span after the drop fixed. No history before it is given to the evaluator. Remove drive after one impulse and check for sign reversals. These probes are external to the animal.

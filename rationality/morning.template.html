@@ -36,7 +36,7 @@ code{font-size:14px;overflow-wrap:anywhere}summary{cursor:pointer}footer{margin-
 <a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <main>
 <a href="rhythm.html">Fly the two-lamp toy</a>
-<div class="tag">Creepy Crawlers &nbsp; / &nbsp; Committee notebook · Exploratory lead &nbsp; / &nbsp; 13 Dec 2026</div>
+<div class="tag">Creepy Crawlers &nbsp; / &nbsp; Committee notebook &nbsp; / &nbsp; 13 Dec 2026</div>
 <h1>Who earned the next flash?</h1>
 <p>A lamp to the left flashes five times. A second lamp, 120° away, flashes just once. Can it borrow the first lamp’s reputation?</p>
 <div class="layout"><section>
@@ -48,6 +48,7 @@ code{font-size:14px;overflow-wrap:anywhere}summary{cursor:pointer}footer{margin-
 <p>Choose what happens now. Each row is a separate replay.</p>
 <div class="flex" id="source"><button>Stay dark</button><button>Same lamp</button><button>Stranger</button></div>
 <div id="values" aria-live="polite"></div><div id="answer"></div>
+<div data-material="Flash histories">Try loading twice, waiting and reversing.</div><div data-receiver="Signed cue strengths for short, long and absent histories."></div>
 <p>Bars show the strength of the visual cue, from 0 to 1. Arrows show the pilot’s lateral request. Green ticks mark earlier flashes on the left. Rust marks the test flash.</p>
 </section><div>
 <p><strong>Try 135 ms in darkness, then flash the stranger.</strong> Both familiar rhythms look equally convincing in the dark. Only the second welcomes a flash now. Switch to the same lamp. The arrow flips and the strength stays exactly the same. Try 65 ms and the first rhythm gets its turn.</p>
@@ -79,6 +80,7 @@ code{font-size:14px;overflow-wrap:anywhere}summary{cursor:pointer}footer{margin-
 <p class="sub">First check whether one feasible step separates the lights on the actual retina. This question remains open.</p>
 <footer>Exploratory notebook · No creature weights changed. <a href="stranger.cjs">Replay source</a> / <a href="return.mjs">Returning shelter</a></footer>
 </div></div></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="../style/pin.js" data-pin="#strip"></script>
 <script>
@@ -91,6 +93,7 @@ function draw(){
  for(const [i,b] of [...el('source').children].entries())b.setAttribute('aria-pressed',i===side);
  for(const b of el('timing').children)b.setAttribute('aria-pressed',parseInt(b.textContent)===t);
  const values=data[+el('seed').value].map(row=>row[t-40][side]);
+  HyperReceiver.sample(()=>values.map(([v,d])=>v*Math.sign(d)));
  const labels=['A · short next','B · long next','No history'];
  el('beats').innerHTML=[65,135,0].map((gap,i)=>{
  const y=24+i*43;

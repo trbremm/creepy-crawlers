@@ -1,0 +1,3 @@
+Prediction before implementation
+
+Grow a causal, deformable space-time neighbourhood around each of the 107 original seam midpoints. Delayed local restoring forces may sustain travelling changes of preference even under constant input. Test after the same brief disturbance, with the old brain, fixed reach, and no inter-site exchange. A common amplitude oscillation is insufficient evidence of a changing direction or propagation. A passive ring-down counts as a negative result. Intervene on learned space and time separately while holding old memory fixed. Check exact process restart and test on saved T1 traces and in a bounded simulated box. No hardware.

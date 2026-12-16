@@ -1,0 +1,6 @@
+Write one Python function. Python only. No tests, comments, examples or explanation.
+
+Write only def link(delta, seams): for a Python game.
+delta is a tuple (dr, dc) representing a step. Each mirror seam reverses the
+horizontal component and preserves the vertical component. Return the resulting
+tuple after crossing seams (a nonnegative integer) mirrors in succession.

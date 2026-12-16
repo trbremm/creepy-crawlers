@@ -1,0 +1,6 @@
+{
+  "role": "Two independent experiments, each starts empty. Which experiment has an unresolved request immediately after its event? Which still has one a minute later? Answer only JSON with keys \"immediately\" and \"later\". Each value must be amber, blue, both, neither.",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. blue raises a request. amber resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": {\"error\": \"Incomplete or unavailable component choice\"}, \"scenarios\": {\"amber\": \"only event is amber\", \"blue\": \"only event is blue\"}}",
+  "limit": 50,
+  "raw": "```json\n{\n  \"immediately\": \"both\",\n  \"later\": \"neither\"\n}\n```"
+}

@@ -1,0 +1,32 @@
+{"order": 0, "stage": "initial", "arm": "C2", "trace": {"selected": ["a", "b", "c", "d", "e", "f"]}, "case": ["exception", "night", "vep", 2, 9, 0], "call": 1, "reply": "9", "expected": "2"}
+{"order": 0, "stage": "initial", "arm": "C2", "trace": {"selected": ["a", "b", "c", "d", "e", "f"]}, "case": ["old", "day", "vep", 7, 1, 0], "call": 2, "reply": "7", "expected": "7"}
+{"order": 0, "stage": "initial", "arm": "C2", "trace": {"selected": ["a", "b", "c", "d", "e", "f"]}, "case": ["stable1", "night", "nif", 8, 3, 1], "call": 3, "reply": "8", "expected": "3"}
+{"order": 0, "stage": "initial", "arm": "C2", "trace": {"selected": ["a", "b", "c", "d", "e", "f"]}, "case": ["stable2", "day", "zul", 6, 4, 0], "call": 4, "reply": "6", "expected": "6"}
+{"order": 0, "stage": "repair", "arm": "C2", "trace": {"selected": ["h", "g", "i", "j", "k", "l"]}, "case": ["exception", "night", "vep", 2, 9, 1], "call": 5, "reply": "9", "expected": "9"}
+{"order": 0, "stage": "repair", "arm": "C2", "trace": {"selected": ["h", "g", "i", "j", "k", "l"]}, "case": ["old", "day", "vep", 7, 1, 0], "call": 6, "reply": "7", "expected": "7"}
+{"order": 0, "stage": "repair", "arm": "C2", "trace": {"selected": ["h", "g", "i", "j", "k", "l"]}, "case": ["stable1", "night", "nif", 8, 3, 1], "call": 7, "reply": "3", "expected": "3"}
+{"order": 0, "stage": "repair", "arm": "C2", "trace": {"selected": ["h", "g", "i", "j", "k", "l"]}, "case": ["stable2", "day", "zul", 6, 4, 0], "call": 8, "reply": "6", "expected": "6"}
+{"order": 0, "stage": "transfer", "arm": "C2", "trace": {"selected": ["h", "g", "i", "j", "k", "l"]}, "case": ["exception", "night", "vep", 5, 2, 1], "call": 9, "reply": "5", "expected": "2"}
+{"order": 0, "stage": "transfer", "arm": "C2", "trace": {"selected": ["h", "g", "i", "j", "k", "l"]}, "case": ["old", "day", "vep", 9, 4, 0], "call": 10, "reply": "9", "expected": "9"}
+{"order": 0, "stage": "transfer", "arm": "C2", "trace": {"selected": ["h", "g", "i", "j", "k", "l"]}, "case": ["stable1", "night", "nif", 1, 8, 1], "call": 11, "reply": "8", "expected": "8"}
+{"order": 0, "stage": "transfer", "arm": "C2", "trace": {"selected": ["h", "g", "i", "j", "k", "l"]}, "case": ["stable2", "day", "zul", 3, 7, 0], "call": 12, "reply": "3", "expected": "3"}
+{"order": 0, "stage": "compressed", "arm": "C2", "trace": {"selected": ["i", "j", "k", "l"]}, "case": ["exception", "night", "vep", 5, 2, 1], "call": 13, "reply": "5", "expected": "2"}
+{"order": 0, "stage": "compressed", "arm": "C2", "trace": {"selected": ["i", "j", "k", "l"]}, "case": ["old", "day", "vep", 9, 4, 0], "call": 14, "reply": "9", "expected": "9"}
+{"order": 0, "stage": "compressed", "arm": "C2", "trace": {"selected": ["i", "j", "k", "l"]}, "case": ["stable1", "night", "nif", 1, 8, 1], "call": 15, "reply": "8", "expected": "8"}
+{"order": 0, "stage": "compressed", "arm": "C2", "trace": {"selected": ["i", "j", "k", "l"]}, "case": ["stable2", "day", "zul", 3, 7, 0], "call": 16, "reply": "7", "expected": "3"}
+{"order": 1, "stage": "initial", "arm": "C2", "trace": {"selected": ["f", "e", "d", "c", "b", "a"]}, "case": ["exception", "night", "vep", 2, 9, 0], "call": 17, "reply": "9", "expected": "2"}
+{"order": 1, "stage": "initial", "arm": "C2", "trace": {"selected": ["f", "e", "d", "c", "b", "a"]}, "case": ["old", "day", "vep", 7, 1, 0], "call": 18, "reply": "1", "expected": "7"}
+{"order": 1, "stage": "initial", "arm": "C2", "trace": {"selected": ["f", "e", "d", "c", "b", "a"]}, "case": ["stable1", "night", "nif", 8, 3, 1], "call": 19, "reply": "8", "expected": "3"}
+{"order": 1, "stage": "initial", "arm": "C2", "trace": {"selected": ["f", "e", "d", "c", "b", "a"]}, "case": ["stable2", "day", "zul", 6, 4, 0], "call": 20, "reply": "1", "expected": "6"}
+{"order": 1, "stage": "repair", "arm": "C2", "trace": {"selected": ["h", "i", "l", "g", "j", "k"]}, "case": ["exception", "night", "vep", 2, 9, 1], "call": 21, "reply": "9", "expected": "9"}
+{"order": 1, "stage": "repair", "arm": "C2", "trace": {"selected": ["h", "i", "l", "g", "j", "k"]}, "case": ["old", "day", "vep", 7, 1, 0], "call": 22, "reply": "1", "expected": "7"}
+{"order": 1, "stage": "repair", "arm": "C2", "trace": {"selected": ["h", "i", "l", "g", "j", "k"]}, "case": ["stable1", "night", "nif", 8, 3, 1], "call": 23, "reply": "3", "expected": "3"}
+{"order": 1, "stage": "repair", "arm": "C2", "trace": {"selected": ["h", "i", "l", "g", "j", "k"]}, "case": ["stable2", "day", "zul", 6, 4, 0], "call": 24, "reply": "4", "expected": "6"}
+{"order": 1, "stage": "transfer", "arm": "C2", "trace": {"selected": ["h", "i", "l", "g", "j", "k"]}, "case": ["exception", "night", "vep", 5, 2, 1], "call": 25, "reply": "2", "expected": "2"}
+{"order": 1, "stage": "transfer", "arm": "C2", "trace": {"selected": ["h", "i", "l", "g", "j", "k"]}, "case": ["old", "day", "vep", 9, 4, 0], "call": 26, "reply": "4", "expected": "9"}
+{"order": 1, "stage": "transfer", "arm": "C2", "trace": {"selected": ["h", "i", "l", "g", "j", "k"]}, "case": ["stable1", "night", "nif", 1, 8, 1], "call": 27, "reply": "8", "expected": "8"}
+{"order": 1, "stage": "transfer", "arm": "C2", "trace": {"selected": ["h", "i", "l", "g", "j", "k"]}, "case": ["stable2", "day", "zul", 3, 7, 0], "call": 28, "reply": "7", "expected": "3"}
+{"order": 1, "stage": "compressed", "arm": "C2", "trace": {"selected": ["l", "g", "j", "k"]}, "case": ["exception", "night", "vep", 5, 2, 1], "call": 29, "reply": "5", "expected": "2"}
+{"order": 1, "stage": "compressed", "arm": "C2", "trace": {"selected": ["l", "g", "j", "k"]}, "case": ["old", "day", "vep", 9, 4, 0], "call": 30, "reply": "9", "expected": "9"}
+{"order": 1, "stage": "compressed", "arm": "C2", "trace": {"selected": ["l", "g", "j", "k"]}, "case": ["stable1", "night", "nif", 1, 8, 1], "call": 31, "reply": "8", "expected": "8"}
+{"order": 1, "stage": "compressed", "arm": "C2", "trace": {"selected": ["l", "g", "j", "k"]}, "case": ["stable2", "day", "zul", 3, 7, 0], "call": 32, "reply": "7", "expected": "3"}

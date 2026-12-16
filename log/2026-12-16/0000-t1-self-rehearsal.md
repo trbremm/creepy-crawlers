@@ -1,0 +1,7 @@
+# Does an untaught continuation become part of the chain?
+
+"Try your next experiment" follows the proposal to let internally generated events after D deform the learned connections, clear transient activity and launch from A again.
+
+Use all 96 founders and separately report the original 66 successful paths. No cue after A in the main life. Reuse the same local update as rehearsal, with the current internally generated normalized key as its target. Compare frozen, one and eight online writes. Write the same eight associations with successor keys cycled one place as a control. Restart using only resting sheets and links. Check the original three successors, then compare the eight generated keys against their own subsequent recall, including nearest content and first-step projection strength.
+
+Frozen deterministic replay already matches perfectly. For a test with room to improve, use a separate probe from the original D-state trace plus 10% of the starting A trace, identical in every arm. Score mean Euclidean key error over eight steps against the original unmodified continuation, and against each arm's own generated history. Also re-probe each stored transition individually with its actual predecessor, measuring raw prediction error to the normalized target. I expect stronger transitions but possible interference in the learned prefix. If improvement vanishes on the uncued run, distinguish local storage from retrievable sequence memory. No real BOLT movement.

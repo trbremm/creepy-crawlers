@@ -1,0 +1,10 @@
+## 2026-12-12 10:45 — Future support palm stays down through staged relocation
+
+Ran `python biped/toddler_palm_reposition_probe.py --out biped/results/toddler_palm_reposition_20261212.json`. The [prediction](1043-prediction-for-repositioning-the-future-support.md) compared three mirrored arms, six live starts each. After extending the future support elbow by 5°, the isolated four-contact target moved its hand landmark 53.1 mm inward and needed at most 36.3% of any motor cap. That supported endpoint did not establish a path from the wide tuck.
+
+All three live arms failed the placement bar in 6/6 starts. The direct arm moved the hand 3–4 mm inward at 1.0 s and 5 mm at 1.2 s. Its greatest inward displacement while all four contacts carried load, no other body part touched the floor and tilt stayed within the bar was 23–25 mm. All starts later tipped onto the chest and head. Their final 75–76 mm displacement occurred after those extra contacts. The staged arm kept the other palm loaded throughout and avoided unintended floor contact in all six starts. The moving palm never cleared the ground, did not travel inward and settled 2–5 mm farther out. Its lowest normal load after .2 s was 14–16% of body weight.
+
+The low-friction comparator verified an effective moving-palm coefficient of .03, versus 1.0 in both unmodified arms. Floor and palm geoms have the same default normal compliance, margin, gap and contact dimensionality. The altered palm moved 41 mm outward by 1.0 s in all three pairs. It later moved inward but reached only 16–22 mm under the same four-contact and tilt conditions. Larger displacement came with an unloaded rear support. The shoulder roll command stayed below 29% of its existing cap in every trial. Friction changes where and when the hand slips, yet removing most of it did not create inward placement. The tested roll commands had substantial torque headroom. The next uncertain link is getting the moving palm light enough for a controlled step, while controlling where the other three contacts bear load.
+
+[Raw support and landmark traces](../../biped/results/toddler_palm_reposition_20261212.json).
+

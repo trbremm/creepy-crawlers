@@ -23,3 +23,4 @@ stop and output separately through QProcess.
 
 This tests local example retrieval and exact edit reuse. Try two similar
 lessons with opposite intent next to measure mistaken selection.
+

@@ -73,12 +73,14 @@ function grow(kind,options={}){
       if(!Number.isFinite(v)||v!==clip(v,...range(key))) throw RangeError(key);
     }
     const drives=zeros(outputs);
+    const bend=globalThis.HyperBench?.sites(cells,cells.map(c=>c.signal),
+      ()=>cells.map(c=>({x:c.x*.32,y:c.y*.32,z:0})));
     for(const {c,motor,gene,links} of sites){
       let z=motor?(gene.bias||0):0;
       z+=c.signal*((motor?gene.memory:gene.retain)||0);
       if(!motor&&!options.blind) for(const [key,w] of Object.entries(gene.sense)) z+=senses[key]*w;
       if(!options.mute) for(const {src,weight} of links) z+=weight*src.signal;
-      c.next=tanh(z);
+      c.next=tanh(z+(bend?.[c.id]??0));
       if(motor) for(const [key,w] of Object.entries(gene.out)) drives[key]+=w*c.next;
     }
     for(const c of cells)c.signal=c.next;
@@ -180,3 +182,4 @@ function create(kind,options={}){
 const api={create,grow,designs,spec,range,W,H};
 if(typeof module==='object')module.exports=api;else root.Bodies=api;
 })(globalThis);
+

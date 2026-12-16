@@ -1,0 +1,5 @@
+# Can recalling a recollection trigger another retrieval?
+
+"Yes! Do it" follows the proposal to let remembering a prior recall trigger another recollection.
+
+Use the 45 paired cases from the previous test. Both copies experience the same two events and recall different ones once. Clear all activity. A single uniform rest cue (zero acceleration history and zero action, identical for every run) excites only the observer's recall face. Its response returns through the same contact geometry to the source sheet. Subsequent input comes only from the last retrieved response. No cue after launch. I expect address recovery when a single trace is present, but sign ambiguity because a reverse projection can excite either polarity. Score signed content separately from axis agreement. Require both copies nearer their respective directly cued vector by 1e-12 and nonzero (>1e-12) at rounds 1, 2 and 8. Also test a mixed history with both prior recalls, three unrelated subsequent writes, a cut after round one, source rotation, no prior recall, route interruption and midpoint restart. Replicate on frozen histories, no device.

@@ -112,7 +112,7 @@ function start(midway){
   const w={...nursery.worlds[0]};
   if(el('supply').value==='slow')w.supply=.115;
   if(el('supply').value==='fast')w.supply=.28;
-  animal=nursery.hatch(nursery.lines[el('seed').value],w,el('mode').value);
+  animal=nursery.hatch(nursery.lines[el('seed').value],w,el('mode').value,false,globalThis.HyperBench);
   frames=[];
   do{frames.push(animal.step());}while(midway && animal.cells.length<2);
   paint();

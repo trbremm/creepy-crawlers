@@ -1,0 +1,39 @@
+```python
+from collections import deque
+
+def solve(board):
+    if not board:
+        return []
+    
+    # Convert board to a tuple for immutability
+    board = tuple(board)
+    
+    # Check if board is already solved
+    if board == (True, True, True, True):
+        return []
+    
+    # Initialize BFS
+    queue = deque()
+    queue.append((board, []))
+    
+    # Visited set to track visited states
+    visited = set()
+    visited.add(board)
+    
+    while queue:
+        current, path = queue.popleft()
+        
+        # Check if current board is solved
+        if current == (True, True, True, True):
+            return path
+        
+        # Generate next states
+        for i in range(4):
+            new_board = strike(current, i)
+            if new_board not in visited:
+                visited.add(new_board)
+                queue.append((new_board, path + [i]))
+    
+    # If no solution found
+    return None
+```

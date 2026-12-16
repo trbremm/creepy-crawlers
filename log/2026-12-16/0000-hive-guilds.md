@@ -1,0 +1,5 @@
+# Does a division of labour improve design?
+
+Reuse the first 32 designer training worlds in their original order. Eight lines of 16 explorers and 16 judges, eight generations each. First isolate potential (best descendant on unseen worlds) and regret (judges see identical random sets), then evolve both guilds together using the same founders. Half of joint explorer fitness is realized team performance. Half of judge training comes from contemporary explorers. Compare independent pairs, permuted reproductive credit, frozen original designers and uniform alternatives. Each final pair gets six candidates including the founder. No feedback from the exams to selection.
+
+Primary prediction: coevolution will reduce movement error relative to uniform search and independent pairing on new seeds 12401?12412. The previous movement and memory exams remain secondary replays. Use repeated search seeds, compare lines, swap partners and hold proposals fixed. A joint win without a partner-specific advantage is evidence for useful roles only. No claim about live behaviour.

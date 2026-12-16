@@ -1,0 +1,44 @@
+{
+  "request": "Let's do that. Let the resistance of each seam to changing polarity itself be deformable through experience. Run the thousand births again and see if individuality emerges.",
+  "operation": "pandora/resistance.py",
+  "gene": {
+    "format": "t1-resistance-v1",
+    "founder": {
+      "format": "t1-seam-v1",
+      "founder": {
+        "format": "t1-ring-pair-v1",
+        "founder": {
+          "format": "frankenbolt-whole-v1",
+          "founder": "curious-t1.json",
+          "afferent_gain": 0.16,
+          "feedback_gain": 0.07,
+          "expression_gain": 0.85
+        },
+        "part": "bit_ring_b4_s2",
+        "axes": [
+          "vx",
+          "vy"
+        ],
+        "slices": 6,
+        "write_scale": 0.05,
+        "read_scale": 1.0
+      },
+      "polarity": {
+        "tau_s": 1.0,
+        "threshold": 0.1,
+        "signal": "neighbour_minus_local"
+      }
+    },
+    "material": {
+      "low": 0.04,
+      "high": 0.18,
+      "fatigue_s": 2.0,
+      "recovery_s": 30.0,
+      "stiffen": 0.5
+    }
+  },
+  "brain": "35b30982b1fe0adce00cae2fad8fdd564d23441f2384f4fefb7b82b23e173c34",
+  "births": 1000,
+  "seed": 16122026,
+  "epsilon": 1e-06
+}

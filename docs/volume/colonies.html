@@ -26,6 +26,7 @@ a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}
 </style><link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head><body>
+
 <style>
 canvas{touch-action:none;cursor:grab;aspect-ratio:760/540}
 @media(min-width:851px){canvas{max-height:calc(100vh - 360px);object-fit:contain}}
@@ -54,6 +55,7 @@ aside button{min-width:76px}
 <footer><button id="send" class="primary">Send both</button><button id="play">Pause</button><button id="step">Step</button><output id="answer"></output></footer>
 </figure>
 <aside>
+<div data-material="Dividing ear">Send both again. The same 32 sites carry their bends into the next burst.</div>
 <small>Two flashes at once</small>
 <h2>Change a sign</h2>
 <p>Choose a sign for each source and send them together. Can the ringed cell tell you both signs?</p>
@@ -77,6 +79,7 @@ aside button{min-width:76px}
 <p><a href="genome.html">Try the folded pulse clock</a></p></details>
 </aside></section></main>
 <script src="../style/pyro.js"></script>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script>
 'use strict';
 const {sin,cos,PI,abs,max,min,tanh,hypot}=Math;
@@ -174,6 +177,8 @@ function signal(net,word,scene,cut={}){
   }
   const out=[history[0]];
   for(let t=1;t<T;t++){
+    const bend=cut.material?.sites(net,history.subarray((t-1)*N,t*N),
+      ()=>net.nodes.slice().sort((a,b)=>a.id-b.id).map(({p:[x,y,z]})=>({x,y,z})));
     for(const c of net.nodes){
       let sum=0;
       for(const e of c.inputs){
@@ -184,7 +189,12 @@ function signal(net,word,scene,cut={}){
         const tape=external && source===cut.replace ? cut.tape : history;
         sum+=tape[k*N+e.from]*e.weight;
       }
-      history[t*N+c.id]=tanh(c.hold*history[(t-1)*N+c.id]+c.gain*sum);
+      let drive=c.hold*history[(t-1)*N+c.id]+c.gain*sum;
+      // Optional second flash, with the same receptive field as at birth.
+      const pulse=scene.pulse;
+      if(pulse && pulse.tick===t)
+        drive+=c.sense*pulse.value*max(0,1-distance(c.p,pulse.point)/1.65);
+      history[t*N+c.id]=tanh(drive+.1*(bend?.[c.id]??0));
     }
     out.push(history[t*N]);
   }
@@ -362,7 +372,7 @@ function readTick(){
 function launch(withMessage=false){
   stage=steps.length-1;
   const record={};
-  trace=signal(net,word,{points:fields,amp:[1,1]},{record}).map(quantize);
+  trace=signal(net,word,{points:fields,amp:[1,1]},{record,material:globalThis.HyperBench}).map(quantize);
   tape=record.history;tick=0;
   el('translated').value='No messenger';
   if(withMessage){

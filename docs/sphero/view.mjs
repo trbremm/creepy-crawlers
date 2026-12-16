@@ -107,10 +107,51 @@ function drawHardware() {
   $('time-value').textContent = `${sample.t.toFixed(2)} s`;
 }
 
+function beetle(x, y, rotation, radius, time, speed) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  const bodyX = -radius - 14;
+  for (let pair = 0; pair < 3; pair++) {
+    for (const sign of [-1, 1]) {
+      const knee = bodyX + (pair - 1) * 8;
+      const swing = 3.5 * Math.min(1, speed * 2) * Math.sin(time * 32 + pair * Math.PI + sign);
+      const points = [[knee, 4 * sign], [knee - 4 + swing, 11 * sign],
+                      [knee - 10 + swing, 17 * sign], [knee - 13 + swing, 16 * sign]];
+      P.line(points, { w: 1.8, wob: 0.55, seed: 17 + pair, ends: false });
+      P.knot(points[1][0], points[1][1], 1.2);
+    }
+  }
+  P.seg(timeX(sample.t), chartTop, timeX(sample.t), chartBottom, { ends: false });
+  $('time').value = elapsed;
+  $('time-value').textContent = `${sample.t.toFixed(2)} s`;
+}
+
 function setPlaying(on) {
   playing = on;
   previousFrame = undefined;
   $('play').textContent = on ? 'Pause' : elapsed >= duration() ? 'Replay' : 'Play';
+}
+
+// Both the straight calibration roll and each impact run start on a fresh
+// sheet. Sample true contact every 20 ms, independently of sensor noise.
+function floor(world) {
+  const {width,height,dt}=world.config;
+  const nx=13, ny=8, load=new Float64Array(nx*ny);
+  const geometry=()=>Array.from(load,(_,i)=>({x:.32*(i%nx),y:.32*Math.floor(i/nx),z:0}));
+  let tick=0, surfaceDrag=0;
+  return ()=>{
+    if(tick++ % Math.round(.02/dt)===0){
+      const [x,y]=world.snapshot().robot.position;
+      const a=x*(nx-1)/width, b=y*(ny-1)/height;
+      for(let i=0;i<load.length;i++){
+        load[i]=Math.max(0,1-Math.abs(a-i%nx))*Math.max(0,1-Math.abs(b-Math.floor(i/nx)));
+      }
+      const drive=HyperBench.sites(world,load,geometry);
+      surfaceDrag=2*load.reduce((sum,v,i)=>sum+v*drive[i],0);
+    }
+    return {surfaceDrag};
+  };
 }
 
 function prepare() {
@@ -123,7 +164,8 @@ function prepare() {
     $('angle-value').textContent = `${$('angle').value}°`;
     $('bounce-value').textContent = restitution.toFixed(2);
     runs = Object.fromEntries(modes.map(key => [
-      key, record(makeBumpTrial({ mode: key, speed, heading, parameters: { restitution, ...noise } })),
+      key, record(makeBumpTrial({ mode: key, speed, heading, floor, parameters: { restitution, ...noise } }),
+                  undefined,4,floor),
     ]));
     for (const run of Object.values(runs)) {
       run.motionShortfall = traceMotionShortfall(run.telemetry, run.parameters, new globalThis.EffortCell());
@@ -154,6 +196,7 @@ function prepare() {
   }
 }
 
+$('rerun').addEventListener('click',prepare);
 for (const button of document.querySelectorAll('[data-mode]')) {
   button.addEventListener('click', () => {
     mode = button.dataset.mode;
@@ -182,7 +225,7 @@ $('time').addEventListener('input', () => {
   redraw();
 });
 $('export').addEventListener('click', () => {
-  const file = new Blob([JSON.stringify({ format: 1, results: Object.values(runs) })], { type: 'application/json' });
+  const file = new Blob([JSON.stringify({ format: 1, floor: 'hyper-slice-13x8-v1', results: Object.values(runs) })], { type: 'application/json' });
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   link.href = url;

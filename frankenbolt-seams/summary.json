@@ -1,0 +1,124 @@
+{
+  "first": {
+    "moving": 1000,
+    "headings": [
+      323
+    ],
+    "raw_range": [
+      323.3864416111229,
+      323.3866861585297
+    ]
+  },
+  "settled": {
+    "moving": 1000,
+    "headings": [
+      323
+    ],
+    "raw_range": [
+      323.2719204553403,
+      323.27192068691625
+    ]
+  },
+  "quiet": {
+    "moving": 1000,
+    "headings": [
+      324
+    ],
+    "raw_range": [
+      324.4865343943396,
+      324.4865343958841
+    ]
+  },
+  "pairs": [
+    {
+      "seconds": 0.1,
+      "both_moving": 1000,
+      "changed": 1000,
+      "brake_split": 0,
+      "median_deg": 179.38548176254506,
+      "max_deg": 179.99702260577908,
+      "over_10": 1000
+    },
+    {
+      "seconds": 1.0,
+      "both_moving": 1000,
+      "changed": 1000,
+      "brake_split": 0,
+      "median_deg": 177.47364223635378,
+      "max_deg": 178.76541156026474,
+      "over_10": 1000
+    },
+    {
+      "seconds": 3.0,
+      "both_moving": 1000,
+      "changed": 1000,
+      "brake_split": 0,
+      "median_deg": 176.65044884112802,
+      "max_deg": 177.53865826889353,
+      "over_10": 1000
+    },
+    {
+      "seconds": 10.0,
+      "both_moving": 1000,
+      "changed": 1000,
+      "brake_split": 0,
+      "median_deg": 175.95574773211538,
+      "max_deg": 177.04526487837347,
+      "over_10": 1000
+    },
+    {
+      "seconds": 20.0,
+      "both_moving": 1000,
+      "changed": 1000,
+      "brake_split": 0,
+      "median_deg": 175.61738526020142,
+      "max_deg": 178.5935821011439,
+      "over_10": 1000
+    }
+  ],
+  "forward_polarity": {
+    "changed": 1000,
+    "mean_flips": 44.5,
+    "mean_retained": 44.5
+  },
+  "reverse_polarity": {
+    "changed": 1000,
+    "mean_flips": 46.25,
+    "mean_retained": 46.25
+  },
+  "quiet_polarity": {
+    "changed": 0,
+    "mean_flips": 0,
+    "mean_retained": 0
+  },
+  "transplant_None": {
+    "moving": 1000,
+    "median": 176.01330858412743,
+    "over_10": 1000,
+    "distinct_maps": 8
+  },
+  "transplant_0": {
+    "moving": 250,
+    "median": 176.68191156679256,
+    "over_10": 250,
+    "distinct_maps": 2
+  },
+  "transplant_45": {
+    "moving": 250,
+    "median": 166.05706772519727,
+    "over_10": 250,
+    "distinct_maps": 2
+  },
+  "transplant_90": {
+    "moving": 250,
+    "median": 175.6939448406224,
+    "over_10": 250,
+    "distinct_maps": 2
+  },
+  "transplant_135": {
+    "moving": 250,
+    "median": 176.33267232763245,
+    "over_10": 250,
+    "distinct_maps": 2
+  }
+}

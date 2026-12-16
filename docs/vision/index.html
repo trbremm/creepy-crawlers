@@ -53,6 +53,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
   </div>
   <canvas id="cv"></canvas>
   <div class="legend" id="leg"></div>
+<div data-material="Retinal sample">Try loading twice, waiting and reversing.</div><div data-receiver="Outer brightness ring at the current frame. Pause to repeat a view."></div>
 </div>
 
 <div>
@@ -163,6 +164,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 </div>
 <footer>Part of <a href="../">creepy crawlers</a>. Written with Claude.</footer>
 </div>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script>
 (async function(){
@@ -183,6 +185,7 @@ function draw(){
   if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)) { cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
   cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H); PK.ground(W,H,6);
   const r = run(), N = r.N, T = r.b.length, k = t % T, b = r.b[k], o = r.o[k];
+  HyperReceiver.sample(()=>b);
   const mot = key[0]==='m', cxm = W/2, cym = mot ? H*0.42 : H/2, Ro = Math.min(W, mot ? H*0.8 : H)*0.42, Ri = Ro*0.68, Rc = Ro*0.40;
   const ink = Pyro.ink(0.9), acc = Pyro.tint('ember',0.95), mute = Pyro.ink(0.5), blue = Pyro.tint('ash',0.95);
   // phi = 0 straight ahead = up on screen; + to the left

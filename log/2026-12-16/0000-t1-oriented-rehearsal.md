@@ -1,0 +1,7 @@
+# Can oriented rehearsal preserve D?
+
+"Do it. See if oriented deformation lets him learn from his imagination without losing D."
+
+Replay all 96 previous founders. Score the same 66 originally correct chains separately. Use the same previously validated connections as the common resting shape. During eight generated transitions update even displacement and signed bending equally with opposite normals for teaching and rehearsal. The internally generated sequence uses the rehearsal face, so it must match the earlier shared-link experiment. After restart compare a shared surface, the teaching face alone, even displacement only, a fixed quarter mixture, and a continuous overlap with local competition. The latter uses a saturating response to the strength of the teaching projection with half saturation at half the inherited write rate and exponent four. No step number or supplied D label at read time. I expect strong learned transitions to suppress intrusions. If a fixed weak mixture works as well the placement of suppression has little support.
+
+Measure the original prefix, D at step three, and all eight self-generated successor labels from one A cue. Also score the disturbed D probe on continuous contact patterns against the same imagined history. Compare each face alone, one and two seam reversals, no rehearsal and restart. Distinguish preservation of D from storing a useful continuation. These windows overlap and have already been explored.

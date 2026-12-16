@@ -35,15 +35,23 @@ const FringeLife = (() => {
     }
     return out;
   }
-  function step(s,shift=0,write=true){
+  function step(s,shift=0,write=true,material=null){
     const f=field(s.phase,shift), cells=decide(s.cells,f.near,f.extra);
     const phase=new Float64Array(size);
+    const cloth=s.cloth??{};
+    let bend;
+    if(write && material){
+      const load=new Float64Array(144);
+      for(let i=0;i<size;i++) if(cells[i]!==s.cells[i])
+        load[(i%N>>3)+12*Math.floor(i/(8*N))]+=1/64;
+      bend=material.sites(cloth,load,()=>Array.from(load,(_,i)=>({x:i%12*.3,y:(i/12|0)*.3,z:0})));
+    }
     for(let i=0;i<size;i++){
       const x=i%N,y=i/N|0,h=s.phase;
       const diffused=0.5*h[i]+0.125*(h[at(x-1,y)]+h[at(x+1,y)]+h[at(x,y-1)]+h[at(x,y+1)]);
-      phase[i]=0.92*diffused+(write && cells[i]!==s.cells[i]?0.85:0);
+      phase[i]=(bend?.[(x>>3)+12*(y>>3)]??0)+0.92*diffused+(write && cells[i]!==s.cells[i]?0.85:0);
     }
-    return {cells,phase,tick:s.tick+1};
+    return {cells,phase,tick:s.tick+1,...(bend?{cloth}:{})};
   }
   return {N,size,at,start,field,decide,step};
 })();

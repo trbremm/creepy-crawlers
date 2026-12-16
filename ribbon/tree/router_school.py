@@ -15,8 +15,19 @@ from router_probe import address_labels
 COPIES = (1, 2, 4, 6)  # Relative to two emitter points per socket at 1x.
 
 
-def layout(depth, geometry, copies, seed, reach=1.0, use_phase=True, cone=None):
+def layout(depth, geometry, copies, seed, reach=1.0, use_phase=True, cone=None, *, bend=None):
     tree, layers = frames(depth, 0.7, 1.0, geometry)
+    if bend is not None:
+        from geom import hyp_rot, hyp_fwd
+        bend = np.asarray(bend, dtype=float)
+        if geometry != "hyp" or bend.shape != (len(tree)//2,) or not np.isfinite(bend).all():
+            raise ValueError("Expected one finite hinge angle per hyperbolic fork")
+        # A rigid fork turns relative to the parent sockets. Descendants
+        # inherit its changed frame, with the original geodesic edge length.
+        forward = hyp_fwd(1.)
+        for i,angle in enumerate(bend):
+            for side,offset in enumerate((.7,-.7)):
+                tree[2*i+1+side] = tree[i] @ (hyp_rot(offset+angle) @ forward)
     centers = place(tree, geometry, np.array([0j]))[:, 0]
     motif, _ = frames(1, 0.7, reach, geometry)
     offsets = place(motif, geometry, np.array([0j]))[1:, 0]

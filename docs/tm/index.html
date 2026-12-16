@@ -54,6 +54,8 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <section class="band">
@@ -63,6 +65,8 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="The tape, the head and the volume's points above each cell"></canvas></div>
     <div class="side">
+      <div data-material="Tape and head">Step the machine and watch the four channels.</div>
+      <p class="note">Each channel keeps its own material between machine steps. Start again clears the whole machine. The exact counter below still checks each step independently.</p>
       <div class="row" id="machineRow" hidden>
         <label for="machine">Machine</label>
         <select id="machine"></select>
@@ -170,7 +174,19 @@ function Volume(p, T) {
   }
   this.T = T; this.K = K; this.D = D; this.N = N; this.p = p; this.nb = nb; this.nin = nin; this.nout = nout;
   this.h = new Float64Array(N * D);
+  this.slots = Array(T).fill({r,th,z});
+  this.channels = Array.from({length:D}, () => new Float64Array(N));
+  this.offset = new Float64Array(N*D);
 }
+// One material update per machine step, before any fast settling or reset.
+Volume.prototype.adapt = function () {
+  for (let d=0; d<this.D; d++) {
+    const channel = this.channels[d];
+    for (let i=0; i<this.N; i++) channel[i] = Math.max(-1,Math.min(1,this.h[i*this.D+d]));
+    const drive = HyperBench.volume(channel,channel,this.slots);
+    for (let i=0; i<this.N; i++) this.offset[i*this.D+d] = drive[i];
+  }
+};
 Volume.prototype.reset = function () { this.h.fill(0); };
 Volume.prototype.settle = function (x, steps, noise) {      // x: T arrays of nin numbers
   const {K, D, N, p, nb, nin} = this; let h = this.h;
@@ -180,7 +196,7 @@ Volume.prototype.settle = function (x, steps, noise) {      // x: T arrays of ni
     const nh = new Float64Array(N * D);
     for (let i = 0; i < N; i++) {
       for (let dx = 0; dx < D; dx++) {
-        let s = drive[i * D + dx];
+        let s = drive[i * D + dx] + this.offset[i * D + dx];
         for (let dy = 0; dy < D; dy++) s += p.A[dx * D + dy] * h[i * D + dy];
         for (const [j, M] of nb[i]) for (let dy = 0; dy < D; dy++) s += M[dx * D + dy] * h[j * D + dy];
         let v = (1 - ALPHA) * h[i * D + dx] + ALPHA * Math.tanh(s);
@@ -215,6 +231,7 @@ function ClockedMachine(n) {
   this.esym = this.sym.slice(); this.ehead = this.head.slice(); this.tick = 0; this.firstErr = null;
 }
 ClockedMachine.prototype.step = function (noise) {
+  this.vol.adapt();
   const pad = [0, 0, 1, 1, 0, 0, 0];   // clamped blank cell with no head at each end
   const x = [pad].concat(this.x, [pad]);
   this.vol.reset(); this.vol.settle(x, S, noise);
@@ -241,6 +258,8 @@ function RibbonMachine(n) {
 RibbonMachine.prototype.tapeProbs = function () { return this.tape.out().map(v => softmax(v)); };
 RibbonMachine.prototype.headOut = function () { return this.headv.out().map(v => ({hp: softmax(v.slice(0, 4)), we: sig(v[4]), wv: softmax(v.slice(5, 8))})); };
 RibbonMachine.prototype.step = function (noise) {
+  this.tape.adapt();
+  this.headv.adapt();
   for (const phase of [0, 1]) for (let k = 0; k < S; k++) {
     const tp = this.tapeProbs(), ho = this.headOut();
     this.headv.settle(tp.map(p => p.concat(phase ? [0, 1] : [1, 0], [0, 0, 0, 0])), 1, noise);

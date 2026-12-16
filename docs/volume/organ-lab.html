@@ -34,7 +34,8 @@ a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}
 <button id="ready">Back to pulse</button><button id="restart">From birth</button></footer>
 <footer><button id="transfer">Swap with memory</button><button id="cold">Swap empty</button>
 <output id="note" style="min-height:0;font-size:15px" aria-live="polite"></output></footer></figure>
-<aside><h2>Two ticks left</h2>
+<aside>
+<div data-material="Host cells">Step through the pulse. Each host cell bends independently of the transferred bits.</div><h2>Two ticks left</h2>
 <p>The hungry forager just fired. Its timing organ keeps the signal high for four ticks. You arrive halfway through.</p>
 <p>Choose <b>Swap with memory</b>, then <b>Play</b>. Follow the red fruit. Go <b>Back to pulse</b> and try <b>Swap empty</b> instead.</p>
 <article><h2>Try a later switch</h2>
@@ -43,5 +44,6 @@ a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}
 <details><summary>What is running?</summary><p>The same frozen hunger and movement genomes, both from line 47, run here with a JavaScript port of two compiled pulse schedules. One reads three past inputs. The other counts down. The compiler found four ways their memory can affect the future.</p>
 <p>The map shows the moving body and first fruit. The inset magnifies motor cells in body coordinates. The pulse strip records your run. The chooser stops after firing. The motor cells keep sensing. One trial lasts 40 ticks.</p>
 <a href="genome.html">Grow a clock</a></details></aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script src="../style/pyro.js"></script><script src="organ-host.js"></script><script src="organ-lab.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script></body></html>

@@ -42,6 +42,8 @@ button:disabled{opacity:.55;cursor:default}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body data-cc-more="off">
 <div class="wrap">
@@ -52,6 +54,7 @@ button:disabled{opacity:.55;cursor:default}
   <p class="mute" id="status">Loading the physics engine (MuJoCo, about 6 MB)…</p>
   </div>
   <div class="dash" id="sense-panel">
+    <div data-material="Fish clocks">Send a fish to wake its swimming clock.</div>
     <div class="row" role="group" id="play" aria-label="Play">
       <button id="offer" type="button">Send a fish</button>
       <span class="armpick" role="group" aria-label="Arms"><button id="arm-less" type="button" aria-label="One arm fewer">−</button><b id="arm-n">1 arm</b><button id="arm-more" type="button" aria-label="One more arm">+</button></span>

@@ -33,9 +33,10 @@ details{margin:12px 0} summary{font-weight:600}
 #diagnostic,#error{color:var(--ember);overflow-wrap:anywhere}
 #tick{margin-left:auto} #hint{max-width:64ch}
 @media(max-width:850px){.stage{display:block}.view{position:static}aside{margin-top:24px}header{gap:16px}}
-</style>
-<link rel="stylesheet" href="../style/site.css">
-<script src="../style/site.js" defer></script></head><body>
+</style><link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head><body>
+
 <main>
 <header><div><small>Creepy Crawlers &nbsp; / &nbsp; Genome lab</small><h1>What can grow here?</h1></div>
 <div class="row" id="tabs"><button>Signs</button><button>Follow links</button><button>Registers</button><button>Crossings</button><button>Silence</button></div></header>
@@ -52,6 +53,7 @@ details{margin:12px 0} summary{font-weight:600}
 <details><summary>Inspect each gene and its last transition</summary><pre id="trace"></pre></details>
 </div>
 <aside>
+<div data-material="Branch changes">Try loading twice, waiting and reversing.</div><div data-receiver="Each changed memory state loads positive. Unchanged states load negative."></div>
 <section><small>01 &nbsp; The shelf</small><h2>Which parts exist?</h2>
 <p class="muted">Untick a part to remove it. Edit a rule or add your own. Each change grows the genome again from tick one.</p>
 <div id="parts"></div>
@@ -78,6 +80,8 @@ details{margin:12px 0} summary{font-weight:600}
 <details><summary>Replace the whole shelf with JSON</summary><textarea id="raw" rows="12" aria-label="Shelf JSON"></textarea><button id="import">Load shelf</button></details>
 </section>
 </aside></div></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script><script src="core.js"></script><script src="fold.js"></script>
 <script src="samples.js"></script><script src="silence.js"></script><script src="memory.js"></script><script src="play.js"></script>
 <script src="../style/pin.js" data-pin="#plate"></script></body></html>
+

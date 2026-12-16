@@ -41,7 +41,13 @@
       return {...r,x:r.x-x0,y:r.y-y,z:r.z-z};
     });
   }
-  const api={centre,fit,predict,sub,energy,filter};
+  // Three orthogonal spring loads. Only the simulated table calls this.
+  function table(key,v){
+    const load=Math.tanh(3*v);
+    const bend=root.HyperBench?.bank(key,[load*.25,0,load]);
+    return v-(bend?.[2]??0);
+  }
+  const api={table,centre,fit,predict,sub,energy,filter};
   if(typeof module!=='undefined')module.exports=api;
   else root.Vibration=api;
 })(globalThis);

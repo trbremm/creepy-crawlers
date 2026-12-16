@@ -1,0 +1,101 @@
+{
+  "mujoco": "3.3.7",
+  "stride": 0.055,
+  "count": 10,
+  "runs": [
+    {
+      "seed": 11,
+      "first": "right",
+      "mode": "walk",
+      "time": 11.198,
+      "fell": false,
+      "distance": 0.4945369843307606,
+      "speed": 0.00020828101315474457,
+      "settled": true,
+      "peak_motor_fraction": 0.5757604184380612,
+      "steps": [
+        {
+          "side": "right",
+          "start": 0.03889719805451016,
+          "clearance": 0.021669719651857267,
+          "landed": true,
+          "time": 2.208,
+          "advance": 0.05464721215352409
+        },
+        {
+          "side": "left",
+          "start": 0.038473874300781884,
+          "clearance": 0.018882599963779927,
+          "landed": true,
+          "time": 3.068,
+          "advance": 0.10982395304427511
+        },
+        {
+          "side": "right",
+          "start": 0.09337666972313413,
+          "clearance": 0.01896387693363611,
+          "landed": true,
+          "time": 3.928,
+          "advance": 0.10991955782826601
+        },
+        {
+          "side": "left",
+          "start": 0.14820194392843428,
+          "clearance": 0.01902261988184901,
+          "landed": true,
+          "time": 4.788,
+          "advance": 0.11011507764128897
+        },
+        {
+          "side": "right",
+          "start": 0.2031759654926087,
+          "clearance": 0.01904058135187704,
+          "landed": true,
+          "time": 5.648,
+          "advance": 0.11014126203480218
+        },
+        {
+          "side": "left",
+          "start": 0.2581852982672728,
+          "clearance": 0.019038227157722774,
+          "landed": true,
+          "time": 6.508,
+          "advance": 0.11013185976351886
+        },
+        {
+          "side": "right",
+          "start": 0.31318491179932817,
+          "clearance": 0.01903755773082911,
+          "landed": true,
+          "time": 7.368,
+          "advance": 0.11013225252476988
+        },
+        {
+          "side": "left",
+          "start": 0.3681853689873643,
+          "clearance": 0.019037748089613477,
+          "landed": true,
+          "time": 8.228,
+          "advance": 0.11013182339522376
+        },
+        {
+          "side": "right",
+          "start": 0.4231856148022543,
+          "clearance": 0.01904907735353316,
+          "landed": true,
+          "time": 9.088,
+          "advance": 0.11013146829410808
+        },
+        {
+          "side": "left",
+          "start": 0.47817870141045726,
+          "clearance": 0.012596043903743213,
+          "landed": true,
+          "time": 9.992,
+          "advance": 0.05540040902730026
+        }
+      ],
+      "landed": 10
+    }
+  ]
+}

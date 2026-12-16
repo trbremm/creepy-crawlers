@@ -1,3 +1,5 @@
+import { toyBoard } from './board.mjs';
+import { spatialView } from './spatial-view.mjs';
 import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=grown1';
 import { checkEye } from './lamina.mjs';
 import { reference } from './lamina-weights.mjs';
@@ -14,6 +16,7 @@ const $ = id => document.getElementById(id);
 const canvas = $('garden');
 const ctx = canvas.getContext('2d');
 const P = Pyro.kit(ctx);
+const relief = spatialView(ctx, canvas, Pyro.kit);
 const W = canvas.width, H = canvas.height, scale = 320;
 const left = (W - WIDTH * scale) / 2, top = (H - HEIGHT * scale) / 2;
 const map = ([x, y]) => [left + scale * x, top + scale * y];
@@ -200,6 +203,7 @@ function drawBug(state) {
 }
 
 function draw(state) {
+  if ($('camera').value === 'relief') { relief.draw(state, trail); return; }
   ctx.drawImage(texture, 0, 0);
   P.trail(trail.map(map), { a: 0.32, w: 2, every: 2 });
   if ($('sensing').value === 'feelers') {
@@ -312,13 +316,14 @@ function restart() {
   if (!grown) grownMemory = null;
   grownBrain = grown ? grownHead({ memory: grownMemory }) : null;
   const brain = grown ? grownBrain : designed ? designedHead(DESIGNS.motor, designedBoard(seed, 16)) : null;
-  bug = createPillbug({ world, mind, brain, goal: target, feelers: $('sensing').value === 'feelers',
+  bug = createPillbug({ world, mind, brain, board: toyBoard(seed,window.HyperBench), goal: target, feelers: $('sensing').value === 'feelers',
     need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
     scentMode: $('scentMode').value, seed, rollCost: 'motor', ...loadSense($('loadSense').value) });
   resetNose();
   trail = [];
   budget = startTime = 0;
   drawGround();
+  setCamera();
   for (const b of document.querySelectorAll('#arenas button')) b.setAttribute('aria-pressed', String(b.dataset.ground === kind));
   refresh();
 }
@@ -377,7 +382,7 @@ canvas.addEventListener('click', event => {
   const rect = canvas.getBoundingClientRect();
   const px = (event.clientX - rect.left) * W / rect.width;
   const py = (event.clientY - rect.top) * H / rect.height;
-  const [x, y] = [(px - left) / scale, (py - top) / scale];
+  const [x, y] = $('camera').value === 'relief' ? relief.pick(px, py) : [(px - left) / scale, (py - top) / scale];
   if (x >= 0 && x <= WIDTH && y >= 0 && y <= HEIGHT) place([x, y]);
 });
 
@@ -419,3 +424,10 @@ restart();
 $('gardenStatus').hidden = true;
 updatePause();
 requestAnimationFrame(animate);
+
+function setCamera() {
+  $('azimuthRow').hidden = $('camera').value !== 'relief';
+  relief.setWorld(world, $('azimuth').valueAsNumber * Math.PI / 180);
+}
+$('camera').addEventListener('change', setCamera);
+$('azimuth').addEventListener('input', setCamera);

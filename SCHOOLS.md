@@ -8,12 +8,14 @@ Site version, with an animated diagram: `docs/schools/`. Datasheets of finished 
 
 ## How workers run (owner, 2026-12-08 23:32)
 
-- **Autonomy.** Pick and start your own next step; do not wait for the owner. Ask the owner only before changing direction (dropping
+For an [exploratory sketch](AGENTS.md#leave-room-to-play), share what was interesting and a way to see it again. The school checklist and toy publication step apply when pursuing a school or reporting a research success. An observation can stay in the notebook. If a sketch leads to a school, preserve the original surprise and make a prediction for a fresh test.
+
+- **Autonomy.** Choose the next step within the brief. Respect its stopping point and any turn the owner reserved. Ask the owner before changing direction (dropping
   or starting a line of work in `ROADMAP.md`) or changing a project rule.
 - **Merge your own pull requests** when the result holds: a new part meets its bar on fresh tests, or beats the shelf part it replaces;
   a failure is logged plainly. Fetch and merge main first; never force-push.
 - **Computers:** Roland and FP-WORKSTN-007 are both free for runs (owner, 22:32).
-- **Every success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing
+- **Every research success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing
   machine) or a new one, checked against Python. Keep the site and journal up to date as you go.
 - **Toys are drawn in the owner's style** (owner, 2026-12-09): pale wood, burnt sepia lines, outlined tubes with knotted joints,
   stippling. Use the shared kit `docs/style/pyro.js` (`Pyro.kit(ctx)`; see `docs/style/STYLE.md`), never a new palette.
@@ -28,6 +30,14 @@ readable, and every school that passes makes the next one smaller. That is what 
 
 ## Agent roles
 
+The [text shelf](agent_shelf/README.md) lets a single agent or a team pass the same question and observation between roles. For a sketch use only the roles needed to show it. The duties below apply to research assignments.
+
+- **Creature builder.** Start from the creature brief and the shelf datasheets. Compose frozen parts, standard ports and verified geometric operations. Check the assembled behavior in the live body. If a capability is missing, give the school worker the first uncertain link, the signal the animal can actually observe, the required timing and the consumer's pass condition. A reference behind the intended port can keep the rest of the body testable.
+- **School worker.** Own the missing operation or reaction at that port. Reuse compatible parts and geometry. If the assignment calls for learning, make the frozen part carry the target operation at runtime. Supply the reproducible school, settings, all seed outcomes, frozen checkpoint and standard readout. First test it on fresh isolated inputs or fixed histories. Then enable it at the same port and test it with the surrounding board frozen, where the body is available.
+- **Supervisor.** State at assignment time whether success means assembly, scaffold evidence or a learned replacement. Set the acceptance test before running. Trace the live path, check which state and decisions the deployed part actually carries, and verify that the reference and any task-specific fallback for that capability are disconnected during the replacement trial. Carry other active scaffolds forward in the handoff.
+- **Reviewer.** Check the worker's claim against the code and evidence. Steer the worker when a finding changes the current experiment. Give remaining handwritten runtime dependencies a port and a retirement test in the replacement backlog. [Reviewer role](REVIEWER.md) · [Replacement backlog](BACKLOG.md)
+- **[Specialist coordinator](SPECIALIST_COORDINATOR.md).** Pair a domain specialist working without project history with a specialist in current lab methods. Preserve their independent predictions, exchange objections and turn the disagreement into a controlled comparison.
+
 - **Creature builder.** Start from the creature brief and the shelf datasheets. Compose frozen parts, standard ports and verified geometric operations. Check the assembled behavior in the live body. If a capability is missing, give the school worker the first uncertain link, the signal the animal can actually observe, the required timing and the consumer's pass condition. A reference behind the intended port can keep the rest of the body testable.
 - **School worker.** Own the missing operation or reaction at that port. Reuse compatible parts and geometry. If the assignment calls for learning, make the frozen part carry the target operation at runtime. Supply the reproducible school, settings, all seed outcomes, frozen checkpoint and standard readout. First test it on fresh isolated inputs or fixed histories. Then enable it at the same port and test it with the surrounding board frozen, where the body is available.
 - **Supervisor.** State at assignment time whether success means assembly, scaffold evidence or a learned replacement. Set the acceptance test before running. Trace the live path, check which state and decisions the deployed part actually carries, and verify that the reference and any task-specific fallback for that capability are disconnected during the replacement trial. Carry other active scaffolds forward in the handoff.
@@ -37,6 +47,14 @@ readable, and every school that passes makes the next one smaller. That is what 
 A shelf handoff is complete when the next builder can load the part from its datasheet and test it through the same port without reconstructing the school or the experiment.
 
 When a new creature capability has no verified shelf part or geometric operation, default to schooling it. Assign a scaffold experiment when the open question is whether the signal, port or body can support the behavior in the first place.
+
+## By design
+
+A deliberately supplied operation can be a permanent shelf part. Describe what we chose, what the genome grows, and what the material must acquire through experience. Keep **origin** (by design, learned, or a combination) separate from **status** (proposal, isolated test, replay, or live evidence). A useful design can stay by choice. A handwritten shortcut performing a missing operation still counts as a scaffold when claiming the creature learned it.
+
+For a new design rule, preserve a worked before-and-after example. Name the failure, the smallest allowed change, the invariant it must protect and the evidence that would retire it. Offer the unchanged parent at every round. Keep rejected children and the conditions where they fail. Compare against a simple reference. Freeze the chosen recipe before fresh trials. The designer works between lives. Pandora coordinates, Mendel develops validated recipes, and the living volume owns each decision. A change to the design process itself earns reuse by improving a second family under the same evidence rules.
+
+[First worked example · growing the Horizon design](frankenbolt-horizon/DESIGN-SCHOOL.md)
 
 ## Build with scaffolding
 
@@ -104,6 +122,12 @@ Freeze the reaction and present the fish on either side in fresh scenes. Read th
 
 Keep the surprising case beside a nearby success. Where do they first diverge? Describe the operation needed there in terms another creature could share. “Replace a stored sign by tick six” gives you more to look for than “improve antenna steering.”
 
+Search [parts by capability](volumes/SHELVES.md), [datasheets](PARTS.md) and earlier failures for that operation. Look at how a part was joined, clocked or read. Even a failed assembly can suggest a control. Check the candidate against the signals actually available and the consumer's deadline.
+
+If a candidate could change the decision, try the smallest matched comparison on the saved cases with the rest frozen. In the next prediction or handoff, say what the shelf suggested or which specific mismatch ruled it out. Revisit the search when the evidence changes the job. Repeating the same lookup for every seed adds little.
+
+In the [turn-memory trial](log/2026-12-11/2318-ring-turn-memory-holds-but-misses-the-overwrite.md), the ring held a turn but only 48 of 96 bouts per layout had the right sign continuously from tick six. The proposed next test kept the ring and changed where the board listened. If a slice beside the writer reports the new sign on time while the four-slice average lags, check the readout before training another memory.
+
 Search [parts by capability](volumes/SHELVES.md), [datasheets](PARTS.md), [lessons](LESSONS.md) and earlier failures for that operation (`python lookup.py <operation>` does all of them). Look at how a part was joined, clocked or read. Even a failed assembly can suggest a control. Check the candidate against the signals actually available and the consumer's deadline.
 
 If a candidate could change the decision, try the smallest matched comparison on the saved cases with the rest frozen. In the next prediction or handoff, say what the shelf suggested or which specific mismatch ruled it out. Revisit the search when the evidence changes the job. Repeating the same lookup for every seed adds little.
@@ -114,6 +138,11 @@ Suppose a ring holds a turn but misses the deadline when the animal needs to rev
 
 | What is uncertain? | Smallest informative comparison | What the project has seen |
 |---|---|---|
+| Does the animal have the cue? | Replay the same contact with one change to the sensor. Measure pickup, sign, direction and latency before movement. | Across eight sheared slides, carrying the patches with the skin reduced missed section-ticks from 38/187 to 1/187. Carrying their normals also reduced bearing error from 12.6° to 5.9°. [Matched sensory fixtures](log/2026-12-11/2059-shearing-sensory-patches-preserves-pickup.md) |
+| Does a stronger or quieter signal help the body? | Freeze the downstream board and compare live runs in the same worlds. Record the port trace and the animal's outcome separately. | Filtering native touch reduced motor pulses in all three variants. The raw reflex still delivered 13 prey across three worlds, versus 4–7 with filtering. [Live feeding trials](log/2026-12-11/1715-live-integration-trades-reflex-pulses-for.md) |
+| Can the body express the reaction? | Give the movement part a known drive and measure what it can reach from the actual pose. If it stalls, examine the grip and workspace before changing the reaction. | Two carry controllers each maintained contact in 24/24 far-mouth trials and delivered in 0/24. Reachability from those grips was still open. [Carry trials](log/2026-12-11/0932-coupled-carry-stalls-with-the-learned-spatial.md) |
+| Does the shape supply the required timing? | Give competing layouts the same budget and test the actual query times. For stored state, include a second write without a reset. | Two 56-slice layouts tied at 592/768 overall and succeeded at different query ages. An explicit write gate retained and replaced a bit in 64/64 paired cases using one checkpoint. [Memory comparisons](log/2026-12-11/1408-fast-and-gated-memory-separate-and-delay.md) |
+
 | Does the animal have the cue? | Replay the same contact with one change to the sensor. Measure pickup, sign, direction and latency before movement. | Across eight sheared slides, carrying the patches with the skin reduced missed section-ticks from 38/187 to 1/187. Carrying their normals also reduced bearing error from 12.6° to 5.9°. [Matched sensory fixtures](https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/2059-shearing-sensory-patches-preserves-pickup.md) |
 | Does a stronger or quieter signal help the body? | Freeze the downstream board and compare live runs in the same worlds. Record the port trace and the animal's outcome separately. | Filtering native touch reduced motor pulses in all three variants. The raw reflex still delivered 13 prey across three worlds, versus 4–7 with filtering. [Live feeding trials](https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/1715-live-integration-trades-reflex-pulses-for.md) |
 | Can the body express the reaction? | Give the movement part a known drive and measure what it can reach from the actual pose. If it stalls, examine the grip and workspace before changing the reaction. | Two carry controllers each maintained contact in 24/24 far-mouth trials and delivered in 0/24. Reachability from those grips was still open. [Carry trials](log/2026-12-11/0932-coupled-carry-stalls-with-the-learned-spatial.md) |
@@ -154,6 +183,8 @@ they average far below it, σ is too large.
 - [ ] Principle behind this experiment and the observation that would change the next step
 - [ ] For behavior, record cue, need, urge at the port, and its rise and release criteria. For a supporting operation, record its input, output and accuracy bar.
 - [ ] For behavior, test the frozen urge in a fresh body situation and compare with the same situation with the urge held neutral
+- [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
+
 - [ ] Lookup done (`python lookup.py <operation>`): lessons by id that apply ([LESSONS.md](LESSONS.md)), shelf parts it stands on, which operation could replace it
 - [ ] A lesson this result teaches, if it would change someone else's next decision, added as one line to LESSONS.md
 - [ ] Identify handwritten scaffolds, what each supplies during training or live use, and the same-port comparison that would retire it.

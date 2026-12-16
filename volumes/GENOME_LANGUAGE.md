@@ -1,14 +1,16 @@
 # What can the genome say?
 
+[Five little nervous systems](../docs/volume/bodies.html) connects the [body ports](BODY_PORTS.md) to the bud engine. Each designed genome grows a strip of sensing and motor cells before the first movement.
+
 [Turn the 3D ear](../docs/volume/colonies.html) · [Frozen test report](../log/2026-12-13/1905-can-a-developing-volume-copy-itself-and-divide.md) · [Source](genome_colonies.cjs)
 
 A useful distinction is **what survives copying**. The cells of a child volume inherit the parent's arrangement and internal links. That gives the child a starting computation. It does not tell another volume how to interpret the result. In lineage 29, sampling the same seed one tick later changes the question it answers.
 
 ## There are several languages here
 
-- [Robot genomes](robots/README.md) name a body, reusable parts, wiring and replay checks. The scalar schedule can receive flags from a [refolding pulse ring and a growing knock ear](robots/README.md#grow-the-listening-frankenbolt) through a linked Node runtime.
-
 - [Relation trees](RELATIONS.md) give robot flag ports a composable gene. A child can be grafted by occurrence. The compiled boundary alone cannot answer later interior edits.
+
+- [Robot genomes](robots/README.md) name a body, reusable parts, wiring and replay checks. The scalar schedule can receive flags from a [refolding pulse ring and a growing knock ear](robots/README.md#grow-the-listening-frankenbolt) through a linked Node runtime.
 
 - [Pulse development](genome.py) grows and folds lattice rings. It searches over bends and closure sign. Its [scalar backend](engine.py) also knows exact rational arithmetic, flags, selection, clipping, thresholding, latches and delayed links. Having a backend instruction does not make it a heritable growth rule.
 - [Buds](genome_buds.cjs) express resource competition, local division, rotation, contact formation and death. The [movement](genome_capacity.cjs) and [hunger](genome_hunger.cjs) experiments attach observation and action through a supplied interface.
@@ -37,15 +39,15 @@ The right column names a test that would justify a stronger claim. A mechanism a
 | Duplication, translation and differentiation | All nine copy events passed independent checks on the translation, developmental state and remapped internal links. All twelve final groups span three dimensions. | A copy of a working memory would also have to specify which delayed samples, traces and clock phase survive. Compare a warm clone with a reset clone on a common continuation. |
 | [Half-turn seams, twists and negated twins](../PARTS.md#operations-applied-to-a-part-no-retraining) | Line 29 chose a phase change of π. On corresponding cloned cells it negates sensory gain and retention. Two applications restore both. This is a coefficient identity. | It does not imply a logical NOT on a complete volume. Test the same input on straight, single and double joins with the physical sides exchanged. |
 | [Addition, subtraction, multiplication and routing](../ROADMAP.md) | Signed weighted sums and scaling by inherited constants are native. Nonlinearity allows interaction. The aggregate divides by the original input count even in a lesion. | No exact variable-by-variable product or address-controlled mux in this rule. Swap a pointer at fixed data, then change just the selected value. |
-| Phase, reflection and a single wire · One-way taps | Signs can share the seed at different ticks. For line 11 an unordered record cannot recover all words. For line 29 it can. | The observation clock is external. Shift the onset without moving the reader, or erase time zero and test the remaining rotation classes. |
-| Signals sharing time · Moving waves | Multiple delayed paths meet at one cell. The sign of a delayed mixture carries distinguishable messages. | There is no guaranteed orthogonal basis or conserved signal norm. Hold one sign fixed, vary the other, and compare the raw responses before thresholding. |
+| [Phase, reflection and a single wire](observer_computation.py) · [One-way taps](one_way_read.py) | Signs can share the seed at different ticks. For line 11 an unordered record cannot recover all words. For line 29 it can. | The observation clock is external. Shift the onset without moving the reader, or erase time zero and test the remaining rotation classes. |
+| [Signals sharing time](exchange_time.py) · [Moving waves](relational_wave_memory.py) | Multiple delayed paths meet at one cell. The sign of a delayed mixture carries distinguishable messages. | There is no guaranteed orthogonal basis or conserved signal norm. Hold one sign fixed, vary the other, and compare the raw responses before thresholding. |
 | [Ring closure and latches](../PARTS.md#operations-applied-to-a-part-no-retraining) · [Memory classes](genome_memory.py) | Recurrence and finite delay can hold a transient. A 12-tick response after a flash demonstrates a short history. | It gives no persistence guarantee. Require write, quiet, read, overwrite and reset on a live state. Compare paired histories by a distinguishing future input. |
 | [Moiré intersections](moire_intersection.py) · [Seam clocks](seam_dialogue.cjs) | Loops of unequal latency are possible. Mixed delays mattered to the frozen readers. | No autonomous period bank, phase reset or coincidence detector has been established. Withhold an expected pulse and test the next predicted coincidence. |
 | [Spatial address and active listening](genome_reader.py) · [Turn and tune](genome_turn_tune.py) | Birth locations and phase gates provide static selectivity. Developmental reorientation changes the next site. | The mature colony cannot turn to sample again. Give it a movement port, clamp the resulting pose and check what becomes newly observable. |
 | [Density, ports and calibration](../PARTS.md#standards-interfaces) | Averaging is present. The decoder fixes two signs and times for a single frozen build. | No transfer across densities or arbitrary pairings. Exchange daughters between genomes without recalibrating. A sign, gain or tick mismatch is a failed join. |
 | [Adaptive links and habituation](../neurons/plastic.py) · [Growth and energy](genome_buds.cjs) | Selection changes inherited parameters. The colony's adult weights do not update. | Test same-individual recalibration after an input moves. A new search cannot count as learning during life. |
 | [Tape and head](../docs/tm/) · [Hierarchical composition](../ROADMAP.md) | Whole-group replication reuses local structure recursively once in these trials. | No named, movable head, writable address space or unlimited recursion. Test two equal-mean tapes with opposite selected values before extending the tape. |
-| Distinctions and geometry · Shared causes | A known Euclidean space and local contact law support counterfactual message replacements. | These experiments assume three dimensions. They cannot infer them from causal relations. Distinguish shared ancestry from duplicated information using independent bit flips. |
+| [Distinctions and geometry](distinction_space.py) · [Shared causes](causal_universe.py) | A known Euclidean space and local contact law support counterfactual message replacements. | These experiments assume three dimensions. They cannot infer them from causal relations. Distinguish shared ancestry from duplicated information using independent bit flips. |
 | [Information-guided pruning](README.md#information-guided-pruning) · [Finite-state verification](memory_classes.py) | Lesions, activation replacement, symbol collisions and empirical mutual information are external instruments. | A useful operator need not be a neuron instruction. Keep the tests outside, declare legal inputs, precision and interventions, and compare intact and edited behavior on fresh continuations. |
 
 ## A specific limit we can prove
@@ -117,6 +119,12 @@ The three winning lineages activated all three switches. A separate control
 attached the feelers directly to the juvenile register and matched every
 trajectory. Does keeping an old organ ever become expensive enough to
 favor replacing it?
+
+## Maintenance between tides
+
+[A nose for life](../docs/volume/lifecycle-lab.html) adds a heritable controller to each frozen adult. Three rows of weights score repair, extension and replacement against waiting at zero. Inputs are a bias, sensitivity loss, injury, core age and extra pair count. A copy bit enables the compiled taste map at each replacement. The environment supplies the wear law, menu and costs. Extension samples the same locations through an additional pair. It adds no new sense.
+
+[Genomes](results/lifecycle_freeze.json) · [Controls](results/lifecycle_controls.json) · [Experiment](../log/2026-12-13/2006-when-should-a-swimmer-retire-its-nose.md)
 
 ## What to preserve at the next join
 
