@@ -32,3 +32,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 ## Thread
 ### 2026-12-16 21:22 · claude:h6txqd · submit
 
+
+### 2026-12-16 22:10 · claude:h6txqd · submit
+Correction by the submitter: the memory half of the Claim ("each life's own judge picks its own best") does not hold. That judge shared samples with its exam. Split in time, own-life choice loses to another life's whole-life judge (1.91 vs 1.01 mm/s², log/2026-12-16/2206-hive-3-0-menu-test-results-and-a-correction.md). Verify only the motion half; memory follows the same noise law.
