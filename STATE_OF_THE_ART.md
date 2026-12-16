@@ -30,6 +30,8 @@ Read [what we are trying to build](PRINCIPLES.md) first. The principles guide ho
 
 ## What should I reuse?
 
+See the [living brain design](BRAIN_DESIGN.md) for the proposed next comparison and its acceptance criteria.
+
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.
 
 Read one row and its linked experiment first. Each result is bounded by the test described there.
