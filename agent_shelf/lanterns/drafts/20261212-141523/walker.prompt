@@ -1,0 +1,7 @@
+Write one Python function. Python only. No tests, comments, examples or explanation.
+
+Write only def walk(grid, pos, delta): for a Python game.
+grid is a rectangular tuple of strings. '#' is a wall. Everything else is floor.
+pos is a (row, column) tuple on floor. delta is a (dr, dc) tuple for one step.
+Return the new (row, column) tuple, or the unchanged pos if blocked by a wall
+or any edge. No wrapping. No mutation.

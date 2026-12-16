@@ -1,0 +1,32 @@
+{
+  "command": "school",
+  "limit": 1,
+  "budget": 512,
+  "splits": {
+    "dev": [
+      11,
+      24
+    ],
+    "validation": [
+      29,
+      12
+    ],
+    "transfer": [
+      47,
+      24
+    ]
+  },
+  "modes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "raw",
+    "exact",
+    "duplicate",
+    "shared"
+  ],
+  "pilot": true,
+  "backend": "local Qwen tokens",
+  "note": "Pilot collected before adding C+ and D+. Exact requests and replies are archived. Config assembled after collection."
+}

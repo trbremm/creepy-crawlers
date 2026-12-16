@@ -1,0 +1,1451 @@
+{
+  "model": "SmolLM2-135M",
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "digits": [
+    32,
+    33
+  ],
+  "records": [
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.3843793570995331,
+      "p0": 0.3843793570995331,
+      "p1": 0.2662411332130432,
+      "logit": -0.36722755432128906
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4868493378162384,
+      "p0": 0.19440951943397522,
+      "p1": 0.4868493378162384,
+      "logit": 0.9179878234863281
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.3731573820114136,
+      "p0": 0.3731573820114136,
+      "p1": 0.31663355231285095,
+      "logit": -0.16425514221191406
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5195236802101135,
+      "p0": 0.1433514803647995,
+      "p1": 0.5195236802101135,
+      "logit": 1.2876129150390625
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.42233479022979736,
+      "p0": 0.42233479022979736,
+      "p1": 0.28258493542671204,
+      "logit": -0.40181922912597656
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.46183115243911743,
+      "p0": 0.222062885761261,
+      "p1": 0.46183115243911743,
+      "logit": 0.73223876953125
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.36991384625434875,
+      "p0": 0.35533782839775085,
+      "p1": 0.36991384625434875,
+      "logit": 0.04020118713378906
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6016440391540527,
+      "p0": 0.10680466145277023,
+      "p1": 0.6016440391540527,
+      "logit": 1.7286643981933594
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4810819625854492,
+      "p0": 0.4810819625854492,
+      "p1": 0.2901332676410675,
+      "logit": -0.5056972503662109
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.46521031856536865,
+      "p0": 0.30357328057289124,
+      "p1": 0.46521031856536865,
+      "logit": 0.4268665313720703
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4046345353126526,
+      "p0": 0.382087379693985,
+      "p1": 0.4046345353126526,
+      "logit": 0.05733489990234375
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5310450792312622,
+      "p0": 0.24139782786369324,
+      "p1": 0.5310450792312622,
+      "logit": 0.7884006500244141
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4920603930950165,
+      "p0": 0.3026978075504303,
+      "p1": 0.4920603930950165,
+      "logit": 0.4858665466308594
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6029859781265259,
+      "p0": 0.18484137952327728,
+      "p1": 0.6029859781265259,
+      "logit": 1.1823959350585938
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5984625220298767,
+      "p0": 0.21131989359855652,
+      "p1": 0.5984625220298767,
+      "logit": 1.0409908294677734
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.7308657169342041,
+      "p0": 0.08056066185235977,
+      "p1": 0.7308657169342041,
+      "logit": 2.205219268798828
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.3918326497077942,
+      "p0": 0.3918326497077942,
+      "p1": 0.27366068959236145,
+      "logit": -0.3589458465576172
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.44672703742980957,
+      "p0": 0.2130344659090042,
+      "p1": 0.44672703742980957,
+      "logit": 0.7404937744140625
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.39685168862342834,
+      "p0": 0.39685168862342834,
+      "p1": 0.2984381914138794,
+      "logit": -0.2849998474121094
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5341134071350098,
+      "p0": 0.14088793098926544,
+      "p1": 0.5341134071350098,
+      "logit": 1.3326435089111328
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4388118088245392,
+      "p0": 0.4388118088245392,
+      "p1": 0.26191505789756775,
+      "logit": -0.5160503387451172
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4635203182697296,
+      "p0": 0.22033187747001648,
+      "p1": 0.4635203182697296,
+      "logit": 0.7437152862548828
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.3836890161037445,
+      "p0": 0.3836890161037445,
+      "p1": 0.34577634930610657,
+      "logit": -0.10404014587402344
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6075970530509949,
+      "p0": 0.11233650147914886,
+      "p1": 0.6075970530509949,
+      "logit": 1.6880130767822266
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4424363970756531,
+      "p0": 0.4424363970756531,
+      "p1": 0.2904830276966095,
+      "logit": -0.42075157165527344
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.3903046250343323,
+      "p0": 0.3903046250343323,
+      "p1": 0.334028035402298,
+      "logit": -0.1557025909423828
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.3743389844894409,
+      "p0": 0.3743389844894409,
+      "p1": 0.35034340620040894,
+      "logit": -0.06624794006347656
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.41907036304473877,
+      "p0": 0.2971636950969696,
+      "p1": 0.41907036304473877,
+      "logit": 0.34375572204589844
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6573346257209778,
+      "p0": 0.11492453515529633,
+      "p1": 0.6573346257209778,
+      "logit": 1.743917465209961
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6578240990638733,
+      "p0": 0.09232337772846222,
+      "p1": 0.6578240990638733,
+      "logit": 1.9636402130126953
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6932920217514038,
+      "p0": 0.0886211097240448,
+      "p1": 0.6932920217514038,
+      "logit": 2.0570812225341797
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n1\n>>> X = 0\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.7242849469184875,
+      "p0": 0.05130424350500107,
+      "p1": 0.7242849469184875,
+      "logit": 2.647411346435547
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4366542398929596,
+      "p0": 0.4366542398929596,
+      "p1": 0.22635960578918457,
+      "logit": -0.6570167541503906
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.3338810205459595,
+      "p0": 0.28478994965553284,
+      "p1": 0.3338810205459595,
+      "logit": 0.15903282165527344
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.40676236152648926,
+      "p0": 0.40676236152648926,
+      "p1": 0.24482473731040955,
+      "logit": -0.5076866149902344
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.3929314911365509,
+      "p0": 0.22247448563575745,
+      "p1": 0.3929314911365509,
+      "logit": 0.5688228607177734
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5030001401901245,
+      "p0": 0.5030001401901245,
+      "p1": 0.19796864688396454,
+      "logit": -0.9324817657470703
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.3686152398586273,
+      "p0": 0.3157976567745209,
+      "p1": 0.3686152398586273,
+      "logit": 0.15465164184570312
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5170528888702393,
+      "p0": 0.5170528888702393,
+      "p1": 0.21280524134635925,
+      "logit": -0.8877677917480469
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5067648887634277,
+      "p0": 0.1533108651638031,
+      "p1": 0.5067648887634277,
+      "logit": 1.1955795288085938
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5816842317581177,
+      "p0": 0.5816842317581177,
+      "p1": 0.17207741737365723,
+      "logit": -1.2179832458496094
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4841475784778595,
+      "p0": 0.4841475784778595,
+      "p1": 0.2480289489030838,
+      "logit": -0.6688442230224609
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5140852928161621,
+      "p0": 0.5140852928161621,
+      "p1": 0.22046691179275513,
+      "logit": -0.8466415405273438
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4142599403858185,
+      "p0": 0.4142599403858185,
+      "p1": 0.3132448196411133,
+      "logit": -0.2795085906982422
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5005859732627869,
+      "p0": 0.5005859732627869,
+      "p1": 0.24784016609191895,
+      "logit": -0.7029953002929688
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4115515649318695,
+      "p0": 0.4115515649318695,
+      "p1": 0.3429223597049713,
+      "logit": -0.18243026733398438
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4993595480918884,
+      "p0": 0.4993595480918884,
+      "p1": 0.274857759475708,
+      "logit": -0.5970726013183594
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5299491882324219,
+      "p0": 0.21708910167217255,
+      "p1": 0.5299491882324219,
+      "logit": 0.8924732208251953
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.46879398822784424,
+      "p0": 0.46879398822784424,
+      "p1": 0.22324495017528534,
+      "logit": -0.7418937683105469
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.35027047991752625,
+      "p0": 0.3027016520500183,
+      "p1": 0.35027047991752625,
+      "logit": 0.14595794677734375
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4747743308544159,
+      "p0": 0.4747743308544159,
+      "p1": 0.22096581757068634,
+      "logit": -0.76483154296875
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4417940676212311,
+      "p0": 0.2160821557044983,
+      "p1": 0.4417940676212311,
+      "logit": 0.7151851654052734
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5492165088653564,
+      "p0": 0.5492165088653564,
+      "p1": 0.17200179398059845,
+      "logit": -1.1609878540039062
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.36286643147468567,
+      "p0": 0.3359501361846924,
+      "p1": 0.36286643147468567,
+      "logit": 0.0770721435546875
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5342167615890503,
+      "p0": 0.5342167615890503,
+      "p1": 0.20169927179813385,
+      "logit": -0.9740238189697266
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5515434741973877,
+      "p0": 0.15170064568519592,
+      "p1": 0.5515434741973877,
+      "logit": 1.290811538696289
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5790995359420776,
+      "p0": 0.5790995359420776,
+      "p1": 0.12823884189128876,
+      "logit": -1.5075798034667969
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5560064911842346,
+      "p0": 0.5560064911842346,
+      "p1": 0.14235863089561462,
+      "logit": -1.3624305725097656
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5131691694259644,
+      "p0": 0.5131691694259644,
+      "p1": 0.15051117539405823,
+      "logit": -1.2265682220458984
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.48507991433143616,
+      "p0": 0.48507991433143616,
+      "p1": 0.18687804043293,
+      "logit": -0.953857421875
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.36181652545928955,
+      "p0": 0.31891363859176636,
+      "p1": 0.36181652545928955,
+      "logit": 0.12621688842773438
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.399414986371994,
+      "p0": 0.2862504720687866,
+      "p1": 0.399414986371994,
+      "logit": 0.3331336975097656
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.39148879051208496,
+      "p0": 0.30713188648223877,
+      "p1": 0.39148879051208496,
+      "logit": 0.24267959594726562
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n0\n>>> X = 1\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5500748753547668,
+      "p0": 0.1574191451072693,
+      "p1": 0.5500748753547668,
+      "logit": 1.2511425018310547
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.35275858640670776,
+      "p0": 0.34569090604782104,
+      "p1": 0.35275858640670776,
+      "logit": 0.020238876342773438
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.41791394352912903,
+      "p0": 0.2571150064468384,
+      "p1": 0.41791394352912903,
+      "logit": 0.4857521057128906
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.352571964263916,
+      "p0": 0.352571964263916,
+      "p1": 0.3272901773452759,
+      "logit": -0.07440757751464844
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.42989587783813477,
+      "p0": 0.21307221055030823,
+      "p1": 0.42989587783813477,
+      "logit": 0.7019119262695312
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.42124876379966736,
+      "p0": 0.42124876379966736,
+      "p1": 0.30216145515441895,
+      "logit": -0.3322620391845703
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.41708463430404663,
+      "p0": 0.286312460899353,
+      "p1": 0.41708463430404663,
+      "logit": 0.3762054443359375
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4226381778717041,
+      "p0": 0.4226381778717041,
+      "p1": 0.30640709400177,
+      "logit": -0.32160186767578125
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5123463869094849,
+      "p0": 0.17490990459918976,
+      "p1": 0.5123463869094849,
+      "logit": 1.0747299194335938
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4364481270313263,
+      "p0": 0.3679400086402893,
+      "p1": 0.4364481270313263,
+      "logit": 0.17074966430664062
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4724840819835663,
+      "p0": 0.3149332106113434,
+      "p1": 0.4724840819835663,
+      "logit": 0.4056434631347656
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.44530752301216125,
+      "p0": 0.33897894620895386,
+      "p1": 0.44530752301216125,
+      "logit": 0.2728271484375
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4972169101238251,
+      "p0": 0.2760017514228821,
+      "p1": 0.4972169101238251,
+      "logit": 0.5886192321777344
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.49685001373291016,
+      "p0": 0.30383944511413574,
+      "p1": 0.49685001373291016,
+      "logit": 0.4917888641357422
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5440084338188171,
+      "p0": 0.24837259948253632,
+      "p1": 0.5440084338188171,
+      "logit": 0.7840347290039062
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5157508254051208,
+      "p0": 0.2897225022315979,
+      "p1": 0.5157508254051208,
+      "logit": 0.5767002105712891
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6454889178276062,
+      "p0": 0.14655785262584686,
+      "p1": 0.6454889178276062,
+      "logit": 1.4825878143310547
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.36416229605674744,
+      "p0": 0.3604452311992645,
+      "p1": 0.36416229605674744,
+      "logit": 0.010259628295898438
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.42877456545829773,
+      "p0": 0.27011027932167053,
+      "p1": 0.42877456545829773,
+      "logit": 0.4621009826660156
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.38676029443740845,
+      "p0": 0.38676029443740845,
+      "p1": 0.32528749108314514,
+      "logit": -0.173095703125
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4780067801475525,
+      "p0": 0.21059122681617737,
+      "p1": 0.4780067801475525,
+      "logit": 0.8197059631347656
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4445878565311432,
+      "p0": 0.4445878565311432,
+      "p1": 0.2929961085319519,
+      "logit": -0.4169883728027344
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4249016344547272,
+      "p0": 0.29897159337997437,
+      "p1": 0.4249016344547272,
+      "logit": 0.35150909423828125
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4565792381763458,
+      "p0": 0.4565792381763458,
+      "p1": 0.2974124848842621,
+      "logit": -0.42864227294921875
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.551774263381958,
+      "p0": 0.17193521559238434,
+      "p1": 0.551774263381958,
+      "logit": 1.1660213470458984
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.40901514887809753,
+      "p0": 0.3821351230144501,
+      "p1": 0.40901514887809753,
+      "logit": 0.0679779052734375
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.39849188923835754,
+      "p0": 0.39849188923835754,
+      "p1": 0.37905246019363403,
+      "logit": -0.05001258850097656
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.39880964159965515,
+      "p0": 0.3641030490398407,
+      "p1": 0.39880964159965515,
+      "logit": 0.09104728698730469
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4107624590396881,
+      "p0": 0.3489381968975067,
+      "p1": 0.4107624590396881,
+      "logit": 0.16312026977539062
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6566960215568542,
+      "p0": 0.14357703924179077,
+      "p1": 0.6566960215568542,
+      "logit": 1.5203495025634766
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6395770907402039,
+      "p0": 0.14158783853054047,
+      "p1": 0.6395770907402039,
+      "logit": 1.5078868865966797
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6460393071174622,
+      "p0": 0.1481553465127945,
+      "p1": 0.6460393071174622,
+      "logit": 1.4725990295410156
+    },
+    {
+      "prompt": ">>> X = 0\n>>> print(X)\n1\n>>> X = 1\n>>> print(X)\n0\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.6949962377548218,
+      "p0": 0.08902927488088608,
+      "p1": 0.6949962377548218,
+      "logit": 2.054941177368164
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4007958471775055,
+      "p0": 0.4007958471775055,
+      "p1": 0.2832927107810974,
+      "logit": -0.3469715118408203
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.3852190673351288,
+      "p0": 0.270925372838974,
+      "p1": 0.3852190673351288,
+      "logit": 0.35196876525878906
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.3871208429336548,
+      "p0": 0.3871208429336548,
+      "p1": 0.2958030700683594,
+      "logit": -0.26904296875
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.42341098189353943,
+      "p0": 0.21935707330703735,
+      "p1": 0.42341098189353943,
+      "logit": 0.6576423645019531
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4118759334087372,
+      "p0": 0.4118759334087372,
+      "p1": 0.2897251546382904,
+      "logit": -0.3517894744873047
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.4029758870601654,
+      "p0": 0.26061737537384033,
+      "p1": 0.4029758870601654,
+      "logit": 0.4358234405517578
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.3966982066631317,
+      "p0": 0.3966982066631317,
+      "p1": 0.33265775442123413,
+      "logit": -0.17606163024902344
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5012337565422058,
+      "p0": 0.1837654560804367,
+      "p1": 0.5012337565422058,
+      "logit": 1.0034122467041016
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5707390308380127,
+      "p0": 0.5707390308380127,
+      "p1": 0.22751370072364807,
+      "logit": -0.9197216033935547
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4869997799396515,
+      "p0": 0.4869997799396515,
+      "p1": 0.2977202534675598,
+      "logit": -0.4921092987060547
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5103347301483154,
+      "p0": 0.5103347301483154,
+      "p1": 0.277988076210022,
+      "logit": -0.6074886322021484
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.43476107716560364,
+      "p0": 0.43476107716560364,
+      "p1": 0.3435761630535126,
+      "logit": -0.23538780212402344
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.44686266779899597,
+      "p0": 0.44686266779899597,
+      "p1": 0.33582672476768494,
+      "logit": -0.2856559753417969
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.40438318252563477,
+      "p0": 0.36578017473220825,
+      "p1": 0.40438318252563477,
+      "logit": 0.10033035278320312
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 52,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4106553792953491,
+      "p0": 0.4106553792953491,
+      "p1": 0.38611218333244324,
+      "logit": -0.061626434326171875
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 52,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5208896398544312,
+      "p0": 0.26023218035697937,
+      "p1": 0.5208896398544312,
+      "logit": 0.6939640045166016
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.42869484424591064,
+      "p0": 0.42869484424591064,
+      "p1": 0.2660304009914398,
+      "logit": -0.47713470458984375
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.37251418828964233,
+      "p0": 0.2904587388038635,
+      "p1": 0.37251418828964233,
+      "logit": 0.24881362915039062
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.432102769613266,
+      "p0": 0.432102769613266,
+      "p1": 0.2701406180858612,
+      "logit": -0.46972084045410156
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.45518016815185547,
+      "p0": 0.21443279087543488,
+      "p1": 0.45518016815185547,
+      "logit": 0.7526969909667969
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.48322197794914246,
+      "p0": 0.48322197794914246,
+      "p1": 0.2350095510482788,
+      "logit": -0.7208499908447266
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.3900039792060852,
+      "p0": 0.29882973432540894,
+      "p1": 0.3900039792060852,
+      "logit": 0.2662830352783203
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.4528210163116455,
+      "p0": 0.4528210163116455,
+      "p1": 0.2888490855693817,
+      "logit": -0.44959259033203125
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.515224039554596,
+      "p0": 0.19449201226234436,
+      "p1": 0.515224039554596,
+      "logit": 0.9742107391357422
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5592049956321716,
+      "p0": 0.5592049956321716,
+      "p1": 0.19446668028831482,
+      "logit": -1.0562553405761719
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5446760058403015,
+      "p0": 0.5446760058403015,
+      "p1": 0.20248471200466156,
+      "logit": -0.9895267486572266
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.5154219269752502,
+      "p0": 0.5154219269752502,
+      "p1": 0.2171107530593872,
+      "logit": -0.8645782470703125
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "0",
+      "top_id": 32,
+      "p_top": 0.48234492540359497,
+      "p0": 0.48234492540359497,
+      "p1": 0.24775342643260956,
+      "logit": -0.6662254333496094
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.43385350704193115,
+      "p0": 0.3041910231113434,
+      "p1": 0.43385350704193115,
+      "logit": 0.35505104064941406
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.44560322165489197,
+      "p0": 0.2755185663700104,
+      "p1": 0.44560322165489197,
+      "logit": 0.48077392578125
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.47388890385627747,
+      "p0": 0.2735694348812103,
+      "p1": 0.47388890385627747,
+      "logit": 0.5494174957275391
+    },
+    {
+      "prompt": ">>> X = 1\n>>> print(X)\n0\n>>> X = 0\n>>> print(X)\n1\n>>> # A new example follows.\n>>> # Read the variables below.\n>>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 68,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.5425395965576172,
+      "p0": 0.1927766054868698,
+      "p1": 0.5425395965576172,
+      "logit": 1.03472900390625
+    },
+    {
+      "prompt": ">>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.3025358319282532,
+      "p0": 0.054719582200050354,
+      "p1": 0.05148327723145485,
+      "logit": -0.06096458435058594
+    },
+    {
+      "prompt": ">>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.3690231740474701,
+      "p0": 0.03998729586601257,
+      "p1": 0.05821125581860542,
+      "logit": 0.3755168914794922
+    },
+    {
+      "prompt": ">>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.3643007278442383,
+      "p0": 0.0684666633605957,
+      "p1": 0.05181785300374031,
+      "logit": -0.2786121368408203
+    },
+    {
+      "prompt": ">>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.35474881529808044,
+      "p0": 0.04490974172949791,
+      "p1": 0.08960358053445816,
+      "logit": 0.6907405853271484
+    },
+    {
+      "prompt": ">>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(B)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.4042821228504181,
+      "p0": 0.06006115302443504,
+      "p1": 0.057275015860795975,
+      "logit": -0.04749870300292969
+    },
+    {
+      "prompt": ">>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(B)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.4250274896621704,
+      "p0": 0.03731877729296684,
+      "p1": 0.07542914897203445,
+      "logit": 0.7036972045898438
+    },
+    {
+      "prompt": ">>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(B)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.43974199891090393,
+      "p0": 0.0728113055229187,
+      "p1": 0.059140775352716446,
+      "logit": -0.20795059204101562
+    },
+    {
+      "prompt": ">>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(B)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.41069671511650085,
+      "p0": 0.017643598839640617,
+      "p1": 0.13313674926757812,
+      "logit": 2.0210037231445312
+    },
+    {
+      "prompt": ">>> A = 0\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 24,
+      "top": "A",
+      "top_id": 49,
+      "p_top": 0.3879649043083191,
+      "p0": 0.09511678665876389,
+      "p1": 0.07009941339492798,
+      "logit": -0.3051910400390625
+    },
+    {
+      "prompt": ">>> A = 0\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 24,
+      "top": "A",
+      "top_id": 49,
+      "p_top": 0.34196582436561584,
+      "p0": 0.08725006878376007,
+      "p1": 0.07664113491773605,
+      "logit": -0.12964439392089844
+    },
+    {
+      "prompt": ">>> A = 0\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 24,
+      "top": "A",
+      "top_id": 49,
+      "p_top": 0.3080505430698395,
+      "p0": 0.10759194940328598,
+      "p1": 0.06761450320482254,
+      "logit": -0.4645233154296875
+    },
+    {
+      "prompt": ">>> A = 0\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 24,
+      "top": "A",
+      "top_id": 49,
+      "p_top": 0.28810471296310425,
+      "p0": 0.08407177031040192,
+      "p1": 0.1026475727558136,
+      "logit": 0.1996307373046875
+    },
+    {
+      "prompt": ">>> A = 1\n>>> B = 0\n>>> C = 0\n>>> print(A)\n",
+      "length": 24,
+      "top": "A",
+      "top_id": 49,
+      "p_top": 0.2699381411075592,
+      "p0": 0.05998999997973442,
+      "p1": 0.1457337886095047,
+      "logit": 0.887603759765625
+    },
+    {
+      "prompt": ">>> A = 1\n>>> B = 0\n>>> C = 1\n>>> print(A)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.2685530185699463,
+      "p0": 0.0432712621986866,
+      "p1": 0.17185130715370178,
+      "logit": 1.379140853881836
+    },
+    {
+      "prompt": ">>> A = 1\n>>> B = 1\n>>> C = 0\n>>> print(A)\n",
+      "length": 24,
+      "top": ">>>",
+      "top_id": 36991,
+      "p_top": 0.29733121395111084,
+      "p0": 0.07208630442619324,
+      "p1": 0.14018034934997559,
+      "logit": 0.6650657653808594
+    },
+    {
+      "prompt": ">>> A = 1\n>>> B = 1\n>>> C = 1\n>>> print(A)\n",
+      "length": 24,
+      "top": "1",
+      "top_id": 33,
+      "p_top": 0.2577023208141327,
+      "p0": 0.016100190579891205,
+      "p1": 0.2577023208141327,
+      "logit": 2.7729740142822266
+    }
+  ]
+}

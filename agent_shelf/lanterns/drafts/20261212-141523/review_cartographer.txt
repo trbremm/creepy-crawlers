@@ -1,0 +1,3 @@
+The input `(True, False, True, False)` is valid, but the code will return `(*)-(.*)-(.*)-(.*)` instead of `(*)-(.)-(*)-(.)` because the code appends `"(*)"` and `"(.*)"` when `lit` is `True` and `False`, which is incorrect.
+
+The bug is that the code uses `"(*)"` for `True` and `"(.*)"` for `False`, but it should use `"(*)"` for `True` and `"(.*)"` for `False`, which is correct, but the

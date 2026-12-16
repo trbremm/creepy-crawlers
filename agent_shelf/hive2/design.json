@@ -1,0 +1,17 @@
+[
+  {
+    "role": "You invent puzzles for very small language models.",
+    "input": "Design one tiny puzzle where two readers each see a different fact. Supply a concrete example and a mechanically checkable answer. Keep it short.",
+    "reply": "**Puzzle:**  \nReader A sees: *\"The moon is made of cheese.\"*  \nReader B sees: *\"The moon is made of jello.\"*  \n\n**Answer:**  \n**The moon is made of JELLO.**  \n\n**Mechanically checkable:**  \n- If both readers see the same statement, the answer is correct.  \n- If they see different statements, the answer is correct."
+  },
+  {
+    "role": "You audit experiments.",
+    "input": "Two identical local language models exchange messages and their score improves. Name one way to get a false improvement and a single control. Keep it short.",
+    "reply": "False improvement: Model A uses a biased training dataset. Control: Model B uses a balanced dataset."
+  },
+  {
+    "role": "You review a proposed experiment.",
+    "input": "Puzzle proposal: **Puzzle:**  \nReader A sees: *\"The moon is made of cheese.\"*  \nReader B sees: *\"The moon is made of jello.\"*  \n\n**Answer:**  \n**The moon is made of JELLO.**  \n\n**Mechanically checkable:**  \n- If both readers see the same statement, the answer is correct.  \n- If they see different statements, the answer is correct.\nAudit proposal: False improvement: Model A uses a biased training dataset. Control: Model B uses a balanced dataset.\nIdentify one failure these proposals leave open. Give a concrete fix in two sentences.",
+    "reply": "One failure these proposals leave open is that the answer may not be correct even if the statements are different, because the models might not have sufficient context or training to determine the correct answer based on the difference in the statements. A concrete fix would be to train both models on a diverse and context-rich dataset to improve their ability to infer the correct answer from variations in the input."
+  }
+]

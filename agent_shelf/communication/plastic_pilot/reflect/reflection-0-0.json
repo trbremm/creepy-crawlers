@@ -1,0 +1,19 @@
+{
+  "prompt": "<|im_start|>system\nDescribe the code in one short instruction. Name each word and whether to copy X or Y. Include exceptions.<|im_end|>\n<|im_start|>user\nLearn a code. Each word selects X or Y. Use the latest verified examples. Answer with one digit.\nday vep X=1 Y=7 -> 1\nnight nif X=3 Y=6 -> 6\nnight vep X=8 Y=5 -> 8\nday zul X=2 Y=4 -> 2\nday nif X=6 Y=1 -> 1\nnight zul X=7 Y=3 -> 7\n<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "result": {
+    "text": "day: X=1 Y=7 → 1  \nnight: X=3 Y=6 → 6  \nnight: X=8 Y=5 → 8  \nday: X=2 Y=4 → 2  \n",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 139,
+      "prompt_ms": 8193.233,
+      "prompt_per_token_ms": 58.94412230215828,
+      "prompt_per_second": 16.965219956517775,
+      "predicted_n": 48,
+      "predicted_ms": 10256.529,
+      "predicted_per_token_ms": 218.22402127659575,
+      "predicted_per_second": 4.5824469467204745
+    },
+    "evaluated": 139,
+    "cached": 186
+  }
+}

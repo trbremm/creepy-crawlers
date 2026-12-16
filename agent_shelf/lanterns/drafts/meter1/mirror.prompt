@@ -1,0 +1,6 @@
+Return only the missing Python expression, no prose.
+
+A horizontal reflection maps the offset (row, column) = (2,3) to (2,-3). Fill the blank for a SINGLE reflection.
+def mirror(delta):
+    dr, dc = delta
+    return ___

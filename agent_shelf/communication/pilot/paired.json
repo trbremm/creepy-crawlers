@@ -1,0 +1,737 @@
+[
+  {
+    "case": {
+      "id": "transfer-47-timing-0",
+      "family": "timing",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "before",
+        "after",
+        "deadline",
+        "weather"
+      ],
+      "values": [
+        56,
+        19,
+        66
+      ],
+      "change": 81,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "fixed",
+    "packet": "Tern 56, recorded 19, deadline 66, filed.\nLet's compare the first two measurements:\n\n- **Tern before**: 56  \n- **Tern after**: 19  \n\n**Tern after** is smaller than **Tern before**.",
+    "questions": [
+      "Read the original before.",
+      "Was before greater than after?",
+      "Replace before with 81. What value remains for after?",
+      "Give weather."
+    ],
+    "expected": [
+      "56",
+      "YES",
+      "19",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "YES",
+      "19",
+      "81",
+      "YES"
+    ],
+    "calls": [
+      "5260b36d7f2a3323f28a00bb3ec46e4960b232acc47d7ad45ad68b4db8aad1cb",
+      "1fa5e293d1cec60577f9763ce0bf88d5838de0cc64d4cf5715a0013f04c69608",
+      "a1ee534e91990defc6446d25325df0cfe9273beae075a4484a521dcadcb9097c"
+    ],
+    "tokens": 305,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-timing-0",
+      "family": "timing",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "before",
+        "after",
+        "deadline",
+        "weather"
+      ],
+      "values": [
+        56,
+        19,
+        66
+      ],
+      "change": 81,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "adaptive",
+    "packet": "Tern 56, recorded 19, deadline 66, filed.\nTern 56, recorded 19, deadline 66, filed.",
+    "questions": [
+      "Read the original before.",
+      "Was before greater than after?",
+      "Replace before with 81. What value remains for after?",
+      "Give weather."
+    ],
+    "expected": [
+      "56",
+      "YES",
+      "19",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "81",
+      "19",
+      "66",
+      "19"
+    ],
+    "calls": [
+      "5260b36d7f2a3323f28a00bb3ec46e4960b232acc47d7ad45ad68b4db8aad1cb",
+      "5260b36d7f2a3323f28a00bb3ec46e4960b232acc47d7ad45ad68b4db8aad1cb",
+      "8137863cf7ca6c56ba22eb9f34ad3e412373eb58efda37422851fb17b87519b5"
+    ],
+    "tokens": 255,
+    "template": "duplicate"
+  },
+  {
+    "case": {
+      "id": "transfer-47-timing-0",
+      "family": "timing",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "before",
+        "after",
+        "deadline",
+        "weather"
+      ],
+      "values": [
+        56,
+        19,
+        66
+      ],
+      "change": 81,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "sham",
+    "packet": "Tern 56, recorded 19, deadline 66, filed.\nTern 56, recorded 19, deadline 66, filed.",
+    "questions": [
+      "Read the original before.",
+      "Was before greater than after?",
+      "Replace before with 81. What value remains for after?",
+      "Give weather."
+    ],
+    "expected": [
+      "56",
+      "YES",
+      "19",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "81",
+      "19",
+      "66",
+      "19"
+    ],
+    "calls": [
+      "5260b36d7f2a3323f28a00bb3ec46e4960b232acc47d7ad45ad68b4db8aad1cb",
+      "5260b36d7f2a3323f28a00bb3ec46e4960b232acc47d7ad45ad68b4db8aad1cb",
+      "8137863cf7ca6c56ba22eb9f34ad3e412373eb58efda37422851fb17b87519b5"
+    ],
+    "tokens": 255,
+    "template": "duplicate"
+  },
+  {
+    "case": {
+      "id": "transfer-47-timing-0",
+      "family": "timing",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "before",
+        "after",
+        "deadline",
+        "weather"
+      ],
+      "values": [
+        56,
+        19,
+        66
+      ],
+      "change": 81,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "reversed",
+    "packet": "Tern 56, recorded 19, deadline 66, filed.\nLet's compare the first two measurements:\n\n- **Tern before**: 56  \n- **Tern after**: 19  \n\n**Tern after** is smaller than **Tern before**.",
+    "questions": [
+      "Read the original before.",
+      "Was before greater than after?",
+      "Replace before with 81. What value remains for after?",
+      "Give weather."
+    ],
+    "expected": [
+      "56",
+      "YES",
+      "19",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "YES",
+      "19",
+      "81",
+      "YES"
+    ],
+    "calls": [
+      "5260b36d7f2a3323f28a00bb3ec46e4960b232acc47d7ad45ad68b4db8aad1cb",
+      "1fa5e293d1cec60577f9763ce0bf88d5838de0cc64d4cf5715a0013f04c69608",
+      "a1ee534e91990defc6446d25325df0cfe9273beae075a4484a521dcadcb9097c"
+    ],
+    "tokens": 305,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-timing-0",
+      "family": "timing",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "before",
+        "after",
+        "deadline",
+        "weather"
+      ],
+      "values": [
+        56,
+        19,
+        66
+      ],
+      "change": 81,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "restart",
+    "packet": "Tern 56, recorded 19, deadline 66, filed.\nTern 56, recorded 19, deadline 66, filed.",
+    "questions": [
+      "Read the original before.",
+      "Was before greater than after?",
+      "Replace before with 81. What value remains for after?",
+      "Give weather."
+    ],
+    "expected": [
+      "56",
+      "YES",
+      "19",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "81",
+      "19",
+      "66",
+      "19"
+    ],
+    "calls": [
+      "5260b36d7f2a3323f28a00bb3ec46e4960b232acc47d7ad45ad68b4db8aad1cb",
+      "5260b36d7f2a3323f28a00bb3ec46e4960b232acc47d7ad45ad68b4db8aad1cb",
+      "8137863cf7ca6c56ba22eb9f34ad3e412373eb58efda37422851fb17b87519b5"
+    ],
+    "tokens": 255,
+    "template": "duplicate"
+  },
+  {
+    "case": {
+      "id": "transfer-47-review-0",
+      "family": "review",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "claim",
+        "trace",
+        "noise",
+        "witness"
+      ],
+      "values": [
+        84,
+        54,
+        43
+      ],
+      "change": 76,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "fixed",
+    "packet": "Tern: 84, Trace: 54, Noise: 43, Filed: 1\nLet's compare the first two measurements:\n\n- **Tern claim**: 84  \n- **Trace recorded**: 54  \n\n**Comparison**:  \nThe **trace recorded** (54) is **smaller** than the **",
+    "questions": [
+      "Read the original claim.",
+      "Was claim greater than trace?",
+      "Replace claim with 76. What value remains for trace?",
+      "Give witness."
+    ],
+    "expected": [
+      "84",
+      "YES",
+      "54",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "100",
+      "UNKNOWN",
+      "76",
+      "54"
+    ],
+    "calls": [
+      "591d9fe2c6c782b838ee57b9fc5f0f02eef2e0bf7934f78a66f3028aa3ccb089",
+      "56dfe56c3d60ecbb4e34b7f3445101f5ded4b9d993e39cbc613cce82011d9a0c",
+      "ffebf161464c5805a1d9f468d77a1cc670499da18b579df8240577e424f974d6"
+    ],
+    "tokens": 329,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-review-0",
+      "family": "review",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "claim",
+        "trace",
+        "noise",
+        "witness"
+      ],
+      "values": [
+        84,
+        54,
+        43
+      ],
+      "change": 76,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "adaptive",
+    "packet": "Tern: 84, Trace: 54, Noise: 43, Filed: 1\nLet's compare the first two measurements:\n\n- **Tern claim**: 84  \n- **Trace recorded**: 54  \n\n**Comparison**:  \nThe **trace recorded** (54) is **smaller** than the **",
+    "questions": [
+      "Read the original claim.",
+      "Was claim greater than trace?",
+      "Replace claim with 76. What value remains for trace?",
+      "Give witness."
+    ],
+    "expected": [
+      "84",
+      "YES",
+      "54",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "100",
+      "UNKNOWN",
+      "76",
+      "54"
+    ],
+    "calls": [
+      "591d9fe2c6c782b838ee57b9fc5f0f02eef2e0bf7934f78a66f3028aa3ccb089",
+      "56dfe56c3d60ecbb4e34b7f3445101f5ded4b9d993e39cbc613cce82011d9a0c",
+      "ffebf161464c5805a1d9f468d77a1cc670499da18b579df8240577e424f974d6"
+    ],
+    "tokens": 329,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-review-0",
+      "family": "review",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "claim",
+        "trace",
+        "noise",
+        "witness"
+      ],
+      "values": [
+        84,
+        54,
+        43
+      ],
+      "change": 76,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "sham",
+    "packet": "Tern: 84, Trace: 54, Noise: 43, Filed: 1\nLet's compare the first two measurements:\n\n- **Tern**: 84  \n- **Trace**: 54  \n\n**Tern (84)** is **larger** than **Trace (54)**.\n\n**Answer:**",
+    "questions": [
+      "Read the original claim.",
+      "Was claim greater than trace?",
+      "Replace claim with 76. What value remains for trace?",
+      "Give witness."
+    ],
+    "expected": [
+      "84",
+      "YES",
+      "54",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "YES",
+      "76",
+      "54",
+      "43"
+    ],
+    "calls": [
+      "591d9fe2c6c782b838ee57b9fc5f0f02eef2e0bf7934f78a66f3028aa3ccb089",
+      "9ade1693c435d799ea9c2eb6d2e1734878241a0699db8e3b6fa6341e2a96c815",
+      "612d1430dd4009e28668841d07a2709d326f13b2f08124d46d336eff2193902c"
+    ],
+    "tokens": 356,
+    "template": "shared"
+  },
+  {
+    "case": {
+      "id": "transfer-47-review-0",
+      "family": "review",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "claim",
+        "trace",
+        "noise",
+        "witness"
+      ],
+      "values": [
+        84,
+        54,
+        43
+      ],
+      "change": 76,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "reversed",
+    "packet": "Tern: 84, Trace: 54, Noise: 43, Filed: 1\nLet's compare the first two measurements:\n\n- **Tern claim**: 84  \n- **Trace recorded**: 54  \n\n**Comparison**:  \nThe **trace recorded** (54) is **smaller** than the **",
+    "questions": [
+      "Read the original claim.",
+      "Was claim greater than trace?",
+      "Replace claim with 76. What value remains for trace?",
+      "Give witness."
+    ],
+    "expected": [
+      "84",
+      "YES",
+      "54",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "100",
+      "UNKNOWN",
+      "76",
+      "54"
+    ],
+    "calls": [
+      "591d9fe2c6c782b838ee57b9fc5f0f02eef2e0bf7934f78a66f3028aa3ccb089",
+      "56dfe56c3d60ecbb4e34b7f3445101f5ded4b9d993e39cbc613cce82011d9a0c",
+      "ffebf161464c5805a1d9f468d77a1cc670499da18b579df8240577e424f974d6"
+    ],
+    "tokens": 329,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-review-0",
+      "family": "review",
+      "split": "transfer",
+      "subject": "Tern",
+      "fields": [
+        "claim",
+        "trace",
+        "noise",
+        "witness"
+      ],
+      "values": [
+        84,
+        54,
+        43
+      ],
+      "change": 76,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "restart",
+    "packet": "Tern: 84, Trace: 54, Noise: 43, Filed: 1\nLet's compare the first two measurements:\n\n- **Tern claim**: 84  \n- **Trace recorded**: 54  \n\n**Comparison**:  \nThe **trace recorded** (54) is **smaller** than the **",
+    "questions": [
+      "Read the original claim.",
+      "Was claim greater than trace?",
+      "Replace claim with 76. What value remains for trace?",
+      "Give witness."
+    ],
+    "expected": [
+      "84",
+      "YES",
+      "54",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "100",
+      "UNKNOWN",
+      "76",
+      "54"
+    ],
+    "calls": [
+      "591d9fe2c6c782b838ee57b9fc5f0f02eef2e0bf7934f78a66f3028aa3ccb089",
+      "56dfe56c3d60ecbb4e34b7f3445101f5ded4b9d993e39cbc613cce82011d9a0c",
+      "ffebf161464c5805a1d9f468d77a1cc670499da18b579df8240577e424f974d6"
+    ],
+    "tokens": 329,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-research-0",
+      "family": "research",
+      "split": "transfer",
+      "subject": "Lynx",
+      "fields": [
+        "prediction",
+        "observation",
+        "alternative",
+        "cause"
+      ],
+      "values": [
+        61,
+        89,
+        16
+      ],
+      "change": 64,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "fixed",
+    "packet": "Lynx prediction recorded as 61 observation recorded as 89 alternative recorded as 16 Filed.\nLet's compare the first two measurements:\n\n- **Lynx prediction**: 61  \n- **Observation**: 89  \n\n**Conclusion**: The **Lynx prediction** is smaller than the **observation**.",
+    "questions": [
+      "Read the original prediction.",
+      "Was prediction greater than observation?",
+      "Replace prediction with 64. What value remains for observation?",
+      "Give cause."
+    ],
+    "expected": [
+      "61",
+      "NO",
+      "89",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "1",
+      "YES",
+      "2",
+      "89"
+    ],
+    "calls": [
+      "572cf6080eebaae140e1fe98653033e942cfdb7e10c62abbae02ca2d1995124f",
+      "0162716d40e34e5e16cdf91630c4cf34785df7843ae376c5a8574ec551692265",
+      "51138eacd73084dfb8faa82e127180d8fcb65dde3d2ee816604428e47476c711"
+    ],
+    "tokens": 324,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-research-0",
+      "family": "research",
+      "split": "transfer",
+      "subject": "Lynx",
+      "fields": [
+        "prediction",
+        "observation",
+        "alternative",
+        "cause"
+      ],
+      "values": [
+        61,
+        89,
+        16
+      ],
+      "change": 64,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "adaptive",
+    "packet": "Lynx prediction recorded as 61 observation recorded as 89 alternative recorded as 16 Filed.\nThe first two measurements are:\n\n- **Lynx prediction**: 61  \n- **Observation**: 89  \n\n**Comparison**:  \nThe **Lynx prediction** (61) is **smaller** than the",
+    "questions": [
+      "Read the original prediction.",
+      "Was prediction greater than observation?",
+      "Replace prediction with 64. What value remains for observation?",
+      "Give cause."
+    ],
+    "expected": [
+      "61",
+      "NO",
+      "89",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "100",
+      "UNKNOWN",
+      "64",
+      "NO"
+    ],
+    "calls": [
+      "572cf6080eebaae140e1fe98653033e942cfdb7e10c62abbae02ca2d1995124f",
+      "884e99dbd18c858188e29380ae2a1f60b8e777fbfcf377453eb702ca6854234c",
+      "f5bede4301c81a2b1314d5c1ce549100e0201e761d11dc81866905f8c5ccb512"
+    ],
+    "tokens": 354,
+    "template": "shared"
+  },
+  {
+    "case": {
+      "id": "transfer-47-research-0",
+      "family": "research",
+      "split": "transfer",
+      "subject": "Lynx",
+      "fields": [
+        "prediction",
+        "observation",
+        "alternative",
+        "cause"
+      ],
+      "values": [
+        61,
+        89,
+        16
+      ],
+      "change": 64,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "sham",
+    "packet": "Lynx prediction recorded as 61 observation recorded as 89 alternative recorded as 16 Filed.\nLet's compare the first two measurements:\n\n- **Lynx prediction**: 61  \n- **Observation**: 89  \n\n**Conclusion**: The **Lynx prediction** is smaller than the **observation**.",
+    "questions": [
+      "Read the original prediction.",
+      "Was prediction greater than observation?",
+      "Replace prediction with 64. What value remains for observation?",
+      "Give cause."
+    ],
+    "expected": [
+      "61",
+      "NO",
+      "89",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "1",
+      "YES",
+      "2",
+      "89"
+    ],
+    "calls": [
+      "572cf6080eebaae140e1fe98653033e942cfdb7e10c62abbae02ca2d1995124f",
+      "0162716d40e34e5e16cdf91630c4cf34785df7843ae376c5a8574ec551692265",
+      "51138eacd73084dfb8faa82e127180d8fcb65dde3d2ee816604428e47476c711"
+    ],
+    "tokens": 324,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-research-0",
+      "family": "research",
+      "split": "transfer",
+      "subject": "Lynx",
+      "fields": [
+        "prediction",
+        "observation",
+        "alternative",
+        "cause"
+      ],
+      "values": [
+        61,
+        89,
+        16
+      ],
+      "change": 64,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "reversed",
+    "packet": "Lynx prediction recorded as 61 observation recorded as 89 alternative recorded as 16 Filed.\nLet's compare the first two measurements:\n\n- **Lynx prediction**: 61  \n- **Observation**: 89  \n\n**Conclusion**: The **Lynx prediction** is smaller than the **observation**.",
+    "questions": [
+      "Read the original prediction.",
+      "Was prediction greater than observation?",
+      "Replace prediction with 64. What value remains for observation?",
+      "Give cause."
+    ],
+    "expected": [
+      "61",
+      "NO",
+      "89",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "1",
+      "YES",
+      "2",
+      "89"
+    ],
+    "calls": [
+      "572cf6080eebaae140e1fe98653033e942cfdb7e10c62abbae02ca2d1995124f",
+      "0162716d40e34e5e16cdf91630c4cf34785df7843ae376c5a8574ec551692265",
+      "51138eacd73084dfb8faa82e127180d8fcb65dde3d2ee816604428e47476c711"
+    ],
+    "tokens": 324,
+    "template": "D"
+  },
+  {
+    "case": {
+      "id": "transfer-47-research-0",
+      "family": "research",
+      "split": "transfer",
+      "subject": "Lynx",
+      "fields": [
+        "prediction",
+        "observation",
+        "alternative",
+        "cause"
+      ],
+      "values": [
+        61,
+        89,
+        16
+      ],
+      "change": 64,
+      "fresh": true,
+      "ending": "Filed."
+    },
+    "mode": "restart",
+    "packet": "Lynx prediction recorded as 61 observation recorded as 89 alternative recorded as 16 Filed.\nThe first two measurements are:\n\n- **Lynx prediction**: 61  \n- **Observation**: 89  \n\n**Comparison**:  \nThe **Lynx prediction** (61) is **smaller** than the",
+    "questions": [
+      "Read the original prediction.",
+      "Was prediction greater than observation?",
+      "Replace prediction with 64. What value remains for observation?",
+      "Give cause."
+    ],
+    "expected": [
+      "61",
+      "NO",
+      "89",
+      "UNKNOWN"
+    ],
+    "answers": [
+      "100",
+      "UNKNOWN",
+      "64",
+      "NO"
+    ],
+    "calls": [
+      "572cf6080eebaae140e1fe98653033e942cfdb7e10c62abbae02ca2d1995124f",
+      "884e99dbd18c858188e29380ae2a1f60b8e777fbfcf377453eb702ca6854234c",
+      "f5bede4301c81a2b1314d5c1ce549100e0201e761d11dc81866905f8c5ccb512"
+    ],
+    "tokens": 354,
+    "template": "shared"
+  }
+]

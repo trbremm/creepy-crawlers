@@ -1,0 +1,19 @@
+{
+  "prompt": "<|im_start|>system\nDescribe the code in one short instruction. Name each word and whether to copy X or Y. Include exceptions.<|im_end|>\n<|im_start|>user\nLearn a code. Each word selects X or Y. Use the latest verified examples. Answer with one digit.\nEarlier hypothesis: night: X=7 Y=3 → X   day: X=6 Y=1 → Y   day: X=2 Y=4 → X   night: X=8 Y=5 → Y   night: X=\nnight zul X=7 Y=3 -> 7\nday nif X=6 Y=1 -> 1\nday zul X=2 Y=4 -> 2\nnight vep X=8 Y=5 -> 8\nnight nif X=3 Y=6 -> 6\nday vep X=1 Y=7 -> 1\nnight zul X=4 Y=9 -> 4\nnight vep X=6 Y=2 -> 2\nday vep X=8 Y=9 -> 8\nnight vep X=3 Y=8 -> 8\nday nif X=9 Y=7 -> 7\nday vep X=4 Y=5 -> 4\n<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "result": {
+    "text": "night vep X=6 Y=2 → Y",
+    "timings": {
+      "cache_n": 52,
+      "prompt_n": 216,
+      "prompt_ms": 11130.141,
+      "prompt_per_token_ms": 51.52843055555555,
+      "prompt_per_second": 19.406762232392204,
+      "predicted_n": 12,
+      "predicted_ms": 1004.965,
+      "predicted_per_token_ms": 91.36045454545454,
+      "predicted_per_second": 10.945654823799833
+    },
+    "evaluated": 268,
+    "cached": 279
+  }
+}

@@ -1,0 +1,6 @@
+Pick the correct Python expression. Output only A, B or C.
+
+Return True only when every boolean in the nonempty tuple current is True, for any length.
+A. any(current)
+B. current == (True, True, True, True)
+C. all(current)

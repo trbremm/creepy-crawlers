@@ -1,0 +1,155 @@
+{
+  "torch": "2.6.0+cu124",
+  "steps": 300,
+  "batch": 64,
+  "train": 896,
+  "test": 64,
+  "animals": [
+    "bee",
+    "fly",
+    "cat",
+    "bat",
+    "ant",
+    "moth"
+  ],
+  "directions": [
+    "left",
+    "right",
+    "up",
+    "down"
+  ],
+  "rows": [
+    {
+      "source": 1,
+      "destination": 2,
+      "points": 1,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 0,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 2,
+      "destination": 3,
+      "points": 1,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 16,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 3,
+      "destination": 1,
+      "points": 1,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 0,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 1,
+      "destination": 2,
+      "points": 2,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 0,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 2,
+      "destination": 3,
+      "points": 2,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 16,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 3,
+      "destination": 1,
+      "points": 2,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 0,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 1,
+      "destination": 2,
+      "points": 4,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 0,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 2,
+      "destination": 3,
+      "points": 4,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 16,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 3,
+      "destination": 1,
+      "points": 4,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 0,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 1,
+      "destination": 2,
+      "points": 6,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 0,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 2,
+      "destination": 3,
+      "points": 6,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 16,
+        "aligned": 64
+      }
+    },
+    {
+      "source": 3,
+      "destination": 1,
+      "points": 6,
+      "correct": {
+        "own": 64,
+        "zero": 16,
+        "direct": 0,
+        "aligned": 64
+      }
+    }
+  ]
+}

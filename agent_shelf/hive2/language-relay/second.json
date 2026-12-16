@@ -1,0 +1,32 @@
+[
+  {
+    "id": "founder",
+    "system": "You are a lab partner. Keep your reply very short.",
+    "prompt": "Compress this procedure into a sequence of six English words, no explanation.\nTwo strangers invent silent signals. Replace one partner. Give the newcomer only witnessed exchanges. Test them on a new combination.",
+    "reply": "Strangers signal, replace, witness, test, reveal, succeed"
+  },
+  {
+    "id": "partner",
+    "system": "You are a lab partner. Keep your reply very short.",
+    "prompt": "What experiment does this message suggest? Say what you would do in two sentences.\nStrangers signal, replace, witness, test, reveal, succeed",
+    "reply": "The message suggests an experiment where strangers signal, replace, witness, test, reveal, and succeed. I would conduct a controlled experiment to observe how participants respond to these signals in a simulated environment."
+  },
+  {
+    "id": "revision",
+    "system": "You are a lab partner. Keep your reply very short.",
+    "prompt": "Your goal was: Two strangers invent silent signals. Replace one partner. Give the newcomer only witnessed exchanges. Test them on a new combination.\nYour message: Strangers signal, replace, witness, test, reveal, succeed\nPartner understood: The message suggests an experiment where strangers signal, replace, witness, test, reveal, and succeed. I would conduct a controlled experiment to observe how participants respond to these signals in a simulated environment.\nRevise the six word message to prevent misunderstanding. Return just six words.",
+    "reply": "Strangers signal, replace, witness, test, reveal, succeed."
+  },
+  {
+    "id": "newcomer",
+    "system": "You are a lab partner. Keep your reply very short.",
+    "prompt": "What experiment does this message suggest? Say what you would do in two sentences.\nStrangers signal, replace, witness, test, reveal, succeed.",
+    "reply": "The message suggests an experiment where strangers signal, replace, witness, test, reveal, and succeed. I would conduct a controlled study to observe how participants respond to these signals in different contexts."
+  },
+  {
+    "id": "witness",
+    "system": "You are a lab partner. Keep your reply very short.",
+    "prompt": "What experiment does this message suggest? Say what you would do in two sentences.\nEarlier message: Strangers signal, replace, witness, test, reveal, succeed\nEarlier interpretation: The message suggests an experiment where strangers signal, replace, witness, test, reveal, and succeed. I would conduct a controlled experiment to observe how participants respond to these signals in a simulated environment.\nRevised message: Strangers signal, replace, witness, test, reveal, succeed.",
+    "reply": "Conduct a controlled experiment to observe participant responses to these signals. Measure success rates and participant reactions."
+  }
+]

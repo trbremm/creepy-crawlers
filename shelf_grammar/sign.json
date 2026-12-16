@@ -1,0 +1,140 @@
+{
+  "types": {
+    "sign": [
+      "-1",
+      "0",
+      "1"
+    ],
+    "flag": [
+      "off",
+      "on"
+    ]
+  },
+  "inputs": {
+    "x": "sign",
+    "y": "sign"
+  },
+  "goal": "sign",
+  "parts": [
+    {
+      "id": "neg",
+      "args": [
+        "sign"
+      ],
+      "out": "sign",
+      "note": "Reverse the sign",
+      "table": [
+        "1",
+        "0",
+        "-1"
+      ]
+    },
+    {
+      "id": "times",
+      "args": [
+        "sign",
+        "sign"
+      ],
+      "out": "sign",
+      "note": "Multiply signs",
+      "table": [
+        "1",
+        "0",
+        "-1",
+        "0",
+        "0",
+        "0",
+        "-1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "choose",
+      "args": [
+        "flag",
+        "sign",
+        "sign"
+      ],
+      "out": "sign",
+      "note": "If flag on take first sign, else second",
+      "table": [
+        "-1",
+        "0",
+        "1",
+        "-1",
+        "0",
+        "1",
+        "-1",
+        "0",
+        "1",
+        "-1",
+        "-1",
+        "-1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "lit",
+      "args": [
+        "sign"
+      ],
+      "out": "flag",
+      "note": "On for either nonzero sign",
+      "table": [
+        "on",
+        "off",
+        "on"
+      ]
+    },
+    {
+      "id": "hold",
+      "args": [
+        "flag",
+        "flag"
+      ],
+      "out": "flag",
+      "states": 2,
+      "note": "Set then reset flags. Reset wins. Initially off.",
+      "table": [
+        [
+          "off",
+          0
+        ],
+        [
+          "off",
+          0
+        ],
+        [
+          "on",
+          1
+        ],
+        [
+          "off",
+          0
+        ],
+        [
+          "on",
+          1
+        ],
+        [
+          "off",
+          0
+        ],
+        [
+          "on",
+          1
+        ],
+        [
+          "off",
+          0
+        ]
+      ]
+    }
+  ]
+}

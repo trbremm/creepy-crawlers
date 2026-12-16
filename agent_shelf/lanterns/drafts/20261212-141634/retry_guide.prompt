@@ -1,0 +1,48 @@
+Write one Python function. Python only. No tests, comments, examples or explanation.
+
+board is a tuple of 4 to 9 booleans. Write solve(board) returning a shortest list of zero-based
+lantern indices to strike to light every lantern. Use breadth first search,
+avoid repeated states, and return None if impossible. A function strike(board, i)
+already exists and returns a NEW tuple after flipping i and its two neighbours
+with wraparound. Call it, do not implement it. A solved board returns [].
+Existing Python code:
+
+from collections import deque
+
+def solve(board):
+    if not board:
+        return []
+    
+    # Convert board to a tuple for immutability
+    board = tuple(board)
+    
+    # Check if board is already solved
+    if board == (True, True, True, True):
+        return []
+    
+    # Initialize BFS
+    queue = deque()
+    queue.append((board, []))
+    
+    # Visited set to track visited states
+    visited = set()
+    visited.add(board)
+    
+    while queue:
+        current, path = queue.popleft()
+        
+        # Check if current board is solved
+        if current == (True, True, True, True):
+            return path
+        
+        # Generate next states
+        for i in range(4):
+            new_board = strike(current, i)
+            if new_board not in visited:
+                visited.add(new_board)
+                queue.append((new_board, path + [i]))
+    
+    # If no solution found
+    return None
+
+Return a corrected function.

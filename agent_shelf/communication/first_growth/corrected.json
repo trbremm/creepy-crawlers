@@ -1,0 +1,102 @@
+{
+  "event": {
+    "question": "Before = 92. After = 31. What is moss? Reply with the number only.",
+    "answer": "31"
+  },
+  "restore": {
+    "id_slot": 0,
+    "filename": "context.bin",
+    "n_restored": 300,
+    "n_read": 34411924,
+    "timings": {
+      "restore_ms": 41.026
+    }
+  },
+  "arms": {
+    "inherited": {
+      "text": "31\n\nRule: Copy After directly, without subtraction.",
+      "timings": {
+        "cache_n": 433,
+        "prompt_n": 36,
+        "prompt_ms": 3373.092,
+        "prompt_per_token_ms": 93.697,
+        "prompt_per_second": 10.672700299902878,
+        "predicted_n": 13,
+        "predicted_ms": 1770.872,
+        "predicted_per_token_ms": 147.57266666666666,
+        "predicted_per_second": 6.776322625237736
+      },
+      "evaluated": 469,
+      "cached": 481,
+      "correct": false
+    },
+    "cold": {
+      "text": "12",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 74,
+        "prompt_ms": 5647.644,
+        "prompt_per_token_ms": 76.31951351351351,
+        "prompt_per_second": 13.102808888095637,
+        "predicted_n": 3,
+        "predicted_ms": 533.78,
+        "predicted_per_token_ms": 266.89,
+        "predicted_per_second": 3.746862003072427
+      },
+      "evaluated": 74,
+      "cached": 76,
+      "correct": false
+    },
+    "without_rule_turns": {
+      "text": "31\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 300,
+        "prompt_ms": 19697.268,
+        "prompt_per_token_ms": 65.65756,
+        "prompt_per_second": 15.230538570120487,
+        "predicted_n": 24,
+        "predicted_ms": 2321.1,
+        "predicted_per_token_ms": 100.91739130434782,
+        "predicted_per_second": 9.90909482572918
+      },
+      "evaluated": 300,
+      "cached": 323,
+      "correct": false
+    },
+    "examples_only": {
+      "text": "31",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 188,
+        "prompt_ms": 10342.349,
+        "prompt_per_token_ms": 55.01249468085106,
+        "prompt_per_second": 18.177688646940844,
+        "predicted_n": 3,
+        "predicted_ms": 284.529,
+        "predicted_per_token_ms": 142.2645,
+        "predicted_per_second": 7.029160472219001
+      },
+      "evaluated": 188,
+      "cached": 190,
+      "correct": true
+    },
+    "rebuilt": {
+      "text": "31\n\nRule: Copy After directly, without subtraction.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 469,
+        "prompt_ms": 27115.922,
+        "prompt_per_token_ms": 57.81646481876332,
+        "prompt_per_second": 17.296111118773688,
+        "predicted_n": 13,
+        "predicted_ms": 1274.496,
+        "predicted_per_token_ms": 106.20800000000001,
+        "predicted_per_second": 9.415486592347092
+      },
+      "evaluated": 469,
+      "cached": 481,
+      "correct": false
+    }
+  }
+}

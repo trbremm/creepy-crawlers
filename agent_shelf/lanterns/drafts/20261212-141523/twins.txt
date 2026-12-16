@@ -1,0 +1,16 @@
+```python
+def twins(maps, pair, delta, seams):
+    (pos1, pos2) = pair
+    new_pos1 = pos1
+    new_pos2 = pos2
+
+    # Move first beetle by delta
+    for _ in range(delta):
+        new_pos1 = walk(maps[0], new_pos1, 1)
+
+    # Move second beetle through mirrors
+    for _ in range(delta):
+        new_pos2 = walk(maps[1], new_pos2, 1)
+
+    return (new_pos1, new_pos2)
+```

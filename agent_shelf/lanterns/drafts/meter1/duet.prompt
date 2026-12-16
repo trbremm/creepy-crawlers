@@ -1,0 +1,7 @@
+Return only the missing Python expression, no prose.
+
+Fill the missing expression for the second beetle. Call walk on the second map and position with the delta returned by link(delta, seams).
+def twins(maps, pair, delta, seams):
+    a = walk(maps[0], pair[0], delta)
+    b = ___
+    return (a, b)

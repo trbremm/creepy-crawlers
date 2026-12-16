@@ -1,0 +1,85 @@
+{
+  "event": {
+    "question": "Before = 61. After = 89. What is moss? Reply with the number only.",
+    "answer": "89"
+  },
+  "restore": {
+    "id_slot": 0,
+    "filename": "context.bin",
+    "n_restored": 300,
+    "n_read": 34411924,
+    "timings": {
+      "restore_ms": 33.116
+    }
+  },
+  "arms": {
+    "inherited": {
+      "text": "28\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "timings": {
+        "cache_n": 300,
+        "prompt_n": 36,
+        "prompt_ms": 2048.903,
+        "prompt_per_token_ms": 56.91397222222221,
+        "prompt_per_second": 17.570377904664106,
+        "predicted_n": 24,
+        "predicted_ms": 2479.277,
+        "predicted_per_token_ms": 107.79465217391305,
+        "predicted_per_second": 9.276898063427362
+      },
+      "evaluated": 336,
+      "cached": 359,
+      "correct": false
+    },
+    "cold": {
+      "text": "47\n\nRule: To find the number between Before and After, subtract the Before number from the After number.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 74,
+        "prompt_ms": 4001.949,
+        "prompt_per_token_ms": 54.08039189189189,
+        "prompt_per_second": 18.490990264993382,
+        "predicted_n": 24,
+        "predicted_ms": 3974.191,
+        "predicted_per_token_ms": 172.79091304347824,
+        "predicted_per_second": 5.787341373376368
+      },
+      "evaluated": 74,
+      "cached": 97,
+      "correct": false
+    },
+    "rebuilt": {
+      "text": "28\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 336,
+        "prompt_ms": 22906.264,
+        "prompt_per_token_ms": 68.17340476190476,
+        "prompt_per_second": 14.668476710126104,
+        "predicted_n": 24,
+        "predicted_ms": 4882.308,
+        "predicted_per_token_ms": 212.2742608695652,
+        "predicted_per_second": 4.710886736355019
+      },
+      "evaluated": 336,
+      "cached": 359,
+      "correct": false
+    },
+    "without_rule_turns": {
+      "text": "28\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 216,
+        "prompt_ms": 12192.032,
+        "prompt_per_token_ms": 56.44459259259259,
+        "prompt_per_second": 17.716488933099914,
+        "predicted_n": 24,
+        "predicted_ms": 3182.092,
+        "predicted_per_token_ms": 138.35182608695652,
+        "predicted_per_second": 7.227949411896325
+      },
+      "evaluated": 216,
+      "cached": 239,
+      "correct": false
+    }
+  }
+}

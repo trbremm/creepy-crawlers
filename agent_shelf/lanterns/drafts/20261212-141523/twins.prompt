@@ -1,0 +1,9 @@
+Write one Python function. Python only. No tests, comments, examples or explanation.
+
+Write only def twins(maps, pair, delta, seams): for a Python game.
+maps contains two grids. pair contains two positions. Return a tuple of their two
+new positions. The first beetle moves by delta. The second beetle moves by delta
+passed through the given number of mirrors. Each acts independently, even if
+the other is stuck. Use these functions already provided. Do not define them.
+walk(grid, pos, delta) returns one new position or the old position if blocked.
+link(delta, seams) returns a delta after passing through the mirrors.

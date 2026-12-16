@@ -1,0 +1,5 @@
+{
+  "initial": ["choose",["hold",["lit","x"],["lit","y"]],["times","x","y"],["neg","y"]],
+  "follow": ["path",["hear","first","needs"],["hear","second","needs"]],
+  "sign": ["choose",["hold",["lit","y"],["lit",["times","x","y"]]],["neg","x"],"x"]
+}

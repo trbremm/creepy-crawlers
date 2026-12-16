@@ -1,0 +1,19 @@
+[
+  {
+    "id": "ARCH-001", "revision": "518229e299b37e53fb0d5237b94d5d95d15d1ff1 plus local sources",
+    "question": "Which checks should follow a change to volumes/relations.py?",
+    "prediction": "The same-stem suite imports relations directly. Filenames may miss a consumer.",
+    "failure": "Nine reachable unittest suites, two documented suites, no standalone checks in v1. A conditional robot_live import fans out through artifacts.",
+    "evidence": ["architect/replay.json", "volumes/RELATIONS.md", "log/2026-12-14/1008-project-architect-predicts-volume-test-consumers.md"],
+    "decision": "Keep all candidates, flag check scripts and rank positive parent-thread calls first. Registration in robot.PARTS does not prove execution.",
+    "reopen": "Change a genome to request relation or trace child interpreters and repeat."
+  },
+  {
+    "id": "ARCH-002", "revision": "518229e2 plus local sources",
+    "question": "Does a package-only index find volumes/check_engine.py from volumes/engine.py?",
+    "failure": "No. A script can resolve a bare import beside itself.",
+    "evidence": ["python -B -S volumes/check_engine.py", "12 passed", "log/2026-12-14/1008-project-architect-predicts-volume-test-consumers.md"],
+    "decision": "Return possible sibling imports separately. Inspect working directory and sys.path.",
+    "reopen": "When another package or path injection provides the same name."
+  }
+]

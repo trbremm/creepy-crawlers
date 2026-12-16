@@ -1,0 +1,23 @@
+Independent code reviewer. Identify one concrete failing input and explain the bug in two sentences. No implementation.
+
+board is a tuple of 4 to 9 booleans. Write draw(board) returning a compact two-line ASCII map.
+On the first line show each lit lantern as (*) and each dark one as (.)
+joined by hyphens. On the second line center each 1-based number below its
+lantern. For (True,False,True,False) return '(*)-(.)-(*)-(.)\n 1   2   3   4'.
+Existing Python code:
+
+def draw(board):
+    line1 = []
+    for i, lit in enumerate(board):
+        if lit:
+            line1.append("(*)")
+        else:
+            line1.append("(.)")
+    line1 = "-".join(line1)
+    
+    line2 = []
+    for i, lit in enumerate(board):
+        line2.append(str(i + 1))
+    line2 = " ".join(line2)
+    
+    return f"{line1}\n{line2}"

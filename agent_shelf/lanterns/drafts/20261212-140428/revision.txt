@@ -1,0 +1,20 @@
+Sure! Here's the revised code that handles all indices using modulo arithmetic and avoids `if` statements:
+
+```python
+def strike(board, i):
+    new_board = list(board)
+    left = (i - 1) % len(board)
+    right = (i + 1) % len(board)
+    new_board[i] = not new_board[i]
+    new_board[left] = not new_board[left]
+    new_board[right] = not new_board[right]
+    return tuple(new_board)
+```
+
+### Explanation:
+- `left = (i - 1) % len(board)` ensures we wrap around to the end of the board if `i` is 0.
+- `right = (i + 1) % len(board)` ensures we wrap around to the beginning of the board if `i` is the last index.
+- All three positions (`i`, `left`, and `right`) are flipped.
+- The rest of the board remains unchanged.
+
+This version

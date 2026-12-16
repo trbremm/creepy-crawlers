@@ -1,0 +1,33 @@
+{
+  "goal": "Keep a help request pending after amber signals a problem. Blue means it is solved. A solution wins if both arrive.",
+  "raw": "{\"genes\": [{\"id\": \"cell\", \"part\": \"memory\", \"inputs\": {\"set\": \"@amber\", \"clear\": \"@blue\"}}], \"outputs\": {\"pending\": \"cell.reverse\"}}",
+  "own": {
+    "passed": 64,
+    "total": 64,
+    "first_failure": null
+  },
+  "swapped": {
+    "passed": 8,
+    "total": 64,
+    "first_failure": {
+      "history": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "tick": 2,
+      "expected": true,
+      "actual": false
+    }
+  },
+  "verification": "scalar | 1 cases, 4 ticks, 4 explicit checks, exact replay"
+}

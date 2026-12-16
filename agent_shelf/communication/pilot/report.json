@@ -1,0 +1,1932 @@
+{
+  "groups": {
+    "dev/all/A": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 0.25,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "tokens": 527,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.0056925996204933585,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/timing/A": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 171,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/all/B": {
+      "n": 3,
+      "correct": 4,
+      "accuracy": 0.3333333333333333,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "tokens": 471,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.008492569002123142,
+      "gains": 2,
+      "losses": 1
+    },
+    "dev/timing/B": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 164,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.006097560975609756,
+      "gains": 1,
+      "losses": 0
+    },
+    "dev/all/C": {
+      "n": 3,
+      "correct": 5,
+      "accuracy": 0.4166666666666667,
+      "all_numbers_visible": 2,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "tokens": 680,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.007352941176470588,
+      "gains": 4,
+      "losses": 2
+    },
+    "dev/timing/C": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 227,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.004405286343612335,
+      "gains": 1,
+      "losses": 0
+    },
+    "dev/all/D": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.16666666666666666,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "tokens": 864,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.0023148148148148147,
+      "gains": 1,
+      "losses": 2
+    },
+    "dev/timing/D": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 298,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.003355704697986577,
+      "gains": 1,
+      "losses": 0
+    },
+    "dev/all/raw": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.08333333333333333,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "tokens": 287,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.003484320557491289,
+      "gains": 1,
+      "losses": 3
+    },
+    "dev/timing/raw": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "tokens": 94,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.010638297872340425,
+      "gains": 1,
+      "losses": 0
+    },
+    "dev/all/exact": {
+      "n": 3,
+      "correct": 4,
+      "accuracy": 0.3333333333333333,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "tokens": 280,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.014285714285714285,
+      "gains": 1,
+      "losses": 0
+    },
+    "dev/timing/exact": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 94,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/all/duplicate": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 0.25,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "tokens": 691,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.004341534008683068,
+      "gains": 1,
+      "losses": 1
+    },
+    "dev/timing/duplicate": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 229,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/all/shared": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 937,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 3
+    },
+    "dev/timing/shared": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 315,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/review/A": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 183,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.01092896174863388,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/review/B": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "tokens": 156,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.01282051282051282,
+      "gains": 1,
+      "losses": 1
+    },
+    "dev/review/C": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "tokens": 228,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0043859649122807015,
+      "gains": 1,
+      "losses": 2
+    },
+    "dev/review/D": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 276,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0036231884057971015,
+      "gains": 0,
+      "losses": 1
+    },
+    "dev/review/raw": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 97,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 2
+    },
+    "dev/review/exact": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 93,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.021505376344086023,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/review/duplicate": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 228,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0043859649122807015,
+      "gains": 0,
+      "losses": 1
+    },
+    "dev/review/shared": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 312,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 2
+    },
+    "dev/research/A": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "tokens": 173,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.005780346820809248,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/research/B": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "tokens": 151,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.006622516556291391,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev/research/C": {
+      "n": 1,
+      "correct": 3,
+      "accuracy": 0.75,
+      "all_numbers_visible": 0,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "tokens": 225,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.013333333333333334,
+      "gains": 2,
+      "losses": 0
+    },
+    "dev/research/D": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 290,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    },
+    "dev/research/raw": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 96,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    },
+    "dev/research/exact": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 93,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.021505376344086023,
+      "gains": 1,
+      "losses": 0
+    },
+    "dev/research/duplicate": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 234,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.008547008547008548,
+      "gains": 1,
+      "losses": 0
+    },
+    "dev/research/shared": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 310,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    },
+    "validation/all/A": {
+      "n": 3,
+      "correct": 4,
+      "accuracy": 0.3333333333333333,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "tokens": 511,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.007827788649706457,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/timing/A": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 171,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/all/B": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.16666666666666666,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 474,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.004219409282700422,
+      "gains": 0,
+      "losses": 2
+    },
+    "validation/timing/B": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 164,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/all/C": {
+      "n": 3,
+      "correct": 5,
+      "accuracy": 0.4166666666666667,
+      "all_numbers_visible": 2,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "tokens": 679,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.007363770250368188,
+      "gains": 3,
+      "losses": 2
+    },
+    "validation/timing/C": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 226,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.008849557522123894,
+      "gains": 2,
+      "losses": 0
+    },
+    "validation/all/D": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 0.25,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "tokens": 873,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.003436426116838488,
+      "gains": 1,
+      "losses": 2
+    },
+    "validation/timing/D": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 300,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/all/raw": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 0.25,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "tokens": 290,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.010344827586206896,
+      "gains": 1,
+      "losses": 2
+    },
+    "validation/timing/raw": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 98,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/all/exact": {
+      "n": 3,
+      "correct": 4,
+      "accuracy": 0.3333333333333333,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "tokens": 281,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.014234875444839857,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/timing/exact": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 94,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/all/duplicate": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 0.25,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "tokens": 687,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.004366812227074236,
+      "gains": 0,
+      "losses": 1
+    },
+    "validation/timing/duplicate": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 229,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/all/shared": {
+      "n": 3,
+      "correct": 4,
+      "accuracy": 0.3333333333333333,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "tokens": 945,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.004232804232804233,
+      "gains": 1,
+      "losses": 1
+    },
+    "validation/timing/shared": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 314,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/review/A": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 170,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.011764705882352941,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/review/B": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 155,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.012903225806451613,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/review/C": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 0,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 224,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.008928571428571428,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/review/D": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 283,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.007067137809187279,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/review/raw": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 95,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.021052631578947368,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/review/exact": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 94,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.02127659574468085,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/review/duplicate": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 224,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.004464285714285714,
+      "gains": 0,
+      "losses": 1
+    },
+    "validation/review/shared": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 312,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.003205128205128205,
+      "gains": 0,
+      "losses": 1
+    },
+    "validation/research/A": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 170,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.011764705882352941,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/research/B": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 155,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 2
+    },
+    "validation/research/C": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "tokens": 229,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.004366812227074236,
+      "gains": 1,
+      "losses": 2
+    },
+    "validation/research/D": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "tokens": 290,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0034482758620689655,
+      "gains": 1,
+      "losses": 2
+    },
+    "validation/research/raw": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "tokens": 97,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.010309278350515464,
+      "gains": 1,
+      "losses": 2
+    },
+    "validation/research/exact": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 93,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.021505376344086023,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/research/duplicate": {
+      "n": 1,
+      "correct": 2,
+      "accuracy": 0.5,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 234,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.008547008547008548,
+      "gains": 0,
+      "losses": 0
+    },
+    "validation/research/shared": {
+      "n": 1,
+      "correct": 3,
+      "accuracy": 0.75,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "tokens": 319,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.009404388714733543,
+      "gains": 1,
+      "losses": 0
+    },
+    "transfer/all/A": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.16666666666666666,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "tokens": 565,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.0035398230088495575,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/timing/A": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 195,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/all/B": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.16666666666666666,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "tokens": 505,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.0039603960396039604,
+      "gains": 1,
+      "losses": 1
+    },
+    "transfer/timing/B": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "tokens": 163,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.006134969325153374,
+      "gains": 1,
+      "losses": 0
+    },
+    "transfer/all/C": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.16666666666666666,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "tokens": 711,
+      "both_values": 0,
+      "calls": 6,
+      "per_cost": 0.0028129395218002813,
+      "gains": 2,
+      "losses": 2
+    },
+    "transfer/timing/C": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "tokens": 237,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.004219409282700422,
+      "gains": 1,
+      "losses": 0
+    },
+    "transfer/all/D": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 958,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 2
+    },
+    "transfer/timing/D": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 305,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/all/raw": {
+      "n": 3,
+      "correct": 4,
+      "accuracy": 0.3333333333333333,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "tokens": 315,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.012698412698412698,
+      "gains": 4,
+      "losses": 2
+    },
+    "transfer/timing/raw": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 105,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/all/exact": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.16666666666666666,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "tokens": 287,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.006968641114982578,
+      "gains": 1,
+      "losses": 1
+    },
+    "transfer/timing/exact": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 96,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.010416666666666666,
+      "gains": 1,
+      "losses": 0
+    },
+    "transfer/all/duplicate": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.16666666666666666,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "tokens": 806,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.0024813895781637717,
+      "gains": 1,
+      "losses": 1
+    },
+    "transfer/timing/duplicate": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 255,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/all/shared": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.08333333333333333,
+      "all_numbers_visible": 3,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "tokens": 1049,
+      "both_values": 0,
+      "calls": 9,
+      "per_cost": 0.0009532888465204957,
+      "gains": 1,
+      "losses": 2
+    },
+    "transfer/timing/shared": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 339,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/review/A": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 186,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.005376344086021506,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/review/B": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 167,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.005988023952095809,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/review/C": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 0,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 235,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    },
+    "transfer/review/D": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 329,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    },
+    "transfer/review/raw": {
+      "n": 1,
+      "correct": 3,
+      "accuracy": 0.75,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "tokens": 104,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.028846153846153848,
+      "gains": 3,
+      "losses": 1
+    },
+    "transfer/review/exact": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 96,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.010416666666666666,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/review/duplicate": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 276,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0036231884057971015,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/review/shared": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "tokens": 356,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0028089887640449437,
+      "gains": 1,
+      "losses": 1
+    },
+    "transfer/research/A": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "tokens": 184,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.005434782608695652,
+      "gains": 0,
+      "losses": 0
+    },
+    "transfer/research/B": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 175,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    },
+    "transfer/research/C": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 0,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 239,
+      "both_values": 0,
+      "calls": 2,
+      "per_cost": 0.0041841004184100415,
+      "gains": 1,
+      "losses": 1
+    },
+    "transfer/research/D": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 324,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    },
+    "transfer/research/raw": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 106,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.009433962264150943,
+      "gains": 1,
+      "losses": 1
+    },
+    "transfer/research/exact": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 95,
+      "both_values": 0,
+      "calls": 1,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    },
+    "transfer/research/duplicate": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 0.25,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "tokens": 275,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0036363636363636364,
+      "gains": 1,
+      "losses": 1
+    },
+    "transfer/research/shared": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "all_numbers_visible": 1,
+      "recoveries": 0,
+      "recovery_net": 0,
+      "by_question": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 354,
+      "both_values": 0,
+      "calls": 3,
+      "per_cost": 0.0,
+      "gains": 0,
+      "losses": 1
+    }
+  },
+  "actual_calls": 125,
+  "logical_calls": 153,
+  "logical_cost": 14673,
+  "actual_tokens": 12855,
+  "models": [
+    "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"
+  ],
+  "records": 72
+}

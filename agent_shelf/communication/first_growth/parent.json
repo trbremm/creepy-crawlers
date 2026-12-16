@@ -1,0 +1,77 @@
+{
+  "event": {
+    "question": "Before = 61. After = 89. What is moss? Reply with the number only.",
+    "answer": "89"
+  },
+  "restore": null,
+  "arms": {
+    "inherited": {
+      "text": "28\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "timings": {
+        "cache_n": 300,
+        "prompt_n": 36,
+        "prompt_ms": 1951.283,
+        "prompt_per_token_ms": 54.202305555555554,
+        "prompt_per_second": 18.449399702657175,
+        "predicted_n": 24,
+        "predicted_ms": 2068.095,
+        "predicted_per_token_ms": 89.91717391304347,
+        "predicted_per_second": 11.1213459729848
+      },
+      "evaluated": 336,
+      "cached": 359,
+      "correct": false
+    },
+    "cold": {
+      "text": "47\n\nRule: To find the number between Before and After, subtract the Before number from the After number.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 74,
+        "prompt_ms": 3601.357,
+        "prompt_per_token_ms": 48.666986486486486,
+        "prompt_per_second": 20.54781017266547,
+        "predicted_n": 24,
+        "predicted_ms": 1904.074,
+        "predicted_per_token_ms": 82.78582608695652,
+        "predicted_per_second": 12.079362461753062
+      },
+      "evaluated": 74,
+      "cached": 97,
+      "correct": false
+    },
+    "rebuilt": {
+      "text": "28\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 336,
+        "prompt_ms": 17384.942,
+        "prompt_per_token_ms": 51.740898809523806,
+        "prompt_per_second": 19.32707051884326,
+        "predicted_n": 24,
+        "predicted_ms": 3179.56,
+        "predicted_per_token_ms": 138.24173913043478,
+        "predicted_per_second": 7.233705292556203
+      },
+      "evaluated": 336,
+      "cached": 359,
+      "correct": false
+    },
+    "without_rule_turns": {
+      "text": "28\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 216,
+        "prompt_ms": 10130.202,
+        "prompt_per_token_ms": 46.89908333333333,
+        "prompt_per_second": 21.322378369157892,
+        "predicted_n": 24,
+        "predicted_ms": 2085.876,
+        "predicted_per_token_ms": 90.69026086956522,
+        "predicted_per_second": 11.026542325622424
+      },
+      "evaluated": 216,
+      "cached": 239,
+      "correct": false
+    }
+  }
+}

@@ -1,0 +1,25 @@
+```python
+from collections import deque
+
+def solve(board):
+    if not board:
+        return []
+    
+    board = tuple(board)
+    if board == (True, True, True, True):
+        return []
+    
+    queue = deque([(board, [])])
+    visited = set([board])
+    
+    while queue:
+        current, path = queue.popleft()
+        
+        for i in range(4):
+            new_board = strike(current, i)
+            if new_board not in visited:
+                visited.add(new_board)
+                queue.append((new_board, path + [i]))
+    
+    return None
+```

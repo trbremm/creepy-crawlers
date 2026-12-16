@@ -1,0 +1,21 @@
+"""Build a standalone viewer from measured rows, no model or network at playback."""
+import json
+from single import HOME
+from ladder import messages, CUBE
+
+
+def build():
+    report = json.loads((HOME/"report.json").read_text())
+    rows = json.loads((HOME/"ladder1/raw.json").read_text())["records"]
+    d = {}
+    for i, (seq, r) in enumerate(report["ladder"].items()):
+        if seq == "reset":
+            continue
+        d[seq] = dict(hit=r["hits"], z=r["logit"], b=r["contrast"]["B"], c=r["contrast"]["C"],
+                      text=[messages(seq,x) for x in CUBE], raw=rows[i*8:i*8+8])
+    template = (HOME/"viewer.html.in").read_text(encoding="utf-8")
+    (HOME/"Context.html").write_text(template.replace("/*DATA*/",json.dumps(d)),encoding="utf-8")
+
+
+if __name__ == "__main__":
+    build()

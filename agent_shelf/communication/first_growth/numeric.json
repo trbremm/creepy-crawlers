@@ -1,0 +1,34 @@
+{
+  "event": {
+    "question": "Before = 92. After = 31. What is moss? Reply with the number only.",
+    "answer": "31"
+  },
+  "restore": {
+    "id_slot": 0,
+    "filename": "context.bin",
+    "n_restored": 431,
+    "n_read": 49438148,
+    "timings": {
+      "restore_ms": 28.909
+    }
+  },
+  "arms": {
+    "inherited": {
+      "text": "61\n\nRule: To find the difference between Before and After, subtract the smaller number from the larger one.",
+      "timings": {
+        "cache_n": 431,
+        "prompt_n": 36,
+        "prompt_ms": 3524.918,
+        "prompt_per_token_ms": 97.9143888888889,
+        "prompt_per_second": 10.213003536536169,
+        "predicted_n": 24,
+        "predicted_ms": 9374.59,
+        "predicted_per_token_ms": 407.5908695652174,
+        "predicted_per_second": 2.453440630470239
+      },
+      "evaluated": 467,
+      "cached": 490,
+      "correct": false
+    }
+  }
+}

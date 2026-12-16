@@ -1,0 +1,211 @@
+{
+  "initial": [
+    {
+      "name": "Mira",
+      "trade": "Warden",
+      "charm": "Shell",
+      "arts": [
+        5,
+        2,
+        2
+      ],
+      "hp": 12,
+      "level": 1,
+      "xp": 0,
+      "upgrades": []
+    },
+    {
+      "name": "Orin",
+      "trade": "Warden",
+      "charm": "Reed",
+      "arts": [
+        4,
+        2,
+        3
+      ],
+      "hp": 12,
+      "level": 1,
+      "xp": 0,
+      "upgrades": []
+    },
+    {
+      "name": "Fen",
+      "trade": "Warden",
+      "charm": "Reed",
+      "arts": [
+        4,
+        2,
+        3
+      ],
+      "hp": 12,
+      "level": 1,
+      "xp": 0,
+      "upgrades": []
+    }
+  ],
+  "party": [
+    {
+      "name": "Mira",
+      "trade": "Warden",
+      "charm": "Shell",
+      "arts": [
+        7,
+        2,
+        4
+      ],
+      "hp": 2,
+      "level": 3,
+      "xp": 6,
+      "upgrades": [
+        "Stone",
+        "Song"
+      ]
+    },
+    {
+      "name": "Orin",
+      "trade": "Warden",
+      "charm": "Reed",
+      "arts": [
+        4,
+        4,
+        5
+      ],
+      "hp": 2,
+      "level": 3,
+      "xp": 6,
+      "upgrades": [
+        "Sight",
+        "Song"
+      ]
+    },
+    {
+      "name": "Fen",
+      "trade": "Warden",
+      "charm": "Reed",
+      "arts": [
+        4,
+        2,
+        7
+      ],
+      "hp": 2,
+      "level": 3,
+      "xp": 6,
+      "upgrades": [
+        "Song",
+        "Song"
+      ]
+    }
+  ],
+  "bag": [
+    "salve",
+    "Tide seal",
+    "prism",
+    "Stone seal",
+    "salve",
+    "Dawn seal"
+  ],
+  "won": true,
+  "rounds": 13,
+  "events": [
+    "\nFlint expedition register. Mira, a ferry pilot, Orin, a village nurse, Fen, a lamp maker. Fill your sheet. Pick a calling. Each grants +2 to one art.",
+    "  Mira — Warden +2 Stone",
+    "  Orin — Warden +2 Stone",
+    "  Fen — Warden +2 Stone",
+    "\nChoose your personal relic. Arts in order Stone, Sight, Song.",
+    "  Orin — Reed +1 Song",
+    "  Fen — Reed +1 Song",
+    "  Mira — Shell +1 Stone",
+    "\nDepth 1. Majority decides. Salve heals everyone by 3. Prism adds 2 power each round.",
+    "  Fen — Sluice of teeth weak to Stone resistance 10 yields salve",
+    "  Mira — Ink maze weak to Sight resistance 12 yields prism",
+    "  Orin — Sluice of teeth weak to Stone resistance 10 yields salve",
+    "\nSluice of teeth. Resistance 10. Weak to Stone. Unbroken curse costs everyone 2 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Mira — Stone 7 power",
+    "  Orin — Song 3 power",
+    "  Fen — Song 3 power",
+    "  Power 13 + harmony 2. Resistance left 0. Harm each 0.",
+    "  Recovered salve. Everyone earns 1 XP.",
+    "\nChoir of drowned names. Resistance 15. Weak to Song. Unbroken curse costs everyone 2 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Orin — Song 5 power",
+    "  Fen — Song 5 power",
+    "  Mira — Song 4 power",
+    "  Power 14 + harmony 0. Resistance left 1. Harm each 2.",
+    "\nChoir of drowned names. Resistance 1. Weak to Song. Unbroken curse costs everyone 2 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Fen — Song 5 power",
+    "  Mira — Song 4 power",
+    "  Orin — Song 5 power",
+    "  Power 14 + harmony 0. Resistance left 0. Harm each 0.",
+    "  Recovered Tide seal. Everyone earns 1 XP.",
+    "\nTraining earned. Choose your growth. Arts in order Stone, Sight, Song.",
+    "  Mira — +2 Stone",
+    "  Orin — +2 Sight",
+    "  Fen — +2 Song",
+    "\nDepth 2. Majority decides. Salve heals everyone by 3. Prism adds 2 power each round.",
+    "  Orin — Glass choir weak to Song resistance 20 yields prism",
+    "  Fen — Glass choir weak to Song resistance 20 yields prism",
+    "  Mira — Blind clock weak to Sight resistance 18 yields salve",
+    "\nGlass choir. Resistance 20. Weak to Song. Unbroken curse costs everyone 3 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Fen — Ward everyone against 2 harm",
+    "  Mira — Song 4 power",
+    "  Orin — Song 5 power",
+    "  Power 9 + harmony 0. Resistance left 11. Harm each 1.",
+    "\nGlass choir. Resistance 11. Weak to Song. Unbroken curse costs everyone 3 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Mira — Ward everyone against 2 harm",
+    "  Orin — Song 5 power",
+    "  Fen — Song 7 power",
+    "  Power 12 + harmony 0. Resistance left 0. Harm each 0.",
+    "  Recovered prism. Everyone earns 1 XP.",
+    "\nSalt colossus. Resistance 23. Weak to Stone. Unbroken curse costs everyone 3 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Orin — Ward everyone against 2 harm",
+    "  Fen — Song 5 power",
+    "  Mira — Sight 2 power",
+    "  Power 9 + harmony 2. Resistance left 12. Harm each 1.",
+    "\nSalt colossus. Resistance 12. Weak to Stone. Unbroken curse costs everyone 3 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Fen — Ward everyone against 2 harm",
+    "  Mira — Song 2 power",
+    "  Orin — Song 3 power",
+    "  Power 7 + harmony 0. Resistance left 5. Harm each 1.",
+    "\nSalt colossus. Resistance 5. Weak to Stone. Unbroken curse costs everyone 3 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Mira — Stone 9 power",
+    "  Orin — Song 3 power",
+    "  Fen — Song 5 power",
+    "  Power 19 + harmony 2. Resistance left 0. Harm each 0.",
+    "  Recovered Stone seal. Everyone earns 1 XP.",
+    "\nTraining earned. Choose your growth. Arts in order Stone, Sight, Song.",
+    "  Orin — +2 Song",
+    "  Fen — +2 Song",
+    "  Mira — +2 Song",
+    "\nLast time the Well left us 5 HP. Two wards and only Song against Undertow left 7 resistance when we fell. We need to survive and combine different arts.\nDepth 3. Majority decides. Salve heals everyone by 3. Prism adds 2 power each round.",
+    "  Fen — Stone lung weak to Stone resistance 25 yields salve",
+    "  Mira — Whispering well weak to Song resistance 28 yields prism",
+    "  Orin — Stone lung weak to Stone resistance 25 yields salve",
+    "\nLast time the Well left us 5 HP. Two wards and only Song against Undertow left 7 resistance when we fell. We need to survive and combine different arts.\nStone lung. Resistance 25. Weak to Stone. Unbroken curse costs everyone 4 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Mira — Ward everyone against 2 harm",
+    "  Orin — Song 5 power",
+    "  Fen — Song 7 power",
+    "  Power 14 + harmony 0. Resistance left 11. Harm each 2.",
+    "\nLast time the Well left us 5 HP. Two wards and only Song against Undertow left 7 resistance when we fell. We need to survive and combine different arts.\nStone lung. Resistance 11. Weak to Stone. Unbroken curse costs everyone 4 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Orin — Ward everyone against 2 harm",
+    "  Fen — Song 7 power",
+    "  Mira — Sight 2 power",
+    "  Power 11 + harmony 2. Resistance left 0. Harm each 0.",
+    "  Recovered salve. Everyone earns 1 XP.",
+    "\nLast time the Well left us 5 HP. Two wards and only Song against Undertow left 7 resistance when we fell. We need to survive and combine different arts.\nUndertow. Resistance 36. Weak to Sight. Unbroken curse costs everyone 5 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Fen — Ward everyone against 2 harm",
+    "  Mira — Song 4 power",
+    "  Orin — Sight 6 power",
+    "  Power 12 + harmony 2. Resistance left 22. Harm each 3.",
+    "\nLast time the Well left us 5 HP. Two wards and only Song against Undertow left 7 resistance when we fell. We need to survive and combine different arts.\nUndertow. Resistance 22. Weak to Sight. Unbroken curse costs everyone 5 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Mira — Ward everyone against 2 harm",
+    "  Orin — Song 5 power",
+    "  Fen — Song 7 power",
+    "  Power 14 + harmony 0. Resistance left 8. Harm each 3.",
+    "\nLast time the Well left us 5 HP. Two wards and only Song against Undertow left 7 resistance when we fell. We need to survive and combine different arts.\nUndertow. Resistance 8. Weak to Sight. Unbroken curse costs everyone 5 HP after this round. Different arts combine for +2 each beyond the first. Arts in order Stone, Sight, Song.",
+    "  Orin — Ward everyone against 2 harm",
+    "  Fen — Song 7 power",
+    "  Mira — Sight 4 power",
+    "  Power 13 + harmony 2. Resistance left 0. Harm each 0.",
+    "  Recovered Dawn seal. Everyone earns 1 XP.",
+    "Three seals turn in the lock. The archivists follow the party up to Flint Quay."
+  ]
+}

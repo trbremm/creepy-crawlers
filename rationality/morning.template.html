@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who earned the next flash? · Cognition notebook</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 "Alegreya Sans",system-ui,sans-serif}
+main{width:min(1190px,93%);margin:18px auto 60px}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(32px,4vw,48px);margin:.25em 0}
+h2{font-size:30px;margin:1em 0 .45em}
+h3{font-size:24px}
+p{max-width:70ch;margin:.55em 0 1em}
+.tag,small,.sub{color:var(--dim)}a{color:var(--acc)}
+.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;align-items:start}
+section{position:sticky;top:10px;background:var(--panel);padding:clamp(12px,1.6vw,24px);border:1px solid var(--line);border-radius:10px}
+button,select{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:7px 10px;cursor:pointer;font:inherit;font-size:15px}
+button[aria-pressed=true],button:hover{background:var(--ink);color:var(--bg)}
+input{accent-color:var(--acc);width:100%;margin:12px 0}
+.flex{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.apart{justify-content:space-between}
+output{color:var(--acc);font-weight:bold}
+.plot{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:10px 0}
+.plot div{grid-column:1/-1;background:var(--line);height:7px}
+i{display:block;height:100%;background:var(--acc)}.plot b{font:15px monospace;align-self:center}
+article{padding:18px 0;border-top:1px solid var(--line)}
+section p{font-size:15px;margin:.6em 0}
+svg#beats{width:100%;display:block}
+#strip{margin:10px 0;border-radius:6px;overflow:hidden}
+#answer{color:var(--acc)}
+code{font-size:14px;overflow-wrap:anywhere}summary{cursor:pointer}footer{margin-top:30px;font-size:14px}
+@media(max-width:850px){.layout{display:block}section{position:static;margin-bottom:18px}}
+@media(max-height:730px){section{position:static}}
+</style>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<main>
+<a href="rhythm.html">Fly the two-lamp toy</a>
+<div class="tag">Creepy Crawlers &nbsp; / &nbsp; Committee notebook &nbsp; / &nbsp; 13 Dec 2026</div>
+<h1>Who earned the next flash?</h1>
+<p>A lamp to the left flashes five times. A second lamp, 120° away, flashes just once. Can it borrow the first lamp’s reputation?</p>
+<div class="layout"><section>
+<div class="flex apart"><small>Rhythm fly &nbsp; · &nbsp; fixed head replay</small><select aria-label="Cadence checkpoint" id="seed"><option value="0">Seed 1</option><option value="1">Seed 2</option><option value="2">Seed 3</option></select></div>
+<div id="strip" class="pyro-plate"><svg class="pyro" viewBox="0 0 660 136" role="img" aria-label="Two flash histories with opposite phases, aligned at the last flash. A third row has no history." id="beats"></svg></div>
+<div class="flex apart"><label for="age">Time since flash five</label><output id="delay"></output></div>
+<input id="age" type="range" min="40" max="240" value="135">
+<div class="flex" id="timing"><button>65 ms</button><button>95 ms</button><button>135 ms</button></div>
+<p>Choose what happens now. Each row is a separate replay.</p>
+<div class="flex" id="source"><button>Stay dark</button><button>Same lamp</button><button>Stranger</button></div>
+<div id="values" aria-live="polite"></div><div id="answer"></div>
+<div data-material="Flash histories">Try loading twice, waiting and reversing.</div><div data-receiver="Signed cue strengths for short, long and absent histories."></div>
+<p>Bars show the strength of the visual cue, from 0 to 1. Arrows show the pilot’s lateral request. Green ticks mark earlier flashes on the left. Rust marks the test flash.</p>
+</section><div>
+<p><strong>Try 135 ms in darkness, then flash the stranger.</strong> Both familiar rhythms look equally convincing in the dark. Only the second welcomes a flash now. Switch to the same lamp. The arrow flips and the strength stays exactly the same. Try 65 ms and the first rhythm gets its turn.</p>
+<p>The fly remembers <em>when</em> well enough to respond differently. Its rhythm memory never received <em>where</em>. A separate circuit supplies the latest direction. The pilot steers toward whoever happens to arrive on time.</p>
+<details><summary>What did we actually run?</summary>
+<p>Frozen onset 1, bearing 1 and three cadence readers, with the handwritten worker-01 pilot hungry at zero flow. We replayed synthetic retinal samples every millisecond. Each earlier flash lasted 14 ms. Values here are taken at the test onset or the same instant in darkness. The first two rows alternate 65 and 135 ms gaps in opposite orders. No flight or choice of probe occurred.</p>
+<p>At both matching beats the stranger scored at least 0.999817 across all three readers. With no earlier flashes it scored at most 0.000047. The side swap preserved cue strength at every tested delay. These are related replays, not independent animals. The original single-target school did not require tracking two lights.</p>
+<p>Rebuild from the project root with <code>node rationality/stranger.cjs</code>. See the <a href="../fly/rhythm_handoff/bearing/sensor.cjs">sensor join</a> and <a href="../rationality/BACKLOG.md">rationality questions</a>.</p></details>
+<h2>What is cognition?</h2>
+<p>Our working answer is the ability to use experience to tell possible futures apart and let the difference guide what to do next. The directors disagreed about how much of that the animal must do for itself.</p>
+<article><h3>Time · Can silence be a sensation?</h3>
+<p>One flash was overdue. The other was still early. For 320 ms of darkness the two histories produced identical steering evidence. Yet asking a copy of the reader “what if a flash came now?” revealed different windows of acceptance. All 738 paired checks at legal times separated the two replies. Some windows also admitted very early flashes.</p>
+<p>The timing director would look for a prediction in how the animal responds to a possible future. We supplied the copies and the imaginary flashes. The fly has yet to show that it can do this for itself.</p>
+<a href="../log/2026-12-13/0230-a-hypothetical-flash-reveals-two-different.md">Look inside the copied reader</a></article>
+<article><h3>Skeptic · Which experience belongs to whom?</h3>
+<p>Two lights taking turns created a food rhythm neither earned alone. Keeping the previous direction sounds like an easy fix. Then we turned the observer. A familiar lamp after a turn and a stranger seen from a still head gave the same 1,201 retinal samples. An observer given the actual turn could separate these two cases.</p>
+<p>The skeptic wants to see the animal keep track of a source while its own point of view changes. Even perfect turn information leaves two lights on the same ray ambiguous.</p>
+<a href="../log/2026-12-13/0230-the-same-retinal-movie-when-the-fly-turns.md">Compare the two retinal movies</a></article>
+<article><h3>Agency · Can a pause ask a question?</h3>
+<p>A walking pillbug approached cover. In a second world we moved shelter to replay the same relative positions regardless of walking. A movie that included a scheduled pause matched all 81 samples of scent, cover and effort. Moving the pause 400 ms earlier exposed the illusion on the next 20 ms sample for all three bugs. Their drive stayed the same across worlds.</p>
+<p>Then the bugs curled up. With drive cut for 300 ms, they coasted 11–12 cm toward fixed shelter. Scent improved almost exactly as much as when the rig helped a stationary walker. The agency director wants to see the animal choose when to ask and use its answer. First it needs to know whether its body actually stopped.</p>
+<a href="../log/2026-12-13/0229-the-pillbug-can-unmask-a-movie-by-changing-when.md">Walking</a> &nbsp; / &nbsp; <a href="../log/2026-12-13/0230-a-resting-motor-still-smells-progress-as-the.md">Rolling</a></article>
+<article><h3>Chair · Does hesitation ever pay?</h3>
+<p>I expected the pillbug with memory to beat the one with prior evidence disconnected if shelter returned to where the chase began. It won only one of three pairs and spent more energy in all three. In two runs with prior evidence cut, the scent direction flipped 180° without a new pulse. The steering pathway could sense a change that went missing on the way into memory.</p>
+<a href="../log/2026-12-13/0230-a-turn-the-pillbug-can-steer-by-and-fail-to-mark.md">See the missed turns</a></article>
+<h2>One question for tomorrow</h2>
+<p><strong>Would the fly move just to find out which lamp it is?</strong></p>
+<p>Place two lights on the same line, one nearer. A sideways step separates them against the background. Let a hungry fly take that step or go straight. Sometimes the lights are already easy to distinguish. Compare with a fly given exactly as many sideways steps at shuffled times. If it spends the step when the answer matters, then follows the lamp that earned the rhythm, we would have something worth watching.</p>
+<p class="sub">First check whether one feasible step separates the lights on the actual retina. This question remains open.</p>
+<footer>Exploratory notebook · No creature weights changed. <a href="stranger.cjs">Replay source</a> / <a href="return.mjs">Returning shelter</a></footer>
+</div></div></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
+<script src="../style/pyro.js"></script>
+<script src="../style/pin.js" data-pin="#strip"></script>
+<script>
+const data=/*TRACES*/;
+const el=id=>document.getElementById(id);
+let side=2;
+function draw(){
+ const t=+el('age').value;
+ el('delay').textContent=t+' ms';
+ for(const [i,b] of [...el('source').children].entries())b.setAttribute('aria-pressed',i===side);
+ for(const b of el('timing').children)b.setAttribute('aria-pressed',parseInt(b.textContent)===t);
+ const values=data[+el('seed').value].map(row=>row[t-40][side]);
+  HyperReceiver.sample(()=>values.map(([v,d])=>v*Math.sign(d)));
+ const labels=['A · short next','B · long next','No history'];
+ el('beats').innerHTML=[65,135,0].map((gap,i)=>{
+ const y=24+i*43;
+ const tick=(x,color)=>'<rect x="'+(133+x*.8)+'" y="'+(y-13)+'" width="7" height="26" fill="'+color+'" rx="3"/>';
+ return '<text x="0" y="'+(y+6)+'" fill="#3a2415" font-size="18">'+labels[i]+'</text><path d="M133 '+y+'h520" stroke="#997549"/>'+(gap?[0,gap,200,200+gap,400].map(x=>tick(x,'#5d702c')).join(''):'')+tick(400+t,side?'#ac471a':'#997549');
+ }).join('');
+ el('values').innerHTML=values.map(([v,d],i)=>'<div class="plot"><span>'+labels[i]+'</span><b>'+(d>0?'→':d<0?'←':'·')+' '+v.toFixed(6)+'</b><div><i style="width:'+v*100+'%"></i></div></div>').join('');
+ el('answer').textContent=side===0?'Same outward evidence for A and B. Try adding a flash.':values.some(([v,d])=>d)?'The pilot requests a turn to the '+(side===1?'left.':'right.'):'No lateral request at this delay.';
+}
+[...el('source').children].forEach((b,i)=>b.onclick=()=>{side=i;draw()});
+for(const b of el('timing').children)b.onclick=()=>{el('age').value=parseInt(b.textContent);draw()};
+el('seed').onchange=el('age').oninput=draw;draw();
+</script></body></html>

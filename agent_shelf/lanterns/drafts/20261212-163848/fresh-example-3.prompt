@@ -1,0 +1,7 @@
+Pick the correct Python expression. Output only A, B or C.
+
+Two spaces before the first number and one between numbers. line2 is a list of digit strings.
+Example for digits 1 through 4 (dots represent spaces): ...1...2...3...4...
+A. ' '.join(line2)
+B. '  ' + ' '.join(line2)
+C. '  ' + '   '.join(line2)

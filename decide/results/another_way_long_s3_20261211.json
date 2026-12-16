@@ -1,0 +1,29 @@
+{
+  "seed": 3,
+  "steps": 2400,
+  "scores": {
+    "0.5": {
+      "rmse": 0.24422550201416016,
+      "separation": 0.29384317994117737,
+      "release": 0.14990921318531036
+    },
+    "1.0": {
+      "rmse": 0.17513395845890045,
+      "separation": 0.525442898273468,
+      "release": 0.377451092004776
+    },
+    "2.0": {
+      "rmse": 0.17829103767871857,
+      "separation": 0.475884348154068,
+      "release": 0.3166937232017517
+    },
+    "3.0": {
+      "rmse": 0.18410497903823853,
+      "separation": 0.49143481254577637,
+      "release": 0.2687278091907501
+    }
+  },
+  "ready": false,
+  "target": "one-tick-late want times externally supplied failure evidence",
+  "trained_on": "synthetic only"
+}

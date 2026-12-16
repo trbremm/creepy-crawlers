@@ -1,0 +1,88 @@
+{
+  "types": {
+    "words": [
+      "hunt",
+      "stop",
+      "seek",
+      "turn"
+    ],
+    "hunger": [
+      "000",
+      "100",
+      "010",
+      "001"
+    ],
+    "link": [
+      "quiet",
+      "B-L",
+      "L-M",
+      "M-B"
+    ],
+    "path": [
+      "no",
+      "yes"
+    ]
+  },
+  "inputs": {
+    "first": "words",
+    "second": "words",
+    "needs": "hunger"
+  },
+  "goal": "path",
+  "parts": [
+    {
+      "id": "hear",
+      "args": [
+        "words",
+        "hunger"
+      ],
+      "out": "link",
+      "note": "Active follower-target pair or quiet. Hunger bits in beetle, light, moth order. {'hunt': 'The beetle follows the light unless it is hungry.', 'stop': 'The beetle no longer follows the light.', 'seek': 'The moth is followed by the light.', 'turn': 'The moth follows the beetle.'}",
+      "table": [
+        "B-L",
+        "quiet",
+        "B-L",
+        "B-L",
+        "quiet",
+        "quiet",
+        "quiet",
+        "quiet",
+        "L-M",
+        "L-M",
+        "L-M",
+        "L-M",
+        "M-B",
+        "M-B",
+        "M-B",
+        "M-B"
+      ]
+    },
+    {
+      "id": "path",
+      "args": [
+        "link",
+        "link"
+      ],
+      "out": "path",
+      "note": "Yes if first active target is second active follower",
+      "table": [
+        "no",
+        "no",
+        "no",
+        "no",
+        "no",
+        "no",
+        "yes",
+        "no",
+        "no",
+        "no",
+        "no",
+        "yes",
+        "no",
+        "yes",
+        "no",
+        "no"
+      ]
+    }
+  ]
+}

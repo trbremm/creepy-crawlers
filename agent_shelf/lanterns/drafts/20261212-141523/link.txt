@@ -1,0 +1,12 @@
+```python
+def link(delta, seams):
+    dr, dc = delta
+    total_dr = dr
+    total_dc = dc
+    for s in seams:
+        if s == (1, 0):
+            total_dr = -total_dr
+        elif s == (0, 1):
+            total_dc = -total_dc
+    return (total_dr, total_dc)
+```

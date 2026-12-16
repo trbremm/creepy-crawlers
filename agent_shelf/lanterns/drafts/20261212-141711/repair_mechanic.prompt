@@ -1,0 +1,28 @@
+Write one Python function. Python only. No tests, comments, examples or explanation.
+
+board is a tuple of 4 to 9 booleans. Write strike(board, i) for a ring of lanterns. Return a new
+tuple with the lantern at zero-based index i and its two immediate neighbours
+flipped (on becomes off and vice versa). The ends touch. Keep all other bits.
+Existing Python code:
+
+def strike(board, i):
+    new_board = list(board)
+    if i == 0:
+        new_board[i] = not new_board[i]
+        new_board[i+1] = not new_board[i+1]
+        new_board[i-1] = not new_board[i-1]
+    elif i == len(board) - 1:
+        new_board[i] = not new_board[i]
+        new_board[i-1] = not new_board[i-1]
+        new_board[i+1] = not new_board[i+1]
+    else:
+        new_board[i] = not new_board[i]
+        new_board[i-1] = not new_board[i-1]
+        new_board[i+1] = not new_board[i+1]
+    return tuple(new_board)
+
+Failed check:
+board=(False, False, False, False), i=3
+Expected (True, False, True, True)
+Got 'IndexError: list index out of range'
+Return a corrected function.

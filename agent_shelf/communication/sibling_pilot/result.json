@@ -1,0 +1,123 @@
+{
+  "model": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "snapshots": [
+    {
+      "id_slot": 0,
+      "filename": "base-0.bin",
+      "n_saved": 70,
+      "n_written": 8030004,
+      "timings": {
+        "save_ms": 12.004
+      },
+      "digest": "9ad6017438823ec0125fa036e398b09aa6323a539aec0967896b0d7d2c04468e"
+    },
+    {
+      "id_slot": 0,
+      "filename": "base-1.bin",
+      "n_saved": 70,
+      "n_written": 8030004,
+      "timings": {
+        "save_ms": 15.957
+      },
+      "digest": "40dbbcdd70a39d9f616f94bb38fdb47cc4835b6b4594f4f10ff7fc7099285b5c"
+    }
+  ],
+  "results": [
+    {
+      "base": 0,
+      "arm": "append",
+      "first": 4,
+      "fresh": 4,
+      "changed": 8,
+      "correct": 24,
+      "renamed": 24,
+      "swapped": 8,
+      "restored": 24,
+      "both": 8
+    },
+    {
+      "base": 0,
+      "arm": "same",
+      "first": 0,
+      "fresh": 0,
+      "changed": 0,
+      "correct": 16,
+      "renamed": 16,
+      "swapped": 16,
+      "restored": 16,
+      "both": 0
+    },
+    {
+      "base": 0,
+      "arm": "switch",
+      "first": 6,
+      "fresh": 7,
+      "changed": 13,
+      "correct": 29,
+      "renamed": 29,
+      "swapped": 3,
+      "restored": 29,
+      "both": 13
+    },
+    {
+      "base": 0,
+      "arm": "unchanged",
+      "first": 0,
+      "fresh": 0,
+      "changed": 0,
+      "correct": 16,
+      "renamed": 16,
+      "swapped": 16,
+      "restored": 16,
+      "both": 0
+    },
+    {
+      "base": 1,
+      "arm": "append",
+      "first": 6,
+      "fresh": 6,
+      "changed": 9,
+      "correct": 25,
+      "renamed": 25,
+      "swapped": 7,
+      "restored": 25,
+      "both": 9
+    },
+    {
+      "base": 1,
+      "arm": "same",
+      "first": 1,
+      "fresh": 0,
+      "changed": 4,
+      "correct": 14,
+      "renamed": 14,
+      "swapped": 18,
+      "restored": 14,
+      "both": 1
+    },
+    {
+      "base": 1,
+      "arm": "switch",
+      "first": 8,
+      "fresh": 8,
+      "changed": 13,
+      "correct": 29,
+      "renamed": 29,
+      "swapped": 3,
+      "restored": 29,
+      "both": 13
+    },
+    {
+      "base": 1,
+      "arm": "unchanged",
+      "first": 2,
+      "fresh": 1,
+      "changed": 0,
+      "correct": 16,
+      "renamed": 16,
+      "swapped": 16,
+      "restored": 16,
+      "both": 0
+    }
+  ]
+}

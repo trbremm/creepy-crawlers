@@ -1,0 +1,17 @@
+```python
+def draw(board):
+    line1 = []
+    for i, lit in enumerate(board):
+        if lit:
+            line1.append("(*)")
+        else:
+            line1.append("(.)")
+    line1 = "-".join(line1)
+    
+    line2 = []
+    for i, lit in enumerate(board):
+        line2.append(str(i + 1))
+    line2 = " ".join(line2)
+    
+    return f"{line1}\n{line2}"
+```
