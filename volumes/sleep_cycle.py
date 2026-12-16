@@ -25,16 +25,19 @@ class Sleeper(Recurrence):
             if arm=="mispaired":
                 self.targets = np.roll(self.targets,1,axis=0)
         if arm not in ("rest","replay"):
-            power = np.sum(source**2,axis=1)
-            if arm=="random_full":
-                power = np.random.default_rng(887).random(len(power))
-            self.rows = np.sort(np.argsort(power,kind="stable")[-self.law["keep"]:])
+            self.rows = self.select(source,arm)
             self.memory = self.memory[:,self.rows].copy()
             if arm!="prune":
                 scale = np.linalg.norm(source,axis=0)
                 self.memory[0] *= scale/np.maximum(np.linalg.norm(self.memory[0],axis=0),1e-12)
         if hasattr(self,"targets"):
             self.patterns = patterns[:,self.rows].copy()
+
+    def select(self,source,arm):
+        power = np.sum(source**2,axis=1)
+        if arm=="random_full":
+            power = np.random.default_rng(887).random(len(power))
+        return np.sort(np.argsort(power,kind="stable")[-self.law["keep"]:])
 
     def step(self):
         if self.tick>=self.law["steps"]:

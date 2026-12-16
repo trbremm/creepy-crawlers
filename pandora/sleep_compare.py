@@ -13,13 +13,13 @@ from .grain import save
 ARMS = ("before","wake",*QUIET)
 
 
-def restore(board, file):
+def restore(board, file, reader=Sleeper):
     with np.load(file,allow_pickle=False) as cp:
         c = json.loads(str(cp["course"]))
         g = Glands(board,c["seed"]+1100)
         g.rng.bit_generator.state = json.loads(str(cp["rng"]))
         g.stationary[:] = cp["stationary"]
-        r = Sleeper(g,board["quiet"])
+        r = reader(g,board["quiet"])
         for name in r.state:
             setattr(r,name,cp[name])
     return r,c
@@ -37,7 +37,7 @@ def quiet(r,arm,restart):
                 names.extend(["targets","patterns"])
             np.savez(buf,**{k:getattr(r,k) for k in names})
             buf.seek(0)
-            r = Sleeper(r.gate,r.law)
+            r = type(r)(r.gate,r.law)
             with np.load(buf,allow_pickle=False) as cp:
                 for k in names:
                     setattr(r,k,cp[k] if k!="tick" else int(cp[k]))

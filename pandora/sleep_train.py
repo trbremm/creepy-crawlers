@@ -33,7 +33,7 @@ def board_checked():
     return board, {l["course"]["seed"]:l for l in lives if l["course"]["arm"]=="time"}
 
 
-def train(folder):
+def train(folder, founders=FOUNDERS):
     import torch
     torch.set_num_threads(1)
     torch.set_grad_enabled(False)
@@ -41,7 +41,7 @@ def train(folder):
     board, originals = board_checked()
     rows, readers, plans = [], [], []
     with tempfile.TemporaryDirectory() as temp:
-        for parent in dock_rows(board,Path(temp),False,FOUNDERS):
+        for parent in dock_rows(board,Path(temp),False,founders):
             for swap in (0,1):
                 b,g,c = copy.deepcopy(parent)
                 c["swap"] = swap
