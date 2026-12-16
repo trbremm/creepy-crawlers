@@ -29,13 +29,14 @@
       </div>
       <p class="ch-read" id="read"></p>
       <p>Start with the candidates close together and the judge on one world. The best ball (green ring) and the pick (ember) rarely match. Now spread the candidates out. The judge is right again. Searching well brings the candidates close together, and closeness is what makes the judge fail.</p>
-      <div class="cc-note"><b>Honest note.</b> The judge's noise (1.87 mm/s² for one world, smaller with more worlds) was fitted on 32 training worlds of the motion designers. On 1,536 frozen recursive searches with fresh worlds, re-judging the top 3 on 3 more worlds cut the gap from 0.416 to 0.324 mm/s² (the law predicted a bigger cut). The memory designers failed for another reason. Each of their 3 lives has its own best recipe, and adding a second life made the choice worse.</div>
+      <div class="cc-note"><b>Honest note.</b> The judge's noise (1.87 mm/s² for one world, smaller with more worlds) was fitted on 32 training worlds of the motion designers. On 1,536 frozen recursive searches with fresh worlds, re-judging the top 3 on 3 more worlds cut the gap from 0.416 to 0.324 mm/s² (the law predicted a bigger cut). The same law showed that breeding the designers was nearly blind; judging each on 16 children instead of 1 won in 23 of 32 lines. The memory designers failed for another reason. Each of their 3 lives has its own best recipe, and adding a second life made the choice worse.</div>
       <details class="cc-more-text"><summary>The law</summary>
         <p>The judge sees each candidate's exam error plus noise σ. Two candidates that differ by Δ get swapped with probability Φ(−Δ/σ√2). In a set spread by τ, the judge keeps ρ = τ/√(τ²+σ²) of what the set offers. This is the breeder's equation, R = h²S. The rest is the gap between found and chosen. The readout compares the tally with ρ.</p>
         <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
           <tr><td>Re-judging finalists closes part of the gap (motion)</td><td class="ok">0.416 → 0.324 mm/s², 7 of 8 lines</td><td>1,536 frozen sets, 8 fresh exam worlds</td></tr>
           <tr><td>Law orders six budget policies (uniform search)</td><td class="ok">6 of 6 in order</td><td>2,000 sets each, fresh worlds</td></tr>
           <tr><td>A second life fixes memory</td><td class="fail">worse, ×1.27 to ×1.34</td><td>3 lives, 6 orders, 5 arms</td></tr>
+          <tr><td>Breeding designers on 16 children instead of 1 (motion)</td><td class="ok">23 of 32 lines better, 85% of the gap to uniform closed</td><td>32 lines, 12 fresh worlds × 8 seeds</td></tr>
           <tr><td>The memory judge is right about its own life</td><td class="ok">gap 0.001 to 0.010 mm/s²</td><td>384 searches × 5 arms</td></tr></table>
         <p>Code and numbers: <code>choosing/</code> in the repository (<code>python choosing/test.py --verify</code>). Notebook: <a href="../journal/#choosing">journal, 16 December</a>.</p>
       </details>

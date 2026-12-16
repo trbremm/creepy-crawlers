@@ -49,6 +49,21 @@ A wide menu (τ ≫ σ) rewards more proposals. Re-judging pays only once the se
 
 The memory exam asks for a recipe chosen on one life to serve two others, and the menu has no shared best. Adding a life's opinion only mixes in a third preference. This is a matter of individuality, not noise. A creature that chooses its memory recipe from its own experience would close this gap. A designer choosing offline for other lives cannot.
 
+## The same law, applied to breeding the designers
+
+[Predictions](../log/2026-12-16/2148-breeding-designers-with-a-fairer-judge.md) · [Results](../log/2026-12-16/2149-breeding-designers-with-a-fairer-judge-results.md) · [Code](hive.py) · [Numbers](hive.json)
+
+Hive 2.0 bred designers by ranking each one on a single child per generation. That fitness was almost pure luck. The same genome correlated with itself 0.03 across proposal seeds and 0.17 across design worlds. In the breeder's equation that gives h² close to zero. The fix is a fairer breeding judge with nothing else changed: each designer raises 16 children per generation, rotating its design world through the same 4 batch worlds. The grammar, the child budget of 6 trials and the worlds all stay the same.
+
+| Breeding judge (32 lines, 8-seed exam) | Motion | Lines better than published | Memory |
+|---|---:|---:|---:|
+| One child (published) | .3917 | – | .6879 |
+| 16 children | .3741 | 23 of 32 | .6820 |
+| 16 children, shuffled credit | .4383 | 9 | .7180 |
+| Uniform alternatives | .3708 | 25 | .6861 |
+
+The fairer judge closed 85% of the motion gap to uniform search and edged past it on memory, which was never bred on. The designers it bred lean strongly toward structural edits (gene 3.69 of 4, against 2.12). On the published 8-line exam only 4/8 lines improved, because that exam is itself one seed per fold.
+
 ## What it rests on
 
 The data are the archived Horizon tables (`neighbour-responses.npz`: 32 training and 12 fresh motion worlds, 3 memory lives) and the frozen recursive traces (1,536 motion and 384 memory searches, 5 arms). No new worlds were grown. On main (12-16), Horizon worlds cannot be regrown: the frankenbolt words are missing from `genome/words.json`, `Tissue.kernel` clashes ([debt item](../debt/tech/)), and torch cannot be installed here. Memory has only 3 lives and 6 judge/exam orders, so its numbers count orders, not independent lives.
