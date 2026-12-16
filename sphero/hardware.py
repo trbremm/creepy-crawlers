@@ -52,11 +52,18 @@ def observation(t, raw, origin, previous, command):
     return dict(t=t, position=position, velocity=velocity, acceleration=acceleration, command=command)
 
 
-def encode(command, gain, heading_zero, last_heading):
+def roll_limit(value):
+    cap = value() if callable(value) else value
+    if type(cap) is not int or not 0 <= cap <= 255:
+        raise ValueError("Expected motor cap in 0..255")
+    return cap
+
+
+def encode(command, gain, heading_zero, last_heading, *, cap=MAX_MOTOR):
     speed, heading = command["speed"], command["heading"]
     if any(type(value) not in (int, float) or not math.isfinite(value) for value in (speed, heading)):
         raise ValueError("Expected finite speed and heading")
-    motor = round(min(MAX_MOTOR, max(0, speed) * gain))
+    motor = round(min(roll_limit(cap), max(0, speed) * gain))
     angle = round(heading_zero - math.degrees(heading % math.tau)) % 360 if motor else last_heading
     applied = dict(speed=motor / gain, heading=math.radians(heading_zero - angle) % math.tau)
     return motor, angle, applied
@@ -299,7 +306,8 @@ def run_body(body, args, trace, step, *, observe_sample=None, report=None, finis
                     if direct:
                         applied = motor_pair(requested, args.motor_limit)
                     else:
-                        motor, angle, applied = encode(requested, args.gain, args.heading_zero, heading)
+                        motor, angle, applied = encode(requested, args.gain, args.heading_zero, heading,
+                                                       cap=getattr(args, "roll_cap", MAX_MOTOR))
                     now = time.monotonic()
                     if now - received >= SAMPLE_TIMEOUT:
                         if clock:
@@ -333,7 +341,7 @@ def run_body(body, args, trace, step, *, observe_sample=None, report=None, finis
                     returned = time.monotonic()
                     if report:
                         report("yang", sample["t"], math.hypot(*sample["velocity"]),
-                               motor, angle, requested["gate"])
+                               motor, angle, requested["gate"], sample["velocity"])
                     emit(trace, dict(event="command", frame=frame, requested=requested,
                                      applied=applied, sent=sent, motor=motor, heading_degrees=angle,
                                      send_t=now if sent else None, return_t=returned if sent else None,

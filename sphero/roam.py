@@ -59,7 +59,7 @@ def history(folder,board):
 
 def encode(intent,angle,limit=LIMIT):
     if not math.isfinite(intent['speed']):raise ValueError('invalid speed')
-    return hw.encode(dict(speed=min(min(LIMIT,limit)/GAIN,intent['speed']),heading=intent['heading']),GAIN,0,angle)
+    return hw.encode(intent,GAIN,0,angle,cap=limit)
 
 
 def gate(t,v,baseline,gap,age,*,continuous=False):
@@ -156,7 +156,7 @@ def explore(toy,frame,call,power,alerts,folder,board,parent,live=lambda *args:Tr
                 elif not motor and applied:
                     stop()
                 applied=motor
-                if report:report('yin',t,v,motor,heading,mode)
+                if report:report('yin',t,v,motor,heading,mode,sample['velocity'])
                 feedback['applied_roll']=[actual['speed']*f(actual['heading']) for f in (math.cos,math.sin)]
                 still=still+1 if mode=='open' and not motor and v<.01 else 0
                 if link is not None and mode!='cancelled':

@@ -1,0 +1,49 @@
+{
+ "format": "kraken-genome",
+ "version": 1,
+ "written_by": "claude:mosg3f",
+ "note": "What the kraken is born with. Everything else it measures or grows while it lives. typed = a number a person chose; inherited = from an earlier measured result; grown = an artifact grown by the project's genome tools.",
+ "body_card": "autobrain/bodies/kraken.body.json",
+ "shape": "kraken/kraken.shape.json",
+ "beat": {
+  "request": "Flash every 16 ticks",
+  "grown": "kraken/grown/clock16",
+  "note": "grown: the mantle's rhythm is the pulse ring volumes/genome.py grows for this request (8 cells and a sign seam), the same ring the grown pillbug walks with. The squeeze is the half of the beat on which the spark runs along the first half circle."
+ },
+ "sight": {
+  "mix": "bearing_s<i> -> steer_s<i> (shelf Seer, trained), i = 1, 2, 3",
+  "note": "inherited: the shelf eye ring and steer parts the fish and the old octopus use. They give a steer number; what it means for this body is not known yet."
+ },
+ "grip": {
+  "cord": "relay_avg_s3",
+  "fetch": "elbow",
+  "fold_rad": 1.0,
+  "curl_rad": 0.75,
+  "note": "inherited: shelf relay cords carry 'this arm holds' along the arm. fetch 'elbow': one cord runs from the root out, a second from the gripping piece in; the joint where both first stand high is the elbow and folds by fold_rad on it and its two neighbours (typed), bringing the grip back to the root (octopus fetching: Sumbre et al. 2005, 2006). fetch 'coil' (control): every joint the root cord reaches curls by curl_rad. Suckers close where the skin is touched (a local reflex, hand-written: scaffold). The elbow is latched once found (hand-written)."
+ },
+ "jet": {
+  "newtons": 25.0,
+  "rest": 0.35,
+  "note": "typed: squeeze force at full drive; rest = the drive when not hungry and nothing in sight"
+ },
+ "funnel": {
+  "max_rad": 1.0,
+  "sign": null,
+  "size": null,
+  "trial": {
+   "ticks": 64,
+   "note": "the newborn turns its funnel full one way for half the trial and full the other way for the other half, jetting, and keeps what its own statocyst felt: sign and size of one unit of funnel. typed: trial length."
+  },
+  "want_rate": 1.2,
+  "note": "sign and size are null: the genome does not know which way this body turns (L163). want_rate (typed, rad/s): how fast one unit of steer should turn the kraken."
+ },
+ "energy": {
+  "start": 0.6,
+  "basal_per_s": 0.004,
+  "jet_per_Ns": 0.0006,
+  "shrimp": 0.12,
+  "note": "typed body bill. Hunger = 1 - energy raises the jet drive."
+ },
+ "eat_radius_m": 0.35,
+ "touch_m": 0.15
+}
