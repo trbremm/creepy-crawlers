@@ -31,3 +31,7 @@ Code: `mendel/heading.py` (law, growth workaround, live checks, page data), `doc
 
 - Dents as memory and finding versus choosing are the other two math threads.
 - A genome word for the reading order (or a nematic readout that has no direction) would make the inborn heading a declared gene instead of a numbering accident; that is a design choice for the owner.
+
+## Owner, 21:47
+
+The owner calls the locked angle a feature, not a bug (seen earlier as the critters' favourite route around a wall; tamed with mirrored lobes and live tuning). Lesson L220 and the write-up now say inherited polarity to be set on purpose.
