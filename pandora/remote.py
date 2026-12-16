@@ -1,4 +1,4 @@
-"""One supervised T1 run per server. No browser-supplied motor parameters."""
+"""One supervised Yin run per server. No browser-supplied motor parameters."""
 import math
 import secrets
 import threading
@@ -44,7 +44,7 @@ def tap_check(live):
         listen(None,5)
         if not live():return False
         toy.wake()
-        if not inspect_power(toy)['allowed']:raise RuntimeError('Check battery and take T1 off charge')
+        if not inspect_power(toy)['allowed']:raise RuntimeError('Check battery and take Yin off charge')
         with stream(toy,ODOMETRY) as frame:
             deadline=time.monotonic()+30
             gesture=Gesture()
@@ -60,13 +60,15 @@ def tap_check(live):
                 mode=gesture.update(raw,events,result['hit'],ts-start>=1)
                 if mode=='done':return gesture.detected
                 live(0,mode,0)
-            if gesture.detected:raise RuntimeError('Motion detected · let T1 settle and retry')
+            if gesture.detected:raise RuntimeError('Motion detected · let Yin settle and retry')
     return False
 
 
 class Remote:
     def __init__(self):
         self.lease=None
+        from .pair_control import Pair
+        self.pair=Pair()
         self.lock=threading.RLock()
         self.active=self.cancel=False
         self.ticket=secrets.token_hex(16)
@@ -136,7 +138,7 @@ class Remote:
             self.until=time.monotonic()+1.6
             self.ticket=secrets.token_hex(16)
             self.lease=secrets.token_hex(16)
-            self.status='Connecting to T1…'
+            self.status='Connecting to Yin…'
             threading.Thread(target=self.worker,daemon=False).start()
             return dict(self.snapshot(),lease=self.lease)
 
@@ -147,7 +149,7 @@ class Remote:
                 self.status='Phone disconnected · stopping'
             if self.cancel:return False
             if mode:
-                self.status='Brain on' if mode=='open' else 'Connecting to T1…'
+                self.status='Brain on' if mode=='open' else 'Connecting to Yin…'
                 self.cm=round(travel*100)
             return True
 
@@ -161,7 +163,7 @@ class Remote:
             traceback.print_exc()
             with self.lock:
                 reason=str(exc) if isinstance(exc,(ValueError,RuntimeError)) else ''
-                self.status='Interrupted · check T1' + (' · '+reason[:65] if reason else '')
+                self.status='Interrupted · check Yin' + (' · '+reason[:65] if reason else '')
         finally:
             with self.lock:
                 self.active=False

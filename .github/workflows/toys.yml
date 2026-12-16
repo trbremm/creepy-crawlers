@@ -31,6 +31,8 @@ jobs:
           node-version: '22'
       - name: Replay isolated flight viewpoints and source routing
         run: node rationality/check_viewpoint.cjs
+      - name: Dent toy replays the shipped seam worker exactly
+        run: node frankenbolt-dents/check_toy.mjs
       - name: Install numpy and CPU torch (for the shelf exporters)
         run: |
           pip install numpy

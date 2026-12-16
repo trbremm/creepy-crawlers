@@ -43,6 +43,10 @@ jobs:
         run: |
           node bodygen/check.cjs
           python bodygen/build_page.py --check
+      - name: Check the T1 genome chain, deformable tissue and Cajal voice paths
+        run: |
+          python -m pip install numpy
+          python -B -m unittest pandora.test_octets pandora.test_strain cajal.test_probe pandora.test_anatomy.Anatomy.test_inventory
       - name: A newborn's heading from its springs (mendel/heading.py); the toy's law replays Python
         run: node docs/frankenbolt/heading-check.cjs
       - name: Genome language (one word registry, closed world, one meaning per word, golden sheets; genome/SPEC.md)

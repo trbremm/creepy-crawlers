@@ -7,7 +7,7 @@
 #transport button{min-height:50px;min-width:110px;font-size:17px;color:#fff9e8;border:none}
 #goT1{background:#285e51}
 #haltT1{background:#913824}
-#brains{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+#brains{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 #brains button{display:flex;flex-direction:column;align-items:center;gap:5px}
 #brains button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
 #brains button:disabled[aria-pressed=true]{opacity:1}
@@ -45,7 +45,7 @@
  #transport{gap:6px;padding:9px 0}
  #transport strong{font:600 14px system-ui}
  #transport button{min-width:74px;padding:5px;font-size:15px;min-height:45px}
- #brains{gap:4px}
+ #brains{grid-template-columns:repeat(3,1fr);gap:4px}
  #brains button{padding:6px 1px;font-size:11px;gap:3px}
  #brains svg{width:37px;height:26px}
  #consoleGrid{gap:9px}
