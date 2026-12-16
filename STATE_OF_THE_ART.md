@@ -20,6 +20,12 @@ Read [what we are trying to build](PRINCIPLES.md) first. The principles guide ho
 
 **Check the checkout.** The [audit](log/2026-12-16/2119-pandora-sanity-check-the-12-16-merge-broke-the.md) describes the earlier broken base. The integrated tree restores the genome words and separates the spatial kernel from its type tag. Required repository checks now exercise both and check the specialist inventory. Five byte-hashed sources now use CRLF to preserve Yang’s recorded identity. [All Pandora test modules](.github/workflows/pandora-all.yml) also run outside the required gate. The archived roam restart still fails. Biped growth 02 is complete but verification requires local model weights for hashing.
 
+**Check who owns the evidence.** In the [fly handoff](log/2026-12-16/2224-two-lamp-rhythm-fly-handoff-verified-on-fresh.md), a second lamp inherited the first lamp’s beat in 108/108 trials across 12 fresh worlds, three readers and three bodies. Clearing cadence delayed arrival by a median 371 ms. The bearing reader tracks the latest flash while the rhythm register pools sources. Try clearing it in the [toy](docs/fly/rhythm.html). The pilot and hunger remain supplied.
+
+**Try the grown communication organ.** On [simulated Spark and Yang](frankenbolt-air/README.md), both reached 95% feeding in 3/3 relay seeds, 0/3 shared-air seeds and 2/3 with self-copy. All nine lives matched across restart. Cutting the channel reduced feeding to 24–28%. Scrambling pitch preserved some information in pauses. The host supplied stillness and steering at fixed speed. Keep this separate from the stationary hardware and Cajal’s isolated voice lattice.
+
+**Spend a limited search budget carefully.** The [ranking gate](log/2026-12-16/2221-hive-3-0-gate-re-judge-until-the-ranking-is.md) spent 44% on rescoring at both budgets. At 12 evaluations it lost 11.45 to 9.96 against plain proposing. Unreliable near-ties can be cheap to get wrong. Replay the distinct [breeding comparison](pandora/designer_fair.py) with `python -m pandora verify frankenbolt-horizon/designers-fair`.
+
 ## What should I reuse?
 
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.
