@@ -1,5 +1,7 @@
 """Pandora owns the run until Stop. No browser motor or heading inputs."""
+import math
 import secrets
+from .bolt_catalogue import Scope
 import threading
 import traceback
 
@@ -18,17 +20,22 @@ class Pair:
         self.readings = {}
         self.status = "Ready"
         self.limit = 10
+        self.scopes = {}
 
     def snapshot(self):
         with self.lock:
             return dict(active=self.active, ticket=self.ticket, status=self.status,
                         selected=sorted(self.selected), stopped=sorted(self.stopped),
-                        readings=self.readings.copy(), limit=self.limit, continuous=True)
+                        readings=self.readings.copy(), limit=self.limit, maxLimit=255, continuous=True)
 
-    def report(self, key, t, speed, motor, heading, mode):
+    def report(self, key, t, speed, motor, heading, mode, velocity):
         with self.lock:
             last = self.readings.get(key, {})
-            self.readings[key] = dict(t=round(t,2), speed=round(speed*100,1), motor=motor,
+            scope = self.scopes[key]
+            before = scope.xy.copy()
+            scope.observe(dict(t=t,velocity=velocity,ports={}))
+            distance = last.get("distance",0) + math.dist(before,scope.xy)
+            self.readings[key] = dict(path=scope.path.copy(), distance=distance, t=round(t,2), speed=round(speed*100,1), motor=motor,
                                       heading=heading, mode=mode, peak=max(last.get("peak",0),motor))
             if not self.stopped:
                 self.status = "Live"
@@ -53,13 +60,20 @@ class Pair:
                     if self.stopped:
                         self.status = "Stop requested · "+" and ".join(sorted(self.stopped))
                 return self.snapshot()
+            if type(data.get("limit")) is not int or not 0<=data["limit"]<=255:
+                raise ValueError()
+            if op=="cap" and set(data)=={"op","ticket","limit"}:
+                if not self.active or data["ticket"]!=self.ticket:
+                    raise ValueError()
+                self.limit=data["limit"]
+                return self.snapshot()
             if (op!="start" or set(data)!={"op","ticket","target","limit"}
-                    or data["ticket"]!=self.ticket or self.active or type(data["limit"]) is not int
-                    or not 1<=data["limit"]<=10):
+                    or data["ticket"]!=self.ticket or self.active):
                 raise ValueError()
             if not _bluetooth.acquire(False):
                 raise RuntimeError()
             self.selected, self.stopped, self.readings = names, set(), {}
+            self.scopes = {key:Scope() for key in names}
             self.limit = data["limit"]
             self.active = True
             self.status = "Finding "+target+"…"
@@ -71,7 +85,7 @@ class Pair:
         status = "Interrupted · Check the balls"
         try:
             from .paired_roll import run
-            run(target,self.limit,None,self.live,self.report)
+            run(target,lambda:self.limit,None,self.live,self.report)
             status = "Run ended · stop commands sent" if self.readings else "Cancelled"
         except Exception as exc:
             traceback.print_exc()
