@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "parts": {
+    "shelf_relay": {"kernel": "shelf_relay", "id": "relay_avg_s3", "density": 1},
+    "fly_field_adder": {"kernel": "fly_field_adder", "seed": 1, "density": 2}
+  },
+  "entry": "flight",
+  "modules": {
+    "flight": {
+      "inputs": {
+        "signal": "dip64", "flow": "arrow64", "tilt": "arrow64", "halt": "arrow64",
+        "height": "arrow64", "vz": "arrow64", "heading": "arrow64", "yawRate": "arrow64"
+      },
+      "nodes": {
+        "head": {"op": "shelf_relay", "inputs": ["@signal"]},
+        "eye": {"op": "dip_x", "inputs": ["head.out"]},
+        "lean": {"op": "fly_field_adder", "inputs": ["eye.out", "@flow"]},
+        "level": {"op": "fly_field_adder", "inputs": [{"from": "lean.out", "delay": 1}, "@tilt"]},
+        "steady": {"op": "fly_field_adder", "inputs": [{"from": "level.out", "delay": 1}, "@halt"]},
+        "climb": {"op": "fly_field_adder", "inputs": ["@height", "@vz"]},
+        "turn": {"op": "fly_field_adder", "inputs": ["@heading", "@yawRate"]}
+      },
+      "outputs": {
+        "first": {"type": "dip64", "source": "head.out"},
+        "lean": {"type": "arrow64", "source": "lean.out"},
+        "level": {"type": "arrow64", "source": "level.out"},
+        "steady": {"type": "arrow64", "source": "steady.out"},
+        "climb": {"type": "arrow64", "source": "climb.out"},
+        "turn": {"type": "arrow64", "source": "turn.out"}
+      }
+    }
+  }
+}

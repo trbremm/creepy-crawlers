@@ -1,0 +1,196 @@
+<style>
+canvas{touch-action:none;cursor:grab;aspect-ratio:760/540}
+@media(min-width:851px){canvas{max-height:calc(100vh - 360px);object-fit:contain}}
+canvas:active{cursor:grabbing}
+#signals{display:grid;grid-template-columns:repeat(12,1fr);background:#fff7e6;padding:8px 10px 11px;gap:3px}
+#signals span{text-align:center;border-radius:4px;padding:3px 0;font:700 21px Georgia;color:#563316;background:#f0e2c9}
+#signals span.lit{background:#d9b677}
+#signals span.go{outline:2px solid #944524}
+input{width:100%;accent-color:#873f18}
+aside button{min-width:76px}
+#answer{margin-left:auto;font-weight:700}
+#translated{display:block;padding:6px 12px;font:700 18px Georgia;text-align:center}
+.row input{width:18px;height:18px;vertical-align:middle}
+.row label{font-size:18px}
+#code{display:block;margin:10px 0;font:16px monospace}
+@media(max-width:500px){#answer{width:100%;text-align:center}}
+</style>
+<main>
+<header><div><small>DrFrankenstein &nbsp; / &nbsp; growth in three dimensions</small><h1>The dividing ear</h1></div>
+<button id="grow">Grow again</button></header>
+<section>
+<figure id="stage">
+<canvas width="1520" height="1080" aria-label="Drag to turn the growing neural populations"></canvas>
+<div id="signals" aria-label="Activity at the original cell, starting at tick zero"></div>
+<output id="translated" aria-live="polite">No messenger</output>
+<footer><button id="send" class="primary">Send both</button><button id="play">Pause</button><button id="step">Step</button><output id="answer"></output></footer>
+</figure>
+<aside>
+<div data-material="Dividing ear">Send both again. The same 32 sites carry their bends into the next burst.</div>
+<small>Two flashes at once</small>
+<h2>Change a sign</h2>
+<p>Choose a sign for each source and send them together. Can the ringed cell tell you both signs?</p>
+<div class="row"><button id="a">A +</button><button id="b">B −</button><button id="reset">Reset</button></div>
+<article id="splice"><h2>Splice a message</h2>
+<p>Keep tick 11 and send. Add tick 10 and send again. The cell now multiplies both readings. What changed in the strip?</p>
+<div class="row"><label><input id="late" type="checkbox" checked>Tick 11</label>
+<label><input id="early" type="checkbox">Tick 10</label>
+<label><input id="invert" type="checkbox">Flip</label></div>
+<output id="code"></output>
+<button id="express" class="primary">Send with message</button>
+<p>A copy sends instructions to the ringed cell over a separate channel before the flashes. They last one response. Try <b>Send both</b> to flash again without a message.</p></article>
+<article><label for="height">Height of A &nbsp; <output id="heightVal"></output></label>
+<input id="height" type="range" min="-3" max="3" step=".05" value="1.15">
+<p>Send two plus signs. Lower A to zero. Did the receiver still hear two plus signs? A dot in the strip means the signal was too small to call.</p></article>
+<article><label for="reach">Copy spacing &nbsp; <output id="reachVal"></output></label>
+<input id="reach" type="range" min="1.65" max="3.35" step=".05" value="1.65">
+<p>Changing the spacing regrows the ear. Drag the drawing to turn it. Each colour follows one population. Darker threads join relatives within a population.</p></article>
+<details><summary>How to read the strip</summary><p>The first cell grows four neighbours. The five copy themselves together. The original and the copy each do it again, sharing 32 cells between four populations. The ear grows before it listens.</p>
+<p>The boxes run from tick 0 to tick 11. The two outlined boxes are the trained reading times, first B, then A. Each flash starts a fresh response. The ear received no instructions about which copy should carry which sign.</p>
+<p><a href="genome.html">Try the folded pulse clock</a></p></details>
+</aside></section></main>
+<script src="../style/pyro.js"></script>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
+<script>
+'use strict';
+/* GROWTH */
+/* RNA */
+const locus=/* LOCUS */;
+const winner=/* GENE */;
+const el=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+ctx.scale(2,2);
+const pen=Pyro.kit(ctx),colors=['ochre','plum','ash','moss'];
+const mark=v=>v<0?'−':v>0?'+':'·';
+let net,steps,stage,tick,trace,tape,playing=true,az=.38,alt=.26,word=[1,-1],drag;
+let scale=83;
+function project([x,y,z]){
+  const X=x*cos(az)-y*sin(az),Y=y*cos(az)+x*sin(az);
+  return [380+X*scale,267-scale*((z+.4)*cos(alt)-Y*sin(alt)),Y*cos(alt)+(z+.4)*sin(alt)];
+}
+function draw(){
+  pen.ground(760,540,72);
+  scale=1;
+  const bounds=[...fields,...net.nodes.map(c=>c.p)].map(project);
+  scale=min(92,...bounds.map(([x,y])=>min(290/abs(x-380),193/abs(y-267))));
+  const n=steps[stage],cells=net.nodes.slice(0,n),points=cells.map(c=>project(c.p));
+  const groups=new Set(net.owners.slice(0,n)).size;
+  const title=tick<0?'Growing  ·  '+n+' cells':'Listening  ·  tick '+tick;
+  pen.label(title,23,37,{size:23,bold:true});
+  pen.label('Drag to turn',737,37,{size:19,align:'right'});
+  for(const c of cells)for(const e of c.inputs){
+    if(e.from>=n)continue;
+    const local=net.owners[c.id]===net.owners[e.from];
+    const hot=tick>=e.delay && abs(tape[(tick-e.delay)*N+e.from]*e.weight)>.08;
+    pen.thread(points[e.from],points[c.id],{w:hot?1.9:local?1.35:.8,a:hot?.72:local?.48:.23,
+      sag:3,seed:1+c.id*N+e.from});
+  }
+  for(const c of cells.sort((a,b)=>points[a.id][2]-points[b.id][2])){
+    const [x,y,z]=points[c.id],level=tick<0?0:tape[tick*N+c.id];
+    const radius=max(6,8+z*.55)+4*abs(level),col=colors[net.owners[c.id]];
+    if(abs(level)>.08)pen.smudge(x,y,30,30,{tint:col,a:.5});
+    pen.ball(x,y,radius,{seed:c.id+12,wash:Pyro.tint(col,.54)});
+    if(!c.id)pen.circle(x,y,radius+6,{w:2.6});
+    if(abs(level)>.08)pen.label(mark(level),x,y+5,{align:'center',bold:true,size:19});
+  }
+  for(const [i,p] of fields.entries()){
+    const [x,y]=project(p);
+    pen.circle(x,y,19,{w:2.5});
+    pen.ball(x,y,6,{wash:Pyro.tint('ember',.55)});
+    pen.label('AB'[i]+' '+mark(word[i]),x+(x<380?-38:38),y+7,{size:23,align:x<380?'right':'left',bold:true});
+  }
+  for(let i=0;i<groups;i++){
+    const x=44+i*184;
+    pen.ball(x,507,9,{wash:Pyro.tint(colors[i],.6)});
+    pen.label(['Original','Copy 1','Copy 2','Copy 3'][i],x+19,514,{size:21});
+  }
+  el('signals').replaceChildren(...Array.from({length:T},(_,i)=>{
+    const s=document.createElement('span');
+    s.textContent=i<=tick?mark(trace[i]):' ';
+    s.className=(i===tick?'lit ':'')+(winner.read.some(a=>a.t===i)?'go':'');
+    return s;
+  }));
+  el('answer').textContent=tick<0?n+' cells · '+groups+' groups':
+    winner.read.map(({sign,t},i)=>'AB'[i]+' '+(tick>=t?mark(trace[t]*sign):'?')).join('    ');
+  el('play').textContent=playing?'Pause':'Play';
+  canvas.setAttribute('aria-label',title+' · '+el('answer').textContent);
+}
+let delivery;
+function draft(){
+  const [a,b,n]=['late','early','invert'].map(k=>el(k).checked);
+  const code=splice(locus,[a,b,a&&b,n,true].map(Number).join(''));
+  el('express').disabled=!a&&!b;
+  el('code').value=a||b?code.map(symbol).join(' → '):'Keep at least one tick';
+  return code;
+}
+function readTick(){
+  if(!delivery)return;
+  const result=delivery.port.step(delivery.arrival+1+tick,tick,tape[tick*N]);
+  el('translated').value=delivery.label+' · '+(tick===T-1?'Reply '+mark(result):'Listening…');
+}
+function launch(withMessage=false){
+  stage=steps.length-1;
+  const record={};
+  trace=signal(net,word,{points:fields,amp:[1,1]},{record,material:globalThis.HyperBench}).map(quantize);
+  tape=record.history;tick=0;
+  el('translated').value='No messenger';
+  if(withMessage){
+    let path;
+    try{path=route(net)}catch(e){el('translated').value=e.message;delivery=null;return}
+    delivery=transmit(net,path,draft());
+    delivery.label=path.join(' → ')+' · '+delivery.bits+' bits';
+  }else if(delivery){
+    delivery.port.expire(delivery.arrival+1+T);
+    delivery=null;
+    el('translated').value='Message expired';
+  }
+  readTick();
+}
+function advance(){
+  if(stage<steps.length-1)stage++;
+  else if(tick<0||tick===T-1)launch();
+  else {tick++;readTick()}
+  if(tick===T-1)playing=false;
+  draw();
+}
+function grow(){
+  delivery=null;el('translated').value='No messenger';
+  steps=[1];stage=0;tick=-1;
+  const g=JSON.parse(JSON.stringify(winner.g));
+  g.copy.distance=+el('reach').value;
+  el('reachVal').value=g.copy.distance.toFixed(2);
+  net=develop(g,{stage:n=>steps.push(n)});
+  playing=true;draw();
+}
+function send(){launch();playing=true;draw()}
+function sources(){
+  fields[0][2]=+el('height').value;
+  el('heightVal').value=fields[0][2].toFixed(2);
+  word.forEach((v,i)=>el('ab'[i]).textContent='AB'[i]+' '+mark(v));
+}
+for(const [i,k] of ['a','b'].entries())el(k).onclick=()=>{word[i]*=-1;sources();send()};
+el('height').oninput=()=>{sources();send()};
+el('reach').oninput=grow;
+el('send').onclick=send;
+for(const id of ['late','early','invert'])el(id).onchange=draft;
+el('express').onclick=()=>{launch(true);playing=true;draw()};
+el('play').onclick=()=>{playing=!playing;draw()};
+el('step').onclick=()=>{playing=false;advance()};
+el('grow').onclick=grow;
+el('reset').onclick=()=>{
+  el('late').checked=true;el('early').checked=el('invert').checked=false;draft();
+  az=.38;alt=.26;word=[1,-1];el('reach').value='1.65';el('height').value='1.15';sources();grow();
+};
+canvas.onpointerdown=e=>{drag=e;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{
+  if(!drag)return;
+  az+=(e.clientX-drag.clientX)*5/canvas.clientWidth;
+  alt=max(-1.5,min(1.5,alt+(e.clientY-drag.clientY)*4/canvas.clientHeight));
+  drag=e;draw();
+};
+canvas.onlostpointercapture=()=>{drag=null};
+draft();sources();grow();
+setInterval(()=>{if(playing)advance()},360);
+</script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body></html>

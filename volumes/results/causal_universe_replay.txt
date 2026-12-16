@@ -1,0 +1,27 @@
+worlds by loop size {4: 12, 8: 48} different schedules 60 / 60
+distance predictions correct 1680 / 1680
+predictions broken by swapping future contacts 16512 / 47040
+first exchanges indexed 0..7 ((0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 4), (3, 6), (5, 7))
+execution order by inferred depth [2, 2, 2, 2, 2, 3, 3, 4, 2, 3, 2, 3, 4, 3, 4, 3, 2, 3, 4, 4]
+extra steps to meet, None means unseen by cutoff
+(0, 1) predicted 2 seen 2
+(0, 2) predicted 2 seen 2
+(0, 3) predicted 4 seen 4
+(0, 4) predicted 1 seen 1
+(0, 5) predicted 1 seen 1
+(0, 6) predicted 3 seen 3
+(0, 7) predicted 3 seen 3
+depth  reachable pairs  effective flips (out of 64)
+   0            8               8
+   1           16              16
+   2           24              16
+   3           32              32
+   4           40              16
+   5           48              32
+   6           56              32
+   7           64              64
+   8           64               0
+distinct joint records at depths 0..8 [256, 128, 64, 32, 16, 8, 4, 2, 1]
+depth 7 {'00000000': 128, '11111111': 128}
+depth 8 {'00000000': 256}
+changed recipients of one fresh flip at depth 7: 2

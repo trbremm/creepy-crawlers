@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "default_range": [0, 1],
+  "signed_range": [-1, 1],
+  "signed": ["beat", "bend", "head_angle"],
+  "profiles": {
+    "ciliate": {
+      "inputs": ["touch.front", "touch.rear"],
+      "outputs": ["beat"]
+    },
+    "polyp": {
+      "inputs": ["touch.oral", "touch.middle", "touch.basal"],
+      "outputs": ["shorten.oral", "shorten.middle", "shorten.basal"]
+    },
+    "flatworm": {
+      "inputs": ["light.left", "light.right"],
+      "outputs": ["glide", "pull.left", "pull.right"]
+    },
+    "larva": {
+      "inputs": ["odor.head", "head_angle"],
+      "outputs": ["pull.left", "pull.right", "crawl"]
+    },
+    "nematode": {
+      "inputs": ["touch.front", "touch.rear", "bend.0", "bend.1", "bend.2", "bend.3", "ingestion"],
+      "outputs": ["dorsal.0", "ventral.0", "dorsal.1", "ventral.1", "dorsal.2", "ventral.2", "dorsal.3", "ventral.3", "pump"]
+    }
+  },
+  "optional_inputs": ["temperature.head", "salt.head", "oxygen.head", "co2.head", "need"]
+}

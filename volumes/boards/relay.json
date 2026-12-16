@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "part": {"kernel": "shelf_relay", "id": "relay_avg_s3", "density": 1},
+  "entry": "wire",
+  "modules": {
+    "wire": {
+      "inputs": {"signal": "dip64"},
+      "nodes": {
+        "head": {"op": "shelf_relay", "inputs": ["@signal"]},
+        "direct": {"op": "shelf_relay", "inputs": ["head.out"]},
+        "delayed": {"op": "shelf_relay", "inputs": [{"from": "head.out", "delay": 1}]}
+      },
+      "outputs": {
+        "first": {"type": "dip64", "source": "head.out"},
+        "second": {"type": "dip64", "source": "direct.out"},
+        "extra_tick": {"type": "dip64", "source": "delayed.out"}
+      }
+    }
+  }
+}

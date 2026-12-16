@@ -140,7 +140,8 @@ class Board:
     COMMIT (mirror pair) -> join -> OVERRIDE (mirror pair) with the seek steer. Each join is the standard port (one tick late)."""
     def __init__(self, commit, override, hold=None):
         mk = lambda n, job: HandPart(job, hold is not None) if n == 'hand' else PairCell(n)
-        self.c = mk(commit, 'commit'); self.o = mk(override, 'override'); self.hd = mk(hold, 'hold') if hold else None; self.cp = 0.0; self.hp = 0.0
+        self.c = mk(commit, 'commit') if isinstance(commit, str) else commit
+        self.o = mk(override, 'override'); self.hd = mk(hold, 'hold') if hold else None; self.cp = 0.0; self.hp = 0.0
 
     def step(self, s, ar, t):
         u = board_in(ar)
@@ -259,7 +260,8 @@ def module(arm):
 def day_wood(brain, ns, world_seed, arm, track=False):
     import milli as M, crawl as C, seek as SK
     rng = np.random.default_rng(world_seed); e = M.Millipede(ns); e.reset(world_seed); e.th = rng.uniform(0, 2 * np.pi); wd = wood_world(rng); e.world = wd
-    mod, scan = module(arm); hook = None
+    mod, scan = module(arm) if isinstance(arm, str) else arm()
+    hook = None
     if mod is not None: hook = AntHook(mod); brain.ant = hook
     def place(n):
         f = BG.new_food(rng, n)

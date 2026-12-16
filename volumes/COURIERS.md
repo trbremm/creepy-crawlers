@@ -1,0 +1,7 @@
+## Local regulation on a moving body (#81)
+
+[Two couriers](../docs/volume/couriers.html) puts the temporary reader in a live loop. Each writer inherits 36 choices indexed by two local scent differences, the sign of motion on its axis and whether it has six or fewer messages left. It can wait or send one of six valid splices to either muscle. The two writers can disagree. A collision sums the signed replies and clips the result to one stroke. A quiet body coasts.
+
+A splice asks a receiver to sample motion, sample a change in scent, or multiply those signs, with optional negation. On the first trail, beats four and five carry the same instruction to the same muscle. The local scent starts falling. The answer changes sign. On beat seven the writer switches both the question and the destination. On beat thirteen it has spent all twelve messages and its neighbour takes over.
+
+This assembly uses the exact response table of a frozen grown ear for each of the four possible input words. The check runs the interpreter again for each delivery and compares every recorded frame. All position changes affect subsequent sensation. The local decision tables evolved from meal counts. The two senders, two motor ports, splice vocabulary and energy prices were given. A future test could let an equally funded competing population evolve direct signed commands, then change the receivers' local conditions without warning.

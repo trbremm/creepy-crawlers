@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import unittest
 
-from engine import execute
+from engine import Compiler, Link, execute, schedule
+from schedule_report import analyze
 
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +40,26 @@ def direct_reflex(delay, blocked, sign):
 
 
 class EngineTests(unittest.TestCase):
+    def test_schedule_report_tracks_weighted_join_after_pruning(self):
+        program = Compiler(descriptor("insulation")).build(prune_dead=True)
+        costs = {"copy": 1, "add": 1, "mul": 1, "root/right/leak": 20}
+        report = analyze(program, costs)
+        self.assertEqual(report["serial_work"], 33)
+        self.assertEqual(report["critical_path_cost"], 24)
+        self.assertEqual(report["critical_path"], [
+            "root/right/@other", "root/right/leak", "root/right/sum",
+            "root/right/gain", "root/right/result"])
+        self.assertEqual(report["nodes"]["root/right/@other"]["predecessors"], [])
+        self.assertEqual(set(report["nodes"]["root/right/sum"]["predecessors"]),
+                         {"root/right/leak", "root/right/keep"})
+        with self.assertRaisesRegex(ValueError, "cost"):
+            analyze(program, {"copy": 1})
+
+    def test_schedule_report_handles_empty_tick(self):
+        report = analyze({"steps": [], "names": []})
+        self.assertEqual(report["critical_path_cost"], 0)
+        self.assertEqual(report["levels"], [])
+
     def test_reflex_matches_independent_loop(self):
         result = execute(descriptor("reflex"))
         conditions = ((1, False, 1), (3, False, 1), (1, True, -1))
@@ -53,6 +74,41 @@ class EngineTests(unittest.TestCase):
         d = execute(descriptor("insulation"))
         self.assertEqual(d["runs"][0]["trace"], [["1", "-1"]] * 13)
         self.assertEqual(d["runs"][1]["trace"][-1], ["282429536481/68719476736"] * 2)
+
+    def test_latch_graph_retains_named_delayed_connections(self):
+        compiler = Compiler(descriptor("latch"))
+        graph = compiler.elaborate()
+        self.assertEqual(graph.outputs["held"], "root/!held")
+        self.assertEqual(graph.types["root/state/@set"], "flag")
+        self.assertEqual(graph.nodes["root/state/@set"], ("copy", (Link("root/pulse", 1, False),)))
+        self.assertEqual(graph.nodes["root/state/bit"][1][0], Link("root/state/bit", 1, False))
+        self.assertEqual(compiler.build(), schedule(graph))
+
+    def test_pruning_preserves_latch_and_delayed_producer(self):
+        spec = descriptor("latch")
+        expected = (
+            [False, True, True, False, False, False, False, True, True],
+            [False, False, False, False, False, False, False, True, True],
+        )
+        original = execute(spec)["runs"]
+        pruned = execute(spec, prune_dead=True)["runs"]
+        for before, after, trace in zip(original, pruned, expected, strict=True):
+            self.assertEqual(after["trace"], [[value] for value in trace])
+            self.assertEqual(after["trace"], before["trace"])
+            full, smaller = before["program"], after["program"]
+            self.assertEqual(full["depth"], 6)
+            self.assertEqual(smaller["depth"], 2)
+            self.assertEqual(smaller["inputs"], full["inputs"])
+            self.assertEqual(smaller["names"], [port for port in full["names"] if port != "root/unused"])
+            self.assertIn("root/pulse", smaller["names"])
+            self.assertIn("root/state/bit", smaller["names"])
+            self.assertEqual(len(smaller["steps"]), len(full["steps"]) - 1)
+
+    def test_pruning_rejects_a_cycle_in_an_unused_branch(self):
+        spec = descriptor("latch")
+        spec["modules"]["bench"]["nodes"]["unused"]["inputs"][0] = "unused.out"
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            execute(spec, prune_dead=True)
 
     def test_wrong_port_type(self):
         d = descriptor("reflex")

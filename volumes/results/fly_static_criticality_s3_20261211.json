@@ -1,0 +1,30 @@
+{
+  "format": "field-criticality-report-v1",
+  "part": 3,
+  "density": 2,
+  "graph": {
+    "nodes": 5,
+    "edges": 2,
+    "cycles": [],
+    "note": "includes delayed and same-tick inter-part edges"
+  },
+  "cell": {
+    "recurrent_points": 32,
+    "total_points": 96,
+    "alpha": 0.5,
+    "input_arrows": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "converged": false,
+    "iterations": 5000,
+    "fixed_point_residual": 0.3625341733618671
+  },
+  "scope": "One cell at clamped constant inputs, initialized from zero. Inter-part and body feedback are not linearized."
+}

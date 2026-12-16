@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "imports": {
+    "eye": {"source": "hive/highlife_29"},
+    "body": {"source": "frankenbolt"}
+  },
+  "entry": "bench",
+  "modules": {
+    "bench": {
+      "inputs": {"center":"scalar", "neighbors":"scalar", "x_m":"scalar"},
+      "nodes": {
+        "cell": {"use":"eye","inputs":{"center":"@center","neighbors":"@neighbors"}},
+        "park": {"op":"nonzero","inputs":["cell.alive"]},
+        "cart": {"use":"body","inputs":{"park":"park.out","x_m":"@x_m"}}
+      },
+      "outputs": {
+        "parked":{"type":"flag","source":"park.out"},
+        "drive_mps":{"type":"scalar","source":"cart.drive_mps"}
+      }
+    }
+  },
+  "cases":[{
+    "name":"release","ticks":9,
+    "inputs":{"center":{"default":0},"neighbors":{"default":0,"at":{"0":6}},"x_m":{"default":1}},
+    "checks":[{"tick":0,"port":"parked","equals":true},{"tick":0,"port":"drive_mps","equals":0},
+              {"tick":8,"port":"drive_mps","equals":"18/25"}]
+  }]
+}

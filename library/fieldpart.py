@@ -50,7 +50,7 @@ class FieldPart(torch.nn.Module):
 
 
 class CloudStrip:
-    def __init__(self, slots, m, rng, sigma=None, rule='avg', loop=False):
+    def __init__(self, slots, m, rng, sigma=None, rule='avg', loop=False, *, capture=None):
         sigma = SIGMA if sigma is None else sigma; S = len(slots); self.S = S
         X, Y, Z, TH, SL, ISF, BASE, A, Bc, Gc, DEN = [], [], [], [], [], [], [], [], [], [], []
         anyp = next(x for x in slots if x is not None); n_even = max(1, int(round(K * m)))
@@ -81,6 +81,10 @@ class CloudStrip:
         w = (bd * B[I]).sum(1) + (bd * G[I]).sum(1) * dz / d
         if rule == 'avg': w = w / den[J]
         self.W = torch.zeros(N, N).index_put((I, J), w, accumulate=True)
+        if capture is not None:
+            capture.update(xyz=torch.stack((x,y,s), dim=1).detach().tolist(),
+                           B=B.detach().tolist(), G=G.detach().tolist(), density=den.tolist(),
+                           centres=PT.CENTRES.tolist(), reach=float(PT.REACH), width=float(PT.BW))
         cnt = torch.zeros(S).index_add_(0, self.sl, torch.ones(N))
         self.rd = torch.stack([torch.cos(self.th), torch.sin(self.th)], 1) * (2.0 / cnt[self.sl])[:, None]
         self.fidx = [i for i, p in enumerate(slots) if p is None]; self.fw = torch.zeros(N, len(self.fidx), 2)
