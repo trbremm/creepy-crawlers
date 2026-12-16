@@ -1,0 +1,3 @@
+# Does the surviving trace deserve a larger vote?
+
+Before running. In 16 fresh 24 s worlds (901–916), train the absolute influence estimate on the first half, test the frozen estimate on later returns against pooled and age regression. Predict lower error. For usefulness require better matched velocity RMSE than equal and age weighting, and compare reversed weights, immediate and steady. Score all on equal-weight histories. Compare physical exploration separately. Exclude timestamps from the sensory interface in the new variant and give the credit mechanism no counters or age. Replay the same sensations with scrambled timestamps. Twin only.

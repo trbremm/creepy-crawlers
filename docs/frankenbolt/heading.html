@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does a newborn want to go? · Frankenbolt</title>
+<style>
+#say{font-family:Georgia,serif;font-size:19px;margin:0;min-height:3.4em}
+.cc-row label{min-width:6.2em}
+.cc-row output{min-width:3.2em;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+#view{cursor:pointer}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+  <p class="cc-kicker">Inside a volume · simulated</p>
+  <h1 class="cc-title">Where does a newborn want to go?</h1>
+  <p class="cc-lede">A thousand newborn Frankenbolts all rolled off toward 323°. The reason fits on one line: each spring in its body is read as an arrow from its lower-numbered point to its higher-numbered one, and a newborn rolls along the sum of those arrows. Flip springs and watch the newborn change its mind before it is born.</p>
+
+  <div class="cc-toy">
+    <div class="cc-stage"><canvas id="view" width="1800" height="1300" aria-label="The body seen from above: springs as arrows, their sum, and the heading the newborn will take"></canvas></div>
+    <div class="cc-side">
+      <p id="say" aria-live="polite"></p>
+      <div class="cc-controls">
+        <div class="cc-row"><label>Body</label>
+          <span class="cc-seg" id="clouds">
+            <button class="cc-btn on" type="button" data-c="1">cloud 1</button>
+            <button class="cc-btn" type="button" data-c="2">cloud 2</button>
+            <button class="cc-btn" type="button" data-c="3">cloud 3</button></span></div>
+        <div class="cc-row"><label>Springs read</label>
+          <span class="cc-seg" id="ways">
+            <button class="cc-btn on" type="button" data-w="numbered">by number</button>
+            <button class="cc-btn" type="button" data-w="toward">toward the dial</button>
+            <button class="cc-btn" type="button" data-w="balanced">balanced</button>
+            <button class="cc-btn" type="button" data-w="coins">coin flips</button></span></div>
+        <div class="cc-row"><label for="dial">Dial</label><input id="dial" type="range" min="0" max="359" step="1" value="90"><output id="dialv"></output></div>
+        <div class="cc-row"><label>Experience</label>
+          <span class="cc-seg"><button class="cc-btn" type="button" id="roll" aria-pressed="false">Let it roll first</button></span></div>
+        <div class="cc-row"><label for="move">Roll toward</label><input id="move" type="range" min="0" max="359" step="1" value="0"><output id="movev"></output></div>
+        <div class="cc-row"><label for="secs">for</label><input id="secs" type="range" min="0" max="8" step="0.1" value="4"><output id="secsv"></output></div>
+        <div class="cc-row"><label for="after">then still for</label><input id="after" type="range" min="0" max="20" step="0.1" value="0"><output id="afterv"></output></div>
+      </div>
+      <p><b>Try:</b> click a spring to flip which end comes first; the big arrow moves. Then pick "toward the dial" and turn the dial: the genome can write any heading into the same body. "Balanced" makes the arrows cancel: that newborn does not roll at all. "Let it roll first" shows how a few seconds of moving push the heading away from where it went (it seeks what is new), and how it drifts back once it is still.</p>
+      <div class="cc-note"><b>Honest note.</b> The law was checked against the live brain: 20 bodies × 20 births while building it, then a test written down first: 12 bodies with a heading written in (50 births each) landed within 0.00003° of the prediction. I also predicted that balanced newborns would scatter. They did not: two of three never moved, and the third crept off late along the ring port's one constant push. Ring memory is cut in "let it roll". This page draws the law, not a simulation.</div>
+      <details class="cc-more-text"><summary>How it works</summary>
+        <p>The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain's readout still turns each one into an arrow <i>a</i> from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just <b>S = Σ a</b>, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).</p>
+        <p>S can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.</p>
+        <p>How strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn's heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.</p>
+        <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
+          <tr><td>Input heading = direction of Σ a (with the ring contact)</td><td class="ok">within 0.00004°</td><td>20 bodies × 20 births</td></tr>
+          <tr><td>Command heading, part included</td><td class="ok">within 0.00001°</td><td>same</td></tr>
+          <tr><td>Heading while rolling and fading back (exact form)</td><td class="ok">within 0.00001°</td><td>3 clouds × 8 directions</td></tr>
+          <tr><td>Written heading, decided before birth</td><td class="ok">12 of 12 within 0.00003°</td><td>12 bodies × 50 fresh births</td></tr>
+          <tr><td>Balanced bodies scatter (predicted)</td><td class="fail">no: 2 of 3 never moved</td><td>3 bodies × 50 births</td></tr>
+        </table>
+        <p>Code: <code>mendel/heading.py</code>; results in <a href="https://github.com/trbremm/creepy-crawlers/blob/main/frankenbolt-heading/README.md">frankenbolt-heading/</a>; the thousand births in <a href="https://github.com/trbremm/creepy-crawlers/blob/main/frankenbolt-births/README.md">frankenbolt-births/</a>.</p>
+      </details>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="heading-data.js"></script>
+<script src="heading-law.js"></script>
+<script src="../style/pin.js" data-pin="#view"></script>
+<script>
+(() => {
+  const D = window.HEADING, L = window.HeadingLaw;
+  const cv = document.getElementById('view'), g = cv.getContext('2d'), P = Pyro.kit(g);
+  const W = cv.width, H = cv.height, CX = W * 0.5, CY = H * 0.52, R = H * 0.42;
+  const $ = id => document.getElementById(id);
+  const state = { cloud: 1, way: 'numbered', signs: null, roll: false };
+  let layout = null, coin = 1;
+
+  function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
+  function reset() {
+    const c = D.clouds[state.cloud], n = c.bonds.length;
+    if (state.way === 'numbered') state.signs = new Array(n).fill(1);
+    if (state.way === 'toward') state.signs = L.design(c, +$('dial').value);
+    if (state.way === 'balanced') state.signs = L.balance(c);
+    if (state.way === 'coins') { const r = rng(coin++); state.signs = Array.from({ length: n }, () => (r() < .5 ? -1 : 1)); }
+    const xs = c.xyz.map(p => p[0]), ys = c.xyz.map(p => p[1]);
+    const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    const k = R * 1.45 / span;
+    layout = { at: p => [CX + (p[0] - mx) * k, CY - (p[1] - my) * k] };
+    draw();
+  }
+  const dir = (angle, r) => [CX + r * Math.cos(angle * Math.PI / 180), CY + r * Math.sin(angle * Math.PI / 180)];
+
+  function draw() {
+    const c = D.clouds[state.cloud], s = state.signs;
+    const b = L.birth(c, s), cmd = L.command(c, s), moves = cmd.speed.some(v => v > .005);
+    const head = cmd.heading[cmd.heading.length - 1];
+    P.ground(W, H);
+    // compass ring, sagging thread
+    P.circle(CX, CY, R, { a: .35, w: 1.6, seed: 4 });
+    for (let a = 0; a < 360; a += 30) {
+      const [x0, y0] = dir(a, R - 10), [x1, y1] = dir(a, R + 10);
+      P.seg(x0, y0, x1, y1, { a: .5, w: 1.4 });
+      const [lx, ly] = dir(a, R + 44); P.label(a + '°', lx, ly + 8, { size: 24, align: 'center', a: .6 });
+    }
+    // springs, faint, with an arrow tick at the end read last
+    c.bonds.forEach(([i, j], k) => {
+      let [p, q] = [layout.at(c.xyz[i]), layout.at(c.xyz[j])];
+      if (s[k] < 0) [p, q] = [q, p];
+      const flip = s[k] < 0 && state.way === 'numbered';
+      P.seg(p[0], p[1], q[0], q[1], { a: .32, w: 1.3, col: flip ? Pyro.tint('ember', .8) : undefined, seed: k });
+      const mx = p[0] + (q[0] - p[0]) * .62, my = p[1] + (q[1] - p[1]) * .62, L2 = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+      const ux = (q[0] - p[0]) / L2, uy = (q[1] - p[1]) / L2;
+      P.line([[mx - 10 * ux - 6 * uy, my - 10 * uy + 6 * ux], [mx, my], [mx - 10 * ux + 6 * uy, my - 10 * uy - 6 * ux]], { a: .55, w: 1.4, seed: k + 300 });
+    });
+    c.xyz.forEach((p, i) => { const [x, y] = layout.at(p); c.isf[i] ? P.circle(x, y, 7, { a: .55, w: 1.2, seed: i }) : P.ball(x, y, 9); });
+    // the sum of the arrows
+    const size = b.size, lenS = Math.min(R * .9, 22 * size + 30);
+    const [sx, sy] = dir(b.bare, lenS);
+    g.save(); g.lineWidth = 9; g.strokeStyle = Pyro.tint('ochre', .35); g.beginPath(); g.moveTo(CX, CY); g.lineTo(sx, sy); g.stroke(); g.restore();
+    P.arrow(CX, CY, sx, sy, { w: 3.6, a: .95, head: 34 });
+    // heading needle on the ring
+    const [hx, hy] = dir(head, R);
+    P.ball(hx, hy, moves ? 16 : 9);
+    if (moves) P.label(head.toFixed(1) + '°', hx + (hx > CX ? 26 : -26), hy - 22, { size: 30, align: hx > CX ? 'left' : 'right' });
+    let say = moves ? `It will roll toward <b>${head.toFixed(2)}°</b>. The arrows add up to ${size.toFixed(1)}, out of ${b.A.reduce((t, a) => t + Math.hypot(...a), 0).toFixed(0)} if all lined up.`
+      : `The arrows cancel (sum ${size.toFixed(2)}). This newborn has no urge: it stays still.`;
+    if (state.roll) {
+      const m = +$('move').value, e = L.experience(c, s, m, +$('secs').value, +$('after').value);
+      const [m0x, m0y] = dir(m, R * .25), [m1x, m1y] = dir(m, R * .75);
+      P.trail([[m0x, m0y], [(m0x + m1x) / 2, (m0y + m1y) / 2], [m1x, m1y]], { w: 12, a: .35, tint: 'sea' });
+      P.smudge(m1x, m1y, 30, 22, { a: .3, tint: 'sea' });
+      const [ex, ey] = dir(e.now, R * .92);
+      g.save(); g.lineWidth = 7; g.strokeStyle = Pyro.tint('ember', .45); g.beginPath(); g.moveTo(CX, CY); g.lineTo(ex, ey); g.stroke(); g.restore();
+      P.arrow(CX, CY, ex, ey, { w: 2.4, a: .8, head: 26 });
+      say += ` After rolling toward ${m}° for ${(+$('secs').value).toFixed(1)} s${+$('after').value ? ` and ${(+$('after').value).toFixed(1)} s of stillness` : ''}, its arrow points to <b>${e.now.toFixed(1)}°</b> (memory ${e.hold.toFixed(2)}× the birth pull, rings cut).`;
+    }
+    $('say').innerHTML = say;
+    $('dialv').textContent = $('dial').value + '°'; $('movev').textContent = $('move').value + '°';
+    $('secsv').textContent = (+$('secs').value).toFixed(1) + ' s'; $('afterv').textContent = (+$('after').value).toFixed(1) + ' s';
+  }
+
+  function pick(seg, attr, fn) {
+    document.querySelectorAll(`#${seg} .cc-btn`).forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll(`#${seg} .cc-btn`).forEach(x => x.classList.toggle('on', x === btn));
+      fn(btn.dataset[attr]); reset();
+    }));
+  }
+  pick('clouds', 'c', v => { state.cloud = +v; });
+  pick('ways', 'w', v => { state.way = v; });
+  $('dial').addEventListener('input', () => { if (state.way !== 'toward') { state.way = 'toward'; document.querySelectorAll('#ways .cc-btn').forEach(x => x.classList.toggle('on', x.dataset.w === 'toward')); } reset(); });
+  ['move', 'secs', 'after'].forEach(id => $(id).addEventListener('input', () => { if (!state.roll) $('roll').click(); else draw(); }));
+  $('roll').addEventListener('click', () => { state.roll = !state.roll; $('roll').setAttribute('aria-pressed', state.roll); $('roll').classList.toggle('on', state.roll); draw(); });
+  cv.addEventListener('click', ev => {   // flip the spring nearest the click
+    const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * H / r.height;
+    const c = D.clouds[state.cloud]; let best = -1, bd = 40;
+    c.bonds.forEach(([i, j], k) => {
+      const [p, q] = [layout.at(c.xyz[i]), layout.at(c.xyz[j])], vx = q[0] - p[0], vy = q[1] - p[1];
+      const t = Math.max(0, Math.min(1, ((x - p[0]) * vx + (y - p[1]) * vy) / (vx * vx + vy * vy || 1)));
+      const d = Math.hypot(x - p[0] - t * vx, y - p[1] - t * vy); if (d < bd) { bd = d; best = k; }
+    });
+    if (best >= 0) { state.signs[best] *= -1; draw(); }
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

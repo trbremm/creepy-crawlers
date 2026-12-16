@@ -1,0 +1,100 @@
+{
+  "means": {
+    "beat": {
+      "cells": 6.416667,
+      "stalled": 4.391667,
+      "longest": 0.895833,
+      "travel": 0.243576,
+      "powered": 17.991667,
+      "forecast": 0.053567,
+      "baseline": 0.063127,
+      "fixedRMSE": 0.055115
+    },
+    "steady": {
+      "cells": 6.458333,
+      "stalled": 4.166667,
+      "longest": 0.725,
+      "travel": 0.246439,
+      "powered": 17.9875,
+      "forecast": 0.055349,
+      "baseline": 0.063199,
+      "fixedRMSE": 0.055112
+    },
+    "invert": {
+      "cells": 6.583333,
+      "stalled": 4.2125,
+      "longest": 0.8125,
+      "travel": 0.247441,
+      "powered": 17.995833,
+      "forecast": 0.056229,
+      "baseline": 0.062928,
+      "fixedRMSE": 0.055227
+    },
+    "mean": {
+      "cells": 6.416667,
+      "stalled": 4.4125,
+      "longest": 0.895833,
+      "travel": 0.244045,
+      "powered": 17.991667,
+      "forecast": 0.053837,
+      "baseline": 0.063159,
+      "fixedRMSE": 0.055114
+    },
+    "fixed": {
+      "cells": 6.5,
+      "stalled": 4.35,
+      "longest": 0.925,
+      "travel": 0.244891,
+      "powered": 17.991667,
+      "forecast": 0.054406,
+      "baseline": 0.062867,
+      "fixedRMSE": 0.055121
+    },
+    "rigid": {
+      "cells": 3.875,
+      "stalled": 5.958333,
+      "longest": 0.9,
+      "travel": 0.223167,
+      "powered": 17.791667,
+      "forecast": 0.032299,
+      "baseline": 0.032267,
+      "fixedRMSE": 0.055165
+    },
+    "noReadGain": {
+      "cells": 6.791667,
+      "stalled": 4.220833,
+      "longest": 0.770833,
+      "travel": 0.246675,
+      "powered": 17.995833,
+      "forecast": 0.053836,
+      "baseline": 0.063082,
+      "fixedRMSE": 0.055635
+    },
+    "noWriteGain": {
+      "cells": 6.416667,
+      "stalled": 4.441667,
+      "longest": 0.833333,
+      "travel": 0.244359,
+      "powered": 17.9875,
+      "forecast": 0.055355,
+      "baseline": 0.064155,
+      "fixedRMSE": 0.055113
+    },
+    "off": {
+      "cells": 6.25,
+      "stalled": 4.395833,
+      "longest": 0.875,
+      "travel": 0.245617,
+      "powered": 17.991667,
+      "forecast": 0.05558,
+      "baseline": 0.063694,
+      "fixedRMSE": 0.05558
+    }
+  },
+  "restart": true,
+  "network_attempts": 0,
+  "missing": [
+    "Physical transfer",
+    "Evidence of a spontaneous beat"
+  ]
+}

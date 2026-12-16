@@ -53,7 +53,7 @@
    "level": "creatures",
    "rank": "feature",
    "title": "BOLT",
-   "blurb": "A rolling ball robot with a memory. Place targets, nudge it, and watch remembered paths change how it rolls. A simulated twin of the real Sphero.",
+   "blurb": "Nudge a rolling robot and watch memory change its path. In the memory arena, compare the shapes Aster chose for three questions.",
    "image": "bolt/icon.png",
    "question": "Can remembered approaches change how a ball rolls?"
   },
@@ -91,6 +91,15 @@
    "question": "Can the ball remember which way gets brighter?"
   },
   {
+   "path": "frankenbolt/heading.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Where does a newborn want to go?",
+   "blurb": "A newborn rolls along the sum of its springs, each read from its lower-numbered point to its higher one. Flip springs and change its mind before birth.",
+   "card": "style/cards/newborn-heading.svg",
+   "question": "Can we read a preference off the genome before birth?"
+  },
+  {
    "path": "frankenbolt/whole.html",
    "level": "creatures",
    "rank": "feature",
@@ -98,6 +107,15 @@
    "blurb": "Its own push is seven times louder than a knock. Change how Frankenbolt listens, change the beat, then knock Stop and Here.",
    "card": "style/cards/frankenbolt-whole.svg",
    "question": "Can a ball hear the floor over its own pushes?"
+  },
+  {
+   "path": "frankenbolt/dents.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "How long does a dent last?",
+   "blurb": "Push Frankenbolt and half its springs turn round. Silence never undoes it. Push across the first push and watch dents come undone.",
+   "card": "style/cards/frankenbolt-dents.svg",
+   "question": "What can erase a memory written into the body?"
   },
   {
    "path": "frankenbolt/loops.html",
@@ -896,6 +914,15 @@
    "title": "Journal",
    "blurb": "Day by day: what worked, what failed and taught us something, and how many runs it rests on.",
    "card": "style/cards/journal.svg"
+  },
+  {
+   "path": "choosing/",
+   "level": "method",
+   "rank": "card",
+   "title": "Finding is not choosing",
+   "blurb": "Why the designers tried the best recipe and kept a worse one: a noisy judge among close candidates. Slide and watch the pick.",
+   "card": "style/cards/choosing.svg",
+   "question": "Why do the designers keep a worse recipe?"
   },
   {
    "path": "timeline/",

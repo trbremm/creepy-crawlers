@@ -1,5 +1,7 @@
 # Creepy crawlers: building brains from small learned parts
 
+We build artificial organisms to understand how their parts work together. Our [foundational principles](PRINCIPLES.md) describe the research instrument we hope this lab can become and what we want to preserve as it grows.
+
 **Starting a new experiment?** [State of the art](STATE_OF_THE_ART.md) maps questions to working code, evidence, controls and open problems.
 
 ## Start with Pandora
