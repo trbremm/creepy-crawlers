@@ -34,9 +34,24 @@ A grown reading: a volume that wants to grow by its own loop structure has to ba
 
 `reach` in `volumes/chorus_loops.py`: the blocks of (I - J)^-1, which sum every path from one half to the other. On the 30 runs of [chorus-zeta](../../chorus-zeta/README.md) it is exactly 0 in the direction that was cut (oneway 1.0: B to A = 0.00, A to B = 1,553), so it separates "A cannot reach B" from "they cannot reach each other", which the symmetric defect cannot. Its *value* is as noisy as the defect's (Spearman with cross-talk +0.36 and +0.50, against +0.12 and -0.05 for the defect): the resolvent is near-singular when the radius is near 1. Structure exact, magnitude useless, for the third time on this line.
 
+## Step 2, run straight after (owner 00:15: "I want you to do 2 right after autonomously")
+
+`python -m pandora grow "I want this to guide self growth ultimately" --body Frankenbolt --test chorus_grow --out chorus-growth`, 3 seeds x 4 arms, ~2 min. Each point starts with 6 of its 12 candidates, babbles, and opens a link when its echo is under 0.35 or closes its weakest when over 0.75. Write-up: [chorus-growth/README.md](../../chorus-growth/README.md).
+
+| Arm | links | score of 40 |
+|---|---:|---:|
+| echo (the rule) | 5,765 ± 376 | 16.11 ± 0.30 |
+| random, matched counts | 6,092 ± 699 | 16.06 ± 0.42 |
+| no growth (6 links) | 3,600 | 12.66 ± 1.03 |
+| every link open (12) | 7,200 | 14.81 ± 0.48 |
+
+- **The volume stops by itself.** From 3,600 links it settles near 5,800 and holds (last episodes: ~15 opened, ~15 closed). Nobody set that number; it is where the echo band balances. It beats the sparse start by 3.5 and the fully connected ceiling by 1.3.
+- **Which points grow does not matter here.** The matched random control ties, although the rule leaves the points far more unequal (links per point spread 3.4 against 2.3, range 1 to 12). What the rule supplies on this task is the amount, not the choice.
+- Prediction I got wrong: I expected the rule to beat random, because the echo is informative about loops (0.72). It is informative and still not useful for choosing, which says the task does not reward specialised points. The two-stream world of round 3 is the obvious place to look for one that does.
+
 ## Next
 
-1. Three seeds say the echo is readable while babbling. Next: does a growth rule driven by it (grow where your echo is missing, prune where it returns too strongly) build a volume that keeps more of what it hears than one grown at random? That is the first self-growth test, and it needs no reader inside the loop.
+1. Two-stream world, where the halves have different work, to see whether choosing points ever pays.
 2. The echo falls with lag; check whether the lag where it dies matches the ~9-bit memory horizon measured in round 2.
 
 Run: the tables above come from short scripts over `mendel.chorus` and `volumes.chorus_loops` (`own_echo`, `reach`); the babble arm sets the drive to independent per-point noise (amplitude 0.3) with no shared bit stream. Neither is a Pandora route yet; the growth test will be one.
