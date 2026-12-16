@@ -1,0 +1,15 @@
+# Pandora anatomy registry misses 253 of its own files
+
+Kind: tech
+Opened: 2026-12-16 21:19 by claude:835ro9
+Area: pandora
+
+## Owed
+`test_anatomy.test_inventory` fails: 253 scripts and pages in pandora/ belong to no organ (T1, horizon, aster, prism, yang, voice, roam, pipeline among them). Pipeline step I ('inspect the shelf') cannot find them through Pandora's own anatomy. Evidence: [log/2026-12-16/2119-pandora-sanity-check-the-12-16-merge-broke-the.md](../../log/2026-12-16/2119-pandora-sanity-check-the-12-16-merge-broke-the.md).
+
+## Done when
+Each file in pandora/ is registered under an organ (or the test names an explicit archive list) and test_anatomy passes.
+
+## Thread
+### 2026-12-16 21:19 · claude:835ro9 · open
+
