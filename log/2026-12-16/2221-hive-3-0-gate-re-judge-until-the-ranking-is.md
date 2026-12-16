@@ -53,4 +53,4 @@ The one improvement that held, fairer breeding (L225), now runs as a Pandora rou
 Pandora friction found on the way:
 1. A new route must be added to two copies of the same test list in `pandora/__main__.py` and to the anatomy inventory row, or CI fails.
 2. A hive experiment has to pretend to be a Frankenbolt body test (`--body Frankenbolt`); there is no route kind for the hive or designers.
-3. The designers' motion tables cannot be regrown exactly on main (world 9101 correlates .73/.87 with its archive), so the route builds from archived tables. This is stated in its request.
+3. ~~Motion tables cannot be regrown exactly~~ Wrong: I compared world 9101 against `neighbour-responses.npz`, whose motion worlds are 45801–45812. World 9101 matches `designers/exams.json` to 4.4e-16 (the Pandora sanity-check thread). The route still reads the archived tables to stay fast.
