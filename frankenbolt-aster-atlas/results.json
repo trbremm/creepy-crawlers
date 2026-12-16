@@ -1,0 +1,171 @@
+{
+  "means": {
+    "plastic": {
+      "cells": 6.875,
+      "longest": 0.7375,
+      "stalled": 4.3,
+      "forecast": 0.06177418,
+      "fixed": 0.06177418,
+      "plasticWins": 0,
+      "changed": 0
+    },
+    "flat": {
+      "cells": 6.375,
+      "longest": 1.2375,
+      "stalled": 4.525,
+      "forecast": 0.04598316,
+      "fixed": 0.06182259,
+      "plasticWins": 5,
+      "changed": 1323
+    },
+    "independent": {
+      "cells": 6.125,
+      "longest": 1.3875,
+      "stalled": 4.6375,
+      "forecast": 0.05067394,
+      "fixed": 0.06172247,
+      "plasticWins": 5,
+      "changed": 1314
+    }
+  },
+  "scores": {
+    "motion": {
+      "baseline": 0.08536578,
+      "mixed": 0.08837886,
+      "plastic": 0.0926777,
+      "flat": 0.09661197,
+      "independent": 0.09944045,
+      "otherJob": 0.08762375,
+      "otherSite": 0.09353526,
+      "plane": 0.09656349,
+      "plane/plane": 0.09903657,
+      "plane/circle": 0.09258703,
+      "plane/product": 0.08981789,
+      "circle": 0.09636965,
+      "circle/plane": 0.10001823,
+      "circle/circle": 0.09491325,
+      "circle/product": 0.09617192,
+      "product": 0.09764889,
+      "product/plane": 0.10003393,
+      "product/circle": 0.09479517,
+      "product/product": 0.09195153,
+      "oracle": 0.07631188,
+      "paths": {
+        "plane/product": 375,
+        "circle/circle": 180,
+        "mean": 8,
+        "product/product": 170,
+        "product/circle": 39,
+        "circle/product": 13,
+        "product/plane": 14,
+        "product": 11,
+        "plane/circle": 31,
+        "plane": 10,
+        "circle": 5
+      },
+      "wins": {
+        "flat": 5,
+        "independent": 5,
+        "mixed": 2,
+        "baseline": 4,
+        "otherJob": 4,
+        "otherSite": 5
+      }
+    },
+    "signed": {
+      "baseline": 0.08011808,
+      "mixed": 0.08215649,
+      "plastic": 0.08106842,
+      "flat": 0.08021893,
+      "independent": 0.08049055,
+      "otherJob": 0.08185986,
+      "otherSite": 0.08053114,
+      "plane": 0.08156041,
+      "plane/plane": 0.08142931,
+      "plane/circle": 0.08160857,
+      "plane/product": 0.08177987,
+      "circle": 0.08163194,
+      "circle/plane": 0.08140611,
+      "circle/circle": 0.0816089,
+      "circle/product": 0.08162803,
+      "product": 0.08143408,
+      "product/plane": 0.08143426,
+      "product/circle": 0.08159762,
+      "product/product": 0.08183921,
+      "oracle": 0.07808727,
+      "paths": {
+        "mean": 665,
+        "product/product": 123,
+        "circle/product": 5,
+        "product/circle": 19,
+        "product/plane": 9,
+        "plane/product": 9,
+        "circle/circle": 18,
+        "plane": 2,
+        "circle/plane": 1,
+        "plane/circle": 2,
+        "plane/plane": 1,
+        "product": 2
+      },
+      "wins": {
+        "flat": 1,
+        "independent": 2,
+        "mixed": 5,
+        "baseline": 1,
+        "otherJob": 5,
+        "otherSite": 1
+      }
+    },
+    "magnitude": {
+      "baseline": 0.0542529,
+      "mixed": 0.05478575,
+      "plastic": 0.05925695,
+      "flat": 0.05860034,
+      "independent": 0.05994752,
+      "otherJob": 0.05790293,
+      "otherSite": 0.05873416,
+      "plane": 0.0584077,
+      "plane/plane": 0.05792632,
+      "plane/circle": 0.059334,
+      "plane/product": 0.05817609,
+      "circle": 0.05803806,
+      "circle/plane": 0.05767576,
+      "circle/circle": 0.05764964,
+      "circle/product": 0.05872368,
+      "product": 0.05845785,
+      "product/plane": 0.0585948,
+      "product/circle": 0.05823927,
+      "product/product": 0.05662287,
+      "oracle": 0.05209419,
+      "paths": {
+        "product/circle": 210,
+        "plane/circle": 31,
+        "product": 167,
+        "circle/circle": 30,
+        "circle/product": 62,
+        "product/product": 112,
+        "product/plane": 68,
+        "circle": 9,
+        "mean": 7,
+        "plane/product": 86,
+        "circle/plane": 19,
+        "plane": 31,
+        "plane/plane": 24
+      },
+      "wins": {
+        "flat": 5,
+        "independent": 5,
+        "mixed": 0,
+        "baseline": 2,
+        "otherJob": 3,
+        "otherSite": 2
+      }
+    }
+  },
+  "restart": true,
+  "network_attempts": 0,
+  "missing": [
+    "Physical transfer",
+    "Independent replication"
+  ]
+}

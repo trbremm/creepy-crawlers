@@ -2,9 +2,21 @@
 
 Read [what we are trying to build](PRINCIPLES.md) first. The principles guide how to investigate. The recommendations below change with the evidence.
 
-**Local lab snapshot · 16 December 2026 · through the Horizon simultaneous thought experiment.** This guide covers the research consolidated on this branch. Check [recent decisions](ROADMAP.md) and newer [lab entries](log/) before treating a result as current. Follow [AGENTS.md](AGENTS.md) for the applicable workflow.
+**Local lab snapshot · 16 December 2026 · through Aster Atlas, the seam and heading studies, and Cajal.** This guide covers the research consolidated on this branch. Check [recent decisions](ROADMAP.md) and newer [lab entries](log/) before treating a result as current. Follow [AGENTS.md](AGENTS.md) for the applicable workflow.
 
 **Start with the distinction the next part must recover.** A pattern can survive while the receiver loses its sign, its address or its moment of usefulness. In the design experiments a good candidate could survive and still go unchosen. Measure both sides of that boundary.
+
+## What survives the trip to a receiver?
+
+**Start at birth.** The [newborn heading](frankenbolt-heading/README.md) follows the sum of directed spring contributions, including a direction imposed by point numbering. The prediction matched the still, rings-on readout within 0.00004°. Relabel points before attributing the bias to shape. After experience, [seam latches](frankenbolt-dents/README.md) compare local familiarity to neighbours. No polarity flipped in ten silent minutes. Crosswise pushes reset 24/24 histories. A stable map of 107 signs yielded about one push of readable heading history. Test retention and retrieval separately.
+
+**Follow one write.** [Glands](frankenbolt-aster-glands/README.md) sometimes changed a rounded command. [Steady timing](frankenbolt-aster-timing/README.md) often predicted better, and a [late return](frankenbolt-aster-resonance/README.md) could help or hurt. One write even had [opposite effects at different seams](frankenbolt-aster-survival/README.md). Compare the [mean reader](frankenbolt-aster-turtles/README.md) with its [distal outlet](frankenbolt-aster-turtles-port/README.md) before adding depth. Check [where the question fits](frankenbolt-aster-planes/README.md). Moving expressed [receptors](frankenbolt-aster-receptors/README.md) raised motion error from .05242 to .06513 across eight twin worlds, with little change in memory credit.
+
+**Separate selection from value.** In [Chart](frankenbolt-aster-chart/README.md) and [Atlas](frankenbolt-aster-atlas/README.md), compare routes with a running mean. Atlas chose different routes for magnitude and benefit at 829 of 856 paired sites, yet the mean beat selected routes on all three aggregate errors. In [Horizon replay](choosing/README.md), rescoring three finalists on three extra worlds reduced motion regret from .416 to .324 mm/s². At a fixed uniform budget, wider search won. Three recorded memory lives preferred different recipes. Test within-life selection on later events before generalizing.
+
+**Trace communication in stages.** [Prism](frankenbolt-prism-arena/README.md) showed command sensitivity to message history. [Ear to voice](frankenbolt-voice/README.md) found that changing input scale alone recovered 255 symbol differences. Use [Cajal](cajal/README.md) to compare site motion and signed output. The [stationary hardware replay](log/2026-12-16/2105-real-voice.md) used host relay with drive off. In a separate [simulated learning task](chatter/README.md), both partners reached .95 feeding in 8/8 relay runs, 0/8 shared-air runs and 6/8 with a copy of their own signal (eight pitches, two ticks, 150k rounds). Shuffling cut listeners to chance. Neither experiment demonstrates learned language on hardware.
+
+**Check the checkout.** The [audit](log/2026-12-16/2119-pandora-sanity-check-the-12-16-merge-broke-the.md) describes the earlier broken base. The integrated tree restores the genome words and separates the spatial kernel from its type tag. Required repository checks now exercise both and check the specialist inventory. Yang line endings, the archived roam restart and missing biped receipts still limit portability. A passing synthetic replay does not settle those issues.
 
 ## What should I reuse?
 
