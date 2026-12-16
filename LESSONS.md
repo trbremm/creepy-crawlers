@@ -84,6 +84,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L221** An omission learner can penalize a correction when recall was available during a shock. **Do:** compare identical turns with open and blocked recall, then restore ordinary protection while retaining the shock. ([surprise](frankenbolt-surprise/README.md)) · fires on: `pandora/surprise.py` `volumes/rare.py` `~omission learner`
 - **L220** Equal force did not imply equal benefit from recall. **Do:** swap protection between one-off contacts with the same force and check the first choice as well as structural survival. ([rare](frankenbolt-rare/README.md)) · fires on: `volumes/rare.py` `pandora/rare.py` `~consequences of forgetting|rare memories`
 - **L219** Replay with pruning reduced later strain but cost older forecast accuracy. 239 contacts removed lost 243 probe matches through shared addresses. **Do:** count structural removals separately and score old, recent and novel inputs before feedback. ([sleep](frankenbolt-sleep/README.md)) · fires on: `volumes/sleep.py` `pandora/sleep.py` `~structural pruning|memory upkeep`
 - **L218** Harmless contacts prompted an untried turn that helped in 4122 and hurt in 4111. **Do:** check which alternative was actually experienced before crediting foresight. ([ring](frankenbolt-incidental/README.md)) · fires on: `volumes/incidental.py` `pandora/incidental.py` `~latent learning|incidental memory`

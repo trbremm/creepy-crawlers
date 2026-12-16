@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [A familiar turn hurts](frankenbolt-surprise/README.md). One shock with recall blocked preserved 32/32 contact rows after full sleep. With recall open, 0/32 survived. Can the creature distinguish an outdated prediction from a useless memory?
+
 2026-12-16 · [One encounter](frankenbolt-rare/README.md). Random recall cuts taught which textures benefited from remembering. After pruning, 61 of 64 one-off avoidable contacts survived against 35 equally strong unavoidable ones.
 
 2026-12-16 · [Heat and sleep](frankenbolt-sleep/README.md). Selective decay protected predictable contacts. Pruning and replay reduced later strain while passive rest preserved older predictions better.
