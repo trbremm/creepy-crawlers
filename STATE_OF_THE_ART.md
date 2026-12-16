@@ -30,6 +30,10 @@ Read [what we are trying to build](PRINCIPLES.md) first. The principles guide ho
 
 **Measure what an active volume keeps.** In [Chorus](chorus-criticality/README.md), keeping the volume near criticality did poorly on memory and parity. Across 1k, 4k and 16k sites, steady gain 1.5 beat the [multiscale ladders](chorus-ladder/README.md) at all four ratios tested. The best ratio changed with size. With fixed gain, memory fell through R² = .5 near delay nine at all three sizes. This is a fitted readout on fresh streams. Try the [toy](docs/volume/chorus.html) before assuming a visible wave helps a reader.
 
+The [Windows replay](debt/research/2026-12-17-chorus-criticality-select-replay-differs-on.md) reproduced six ladder samples. The criticality selection sample diverged, including both adaptive arms. The nine browser reference comparisons cover a separate check.
+
+**Check both directions.** In [Chorus Zeta](chorus-zeta/README.md), two halves shared no loop but one could still transmit to the other. Check directional reach before inferring isolation from a factored determinant. A large reach value alone was a poor measure of information transfer. In [Cajal](cajal/README.md) the contacts are reciprocal. Its hop count would need directed edges for this experiment.
+
 ## What should I reuse?
 
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.
