@@ -54,6 +54,8 @@ jobs:
           python -B choosing/test.py --verify
       - name: A newborn's heading from its springs (mendel/heading.py); the toy's law replays Python
         run: node docs/frankenbolt/heading-check.cjs
+      - name: The chorus toy's volume replays the Python volume (volumes/chorus.py, docs/volume/chorus.mjs)
+        run: node volumes/check_chorus.mjs
       - name: Genome language (one word registry, closed world, one meaning per word, golden sheets; genome/SPEC.md)
         run: python genome/check.py --report /tmp/genome-conformance.json
       - name: The body read backwards (autobrain/causal/) counts, board round trip, page rules replay Python

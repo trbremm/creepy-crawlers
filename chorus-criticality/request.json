@@ -1,0 +1,97 @@
+{
+ "card": {
+  "arms": [
+   "fixed",
+   "homeo_slow",
+   "homeo_fast",
+   "time",
+   "space",
+   "moving",
+   "moving_comm",
+   "eigen",
+   "shuffled",
+   "incoherent",
+   "noise",
+   "walsh",
+   "walsh_indep"
+  ],
+  "bias": 0.3,
+  "comm_periods": [
+   200,
+   400,
+   600,
+   800
+  ],
+  "fixed_gains": [
+   0.9,
+   1.0,
+   1.1,
+   1.25
+  ],
+  "format": "chorus-v1",
+  "gain": 1.0,
+  "homeo_rates": {
+   "homeo_fast": 0.03,
+   "homeo_slow": 0.001
+  },
+  "neighbours": 12,
+  "noise": 0.02,
+  "parities": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    1,
+    2,
+    3,
+    6
+   ]
+  ],
+  "periods": [
+   233,
+   377,
+   610,
+   987
+  ],
+  "points": 1000,
+  "seed": 1,
+  "spread": 0.25,
+  "wavelengths": [
+   0.62,
+   0.45,
+   0.38,
+   0.29
+  ]
+ },
+ "centres": [
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0,
+  2.5,
+  3.0
+ ],
+ "hardware": false,
+ "hive": false,
+ "operation": "pandora/chorus.py",
+ "request": "that our criticality has too much inertia, I want to explore the moire and zeta and eigen of it all in different spaces, in the information domain, space domain, time. I think a big explosion would happen if many different harmonics could neatly overlap and guide boundaries to sustain productive criticality",
+ "scope": "Isolated material study. Harmonics are supplied by the genome; readers measure, they never act.",
+ "spreads": [
+  0.05,
+  0.15,
+  0.3,
+  0.6
+ ],
+ "ticks": 9000
+}
