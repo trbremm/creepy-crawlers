@@ -33,15 +33,19 @@ def board_checked():
     return board, {l["course"]["seed"]:l for l in lives if l["course"]["arm"]=="time"}
 
 
-def train(folder, founders=FOUNDERS, recipe=None):
+def train(folder, founders=FOUNDERS, recipe=None, *, continuation=None):
     import torch
     torch.set_num_threads(1)
     torch.set_grad_enabled(False)
     disconnect()
     board, originals = board_checked()
     if recipe is not None:
-        from mendel.disagreement import grow
-        from volumes.disagreement import Witness
+        if continuation is None:
+            from mendel.disagreement import grow
+            from volumes.disagreement import Witness
+        else:
+            from mendel.sleep_split import grow
+            from volumes.sleep_split import Recorder as Witness
         developed = grow(recipe)
         assert {k:v for k,v in developed.items() if k!="quiet"}==board
     rows, readers, plans = [], [], []
@@ -51,6 +55,8 @@ def train(folder, founders=FOUNDERS, recipe=None):
                 b,g,c = copy.deepcopy(parent)
                 c["swap"] = swap
                 plan = list(schedule(c["seed"]))
+                if continuation is not None:
+                    plan.extend(continuation.extra(c["seed"]))
                 if swap:
                     plan = [(1-j if j<2 else j,*rest) for j,*rest in plan]
                 rows.append((b,g,c))
@@ -59,12 +65,12 @@ def train(folder, founders=FOUNDERS, recipe=None):
                                Witness(g,developed["quiet"]["dispute"]))
     texture = Texture([c["seed"] for _,_,c in rows])
     transit = np.zeros((len(rows),DELAY,2,2))
-    for i in range(288):
+    for i in range(len(plans[0])):
         if i%48==0:
             print("Visit",i,flush=True)
         loss = texture.approach([True]*len(rows))
         for (_,_,c),r in zip(rows,readers):
-            r.sense(background(c["target"], i>=144))
+            r.sense(background(c["target"], i>=144 if i<288 else continuation.second(i)))
         events = [attempt(row,r,p[i],v) for row,r,p,v in zip(rows,readers,plans,loss,strict=True)]
         after = texture.finish([int(not e["delivered"]) for e in events])
         for n,((_,g,c),r,e,a) in enumerate(zip(rows,readers,events,after)):
@@ -78,7 +84,7 @@ def train(folder, founders=FOUNDERS, recipe=None):
             if seed in originals and not c["swap"]:
                 ref = originals[seed]["training"][i]
                 assert e["request"] == ref["request"] and fields == ref["fields"], (seed,i)
-            if i==287 or (i==239 and recipe is None):
+            if i in (287,len(plans[0])-1) or (i==239 and recipe is None):
                 np.savez_compressed(folder/f"{seed}_{c['swap']}_{i+1}.npz",
                     course=json.dumps(c),rng=json.dumps(g.rng.bit_generator.state),
                     stationary=g.stationary,**{k:getattr(r,k) for k in r.state})
