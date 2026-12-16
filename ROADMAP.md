@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [When strain is worth enduring](frankenbolt-endurance/README.md). With repeated touch, full foresight preserved urgent persistence. Seeking a change of texture also interrupted useful moderate work. Simulated port with a trained habituation ring.
+
 2026-12-16 · [When to interrupt an act](frankenbolt-pain/README.md). On a straight simulated strip the ring-first reader interrupted all 32 costly probes and six safe ones after reversal. A plain pressure trace missed four and spared every safe one. Exploratory lead.
 
 2026-12-16 · [When nine predictions become one](frankenbolt-grain/README.md). In a simulated strip, adjacent predictions joined into longer acts. All 24 courses recovered their hidden reversal boundary. Endpoint checks missed a disturbance that cancelled before the next listen. Exploratory lead.

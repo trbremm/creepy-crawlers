@@ -1,0 +1,3 @@
+# How much urgency makes repetition worthwhile?
+
+After the primary study. The severe and moderate tests change both needs. Hold heat deficit at .45, the useful charge contact and all noise fixed on the first change-of-texture history (seed 903, side −1). Relearn the history through the terminal experiment. Sweep charge deficit .20–.90 in .05 increments and compare fresh, repeated, and repeated with the boredom drive cut. Predict a higher first sustained continuation with the repeated stimulus than the fresh one, and a drop when the drive is cut. If changing charge alone cannot undo the decision, the earlier contrast might chiefly depend on heat. One diagnostic history only.

@@ -84,6 +84,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L212** Repeated touch stopped useful work when leaving changed the texture. **Do:** keep repetition and the task fixed, then remove the alternative stimulation. Score physical outcomes separately. ([endurance](frankenbolt-endurance/README.md)) · fires on: `volumes/endurance.py` `pandora/endurance.py` `~boredom|novelty drive`
 - **L211** A warning can teach a route change without teaching avoidance of strain. **Do:** keep the route straight and remove the strain in a matched body. Count missed dangers separately from needless stops. ([pressure order](frankenbolt-pain/README.md)) · fires on: `volumes/pain.py` `pandora/pain.py` `~warning signal|pain receptor`
 - **L210** A long forecast can finish exactly right after a bad stretch. **Do:** test a disturbance that cancels before the next listen before trusting an endpoint to protect the steps in between. ([nine steps](frankenbolt-grain/README.md)) · fires on: `volumes/grain.py` `pandora/grain.py` `~temporal chunk|endpoint forecast`
 - **L209** A single nearby phrase suggested a local tool on all four unsupported remote requests. **Do:** test an unfamiliar substitution alongside each new combination and check that a failed part leaves the editor unchanged. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`
