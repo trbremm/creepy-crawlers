@@ -1,0 +1,20 @@
+# chatter/results/first-30k-8seeds.json: 8 phases, 2 ticks, 30000 rounds, 8 seeds, eval 8000
+relay  both>=.95 8/8  lopsided 0/8  fed median 0.99 (worse ball median 0.99, min 0.98)  speaker MI 2.00 bits  listener MI 1.93  cut 0.25  shuffle 0.25
+air    both>=.95 0/8  lopsided 8/8  fed median 0.83 (worse ball median 0.70, min 0.53)  speaker MI 2.00 bits  listener MI 1.39  cut 0.25  shuffle 0.25
+copy   both>=.95 1/8  lopsided 3/8  fed median 0.92 (worse ball median 0.88, min 0.68)  speaker MI 2.00 bits  listener MI 1.65  cut 0.25  shuffle 0.25
+alone  both>=.95 8/8  lopsided 0/8  fed median 1.00 (worse ball median 1.00, min 1.00)  speaker MI 0.49 bits  listener MI 0.00  cut 1.00  shuffle 1.00
+# chatter/results/long-150k-8seeds.json: 8 phases, 2 ticks, 150000 rounds, 8 seeds, eval 8000
+relay  both>=.95 8/8  lopsided 0/8  fed median 1.00 (worse ball median 1.00, min 0.99)  speaker MI 2.00 bits  listener MI 1.98  cut 0.25  shuffle 0.25
+air    both>=.95 0/8  lopsided 6/8  fed median 0.87 (worse ball median 0.75, min 0.68)  speaker MI 2.00 bits  listener MI 1.69  cut 0.25  shuffle 0.25
+copy   both>=.95 6/8  lopsided 2/8  fed median 0.99 (worse ball median 0.99, min 0.74)  speaker MI 2.00 bits  listener MI 1.94  cut 0.25  shuffle 0.25
+alone  both>=.95 8/8  lopsided 0/8  fed median 1.00 (worse ball median 1.00, min 1.00)  speaker MI 0.56 bits  listener MI 0.00  cut 1.00  shuffle 1.00
+# chatter/results/narrow2-30k-8seeds.json: 2 phases, 2 ticks, 30000 rounds, 8 seeds, eval 8000
+relay  both>=.95 7/8  lopsided 1/8  fed median 0.99 (worse ball median 0.99, min 0.75)  speaker MI 2.00 bits  listener MI 1.90  cut 0.25  shuffle 0.25
+air    both>=.95 0/8  lopsided 5/8  fed median 0.68 (worse ball median 0.55, min 0.42)  speaker MI 1.49 bits  listener MI 1.16  cut 0.25  shuffle 0.25
+copy   both>=.95 2/8  lopsided 4/8  fed median 0.86 (worse ball median 0.74, min 0.72)  speaker MI 1.99 bits  listener MI 1.57  cut 0.25  shuffle 0.25
+# chatter/results/narrow2-t4-60k-air.json: 2 phases, 4 ticks, 60000 rounds, 8 seeds, eval 8000
+air    both>=.95 3/8  lopsided 3/8  fed median 0.96 (worse ball median 0.93, min 0.67)  speaker MI 2.00 bits  listener MI 1.92  cut 0.25  shuffle 0.25
+# chatter/results/narrow2-t4-60k-copy.json: 2 phases, 4 ticks, 60000 rounds, 8 seeds, eval 8000
+copy   both>=.95 8/8  lopsided 0/8  fed median 0.99 (worse ball median 0.99, min 0.99)  speaker MI 2.00 bits  listener MI 1.95  cut 0.25  shuffle 0.25
+# chatter/results/narrow2-t4-60k-relay.json: 2 phases, 4 ticks, 60000 rounds, 8 seeds, eval 8000
+relay  both>=.95 8/8  lopsided 0/8  fed median 1.00 (worse ball median 1.00, min 1.00)  speaker MI 2.00 bits  listener MI 1.98  cut 0.25  shuffle 0.25
