@@ -21,3 +21,21 @@ for (const [n, v] of life) for (let i = 0; i < n; i++, t++) {
 }
 const s = a.save().seams;
 console.log(`toy replay exact over ${steps} steps; ${s.sign.filter(x => x < 0).length} seams flipped, ${s.count} flips`);
+
+// The cloud loop (Aster's tissue under Aster): same life at the shipped restoring and at a quiet one.
+const {develop: toyCloud} = await import('../docs/frankenbolt/dents/hypercloud.mjs');
+const {develop: shippedCloud} = await import('../volumes/hypercloud.mjs');
+const cloudBoard = JSON.parse(readFileSync(new URL('../docs/frankenbolt/dents/board_cloud.json', import.meta.url)));
+for (const restoring of [cloudBoard.cloud.restoring, .8]) {
+  const B = structuredClone(cloudBoard); B.cloud.restoring = restoring;
+  const c = grow(toyCloud, engine, B), d = grow(shippedCloud, engine, B);
+  let u = 0;
+  for (const [n, v] of life) for (let i = 0; i < n; i++, u++) {
+    const smp = {t: u / 10, light: 0, velocity: v, ports: {}};
+    const x = c.sense(smp), y = d.sense(smp);
+    if (x.heading !== y.heading || JSON.stringify(c.save()) !== JSON.stringify(d.save()))
+      throw Error(`cloud toy differs from volumes/hypercloud.mjs at step ${u} (restoring ${restoring})`);
+  }
+  const q = c.save().seams;
+  console.log(`cloud toy replay exact over ${u} steps at restoring ${restoring}; ${q.count} flips`);
+}

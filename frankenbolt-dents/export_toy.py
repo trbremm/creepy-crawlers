@@ -1,4 +1,4 @@
-"""Write the dent toy's engine: the seam genome's board and exact copies of the shipped worker.
+"""Write the dent toy's engine: the seam genome's board, Aster's cloud board and exact copies of the shipped workers.
 
 python frankenbolt-dents/export_toy.py   then   node frankenbolt-dents/check_toy.mjs
 """
@@ -7,13 +7,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = ROOT/'docs/frankenbolt/dents'
-COPIES = {'curious.mjs': ("'../docs/frankenbolt/tissue.mjs'", "'../tissue.mjs'"), 'seams.mjs': None}
+COPIES = {'curious.mjs': ("'../docs/frankenbolt/tissue.mjs'", "'../tissue.mjs'"), 'seams.mjs': None,
+          'resistance.mjs': None, 'critical_stream.mjs': None, 'effort.mjs': None, 'hypercloud.mjs': None}
 
 
 def main():
     from mendel import seams
     OUT.mkdir(exist_ok=True)
     (OUT/'board.json').write_text(json.dumps(seams.grow(seams.write()), separators=(',', ':')), encoding='utf8')
+    # Aster's tissue below Aster itself: seams, fatigue, load following, effort and the delayed cloud loop
+    from pandora.bolt_catalogue import recipe
+    cloud = {k: v for k, v in recipe('aster')[1].items() if k != 'aster'}
+    (OUT/'board_cloud.json').write_text(json.dumps(cloud, separators=(',', ':')), encoding='utf8')
     for name, swap in COPIES.items():
         text = (ROOT/'volumes'/name).read_text(encoding='utf-8-sig')
         if swap:

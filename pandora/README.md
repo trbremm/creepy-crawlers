@@ -274,6 +274,18 @@ The operator must observe the stop. The hardware log, frozen decision
 and next offline proposal stay in the trial folder. Each further release
 needs separate consent. No browser route invokes this command.
 
+## Experiment routes
+
+Every `grow --test` route is one line in [routes.py](routes.py), with its kind: `Frankenbolt` for a body test in the rolling twin, `Lab` for a hive or designer experiment that proposes or chooses recipes.
+
+~~~powershell
+python -m pandora grow "GOAL" --body Frankenbolt --test whole --out spawn/local/whole-check
+python -m pandora grow "GOAL" --body Lab --test designer --out spawn/local/designer-check
+python -m pandora verify spawn/local/designer-check
+~~~
+
+To add a route, write `pandora/<name>.py` with `grow(request, out)` and `verify(folder)` (plus `<name>.mjs` if it has a worker), add the name to `routes.py` and add its test. The command line, `verify` and the anatomy inventory read the table. `--body Frankenbolt` still works for Lab routes, so recorded commands stay valid.
+
 ## Original BOLT
 
 Open **Original BOLT** at `/original` for the frozen Knock Twice pilot,

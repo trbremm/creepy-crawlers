@@ -29,12 +29,16 @@
           <span class="cc-seg"><button class="cc-btn on" id="s1" type="button">real time</button><button class="cc-btn" id="s10" type="button">10×</button></span>
           <button class="cc-btn" id="pause" type="button">Pause</button>
           <button class="cc-btn" id="born" type="button">New birth</button></div>
+        <div class="cc-row"><label>Tissue</label>
+          <span class="cc-seg"><button class="cc-btn on" id="plain" type="button">plain seams</button><button class="cc-btn" id="cloudy" type="button">Aster's tissue</button></span></div>
+        <div class="cc-row" id="cloudrow" hidden><label for="restoring">Cloud push back</label>
+          <input id="restoring" type="range" min="0.2" max="3" step="0.1" value="2.4"> <span id="rv">2.4</span></div>
         <div class="cc-row"><label><input id="guess" type="checkbox" checked> Show the theory's guess for this push</label></div>
       </div>
       <p>Click anywhere on the board to aim. Push once and wait: the dent stays. Push straight back: almost nothing returns. Now aim across the first push and push again: rings mark the seams the theory expects to turn back, before you press.</p>
       <div class="dent-read" id="read"></div>
       <div class="dent-log" id="log" aria-live="polite"></div>
-      <div class="cc-note"><b>Honest note.</b> This runs the shipped seam worker itself (copied from <code>volumes/seams.mjs</code>, replayed exactly against it). Pushes are imposed velocity, not rolling: the ball does not move here. Every birth differs only by millionths, and the same history gives the same seams in all three births, so the numbers below count histories, not animals. Nothing here has run on the real ball.</div>
+      <div class="cc-note"><b>Honest note.</b> This runs the shipped seam worker itself (copied from <code>volumes/seams.mjs</code>, replayed exactly against it); "Aster's tissue" runs the shipped cloud layer and everything under it (<code>volumes/hypercloud.mjs</code>, also replayed exactly), without Aster's own strain, which turned out not to matter in silence. Pushes are imposed velocity, not rolling: the ball does not move here. Every birth differs only by millionths, and the same history gives the same seams in all three births, so the numbers below count histories, not animals. Nothing here has run on the real ball.</div>
       <details class="cc-more-text" open><summary>What the math says</summary>
         <p>Each seam reads one number, its load: how much more familiar its own direction of motion is than its neighbours' (<i>L</i> = <i>d</i>(<i>f</i> − <i>f̄</i>), with <i>d</i> between 0.30 and 0.47). It flips when the load reaches +0.10 and can only flip back at −0.10. That makes every seam a little latch.</p>
         <p><b>Silence never erases a dent.</b> In silence every familiarity fades at the same rate (3 s), so the contrast shrinks without changing sign. What the rings and the presence signal add is at most 0.047, half the threshold. Checked: 24 dents, 10 minutes each, 0 flips.</p>
@@ -50,30 +54,55 @@
         </table>
         <p>Read the <a href="https://github.com/trbremm/creepy-crawlers/tree/main/frankenbolt-dents">model, tests and numbers</a>.</p>
       </details>
+      <details class="cc-more-text"><summary>Aster's tissue: a clock that erases</summary>
+        <p>Switch the tissue to <b>Aster's tissue</b>. Under Aster sits a cloud layer that pushes every bend back toward rest, but late: it answers what the bend did 0.3 to 0.8 s ago. When that late push is strong, it overshoots, and rest becomes a rhythm of about one second. Watch the arrows wobble and the heading wander with nobody pushing.</p>
+        <p><b>Two edges.</b> A delay equation (<i>x</i>′ = −<i>a x</i> − <i>k x</i>(<i>t</i> − lag)) says the rhythm starts when the push back is near 1.0. It starts live between 1.0 and 1.3. But a rhythm that moves every bend together loads no seam, because a seam only reads the difference from its neighbours. Only the uneven part of the swing writes. Dents survive the clock up to 1.9 and are erased from 2.1. Aster ships at 2.4.</p>
+        <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
+          <tr><td>The law gives the heading of any seam map in Aster</td><td class="ok">within 0.12°</td><td>38 maps</td></tr>
+          <tr><td>Aster keeps its dents in silence (my prediction)</td><td class="fail">wrong: 6,530 to 11,760 flips in 10 minutes</td><td>8 pushes</td></tr>
+          <tr><td>Without the cloud's push back, no flips</td><td class="ok">0, newborn and after a push</td><td>1 genome, cut and sweep</td></tr>
+          <tr><td>Push back ≤ 0.8: still, dents kept</td><td class="ok">0 late flips, swing 3e-8</td><td>5 values × (newborn + 2 pushes)</td></tr>
+          <tr><td>1.3 to 1.9: a clock, dents kept</td><td class="ok">swing up to 0.6, peak load 0.039 under the bar 0.041</td><td>3 values × 3 histories</td></tr>
+          <tr><td>2.1 and up: the clock erases</td><td class="fail">29 to 331 flips in 20 s; 7,396 in 5 minutes at 2.4</td><td>3 values, newborn</td></tr>
+          <tr><td>Aster at 0.8 keeps dents after an unanswered push</td><td class="ok">0 flips 15 to 60 s later</td><td>8 directions</td></tr>
+          <tr><td>Springs the law calls locked never turn</td><td class="fail">wrong: 12 to 18 of 46 to 61 turned; neighbours push them too</td><td>8 directions</td></tr>
+        </table>
+        <p>Read the <a href="https://github.com/trbremm/creepy-crawlers/tree/main/frankenbolt-material">law, runs and numbers</a>.</p>
+      </details>
     </div>
   </div>
 </main>
 <script src="../memory/engine.js"></script>
 <script src="../style/pyro.js"></script>
 <script type="module">
-import {develop} from './dents/seams.mjs';
+import {develop as plainSeams} from './dents/seams.mjs';
+import {develop as cloudTissue} from './dents/hypercloud.mjs';
 import {grow} from './dents/brain.mjs';
-const [board, T] = await Promise.all(['./dents/board.json', './dents/theory.json'].map(u => fetch(u).then(r => r.json())));
+const [plainBoard, T, cloudBoard] = await Promise.all(['./dents/board.json', './dents/theory.json', './dents/board_cloud.json'].map(u => fetch(u).then(r => r.json())));
+let board = plainBoard, develop = plainSeams, cloudy = false, bends = [];
 const cv = document.getElementById('cv'), g = cv.getContext('2d'), P = Pyro.kit(g);
 const $ = id => document.getElementById(id);
-const xyz = board.geometry.xyz, bonds = board.bonds, N = bonds.length;
+const xyz = plainBoard.geometry.xyz, bonds = plainBoard.bonds, N = bonds.length;
 let brain, t, mode = 'quiet', left = 0, aim = 90, speed = 1, paused = false, before = null, lastPush = null;
 const V = d => [.05 * Math.cos(d * Math.PI / 180), -.05 * Math.sin(d * Math.PI / 180)];
 const heading = r => ((-r.heading * 180 / Math.PI) % 360 + 360) % 360;
 let row = null;
 
 function born() {
-  brain = grow(develop, window.MEMBRAIN, board, {time: null, light: null,
+  if (cloudy) { board = structuredClone(cloudBoard); board.cloud.restoring = +$('restoring').value; develop = cloudTissue; }
+  else { board = plainBoard; develop = plainSeams; }
+  brain = grow(develop, window.MEMBRAIN, board, cloudy ? undefined : {time: null, light: null,
     bend: bonds.map(() => (Math.random() * 2 - 1) * 1e-6), activity: Array(board.part.weights.n).fill(0), familiar: bonds.map(() => 0)});
-  t = 0; mode = 'quiet'; left = 20; lastPush = null; $('log').textContent = 'Born. Two seconds of rest first.';
+  t = 0; bends = []; mode = 'quiet'; left = 20; lastPush = null; $('log').textContent = 'Born. Two seconds of rest first.';
   for (let i = 0; i < 20; i++) step([0, 0]);
 }
-function step(v) { row = brain.sense({t: t / 10, light: 0, velocity: v, ports: {}}); t++; }
+function step(v) {
+  row = brain.sense({t: t / 10, light: 0, velocity: v, ports: {}}); t++;
+  bends.push(brain.save().bend); if (bends.length > 20) bends.shift();
+}
+// how far each bend swings over the last two seconds (the cloud loop's clock)
+const swing = () => bends.length < 2 ? 0 :
+  bonds.reduce((a, _, k) => { let lo = Infinity, hi = -Infinity; for (const b of bends) { lo = Math.min(lo, b[k]); hi = Math.max(hi, b[k]); } return a + hi - lo; }, 0) / N;
 const state = () => brain.save().seams;
 const flipped = s => s.sign.filter(x => x < 0).length;
 
@@ -100,11 +129,13 @@ function draw() {
   const w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, k = w * .52;
   P.ground(w, h);
   P.circle(cx, cy, k * .95, {a: .35});
-  const s = state(), pred = $('guess').checked && mode === 'quiet' ? guess(s.sign, aim) : null;
+  const s = state(), pred = $('guess').checked && mode === 'quiet' && !cloudy ? guess(s.sign, aim) : null;
+  const bend = bends[bends.length - 1];
   bonds.forEach(([a, b, len], i) => {
     const sg = s.sign[i], mx = (xyz[a][0] + xyz[b][0]) / 2, my = (xyz[a][1] + xyz[b][1]) / 2;
     const ux = (xyz[b][0] - xyz[a][0]) / len * sg, uy = (xyz[b][1] - xyz[a][1]) / len * sg;
-    const x = cx + mx * k * .85, y = cy + my * k * .85, r = 20;
+    const wob = cloudy && bend ? Math.max(-1, Math.min(1, bend[i] - 1)) * 7 : 0;
+    const x = cx + mx * k * .85 + wob * uy, y = cy + my * k * .85 - wob * ux, r = 20;
     const press = Math.max(0, Math.min(1, sg * s.load[i] / board.polarity.threshold));
     if (press > .15) P.smudge(x, y, 18, 18, {col: Pyro.tint('ochre', .35 * press)});
     if (sg < 0) P.wash(c => c.arc(x, y, 15, 0, 7), 'ember', .35);
@@ -122,6 +153,7 @@ function draw() {
   $('read').textContent = `time ${(t / 10).toFixed(1)} s   ${mode}${mode === 'push' ? ` ${left / 10 | 0} s left` : ''}\n` +
     `flipped seams ${flipped(s)} of ${N}   flips so far ${s.count}\n` +
     `wants to roll toward ${row.speed > 0 ? Math.round(heading(row)) + '°' : '(brake)'}` +
+    (cloudy ? `\nbends swing ${swing().toFixed(3)} (cloud push back ${board.cloud.restoring})` : '') +
     (pred ? `\ntheory for a push at ${Math.round(aim)}°: ${pred.filter((x, i) => x > 0 && s.sign[i] < 0).length} dents erased (blue rings), ${pred.filter((x, i) => x < 0 && s.sign[i] > 0).length} new (red rings)` : '');
 }
 
@@ -148,6 +180,11 @@ $('s1').onclick = () => { speed = 1; $('s1').classList.add('on'); $('s10').class
 $('s10').onclick = () => { speed = 10; $('s10').classList.add('on'); $('s1').classList.remove('on'); };
 $('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Run' : 'Pause'; };
 $('born').onclick = born;
+const tissue = on => { cloudy = on; $('cloudy').classList.toggle('on', on); $('plain').classList.toggle('on', !on); $('cloudrow').hidden = !on; born(); };
+$('plain').onclick = () => tissue(false);
+$('cloudy').onclick = () => tissue(true);
+$('restoring').oninput = () => { $('rv').textContent = $('restoring').value; };
+$('restoring').onchange = () => born();
 born(); requestAnimationFrame(frame);
 </script>
 <script src="../style/pin.js" data-pin="#stage"></script>

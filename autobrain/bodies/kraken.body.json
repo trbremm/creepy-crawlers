@@ -1,0 +1,176 @@
+{
+ "format": "body-card",
+ "version": 1,
+ "name": "kraken",
+ "written_by": "claude:mosg3f",
+ "source": "written before the brain, from the owner's words (2026-12-16 22:02 CET: 'a full body and 8 tentacles and live in simple water simulation') and what is known of octopus bodies: a mantle that jets water through a steerable funnel, eight sucker arms round a mouth, eyes on the head, statocysts that feel the body turn. The water is docs/kraken/kraken.js (drag water of water/web/water.js plus mass and the jet).",
+ "sentence": "A kraken with a mantle and eight sucker arms that jets through simple water toward shrimp it sees, grips what its arms touch and curls the arm to bring it to its mouth.",
+ "tick_ms": 20,
+ "body": {
+  "segments": 8,
+  "head": "front",
+  "mirror": "left-right",
+  "locomotion": "jet: the mantle squeezes water out through a funnel; the funnel can be turned; nothing undulates"
+ },
+ "senses": {
+  "eye": {
+   "code": "ring",
+   "size": 12,
+   "range": [
+    0,
+    1
+   ],
+   "at": "head",
+   "moves_with": "head",
+   "layout": "directions around the head, mirror-paired",
+   "reports": "shrimp",
+   "sign": "how near a shrimp is in each of 12 directions, 0 = nothing within 15 m"
+  },
+  "statocyst": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    -6,
+    6
+   ],
+   "at": "head",
+   "proprio": true,
+   "reports": "own turning",
+   "sign": "the body's turning rate in rad/s, + = counter-clockwise seen from above (the octopus statocyst feels angular acceleration; here it reports the rate)"
+  },
+  "skin": {
+   "code": "ring",
+   "size": 64,
+   "range": [
+    0,
+    1
+   ],
+   "at": "arm pieces",
+   "layout": "8 arms x 8 pieces from root to tip; not a closed ring",
+   "reports": "shrimp",
+   "sign": "1 = a shrimp touches this piece"
+  },
+  "held": {
+   "code": "ring",
+   "size": 8,
+   "range": [
+    0,
+    8
+   ],
+   "at": "arms",
+   "proprio": true,
+   "reports": "own grip",
+   "sign": "0 = this arm holds nothing; k = its suckers hold a shrimp at piece k (1 = next to the mouth)"
+  },
+  "energy": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "body",
+   "proprio": true,
+   "reports": "own store",
+   "sign": "1 = full; falls with time and with every jet, rises with every shrimp eaten"
+  }
+ },
+ "actions": {
+  "jet": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "mantle",
+   "sign": "squeeze of the mantle: thrust out of the funnel, 0 = refill"
+  },
+  "funnel": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "mantle",
+   "sign": "turn of the funnel away from straight back, in units of its largest turn; which way the body then turns is a fact of the body (shape: funnel.axis), not of this card"
+  },
+  "arm_bends": {
+   "code": "ring",
+   "size": 64,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "arm joints",
+   "sign": "radians per joint relative to the piece before, 8 arms x 8 joints, root first; + = counter-clockwise"
+  },
+  "suckers": {
+   "code": "ring",
+   "size": 64,
+   "range": [
+    0,
+    1
+   ],
+   "at": "arm pieces",
+   "sign": "1 = stick to whatever this piece touches"
+  }
+ },
+ "needs": [
+  {
+   "what": "shrimp",
+   "sensed_by": "eye",
+   "approach": true,
+   "arousal": "while sensed"
+  },
+  {
+   "what": "grip",
+   "sensed_by": "skin",
+   "approach": true
+  },
+  {
+   "what": "mouth",
+   "sensed_by": "held",
+   "approach": true,
+   "arrive": "eaten within 0.35 m of the mouth"
+  },
+  {
+   "what": "energy",
+   "sensed_by": "energy",
+   "approach": true,
+   "arousal": "while low"
+  }
+ ],
+ "numbers": {
+  "note": "numbers no rule derives. The kraken's own numbers (jet force, funnel turn, curl, eat radius) and its arm layout are in kraken/genome.json and kraken/kraken.shape.json; the funnel's sign is in none of them on purpose (cannot_say).",
+  "beat_ticks": 16,
+  "steer_max": 1.0
+ },
+ "cannot_say": [
+  {
+   "field": "body.segments",
+   "true": "eight arms of eight pieces each round a mouth, plus a mantle; segments counts the pieces of one arm",
+   "schema_allows": "one chain of segments",
+   "why_it_matters": "the grower needs the arm count and fan from the shape file, not from the card"
+  },
+  {
+   "field": "body.locomotion",
+   "true": "jet through a steerable funnel",
+   "schema_allows": "undulate | walk",
+   "why_it_matters": "the designer's steer rule (bend the spine) has nothing to act on; steering is aiming a thrust"
+  },
+  {
+   "field": "numbers.funnel_sign",
+   "true": "unknown until the body is built: which way a turned funnel turns the body depends on where the funnel sits and how the arms drag",
+   "schema_allows": "a typed number",
+   "why_it_matters": "L163: a port's sign is its meaning. The card leaves it null on purpose; the newborn measures it with its own statocyst"
+  },
+  {
+   "field": "needs (mouth)",
+   "true": "the held shrimp must arrive at the mouth, carried by an arm",
+   "schema_allows": "what / sensed_by / approach / arousal",
+   "why_it_matters": "the need exists only while an arm holds something (as for the tentacle card)"
+  }
+ ]
+}

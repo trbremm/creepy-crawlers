@@ -420,6 +420,10 @@ def run_observed(entries, opts):
                         key = remember(db, obs, str(folder))
                         with db:
                             event(db, key, "external error", {"detail": str(error)[:1000]})
+                            if "body adapter" in str(error):   # say what is missing instead of an empty need (kraken stress test, 12-16)
+                                db.execute("UPDATE needs SET need=?, question=?, test=? WHERE id=?",
+                                           ("body interface", "Which body card, shape and adapter would let Pandora grow this?",
+                                            "A route that grows the body from its card and runs it with the hive disconnected", key))
                         print(
                             f"Recorded attempt #{key}. Run python -m pandora needs review {key}",
                             file=sys.stderr,
