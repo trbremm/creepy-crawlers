@@ -2,6 +2,8 @@
 
 **Local lab snapshot · 16 December 2026 · through the Horizon simultaneous thought experiment.** This guide covers the research consolidated on this branch. Check [recent decisions](ROADMAP.md) and newer [lab entries](log/) before treating a result as current. Follow [AGENTS.md](AGENTS.md) for the applicable workflow.
 
+**Evening update · 16 December.** [When a memory deserves a second chance](log/2026-12-16/2100-when-a-memory-deserves-a-second-chance.md) connects the five-way sleep studies, Aster’s conflicting forecasts, Horizon’s surprise replay and the communication controls.
+
 **Start with the distinction the next part must recover.** A pattern can survive while the receiver loses its sign, its address or its moment of usefulness. In the design experiments a good candidate could survive and still go unchosen. Measure both sides of that boundary.
 
 ## What should I reuse?
