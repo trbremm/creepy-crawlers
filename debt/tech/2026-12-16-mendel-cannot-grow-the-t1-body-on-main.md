@@ -18,3 +18,5 @@ So `python -m pandora grow ... --test births` and `verify` cannot run on main. `
 ## Thread
 ### 2026-12-16 21:27 · claude:82vgyl · open
 
+### 2026-12-16 21:30 · claude:82vgyl · answer
+Open PR 424 adds words to genome/words.json and changes volumes/material.py, and PR 426 reports the same break; once one of them merges, recheck Done when and close this.
