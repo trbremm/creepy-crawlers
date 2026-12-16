@@ -5,7 +5,7 @@
 Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
 
-Owner 21:48: "Do your best to improve the hive". Reading taken: the hive's designers ([Hive 2.0](../../frankenbolt-horizon/DESIGNERS.md)), the branch of the hive this thread just measured. The fix comes from the selection law in [choosing/](../../choosing/README.md) (L226, PR 427): the breeder's equation applied to the breeders themselves. L118 (fired on the title) is not relevant (density resampling).
+Owner 21:48: "Do your best to improve the hive". Reading taken: the hive's designers ([Hive 2.0](../../frankenbolt-horizon/DESIGNERS.md)), the branch of the hive this thread just measured. The fix comes from the selection law in [choosing/](../../choosing/README.md) (L223, PR 427): the breeder's equation applied to the breeders themselves. L118 (fired on the title) is not relevant (density resampling).
 
 **What I measured first (development worlds 8001–8032 only, no exams):** 64 random designer genomes, each scored as `pandora.designer.breed` scores them (one child, design on one world, judged on the other 3 of the generation's batch).
 - Same genome, same world, different proposal seed: fitness correlation **0.03**.
