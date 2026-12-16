@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [Two glands](frankenbolt-glands/README.md). Local secretion changed after recovery changed. Spatial averages kept all 160 main probe decisions. Exploratory strip result.
+
 2026-12-16 · [When strain is worth enduring](frankenbolt-endurance/README.md). With repeated touch, full foresight preserved urgent persistence. Seeking a change of texture also interrupted useful moderate work. Simulated port with a trained habituation ring.
 
 2026-12-16 · [When to interrupt an act](frankenbolt-pain/README.md). On a straight simulated strip the ring-first reader interrupted all 32 costly probes and six safe ones after reversal. A plain pressure trace missed four and spared every safe one. Exploratory lead.

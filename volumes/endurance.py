@@ -65,11 +65,15 @@ class Endure(Alarm):
         h[0,0] = .08*self.boredom
         return h
 
+    def sensitivity(self, cut):
+        return 1., .17
+
     def choose(self, needs, cut=None):
         axis = self.tissue.axis
         drive = axis @ needs
         if cut=="drive":
             drive.fill(0)
+        strain, curiosity = self.sensitivity(cut)
         pressures, self.forecasts = [], []
         for port in self.motors:
             key = self.tissue.key(self.address,port)
@@ -86,7 +90,7 @@ class Endure(Alarm):
             # replaces this optimism with felt changes. Texture has its own drive.
             texture = np.sum(axis,axis=1)
             want = 0. if cut in ("boredom","drive") else self.boredom
-            p = (near+self.reach*late)*drive + .17*want*texture*stimulation
+            p = (strain*near+self.reach*late)*drive + curiosity*want*texture*stimulation
             p += .21*texture*(texture-familiar)
             pressures.append(p)
             self.forecasts.append([list(self.inverse@f) for f in (near,late,stimulation)])
