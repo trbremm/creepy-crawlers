@@ -1,0 +1,14 @@
+{
+ "format": "kraken-shape",
+ "version": 1,
+ "name": "kraken",
+ "card": "autobrain/bodies/kraken.body.json",
+ "written_by": "claude:mosg3f",
+ "note": "The geometry the body card does not hold, read by docs/kraken/kraken.js grow(). Lengths in metres, angles in radians, x ahead (the mouth end), y left. The mouth is the body origin.",
+ "mantle": {"length": 0.9, "width": 0.5, "gap": 0.12},
+ "crown": {"radius": 0.15},
+ "arms": {"count": 8, "pieces": 8, "piece_length": 0.15, "fan": 1.9, "taper": 0.5},
+ "funnel": {"at": [-0.25, 0], "axis": "plain"},
+ "mass": {"kg": 4.0, "turn": 1.2},
+ "mounts": {"eye": {"radius": 0}, "statocyst": "head"}
+}

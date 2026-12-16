@@ -52,6 +52,10 @@ jobs:
           python -m pip install numpy
           OPENBLAS_NUM_THREADS=1 python -B -m unittest pandora.test_designer_fair
           python -B choosing/test.py --verify
+      - name: The kraken's Pandora route, Mendel reader and toy data (pandora/kraken.py, mendel/kraken.py)
+        run: |
+          python -B -m unittest pandora.test_kraken
+          python kraken/build_page.py --check
       - name: A newborn's heading from its springs (mendel/heading.py); the toy's law replays Python
         run: node docs/frankenbolt/heading-check.cjs
       - name: The chorus toy's volume replays the Python volume (volumes/chorus.py, docs/volume/chorus.mjs)

@@ -127,12 +127,23 @@ def grow(request, folder):
     return build(path)
 
 
+def same(a, b, tol=1e-6):
+    """Equal up to floating-point noise: BLAS threads and machines change the last digits of the readers."""
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(same(a[k], b[k], tol) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(same(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return abs(a - b) <= tol * max(1.0, abs(a), abs(b))
+    return a == b
+
+
 def verify(folder):
     """Replay a sample of the select stage and compare exactly."""
     folder = Path(folder)
     rows = json.loads((folder / "select.json").read_bytes())
     sample = [r for r in rows if r["seed"] == 1 and r["centre"] == 1.0 and r["spread"] in (0.0, .3)]
     again = pool([(r["points"], r["seed"], r["arm"], r["centre"], r["spread"]) for r in sample])
-    if json.loads(json.dumps(again, sort_keys=True)) != json.loads(json.dumps(sample, sort_keys=True)):
+    if not same(json.loads(json.dumps(again)), sample):
         raise ValueError("Different chorus run")
     return dict(reproduced=len(sample))
