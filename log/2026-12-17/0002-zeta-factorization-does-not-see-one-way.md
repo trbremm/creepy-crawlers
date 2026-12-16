@@ -31,4 +31,12 @@ Prediction: the defect falls to exactly 0 under `oneway 1.0` (no crossing cycles
 
 The pilot already shows it: with every crossing loop gone, the two halves are exactly factorable in zeta, and one of them still knows everything about the other's input (7.04 against 7.00 uncut). `across .75` is the same point made softly: the defect is already 0.003 while 5.2 of cross-talk remains, carried by crossing paths that never come back.
 
-Full run with 3 seeds next: `python -m pandora grow "What about the zeta function and factorability?" --body Frankenbolt --test chorus_zeta --out chorus-zeta`.
+## Results, 3 seeds (11-13), 600 points, 9,000 ticks
+
+`python -m pandora grow "What about the zeta function and factorability?" --body Frankenbolt --test chorus_zeta --out chorus-zeta`, 30 runs, ~2 min. Table and write-up: [chorus-zeta/README.md](../../chorus-zeta/README.md).
+
+- **Prediction held.** `oneway 1.0`: defect exactly 0 and every crossing closed walk exactly 0, in 3 of 3 seeds, while B still knows A's bits 6.52 ± 0.14 against 6.24 ± 0.19 uncut. A knows 0.00 about B.
+- `across 1.0` (both directions): 0 and 0, true independence. `random` at matched counts: cross-talk unchanged (6.3-6.5), defect still nonzero. The cut had to be the right links.
+- The defect's **value** is noise: Spearman with total cross-talk -0.03 over 30 runs; uncut -9.38 ± 1.92, `across .5` +0.03. det(I-J) sits near zero when the radius is near 1. Round 1 saw the same from outside (zeta at 1 ranked nothing, -0.11 over 867 runs).
+
+Taking it further: a direction-aware version of the product (loops of A->B separately from B->A) is what an orthogonal-channel test would need. Also untested: whether the crossing-walk lengths that survive a partial cut predict which delays leak.
