@@ -15,6 +15,8 @@
       P.curve([T(a), T(f1), T(f2)], { close: true, fill: tint('ash', 0.28), a: 0.8, w: 1.1, seed: seed + 9 });
       P.tube(pts.map(T), rad, { seed, wash: tint(o.wash || 'sea', 0.2), knots: sp.length <= 40 });
       P.ball(...T([0, 0]), head.length * 0.5 * k, { ry: Math.max(2, head.width * 0.62 * k), rot: -(pose.th || 0), seed: seed + 1, wash: tint(o.wash || 'sea', 0.26) });
+      if (o.eyes) for (const side of [-1, 1])
+        P.knot(...T([0.28 * head.length, side * 0.4 * head.width]), Math.max(1.4, k * head.width * 0.2));
     } else {
       const sp = plan.pieces.filter(q => q.kind === 'spine');
       plan.limbs.forEach((L, i) => {                                           // legs first, under the plates

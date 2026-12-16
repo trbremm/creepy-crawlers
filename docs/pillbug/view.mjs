@@ -1,6 +1,6 @@
 import { toyBoard } from './board.mjs';
 import { spatialView } from './spatial-view.mjs';
-import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=grown1';
+import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT, shellPlan } from './sim.mjs?v=grown1';
 import { checkEye } from './lamina.mjs';
 import { reference } from './lamina-weights.mjs';
 import { implant } from './implant.mjs';
@@ -192,11 +192,7 @@ function drawBug(state) {
   ctx.ellipse(0, 0, rx - 1, ry - 0.5, 0, 0, Math.PI * 2);
   ctx.clip();
   if (tuck > 0) ctx.rotate(tuck * state.spin);
-  for (let i = -3; i <= 3; i++) {
-    const offset = i * rx * 0.23;
-    P.curve([[offset - 4, -ry], [offset + 2, -ry * 0.51], [offset + 3, 0],
-      [offset + 2, ry * 0.58], [offset - 5, ry]], { w: 1.6, a: 0.68, seed: i + 86 });
-  }
+  globalThis.DaVinci.shell(P, shellPlan, rx, ry);
   ctx.restore();
   if (tuck < 0.65) for (const side of [-1, 1]) P.knot(rx * 0.80, side * 5, 1.65, 1 - tuck);
   ctx.restore();

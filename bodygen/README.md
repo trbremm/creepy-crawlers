@@ -24,3 +24,24 @@ A brain is anything with `ports` (the card's `senses` and `actions`) and `step(e
 ## Scaffolds that remain
 
 The joint glue (`bend = amp·y − gain·s`), the outside observer of the birth trial, the hand fish's turn rate as the reference effect, typed shape numbers, and a brain assembled by `water.js` instead of the compiled board.
+
+## DaVinci
+
+Load cards.js, grow.js, draw.js and davinci.js from docs/bodygen with the Pyro kit.
+The cards come from the same JSON files as the original checks. Run
+`python bodygen/build_page.py` after changing those, then
+`python pillbug/build.py --offline` to refresh the bundled garden.
+
+```js
+const genome = DaVinci.fish(DaVinciCards.fish, { segments: 8, spine: { piece_length: 0.35 } });
+const plan = DaVinci.build(genome);
+const body = BodyGen.waterBody(plan, WATER);
+// In the frame loop, project maps world coordinates to pixels with y pointing up in the world.
+DaVinci.drawFish(kit, body, project, { scale: pixelsPerUnit, eyes: true });
+```
+
+The pond keeps eight bends. The lab starts at twelve. The garden uses
+`DaVinci.build(DaVinciCards.pillbug)` for the walker and shell marks.
+The walker still assumes unit legs and its controller expects seven pairs.
+The garden supplies curl, lift, shell outline and shading. Run
+`node bodygen/davinci.cjs` to check the projection and shell.

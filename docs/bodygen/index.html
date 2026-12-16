@@ -48,23 +48,25 @@
         <div id="found"><p>Results are being computed.</p></div>
       </details>
       <details class="cc-more-text"><summary>How it works</summary>
-        <p>A <a href="../autobrain/">body card</a> says what the animal senses, does and needs. A small shape block adds the geometry the card does not hold: head, piece length, tail fin, legs per segment, where feelers reach. One grower turns the two into a plan: pieces, joints, legs, and every element of every sense and muscle placed on the body. The water body, the walker and this drawing are all read from the plan. Grown from their own numbers, the fish and the pillbug equal the hand-made bodies exactly.</p>
+        <p>A <a href="../autobrain/">body card</a> says what the animal senses, does and needs. A small shape block adds the geometry the card does not hold: head, piece length, tail fin, legs per segment, where feelers reach. DaVinci turns the two into a plan: pieces, joints, legs, and every element of every sense and muscle placed on the body. The water body, the walker and this drawing are all read from the plan. Grown from their own numbers, the fish and the pillbug equal the hand-made bodies exactly.</p>
         <p>The dots mark the ports: blue where a sense sits, red where a muscle pulls. A port is typed by what it carries (a ring, a pair, an arrow), how many elements, and their range. A brain built for another count is refused before it runs.</p>
-        <p>Code: <code>docs/bodygen/grow.js</code>, <code>brain.js</code>, <code>draw.js</code>; checks <code>node bodygen/check.cjs</code>; the comparison <code>sh bodygen/run.sh</code>.</p>
+        <p>Code: <code>docs/bodygen/davinci.js</code>, <code>grow.js</code>, <code>brain.js</code>, <code>draw.js</code>; checks <code>node bodygen/check.cjs</code>; the comparison <code>sh bodygen/run.sh</code>.</p>
       </details>
     </div>
   </div>
 </main>
 <script src="../style/pyro.js"></script>
 <script src="runtime.js"></script>
+<script src="cards.js"></script>
 <script src="grow.js"></script>
-<script src="brain.js"></script>
 <script src="draw.js"></script>
+<script src="davinci.js"></script>
+<script src="brain.js"></script>
 <script>
 (function () {
 'use strict';
 const cv = document.getElementById('stage'), ctx = cv.getContext('2d'), P = Pyro.kit(ctx), W = cv.width, H = cv.height;
-const WC = WATER.WC, G = GENOMES, MIX = { clock: 'wave_invert_s2', wave: 'wave_body_avg_s2', cord: 'relay_avg_s3', bearing: 'bearing_s1', steer: 'steer_s1' };
+const WC = WATER.WC, G = DaVinciCards, MIX = { clock: 'wave_invert_s2', wave: 'wave_body_avg_s2', cord: 'relay_avg_s3', bearing: 'bearing_s1', steer: 'steer_s1' };
 const TYPED = G.fish.card.numbers.steer_gain, AMP = G.fish.card.numbers.wave_amp;
 const S = { who: 'fish', pieces: 12, plen: 0.25, fin: 3, head: 0.5, axis: 'plain', mode: 'typed', speed: 1, paused: false };
 const q = new URLSearchParams(location.search);
@@ -73,14 +75,14 @@ for (const k of ['axis', 'mode', 'who']) if (q.has(k)) S[k] = q.get(k);
 let plan, body, brain, food, rnd, eaten = 0, ticks = 0, trail = [], effect = null, gain = TYPED, REF = null, pill = null, acc = 0;
 
 function genome() {
-  const card = JSON.parse(JSON.stringify(G.fish.card)); card.body.segments = S.pieces; card.actions.bends.size = S.pieces;
-  const shape = JSON.parse(JSON.stringify(G.fish.shape)); shape.head = { length: S.head, width: S.head / 2 }; shape.spine = { piece_length: S.plen, tail_fin: S.fin, axis: S.axis };
-  return { card, shape };
+  return DaVinci.fish(G.fish, { segments: S.pieces, head: { length: S.head, width: S.head / 2 },
+    spine: { piece_length: S.plen, tail_fin: S.fin, axis: S.axis } });
 }
-const make = (g, gn) => [BodyGen.waterBody(BodyGen.grow(g.card, g.shape), WATER), new BodyBrain.GenomeBrain(g.card, MIX, { amp: AMP, gain: gn })];
+const make = (g, gn) => [BodyGen.waterBody(g.plan, WATER), new BodyBrain.GenomeBrain(g.card, MIX, { amp: AMP, gain: gn })];
 function regrow() {
-  const g = genome(); plan = BodyGen.grow(g.card, g.shape);
-  if (!REF) REF = BodyBrain.probe(() => make({ card: G.fish.card, shape: G.fish.shape }, TYPED));
+  const g = genome();
+  plan = g.plan = DaVinci.build(g);
+  if (!REF) REF = BodyBrain.probe(() => make({ card: G.fish.card, plan: DaVinci.build(G.fish) }, TYPED));
   effect = BodyBrain.probe(() => make(g, TYPED));
   gain = S.mode === 'typed' ? TYPED : S.mode === 'rule' ? TYPED * 12 / S.pieces : BodyBrain.calibrate(gn => make(g, gn), TYPED, 'rate', REF.rate).gain;
   [body, brain] = make(g, gain); rnd = BodyBrain.mulberry32(5000); body.reset(0, 0, rnd() * 2 * Math.PI); food = BodyBrain.newFood(rnd, WC.NFOOD, WC.R_ARENA);
@@ -105,7 +107,7 @@ function drawFish() {
   P.circle(o[0], o[1], WC.R_ARENA * K + 6, { a: 0.4, w: 1.4, seed: 5 });
   for (const f of food) { const p = sc(f); if (p[0] > -20 && p[0] < W + 20 && p[1] > -20 && p[1] < H + 20) P.ball(p[0], p[1], 9, { wash: Pyro.tint('moss', 0.55), seed: Math.round(f[0] * 31 + f[1] * 17) }); }
   if (trail.length > 2) P.trail(trail.map(sc), { a: 0.4, w: 2.4 });
-  BodyDraw.drawPlan(P, plan, { x: sc([body.x, body.y])[0], y: sc([body.x, body.y])[1], th: body.th, bends: body.bends[0].map((v, k) => v * plan.joints[k].axis) }, { scale: K, seed: 3 });
+  DaVinci.drawFish(P, body, sc, { scale: K, seed: 3 });
   // the plan at rest, with its ports
   const pw = 236, ph = 150; P.plate(10, H - ph - 10, pw, ph, {});
   const len = S.head + S.pieces * S.plen, k2 = Math.min((pw - 40) / len, 60);
@@ -115,14 +117,14 @@ function drawFish() {
 }
 function drawPill() {
   P.ground(W, H, 9);
-  if (!pill) pill = BodyGen.grow(G.pillbug.card, G.pillbug.shape);
+  if (!pill) pill = DaVinci.build(G.pillbug);
   const t = performance.now() / 1000, legs = pill.limbs.map((L, i) => 0.45 * Math.sin(2 * Math.PI * t / 1.6 - Math.floor(i / 2) * 0.9 + (i % 2) * Math.PI));
   BodyDraw.drawPlan(P, pill, { x: W * 0.3, y: H / 2, th: 0, legs }, { scale: 36, ports: true, seed: 21 });
   P.label('pillbug, grown from its card: 7 segments, 14 legs, 4 whiskers, 2 feeler tips', W / 2, 34, { size: 17, align: 'center' });
   P.label('hips equal the hand-made walker exactly; legs swing here for show, no brain runs', W / 2, H - 26, { size: 14, align: 'center' });
 }
 function ports() {
-  const rows = ['<tr><th>Port</th><th>Carries</th><th>Range</th><th>What one unit does</th></tr>'], p = S.who === 'fish' ? plan : (pill = pill || BodyGen.grow(G.pillbug.card, G.pillbug.shape));
+  const rows = ['<tr><th>Port</th><th>Carries</th><th>Range</th><th>What one unit does</th></tr>'], p = S.who === 'fish' ? plan : (pill = pill || DaVinci.build(G.pillbug));
   for (const dir of ['senses', 'actions']) for (const [k, v] of Object.entries(p.ports[dir])) {
     let eff = '<span style="color:var(--mute)">words only</span>';
     if (S.who === 'fish' && k === 'bends') eff = `one unit of steer turns it ${effect.rate.toFixed(2)} per second at the typed strength (card fish: ${REF.rate.toFixed(2)})`;

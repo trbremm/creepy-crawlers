@@ -1,3 +1,6 @@
+import '../bodygen/cards.js';
+import '../bodygen/grow.js';
+import '../bodygen/davinci.js';
 import { C, Crawler } from './crawler.mjs';
 import { scentEye } from './lamina.mjs';
 import { frozenBoard } from './board.mjs';
@@ -10,7 +13,8 @@ import { slidePastStones, stonesFor, unevenGround, whiskerPressure } from './ter
 export const WIDTH = DEFAULT.width;
 export const HEIGHT = DEFAULT.height;
 export const DT = C.DT;
-export const WALK_UNIT = 0.036;
+export const shellPlan = globalThis.DaVinci.build(globalThis.DaVinciCards.pillbug);
+export const WALK_UNIT = shellPlan.unit_m;
 export const ARRIVAL = 0.085;
 // Rates use fractions of a full reserve, per metre or per full shell closure.
 // Rolling pays BOLT's motor bill (owner 12-13: "a second order, and inertia"): electrical work
@@ -127,7 +131,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   budgets = null, legClimb = false, brain = null } = {}) {
   // brain: an alternative want layer (docs/pillbug/designed.mjs). It writes the seek and roll wants and the
   // steer; the frozen shell, drive and leg reflexes follow them as they follow the board's own wants.
-  const walker = new Crawler(14, 0.95);
+  const walker = globalThis.BodyGen.walker(shellPlan, Crawler);
   const stones = world.stones ?? [];
   if (world.height) {
     walker.grip = () => {
