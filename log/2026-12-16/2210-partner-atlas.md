@@ -1,0 +1,7 @@
+# Yin and Yang learn local motion maps
+
+Owner goal “Create new brains with our state of the art”. Keep Yin quick to tire of a direction and Yang able to remember speed. Preserve the existing voice organ, motor interface and separate histories. No live activation.
+
+Prediction before testing. Lookup on aster yang prediction found no exact match. The closest implementation is the December 16 Atlas experiment. Reuse its bank, response and update on each of the 107 oriented bonds. L50 suggests a moving mean and first-level maps as rivals. The original Arena and voice workers supply two interactive simulated bodies and the parent control. Intervenability predicts identical commands before a supported map pulls a seam. Cutting only this pull should reproduce each parent throughout. If the moving mean predicts as well, or recursion loses to roots, do not claim a prediction advantage. Wider exploration and more accurate prediction are separate questions.
+
+Observed in the twin on seeds 2211–2213. Atlas, roots and moving mean squared errors were 0.11495, 0.14706, 0.27294 for Yin and 0.12463, 0.13348, 0.19601 for Yang. Yin explored fewer squares on all three seeds. Keep this branch separate. Both inherited private checkpoints also matched the original first output and inherited state on a stationary offline sample. No physical deployment. See [the audit](../../frankenbolt-partner-atlas/README.md) for reproduction and limits.

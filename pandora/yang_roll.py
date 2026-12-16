@@ -13,7 +13,7 @@ class RollGate(Gate):
     speed_limit = None
 
 
-def explore(toy, trace, *, connection=None, live=lambda:True, limit=LIMIT, seconds=1.8, report=None, link=None):
+def explore(toy, trace, *, connection=None, live=lambda:True, limit=LIMIT, seconds=1.8, report=None, link=None, atlas=False):
     gate = RollGate()
     gate.motor_limit = hw.roll_limit(limit)
     if seconds is None:
@@ -21,7 +21,13 @@ def explore(toy, trace, *, connection=None, live=lambda:True, limit=LIMIT, secon
     else:
         gate.deadline = seconds + .7
     args = SimpleNamespace(mode="controller", heading_zero=0., gain=GAIN, roll_cap=gate.motor_limit, seconds=gate.deadline+2.3)
-    with session(toy.address, link=link) as sense:
+    if atlas:
+        from .partner_live import yang_session as start_session, source
+        memory = lambda: load(source("yang"))["checksum"]
+    else:
+        start_session = session
+        memory = lambda: load(HOME/"memory.json")["checksum"]
+    with start_session(toy.address, link=link) as sense:
         latest = None
 
         def observe(row):
@@ -42,15 +48,18 @@ def explore(toy, trace, *, connection=None, live=lambda:True, limit=LIMIT, secon
             args.roll_cap = gate.motor_limit = hw.roll_limit(limit)
             if not live():
                 gate.halt = "cancelled"
-            return gate.apply(sample, frame, latest)
+            command = gate.apply(sample, frame, latest)
+            if atlas and not latest["thump"]["ready"] and not gate.halt:
+                command.update(speed=0,gate="calibrating")
+            return command
 
         hw.emit(trace, dict(event="session", format=1, mode="controller", model="Sphero SPRK+",
-                            name=BODY, controller="Yang", gain=GAIN, motor_limit=gate.motor_limit,
-                            parent=load(HOME/"memory.json")["checksum"]))
+                            name=BODY, controller="Yang Atlas + thump" if atlas else "Yang", gain=GAIN, motor_limit=gate.motor_limit,
+                            parent=memory()))
         hw.run_body(connection or hw.connected(toy), args, trace, allow, observe_sample=observe,
                     continuous=live if seconds is None else None,
                     report=report, finished=lambda:gate.halt is not None and (seconds is None or gate.halt=="cancelled"))
-    hw.emit(trace, dict(event="finished", checkpoint=load(HOME/"memory.json")["checksum"]))
+    hw.emit(trace, dict(event="finished", checkpoint=memory()))
 
 
 def main():

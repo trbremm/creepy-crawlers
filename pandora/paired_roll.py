@@ -10,6 +10,7 @@ from sphero import hardware as hw, roam
 from sphero.partner_link import Link
 from sphero.curious_t1 import ADDRESS
 from .bolt_catalogue import branch
+from . import partner_live as upgraded
 from .yang import HOME, BODY, load
 from .yang_roll import explore
 
@@ -35,8 +36,11 @@ def run(target, limit, seconds, enabled, report):
 
     yin = select(BOLT, "SB-978B", ADDRESS) if target != "yang" else None
     yang = select(Sprk2, BODY, load(HOME/"memory.json")["body"]) if target != "yin" else None
-    if yin:
+    atlas = upgraded.PAIR.is_dir()
+    if yin and not atlas:
         core, board, parent, folder = branch("spark")
+    elif yin:
+        folder = upgraded.PAIR / datetime.now().strftime("yin-%Y%m%d-%H%M%S-%f")
     path = HOME / datetime.now().strftime("pair-%Y%m%d-%H%M%S.jsonl")
     print(folder if yin else "", path if yang else "", flush=True)
     ready = Barrier(2 if target=="both" else 1, timeout=15)
@@ -64,7 +68,10 @@ def run(target, limit, seconds, enabled, report):
             yin.drive_control.roll_stop(0)
 
     with ExitStack() as stack:
-        if yin:
+        if yin and atlas:
+            call, board, checksum = stack.enter_context(upgraded.volume("yin",yin.address))
+            parent = dict(checksum=checksum)
+        elif yin:
             call = stack.enter_context(roam.brain(core=core))
             call(dict(board=board, saved=parent["state"]), 10)
         for key,toy in (("yin",yin),("yang",yang)):
@@ -97,7 +104,7 @@ def run(target, limit, seconds, enabled, report):
             if yin:
                 jobs.append(pool.submit(linked, "yin", run_yin, call, power, alerts))
             if yang:
-                jobs.append(pool.submit(linked, "yang", explore, yang, trace, connection=together(),
+                jobs.append(pool.submit(linked, "yang", explore, yang, trace, connection=together(), atlas=atlas,
                                        live=lambda:enabled("yang"), limit=limit, seconds=seconds, report=report, link=link))
             for job in jobs:
                 job.result()

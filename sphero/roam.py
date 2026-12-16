@@ -137,6 +137,8 @@ def explore(toy,frame,call,power,alerts,folder,board,parent,live=lambda *args:Tr
                 now=time.monotonic()
                 if not alerts.empty():raise RuntimeError('power changed')
                 mode=gate(t,v,baseline,gap,now-ts,continuous=continuous)
+                if 'thump' in intent and not intent['thump']['ready']:
+                    mode='baseline'
                 if not live(mode,travel):
                     stop()
                     mode='cancelled'

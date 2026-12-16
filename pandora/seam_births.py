@@ -15,6 +15,20 @@ def stamp(board):
 
 
 def core_command(core):
+    if core == "partner_thump":
+        cmd = core_command("partner_atlas")
+        files = ["volumes/partner_thump.mjs", "docs/bolt/tapear.js", "docs/bolt/tapear-weights.js"]
+        cmd[2:2] = ["--allow-fs-read="+f for f in files]
+        cmd[-1] = cmd[-1].replace("./volumes/partner_atlas.mjs", "./volumes/partner_thump.mjs")
+        return cmd
+    if core == "partner_atlas":
+        from .aster_atlas import FILES
+        cmd = core_command("yang")
+        files = [f for f in FILES if f.startswith("volumes/")]
+        files += ["volumes/voice.mjs", "volumes/aster.mjs", "volumes/partner_atlas.mjs"]
+        cmd[2:2] = ["--allow-fs-read="+f for f in files]
+        cmd[-1] = cmd[-1].replace("./volumes/yang.mjs", "./volumes/partner_atlas.mjs")
+        return cmd
     if core in ("voice_spark", "voice_yang"):
         base = "effort" if core == "voice_spark" else "yang"
         cmd = core_command(base)
