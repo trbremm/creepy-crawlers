@@ -1,0 +1,4 @@
+## 2026-12-13 01:38 — Prediction for pillbug escape and steering memory
+
+
+The steering port remembers a signed turn. I expect the five detours to sustain a side and the pinned animal to alternate or stay near zero under balanced touch. A sustained strong bias while pinned would reject that account. Replay both closed widths and the 1.05 open control with the original three checkpoint/approach pairs in the live simulation. Clear previous turn before every update to test dependence on history. Also remove only the previous-turn input to the learned field while retaining passive accumulation. In 0.98 C inject a single signed steering displacement (+/-0.1 or +/-0.5) at 6 s, leaving subsequent feedback alone. If either sign frees it, check the mirror and later times. Compare pressure, turn, position and flank passage within 40 s. Cross starts and checkpoints at 0.98 to separate body approach from fitted field. These are diagnostic reuses of the original fixtures.

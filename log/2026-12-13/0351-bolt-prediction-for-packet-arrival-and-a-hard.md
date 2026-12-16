@@ -1,0 +1,7 @@
+## 2026-12-13 03:51 — BOLT prediction for packet arrival and a hard retry deadline
+
+Parent audit independently reconstructed 20/16/18 natural rescues, 11.89/11.17/11.44 under exact quotas and 6.11/.33/4.83 wrong ticks only with mandatory spending. Challenge. Does the apparent 80 ms advantage survive perturbing shove timing and delivery independently?
+
+Freeze two single-sample readers and prior thresholds. Compare scheduled 80 vs 100 ms capture. Cross actual capture jitter -20, 0, +20 ms with transport delays 0, 10, 20, 30 ms on every trajectory. Arrival = scheduled time + jitter + delay. Accept equality at 100 ms assuming zero compute time. A late packet means zero second command. No future locator. Use initial available position anchor and the chosen packet's rounded position for direction, abstaining unless it confirms motion against the original brake. If the original motion direction changed after capture do not substitute the later sign. Actual second hold remains at 100 ms. No rationing. Initial eligibility and privileged repeat cue are conditioned upon, not retested as a host solution.
+
+Fresh starts crossed with no push, and a one-tick +/- .035 g push at 20,40,60,80,100 ms independent of channel, sensor timing and scheduled sample. Predict 80 ms wins when only it arrives. When both arrive expect little general advantage beyond avoiding time-aligned shoves. Report uncapped actual fallback, rescues, losses, force in the wrong direction, continuous retreat, counts by underlying starts and shove phase. All timing offsets are hypothetical.

@@ -1,0 +1,4 @@
+## 2026-12-11 23:20 — Prediction for two tick feedback modes in fly adders
+
+The first pass found zero-input fixed-point residuals .209 and .363 in seeds 1 and 3. An exploratory lag check shows their final state matches two ticks earlier to printed precision. Test the hypothesis that these are converged period-two orbits: detect the cycle from the zero start, compute the product of the two analytic Jacobians in time order, and check its derivative against finite differences of the two-step update. Report eigenvalues and singular gain per two ticks and the recurrence residual; do not compare a two-tick radius directly with a one-tick radius as if the time horizons matched. Seed 2 stays a one-tick equilibrium. Predict both cycles are locally attracting (radius < 1 over the cycle). This is clamped-input analysis, not a live fly test; period >2, other basins, and unstable cycles remain outside the detection method.
+

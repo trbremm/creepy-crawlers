@@ -1,0 +1,9 @@
+## 2026-12-12 13:26 — Sixteen numbers between two tiny attention models
+
+[Prediction](1322-prediction-for-a-bare-tensor-language-join.md) · [Delegated check](1323-prediction-for-the-delegated-tensor-handoff.md) · [Replay](../../agent_shelf/join.html) · [Scores](../../agent_shelf/tensor_play/runs/first/summary.json)
+
+Builder trained seeds 1, 2, 3 with 300 Adam steps each using python agent_shelf/tensor_play/join.py --train --out runs/first (choose a new folder to repeat). A named query attends to two supplied animal and direction slots. A 16-vector feeds a linear decoder. The bridge centers each model's activations and fits an orthogonal map on 896 training-pool contexts. For each of 1, 2, 4 and 6 noisy embedding samples per slot the same 64 ant/moth contexts gave own and aligned 64/64 per join. Direct 1→2, 2→3, 3→1 gave 0,16,0 and zero gave 16 each. Three models reused across joins. This is a fixed-input toy. It has no spatial neighbour rule and no free-text parsing.
+
+Reader replayed ant left moth up ant and changed the query to moth. Model 2 reads up then left directly and left then up with alignment. Reviewer fixed jitter within each query pair (seed 1427, 2 points), swapped states for 24 distinct-direction scenes both queries, and saw 48/48 donor answers per aligned join, direct 0/12/0 counts out of 48 each. Swapping the sole input of a fixed decoder permutes predictions. This tests the signal path, not reasoning transfer.
+
+Supervisor ran python -B agent_shelf/view_join.py against saved scores. Escaped an embedded example tag in the drawing kit after a browser check caught it. Chrome then verified all 288 viewer combinations. The reader and reviewer shared context and a preselected task. Delegation preserved the question about transfer, but the supervisor narrowed volumes to a port. Whether spatial wiring itself supplies a useful operation remains open.

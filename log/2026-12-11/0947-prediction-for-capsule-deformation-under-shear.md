@@ -1,0 +1,3 @@
+## 2026-12-11 09:47 — Prediction for capsule deformation under shear
+
+Prototype true capsule deformation using two affine transverse shear strains: (x,y,z) becomes (x + sx*z, y + sy*z, z). The determinant is exactly one and each cross-section keeps its area. Nodes are material samples of one capsule, with the same deformation used for analytic plane contact. This is a reduced elastic mode with a clamped plate at the axial origin, not a discretized continuum solver. Use a load-and-release platen test and numerically check signed mesh volume at every sample. Predict measurable shear on loaded axes, volume drift below 1e-10 relative, and recovery after unloading. Keep the existing feeding mechanism separate from this bench.

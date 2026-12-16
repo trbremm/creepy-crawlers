@@ -1,0 +1,5 @@
+# Prediction before the first run
+
+When a local strain recurs with incompatible later modulation, a second trace might predict which consequence follows. Let a site sprout only if one adjoining trace repeatedly predicts the local consequence better than pooling events. A common endpoint follows a short or long bright interval. Short predicts braking, long predicts freedom, or the reverse. Controls give the same number of brakes independently, hide the duration difference, or brake every time. No scheduled cue, trial label or brake bit reaches the detector.
+
+Expect selective growth even before capacity runs out. Expect saturation alone to trigger on repetitive restraint. Compare with freezing growth, losing the neighbouring trace and reading local history alone. Use first 32 blocks for development, then 16 with changed durations and light levels. Keep the physical outcome separate from the ability to predict a dose. An improvement reproducible with a local temporal filter weakens the case for building tissue. Pilot seeds 31–34, fresh seeds 901–916.

@@ -1,0 +1,3 @@
+## 2026-12-11 23:40 — Prediction for live grip after swapping touch history
+
+Use the 11 archived history/checkpoint pairs. Present a round object at cell 24 or 48, sizes 6 and 10 cm radius, same positive side. Move only the pre-wrap sensory history, keep the body and object initial conditions identical, then use live touch throughout the ordinary one-second supported wrap and two-second release. Predict the largest early bend contrast for depleted histories overlapping the object. Count paired flips in the existing held criterion and track final drop and launch. No flips would limit evidence of a retention effect for these fixtures.

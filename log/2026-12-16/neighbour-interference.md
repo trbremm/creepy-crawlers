@@ -1,0 +1,5 @@
+# Does crossing two neighbourhoods reveal a useful third design?
+
+Use archived frozen traces, same first five trials, one reserved proposal, unchanged equal judge. Take the best two nonadjacent known inputs by performance among the five, with the best as anchor. Exclude both direct neighbourhoods and the first five. Let each neighbourhood emit material and structure marginals. Test their crossed coincidence in both orientations. Compare with a single neighbourhood, an incoherent sum, uniform eligible, random elsewhere, direct neighbour and a relabelled graph. Separately require zero prior visits. If there is no overlap, use the same uniform eligible fallback as the matched control and count it. No retuning.
+
+I predict genuine coincidences will sometimes reach never-tested cells. Credit a useful search advantage only if end-to-end average exam error beats random eligible, incoherent sum, single and permuted in the same domain. Compare candidate quality and final choice separately. A one-step bridge cannot demonstrate the growth of a new persistent cluster. This is exploratory reuse of prior exams.

@@ -1,0 +1,3 @@
+# Horizon ? two memories, one unexperienced event
+
+Before running, I expect a joint high-frequency address to miss a new combination, even with both memories present. Mixed width might improve transfer. Test separately whether restricting receptive fields to one input neighbourhood each helps at equal total capacity. That restriction supplies factorability. No claim that it emerged. Require lower vector RMSE than either isolated memory, a blank, and a shuffled binding. Compare directly with simple addition. I expect poor transfer when traction limits the combination. Preserve all trials. Stem response alone is insufficient.

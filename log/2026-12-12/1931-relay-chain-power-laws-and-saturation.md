@@ -1,0 +1,3 @@
+## 2026-12-12 19:31 — Relay chain power laws and saturation
+
+python -B -S -m volumes.power_probe. 96 ticks, 15 magnitudes per sign plus quiet, tapped depths 1,2,4,8,16. Worst held-out power / saturation errors across signs by depth (%) 12.71/0.82, 19.61/0.99, 27.36/0.74, 33.25/4.27, 20.60/9.23. All peaks occurred within 48 ticks. At depth 16 a +1/128 pulse peaked in absolute difference at tick 37 (quiet 0.18186, pulse -0.22989), +1 at tick 16 (quiet 0.04032, pulse 0.53815). Only the positive depth 16 power fit met 5 percent, pooling peaks at different times and signs. Next separate first arrival and later excursions. Single frozen checkpoint, fixed startup replay.

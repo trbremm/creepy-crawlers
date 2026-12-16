@@ -1,0 +1,9 @@
+## 2026-12-12 23:44 — BOLT attention replay and head tilt prediction
+
+[Prediction](2343-prediction-for-a-bolt-attention-reflex.md). Ran node sphero/attention-reflex.cjs > sphero/results/attention-reflex.json. Shared the recording function from directional-taps.cjs. [Results](../../sphero/results/attention-reflex.json). Static replay, mix seed 11 placement 716, three batches of 32 worlds per condition and cadence starting 151000,161000,171000. Bearing cycles across eight directions. A frozen ear crossing above 0.5 after calibration opens 120 ms. On the next sample at or after expiry, the handwritten port asks for attention if peak horizontal deviation in the window stayed below four quiet units or a caller supplied ambiguity. This flags weak evidence only. An explicit ambiguity flag triggered on every completed event in a paired check. No learned uncertainty estimator or action. A recording ending mid-window leaves the event pending.
+
+Detected / attention windows out of 96 (onsets within 400 ms after true tap, entire post-calibration window for controls)
+- 20 ms quiet 0/0, hum 3/2, direct 96/0, aligned table 93/1, vertical 64/64.
+- 100 ms quiet 8/7, hum 22/22, direct 95/3, aligned table 86/18, vertical 20/20. Off-target requests in 6 direct, 6 table and 2 vertical windows.
+
+Prediction held at 20 ms. Slow detection is a bottleneck. Check event evidence before training. Owner's dog head tilt analogy suggests active sensing. Ideal geometry prediction: changing sensor orientation alone preserves an unsigned line through the ball, whereas moving across it separates two opposite candidate sources on a repeated knock. Moving along it should fail. Check exact axes then round to the earlier four axis bins to see whether small shifts disappear. This assumes stable radial transmission, repeat source and known pose.

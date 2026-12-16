@@ -1,0 +1,7 @@
+## 2026-12-13 07:06 — BOLT prediction for raw timestamps and conditional neutral action
+
+Parent reproduced at gaps 48 and 49 prior 24 to 0 to 24 and returns 19 to 0 to 16. The saved bit recovered 32 of 38. Both delayed and biphasic cases admitted 72 with 51 negative. Coasting left all 72 positive and 107.83 mm mean magnitude versus saved 39.29. The saved bit was always one.
+
+Predict a simple timestamp of accepted peaks through 49 ticks matches the frozen onset prior on isolated pairs. Raw timestamps should fail after an explicit first veto. Forced one should fail outside the window. Challenge that with gaps 39,45,49,50,54, first rejected at admission, first absent, missing voter samples. Use real Brain memory and a two-tick decision delay, force the prior socket exactly, allow false as well as true. Separate the old 40-49 outer gate from the memory itself.
+
+Then test actions only when an accepted 40-49-tick repeat shows a signed rebound on sample one. This is a risk flag, not proof of ambiguity. Keep single and second-only rebound controls. Compare full, half displacement and return toward a rounded arrived anchor with constant position offset or 10 mm/s drift. Hold the first steering pair for five ticks in every action arm. Predict smaller worst directional distance for the anchor, at a cost in true returns. Require paired strict signs on opposite full-tail labels and unchanged controls, no success claim based on distance. Local simulation only.

@@ -1,0 +1,4 @@
+## 2026-12-12 22:32 — Pascal director prediction for one fixed multiplier
+
+
+Test [the proposed simplification](2219-pascal-director-separates-shared-scaling-from.md) using the saved original sequence (none), its reversal and 19 copies of its geometric mean, all on the same matched profiles and frozen relay_avg_s3 first arrivals. Leave row 13 unchanged. If timing is irrelevant, each candidate at row 32 should be within 1 percentage point on both Pascal errors, 0.2 percentage points on profile separation and 5% relative on both output masses. These are exploratory tolerances. The old sequence starts near 0.924 and falls to about 0.86. I expect the fixed factor to reduce both errors by >1 point, with reversal reducing them further, because early attenuation should reduce compression. Test replay of original signed rows and equality of products first.

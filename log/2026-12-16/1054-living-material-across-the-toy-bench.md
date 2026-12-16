@@ -1,0 +1,12 @@
+## 2026-12-16 10:54 — Living material across the toy bench
+
+
+Prediction. Repeated activity should change both the local rest and subsequent drive in the movement clocks, learned eyes, touch and chooser columns, angle cells and flight adders. A material reset should remove that contribution without touching the ongoing simulation or learned parameters. Check each integration with its material disconnected, then exercise the delivered pages. Do not infer better navigation or transfer the original school scores.
+
+The matched clock replay moved by 0.768 at some point in the first 80 ticks. It might be phase drift or loss of the oscillation. Compare sign crossings and range in ticks 201–600 for the two walking clock seeds, both connected and disconnected. The first knock probe shifted from .362 to .441 with the same word. Check the original scores separately from the active drive. Try a larger contact loop before claiming a retrace effect.
+
+Extended the test to 3,000 ticks to catch late collapse. In the last 400 ticks, invert seeds 2 and 3 crossed zero 50 and 50 times disconnected, 0 and 50 at gain .05, and 50 and 51 at .005. Seed 2's strong span fell to 2.53e-7. The smaller gain restored spans of 1.99 and 2.06. Kept the failed arm in toy_controls.cjs. The largest paired differences over 80 steps at the delivered settings were .082 clock, .024 twist, .012 eye, .0096 adder, .0037 spider, .021 habit and .0021 chooser. Fresh copies and a material clear gave the original first drive on fixed input.
+
+On the simulated ear, seed 14629107 gave full and faded scores .362 and .009 disconnected, .441 and .012 connected. Both heard “again” then silence. Seed 13217007 still misheard “stop”. The socket loop at scale .65 ended at 58.1° disconnected and 60.2° connected. At scale 2 the connected loop reached −157.2° and retraced to 0.1°. On the 61st identical shell input (.7, .5, .4), three pillbug seeds shifted .44591 to .44658, .51153 to .51178 and .51373 to .51463.
+
+All [21 integrations](../../hyper_shelf/TOYS.md) exercised in Chrome with live input, clear, resumed activity and meter bounds at 390 px. Eleven unit tests passed, along with listening, flight, reader and implant checks. Short windows sometimes showed bend with a rounded zero dent. These are isolated comparisons and browser checks. A useful benefit from plastic rest still needs a matched elastic-only test. No physical robot or new creature intelligence claim.

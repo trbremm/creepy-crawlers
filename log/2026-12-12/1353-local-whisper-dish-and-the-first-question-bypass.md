@@ -1,0 +1,9 @@
+## 2026-12-12 13:53 — Local whisper dish and the first question bypass
+
+[Prediction](1343-prediction-for-the-offline-cognitive-dish.md) · [Lab and replay instructions](../../agent_shelf/dish/README.md)
+
+Installed pinned SmolLM2-135M and Qwen3-1.7B Q8 and llama.cpp in agent_shelf/dish/.venv. Rechecked hashes with python agent_shelf/dish/setup_dish.py. Ran the local server with the lab Python. The tensor path used the GTX 1650. Browser checks in headless Chrome covered pulse, step, run/pause, reset, cut, turn, trace download, a 390 px viewport, transfer to the text shelf, and the exact question option. Both existing composition tests passed.
+
+Fixed-input sketch, one frozen checkpoint, no training. python -B agent_shelf/dish/check.py tests a pulse of “Once upon a” on four “In the middle of the” contexts. Opening scene chosen after looking at six prompt pairs. At gain .9 the strongest next tokens at A B C D A were time (43.71%), time (55.62%), summer (11.02%), summer (8.51%), May (4.27%). Reset replay reproduced the full signal and readouts. Cutting B to C left all cells at rest by tick 3. Rotating that join 90 degrees changed the last three to night (10.57%), world (5.21%), world (6.63%). Movement around the loop is supplied by the script. Numbers travel, token labels are readouts. Many top choices are weak.
+
+Local Qwen, one greedy replay per path. The whole Play prompt sometimes copied a heading or echoed the trace. In separate Play parts, “Which cell received the pulse?” on “A was still. At tick 3 B received a pulse. C and D stayed still.” acquired an invented intensity stop in Aim, and Notice and Play claimed A was the source. With the question copied to the goal port, Notice preserved the facts and Play said “B received the pulse.” A single example selected after failure. The bypass is a control. Nothing here adapts its own wiring. The lab README keeps the owner's question about internal routing for a future experiment.

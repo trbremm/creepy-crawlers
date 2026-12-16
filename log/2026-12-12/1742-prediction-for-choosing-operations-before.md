@@ -1,0 +1,6 @@
+## 2026-12-12 17:42 — Prediction for choosing operations before arithmetic
+
+
+Follow 17:37. Hold the two written operands fixed within each of four new situations and vary only the requested quantity. All three answers differ. Ask frozen local Qwen to emit ADD, GAP or MAX under a literal grammar. Reverse menu order without changing labels or grammar. Compare primary ADD-first against the same free generalist and strongest fixed reader from the previous study, the original keyword rule and three frozen success predictors mapped by role index to arithmetic. Those predictors learned reader success, not operation labels. Also fit three operation classifiers on only the original 36 training questions to test that distinction. Use the same networks to check the one-hot intent-to-operation join trained on all three legal labels, with a direct lookup bypass. No test tuning.
+
+Predict at least 9/12 primary and better than both free readers and keywords. Require both menu orders to meet that bar and agree on every case before relying on this interface. Score the exact operation, invalid replies and final answer separately. Verify the fixed arithmetic exhaustively on 0 through 50, operand swaps included. If lookup and neural dispatch tie, keep lookup. Fixed inputs, one Qwen checkpoint, three training starts per new network, no live control or qualification.

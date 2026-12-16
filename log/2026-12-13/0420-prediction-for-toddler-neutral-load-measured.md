@@ -1,0 +1,3 @@
+## 2026-12-13 04:20 — Prediction for toddler neutral load measured after landing
+
+Principle: an unchanged signed correction may work if each footprint supplies its own neutral load. Compare local palm-minus-knee average from 1.50–1.70 s against fixed quiet 11.342 N and zero pitch, plus reversed local gain. Keep the same .1 s smoother, .003 rad/N magnitude and exact positive rear brace. Expect local positive to reduce forward displacement at 2.60 s and delay first violation versus quiet and zero. If pressure changes from 1.8 to 2.6 s disagree with forward movement in zero pitch or reversing gain works better, reconsider the cue. Average first and last 100 ms of that window. Fresh live seeds 6521/6523/6527 and whole-body reflections, usual lift and 3/6 s criteria.

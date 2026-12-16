@@ -1,0 +1,3 @@
+## 2026-12-13 01:40 — Prediction for slower toddler weight shift release
+
+If the fast release drives lateral overshoot, doubling the return ramp duration from 420 to 840 ms at fixed onset 0.97 s should keep the knee opposite the lifting hand above 1% body weight at 1.40 s and reduce lateral overshoot at 1.60 s. Earlier loss of either knee or larger drift would point toward continued imbalance under the held posture. Compare live starts 6221, 6223, 6227 plus physical reflections with return_advance .12, same servo and offsets, scoring each 2 ms. Keep the 160 ms lift and 3 s recovery criteria. A delayed fall still fails.

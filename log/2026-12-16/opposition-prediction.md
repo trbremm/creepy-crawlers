@@ -1,0 +1,7 @@
+# Can opposing motor pathways develop without a mirror?
+
+Before running. Retain the asymmetric 107-spring cloud and its compiled motor field. Widen it with mechanically joined patches up to 100 × 98 patches. Perturb local inertia independently. No reflected copies, signed sensor channels, hand-selected pairs, ridge classifier, mirrored subtraction or phase bit in the animal. Two simulated traction surfaces carry a common tone. The world sometimes arrests attempted rolling after one of two relative phases. Swap the contingency in another lifetime. Positive and negative contact deformations may arise through the same local law.
+
+Predict that the delayed loss of travel will amplify one population of responses and attenuate another. Count as opposing functional pathways only when both kinds of contacts develop and contribute to the movement difference in the same direction. Test whether the response reverses across childhoods under identical sensor streams. Compare untrained, permuted contacts, only each polarity, absent modulation and removing interference. Test matched phases counterfactually before any brake and log actual travel. Separate an internal learned contact from imposed motor anatomy. Do not equate any accuracy with emergent mirror symmetry.
+
+Pilot seed 71. Fresh paired seeds 1501–1516 for small tissue. Larger sizes are scaling checks, with at least one matched pair at the largest size. T1 remains offline.

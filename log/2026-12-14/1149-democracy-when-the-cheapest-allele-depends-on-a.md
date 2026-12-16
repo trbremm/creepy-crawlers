@@ -1,0 +1,5 @@
+## 2026-12-14 11:49 — Democracy when the cheapest allele depends on a name
+
+node democracy/selection.cjs select, python -B -m democracy.board_probe. 485 of 16807 recipes passed the five synthetic comparisons. Minimum coefficient sum won 4+1 by an ID tie, completed only 2/16 ordered splits. No shortfall penalty gave 16/16 and finished the recurring test at tick 7 vs unfinished by 10. See democracy/board_results.json.
+
+The cheap lesson forces drive < price + shortfall. At one credit, beating Play outright requires 3 drive + neighbors > 4(price + shortfall), but beating Investigate also requires 3 drive > 2(price + shortfall) + neighbors. Together impossible. Borrow the product operation from GENOME_LANGUAGE. Add a selectable quadratic response (linear or square), require strict initial victory at cash 1 through 5, plus finishing a five-credit ordinary need by round 10 against renewing Play in both ID orders. Predict only quadratic passes. Freeze minimum sum then check all splits, reversed tie order, memory cut, removal of neighbor influence, cancellation mid-reserve. Original allele remains the first swimmer transfer, also test the revised one.

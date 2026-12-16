@@ -1,0 +1,8 @@
+## 2026-12-13 08:30 — Prediction for matched context interiors and residual transplants
+
+
+Ladder result. For 00,01,10,11 mean log odds are .039, -.113, .472, .294. Both first-position effects are positive and both final effects negative. The prior story about copying the latest answer fails. Two independent specialists proposed a full factorial and an equal-suffix intervention. Here is the combined test.
+
+Compare 0010 vs 0100 and 1101 vs 1011, with identical first and final answers, counts, and directed transition counts. Also change X to Y throughout the supplied examples. Expect the earlier minority to pull harder toward itself than the later one in both polarities and names. Require both signed mean changes above .01 for each name, and report individual worlds. Otherwise reject this simple ordering. These fresh histories use the same test scenes. Each demonstration changes both assignment and matching answer.
+
+Second arm, selected two-example histories. Freeze at the existing dish boundary before transformer block index 12. Replace only the last position in X with a matched world donor from X after flipping the first value, flipping the second, or self. Also substitute Y with unchanged values. All four histories give both directions for every edge. Predict positive first and negative second transfer in signed means. Require average absolute changes above name-only control separately for each position and self below .001. Reject a bit-specific reading if control is as large. This tests influence at one site, not a stored emotion or exclusive pathway. Run transplant.py patch1 on the dish venv.

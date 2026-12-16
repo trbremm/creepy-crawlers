@@ -1,0 +1,3 @@
+# Development across a silent interval
+I expect saturation to be a weak signal for memory loss. The first test is whether one unit of discarded bending can accumulate before it relaxes. Keep the one-unit result even if nothing sprouts. A secondary sensitivity run at one tenth of the threshold may exercise the mechanism, never substitute it for the first test. New tissue should improve delayed responses over equal growth elsewhere, and cutting it should remove the advantage. Compare inherited deformation with exchanged and inverted seeds. Measure at delay 16 first, then inspect the full curve. No promotion or selection.
+

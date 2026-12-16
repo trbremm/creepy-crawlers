@@ -1,0 +1,5 @@
+# Before recursive crossings
+
+Use all archived panels as five shared starting points followed by eight distinct additional trials. No new scores enter the explorer except those for tried designs. Keep the equal judge. The full nonnegative crossing field is retained, including unrealized alternatives. Join its normalized mass equally with the new recipe's observed neighbourhood. Recross with a different tested site. Direct neighbours and attempted recipes are ineligible unless the search needs a fallback. Count fallback separately. A new measurement changes the graph for all arms.
+
+Predict cumulative useful discovery only if the recursive arm improves final chosen exam error AND mean chosen error across rounds versus forgetting, one-step memory, scrambling and uniform search. Report oracle potential separately. Require matched cuts of deeper ancestry on identical histories. Report distinct recipes, repeated events, prior exposure, and whether a proposal survives the judge. Reuse earlier folds for exploration. No new independent-experiment claim.

@@ -1,0 +1,4 @@
+## 2026-12-14 10:28 — General SPAWN handoff and read-only survey
+
+Prediction before checking. SPAWN should allow a bare target, select work independently, preserve explicit limits and keep handoffs private. Check the prefix and boundaries against the neighboring shortcuts. First survey uses a local checkout, a read-only manifest check and a preset override versus missing name. Expect explicit options to win and missing presets to return null. Save target details only in the excluded local folder.
+Verified the AGENTS.md link, separate prefix rules, git check-ignore and the local survey files. The existing manifest check passed. The Node comparison confirmed all declared preset defaults and overrides. One missing name returned null. See the private report for limits and next comparison. No fresh-session trigger test or target edits.

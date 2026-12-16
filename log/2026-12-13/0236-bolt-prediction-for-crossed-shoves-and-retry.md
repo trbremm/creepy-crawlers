@@ -1,0 +1,7 @@
+## 2026-12-13 02:36 — BOLT prediction for crossed shoves and retry value
+
+Parent independently confirmed prompt 376, delayed 8 and disturbance 268 per 480 phase checks, plus 77/51/53 of 82 with one missed rescue per shove condition. Verdict on 0234. Adversarial stress only. That simulator chose shove sign from hidden delivery. 51/82 is not general accuracy.
+
+Challenge. Remove the confound by crossing every eligible fresh start with both channel outcomes and five external worlds. No push, and +/- startup x impulses at .035 g for the last tick alone or all five ticks before the second slot. All cases get identical 100 ms opportunities. Ground truth never enters selection. Use the 20 ms pilot cue as before. Reuse frozen acceleration, never retry and always retry controls.
+
+From prior stress examples, retry with half strength if current progress along initial motion is at least 6 mm per 100 ms. Also test adding the requirement that this progress has fallen by at most 2 mm since the previous interval. Prior wrong-way cases lost 3 or 4 mm but prior rescues included 2 mm slowing. Freeze both rules now. Predict the extra test saves effort and reduces wrong-way ticks versus always, but expect at least one rescue lost and do not infer command delivery from progress. Prefer a replacement only if it preserves old returns and matches the acceleration rule's rescues while reducing cost. Count losses, rescues, missed rescues, wrong-direction impulses and effort separately. Compare delivery classification only as an auxiliary task.

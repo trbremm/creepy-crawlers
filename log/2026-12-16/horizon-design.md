@@ -1,0 +1,3 @@
+# Growing a design ? Horizon 1
+
+By design is a legitimate origin for anatomy. Test a procedure, not a claim of spontaneous growth. First vary material retention and receptive width on the isolated memories. Then offer the winner a residual sheet using either fixed or locally rotating axes and different harmonic orders. Predict that a surface-relative frame will transfer across directions. Fit only four combinations per world (two opposite drift directions ? both motor actions). Score the other two directions. Reject a child if ordinary error increases versus its direct parent or limited-traction error does not improve. Select on 101?112, freeze before generating 201?212. Compare exact addition, drift alone, a matched cut and shuffled correction. No post-test selection.

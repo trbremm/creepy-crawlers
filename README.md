@@ -1,5 +1,40 @@
 # Creepy crawlers: building brains from small learned parts
 
+## Start with Pandora
+
+From the clone root, run `python -m pandora` with Python 3.10+ to open the
+local chat. Ask **How does Pandora work?** or **Replay the reviewer on 010**.
+No package install or API key is needed for the guide.
+
+~~~sh
+python -m pandora doctor
+python -m pandora "What is missing for Pandora?"
+python -m pandora coverage
+python -m pandora list --kind tool
+python -m pandora run log
+~~~
+
+[Pandora guide](pandora/README.md) covers terminal chat, script arguments,
+workflow handoffs and checking what a fresh clone will contain.
+
+In an agent session here, try [`PROJECT: Use Project IT to show what this machine can run.`](PROJECT.md)
+Give a goal alone to let the agent find or build the project and tools.
+
+## Try the DrFrankenstein volume compiler
+
+Run these commands from the project root with Python 3.10 or later. Each output filename must be new. The trained relay and fly use bundled coefficients and recorded checks, so the portable path needs no training, GPU or installed Python packages.
+
+~~~sh
+python -m volumes build volumes/examples/latch.json --out latch.json
+python -m volumes verify latch.json
+python -m volumes build volumes/boards/relay.json --out relay.json
+python -m volumes verify relay.json
+python -m volumes build volumes/boards/fly.json --out fly.json
+python -m volumes verify fly.json
+~~~
+
+With a C++17 compiler available, run `python -m volumes native fly.json --out fly-native` to build and check a CPU library. The [volume quickstart](volumes/QUICKSTART.md) shows how to send a pulse, change a connection and inspect the resulting error.
+
 **Site:** <https://trbremm.github.io/creepy-crawlers/> (the method, live demos, and the field notes)
 
 An exploration, not a product. The idea: **lay neurons out in space, let each one hear only its neighbours, share one small rule
@@ -7,6 +42,11 @@ across all of them, train each skill alone, and join the trained parts at standa
 components. The aim is to design a brain on purpose and to *see* what each part does, not to beat other methods.
 
 Every claim below says how many independent runs (seeds) it rests on, because single runs have misled us before.
+
+Creature mini schools train emotional reactions. A hungry animal can learn to want a fish, then use its existing senses and limbs to reach for it. Start with the [agent guide](AGENTS.md) and the [worked school design](SCHOOLS.md#think-like-this).
+
+The [blind creature handoff benchmark](fly/creature_handoff/README.md) tests whether fresh agents can build a new behavior from a prepared shelf and replace an ideal sensor in live flight.
+The [rhythm fly follow-up](fly/rhythm_handoff/README.md) tests whether they can also build a missing part and verify it both on its own and in the body.
 
 ## Seams: change what a volume computes by changing its shape
 
@@ -30,13 +70,11 @@ Animated explainer, running the real trained weights in the browser:
 2. **A volume.** The same rule at every place, with no wires: each neuron is a point placed by training, and how strongly two points
    act on each other follows their distance through one curve shared by the whole volume. (Early volumes sat on fixed grids with links
    to their neighbours; the method has since dropped wiring.)
-3. **A school.** Each skill is trained alone, in a small world where it is the only way to score, seeing only the senses it needs,
-   easy cases first. Then it is frozen.
+3. **A school.** For behavior, vary a sensed cue and a need, then measure the urge they elicit. For a supporting part, test the operation its consumer needs. Freeze the part and test its contribution in the assembled board on fresh cases.
 4. **A part.** The frozen volume gets a datasheet (in, out, where it is exact, how many seeds) and meets other parts at **ports**,
    standard interfaces that fix what a signal means. Some changes need no retraining: a seam, a twist (NOT on a tree branch), a
    negated twin, a mirror for the other side of the body. See [`PARTS.md`](PARTS.md).
-5. **A creature.** Parts are joined into a body that walks, senses, chooses and remembers. Some glue (the chooser, some plumbing) is
-   still written by hand, and the notes say where.
+5. **A creature.** Join the parts in a body. Use handwritten scaffolds for missing capabilities so the creature can run while its schools develop. Replace one scaffold at a time and test the change in the same body. [Build with scaffolding](SCHOOLS.md#build-with-scaffolding)
 
 ## What it rests on
 
@@ -50,7 +88,7 @@ Animated explainer, running the real trained weights in the browser:
 | Ports join parts | with a labelled port, random boards of parts ≥ 90% exact | 40/40 at 16 and 32 bits, 39/40 at 64 |
 | Skills compose | under a hand-written chooser, each skill seeing only its own senses; a learned chooser matched it but didn't beat it | 3 seeds |
 
-What fails or is still by hand is on the site's method page (section 8) and in the notes.
+The [method page](docs/method/index.html#limits) describes current limits. The [experiment guide](SCHOOLS.md#choosing-the-next-test) pairs recent results with the next comparison to make.
 
 ## Where things are
 
@@ -67,6 +105,14 @@ What fails or is still by hand is on the site's method page (section 8) and in t
 | `tissue/` | tissue classification by counting cells (plan and first runs) |
 
 ## The lab notebook
+
+Send [`NEWS`](NEWS.md) for a short update on what changed in the lab and what's still underway. Try `NEWS: BOLT since Friday` or `NEWS: what changed since your last update?` for a narrower view.
+
+Send [`NEXT`](NEXT.md) in an agent chat to carry out one useful follow-up. It continues the conversation first. In a fresh chat it picks from active project work. Use `NEXT: focus on the phone controls` to steer it.
+
+Send [`ADINFINITUM`](ADINFINITUM.md) to keep following the same line in this session until the goal is met, a limit you set is reached or progress is blocked. For example, `ADINFINITUM: trace why the second tap disappears. Keep the hardware test for me.`
+
+In an agent chat, send [`PROMOTE`](PROMOTE.md) for a local update to the website, Journal and Field notes. Use `PROMOTE: The hidden crossing` to choose a story.
 
 - [`ROADMAP.md`](ROADMAP.md): the goal, the decisions in force, every line of work and its plan. Start here.
 - [`log/`](log/): every run, with its command, seeds and numbers. From 2026-12-08 one file per entry (`log/<day>/<HHMM>-<slug>.md`,

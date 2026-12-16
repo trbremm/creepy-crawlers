@@ -1,0 +1,6 @@
+## 2026-12-11 22:18 — Prediction for a longer reconsideration school
+
+The first 600-step runs missed the port bar in all three starts. Before changing the representation or adding a tactic, test the simpler competing explanation that the point cloud was stopped too early. Rerun the same three seeds from initialization for 2,400 steps, with the same optimizer, synthetic data distribution, density schedule, and test; save distinct checkpoints. Prediction: at least one seed will meet the original .12 RMSE / .4 separation bar at 1x–3x. If none does, investigate a different geometric implementation of the interaction, rather than describing these cells as a usable reconsideration reaction. These are additional independent attempts but reuse the same three initialization seeds; do not treat them as new seed families. The existing screen remains selection data; a passing model needs fresh holdout before promotion or live-body use.
+
+For any screen passer, run `decide/another_way_holdout.py` on a new random history seed and new placement jitters. Require RMSE <= .12 and, at 1x–3x, settled high-evidence output >= .4, absolute zero-want and zero-evidence outputs <= .15, and post-release output <= .15. These extra port limits check the failure exposed by the open bug replay. Also record 0.5x. The holdout does not test a living controller.
+

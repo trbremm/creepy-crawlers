@@ -1,0 +1,3 @@
+## 2026-12-13 02:20 — Prediction for retracting the toddler hand before landing
+
+In the live 6281/6283/6287 comparison, the moving hand landmark stayed 105–107 mm forward of quiet relative to the knee midpoint at 1.40 s. Restoring the targets did not restore placement. Test whether positioning the hand while airborne can change that. Apply a moving shoulder pitch pulse ramping from zero at .74 to -20 degrees at .94 and back by 1.22 s versus +20 and zero on fresh seeds 6301,6303,6307 and physical mirrors. I expect negative pitch to reduce the forward hand offset at 1.40 s relative to the initial tuck and improve recovery. Reject as a fix if supported lift falls below 160 ms or 3 s recovery fails. Same early reference servo and floor.

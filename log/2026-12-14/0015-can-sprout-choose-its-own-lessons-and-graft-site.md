@@ -1,0 +1,44 @@
+## 2026-12-14 00:15 — Can Sprout choose its own lessons and graft site
+
+
+#120 sprout-discovery. Before running. Can an inherited policy choose when to add a specialist, which experience to teach it and where to attach it while preserving previous answers? [Memory](../2026-12-13/1901-which-memories-survive-a-genome-clock-swap.md) warns that a silent state may alter a continuation. Check whole answers after the generated name enters the next step. [Ear](../2026-12-13/1819-can-a-grown-ear-change-its-own-aim-and-tuning.md) compared different futures from a common past. [Organ request](../2026-12-13/1937-can-a-bud-genome-request-its-own-organ-change.md) missed all 43 bursts. [Organ discovery](../2026-12-13/1958-genome-discovery.md) challenged duplication with shared tissue. [Retirement](../2026-12-13/2006-when-should-a-swimmer-retire-its-nose.md) makes a calendar a serious rival.
+
+Use #116 frozen siblings 11/29/47, one independently evolved controller per lineage. Speakers are observable side input. One speaker and query may acquire an arbitrary translation of names or colours. A competing address gets inconsistent corrections. Use the same error times, words and counts for unstable twins. Let selection see validation performance and costs on cached predictions. No protected-address veto. Compare no birth, fixed time, swapped steps and branches, scrambled lessons, and broadened deployment. First check a supplied placement. Require stable growth and noise restraint, fresh gains and no individual old answer losses, even when the first token changes. Expect at least two of three to grow in all eight stable addresses, none of their noisy twins, with a majority of taught-word answers right and zero old losses. Test on unseen combinations. Two words withheld admit opposite completions. No claim beyond learning associations.
+
+Fresh developmental adviser predicts memorization. Project adviser with #83/#89 predicts age or error frequency can counterfeit useful growth. Exchange prompted paired noise and withheld assignments. Manager coordinates, Treasurer funds one CPU comparison and an initial site check. Stop at attribution. Evolution controls a local readout and its scope. The host supplies corrections, candidate contacts, time windows, learning rule and at most one birth.
+
+Supplied 29 site test 0 to 156/156 with no spillover. First training invocation failed building the third school before writing a freeze. 47 had zero correct complete first answers for moss across 155 school scenes. To keep error counts identical without inventing evidence, reserve index 1 (moss, blue) as one of two withheld items in every lineage. Still score these words separately. Rerun all same seeds. Stable mappings are cyclic shifts by 2-6, opaque to the association rule, with an alternative completion swapping the two unseen mappings.
+
+Frozen first results in agent_shelf/sprout/development.json. Three 28 by 24 searches. Only 47 met the bar. 11 learned 507/1248 and lost 10, 29 never grew, 47 learned 982/1248 and changed no old answers. A fixed round 4 matched 47 for stable cases. Fresh reviewer asks if 47 travels. Project reviewer notices opposite fields let the noisy lessons fall in disjoint vocabulary. Treasurer funds one frozen transplant round, no search. Before replay, predict 47 survives swapping bodies but loses gains if rival corrections concern the same field. Use common fresh histories across bodies, native and donor on identical records per body, compare random equal-sized lesson draws and retain same birth and site. Same frozen #116 test prompts as before, fresh teaching histories and translations. Stop regardless of outcome.
+
+## The speaker matters twice
+
+[Development](../../agent_shelf/sprout/development.py) · [Frozen controllers, learned matrices and controls](../../agent_shelf/sprout/development.json) · [Transplant](../../agent_shelf/sprout/transplant.py) · [Paired records](../../agent_shelf/sprout/transplant.json) · [Replay](../../agent_shelf/sprout/README.md#let-sprout-request-its-own-specialist).
+
+From agent_shelf/sprout with CPU PyTorch and NumPy run python -B development.py --train NEW.json to regenerate the search. Run python -B development.py for frozen verification and python -B transplant.py for cross-body checks. Try python -B transplant.py --watch 29 47 0 then append --overlap. The first changing batch arrives in round two. Highest bid is -0.636. In round three it reaches +0.180 if the same words receive the same corrections. With rotating destinations all five bids stay below zero. Watch ivy acquire two competing translations in the overlap case.
+
+Each of five rounds contains six two-token replies per speaker and query, sampled from previously correct school scenes. Corrections can start in rounds 1 to 3. A stable stream also has one rotating distractor. In a twin both rotate. A 15-number genome bids over 16 contacts (two speakers, queries, token steps and branches). Seven coefficients weight bias, age, errors, repeat agreements and conflicts indexed by the branch prediction, branch share and agreement with Sprout. Six score records by bias, speaker, query, step, error and recency. Two signs decide whether to restrict deployment by speaker and query. The input includes a visible speaker tag and query index. Only after a bid crosses zero does the host fit a vocabulary-to-vocabulary linear residual by normalized one-hot associations scaled by 24, then add it at the selected branch before the original gate. This is a small trainable lookup. No new transformer or invented curriculum. A five-round history is supplied. No gradients or edits to old tissue.
+
+Three seeds each have 28 generations of 24 proposals, six elite slots, with a zero founder. Fitness uses 8 stable and 8 rotating worlds per seed, validation offset 5, cached baseline prefixes, earlier gain, a .12 birth fee, .001 per lesson and double penalty on broken unrelated answers. Test uses actual free generation on #116 offsets 6 and 7. A new name feeds the colour prediction. Fresh histories still use the same eight address types. Each trial has 156 test answers involving taught words, 52 withheld, and 624 unaffected prompts in three other speaker/query contexts. Across eight trials that is 1248 new, 416 withheld and 4992 old comparisons per body, with scenes reused. Evaluation of old behaviour excludes the address being redefined. No lifetime guarantee.
+
+| Native controller | Births stable / noise of 8 each | New pairs /1248 | Old correct broken | Old outputs changed |
+|---|---|---:|---:|---:|
+| 11 | 8 / 1 | 507 | 10 | 17 |
+| 29 | 0 / 0 | 0 | 0 | 0 |
+| 47 | 8 / 0 | 982 | 0 | 0 |
+
+Only 47 passed. On that lineage scrambled targets gave 26 correct, switching branch or step gave zero each, unrestricted deployment broke 1069 old successes. A fixed round-four birth with the same learned contact and lesson rules matched 982, while obliging growth even on noise. Across the two possible completions 47 got 78/832 withheld field predictions. This is evidence for selective use of associations. No general translation rule demonstrated.
+
+### One frozen transplant round
+
+The same controller 47 selected the affected contact, matching branch and token step one round after onset in all cases. Per body and condition 8/8 stable births, 0/8 noise births, 12 lessons per birth, zero differences on 4992 old comparisons. Fresh history seeds 120700 through 120707 shared across bodies, clean examples conditional on body. The second condition moves the noisy rival to the same query and field on the other speaker.
+
+| Body | Native on fresh standard | 47 | Random records with same budget | 47 with overlap | Random with overlap |
+|---|---:|---:|---:|---:|---:|
+| 11 | 641 | 1198 | 134 | 694 | 290 |
+| 29 | 0 | 1228 | 104 | 547 | 300 |
+| 47 | 1032 | 1032 | 130 | 625 | 338 |
+
+All entries count exact pairs of 1248. No growth scored 6/0/0. Fresh native 11 broke 13 old successes. Native 29 still silent. Controller 47 learned to route by speaker yet took both speakers' latest errors into the same lesson set. In the first condition disjoint vocabularies hid the conflict. The fresh adviser limited the benefit over a calendar to selective growth. The project adviser identified the disjoint-vocabulary loophole, which changed the transplant test. Keep that test. Next freeze the graft and vary only the index used to admit lessons, matching the number of records. A shared scope for teaching and deployment might protect both.
+
+Stop after the funded comparison. About seven minutes wall time including specialist exchange, one failed sampling invocation, three completed searches and verification. Manager coordinated two advisers and Treasurer. Token use across agents unavailable. Treasury batch unmatched, no credit. Outstanding cached 2614784, uncached 38057, output 12612 tokens, none cleared.

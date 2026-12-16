@@ -1,0 +1,7 @@
+## 2026-12-12 14:41 — Prediction for a single splash in the hand tree
+
+Fixed isolated hand-built OR and twist reference, drum mode depth 7, gain 1. Seeds 101, 202, 303, 100 random twist/input cases each, same cases across g=0,.25,1. After 210 ticks flip the sign of one randomly chosen internal node at the penultimate level once. Compare to untouched continuation, same clamped leaves, 60 ticks. Expect less persistent wrong-state switching at .25 than 0. Check if peak whole-tree L2 difference ever exceeds 1.05 times the kick and later falls below 1% at .25. No relative threshold for kicks below 1e-8. A single sign kick is a finite perturbation, not a criticality test or learned model.
+
+First result. No amplification after settling, 103/300 initially correct at full feedback and 300/300 at 75% and 0%. Four sign differences after a kick at full feedback only. Is it when we poke? Matched diagnostic before a second run. Keep the same cases and change only settling time from 210 ticks to one tick. Expect more transient gain during the decision because tanh is less saturated. Cases selected for this comparison, no fresh validation.
+
+Discovery at tick 1. At .75 feedback 25/300 above 1.05 and all recovered. Fresh confirmation seeds 417,518,619. Predict more early amplification with recovery than after settling at .75, more than early with feedback disconnected, fewer changed signs at .75 than full. Same bars.

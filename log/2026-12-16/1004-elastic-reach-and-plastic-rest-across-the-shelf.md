@@ -1,0 +1,14 @@
+## 2026-12-16 10:04 — Elastic reach and plastic rest across the shelf
+
+
+The question is whether the same local material can give every checkpoint a reversible response and a persistent, rewritable trace. Use the paired JSON/PT inventory defined by volumes/SHELVES.md, including holds. Preserve the source. Work at the local drive port, with a designed embedding where the school supplies no XYZ. This is an isolated material experiment.
+
+Prediction before testing. A yield threshold on elastic displacement should reject a 20 ms pulse but retain a 400 ms load after 1 s of quiet. Turning plasticity off should erase that difference. Reversing the load should reverse the residual. If a fixed reach and delay give the same response, adaptive overlap adds no evidence. Compare 10, 5 and 2.5 ms internal steps under identical piecewise constant inputs. Recheck a real wave strip for damage to the original signal, including a bypass and restart.
+
+First pass. python -m hyper_shelf.build, CPU, all original seeds. All 333 retained, reversed, restarted and changed a continuous component output. The 12-tick antenna_v2_s2 test moved by 0.9792. The byte cells changed 2, 4 and 1 categorical choices (seeds 11, 29, 47) in the full 8 x 128 grid with geometry seed 109. Preserve those cases. I suspect the changes lie outside the school grammar. Check actual lesson rows first, then hold the load fixed and reduce drive gain tenfold. Compare both gains on geometry seeds 110–119 without selecting the best seed.
+
+Reproduction and decision. See [shelf](../../hyper_shelf/README.md), [fixed probes](../../hyper_shelf/probes.json) and [comparisons](../../hyper_shelf/comparisons.json). Ran python -m hyper_shelf.build, python -m hyper_shelf.compare and python -m unittest hyper_shelf.test_shelf volumes.test_shelves with CPU PyTorch 2.6.0 and NumPy 2.5.4. Fixed the derived loader to use the index key for identity after its first comparison failed. Eight tests passed.
+
+The 20 ms pulse wrote no rest. Maximum residual bend after quiet was 1.003e-6 or less. All 333 retained after 400 ms and reversed after 800 ms. Replaying all 289 strip-compatible parts with 234 recorded layouts reduced the antenna outlier to .00291 on its recorded output. Across wave_body_avg_s1–3, the worst 10 ms and 5 ms deviations from 2.5 ms were .00333 and .00115. All 12 slices passed the 100-tick wave fixture in all four arms, including exact restart. Full tail RMSE .1069, .1283, .1923 versus bypass .1373, .1360, .1666. Elastic-only came within .0005 of full in every start.
+
+Scanner models 11, 29, 47, fresh geometry 110–119, 109 changed outputs at .05 gain versus 11 at .005. No errors on the 304 lessons per replay. Keep the low gain option for exploration, bypass for exactness. Next compare history-dependent recall on a memory part against elastic-only. No derivative inherits qualification.

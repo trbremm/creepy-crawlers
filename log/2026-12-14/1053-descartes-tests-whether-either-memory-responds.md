@@ -1,0 +1,8 @@
+## 2026-12-14 10:53 — Descartes tests whether either memory responds
+
+
+Before test. A choice between two scores forced a winner even with both disconnected. Test absolute association on each channel. Freeze all three 10:51 readers. Compare each observed score to scores the same reader would give the same screen paired with 127 imaginary independent action sequences. Demand a strict win over all of them. This statistical readout supplies a conservative threshold, no latch logic. Independent null false alarm at most 1/128 per channel by exchangeability. A rival is that a predictable screen passes regardless of action.
+
+One CPU round with 1024 fresh worlds (seed 20261215), uniform random private actions. Run 32 ticks then exchange which memory receives the commands without resetting either latch. Retest on the next 32 ticks with fresh local history. Compare 8 to 32 tick windows, two independent recordings, exact copy and one-tick echo. Require at least 95% unique correct before and after the switch per seed at 32 ticks, less than 3% any false claim with neither connected, no unique call on exact copies. If both pass on echo, restrict interpretation to dependence. Stop at these counts. Save descartes/challenge.json. No tuning.
+
+[Results](../../descartes/challenge.json) in seed order 11,29,47. First eight ticks 457,462,466 unique correct. At 32 ticks 1022,1021,1021 unique left, after switching 1012,1013,1013 unique right, remaining cases both. Disconnected false alarms 8,9,9 of 1024. Exact copies both passed 1024 times per seed. Delayed echo both passed 11,10,9 times. Association only. The evaluator aligned each window to the switch. Try hiding its time.

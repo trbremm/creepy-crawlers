@@ -1,0 +1,3 @@
+# Does experience change who is next door?
+
+Predict that a sparse graph learned from co-observed output vectors will join designs with closer responses in unseen worlds than a fixed cylinder or equally dense random links. Test search benefit separately. Eight frozen lineages, six trials including founder, equal evaluator. Keep direct quality out of edge learning. Compare intact routing, fixed neighbours, random links, permuted correspondence, scalar similarity, old plastic search and topology cut with identical resting shapes. Measure panel potential separately from selected error. Never use exam outcomes to place edges. Keep negative outcomes.
