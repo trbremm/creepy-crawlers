@@ -87,3 +87,36 @@ Debt items opened for 2, 3, 4, 5 and 6 (tech). Lessons L224 (merge audit)
 and L215 (hash normalized text, not working-tree bytes). Not fixed here:
 the identity constants live with the real robot's saved memory, so a
 change to the hash must migrate `.yang/memory.json` and is Astra's call.
+
+## Update after PR 430 (main 2a41a8fc)
+
+Codex's consolidation PR 430 merged while this PR waited. Rerun of all 45
+`pandora/test_*.py` modules on main merged into this branch: every module
+passes except `test_partner_link` (finding 3, line endings, still open)
+and 4 modules that need playwright or torch (not installed here). So
+findings 1 and 6 are fixed on main (genome words, `spatial_kernel`,
+anatomy inventory). Findings 2 (CI scope), 3, 4 and 5 stand.
+
+## Changes after "change what you can" (owner, 22:00)
+
+- `.gitattributes`: `eol=crlf` for the five sources `roam.signature()`
+  hashes as bytes (`volumes/curious.mjs`, `docs/frankenbolt/tissue.mjs`,
+  `pandora/rings.mjs`, `pandora/curious.mjs`, `docs/memory/engine.js`).
+  Every checkout now hashes what the recorded Yang versions were signed
+  with. No constant and no saved memory changed. `test_partner_link` passes
+  on Linux.
+- `pandora/test_pair_control.py`: Edge channel only on Windows; elsewhere
+  plain Chromium.
+- `.github/workflows/pandora-all.yml`: job `pandora-all` runs every
+  `pandora/test_*.py` in its own process on every pull request (not gating).
+- Correction to finding 5: `pandora_growth_02` is complete and `_01` is the
+  rejected first answer, kept partial on purpose. I had checked `_01`. The
+  real gap: `pandora verify` hashes the Qwen weights, so the replay cannot
+  run without them, even though it makes no model call.
+
+Rerun on this branch (main 2a41a8fc merged), every module in its own
+process, playwright pointed at the local Chromium: 44 of 45 modules pass;
+`test_somatic_buds` needs torch (not installed here; CI installs it).
+Repo-checks commands, toy replays (`frankenbolt-dents/check_toy.mjs`,
+`volumes.toys check`, heading law), genome check and the pool check all pass.
+`pandora verify frankenbolt-roam` still fails (finding 4 stands).
