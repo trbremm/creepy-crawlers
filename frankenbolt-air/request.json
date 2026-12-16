@@ -1,0 +1,19 @@
+{
+  "request": "I want to see if interference will force them to create language",
+  "operation": "pandora/talk_air.py",
+  "body": "Frankenbolt",
+  "hardware": false,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "arms": [
+    "relay",
+    "air",
+    "air_own_voice"
+  ],
+  "rounds": 40000,
+  "eval": 2000,
+  "source": "1e7346e9e733f05eba40154b2f0f3b50da63ff4a244770e48d8202eefa4fd825"
+}

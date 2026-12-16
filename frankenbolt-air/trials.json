@@ -1,0 +1,1275 @@
+[
+  {
+    "arm": "relay",
+    "seed": 1,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 1
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 2
+      }
+    ],
+    "curve": [
+      0.288,
+      0.56,
+      0.803,
+      0.907,
+      0.957,
+      0.967,
+      0.974,
+      0.979,
+      0.983,
+      0.982,
+      0.985,
+      0.984,
+      0.991,
+      0.987,
+      0.989,
+      0.988,
+      0.991,
+      0.989,
+      0.992,
+      0.994
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "f7e4976bde6fc6cc83107b623c495d6d6b64f3925b8b890d7d96f3b85cc6c0fd",
+      "checkpoint": "f7849ba6196e734c7ce41a8c64734383b14ed5c761774bd3aa1b6e07e3e21cb3"
+    },
+    "trained": "20f933173e5fef29a4c947ce1fd8636d4b34a98300845fcaecbe461054b9374e",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.9875,
+        0.9925
+      ],
+      "speaks": [
+        1.999,
+        1.988
+      ],
+      "hears": [
+        1.897,
+        1.928
+      ]
+    },
+    "vocabulary": [
+      {
+        "2:2.1": 512,
+        "3:0.7": 508,
+        "0:5.7": 495,
+        "1:4.3": 465,
+        "3:0.6": 7,
+        "3:0.0": 3,
+        "0:5.6": 2,
+        "1:4.-": 1
+      },
+      {
+        "0:2.2": 503,
+        "3:7.3": 482,
+        "1:7.1": 477,
+        "2:7.0": 411,
+        "2:6.0": 114,
+        "2:4.0": 4,
+        "2:3.0": 2,
+        "2:1.0": 2
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.249,
+        0.252
+      ],
+      "speaks": [
+        1.999,
+        1.988
+      ],
+      "hears": [
+        0.004,
+        0.001
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.26,
+        0.238
+      ],
+      "speaks": [
+        2.0,
+        1.994
+      ],
+      "hears": [
+        0.002,
+        0.002
+      ]
+    }
+  },
+  {
+    "arm": "relay",
+    "seed": 2,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 3
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 4
+      }
+    ],
+    "curve": [
+      0.277,
+      0.435,
+      0.774,
+      0.937,
+      0.968,
+      0.974,
+      0.981,
+      0.985,
+      0.99,
+      0.987,
+      0.992,
+      0.992,
+      0.991,
+      0.991,
+      0.992,
+      0.992,
+      0.995,
+      0.995,
+      0.995,
+      0.995
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "c48f7251463ee6094be68c4ef0af4ed315b5bb4522f60934d5ace3a31292c7f1",
+      "checkpoint": "bc77924dbe20e8784bf24588f33c7fd3020995aacaf2db43e5a75abe6e12fa03"
+    },
+    "trained": "b52431e4df951b79a0fde46877eee3625cd79b80b825cce44f2e42147b3f8018",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.993,
+        0.9965
+      ],
+      "speaks": [
+        1.998,
+        2.0
+      ],
+      "hears": [
+        1.933,
+        1.965
+      ]
+    },
+    "vocabulary": [
+      {
+        "3:4.-": 542,
+        "1:1.0": 491,
+        "0:6.6": 482,
+        "2:2.3": 474,
+        "0:0.6": 2,
+        "1:1.7": 1,
+        "2:3.3": 1,
+        "2:2.2": 1
+      },
+      {
+        "2:4.0": 518,
+        "0:0.4": 501,
+        "3:7.0": 492,
+        "1:6.7": 483,
+        "1:2.7": 2,
+        "0:0.6": 1,
+        "1:6.5": 1,
+        "1:6.2": 1
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.248,
+        0.2715
+      ],
+      "speaks": [
+        1.998,
+        2.0
+      ],
+      "hears": [
+        0.005,
+        0.003
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.2505,
+        0.337
+      ],
+      "speaks": [
+        1.999,
+        1.999
+      ],
+      "hears": [
+        0.004,
+        0.086
+      ]
+    }
+  },
+  {
+    "arm": "relay",
+    "seed": 3,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 5
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 6
+      }
+    ],
+    "curve": [
+      0.305,
+      0.598,
+      0.889,
+      0.958,
+      0.969,
+      0.979,
+      0.981,
+      0.986,
+      0.986,
+      0.992,
+      0.99,
+      0.992,
+      0.993,
+      0.993,
+      0.994,
+      0.994,
+      0.994,
+      0.997,
+      0.995,
+      0.995
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "5244bb9da29daf18e09ccc1be79c46859e5c458f3bea37d78b6568ca31250ae7",
+      "checkpoint": "5eae332402c1fcbea82b5213c93f15db22a7fb7dc4d241281076bfc24a1e21ac"
+    },
+    "trained": "b62fac74d4d1c93e0e2844749edb212d5753e23dc2ec0b04efa8234191d94c03",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.998,
+        0.995
+      ],
+      "speaks": [
+        1.996,
+        1.998
+      ],
+      "hears": [
+        1.977,
+        1.948
+      ]
+    },
+    "vocabulary": [
+      {
+        "3:3.5": 561,
+        "2:5.0": 491,
+        "0:1.-": 475,
+        "1:2.6": 468,
+        "3:4.5": 2,
+        "1:0.6": 1,
+        "2:4.0": 1,
+        "3:6.5": 1
+      },
+      {
+        "3:3.5": 512,
+        "1:6.1": 512,
+        "2:5.-": 508,
+        "0:-.0": 459,
+        "3:3.4": 1,
+        "3:6.5": 1,
+        "3:5.5": 1,
+        "2:7.-": 1
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.255,
+        0.243
+      ],
+      "speaks": [
+        1.996,
+        1.998
+      ],
+      "hears": [
+        0.002,
+        0.001
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.527,
+        0.3775
+      ],
+      "speaks": [
+        1.999,
+        1.999
+      ],
+      "hears": [
+        0.444,
+        0.196
+      ]
+    }
+  },
+  {
+    "arm": "air",
+    "seed": 1,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 1
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 2
+      }
+    ],
+    "curve": [
+      0.259,
+      0.26,
+      0.318,
+      0.451,
+      0.544,
+      0.6,
+      0.638,
+      0.701,
+      0.737,
+      0.753,
+      0.769,
+      0.781,
+      0.797,
+      0.81,
+      0.808,
+      0.814,
+      0.821,
+      0.818,
+      0.83,
+      0.84
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "e2afe776d8e75b7756417f7350ae8cd66d19ca8f9b3955f899832d20a5651cc1",
+      "checkpoint": "ccd23922051844bdb24f534d54589913d682d5d810714154466bb7aa0198afc2"
+    },
+    "trained": "294782aa30590215c83f51c6035747fb513313d098b51f14db696937d61e8f2c",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.74,
+        0.9185
+      ],
+      "speaks": [
+        1.999,
+        1.519
+      ],
+      "hears": [
+        1.353,
+        1.641
+      ]
+    },
+    "vocabulary": [
+      {
+        "3:1.4": 515,
+        "2:0.1": 512,
+        "0:1.3": 498,
+        "1:5.7": 465,
+        "3:5.4": 2,
+        "1:4.7": 1,
+        "3:2.4": 1,
+        "3:7.4": 1
+      },
+      {
+        "2:7.0": 536,
+        "0:7.4": 503,
+        "3:4.4": 482,
+        "1:4.4": 478,
+        "1:0.4": 1
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.241,
+        0.239
+      ],
+      "speaks": [
+        1.999,
+        1.519
+      ],
+      "hears": [
+        0.002,
+        0.003
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.247,
+        0.2365
+      ],
+      "speaks": [
+        1.999,
+        1.504
+      ],
+      "hears": [
+        0.008,
+        0.002
+      ]
+    }
+  },
+  {
+    "arm": "air",
+    "seed": 2,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 3
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 4
+      }
+    ],
+    "curve": [
+      0.263,
+      0.26,
+      0.33,
+      0.433,
+      0.584,
+      0.656,
+      0.686,
+      0.708,
+      0.727,
+      0.731,
+      0.759,
+      0.768,
+      0.767,
+      0.771,
+      0.772,
+      0.78,
+      0.787,
+      0.785,
+      0.789,
+      0.788
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "ced7e578fa765bdf1dbfeb827125f53836cc7152539b2e4f8b05b03309dcc3cb",
+      "checkpoint": "dd60778d159f4da3d72adee3f648a458613f724d554ca85d08f533ae87443d0f"
+    },
+    "trained": "fd2405d3b388baf2f6dd05255367b9cc8d484711e0217593d53dd8d69c812bf2",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.9685,
+        0.6025
+      ],
+      "speaks": [
+        1.514,
+        2.0
+      ],
+      "hears": [
+        1.791,
+        0.945
+      ]
+    },
+    "vocabulary": [
+      {
+        "3:-.5": 544,
+        "1:2.5": 493,
+        "0:2.-": 481,
+        "2:2.5": 475,
+        "0:0.-": 2,
+        "0:2.6": 1,
+        "2:5.5": 1,
+        "1:4.5": 1
+      },
+      {
+        "2:4.0": 518,
+        "0:-.4": 503,
+        "3:4.-": 492,
+        "1:-.3": 486,
+        "1:-.6": 1
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.2595,
+        0.272
+      ],
+      "speaks": [
+        1.514,
+        2.0
+      ],
+      "hears": [
+        0.005,
+        0.004
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.289,
+        0.3185
+      ],
+      "speaks": [
+        1.491,
+        1.997
+      ],
+      "hears": [
+        0.021,
+        0.077
+      ]
+    }
+  },
+  {
+    "arm": "air",
+    "seed": 3,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 5
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": false,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 6
+      }
+    ],
+    "curve": [
+      0.264,
+      0.282,
+      0.322,
+      0.436,
+      0.573,
+      0.668,
+      0.739,
+      0.78,
+      0.81,
+      0.824,
+      0.818,
+      0.83,
+      0.836,
+      0.838,
+      0.836,
+      0.847,
+      0.848,
+      0.857,
+      0.861,
+      0.868
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "612d92c479c73ffab81edc7222fdab712d3db15265903c23b1fab9f1416f1b15",
+      "checkpoint": "7ac324d63d08306271f217edbc52287fc4c5a985a644e5a3fa10679ab4155e28"
+    },
+    "trained": "d00dc88ceec3de1b9c8e7771b872fe6eff3d6e8d866d217757b268da77c56a65",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.8145,
+        0.9155
+      ],
+      "speaks": [
+        1.996,
+        1.998
+      ],
+      "hears": [
+        1.218,
+        1.589
+      ]
+    },
+    "vocabulary": [
+      {
+        "3:0.3": 564,
+        "2:2.0": 492,
+        "0:2.4": 475,
+        "1:6.6": 467,
+        "1:0.6": 1,
+        "1:5.6": 1
+      },
+      {
+        "1:0.5": 514,
+        "3:1.0": 513,
+        "2:2.3": 511,
+        "0:1.7": 457,
+        "0:1.2": 1,
+        "3:6.0": 1,
+        "0:1.5": 1,
+        "3:5.0": 1
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.2505,
+        0.242
+      ],
+      "speaks": [
+        1.996,
+        1.998
+      ],
+      "hears": [
+        0.004,
+        0.003
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.249,
+        0.2475
+      ],
+      "speaks": [
+        1.999,
+        1.999
+      ],
+      "hears": [
+        0.006,
+        0.001
+      ]
+    }
+  },
+  {
+    "arm": "air_own_voice",
+    "seed": 1,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": true,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 1
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": true,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 2
+      }
+    ],
+    "curve": [
+      0.238,
+      0.284,
+      0.363,
+      0.563,
+      0.697,
+      0.78,
+      0.849,
+      0.874,
+      0.906,
+      0.906,
+      0.924,
+      0.944,
+      0.952,
+      0.964,
+      0.964,
+      0.972,
+      0.971,
+      0.977,
+      0.974,
+      0.977
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "849ec43082237c1ab91d39e0e2300f1d28d59585a820a0cf51eb8615b0195cfb",
+      "checkpoint": "836e0cfa823338f1821fb4bfc33cd14f5017257bcabe34e0843352b2c01066af"
+    },
+    "trained": "53784ca90d618e9f7116705544bd9ba548dff6dbefedd1ee18a1d2a879f250c2",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.9745,
+        0.983
+      ],
+      "speaks": [
+        1.999,
+        1.999
+      ],
+      "hears": [
+        1.805,
+        1.86
+      ]
+    },
+    "vocabulary": [
+      {
+        "3:5.1": 519,
+        "2:4.0": 513,
+        "0:2.-": 499,
+        "1:4.4": 467,
+        "3:6.1": 1,
+        "3:4.1": 1
+      },
+      {
+        "2:1.3": 535,
+        "0:2.0": 502,
+        "3:7.-": 482,
+        "1:2.-": 479,
+        "0:1.0": 1,
+        "2:3.3": 1
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.2765,
+        0.25
+      ],
+      "speaks": [
+        1.999,
+        1.999
+      ],
+      "hears": [
+        0.004,
+        0.004
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.297,
+        0.335
+      ],
+      "speaks": [
+        1.998,
+        1.999
+      ],
+      "hears": [
+        0.026,
+        0.061
+      ]
+    },
+    "no_own_copy": {
+      "rounds": 2000,
+      "fed": [
+        0.3445,
+        0.348
+      ],
+      "speaks": [
+        1.999,
+        1.999
+      ],
+      "hears": [
+        0.079,
+        0.145
+      ]
+    }
+  },
+  {
+    "arm": "air_own_voice",
+    "seed": 2,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": true,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 3
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": true,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 4
+      }
+    ],
+    "curve": [
+      0.258,
+      0.267,
+      0.385,
+      0.521,
+      0.628,
+      0.716,
+      0.78,
+      0.815,
+      0.842,
+      0.847,
+      0.857,
+      0.865,
+      0.872,
+      0.878,
+      0.877,
+      0.895,
+      0.878,
+      0.892,
+      0.9,
+      0.919
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "0189dcf0188a2689f8b3ab38e6223386da060a299714969536019e8100a455b6",
+      "checkpoint": "dab206a91341a1a79abc7541a860586e0e45893fd0468a24b4b6131a28ee2c73"
+    },
+    "trained": "4b3ec3d08ec4d463ed6f9f87ea75185142828d51bb189813fca1a34db69851f0",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.909,
+        0.9325
+      ],
+      "speaks": [
+        1.998,
+        2.0
+      ],
+      "hears": [
+        1.582,
+        1.606
+      ]
+    },
+    "vocabulary": [
+      {
+        "3:4.6": 542,
+        "1:1.0": 494,
+        "0:2.0": 484,
+        "2:2.2": 477,
+        "3:4.4": 1,
+        "3:4.1": 1,
+        "2:7.2": 1
+      },
+      {
+        "2:5.1": 516,
+        "0:2.2": 503,
+        "3:6.5": 492,
+        "1:5.-": 485,
+        "1:6.-": 1,
+        "1:4.-": 1,
+        "2:-.1": 1,
+        "2:5.7": 1
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.2565,
+        0.27
+      ],
+      "speaks": [
+        1.998,
+        2.0
+      ],
+      "hears": [
+        0.003,
+        0.005
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.2525,
+        0.262
+      ],
+      "speaks": [
+        1.994,
+        1.999
+      ],
+      "hears": [
+        0.004,
+        0.003
+      ]
+    },
+    "no_own_copy": {
+      "rounds": 2000,
+      "fed": [
+        0.5595,
+        0.258
+      ],
+      "speaks": [
+        1.998,
+        2.0
+      ],
+      "hears": [
+        0.36,
+        0.002
+      ]
+    }
+  },
+  {
+    "arm": "air_own_voice",
+    "seed": 3,
+    "genomes": [
+      {
+        "format": "talk-organ-v1",
+        "founder": "spark",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": true,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 5
+      },
+      {
+        "format": "talk-organ-v1",
+        "founder": "yang",
+        "pitches": 8,
+        "ticks": 2,
+        "sectors": 4,
+        "ear_grid": 15,
+        "ear_span": 2.1,
+        "ear_width": 0.3,
+        "own_copy": true,
+        "eta_voice": 0.5,
+        "eta_act": 0.5,
+        "expectation": 0.01,
+        "initial": 0.01,
+        "seed": 6
+      }
+    ],
+    "curve": [
+      0.253,
+      0.282,
+      0.341,
+      0.506,
+      0.628,
+      0.727,
+      0.808,
+      0.849,
+      0.873,
+      0.915,
+      0.937,
+      0.945,
+      0.96,
+      0.967,
+      0.963,
+      0.975,
+      0.98,
+      0.978,
+      0.978,
+      0.982
+    ],
+    "learned": [
+      40000,
+      40000
+    ],
+    "restart": {
+      "rounds": 1500,
+      "at": 750,
+      "final": "b4ef844c3edb9a59c48625022b0e95d509e86bf60d47af1e22ce4abbd7e1242f",
+      "checkpoint": "18f335c345773dd4bdd1ecc8ee670d941d446111a340f84a3173d3868a798990"
+    },
+    "trained": "127bfbeefd2d830dc08ce2944ae03c28f33bb2ae6adbb80a4ac7ca9b7f31f00b",
+    "live": {
+      "rounds": 2000,
+      "fed": [
+        0.9735,
+        0.977
+      ],
+      "speaks": [
+        1.996,
+        1.998
+      ],
+      "hears": [
+        1.802,
+        1.808
+      ]
+    },
+    "vocabulary": [
+      {
+        "3:1.5": 563,
+        "2:4.5": 492,
+        "0:7.0": 473,
+        "1:0.2": 468,
+        "3:1.-": 1,
+        "0:7.5": 1,
+        "0:0.0": 1,
+        "1:0.7": 1
+      },
+      {
+        "1:5.4": 514,
+        "3:7.-": 513,
+        "2:4.0": 512,
+        "0:7.3": 458,
+        "3:7.2": 1,
+        "0:-.3": 1,
+        "3:7.1": 1
+      }
+    ],
+    "cut": {
+      "rounds": 2000,
+      "fed": [
+        0.2565,
+        0.253
+      ],
+      "speaks": [
+        1.996,
+        1.998
+      ],
+      "hears": [
+        0.002,
+        0.002
+      ]
+    },
+    "shuffle": {
+      "rounds": 2000,
+      "fed": [
+        0.249,
+        0.229
+      ],
+      "speaks": [
+        1.993,
+        2.0
+      ],
+      "hears": [
+        0.002,
+        0.003
+      ]
+    },
+    "no_own_copy": {
+      "rounds": 2000,
+      "fed": [
+        0.419,
+        0.356
+      ],
+      "speaks": [
+        1.996,
+        1.998
+      ],
+      "hears": [
+        0.186,
+        0.072
+      ]
+    }
+  }
+]

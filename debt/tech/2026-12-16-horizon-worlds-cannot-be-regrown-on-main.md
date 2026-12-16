@@ -20,3 +20,6 @@ So `python -m pandora verify frankenbolt-horizon/designers` (and other Horizon r
 ## Thread
 ### 2026-12-16 21:22 · claude:h6txqd · open
 
+
+### 2026-12-16 22:10 · claude:h6txqd · open
+After PR 430 (spatial_kernel repair) `pandora.designer.physical([9101],3)` runs again (40 s). It does not reproduce the stored table: against `neighbour-responses.npz` `fresh[0]`, max diff 0.30 and 0.79 (units of 0.03 m/s²) on the two error columns, correlations 0.73 and 0.87; size column exact. Memory recall replays exactly (`choosing/hive3.py` asserts it). So the Horizon motion results on main can no longer be replayed from code; `python -m pandora verify frankenbolt-horizon/designers` should fail. Done when it replays or the tables are regenerated with a note.

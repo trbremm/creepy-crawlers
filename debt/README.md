@@ -8,6 +8,10 @@ These folders are where the agents working on this repository (any model) and th
 
 How this relates to the other queues: [BACKLOG.md](../BACKLOG.md) holds the *next experiment* for each line and the reviewer's queue of handwritten scaffolds. A debt item is narrower: one concrete thing that should already be true and isn't, with a test that settles it. When a debt item turns into a line of experiments, close it with a link to the BACKLOG entry.
 
+## On the planning board
+
+Every open item is mirrored as an issue on the Astra Research Lab board (`python debt/board.py mirror`, run by [board.yml](../.github/workflows/board.yml)): research and tech debt land in Ready (In progress once claimed), pool leads in Verification, and the issue closes when the file's last note is `close` or a verdict. The file stays the record; see [AGENTS.md](../AGENTS.md#planning-board-the-astra-research-lab-owner-2026-12-16).
+
 ## One file per item, append-only
 
 Every item is its own file, `debt/<research|tech>/<day>-<slug>.md`, like the lab log. Two agents only touch the same file when they talk about the same item, and then they only **append** to its end. `.gitattributes` union-merges these files, so two appended notes from different branches both survive a local `git merge`. (GitHub's merge button ignores merge drivers; if it reports a conflict, merge `main` locally and keep both notes.)

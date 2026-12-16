@@ -40,7 +40,7 @@
       <table class="ch-dict" id="dict"></table>
       <p>Start on <b>very fast</b> for a few seconds, then <b>watch</b>. The table is their dictionary: what each says for each corner it senses. Then cut the air, or swap in sounds from older rounds: if the sounds mean something, feeding falls to one in four.</p>
       <p>Compare <b>private wire</b> with <b>shared air</b>. In the air one ball usually ends up understanding and the other stays half deaf. Now press <b>air + own voice known</b>: each ball hears the air through the memory of what it just said.</p>
-      <div class="cc-note"><b>Honest note.</b> Simulated twins only, nothing on the real floor yet. Each brain is a small organ of points with place fields and one reward rule (no backprop, no language model). Rolling to the chosen corner is a fixed steer. Numbers below: 8 seeds per arm.</div>
+      <div class="cc-note"><b>Honest note.</b> Simulated twins only, nothing on the real floor yet. This page runs the bare organ; the grown version inside Spark and Yang is in the report below. Each brain is a small organ of points with place fields and one reward rule (no backprop, no language model). Rolling to the chosen corner is a fixed steer. Numbers below: 8 seeds per arm.</div>
       <details class="cc-more-text"><summary>What we found</summary>
         <p><b>Need makes the code, not interference.</b> With no need (each sees its own food) the listener's choice carries 0.00 bits about the sound, in 8 of 8 seeds. Their babble keeps a little accent (about 0.5 bits), but nobody listens.</p>
         <p><b>Interference makes understanding lopsided.</b> 8 pitches, 2 ticks, 150,000 rounds: on a private wire both balls are fed 99% or more in 8 of 8 seeds; in shared air in 0 of 8, and in 6 of 8 one ball understands while the other is fed about 75%. Often the speaker has merged two meanings into one sound.</p>
@@ -51,7 +51,11 @@
           <tr><td>shared air, 8 pitches</td><td class="fail">0 of 8</td><td>25% / 25%</td></tr>
           <tr><td>air + own voice known</td><td class="ok">6 of 8</td><td>25% / 25%</td></tr>
           <tr><td>shared air, 2 pitches, 4 ticks</td><td class="fail">3 of 8</td><td>25% / 25%</td></tr>
-          <tr><td>air + own voice, 2 pitches, 4 ticks</td><td class="ok">8 of 8</td><td>25% / 25%</td></tr></table>
+          <tr><td>air + own voice, 2 pitches, 4 ticks</td><td class="ok">8 of 8</td><td>25% / 25%</td></tr>
+          <tr><td>grown onto Spark and Yang, private relay (3 seeds)</td><td class="ok">3 of 3</td><td>25% / 24–53%</td></tr>
+          <tr><td>grown onto Spark and Yang, shared air</td><td class="fail">0 of 3</td><td>25% / 25–32%</td></tr>
+          <tr><td>grown onto Spark and Yang, air + own voice</td><td class="ok">2 of 3</td><td>26% / 23–34%</td></tr></table>
+        <p><b>The same inside Spark and Yang.</b> Mendel grew this organ onto both founders' own living volumes, and Pandora ran it offline with a restart halfway through each life. The answers came out the same. One surprise: on the private relay, scrambling the pitches but keeping the timing left one pair fed about half the time, because their words use silence. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/frankenbolt-air/README.md">Report</a>.</p>
         <p>Code: <code>docs/chatter/chatter.mjs</code> (the organ, used by this page and the runner), <code>chatter/run.mjs</code>, <code>chatter/decode.mjs</code>. Lab notes: <a href="../journal/">journal</a>, 2026-12-16.</p>
       </details>
     </div>
