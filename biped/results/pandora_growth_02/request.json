@@ -1,0 +1,59 @@
+{
+  "model": "Qwen3-1.7B Q8 local",
+  "operation": "biped/toddler_genome.py",
+  "request": "Use Pandora to grow a walking humanoid",
+  "contract": "Goal -> hive sense choice, genome colonies, trained volume, body trials and review",
+  "ports": {
+    "neural": {
+      "status": "mapped",
+      "source": "volumes/genome_colonies.cjs",
+      "scope": "3D colony through volumes/portable.py relay_avg_s3. Verify with pandora grow."
+    },
+    "computational": {
+      "status": "mapped",
+      "source": "biped/toddler_genome.py",
+      "scope": "Goal -> hive sense choice, genome colonies, trained volume, body trials and review"
+    },
+    "linguistic": {
+      "status": "adapter",
+      "source": "pandora/registry.py",
+      "scope": "Describe the bound input and expected output"
+    },
+    "agentic": {
+      "status": "adapter",
+      "source": "pandora/ROLE.md",
+      "scope": "Draft a read-only operator brief"
+    },
+    "organizational": {
+      "status": "mapped",
+      "source": "pandora/hive.py",
+      "scope": "Plan, evaluate the selected objective and review results"
+    },
+    "pandora": {
+      "status": "adapter",
+      "source": "pandora/levels.py",
+      "scope": "levels biped/toddler_genome.py"
+    }
+  },
+  "experiment": true,
+  "sources": {
+    "pandora/hive.py": "84850fd5abdaa1fc5eae0bfc3e7f14c3a5c948314297627161ad429e93857774",
+    "pandora/creature.py": "6862ee60cd7911e5c06c839581f70ecb4508659990aa4b249b4edb7cf624e6a2",
+    "agent_shelf/dish/words.py": "feca5284077b41154d729d84e003255c595cf4f737bf58ab58a7aea9b3104552",
+    "pandora/colony.cjs": "a1f025f5e04496d6ab49e343039f9774eb70d88d013b083e3dcf56d620a9edcd",
+    "volumes/genome_colonies.cjs": "764b28844ff4dd99953c4915e3336cff1e93c8d8ed32696f77a70291b064eeeb",
+    "volumes/results/genome_colonies.json": "ea8de54a608d901386b0c0eef54c94f9d31330b6efffa01cfc199ebbbc15efe6",
+    "volumes/field_board.py": "ab2d79557eca92aa213634cc9676b7dc72864b05e9f77d45fda7874a3e1d30f3",
+    "volumes/engine.py": "9bc1c13963ff0c7783e4b558ca2620083c5d1dd098ad18341a267fe7dd26921a",
+    "volumes/portable.py": "ae46470b8e3cb5879e869a97a72ed489f38963ab5a11248a253a3f00e9204b24",
+    "volumes/boards/relay.json": "64fe65c5651c19d825ec97cfbd0396bfc46f907e73c3505ae3d37a81a00dec04",
+    "volumes/boards/relay.weights.json": "7016a991f5b6042d72daeee6be6cd17c74d924236f8a0343ab8e555d46c596c6",
+    "library/parts/relay_avg_s3.json": "87f3bd3f89a9496a76574554748d7e59b73ea2b24e47a2dc50ba7f7c2da9395b",
+    "library/parts/relay_avg_s3.pt": "1d541ddf29e0362c4058d98da97f7a1898e525e7dac28d966c5e623abde2f65e",
+    "biped/toddler_genome.py": "b89f77b080c5863206ed38fb29ae5e1ab958860a6a831a6a7c52a6c1fe4dca86",
+    "biped/toddler_nursery.py": "86df69a7b99b9fbce5c6d0f043f4543a723cedfed28049f59e430fbb4ee87bb7",
+    "biped/toddler_body.py": "81ebacdd5867cb02403567950878d010b272f49df006760decfe0f2e11c7199e",
+    "biped/human_spatial.xml": "d0b054d501305af104786b851d232f751bbad504a9253030efbb4279586ff803"
+  },
+  "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"
+}

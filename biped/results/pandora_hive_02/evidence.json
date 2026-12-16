@@ -1,0 +1,29 @@
+{
+  "objective": "travel",
+  "metric": "Forward progress in metres of the slower foot while carrying weight. Aim to walk.",
+  "results": {
+    "11": {
+      "initial": -0.06499,
+      "live": -0.18731,
+      "fixed": -0.08286,
+      "silent": 0.0001,
+      "cells": 174
+    },
+    "29": {
+      "initial": -0.13269,
+      "live": 0.07881,
+      "fixed": 0.06409,
+      "silent": 0.0001,
+      "cells": 116
+    },
+    "47": {
+      "initial": -0.03837,
+      "live": -0.0338,
+      "fixed": 0.05977,
+      "silent": 0.0001,
+      "cells": 158
+    }
+  },
+  "controls": "initial unfitted, live fitted, fixed fitted without births, silent motor cut",
+  "limits": "Spring harness. Foot movement may be sliding. Scores do not prove walking."
+}

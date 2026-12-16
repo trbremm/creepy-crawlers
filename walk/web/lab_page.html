@@ -89,6 +89,7 @@ tr.mine td{font-weight:600}
 <div>
   <div class="box">
     <h2>3 · See what happens</h2>
+<div data-material="Hidden cells">Wire a part and let the bug run. Each line keeps its own bends.</div>
     <canvas id="cv" width="900" height="640" aria-label="The bug's world: food seeds, stones, a spider and a chirping mate"></canvas>
     <div class="stats" id="stats"></div>
     <div class="drv" id="drv"></div>
@@ -111,6 +112,7 @@ tr.mine td{font-weight:600}
 <p class="honest"><b>What is real here.</b> The units are the trained weights from the laptop runs (skill school, two-halves brains, the learned chooser from the creature runs), on the dot body they were first trained on (turn rate and speed from the leg measurements). Each unit sees only the senses of its own school, as in the critters toy. <b>What is new:</b> this world mixes all the things at once, and "blend" and the dials are reactions nobody trained for, so the scoreboard is a real experiment each time you press Test. Orbit and hug were never in the mixed creature; the learned chooser does not know them and ignores them.</p>
 </div>
 
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script>
 const W = /*WEIGHTS*/null;
 // ---------- shared pieces copied from walk/web/sim.js and page.html (same equations) ----------
@@ -125,11 +127,18 @@ function skillSenses(pos, th, T, X, obs) {
     x[6 + k] = clip(1 - best / 6, 0, 1); }
   return x;
 }
-function skillAct(t, x) { const H = 6, NI = 22, i = H * NI, h = []; for (let j = 0; j < H; j++) { let s = t[i + j]; for (let k = 0; k < NI; k++) s += t[j * NI + k] * x[k]; h.push(Math.tanh(s)); }
+function bendHidden(key,h) {
+  const d=globalThis.HyperBench?.bank(key,h);
+  if(d) for(let j=0;j<h.length;j++) h[j]=clip(h[j]+d[j]*(1-h[j]*h[j]),-1,1);
+}
+function skillAct(t, x, st) { const H = 6, NI = 22, i = H * NI, h = []; for (let j = 0; j < H; j++) { let s = t[i + j]; for (let k = 0; k < NI; k++) s += t[j * NI + k] * x[k]; h.push(Math.tanh(s)); }
+  bendHidden(st,h);
   let o = t[i + 3 * H]; for (let j = 0; j < H; j++) o += t[i + H + j] * h[j]; return Math.tanh(o); }
 function halvesCmd(th, x, wire, st) {
   const L = [0, 2, 6, 7, 8], Rr = [1, 2, 10, 9, 8];
   const half = (idx, other) => { const h = []; for (let j = 0; j < 4; j++) { let s = th[20 + j]; for (let k = 0; k < 5; k++) s += Math.abs(th[j * 5 + k]) * x[idx[k]]; for (let k = 0; k < 4; k++) s += th[29 + j * 4 + k] * other[k]; h.push(Math.tanh(s)); }
+    st.sides ??= [{},{}];
+    bendHidden(st.sides[idx===L?0:1],h);
     let o = th[28]; for (let j = 0; j < 4; j++) o += Math.abs(th[24 + j]) * h[j]; return [1 / (1 + Math.exp(-o)), h]; };
   let [dl, hl] = half(L, st[1]), [dr, hr] = half(Rr, st[0]); st[0] = hl; st[1] = hr;
   if (wire === 'cross') [dl, dr] = [dr, dl];
@@ -155,7 +164,7 @@ let build = {op: 'switch', lines: [{u: 'flee', s: 1}, {u: 'avoid', s: 1}, {u: 'l
 
 function unitCmd(line, x, st) {
   const U = UNITS[line.u], xi = new Array(22).fill(0); for (let k = U.mask[0]; k < U.mask[1]; k++) xi[k] = x[k];
-  const u = U.halves ? halvesCmd(W[U.w], xi, U.halves, st) : skillAct(W[U.w], xi); return clip(line.s * u, -1, 1);
+  const u = U.halves ? halvesCmd(W[U.w], xi, U.halves, st) : skillAct(W[U.w], xi, st); return clip(line.s * u, -1, 1);
 }
 function learnedPick(x, hunger, have) {
   const A = W.arb_v2_3, f = [x[5], Math.max(...x.slice(6, 11)), 0, 0, 5 * Math.max(x[16], x[17]), hunger], h = [];

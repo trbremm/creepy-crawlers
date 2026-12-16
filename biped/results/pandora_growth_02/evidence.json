@@ -1,0 +1,66 @@
+{
+  "choice": "pressure",
+  "results": {
+    "11": {
+      "interventions": {
+        "swap": {
+          "peak_motor_delta": 10.832703310888636,
+          "peak_pose_delta": 1.1451119272631702
+        },
+        "cross_cut": {
+          "peak_motor_delta": 6.124788863058497,
+          "peak_pose_delta": 0.6069208624254764
+        },
+        "volume_cut": {
+          "peak_motor_delta": 6.12,
+          "peak_pose_delta": 0.6059407169083749
+        }
+      },
+      "pelvis_x": -0.014293835100351442,
+      "links": 56,
+      "cells": 32
+    },
+    "29": {
+      "interventions": {
+        "swap": {
+          "peak_motor_delta": 5.822903955562612,
+          "peak_pose_delta": 0.9584568035921905
+        },
+        "cross_cut": {
+          "peak_motor_delta": 3.0772393548300965,
+          "peak_pose_delta": 0.6134033198904247
+        },
+        "volume_cut": {
+          "peak_motor_delta": 3.082159588497757,
+          "peak_pose_delta": 0.6143408846909839
+        }
+      },
+      "pelvis_x": -0.022756704321185567,
+      "links": 107,
+      "cells": 32
+    },
+    "47": {
+      "interventions": {
+        "swap": {
+          "peak_motor_delta": 9.167237232713038,
+          "peak_pose_delta": 1.2716045308505084
+        },
+        "cross_cut": {
+          "peak_motor_delta": 6.125065655163269,
+          "peak_pose_delta": 0.6451290092758684
+        },
+        "volume_cut": {
+          "peak_motor_delta": 6.12,
+          "peak_pose_delta": 0.6459839795217411
+        }
+      },
+      "pelvis_x": 0.0077564934637845305,
+      "links": 58,
+      "cells": 32
+    }
+  },
+  "trace_sha256": "93e630abf4a5fad57240c0331f84cd743b087e549aa5f3f5cba129959fd6b89b",
+  "relay": "relay_avg_s3",
+  "ticks": 50,
+  "limits": "Spring support. Pre-motion development. Influence only. Walking untested."
+}

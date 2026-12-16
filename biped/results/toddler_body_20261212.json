@@ -1,0 +1,2153 @@
+{
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "profiles": {
+    "human": {
+      "geometry": {
+        "height_m": 1.75,
+        "mass_kg": 70.0,
+        "head_mass_fraction": 0.081,
+        "neutral_pelvis_height_m": 0.9275,
+        "fall_height_m": 0.55
+      },
+      "ports": {
+        "joints": [
+          "spine_lower_pitch",
+          "spine_lower_roll",
+          "spine_lower_yaw",
+          "spine_upper_pitch",
+          "spine_upper_roll",
+          "spine_upper_yaw",
+          "right_hip_pitch",
+          "right_hip_roll",
+          "right_hip_yaw",
+          "left_hip_pitch",
+          "left_hip_roll",
+          "left_hip_yaw",
+          "right_knee",
+          "right_ankle_pitch",
+          "right_ankle_roll",
+          "left_knee",
+          "left_ankle_pitch",
+          "left_ankle_roll",
+          "right_shoulder_pitch",
+          "right_shoulder_roll",
+          "right_shoulder_yaw",
+          "right_elbow",
+          "left_shoulder_pitch",
+          "left_shoulder_roll",
+          "left_shoulder_yaw",
+          "left_elbow",
+          "neck_pitch",
+          "neck_roll",
+          "neck_yaw"
+        ],
+        "actuators": [
+          "drive_spine_lower_pitch",
+          "drive_spine_lower_roll",
+          "drive_spine_lower_yaw",
+          "drive_spine_upper_pitch",
+          "drive_spine_upper_roll",
+          "drive_spine_upper_yaw",
+          "drive_right_hip_pitch",
+          "drive_right_hip_roll",
+          "drive_right_hip_yaw",
+          "drive_left_hip_pitch",
+          "drive_left_hip_roll",
+          "drive_left_hip_yaw",
+          "drive_right_knee",
+          "drive_right_ankle_pitch",
+          "drive_right_ankle_roll",
+          "drive_left_knee",
+          "drive_left_ankle_pitch",
+          "drive_left_ankle_roll",
+          "drive_right_shoulder_pitch",
+          "drive_right_shoulder_roll",
+          "drive_right_shoulder_yaw",
+          "drive_right_elbow",
+          "drive_left_shoulder_pitch",
+          "drive_left_shoulder_roll",
+          "drive_left_shoulder_yaw",
+          "drive_left_elbow",
+          "drive_neck_pitch",
+          "drive_neck_roll",
+          "drive_neck_yaw"
+        ],
+        "sites": [
+          "right_heel",
+          "right_toe",
+          "left_heel",
+          "left_toe",
+          "neck_base",
+          "right_fingertips",
+          "left_fingertips",
+          "vestibule"
+        ],
+        "sensors": [
+          "vestibular_gyro",
+          "vestibular_accel"
+        ],
+        "feet": [
+          "right",
+          "left"
+        ],
+        "hands": [
+          "right",
+          "left"
+        ]
+      },
+      "neutral_smoke": {
+        "initial_contact": {
+          "right": true,
+          "left": true
+        },
+        "stepped_contact": {
+          "right": true,
+          "left": true
+        },
+        "initial_fallen": false,
+        "stepped_fallen": false
+      },
+      "palms": {
+        "right": {
+          "clear": {
+            "right": false,
+            "left": false
+          },
+          "planted": {
+            "right": true,
+            "left": false
+          }
+        },
+        "left": {
+          "clear": {
+            "right": false,
+            "left": false
+          },
+          "planted": {
+            "right": false,
+            "left": true
+          }
+        }
+      },
+      "pulses": [
+        {
+          "seed": 11,
+          "joint": "spine_lower_pitch",
+          "delta_rad": 0.19051284600167628
+        },
+        {
+          "seed": 11,
+          "joint": "spine_lower_roll",
+          "delta_rad": 0.16455340361321458
+        },
+        {
+          "seed": 11,
+          "joint": "spine_lower_yaw",
+          "delta_rad": 0.2905006506190844
+        },
+        {
+          "seed": 11,
+          "joint": "spine_upper_pitch",
+          "delta_rad": 0.20256958638633804
+        },
+        {
+          "seed": 11,
+          "joint": "spine_upper_roll",
+          "delta_rad": 0.17568392756082984
+        },
+        {
+          "seed": 11,
+          "joint": "spine_upper_yaw",
+          "delta_rad": 0.30592940380157796
+        },
+        {
+          "seed": 11,
+          "joint": "right_hip_pitch",
+          "delta_rad": 0.328310569017843
+        },
+        {
+          "seed": 11,
+          "joint": "right_hip_roll",
+          "delta_rad": 0.22381505040384617
+        },
+        {
+          "seed": 11,
+          "joint": "right_hip_yaw",
+          "delta_rad": 0.8732696100090034
+        },
+        {
+          "seed": 11,
+          "joint": "left_hip_pitch",
+          "delta_rad": 0.3282991929591553
+        },
+        {
+          "seed": 11,
+          "joint": "left_hip_roll",
+          "delta_rad": 0.22381720069729896
+        },
+        {
+          "seed": 11,
+          "joint": "left_hip_yaw",
+          "delta_rad": 0.8732495844566346
+        },
+        {
+          "seed": 11,
+          "joint": "right_knee",
+          "delta_rad": 0.10060149289784191
+        },
+        {
+          "seed": 11,
+          "joint": "right_ankle_pitch",
+          "delta_rad": 0.4957616784747037
+        },
+        {
+          "seed": 11,
+          "joint": "right_ankle_roll",
+          "delta_rad": 0.49245439654432666
+        },
+        {
+          "seed": 11,
+          "joint": "left_knee",
+          "delta_rad": 0.10035313218042508
+        },
+        {
+          "seed": 11,
+          "joint": "left_ankle_pitch",
+          "delta_rad": 0.4957634297000408
+        },
+        {
+          "seed": 11,
+          "joint": "left_ankle_roll",
+          "delta_rad": 0.4924590789528936
+        },
+        {
+          "seed": 11,
+          "joint": "right_shoulder_pitch",
+          "delta_rad": 0.13726308363860473
+        },
+        {
+          "seed": 11,
+          "joint": "right_shoulder_roll",
+          "delta_rad": 0.10840286168478147
+        },
+        {
+          "seed": 11,
+          "joint": "right_shoulder_yaw",
+          "delta_rad": 1.0544837315832492
+        },
+        {
+          "seed": 11,
+          "joint": "right_elbow",
+          "delta_rad": 0.49194682148753843
+        },
+        {
+          "seed": 11,
+          "joint": "left_shoulder_pitch",
+          "delta_rad": 0.13727548490919544
+        },
+        {
+          "seed": 11,
+          "joint": "left_shoulder_roll",
+          "delta_rad": 0.1084049541007068
+        },
+        {
+          "seed": 11,
+          "joint": "left_shoulder_yaw",
+          "delta_rad": 1.054483683426649
+        },
+        {
+          "seed": 11,
+          "joint": "left_elbow",
+          "delta_rad": 0.49204111274543255
+        },
+        {
+          "seed": 11,
+          "joint": "neck_pitch",
+          "delta_rad": 0.17545869590699645
+        },
+        {
+          "seed": 11,
+          "joint": "neck_roll",
+          "delta_rad": 0.1657362275264587
+        },
+        {
+          "seed": 11,
+          "joint": "neck_yaw",
+          "delta_rad": 0.3131804661691678
+        },
+        {
+          "seed": 29,
+          "joint": "spine_lower_pitch",
+          "delta_rad": 0.1905135787895729
+        },
+        {
+          "seed": 29,
+          "joint": "spine_lower_roll",
+          "delta_rad": 0.16455629887527004
+        },
+        {
+          "seed": 29,
+          "joint": "spine_lower_yaw",
+          "delta_rad": 0.290492398896992
+        },
+        {
+          "seed": 29,
+          "joint": "spine_upper_pitch",
+          "delta_rad": 0.20257373324388148
+        },
+        {
+          "seed": 29,
+          "joint": "spine_upper_roll",
+          "delta_rad": 0.17568223749234776
+        },
+        {
+          "seed": 29,
+          "joint": "spine_upper_yaw",
+          "delta_rad": 0.30593466714901246
+        },
+        {
+          "seed": 29,
+          "joint": "right_hip_pitch",
+          "delta_rad": 0.3283002511877878
+        },
+        {
+          "seed": 29,
+          "joint": "right_hip_roll",
+          "delta_rad": 0.22381494016450626
+        },
+        {
+          "seed": 29,
+          "joint": "right_hip_yaw",
+          "delta_rad": 0.873255790732844
+        },
+        {
+          "seed": 29,
+          "joint": "left_hip_pitch",
+          "delta_rad": 0.32826419046785876
+        },
+        {
+          "seed": 29,
+          "joint": "left_hip_roll",
+          "delta_rad": 0.22379875004709898
+        },
+        {
+          "seed": 29,
+          "joint": "left_hip_yaw",
+          "delta_rad": 0.8732729111904525
+        },
+        {
+          "seed": 29,
+          "joint": "right_knee",
+          "delta_rad": 0.10044700548770354
+        },
+        {
+          "seed": 29,
+          "joint": "right_ankle_pitch",
+          "delta_rad": 0.4958165171583318
+        },
+        {
+          "seed": 29,
+          "joint": "right_ankle_roll",
+          "delta_rad": 0.4924711654893097
+        },
+        {
+          "seed": 29,
+          "joint": "left_knee",
+          "delta_rad": 0.1005616532299921
+        },
+        {
+          "seed": 29,
+          "joint": "left_ankle_pitch",
+          "delta_rad": 0.49583251808962414
+        },
+        {
+          "seed": 29,
+          "joint": "left_ankle_roll",
+          "delta_rad": 0.49247536012800297
+        },
+        {
+          "seed": 29,
+          "joint": "right_shoulder_pitch",
+          "delta_rad": 0.1372898991691844
+        },
+        {
+          "seed": 29,
+          "joint": "right_shoulder_roll",
+          "delta_rad": 0.10839906464788313
+        },
+        {
+          "seed": 29,
+          "joint": "right_shoulder_yaw",
+          "delta_rad": 1.054483054014376
+        },
+        {
+          "seed": 29,
+          "joint": "right_elbow",
+          "delta_rad": 0.49209765804843436
+        },
+        {
+          "seed": 29,
+          "joint": "left_shoulder_pitch",
+          "delta_rad": 0.13733275250300658
+        },
+        {
+          "seed": 29,
+          "joint": "left_shoulder_roll",
+          "delta_rad": 0.1084072737284571
+        },
+        {
+          "seed": 29,
+          "joint": "left_shoulder_yaw",
+          "delta_rad": 1.0544832028778885
+        },
+        {
+          "seed": 29,
+          "joint": "left_elbow",
+          "delta_rad": 0.49210463140145266
+        },
+        {
+          "seed": 29,
+          "joint": "neck_pitch",
+          "delta_rad": 0.17547582229869563
+        },
+        {
+          "seed": 29,
+          "joint": "neck_roll",
+          "delta_rad": 0.16573730299028322
+        },
+        {
+          "seed": 29,
+          "joint": "neck_yaw",
+          "delta_rad": 0.313180185226239
+        },
+        {
+          "seed": 47,
+          "joint": "spine_lower_pitch",
+          "delta_rad": 0.19051229423062446
+        },
+        {
+          "seed": 47,
+          "joint": "spine_lower_roll",
+          "delta_rad": 0.16455237509786266
+        },
+        {
+          "seed": 47,
+          "joint": "spine_lower_yaw",
+          "delta_rad": 0.29046782155134965
+        },
+        {
+          "seed": 47,
+          "joint": "spine_upper_pitch",
+          "delta_rad": 0.20256597175102753
+        },
+        {
+          "seed": 47,
+          "joint": "spine_upper_roll",
+          "delta_rad": 0.17568168575639195
+        },
+        {
+          "seed": 47,
+          "joint": "spine_upper_yaw",
+          "delta_rad": 0.3059266295825594
+        },
+        {
+          "seed": 47,
+          "joint": "right_hip_pitch",
+          "delta_rad": 0.32831674267947014
+        },
+        {
+          "seed": 47,
+          "joint": "right_hip_roll",
+          "delta_rad": 0.22381586963040492
+        },
+        {
+          "seed": 47,
+          "joint": "right_hip_yaw",
+          "delta_rad": 0.8732645590634408
+        },
+        {
+          "seed": 47,
+          "joint": "left_hip_pitch",
+          "delta_rad": 0.32830725762412805
+        },
+        {
+          "seed": 47,
+          "joint": "left_hip_roll",
+          "delta_rad": 0.2238207663193367
+        },
+        {
+          "seed": 47,
+          "joint": "left_hip_yaw",
+          "delta_rad": 0.8732503008666925
+        },
+        {
+          "seed": 47,
+          "joint": "right_knee",
+          "delta_rad": 0.10052366620163145
+        },
+        {
+          "seed": 47,
+          "joint": "right_ankle_pitch",
+          "delta_rad": 0.4958000181125081
+        },
+        {
+          "seed": 47,
+          "joint": "right_ankle_roll",
+          "delta_rad": 0.4924378195642876
+        },
+        {
+          "seed": 47,
+          "joint": "left_knee",
+          "delta_rad": 0.10047946105911364
+        },
+        {
+          "seed": 47,
+          "joint": "left_ankle_pitch",
+          "delta_rad": 0.49575678504730775
+        },
+        {
+          "seed": 47,
+          "joint": "left_ankle_roll",
+          "delta_rad": 0.49247436211772183
+        },
+        {
+          "seed": 47,
+          "joint": "right_shoulder_pitch",
+          "delta_rad": 0.13728080711059532
+        },
+        {
+          "seed": 47,
+          "joint": "right_shoulder_roll",
+          "delta_rad": 0.10840568910514208
+        },
+        {
+          "seed": 47,
+          "joint": "right_shoulder_yaw",
+          "delta_rad": 1.0544838911255285
+        },
+        {
+          "seed": 47,
+          "joint": "right_elbow",
+          "delta_rad": 0.4919475476597471
+        },
+        {
+          "seed": 47,
+          "joint": "left_shoulder_pitch",
+          "delta_rad": 0.13729609364799925
+        },
+        {
+          "seed": 47,
+          "joint": "left_shoulder_roll",
+          "delta_rad": 0.10840813273186092
+        },
+        {
+          "seed": 47,
+          "joint": "left_shoulder_yaw",
+          "delta_rad": 1.0544837960964777
+        },
+        {
+          "seed": 47,
+          "joint": "left_elbow",
+          "delta_rad": 0.49196414138726624
+        },
+        {
+          "seed": 47,
+          "joint": "neck_pitch",
+          "delta_rad": 0.1754574912357348
+        },
+        {
+          "seed": 47,
+          "joint": "neck_roll",
+          "delta_rad": 0.16573301435550122
+        },
+        {
+          "seed": 47,
+          "joint": "neck_yaw",
+          "delta_rad": 0.3131794273137767
+        }
+      ],
+      "mirror": [
+        {
+          "seed": 11,
+          "source": "left_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.7755575615628914e-17,
+            "qvel": 4.440892098500626e-16,
+            "gyro": 2.7755575615628914e-17,
+            "accel": 2.220446049250313e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "right_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.7755575615628914e-17,
+            "qvel": 5.551115123125783e-17,
+            "gyro": 2.7755575615628914e-17,
+            "accel": 2.220446049250313e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "left_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 4.85722573273506e-17,
+            "qvel": 1.7763568394002505e-15,
+            "gyro": 2.220446049250313e-16,
+            "accel": 4.440892098500626e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "right_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 5.551115123125783e-17,
+            "qvel": 8.881784197001252e-16,
+            "gyro": 4.440892098500626e-16,
+            "accel": 4.440892098500626e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "left_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 5.204170427930421e-18,
+            "qvel": 2.220446049250313e-16,
+            "gyro": 6.938893903907228e-18,
+            "accel": 2.42861286636753e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "right_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 7.806255641895632e-18,
+            "qvel": 2.220446049250313e-16,
+            "gyro": 2.7755575615628914e-17,
+            "accel": 4.85722573273506e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "left_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 6.938893903907228e-18,
+            "qvel": 2.220446049250313e-16,
+            "gyro": 2.7755575615628914e-17,
+            "accel": 4.440892098500626e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "right_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.3877787807814457e-17,
+            "qvel": 2.220446049250313e-16,
+            "gyro": 1.1102230246251565e-16,
+            "accel": 2.220446049250313e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "left_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.220446049250313e-16,
+            "qvel": 2.220446049250313e-15,
+            "gyro": 1.609823385706477e-15,
+            "accel": 2.7755575615628914e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "right_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.1102230246251565e-16,
+            "qvel": 2.220446049250313e-15,
+            "gyro": 1.1657341758564144e-15,
+            "accel": 3.885780586188048e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "left_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.691355389077387e-17,
+            "qvel": 2.7755575615628914e-16,
+            "gyro": 1.734723475976807e-17,
+            "accel": 1.3877787807814457e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "right_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.1102230246251565e-16,
+            "qvel": 3.6637359812630166e-15,
+            "gyro": 1.734723475976807e-17,
+            "accel": 8.413408858487514e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "left_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.3660947373317356e-17,
+            "qvel": 8.326672684688674e-17,
+            "gyro": 5.551115123125783e-17,
+            "accel": 1.1102230246251565e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "right_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.7755575615628914e-17,
+            "qvel": 6.661338147750939e-16,
+            "gyro": 9.71445146547012e-17,
+            "accel": 2.220446049250313e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "left_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.3877787807814457e-16,
+            "qvel": 1.3322676295501878e-15,
+            "gyro": 4.440892098500626e-16,
+            "accel": 5.551115123125783e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "right_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 6.938893903907228e-17,
+            "qvel": 6.661338147750939e-16,
+            "gyro": 2.220446049250313e-16,
+            "accel": 2.6645352591003757e-15,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "left_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.5178830414797062e-17,
+            "qvel": 4.440892098500626e-16,
+            "gyro": 3.642919299551295e-17,
+            "accel": 1.3877787807814457e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "right_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 6.5052130349130266e-18,
+            "qvel": 1.3877787807814457e-16,
+            "gyro": 1.9081958235744878e-17,
+            "accel": 3.469446951953614e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        }
+      ]
+    },
+    "toddler": {
+      "geometry": {
+        "height_m": 0.928295,
+        "mass_kg": 13.0,
+        "head_mass_fraction": 0.12692307692307692,
+        "neutral_pelvis_height_m": 0.45072,
+        "fall_height_m": 0.270432
+      },
+      "ports": {
+        "joints": [
+          "spine_lower_pitch",
+          "spine_lower_roll",
+          "spine_lower_yaw",
+          "spine_upper_pitch",
+          "spine_upper_roll",
+          "spine_upper_yaw",
+          "right_hip_pitch",
+          "right_hip_roll",
+          "right_hip_yaw",
+          "left_hip_pitch",
+          "left_hip_roll",
+          "left_hip_yaw",
+          "right_knee",
+          "right_ankle_pitch",
+          "right_ankle_roll",
+          "left_knee",
+          "left_ankle_pitch",
+          "left_ankle_roll",
+          "right_shoulder_pitch",
+          "right_shoulder_roll",
+          "right_shoulder_yaw",
+          "right_elbow",
+          "left_shoulder_pitch",
+          "left_shoulder_roll",
+          "left_shoulder_yaw",
+          "left_elbow",
+          "neck_pitch",
+          "neck_roll",
+          "neck_yaw"
+        ],
+        "actuators": [
+          "drive_spine_lower_pitch",
+          "drive_spine_lower_roll",
+          "drive_spine_lower_yaw",
+          "drive_spine_upper_pitch",
+          "drive_spine_upper_roll",
+          "drive_spine_upper_yaw",
+          "drive_right_hip_pitch",
+          "drive_right_hip_roll",
+          "drive_right_hip_yaw",
+          "drive_left_hip_pitch",
+          "drive_left_hip_roll",
+          "drive_left_hip_yaw",
+          "drive_right_knee",
+          "drive_right_ankle_pitch",
+          "drive_right_ankle_roll",
+          "drive_left_knee",
+          "drive_left_ankle_pitch",
+          "drive_left_ankle_roll",
+          "drive_right_shoulder_pitch",
+          "drive_right_shoulder_roll",
+          "drive_right_shoulder_yaw",
+          "drive_right_elbow",
+          "drive_left_shoulder_pitch",
+          "drive_left_shoulder_roll",
+          "drive_left_shoulder_yaw",
+          "drive_left_elbow",
+          "drive_neck_pitch",
+          "drive_neck_roll",
+          "drive_neck_yaw"
+        ],
+        "sites": [
+          "right_heel",
+          "right_toe",
+          "left_heel",
+          "left_toe",
+          "neck_base",
+          "right_fingertips",
+          "left_fingertips",
+          "vestibule"
+        ],
+        "sensors": [
+          "vestibular_gyro",
+          "vestibular_accel"
+        ],
+        "feet": [
+          "right",
+          "left"
+        ],
+        "hands": [
+          "right",
+          "left"
+        ]
+      },
+      "neutral_smoke": {
+        "initial_contact": {
+          "right": true,
+          "left": true
+        },
+        "stepped_contact": {
+          "right": true,
+          "left": true
+        },
+        "initial_fallen": false,
+        "stepped_fallen": false
+      },
+      "palms": {
+        "right": {
+          "clear": {
+            "right": false,
+            "left": false
+          },
+          "planted": {
+            "right": true,
+            "left": false
+          }
+        },
+        "left": {
+          "clear": {
+            "right": false,
+            "left": false
+          },
+          "planted": {
+            "right": false,
+            "left": true
+          }
+        }
+      },
+      "pulses": [
+        {
+          "seed": 11,
+          "joint": "spine_lower_pitch",
+          "delta_rad": 0.3012831500181135
+        },
+        {
+          "seed": 11,
+          "joint": "spine_lower_roll",
+          "delta_rad": 0.2596810336719534
+        },
+        {
+          "seed": 11,
+          "joint": "spine_lower_yaw",
+          "delta_rad": 0.3024222052606645
+        },
+        {
+          "seed": 11,
+          "joint": "spine_upper_pitch",
+          "delta_rad": 0.32217110125786935
+        },
+        {
+          "seed": 11,
+          "joint": "spine_upper_roll",
+          "delta_rad": 0.2862307536326675
+        },
+        {
+          "seed": 11,
+          "joint": "spine_upper_yaw",
+          "delta_rad": 0.4732807069380773
+        },
+        {
+          "seed": 11,
+          "joint": "right_hip_pitch",
+          "delta_rad": 0.5400004937561385
+        },
+        {
+          "seed": 11,
+          "joint": "right_hip_roll",
+          "delta_rad": 0.37210784203573744
+        },
+        {
+          "seed": 11,
+          "joint": "right_hip_yaw",
+          "delta_rad": 0.8842686425077029
+        },
+        {
+          "seed": 11,
+          "joint": "left_hip_pitch",
+          "delta_rad": 0.5399812753118608
+        },
+        {
+          "seed": 11,
+          "joint": "left_hip_roll",
+          "delta_rad": 0.3721118098046801
+        },
+        {
+          "seed": 11,
+          "joint": "left_hip_yaw",
+          "delta_rad": 0.8842752421612574
+        },
+        {
+          "seed": 11,
+          "joint": "right_knee",
+          "delta_rad": 0.10475239551879931
+        },
+        {
+          "seed": 11,
+          "joint": "right_ankle_pitch",
+          "delta_rad": 0.4977010042373997
+        },
+        {
+          "seed": 11,
+          "joint": "right_ankle_roll",
+          "delta_rad": 0.49840775727558745
+        },
+        {
+          "seed": 11,
+          "joint": "left_knee",
+          "delta_rad": 0.1045280286067641
+        },
+        {
+          "seed": 11,
+          "joint": "left_ankle_pitch",
+          "delta_rad": 0.4976942191243124
+        },
+        {
+          "seed": 11,
+          "joint": "left_ankle_roll",
+          "delta_rad": 0.4984140902491418
+        },
+        {
+          "seed": 11,
+          "joint": "right_shoulder_pitch",
+          "delta_rad": 0.30403849631715196
+        },
+        {
+          "seed": 11,
+          "joint": "right_shoulder_roll",
+          "delta_rad": 0.25520271541576217
+        },
+        {
+          "seed": 11,
+          "joint": "right_shoulder_yaw",
+          "delta_rad": 1.5214209989948124
+        },
+        {
+          "seed": 11,
+          "joint": "right_elbow",
+          "delta_rad": 0.8298689017388646
+        },
+        {
+          "seed": 11,
+          "joint": "left_shoulder_pitch",
+          "delta_rad": 0.30406332849077033
+        },
+        {
+          "seed": 11,
+          "joint": "left_shoulder_roll",
+          "delta_rad": 0.25520648454932043
+        },
+        {
+          "seed": 11,
+          "joint": "left_shoulder_yaw",
+          "delta_rad": 1.5214150612726896
+        },
+        {
+          "seed": 11,
+          "joint": "left_elbow",
+          "delta_rad": 0.8299541924645293
+        },
+        {
+          "seed": 11,
+          "joint": "neck_pitch",
+          "delta_rad": 0.19051717744488705
+        },
+        {
+          "seed": 11,
+          "joint": "neck_roll",
+          "delta_rad": 0.17501444818128423
+        },
+        {
+          "seed": 11,
+          "joint": "neck_yaw",
+          "delta_rad": 0.35622407221413055
+        },
+        {
+          "seed": 29,
+          "joint": "spine_lower_pitch",
+          "delta_rad": 0.3012833032730606
+        },
+        {
+          "seed": 29,
+          "joint": "spine_lower_roll",
+          "delta_rad": 0.2596856739490217
+        },
+        {
+          "seed": 29,
+          "joint": "spine_lower_yaw",
+          "delta_rad": 0.295872752848199
+        },
+        {
+          "seed": 29,
+          "joint": "spine_upper_pitch",
+          "delta_rad": 0.3221735907169758
+        },
+        {
+          "seed": 29,
+          "joint": "spine_upper_roll",
+          "delta_rad": 0.28622703893026546
+        },
+        {
+          "seed": 29,
+          "joint": "spine_upper_yaw",
+          "delta_rad": 0.4732855873510157
+        },
+        {
+          "seed": 29,
+          "joint": "right_hip_pitch",
+          "delta_rad": 0.5399812690599476
+        },
+        {
+          "seed": 29,
+          "joint": "right_hip_roll",
+          "delta_rad": 0.3721083755842935
+        },
+        {
+          "seed": 29,
+          "joint": "right_hip_yaw",
+          "delta_rad": 0.8842542193595422
+        },
+        {
+          "seed": 29,
+          "joint": "left_hip_pitch",
+          "delta_rad": 0.539926485139054
+        },
+        {
+          "seed": 29,
+          "joint": "left_hip_roll",
+          "delta_rad": 0.372079443848596
+        },
+        {
+          "seed": 29,
+          "joint": "left_hip_yaw",
+          "delta_rad": 0.8842971714720267
+        },
+        {
+          "seed": 29,
+          "joint": "right_knee",
+          "delta_rad": 0.10459671122369468
+        },
+        {
+          "seed": 29,
+          "joint": "right_ankle_pitch",
+          "delta_rad": 0.4977560558858086
+        },
+        {
+          "seed": 29,
+          "joint": "right_ankle_roll",
+          "delta_rad": 0.4984251284846274
+        },
+        {
+          "seed": 29,
+          "joint": "left_knee",
+          "delta_rad": 0.10472741955581874
+        },
+        {
+          "seed": 29,
+          "joint": "left_ankle_pitch",
+          "delta_rad": 0.4977779397728774
+        },
+        {
+          "seed": 29,
+          "joint": "left_ankle_roll",
+          "delta_rad": 0.4984374595730906
+        },
+        {
+          "seed": 29,
+          "joint": "right_shoulder_pitch",
+          "delta_rad": 0.3040337513015874
+        },
+        {
+          "seed": 29,
+          "joint": "right_shoulder_roll",
+          "delta_rad": 0.25519578482165656
+        },
+        {
+          "seed": 29,
+          "joint": "right_shoulder_yaw",
+          "delta_rad": 1.5214272351432017
+        },
+        {
+          "seed": 29,
+          "joint": "right_elbow",
+          "delta_rad": 0.8300011311707663
+        },
+        {
+          "seed": 29,
+          "joint": "left_shoulder_pitch",
+          "delta_rad": 0.3041188423578182
+        },
+        {
+          "seed": 29,
+          "joint": "left_shoulder_roll",
+          "delta_rad": 0.25521115056893384
+        },
+        {
+          "seed": 29,
+          "joint": "left_shoulder_yaw",
+          "delta_rad": 1.521418762194437
+        },
+        {
+          "seed": 29,
+          "joint": "left_elbow",
+          "delta_rad": 0.8300109520973447
+        },
+        {
+          "seed": 29,
+          "joint": "neck_pitch",
+          "delta_rad": 0.19052882909162328
+        },
+        {
+          "seed": 29,
+          "joint": "neck_roll",
+          "delta_rad": 0.17501587739268007
+        },
+        {
+          "seed": 29,
+          "joint": "neck_yaw",
+          "delta_rad": 0.35622304705324254
+        },
+        {
+          "seed": 47,
+          "joint": "spine_lower_pitch",
+          "delta_rad": 0.30128243819695283
+        },
+        {
+          "seed": 47,
+          "joint": "spine_lower_roll",
+          "delta_rad": 0.2596790458736349
+        },
+        {
+          "seed": 47,
+          "joint": "spine_lower_yaw",
+          "delta_rad": 0.29578653641159885
+        },
+        {
+          "seed": 47,
+          "joint": "spine_upper_pitch",
+          "delta_rad": 0.32216719139591155
+        },
+        {
+          "seed": 47,
+          "joint": "spine_upper_roll",
+          "delta_rad": 0.28622732006491763
+        },
+        {
+          "seed": 47,
+          "joint": "spine_upper_yaw",
+          "delta_rad": 0.47327574904392783
+        },
+        {
+          "seed": 47,
+          "joint": "right_hip_pitch",
+          "delta_rad": 0.5400127277823148
+        },
+        {
+          "seed": 47,
+          "joint": "right_hip_roll",
+          "delta_rad": 0.3721090377925092
+        },
+        {
+          "seed": 47,
+          "joint": "right_hip_yaw",
+          "delta_rad": 0.8842708207399209
+        },
+        {
+          "seed": 47,
+          "joint": "left_hip_pitch",
+          "delta_rad": 0.5399912096192698
+        },
+        {
+          "seed": 47,
+          "joint": "left_hip_roll",
+          "delta_rad": 0.3721180081347553
+        },
+        {
+          "seed": 47,
+          "joint": "left_hip_yaw",
+          "delta_rad": 0.8842363731761772
+        },
+        {
+          "seed": 47,
+          "joint": "right_knee",
+          "delta_rad": 0.10468838114538068
+        },
+        {
+          "seed": 47,
+          "joint": "right_ankle_pitch",
+          "delta_rad": 0.4977378180654857
+        },
+        {
+          "seed": 47,
+          "joint": "right_ankle_roll",
+          "delta_rad": 0.49838981813031413
+        },
+        {
+          "seed": 47,
+          "joint": "left_knee",
+          "delta_rad": 0.10463290377198499
+        },
+        {
+          "seed": 47,
+          "joint": "left_ankle_pitch",
+          "delta_rad": 0.4976948683685686
+        },
+        {
+          "seed": 47,
+          "joint": "left_ankle_roll",
+          "delta_rad": 0.4984280450629324
+        },
+        {
+          "seed": 47,
+          "joint": "right_shoulder_pitch",
+          "delta_rad": 0.3040688414286782
+        },
+        {
+          "seed": 47,
+          "joint": "right_shoulder_roll",
+          "delta_rad": 0.25520750168280354
+        },
+        {
+          "seed": 47,
+          "joint": "right_shoulder_yaw",
+          "delta_rad": 1.5214229381908193
+        },
+        {
+          "seed": 47,
+          "joint": "right_elbow",
+          "delta_rad": 0.8298927579688264
+        },
+        {
+          "seed": 47,
+          "joint": "left_shoulder_pitch",
+          "delta_rad": 0.3040934928088099
+        },
+        {
+          "seed": 47,
+          "joint": "left_shoulder_roll",
+          "delta_rad": 0.2552121484232738
+        },
+        {
+          "seed": 47,
+          "joint": "left_shoulder_yaw",
+          "delta_rad": 1.521415429927398
+        },
+        {
+          "seed": 47,
+          "joint": "left_elbow",
+          "delta_rad": 0.8298722848100127
+        },
+        {
+          "seed": 47,
+          "joint": "neck_pitch",
+          "delta_rad": 0.190514701641324
+        },
+        {
+          "seed": 47,
+          "joint": "neck_roll",
+          "delta_rad": 0.17501041169934217
+        },
+        {
+          "seed": 47,
+          "joint": "neck_yaw",
+          "delta_rad": 0.3562220757822838
+        }
+      ],
+      "mirror": [
+        {
+          "seed": 11,
+          "source": "left_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.7755575615628914e-17,
+            "qvel": 2.220446049250313e-16,
+            "gyro": 2.7755575615628914e-16,
+            "accel": 3.400058012914542e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "right_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 3.903127820947816e-18,
+            "qvel": 7.068998164605489e-17,
+            "gyro": 1.3877787807814457e-16,
+            "accel": 4.510281037539698e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "left_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.1102230246251565e-16,
+            "qvel": 2.220446049250313e-15,
+            "gyro": 5.551115123125783e-16,
+            "accel": 8.326672684688674e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "right_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.3877787807814457e-16,
+            "qvel": 8.881784197001252e-16,
+            "gyro": 7.771561172376096e-16,
+            "accel": 4.996003610813204e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "left_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.1102230246251565e-16,
+            "qvel": 2.4424906541753444e-15,
+            "gyro": 2.6020852139652106e-17,
+            "accel": 2.8189256484623115e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 11,
+          "source": "right_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.220446049250313e-16,
+            "qvel": 5.329070518200751e-15,
+            "gyro": 7.45931094670027e-17,
+            "accel": 9.540979117872439e-18,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "left_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.7755575615628914e-17,
+            "qvel": 1.6653345369377348e-16,
+            "gyro": 2.498001805406602e-16,
+            "accel": 1.1102230246251565e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "right_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 3.469446951953614e-17,
+            "qvel": 2.220446049250313e-16,
+            "gyro": 2.7755575615628914e-16,
+            "accel": 2.220446049250313e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "left_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 5.551115123125783e-17,
+            "qvel": 1.3322676295501878e-15,
+            "gyro": 1.2212453270876722e-15,
+            "accel": 7.771561172376096e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "right_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 5.551115123125783e-17,
+            "qvel": 2.220446049250313e-15,
+            "gyro": 8.881784197001252e-16,
+            "accel": 1.7208456881689926e-15,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "left_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.734723475976807e-17,
+            "qvel": 2.220446049250313e-15,
+            "gyro": 7.632783294297951e-17,
+            "accel": 5.551115123125783e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 29,
+          "source": "right_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.220446049250313e-16,
+            "qvel": 5.773159728050814e-15,
+            "gyro": 2.7755575615628914e-17,
+            "accel": 4.85722573273506e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "left_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.6454533008646308e-17,
+            "qvel": 1.6653345369377348e-16,
+            "gyro": 1.6653345369377348e-16,
+            "accel": 2.220446049250313e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "right_elbow",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.1102230246251565e-16,
+            "qvel": 1.7763568394002505e-15,
+            "gyro": 1.6653345369377348e-16,
+            "accel": 2.220446049250313e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "left_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.7755575615628914e-16,
+            "qvel": 2.6645352591003757e-15,
+            "gyro": 2.7755575615628914e-15,
+            "accel": 2.275957200481571e-15,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "right_hip_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.1102230246251565e-16,
+            "qvel": 1.7763568394002505e-15,
+            "gyro": 5.551115123125783e-16,
+            "accel": 8.881784197001252e-16,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "left_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 2.0599841277224584e-17,
+            "qvel": 1.8041124150158794e-16,
+            "gyro": 1.5612511283791264e-17,
+            "accel": 1.734723475976807e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        },
+        {
+          "seed": 47,
+          "source": "right_ankle_roll",
+          "straight": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "one_seam_and_physical_swap": {
+            "qpos": 1.1102230246251565e-16,
+            "qvel": 3.1086244689504383e-15,
+            "gyro": 4.85722573273506e-17,
+            "accel": 2.0816681711721685e-17,
+            "time": 0.0,
+            "contacts": 0
+          },
+          "two_seams": {
+            "qpos": 0.0,
+            "qvel": 0.0,
+            "gyro": 0.0,
+            "accel": 0.0,
+            "time": 0.0,
+            "contacts": 0
+          }
+        }
+      ]
+    }
+  }
+}

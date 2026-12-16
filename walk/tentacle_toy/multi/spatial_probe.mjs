@@ -22,6 +22,7 @@ const { makeHoles, makeFeel, CELL_STRETCH, HOLES } = new Function(
   return { makeHoles, makeFeel, CELL_STRETCH, HOLES };`,
 )();
 const part = JSON.parse(read('contact-reflex.json')).part;
+const twistPart = JSON.parse(read('twist-part.json'));
 const mj = await loadMujoco();
 const body = JSON.parse(read('tent.json'));
 const feel = makeFeel(mj, JSON.parse(read('feel.json')));
@@ -46,22 +47,32 @@ function schedule(seed) {
 
 function run(seed, mode, scripted) {
   const spatial = mode !== 'planar' ? Spatial : null;
+  const shear = mode === 'shear';
+  const capsuleShear = mode === 'capsule';
+  const twist = mode === 'twist' || shear || capsuleShear ? 'active' : mode === 'neutral' ? 'neutral' : null;
+  const feedingTwistRun = twist || mode === 'twist-off';
   const world = makeHoles(mj, body, N, {
     armSpec: HOLES.slice(0, 4).map(([x, z]) => ({ x, z, brain: 'cell' })),
     water: true, shapes: true, policy: 'claim', mouth: [0, 1.33],
     cell: { p: Float64Array.from(CELL_STRETCH.p), v: CELL_STRETCH.v },
     feel, touch: 'wrap', skin: 0.025, reachR: 1.6, tipGrip: 40,
-    selfSolid: true, crossSolid: true, spatial, contactPart: ['learned', 'buffered'].includes(mode) ? part : null, contactFilter: mode === 'buffered',
+    selfSolid: true, crossSolid: true, spatial, twist, twistPart, shear, capsuleShear,
+    contactPart: feedingTwistRun || ['learned', 'buffered'].includes(mode) ? part : null,
+    contactFilter: feedingTwistRun || mode === 'buffered',
   });
   const samples = [], offered = [];
   let prey = 0, kick = 0;
   try {
     assert.equal(world.arms.reduce((sum, arm) => sum + (arm.depth?.joints.length ?? 0), 0), spatial ? 64 : 0);
+    assert.equal(world.arms.reduce((sum, arm) => sum + (arm.twist?.length ?? 0), 0), twist ? 32 : 0);
+    assert.equal(world.arms.reduce((sum, arm) => sum + (arm.shear?.flat().length ?? 0), 0), shear ? 64 : 0);
+    assert.equal(world.arms.reduce((sum, arm) => sum + (arm.capsuleShear?.filter(Boolean).length ?? 0), 0), capsuleShear ? 32 : 0);
     for (let tick = 0; tick < TICKS; tick++) {
       const arrival = scripted.arrivals[prey];
       if (arrival?.tick === tick) {
         const { side, height, kind, angle } = arrival;
-        offered.push(world.dropBall(1.95 * side, height, -0.3 * side, kind, angle) >= 0);
+        const depth = feedingTwistRun ? -0.07 - 0.60 * angle / (2 * Math.PI) : 0;
+        offered.push(world.dropBall(1.95 * side, height, -0.3 * side, kind, angle, depth) >= 0);
         prey++;
       }
       const disturbance = scripted.kicks[kick];
@@ -75,6 +86,16 @@ function run(seed, mode, scripted) {
       assert(Math.abs(world.t - world.d.time) < 1e-6, 'The physics clock reset');
       if (tick % 50 === 49) {
         assert(world.d.qpos.every(Number.isFinite) && world.d.ctrl.every(Number.isFinite));
+        if (spatial) for (const arm of world.arms) {
+          const feedback = arm.muscleFeedback;
+          assert.equal(feedback.planar.length, N);
+          assert.equal(feedback.depth.length, N);
+          assert.equal(feedback.twist.length, twist ? 8 : 0);
+          for (const row of [...feedback.planar, ...feedback.depth, ...feedback.twist]) {
+            assert([row.angle, row.velocity, row.signedLoad, row.actuatorTorque, ...row.activation].every(Number.isFinite));
+            assert(row.opposition === null || Number.isFinite(row.opposition));
+          }
+        }
         samples.push({ t: world.t, contacts: world.clash, self: world.selfClash,
                        depth: world.depthStats.maxDepth, deliveries: world.eaten,
                        acts: world.depthStats.acts, accepted: world.depthStats.accepted });
@@ -84,10 +105,17 @@ function run(seed, mode, scripted) {
     if (spatial) assert(world.depthStats.maxDepth > 0.1);
     else assert.equal(world.depthStats.maxDepth, 0);
     if (['learned', 'buffered'].includes(mode)) assert(world.depthStats.acts > 0 && world.depthStats.accepted > 0);
+    if (capsuleShear) {
+      assert(world.capsuleStats.peak > 0.003 && world.capsuleStats.preyContacts > 0);
+      assert(world.capsuleStats.volumeError < 1e-12);
+    }
     return {
       seed, mode, sampled: samples, initial: world.initialContacts, offered: offered.length,
       depth: world.depthStats, betweenSeconds: world.clash * DT, selfSeconds: world.selfClash * DT,
       deliveries: world.eaten, catches: world.arms.reduce((sum, arm) => sum + arm.catches, 0),
+      slipped: world.slipped ?? 0, twist: world.twistStats ?? null,
+      shear: world.shearStats ?? null,
+      capsule: world.capsuleStats ?? null,
     };
   } finally { world.free(); }
 }
@@ -96,7 +124,8 @@ const selected = process.argv[2] ? [Number(process.argv[2])] : SEEDS;
 assert(selected.every(seed => SEEDS.includes(seed)));
 const result = selected.map(seed => {
   const scripted = schedule(seed);
-  const modes = process.argv[3] ? [process.argv[3]] : ['planar', 'servo', 'learned', 'buffered'];
+  const modes = process.argv[3] === 'compare-twist' ? ['twist-off', 'neutral', 'twist']
+    : process.argv[3] ? [process.argv[3]] : ['planar', 'servo', 'learned', 'buffered'];
   const runs = modes.map(mode => {
     const row = run(seed, mode, scripted);
     const {sampled, ...summary} = row;
