@@ -92,6 +92,9 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <article class="day" id="d2026-12-16-dents">
   <h2>16 December</h2>
+  <h3 id="exception">One bad patch on a safe path</h3>
+  <p>A familiar right turn suddenly hurt in world 5209. After replay, Frankenbolt went left there and right on two nearby textures, including one he had never felt. Sixteen quiet ticks later he went left everywhere. The memory was still there. A temporary limit on how far to trust it had expired.</p>
+  <p>Across 32 simulations, replay preserved all three turns in 32 cases, full sleep in 29 and passive rest in five. The experiment supplied the timer and how confidence fell with distance. With uninterrupted recall, no creature in either replay group retried the risky turn to discover when it was safe again. Try <code>python -B frankenbolt-exception/play.py 5209 --arm replay</code> in the research checkout. This is an exploratory lead.</p>
   <h3 id="surprise">When remembering gets the blame</h3>
   <p>After 23 gentle encounters with one texture, a familiar turn suddenly hurt. Frankenbolt immediately turned away on every test. What survived sleep depended on whether he could consult memory when he got hurt.</p>
   <p>With recall blocked during that one push, all 32 simulated histories kept the trace through trimming and replay. With recall available, all 32 lost it. His learning rule treats pain during recall as evidence that remembering was costly. It can throw out the very experience that could correct the mistake. This exploratory result also changed turns at a nearby harmless texture.</p>

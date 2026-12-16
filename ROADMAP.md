@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [A temporary exception](frankenbolt-exception/README.md). Replay kept the changed turn and two safe ones in 32/32 frozen probes. After the timer expired, 0/32. Uninterrupted recall prevented checking whether the hazard had gone.
+
 2026-12-16 · [Evening synthesis](log/2026-12-16/2100-when-a-memory-deserves-a-second-chance.md). A single write helped one question and hurt another. Test whether a correction can survive while confidence in an obsolete prediction falls.
 
 2026-12-16 · [A familiar turn hurts](frankenbolt-surprise/README.md). One shock with recall blocked preserved 32/32 contact rows after full sleep. With recall open, 0/32 survived. Can the creature distinguish an outdated prediction from a useless memory?

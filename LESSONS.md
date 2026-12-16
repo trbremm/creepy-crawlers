@@ -84,6 +84,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L222** Recovery after a surprise can depend entirely on the experiment interrupting recall. **Do:** keep recall open on return, count retries, and restore confidence on frozen fields before crediting a durable exception. ([exception](frankenbolt-exception/README.md)) · fires on: `pandora/exception.py` `volumes/exception.py` `~temporary protection`
 - **L221** An omission learner can penalize a correction when recall was available during a shock. **Do:** compare identical turns with open and blocked recall, then restore ordinary protection while retaining the shock. ([surprise](frankenbolt-surprise/README.md)) · fires on: `pandora/surprise.py` `volumes/rare.py` `~omission learner`
 - **L220** Equal force did not imply equal benefit from recall. **Do:** swap protection between one-off contacts with the same force and check the first choice as well as structural survival. ([rare](frankenbolt-rare/README.md)) · fires on: `volumes/rare.py` `pandora/rare.py` `~consequences of forgetting|rare memories`
 - **L219** Replay with pruning reduced later strain but cost older forecast accuracy. 239 contacts removed lost 243 probe matches through shared addresses. **Do:** count structural removals separately and score old, recent and novel inputs before feedback. ([sleep](frankenbolt-sleep/README.md)) · fires on: `volumes/sleep.py` `pandora/sleep.py` `~structural pruning|memory upkeep`
