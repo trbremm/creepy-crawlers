@@ -15,15 +15,42 @@ def simulated(target,limit,seconds,enabled,report):
         if not running:
             return
         for key in running:
-            report(key,i/10,.05,limit,42,"open")
+            report(key,i/10,.05,limit(),42,"open",[.04,.03])
         time.sleep(.05)
 
 
 class Controls(unittest.TestCase):
+    def test_motor_range(self):
+        from sphero import hardware, roam
+        from .yang_roll import GAIN, RollGate
+        intent=dict(speed=1,heading=.5)
+        for limit in range(256):
+            self.assertEqual(roam.encode(intent,0,limit)[0],limit)
+            gate=RollGate()
+            gate.motor_limit=limit
+            gate.still=7
+            command=gate.apply(dict(t=1,position=[0,0],velocity=[0,0]),8,intent)
+            self.assertEqual(hardware.encode(command,GAIN,0,0,cap=limit)[0],limit)
+        self.assertEqual(hardware.encode(intent,GAIN,0,0)[0],30)
+        self.assertEqual(roam.encode(dict(speed=.01,heading=0),0,255)[0],9)
+
+    def test_path(self):
+        pair=Remote().pair
+        with patch("pandora.paired_roll.run",simulated):
+            pair.request(dict(op="start",target="both",limit=7,ticket=pair.ticket))
+            try:
+                time.sleep(.25)
+                for r in pair.snapshot()["readings"].values():
+                    self.assertAlmostEqual(r["distance"],r["t"]*5)
+                    self.assertEqual(r["path"][-1],[round(r["t"]*4,2),round(r["t"]*3,2)])
+            finally:
+                pair.request(dict(op="stop"))
+                time.sleep(.15)
+
     def test_manual_stop(self):
         pair=Remote().pair
         data=dict(op="start",target="both",limit=10,ticket=pair.ticket)
-        for extra in (dict(limit=11),dict(limit=True),dict(speed=1),dict(target="other"),dict(seconds=90)):
+        for extra in (dict(limit=-1),dict(limit=256),dict(limit=1.5),dict(limit=True),dict(speed=1),dict(target="other"),dict(seconds=90)):
             with self.assertRaises(ValueError):
                 pair.request(dict(data,**extra))
         with patch("pandora.paired_roll.run",simulated):
@@ -51,11 +78,18 @@ class Controls(unittest.TestCase):
                     page.goto("http://"+server.host+"/pair")
                     page.wait_for_selector(".start:enabled")
                     self.assertLessEqual(page.evaluate("document.body.scrollWidth"),width)
-                    page.select_option("#limit","7")
+                    page.locator("#limit").fill("7")
                     self.assertEqual(page.locator("#seconds").count(),0)
                     page.click('.start[data-target="'+target+'"]')
                     page.get_by_text("Peak 7").first.wait_for()
                     if target=="both":
+                        page.locator("#limit").fill("255")
+                        page.get_by_text("Motor 255",exact=True).first.wait_for()
+                        page.locator("#limit").fill("0")
+                        page.get_by_text("Motor 0",exact=True).first.wait_for()
+                        self.assertTrue(server.remote.pair.active)
+                        self.assertGreater(len(server.remote.pair.snapshot()["readings"]["yin"]["path"]),1)
+                        self.assertLessEqual(page.evaluate("document.body.scrollWidth"),width)
                         page.wait_for_timeout(1750)
                         page.click('.stop[data-target="yin"]')
                         page.wait_for_timeout(120)

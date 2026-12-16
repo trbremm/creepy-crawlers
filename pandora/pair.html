@@ -4,16 +4,24 @@
 <title>Yin + Yang · Pandora</title>
 <link rel="stylesheet" href="/original.css"><script defer src="/pyro.js"></script><script defer src="/pair.js"></script>
 <style>
-main{max-width:900px}header{margin-bottom:18px}button{min-height:46px;touch-action:manipulation}
+main{max-width:1080px}header{margin-bottom:18px}button{min-height:46px;touch-action:manipulation}
 button:disabled{opacity:.42;cursor:default}#bar{position:sticky;top:0;background:#f7f4ed;padding:10px 0;z-index:2}
 .keys,.options,.bodies{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #state{min-height:28px;display:block;font:20px Georgia;margin-bottom:8px}
-.options{margin:12px 0 20px}select{width:100%}
+.options{margin:8px 0 16px;align-items:center;grid-template-columns:2fr 1fr}
+#limit{width:100%;margin:0;height:34px;accent-color:#934119;cursor:pointer}
+#cap{font:22px Georgia;color:#352a20;letter-spacing:0}
+.plot{position:relative;margin:10px 0;border-radius:12px;overflow:hidden;background:#f6eddc}
+.stats{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums}
+.stats div{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 12px;background:#fffcf1e8;font-size:14px}
+.stats b{font-size:17px;font-weight:600}
+#runMode{font-size:14px}
+@media(max-width:600px){main .options{grid-template-columns:1fr;gap:0}#runMode{margin:0}.stats div{padding:5px;font-size:11px}.stats b{font-size:12px}.plot canvas{aspect-ratio:3/4}}
 .start{background:#245d52;color:white}.stop{color:#982f16;border-color:#bc785c}
 #bar button{font-size:18px}#all{background:#9e3519;color:white}
 h2{font:36px Georgia;margin:0}article{padding:18px;min-width:0}article a{font-size:17px}
 output{display:block;font-variant-numeric:tabular-nums}
-canvas{margin:12px auto;width:100%;max-width:305px}
+canvas{width:100%;aspect-ratio:5/4}
 .details{font-size:14px;min-height:48px;margin:10px 0}
 @media(max-width:600px){article{padding:9px}.bodies,.options,.keys{gap:7px}article .keys{grid-template-columns:1fr}h2{font-size:27px}small{font-size:10px}#state{font-size:17px}header{margin-bottom:10px}.details{font-size:13px;min-height:64px}article a{font-size:14px}}
 </style></head>
@@ -23,10 +31,12 @@ canvas{margin:12px auto;width:100%;max-width:305px}
 <div id="bar"><output id="state" role="status">Connecting to Pandora…</output>
 <div class="keys"><button class="start" data-target="both" disabled>Start both</button><button class="stop" id="all" data-target="both">Stop both</button></div></div>
 <div class="options">
-<label>Motor cap · out of 255<select id="limit"></select></label>
+<div><div class="head"><label for="limit">Motor cap · both balls</label><output id="cap" for="limit">10 / 255</output></div>
+<input type="range" min="0" max="255" step="1" value="10" id="limit" disabled></div>
 <p id="runMode">Checking server…</p>
 </div>
 <div class="bodies"></div>
-<footer>Each brain chooses its heading and effort. The dials show the last commanded heading in each ball’s own frame and the measured speed in cm/s.</footer>
+<footer>Release the slider to change the maximum motor command. Zero pauses drive while the brains keep running. Each brain chooses how much of the range to use.</footer>
+<footer>Each trail estimates motion from measured velocity in its own frame. Forward is up. The arrow shows the commanded heading. Paths drift and omit long gaps.</footer>
 <footer id="runHelp" hidden>Pandora keeps running when you close the page or lock your phone. Reopen this console to stop either ball or both.</footer>
 </main></body></html>
