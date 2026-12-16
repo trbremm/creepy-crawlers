@@ -18,6 +18,9 @@ class Regulate:
         self.gain = np.full(len(self.axis),{"low":.8,"high":1.2}.get(arm,1.))
         self.surprise = np.zeros_like(self.gain)
 
+    def modulate(self, rate):
+        return rate
+
     def learn(self, start, end, rested):
         links = self.gate.links
         residual = (self.axis @ rested)**2
@@ -32,6 +35,7 @@ class Regulate:
         rate = .06+.30*np.abs(pulse)
         if self.arm=="ordinary":
             rate.fill(.12)
+        rate = self.modulate(rate)
         self.memory *= .999
         self.memory[0] += self.key[:,None]*(rate*error)
         trace = dict(rate=rate.tolist(),gain=self.gain.tolist(),response=response.tolist())

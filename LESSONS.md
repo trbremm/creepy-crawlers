@@ -84,6 +84,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L217** Seed 913 chose the old useful booth under familiar pressure but failed to select the recent one. **Do:** require both mappings before crediting recovery, then subtract the decayed old writes. ([return](frankenbolt-return/README.md)) · fires on: `volumes/recurrence.py` `pandora/recurrence.py` `~recurring circumstances|dormant memory`
 - **L216** A second harmonic explained about 94% of spatial gain variation but shifting it for one write flipped only 1/3,444 next choices. **Do:** test phase at the receiver and check which harmonics the sensor already supplies. ([regulation](frankenbolt-regulation/README.md)) · fires on: `volumes/regulation.py` `pandora/regulation.py` `~harmonic overlap|moire`
 - **L215** One history accounted for all 18 extra useful inspections with local rates. **Do:** find the first differing choice and measure perturbation growth under load before crediting criticality. ([stress flow](frankenbolt-stress-flow/README.md)) · fires on: `volumes/stress_flow.py` `pandora/stress_flow.py` `~stress modulation|criticality flow`
 - **L214** Buying useful clues survived removal of the progress signal. **Do:** compare ordinary contact learning and split choices by individual after reversal. ([inspection](frankenbolt-reinforcers/README.md)) · fires on: `volumes/reinforcers.py` `pandora/reinforcers.py` `~information seeking|reinforcer`

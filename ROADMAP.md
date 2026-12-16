@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [When an old pressure returns](frankenbolt-return/README.md). Two histories recovered both booth mappings with temporal modulation. One passed under all five rules. Combined and scrambled phases tied.
+
 2026-12-16 · [Regulating transmission](frankenbolt-regulation/README.md). Local feedback brought three starting gains close together. Rotating a dominant harmonic for one write flipped a single next inspection.
 
 2026-12-16 · [Stress and plasticity](frankenbolt-stress-flow/README.md). Direct stress modulation sustained inspection before reversal. Ordinary learning recovered better. One history accounted for the difference between unit flow and spatial averaging.

@@ -1,0 +1,8 @@
+## 2026-12-16 19:00 — Can an old inspection memory return after a reversal
+
+<!-- Lookup for this title (python lookup.py <words> for more):
+  lesson L214 Buying useful clues survived removal of the progress signal. **Do:** compare ordinary contact learning and split choices by individual after reversal. ([inspection])
+Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
+
+Prediction before training. Can a near return to the first background pressure restore the old inspection preference on the first choice, after the booths reverse and 144 intervening visits? Expect combined spatial and temporal modulation to beat both scrambled phase and plain regulation. L214 requires an ordinary comparison, L215 and L216 suggest splitting histories and intervening on the measured readout. Lookup found no exact shelf part. Reuse the oriented key, regulated strip and temporal beat idea from Aster. Counterbalance booth mapping and background sign. Delay inspection feedback three visits. Test both booths under matched noise before new feedback. Count a strict recovery only if the useful booth wins in both contexts, buying the useful clue and skipping the sham in each, and subtracting old writes destroys the old pair. Compare exact, nearby and unrelated pressure. A plain recovery would argue against requiring interference. Exploratory simulated strip.
+Result. The [five-arm study](../../frankenbolt-return/README.md) gave strict passes on the first fluctuation for 916 in all arms and 906 in temporal alone. Combined and scrambled tied at 26/128 matched probes. All successes started with booth zero useful. Cross mapping within seed next. A correct old response without a correct recent one would have credited 913 incorrectly.
