@@ -60,6 +60,8 @@ Wanting to go somewhere and wanting to go at all are one quantity: the direction
 
 Experience can outweigh the inborn pull within seconds, then fades back to it with the trace's own time constant. The inborn heading is the place the empty mind returns to, and the law gives Mendel a way to choose it on purpose.
 
+The owner reads this locked angle as a feature, not a bug (2026-12-16): the critters already showed it as a favourite route around a wall, and two mirrored lobes tame it in [frankenbolt-lobes](../frankenbolt-lobes/README.md) by letting two pulls cancel (each lobe at 10 mm/s, the ball at 0.4 mm/s, the same quiet as the balanced bodies here).
+
 ## Reproduce
 
 ```
