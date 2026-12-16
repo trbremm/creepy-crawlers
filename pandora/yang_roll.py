@@ -15,12 +15,12 @@ class RollGate(Gate):
 
 def explore(toy, trace, *, connection=None, live=lambda:True, limit=LIMIT, seconds=1.8, report=None, link=None):
     gate = RollGate()
-    gate.motor_limit = min(LIMIT, limit)
+    gate.motor_limit = hw.roll_limit(limit)
     if seconds is None:
         gate.gap_limit = gate.deadline = gate.distance_limit = float("inf")
     else:
         gate.deadline = seconds + .7
-    args = SimpleNamespace(mode="controller", heading_zero=0., gain=GAIN, seconds=gate.deadline+2.3)
+    args = SimpleNamespace(mode="controller", heading_zero=0., gain=GAIN, roll_cap=gate.motor_limit, seconds=gate.deadline+2.3)
     with session(toy.address, link=link) as sense:
         latest = None
 
@@ -39,6 +39,7 @@ def explore(toy, trace, *, connection=None, live=lambda:True, limit=LIMIT, secon
             return latest
 
         def allow(sample, frame):
+            args.roll_cap = gate.motor_limit = hw.roll_limit(limit)
             if not live():
                 gate.halt = "cancelled"
             return gate.apply(sample, frame, latest)
