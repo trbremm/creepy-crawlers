@@ -71,3 +71,8 @@ There are two edges, not one. The first is the clock: a delayed push-back that i
 So the one law grows one term: silence keeps a dent when resting load + the clock's uneven load swing stays under the bar, and the clock is absent when lag < tau_c. Heading, dents, Aster's buzz/lock and the forgetting rhythm all come from the same linear tissue plus one delayed loop.
 
 Next: predict the uneven swing from the law (where saturation breaks the symmetry) instead of measuring it; and ask whether a clock below the erasing edge is useful (a heartbeat that does not erase memory).
+
+## Pandora friction (directive: use Pandora, report friction)
+
+- A new Pandora module fails `pandora.test_anatomy` until it is listed by hand in `pandora/anatomy.py` (one long line of file names). Nothing at write time says so; CI found it. A `python -m pandora anatomy --add FILE GROUP` helper, or the test's message naming the line to edit, would save the round trip.
+- The seam worker (`pandora.seam_births.worker`) is the only door to Aster's live stack, and it needs a fresh start (`saved=None`) because a state without `aster` throws. Cuts are untyped `**kwargs`: a misspelt cut silently does nothing. A list of cuts per core would help.
