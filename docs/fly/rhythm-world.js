@@ -3,8 +3,8 @@
 window.makeLampFlight = function () {
   const {Fly,Brain,DT,heading,mv,ommatidia,makeSensor,makeCadence,makePilot}=window.RhythmFlight;
   const lamps = [[.115,.167,.2],[.115,-.167,.2]];
-  const s = {lamps, mode:'A', gap:65, speed:.35};
-  let sensor, pilot, board, command, parity, next, active;
+  const s = {lamps, mode:'A', gap:65, speed:.35, forget:false};
+  let sensor, pilot, board, command, parity, next, active, cadence, lit;
   function launch() {
     s.fly = new Fly([-.105,0,.2],0);
     board = new Brain(1,'part','1',false,'off');
@@ -14,7 +14,9 @@ window.makeLampFlight = function () {
     board.eH = board.eV = {step:()=>[0,0]};
     command = s.fly.u;
     pilot = makePilot();
-    sensor = makeSensor({makeCadence});
+    // The sensor reads the rhythm through `cadence`, so a switch can hand it a blank memory.
+    sensor = makeSensor({makeCadence:()=>{cadence=makeCadence(); return a=>cadence(a);}});
+    lit = -1;
     parity = 0;
     next = 25;
     active = -1;
@@ -29,6 +31,9 @@ window.makeLampFlight = function () {
     const f=s.fly, t=s.ms;
     if (t===next) {
       active = {A:0,B:1,split:parity,dark:-1}[s.mode];
+      // Forget switch: when a different lamp takes over (not while taking turns), start a blank rhythm memory.
+      if (s.forget && s.mode!=='split' && active>=0 && lit>=0 && active!==lit) cadence=makeCadence();
+      if (active>=0) lit=active;
       if (active>=0) {
         s.last[active]=t;
         s.flashes.push([t,active]);

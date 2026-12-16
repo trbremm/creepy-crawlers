@@ -2,7 +2,7 @@
 
 <!-- Lookup for this title (python lookup.py <words> for more):
   lesson L17 Judge an ES fine-tune in the world the part will live in: the fin passed its course judge and lost in the pond. **Do:** score ES on the live world with the real senses and lags. ([field fin])
-  reflex L223 (you changed choosing/hive.json) A judge with noise σ keeps τ/√(τ²+σ²) of its contenders' spread τ, so good search makes choice a coin; a gap that grows with more evidence is individuality, not noise (each memory 
+  reflex L223 (you changed choosing/hive.json) A judge with noise σ keeps τ/√(τ²+σ²) of its contenders' spread τ, so good search makes choice a coin; a gap that grows with more evidence is individuality, not noise (each memory
 Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
 

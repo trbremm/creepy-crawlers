@@ -52,7 +52,8 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 <button data-mode="A" aria-pressed="true">Lamp A</button><button data-mode="B" aria-pressed="false">Lamp B</button>
 <button data-mode="split" aria-pressed="false">Take turns</button><button data-mode="dark" aria-pressed="false">Dark</button>
 </div>
-<small>Switch lamps during a chase. The clock keeps going.</small></fieldset>
+<small>Switch lamps during a chase. The clock keeps going.</small>
+<label class="row"><input type="checkbox" id="forget"> Forget the rhythm when the other lamp takes over</label></fieldset>
 <p><b>Drag either lamp</b> or tap the wood to move the nearer one. A new flight starts after a catch.</p>
 <label for="gap"><b>Time between flashes</b> &nbsp; <output id="timing">65 / 135 ms</output></label>
 <input id="gap" type="range" min="35" max="100" step="1" value="65">
@@ -62,6 +63,7 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 <h2>Two lamps, one memory</h2>
 <p>Choose <b>Take turns</b>. Each lamp blinks every 200 ms. Together they can make the uneven rhythm the fly follows. The little scratches below the flight show the flashes from each lamp. The arrow shows the direction the eyes are asking for.</p>
 <p>The fly keeps one history of flashes. A separate reader points to the latest change in brightness. When the second lamp takes over, it can use the rhythm the first one earned.</p>
+<p>Tick <b>Forget the rhythm</b> and switch lamps mid-chase. The fly now stalls for about a third of a second while its memory hears three new gaps, then turns. In a check on 12 new lamp layouts and timings with three readers and three bodies, the second lamp took over in 108 of 108 flights. Forgetting at the switch made every one of them later, by 0.30 to 0.43 s. When the second lamp kept the beat in the wrong order (short, short, long, long) the fly reached it in 0 of 108. <a href="../journal/#two-lamp">Journal</a>.</p>
 <h2>What is flying?</h2>
 <p>This is a top view of the <a href="index.html#rhythm-handoff">rhythm fly</a>. Its twelve eye columns see the lamps from its moving body. Frozen parts detect flashes, read the rhythm and estimate direction. A handwritten pilot passes the request to five trained adders that control the wings.</p>
 <p>We draw the insect larger than life. The two lights sit at the same height. A pass within 3.5 cm of either one ends the flight, even if the light is out.</p>

@@ -8,6 +8,7 @@ The plastic seams of [frankenbolt-seams](../frankenbolt-seams/README.md) and [fr
 |---|---|---|
 | How long does a dent last? | Forever in silence: all familiarity fades at one rate (3 s), so the contrast shrinks without changing sign | 0 flips in 10 min, 8 directions × 3 births, both genomes |
 | Resistance genome in silence | Safe while the resting load stays under L_c = 0.0474 (closed form); it sits at 0.0467 | lowest resistance seen 0.0472 |
+| A safer floor | `mendel/safe_resistance.py` sets the fatigue floor from the formula (0.0535, bar 1.25 × the worst resting load): margin 26% instead of 1%, reversal kept | 0 flips in silence; reverse pushes reset 111 seams (was 135), something in 24/24 histories ([log](../log/2026-12-16/2145-a-resistance-floor-chosen-by-the-dent-formula.md)) |
 | What reverses one? | A push across it, not back along it | across: resets 24/24; same direction 0/12; straight back 1-4 seams on 3 of 4 axes; theory right on "any or none" 279/288 |
 | How many memories? | 107 bits stored, one direction read (the motor heading), about one push deep | 360 pushes → 171 maps, 158 headings, heading = push + 179.5°; an earlier push is 0.06 above chance one push later (3 lives) |
 
