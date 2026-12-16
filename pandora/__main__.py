@@ -167,6 +167,10 @@ def main():
         from agent_shelf.communication.runner import main as communication_main
         return communication_main(opts)
     bolt_tests = ("shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread","aster","aster_glands","aster_timing","aster_resonance","aster_survival","aster_turtles","aster_turtles_port","aster_planes","aster_receptors","aster_chart","aster_atlas","prism","prism_ir","prism_arena","partner_link","voice","voice_port")
+    if opts.action == "grow" and not opts.reference and not opts.body and not opts.test and re.search(r"\b(kraken|octopus|octopi|cephalopods?)\b", opts.request, re.I):
+        from . import kraken
+        print(json.dumps(kraken.grow(opts.request, opts.out), indent=2))
+        return 0
     if opts.action == "grow" and (opts.body == "Frankenbolt" or opts.test in bolt_tests):
         if (opts.body != "Frankenbolt" or opts.test not in bolt_tests or (opts.reference and opts.test != "lobes")
                 or opts.from_need is not None or opts.intake_only):
@@ -213,6 +217,12 @@ def main():
             if opts.goal is not None and recorded["request"] != opts.goal:
                 p.error("Different goal")
             print(json.dumps(route.verify(opts.folder), indent=2))
+            return 0
+        if recorded.get("operation") == "pandora/kraken.py":
+            from . import kraken
+            if opts.goal is not None and recorded["request"] != opts.goal:
+                p.error("Different goal")
+            print(json.dumps(kraken.verify(opts.folder), indent=2))
             return 0
         if recorded.get("operation") == "pandora/strain.py":
             from . import strain
