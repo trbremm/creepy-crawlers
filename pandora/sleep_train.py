@@ -33,12 +33,17 @@ def board_checked():
     return board, {l["course"]["seed"]:l for l in lives if l["course"]["arm"]=="time"}
 
 
-def train(folder, founders=FOUNDERS):
+def train(folder, founders=FOUNDERS, recipe=None):
     import torch
     torch.set_num_threads(1)
     torch.set_grad_enabled(False)
     disconnect()
     board, originals = board_checked()
+    if recipe is not None:
+        from mendel.disagreement import grow
+        from volumes.disagreement import Witness
+        developed = grow(recipe)
+        assert {k:v for k,v in developed.items() if k!="quiet"}==board
     rows, readers, plans = [], [], []
     with tempfile.TemporaryDirectory() as temp:
         for parent in dock_rows(board,Path(temp),False,founders):
@@ -50,7 +55,8 @@ def train(folder, founders=FOUNDERS):
                     plan = [(1-j if j<2 else j,*rest) for j,*rest in plan]
                 rows.append((b,g,c))
                 plans.append(plan)
-                readers.append(Recurrence(g,"time"))
+                readers.append(Recurrence(g,"time") if recipe is None else
+                               Witness(g,developed["quiet"]["dispute"]))
     texture = Texture([c["seed"] for _,_,c in rows])
     transit = np.zeros((len(rows),DELAY,2,2))
     for i in range(288):
@@ -72,7 +78,7 @@ def train(folder, founders=FOUNDERS):
             if seed in originals and not c["swap"]:
                 ref = originals[seed]["training"][i]
                 assert e["request"] == ref["request"] and fields == ref["fields"], (seed,i)
-            if i in (239,287):
+            if i==287 or (i==239 and recipe is None):
                 np.savez_compressed(folder/f"{seed}_{c['swap']}_{i+1}.npz",
                     course=json.dumps(c),rng=json.dumps(g.rng.bit_generator.state),
                     stationary=g.stationary,**{k:getattr(r,k) for k in r.state})
