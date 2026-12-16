@@ -1,5 +1,8 @@
 # Volumetric networks: handoff
 
+Start with the [project purpose and six foundational principles](PRINCIPLES.md).
+Keep a path from the behaviour of the whole organism back to a testable change in a part.
+
 For creature behavior, follow the [creature workflow](pandora/CREATURES.md)
 by default. The [foundational rule](AGENTS.md#foundational-rule-for-creature-intelligence)
 uses the [Pandora pipeline](pandora/PIPELINE.md). Pandora receives wants

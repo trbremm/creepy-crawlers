@@ -1,5 +1,7 @@
 # Starting research in Creepy Crawlers
 
+Read [what we are trying to build](PRINCIPLES.md) first. The principles guide how to investigate. The recommendations below change with the evidence.
+
 **Local lab snapshot · 16 December 2026 · through the Horizon simultaneous thought experiment.** This guide covers the research consolidated on this branch. Check [recent decisions](ROADMAP.md) and newer [lab entries](log/) before treating a result as current. Follow [AGENTS.md](AGENTS.md) for the applicable workflow.
 
 **Start with the distinction the next part must recover.** A pattern can survive while the receiver loses its sign, its address or its moment of usefulness. In the design experiments a good candidate could survive and still go unchosen. Measure both sides of that boundary.

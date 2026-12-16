@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+The [foundational principles](PRINCIPLES.md) describe what should survive changes in architecture, research direction and experimental results.
+
 2026-12-16 · [Cross-thread findings](log/2026-12-16/1528-what-survives-and-what-gets-chosen.md). Oriented memory protected taught sequences. Recursive search found strong candidates that the judge often missed. Compare the options available with the choices made, and test whether remembering the concrete edits helps.
 
 2026-12-16 · [Frankenbolt Horizon design](frankenbolt-horizon/README.md). The founder's delayed spatial support has three groups at minimum reach. Test whether predictions can open a useful route for later correction before scaling to eight temporal bands. Geometry checked, scaled behaviour untested.
