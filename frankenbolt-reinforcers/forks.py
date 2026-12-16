@@ -8,7 +8,10 @@ import numpy as np
 root = Path(__file__).resolve().parent
 sys.path.insert(0,str(root.parent))
 from volumes.glands import Glands
-if sys.argv[1:]==["--stress-flow"]:
+if sys.argv[1:]==["--regulation"]:
+    from volumes.regulation import Regulate as Inspect
+    root = root.parent/"frankenbolt-regulation"
+elif sys.argv[1:]==["--stress-flow"]:
     from volumes.stress_flow import Stress as Inspect
     root = root.parent/"frankenbolt-stress-flow"
 else:

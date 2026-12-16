@@ -1,0 +1,8 @@
+## 2026-12-16 18:22 — Can local feedback regulate criticality during inspection
+
+<!-- Lookup for this title (python lookup.py <words> for more):
+  lesson L215 One history accounted for all 18 extra useful inspections with local rates. **Do:** find the first differing choice and measure perturbation growth under load before crediting criticality. ([stre
+Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
+
+Prediction. Give each site local feedback from its own six-step sensitivity, with unresolved stress and persistent forecast error increasing openness and successful relief stabilizing tissue. Start at .8, 1 and 1.2. If the three finish closer in gain and driven response than frozen starts, the loop regulates this measurement. Reject a behavioural advantage if ordinary or unit learning recovers as well. Following L215, perturb identical inputs and split by seed. Reuse the stress strip and the harmonic overlap study's phase intervention. Lookup found no exact shelf part. Squaring direction already supplies order two. Test if gained sensitivity also contains it, then rotate just that fitted component. This is a live strip experiment with separate offline probes.
+Result. The [regulated strip](../../frankenbolt-regulation/README.md) converged in mean gain to 1.132–1.140 but remained above unit response on matched probes. Ordinary learning had the widest final gap. The second harmonic dominated gain variation. Turning it for one memory write changed 1/3,444 next choices, seed 906 at visit 249. Try sustained phase shifts before attributing behaviour to interference.

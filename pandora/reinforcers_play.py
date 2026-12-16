@@ -31,6 +31,7 @@ def play(arm, reader_type=Inspect):
             print("Use 4 to 144 visits in multiples of four.")
             continue
         paid,correct,cost = 0,0,0.
+        responses = []
         for _ in range(n//4):
             for k in rng.permutation(4):
                 full = kind=="steady" or bool(k%2)
@@ -42,11 +43,15 @@ def play(arm, reader_type=Inspect):
                 start,before,mid,end = (np.array(e[k]) for k in ("start","before","immediate","final"))
                 rested = recover(before,mid,end,loss-after,False,False)
                 g.settle(before,mid,end,after,rested)
-                reader.learn(start,end,rested)
+                trace = reader.learn(start,end,rested)
+                if isinstance(trace,dict) and "response" in trace:
+                    responses.append(float(np.sqrt(np.mean(np.square(trace["response"])))))
                 paid += e["inspect"]
                 correct += int(bool(e["delivered"])==full)
                 cost += float(rested@rested)
         print(f"Inspected {paid}/{n}, correct dock actions {correct}/{n}, mean cost {cost/n:.4f}")
+        if responses:
+            print(f"Next mean gain {reader.gain.mean():.3f}, mean sensitivity this block {np.mean(responses):.3f}")
 
 
 if __name__=="__main__":

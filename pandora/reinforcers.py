@@ -75,7 +75,9 @@ def worker(temp,resume,*,stress=False):
     torch.set_num_threads(1)
     torch.set_grad_enabled(False)
     from volumes.endurance import Texture
-    if stress:
+    if stress=='regulation':
+        from volumes.regulation import Regulate as Inspect, ARMS
+    elif stress:
         from volumes.stress_flow import Stress as Inspect, ARMS
     else:
         from volumes.reinforcers import Inspect, ARMS
