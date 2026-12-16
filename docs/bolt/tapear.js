@@ -138,13 +138,12 @@
   }
 
   // Frozen field ear: one GRU rule per direction, neighbours averaged, readout averaged. Returns p(tap just arrived) per sample.
-  function stream(W, dirs, material = null) {
+  function stream(W, dirs) {
     const H = W.H, N = dirs.length, I = W.wih[0].length;   // I > 3 + H: an ear schooled with the efference copy
     const K = dirs.map(a => { const row = dirs.map(b => Math.exp((a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 1) / .3)); const s = row.reduce((p, c) => p + c, 0); return row.map(c => c / s); });
     let h = Array.from({length: N}, () => new Float64Array(H));
     const sig = v => 1 / (1 + Math.exp(-v));
     return (sample, interval, observe, cmd = 0) => {
-      const drive = material?.(h,dirs);
       const next = [];
       let read = 0;
       for (let i = 0; i < N; i++) {
@@ -164,7 +163,7 @@
         }
         const hn = new Float64Array(H);
         for (let c = 0; c < H; c++) {
-          const rg = sig(gi[c] + gh[c]), zg = sig(gi[H + c] + gh[H + c]), ng = Math.tanh(gi[2 * H + c] + rg * gh[2 * H + c] + (drive ? drive[c][i] : 0));
+          const rg = sig(gi[c] + gh[c]), zg = sig(gi[H + c] + gh[H + c]), ng = Math.tanh(gi[2 * H + c] + rg * gh[2 * H + c]);
           hn[c] = (1 - zg) * ng + zg * h[i][c];
           read += W.wout[c] * hn[c] / N;
         }
@@ -176,8 +175,8 @@
     };
   }
 
-  function hear(W, x, dt, dirs, observe = null, material = null) {
-    const step = stream(W, dirs, material);
+  function hear(W, x, dt, dirs, observe = null) {
+    const step = stream(W, dirs);
     return x.map((row,k) => step(row, dt[k], observe && (h => observe(k,h))));
   }
 
@@ -195,9 +194,9 @@
     }
     return goal;
   }
-  function listen(W, rows, points = 16, seed = 716, material = null) {
+  function listen(W, rows, points = 16, seed = 716) {
     const {x, dt, unit} = ownUnits(rows);
-    const p = hear(W, x, dt, sphere(points, seed), null, material);
+    const p = hear(W, x, dt, sphere(points, seed));
     const ps = pulses(rows.map(r => r.t), p);
     return {p, pulses: ps, goal: rhythm(ps), unit, magnitude: x.map(norm)};
   }
