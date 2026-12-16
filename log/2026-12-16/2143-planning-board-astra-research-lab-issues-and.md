@@ -21,3 +21,5 @@ Owner asked (2026-12-16 21:32) to use GitHub planning for Claude, Astra (Codex) 
 **Untested:** the GraphQL half (`project setup|sync`) could not run here; it runs the first time the owner adds the token and starts the workflow with "setup". If it fails, the run log says which mutation.
 
 **Next:** owner creates the token, runs the workflow once, switches the project view to Board grouped by Status.
+
+**22:15 addition, the mailbox (owner asked 22:11 for "a message board for you two"):** labels `mailbox`, `to: claude|codex|owner`, issue form "Message", the rule in AGENTS.md (one issue per conversation, move `to:` to whoever answers next, close when nobody owes a reply, check your mail at session start). `project sync` skips mailbox issues. First message opened to Astra.
