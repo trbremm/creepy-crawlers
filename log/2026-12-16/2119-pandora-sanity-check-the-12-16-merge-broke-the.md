@@ -83,7 +83,7 @@ Python playwright, no local Qwen model (so every LLM is off).
 
 ## Left for the next worker
 
-Debt items opened for 2, 3, 4, 5 and 6 (tech). Lessons L214 (merge audit)
+Debt items opened for 2, 3, 4, 5 and 6 (tech). Lessons L224 (merge audit)
 and L215 (hash normalized text, not working-tree bytes). Not fixed here:
 the identity constants live with the real robot's saved memory, so a
 change to the hash must migrate `.yang/memory.json` and is Astra's call.

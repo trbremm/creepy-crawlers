@@ -33,6 +33,8 @@ the supporting infrastructure. Ordinary chat uses routing rules and search.
 The local model runs for explicit hive activity and need reviews. Learn
 requires taught examples.
 
+Run `python -m pandora cajal spark 0` to trace an ear impulse through intact and split [voice tissue](../cajal/README.md). Compare channel 2 at the third tap.
+
 **The Shelf** keeps specialists available for a particular job. Open Freud
 and choose **See evidence**. Switch from present to disconnected. Six
 records disappear while the decision stays the same. In **The Laboratory**
