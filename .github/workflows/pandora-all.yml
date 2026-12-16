@@ -1,0 +1,41 @@
+name: Pandora (every test module)
+# Runs every pandora/test_*.py in its own process on every pull request.
+# The Pandora workflow runs a fixed subset behind a path filter; on 12-16 a merge
+# broke the T1 genome chain and the tissue runtime while that subset stayed green
+# (L214, log/2026-12-16/2119-pandora-sanity-check-the-12-16-merge-broke-the.md).
+# Not part of the merge gate unless the owner adds it.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pandora-all:
+    name: pandora-all
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy mujoco==3.3.7 playwright
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m playwright install --with-deps chromium
+      - name: Every Pandora test module, one process each
+        shell: bash
+        run: |
+          failed=()
+          for f in pandora/test_*.py; do
+            m="pandora.$(basename "$f" .py)"
+            echo "::group::$m"
+            if ! python -B -m unittest "$m"; then failed+=("$m"); fi
+            echo "::endgroup::"
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            echo "Failed modules: ${failed[*]}"
+            exit 1
+          fi
