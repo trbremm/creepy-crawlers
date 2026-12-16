@@ -44,3 +44,9 @@ The edge was not the productive place. Fixed gain 1.5 sits at the quiet edge by 
 - Own branching of the fixed volume: exp(Lyapunov) quiet 0.987 / 0.990 / 0.994; memory r² ≥ 0.97 for the last 4 bits, through 0.5 at delay 9 at every size; total 11.3 / 12.2 / 11.7 bits. The horizon is a property of the local rule, not of size or of a chosen harmonic.
 
 Next if the owner wants it: (1) make the harmonics *grow from* the volume (gain modulated by its own slow modes, so frequencies are measured, not chosen); (2) test the horizon as the ratio: does changing neighbours (k) or gain move the 9-bit horizon, and do ladders whose finest time level matches it behave differently; (3) give the moiré a job a steady gain cannot do (two inputs at different loudness in two regions).
+
+## Merge notes
+
+- Main moved Pandora's route list into `pandora/routes.py`; chorus and chorus_ladder are registered there (kind Frankenbolt, as the other material studies).
+- `verify` without `OMP_NUM_THREADS=1` failed exact equality (multithreaded BLAS changes the readers' last digits); both routes now compare with a 1e-6 relative tolerance and replay passes either way.
+- Lesson id L232 collided with another branch; the integrated lesson is L233.
