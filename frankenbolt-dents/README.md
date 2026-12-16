@@ -13,6 +13,10 @@ The plastic seams of [frankenbolt-seams](../frankenbolt-seams/README.md) and [fr
 
 Births differ by 10⁻⁶ and gave identical seams, so counts are of histories, repeated three times.
 
+## Can another brain read the same signs?
+
+[Transfer replay](../log/2026-12-16/2239-heading-transfer.md) connects the latch to the [newborn heading law](../frankenbolt-heading/README.md). On one simulated body, copying the signs reproduced the quiet command within 1.29° across 24 pushes. Swapping the motor part's activity revealed a smaller history effect at the next tick. Run `python frankenbolt-dents/transfer.py` from the root.
+
 ## Files
 
 - `theory.py`: the linear model, contrast matrix, steady latch cascade (`write_map`), bounds. `python frankenbolt-dents/theory.py`.
