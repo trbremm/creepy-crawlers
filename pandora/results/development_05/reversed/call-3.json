@@ -1,0 +1,7 @@
+{
+  "role": "Choose a component to produce these outputs when an event pulse is followed by silence.",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. blue raises a request. amber resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": null, \"need\": \"target zero mismatches\", \"predictions\": {\"amber\": [false, false], \"blue\": [false, true]}, \"available\": {\"relation\": \"Boolean inversion of bit on this tick\", \"memory\": \"Boolean storage with set and clear inputs, clear takes priority\"}}",
+  "limit": 32,
+  "grammar": "root ::= \"{\\\"part\\\": \\\"relation\\\"}\" | \"{\\\"part\\\": \\\"memory\\\"}\"",
+  "raw": "{\"part\": \"memory\"}"
+}

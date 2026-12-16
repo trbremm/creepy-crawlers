@@ -1,0 +1,16 @@
+{
+  "genes": [
+    {
+      "id": "cell",
+      "part": "memory",
+      "inputs": {
+        "set": "@drive",
+        "clear": "@travel"
+      },
+      "params": {}
+    }
+  ],
+  "outputs": {
+    "pending": "cell.reverse"
+  }
+}

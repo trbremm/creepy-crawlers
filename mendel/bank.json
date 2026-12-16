@@ -1,0 +1,1684 @@
+{
+  "recipes": {
+    "grid-6-16-4-14": {
+      "language": "grating",
+      "letters": {
+        "width": 6,
+        "repeat": 16,
+        "opening": 4,
+        "start": 14
+      },
+      "positives": 48,
+      "records": [
+        {
+          "source": "volumes/results/moire_genome.json#/0",
+          "sha256": "be398eff9fc693b13d40d04b55bb2c784baf4b33b7672c138a4144bce7f3981f",
+          "seed": 11,
+          "period": 16,
+          "arm": "free",
+          "held": {
+            "errors": 0,
+            "first": null,
+            "ties": 0,
+            "min_signed": 384
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/1",
+          "sha256": "e66eded62fb5ef1d2c267d98b7c6a4bd4ca47e96b5e6bb1b17cab8fff68476e8",
+          "seed": 11,
+          "period": 16,
+          "arm": "once",
+          "held": {
+            "errors": 0,
+            "first": null,
+            "ties": 0,
+            "min_signed": 384
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/12",
+          "sha256": "8a7b08918c8adb2587e6e106739a99978cad6c9cd640f38e33cfd0b3e5da78eb",
+          "seed": 47,
+          "period": 16,
+          "arm": "free",
+          "held": {
+            "errors": 0,
+            "first": null,
+            "ties": 0,
+            "min_signed": 384
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/13",
+          "sha256": "20dbd70360b32bdb9710a24b31d1aa47bf6b330ae9c86bb014d3e0aaf017ddb5",
+          "seed": 47,
+          "period": 16,
+          "arm": "once",
+          "held": {
+            "errors": 0,
+            "first": null,
+            "ties": 0,
+            "min_signed": 384
+          }
+        }
+      ]
+    },
+    "grid-8-4-2-0": {
+      "language": "grating",
+      "letters": {
+        "width": 8,
+        "repeat": 4,
+        "opening": 2,
+        "start": 0
+      },
+      "positives": 0,
+      "records": [
+        {
+          "source": "volumes/results/moire_genome.json#/2",
+          "sha256": "39c98fdc2d5b97827fd848f4a780d68e618c50fc627b124939266d41465576d8",
+          "seed": 11,
+          "period": 16,
+          "arm": "half",
+          "held": {
+            "errors": 45,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/5",
+          "sha256": "e7ca83c18d1e7e634109eaebac75f7dedca1368788304186523c41f02de5982f",
+          "seed": 11,
+          "period": 8,
+          "arm": "half",
+          "held": {
+            "errors": 90,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/8",
+          "sha256": "67dcfd93595c7afe222c56dc2c56130685ec88d525f13219d28ba0675d72f6a7",
+          "seed": 29,
+          "period": 16,
+          "arm": "half",
+          "held": {
+            "errors": 45,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/11",
+          "sha256": "384ea76f41811ae0a5c7cac9b1c4e6b74423919053672efd6b31060dfcd3b16c",
+          "seed": 29,
+          "period": 8,
+          "arm": "half",
+          "held": {
+            "errors": 90,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/14",
+          "sha256": "db02fa6002ca45b7f9346e41db51b118f174050f59ad97ea391f8eb8a4cc92a3",
+          "seed": 47,
+          "period": 16,
+          "arm": "half",
+          "held": {
+            "errors": 45,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/17",
+          "sha256": "57c2c00f27d9328fea515c21f70ff4fb86e65be5b466a7d6f64241ff3422b0fa",
+          "seed": 47,
+          "period": 8,
+          "arm": "half",
+          "held": {
+            "errors": 90,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        }
+      ]
+    },
+    "grid-4-4-2-0": {
+      "language": "grating",
+      "letters": {
+        "width": 4,
+        "repeat": 4,
+        "opening": 2,
+        "start": 0
+      },
+      "positives": 0,
+      "records": [
+        {
+          "source": "volumes/results/moire_genome.json#/3",
+          "sha256": "30d39816f5155483a66ad58c96d547cc5912d345453f6d53b4c69da159c4463e",
+          "seed": 11,
+          "period": 8,
+          "arm": "free",
+          "held": {
+            "errors": 90,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/9",
+          "sha256": "47576ae8c7f00d2b8467c687f2c0ca391374aa50b357c8308224c7e6d95b4fe1",
+          "seed": 29,
+          "period": 8,
+          "arm": "free",
+          "held": {
+            "errors": 90,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/15",
+          "sha256": "58a56a82e53178a5245a5ed6bdac07d6764ec92442d9c1b0048cc06a091efeb2",
+          "seed": 47,
+          "period": 8,
+          "arm": "free",
+          "held": {
+            "errors": 90,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 240,
+            "min_signed": 0
+          }
+        }
+      ]
+    },
+    "grid-8-16-7-1": {
+      "language": "grating",
+      "letters": {
+        "width": 8,
+        "repeat": 16,
+        "opening": 7,
+        "start": 1
+      },
+      "positives": 96,
+      "records": [
+        {
+          "source": "volumes/results/moire_genome.json#/4",
+          "sha256": "056d88fc09cfa6d16c40170bb415d3513f143bc9c60c78a78d3a39fff6265334",
+          "seed": 11,
+          "period": 8,
+          "arm": "once",
+          "held": {
+            "errors": 150,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 0,
+            "min_signed": -7312
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/10",
+          "sha256": "93f42c079e9b7f3ea26dfe2b7d21c79c5483387bf4ccc127ba6e4e08a8977772",
+          "seed": 29,
+          "period": 8,
+          "arm": "once",
+          "held": {
+            "errors": 150,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 0,
+            "min_signed": -7312
+          }
+        }
+      ]
+    },
+    "grid-1-16-2-15": {
+      "language": "grating",
+      "letters": {
+        "width": 1,
+        "repeat": 16,
+        "opening": 2,
+        "start": 15
+      },
+      "positives": 32,
+      "records": [
+        {
+          "source": "volumes/results/moire_genome.json#/6",
+          "sha256": "32711dd5858c14dc5d315d94d4580c6c5b47a66e8dd90a3d50e7cf95c4d40b39",
+          "seed": 29,
+          "period": 16,
+          "arm": "free",
+          "held": {
+            "errors": 16,
+            "first": [
+              0,
+              15
+            ],
+            "ties": 0,
+            "min_signed": -60
+          }
+        },
+        {
+          "source": "volumes/results/moire_genome.json#/7",
+          "sha256": "caff8338298f8b48aac73b5e86a0fafdeb8d7237e295e5dc9f665ad86e4b714d",
+          "seed": 29,
+          "period": 16,
+          "arm": "once",
+          "held": {
+            "errors": 16,
+            "first": [
+              0,
+              15
+            ],
+            "ties": 0,
+            "min_signed": -60
+          }
+        }
+      ]
+    },
+    "grid-8-16-7-9": {
+      "language": "grating",
+      "letters": {
+        "width": 8,
+        "repeat": 16,
+        "opening": 7,
+        "start": 9
+      },
+      "positives": 96,
+      "records": [
+        {
+          "source": "volumes/results/moire_genome.json#/16",
+          "sha256": "8abdb8a99cd45895d455e9d28871e12c434ed3d8f2a1100f8e7c037df096bdb4",
+          "seed": 47,
+          "period": 8,
+          "arm": "once",
+          "held": {
+            "errors": 150,
+            "first": [
+              0,
+              0
+            ],
+            "ties": 0,
+            "min_signed": -7312
+          }
+        }
+      ]
+    },
+    "pulse-8": {
+      "language": "pulse",
+      "letters": {
+        "version": 1,
+        "target": 8,
+        "bud": [
+          1,
+          0
+        ],
+        "turns": [
+          1,
+          -1
+        ],
+        "hinges": 2,
+        "signs": [
+          1,
+          -1
+        ],
+        "budget": 16
+      },
+      "records": [
+        {
+          "source": "volumes/results/genome8/genome.json",
+          "layout": "auto",
+          "steps": 7,
+          "flashes": [
+            0,
+            8,
+            16,
+            24,
+            32
+          ],
+          "payload_sha256": "3d087c7768d40e23bab4bd99727b5740326b68c32d3fff5150340202f0da8bd6"
+        },
+        {
+          "source": "volumes/results/metamorphosis8/parent/genome.json",
+          "layout": "toggle",
+          "steps": 10,
+          "flashes": [
+            0,
+            8,
+            16,
+            24,
+            32
+          ],
+          "payload_sha256": "65f3dbca8f51c569062adc4ed71fb8121cac91a5882e2873892c16ba4073f82b"
+        },
+        {
+          "source": "volumes/results/metamorphosis8/child/genome.json",
+          "layout": "signed",
+          "steps": 7,
+          "flashes": [
+            0,
+            8,
+            16,
+            24,
+            32
+          ],
+          "payload_sha256": "3d087c7768d40e23bab4bd99727b5740326b68c32d3fff5150340202f0da8bd6",
+          "parent": "volumes/results/metamorphosis8/parent/genome.json",
+          "evidence": "volumes/results/metamorphosis8/child/selection.json"
+        }
+      ]
+    },
+    "pulse-10": {
+      "language": "pulse",
+      "letters": {
+        "version": 1,
+        "target": 10,
+        "bud": [
+          1,
+          0
+        ],
+        "turns": [
+          1,
+          -1
+        ],
+        "hinges": 2,
+        "signs": [
+          1,
+          -1
+        ],
+        "budget": 16
+      },
+      "records": [
+        {
+          "source": "volumes/results/genome10/genome.json",
+          "layout": "auto",
+          "steps": 10,
+          "flashes": [
+            0,
+            10,
+            20,
+            30,
+            40
+          ],
+          "payload_sha256": "1de66f8a5ebfef2144ba56f6a2e3cea1ed0dcfec949ca2d457c4a27396c83cab"
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "a": "grid-6-16-4-14",
+      "b": "grid-8-4-2-0",
+      "different": [
+        "width",
+        "repeat",
+        "opening",
+        "start"
+      ],
+      "disagree": 48,
+      "shared_edits": {
+        "width": {
+          "1": 128,
+          "2": 122,
+          "3": 128,
+          "4": 62,
+          "5": 128,
+          "7": 128
+        },
+        "repeat": {},
+        "opening": {
+          "1": 0,
+          "3": 256
+        },
+        "start": {
+          "1": 48,
+          "2": 48,
+          "3": 48
+        }
+      }
+    },
+    {
+      "a": "grid-6-16-4-14",
+      "b": "grid-4-4-2-0",
+      "different": [
+        "width",
+        "repeat",
+        "opening",
+        "start"
+      ],
+      "disagree": 48,
+      "shared_edits": {
+        "width": {
+          "1": 128,
+          "2": 122,
+          "3": 128,
+          "5": 128,
+          "7": 128,
+          "8": 0
+        },
+        "repeat": {},
+        "opening": {
+          "1": 0,
+          "3": 256
+        },
+        "start": {
+          "1": 48,
+          "2": 48,
+          "3": 48
+        }
+      }
+    },
+    {
+      "a": "grid-6-16-4-14",
+      "b": "grid-8-16-7-1",
+      "different": [
+        "width",
+        "opening",
+        "start"
+      ],
+      "disagree": 144,
+      "shared_edits": {
+        "width": {
+          "1": 144,
+          "2": 144,
+          "3": 144,
+          "4": 144,
+          "5": 144,
+          "7": 112
+        },
+        "repeat": {},
+        "opening": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "5": 96,
+          "6": 96,
+          "8": 96,
+          "9": 96,
+          "10": 96,
+          "11": 96,
+          "12": 48,
+          "13": 0,
+          "14": 0,
+          "15": 0
+        },
+        "start": {
+          "0": 48,
+          "2": 48,
+          "3": 48,
+          "4": 48,
+          "5": 48,
+          "6": 48,
+          "7": 48,
+          "8": 48,
+          "9": 48,
+          "10": 48,
+          "11": 48,
+          "12": 48,
+          "13": 48,
+          "15": 48
+        }
+      }
+    },
+    {
+      "a": "grid-6-16-4-14",
+      "b": "grid-1-16-2-15",
+      "different": [
+        "width",
+        "opening",
+        "start"
+      ],
+      "disagree": 16,
+      "shared_edits": {
+        "width": {
+          "2": 32,
+          "3": 48,
+          "4": 62,
+          "5": 48,
+          "7": 0,
+          "8": 0
+        },
+        "repeat": {},
+        "opening": {
+          "1": 16,
+          "3": 48,
+          "5": 32,
+          "6": 32,
+          "7": 32,
+          "8": 32,
+          "9": 32,
+          "10": 32,
+          "11": 32,
+          "12": 32,
+          "13": 48,
+          "14": 32,
+          "15": 16
+        },
+        "start": {
+          "0": 32,
+          "1": 32,
+          "2": 32,
+          "3": 32,
+          "4": 32,
+          "5": 32,
+          "6": 32,
+          "7": 32,
+          "8": 32,
+          "9": 32,
+          "10": 32,
+          "11": 32,
+          "12": 32,
+          "13": 32
+        }
+      }
+    },
+    {
+      "a": "grid-6-16-4-14",
+      "b": "grid-8-16-7-9",
+      "different": [
+        "width",
+        "opening",
+        "start"
+      ],
+      "disagree": 112,
+      "shared_edits": {
+        "width": {
+          "1": 112,
+          "2": 112,
+          "3": 112,
+          "4": 112,
+          "5": 112,
+          "7": 112
+        },
+        "repeat": {},
+        "opening": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "5": 96,
+          "6": 160,
+          "8": 160,
+          "9": 160,
+          "10": 160,
+          "11": 96,
+          "12": 48,
+          "13": 0,
+          "14": 0,
+          "15": 0
+        },
+        "start": {
+          "0": 48,
+          "1": 48,
+          "2": 48,
+          "3": 48,
+          "4": 48,
+          "5": 48,
+          "6": 48,
+          "7": 48,
+          "8": 48,
+          "10": 48,
+          "11": 48,
+          "12": 48,
+          "13": 48,
+          "15": 48
+        }
+      }
+    },
+    {
+      "a": "grid-8-4-2-0",
+      "b": "grid-4-4-2-0",
+      "different": [
+        "width"
+      ],
+      "disagree": 0,
+      "shared_edits": {
+        "width": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        },
+        "repeat": {
+          "8": 0,
+          "16": 0
+        },
+        "opening": {
+          "1": 0,
+          "3": 0
+        },
+        "start": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "joint": [
+        {
+          "edit": {
+            "width": 1,
+            "repeat": 8
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 1,
+            "repeat": 16
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 2,
+            "repeat": 8
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 2,
+            "repeat": 16
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 3,
+            "repeat": 8
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 3,
+            "repeat": 16
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 5,
+            "repeat": 8
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 5,
+            "repeat": 16
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 6,
+            "repeat": 8
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 6,
+            "repeat": 16
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 7,
+            "repeat": 8
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 7,
+            "repeat": 16
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 1,
+            "opening": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 1,
+            "opening": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 2,
+            "opening": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 2,
+            "opening": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 3,
+            "opening": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 3,
+            "opening": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 5,
+            "opening": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 5,
+            "opening": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 6,
+            "opening": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 6,
+            "opening": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 7,
+            "opening": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 7,
+            "opening": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 1,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 1,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 1,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 2,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 2,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 2,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 3,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 3,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 3,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 5,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 5,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 5,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 6,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 6,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 6,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 7,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 7,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "width": 7,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "opening": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "opening": 3
+          },
+          "disagree": 64
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "opening": 4
+          },
+          "disagree": 124
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "opening": 5
+          },
+          "disagree": 64
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "opening": 6
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "opening": 7
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 3
+          },
+          "disagree": 32
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 4
+          },
+          "disagree": 62
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 5
+          },
+          "disagree": 46
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 6
+          },
+          "disagree": 14
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 7
+          },
+          "disagree": 14
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 8
+          },
+          "disagree": 8
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 9
+          },
+          "disagree": 18
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 10
+          },
+          "disagree": 18
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 11
+          },
+          "disagree": 50
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 12
+          },
+          "disagree": 66
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 13
+          },
+          "disagree": 32
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 14
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "opening": 15
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "start": 4
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "start": 5
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "start": 6
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 8,
+            "start": 7
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 4
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 5
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 6
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 7
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 8
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 9
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 10
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 11
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 12
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 13
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 14
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "repeat": 16,
+            "start": 15
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "opening": 1,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "opening": 1,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "opening": 1,
+            "start": 3
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "opening": 3,
+            "start": 1
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "opening": 3,
+            "start": 2
+          },
+          "disagree": 0
+        },
+        {
+          "edit": {
+            "opening": 3,
+            "start": 3
+          },
+          "disagree": 0
+        }
+      ]
+    },
+    {
+      "a": "grid-8-4-2-0",
+      "b": "grid-8-16-7-1",
+      "different": [
+        "repeat",
+        "opening",
+        "start"
+      ],
+      "disagree": 96,
+      "shared_edits": {
+        "width": {
+          "1": 144,
+          "2": 142,
+          "3": 144,
+          "4": 110,
+          "5": 140,
+          "6": 138,
+          "7": 140
+        },
+        "repeat": {
+          "8": 256
+        },
+        "opening": {
+          "1": 0,
+          "3": 256
+        },
+        "start": {
+          "2": 96,
+          "3": 96
+        }
+      }
+    },
+    {
+      "a": "grid-8-4-2-0",
+      "b": "grid-1-16-2-15",
+      "different": [
+        "width",
+        "repeat",
+        "start"
+      ],
+      "disagree": 32,
+      "shared_edits": {
+        "width": {
+          "2": 122,
+          "3": 128,
+          "4": 0,
+          "5": 128,
+          "6": 120,
+          "7": 128
+        },
+        "repeat": {},
+        "opening": {
+          "1": 16,
+          "3": 208
+        },
+        "start": {
+          "1": 32,
+          "2": 32,
+          "3": 32
+        }
+      }
+    },
+    {
+      "a": "grid-8-4-2-0",
+      "b": "grid-8-16-7-9",
+      "different": [
+        "repeat",
+        "opening",
+        "start"
+      ],
+      "disagree": 96,
+      "shared_edits": {
+        "width": {
+          "1": 144,
+          "2": 142,
+          "3": 144,
+          "4": 110,
+          "5": 140,
+          "6": 138,
+          "7": 140
+        },
+        "repeat": {},
+        "opening": {
+          "1": 0,
+          "3": 256
+        },
+        "start": {
+          "1": 96,
+          "2": 96,
+          "3": 96
+        }
+      }
+    },
+    {
+      "a": "grid-4-4-2-0",
+      "b": "grid-8-16-7-1",
+      "different": [
+        "width",
+        "repeat",
+        "opening",
+        "start"
+      ],
+      "disagree": 96,
+      "shared_edits": {
+        "width": {
+          "1": 144,
+          "2": 142,
+          "3": 144,
+          "5": 140,
+          "6": 138,
+          "7": 140
+        },
+        "repeat": {
+          "8": 256
+        },
+        "opening": {
+          "1": 0,
+          "3": 256
+        },
+        "start": {
+          "2": 96,
+          "3": 96
+        }
+      }
+    },
+    {
+      "a": "grid-4-4-2-0",
+      "b": "grid-1-16-2-15",
+      "different": [
+        "width",
+        "repeat",
+        "start"
+      ],
+      "disagree": 32,
+      "shared_edits": {
+        "width": {
+          "2": 122,
+          "3": 128,
+          "5": 128,
+          "6": 120,
+          "7": 128,
+          "8": 0
+        },
+        "repeat": {},
+        "opening": {
+          "1": 16,
+          "3": 208
+        },
+        "start": {
+          "1": 32,
+          "2": 32,
+          "3": 32
+        }
+      }
+    },
+    {
+      "a": "grid-4-4-2-0",
+      "b": "grid-8-16-7-9",
+      "different": [
+        "width",
+        "repeat",
+        "opening",
+        "start"
+      ],
+      "disagree": 96,
+      "shared_edits": {
+        "width": {
+          "1": 144,
+          "2": 142,
+          "3": 144,
+          "5": 140,
+          "6": 138,
+          "7": 140
+        },
+        "repeat": {},
+        "opening": {
+          "1": 0,
+          "3": 256
+        },
+        "start": {
+          "1": 96,
+          "2": 96,
+          "3": 96
+        }
+      }
+    },
+    {
+      "a": "grid-8-16-7-1",
+      "b": "grid-1-16-2-15",
+      "different": [
+        "width",
+        "opening",
+        "start"
+      ],
+      "disagree": 128,
+      "shared_edits": {
+        "width": {
+          "2": 140,
+          "3": 128,
+          "4": 110,
+          "5": 112,
+          "6": 110,
+          "7": 112
+        },
+        "repeat": {},
+        "opening": {
+          "1": 16,
+          "3": 48,
+          "4": 64,
+          "5": 64,
+          "6": 64,
+          "8": 64,
+          "9": 64,
+          "10": 64,
+          "11": 64,
+          "12": 64,
+          "13": 48,
+          "14": 32,
+          "15": 16
+        },
+        "start": {
+          "0": 80,
+          "2": 80,
+          "3": 80,
+          "4": 80,
+          "5": 80,
+          "6": 80,
+          "7": 80,
+          "8": 80,
+          "9": 80,
+          "10": 80,
+          "11": 80,
+          "12": 80,
+          "13": 80,
+          "14": 80
+        }
+      }
+    },
+    {
+      "a": "grid-8-16-7-1",
+      "b": "grid-8-16-7-9",
+      "different": [
+        "start"
+      ],
+      "disagree": 192,
+      "shared_edits": {
+        "width": {
+          "1": 224,
+          "2": 220,
+          "3": 224,
+          "4": 220,
+          "5": 224,
+          "6": 220,
+          "7": 224
+        },
+        "repeat": {},
+        "opening": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 64,
+          "6": 160,
+          "8": 252,
+          "9": 192,
+          "10": 160,
+          "11": 64,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0
+        },
+        "start": {
+          "0": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0
+        }
+      }
+    },
+    {
+      "a": "grid-1-16-2-15",
+      "b": "grid-8-16-7-9",
+      "different": [
+        "width",
+        "opening",
+        "start"
+      ],
+      "disagree": 112,
+      "shared_edits": {
+        "width": {
+          "2": 112,
+          "3": 112,
+          "4": 110,
+          "5": 112,
+          "6": 110,
+          "7": 112
+        },
+        "repeat": {},
+        "opening": {
+          "1": 16,
+          "3": 48,
+          "4": 64,
+          "5": 112,
+          "6": 176,
+          "8": 192,
+          "9": 192,
+          "10": 176,
+          "11": 112,
+          "12": 64,
+          "13": 48,
+          "14": 32,
+          "15": 16
+        },
+        "start": {
+          "0": 80,
+          "1": 80,
+          "2": 80,
+          "3": 80,
+          "4": 80,
+          "5": 80,
+          "6": 80,
+          "7": 80,
+          "8": 80,
+          "10": 80,
+          "11": 80,
+          "12": 80,
+          "13": 80,
+          "14": 80
+        }
+      }
+    },
+    {
+      "a": "pulse-8",
+      "b": "pulse-10",
+      "different": [
+        "target"
+      ]
+    }
+  ]
+}

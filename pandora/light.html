@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light and movement · Pandora</title>
+<link rel="stylesheet" href="/light.css">
+<script src="/pyro.js"></script>
+<body>
+<header><a class="cc-home" href="/">← Pandora</a><small>Virtual only · T1 offline</small></header>
+<main>
+<h1>Light and movement</h1>
+<p id="lead">Did the room get darker, or did I move?</p>
+<p id="loading" role="status">Opening the experiment notebook…</p>
+<div id="lab" hidden>
+<section id="stage">
+<div class="plate">
+<div class="line"><small id="kind">Virtual trial</small><span id="time"></span></div>
+<canvas id="wood" width="1040" height="730" aria-label="Virtual ball, lamp and observed light against the forecast"></canvas>
+<div class="line"><button id="play">Replay</button><input id="frame" type="range" min="0" max="36" value="36" aria-label="Inspect sample"><button id="step">Step</button></div>
+<div class="stats"><div><small>Predicted</small><strong id="expected"></strong></div><div><small>Observed</small><strong id="actual"></strong></div><div><small>Travel</small><strong id="travel"></strong></div></div>
+<p id="explain" aria-live="polite"></p>
+</div>
+</section>
+<aside>
+<section class="plate">
+<div class="line"><h2>Try a move</h2><button id="reset">Reset</button></div>
+<p>Choose a movement or let Pandora pick the next experiment. Move the lamp by tapping the wood.</p>
+<label>Virtual action<select id="action"></select></label>
+<div class="line"><button id="go" class="primary">Run trial</button><button id="auto">Let Pandora choose</button></div>
+<div id="want" hidden>
+<h3>First want · Exploration</h3>
+<p>Which experiment is helping me predict better?</p>
+<p id="interest" aria-live="polite"></p>
+<div class="line"><button id="series">Explore 12 trials</button><button id="forget">Forget this room</button></div>
+<details><summary>How Pandora chooses</summary>
+<p>She compares two earlier forecasts with each new light trace. Improvement raises interest. A small allowance keeps less familiar actions in play. She can roll east, roll north or wait.</p>
+<p>The chart shows the original frozen predictor. The explorer learns a separate forecast for each action in this browser.</p>
+<ol id="episodes"></ol></details>
+</div>
+<div class="pair">
+<label>Light source<select id="lamp"><option value="room">Original lamp</option><option value="flat">Uniform</option><option value="off">Dimmer</option><option value="turn">Opposite side</option></select></label>
+<label>Outside change<select id="event"><option value="none">None</option><option value="shadow">Moving shadow</option><option value="lamp">Lamp brightens</option><option value="push">External push</option><option value="block">Block the roll</option></select></label>
+<label>Floor<select id="floor"><option value="normal">As learned</option><option value="sticky">High resistance</option><option value="slick">Slick</option></select></label>
+<label>Sensor delay<select id="delay"><option value="normal">As learned</option><option value="0">Immediate</option><option value="3">300 ms</option></select></label>
+</div>
+<p id="change"></p>
+<button id="alias">Make the lamp mimic this move</button>
+<p id="ambiguity">A lamp can produce the same readings as movement. The estimate assumes the room still behaves as learned.</p>
+<details><summary>Reveal simulator causes</summary><p id="truth"></p></details>
+</section>
+<section class="plate">
+<small>Development</small>
+<h2>Inside the predictor</h2>
+<canvas id="brain" width="680" height="222" aria-label="Active gene connections and forecast"></canvas>
+<p id="genes"></p><p id="choices"></p>
+</section>
+<section class="plate">
+<small>Notebook</small><h2>Evidence and controls</h2>
+<label>Frozen investigation<select id="trial"></select></label>
+<div id="metrics"></div>
+<p id="review"></p>
+<details><summary>Experiments Pandora selected</summary><ol id="journal"></ol></details>
+<h3>Physical observations</h3>
+<p>These saved samples set the brightness scale. They cannot establish why the light changed.</p>
+<div class="line" id="replays"></div>
+</section>
+</aside>
+</div>
+</main>
+<script type="module" src="/light.mjs"></script>
+<script src="/pin.js" data-pin="#stage"></script>
+</body></html>

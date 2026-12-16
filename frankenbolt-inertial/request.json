@@ -1,0 +1,31 @@
+{
+  "operation": "pandora/inertial_lobes.py",
+  "request": "Velocity should not be a sense, it should be inferred. We have numerical integration in the shelves",
+  "columns": [
+    "x",
+    "y",
+    "estimate_x",
+    "estimate_y",
+    "ax",
+    "ay",
+    "left_x",
+    "left_y",
+    "right_x",
+    "right_y",
+    "intent_x",
+    "intent_y",
+    "allowed",
+    "delivered",
+    "heading",
+    "impacts",
+    "truth_vx",
+    "truth_vy"
+  ],
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "ticks": 1500,
+  "source": "log/2026-12-16/repeated-tissue/genome-256.json"
+}

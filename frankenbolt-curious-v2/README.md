@@ -1,0 +1,10 @@
+# T1's first curious roll with an unassigned eye
+
+T1 reported 4.22 V, off charge. In one supervised run his locator reported 94.9 mm net displacement. The host requested stop after 1.799 seconds at 20 units. The last four speeds were 0.90–1.21 mm/s. Heading commands moved from 323° to 329° in the device frame. See [measurements](t1-review.json), [raw trace](t1-01.jsonl) and [per-frame comparisons](counterfactuals.json).
+
+Mendel developed [this card](genome.json) over the existing Frankenbolt founder. On the PC, 107 coupled spring states lost readiness in directions recently experienced through velocity. Each received the same local dynamics, with geometry setting directional sensitivity. The magnitude of log light change perturbed the tissue along the third axis. No brightness target, light reward, planned turn, or LLM supplied motor choices. The existing 48-site recurrent field produced the velocity request. The host bounded it and handled power, transport, timing and stopping. This is a fixed-anatomy curiosity experiment. It does not run the growing tissue or the original 50 Hz knock pilot.
+
+The first offline attempt detected a first-frame motion-memory update before any elapsed interval and a small motor-field bias. The final build starts adaptation after the first observation and checks the actual rounded motor unit. Three saved T1 sessions, a closed-loop twin, reciprocal light steps and a fresh process restart passed. The supervised trace reproduced all 46 intents exactly. On the same recorded inputs, cutting light changed four active headings by one degree each, twice each way. Removing habituation changed 16 of 17 active commands. Cutting exploration produced zero motor units. These are replay interventions. They do not measure where another physical trial would end. The experiment demonstrates a supplied novelty drive and incidental light coupling. Purposeful investigation remains open.
+
+Offline checks from the project root use `python -m pandora verify frankenbolt-curious-v2` and `.venv/Scripts/python.exe -m sphero.curious_t1 frankenbolt-curious-v2`. Neither arms motion.
+

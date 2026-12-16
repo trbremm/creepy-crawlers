@@ -1,0 +1,6 @@
+{
+  "role": "Predict the required pending output, ignoring the faulty indicator. Each input has its own independent two-tick experiment starting with no request. Tick 1: that input alone fires. Tick 2: no event. Return only a JSON object keyed by each input name with an array of two JSON booleans per input.",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. amber raises a request. blue resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"observations\": {\"mismatches\": 1, \"trace\": [{\"event\": \"amber\", \"backlog\": \"seeking help\", \"indicator\": true}, {\"event\": null, \"backlog\": \"seeking help\", \"indicator\": false}, {\"event\": \"blue\", \"backlog\": \"resolved\", \"indicator\": false}, {\"event\": null, \"backlog\": \"resolved\", \"indicator\": false}]}, \"feedback\": null, \"need\": \"target zero mismatches\", \"inputs\": [\"amber\", \"blue\"]}",
+  "limit": 96,
+  "raw": "```json\n{\n  \"amber\": [true, false],\n  \"blue\": [false, false]\n}\n```"
+}

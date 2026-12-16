@@ -1,0 +1,160 @@
+{
+  "model": "Qwen3-1.7B Q8 local",
+  "model_hash": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "body": "925fbb91697444b9",
+  "digest": "b1433cb23ce79d7ab7eb47999225929f1c1d9f4937ae9eb5624929f3a5fd8457",
+  "need": 2,
+  "observation": {
+    "goal": "Show pending while a drive has no measured travel. Target zero mismatches.",
+    "operation": "motion evidence",
+    "expected": {
+      "mismatches": 0
+    },
+    "measurements": {
+      "mismatches": 1,
+      "observed_mm": 0.1054,
+      "nominal_twin_mm": 19.992290566664295,
+      "trace": [
+        {
+          "event": "drive",
+          "backlog": "seeking help",
+          "source": "recorded"
+        },
+        {
+          "event": null,
+          "backlog": "seeking help",
+          "source": "recorded"
+        },
+        {
+          "event": "travel",
+          "backlog": "resolved",
+          "source": "reference"
+        },
+        {
+          "event": null,
+          "backlog": "resolved",
+          "source": "reference"
+        }
+      ]
+    }
+  },
+  "signals": [
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      true,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ]
+  ],
+  "threshold_mm": 2.0
+}

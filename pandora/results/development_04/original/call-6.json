@@ -1,0 +1,26 @@
+{
+  "role": "Choose a component to produce these outputs when an event pulse is followed by silence. Explain its intended behavior briefly.",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. amber raises a request. blue resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": {\"error\": \"amber trial at tick 1 contradicts the request lifecycle\"}, \"need\": \"target mismatches must be zero\", \"predictions\": {\"amber\": [false, false], \"blue\": [true, true]}, \"available\": {\"relation\": \"Boolean inversion of bit on this tick\", \"memory\": \"Boolean storage with set and clear inputs, clear takes priority\"}}",
+  "limit": 110,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "part": {
+        "type": "string",
+        "enum": [
+          "relation",
+          "memory"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "part",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "raw": "{\n  \"part\": \"memory\",\n  \"reason\": \"The memory component is responsible for storing and managing the state of the system, including the boolean values that represent the status of events and resolutions. In this scenario, the memory needs to track the state of the backlog and ensure that the resolution process is properly recorded and validated. The Boolean inversion of bit on this tick indicates that the memory is being updated to reflect the new state of the system, ensuring that the resolution process is properly recorded and that there are no target mismatches. The clear"
+}

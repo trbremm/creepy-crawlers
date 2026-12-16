@@ -1,0 +1,69 @@
+{
+  "operation": "pandora/drift.py",
+  "request": "Let's do that. Let Frankenbolt discover for himself which way is downhill and how to negotiate the slope without us telling him. Run it on T1.",
+  "source": "86805ae857cd27ddccbe131801ef64b2f94d1185e7b013f070bb609144bfd2e0",
+  "gene": {
+    "format": "bolt-drift-v1",
+    "founder": {
+      "format": "frankenbolt-cloud-v1",
+      "paired": false,
+      "founder": {
+        "format": "effort-v1",
+        "founder": {
+          "format": "t1-load-follow-v1",
+          "founder": {
+            "format": "t1-resistance-v1",
+            "founder": {
+              "format": "t1-seam-v1",
+              "founder": {
+                "format": "t1-ring-pair-v1",
+                "founder": {
+                  "format": "frankenbolt-whole-v1",
+                  "founder": "curious-t1.json",
+                  "afferent_gain": 0.16,
+                  "feedback_gain": 0.07,
+                  "expression_gain": 0.85
+                },
+                "part": "bit_ring_b4_s2",
+                "axes": [
+                  "vx",
+                  "vy"
+                ],
+                "slices": 6,
+                "write_scale": 0.05,
+                "read_scale": 1.0
+              },
+              "polarity": {
+                "tau_s": 1.0,
+                "threshold": 0.1,
+                "signal": "neighbour_minus_local"
+              }
+            },
+            "material": {
+              "low": 0.04,
+              "high": 0.18,
+              "fatigue_s": 2.0,
+              "recovery_s": 30.0,
+              "stiffen": 0.5
+            }
+          },
+          "follow_s": 0.65
+        },
+        "fatigue_rate": 1.5
+      },
+      "material": {
+        "radius": 0.18,
+        "dilation": 0.12,
+        "delay_s": 0.32,
+        "extension_s": 0.52,
+        "width_s": 0.22,
+        "adaptation_s": 2.4,
+        "restoring": 1.6
+      }
+    },
+    "taps": 5,
+    "ridge": 0.25,
+    "relaxation_s": 1.0,
+    "coupling": 0.32
+  }
+}

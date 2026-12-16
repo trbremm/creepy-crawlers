@@ -1,0 +1,6 @@
+{
+  "role": "Predict whether a help request is outstanding. Each scenario begins empty. Return only JSON keyed by signal name. Each value is two booleans [outstanding immediately after event, outstanding one second later with no other events].",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. amber raises a request. blue resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": {\"error\": \"Expected two Boolean predictions per input\"}, \"scenarios\": {\"amber\": \"amber alone, then silence\", \"blue\": \"blue alone, then silence\"}}",
+  "limit": 96,
+  "raw": "```json\n{\n  \"amber\": {\n    \"outstanding\": false,\n    \"outstanding_one_second_later\": false\n  },\n  \"blue\": {\n    \"outstanding\": false,\n    \"outstanding_one_second_later\": false\n  }\n}\n```"
+}

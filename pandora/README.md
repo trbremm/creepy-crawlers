@@ -1,0 +1,726 @@
+# Pandora
+
+**[Pandora from A to Z](PIPELINE.md).** Pandora receives wants and needs.
+The hive helps decompose them, builds tools and translates. Mendel handles
+genome operations. The live volumetric brain must operate and learn with all LLMs
+disconnected. See [acceptance tests](CREATURES.md#division-of-responsibility) and
+[T1's body plan](T1_BODY.md). Earlier creature commands below document
+comparison experiments, including the seven-choice exploration trial.
+Their receipts establish only the paths they actually checked.
+
+From the repository root with Python 3.10 or newer, run `python -m pandora`.
+The standard library serves a local chat on a free loopback port and opens
+the browser. Ctrl+C stops it. Use `python -m pandora ui --no-browser --port 8765`
+for a stable address, or `python -m pandora chat` in a terminal.
+
+The overview shows the latest recorded robot, outstanding requests and
+recent sessions. Click a session to replay its verified local recording.
+Use **Check battery** for a fresh read on the most recently recorded BOLT.
+This explicitly starts a short Bluetooth connection using the hardware
+environment. It sends no drive or wake command. A timestamp marks the new
+reading for this page only. Avoid checking during a hardware run.
+Loading or refreshing the overview reads local data only.
+
+Press **/** to focus chat. Use **Needs** to filter requests by state,
+copy a request or open its evidence. Switching views keeps the chat draft.
+Reloading clears chat. Motor authorisation stays in the terminal.
+
+## What contributes to a decision?
+
+**Pandora** keeps the conversation and unresolved needs together. Expand
+**What makes Pandora work?** to see four parts of the developmental loop and
+the supporting infrastructure. Ordinary chat uses routing rules and search.
+The local model runs for explicit hive activity and need reviews. Learn
+requires taught examples.
+
+**The Shelf** keeps specialists available for a particular job. Open Freud
+and choose **See evidence**. Switch from present to disconnected. Six
+records disappear while the decision stays the same. In **The Laboratory**
+try Ego on the same display and inspect the cost comparison. The first
+number in each row counts paid checks, followed by any wrong readers found.
+The two rows use costs 2 and 3. Changing views preserves a draft and chat.
+
+~~~powershell
+python -m pandora organs
+python -m pandora shelf freud
+python -m pandora laboratory
+python -m pandora audit einstein
+python -m pandora audit --json
+python -m pandora audit creature --body
+~~~
+
+The [inventory](anatomy.py) supplies names, usage, current placement and
+source ownership. Registry records expose this under `development`.
+The browser and listing commands read the [saved comparisons](results/anatomy.json).
+The audit command repeats bounded comparisons locally with an isolated
+memory store. Only `--body` replays the simulated toddler, using the
+saved planner choice. No device or new model calls are needed for the
+audit. A judgement applies to the measured output on that example.
+The laboratory preserves exploratory methods including the Pascal work
+from Supernova and Singularity. Technical commands and imports remain available.
+
+[Audit, failed guesses and rediscovery trials](../log/2026-12-14/pandora-anatomy.md)
+
+## Pandora needs help
+
+Open the developmental backlog above the chat. The first request comes
+from the highest ranked need still seeking help. Inspect the attempts,
+compare the cited observation with the proposed test and copy the question
+if you want to pass it on. **Defer** removes it from the front. **Resume
+and review** asks the local hive to reconsider. The chat stays usable during
+a review. Nothing is sent to another agent or added to the lab queue.
+
+~~~powershell
+python -m pandora needs
+python -m pandora needs reflect biped/results/pandora_growth_02
+python -m pandora needs show 1
+python -m pandora needs help 1
+python -m pandora needs defer 1
+python -m pandora needs review 1
+python -m pandora needs review
+python -m pandora needs revisit 1 NEW_RUN_DIRECTORY
+~~~
+
+Use the printed ID. Import a given run once. Use **review** for a second
+opinion on the same record. With no ID this reviews all active goals.
+New CLI grow and hive runs get a separate local review after completion.
+Failures before completion and unanswered searches are recorded immediately
+and wait for review. Review repeats catalog searches. It never runs a
+candidate or replays physics. Review may need up to twelve fresh Qwen processes per need.
+An unavailable reader, unusable evidence or malformed reply leaves an open
+record. See its history for details. An old review is excluded from the input.
+
+Priority is a supplied rule. Count attempts, add twice the number of linked
+unresolved goals reachable through shared needs and downstream dependencies,
+and add one for a newly available prerequisite or shared solution. An exact
+goal and operation identify a series of attempts. Other goals keep their own
+identity. Word overlap retrieves up to three memories and six registry or
+previously resolved candidates. Qwen separately proposes a link and chooses
+a possible supplier. Ordinary suggestions use described capabilities,
+including specialist contracts, registered text parts, checkpoints with
+weights and previously resolved needs. A first choice from a multi-item
+menu must survive reversed order. A singleton has no order control.
+A proposed supplier leaves the item investigating.
+Links are hypotheses. Prerequisites must reverse when the inputs swap.
+A cycle of prerequisites is recorded and refused.
+
+Use `python -m pandora needs review 1 --research` to allow a separate
+lookup of experimental leads if ordinary search yields no stable nominee.
+This may add one model call. A lead leaves the help request open.
+
+Use `python -m pandora needs recommend 1 ego comparisons.json` only after
+the same specialist was nominated on two distinct attempts and the goal
+was resolved. Supply the original `goal`, the shelf ID in `component` and
+text references to `fresh`, `disconnected`, `restored`, `simpler` and
+`integrated` observations. The command records operator-supplied evidence
+for owner review. It checks the fields and nomination history. It cannot
+verify the contents of those references. Before approving a change,
+confirm benefit on fresh attempts, loss on removal, recovery on restoration,
+failure of the simpler alternative and continued benefit in the whole system.
+Use the same comparisons when reconsidering a living organ. Placement
+changes require an explicit owner decision. No recommendation edits code.
+
+For a selected local measurement, put the original request and operation in
+request.json and measurements in evidence.json. Optional plan.json supplies
+the attempted action in answer. For example, an instrument could record
+`{"request":"Receive all eight pulses","operation":"receiver","expected":{"received":8}}`
+and `{"received":3}`. Keep the expected scalar fields fixed from the first
+attempt. A later folder must have a newer request for the same goal and
+operation. Only an exact match to the original target plus a local judgement
+of success can close that measured need. This trusts the instrument. A lookup
+can close on a repeated match and a success judgement. An experiment with no
+such test remains open. Registering a supplier or verifying the toddler motor
+path cannot certify walking. Run **verify** separately for the motor path.
+
+Local memory lives in `pandora/needs.sqlite3` under the common Git directory,
+shared by linked worktrees. Without Git it uses `~/.local/share/pandora`.
+Set `PANDORA_NEEDS_DB` to an isolated database for tests. Goals, missed
+searches, attempts, file paths and evidence persist after reloading chat.
+Use trusted local files. The browser only accepts a need ID and an action.
+Folder imports are CLI only.
+
+[Blind replay and controls](../log/2026-12-14/needs.md)
+
+## Growing an experimental help indicator
+
+Try a single request. The fixture raises it, waits, resolves it and waits
+again. A direct wire loses it on the first quiet tick. The local hive sees
+a discrepancy, translates recorded backlog states into output examples and
+selects a component. The typed search can use a direct wire or one instance
+of that component. It tries up to 64 candidates in each of three rounds.
+
+~~~powershell
+python -m pandora needs experiment unresolved-request --out trial
+python -m pandora needs verify-development trial
+python -m pandora needs capabilities --from trial
+python -m pandora needs indicator 1 amber quiet quiet blue quiet amber both --from trial
+~~~
+
+Each invocation of the indicator reloads the frozen program and starts empty.
+Each argument advances it by one tick. Try changing the first amber to blue
+and compare the next two quiet ticks. The program sees only the two pulse
+inputs. The backlog independently scores its outputs. One indicator handles
+one outstanding request. Concurrent requests and persistence of running
+state across invocations are outside this experiment.
+
+Use a fresh directory per run. Other experiment variants are `reversed`,
+`renamed`, `menu`, `removed` and `restored`. Try removing the storage
+component and then retrying the very same need with the full catalogue.
+
+~~~powershell
+python -m pandora needs experiment unresolved-request --variant removed --out missing
+python -m pandora needs verify-development missing
+python -m pandora needs develop 1 --from missing --out retry
+python -m pandora needs verify-development retry
+python -m pandora needs capabilities --from missing
+~~~
+
+An unsolved experiment exits with code 1 and saves the help request.
+Successful verification of either outcome exits with code 0. Each experiment
+keeps its own needs database and capability shelf. A retry writes new evidence
+and retains the capability in the originating database. Omitting `--from`
+selects the usual local backlog. Only the exact measured indicator task is
+supported for development. Ordinary review never starts development.
+
+Inspect `source.json`, the numbered calls, `result.json` and `receipt.json`.
+A candidate that passes the examples is frozen in `genome.json` before
+independent qualification. Verification uses recorded replies, reruns the
+search and compiler, and checks the evidence against the local receipt.
+It checks reproducibility, not authenticity of an untrusted recording.
+
+[Experiment and limitations](../log/2026-12-14/first-development.md)
+
+## Local hive
+
+Run `python -m pandora communication replay` for the [communication school](../agent_shelf/communication/README.md).
+The opt-in `communication cycle` compares prompt changes on shadow assignments and leaves active prompts alone.
+
+Ask Pandora "local hive" to see live projects. In a terminal, use a new
+output directory each time. The [dish](../agent_shelf/dish/README.md)
+provides local Qwen3-1.7B Q8. Planning and review use separate contexts
+on the same weights. The model has no shell or file access.
+
+~~~powershell
+python -m pandora hive log "Design a check for duplicate observations" --out spawn/local/log-advice
+python -m pandora grow "Help a toddler walk" --out spawn/local/nursery
+python -m pandora verify spawn/local/nursery
+~~~
+
+Advice sees the goal and catalog metadata only. In the older creature
+comparison, grow selects the body. Pandora asks the local planner to choose a sensory
+channel, runs the genome and field relay, then passes measurements to
+the reviewer. Check
+request.json, plan.json, evidence.json and review.json separately. A failed
+choice stops before the trial. A failed review leaves existing evidence.
+Model opinions can be wrong. [First trial and limits](../log/2026-12-14/1351-pandora-asks-a-local-hive-to-direct-toddler.md).
+
+Only a complete replay earns verified.json. This verifies the path to the
+motors. The [toddler regression](../log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)
+leaves walking untested. No arbitrary model text is executed.
+
+## T1 discovery
+
+The overview shows the latest hive proposal in T1’s notebook. Select a
+recording to compare peak distance with the finish. Orange points mark
+samples where the candidate reader fired. With a distance reader, change
+the synthetic finish to run its compiled vote and the policy in the browser.
+The drag comparison shows two saved planar simulations. The LAN viewer
+omits private text. Neither interface has a physical release button.
+
+Run from the root with NumPy, Node, the installed local hive and a fresh
+output directory. T1 must be the nickname of a BOLT with a stationary
+baseline and a completed pulse. Keep the original recordings in place.
+
+~~~powershell
+python -B -m pandora grow "Create a plan for Pandora to discover for herself how to move T1, without Astra doing it for her." --out spawn/local/t1-new --reference
+python -B -m pandora verify spawn/local/t1-new
+python -B -m unittest pandora.test_t1
+~~~
+
+The T1 adapter fixes the first intention to finishing elsewhere. The hive
+proposes a feature, threshold and temporal vote. It can repair them against
+a physical recording and a synthetic stop at its peak. If direct revisions
+fail, a bounded search compiles nearby variants and the hive chooses among
+passing ones. Check the separate synthetic probes and other recordings in
+evidence.json. A short vote can still confuse a passing excursion with a
+settled endpoint. The independent assessor uses four final samples, speed,
+elapsed time and stationary drift. Check physical displacement against a
+floor mark.
+
+The experimenter supplied the available genes, four policy inputs (no
+experience, missing signal, false, true), a single forward pulse envelope,
+the independent tests and the conversion from field strength to units.
+The hive supplies each branch's activation, duration and prediction in
+independent contexts. The compiler builds the branch selectors. The frozen
+colony and relay produce the activation lookup table. Only the most recent
+result selects a branch at runtime. Erasing that input tests the frozen
+policy, while the model may still have seen earlier examples during design.
+Read changed, controls, effects and simulation independently of the replay
+verdict. The twin models a planar roll and cannot establish traction or
+rocking on the real surface.
+
+Physical trials require fresh explicit approval for that exact proposal.
+After confirming a clear floor and inspecting the proposal and receipt,
+the operator can release it once from the local CLI with
+`python -B -m pandora.t1 FOLDER --approve-one-pulse FULL_DIGEST`.
+The receipt, sensor comparison, field effect, changed choice on the
+synthetic finish, current session history and newest proposal must match.
+The hardware host checks power and telemetry. Requested windows are
+100, 200 or 300 ms with a 30-unit ceiling. Sensor timing determines
+actual duration. A missed window or failed run needs inspection.
+The operator must observe the stop. The hardware log, frozen decision
+and next offline proposal stay in the trial folder. Each further release
+needs separate consent. No browser route invokes this command.
+
+## Original BOLT
+
+Open **Original BOLT** at `/original` for the frozen Knock Twice pilot,
+planar twin and read-only T1 recordings. The [commissioning runbook](../sphero/KNOCK.md)
+describes the timing gate, observation mode and contained trials.
+
+## Frankenbolt
+
+Open **Frankenbolt** from the Pandora home screen. Choose patrol, cross and stop, or out and home. Set a distance, push interval and motor strength. Move the locator past a mark, then back inside. Step through the next pulse to see which direction the latch remembers. The slider advances one observation. The moving preview uses an illustrative glide model. It does not predict physical stopping distance.
+
+**Download verified brain** saves a DrFrankenstein direct BOLT artifact with an embedded replay. The controller runs on the host. A signed ring fires once per 8, 12 or 16 observations. Crossing a boundary means strictly beyond it. The two one-shot goals latch motor inhibition until the controller restarts. These are designed rules. The listening twin's ear and adaptive beacon need inputs that the direct port does not yet provide.
+
+### Watch a bounded deployment
+
+Launch the local monitor with the path that the host will create, or select an existing log to review. The file stays local. Use a fresh name for each new session.
+
+~~~powershell
+python -m pandora ui --bolt-trace sphero/results/pandora-bolt.jsonl
+~~~
+
+Choose **Watch BOLT**. In the separate host terminal select the downloaded JSON with `$env:BOLT_ROBOT_ARTIFACT` set to its full path. Follow the [existing direct BOLT procedure](../sphero/README.md#bolt-deployment) using `pandora/bolt-controller.mjs` as the deploy module and that same trace path for `--out`. Arming, device selection, stop attempts, motor limits and the 0.5 to 5 second window stay with the terminal host. The monitor has no device controls. Preview edits cannot change a running board.
+
+Each command carries a snapshot of the clock cells, limit flags, remembered direction, completion latch, settings and board digest. Pandora polls the selected log every 150 ms, ignoring incomplete lines. It marks an unfinished stream stale after 600 ms. Compare requested vs host-applied units with measured locator position. A recorded stop means the host sent a stop request. It cannot confirm physical rest. Use the frame slider to review and **Follow newest** to resume tracking. A session from another controller may have no internal observations.
+
+Run `python -B -S -m unittest pandora.test_bolt` for offline checks and `python -m pandora.check_bolt_ui` with Chrome and Playwright installed for the end-to-end browser check.
+
+## Try it
+
+1. Ask **find fly scripts**. Pick a file or say **show 1**. Try **fly scripts page 2** for another set.
+2. Ask **recent notes** and pick one to read its opening. **Check setup** lists optional runtimes, packages and missing guides.
+3. Ask **workflows**, pick a shortcut, then type **NEWS: What changed this week?** Copy the brief into an agent session in this repository.
+
+Chat recognizes English requests locally and searches names, paths and descriptions.
+It remembers the last choices for numbered replies. A new chat clears the conversation.
+Restart the server to pick up new files. The browser can read previews, replay fixed
+examples and prepare requests. Commands and agent launches stay in the terminal.
+Use a trusted machine because other local users can reach the port.
+
+## Teach Pandora a phrase
+
+In terminal chat, correct an unanswered question on the next line.
+Start `python -m pandora chat` and try these lines in order.
+
+~~~text
+inspect runtime backends
+/teach pandora.it
+show 1
+Inspect runtime backends?
+quit
+~~~
+
+Pandora checks the correction and immediately shows the operation.
+`show 1` opens its source. If the operation is missing, retry `/teach`
+with a valid name. Another question clears the pending correction.
+
+Corrections last for this chat by default. To keep them, start with
+`python -m pandora chat --save-routes .my-chat.json`. After a successful
+correction, quitting or reaching end of input saves all routes, including
+any loaded with `--routes`, to the new file. Reopen with
+`python -m pandora chat --routes .my-chat.json`.
+
+### Review a batch
+
+Try a question that normally gets no matches. Use a fresh output filename.
+
+~~~powershell
+python -m pandora ask "inspect runtime backends"
+python -m pandora learn pandora/routing_examples.json --out .my-routes.json
+python -m pandora ask "Inspect runtime backends?" --routes .my-routes.json
+python -m pandora chat --routes .my-routes.json
+~~~
+
+The second answer shows Project IT and its source. In chat, try **audit the
+tool inventory**, then **show 1** to open the coverage implementation.
+Use the same option with `ui`. Omit it to return to ordinary search.
+
+Copy [the examples](routing_examples.json) and add a pair for each phrase
+and intended operation. Check the target with `levels` first. Pandora
+replays each question through its own reply function with and without the
+proposed routes. A duplicate phrase, an existing answer, a missing supplier
+or a failed replay stops the whole update before writing.
+
+The table matches whole phrases, ignoring case, extra spaces and trailing
+question marks. Ordinary replies and search hits always win. Routes show
+the operation and source choices without running the tool. You judge
+whether the mapping makes sense. Replay checks that Pandora delivers it.
+Keep the file local if the questions are private.
+
+### Try a new combination
+
+~~~powershell
+python -m pandora learn pandora/suggestion_examples.json --out .combinations.json
+python -m pandora chat --routes .combinations.json --suggest
+~~~
+
+Ask **list compute backends**. Pandora has seen **inspect runtime backends**
+and two variations. One changed *inspect* to *list*, the other changed
+*runtime* to *compute*. All three led to Project IT. Pandora suggests
+`levels pandora.it` and shows its evidence. Try **list remote backends**
+to see it hold back.
+
+Enter `/teach pandora.it` immediately after a suggestion to confirm it,
+or give the operation you intended. Only explicit corrections become
+examples. Asking to inspect a suggestion leaves it unconfirmed.
+
+`--suggest` works with `ask`, `chat` and `ui`. It only runs after a miss.
+It requires two single-word substitutions in different positions with a
+shared starting phrase. Conflicting one-word neighbors or supporting
+examples veto the guess. Word combinations can change meaning, so check
+the proposed operation. Anyone using the session can see the three phrases.
+[Replay and limits](../log/2026-12-14/1654-pandora-phrase-combinations.md)
+
+## Project shortcut
+
+Try **Draft a project brief for a local notebook that compares two setup reports**.
+Or run `python -m pandora brief project "Use Project IT to list available backends"`.
+Send the resulting `PROJECT:` message to an agent in this checkout to
+[carry out the work](../PROJECT.md). Pandora chat only prepares the text.
+
+## Project IT
+
+Ask **What can this machine run?** in chat or run `python -m pandora it`.
+Pandora reports the current process, logical CPU count and the same optional
+commands and packages that setup checks. Visibility depends on how you
+started Pandora. Chat leaves calculations untested.
+
+Try these in a trusted checkout and environment.
+
+~~~sh
+python -m pandora it --probe
+python -S -m pandora it --probe
+python -m pandora it --probe --json
+~~~
+
+Each available backend gets up to 20 seconds in a separate process to
+sum the squares of 1 through 4. Python, Node, NumPy and PyTorch on CPU
+and CUDA should each return 30. The second launch skips Python site
+initialization. Watch which backends disappear while the hardware stays
+the same. An unavailable CUDA result means this PyTorch could not offer
+CUDA here. A timeout leaves the cause open.
+
+Local tools can call `pandora.it.report(run=True)` or read the JSON
+`verified` list. Check individual results in `checks` even when the command
+exits successfully. A pass establishes this small operation alone. Measure
+the actual board before choosing a backend for speed. Reports omit paths,
+hostnames and child diagnostics. Sharing is local and nothing is uploaded.
+
+## Six levels
+
+Ask **How does Pandora work?** Then try **What is missing for Pandora?**
+The same English requests work as quoted arguments or with `ask`.
+The parser recognizes common requests and falls back to catalog search.
+It needs no API key or live model. Unknown wording may need a shorter topic.
+
+~~~sh
+python -m pandora "How does Pandora work?"
+python -m pandora ask "Compare claim 0, observed 1, noise 0"
+python -m pandora "Draft a briefing about the fly"
+python -m pandora levels pandora.ask
+python -m pandora levels log/show.py
+python -m pandora port log organizational "Find the first recorded flight" --text
+python -m pandora coverage
+python -m pandora coverage --all
+~~~
+
+Each operation has a stable name, contract, sources, six ports and a route back
+to Pandora. A source path and its alias resolve to the same record.
+
+| Level | What you can inspect or prepare |
+|---|---|
+| Neural | Shelf metadata and paired weights, or the reviewer's recorded reads |
+| Computational | Script or module invocation, circuit, board compiler or source lookup |
+| Linguistic | Typed shelf part, prompt, source text or bound description |
+| Agentic | Role instructions or an operator brief with limits and a return format |
+| Organizational | A workflow, board calls or a route through aim, Pandora and report |
+| Pandora | A lookup by name, including Pandora's own commands |
+
+`mapped` means a source exists. `replay` uses previously recorded model outputs.
+`adapter` prepares a route, description or handoff. It cannot certify that a
+tool works or that a human role and a neural circuit behave alike.
+`placeholder` stops at the missing supplier and keeps the contract visible.
+New board calls with absent parts appear automatically. Declare a planned
+operation without a caller in PLANNED in [registry.py](registry.py).
+The neural router remains open. See [learn](#teach-pandora-a-phrase) for
+reviewed phrase routing.
+
+The [Pandora part](../agent_shelf/parts/pandora.md) takes an aim and a
+record. The [routing board](route.board) feeds its finding to the report
+part. The [operator](ROLE.md) checks what the receiver needs. Type
+**Prepare an organizational handoff for log: Find the first recorded flight**
+in chat to see the bound record. A self-lookup returns a name and stops.
+The routing board requires the shelf composer and its three parts.
+
+`levels --json` lists all names. `coverage --all` emits JSON for every
+operation and alias. The totals include documentation and source files.
+The snapshot covers the catalog, registered roles, planned ports, the
+library/parts manifests and selected board, recipe and robot descriptors.
+Raw training outputs, arbitrary JSON, hidden directories and local state
+are outside this inventory. Changes in the working tree affect the totals.
+
+~~~python
+from pandora.catalog import catalog, reply
+from pandora.registry import bind
+from pandora.levels import levels
+
+entries = catalog()
+answer, choices = reply(entries, "How does Pandora work?")
+record = levels(entries, "pandora")
+packet = bind(entries, "pandora", "agentic", "Explain the route")
+~~~
+
+### Einstein inside search
+
+Compare **find fly scripts** with **find tree scripts** and then **show 8**.
+The first page reports how many folders contributed and the final k.
+The terminal list and both chats use the same ordering. Exact names and
+command aliases keep priority. Empty searches and lists of eight or fewer
+keep their original order.
+
+[Einstein](einstein.py) gives each parent directory a separate 0.7-radian
+fan and spaces matching filenames alphabetically along it at unit radius.
+Starting flat, it scans in the original rank order. Within a fan, a choice
+must be at least 0.8 units from every earlier selection. If spaces remain,
+it increases k by 0.25 and tries the remaining candidates again. Curvature
+is −k². Increasing k separates nearby directions. Selected files retain
+their original relative order, followed by every other match in order.
+
+The [tree experiment](../einstein/README.md) inspired this rule. The folders,
+angles and spacing are design choices. This favors variety across paths.
+Alphabetical distance is only a proxy for difference in purpose. Pandora
+recomputes the selection per query without learning from past clicks.
+
+### Repeated searches with SteamPunk
+
+For a long session, start `python -m pandora chat --steampunk` or
+`python -m pandora ui --steampunk`. Try `find tree scripts`, then
+`show 8`. Repeat with `find fly scripts page 2` to see how the same
+number follows the current page.
+
+[SteamPunk](steampunk.py) prepares lowercase names and descriptions and
+groups entries by kind once per session. Einstein still ranks each set
+of matches. Restart the session to pick up new catalog entries.
+
+In a [local replay](../log/2026-12-14/1514-consolidating-pandora-search-evidence.md), preparing the
+index raised the median for one search from 1.49 to 1.67 ms. For 96
+searches the median fell from 219 to 65 ms, including preparation.
+Leave the flag off for one question. Run
+`python -B -S -m pandora.steampunk_study` to compare on your checkout.
+The timer excludes catalog discovery and measures elapsed time only.
+
+## Terminal
+
+### Follow one operation across levels
+
+Type `levels` in either chat or run `python -m pandora levels`. Choose a
+text part such as `levels notice` to see its input and output types and the
+board lines that call it. A placeholder means no implementation is linked
+here. It makes no claim about what exists elsewhere.
+
+Try `levels check 010` and change the middle bit. In the terminal use
+`python -m pandora levels check 010 --json`. In Python use
+`pandora.levels.levels(entries, "check", "010")` with the catalog from
+`pandora.catalog.catalog()`. The three bits are claim, observation and
+distraction. The [binary Reviewer](../agent_shelf/prompt_ops/README.md)
+replays recorded reads. Compare both intermediate values with the reference
+before trusting agreement on the final action. The full text role also
+requires judgment about evidence that these bits cannot represent.
+
+### Project Freud
+
+Type `freud check 010` in chat or run `python -m pandora freud check 010`.
+The bits are claim, trace and distraction. Change the distraction to get
+`011`. Watch the placed reader go from a reversed pair to an equal pair.
+On 010 both the reference and placed reader challenge, despite opposite
+signs. On 011 only the reference challenges.
+
+Freud calls the intermediate state of this binary check the **Subconscious**.
+The Reviewer builds two scenes and reads u and v. The displayed scores are
+recorded logits from `agent_shelf/prompt_ops/smol/raw.json`. Positive means
+one. The reference reads the bits directly. The live volume computes u − v
+and challenges on either nonzero sign. Model layer activations are unavailable.
+
+Add `--json` in the terminal for the scenes, registers and named volume
+slots in execution order. Each tick tests a different reader on the same
+case. [Eight saved traces](results/freud-check.json) cover the binary inputs.
+To observe an existing call without running an extra check, use this in Python.
+
+~~~python
+from pandora.catalog import catalog, reply
+from pandora.freud import monitor
+
+entries = catalog()
+with monitor() as events:
+    answer, choices = reply(entries, "levels check 010")
+print(events)
+~~~
+
+Only instrumented steps in the current context emit events. The monitor
+writes nothing to disk. Run `python -m unittest pandora.test_freud` to
+compare ordinary and monitored results on all eight scenes.
+
+### Reflect at each level
+
+Try `mirror check 010` in either chat or `python -m pandora mirror check 010`.
+The placed reader swaps the two bits and still challenges. Change the middle
+bit to zero and compare again. The ordinary `levels` view includes a short
+Mirror summary. Use `mirror notice` to see which links are still missing.
+
+Each operation carries five [Mirror](../mirror/README.md) drafts covering
+the part, board calls, role, volume and binary replay, plus a separate
+draft per port in `mirror.ports`. Each asks about
+emergence, self-similarity, scale and intelligence. A missing link gets a
+first search step. Observed matches compare only the supplied replay case.
+All broader judgments stay open for review.
+
+For example, run `python -m pandora mirror check 010 --json` or read
+`levels(entries, "check", "010")["mirror"]` in Python. Save a single
+`levels.replay.card` from that Mirror object as JSON to develop a review.
+Add your scoped claim, reasons and current notebook findings before using
+`python -m mirror.review path/to/card.json`. Pandora only inspects the
+mapping and recorded reads. Its exit code reports command success.
+
+### Project Ego
+
+How much would you spend to catch one mistake? In either chat, try
+`ego check 011 2`, then `ego check 011 3`. In a terminal use
+`python -m pandora ego check 011 3 --json`. Both readers agree.
+The second price makes it worth consulting the reference. Both are wrong.
+
+Ego counts one unit per focused review of one site. Review when the chance
+of a detectable error times the cost of missing it exceeds one. Defer ties.
+The default miss costs two checks. A deferral leaves the question open.
+Explicit `mirror` and `levels` requests still show their full evidence.
+
+* **Replay** uses the two recorded readers. A disagreement implies at least
+  one differs from the deterministic reference. Agreement still hid errors
+  on 2 of 5 agreeing examples. Ego runs the reference only when selected.
+* **Volume** compares the two actions with a separate comparator using
+  the same reads. A disagreement points to this join. Agreement settles
+  only these outputs. A deeper volume inspection is a recommendation.
+* **Other sites** need your estimate. Try `ego notice board 4 0.5` for a
+  50% chance of catching a mistake worth four checks. Use any Mirror level
+  or catalog port. Omit the probability to see the open question. Missing
+  sources stay open even at high prices. These checks are suggestions.
+
+Run `python -B -S -m pandora.ego_study` for the
+[eight-scene comparison](../log/2026-12-14/1230-project-ego-prices-selective-mirror-review.md).
+The fractions come from those same cases. Recalibrate when readers or
+inputs change. This handwritten policy prices attention assuming existing
+screening signals. Generating both reads and running the volume still
+cost work. There is no measured saving in time, money or tokens.
+
+### Run a tool
+
+~~~sh
+python -m pandora --help
+python -m pandora doctor
+python -m pandora list --kind module
+python -m pandora list fly --kind script --json
+python -m pandora show queue
+python -m pandora run queue list
+python -m pandora run log
+python -m pandora run log/show.py 2026-12-08
+~~~
+
+When the relevant tools are present, try these from the same directory.
+
+~~~sh
+python -m pandora run volumes --help
+python -m pandora run architect observe
+python -m pandora run director survey creepy-crawlers
+python -m pandora run agent_shelf/play.board
+python -m pandora list --kind workflow
+python -m pandora brief SPAWN "Study this trace locally"
+~~~
+
+**Run only trusted code.** `run` launches a child in the repository root with your permissions, forwards trailing arguments and returns the child's exit code. It can write files or affect hardware just as a direct invocation can. Python uses the current interpreter. JavaScript uses Node, shell scripts use Bash and PowerShell scripts use pwsh or Windows PowerShell. A board goes through the shelf composer. Install only the dependencies needed by the selected tool in its own environment. The main [setup notes](../CLAUDE.md) and [training dependencies](../requirements.txt) cover common experiments.
+
+Discovery includes libraries, browser scripts and tests. A path in the index means the file exists. Some need a browser, a particular working directory, models or dependencies. Use `show` to see the argument vector and the first 1,800 characters. Prefer the module name for a package containing __main__.py. Guides, prompt files, diagrams and HTML are for inspection.
+
+## Agent handoff
+
+`brief` prints the owner shortcut. To actually start a configured agent that reads stdin, supply its command explicitly as the final option. For example, with a compatible local Codex CLI, the following sends the request to that agent.
+
+~~~sh
+python -m pandora brief NEWS "Summarize the fly notes" --agent codex exec -
+~~~
+
+The agent must load [AGENTS.md](../AGENTS.md) and the selected guide. Review them before sending a request. The agent's own permissions, network use and costs apply. **RESEARCH can push a branch by default.** Pandora checks for guide files and passes the brief through stdin. It cannot enforce the agent's behavior. No external agent is required to preview a brief.
+
+## Maintain and verify
+
+~~~sh
+python -B -S -m unittest -v pandora.test_pandora pandora.test_migration
+python -m pandora doctor --release
+~~~
+
+Normal doctor checks the log reader and agent instructions, and reports optional capabilities. Release mode requires Git. It exits 1 if a workflow guide is missing or indexed source files differ from local HEAD. Review `only_local` and `changed_or_deleted` before distributing. This check covers the catalog, excluding hidden paths, local state and environments. It cannot verify the remote, model weights, transitive dependencies or the behavior of each experiment. A clean clone still needs a smoke test. CI runs the core tests on Windows and Linux.
+
+[The catalog](catalog.py) uses Git tracked and non-ignored untracked paths, with a directory walk for archives. Add an alias in TOOLS, a workflow in FLOWS, or a file type in KINDS and its launcher in Entry.command. The CLI and both chats share this catalog. Keep execution in the terminal and add a regression check in [test_pandora.py](test_pandora.py).
+
+## Light and movement
+
+Open /light on the Pandora viewer. Compare a roll with **Make the lamp
+mimic this move**. Change the floor, block the roll or try an out-and-back
+path. With the first want enabled, the browser remembers a separate
+forecast for each action in each investigation across reloads. **Forget
+this room** clears the current investigation. Reset restores the controls.
+The chart keeps the original predictor frozen. The
+discovery record and compiled models survive a restart. No robot is
+contacted by this experiment.
+
+Run from the root with a fresh output directory and saved T1 light traces.
+
+```text
+python -m pandora grow "Create a plan for Pandora to discover for herself how T1’s movements affect the light he senses." --out spawn/local/t1-light-2 --reference
+python -m pandora verify spawn/local/t1-light-2
+node pandora/light_audit.mjs spawn/local/t1-light-2
+python -m unittest pandora.test_light_lab
+```
+
+The audit compares a second movement with a repeated lamp sequence and
+an adaptive lamp. Its two hypotheses and comparison rule are experimental
+controls. Only the independent grow run feeds the local needs record.
+
+## Exploration as the first want
+
+Use **Explore 12 trials** at /light. Try switching the lamp to the other
+side. Expand **How Pandora chooses** to inspect the last 24 decisions.
+The stored forecasts are local to the browser and viewer address.
+
+```text
+python -m pandora grow "I think exploration should be the first want" --out spawn/local/first-want-2 --reference
+python -m pandora verify spawn/local/first-want-2 --goal "I think exploration should be the first want"
+python -m unittest pandora.test_first_want
+```
+
+Use a fresh directory. The local hive selects a first action and adaptation
+rate using stored BOLT summaries. The experiment supplies the action menu,
+per-action exponential forecasts and observation windows. For two forecasts
+made before the same trial, divide each RMS error by one plus their sum,
+then smooth each with equal weight on the last estimate and new value.
+The first gene subtracts the recent error from the older error. The choice
+circuit adds a sampling allowance of 1/(1+visits). Unseen actions get
+priority and the hive breaks the opening tie. Only virtual rolls use the
+colony and field relay table. The original BOLT controller remains separate.
+
+The CLI stores complete episodes and checks a halfway restart in another
+process. Persistent high errors with little progress open a local need.
+The browser uses the reviewed plan and its own working memory. It never
+writes physical commands or changes the CLI evidence.
+

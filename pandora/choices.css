@@ -1,0 +1,17 @@
+#lab{grid-template-columns:1.55fr 1fr}
+#steps{display:flex;gap:5px}
+#steps button{padding:7px 12px}
+#steps button[aria-pressed=true]{background:var(--ink);color:white}
+#signal{vertical-align:middle;width:19px;height:19px}
+#answer,h2{font:normal 26px Georgia,serif;color:var(--ember)}
+#scores>div{display:grid;grid-template-columns:70px 1fr 60px;align-items:center;gap:8px;margin:6px 0}
+#scores span{font-variant-numeric:tabular-nums;text-align:right}
+#scores i{display:block;height:9px;background:#d6c6ab;border-radius:4px}
+#scores .selected i{background:var(--ember)}
+.selected{color:var(--ember);font-weight:bold}
+#caption,#measured{font-size:14px;color:var(--muted);margin-bottom:5px}
+aside a{font-size:18px;display:inline-block;margin-top:12px}
+output{font-variant-numeric:tabular-nums}
+#observed{margin:8px 0}
+@media(max-width:820px){#lab{display:block}#steps button{padding:7px 10px}#answer{font-size:21px}}
+@media(min-width:821px) and (max-height:820px){#loop{max-height:37vh;object-fit:contain}}

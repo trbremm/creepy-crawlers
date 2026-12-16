@@ -1,0 +1,42 @@
+{
+  "rounds": [
+    {
+      "feedback": {
+        "error": "Incomplete or unavailable component choice"
+      }
+    },
+    {
+      "proposal": {
+        "reflection": {
+          "status": "gap",
+          "evidence": "mismatches = 1",
+          "need": "target mismatches must be zero",
+          "question": "How to ensure no mismatches remain?",
+          "test": "check if all backlog states match the expected values"
+        },
+        "examples": {
+          "amber": [
+            true,
+            false
+          ],
+          "blue": [
+            false,
+            false
+          ]
+        },
+        "choice": {
+          "part": "relation",
+          "reason": "The relation component inverts the bit on each tick, which is necessary to address the mismatch by toggling the indicator state."
+        }
+      },
+      "feedback": {
+        "error": "amber trial at tick 2 contradicts the request lifecycle"
+      }
+    },
+    {
+      "feedback": {
+        "error": "Incomplete or unavailable component choice"
+      }
+    }
+  ]
+}

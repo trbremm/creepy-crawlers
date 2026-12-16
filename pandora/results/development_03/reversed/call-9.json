@@ -1,0 +1,6 @@
+{
+  "role": "Choose one component by name from relation or memory. Return only JSON with keys \"part\" (exact name) and \"reason\" (intended behavior).",
+  "prompt": "{\"goal\": \"Show pending whenever the backlog is seeking help. blue raises a request. amber resolves it. Resolution wins simultaneous events. Target zero mismatches.\", \"feedback\": {\"error\": \"amber trial at tick 1 contradicts the request lifecycle\"}, \"need\": \"target zero mismatches\", \"predictions\": {\"amber\": [true, false], \"blue\": [true, false]}, \"available\": {\"relation\": \"Boolean inversion of bit on this tick\", \"memory\": \"Boolean storage with set and clear inputs, clear takes priority\"}}",
+  "limit": 128,
+  "raw": "```json\n{\n  \"part\": \"amber\",\n  \"reason\": \"amber trial at tick 1 contradicts the request lifecycle\"\n}\n```"
+}

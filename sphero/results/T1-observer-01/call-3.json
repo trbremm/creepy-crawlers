@@ -1,0 +1,7 @@
+{
+  "role": "Choose a component to produce these outputs when an event pulse is followed by silence.",
+  "prompt": "{\"goal\": \"Show pending while a drive has no measured travel. Target zero mismatches.\", \"feedback\": null, \"need\": \"target mismatch resolution\", \"predictions\": {\"drive\": [true, true], \"travel\": [false, false]}, \"available\": {\"relation\": \"Boolean inversion of bit on this tick\", \"memory\": \"Boolean storage with set and clear inputs, clear takes priority\"}}",
+  "limit": 32,
+  "grammar": "root ::= \"{\\\"part\\\": \\\"relation\\\"}\" | \"{\\\"part\\\": \\\"memory\\\"}\"",
+  "raw": "{\"part\": \"memory\"}"
+}

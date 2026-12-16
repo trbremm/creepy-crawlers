@@ -1,0 +1,7 @@
+{
+  "role": "Convert the two records to JSON arrays of booleans. Each seeking help means true. Each resolved means false. Keep the two times in order.",
+  "prompt": "amber: resolved, resolved. blue: seeking help, seeking help",
+  "limit": 50,
+  "grammar": "root ::= \"{\\\"amber\\\": [\" flag \", \" flag \"], \\\"blue\\\": [\" flag \", \" flag \"]}\"\nflag ::= \"true\" | \"false\"",
+  "raw": "{\"amber\": [false, false], \"blue\": [false, true]}"
+}

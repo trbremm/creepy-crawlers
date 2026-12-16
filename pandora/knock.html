@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Original BOLT · Pandora</title>
+<link rel="stylesheet" href="/original.css">
+<script defer src="/pyro.js"></script>
+<script defer src="/original/brain.js"></script>
+<script defer src="/original.js"></script>
+<main>
+<header><a href="/">← Pandora</a><label>Source <select id="source"><option value="">Planar twin</option><option value="latest">Follow T1</option></select></label></header>
+<small>Original BOLT &nbsp; / &nbsp; Knock Twice</small>
+<h1>One knock, three reactions</h1>
+<p id="intro">Try the same knock before and after a meal. Watch where the ball ends up.</p>
+<div id="settings">
+<label>Condition<select id="mood"><option value="hungry">Hungry</option><option value="fed">Fed</option><option value="tired">Tired</option></select></label>
+<label>Knocks<select id="pattern"><option value="one">Single</option><option value="quick">Two · 720 ms</option><option value="spaced">Two · 1,180 ms</option><option value="quiet">Silence</option></select></label>
+<label>Memory<select id="memory"><option value="on">Original</option><option value="off">History disconnected</option></select></label>
+<label>Brain<select id="seed"><option>1</option><option>2</option><option>3</option></select></label>
+<button id="feed">Feed</button><button id="reset">Reset</button>
+</div>
+<article>
+<div class="head"><strong id="status" role="status">Loading the original pilot…</strong><small id="clock"></small></div>
+<div class="boards">
+<div><canvas id="arena" width="720" height="570" aria-label="Path and knock direction"></canvas>
+<p id="position"></p></div>
+<div><canvas id="brain" width="720" height="570" aria-label="Brain activity"></canvas>
+<p id="motors"></p></div>
+</div>
+<div class="play"><button id="play">Play</button><input id="frame" aria-label="Observation" type="range" min="0" max="0" value="0"><button id="step">Step</button></div>
+<p id="details"></p>
+</article>
+<footer id="note">Click the wood on the left to move the knock. Only the twin responds. T1 controls stay in the local terminal.</footer>
+</main></html>

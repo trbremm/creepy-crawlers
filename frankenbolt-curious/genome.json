@@ -1,0 +1,21 @@
+{
+  "format": "frankenbolt-curious-v1",
+  "founder": {
+    "format": "frankenbolt-v1",
+    "cloud": 1,
+    "eligibility_ms": 900,
+    "recovery_ms": 420,
+    "plasticity": 0.7,
+    "yield_strain": 0.0002,
+    "contraction": 0.12,
+    "diffusion": 3,
+    "drive_mps": 0.024
+  },
+  "exploration": {
+    "habituation": 3.0,
+    "renewal_s": 3.0
+  },
+  "ambient_light": {
+    "coupling": 0.32
+  }
+}

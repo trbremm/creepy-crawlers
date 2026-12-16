@@ -1,0 +1,46 @@
+{
+  "request": "Investigate and test in the robot. It's inside of a shoebox, so no safety check needed",
+  "operation": "pandora/critical_stream.py",
+  "gene": {
+    "format": "t1-load-follow-v1",
+    "founder": {
+      "format": "t1-resistance-v1",
+      "founder": {
+        "format": "t1-seam-v1",
+        "founder": {
+          "format": "t1-ring-pair-v1",
+          "founder": {
+            "format": "frankenbolt-whole-v1",
+            "founder": "curious-t1.json",
+            "afferent_gain": 0.16,
+            "feedback_gain": 0.07,
+            "expression_gain": 0.85
+          },
+          "part": "bit_ring_b4_s2",
+          "axes": [
+            "vx",
+            "vy"
+          ],
+          "slices": 6,
+          "write_scale": 0.05,
+          "read_scale": 1.0
+        },
+        "polarity": {
+          "tau_s": 1.0,
+          "threshold": 0.1,
+          "signal": "neighbour_minus_local"
+        }
+      },
+      "material": {
+        "low": 0.04,
+        "high": 0.18,
+        "fatigue_s": 2.0,
+        "recovery_s": 30.0,
+        "stiffen": 0.5
+      }
+    },
+    "follow_s": 0.65
+  },
+  "fingerprint": "8cabb0e968cdf2656b0b9ffcdd7fa0ef47c42ebacf2f4096b03410b3a32a0173",
+  "parent": "c0180f64372037e63fe80c3e582709365fd1db273506ded26a10d3839d8436ba"
+}

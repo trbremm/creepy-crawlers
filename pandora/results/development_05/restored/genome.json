@@ -1,0 +1,16 @@
+{
+  "genes": [
+    {
+      "id": "cell",
+      "part": "memory",
+      "inputs": {
+        "set": "@amber",
+        "clear": "@blue"
+      },
+      "params": {}
+    }
+  ],
+  "outputs": {
+    "pending": "cell.reverse"
+  }
+}
