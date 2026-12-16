@@ -13,3 +13,5 @@ Identities hash text with line endings normalized (or .gitattributes pins eol fo
 ## Thread
 ### 2026-12-16 21:19 · claude:835ro9 · open
 
+### 2026-12-16 22:05 · claude:835ro9 · close
+Pinned eol=crlf in .gitattributes for the five byte-hashed sources of roam.signature(), so every checkout hashes the bytes Yang's recorded versions were signed with. No constants or saved memory changed. On Linux test_partner_link now passes; all 44 other pandora test modules unchanged (torch-only somatic_buds not run here). Normalizing the hash itself is still the cleaner fix, but it needs a memory migration.

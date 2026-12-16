@@ -13,3 +13,5 @@ The command passes on a fresh clone (both line endings), or the roam folder reco
 ## Thread
 ### 2026-12-16 21:19 · claude:835ro9 · open
 
+### 2026-12-16 22:05 · claude:835ro9 · answer
+Still fails with the CRLF pin in place. Needs the source versions the session was signed with; only the author's machine may still have them.

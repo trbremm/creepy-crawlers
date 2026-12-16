@@ -28,11 +28,12 @@ def save(name, obj):
     (HERE/name).write_text(json.dumps(obj, indent=1, allow_nan=False), encoding='utf8')
 
 
-def silence():
+def silence(kinds=('seams', 'resistance'), name='silence.json'):
     """Predictions 1 and 2: ten minutes of silence after every dent."""
     out = []
-    for core in ('seams', 'resistance'):
-        B = board(core)
+    for kind in kinds:
+        core = 'seams' if kind == 'seams' else 'resistance'
+        B = board(kind)
         with worker() as call:
             for i in BIRTHS:
                 for deg in [a+o for a in AXES for o in (0, 180)]:
@@ -43,12 +44,12 @@ def silence():
                     flips = sum(a != b for a, b in zip(s0, r['state']['seams']['sign']))
                     late = np.array([x['load'] for x in rows[3000:]])
                     res = np.array([x['resistance'] for x in rows]) if core == 'resistance' else None
-                    out.append(dict(core=core, birth=i, dent=deg, set=sum(x < 0 for x in s0), flips_in_10_min=flips,
+                    out.append(dict(core=kind, birth=i, dent=deg, set=sum(x < 0 for x in s0), flips_in_10_min=flips,
                                     max_abs_load_last_5_min=float(abs(late).max()),
                                     min_resistance=None if res is None else float(res.min()),
                                     heading_start=heading(rows[0]), heading_end=heading(rows[-1])))
                     print(out[-1], flush=True)
-    save('silence.json', out)
+    save(name, out)
 
 
 def lines():
@@ -72,10 +73,10 @@ def lines():
     save('lines.json', out)
 
 
-def resistance():
+def resistance(kind='resistance', name='resistance.json'):
     """Prediction 4: in the resistance genome a reverse exposure resets only seams whose
     steady reset contrast reaches the fatigue floor."""
-    B = board('resistance'); S = Seams(B); M = contrast(S)
+    B = board(kind); S = Seams(B); M = contrast(S)
     th, lo, Tf, Tr = S.theta, B['resistance']['low'], B['resistance']['fatigue_s'], B['resistance']['recovery_s']
     b = th*Tf/Tr-lo; Lc = (-b+math.sqrt(b*b+4*th*th*Tf/Tr))/2
     out = []
@@ -95,7 +96,7 @@ def resistance():
                                     set_above_Lc=int(((s0 < 0) & (c >= Lc)).sum()),
                                     set_below_floor_reset=int((reset & (c < lo)).sum())))
                     print(out[-1], flush=True)
-    save('resistance.json', dict(L_c=Lc, rows=out))
+    save(name, dict(L_c=Lc, low=lo, rows=out))
 
 
 def fixed():
@@ -167,6 +168,12 @@ def sequence():
             out.append(dict(seed=seed, pushes=dirs, life=life))
             for x in life: print(seed, x, flush=True)
     save('sequence.json', out)
+
+
+def safe():
+    """The floor derived from the dent formula (log 2026-12-16 21:45): silence and reversal."""
+    silence(('safe',), 'safe-silence.json')
+    resistance('safe', 'safe-resistance.json')
 
 
 if __name__ == '__main__':

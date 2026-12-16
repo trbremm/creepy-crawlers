@@ -1,4 +1,5 @@
 """Exercise the phone controls without Bluetooth."""
+import os
 import threading
 import time
 import unittest
@@ -43,7 +44,7 @@ class Controls(unittest.TestCase):
         with patch("pandora.paired_roll.run",simulated),build_server({}) as server,sync_playwright() as pw:
             server.remote=Remote()
             threading.Thread(target=server.serve_forever,daemon=True).start()
-            browser=pw.chromium.launch(channel="msedge")
+            browser=pw.chromium.launch(**({"channel":"msedge"} if os.name=="nt" else {}))
             try:
                 for width,target in [(360,"both"),(1100,"yang"),(390,"yin")]:
                     page=browser.new_page(viewport=dict(width=width,height=820))
