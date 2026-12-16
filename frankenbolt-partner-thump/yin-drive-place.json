@@ -1,0 +1,57 @@
+{
+  "drive": 0.024,
+  "probe": 0.048,
+  "nonzero": 4903,
+  "samples": 4906,
+  "median_input": 0.023938063988720407,
+  "motor_p10_p50_p90": [
+    [
+      23.7048,
+      24.3363,
+      24.5088
+    ],
+    [
+      47.1922,
+      48.3587,
+      48.8179
+    ]
+  ],
+  "rings": {
+    "anchors": 40,
+    "gaps_over_400ms": 40,
+    "position_packets": 0,
+    "return_medians": [
+      1.98061,
+      0.57346,
+      0.67671,
+      -0.03895,
+      0.01971,
+      0.04175,
+      0.06592
+    ],
+    "returns_favoring_near": 6,
+    "return_span_s": 22.93,
+    "unique_near": 7,
+    "unique_far": 6,
+    "anchor_minute_counts": [
+      0,
+      0,
+      0,
+      21,
+      19
+    ],
+    "triples_with_gap": 5,
+    "shifted_median": 21.0,
+    "shifted_as_good": 5,
+    "velocity_nearer": 14,
+    "near_closer": 32,
+    "median_near_far": [
+      3.956282,
+      4.428631,
+      0.004398,
+      0.003471,
+      12.0,
+      11.0
+    ]
+  }
+}
