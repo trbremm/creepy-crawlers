@@ -70,6 +70,6 @@ The improvement that held, fairer breeding, now runs inside Pandora as the `desi
 
 ## What it rests on
 
-The data are the archived Horizon tables (`neighbour-responses.npz`: 32 training and 12 fresh motion worlds, 3 memory lives) and the frozen recursive traces (1,536 motion and 384 memory searches, 5 arms). No new worlds were grown. When this was written, main could not regrow Horizon worlds (missing frankenbolt words, `Tissue.kernel`; [debt item](../debt/tech/2026-12-16-horizon-worlds-cannot-be-regrown-on-main.md)). After PR 430 they regrow, but motion world 9101 no longer matches its stored table (column correlations 0.73 and 0.87). Memory has only 3 lives and 6 judge/exam orders, so its numbers count orders, not independent lives.
+The data are the archived Horizon tables (`neighbour-responses.npz`: 32 training and 12 fresh motion worlds, 3 memory lives) and the frozen recursive traces (1,536 motion and 384 memory searches, 5 arms). No new worlds were grown. When this was written, main could not regrow Horizon worlds (missing frankenbolt words, `Tissue.kernel`; [debt item](../debt/tech/2026-12-16-horizon-worlds-cannot-be-regrown-on-main.md)). After PR 430 they regrow exactly (world 9101 matches `designers/exams.json` to 4e-16). The motion worlds in `neighbour-responses.npz` used here are worlds 45801–45812, not 9101–9112. Memory has only 3 lives and 6 judge/exam orders, so its numbers count orders, not independent lives.
 
     python choosing/test.py --verify

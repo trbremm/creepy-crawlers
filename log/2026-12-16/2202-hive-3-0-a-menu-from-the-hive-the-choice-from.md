@@ -32,4 +32,4 @@ Predictions:
 4. The creature's choice matters: a random pick inside the hive's top 3 does no better than H2.
 Would change my mind: H3(3) removes less than 1/3 of H2's regret. That would mean the first half of a life does not predict its second half, and individuality is not stable within a life.
 
-Scaffold named: the "keep the lowest own error" step is an argmin in the script. In Hive 3.0 it belongs to the tissue (a chooser ring, L72, or plastic seams, L218). That is the next supplier to build. Motion is not tested here: its gap is noise (fixed by L225 and re-judging), and its fresh tables do not replay exactly on main today (cols 0/1 correlate .73/.87 with the stored world 9101; see debt item).
+Scaffold named: the "keep the lowest own error" step is an argmin in the script. In Hive 3.0 it belongs to the tissue (a chooser ring, L72, or plastic seams, L218). That is the next supplier to build. Motion is not tested here: its gap is noise (fixed by L225 and re-judging). [Correction 22:42: an earlier remark here that motion tables no longer replay was wrong; it compared against the wrong archive.]
