@@ -24,3 +24,12 @@ docs/bolt/knock-weights.js text eol=lf
 
 # Preserve the bytes of the frozen forager motor checked by genome_hunger.cjs.
 volumes/results/genome_capacity.json text eol=lf
+
+# Brain identities (2026-12-16, L215): pandora/roam.py signature() hashes the raw bytes of these
+# sources. The recorded Yang versions (pandora/yang_versions.py) were signed on a Windows CRLF
+# checkout, so pin CRLF everywhere; the stored blobs stay LF. Changing this changes Yang's identity.
+volumes/curious.mjs eol=crlf
+docs/frankenbolt/tissue.mjs eol=crlf
+pandora/rings.mjs eol=crlf
+pandora/curious.mjs eol=crlf
+docs/memory/engine.js eol=crlf
