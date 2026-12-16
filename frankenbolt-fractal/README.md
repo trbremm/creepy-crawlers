@@ -1,6 +1,6 @@
 # The stem at the present
 
-[Prediction](../log/2026-12-16/t1-fractal.md) | [Genome reader](../mendel/fractal_t1.py) | [Volume](../volumes/fractal.mjs) | [Results](results.json)
+[Prediction](../log/2026-12-16/0000-t1-fractal.md) | [Genome reader](../mendel/fractal_t1.py) | [Volume](../volumes/fractal.mjs) | [Results](results.json)
 
     earlier                                             later
     8 <- 4 <- 2 <- 1  ---- shared junction ----  1 -> 2 -> 4 -> 8

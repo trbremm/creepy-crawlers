@@ -1,6 +1,6 @@
 # Overlap at the stem
 
-[Prediction](../log/2026-12-16/t1-harmonics.md) | [Ring](../volumes/overlap.py) | [Recipe](../mendel/harmonics.py) | [Results](results.json)
+[Prediction](../log/2026-12-16/0000-t1-harmonics.md) | [Ring](../volumes/overlap.py) | [Recipe](../mendel/harmonics.py) | [Results](results.json)
 
 I interpreted harmonics as angular structure in the two imagination trees. The first captures direction, the second a common axis even when vectors oppose, and the fourth a pattern that repeats every quarter turn. Each node contributes its acceleration magnitude at those three angular phases, folded with the existing branch weights. Each plastic root's measured attenuation and rotation are applied to all three orders. The two sides overlap at 128 sites. Each site saturates locally with tanh at a scale of 0.05 m/s^2 before the stem receives the first angular component.
 

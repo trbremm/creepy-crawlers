@@ -1,6 +1,6 @@
 # What survives a growth reset?
 
-[Prediction](../log/2026-12-16/simmer-prediction.md) · [Summary](summary.json) · [Live twins](live.json) · [Fresh offspring](child.json)
+[Prediction](../log/2026-12-16/0000-simmer-prediction.md) · [Summary](summary.json) · [Live twins](live.json) · [Fresh offspring](child.json)
 
 ## Random starts
 

@@ -1,15 +1,15 @@
 # When one response conceals two futures
 
-[Prediction](../log/2026-12-16/growth-pressure.md) · [Local mechanism](../docs/frankenbolt/pressure.mjs) · [Evidence](evidence.json) · [Fixed anatomy comparison](rival.json)
+[Prediction](../log/2026-12-16/0000-growth-pressure.md) · [Local mechanism](../docs/frankenbolt/pressure.mjs) · [Evidence](evidence.json) · [Fixed anatomy comparison](rival.json)
 
 **Status** — Experimental trigger for the first molt. No change to the default organism. No physical commands.
 
 ## What came together
 
 * [The carry head](../spawn/local/plastic-turing/carry/growth/README.md) could benefit from clearing alone. A full site is weak evidence that a new compartment would help.
-* [The seams](../log/2026-12-15/plastic-seams.md) preserved traces of a path even where the ending was similar. [The cold relay](../spawn/local/cold-relay-review/README.md) separated a stored difference from the conditions under which it can be read. Sample the neighbouring trace before the incoming pulse overwrites it.
+* [The seams](../log/2026-12-15/0000-plastic-seams.md) preserved traces of a path even where the ending was similar. [The cold relay](../spawn/local/cold-relay-review/README.md) separated a stored difference from the conditions under which it can be read. Sample the neighbouring trace before the incoming pulse overwrites it.
 * [Temporal tuning](../spawn/local/neuron-self-tuning/README.md) and [the atlas](../resonant-volume-handoff/ATLAS.md) suggest comparing different timescales and coordinates. Here an incoming excursion encounters the fading trace of an earlier one. This is a timing comparison. There are no explicit oscillators, complex modes or moiré grids in this test.
-* [Question order](../spawn/local/question-relay-pilot/README.md), [context inheritance](../log/2026-12-16/growing-context.md) and the curved-tree question suggest a split when context changes the next answer. A split can belong in the reader or the material. The same stored values with their index exchanged test which distinction the reader uses.
+* [Question order](../spawn/local/question-relay-pilot/README.md), [context inheritance](../log/2026-12-16/0000-growing-context.md) and the curved-tree question suggest a split when context changes the next answer. A split can belong in the reader or the material. The same stored values with their index exchanged test which distinction the reader uses.
 * The [first molt](../first-molt-gated/README.md) supplies a temporarily insulated triangle. The body provides consequences through lost mobility. The experiment asks when that triangle should appear. Nothing here establishes a thermodynamic or criticality law.
 
 ## What the trigger can see

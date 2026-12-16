@@ -1,6 +1,6 @@
 # Half a second inside Frankenbolt
 
-[Prediction](../log/2026-12-16/imagination.md) · [Reader](../mendel/imagination.py) · [Brain](../volumes/extrapolator.mjs) · [Test](../pandora/imagination.mjs) · [Sampled horizons](results.json) · [Full window](window.json)
+[Prediction](../log/2026-12-16/0000-imagination.md) · [Reader](../mendel/imagination.py) · [Brain](../volumes/extrapolator.mjs) · [Test](../pandora/imagination.mjs) · [Sampled horizons](results.json) · [Full window](window.json)
 
 At 20 points in each of three simulated lives, the test supplies three initial motor copies. Continue, release drive, or reverse. The live predictor estimates acceleration for each. A private copy of the integrator, both lobes, stem and learned field receives that forecast as its next sensation. Its stem then supplies the next imagined command. Repeating this process gives 25 forecasts separated by 20 ms. Learned contacts stay frozen in the copy. A second version holds the first command for all 25 steps.
 

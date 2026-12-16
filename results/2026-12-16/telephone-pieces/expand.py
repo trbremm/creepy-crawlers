@@ -1,4 +1,4 @@
-"""Run from the repo root with python log/2026-12-16/telephone-pieces/expand.py"""
+"""Run from the repo root with python results/2026-12-16/telephone-pieces/expand.py"""
 import json, random, sys
 from pathlib import Path
 here = Path(__file__).resolve().parent

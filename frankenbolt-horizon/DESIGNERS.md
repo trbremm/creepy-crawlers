@@ -1,6 +1,6 @@
 # Hive 2.0 experiment · a genome for the designer
 
-[Prediction](../log/2026-12-16/designer-genomes.md) · [Mendel grammar](../mendel/designer.py) · [Pandora experiment](../pandora/designer.py) · [Frozen strategies](designers/frozen.json) · [Results](designers/results.json) · [Ancestry check](bloodlines.py)
+[Prediction](../log/2026-12-16/0000-designer-genomes.md) · [Mendel grammar](../mendel/designer.py) · [Pandora experiment](../pandora/designer.py) · [Frozen strategies](designers/frozen.json) · [Results](designers/results.json) · [Ancestry check](bloodlines.py)
 
 Can the ability to search for a good brain be inherited? This is one proposed offline branch of the hive. The existing hive stays in place. The designers are small search procedures. No language model runs in a creature or decides which experimental result to keep.
 

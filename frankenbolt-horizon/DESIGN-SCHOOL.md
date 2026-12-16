@@ -1,6 +1,6 @@
 # Growing a design · Horizon 1
 
-[School convention](../SCHOOLS.md#by-design) · [Prediction](../log/2026-12-16/horizon-design.md) · [Parent problem](COMPOSITION.md) · [All candidates](design-school/lineage.json) · [Selected genome](design-school/genome.json) · [Fresh results](design-school/results.json) · [Angle challenge](angles.json)
+[School convention](../SCHOOLS.md#by-design) · [Prediction](../log/2026-12-16/0000-horizon-design.md) · [Parent problem](COMPOSITION.md) · [All candidates](design-school/lineage.json) · [Selected genome](design-school/genome.json) · [Fresh results](design-school/results.json) · [Angle challenge](angles.json)
 
 **By design, experimental.** A procedure can itself become a shelf part. This first procedure varies how memory is retained, then grows tissue where two memories meet. The most useful change was letting the tissue learn relative to the force the ball feels. Whether this procedure transfers to other families remains open.
 

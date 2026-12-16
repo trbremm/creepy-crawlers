@@ -1,6 +1,6 @@
 # Flexible tree in the T1 rolling twin
 
-[Prediction](../log/2026-12-16/t1-tree.md) | [Results](results.json) | [Pulse replay](probe.json)
+[Prediction](../log/2026-12-16/0000-t1-tree.md) | [Results](results.json) | [Pulse replay](probe.json)
 
 Nine noisy 30-second simulations used the Mendel-validated imagination founder with a frozen hyperbolic router. T1 sensed acceleration and inferred velocity. Every half second it imagined 25 steps, routed the final acceleration direction through 127 forks and fed the decoded vector back to the stem on the next tick. The first routing event had zero magnitude. Hinge rest angles could shift in the plastic arm. The elastic arm could bend without retaining a new rest angle. The cut arm ran the plastic tree with its return disconnected.
 

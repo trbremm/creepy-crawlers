@@ -59,7 +59,7 @@ audit. A judgement applies to the measured output on that example.
 The laboratory preserves exploratory methods including the Pascal work
 from Supernova and Singularity. Technical commands and imports remain available.
 
-[Audit, failed guesses and rediscovery trials](../log/2026-12-14/pandora-anatomy.md)
+[Audit, failed guesses and rediscovery trials](../log/2026-12-14/0000-pandora-anatomy.md)
 
 ## Pandora needs help
 
@@ -139,7 +139,7 @@ searches, attempts, file paths and evidence persist after reloading chat.
 Use trusted local files. The browser only accepts a need ID and an action.
 Folder imports are CLI only.
 
-[Blind replay and controls](../log/2026-12-14/needs.md)
+[Blind replay and controls](../log/2026-12-14/0000-needs.md)
 
 ## Growing an experimental help indicator
 
@@ -188,7 +188,7 @@ independent qualification. Verification uses recorded replies, reruns the
 search and compiler, and checks the evidence against the local receipt.
 It checks reproducibility, not authenticity of an untrusted recording.
 
-[Experiment and limitations](../log/2026-12-14/first-development.md)
+[Experiment and limitations](../log/2026-12-14/0000-first-development.md)
 
 ## Local hive
 

@@ -25,4 +25,4 @@ def inspect(path):
   print('best 3 windows',np.max(windows),'lag',np.argmax(windows)%30+1)
 if __name__=='__main__':
  for suffix in sys.argv[1:]:
-  inspect(Path(__file__).resolve().parents[1]/f'log/2026-12-16/octet-shoebox-{suffix}.jsonl')
+  inspect(Path(__file__).resolve().parents[1]/f'results/2026-12-16/octet-shoebox-{suffix}.jsonl')

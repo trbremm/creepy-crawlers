@@ -14,7 +14,7 @@ The design supplies a turning exploration drive, a velocity predictor, an error 
 
 ## Frozen test and results
 
-[Prediction before testing](../log/2026-12-15/frankenbolt-prediction.md). Development used seeds 17–20. An early high-gain version with no sensory floor and sustained modulation ran continuously. At seed 17 under steady light it moved 489 mm for A and 483 mm for B in the 1.2 s test. The final material uses a 0.12 receptor floor, rising modulation and gain 800. Those are design choices, not evolved parameters.
+[Prediction before testing](../log/2026-12-15/0000-frankenbolt-prediction.md). Development used seeds 17–20. An early high-gain version with no sensory floor and sustained modulation ran continuously. At seed 17 under steady light it moved 489 mm for A and 483 mm for B in the 1.2 s test. The final material uses a 0.12 receptor floor, rising modulation and gain 800. Those are design choices, not evolved parameters.
 
 Each lifetime consists of 16 blocks of 6.2 seconds. A experiences 500 ms of shade followed by a brake at the given delay from shade onset. B gets independently timed brakes that can coincide with the shade by chance. Both have 80 restrained ticks. Braking during development is independent of position, so it remains possible to learn even while moving. During testing the hand has a finite footprint. Each probe cold-starts only the learned lengths, freezes further plastic changes and lets the brain drive a fresh body. Success means being at least 11 cm from the original centre just before contact at 1.2 s.
 

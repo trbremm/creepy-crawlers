@@ -1,6 +1,6 @@
 # What experience does to an explorer's search space
 
-[Prediction](../log/2026-12-16/explorer-deformation.md) · [Mendel](../mendel/plastic_search.py) · [Volume](../volumes/plastic_search.py) · [Pandora](../pandora/plastic_search.py) · [Scores](plastic-search/results.json)
+[Prediction](../log/2026-12-16/0000-explorer-deformation.md) · [Mendel](../mendel/plastic_search.py) · [Volume](../volumes/plastic_search.py) · [Pandora](../pandora/plastic_search.py) · [Scores](plastic-search/results.json)
 
 ## Inside the explorer
 

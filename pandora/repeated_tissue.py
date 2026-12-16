@@ -7,7 +7,7 @@ import numpy as np
 from mendel import octets, frankenbolt
 from volumes.octets import Chain
 
-HERE = Path(__file__).resolve().parents[1] / "log/2026-12-16/repeated-tissue"
+HERE = Path(__file__).resolve().parents[1] / "results/2026-12-16/repeated-tissue"
 
 
 def assay(boards, parent):

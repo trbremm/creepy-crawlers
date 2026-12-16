@@ -13,8 +13,8 @@ The first evidence of knowing is a forecast that guides a later choice.
 |---|---|---|
 | Saved sessions 7–8 | Stationary light and a short powered movement | One excursion is insufficient to identify a cause. |
 | Sessions 9–11 | Two longer rolls and an intervening reorientation | Recorded peak travel differs from external position. The owner's rough return estimate has no measured ground truth. |
-| [Sessions 12–18](../log/2026-12-14/first-body.md) | Five rolls, two waits, 336 samples. The seventh decision changed when progress was removed. | Earlier forecasts, memory and ranking were supplied by JavaScript. The volumetric relay ran in preparation. This is the comparison. |
-| [Light trials](../log/2026-12-14/t1-light-prediction.md) | Virtual repeats, shadows, pushes, blocked commands, identical readings from two causes | Overall prediction missed its target. Some causes cannot be identified from these channels. |
+| [Sessions 12–18](../log/2026-12-14/0000-first-body.md) | Five rolls, two waits, 336 samples. The seventh decision changed when progress was removed. | Earlier forecasts, memory and ranking were supplied by JavaScript. The volumetric relay ran in preparation. This is the comparison. |
+| [Light trials](../log/2026-12-14/0000-t1-light-prediction.md) | Virtual repeats, shadows, pushes, blocked commands, identical readings from two causes | Overall prediction missed its target. Some causes cannot be identified from these channels. |
 | [Original BOLT](../sphero/KNOCK.md) | Frozen pilot with its own 50 Hz requirement | Preserve the timing hold. Never substitute repeated frames or the slower exploration host. |
 
 Use the simulated BOLT card as a list of claims to check. T1's exploration
@@ -38,7 +38,7 @@ and promotion authority.
    layout and observed effects separate. Preserve silent and failed variants.
    Check round trips before generating anything.
 2. **Represent T1 honestly.** Reuse the registry, CUE and language ladder
-   identified in the [survey](../log/2026-12-14/pandora-pipeline.md).
+   identified in the [survey](../log/2026-12-14/0000-pandora-pipeline.md).
    Record the smallest missing distinction for rolling. Never map a ball
    to legs or a body wave to pass validation. Keep unsupported facts in
    `cannot_say`. Changing a measured delay must affect its receiver.

@@ -1,6 +1,6 @@
 # Living material across the toy bench
 
-[Play the newest 19](../docs/journal/index.html#material-4) · [Read-head and support experiments](../log/2026-12-16/standalone-material-toys.md)
+[Play the newest 19](../docs/journal/index.html#material-4) · [Read-head and support experiments](../log/2026-12-16/0000-standalone-material-toys.md)
 
 90 pages now use the material. This batch includes seven live experiments, two interactive illustrations and ten independent receivers. Several pages share a mechanism. Run `python -m hyper_shelf.check_pages --serve` and open [the journal](http://127.0.0.1:8765/journal/index.html#material-4). The tentacle archive uses local MuJoCo assets over HTTP.
 
@@ -8,7 +8,7 @@ The 17 editions in `docs/material-local` include their archived scripts and data
 
 ## Previous 71 pages
 
-[Play the previous 23](../docs/journal/index.html#material-3) · [Receiver experiments](../log/2026-12-16/material-receivers.md)
+[Play the previous 23](../docs/journal/index.html#material-3) · [Receiver experiments](../log/2026-12-16/0000-material-receivers.md)
 
 The 71 pages include 20 new receivers and three new integrations in running simulations. Run `python -m hyper_shelf.check_pages --serve` from the project root and visit [the local collection](http://127.0.0.1:8765/journal/#material-3) for all pages. Several fetch local JSON or import browser modules and need HTTP.
 
@@ -23,7 +23,7 @@ Run `python -X utf8 -m hyper_shelf.check_receivers` to exercise this batch with 
 
 ## Previous 48 pages
 
-[Play the previous 25 toys](../docs/journal/index.html#material-2) · [Measurements and limitations](../log/2026-12-16/more-live-material-toys.md)
+[Play the previous 25 toys](../docs/journal/index.html#material-2) · [Measurements and limitations](../log/2026-12-16/0000-more-live-material-toys.md)
 
 Together with [Memory](../docs/memory/index.html), [Density](../docs/density/index.html) and the earlier 21 below, this earlier batch covered 48 pages. All 25 new pages ran directly from disk. Each tip identifies the affected part.
 

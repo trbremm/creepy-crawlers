@@ -1,6 +1,6 @@
 # Where should the harmonics meet?
 
-[Prediction](../log/2026-12-16/t1-stem-harmonics.md) | [Reader](../mendel/stem_modes.py) | [Stem tissue](../volumes/lobes.mjs) | [Results](results.json) | [Comparison](compare.py)
+[Prediction](../log/2026-12-16/0000-t1-stem-harmonics.md) | [Reader](../mendel/stem_modes.py) | [Stem tissue](../volumes/lobes.mjs) | [Results](results.json) | [Comparison](compare.py)
 
 The two plastic trees still supply separate angular spectra of orders 1, 2 and 4. In this child each of 16 existing stem contacts samples both spectra at its own orientation. Local saturation uses the same scale as the earlier 128-site ring. The waveform enters the recurrent tissue directly. The live path still computes the earlier ring for evaluation only.
 

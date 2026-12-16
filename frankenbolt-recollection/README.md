@@ -1,6 +1,6 @@
 # Does remembering leave a memory?
 
-[Prediction](../log/2026-12-16/t1-recollection.md) ? [Volume](../volumes/recollection.py) ? [Comparison](../pandora/recollection.py) ? [Summary](results.json) ? [Content intervention](content.json)
+[Prediction](../log/2026-12-16/0000-t1-recollection.md) ? [Volume](../volumes/recollection.py) ? [Comparison](../pandora/recollection.py) ? [Summary](results.json) ? [Content intervention](content.json)
 
 This is an isolated tissue replay of harmonic interactions from three simulated T1 histories. No live movement, hardware, language model in the loop or autonomous decision to recall. The experimenter supplied the retrieval cues. Each case starts fresh. Nearby trials share experience.
 

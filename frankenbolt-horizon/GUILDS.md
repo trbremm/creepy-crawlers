@@ -1,6 +1,6 @@
 # Hive 2.0 · Separate exploration and judgement
 
-[Prediction](../log/2026-12-16/hive-guilds.md) · [Genomes](../mendel/guilds.py) · [School](../pandora/guilds.py) · [Frozen pairs](guilds/frozen.json) · [Results](guilds/results.json) · [Audit](guild_audit.py)
+[Prediction](../log/2026-12-16/0000-hive-guilds.md) · [Genomes](../mendel/guilds.py) · [School](../pandora/guilds.py) · [Frozen pairs](guilds/frozen.json) · [Results](guilds/results.json) · [Audit](guild_audit.py)
 
 The prediction that coevolution would beat both independent training and uniform search failed. Keep the two roles separable. The stronger proposal strategy was useful even with the simplest judge.
 

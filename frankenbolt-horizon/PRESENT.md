@@ -1,6 +1,6 @@
 # Horizon · remembering an imagined event
 
-[Prediction](../log/2026-12-16/horizon-present.md) · [Recipe](../mendel/horizon.py) · [Live ring](../volumes/horizon.py) · [Twin results](present/results.json) · [Fixed history controls](control.json) · [Source exchange](source.json)
+[Prediction](../log/2026-12-16/0000-horizon-present.md) · [Recipe](../mendel/horizon.py) · [Live ring](../volumes/horizon.py) · [Twin results](present/results.json) · [Fixed history controls](control.json) · [Source exchange](source.json)
 
 The owner suggested growing two imagination trees at design time, with the stem at their shared present. A later observation adds a harder requirement. Can the creature remember both that it imagined something and what it imagined?
 

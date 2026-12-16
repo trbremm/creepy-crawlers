@@ -1,6 +1,6 @@
 # One pulse, repeated retrieval
 
-[Prediction](../log/2026-12-16/t1-recursive.md) ? [Volume](../volumes/reciprocal.py) ? [Test](../pandora/reciprocal.py) ? [Results](results.json) ? [Competition](competition.json)
+[Prediction](../log/2026-12-16/0000-t1-recursive.md) ? [Volume](../volumes/reciprocal.py) ? [Test](../pandora/reciprocal.py) ? [Results](results.json) ? [Competition](competition.json)
 
 This is a fixed-history tissue experiment on the same 45 overlapping episode pairs from three simulated T1 lives. In each pair two copies received the same two experiences. Each was cued once to recall a different one. Only the resting deformations of source and observer survived transplantation.
 

@@ -17,7 +17,7 @@ More tissue alone was an unreliable guide. [One-letter growth](../../frankenbolt
 
 In the [four shoebox runs](../../frankenbolt-effort/README.md) with the hive disconnected, the longest powered spells below 1 cm/s lasted **1.62 and 2.92 seconds** with local fatigue, against **18.40 and 18.48 seconds** without it. Both active runs still spent over seven of their last ten seconds moving slowly under power. Pose and contact varied. Odometry cannot establish escape.
 
-The [separate octet run](octet-shoebox-05.md) stopped after 173 command frames. Alternating commands did not yield a clear measured cycle. No complete post-startup window was available. Better driving and a full creature restart with the hive disconnected remain unverified for the new memory mechanisms.
+The [separate octet run](0000-octet-shoebox-05.md) stopped after 173 command frames. Alternating commands did not yield a clear measured cycle. No complete post-startup window was available. Better driving and a full creature restart with the hive disconnected remain unverified for the new memory mechanisms.
 
 ### What did the explorers gain?
 

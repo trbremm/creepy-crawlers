@@ -7,7 +7,7 @@ an answer or a specific reason to remain open. The hive helps her take the
 question apart. Mendel works on genomes. The living brain learns what this
 body can do. These are responsibilities that existing projects can share.
 
-[Project survey and replay](../log/2026-12-14/pandora-pipeline.md) ·
+[Project survey and replay](../log/2026-12-14/0000-pandora-pipeline.md) ·
 [Foundational tests](CREATURES.md#division-of-responsibility) ·
 [First body and Mendel plan](T1_BODY.md)
 
@@ -132,7 +132,7 @@ upgrade, or explicitly report a new individual.
    Test one ordinary request, one internal discrepancy and one ambiguous
    request. Check that the last produces a question before growth.
 2. **T1 body description and Mendel reader.** Reconcile the versions
-   identified in the [survey](../log/2026-12-14/pandora-pipeline.md).
+   identified in the [survey](../log/2026-12-14/0000-pandora-pipeline.md).
    Write the first truthful roll contract and show where it cannot compile.
 3. **First living distinction.** Run the [matched movement histories](T1_BODY.md#first-experiment).
    Give priority to a narrow memory that changes a prediction. Extend to
@@ -168,4 +168,4 @@ can propose a comparison. Pandora supplies the test template. Mendel
 can change the delay. The evaluator initiates the retry and reports the
 remaining gaps. No motor path exists in this experiment.
 
-[First run, counterexamples and limitations](../log/2026-12-14/pandora-first-pipeline.md)
+[First run, counterexamples and limitations](../log/2026-12-14/0000-pandora-first-pipeline.md)

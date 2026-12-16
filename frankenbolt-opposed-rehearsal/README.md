@@ -1,6 +1,6 @@
 # Can he learn the continuation and keep D?
 
-[Prediction](../log/2026-12-16/t1-oriented-rehearsal.md) | [Reader](../mendel/oriented_rehearsal.py) | [Tissue](../volumes/oriented_rehearsal.py) | [Experiment](../pandora/oriented_rehearsal.py) | [All scores](results.json) | [Two misses](misses.json)
+[Prediction](../log/2026-12-16/0000-t1-oriented-rehearsal.md) | [Reader](../mendel/oriented_rehearsal.py) | [Tissue](../volumes/oriented_rehearsal.py) | [Experiment](../pandora/oriented_rehearsal.py) | [All scores](results.json) | [Two misses](misses.json)
 
 The established teaching matrix starts as common displacement with zero bending. Each internally generated association changes displacement and signed bending by equal and opposite amounts. Their sum recovers teaching and their difference carries rehearsal. This uses two matrix components. The teaching matrix changed by at most 6.1e-18 per entry. Flipping the write and read orientations together restored every tested contact vector exactly.
 

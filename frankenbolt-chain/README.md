@@ -1,6 +1,6 @@
 # One cue, different successors
 
-[Prediction](../log/2026-12-16/t1-sequences.md) ? [Reader](../mendel/recall_chain.py) ? [Volume](../volumes/recall_chain.py) ? [Test](../pandora/recall_chain.py) ? [Results](results.json)
+[Prediction](../log/2026-12-16/0000-t1-sequences.md) ? [Reader](../mendel/recall_chain.py) ? [Volume](../volumes/recall_chain.py) ? [Test](../pandora/recall_chain.py) ? [Results](results.json)
 
 Two copies acquired the same four experiences from each rolling window in the earlier harmonic records. They rehearsed A B C D and A C B D once each. The copies then restarted with only resting tissue and learned links. A supplied the sole launch cue. Five steps ran without external input. Letters come from the evaluator alone.
 

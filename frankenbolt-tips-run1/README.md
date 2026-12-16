@@ -1,6 +1,6 @@
 # Two growing ends in Frankenbolt
 
-16 December 2026. A simulated experiment with 12 paired starting anatomies and wave histories (one common founder geometry, varied masses, anchors and waves). [Prediction](../log/2026-12-16/two-tips-prediction.md) · [Paired evidence](audit.json) · [Shorter alphabets](letters.json)
+16 December 2026. A simulated experiment with 12 paired starting anatomies and wave histories (one common founder geometry, varied masses, anchors and waves). [Prediction](../log/2026-12-16/0000-two-tips-prediction.md) · [Paired evidence](audit.json) · [Shorter alphabets](letters.json)
 
 ## The surprising write
 

@@ -225,7 +225,7 @@ The hive translates these labels and chooses a component. Typed search
 wires it and the scalar compiler checks all 64 short histories and a longer
 replay. A successful board is retained as a passive reader for the body.
 It never grants motor permission or closes the underlying physical need.
-The log contains [the first result](../log/2026-12-14/bolt-operation.md).
+The log contains [the first result](../log/2026-12-14/0000-bolt-operation.md).
 
 Offline checks use `python -m unittest sphero.check_hardware sphero.check_operation`.
 

@@ -32,7 +32,7 @@ Every invocation opens a fresh pilot and a new recording. T1 is resolved
 from the local verified recording history. Keep other Bluetooth clients
 disconnected. Do not query power during a run. Use the same request interval,
 polarity and adapter revision throughout a campaign. The current [timing
-report](../log/2026-12-14/knock-t1-result.md) blocks motion.
+report](../log/2026-12-14/0000-knock-t1-result.md) blocks motion.
 
 1. With battery OK and off charge, run `& $python -B -m sphero.knock rate --request-ms 15`
    on a stationary floor. The request configures BLE only. The brain still

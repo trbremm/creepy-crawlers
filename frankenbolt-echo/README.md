@@ -1,6 +1,6 @@
 # Does harmonic interference come back as imagination?
 
-[Prediction](../log/2026-12-16/t1-echo.md) ? [Mendel](../mendel/stem_echo.py) ? [Live twin](../pandora/stem_echo.py) ? [Results](results.json) ? [Matched fork probes](branches.json)
+[Prediction](../log/2026-12-16/0000-t1-echo.md) ? [Mendel](../mendel/stem_echo.py) ? [Live twin](../pandora/stem_echo.py) ? [Results](results.json) ? [Matched fork probes](branches.json)
 
 Three noisy ten-second T1 simulations, 19 pulses each, acceleration only, inferred velocity. No hardware movement. A broad Horizon seam with 1,024 contacts receives the harmonic stem's interaction. At each feedback site let a and b be the two incident amplitudes and f the existing scaled tanh. Each face contributes its share of f(a+b) proportional to incident amplitude minus its solo response. Use unit slope at zero. The contributions sum to f(a+b) minus f(a) minus f(b). Either wave alone produced zero interaction. Swapping the two inputs exactly swapped the projected loads.
 

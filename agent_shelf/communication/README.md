@@ -75,16 +75,16 @@ python -B -m agent_shelf.communication.dungeon --out spawn/local/new-retry --ret
 
 ## Address experiments
 
-[Discovering hidden addresses](../../log/2026-12-16/blind-address.md) · [Frozen readers and transcripts](address_pilot)
+[Discovering hidden addresses](../../log/2026-12-16/0000-blind-address.md) · [Frozen readers and transcripts](address_pilot)
 
-[Sibling divergence and reversible addresses](../../log/2026-12-16/context-siblings.md) · [Saved prompts and replies](sibling_pilot)
+[Sibling divergence and reversible addresses](../../log/2026-12-16/0000-context-siblings.md) · [Saved prompts and replies](sibling_pilot)
 
-[Shared snapshots and threshold feedback](../../log/2026-12-16/context-regulation.md) ·
+[Shared snapshots and threshold feedback](../../log/2026-12-16/0000-context-regulation.md) ·
 [Saved measurements](regulation_pilot)
 
 ## Plasticity, recursive contexts and information harmonics
 
-[Read the experiments](../../log/2026-12-16/plastic-context-school.md) · [Saved traces](plastic_pilot)
+[Read the experiments](../../log/2026-12-16/0000-plastic-context-school.md) · [Saved traces](plastic_pilot)
 
 The audit uses only saved responses. The sensitivity sweep uses arithmetic. The other commands start the local Qwen server when training or when given `--live`. The fringe experiment needs mpmath for the Riemann zeta normalizer.
 
@@ -100,7 +100,7 @@ python -B -m unittest agent_shelf.communication.test_plastic
 
 ## Grow one context
 
-The current experiment follows one developing prompt. Each turn appends a question, the local model's attempt, verified feedback and an instruction the model writes for its future self. Its last instruction can be wrong. [See the two descendants](../../log/2026-12-16/growing-context.md).
+The current experiment follows one developing prompt. Each turn appends a question, the local model's attempt, verified feedback and an instruction the model writes for its future self. Its last instruction can be wrong. [See the two descendants](../../log/2026-12-16/0000-growing-context.md).
 
 ~~~powershell
 python -B -m pandora communication grow-context --out spawn/local/moss
@@ -122,7 +122,7 @@ This is an opt-in hive experiment. It runs while receiving events. It changes no
 
 ## Fixed handoff comparisons
 
-[Try the late question](../../docs/volume/hive.html) · [Research board](../communication.board) · [First pilot](../../log/2026-12-15/hive-communication.md) · [Scores](pilot/report.json)
+[Try the late question](../../docs/volume/hive.html) · [Research board](../communication.board) · [First pilot](../../log/2026-12-15/0000-hive-communication.md) · [Scores](pilot/report.json)
 
 Send a record before the question is known. Can a colleague recover a value, a comparison and an unaffected measurement after a correction? Can they tell what is missing? The sender sees only evidence. The receiver gets the resulting message and four questions together. The scorer holds the original values. It never lets a model run a tool.
 

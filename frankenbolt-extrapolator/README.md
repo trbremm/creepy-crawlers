@@ -1,6 +1,6 @@
 # What would the next sensation be?
 
-[Prediction](../log/2026-12-16/extrapolator.md) · [Mendel recipe](genome.json) · [Runtime](../volumes/extrapolator.mjs) · [Evaluator](../pandora/extrapolator.mjs) · [Results](results.json)
+[Prediction](../log/2026-12-16/0000-extrapolator.md) · [Mendel recipe](genome.json) · [Runtime](../volumes/extrapolator.mjs) · [Evaluator](../pandora/extrapolator.mjs) · [Results](results.json)
 
     acceleration ──┬─→ integrated velocity ─→ left lobe ─┐
                    └──────────────────────→ right lobe ─┴─→ stem ─→ roll ─→ body

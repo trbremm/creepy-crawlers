@@ -6,7 +6,7 @@ Plan for T1 · 14 December 2026 · [A–Z](PIPELINE.md) · [Body](T1_BODY.md) ·
 
 ## Prediction before building
 
-The [first isolated experiment](../log/2026-12-14/t1-strain.md) now runs
+The [first isolated experiment](../log/2026-12-14/0000-t1-strain.md) now runs
 on the local T1 sessions 12–18 with NumPy. Use a fresh directory for growth.
 The checked-in geometry companion can be rebuilt with PyTorch using
 `python -B -m volumes.export_material`. The replay itself uses no model.
@@ -23,7 +23,7 @@ rest shape. An identical later input should then travel differently.
 I expect an isolated disturbance to fade and a repeatable change to outlast
 the fast signals. A simpler fading link might do equally well.
 
-The [first T1 screen](../log/2026-12-14/pandora-first-pipeline.md) had a
+The [first T1 screen](../log/2026-12-14/0000-pandora-first-pipeline.md) had a
 particularly useful failure. Its 14-tick memory gave 3–6 mm mean absolute
 error under similar conditions and 78–82 mm with swapped outcomes. The
 next question is how quickly a prediction can recover **after** evidence

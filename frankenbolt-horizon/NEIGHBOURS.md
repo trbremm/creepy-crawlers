@@ -1,6 +1,6 @@
 # Can experience decide which designs are neighbours?
 
-[Prediction](../log/2026-12-16/explorer-neighbours.md) · [Recipe](../mendel/neighbours.py) · [Graph](../volumes/neighbours.py) · [Experiment](../pandora/neighbours.py) · [Results](neighbours/results.json)
+[Prediction](../log/2026-12-16/0000-explorer-neighbours.md) · [Recipe](../mendel/neighbours.py) · [Graph](../volumes/neighbours.py) · [Experiment](../pandora/neighbours.py) · [Results](neighbours/results.json)
 
 ## What changes
 

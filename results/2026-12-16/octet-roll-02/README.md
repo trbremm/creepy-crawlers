@@ -1,6 +1,6 @@
 # Frankenbolt's first roll with 32 volumes
 
-[Prediction](../octet-roll-prediction.md) · [Genome](genome.json) · [Live trace](live.jsonl) · [Comparisons](results.json) · [Pandora route](../../../pandora/octet_roll.py)
+[Prediction](../../../log/2026-12-16/0000-octet-roll-prediction.md) · [Genome](genome.json) · [Live trace](live.jsonl) · [Comparisons](results.json) · [Pandora route](../../../pandora/octet_roll.py)
 
 From rest, the simulated ball rolled 8.023 mm over 4.8 s, finishing 5.839 mm toward negative x and 5.103 mm toward negative y. Its peak speed was 3.111 mm/s. On every transition from tick 64 to 240 the requested velocity swung more than 90 degrees. The same 176 swings appeared with input blanked. A slow drift survived the alternating requests.
 

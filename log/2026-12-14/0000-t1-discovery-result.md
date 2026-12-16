@@ -1,6 +1,6 @@
 # T1 · A changed reading left the next action unchanged
 
-[Prediction](t1-discovery-prediction.md) · [Notebook and replay](../../pandora/README.md#t1-discovery)
+[Prediction](0000-t1-discovery-prediction.md) · [Notebook and replay](../../pandora/README.md#t1-discovery)
 
 The first run produced the same command after every intervention. The
 second chose to wait everywhere. In the third, two direct sensor repairs

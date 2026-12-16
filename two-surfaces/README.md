@@ -1,6 +1,6 @@
 # Two surfaces, one volume
 
-[Prediction](../log/2026-12-16/two-surfaces-prediction.md) · [Material and experiment](../pandora/surfaces.py) · [Evidence](evidence.json) · [Checks](checks.json) · [Mirror follow-up](mirror.json)
+[Prediction](../log/2026-12-16/0000-two-surfaces-prediction.md) · [Material and experiment](../pandora/surfaces.py) · [Evidence](evidence.json) · [Checks](checks.json) · [Mirror follow-up](mirror.json)
 
 ## What experience changed
 

@@ -1,6 +1,6 @@
 # Can two memories predict an event that never occurred together?
 
-[Prediction](../log/2026-12-16/horizon-composition.md) · [Mendel](../mendel/composition.py) · [Tissue](../volumes/composition.py) · [Twin](../pandora/composition.mjs) · [School](../pandora/composition.py) · [Results](slip/results.json) · [All trials](slip/trials.json)
+[Prediction](../log/2026-12-16/0000-horizon-composition.md) · [Mendel](../mendel/composition.py) · [Tissue](../volumes/composition.py) · [Twin](../pandora/composition.mjs) · [School](../pandora/composition.py) · [Results](slip/results.json) · [All trials](slip/trials.json)
 
 In the first world the ball felt a downward component of −.01746 m/s² from the surface alone. A possible movement from rest gave +.03493. Would the motion reverse the sign? The mixed local tissue forecast +.00724. The twin gave +.01747. Nobody wrote this combination into memory.
 

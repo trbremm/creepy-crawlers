@@ -1,6 +1,6 @@
 # What time is it inside a volume?
 
-[Criticality prediction](../log/2026-12-16/criticality-prediction.md) · [Wave prediction](../log/2026-12-16/waves-prediction.md) · [Material](../docs/frankenbolt/critical.mjs) · [Six-way experiment](../pandora/wave_bank.py)
+[Criticality prediction](../log/2026-12-16/0000-criticality-prediction.md) · [Wave prediction](../log/2026-12-16/0000-waves-prediction.md) · [Material](../docs/frankenbolt/critical.mjs) · [Six-way experiment](../pandora/wave_bank.py)
 
 ## 1. Removing the growth trigger
 

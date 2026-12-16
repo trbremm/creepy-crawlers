@@ -9,7 +9,7 @@ All first moving commands rounded to 323°. No quiet copy switched a seam. The s
 
 Pandora ran the original T1 volumetric worker with [one local extension](../volumes/seams.mjs) supplied by [Mendel's genome](../mendel/seams.py). Each bond compares its bend to the average over the two endpoint neighbourhoods, including itself. The difference passes through a one-second exponential filter. At +0.10 the local rule reverses an original bond. At −0.10 a reversed bond can flip back. The next frame reads the new axis for both motion familiarity and the motor field. These choices were supplied. No target heading, teacher, clocked flip or reward entered the rule. The T1 website, robot and saved live states were left alone.
 
-[Prediction](../log/2026-12-16/seam-births.md) · [Earlier experiment](../frankenbolt-births/README.md) · [Request and genome](request.json) · [Births](births.jsonl) · [Summary](summary.json)
+[Prediction](../log/2026-12-16/0000-seam-births.md) · [Earlier experiment](../frankenbolt-births/README.md) · [Request and genome](request.json) · [Births](births.jsonl) · [Summary](summary.json)
 
 ## Matched trials
 

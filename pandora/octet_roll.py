@@ -11,7 +11,7 @@ from mendel import octets
 from volumes.octets import Chain
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "log/2026-12-16/repeated-tissue/genome-256.json"
+SOURCE = ROOT / "results/2026-12-16/repeated-tissue/genome-256.json"
 NODE = ["node", "--permission", "--allow-fs-read=docs/sphero/twin.mjs",
         "--allow-fs-read=pandora/octet_body.mjs", "pandora/octet_body.mjs"]
 TICKS, SPLIT = 240, 110

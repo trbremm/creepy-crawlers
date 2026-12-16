@@ -1,6 +1,6 @@
 # Frankenbolt infers velocity from acceleration
 
-[Prediction](../log/2026-12-16/inertial-lobes.md) · [Earlier direct-velocity comparison](../frankenbolt-lobes/README.md) · [New measurements](results.json) · [Five more seeds](followup/results.json)
+[Prediction](../log/2026-12-16/0000-inertial-lobes.md) · [Earlier direct-velocity comparison](../frankenbolt-lobes/README.md) · [New measurements](results.json) · [Five more seeds](followup/results.json)
 
 ![Inferred velocity and free movement](paths.png)
 

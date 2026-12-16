@@ -1,6 +1,6 @@
 # What outlasts a harmonic pulse?
 
-[Prediction](../log/2026-12-16/t1-phase-trace.md) | [State swaps](../pandora/phase_trace.mjs) | [Results](results.json) | [Encoder check](../pandora/phase_encoding.py)
+[Prediction](../log/2026-12-16/0000-t1-phase-trace.md) | [State swaps](../pandora/phase_trace.mjs) | [Results](results.json) | [Encoder check](../pandora/phase_encoding.py)
 
 The same validated stem received one altered pulse. The past side's higher modes rotated by 45 degrees in space. All later pulses, sensory input and motor copies remained identical. After four samples, separate control copies inherited only the shifted activation, transmitter levels, coordinates or the last two together. Unmodified restarts exactly reproduced control requests.
 

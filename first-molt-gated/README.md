@@ -1,6 +1,6 @@
 # First molt · a triangle on a strained spring
 
-[Play](../docs/frankenbolt/molt.html) · [Prediction](../log/2026-12-15/first-molt-prediction.md) · [Immediate coupling pilot](../first-molt/evidence.json) · [Final comparisons and both checkpoints](evidence.json)
+[Play](../docs/frankenbolt/molt.html) · [Prediction](../log/2026-12-15/0000-first-molt-prediction.md) · [Immediate coupling pilot](../first-molt/evidence.json) · [Final comparisons and both checkpoints](evidence.json)
 
 Continue the two saved 900 ms brains from seed 701 in fresh, identical simulated rooms. Their v1 genome and compiled motor cloud are unchanged. The experimental runtime supplies a single developmental rule and a one-site budget. The first spring reaching 6% retained shortening grows a parallel triangle, using the nearest third site to orient its new tip. Site indices start at zero. The timing and location are consequences of learning. No direction, clock or test result enters the growth rule.
 

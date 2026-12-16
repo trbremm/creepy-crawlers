@@ -14,7 +14,7 @@ and Pandora integration. Those results are starting points.
 
 Two questions competed. Should Mendel first learn to generate more
 genomes? Or can Pandora establish that the receiver gets what the writer
-meant? The physical [seventh choice](first-body.md) depended on a
+meant? The physical [seventh choice](0000-first-body.md) depended on a
 handwritten forecast and ranking path. A better writer cannot fix a
 reader that never uses a gene. I tested the second question first.
 
@@ -48,10 +48,10 @@ when the current checkout lacks a file.
 
 | Question | Existing work | What can travel and where it stops |
 |---|---|---|
-| What did the owner want? | [Text shelf](../../agent_shelf/README.md), [Pandora audit](pandora-anatomy.md), [Needs](../../pandora/needs.py) | Carry intent, stopping point, disputed evidence and links between attempts. Learned phrases require examples. Model nominations remain proposals. |
+| What did the owner want? | [Text shelf](../../agent_shelf/README.md), [Pandora audit](0000-pandora-anatomy.md), [Needs](../../pandora/needs.py) | Carry intent, stopping point, disputed evidence and links between attempts. Learned phrases require examples. Model nominations remain proposals. |
 | What does a need require? | **main** `autobrain/design.py`, `volumes/ladder.py`, `volumes/PLAN_ir.md` | Reuse body card → wants sheet → capability plan → wiring → artifact. The fish designer used a fish template. Its result does not demonstrate a T1 compiler. |
 | What can a word change? | **main** `genome/SPEC.md`, `genome/words.json`, `autobrain/dna/schema.cue`, `joint/translate.py` | Registry defines meanings. CUE checks constraints. A second reader tests intent. The G1–G9 admission rules require an observable effect, compatibility and independent evidence. |
-| What can T1 report? | **main** `autobrain/bodies/bolt.body.json`, [hardware](../../sphero/hardware.py), [timing](knock-t1-result.md) | The card describes a simulated floor, timing and sensors. It explicitly lists vocabulary gaps including rolling and channel delays. Check each sense on the individual. |
+| What can T1 report? | **main** `autobrain/bodies/bolt.body.json`, [hardware](../../sphero/hardware.py), [timing](0000-knock-t1-result.md) | The card describes a simulated floor, timing and sensors. It explicitly lists vocabulary gaps including rolling and channel delays. Check each sense on the individual. |
 | Can a part actually run? | [Shelf](../../PARTS.md), [builder](../../volumes/BUILDER.md), [runtime](../../volumes/portable.py) | Verify declared units, sign, delay, density, state and kernel. Recurrent field execution exists. Cached scalar answers cannot establish live field learning. |
 | Does history matter? | [Shelf grammar](../../shelf_grammar/MEMORY.md), [memory](../../memory/latch.py), [plasticity](../../neurons/plastic.py) | Use the same present with different histories, then test a future read. A table or habituation result is a control for a different job. |
 | How can one individual grow? | [Toddler growth](../../biped/PLAN_toddler_growth.md), **main** `nursery/README.md`, `nursery_reader`, `nursery_refit`, `first_forecast` | Preserve state, compare candidate and parent on the same fresh moves and date the first useful forecast. Nursery uses a scripted drive and a statistical reader. Its simulated individual is distinct from T1. |

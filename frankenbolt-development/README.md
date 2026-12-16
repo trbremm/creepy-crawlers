@@ -1,6 +1,6 @@
 # How long does Frankenbolt remember a wave?
 
-[Prediction](../log/2026-12-16/development-prediction.md) · [Results and paired intervals](summary.json) · [First inheritance cards](birth-1.json) · [Growth law](../volumes/somatic_buds.py)
+[Prediction](../log/2026-12-16/0000-development-prediction.md) · [Results and paired intervals](summary.json) · [First inheritance cards](birth-1.json) · [Growth law](../volumes/somatic_buds.py)
 
 ## What grew
 

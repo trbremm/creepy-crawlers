@@ -1,6 +1,6 @@
 # Two lobes in a noisy shoebox
 
-[Prediction](../log/2026-12-16/two-lobes.md) · [Genome](genome.json) · [Compiled board](board.json) · [Runs](results.json) · [Five more seeds](followup/results.json)
+[Prediction](../log/2026-12-16/0000-two-lobes.md) · [Genome](genome.json) · [Compiled board](board.json) · [Runs](results.json) · [Five more seeds](followup/results.json)
 
 ![Three paths per wiring](paths.png)
 

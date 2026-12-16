@@ -1,6 +1,6 @@
 # Can Frankenbolt recognise an external push?
 
-[Prediction](../log/2026-12-16/t1-drift.md) · [Mendel](../mendel/drift.py) · [Brain](../volumes/drift.mjs) · [Tests](../pandora/drift.py) · [Independent score](../pandora/drift_score.py)
+[Prediction](../log/2026-12-16/0000-t1-drift.md) · [Mendel](../mendel/drift.py) · [Brain](../volumes/drift.mjs) · [Tests](../pandora/drift.py) · [Independent score](../pandora/drift_score.py)
 
 The soft cloud chooses its own movement. At each of 107 sites, recursive least squares predicts the projection of velocity along the site axis using the last five applied rolls and a constant. Each site retains a slowly relaxing estimate of its offset. The spatial pattern reconstructs a possible bias for observation. Local prediction offsets and learned motor sensitivities drive the second port of a field adder. That field supplies the final motor intent. A restoring response is supplied by the experimenter. No downhill label, assigned heading, ordered probes or score enters the living brain. The model assumes roughly stationary dynamics. No calibration distinguishes a slope from wind, steering error, sensor drift, or wall interaction.
 

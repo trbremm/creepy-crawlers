@@ -46,7 +46,7 @@ Swapping drives reversed the order of the acquired resonance peaks.
 Mirrored interference revealed two phase relationships at once. Fixed
 mirrored material performed equally well in this isolated test.
 
-[Sharing hive context](log/2026-12-16/context-regulation.md) · 16 December.
+[Sharing hive context](log/2026-12-16/0000-context-regulation.md) · 16 December.
 Four addresses shared two frozen Qwen snapshots with every answer preserved.
 Delayed feedback reduced branching during noise but failed to improve accuracy.
 
@@ -55,7 +55,7 @@ Bending recovered a coarse temporal distinction, as did uniform damping.
 Multiple damped frequencies separated six durations in a single snapshot.
 An independent oscillator bank matched the coupled volume.
 
-[Plastic context school](log/2026-12-16/plastic-context-school.md) · 16 December.
+[Plastic context school](log/2026-12-16/0000-plastic-context-school.md) · 16 December.
 Branching helped the compressed reader on one small vocabulary. Recursive
 phase routing found nested exceptions in a designed signal. The sensitivity
 peak moved with sample size. Criticality remains open.
@@ -68,7 +68,7 @@ recovered the same distinction. The benefit of growing remains open.
 can sprout a mechanical loop. Delayed coupling preserved prior responses.
 An advantage over fixed tissue remains open. [Lab](docs/frankenbolt/molt.html)
 
-[Growing hive context](log/2026-12-16/growing-context.md) · 16 December.
+[Growing hive context](log/2026-12-16/0000-growing-context.md) · 16 December.
 Follow one prompt through feedback and restart. [Branch its history](agent_shelf/communication/README.md)
 and ask which parts of an inherited correction survive a change of wording.
 The [fixed handoff school](docs/volume/hive.html) remains a comparison.
@@ -78,18 +78,18 @@ The [offline twins](docs/frankenbolt/shadow.html) use a trial genome and
 local plastic bonds. The learned response depends on relighting and noise.
 Selective shadow avoidance and fully volumetric motivation remain open.
 
-[Plastic seams](log/2026-12-15/plastic-seams.md) · 15 December. Motion
+[Plastic seams](log/2026-12-15/0000-plastic-seams.md) · 15 December. Motion
 can change exchange between neighbours and leave an oriented trace.
 The [experimental port](volumes/plastic_port.py) is available for isolated
 schools. Transferring event order across different endings remains open.
 [Try a single contact](docs/energy/contact.html).
 
-The [paired receiver](log/2026-12-14/receiver-school.md) tied a single
+The [paired receiver](log/2026-12-14/0000-receiver-school.md) tied a single
 mixed-delay reader on clean agreement and transferred better to rotated
 cues. Test matched-energy mode cuts and cross-talk during school.
 [Try the contacts](docs/energy/tuning.html#receiver).
 
-T1's [first deformable volume](log/2026-12-14/t1-strain.md) retained a
+T1's [first deformable volume](log/2026-12-14/0000-t1-strain.md) retained a
 probe change after a timed pulse. The next open question is whether live
 field activity can supply that pulse. See the [physiology plan](pandora/PHYSIOLOGY.md).
 
@@ -117,7 +117,7 @@ Use `python -m pandora coverage` to separate existing sources from adapters
 and open ports. Check against Git before distributing a clone.
 The [developmental inventory](pandora/README.md#what-contributes-to-a-decision)
 separates the living loop, infrastructure, specialists and experiments.
-Try `python -m pandora audit freud`. [The first rediscovery trials](log/2026-12-14/pandora-anatomy.md)
+Try `python -m pandora audit freud`. [The first rediscovery trials](log/2026-12-14/0000-pandora-anatomy.md)
 found that changing menu order can change the selected supplier.
 
 [Project IT](pandora/README.md#project-it) checks what the current runtime

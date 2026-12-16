@@ -1,6 +1,6 @@
 # Ten patterns in the same medium
 
-[Prediction](../log/2026-12-16/simultaneous-thought.md) · [Recipe](../mendel/simmer_grids.py) · [Material](../volumes/simmer_grids.py) · [School](../pandora/simmer_grids.py) · [First run](simmer/results.json) · [Lateral propagation](simmer-spread/results.json) · [Shape audit](simmer_audit.py)
+[Prediction](../log/2026-12-16/0000-simultaneous-thought.md) · [Recipe](../mendel/simmer_grids.py) · [Material](../volumes/simmer_grids.py) · [School](../pandora/simmer_grids.py) · [First run](simmer/results.json) · [Lateral propagation](simmer-spread/results.json) · [Shape audit](simmer_audit.py)
 
 ## One return in silence
 

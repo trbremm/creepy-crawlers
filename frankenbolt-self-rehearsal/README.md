@@ -1,6 +1,6 @@
 # What gets learned after D?
 
-[Prediction](../log/2026-12-16/t1-self-rehearsal.md) | [Reader](../mendel/self_rehearsal.py) | [Volume](../volumes/recall_chain.py) | [Test](../pandora/self_rehearsal.py) | [Results](results.json) | [Matched follow-up](matched.json)
+[Prediction](../log/2026-12-16/0000-t1-self-rehearsal.md) | [Reader](../mendel/self_rehearsal.py) | [Volume](../volumes/recall_chain.py) | [Test](../pandora/self_rehearsal.py) | [Results](results.json) | [Matched follow-up](matched.json)
 
 The joint chain learned from the normalized contact pattern it generated at each step. The same local residual update used in external rehearsal altered its links after projection. This reinforces weak projections. Each write can change the next imagined event. Nothing selected a memory label. No new physical sensations or motor commands entered the experiment.
 

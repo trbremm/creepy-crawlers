@@ -36,4 +36,4 @@ python -m pandora.birth_controls births-new
 node frankenbolt-births/orientation.mjs
 ```
 
-Verification reconstructs all initial hashes, recomputes summaries and checks six births exactly in a new worker. The separate controls command reruns history cuts and rolling bodies. [Prediction](../log/2026-12-16/thousand-births.md) · [Birth records](births.jsonl) · [Summary](summary.json) · [Controls](controls.json) · [Orientation](orientation.json)
+Verification reconstructs all initial hashes, recomputes summaries and checks six births exactly in a new worker. The separate controls command reruns history cuts and rolling bodies. [Prediction](../log/2026-12-16/0000-thousand-births.md) · [Birth records](births.jsonl) · [Summary](summary.json) · [Controls](controls.json) · [Orientation](orientation.json)

@@ -1,6 +1,6 @@
 # Crossing two neighbourhoods
 
-[Prediction](../log/2026-12-16/neighbour-interference.md) · [Recipe](../mendel/crossing.py) · [Field](../volumes/crossing.py) · [Pandora](../pandora/crossing.py) · [Results](crossing/results.json) · [Necessity audit](crossing_audit.py)
+[Prediction](../log/2026-12-16/0000-neighbour-interference.md) · [Recipe](../mendel/crossing.py) · [Field](../volumes/crossing.py) · [Pandora](../pandora/crossing.py) · [Results](crossing/results.json) · [Necessity audit](crossing_audit.py)
 
 ## One bridge neither side could supply alone
 

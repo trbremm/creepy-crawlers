@@ -1,6 +1,6 @@
 # Same history, same behaviour, until a threshold
 
-[Prediction](../log/2026-12-16/resistance-births.md) · [Request and genome](request.json) · [Results](summary.json) · [All births](births.jsonl)
+[Prediction](../log/2026-12-16/0000-resistance-births.md) · [Request and genome](request.json) · [Results](summary.json) · [All births](births.jsonl)
 
 ## Matched thousand
 

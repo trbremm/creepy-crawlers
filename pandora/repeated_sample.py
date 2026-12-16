@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 from pandora.hive import consult
 
-HERE = Path(__file__).resolve().parents[1] / "log/2026-12-16/repeated-tissue"
+HERE = Path(__file__).resolve().parents[1] / "results/2026-12-16/repeated-tissue"
 
 
 def sample():

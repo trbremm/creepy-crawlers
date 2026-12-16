@@ -116,7 +116,7 @@ These cuts differ in energy. We have evidence for a distributed spatial
 readout, no clear special mode subset. The next comparison should match
 removed energy and train with cross-talk before inferring a need for insulation.
 
-The [prior report](volume-tuning.md) now uses binary decisions for the
+The [prior report](0000-volume-tuning.md) now uses binary decisions for the
 information statistic. Agreement changed from 0.664 to 0.616 bits in the
 first volume. The clean paired reader gives one bit on balanced trials.
 

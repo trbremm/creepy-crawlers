@@ -1,6 +1,6 @@
 # T1 in a shoebox
 
-[Prediction](../log/2026-12-16/t1-box.md) · [Results](measured.json) · [Live trace](settled/window-01.jsonl) · [Checkpoint](settled/window-01.json)
+[Prediction](../log/2026-12-16/0000-t1-box.md) · [Results](measured.json) · [Live trace](settled/window-01.jsonl) · [Checkpoint](settled/window-01.json)
 
 One 25 s motor window, 20 units maximum, T1 off charge at 4.09 V. An earlier startup ended before rolling. The completed run stopped with five quiet samples. Five collision notifications cannot identify wall contacts. Angles are robot commands in degrees, not measured paths.
 

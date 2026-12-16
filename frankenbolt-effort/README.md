@@ -1,6 +1,6 @@
 # When effort goes unanswered
 
-[Prediction](../log/2026-12-16/t1-effort.md) · [Mendel](../mendel/effort.py) · [Volume](../volumes/effort.mjs) · [Parent](parent.json)
+[Prediction](../log/2026-12-16/0000-t1-effort.md) · [Mendel](../mendel/effort.py) · [Volume](../volumes/effort.mjs) · [Parent](parent.json)
 
 T1 SB-978B, PC-hosted volume, hive disconnected. Four nominal 25-second open windows capped at 20 units. Same saved state from the previous shoebox trial each time. Physical pose and contacts were uncontrolled. All started by requesting 156°. No information about the box went into the genome.
 

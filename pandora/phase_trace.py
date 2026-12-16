@@ -22,7 +22,7 @@ def inputs(name):
         for e in data["events"]:rows[e["t"]+1]["spectra"]=e["overlap"]["spectra"]
         return rows
     from sphero.tree_bolt import acceleration
-    path=ROOT/f"log/2026-12-16/octet-shoebox-{name}.jsonl"
+    path=ROOT/f"results/2026-12-16/octet-shoebox-{name}.jsonl"
     log=[json.loads(line) for line in path.read_text().splitlines()]
     samples={r["ts"]:r["raw"] for r in log if r["event"]=="sample"}
     rows=[]

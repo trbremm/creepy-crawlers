@@ -1,6 +1,6 @@
 # Plastic volumes · experimental interface
 
-[Prediction and evidence](../log/2026-12-15/plastic-seams.md) ·
+[Prediction and evidence](../log/2026-12-15/0000-plastic-seams.md) ·
 [Try the joint](../docs/energy/contact.html) · [Receiver](receiver.py)
 
 A deformation can change what crosses a contact. The same change can

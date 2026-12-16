@@ -1,4 +1,4 @@
-"""Run from the repo root with python log/2026-12-16/telephone/play.py"""
+"""Run from the repo root with python results/2026-12-16/telephone/play.py"""
 from pathlib import Path
 import json
 import sys

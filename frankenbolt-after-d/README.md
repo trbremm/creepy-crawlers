@@ -1,6 +1,6 @@
 # What happens after D?
 
-[Prediction](../log/2026-12-16/t1-after-d.md) | [Experiment](../pandora/after_d.py) | [Results](results.json) | [Every continuation](tails.json) | [Long pair](long.json)
+[Prediction](../log/2026-12-16/0000-t1-after-d.md) | [Experiment](../pandora/after_d.py) | [Results](results.json) | [Every continuation](tails.json) | [Long pair](long.json)
 
 The 96 earlier joint chains received only the original A cue. All five previously recorded outputs matched exactly before extending the run. The same learned material ran for 1,024 steps after the third successor, with no new learning or input. Of the 96, 66 correctly reproduced all three taught successors. Those 66 are the basis for the main counts. The memories are vectors of simulated harmonic interactions. Letters indicate their nearest matches, with a tie threshold of 1e-12.
 

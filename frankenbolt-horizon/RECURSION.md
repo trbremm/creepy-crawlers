@@ -1,6 +1,6 @@
 # What survived five rejected possibilities?
 
-[Prediction](../log/2026-12-16/recursive-crossings.md) · [Mendel](../mendel/recursive_cross.py) · [Recurrent grid](../volumes/recursive_cross.py) · [School](../pandora/recursive_cross.py) · [Results](recursive/results.json) · [Matched cut audit](recursive_audit.py)
+[Prediction](../log/2026-12-16/0000-recursive-crossings.md) · [Mendel](../mendel/recursive_cross.py) · [Recurrent grid](../volumes/recursive_cross.py) · [School](../pandora/recursive_cross.py) · [Results](recursive/results.json) · [Matched cut audit](recursive_audit.py)
 
 ## Round six
 

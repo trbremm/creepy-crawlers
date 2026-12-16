@@ -5,7 +5,7 @@ I expect velocity feedback to keep disrupting the alternating rhythm. A recurrin
 
 ## Result
 
-[Physical record](octet-shoebox-05.jsonl) · [Passive follow-up](octet-shoebox-05-after.jsonl) · [Window analysis](../../pandora/octet_stability.py)
+[Physical record](../../results/2026-12-16/octet-shoebox-05.jsonl) · [Passive follow-up](../../results/2026-12-16/octet-shoebox-05-after.jsonl) · [Window analysis](../../pandora/octet_stability.py)
 
 Speed stop at 307.8 mm/s after 173 command frames, 8 collision notifications. The last four passive follow-up samples were all under 4 mm/s. Only one complete 100-frame window, including startup. Best shared lag score there was 0.196 at lag 4. No full post-startup window, so stability remains open.
 

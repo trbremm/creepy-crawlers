@@ -1,6 +1,6 @@
 # What can one letter do?
 
-[Prediction](../log/2026-12-16/unary-prediction.md) · [Paired results](summary.json) · [Volume](../volumes/unary.py) · [Mendel](../mendel/unary.py)
+[Prediction](../log/2026-12-16/0000-unary-prediction.md) · [Paired results](summary.json) · [Volume](../volumes/unary.py) · [Mendel](../mendel/unary.py)
 
 ## Look at the same seven marks twice
 
