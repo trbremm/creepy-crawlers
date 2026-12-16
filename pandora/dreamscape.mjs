@@ -66,6 +66,9 @@ export function round(grow,{boards,states,index,seed}){
   for(const [id,board] of Object.entries(boards)){
     keep(id,roll(grow(id,board,states[id]?.memory),states[id],seed,index));
   }
+  if(!boards.aster){
+    return {states:next,stats};
+  }
   for(const density of [8,32]){
     const id='pillbug'+density;
     keep(id,land(states[id],seed,index,density));

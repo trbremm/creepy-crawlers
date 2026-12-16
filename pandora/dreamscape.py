@@ -15,7 +15,10 @@ from .seam_births import ROOT, core_command
 FAMILY = (aster, aster_glands, aster_timing, aster_resonance)
 
 
-def roster():
+def roster(growing=False):
+    if growing:
+        from mendel import dreamscape
+        return {name: dreamscape.grow(dreamscape.write(name)) for name in dreamscape.READERS}
     check = mendel_step()
     if not check["regrow"]["same"] or not all(check["refused"].values()):
         raise ValueError("Kraken genome")
@@ -47,8 +50,17 @@ for await(const line of createInterface({input:process.stdin})){
   }));
 }"""
     data = dict(boards=boards, states=states, index=index, seed=seed+index)
-    return json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=300,
+    result = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=300,
                       input=json.dumps(data, allow_nan=False).encode()))
+
+    if "aster_turtles" in boards:
+        for name, row in result["stats"].items():
+            memory = result["states"][name]["memory"]
+            trace = memory.get("survival", memory.get("resonance"))
+            row.update(pending=len(trace["sleep"]), history=len(trace["history"]))
+            if row["pending"]+row["history"] != row["writes"] or trace.get("evictions"):
+                raise ValueError(f"{name} lost a memory trace")
+    return result
 
 
 def put(path, data):
@@ -65,9 +77,12 @@ def report(folder, state, status):
              "Creature | Latest room | Total metres | Mean forecast error | Mean baseline | Writes",
              "---|---|---:|---:|---:|---:"]
     guests = []
+    records = []
     for name, row in state["stats"].items():
         totals = state["totals"][name]
         if "distance" in row:
+            if "pending" in row:
+                records.append(f"| {name} | {row['pending']} | {row['history']} | {row['writes']} |")
             scores = "— | — | —"
             if row["forecast"] is not None:
                 scores = (f"{totals['forecast']/count:.4f} | {totals['baseline']/count:.4f} | "
@@ -79,7 +94,13 @@ def report(folder, state, status):
             guests.append(f"- {name} ate {totals['eaten']} shrimp in {count} hunts.")
     lines += ["", "Errors average round RMS values on each twin’s own path. Lower is better.",
               "Wind can move the twins. Distance alone does not measure skill.",
-              "", "## Land and water", "", *guests, ""]
+              ""]
+    if guests:
+        lines += ["## Land and water", "", *guests, ""]
+    if records:
+        lines += ["## Growing memory", "", "Creature | Pending | History | Total",
+                  "---|---:|---:|---:", *records, "",
+                  "Each write is still pending or has returned as a history entry.", ""]
     put(folder/"Dreamscape.md", "\n".join(lines))
 
 
@@ -90,8 +111,8 @@ def plugged_in():
     return ctypes.windll.kernel32.GetSystemPowerStatus(power) and power[0] == 1
 
 
-def train(folder, hours, seed, limit):
-    boards = roster()
+def train(folder, hours, seed, limit, growing=False):
+    boards = roster(growing)
     checkpoint = folder/"latest.json"
     if checkpoint.exists():
         state = json.loads(checkpoint.read_text())
@@ -113,6 +134,9 @@ def train(folder, hours, seed, limit):
             ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
         t = time.time()
         i = state["index"]
+        if growing and (i+1)*180-1 > boards["aster_survival"]["resonance"]["capacity"]:
+            status = "Storage budget reached. Checkpoint preserved"
+            break
         try:
             result = play(boards, state["states"], i, seed)
         except Exception:
@@ -141,6 +165,7 @@ def train(folder, hours, seed, limit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--growing", action="store_true")
     parser.add_argument("--hours", type=float, default=8)
     parser.add_argument("--seed", type=int, default=171217)
     parser.add_argument("--rounds", type=int)
@@ -150,7 +175,7 @@ if __name__ == "__main__":
     with lock.open("x") as f:
         f.write(str(os.getpid()))
     try:
-        train(args.folder, args.hours, args.seed, args.rounds)
+        train(args.folder, args.hours, args.seed, args.rounds, args.growing)
     finally:
         if os.name == "nt":
             ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)

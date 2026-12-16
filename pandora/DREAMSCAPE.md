@@ -57,3 +57,29 @@ The first compares birth measurements and saved states. The second restores
 the first snapshot and checks the next measurements. Later, try 61 or 121.
 For a different set of starting conditions run with --seed 171218 in a new
 folder. Keep the individual states and reports local.
+
+## Growing memory
+
+To add a second group alongside the standard population, use a separate
+directory and the same starting seed. Compare by round number, not wall time.
+
+~~~powershell
+python -m pandora.dreamscape spawn/local/growth --growing --hours 8
+python -m pandora.test_dreamscape
+~~~
+
+This runs three additional Frankenbolts. Mendel validates each parent and
+changes only the trace capacity. Existing arrays grow as the volume writes,
+up to 131,072 entries per individual for this experiment. At one round per
+minute eight hours needs at most 86,399. On a longer continuation the runner
+stops before the next full round would exceed the budget. Reuse --growing
+when resuming. Each group has its own report, STOP file and snapshots.
+
+Survival and Turtles used to stop at 512 combined entries. Resonance kept
+separate windows of 512 pending writes and 512 history entries. The original
+Resonance remains in the standard population. In the growing group, every
+write must be accounted for after each round. The report counts unresolved
+writes and their returned consequences separately. A returned write becomes
+a compact record of strength and credit (age and credit for Resonance).
+This is the creature's native memory, not a recording of its entire life.
+Replay and checkpoint costs can increase as the history grows.
