@@ -55,3 +55,7 @@ Sucker closes where touched; the elbow is latched once found; the trial's arithm
 `node kraken/experiment.cjs` (or `sh kraken/run.sh first`), `python -m pandora grow "…kraken…" --out spawn/local/kraken-N`, `python -m pandora verify spawn/local/kraken-N`, `python -B -m unittest pandora.test_kraken`. Toy: docs/kraken/.
 
 Next: the hive's answer on the owner's machine; then the first failed line Pandora names (turn-true via restart, then fetch).
+
+## Final Pandora run (added 23:2x)
+
+`python -m pandora grow "<the owner's 22:02 words>" --out spawn/local/kraken-5` → receipt `52e5941c…`, status "seeking help", verdict eats / turn-true / steer-needed / disconnected pass, fetch and restart fail (as in the table). Next line chosen by Pandora's rule (hive gave no answer here): /kraken/turn-true. `python -m pandora verify spawn/local/kraken-5` → verified, no model calls. Two more replay bugs found on the way and fixed: the ledger the run reads grows with the run itself (history now records `ledger_upto`), and a failed hive call replayed as a different exception type (now recorded as "no answer").
