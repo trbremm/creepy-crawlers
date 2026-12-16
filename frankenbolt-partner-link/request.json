@@ -1,0 +1,24 @@
+{
+  "request": "Port that to spark and yang and also add a connection to their leds",
+  "operation": "pandora/partner_link.py",
+  "body": "Frankenbolt",
+  "hardware": false,
+  "seeds": [
+    1601,
+    1602,
+    1603,
+    1604,
+    1605,
+    1606
+  ],
+  "steps": 180,
+  "brains": [
+    "spark",
+    "yang"
+  ],
+  "boards": [
+    "328c8ad0a23465f0e6250289f895527ad96ae3e4dc589b101e815fdde6530206",
+    "1c0ebc97ab655aa3e9ce246fc830cf52fdc00a3ce7b90504e64915e304127e88"
+  ],
+  "source": "a043a6b0f376c9ce334e02fa3da7ba8c045ffc4d49bd117542ff1735f66f6dcd"
+}

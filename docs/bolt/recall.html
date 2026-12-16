@@ -41,5 +41,32 @@ canvas{display:block;width:100%;height:clamp(210px,32vw,300px);background:#f4ead
 <details><summary>How to read this toy</summary><p>The percentages are each branch’s share of the received activity. The two stored outcomes say how much continued drive helped compared with coasting. Their signed contributions and a fixed forward beacon form the arena goal. The motor receives only that goal and a fixed pose.</p>
 <p>The cue-switch trial uses held-out school inputs. Rolling trials replay accelerometer packets from the twin; their floor labels are shown for scoring. The motor display is a replay at a fixed forward speed of 0.18 m/s. Moving the robot would change its next cue in a closed-loop trial.</p>
 <p>Swapping exchanges the outcomes from the selected tick onward. The cue, recall activity, and earlier motor state stay paired. Build a cue sequence to send the same missing input after different histories.</p></details>
+<details id="atlas"><summary>Aster’s lab · Which shape fits a question?</summary>
+<p>Separate twin experiment. At nine seconds we froze 107 seams in each of eight worlds. Try changing what a seam predicts, then change which route it reads. Each comparison uses the same later sensations.</p>
+<div class="settings">
+<label>Question <select id="atlas-job"><option>How will motion change?</option><option>Will a returning memory help?</option><option>How large is its effect?</option></select></label>
+<label>Route <select id="atlas-route"><option>Local choice</option><option>One step only</option><option>12 independent maps</option><option>Another question’s choice</option><option>Another seam’s choice</option><option>Running mean</option><option>Earlier mixed reader</option></select></label>
+</div>
+<p id="atlas-count"></p>
+<meter id="atlas-meter" min="0" max="0.15" style="width:100%"></meter>
+<p><output id="atlas-score" aria-live="polite"></output> Lower mean squared error is better within a question. These are recorded comparisons. The rolling replay above uses a different brain.</p>
+</details>
+<script src="recall/atlas-data.js"></script>
+<script>
+{
+  const field = key => document.getElementById("atlas-" + key);
+  function compareAtlas() {
+    const [two, total, none, errors] = window.asterAtlas[field("job").selectedIndex];
+    field("count").textContent = "Local choices across " + total + " seams · " + two +
+      " chained two shapes · " + (total-two-none) + " used one shape · " + none + " kept the mean.";
+    const error = errors[field("route").selectedIndex];
+    field("meter").value = error;
+    field("score").textContent = "Error " + error.toFixed(5) + " · local choice " + errors[0].toFixed(5) + ".";
+  }
+  for (const key of ["job","route"]) field(key).addEventListener("change", compareAtlas);
+  if (location.hash === "#atlas") document.getElementById("atlas").open = true;
+  compareAtlas();
+}
+</script>
 <noscript>This toy requires JavaScript.</noscript>
 </main><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script><script type="module" src="recall/view.js"></script><script>if (location.hash === "#context-recall") location.replace("./#context-recall");</script></body></html>

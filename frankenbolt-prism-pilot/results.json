@@ -1,0 +1,77 @@
+{
+  "means": {
+    "prism": {
+      "cells": 8.375,
+      "longest": 1.025,
+      "stalled": 6.48125,
+      "forecast": 0.07392968,
+      "fixed": 0.07392968,
+      "returns": 3588,
+      "audit": {
+        "own": 0.09338371239801112,
+        "even": 0.09211794975454675,
+        "shifted": 0.09351441610542895
+      }
+    },
+    "unit": {
+      "cells": 8.375,
+      "longest": 1.0125,
+      "stalled": 6.45625,
+      "forecast": 0.07355188,
+      "fixed": 0.07392059,
+      "changed": 41,
+      "prismWins": 5
+    },
+    "bypass": {
+      "cells": 2.9375,
+      "longest": 1.03125,
+      "stalled": 12.9375,
+      "forecast": 0.02240636,
+      "fixed": 0.07366465,
+      "changed": 3783,
+      "prismWins": 6
+    },
+    "equal": {
+      "cells": 8.1875,
+      "longest": 1.1375,
+      "stalled": 6.5125,
+      "forecast": 0.07274959,
+      "fixed": 0.07384334,
+      "changed": 1744,
+      "prismWins": 5
+    },
+    "age": {
+      "cells": 8.3125,
+      "longest": 1.1375,
+      "stalled": 6.65,
+      "forecast": 0.07281095,
+      "fixed": 0.07381528,
+      "changed": 1801,
+      "prismWins": 5
+    },
+    "immediate": {
+      "cells": 8.25,
+      "longest": 1.2,
+      "stalled": 6.53125,
+      "forecast": 0.07597073,
+      "fixed": 0.07465012,
+      "changed": 2576,
+      "prismWins": 8
+    },
+    "steady": {
+      "cells": 7.9375,
+      "longest": 1.0125,
+      "stalled": 6.6125,
+      "forecast": 0.07202515,
+      "fixed": 0.07230013,
+      "changed": 3111,
+      "prismWins": 2
+    }
+  },
+  "restarts": 16,
+  "network_attempts": 0,
+  "missing": [
+    "Physical transfer",
+    "Booth retrieval on rolling body"
+  ]
+}
