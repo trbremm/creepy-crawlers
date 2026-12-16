@@ -1,0 +1,32 @@
+name: Research question or experiment
+description: A card for the Astra Research Lab board (AGENTS.md "Planning board")
+labels: ["status: ideas"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What we want to know, in plain words. Say what the creature senses, needs or should come to want, if it is about behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: prediction
+    attributes:
+      label: Prediction
+      description: What you expect, and what result would change your mind. Fill in before running.
+  - type: textarea
+    id: test
+    attributes:
+      label: Smallest test
+      description: The comparison or control that would settle it (seeds, densities, live body or replay).
+  - type: input
+    id: deps
+    attributes:
+      label: Depends on
+      description: 'Issues that must finish first, as "Depends on: #12, #15"'
+      placeholder: 'Depends on: #'
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Log entries, result files, pool items and PRs, as they appear.
