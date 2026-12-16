@@ -34,7 +34,7 @@ The [Windows replay](debt/research/2026-12-17-chorus-criticality-select-replay-d
 
 **Check both directions.** In [Chorus Zeta](chorus-zeta/README.md), two halves shared no loop but one could still transmit to the other. Check directional reach before inferring isolation from a factored determinant. A large reach value alone was a poor measure of information transfer. In [Cajal](cajal/README.md) the contacts are reciprocal. Its hop count would need directed edges for this experiment.
 
-**Separate link count from placement.** [Echo-driven growth](chorus-growth/README.md) settled near 5,765 links from 3,600 and scored 16.11, above the sparse and fully connected controls. Random growth scored 16.06 with a different final count (6,092). Match realized counts before crediting the placement rule. Try two independent streams to test specialization.
+**Separate link count from placement.** [Echo-driven growth](chorus-growth/README.md) settled near 5,765 links from 3,600 and scored 16.11, above the sparse and fully connected controls. Random growth scored 16.06 with a different final count (6,092). Match realized counts before crediting the placement rule. In the [two-stream valve test](chorus-valve/README.md), recovery stayed between 8.95 and 9.13 across grown arms. Similar scores hid different turnover. At episode 20 the echo rule opened 30 links and closed 21, compared with 145 and 149 under random growth. Pruning loops did not increase the share of one-way links.
 
 ## What should I reuse?
 
