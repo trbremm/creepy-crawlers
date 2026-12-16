@@ -25,12 +25,12 @@ a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}
 @media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:12px}main{margin-top:8px}header{gap:16px}footer{gap:5px;padding:8px}button{padding:8px 11px;font-size:14px}#note{min-height:0}}
 </style><link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 </head><body>
-
 <style>
 body{color-scheme:light}header{margin-bottom:16px}h1{font-size:clamp(34px,4.4vw,55px)}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-nav button[aria-pressed=true]{background:#67371d;color:#fff4d8}
+#species{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+#species button[aria-pressed=true]{background:#67371d;color:#fff4d8}
 canvas{aspect-ratio:720/470;touch-action:none;cursor:crosshair}
 figure{top:8px}aside{padding:0}article{margin-top:16px}
 #hint{font:20px/1.35 Georgia;margin:12px 0 16px}
@@ -42,12 +42,13 @@ figure{top:8px}aside{padding:0}article{margin-top:16px}
 #stats{display:flex;justify-content:space-between;margin:9px 0}
 #tip{font-size:15px}#legend{font-size:14px;margin:9px 0;color:#6b482d}
 @media(min-width:851px){section{grid-template-columns:minmax(0,1fr) 320px}figure{max-width:calc((100vh - 95px)*1.53)}}
-@media(max-width:600px){nav button{font-size:14px;padding:7px 10px}main{width:95%}#clock{font-size:12px}#legend{font-size:13px}}
+@media(max-width:600px){#species button{font-size:14px;padding:7px 10px}main{width:95%}#clock{font-size:12px}#legend{font-size:13px}}
 </style>
 <main>
 <header><div><small>DrFrankenstein &nbsp; / &nbsp; Living circuits</small><h1>Five little nervous systems</h1></div>
-<a href="colonies.html">The dividing ear ↗</a></header>
-<nav aria-label="Choose a body"></nav>
+<a href="genome.html">Grow a pulse ↗</a></header>
+<div data-material="Growing strip">Touch the body. The sensory and motor sites bend in place.</div>
+<nav id="species" aria-label="Choose a body"></nav>
 <section>
 <div><figure id="stage">
 <canvas width="1440" height="940" aria-label="Live creature and the cells that drive it"></canvas>
@@ -55,7 +56,6 @@ figure{top:8px}aside{padding:0}article{margin-top:16px}
 <button id="pause">Pause</button><button id="step">Step</button><button id="reset">Regrow</button>
 <output id="clock"></output></footer></figure></div>
 <aside>
-<div data-material="Growing strip">Touch the body. The sensory and motor sites bend in place.</div>
 <small id="tag"></small><h2 id="title"></h2>
 <p id="hint"></p>
 <div id="stats"><small>Live signals</small><small id="count"></small></div>
@@ -66,7 +66,6 @@ figure{top:8px}aside{padding:0}article{margin-top:16px}
 <p>One seed buds a row of sensing cells. Each grows a motor daughter. The lower drawing shows the active wiring. Larger dots carry stronger signals.</p>
 <p>The growth rules and connection strengths were set by hand. The cells compute each movement as you play. These are simplified bodies inspired by real creatures.</p></article>
 </aside></section></main>
-<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script src="../style/pyro.js"></script><script src="body-kernel.js"></script>
 <script src="bodies.js"></script><script src="body-view.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>

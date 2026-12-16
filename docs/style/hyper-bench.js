@@ -2,6 +2,9 @@
 // Consumers add the returned drive before tanh. No readout feeds back into the toy.
 (function (root) {
   'use strict';
+  // Some pages also replay a frozen reference. Reload to start both modes from rest.
+  const referencePage = typeof document !== 'undefined' && document.currentScript?.hasAttribute('data-reference');
+  const enabled = !referencePage || new URLSearchParams(location.search).get('material') === '1';
   let states = new WeakMap(), total = 0, bend = 0, dent = 0;
   const cylinder = p => p.r.map((r,i) => ({
     x:r*Math.cos(p.th[i]), y:r*Math.sin(p.th[i]), z:p.z[i]
@@ -25,6 +28,7 @@
     return slices(Array(d.n/p.r.length).fill(p));
   }
   function advance(key,h,make,data) {
+    if (!enabled) return new Float64Array(h.length);
     let state = states.get(key);
     if (!state) {
       state = {layers:make(data), drive:new Float64Array(h.length)};
@@ -89,6 +93,16 @@
   function mount() {
     const host = document.querySelector('[data-material]');
     if (!host) return;
+    if (referencePage) {
+      const link = document.createElement('a');
+      const url = new URL(location.href);
+      if (enabled) url.searchParams.delete('material');
+      else url.searchParams.set('material','1');
+      link.href = url.href;
+      link.textContent = enabled ? 'Replay the original' : 'Try deformable material';
+      host.before(link);
+      if (!enabled) { host.hidden = true; return; }
+    }
     const label = host.dataset.material;
     const tip = host.textContent;
     // Keep host page button selectors and canvas sizing out of the instrument.

@@ -1,9 +1,15 @@
-import { implant } from './implant.mjs';
 import { toyBoard } from './board.mjs';
-import { shelterMove } from './shelter-demo.mjs';
-import { course, createPillbug, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs';
-import { gapObserver, GAP_GOAL, GAP_TRIALS } from './gap.mjs';
 import { spatialView } from './spatial-view.mjs';
+import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=grown1';
+import { checkEye } from './lamina.mjs';
+import { reference } from './lamina-weights.mjs';
+import { implant } from './implant.mjs';
+import { designedHead } from './designed.mjs';
+import { grownHead } from './grown.mjs';
+import { designedBoard } from './designed-cells.mjs';
+import { DESIGNS } from './designed-numbers.mjs';
+import { shelterMove } from './shelter-demo.mjs';
+import { gapObserver, GAP_GOAL, GAP_TRIALS } from './gap.mjs';
 import { WHISKERS } from './terrain.mjs';
 
 const $ = id => document.getElementById(id);
@@ -22,9 +28,45 @@ const texture = document.createElement('canvas');
 texture.width = W;
 texture.height = H;
 const ground = Pyro.kit(texture.getContext('2d'));
+let grownBrain = null, grownMemory = null;
 let world, bug, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now(), budget = 0, startTime = 0, frame = 0;
 let target = far, trail = [], gap;
+let readings = [], sampleTicks = 0;
+const params = new URLSearchParams(location.search);
+const demo = params.get('scent');
+const lab = params.has('lab') || demo === 'smooth' || demo === 'gap';
+$('mind').value = demo ? 'original' : lab ? 'intact' : 'extended';
+for (const field of document.querySelectorAll('.labOnly')) field.hidden = !lab;
+$('labLink').href = lab ? './index.html' : '?lab=1';
+$('labLink').textContent = lab ? 'Play the toy' : 'Compare brains in the lab';
+if (lab && !demo) $('demo').value = 'short';
+if (demo === 'smooth' || demo === 'gap') {
+  $('ground').value = demo;
+  $('scentMode').value = 'eye';
+  if (demo === 'gap') {
+    $('gapWidth').value = '0.85';
+    $('gapTrial').value = '3';
+    target = GAP_GOAL;
+  }
+}
+
+function resetNose() {
+  readings = [];
+  sampleTicks = 0;
+  $('nose').hidden = $('scentMode').value === 'off';
+  for (const id of ['warmer', 'colder']) $(id).setAttribute('d', '');
+}
+
+function chartScent(state) {
+  if (state.arrivedAt !== null) return;
+  readings.push(state.senses.scentChange);
+  if (readings.length > 20) readings.shift();
+  for (const [id, sign] of [['warmer', 1], ['colder', -1]]) {
+    $(id).setAttribute('d', readings.map((v, i) => sign * v > 0 ?
+      'M' + (246 - 12 * (readings.length - i)) + ' 22v' + (-sign * Math.min(21, 48 * Math.abs(v))) : '').join(' '));
+  }
+}
 
 function drawGround() {
   const g = ground.ctx;
@@ -45,6 +87,7 @@ function drawGround() {
       ground.ball(px, py, r, { ry: r * 0.66, n: 10, a: 0.42, sa: 0.27, seed: i, wash: Pyro.tint('ash', 0.24) });
     }
   }
+  if (world.height) drawSlopes(g, x, y);
   if (world.height) {
     for (let py = 2; py < y; py += 4) {
       for (let px = 2; px < x; px += 4) {
@@ -80,6 +123,34 @@ function drawGround() {
   if (world.stripe && world.kind !== 'smooth') {
     const middle = (world.stripe[0] + world.stripe[1]) / 2;
     ground.label('gravel', left + middle * scale, top - 12, { align: 'center', size: 18, a: 0.82 });
+  }
+}
+
+// Slopes seen from above: burnt shading on the sides turned away from the light
+// (upper left), a pale glow on the sides facing it, and dotted contour threads
+// every 2 cm of height, like a burner tracing the hills.
+function drawSlopes(g, w, h) {
+  const step = 3, d = step / scale, levels = 0.02;
+  const cols = Math.ceil(w / step) + 1, rows = Math.ceil(h / step) + 1;
+  const z = new Float32Array(cols * rows);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) z[j * cols + i] = world.height([i * d, j * d]);
+  for (let j = 1; j < rows - 1; j++) for (let i = 1; i < cols - 1; i++) {
+    const gx = (z[j * cols + i + 1] - z[j * cols + i - 1]) / (2 * d);
+    const gy = (z[(j + 1) * cols + i] - z[(j - 1) * cols + i]) / (2 * d);
+    const lit = -(gx * -0.7 + gy * -0.7);
+    const shade = Math.max(-1, Math.min(1, lit * 3));
+    if (Math.abs(shade) < 0.03) continue;
+    g.fillStyle = shade < 0 ? `rgba(58,34,16,${0.62 * -shade})` : `rgba(255,248,226,${0.5 * shade})`;
+    g.fillRect(left + i * step - step / 2, top + j * step - step / 2, step, step);
+  }
+  g.fillStyle = 'rgba(58,34,16,0.55)';
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+    const a = Math.floor(z[j * cols + i] / levels);
+    if (a !== Math.floor(z[j * cols + i + 1] / levels) || a !== Math.floor(z[(j + 1) * cols + i] / levels)) {
+      if (Pyro.hn(i * 7.1 + j * 13.3) < 0.18) continue;
+      const r = 0.7 + 0.6 * Pyro.hn(i * 3.3 + j * 1.7);
+      g.beginPath(); g.arc(left + i * step, top + j * step, r, 0, 7); g.fill();
+    }
   }
 }
 
@@ -166,7 +237,7 @@ function draw(state) {
 let ticks = 0, jumps = 0, lastChoice = '';
 function show(state) {
   const e = state.echo;
-  $('echoPanel').hidden = $('mind').value === 'original';
+  $('echoPanel').hidden = $('mind').value === 'original' || $('wants').value !== 'hand';
   $('jumpCount').textContent = String(jumps);
   $('lastChoice').textContent = lastChoice || 'Waiting';
   $('echoDrive').textContent = !e?.remaining ? 'Following' :
@@ -186,7 +257,20 @@ function show(state) {
   const { curl, walk, roll } = state.energySpent;
   $('energySpent').textContent = [curl, walk, roll].map(value => (value * 100).toFixed(1) + '%').join(' / ');
   $('speed').textContent = state.speed.toFixed(2) + ' m/s';
+  $('rollWork').textContent = (state.rollJoules * 1000).toFixed(0) + ' mJ · ' + (100 * state.heightClimbed).toFixed(1) + ' cm climbed';
+  $('loadRow').hidden = $('load').hidden = !state.local;
+  $('grownRow').hidden = $('grownNote').hidden = !state.grown;
+  if (state.grown) {
+    const g = state.grown, n = x => x.toFixed(2);
+    $('grownNote').textContent = `roll ${n(g.rates.roll[0])} · walk ${n(g.rates.walk[0])} per m · uphill roll ${n(g.rates.up.roll)} · walk ${n(g.rates.up.walk)} · getting going ${n(g.switchCost)} · stone memory ${g.cells} cells · stalls felt ${g.stalls}${g.rolls ? ` · counts on a roll lasting ${n(g.reach)} m` : ''}${g.frustration > 0 ? ' (stuck now)' : ''}`;
+  }
+  if (state.local) $('load').textContent = [state.local.load, state.local.drive, state.local.legs].map(percent).join(' · ');
   $('scent').textContent = percent(state.senses.scent);
+  const { scentChange, rollShift } = state.senses;
+  const delta = Math.round(100 * rollShift);
+  const trend = scentChange > .05 ? 'Warmer' : scentChange < -.05 ? 'Colder' : 'Steady';
+  $('trend').value = state.arrivedAt !== null ? 'Sheltered · trip recorded' : !readings.length ?
+    'Sampling scent…' : trend + ' · Roll desire ' + (delta > 0 ? '+' : '') + delta + ' points';
   $('texture').textContent = [state.senses.tips[0], state.senses.contact, state.senses.tips[1]]
     .map(value => value ? 'Rough' : 'Smooth').join(' / ');
   $('whiskerRow').hidden = world.stones.length === 0;
@@ -216,24 +300,31 @@ function restart() {
   }
   const kind = $('ground').value;
   const trial = Number($('gapTrial').value);
-  world = course(kind, kind === 'gap' ? GAP_TRIALS[trial] : 12, Number($('gapWidth').value));
+  world = course(kind, kind === 'gap' ? [...GAP_TRIALS, 149][trial] : 12, Number($('gapWidth').value));
   $('gapControls').hidden = kind !== 'gap';
   gap = kind === 'gap' ? gapObserver(world) : null;
-  const seed = kind === 'gap' ? trial + 1 : 1;
+  const seed = kind === 'gap' ? Math.min(3, trial + 1) : 1;
   const mode = $('mind').value;
-  const mind = mode === 'original' ? null : implant(seed, mode !== 'cut', mode === 'extended');
-  bug = createPillbug({ world, mind, goal: target, feelers: $('sensing').value === 'feelers',
+  const grown = $('wants').value === 'grown';
+  const designed = $('wants').value === 'designed' || grown;
+  document.querySelector('h1').textContent = grown ? 'Pillbug · grown brain' : designed ? 'Pillbug · designed wants' : mode === 'original' ? 'Pillbug' : 'Pillbug · BOLT brain';
+  const mind = mode === 'original' || designed ? null : implant(seed, mode !== 'cut', mode === 'extended');
+  // Designed wants: the want layer the designer wrote from the body card (autobrain/, measured costs),
+  // run as its schooled cells. The hand-designed pillbug stays the default.
+  // Grown: born from the genome, it keeps what it learned from one trip to the next until the page reloads.
+  if (grownBrain && grown) grownMemory = grownBrain.memory();
+  if (!grown) grownMemory = null;
+  grownBrain = grown ? grownHead({ memory: grownMemory }) : null;
+  const brain = grown ? grownBrain : designed ? designedHead(DESIGNS.motor, designedBoard(seed, 16)) : null;
+  bug = createPillbug({ world, mind, brain, board: toyBoard(seed,window.HyperBench), goal: target, feelers: $('sensing').value === 'feelers',
     need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
-    seed, board: toyBoard(seed,window.HyperBench) });
+    scentMode: $('scentMode').value, seed, rollCost: 'motor', ...loadSense($('loadSense').value) });
+  resetNose();
   trail = [];
   budget = startTime = 0;
   drawGround();
   setCamera();
-}
-
-function setCamera() {
-  $('azimuthRow').hidden = $('camera').value !== 'relief';
-  relief.setWorld(world, $('azimuth').valueAsNumber * Math.PI / 180);
+  for (const b of document.querySelectorAll('#arenas button')) b.setAttribute('aria-pressed', String(b.dataset.ground === kind));
   refresh();
 }
 
@@ -248,6 +339,7 @@ function place(point) {
     Math.hypot(point[0] - position[0], point[1] - position[1]) <= radius)) return;
   $('demo').value = 'manual';
   bug.setGoal(point);
+  resetNose();
   const state = bug.snapshot();
   target = state.goal;
   startTime = state.time;
@@ -268,9 +360,14 @@ $('ground').addEventListener('change', () => {
 });
 $('gapWidth').addEventListener('change', restart);
 $('gapTrial').addEventListener('change', restart);
-$('camera').addEventListener('change', setCamera);
-$('azimuth').addEventListener('input', setCamera);
+for (const b of document.querySelectorAll('#arenas button')) b.addEventListener('click', () => {
+  $('ground').value = b.dataset.ground;
+  $('ground').dispatchEvent(new Event('change'));
+});
 $('sensing').addEventListener('change', restart);
+$('scentMode').addEventListener('change', restart);
+$('loadSense').addEventListener('change', restart);
+$('wants').addEventListener('change', restart);
 $('near').addEventListener('click', () => { $('demo').value = 'manual'; target = near; restart(); });
 $('far').addEventListener('click', () => { $('demo').value = 'manual'; target = gap ? GAP_GOAL : far; restart(); });
 $('initialNeed').addEventListener('input', () => {
@@ -295,9 +392,10 @@ function animate(now) {
     while (budget >= DT) {
       if ($('demo').value !== 'manual') {
         const point = shelterMove($('demo').value, ticks, bug.snapshot());
-        if (point) { target = point; bug.setGoal(point); startTime = ticks * DT; }
+        if (point) { target = point; bug.setGoal(point); resetNose(); startTime = ticks * DT; }
       }
       bug.step();
+      if (!$('nose').hidden && ++sampleTicks % Math.round(.5 / DT) === 0) chartScent(bug.snapshot());
       ticks++;
       const e = bug.snapshot().echo;
       if (e?.pulse) jumps++;
@@ -321,7 +419,15 @@ function animate(now) {
   last = now;
   requestAnimationFrame(animate);
 }
+if (!checkEye(reference)) throw Error('Scent eye failed its full-ring replay');
 restart();
 $('gardenStatus').hidden = true;
 updatePause();
 requestAnimationFrame(animate);
+
+function setCamera() {
+  $('azimuthRow').hidden = $('camera').value !== 'relief';
+  relief.setWorld(world, $('azimuth').valueAsNumber * Math.PI / 180);
+}
+$('camera').addEventListener('change', setCamera);
+$('azimuth').addEventListener('input', setCamera);

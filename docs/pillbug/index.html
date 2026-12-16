@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pillbug &middot; Creepy Crawlers</title>
+<title>Pillbug with BOLT memory &middot; Creepy Crawlers</title>
 <meta name="description" content="Move the shelter and watch a pillbug choose between walking and rolling.">
 <link rel="stylesheet" href="../style/pyro.css">
 <style>
@@ -21,7 +21,7 @@ body {
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   margin: 0;
   overflow: hidden;
   background: var(--paper);
@@ -70,6 +70,10 @@ aside {
 .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px }
 #gapControls:not([hidden]) { display: contents }
 .field { min-width: 0 }
+#nose { grid-column: 1 / -1; padding: 8px; border: 1px solid var(--edge); border-radius: 6px; background: var(--panel) }
+#nose svg { display: block; width: 100%; height: 42px; margin-block: 4px }
+#nose output { font-size: 13px; font-weight: 650 }
+#nose small { display: block; color: var(--muted) }
 .field label { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-bottom: 3px }
 label { font-size: 13px; font-weight: 650 }
 button, select {
@@ -107,13 +111,19 @@ details p { margin: 6px 0 0 }
   h1 { font-size: 23px }
   .board { padding-bottom: 5px }
 }
+.arenas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px }
+.arenas button { display: grid; justify-items: center; gap: 1px; padding: 5px 2px 4px; min-height: 0; font-size: 11.5px; line-height: 1.1 }
+.arenas svg { width: 38px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.arenas button[aria-pressed="true"] { background: rgba(180,70,26,.16); border-color: #b4461a; color: #7a2e10 }
+.arenaField { grid-column: 1 / -1 }
+.field .label { font-size: 13px; opacity: .8 }
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js" data-reference></script>
 </head>
-<body>
+<body data-cc-more="off">
 <header>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <h1>Pillbug &middot; BOLT brain</h1>
 </header>
 <main class="board">
@@ -124,39 +134,12 @@ details p { margin: 6px 0 0 }
   </div>
 </div>
 <aside tabindex="0" aria-label="Pillbug controls and observations">
+<p style="margin:0 0 8px"><a style="color:var(--accent)" id="labLink" href="?lab=1">Compare brains in the lab</a></p>
 <div data-material="Shell and drive">Move the shelter near, then far.</div>
 <section class="controls">
 <div class="field">
-  <label for="mind">Brain</label>
-  <select id="mind">
-    <option value="intact">BOLT &middot; 1 s</option>
-    <option value="extended">BOLT &middot; 4 s</option>
-    <option value="cut">BOLT &middot; memory off</option>
-    <option value="original">Original pillbug</option>
-  </select>
-</div>
-<div class="field">
-  <label for="demo">Move shelter</label>
-  <select id="demo">
-    <option value="manual">By hand</option>
-    <option value="short">Twice &middot; 720 ms</option>
-    <option value="long">Twice &middot; 1.3 s</option>
-    <option value="shuttle">Back and forth</option>
-  </select>
-</div>
-<div class="buttons">
-  <button id="pause" class="primary" type="button">Pause</button>
-  <button id="reset" type="button">Restart</button>
-  <button id="near" type="button" aria-label="Near shelter">Near</button>
-  <button id="far" type="button" aria-label="Far shelter">Far</button>
-</div>
-<div class="field">
-  <label for="ground">Terrain</label>
-  <select id="ground"><option value="spatial">Hillside garden</option><option value="gap">Narrowing gap</option><option value="stones">Level stony garden</option><option value="uneven">Uneven gravel</option><option value="mixed">Gravel crossing</option><option value="smooth">Smooth ground</option><option value="gravel">All gravel</option></select>
-</div>
-<div class="field">
   <label for="camera">View</label>
-  <select id="camera"><option value="relief">3D relief</option><option value="plan">Overhead</option></select>
+  <select id="camera"><option value="relief">3D relief</option><option value="plan" selected>Overhead</option></select>
 </div>
 <div id="gapControls" hidden>
   <div class="field">
@@ -184,6 +167,78 @@ details p { margin: 6px 0 0 }
   <label for="azimuth">Camera angle</label>
   <input id="azimuth" type="range" min="-48" max="48" value="-14">
 </div>
+<div class="field labOnly" hidden>
+  <label for="mind">Brain</label>
+  <select id="mind">
+    <option value="intact">BOLT &middot; 1 s</option>
+    <option value="extended">BOLT &middot; 4 s</option>
+    <option value="cut">BOLT &middot; memory off</option>
+    <option value="original">Original pillbug</option>
+  </select>
+</div>
+<div class="field">
+  <label for="demo">Move shelter</label>
+  <select id="demo">
+    <option value="manual">By hand</option>
+    <option value="short">Twice &middot; 720 ms</option>
+    <option value="long">Twice &middot; 1.3 s</option>
+    <option value="shuttle">Back and forth</option>
+  </select>
+</div>
+<div class="buttons">
+  <button id="pause" class="primary" type="button">Pause</button>
+  <button id="reset" type="button">Restart</button>
+  <button id="near" type="button" aria-label="Near shelter">Near</button>
+  <button id="far" type="button" aria-label="Far shelter">Far</button>
+</div>
+<div class="field arenaField">
+  <span class="label">Arena</span>
+  <div id="arenas" class="arenas" role="group" aria-label="Arena"><button type="button" data-ground="hills" aria-pressed="false" title="Rolling hills"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 24c6 0 7-13 13-13s7 9 11 9 5-12 12-12"/><path d="M9 24c3 0 4-6 6-6s3 4 5 4" opacity=".55"/></svg><span>Hills</span></button><button type="button" data-ground="ramp" aria-pressed="false" title="One long climb to a ledge"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 24h10c6 0 10-14 16-14h10"/><path d="M14 24c4 0 7-6 10-6" opacity=".55"/></svg><span>Ramp</span></button><button type="button" data-ground="spatial" aria-pressed="false" title="Hillside garden"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 24C10 24 12 9 20 9s10 15 18 15"/><circle cx="9" cy="17" r="1.6"/><circle cx="31" cy="18" r="1.3"/><circle cx="25" cy="14" r="1"/></svg><span>Hillside</span></button><button type="button" data-ground="gap" aria-pressed="false" title="Narrowing gap"><svg viewBox="0 0 40 28" aria-hidden="true"><ellipse cx="11" cy="14" rx="8" ry="6"/><ellipse cx="30" cy="14" rx="8" ry="6"/><path d="M20.5 25V5" stroke-dasharray="2 2.5"/></svg><span>Gap</span></button><button type="button" data-ground="stones" aria-pressed="false" title="Level stony garden"><svg viewBox="0 0 40 28" aria-hidden="true"><ellipse cx="10" cy="17" rx="6" ry="4.5"/><ellipse cx="25" cy="10" rx="5" ry="4"/><ellipse cx="30" cy="21" rx="4" ry="3.2"/></svg><span>Stones</span></button><button type="button" data-ground="uneven" aria-pressed="false" title="Uneven gravel"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 20c3-4 5 3 8-1s5 2 8-2 5 3 8-1 5 2 8-1 4 1 4 1"/><circle cx="8" cy="11" r="1"/><circle cx="20" cy="8" r="1"/><circle cx="31" cy="11" r="1"/></svg><span>Bumpy</span></button><button type="button" data-ground="mixed" aria-pressed="false" title="Gravel crossing"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M14 3v22M26 3v22"/><circle cx="18" cy="8" r="1.3"/><circle cx="22" cy="14" r="1.3"/><circle cx="17" cy="19" r="1.3"/><circle cx="23" cy="23" r="1"/></svg><span>Crossing</span></button><button type="button" data-ground="smooth" aria-pressed="false" title="Smooth ground"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 20h34"/><path d="M8 14h24" opacity=".35"/></svg><span>Smooth</span></button><button type="button" data-ground="gravel" aria-pressed="false" title="All gravel"><svg viewBox="0 0 40 28" aria-hidden="true"><circle cx="7" cy="8" r="1.4"/><circle cx="17" cy="12" r="1.4"/><circle cx="28" cy="7" r="1.4"/><circle cx="34" cy="17" r="1.4"/><circle cx="11" cy="20" r="1.4"/><circle cx="23" cy="22" r="1.4"/><circle cx="25" cy="15" r="1"/></svg><span>Gravel</span></button></div>
+  <select id="ground" hidden aria-hidden="true"><option value="hills">Rolling hills</option><option value="ramp">Long ramp</option><option value="spatial">Hillside garden</option><option value="gap">Narrowing gap</option><option value="stones">Level stony garden</option><option value="uneven">Uneven gravel</option><option value="mixed">Gravel crossing</option><option value="smooth">Smooth ground</option><option value="gravel">All gravel</option></select>
+</div>
+<div id="gapControls" hidden>
+  <div class="field">
+    <label for="gapWidth">Gap (diameters)</label>
+    <select id="gapWidth"><option value="0.85">0.85</option><option value="0.98">0.98</option><option selected value="1.05">1.05</option><option value="1.30">1.30</option><option value="1.80">1.80</option><option value="2.40">2.40</option></select>
+  </div>
+  <div class="field">
+    <label for="gapTrial">Gap trial</label>
+    <select id="gapTrial"><option value="0">Approach A</option><option value="1">Approach B</option><option value="2">Approach C</option><option value="3">Sticking point</option></select>
+  </div>
+</div>
+<div class="field">
+  <label for="sensing">Ground sensing</label>
+  <select id="sensing"><option value="feelers">Feelers and contact</option><option value="contact">Contact only</option></select>
+</div>
+<div class="field">
+  <label for="wants">Wants designed</label>
+  <select id="wants"><option value="hand">By hand</option><option value="designed">From the body card</option><option value="grown">Grown from a genome</option></select>
+</div>
+<div class="field">
+  <label for="loadSense">Load sense</label>
+  <select id="loadSense"><option value="off">Off</option><option value="shell">Shell</option><option value="shared">Shell + legs</option></select>
+</div>
+<div class="field labOnly" hidden>
+  <label for="scentMode">Hot and cold</label>
+  <select id="scentMode"><option value="off">Original</option><option value="eye">Scent eye</option><option value="reverse">Reversed eye</option><option value="exact">Difference</option></select>
+</div>
+<div id="nose" hidden>
+  <output id="trend"></output>
+  <svg viewBox="0 0 240 44" preserveAspectRatio="none" role="img" aria-label="Recent scent changes. Warmer above the line, colder below.">
+    <path d="M0 22H240" stroke="var(--edge)"/>
+    <path id="warmer" stroke="#c86432" stroke-width="8"/>
+    <path id="colder" stroke="#348696" stroke-width="8"/>
+  </svg>
+  <small>Half-second samples · warmer above, colder below</small>
+</div>
+<div class="field">
+  <label for="initialNeed">Starting need <output id="initialNeedValue" for="initialNeed">80%</output></label>
+  <input id="initialNeed" type="range" min="0" max="100" value="80">
+</div>
+<div class="field">
+  <label for="initialReserve">Starting reserve <output id="initialReserveValue" for="initialReserve">84%</output></label>
+  <input id="initialReserve" type="range" min="0" max="100" value="84">
+</div>
 </section>
 <section class="readout">
 <h2 id="posture" role="status">Walking</h2>
@@ -199,20 +254,21 @@ details p { margin: 6px 0 0 }
 <div class="gauge"><label for="rollWant">Roll</label><meter id="rollWant" max="1"></meter><output id="rollValue"></output></div>
 <div class="gauge"><label for="need">Cover need</label><meter id="need" max="1"></meter><output id="needValue"></output></div>
 <div class="gauge"><label for="energy">Reserve</label><meter id="energy" max="1"></meter><output id="energyValue"></output></div>
-<dl><dt>Spent on curl / walk / roll</dt><dd id="energySpent"></dd><dt>Speed</dt><dd id="speed"></dd><dt>Shelter scent</dt><dd id="scent"></dd><dt>Ground pickups</dt><dd id="texture"></dd><dt id="whiskerRow">Whisker touch</dt><dd id="whiskers"></dd><dt>Body height</dt><dd id="elevation"></dd><dt id="gapReadout" hidden>Gap outcome</dt><dd id="gapResult" hidden></dd><dt>Trip time</dt><dd id="time"></dd></dl>
+<dl><dt>Spent on curl / walk / roll</dt><dd id="energySpent"></dd><dt>Speed</dt><dd id="speed"></dd><dt>Rolling motor work</dt><dd id="rollWork"></dd><dt id="grownRow" hidden>Learned costs (share of reserve)</dt><dd id="grownNote" hidden></dd><dt id="loadRow" hidden>Felt load · shell store / leg store</dt><dd id="load" hidden></dd><dt>Shelter scent</dt><dd id="scent"></dd><dt>Ground pickups</dt><dd id="texture"></dd><dt id="whiskerRow">Whisker touch</dt><dd id="whiskers"></dd><dt>Body height</dt><dd id="elevation"></dd><dt id="gapReadout" hidden>Gap outcome</dt><dd id="gapResult" hidden></dd><dt>Trip time</dt><dd id="time"></dd></dl>
 </section>
 <details><summary>How the simulation works</summary>
-<p>Try Twice at 720 ms. Watch the second choice, then switch the brain to memory off to replay. At 1.3 seconds only the longer memory should recognize the repeat. Automatic runs start on smooth ground. Click the arena to take over.</p>
+<p class="labOnly" hidden>Try Twice at 720 ms. Watch the second choice, then switch the brain to memory off to replay. At 1.3 seconds only the longer memory should recognize the repeat. Automatic runs start on smooth ground. Click the arena to take over.</p>
+<p>Move the shelter twice within four seconds and watch for a turn away. Choose Back and forth to keep the shelter moving. Click anywhere on open ground to take over.</p>
 <p>BOLT senses sudden changes in scent. Its frozen gates adjust effort and can briefly turn the animal away. The rest meter shows the gate output. A committed command lasts up to 1.4 seconds. The shell and legs still have to carry it out. At zero reserve, place shelter directly on the animal to recharge it.</p>
-<p>Click open ground to move the shelter, or use Near and Far.</p>
+<p class="labOnly" hidden>Try Hot and cold on smooth ground. The scent eye uses two copies of a frozen visual circuit to sense changes in shelter scent. A stronger trail encourages rolling when the bug is undecided. Reversed eye flips that influence. Difference subtracts successive scent readings directly. Direction still comes from the original receptors. Changing mode restarts the trip.</p>
 <p>The shelter gives off a simulated scent. The pillbug samples it around its body and feels the ground at two forward points and under its shell. The three ground readings are shown in left, centre and right order. The contact-only setting gives all three inputs the underbody reading.</p>
-<p>Exposure builds the need for cover. Curling spends energy up front. Rolling then costs less per metre than walking, with a smaller saving on rough ground. Shelter restores the reserve. Learned parts turn these cues into desires to seek cover and roll. Other learned parts respond with leg, shell and rolling reflexes. Whisker contact drives a learned turn that fades as the pillbug clears a stone. On the hillside, the ground tilts the walking body and changes how the curled shell rolls.</p>
+<p>Exposure builds the need for cover. Curling spends energy up front. Rolling then costs less per metre than walking, with a smaller saving on rough ground. Shelter restores the reserve. Learned parts turn these cues into desires to seek cover and roll. Other learned parts respond with leg, shell and rolling reflexes. Whisker contact drives a learned turn that fades as the pillbug clears a stone. On the hills and the hillside, the ground tilts the walking body and changes how the curled shell rolls. Seen from above, slopes away from the light are burnt darker, and dotted contour lines mark every 2 cm of height. The hills are new ground for the same frozen parts: nothing was retrained. Rolling pays BOLT&rsquo;s motor bill: the shell has mass and momentum, so the motors work hard pushing uphill and coast down for free. The bug keeps rolling anyway: nothing in its trained wants feels slope, and tiredness makes it want to roll more. <b>Load sense</b> gives the shell (and the legs) their own small energy stores and lets them pass up how hard the ground pulls back: the motors&rsquo; push minus what went into speeding up. That load enters the roll desire where rough ground does, so nothing is retrained. On the <b>Ramp</b>, with shell and legs both feeling it, the bug uncurls on a steep climb and crawls up. If only the shell feels it, it curls and uncurls over and over, because the load stops once it stops rolling. On gentler slopes the desire lands at the shell&rsquo;s tipping point and it dithers. Crawling uphill is not cheaper for this body: both gaits pay for the height, and walking also costs twice as much per metre.</p>
+<p><b>Wants designed</b> swaps who wrote what the pillbug wants. <b>By hand</b> is the pillbug above: a person wrote the formulas its wants were schooled on. <b>From the body card</b> is a pillbug whose wants a program wrote from a list of its senses, its actions and what each gait costs per metre. Its rule for rolling is plain arithmetic: curl up when the way left is long enough to earn back the cost of curling, and open again where rolling costs more than walking. The costs were measured on the body. With costs typed in from the old price list it rolled onto gravel and starved, 0 of 18 trips on the Crossing; with measured costs it opens for gravel like the hand-made one and arrives on every arena (430 of 432 trips against 405, at four board densities). It rolls right into the shelter, so it is quicker. It is clumsier among the Stones: it turns away only while a whisker touches, then turns back. Its legs, shell and rolling reflexes are the same frozen parts as before. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/1645-pillbug-designed-without-a-hand-results-against.md">Read the entry</a>.</p>
+<p><b>Grown from a genome</b> is a third pillbug. It is born with the same wants, but nobody gives it the price of walking and rolling to keep: it feels its own reserve drop and works the prices out while it lives. Its leg clock is a ring of eight cells grown from one line of its genome, &ldquo;flash every 16 ticks&rdquo;. Its memory for stones starts with no cells and grows when it bumps the same stone twice. Watch <b>Learned costs</b> in the readout change as it travels; it keeps what it learned from trip to trip until you reload the page. On 432 trips it arrived 422 times fresh from the genome and 431 times after a short childhood (by hand 405, from the body card 430), and on the Crossing it spends the least of the three, because it learned that a roll already going is cheap and getting going is dear. Three things went wrong and taught us something. Born believing gravel is cheap, it dies on its first gravel before it can learn otherwise: a deadly cost has to be in the genome. Until it could feel the tilt of the ground, the hills taught it that rolling is dear everywhere. Its grown stone memory does not help, and at first it did not care about stones at all: with both front whiskers pressed alike it pushed head-on for seconds (61 bumps a trip). Now it listens to its accelerometer. Summed over one beat of its leg clock, the accelerometer tells it how fast it is really going; pushing with a whisker pressed and not moving is a stall, and a stall turns it aside, always to the same side. Bumps fell to 11 a trip and it arrives on 60 of 72 Stones trips fresh and 62 after a childhood (before: 54 and 49; designed 70). The rest starved a few steps short, and not from bumps: it curled up on a clear stretch, paid for getting going, and met the next rough patch a hand's width later, which its feelers cannot see coming. So it now remembers how far its last roll got, and counts on the next one lasting that far plus however far it has walked since. With that it arrives on 66 of 72 Stones trips fresh from the genome and 71 after a childhood, one more than the designed pillbug. The same memory hurts a newborn on the Hills: it gives up its first roll on the first rise, concludes that rolls are short here, and walks (68 of 72); after a childhood, 72. On the Hills in this toy it gives up its roll at every rise and walks, slowly, because it expects the slope under its feet to last the whole way. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md">Read the entry</a>.</p>
 </details>
 </aside>
 </main>
 <script src="../style/pyro.js"></script>
-<script src="../style/hyper-slice.js"></script>
-<script src="../style/hyper-bench.js"></script>
 <script>
   const showGardenLoadError = () => {
     document.getElementById('gardenStatus').textContent =
@@ -227,7 +283,7 @@ details p { margin: 6px 0 0 }
     });
     document.body.append(script);
   } else {
-    import('./view.mjs').catch(error => {
+    import('./view.mjs?v=grown3').catch(error => {
       console.error(error);
       showGardenLoadError();
     });

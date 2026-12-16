@@ -138,20 +138,21 @@
   }
 
   // Frozen field ear: one GRU rule per direction, neighbours averaged, readout averaged. Returns p(tap just arrived) per sample.
-  function hear(W, x, dt, dirs, observe = null, material = null) {
-    const H = W.H, N = dirs.length, I = 3 + H;
+  function stream(W, dirs, material = null) {
+    const H = W.H, N = dirs.length, I = W.wih[0].length;   // I > 3 + H: an ear schooled with the efference copy
     const K = dirs.map(a => { const row = dirs.map(b => Math.exp((a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 1) / .3)); const s = row.reduce((p, c) => p + c, 0); return row.map(c => c / s); });
     let h = Array.from({length: N}, () => new Float64Array(H));
-    const out = [];
     const sig = v => 1 / (1 + Math.exp(-v));
-    for (let k = 0; k < x.length; k++) {
-      const next = [];
+    return (sample, interval, observe, cmd = 0) => {
       const drive = material?.(h,dirs);
+      const next = [];
       let read = 0;
       for (let i = 0; i < N; i++) {
         const inp = new Float64Array(I);
-        const u = Math.asinh((x[k][0] * dirs[i][0] + x[k][1] * dirs[i][1] + x[k][2] * dirs[i][2]) / 2);
-        inp[0] = u; inp[1] = Math.abs(u); inp[2] = dt[k] / .1;
+        const u = Math.asinh((sample[0] * dirs[i][0] + sample[1] * dirs[i][1] + sample[2] * dirs[i][2]) / 2);
+        inp[0] = u; inp[1] = Math.abs(u); inp[2] = interval / .1;
+        if (I > 3 + H && W.arm !== 'nocopy') { inp[3 + H] = cmd * dirs[i][0]; inp[4 + H] = cmd; }   // the command as an arrow along the nose (sensor x); a control ear schooled without it never gets it
+        if (I > 5 + H) { inp[5 + H] = dirs[i][0]; inp[6 + H] = Math.abs(dirs[i][0]); }   // where the point sits: its nose component
         for (let j = 0; j < N; j++) { const w = K[i][j]; if (w > 1e-12) for (let c = 0; c < H; c++) inp[3 + c] += w * h[j][c]; }
         const gi = new Float64Array(3 * H), gh = new Float64Array(3 * H);
         for (let r = 0; r < 3 * H; r++) {
@@ -170,10 +171,14 @@
         next.push(hn);
       }
       h = next;
-      if (observe) observe(k, h);
-      out.push(sig(read + W.bout));
-    }
-    return out;
+      if (observe) observe(h);
+      return sig(read + W.bout);
+    };
+  }
+
+  function hear(W, x, dt, dirs, observe = null, material = null) {
+    const step = stream(W, dirs, material);
+    return x.map((row,k) => step(row, dt[k], observe && (h => observe(k,h))));
   }
 
   function pulses(times, p, thr = .5) {
@@ -197,6 +202,6 @@
     return {p, pulses: ps, goal: rhythm(ps), unit, magnitude: x.map(norm)};
   }
 
-  const api = {CLASSES, GOAL, EASY, HARD, record, ownUnits, sphere, hear, pulses, rhythm, listen, rng};
+  const api = {CLASSES, GOAL, EASY, HARD, REFRACTORY, params, rotation, record, ownUnits, sphere, stream, hear, pulses, rhythm, listen, rng};
   if (typeof module !== 'undefined') module.exports = api; else root.TapEar = api;
 })(globalThis);
