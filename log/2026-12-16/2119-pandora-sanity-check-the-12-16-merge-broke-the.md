@@ -87,3 +87,12 @@ Debt items opened for 2, 3, 4, 5 and 6 (tech). Lessons L224 (merge audit)
 and L215 (hash normalized text, not working-tree bytes). Not fixed here:
 the identity constants live with the real robot's saved memory, so a
 change to the hash must migrate `.yang/memory.json` and is Astra's call.
+
+## Update after PR 430 (main 2a41a8fc)
+
+Codex's consolidation PR 430 merged while this PR waited. Rerun of all 45
+`pandora/test_*.py` modules on main merged into this branch: every module
+passes except `test_partner_link` (finding 3, line endings, still open)
+and 4 modules that need playwright or torch (not installed here). So
+findings 1 and 6 are fixed on main (genome words, `spatial_kernel`,
+anatomy inventory). Findings 2 (CI scope), 3, 4 and 5 stand.
