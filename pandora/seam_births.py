@@ -15,6 +15,13 @@ def stamp(board):
 
 
 def core_command(core):
+    if core == "spark_adaptive":
+        cmd = core_command("spark_scale")
+        cmd.insert(2, "--allow-fs-read=volumes/spark_adaptive.mjs")
+        cmd[-1] = cmd[-1].replace("./volumes/spark_scale.mjs", "./volumes/spark_adaptive.mjs")
+        cmd[-1] = cmd[-1].replace("    sense(sample,cut={}){", "    dream:core.dream,\n    sense(sample,cut={}){")
+        cmd[-1] = cmd[-1].replace("const result=q.samples?", "const result=q.rest?{replayed:brain.dream(q.rest),state:brain.save(),attempts}:q.samples?")
+        return cmd
     if core == "spark_scale":
         cmd = core_command("partner_thump")
         cmd.insert(2, "--allow-fs-read=volumes/spark_scale.mjs")

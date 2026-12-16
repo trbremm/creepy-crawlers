@@ -65,6 +65,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Senses
 
+- **L216** Priority replay helped Spark predict a regular tap but hurt after a timing switch and changed 0/33 omission commands versus no rest. **Do:** compare equal-budget replay and test a change of timing before crediting dreams. ([Spark](frankenbolt-spark-adaptive/README.md)) · fires on: `volumes/spark_adaptive.mjs` `pandora/spark_rest.py`
 - **L215** Spark recalled a clean 767-tick delay but maximum pooling across 1,024 planes lost to a running mean on two physical traces. **Do:** test long recall against no-cue background and a short-memory mixture. ([scale](frankenbolt-spark-scale/README.md)) · fires on: `volumes/spark_scale.mjs` `pandora/spark_scale.py`
 - **L214** Aster chose different addresses for sign and magnitude on 829/856 paired sites, yet the mean beat both on average. **Do:** compare to abstention and swap addresses before crediting specialization. ([atlas](frankenbolt-aster-atlas/README.md)) · fires on: `volumes/aster_atlas.mjs` `pandora/aster_atlas.mjs`
 - **L213** An eight-channel message on a 255-scale receptor changed zero outgoing symbols under substitution. Scale 7 alone yielded 255 differences across the same 2,160 packets. **Do:** test receptor range before crediting new geometry. ([ear to voice](frankenbolt-voice/README.md)) · fires on: `mendel/whole.py` `mendel/voice.py` `volumes/voice.mjs` `sphero/partner_link.py`
