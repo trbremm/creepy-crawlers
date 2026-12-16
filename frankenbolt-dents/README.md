@@ -2,6 +2,8 @@
 
 The plastic seams of [frankenbolt-seams](../frankenbolt-seams/README.md) and [frankenbolt-resistance](../frankenbolt-resistance/README.md) written as a dynamical system, with each prediction checked against the shipped worker. Toy: [docs/frankenbolt/dents.html](../docs/frankenbolt/dents.html). Numbers and reasoning: [log entry](../log/2026-12-16/2128-dent-memory-in-plastic-seams-what-the-math.md), predictions written first in [21:21](../log/2026-12-16/2121-dent-memory-in-plastic-seams-predictions.md).
 
+[Free rolling after inheritance](../log/2026-12-16/2250-seam-inheritance.md) · [Trial records](inheritance/trials.json). Passing only the spring signs through Mendel kept newborns near their donors for 15 s in the twin. Individual turns could differ.
+
 **The law.** In steady state a seam's load is its own familiarity minus a weighted mean of its neighbours', L_k = d_k (f_k − f̄_k), with d_k between 0.30 and 0.47. The sign only decides which motion habituates the bond. Each seam is a latch on that contrast at ±0.10.
 
 | Question | Answer | Evidence |
