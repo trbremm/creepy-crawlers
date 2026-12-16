@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resonant Volume</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#292b25;background:repeating-linear-gradient(3deg,#411a0c12 0 1px,transparent 2px 6px),linear-gradient(112deg,#804127,#bd8152,#783a22);min-height:100vh;padding:4vw 3vw;font:16px Georgia}
+main{max-width:970px;background:#f6ebcf;margin:auto;padding:3%;box-shadow:0 12px 35px #34140799,inset 0 0 0 6px #ebd8af;border:1px solid #513421}
+header,footer,label,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{border-bottom:3px double;padding-bottom:14px}h1{font-size:clamp(25px,4vw,48px);font-weight:400;letter-spacing:-.04em;margin:0}
+small,footer,output,b{font:12px monospace;letter-spacing:.06em;color:#963919}section{display:grid;grid-template-columns:1.75fr 1fr;gap:4%;margin:24px 0}
+canvas{width:100%;display:block}#plate{touch-action:none;cursor:crosshair;border:1px solid;outline:1px solid #715f42;outline-offset:4px}
+button,select{font:inherit;background:#f8efd9;color:inherit;padding:9px;border:1px solid #736146;flex:1;cursor:pointer}
+button:hover,select:hover{background:#e8d5ac}#play{background:#234c46;color:white}
+select,input[type=range]{width:100%;margin:7px 0 14px;accent-color:#a03e20}input{accent-color:#963919}
+#scope{border-block:1px solid #948369;margin:15px 0 8px}p{line-height:1.4;margin:12px 0;font-style:italic}footer{border-top:1px solid;padding-top:12px;flex-wrap:wrap}
+@media(max-width:720px){section{display:block}aside{margin-top:24px}main{padding:6%}header small{display:none}}
+</style>
+<main><header><h1>Resonant Volume</h1><small>01 &nbsp; / &nbsp; PHASE STUDY</small></header>
+<section><div><canvas id="plate" width="420" height="420" aria-label="Signed field with fixed probe"></canvas>
+<p>Drag the rings beneath the red probe. Hold Shift while dragging to move the probe instead.</p></div>
+<aside>
+<label for="mode">Sampling order</label><select id="mode"><option value="RG">Rings shift grid</option><option value="GR">Grid shifts rings</option><option value="overlay">Overlay</option></select>
+<label for="view">Lens</label><select id="view"><option value="beat">Difference waves</option><option value="fine">Fine product · alias risk</option><option value="flat">Uniform oscillator × grid warp</option></select>
+<label for="twist">Twist <output id="angle"></output></label><input id="twist" type="range" min="0" max="22" value="9" step=".1">
+<label for="stroke">Horizontal shift <output id="amount"></output></label><input id="stroke" type="range" min="0" max=".35" value=".18" step=".01">
+<div class="row"><label><input type="checkbox" id="stack">8 sheets</label><label><input type="checkbox" id="feedback">Feedback</label></div>
+<canvas id="scope" width="400" height="92" aria-label="Recent probe readings"></canvas>
+<output id="meter"></output><p>Switch on feedback. Try one sheet, then eight. Watch the sign of the speed.</p>
+<div class="row"><button id="play">Pause</button><button id="reset">Reset</button></div>
+</aside></section>
+<footer><span>− TEAL &nbsp; / &nbsp; 0 PAPER &nbsp; / &nbsp; + INK</span><span id="phase"></span></footer></main>
+<script src="field.js"></script><script src="panel.js"></script></html>
