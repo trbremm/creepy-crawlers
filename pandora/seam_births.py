@@ -15,6 +15,18 @@ def stamp(board):
 
 
 def core_command(core):
+    if core in ("voice_spark", "voice_yang"):
+        base = "effort" if core == "voice_spark" else "yang"
+        cmd = core_command(base)
+        cmd.insert(2, "--allow-fs-read=volumes/voice.mjs")
+        original = f"import {{develop}} from './volumes/{base}.mjs';"
+        if cmd[-1].count(original) != 1:
+            raise ValueError("Unexpected ring worker")
+        cmd[-1] = cmd[-1].replace(original,
+            f"import {{develop as parent}} from './volumes/{base}.mjs';"
+            "import {develop as wrap} from './volumes/voice.mjs';"
+            "const develop=(board,saved)=>wrap(board,saved,parent);")
+        return cmd
     # Reuse the shipped ring worker with the seam-enabled core as its only substitution.
     src=(ROOT/'pandora/rings.mjs').read_text(encoding='utf-8-sig')
     assert src.count('../volumes/curious.mjs')==1

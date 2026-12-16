@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from .bolt_catalogue import branch
 from .prism_ir import packet, velocities
-from .yang import HOME, BODY, CUT, load, digest, reconnect, yang, identity, compatible
+from .yang import HOME, BODY, CUT, load, reconnect, resolve
 from sphero.partner_link import Link
 from sphero.hardware import emit
 from sphero.roam import brain
@@ -16,17 +16,13 @@ def bench(path, steps=20):
     from spherov2.toy.bolt import BOLT
     from spherov2.toy.sprk2 import Sprk2
     core,board,parent,_=branch("spark")
-    other=yang()
     previous=load(HOME/"memory.json")
-    checksum=previous.pop("checksum")
-    version=identity(other)
-    if digest(previous)!=checksum or (previous["version"]!=version and
-                                     not compatible(previous["version"],version)):
-        raise ValueError("Incompatible Yang memory")
+    other_core,other=resolve(previous,previous["body"])
+    checksum=previous["checksum"]
     devices=scanner.find_toys(toy_types=(BOLT,Sprk2))
     names={"yin":(BOLT,"SB-978B",ADDRESS),"yang":(Sprk2,BODY,previous["body"])}
     with ExitStack() as stack:
-        calls={k:stack.enter_context(brain(core=c)) for k,c in (("yin",core),("yang","yang"))}
+        calls={k:stack.enter_context(brain(core=c)) for k,c in (("yin",core),("yang",other_core))}
         calls["yin"](dict(board=board,saved=parent["state"]),10)
         calls["yang"](dict(board=other,saved=reconnect(previous["state"])),10)
         toys={}
@@ -46,7 +42,7 @@ def bench(path, steps=20):
                 result=call(dict(samples=[sample],cut=CUT if key=="yang" else {}),2)
                 intent=result["rows"][0]
                 action=link.outputs(key,intent)
-                emit(out,dict(tick=n,key=key,sample=sample,action=action))
+                emit(out,dict(tick=n,key=key,sample=sample,action=action,voice=intent.get("voice")))
     print("Both LED outputs cleared",path)
 
 

@@ -58,9 +58,10 @@ export function bench(g){
 
 // An exact single-message intervention. Keep all later inputs including
 // the historical copy and LED feedback fixed. Look at the first changed symbol.
-export function single(grow,boards,rows){
+export function single(grow,boards,rows,choice=null){
   const events=[];
   for(const [i,board] of boards.entries()){
+    if(choice&&choice.i!==i)continue;
     const make=state=>grow(board,state,(b,s)=>develop(b,s,i?yang:spark));
     const live=make(),cut={eye:i===1},prior=[];
     const packets=rows.map(({k,row})=>{
@@ -76,27 +77,31 @@ export function single(grow,boards,rows){
     });
     const symbol=r=>encode(r.actions.ir)?.[0]??null;
     const originals=packets.map((p,k)=>{
-      if(k<40)prior.push(live.save());
+      if(choice?k===choice.tick:k<40)prior[k]=live.save();
       const r=live.sense(p,cut);
       assert.deepEqual(encode(r.actions.ir),rows[k].row[i].tx);
       return r;
     });
     let tested=0;
-    outer:for(let k=1;k<40;k++){
+    outer:for(let k=choice?.tick??1;k<(choice?choice.tick+1:40);k++){
       const code=packets[k].ports.message?.[0];
-      if(code===undefined||code===3)continue;
+      if(!choice&&(code===undefined||code===3))continue;
       tested++;
       const fork=make(prior[k]),delta=[];
-      for(let j=k;j<k+20;j++){
+      const changed={...packets[k].ports};
+      if(choice?.channel===null)delete changed.message;
+      else changed.message=[choice?.channel??3];
+      for(let j=k;j<Math.min(k+20,packets.length);j++){
         const p=packets[j],a=originals[j];
-        const b=fork.sense(j===k?{...p,ports:{...p.ports,message:[3]}}:p,cut);
+        const b=fork.sense(j===k?{...p,ports:changed}:p,cut);
         delta.push({tick:j,live:symbol(a),fork:symbol(b),
           liveByte:a.actions.ir[0],forkByte:b.actions.ir[0],peakStrainDelta:dist(a.voice,b.voice)});
         if(symbol(a)!==symbol(b)){
           assert.ok(j-k>=2);
-          events.push({i,k,code,tested,delta});break outer;
+          if(!choice){events.push({i,k,code,tested,delta});break outer;}
         }
       }
+      if(choice)events.push({i,k,code:code??null,tested,delta});
     }
     if(!events.some(e=>e.i===i))events.push({i,tested,delta:[]});
   }

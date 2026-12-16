@@ -16,3 +16,11 @@ Adapt the local strain second moment from volumes/PLASTIC.md. Use the
 existing partner genomes, eight-channel link, LED feedback, registered
 voice contacts and rolling twin. Intervene before the voice readout.
 New phases 1701 through 1706. Simulated only.
+
+[Recordings and methods](../../frankenbolt-voice/README.md). Constant
+code 3 changed 46 and 393 outgoing symbols, versus 0 and 0 for the
+parents. The middle cut removed all content effects. After clearing
+motion, the repeated site gave .000446 peak versus .06036 at the
+opposite history. Follow-up scale 7 alone changed 10 and 245 on the
+same packets. Normalization explains part of the sensitivity. A
+specific advantage for plasticity or language is unproven.

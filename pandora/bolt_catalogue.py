@@ -39,7 +39,12 @@ def branch(key,base=None):
                     or doc['version']!=1):raise ValueError('incompatible paired memory')
             state={k:reconnect(doc['state'][k]) for k in ('left','right')}
         else:
+            if key=='spark' and 'voice' in load(path)['state']:
+                from .voice_memory import equipped
+                core,board=equipped('spark',load(path)['state'])
             doc=read_state(path,board)
+            if core=='voice_spark' and 'voice' not in doc['state']:
+                raise ValueError('missing Spark voice')
             check=doc['checksum']
             state=reconnect(doc['state'])
         if doc['parent']!=chain:raise ValueError('incompatible brain lineage')

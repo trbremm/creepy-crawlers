@@ -34,27 +34,36 @@ def summary(intent):
 
 
 def identity(board):
-    return digest([signature(board), core_command("yang")[-1], Path(__file__).read_text(encoding="utf-8-sig"),
+    return digest([signature(board), core_command("voice_yang" if "voice" in board else "yang")[-1], Path(__file__).read_text(encoding="utf-8-sig"),
                    *[(ROOT/"volumes"/(name+".mjs")).read_text(encoding="utf-8-sig")
                      for name in ("seams","resistance","critical_stream","effort","hypercloud","yang")]])
+
+
+def resolve(previous, address):
+    if previous is None:
+        return "yang", yang()
+    from .voice_memory import equipped
+    core, board = (equipped("yang", previous["state"]) if "voice" in previous["state"]
+                   else ("yang", yang()))
+    version = identity(board)
+    doc = previous.copy()
+    checksum = doc.pop("checksum")
+    if (digest(doc) != checksum or doc["body"] != address or
+            doc["version"] != version and not compatible(doc["version"], version)):
+        raise ValueError("Incompatible Yang memory")
+    return core, board
 
 
 @contextmanager
 def session(address, home=HOME, *, link=None):
     from sphero.roam import brain
-    board = yang()
-    version = identity(board)
     home.mkdir(exist_ok=True, parents=True)
     path = home / "memory.json"
     previous = load(path) if path.exists() else None
-    state = None
-    if previous is not None:
-        checksum = previous.pop("checksum")
-        if (digest(previous) != checksum or previous["body"] != address or
-                previous["version"] != version and not compatible(previous["version"], version)):
-            raise ValueError("Incompatible Yang memory")
-        state = reconnect(previous["state"])
-    with brain(core="yang") as call:
+    core, board = resolve(previous, address)
+    version = identity(board)
+    state = reconnect(previous["state"]) if previous else None
+    with brain(core=core) as call:
         call(dict(board=board, saved=state), 10)
         def sense(row):
             nonlocal state
@@ -67,12 +76,16 @@ def session(address, home=HOME, *, link=None):
             if link is not None:
                 row["perceived"] = sample
                 row["link"] = link.outputs("yang", intent)
+            if "voice" in intent:
+                row["voice"] = intent["voice"]
             return summary(intent)
         yield sense
     if state is None or state["time"] is None:
         raise ValueError("No motion samples")
     doc = dict(body=address, version=version, state=state,
-               parent=checksum if previous else None)
+               parent=previous["checksum"] if previous else None)
+    if (load(path) if path.exists() else None) != previous:
+        raise ValueError("Yang memory changed during session")
     with tempfile.NamedTemporaryFile(mode="w", dir=home, delete=False) as out:
         json.dump(dict(doc, checksum=digest(doc)), out, allow_nan=False)
     if previous:

@@ -65,6 +65,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Senses
 
+- **L213** An eight-channel message on a 255-scale receptor changed zero outgoing symbols under substitution. Scale 7 alone yielded 255 differences across the same 2,160 packets. **Do:** test receptor range before crediting new geometry. ([ear to voice](frankenbolt-voice/README.md)) · fires on: `mendel/whole.py` `mendel/voice.py` `volumes/voice.mjs` `sphero/partner_link.py`
+
 - **L212** Changing every incoming channel altered 37 rolling commands. Changing only the current code at those moments preserved all 37 original commands. **Do:** cross the current signal with its history before crediting a single message. ([Prism arena](frankenbolt-prism-arena/README.md)) · fires on: `pandora/prism_arena.mjs` `pandora/prism_ir.py`
 
 - **L211** BOLT's default IR target replied bad_device_id while the secondary returned four empty bytes. **Do:** check the reply status and decode all four registers before claiming silence. Channel zero is valid. ([bench](frankenbolt-prism-ir/README.md)) · fires on: `sphero/prism_ir.py` `sphero/whole_stream.py` `sphero/whole_ports.py`

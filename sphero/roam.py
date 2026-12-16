@@ -128,6 +128,9 @@ def explore(toy,frame,call,power,alerts,folder,board,parent,live=lambda *args:Tr
                                                    if k in ('velocity','acceleration','speed','applied_roll')})
                 last_light=perceived['light']
                 if link is not None:link.inputs('yin',perceived)
+                # Native packets outside the eight-channel alphabet stay in the raw trace.
+                if 'voice' in board and perceived['ports'].get('message',[0])[0] > 7:
+                    perceived=dict(perceived,ports={k:v for k,v in perceived['ports'].items() if k!='message'})
                 result=call(dict(samples=[perceived]))
                 intent=result['rows'][0]
                 if observer:observer(t,result['state'])
