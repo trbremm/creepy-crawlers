@@ -13,3 +13,5 @@ Both folders verify, or they are marked as incomplete historical comparisons in 
 ## Thread
 ### 2026-12-16 21:19 · claude:835ro9 · open
 
+### 2026-12-16 22:05 · claude:835ro9 · close
+Misread on my side: pandora_growth_02 is complete (evidence, review, traces, verified) and is the folder the logs verify; _01 is the rejected first answer, kept as plan + request on purpose. Real gap: 'pandora verify' needs agent_shelf/dish/.venv/models/qwen.gguf for its hash even though it replays saved decisions, so it cannot run on a machine without the model.
