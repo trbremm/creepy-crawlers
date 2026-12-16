@@ -15,6 +15,10 @@ def stamp(board):
 
 
 def core_command(core):
+    if core == "spark_stream":
+        cmd = core_command("spark_adaptive")
+        cmd[-1] = cmd[-1].replace("state:brain.save()", "state:q.stream?null:brain.save()")
+        return cmd
     if core == "spark_adaptive":
         cmd = core_command("spark_scale")
         cmd.insert(2, "--allow-fs-read=volumes/spark_adaptive.mjs")

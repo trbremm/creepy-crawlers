@@ -1,5 +1,6 @@
 """Run one pair of independent live volumes on the same host clock."""
 import argparse
+import os
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager, ExitStack
 from datetime import datetime
@@ -37,7 +38,12 @@ def run(target, limit, seconds, enabled, report):
     yin = select(BOLT, "SB-978B", ADDRESS) if target != "yang" else None
     yang = select(Sprk2, BODY, load(HOME/"memory.json")["body"]) if target != "yin" else None
     atlas = upgraded.PAIR.is_dir()
-    if yin and not atlas:
+    adaptive = yin is not None and os.environ.get("PANDORA_YIN_CORE")=="spark_adaptive"
+    if adaptive:
+        from . import spark_live
+        spark_live.HOME.mkdir(exist_ok=True)
+        folder=spark_live.HOME/datetime.now().strftime("yin-%Y%m%d-%H%M%S-%f")
+    elif yin and not atlas:
         core, board, parent, folder = branch("spark")
     elif yin:
         folder = upgraded.PAIR / datetime.now().strftime("yin-%Y%m%d-%H%M%S-%f")
@@ -68,7 +74,10 @@ def run(target, limit, seconds, enabled, report):
             yin.drive_control.roll_stop(0)
 
     with ExitStack() as stack:
-        if yin and atlas:
+        if adaptive:
+            call,board,checksum=stack.enter_context(spark_live.volume(yin.address,folder))
+            parent=dict(checksum=checksum)
+        elif yin and atlas:
             call, board, checksum = stack.enter_context(upgraded.volume("yin",yin.address))
             parent = dict(checksum=checksum)
         elif yin:
