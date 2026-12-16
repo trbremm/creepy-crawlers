@@ -1,0 +1,3 @@
+# Is the forecast itself used?
+
+After the primary study. L208 fired on Pandora. The original controller only needed delivered motion at launch, so its score alone does not establish that the longer forecast carries useful content. Hold the nine-tick cue, time, motor and sensed outcome fixed. Exchange even and odd projections with reversed sign on the winning tissue layer. This flips the predicted bodily change and preserves the clock. Expect the next forecast to shorten, and restoration to keep the nine-tick act. A second test adds a temporary bodily disturbance and cancels it by the endpoint. Expect that one to go unnoticed because sensing occurs only at the ends. That is a limit of compression.

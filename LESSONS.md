@@ -84,6 +84,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L210** A long forecast can finish exactly right after a bad stretch. **Do:** test a disturbance that cancels before the next listen before trusting an endpoint to protect the steps in between. ([nine steps](frankenbolt-grain/README.md)) · fires on: `volumes/grain.py` `pandora/grain.py` `~temporal chunk|endpoint forecast`
 - **L209** A single nearby phrase suggested a local tool on all four unsupported remote requests. **Do:** test an unfamiliar substitution alongside each new combination and check that a failed part leaves the editor unchanged. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`
 
 - **L208** A walking toddler bypassed its intended brain. **Do:** swap the hive choice, cut communication in the developed genome and disconnect the field. Check delivered motor forces and pose before crediting those suppliers. Score walking separately. ([toddler](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)) · fires on: `pandora/*` `biped/toddler_*`
