@@ -1,0 +1,65 @@
+{
+  "listen": {
+    "capture": "1e4ae4978a74f5c1211e9557ab3af087a330ef8a0ec85fa890ceb0ed87191996",
+    "brains": {
+      "SB-978B": {
+        "ticks": 5,
+        "restart": true,
+        "writes": 4,
+        "sent": 0,
+        "channels": [],
+        "received": 0
+      }
+    }
+  },
+  "native": {
+    "capture": "fcb39bd4ad0adcd3bdfc84099f807c5d642a23be0d0ebb7838bfa27609f2fd29",
+    "brains": {
+      "SB-978B": {
+        "ticks": 6,
+        "restart": true,
+        "writes": 5,
+        "sent": 6,
+        "channels": [
+          3
+        ],
+        "received": 0
+      }
+    }
+  },
+  "relay": {
+    "capture": "c49db28573bed11a25c2dd421ae0c66fcf6606f33519c99254379f4d4a84a0cc",
+    "brains": {
+      "SB-978B": {
+        "ticks": 24,
+        "restart": true,
+        "writes": 23,
+        "sent": 24,
+        "channels": [
+          3
+        ],
+        "received": 23,
+        "changedCommands": 2,
+        "peakHeadingDeltaDegrees": 0.12640480880739347,
+        "channelChanges": 0,
+        "channelChangesTissue": true,
+        "changedTissue": true
+      },
+      "SK-D4ED": {
+        "ticks": 24,
+        "restart": true,
+        "writes": 23,
+        "sent": 24,
+        "channels": [
+          3
+        ],
+        "received": 23,
+        "changedCommands": 3,
+        "peakHeadingDeltaDegrees": 0.12887989595413651,
+        "channelChanges": 0,
+        "channelChangesTissue": true,
+        "changedTissue": true
+      }
+    }
+  }
+}

@@ -22,7 +22,7 @@ class Tissue(FieldRunner):
         for row,k in enumerate(self.cells):
             for j,w in self.links[k]:
                 self.base[row,j] = w
-        self.initial = self.spring_kernel()
+        self.initial = self.spatial_kernel()
         self.error = float(np.max(abs(self.base-self.initial)))
         if not self.error < 1e-5:
             raise ValueError(f"Geometry mismatch {self.error}")
@@ -39,7 +39,7 @@ class Tissue(FieldRunner):
         self.rest = self.original.copy()
         self.degree = np.bincount(np.concatenate((self.i,self.j)), minlength=len(self.c)).max()
 
-    def spring_kernel(self):
+    def spatial_kernel(self):
         # Same radial and oriented terms as CloudStrip, including pairs
         # that enter reach during deformation. Outer port bases stay fixed.
         g = self.g
@@ -54,7 +54,7 @@ class Tissue(FieldRunner):
 
     def couple(self, frozen=False):
         # Preserve the exported rounding at rest.
-        self.matrix = self.base if frozen else self.base+(self.spring_kernel()-self.initial)
+        self.matrix = self.base if frozen else self.base+(self.spatial_kernel()-self.initial)
         for k,row in zip(self.cells,self.matrix,strict=True):
             self.links[k] = [(j,v) for j,v in enumerate(row.tolist()) if v]
 

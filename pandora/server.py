@@ -17,6 +17,12 @@ from . import needs, workbench
 from . import knock
 
 ASSETS = {
+    "/pair": ("pandora/pair.html", "text/html"),
+    "/pair.js": ("pandora/pair.js", "text/javascript"),
+    "/sprk": ("pandora/sprk.html", "text/html"),
+    "/sprk/roll": ("pandora/yang-first-roll.jsonl", "application/x-ndjson"),
+    "/sprk/example": ("pandora/sprk-first.jsonl", "application/x-ndjson"),
+    "/sprk.js": ("pandora/sprk.js", "text/javascript"),
     "/deck.css": ("pandora/deck.css", "text/css"),
     "/deck.js": ("pandora/deck.js", "text/javascript"),
     "/remote.js": ("pandora/remote.js", "text/javascript"),
@@ -94,6 +100,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.authorized():
             return
+        if self.path=="/pair/state":
+            remote=getattr(self.server,"remote",None)
+            return self.send(json.dumps(remote.pair.snapshot() if remote else None).encode(),"application/json")
         if self.path=="/t1":
             remote=getattr(self.server,"remote",None)
             return self.send(json.dumps(remote.snapshot() if remote else None).encode(),"application/json")
@@ -176,9 +185,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized():
             return
-        if self.server.network and self.path not in ("/bolt/build", "/battery","/t1"):
+        if self.server.network and self.path not in ("/bolt/build", "/battery","/pair/state","/t1"):
             return self.send_error(403)
-        if (self.path not in ("/chat","/bolt/build","/needs","/battery","/t1")
+        if (self.path not in ("/chat","/bolt/build","/needs","/battery","/pair/state","/t1","/sprk")
                 or self.headers.get("Origin") != self.server.scheme + self.server.host
                 or self.headers.get_content_type() != "application/json"):
             return self.send_error(403)
@@ -187,10 +196,24 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= 32768:
                 return self.send_error(413)
             data = json.loads(self.rfile.read(length))
+            if self.path == "/sprk":
+                from .sprk import respond
+                return respond(self, data)
+            if self.path=="/pair/state":
+                remote=getattr(self.server,"remote",None)
+                if not remote:return self.send_error(403)
+                try:
+                    state=remote.pair.request(data)
+                    if data.get("op")=="stop" and data.get("target","both")!="yang":
+                        remote.request({"op":"stop"})
+                except RuntimeError:return self.send_error(409)
+                return self.send(json.dumps(state).encode(),"application/json")
             if self.path=="/t1":
                 if not getattr(self.server,"remote",None):return self.send_error(403)
                 try:
                     state=self.server.remote.request(data)
+                    if data.get("op")=="stop":
+                        self.server.remote.pair.request(dict(op="stop",target="yin"))
                 except RuntimeError:return self.send_error(409)
                 return self.send(json.dumps(state).encode(),"application/json")
             if self.path=="/battery":
@@ -270,7 +293,7 @@ def serve(entries, port, no_browser, trace=None, lan=None, t1_control=False):
         if t1_control:
             from .remote import Remote
             server.remote=Remote()
-        print(f"Pandora · {url} · Ctrl+C to stop", flush=True)
+        print(f"Pandora Â· {url} Â· Ctrl+C to stop", flush=True)
         if not no_browser:
             webbrowser.open(url)
         if lan and t1_control:
@@ -280,6 +303,7 @@ def serve(entries, port, no_browser, trace=None, lan=None, t1_control=False):
                 try:
                     server.serve_forever()
                 finally:
+                    server.remote.pair.request(dict(op='stop'))
                     server.remote.request(dict(op='stop'))
                     local.shutdown()
         else:

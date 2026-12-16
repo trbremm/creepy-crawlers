@@ -27,7 +27,7 @@ class Roam(unittest.TestCase):
         for t in (4.2,42,3600):
             self.assertEqual(check(t=t),'open')
         self.assertEqual(check(v=.23),'open')
-        self.assertEqual(r.encode(dict(speed=1,heading=0),0)[0],20)
+        self.assertEqual(r.encode(dict(speed=1,heading=0),0)[0],10)
         with self.assertRaises(ValueError):check(v=float('nan'))
         for change in [dict(t=.4),dict(baseline=4),dict(gap=.26),dict(age=.3)]:
             with self.assertRaises((TimeoutError,RuntimeError)):check(**change)

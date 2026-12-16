@@ -29,7 +29,7 @@ function draw(i){
   if(goal){const [gx,gy]=xy(goal);P.circle(gx,gy,12);P.knot(gx,gy,3)}
   P.ball(x,y,29,{wash:Pyro.tint('ember',.38),seed:11});
   P.circle(x,y,32);P.knot(x,y,5);
-  point(P,360,552,sim?'Simulated position':'T1 · measured position');
+  point(P,360,552,sim?'Simulated position':'Yin · measured position');
   function node(x,y,label,value){
     const v=Math.min(1,Math.abs(Number(value)||0));
     if(v>.2)B.smudge(x,y,64,64,{tint:'ember',a:.32*v});
@@ -77,21 +77,21 @@ async function follow(){
   try{
     const ids=await json('/original/runs');
     if(source.value!==selected)return;
-    for(const id of ids)if(![...source.options].some(o=>o.value===id))source.add(new Option('T1 · '+id.slice(-8),id));
+    for(const id of ids)if(![...source.options].some(o=>o.value===id))source.add(new Option('Yin · '+id.slice(-8),id));
     if(!selected)return;
     const id=selected==='latest'?ids[0]:selected;
-    if(!id){el('status').textContent='Waiting for the first T1 recording';return}
+    if(!id){el('status').textContent='Waiting for the first Yin recording';return}
     const data=await json('/original/'+id);
     if(source.value!==selected)return;
     const changed=id!==liveId || data.frames.length!==rows.length;
     liveId=id;run=data;rows=data.frames;
-    el('status').textContent='T1 · '+data.stage+' · '+data.mode+' · '+data.state;
+    el('status').textContent='Yin · '+data.stage+' · '+data.mode+' · '+data.state;
     const s=data.summary;
     el('note').textContent='';
     if(s && data.stage==='rate' && rows.length>1){
       const gaps=rows.slice(1).map((r,i)=>(r.time-rows[i].time)*1000);
       const hz=gaps.length/rows.at(-1).time;
-      el('status').textContent='T1 · Sensor check · '+data.state+' · '+fmt(hz)+' Hz';
+      el('status').textContent='Yin · Sensor check · '+data.state+' · '+fmt(hz)+' Hz';
       el('note').textContent=rows.length+' samples · '+gaps.filter(g=>g>30).length+' gaps over 30 ms · Longest '+fmt(Math.max(...gaps))+' ms · Required 50 Hz with no gap over 30 ms. No motor commands.';
     }else if(s)el('note').textContent='Mean interval '+fmt(s.mean_ms)+' ms · Longest '+fmt(s.max_ms)+' ms · Knocks '+(s.hits??'—')+
       ' · Travel '+fmt(s.travel_mm)+' mm · Floor mark '+fmt(s.external_mm)+' mm '+(s.error||'');
@@ -107,7 +107,7 @@ el('source').onchange=()=>{
   for(const p of [field,circuit])p.ground(720,570,37);
   el('frame').max=0;
   el('intro').textContent=physical?'Read-only recording. No commands are sent.':'Try the same knock before and after a meal.';
-  if(physical){el('status').textContent='Loading T1…';follow()}else simulate();
+  if(physical){el('status').textContent='Loading Yin…';follow()}else simulate();
 };
 el('frame').oninput=e=>{pause();draw(+e.target.value)};
 el('step').onclick=()=>{pause();draw(tick+1)};
