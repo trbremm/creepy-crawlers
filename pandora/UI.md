@@ -30,8 +30,8 @@ through the mailbox.
    sea green for every body; Stop is rust.
 6. **Say what is not reported.** When the server sends no partner message, LED or
    sense, the card says "not reported by this server" instead of hiding the row.
-7. **Numbers the eye can find.** Speed big in the panel corner; distance, time and
-   motor in a strip under the plot; tabular figures; units every time.
+7. **Numbers the eye can find.** Speed, distance, heading and peak as big
+   readouts beside the dial; motor in the dial's centre; tabular figures; units every time.
 8. **The page never decides.** No motor, heading or behaviour input from the browser
    beyond what the server's contract allows (start, stop, cap, sense toggles). Safety
    stops and tickets live in the server; the page only shows and asks.
