@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [Paying for a clue](frankenbolt-reinforcers/README.md). Information seeking survived the discovery cut. Two of four learners with coupled glands still favoured the old booth at the end.
+
 2026-12-16 · [Two glands](frankenbolt-glands/README.md). Local secretion changed after recovery changed. Spatial averages kept all 160 main probe decisions. Exploratory strip result.
 
 2026-12-16 · [When strain is worth enduring](frankenbolt-endurance/README.md). With repeated touch, full foresight preserved urgent persistence. Seeking a change of texture also interrupted useful moderate work. Simulated port with a trained habituation ring.

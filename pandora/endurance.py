@@ -14,7 +14,7 @@ DEMANDS = ((.9,.2),(.55,.45),(.2,.9))
 VISITS = 96
 
 
-def visit(row, cue, loads, boredom, reach, arm):
+def visit(row, cue, loads, boredom, reach, arm, *, stocked=None):
     import numpy as np
     body, gate, c = row
     # The first five ticks match the learned approach. An independent
@@ -45,7 +45,8 @@ def visit(row, cue, loads, boredom, reach, arm):
         for _ in range(4):
             immediate += .04
     end = immediate.copy()
-    if delivered and cue==c["useful"] and direction*c["side"]==1-2*c["target"]:
+    available = cue==c["useful"] if stocked is None else stocked
+    if delivered and available and direction*c["side"]==1-2*c["target"]:
         j = c["target"]
         end[j] = max(0.,end[j]-.52)
     return dict(cue=cue,reach=reach,before=before.tolist(),bored=boredom,

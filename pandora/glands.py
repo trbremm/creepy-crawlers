@@ -14,7 +14,7 @@ CONTEXT = "Those feelings should be self tuneable"
 SPAN = 32
 
 
-def founders(board, temp, resume):
+def dock_rows(board, temp, resume):
     import numpy as np
     from volumes.grain import Grain
     from volumes.glands import Glands
@@ -34,6 +34,11 @@ def founders(board, temp, resume):
             for codes in zip(*(p.permutation(12) for p in plans)):
                 batch(rows,texture,[(int(k%3),(.88,.4) if k<6 else (.4,.88)) for k in codes],
                       [bool((k//3)%2) for k in codes],["long"]*len(rows),True)
+    return rows
+
+
+def founders(board, temp, resume):
+    rows = dock_rows(board, temp, resume)
     children = []
     for row in rows:
         for lasting in (False,True):
