@@ -1,0 +1,152 @@
+{
+  "founder_sha256": "fe5a7b51251470cdff10360b5226c75b3537d1453a32420c51df7457c1ab81d2",
+  "tiles_per_lobe_per_band": 16,
+  "delays_ms": [
+    50.0,
+    74.3,
+    110.41,
+    164.07,
+    243.8,
+    362.29,
+    538.36,
+    800.0
+  ],
+  "history_bins": 281,
+  "local_geometry": [
+    {
+      "radius": 0.36,
+      "components": 3,
+      "pairs": 267,
+      "directed_including_self": 641
+    },
+    {
+      "radius": 0.6,
+      "components": 1,
+      "pairs": 874,
+      "directed_including_self": 1855
+    }
+  ],
+  "spatial_support": [
+    {
+      "stretch": 0,
+      "groups": [
+        43,
+        32,
+        32
+      ],
+      "groups_above_one_percent": [
+        43,
+        32,
+        32
+      ]
+    },
+    {
+      "stretch": 0.25,
+      "groups": [
+        75,
+        32
+      ],
+      "groups_above_one_percent": [
+        75,
+        32
+      ]
+    },
+    {
+      "stretch": 0.5,
+      "groups": [
+        107
+      ],
+      "groups_above_one_percent": [
+        75,
+        32
+      ]
+    },
+    {
+      "stretch": 0.75,
+      "groups": [
+        107
+      ],
+      "groups_above_one_percent": [
+        107
+      ]
+    },
+    {
+      "stretch": 1,
+      "groups": [
+        107
+      ],
+      "groups_above_one_percent": [
+        107
+      ]
+    },
+    {
+      "stretch": "saved",
+      "groups": [
+        75,
+        32
+      ],
+      "groups_above_one_percent": [
+        75,
+        32
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "bands": 1,
+      "tiles": 34,
+      "neural_sites": 1632,
+      "bond_sites": 3638,
+      "float32_history_MiB": 7.8,
+      "max_local_pairs": 29716
+    },
+    {
+      "bands": 2,
+      "tiles": 66,
+      "neural_sites": 3168,
+      "bond_sites": 7062,
+      "float32_history_MiB": 15.14,
+      "max_local_pairs": 57684
+    },
+    {
+      "bands": 4,
+      "tiles": 130,
+      "neural_sites": 6240,
+      "bond_sites": 13910,
+      "float32_history_MiB": 29.82,
+      "max_local_pairs": 113620
+    },
+    {
+      "bands": 8,
+      "tiles": 258,
+      "neural_sites": 12384,
+      "bond_sites": 27606,
+      "float32_history_MiB": 59.18,
+      "max_local_pairs": 225492
+    }
+  ],
+  "fft_peak_bins": {
+    "16": [
+      0,
+      1,
+      1
+    ],
+    "32": [
+      16,
+      17,
+      1
+    ],
+    "64": [
+      16,
+      17,
+      1
+    ],
+    "128": [
+      16,
+      17,
+      1
+    ]
+  },
+  "common_phase_invariant": true,
+  "swap_conjugates": true
+}

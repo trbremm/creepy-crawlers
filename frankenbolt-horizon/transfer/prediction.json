@@ -1,0 +1,295 @@
+{
+  "port": "100 ms acceleration",
+  "fixed": "slip/genome.json, worlds 101-112, ordinary protected, slip minimized",
+  "rows": [
+    {
+      "id": 0,
+      "parent": null,
+      "stage": "founder",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          1,
+          5
+        ],
+        "retention": 0.985,
+        "frame": "none",
+        "order": 0
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 0
+      },
+      "score": {
+        "ordinary": 0.014651348359907043,
+        "slip": 0.029376255839423084
+      },
+      "decision": "retained"
+    },
+    {
+      "id": 1,
+      "parent": 0,
+      "stage": "material",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          1,
+          1
+        ],
+        "retention": 0.985,
+        "frame": "none",
+        "order": 0
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 0
+      },
+      "score": {
+        "ordinary": 0.014105173487606051,
+        "slip": 0.030813295941677667
+      },
+      "decision": "no strict target gain"
+    },
+    {
+      "id": 2,
+      "parent": 0,
+      "stage": "material",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          1,
+          1
+        ],
+        "retention": 1.0,
+        "frame": "none",
+        "order": 0
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 0
+      },
+      "score": {
+        "ordinary": 0.01032147915235396,
+        "slip": 0.028422688844611244
+      },
+      "decision": "outranked"
+    },
+    {
+      "id": 3,
+      "parent": 0,
+      "stage": "material",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          1,
+          5
+        ],
+        "retention": 1.0,
+        "frame": "none",
+        "order": 0
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 0
+      },
+      "score": {
+        "ordinary": 0.01052304835246168,
+        "slip": 0.026732906503198685
+      },
+      "decision": "outranked"
+    },
+    {
+      "id": 4,
+      "parent": 0,
+      "stage": "material",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          5,
+          5
+        ],
+        "retention": 0.985,
+        "frame": "none",
+        "order": 0
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 0
+      },
+      "score": {
+        "ordinary": 0.014902418765190552,
+        "slip": 0.029262829380872192
+      },
+      "decision": "ordinary regression"
+    },
+    {
+      "id": 5,
+      "parent": 0,
+      "stage": "material",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          5,
+          5
+        ],
+        "retention": 1.0,
+        "frame": "none",
+        "order": 0
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 0
+      },
+      "score": {
+        "ordinary": 0.010779080079952737,
+        "slip": 0.026564165697208278
+      },
+      "decision": "retained"
+    },
+    {
+      "id": 6,
+      "parent": 5,
+      "stage": "junction",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          5,
+          5
+        ],
+        "retention": 1.0,
+        "frame": "fixed",
+        "order": 0
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 48
+      },
+      "score": {
+        "ordinary": 0.011644893098284098,
+        "slip": 0.031099869055960003
+      },
+      "decision": "ordinary regression, no strict target gain"
+    },
+    {
+      "id": 7,
+      "parent": 5,
+      "stage": "junction",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          5,
+          5
+        ],
+        "retention": 1.0,
+        "frame": "fixed",
+        "order": 1
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 144
+      },
+      "score": {
+        "ordinary": 0.010791778917972287,
+        "slip": 0.029718635797183382
+      },
+      "decision": "ordinary regression, no strict target gain"
+    },
+    {
+      "id": 8,
+      "parent": 5,
+      "stage": "junction",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          5,
+          5
+        ],
+        "retention": 1.0,
+        "frame": "fixed",
+        "order": 2
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 240
+      },
+      "score": {
+        "ordinary": 0.009752556131665759,
+        "slip": 0.028392928682315653
+      },
+      "decision": "no strict target gain"
+    },
+    {
+      "id": 9,
+      "parent": 5,
+      "stage": "junction",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          5,
+          5
+        ],
+        "retention": 1.0,
+        "frame": "surface",
+        "order": 0
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 48
+      },
+      "score": {
+        "ordinary": 0.008682443758161398,
+        "slip": 0.025055412447796892
+      },
+      "decision": "outranked"
+    },
+    {
+      "id": 10,
+      "parent": 5,
+      "stage": "junction",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          5,
+          5
+        ],
+        "retention": 1.0,
+        "frame": "surface",
+        "order": 1
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 144
+      },
+      "score": {
+        "ordinary": 0.009039981268461032,
+        "slip": 0.012788726447791377
+      },
+      "decision": "outranked"
+    },
+    {
+      "id": 11,
+      "parent": 5,
+      "stage": "junction",
+      "recipe": {
+        "format": "design-school-v1",
+        "width": [
+          5,
+          5
+        ],
+        "retention": 1.0,
+        "frame": "surface",
+        "order": 2
+      },
+      "cost": {
+        "contacts": 1024,
+        "extra_coefficients": 240
+      },
+      "score": {
+        "ordinary": 0.008579318251116436,
+        "slip": 0.012654628024191913
+      },
+      "decision": "retained"
+    }
+  ],
+  "selected": 11
+}

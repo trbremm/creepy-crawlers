@@ -1,0 +1,16 @@
+{
+  "request": "Let's do that. Let the explorers retain the resulting moir\u00e9 patterns as new grids and use them recursively to discover new possibilities. See if useful discoveries accumulate across generations of thought. Run it.",
+  "operation": "pandora/recursive_cross.py",
+  "arms": [
+    "recursive",
+    "forget",
+    "one",
+    "shuffle",
+    "uniform"
+  ],
+  "judge": {
+    "risk": 2,
+    "economy": 0,
+    "worst": 0
+  }
+}

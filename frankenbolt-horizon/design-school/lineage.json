@@ -1,0 +1,228 @@
+[
+  {
+    "stage": "founder",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        1,
+        5
+      ],
+      "retention": 0.985,
+      "frame": "none",
+      "order": 0
+    },
+    "rmse": {
+      "ordinary": 0.014651348359907043,
+      "slip": 0.029376255839423084
+    }
+  },
+  {
+    "stage": "material",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        1,
+        1
+      ],
+      "retention": 0.985,
+      "frame": "none",
+      "order": 0
+    },
+    "rmse": {
+      "ordinary": 0.014105173487606051,
+      "slip": 0.030813295941677667
+    },
+    "passed": false,
+    "selected": false
+  },
+  {
+    "stage": "material",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        1,
+        1
+      ],
+      "retention": 1.0,
+      "frame": "none",
+      "order": 0
+    },
+    "rmse": {
+      "ordinary": 0.01032147915235396,
+      "slip": 0.028422688844611244
+    },
+    "passed": true,
+    "selected": false
+  },
+  {
+    "stage": "material",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        1,
+        5
+      ],
+      "retention": 1.0,
+      "frame": "none",
+      "order": 0
+    },
+    "rmse": {
+      "ordinary": 0.01052304835246168,
+      "slip": 0.026732906503198685
+    },
+    "passed": true,
+    "selected": false
+  },
+  {
+    "stage": "material",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        5,
+        5
+      ],
+      "retention": 0.985,
+      "frame": "none",
+      "order": 0
+    },
+    "rmse": {
+      "ordinary": 0.014902418765190552,
+      "slip": 0.029262829380872192
+    },
+    "passed": false,
+    "selected": false
+  },
+  {
+    "stage": "material",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        5,
+        5
+      ],
+      "retention": 1.0,
+      "frame": "none",
+      "order": 0
+    },
+    "rmse": {
+      "ordinary": 0.010779080079952737,
+      "slip": 0.026564165697208278
+    },
+    "passed": true,
+    "selected": true
+  },
+  {
+    "stage": "junction",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        5,
+        5
+      ],
+      "retention": 1.0,
+      "frame": "fixed",
+      "order": 0
+    },
+    "rmse": {
+      "ordinary": 0.011644893098284098,
+      "slip": 0.031099869055960003
+    },
+    "passed": false,
+    "selected": false
+  },
+  {
+    "stage": "junction",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        5,
+        5
+      ],
+      "retention": 1.0,
+      "frame": "fixed",
+      "order": 1
+    },
+    "rmse": {
+      "ordinary": 0.010791778917972287,
+      "slip": 0.029718635797183382
+    },
+    "passed": false,
+    "selected": false
+  },
+  {
+    "stage": "junction",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        5,
+        5
+      ],
+      "retention": 1.0,
+      "frame": "fixed",
+      "order": 2
+    },
+    "rmse": {
+      "ordinary": 0.009752556131665759,
+      "slip": 0.028392928682315653
+    },
+    "passed": false,
+    "selected": false
+  },
+  {
+    "stage": "junction",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        5,
+        5
+      ],
+      "retention": 1.0,
+      "frame": "surface",
+      "order": 0
+    },
+    "rmse": {
+      "ordinary": 0.008682443758161398,
+      "slip": 0.025055412447796892
+    },
+    "passed": true,
+    "selected": false
+  },
+  {
+    "stage": "junction",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        5,
+        5
+      ],
+      "retention": 1.0,
+      "frame": "surface",
+      "order": 1
+    },
+    "rmse": {
+      "ordinary": 0.009039981268461032,
+      "slip": 0.012788726447791377
+    },
+    "passed": true,
+    "selected": false
+  },
+  {
+    "stage": "junction",
+    "recipe": {
+      "format": "design-school-v1",
+      "width": [
+        5,
+        5
+      ],
+      "retention": 1.0,
+      "frame": "surface",
+      "order": 2
+    },
+    "rmse": {
+      "ordinary": 0.008579318251116436,
+      "slip": 0.012654628024191913
+    },
+    "passed": true,
+    "selected": true
+  }
+]

@@ -1,0 +1,9 @@
+# Prediction before generating test worlds
+
+“Let's do it. Let the explorer learn which memories are worth following through the consequences of remembering them. Run it.”
+
+Keep the previous eight frozen explorers, common five proposals, arithmetic judge and six-trial budget. Let the explorer choose whether to follow its second association or repeat the first response. Only when the two would propose different edits, try one and learn from its consequence. Use the previous experiment's worlds as training only. Each of 256 panels per history uses one of four design lives and one of twelve subsequent lives. Credit the sampled route with the signed fractional change in delayed error of the selected design versus stopping at five, bounded by tanh(4x). If the judge rejects the proposal, credit is zero. No access to the untaken outcome. Use a running mean with two zero pseudo-observations per action, softmax exploration with gain 8. Remember the fifth edit role and the strongest eligible recalled successor role together. A learned preference alters subsequent sampling during training. Freeze and choose higher mean at test, falling back to follow on ties.
+
+I predict lower selected exam error than always following, always repeating and scrambling consequences in both tasks. Compare with role-only, global, and immediate feedback on the identical training log to see whether the pair and delay earned their place. Rotate the learned successor addresses while retaining stored values. Also compare with the original score and relational explorers. Report changes on disagreements and across histories. No reselection. Check saved restart during learning and at test.
+
+Fresh seeds 69101–69116 motion, 69201–69216 memory. First four design, last twelve exam only. 8 histories x 4 design lives x 32 shared draws per task. Average within exam worlds. These draws share worlds and are not independent replications. Offline only.

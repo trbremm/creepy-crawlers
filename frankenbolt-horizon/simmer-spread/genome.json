@@ -1,0 +1,870 @@
+{
+  "motion": [
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 2,
+                "leap": 3,
+                "patience": 1,
+                "explore": 0,
+                "coverage": 0
+              },
+              "shape": [
+                6,
+                7
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 2,
+                "leap": 1,
+                "patience": 2,
+                "explore": 4,
+                "coverage": 1
+              },
+              "shape": [
+                6,
+                7
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 4,
+                "leap": 4,
+                "patience": 5,
+                "explore": 2,
+                "coverage": 3
+              },
+              "shape": [
+                6,
+                7
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 2,
+                "leap": 3,
+                "patience": 2,
+                "explore": 1,
+                "coverage": 3
+              },
+              "shape": [
+                6,
+                7
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 3,
+                "leap": 2,
+                "patience": 2,
+                "explore": 0,
+                "coverage": 3
+              },
+              "shape": [
+                6,
+                7
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 3,
+                "leap": 2,
+                "patience": 2,
+                "explore": 1,
+                "coverage": 3
+              },
+              "shape": [
+                6,
+                7
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 3,
+                "leap": 3,
+                "patience": 1,
+                "explore": 2,
+                "coverage": 4
+              },
+              "shape": [
+                6,
+                7
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 3,
+                "leap": 2,
+                "patience": 1,
+                "explore": 3,
+                "coverage": 3
+              },
+              "shape": [
+                6,
+                7
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    }
+  ],
+  "memory": [
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 2,
+                "leap": 3,
+                "patience": 1,
+                "explore": 0,
+                "coverage": 0
+              },
+              "shape": [
+                5,
+                4
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 2,
+                "leap": 1,
+                "patience": 2,
+                "explore": 4,
+                "coverage": 1
+              },
+              "shape": [
+                5,
+                4
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 4,
+                "leap": 4,
+                "patience": 5,
+                "explore": 2,
+                "coverage": 3
+              },
+              "shape": [
+                5,
+                4
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 2,
+                "leap": 3,
+                "patience": 2,
+                "explore": 1,
+                "coverage": 3
+              },
+              "shape": [
+                5,
+                4
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 3,
+                "leap": 2,
+                "patience": 2,
+                "explore": 0,
+                "coverage": 3
+              },
+              "shape": [
+                5,
+                4
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 3,
+                "leap": 2,
+                "patience": 2,
+                "explore": 1,
+                "coverage": 3
+              },
+              "shape": [
+                5,
+                4
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 3,
+                "leap": 3,
+                "patience": 1,
+                "explore": 2,
+                "coverage": 4
+              },
+              "shape": [
+                5,
+                4
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    },
+    {
+      "format": "simmering-grids-v1",
+      "parent": {
+        "format": "recursive-crossing-v1",
+        "parent": {
+          "format": "neighbour-crossing-v1",
+          "parent": {
+            "format": "explorer-joins-v1",
+            "parent": {
+              "format": "explorer-surface-v1",
+              "explorer": {
+                "structure": 3,
+                "leap": 2,
+                "patience": 1,
+                "explore": 3,
+                "coverage": 3
+              },
+              "shape": [
+                5,
+                4
+              ],
+              "radius": 0.55,
+              "pitch": 0.4,
+              "dwell": 0.16,
+              "sensitivity": 4.0,
+              "compression": 4.0
+            },
+            "degree": 3,
+            "gain": 4.0
+          },
+          "prefix": 5,
+          "orders": [
+            "material",
+            "structure"
+          ]
+        },
+        "rounds": 8,
+        "share": 0.5
+      },
+      "ticks": 64,
+      "period": 8,
+      "stiffness": [
+        0.08,
+        0.14,
+        0.22
+      ],
+      "drag": 0.075,
+      "coupling": 0.19,
+      "yield_point": 0.3,
+      "rate": 0.04,
+      "limit": 0.35,
+      "feedback": 0.35,
+      "spread": 0.025
+    }
+  ]
+}
