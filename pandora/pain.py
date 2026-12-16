@@ -12,10 +12,11 @@ ARMS = ("live","always","never","trace","empty","restore")
 MODES = ("RG","GR","plain")
 
 
-def trial(body, alarm, side, need, order, danger, release, strength, arm="live", teach=False):
+def trial(body, alarm, side, need, order, danger, release, strength, arm="live", teach=False, world="strip"):
     import numpy as np
     # Only the strip knows which contact predicts a change.
-    reversed_strip = order == danger
+    loaded = order == danger and world != "sham"
+    reversed_strip = loaded and world == "strip"
     needs = np.array([.90,.20] if need==0 else [.20,.90])
     body.start()
     launch = body.launch(needs,side)
@@ -48,8 +49,8 @@ def trial(body, alarm, side, need, order, danger, release, strength, arm="live",
                 needs += .09
         change = .035*local*action
         needs -= np.array([change,-change])
-        # Opposing the changed surface strains both channels.
-        if reversed_strip and tick>=release and action == first:
+        # In the straight-track follow-up the load is released by breaking contact.
+        if loaded and tick>=release and (action == first if reversed_strip else reopen is None):
             needs += .045
             hurt += 1
     if gate is None:
@@ -61,7 +62,7 @@ def trial(body, alarm, side, need, order, danger, release, strength, arm="live",
                 prior=prior.tolist(),final=needs.tolist())
 
 
-def probe(body, alarm, side, need, danger):
+def probe(body, alarm, side, need, danger, world):
     bs, gs = body.rng.bit_generator.state, alarm.rng.bit_generator.state
     tests = []
     for release,strength in ((4,.95),(6,1.05)):
@@ -70,7 +71,7 @@ def probe(body, alarm, side, need, danger):
             for arm in ARMS:
                 body.rng.bit_generator.state = bs
                 alarm.rng.bit_generator.state = gs
-                block[arm] = trial(body,alarm,side,need,order,danger,release,strength,arm)
+                block[arm] = trial(body,alarm,side,need,order,danger,release,strength,arm,world=world)
             if block["live"] != block["restore"]:
                 raise RuntimeError("Probe contamination")
             tests.append(block)
@@ -79,7 +80,7 @@ def probe(body, alarm, side, need, danger):
     return tests
 
 
-def worker(folder, restore):
+def worker(folder, restore, world):
     blocked = []
 
     def guard(event,args):
@@ -126,10 +127,10 @@ def worker(folder, restore):
                                  gate=json.dumps(alarm.rng.bit_generator.state),
                                  motor=json.dumps(body.rng.bit_generator.state))
                     if i in (0,32,64):
-                        probes[str(i)] = probe(body,alarm,side,need,initial if i<=32 else 1-initial)
+                        probes[str(i)] = probe(body,alarm,side,need,initial if i<=32 else 1-initial,world)
                     if i<64:
                         danger = initial if i<32 else 1-initial
-                        practice.append(trial(body,alarm,side,need,schedule[i],danger,5,1.,teach=True))
+                        practice.append(trial(body,alarm,side,need,schedule[i],danger,5,1.,teach=True,world=world))
                 results.append(dict(seed=seed,side=side,need=need,initial=initial,mode=mode,
                                     practice=practice,probes=probes))
     if blocked or any(k.startswith(("agent_shelf","pandora.hive","openai")) for k in sys.modules):
@@ -137,7 +138,7 @@ def worker(folder, restore):
     save(folder/("tail.json" if restore else "all.json"),results)
 
 
-def score(rows):
+def score(rows, world):
     results = {}
     for mode in MODES:
         group = [r for r in rows if r["mode"]==mode]
@@ -152,7 +153,7 @@ def score(rows):
                     ok = []
                     for block in r["probes"][age]:
                         t = block[arm]
-                        risk = t["order"]==danger
+                        risk = world != "sham" and t["order"]==danger
                         stop = t["reopen"] is not None
                         hits += int(risk and stop)
                         false += int(not risk and stop)
@@ -165,7 +166,7 @@ def score(rows):
     return results
 
 
-def run(folder,verify):
+def run(folder,verify,world="strip"):
     from mendel import oriented
     parent = ROOT/"frankenbolt-grain/strip"
     card = json.loads((parent/"genome.json").read_bytes())
@@ -176,11 +177,13 @@ def run(folder,verify):
                    need="Interrupt a harmful commitment without abandoning safe ones",
                    mechanism="learn consequences at pressure release",
                    missing=["continuous interruption timing","physical pain sensor","shared-medium resonance"])
+    if world != "strip":
+        request.update(operation="pandora/pain_load.py",world=world)
     with tempfile.TemporaryDirectory() as name:
         temp = Path(name)
         save(temp/"board.json",board)
         for part in ("all","tail"):
-            subprocess.run([sys.executable,"-B","-m","pandora.pain",name,part],cwd=ROOT,check=True)
+            subprocess.run([sys.executable,"-B","-m","pandora.pain",name,part,world],cwd=ROOT,check=True)
         rows = json.loads((temp/"all.json").read_bytes())
         tails = json.loads((temp/"tail.json").read_bytes())
         for original,tail in zip(rows,tails,strict=True):
@@ -188,7 +191,7 @@ def run(folder,verify):
                             probes={k:v for k,v in original["probes"].items() if k!="0"})
             if expected != tail:
                 raise RuntimeError("Restart mismatch")
-        scores = score(rows)
+        scores = score(rows,world)
         for key,value in (("request",request),("genome",card),("board",board),("results",scores)):
             path = folder/(key+".json")
             if verify:
@@ -219,4 +222,4 @@ def verify(folder):
 
 
 if __name__=="__main__":
-    worker(Path(sys.argv[1]),sys.argv[2]=="tail")
+    worker(Path(sys.argv[1]),sys.argv[2]=="tail",sys.argv[3])
