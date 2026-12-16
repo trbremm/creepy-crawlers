@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first word · Babel</title>
+<style>
+#bench{max-width:1220px;margin:2em auto;padding:0 4%;line-height:1.55}
+#bench .cc-stage{background:none;box-shadow:none}
+#plate{border-radius:16px;overflow:hidden}
+#bench .cc-side{min-width:0}
+#bench h2,#bench p{margin:0 0 .45em}
+#bench .cc-lede{margin-bottom:1.3em}
+#bench .cc-row{margin:.65em 0;flex-wrap:wrap}
+#bench select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);padding:.28em;border-radius:6px;max-width:100%}
+#bench section,details{border-top:1px solid var(--line);padding-top:.7em}
+#bench pre,#bench output{white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+#bench summary{cursor:pointer;font-weight:bold}
+#bench output{font-size:1.12em}
+#bench label{display:block;margin:.5em 0}
+#bench button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+@media(max-width:860px){#bench{padding-bottom:42vh}}
+</style>
+<link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
+</head><body><main id="bench">
+<p class="cc-kicker">Babel · the observatory · <a href="keeper.html">Will the keeper ask again?</a></p>
+<h1 class="cc-title">The first word</h1>
+<p class="cc-lede">Only the scout sees which seed has opened. One pulse crosses the thread. Can the keeper learn which door to lift?</p>
+<div class="cc-toy"><div class="cc-stage">
+<div id="plate"><canvas width="1440" height="940" aria-label="Scout, wire, keeper and both possible exchanges"></canvas></div>
+<div class="cc-row"><button id="play" class="cc-btn primary">Watch them learn</button>
+<button id="step" class="cc-btn">One change</button><button id="reset" class="cc-btn">New pair</button></div>
+<output id="story" aria-live="polite"></output>
+</div><aside class="cc-side">
+<section><h2>Touch the thread</h2>
+<p>Try a reversal once both doors work. Leave the creatures frozen or press play to let them adjust.</p>
+<div class="cc-row"><button class="cc-btn" id="seed">Change seed</button><button class="cc-btn" id="flip">Reverse</button>
+<button id="cut" class="cc-btn">Cut</button><button id="clear" class="cc-btn">Restore wire</button></div>
+<label>Replace the pulse <select id="force"><option value="">As sent</option><option>0</option><option>1</option></select></label>
+<label><input type="checkbox" id="delay"> Use the previous seed with this scout</label>
+<label><input type="checkbox" id="opposite"> Lift the opposite door</label>
+<label>Price of a bright pulse <input type="range" min="0" max="2" step=".1" value="0" id="price"> <span id="cost"></span></label>
+<p class="cc-note">A correct door earns one. Learning compares total return across both seeds. Delay tests all four histories. Cut leaves only silence, read as zero.</p>
+<label><input type="checkbox" id="hide"> Hide the interpretation and tables</label></section>
+<section><h2>Across the valley</h2>
+<p>Grow two pairs apart. Bring the second scout to the first keeper. A translator can try one example with seed 0.</p>
+<div class="cc-row"><button class="cc-btn" id="apart">Grow apart</button><button class="cc-btn" id="meet">Swap scouts</button><button class="cc-btn" id="join">Fit translator</button></div>
+<p id="valley"></p>
+<label>Who sends? <select id="scale"><option>One scout</option><option>Three scouts voting</option><option>Three cells inside one body</option></select></label>
+<label>Reversed voters <input id="hurt" type="range" min="0" max="3" value="0"> <span id="injury"></span></label>
+<details id="genes"><summary>Language genome</summary>
+<pre id="dna"></pre><button class="cc-btn" id="save">Keep this scout</button>
+<button class="cc-btn" id="grow">Grow saved scout</button><p id="kept"></p></details></section>
+<details><summary>Laboratory · who changes after a miss?</summary>
+<p>Try one encounter at a time. On a miss each creature tosses its own coin to decide whether to flip the entry it just used. What if both always change?</p>
+<button class="cc-btn" id="restart">Begin silent</button>
+<button class="cc-btn" id="encounter">One encounter</button>
+<label><input type="checkbox" id="both"> Both must change</label>
+<output id="event"></output><p>Uses door feedback only. Begin silent clears the wire and the price. The main play button resumes selection on both seeds.</p></details>
+<details><summary>Laboratory · the lost prefix</summary>
+<p>The first winning search result used these pulse pairs. They were 00, 01 and 10. Reset the memory just before the second pulse. Which two worlds look alike?</p>
+<label>World <select id="third"><option>0</option><option>1</option><option selected>2</option></select></label>
+<label><input type="checkbox" id="forget"> Clear the first tick</label>
+<output id="time"></output>
+<p>In 512 runs, requiring immediate improvement stranded all 128 double-constant starts. Accepting ties freed all 128. Try the same proposals.</p>
+<label><input id="strict" type="checkbox"> Only keep improvements</label>
+<button class="cc-btn" id="first">Replay the first start</button>
+<pre id="past"></pre></details>
+</aside></div></main>
+<script src="../style/pyro.js"></script><script src="draws.js"></script><script src="bench.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script></body></html>

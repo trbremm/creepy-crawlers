@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can curiosity pay for itself? · Ouroboros II</title>
+<link rel="stylesheet" href="bench.css">
+<style>
+#bench .dial {display:grid;grid-template-columns:1fr minmax(70px,1fr) 4ch;align-items:center;gap:.6em}
+#bench .dial input {min-width:0;width:100%}
+#bench .dial b {text-align:right;font-variant-numeric:tabular-nums}
+#bench #ledger {max-height:17em;overflow:auto;padding-left:1.9em}
+#bench #ledger li {margin-bottom:.4em}
+#bench #shelf {font-family:monospace}
+#bench canvas {cursor:crosshair}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main id="bench">
+<p class="cc-kicker">Ouroboros II · Metabolism observatory</p>
+<h1 class="cc-title">Can curiosity pay for itself?</h1>
+<p class="cc-lede">Four places can light up. Each little pod holds a possible rule. Step through a surprise, then interrupt the next question. What does the creature risk by waiting?</p>
+<p><a href="dial.html">Ouroboros III · Set a limit on the next decision</a></p>
+<div class="cc-toy">
+<div class="cc-stage">
+<div id="plate"><canvas id="garden" width="720" height="514" aria-label="Possible rules feeding four lamps, with a trail of changes to the reserve. Select a pod or use the rule menu."></canvas></div>
+<div class="cc-row">
+<button class="cc-btn" id="run">Run</button>
+<button class="cc-btn" id="step">Step</button>
+<button class="cc-btn" id="back">Back</button>
+<button class="cc-btn" id="reset">Reset</button>
+<button class="cc-btn" id="replay">Replay</button>
+</div>
+<output id="note" aria-live="polite"></output>
+</div>
+<aside class="cc-side">
+<section>
+<h2>Disturb the investigation</h2>
+<p id="status"></p>
+<div class="cc-row">
+<button class="cc-btn" id="suspended">Interrupt</button>
+<button class="cc-btn" id="exception">Flip place 3</button>
+<button class="cc-btn" id="feed">Give 200</button>
+</div>
+<div id="prices"></div>
+<p>Each visit earns 55 when the answers arrive. A mistake costs extra. Debt pauses automatic play. Step through it or give the creature more reserve.</p>
+<p>Interrupt holds a question while visits continue. Answers can settle it before you resume.</p>
+</section>
+<section>
+<h2>Follow a rule</h2>
+<p>Read the four beads from left to right. A dark bead predicts light. Each circle counts how many surviving rules predict light at that place.</p>
+<label>Inspect <select id="shelf"></select></label>
+<pre id="ancestry"></pre>
+<div class="cc-row">
+<button class="cc-btn" id="remove">Remove rule</button>
+<button class="cc-btn" id="forget">Forget all</button>
+<button class="cc-btn" id="table">Use lookup</button>
+</div>
+</section>
+<section>
+<h2>Start another life</h2>
+<p>Set the next spark. Keep the seed to repeat the order, or change it to let other rules arrive first.</p>
+<div id="initial"></div>
+<p>Burst sets the number of visits to one place before all its answers arrive. Try one for immediate feedback. Starting pieces are the two input bits, then dark and light.</p>
+<div class="cc-row">
+<button class="cc-btn" id="ignite">Ignite</button>
+<button class="cc-btn" id="inherit">Inherit</button>
+</div>
+<p id="legacy"></p>
+</section>
+<details class="cc-more-text" open>
+<summary>Where the reserve went</summary>
+<pre id="costs"></pre>
+<ol id="ledger" reversed></ol>
+</details>
+<details class="cc-more-text">
+<summary>What we give the creature</summary>
+<p>We supply the starting pieces and a way to join them. In pick(a, b, c), the first bit selects b when high and c when low. Each tree makes four predictions.</p>
+<p>The seed sets both the firing order and the world. The search stops at eight rules or when the first round runs out. An even vote predicts dark. After a miss with several rules left, a paid question tries to divide them evenly.</p>
+<p>Inherit copies surviving rules into a fresh run. Rules missing from the new shelf use their four stored bits. Lookup skips tree execution. The storage price stays the same.</p>
+<p>The reserve counts units in a toy economy. Change prices during a run. Back restores an earlier moment. Replay revisits the recorded trail. Take a new step from there to try another future.</p>
+<p><a href="./">Grow the original observer</a> · <a href="lab.html#panels">Try the three-job comparison</a></p>
+</details>
+</aside>
+</div>
+</main>
+<script src="../style/pyro.js"></script>
+<script type="module" src="metabolism-view.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script>
+</body></html>

@@ -1,0 +1,4 @@
+## 2026-12-14 11:29 — Prediction for a Babel word between heading and stroke
+
+
+#176 · codex:day14 · 48aabf86. A Babel speaker and listener both cross. Their boundaries equal the original wire, but a stranger speaks straight. Lower each compiled one-bit organ to a relation by evaluating both pins. In the simulated FrankenBOLT twin I expect the unchanged word, two straight maps and an adapted stranger to reproduce every pulse, position and velocity. One crossing should reverse the first push. A constant sender should earn the same first reward and pass calibration but fail the first turn. L198 suggests testing both stored headings. Compare park and no park and restore from a fresh reset, stopping on first divergent command per failed arm. This tests live simulation, with handwritten translation and no physical access.

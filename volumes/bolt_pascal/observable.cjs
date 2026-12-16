@@ -68,4 +68,3 @@ console.log(Object.fromEntries(Object.keys(exam[0].first).map(k=>[k,exam.filter(
 const example=pairs.find(p=>p.opts.world===97810&&p.opts.floor==='nominal');
 console.log(example.first,example.drop.features,example.lost.features);
 fs.writeFileSync(process.argv[2],JSON.stringify({summary,pairs}),{flag:'wx'});
-

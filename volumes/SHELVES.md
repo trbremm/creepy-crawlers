@@ -1,7 +1,5 @@
 # DrFrankenstein parts shelves
 
-The [experimental hypervolume shelf](../hyper_shelf/README.md) adds an elastic and plastic drive to every paired checkpoint. Load by the same ID. Source readiness stays separate.
-
 The [robot shelf](robots/README.md) compiles typed sensor, clock, memory and motor genes. Run `python -m volumes robot` for its machine-readable inventory.
 
 Open [Parts by capability](../docs/catalog/frankenstein/index.html) locally. Select a shelf, search by name or signal, then expand a checkpoint for its recorded port, school criterion and file paths. The original [visual catalog](../docs/catalog/index.html) still shows individual neural layouts.
@@ -18,17 +16,20 @@ Open [Parts by capability](../docs/catalog/frankenstein/index.html) locally. Sel
 | motion | Walking, fins, bending, body waves |
 | signals | Relay, inversion, multiplication, addition, normalization, angle coding |
 
+## What each part is made of
+
+Every entry carries `made_of`: volume, compiled, tensor, language model, geometry, hand rule, or undeclared. It is a separate axis from the shelf (the job) and the status. Library parts are volumes by their school's `kind`; anything else declares `"made_of"` in its metadata or in `OUTSIDE` in [shelves.py](shelves.py). Compiled boards under `boards/` are listed with how many nodes are frozen volume kernels and how many are geometric adapters. Volumes also carry `links`: averaged, summed or not recorded, read from the metadata's rule and runtime fields. The rule and its reason are in [PARTS.md](../PARTS.md#parts-list-datasheets).
+
 ## Query from the project root
 
-The [transformer shelf](../transformer_shelf/README.md) maps the three radial jobs,
-two compiled field kernels and eight scalar operations to attention blocks.
-These conversions have separate replay evidence and inherit no school ratings.
+See the [transformer shelf](../transformer_shelf/README.md) for attention conversions and the hive reference monitor. These have separate replay evidence.
 
 ~~~powershell
 python -m volumes.shelves
 python -m volumes.shelves --shelf decisions --status ready
 python -m volumes.shelves --job gate_rest --require-port --status ready --json
 python -m volumes.shelves --find fatigue
+python -m volumes.shelves --made-of volume --shelf drives
 ~~~
 
 Python callers can use the same live inventory.
@@ -51,4 +52,4 @@ python -m volumes.shelves --build
 python -m unittest volumes.test_shelves
 ~~~
 
-The inventory covers the paired JSON and PT records under library/parts. Related [transformer gate experiments](../decide/ATTENTION_GATES.md), [language routing probes](../agent_shelf/routing/README.md) and [compiler boards](README.md) have separate evidence and formats. They stay outside the pool of school-ready candidates.
+The inventory covers the paired JSON and PT records under library/parts. Related transformer gate experiments (`decide/ATTENTION_GATES.md` is not on main; see `debt/tech`), [language routing probes](../agent_shelf/routing/README.md) and [compiler boards](README.md) have separate evidence and formats. They stay outside the pool of school-ready candidates.

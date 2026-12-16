@@ -17,13 +17,6 @@ print(develop(10, 0.5, load(11), team)["history"])
 
 [School and limitations](../log/2026-12-14/0150-can-the-hive-grow-a-moire-language.md) · [All growth traces](fringe141/growth.json)
 
-## What survives the next genome edit?
-
-In the [message lab](../docs/volume/reread.html?lab), try design 4 with now11.
-Toggle stride, then bypass the pair. [Notebook and replay](../agent_shelf/information/reread140/README.md)
-cover the frozen prose writer, small communication schools and shortest
-counterexamples in the colony interpreter.
-
 ## Can two hives exchange memories?
 
 Run `python -m transformer_shelf.dialect_audit` from the project root.
@@ -32,6 +25,15 @@ names for the same four states. [The replay](dialect_audit.py) swaps
 partners between edits, first with the raw message and then with a
 translation. For a read-only check use `python -m transformer_shelf.test_dialect`.
 [Study and school](../log/2026-12-14/0137-can-a-compiler-teach-the-hive-a-private-language.md) · [Frozen results](dialect139/report.json)
+
+## What survives the next genome edit?
+
+In the [message lab](../docs/volume/reread.html?lab), try design 4 with now11.
+Toggle stride, then bypass the pair. [Notebook and replay](../agent_shelf/information/reread140/README.md)
+cover the frozen prose writer, small communication schools and shortest
+counterexamples in the colony interpreter.
+
+[Geometric socket replay](socket_probe.py) with [two calibration symbols](../log/2026-12-14/0200-can-a-geometric-socket-carry-the-private-hive.md).
 
 ## Detect a changed reference before decoding
 
@@ -130,7 +132,8 @@ the unit-gain control. [Measurements and limits](../log/2026-12-14/0013-volume-t
 | [Branch](../agent_shelf/information/branch.py) | radial("branch").bits(x) | Selector, left, right to one bit. 1 chooses right. |
 | [Byte scanner](../agent_shelf/information/raw_volume.py) | radial("raw").scan(phase, byte) | Integer tensors for phase 0 to 7 and ASCII 0 to 127 to next phase and tape command. Start at 0. Tape execution remains external. |
 
-Radial seeds are 11, 29 and 47 at the schools' fixed density-one placements.
+The nine source radial checkpoints passed their local schools and remain
+experimental pending independent shelf verification. Radial seeds are 11, 29 and 47 at the schools' fixed density-one placements.
 Use float64 for direct block inputs and binary integers for bits. FieldBlock
 takes (old, drives) and returns (new, arrow). Start with zeros of width
 block.size. The runner handles reset, typed ports, one independent state per

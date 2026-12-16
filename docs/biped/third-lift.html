@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>The third lift</title>
+<style>
+body{margin:0 auto 0;padding:0 4%;max-width:980px;font-size:17px}
+h1{font:700 clamp(30px,5vw,50px)/1.05 var(--serif);margin:18px 0 8px}p{color:var(--mute);line-height:1.55;max-width:68ch}
+canvas{width:100%;border-radius:12px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(58,34,21,.55)}input{width:100%}
+button,select{cursor:pointer;font:inherit;padding:7px 14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;margin:4px}
+button:hover{border-color:var(--acc);color:var(--acc)}output{white-space:nowrap}
+</style>
+<script src="../style/pyro.js"></script>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+<body data-third>
+<a href="two-palms.html">← Two hands in turn</a>
+<h1>The third lift</h1>
+<p>Same simulated body, no reset. Watch the right knee as the left hand prepares to rise again. The moving arm is rust red.</p>
+<select disabled aria-label="Movement"><option>6741 · 3° · Recovery</option><option>6741 · 4° · Fall</option><option>6743 · 3° · Hand stays down</option><option>6747 · 3° · High lift, fall</option></select>
+<button disabled id="play">Play at half speed</button><button disabled id="first">Second lift</button><button disabled id="check">First support loss</button><button disabled id="peak">Third lift</button> <output></output>
+<canvas width="960" height="490" aria-label="Front view with palm clearance and four support loads"></canvas>
+<input disabled aria-label="Replay time" type="range" min="0" max="700" value="440">
+<p id="reading" aria-live="polite"></p>
+<p><b>Try both runs of 6741.</b> Only the planted shoulder offset during the second landing changed. Choose First support loss. At 3° the right knee unloaded at 8.972 seconds, after the hand came down. At 4° it unloaded at 8.376 seconds, before the hand rose. The button jumps to an exact physics sample for each run. The slider advances in 20 ms steps.</p>
+<p>In 6747 the palm rose 124 mm during a fall. The successful lift in 6741 reached only 62 mm. Height alone would pick the wrong movement.</p>
+<p>The two-lift control passed all six starts. Adding the third lift passed two of six at 3° and none at 4°. The timer and joint servo supplied the movements. These trials test support, not forward travel.</p>
+<script src="third-lift-data.js"></script>
+<script src="palm-replay.js"></script>

@@ -1,0 +1,2 @@
+# Mid-roll disturbances
+Expect a brief motor response to measured rim mismatch, rapid spin and lateral acceleration on the current delayed observation ports. Compare the same continuing pilot with the response muted. Predict less rim mismatch, less brush rotation and less sideways displacement respectively over the following second. Test both sides and quiet rolling. The perturbation label must not reach the reaction. A slip, brush or nudge alone should leave no obstacle memory. Preserve any wrong-sign correction.

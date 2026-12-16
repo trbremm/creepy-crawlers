@@ -137,4 +137,3 @@ if(require.main===module){
   }
 }
 module.exports={sweep,direct,cells,update};
-

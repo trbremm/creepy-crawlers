@@ -1,0 +1,164 @@
+{
+ "alternatives": [
+  {
+   "costs": "saves one 12-slice cord; adds a decoder (delay, product, mean, divide) per joint as hand ops",
+   "differs": "one wave-relay cord shared through a share_channel pass",
+   "diverges_on": "nothing in the clashes if both pass: the choice is cost, which the owner set as an experimental condition",
+   "id": "shared_cord",
+   "plan": "volumes/ladder/twowant2.plan.json"
+  }
+ ],
+ "answered": [],
+ "format": "capability-plan",
+ "lines": [
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "bearing_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/head/locate"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "steer_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/head/turn"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "threshold",
+     "retire": "a trained want-level cell meets the line's clash at 1/2x-3x, 3 seeds"
+    }
+   ],
+   "want": "/fish/head/vigour"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_invert_s2",
+     "kind": "part",
+     "params": {
+      "ring_slices": 7
+     }
+    }
+   ],
+   "want": "/fish/body/clock"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_body_avg_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/body/wave"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "1/2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "in"
+    },
+    {
+     "density": 1,
+     "id": "relay_avg_s2",
+     "kind": "part",
+     "params": {
+      "chain_slices": 12
+     }
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "out"
+    }
+   ],
+   "want": "/fish/cord/carry_steer"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "1/2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "in"
+    },
+    {
+     "density": 1,
+     "id": "relay_avg_s2",
+     "kind": "part",
+     "params": {
+      "chain_slices": 12
+     }
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "out"
+    }
+   ],
+   "want": "/fish/cord/carry_vigour"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "retire": "a trained mixer cell per joint"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "product",
+     "retire": "a multiplying part with a second-ripple read-out (L98), schooled on |v|<=1.5, |y|<=1"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "add",
+     "retire": "a field adder (fsum) fed in its schooled range (L03)"
+    }
+   ],
+   "want": "/fish/joint/bend"
+  }
+ ],
+ "made_by": "autobrain/design.py (lowerable today) from fish.body.json",
+ "open_questions": [
+  "Steer's deadline (one beat) equals the shared cord's window: is the fish's steer slow enough to share, or should a faster carrier be schooled first?"
+ ],
+ "sheet_sha256": "0337eae7ac608115e73873e2453a4ad9562adeab2d34f197f00db04c225da293",
+ "version": 1
+}

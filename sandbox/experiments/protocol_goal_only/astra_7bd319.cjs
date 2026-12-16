@@ -88,4 +88,3 @@ const summary={lmMode:mean(t=>t.lmCorrect/16),before:mean(t=>t.before),
   constant:mean(t=>score([0,0,0,0],t.held.dec)),
   otherReceiver:mean(t=>mean(u=>u===t?0:score(t.held.enc,u.held.dec))*32/31)};
 console.log(JSON.stringify({summary,runs},null,2));
-

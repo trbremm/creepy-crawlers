@@ -36,7 +36,7 @@ def response(part, u, fresh, density, placement):
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('--revision', default='origin/main')
+    p = argparse.ArgumentParser(); p.add_argument('--revision', default='26e39a4f')
     p.add_argument('--out', type=Path, required=True); args = p.parse_args()
     rev = subprocess.run(['git', 'rev-parse', args.revision], cwd=ROOT, check=True,
                          capture_output=True, text=True).stdout.strip()

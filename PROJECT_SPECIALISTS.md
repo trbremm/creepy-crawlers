@@ -36,8 +36,8 @@ They do not certify a specialist.
 
 | Internal specialty | Question to bring | Evidence and known trap | Next challenge |
 | --- | --- | --- | --- |
-| Delayed information | Can a reader recover a distinction after timing changes? | [Pulse study](https://github.com/trbremm/creepy-crawlers/blob/88af5f09cd6ec109e8a95693ea8c4bf67490535d/agent_shelf/CRITICALITY.md). A stale reader hid recoverable information. | Compare old and recalibrated readers on identical fresh probes in a frozen volume. |
-| Language and composition | Which observation would separate two readings of the same request? | [Leaf study](https://github.com/trbremm/creepy-crawlers/blob/88af5f09cd6ec109e8a95693ea8c4bf67490535d/agent_shelf/LEAVES.md). Seeing every world still leaves owner preference uncertain. | Find a request that needs a third action and test a question that can reveal it. |
+| Delayed information | Can a reader recover a distinction after timing changes? | [Pulse study](agent_shelf/CRITICALITY.md). A stale reader hid recoverable information. | [Frozen replay](agent_shelf/GROWTH.md) separated timing and storage. [Future answer rows](agent_shelf/PRIMITIVES.md) distinguish missing memory from missing gates. [Frozen state maps](agent_shelf/EMERGENCE.md) found unsafe averages. [Clock phases](agent_shelf/PATHS.md) changed which paths worked. Check whether a neutral event costs a deadline. |
+| Language and composition | Which observation would separate two readings of the same request? | [Leaf study](agent_shelf/LEAVES.md). Seeing every world still leaves owner preference uncertain. | Find a request that needs a third action and test a question that can reveal it. |
 
 ## Evidence for tiers
 

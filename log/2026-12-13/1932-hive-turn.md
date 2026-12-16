@@ -80,7 +80,9 @@ Replay from root. Each trace asks about all three names in order.
 python agent_shelf/information/turn.py
 python agent_shelf/information/turn.py trace leaf leaf_tip root_tip 101
 python agent_shelf/information/turn.py trace leaf root_tip leaf_tip 110
-python -B -m unittest discover -s agent_shelf/information
+python -B -m unittest discover -s agent_shelf/information -p 'test_organ.py'
+python -B -m unittest discover -s agent_shelf/information -p 'test_turn.py'
+python -B -m unittest discover -s agent_shelf/information -p 'test_doubt.py'
 ~~~
 
 For new inference use agent_shelf/dish/.venv/Scripts/python.exe with

@@ -34,4 +34,3 @@ def diagnosis(group, data):
         assoc_fail=diff("left","right"),cancel_fail=diff("left","B"),
         length_match=all(records()[ask(s,a)]["length"]==records()[ask(s,"0")]["length"]
                          ==records()[ask(s,f"({a})")]["length"] for bits,s in rows))
-

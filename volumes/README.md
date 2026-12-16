@@ -8,6 +8,115 @@ Use the [Pascal growth director](PASCAL_DIRECTOR.md) to investigate where a bran
 
 Start with the [DrFrankenstein quickstart](QUICKSTART.md) to compile, replay and stream a latch, a trained relay or the five-cell fly board. The lower-level scripts below still accept their original formats.
 
+[Shelf diagrams](DIAGRAMS.md) shows how to fold a branch into one vertex and test what happens when a delay moves past a trained relay.
+The [DrFrankenstein brain builder](BUILDER.md) links reusable modules, builds drawings and robot genomes, and packages the compiler with its offline brains.
+
+[Pascal growth notebook](PASCAL_DIRECTOR.md) · [Simulated BOLT braking experiments](bolt_pascal/README.md)
+
+[DrFrankenstein builds and replays](QUICKSTART.md) · [Tensor wiring](TENSOR_IR.md)
+
+[Build and verify a Godot controller](GODOT.md) from the existing fly board.
+
+`python -m volumes` is the one command line: `build`, `verify`, `run` and `native`. It writes the portable artifact below for the exact scalar descriptors and the frozen fly, and a DrFrankenstein artifact for the trained field and mixed boards (`--target drf` forces one; see the [DrFrankenstein quickstart](QUICKSTART.md)). `verify` reads both formats; `run` and `native` take DrFrankenstein artifacts. `python -m volumes.drf` remains as an alias.
+
+For choosing a volume's shape, wiring, and training controls, start with [How to develop a new volume](../DEVELOP_VOLUMES.md).
+
+## Build and verify the exact latch
+
+From a clean checkout, run these commands at the repository root with Python
+3.10 or later. They use only the standard library. Choose a fresh output path.
+
+```sh
+python -m volumes build volumes/examples/latch.json --out latch-artifact.json
+python -m volumes verify latch-artifact.json
+```
+
+Verification reports `early_write, tick 0, held = false` and
+`early_write, tick 1, held = true`. The write arrives at tick 0. The set
+connection reads the pulse from the previous tick, so it sees its initial
+`false` on tick 0 and sees the write on tick 1. In `quiet_history` the first
+two outputs are both false. For a same-tick comparison, copy the descriptor,
+change the `state` input `set` to `"pulse.out"`, and change the
+`early_write` tick 0 expectation to `true`. Build to a new path and verify.
+
+Build compiles the schedule and expands the input timeline. Verify executes
+that timeline from fresh state and compares the declared expectations with the
+observed outputs. A failed comparison identifies the case, zero-based tick,
+port, expected value, and observed value, and exits nonzero. The artifact
+contains everything needed for replay with the exact runner.
+
+### Public artifact version 1
+
+The top-level JSON object has `"format": "volumes-artifact"`,
+`"version": 1`, `"kind": "exact-scalar"`, and a nonempty `cases` array.
+The artifact version is independent of the descriptor and execution schedule
+versions. Verify rejects unsupported artifact or schedule versions.
+
+| Field | Version 1 meaning |
+|---|---|
+| `cases` | Ordered records with a unique `name`, a `program`, an input `timeline`, and `checks`. Each case can have a separately compiled schedule after applying its parameter overrides. |
+| `program` | Version 1 flat schedule. `names` lists the internal slot names in slot-index order. `inputs` and `outputs` are ordered arrays of `[port, slot, type]` rows in entry declaration order. Output traces follow the output array order. JSON object member order has no effect on replay. |
+| `program.steps` | Runnable steps in dependency order, each `[destinationSlot, operation, operands]`. An operand is `[sourceSlot, delay, initial]`. A source slot of `-1` supplies the constant stored in `initial`. Otherwise the operand reads that slot at tick `t - delay`, with `initial` used for every tick where `t < delay`. |
+| `program.depth` | Number of retained tick frames, equal to one plus the largest scheduled delay. |
+| `timeline` | One row per tick, starting at tick 0. Each row assigns every input slot once using `[slot, value]` pairs. External slot assignments happen before the scheduled operations. Outputs are sampled after the operations for that tick. |
+| `checks` | Array of `{tick, port, equals}` records from the descriptor. Verify compares exact values at those named ports and ticks. A case with an empty array replays without output assertions. |
+
+Both port types are single values with shape `[]`. A `scalar` is an exact
+rational. Compiled values are decimal integer or reduced fraction strings,
+such as `"-2"` or `"9/8"`. A scalar expectation may also be a JSON integer.
+A `flag` is a JSON Boolean. Each case starts at tick 0 with empty history.
+Before a delayed source has history, each link uses its own initial value.
+The compiler supplies zero or false when the descriptor omits it. The latch's
+feedback and delayed set links both start false. Its reset input is active
+on the current tick and overrides both set and hold.
+
+The existing fly runner consumes the separate `field-board-v1` bundle described
+below. Its `arrow64` port shape is `[2]` with binary64 components. The
+bundle identifies the selected weights by kernel, seed and density and carries
+the actual weight arrays and integration constant `alpha`. The fly's
+`level` reads `lean` from the previous tick and `steady` reads `level`
+from the previous tick, each starting with a zero arrow.
+
+## Build and verify the frozen fly
+
+Run from the repository root with Python 3.10+ and Node.js 22 on PATH.
+Choose a fresh artifact path.
+
+```sh
+python -m volumes build volumes/boards/fly-frozen.json --out fly-artifact.json
+python -m volumes verify fly-artifact.json
+python volumes/check_artifact.py
+```
+
+The version 1 `trained-fly` artifact carries the ordered board schedule,
+selected `part` (kernel, seed, density, alpha and weights), `weight_sha256`,
+`atol` and one replay case. Verify checks SHA-256 over Python's UTF-8 compact
+JSON encoding of `part` with sorted keys and no non-finite numbers. The
+declared digest and the computed digest must both match the pinned checkpoint.
+The frozen example is seed 1 at 1× density. The existing `boards/fly.json`
+is the 2× deployment example for the separate field-board commands.
+
+The replay uses named `arrow64` inputs and outputs, each an array of two
+binary64 values. Each timeline row provides `inputs` and a Boolean `reset`.
+Tick numbers in checks are zero-based across the case. Verify checks both
+components of every output per tick against the recorded arrows, with an
+absolute tolerance of `1e-12` and no relative tolerance. Before tick 12, an
+explicit reset discards the board's delayed arrows and all five cells'
+recurrent state. `level` reads the previous tick's `lean`, and `steady` reads
+the previous tick's `level`. Both delayed links start at `[0, 0]` after reset.
+
+Build uses the field-board compiler from main's backend work
+(`fce220d5`). Verify runs the full two-axis CPU emitter from `0105355b` in
+Node. It emits locally from the checked weights. The replay stores independent
+stock-toy outputs for the first 12 ticks of each of the measured worlds 751
+and 787. To reproduce the fixture, run
+`node volumes/bench/capture_fly_artifact.mjs <new-fixture.json>`.
+The capture checks the original 20,000-tick input fingerprint for each
+world before saving its prefix. See the [compiler backlog](BACKLOG.md)
+for the next deployment and part reuse work.
+
+## Descriptor scripts
+
 An experiment consists of a typed circuit and a set of input schedules and checks. A descriptor can be edited without editing the runner. Start with [the reflex](examples/reflex.json) or [the insulation comparison](examples/insulation.json). The examples compose smaller modules and reuse them across cases.
 
 ```sh
@@ -17,6 +126,28 @@ python volumes/check_engine.py
 ```
 
 With no `--out`, the result gets a unique filename in `volumes/results/`. The JSON contains the flat schedule, external inputs by tick, checked outputs, and exact trace. JavaScript can interpret that same schedule. For repeated runs, `--emit-js` writes an ES module with one specialized runner per case. Pass a runner the numeric `timeline` returned by `prepare(program, timeline)` in `engine.mjs`.
+
+The [reflex method note](REFLEX_METHOD.md) records how exact descriptors, measured ports, and the dynamic plant fit into the same experimental method.
+
+## Capacitor volume
+
+[The capacitor descriptor](examples/capacitor.json) holds bounded scalar charge in a delayed, insulated state. Each tick leaks a configurable fraction of the previous charge, adds signed current, clamps to capacity, and releases a fraction when the drain socket opens. The ports expose stored charge, release, leakage and signed spill. Use a positive capacity and keep the retention and release fractions in `[0, 1]`.
+
+The pair example connects the first volume's release to a second volume through a one-tick socket. Set `link` to 0 for isolation or 1 for full transfer. Run `python volumes/capacitor_probe.py` for the fixed fixture and seeded rational checks, then pass the emitted result file to `node volumes/engine.mjs`.
+
+The same descriptor defines `signed_trace`, a self-contained use of the capacitor for the existing reflex. It receives the signed sum of stimulus and relief plus the armed-state flag. Set capacity to twice the center for symmetric limits. The effective return in each regime is the retention plus the corresponding feedback gain. The defaults reproduce the stock reflex. Run `python volumes/reflex_capacitor_probe.py` in the project environment with NumPy and PyTorch to compare the compatible and passive settings.
+
+## Streamed curve fitting
+
+`python volumes/curve_fit_probe.py` builds an exact descriptor for a line or quadratic. The input arrives one sample per tick. Delayed product traces store the symmetric Gram matrix and the target correlations. Each coefficient gets the residual of one row, scaled by a fixed gain and fed back one tick later. The same row structure works with either basis, using quadratically many product traces in the number of features.
+
+The probe compares fixed and fading traces to independent batch least-squares references, tests the square assembled in the graph versus a supplied square, and checks recorded predictions through both JavaScript backends. It uses NumPy and Node. Each query follows 96 solver ticks with sampling paused. The well-spread fixtures establish a scalar reference for a later spatial school. Supply `--replay-from volumes/results/curve_fit_<stamp>.json` to regenerate the method page's recorded toy.
+
+### Shape and topology for the trained port
+
+Choose the layout from the operation each part has to perform. Start with one product trace on a standard volume port, leaving the other traces and the readout exact. A short recurrent loop is a candidate for retaining the trace. When composing the full fit, use explicit sockets to bring the moments for one residual row close to its coefficient register. Add a time chain only where samples need to stay individually addressable. For signed, directional inputs, test paired mirrored channels with a shared local rule.
+
+Use the [extrapolation school's orientation results](../cog_orient/RESULTS.md) to choose controls. Its time × derivative-order sheet did about as well as a line, and shuffled wiring improved prediction, possibly by shortening paths to the readout. Mirrored push-pull canals improved transfer to rotated gravity in the runs that trained, while three of six runs stalled. Compare candidate layouts with a simple line or loop, an alternative embedding of the same graph, and a rewired control. Match the ports, point and connection budgets, training schedule, and settling budget. Record input-to-readout path lengths as well as held-out error, settling time, and failures across seeds and density changes. Test unseen magnitudes separately from unseen directions.
 
 ## Descriptor version 1
 

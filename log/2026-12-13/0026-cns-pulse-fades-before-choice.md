@@ -1,0 +1,7 @@
+## 2026-12-13 00:26 — CNS pulse fades before choice
+
+At tick +5 the fed flee gates reached only .226, .157, .148 versus .041, .031, .002 hungry. No sign reversal. Pre-tap tired rest was .720, 1, .968. A prior scare raised hungry flee by .00027, .02323, .01978. Replacing the fear trajectory at the gate input left less than .001 difference. This substitutes the quiet-history lane at the port, leaving the gate history intact. The minute first effect and the remaining fear signal argue against calling this mood.
+
+Prediction before the diagnostic. Replay the same 0.35 directly at the fear port for one tick and for five. If sustained drive reverses fed versus hungry direction at tick +5 in all three sets while one tick fails, duration alone suffices at the gate. If neither works, inspect gate sensitivity. Test five ticks through the hold cell too, to distinguish attenuation from a gate that needs sustained drive. All extensions are diagnostic scaffolds.
+
+Diagnostic outcome at +5. Direct one tick reversed 0/3 at the deadline, though 2/3 briefly crossed .5. Direct five ticks reversed 3/3. Five through hold reversed 1/3 by the deadline and 3/3 by +7, an exploratory observation. Duration and the extra processing time both matter. See [replay and next test](../../cns/README.md). Replayed the original arm alongside the diagnostic and compared all saved samples for equality. No school, live change or shelf promotion.

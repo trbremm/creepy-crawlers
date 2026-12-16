@@ -38,7 +38,7 @@ def twin(part, u, fresh, density, placement):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--revision', default='origin/main')
+    ap = argparse.ArgumentParser(); ap.add_argument('--revision', default='26e39a4f')
     ap.add_argument('--out', type=Path, required=True); args = ap.parse_args()
     rev = subprocess.run(['git', 'rev-parse', args.revision], cwd=ROOT, check=True,
                          capture_output=True, text=True).stdout.strip()

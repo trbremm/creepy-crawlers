@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLT · The little sandworm</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 Georgia,serif;margin:0}
+main{width:min(1050px,93%);margin:2rem auto}
+h1,h2,p{margin:0 0 .65rem}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin-top:1.25rem}
+h2{font-size:1.38rem}
+nav,a{color:var(--acc)}
+.columns{display:grid;grid-template-columns:1.45fr 1fr;gap:1em;align-items:start;margin-top:1.4em}
+section{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,2vw,24px)}
+canvas{display:block;width:100%;height:auto;border-radius:10px;margin:.7em 0;touch-action:manipulation}
+#map{cursor:crosshair;outline-offset:3px}
+#arena{background:var(--panel)}
+#seek{width:100%;accent-color:var(--ember);min-height:26px;margin:0;padding:0}
+#beat{color:var(--acc);font-weight:bold;font-variant-numeric:tabular-nums}
+#signal{height:5px;border-radius:4px;background:var(--line);margin:8px 0;position:relative}
+#signal i{display:block;position:absolute;top:-4px;left:50%;width:5px;height:13px;border-radius:5px;background:var(--ember)}
+#signal:after{content:'';position:absolute;left:50%;top:-2px;height:9px;border-left:1px solid var(--dim)}
+#listen{margin-top:1em}
+#listen>summary{font-size:1.15rem;font-weight:bold}
+#start,#end,#example{font-size:14px}
+input[type=checkbox]{min-height:0;accent-color:var(--acc)}
+label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+select{max-width:100%}
+h2{font-weight:normal;font-size:1.6rem}
+#result{min-height:1.6em}
+#cue{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.6em 0}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--dim);border-radius:8px;max-width:100%;padding:.4em .65em;min-height:44px}
+button,select{cursor:pointer}
+button:hover,button.primary{color:var(--panel);background:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.small,output,nav,.row{font:15px/1.42 system-ui,sans-serif}
+.small{color:var(--dim)}
+output{display:block;font-variant-numeric:tabular-nums}
+#goal{color:var(--acc);font-weight:bold;font-size:1.3rem;text-transform:capitalize}
+#status{overflow-wrap:anywhere}
+#threshold{width:7rem}
+#events{max-height:6rem;overflow:auto}
+summary{cursor:pointer}
+@media(max-width:820px){.columns{grid-template-columns:1fr}main{margin:1rem auto}}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+
+<main>
+<nav><a href="index.html">BOLT twin</a> &nbsp;·&nbsp; <a href="senses.html">Sensor bench</a> &nbsp;·&nbsp; <a href="ear.html">The toddler ear</a></nav>
+<h1>The little sandworm</h1>
+<p>Plant a thumper anywhere in the sand. BOLT feels one vibrating signal. Can it find you when every place sounds equally loud?</p>
+<div class="columns">
+<section id="arena">
+<div id="cue"><h2>Thumper field</h2><output id="beat">Listening</output></div>
+<div id="signal"><i></i></div>
+<canvas id="map" width="960" height="720" tabindex="0" aria-label="Two by one and a half metre sand field. Tap to plant a thumper or use arrow keys to place and move it."></canvas>
+<output id="result" role="status">Tap the sand to plant a thumper.</output>
+<input id="seek" type="range" min="0" max="1" value="0" disabled aria-label="Scrub the hunt">
+<div class="row"><button id="pause" disabled>Pause</button><button id="replay" disabled>Replay</button>
+<select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="4">4×</option><option selected value="12">12×</option><option value="30">30×</option></select>
+<button id="clear" disabled>Lift thumper</button></div>
+<div class="row"><label>Steering ear <select id="shape">
+<option value="wound">Spiral</option><option value="mirror">Mirror once</option>
+<option value="twice">Mirror twice</option><option value="straight">Straighten</option>
+</select></label></div>
+<canvas id="sleeve" width="960" height="252" aria-label="Five delayed samples touch rails on a cylinder. The end view shows their combined direction."></canvas>
+<p class="small" id="shape-note"></p>
+</section>
+<div>
+<section>
+<h2>What can it feel?</h2>
+<div class="row"><label>Sense <select id="sense"><option value="phase">Doppler · phase drift</option><option value="amplitude">Loudness only</option></select></label></div>
+<div class="row"><label>Sand <select id="surface"><option value="flat">Equal loudness</option><option value="uneven">Uneven loudness</option><option value="smooth">Smooth falloff</option></select></label></div>
+<div class="row"><label>Thumper <select id="pitch"><option value="switch">9.95 → 10.05 Hz at 17 s</option><option value="0">10 Hz</option><option value="-.05">9.95 Hz</option><option value=".05">10.05 Hz</option></select></label></div>
+<div class="row"><label>Tuning <select id="tune"><option value="adaptive">Learn at each pause</option><option value="startup">Listen once at startup</option><option value="always">Update even while rolling</option><option value="off">Fixed clock</option></select></label></div>
+<output id="estimate">Clock estimate · waiting</output>
+<canvas id="bands" width="720" height="186" aria-label="Five Fourier chains from 8 to 12 Hz. Arrow angle shows phase and length shows strength."></canvas>
+<p class="small">Five of the 24 channels that listen over a full second. The steering ear uses just five samples. Switch its shape to replay the same thumper with different wiring.</p>
+<div class="row"><label><input id="delay" type="checkbox" checked> Sound takes time to travel</label></div>
+<p class="small">At 17 seconds the thumper changes pitch. Watch the worm catch up when it goes still. Try the same spot with startup tuning or loudness alone.</p>
+<details class="small"><summary>Inside the sand</summary>
+<p>A new sample enters every 20 ms. Five pins touch straight rails around the steering ear. Each rail adds what touches it. The arrow points toward the balance of these signed signals. Blue marks positive pressure and rust marks negative. A weak arrow makes direction unreliable.</p>
+<p>The thumper pulses once a second over a continuous vibration. BOLT mixes 50 samples per second with its own 10 Hz rhythm. It adds up the signed phase changes during each excursion, then keeps the best place it remembers. With matched clocks a rising phase means it gained ground.</p>
+<p>At each pause the adaptive rule measures a second of phase drift and corrects 95% of the remaining clock error. Continuous tuning also absorbs motion. Choose a steady 10 Hz tone and turn off travel time to remove the Doppler clue.</p>
+<p>The pilot knows its own pose and chooses nearby probes. Only the simulated field and the display know your placement. The wave speed of 4 m/s, stable clock and clean carrier are invented for play. Real surfaces can distort both phase and loudness. This page sends no motor commands.</p>
+</details>
+</section>
+<section id="wide"><details>
+<summary>Inside the ear · 1–24 Hz</summary>
+<div class="row"><label>Signal <select id="example-ear">
+<option value="live">Worm’s last second</option>
+<option value="aligned">4 + 6 Hz · shared tones</option>
+<option value="missing">Hide the 4 Hz fundamental</option>
+<option value="opposed">Oppose the 12 Hz waves</option>
+</select></label></div>
+<canvas id="spectrum" width="720" height="340" aria-label="Frequency amplitudes above and signed harmonic residuals below, in order from 1 to 24 hertz"></canvas>
+<output id="ear-note"></output>
+<p class="small">Each frequency has a ring of equally spaced marks. If every mark on one ring touches another ring’s marks, the first predicts part of the second. For example, four marks line up with four of the twelve, predicting a third of the original amplitude there. A negative bar means the model predicted too much. This diagnostic never drives the worm.</p>
+</details></section>
+<section id="listen"><details><summary>Call the worm with phone taps</summary>
+<p class="small">Place a thumper first. Phone taps can start or pause the simulated hunt. The vibration in the sand is synthetic.</p>
+<p>Two quick taps mean <b>follow</b>. Two spaced taps mean <b>stop</b>. A single tap gives no command.</p>
+<div class="row"><button id="start" class="primary">Use phone motion</button><button id="end" disabled>End capture</button><button id="example">Example</button></div>
+<p class="small">Lay the phone flat, leave it still for the first second, then tap the surface nearby. Capture lasts up to 30 seconds. Data stays in this tab.</p>
+<label class="small">Or open a BOLT listen recording (.jsonl)
+<input id="file" type="file" accept=".jsonl,.ndjson,.txt"></label>
+<p id="status" role="status" class="small"></p>
+<canvas id="trace" width="1040" height="370" aria-label="Impulse strength over time, circles on detected peaks and a dashed threshold"></canvas>
+<div class="row"><output id="goal"></output><output id="numbers"></output></div>
+<output id="events" class="small"></output>
+<div class="row"><button id="save" disabled>Save trace</button><button id="apply" disabled>Try goal in twin</button></div>
+<details class="small"><summary>How the rhythm works</summary>
+<p>The circles mark detected peaks. The dashed line marks the threshold in the recording’s own units. The handwritten rule hears a quick pair at 0.18–0.46 s and a spaced pair at 0.65–1.10 s. Expect missed taps and false alarms. No robot receives commands from this page.</p>
+<label>Threshold <input type="number" id="threshold" min="0" step="any" placeholder="Auto"></label>
+</details>
+</details></section></div></div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="../arena/parts.js"></script>
+<script src="../style/effortcell_parts.js"></script>
+<script src="../style/effortcell.js"></script>
+<script src="twin.js"></script>
+<script src="taps.js"></script>
+<script src="helix.js"></script>
+<script src="harmonics.js?v=helix1"></script>
+<script src="thumper.js?v=helix1"></script>
+<script src="thumper-view.js?v=helix1"></script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const ctx = $('trace').getContext('2d'), pen = Pyro.kit(ctx);
+  ctx.scale(2,2);
+  let rows = [], active = false, timeout, renderTimer, captureId = 0, lastEvent = -1;
+  function show() {
+    pen.ground(520,185);
+    $('save').disabled = rows.length<2;
+    $('apply').disabled = true;
+    $('goal').textContent = $('numbers').textContent = $('events').textContent = '';
+    if (rows.length < 2 || rows.at(-1).t - rows[0].t < 1) {
+      $('numbers').textContent = 'Waiting for one second of quiet samples…';
+      return;
+    }
+    const cut = $('threshold').valueAsNumber;
+    let data;
+    try { data = TapLab.analyze(rows,cut>0 ? cut : undefined); }
+    catch (e) { $('numbers').textContent = e.message; return; }
+    const {points,peaks,threshold,events,hz,goal} = data;
+    if (!points.length) {
+      $('numbers').textContent = 'Need at least three readings in the first second.';
+      return;
+    }
+    const min=points[0].t, span=Math.max(.001,points.at(-1).t-min);
+    const top=points.reduce((a,p)=>Math.max(a,p.value),Math.max(threshold,1e-8));
+    const x=t=>18+484*(t-min)/span, y=v=>146-114*v/top;
+    ctx.strokeStyle='#7b492b';ctx.lineWidth=1;ctx.setLineDash([6,5]);
+    ctx.beginPath();ctx.moveTo(18,y(threshold));ctx.lineTo(502,y(threshold));ctx.stroke();
+    ctx.setLineDash([]);ctx.beginPath();
+    for (const p of points) ctx.lineTo(x(p.t),y(p.value));
+    ctx.lineWidth=1.65;ctx.strokeStyle='#3a2210';ctx.stroke();
+    for (const p of peaks) {
+      pen.smudge(x(p.t),y(p.value),11,11,{tint:'ember'});
+      pen.circle(x(p.t),y(p.value),5);
+    }
+    ctx.font='16px Georgia';ctx.fillStyle='#482b17';ctx.textAlign='left';
+    ctx.fillText('Scale '+top.toPrecision(3),16,21);
+    ctx.fillText('0 s',16,171);ctx.textAlign='right';ctx.fillText(span.toFixed(2)+' s',504,171);
+    $('goal').textContent = goal;
+    $('apply').disabled = goal==='listen';
+    if (active && events.length && events.at(-1).t>lastEvent) {
+      lastEvent=events.at(-1).t;
+      applyGoal(goal);
+    }
+    $('numbers').textContent = peaks.length+' peaks · '+hz.toFixed(1)+' Hz · threshold '+threshold.toPrecision(3);
+    $('events').textContent = events.map(e=>(e.t-min).toFixed(2)+' s  '+e.goal).join('  ·  ') || 'No pair detected yet.';
+  }
+  function finish() {
+    captureId++;
+    window.removeEventListener('devicemotion',receive);
+    clearTimeout(timeout); clearInterval(renderTimer);
+    active=false;$('start').disabled=false;$('end').disabled=true;
+  }
+  function sample() {
+    finish();
+    rows=Array.from({length:501},(_,i)=>({t:i/100,x:0,y:0,z:9.81+.002*Math.sin(i)+([145,175,300,390].includes(i)?1:0)}));
+    $('status').textContent='Synthetic example · one quick pair and one spaced pair';
+    show();
+  }
+  $('example').onclick=sample;
+  $('threshold').oninput=show;
+  $('file').onchange=async e=>{
+    const file=e.target.files[0];if (!file) return;
+    finish();const id=captureId;
+    rows=[];show();e.target.value='';
+    try {
+      const text=await file.text();if (id!==captureId) return;
+      rows=TapLab.parse(text);
+      if (rows.length<2) throw Error('Too few accelerometer rows.');
+      $('status').textContent=file.name+' · '+rows.length+' packets';
+      show();
+    } catch (err) { if (id===captureId) $('status').textContent='Could not read recording. '+err.message; }
+  };
+  let origin;
+  function receive(e) {
+    const a=e.accelerationIncludingGravity;
+    if (!active || !a || ![a.x,a.y,a.z].every(Number.isFinite)) return;
+    if (!rows.length) origin=e.timeStamp;
+    const t=(e.timeStamp-origin)/1000;
+    if (rows.length && t<=rows.at(-1).t) return;
+    rows.push({t,x:a.x,y:a.y,z:a.z});
+    $('status').textContent=t<1?'Calibrating… keep still.':'Listening · '+t.toFixed(1)+' s';
+  }
+  function stop() {
+    finish();
+    $('status').textContent=rows.length?'Phone capture ended · '+rows.length+' samples':'No motion samples. Check browser permissions or open a recording.';
+    show();
+  }
+  $('end').onclick=stop;
+  $('start').onclick=async()=>{
+    finish();const id=captureId;
+    $('start').disabled=true;
+    $('status').textContent='Checking motion permission…';
+    try {
+      if (!window.DeviceMotionEvent) throw Error('Motion unavailable. Try HTTPS on a phone.');
+      if (typeof DeviceMotionEvent.requestPermission==='function' && await DeviceMotionEvent.requestPermission()!=='granted') throw Error('Motion permission denied.');
+      if (id!==captureId) return;
+      rows=[];active=true;lastEvent=-1;$('end').disabled=false;
+      sand.pause();
+      $('result').textContent='Listening for a quick pair…';
+      $('status').textContent='Waiting for motion data…';show();
+      window.addEventListener('devicemotion',receive);
+      renderTimer=setInterval(show,120);
+      timeout=setTimeout(()=>{if (!rows.length) stop(); else timeout=setTimeout(stop,26000);},4000);
+    } catch (err) { if (id===captureId) {finish();$('status').textContent=err.message;} }
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden && active) stop();});
+  sample();
+  const sand=mountThumper();
+  function applyGoal(goal) {
+    if (goal==='follow') sand.run();
+    if (goal==='stop') {
+      sand.pause();
+      $('result').textContent='Stop heard · animation paused';
+    }
+  }
+  $('apply').onclick=()=>applyGoal($('goal').textContent);
+  $('save').onclick=()=>{
+    const text=rows.map(({t,x,y,z})=>JSON.stringify({event:'sample',host_t:t,raw:{accelerometer:{x,y,z}}})).join('\n');
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([text],{type:'application/x-ndjson'}));
+    link.download='tap-samples.jsonl';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+ "note": "School input sizes per family, sampled from the generators named (python -m volumes.ranges measure).",
+ "samples": {
+  "B": 256,
+  "T": 400,
+  "seed": 12345
+ },
+ "cold": 0.3333333333333333,
+ "hot": 1.5,
+ "families": {
+  "arrows_0.5": {
+   "median": 0.3625,
+   "p95": 0.5,
+   "max": 0.5,
+   "size": "length of the larger input arrow",
+   "generator": "fly/sumcell.py arrows_seq (amax 0.5), two independent inputs; library/field_school.py JOB=sum uses it too, plus an oppose arm (b = -a + arrows of length <= 0.06)",
+   "teacher": "sum"
+  },
+  "cord_line": {
+   "median": 0.4806,
+   "p95": 1.0,
+   "max": 1.0,
+   "size": "|x|",
+   "generator": "bug/cord.py line (steps and ramps in [-1, 1]); library/school.py relay and angle"
+  },
+  "nangle_line_or_sine": {
+   "median": 0.4615,
+   "p95": 1.0,
+   "max": 1.0,
+   "size": "|x|",
+   "generator": "library/school.py nangle_seq (cord line or a sine of period 12-28)"
+  },
+  "unit_sine": {
+   "median": 0.7066,
+   "p95": 0.997,
+   "max": 1.0,
+   "size": "|x|",
+   "generator": "library/school.py school_wave: the clock field (sin, 0), period 12-24"
+  }
+ }
+}

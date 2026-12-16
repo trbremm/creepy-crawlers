@@ -84,7 +84,7 @@ def first(mask):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--revision', default='origin/main')
+    p.add_argument('--revision', default='26e39a4f')
     p.add_argument('--out', type=Path, required=True)
     args = p.parse_args()
     # Resolve a moving ref once, so archived data provenance is reproducible.

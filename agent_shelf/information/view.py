@@ -14,7 +14,16 @@ def build():
         d[seq] = dict(hit=r["hits"], z=r["logit"], b=r["contrast"]["B"], c=r["contrast"]["C"],
                       text=[messages(seq,x) for x in CUBE], raw=rows[i*8:i*8+8])
     template = (HOME/"viewer.html.in").read_text(encoding="utf-8")
-    (HOME/"Context.html").write_text(template.replace("/*DATA*/",json.dumps(d)),encoding="utf-8")
+    page = template.replace("/*DATA*/", json.dumps(d).replace("</", "<\\/"))
+    docs = HOME.parents[1] / "docs"
+    target = docs / "hive"
+    target.mkdir(exist_ok=True)
+    (target/"index.html").write_text(page, encoding="utf-8")
+    pin = (docs/"style/pin.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+    local = page.replace('href="../"', 'href="../../docs/index.html"').replace(
+        '<script src="../style/pin.js" data-pin="#answer"></script>',
+        '<script data-pin="#answer">' + pin + '</script>')
+    (HOME/"Context.html").write_text(local, encoding="utf-8")
 
 
 if __name__ == "__main__":

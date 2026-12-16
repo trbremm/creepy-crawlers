@@ -57,5 +57,3 @@ if __name__ == "__main__":
     result = run(timing)
     with (HOME/filename).open("x") as f:
         json.dump(result,f,indent=2)
-
-

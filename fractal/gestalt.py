@@ -79,4 +79,3 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as folder:
         echo["setup"](Path(folder))
         run(Path(folder))
-

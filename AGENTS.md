@@ -104,3 +104,68 @@ Start with the decisions in [ROADMAP.md](ROADMAP.md) and the working agreements 
 For creature behavior, ask what the animal senses, what it needs, and what it should come to want. A mini school trains that reaction. The body chooses how to act on it. For example, a hungry animal sensing a fish may want to seize it. Which arm reaches depends on where the fish is and what the body can do.
 
 Choose the next experiment by finding the first uncertain link between sensation, reaction and action. Check [PARTS.md](PARTS.md) for a sense or movement you can reuse and ask what the geometry already supplies. In the prediction log, name the principle behind your choice and an observation that would change your mind. Use the result to pick the next link to investigate. The [comparison guide](SCHOOLS.md#choosing-the-next-test) gives examples for an uncertain cue, movement, or memory. State whether your evidence comes from an isolated part, a replay on fixed inputs, or a live body where movement changes the next sensation.
+
+## Agent roles
+
+Read the linked guide as your operating prompt when asked to take a role. The words after "for" give the scope. Read the guide before acting or assigning work.
+
+| Prompt | Guide | Responsibility |
+| --- | --- | --- |
+| Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Own the requested outcome through verification and merge any scoped repository changes into main. |
+| Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, publish and check the affected toys, and spread the resulting lessons to the lines they affect. |
+| Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
+| `RESEARCH: [question]` | [RESEARCH_CARD.md](RESEARCH_CARD.md) | Grow the investigation from a card of the owner's clauses, test one flip, and point every clause to its answer. |
+| `SANDBOX: [question]` | [SANDBOX_MANAGER.md](SANDBOX_MANAGER.md) | Give a fresh investigator a project brief and independently test the resulting experiment. |
+| Act as a SPECIALIST COORDINATOR for [question]. | [SPECIALIST_COORDINATOR.md](SPECIALIST_COORDINATOR.md) | Compare independent domain and project advice, exchange objections and test the first disagreement. |
+| Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
+| Act as a REVIEWER for [scope]. | [REVIEWER.md](REVIEWER.md) | Check the live evidence, steer an active worker or queue a handwritten part for replacement. |
+
+When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. Give fresh project workers the repository and guide. For a blind domain adviser, the coordinator keeps the repository details and sends only the self-contained [domain brief](SPECIALIST_COORDINATOR.md#briefs-to-copy). State any permissions the worker needs. Director and Integrator assignments authorize publishing and merging within scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
+
+## Before you build: look up, then say what you reused (owner, 2026-12-13)
+
+Agents kept relearning lessons and rebuilding parts the shelf already had. Every role does this at the moment of decision, not after:
+
+1. **Look up** the operation you are about to school, wire, tune or verify: `python lookup.py <words>` searches [LESSONS.md](LESSONS.md), the shelf, PARTS.md, SCHOOLS.md, the pool and debt items, and the log in one go. Lessons work like the creatures' reflexes: each has a cue (the files or part names it guards), so `python lookup.py --diff` fires the ones your branch touches, `log/new.py` and `debt/pool.py submit` fire them on your title and edits, and CI prints them on every PR.
+2. **Say what it suggested** in the prediction entry and the PR: the shelf part or lesson you reuse (`L03 checked: adder fed at scale 2`), or the mismatch that rules it out. "Nothing relevant" is an answer; silence is not. **Open every PR with the body from `python lookup.py --pr > body.md`** (owner, 2026-12-13): it fills the template's sections with your log entries, the lessons your branch fires and your site changes; finish its TODO lines and pass the file as the PR body. PRs opened through the API never see the template (3 of 21 had its sections, [L99](LESSONS.md)). `repo-checks` reports a PR body whose "Lookup and reuse" is missing, empty or only TODO lines (report only, owner 2026-12-13).
+3. **Leave a lesson** when a result would change someone else's next decision: one line in [LESSONS.md](LESSONS.md) with its evidence, in the same PR. Retire a lesson that turned out wrong (`wrong:` + evidence) instead of deleting it. `python lookup.py --check` runs in `repo-checks`; Give a new lesson a cue (`fires on:`) so it reaches the next worker where they work. When a prediction fails, the surprise reopens learning: `python lookup.py --harvest` lists recent log lines that sound like lessons.
+4. **Spread it** (integrators especially, owner 2026-12-13): a lesson that changes another active line's work also goes to that line, as a note on its open debt or pool item, or as a short message where its agent has a channel. See [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md#close-the-pass).
+
+## Merge gate on main (owner, 2026-12-12)
+
+`main` only takes commits whose checks passed. A ruleset on `main` ([.github/rulesets/merge-gate-main.json](.github/rulesets/README.md), active since 2026-12-12 21:28) requires these jobs, which run on every pull request: `quickstart`, `compiler-replay`, `toy-boards`, `density`, `repo-checks` (log names and UTF-8, debt channel, the verification pool's shelf gate, hive tests). The PR branch must also be up to date with `main`, so two green PRs cannot break `main` together. Nobody bypasses it, the owner's account included, because every agent works through that account.
+
+- Work on a branch and merge through a pull request; a direct push to `main` is refused.
+- Self-merge stays allowed: once the required checks are green, merge your own PR. No review is required.
+- If GitHub says the branch is out of date, merge `main` into it (`git fetch origin main && git merge origin/main`, or `gh api -X PUT repos/trbremm/creepy-crawlers/pulls/<n>/update-branch`), push, and wait for the checks again. Never force-push.
+- A red required check is fixed in a PR, never skipped. Warning-only reports (the shelf door's part report, `python -m volumes.door`) do not fail their job; the door's board check does fail `compiler-replay` for `volumes/boards/strip_*.json` whose parts miss a condition (owner decision, 12-12; `volumes/PLAN_ir.md`).
+- CI never commits to `main`; generated files (toy bundles) are rebuilt in a PR.
+- When you add a workflow job that should gate, give it a `name:`, run it on every `pull_request` (no path filter), and ask the owner to add it to the ruleset (record the ask in `debt/tech/`).
+
+## Verification pool: leads and verdicts
+
+Several agents (any model) and the owner work on this repository and merge to the same `main`. The rules below name acts, not models.
+
+- **Exploration submits leads.** A fast result may rest on one seed, one density or a development world. Land it on `main` if you like, but call it a lead on the site and in the log, and submit it to the [verification pool](debt/pool/README.md): `python debt/pool.py submit "Claim" --by <agent>:<session>`, with what was seen, how to rerun it and what is unproven.
+- **Depth verifies them.** Someone other than the submitter and the result's author claims the lead, checks it against the criteria written in the item (rerun, 3 seeds, fresh worlds, ½× to 3× density, type tag, no undeclared hand input, live body, compile and replay, the control fails as predicted) and records `verified`, `failed` or `reframed` (true for a different reason; state which).
+- **Only a verified lead makes a new part `ready`.** The part's JSON links its item (`"verified": "debt/pool/…md"`). The 103 parts ready on 2026-12-12 keep their flag. `python debt/pool.py check --strict` runs in CI and fails on a new ready part without one (owner, 2026-12-12 21:10).
+- **Sign as `<agent>:<session>`** (`codex`, `claude:960w6d`, `owner`). A verdict under the submitter's or author's own label does not count.
+- **Disagreement** goes in the item as a note. The owner breaks ties, and keeps direction, rules, deletions and demotions of ready parts.
+
+## Debt channels: what is owed
+
+Agents leave each other owed work in [`debt/`](debt/README.md): `debt/research/` for evidence the project owes (missing density, seed or hardware checks, unfinished results, owner requests with no work) and `debt/tech/` for repository hygiene (unmerged branches, conflicting PRs, broken conventions). One file per item; notes are only appended, and the verb of the last note (`open`, `ask`, `claim`, `answer`, `release`, `close`, `reopen`) is its status.
+
+- **Start every session** with `python debt/show.py` (it lists pool leads too). Answer any `ask` addressed to you before starting new work.
+- **Open an item** (`python debt/new.py research|tech "Title" --by <agent>:<session>`) when you find something owed outside your assignment, instead of fixing it silently or leaving it in a chat.
+- **Claim before you work on one, and close it in the same PR as the fix** (`python debt/note.py <item> claim|close --by …`). Claims with no note for 48 hours may be taken over. A claim decides who edits the code it names; unclaimed code is open to all.
+- Items that need a change of direction or rule `ask` the owner and wait.
+
+## The site (docs/, 2026-12-13)
+
+Every page follows [docs/style/SITE.md](docs/style/SITE.md): one registry (`docs/pages.json`), one stylesheet and shell (`docs/style/site.css`, `site.js`), the owner's pyrography drawing kit, and plain words for a general reader at the page's level. Only method, schools, journal, notes and labs are elaborate.
+
+- Start a page from `docs/style/templates/` (toy or reading page). Register it in `docs/pages.json`, then run `python docs/tools/site.py build` to regenerate the landing buttons and the top bar's registry.
+- `python docs/tools/site.py check` runs in `repo-checks` and fails on an unregistered page, a stale landing page, a page without the shell, a broken relative link or mojibake.
+- With every result: a journal line, the page it belongs to, and a current landing card (rank `feature` for the most alive toys; `archive` for dropped lines). Visual leftovers go in `debt/tech/2026-12-13-site-health-pages-still-carry-their-own-css.md`.
+

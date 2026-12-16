@@ -1,0 +1,67 @@
+{
+  "2 shared, last different": {
+    "count": 48,
+    "success": 0,
+    "calls": 9864,
+    "failed": [
+      "ABCD",
+      "ABDC",
+      {
+        "fn": "ACBD"
+      }
+    ]
+  },
+  "1 shared, last same": {
+    "count": 96,
+    "success": 0,
+    "calls": 26016,
+    "failed": [
+      "ABCD",
+      "ACBD",
+      {
+        "fn": "ABDC"
+      }
+    ]
+  },
+  "1 shared, last different": {
+    "count": 288,
+    "success": 0,
+    "calls": 91104,
+    "failed": [
+      "ABCD",
+      "ACDB",
+      {
+        "fn": "ABDC"
+      }
+    ]
+  },
+  "2 shared, last same": {
+    "count": 24,
+    "success": 0,
+    "calls": 4344,
+    "failed": [
+      "ABCD",
+      "BACD",
+      {
+        "fn": "ABDC"
+      }
+    ]
+  },
+  "0 shared, last different": {
+    "count": 96,
+    "success": 96,
+    "calls": 46560,
+    "example": [
+      "ABCD",
+      "CDAB"
+    ],
+    "full": {
+      "success": 32,
+      "queries": 3430
+    },
+    "trim": {
+      "success": 32,
+      "queries": 2946
+    }
+  }
+}

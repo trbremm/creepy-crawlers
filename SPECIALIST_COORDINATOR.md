@@ -2,17 +2,19 @@
 
 Use this role when an outside perspective could challenge an assumption the lab has grown used to. The coordinator owns the experiment. The two specialists advise independently, then challenge each other's explanations.
 
+Follow the [role permissions](AGENTS.md#agent-roles). With delegation authorized, start two advisers. The coordinator keeps the revision, worktree and evidence and handles any repository changes. The blind adviser has no repository task. Without delegation, leave the briefs ready and identify any comparison you made alone.
+
 To start a chat, send
 
 ```text
-Use SPECIALIST_COORDINATOR.md. My question is [question].
+Act as a SPECIALIST COORDINATOR for [question].
 Start a fresh [domain] specialist and a project specialist.
 Stop at [observation or decision]. Leave [anything I want to try] for me.
 ```
 
-## Run the exchange
+For managed research, choose an internal brief from [Project specialists](PROJECT_SPECIALISTS.md) or create one for the missing distinction. Keep that record out of the blind brief. Report which advice changed the experiment and what survived the handoff.
 
-Group independent [evidence requests](agent_shelf/TREASURY.md) by assignment. Share paths and required distinctions with the project reader. Keep the blind brief independent. Check the original units, case identities, denominators and stop condition after any reuse. Pass changed decisions and repair costs to the Treasurer.
+## Run the exchange
 
 1. **Keep the question intact.** Record the owner's question, the stopping point and anything reserved for them. Give both specialists the same observable setup, allowed inputs, costs and decision. For coordinated assignments, check the [lab queue](LAB.md) and claim the experiment once. The advisers share that assignment.
 2. **Get two independent readings.** Start the domain specialist without inherited conversation history (`fork_turns="none"` where supported). Give them the first brief below. Give the project specialist the second brief and the working context. Keep results and each other's ideas out of their initial predictions where possible. Record what each already knew. If isolation is unavailable, describe the overlap.
@@ -43,6 +45,10 @@ traces. Find a useful precedent and a failure that limits it. Name what
 must survive the join, what to hold fixed and a result that would change
 your mind. Cite the evidence. Send your independent reading to the coordinator.
 ```
+
+## What to keep
+
+A short notebook entry can hold the whole exchange. Keep the question, what each adviser saw, both initial predictions, the strongest objection, the matched comparison, the result that changed the decision and a replay link. Label a proposed explanation separately from an observation. Neither adviser can independently verify work they helped author under the [verification pool rules](debt/README.md).
 
 ## Did we lose the index to meaning?
 

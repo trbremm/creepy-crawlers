@@ -7,7 +7,7 @@ HOME = Path(__file__).resolve().parent
 sys.path.insert(0, str(HOME.parent))
 from compose import compose
 
-BOARDS = ("play", "investigate", "together", "communication")
+BOARDS = ("play", "investigate", "together")
 
 
 def plan(board, separate):
@@ -42,7 +42,7 @@ def run(board, separate, index, inputs):
     return dict(name=out, text=complete(system, fields), count=len(steps))
 
 
-def complete(system, fields, limit=128, *, grammar=None, timeout=180):
+def complete(system, fields, limit=128):
     prompt = (f"<|im_start|>system\n{system}<|im_end|>\n"
               f"<|im_start|>user\n{fields}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
     env = HOME / ".venv"
@@ -50,9 +50,7 @@ def complete(system, fields, limit=128, *, grammar=None, timeout=180):
            "--no-conversation", "--no-escape", "--no-display-prompt", "--no-warmup",
            "--color", "off", "-t", "4", "-c", "4096", "-n", str(limit), "--temp", "0",
            "-p", prompt]
-    if grammar is not None:
-        cmd.extend(["--grammar", grammar])
-    result = subprocess.run(cmd, capture_output=True, timeout=timeout, encoding="utf-8",
+    result = subprocess.run(cmd, capture_output=True, timeout=180, encoding="utf-8",
                             errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
     reply = result.stdout.strip().removesuffix("[end of text]").rstrip()
     if result.returncode or not reply:

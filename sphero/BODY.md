@@ -1,6 +1,6 @@
 # BOLT body and attention experiments
 
-Open [Listen twice](listen-twice.html) locally. Select **Show the wrong turn**. The second line leans the wrong way relative to the first. The real source in that simulation lies on the right. Switch to **Rock** to see why the reader withholds its answer. The diagram uses the saved noisy observations. The purple star is scoring information.
+Open [Listen twice](../docs/bolt/listen-twice.html) locally. Select **Show the wrong turn**. The second line leans the wrong way relative to the first. The real source in that simulation lies on the right. Switch to **Rock** to see why the reader withholds its answer. The diagram uses the saved noisy observations. The purple star is scoring information.
 
 The goal is to learn when movement can clarify an uncertain sensation and which balance corrections need to happen inside the ball. This is an exploratory bench. All scores below are synthetic. The Bluetooth scan found no supported body. No physical motor commands were sent.
 

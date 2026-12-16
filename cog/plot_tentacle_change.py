@@ -57,4 +57,3 @@ svg.append('</g></svg>')
 body='\n'.join(svg)
 ElementTree.fromstring(body)
 (root / 'tentacle_change.svg').write_text(body, encoding='utf-8')
-

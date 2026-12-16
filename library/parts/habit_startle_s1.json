@@ -117,5 +117,28 @@
    "rmse_vs_teacher": 0.069,
    "pass": false
   }
+ },
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "its school's bar (see results)",
+  "seeds": "3 seeds, 24 runs per setting, N 12/16/24 x 0.5-3x pooled",
+  "source": "PARTS.md Habituating touch ring",
+  "results": {
+   "0.5": "in the pooled probe",
+   "1": "10th touch .16-.19 of first",
+   "2": "pooled",
+   "3": "pooled"
+  },
+  "note": "numbers are pooled over 0.5x-3x; a per-density split was not written down",
+  "evidence": [
+   "PARTS.md Habituating touch ring"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
  }
 }

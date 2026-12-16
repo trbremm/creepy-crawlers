@@ -1,5 +1,7 @@
 # Shelf diagrams
 
+Continue to the [substitution calculus](CALCULUS.md) to collapse memory, search for smaller diagrams and try a return wire that turns a steady signal into an alternator.
+
 How much of a circuit can you erase from a drawing and still predict what comes out?
 
 Follow the pulse from left to right. Each dot is one interaction with a trained part. The three lines leaving the first dot all carry the same sample. Only the bottom branch stores it for a tick.

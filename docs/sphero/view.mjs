@@ -1,4 +1,5 @@
 import { makeBumpTrial, record, TARGET_MODES } from './twin.mjs';
+import { traceMotionShortfall } from './shortfall.mjs';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');
@@ -19,6 +20,7 @@ function redraw() {
   const i = Math.min(run.telemetry.length - 1, Math.round(elapsed / 0.02));
   const pose = run.truth.poses[i];
   const sample = run.telemetry[i];
+  const motion = run.motionShortfall[i];
   const hit = run.truth.impacts.find(event => event.kind === 'target');
   const sx = arenaWidth / run.parameters.width;
   const sy = (arenaBottom - arenaTop) / run.parameters.height;
@@ -42,7 +44,10 @@ function redraw() {
 
   const [x, y] = point(pose.robot.position);
   const heading = sample.command.speed > 0 ? sample.command.heading : Number($('angle').value) * Math.PI / 180;
-  beetle(x, y, -heading, pose.robot.radius * sx, pose.t, Math.hypot(...pose.robot.velocity));
+  const radius = pose.robot.radius * sx;
+  P.ball(x, y, radius, { seed: 11, wash: Pyro.tint('ochre', 0.25) });
+  P.arrow(x, y, x + Math.cos(heading) * radius * 1.5, y - Math.sin(heading) * radius * 1.5,
+          { head: 5, w: 1.4 });
   if (hit && Math.abs(pose.t - hit.t) < 0.09) {
     P.circle(x, y, 22, { col: Pyro.tint('rust', 0.9), w: 2 });
   }
@@ -61,6 +66,9 @@ function redraw() {
          { w: 1.45, wob: 0.2, ends: false });
   P.seg(timeX(sample.t), chartTop - 2, timeX(sample.t), chartBottom + 4, { a: 0.67, ends: false });
   for (let t = 0; t <= 4; t++) P.label(`${t} s`, timeX(t), H - 11, { size: 13, align: 'center' });
+  $('shortfall').textContent = 'Forward speed ' + motion.measuredSpeed.toFixed(2) + ' / ' +
+    motion.expectedSpeed.toFixed(2) + ' m/s expected · Shortfall ' + motion.shortfall.toFixed(2) +
+    (motion.sustained ? ' · Sustained' : '') + (motion.impact ? ' · Acceleration spike' : '');
   $('time').value = sample.t;
   $('time-value').textContent = `${sample.t.toFixed(2)} s`;
 }
@@ -114,20 +122,9 @@ function beetle(x, y, rotation, radius, time, speed) {
       P.knot(points[1][0], points[1][1], 1.2);
     }
   }
-  P.ball(bodyX - 2, 0, 15, { ry: 10, seed: 30, fill: Pyro.tint('clay', 0.58), sa: 0.64 });
-  P.seg(bodyX - 15, 0, bodyX + 8, 0, { w: 1.3, a: 0.8 });
-  P.ball(bodyX + 10, 0, 6, { ry: 6.5, seed: 28, fill: Pyro.tint('ember', 0.5) });
-  for (const sign of [-1, 1]) {
-    P.curve([[bodyX + 11, sign * 2.5], [bodyX + 17, sign * 5], [bodyX + 21, sign * 7]],
-            { w: 1.2, a: 0.9, seed: 22 });
-  }
-  P.ball(0, 0, radius, { seed: 11, fill: Pyro.tint('ochre', 0.21), sa: 0.55 });
-  const spin = time * speed / Math.max(0.01, radius / 240);
-  for (let k = 0; k < 3; k++) {
-    const a = spin + k * 2 * Math.PI / 3;
-    P.knot(Math.cos(a) * radius * 0.65, Math.sin(a) * radius * 0.61, 0.95);
-  }
-  ctx.restore();
+  P.seg(timeX(sample.t), chartTop, timeX(sample.t), chartBottom, { ends: false });
+  $('time').value = elapsed;
+  $('time-value').textContent = `${sample.t.toFixed(2)} s`;
 }
 
 function setPlaying(on) {
@@ -170,6 +167,9 @@ function prepare() {
       key, record(makeBumpTrial({ mode: key, speed, heading, floor, parameters: { restitution, ...noise } }),
                   undefined,4,floor),
     ]));
+    for (const run of Object.values(runs)) {
+      run.motionShortfall = traceMotionShortfall(run.telemetry, run.parameters, new globalThis.EffortCell());
+    }
     $('results').replaceChildren(...modes.map(key => {
       const label = document.querySelector(`[data-mode="${key}"]`).textContent;
       const event = runs[key].truth.impacts.find(impact => impact.kind === 'target');
@@ -191,6 +191,7 @@ function prepare() {
     $('export').disabled = true;
     $('results').replaceChildren();
     $('status').textContent = error.message;
+    $('shortfall').textContent = '';
     P.ground(W, H);
   }
 }

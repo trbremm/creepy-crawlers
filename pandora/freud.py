@@ -1,6 +1,9 @@
 """Project Freud. Observe one Pandora run without retaining a chat history."""
 from contextlib import contextmanager
-from .levels import observer
+from contextvars import ContextVar
+
+
+observer = ContextVar("pandora_freud", default=None)
 
 
 @contextmanager

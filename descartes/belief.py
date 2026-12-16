@@ -101,4 +101,3 @@ if __name__ == "__main__":
         inputs = worlds()
         out = {k:metrics(m,inputs) for k,m in json.loads((HERE/"beliefs.json").read_text()).items()}
     print(json.dumps(out, indent=2))
-

@@ -53,12 +53,10 @@ function simulate(){
   $('hz').textContent=hz+' Hz';
   const taps=[1.4,2.4,3.4,4.4,6.4,7.4,8.4,9.4];
   if(extra)taps.push(7.68);
-  const surface={};
   const rows=Array.from({length:600},(_,i)=>{
     const t=i/60;
     let v=0;
     for(const a of taps)if(t>=a)v+=Math.exp(-5*(t-a))*Math.cos(2*Math.PI*(a<5?8:hz)*(t-a));
-    v=V.table(surface,v);
     return {t,x:.25*v,y:.01*Math.sin(i*1.52),z:9.81+v};
   });
   report(rows,'Simulated table');

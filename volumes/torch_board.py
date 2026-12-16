@@ -121,6 +121,3 @@ class BatchedBoard:
                              (1 - self.alpha) * self.h + self.alpha * activation.tanh())
         self.previous = self.h @ self.readout
         return self.previous[:, self.output_order].cpu()
-
-
-

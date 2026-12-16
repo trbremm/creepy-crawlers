@@ -149,17 +149,16 @@ def main():
         meta = lib.meta(name)
         if args.train:
             meta.pop('name')
-            meta.update(scores=scores,ready=not any(scores['mismatches'].values())
+            meta.update(scores=scores,school_passed=not any(scores['mismatches'].values())
                         and not any(scores['errors_per_800'].values()) and scores['changed_question']==768)
             lib.save(name,part,meta)
         else:
             assert scores == meta['scores']
-        if args.export and seed == SEEDS[0] and lib.meta(name)['ready']:
+        if args.export and seed == SEEDS[0] and lib.meta(name)['school_passed']:
             export(p,rows)
-        if not lib.meta(name)['ready']:
+        if not lib.meta(name)['school_passed']:
             raise RuntimeError(name)
 
 
 if __name__ == '__main__':
     main()
-

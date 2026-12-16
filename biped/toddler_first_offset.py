@@ -2,9 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from toddler_second_lift import assess_pair
-from toddler_return_reference import REFERENCE, movement
-from toddler_weight_shift import Trial, POINTS
+from toddler_pair import REFERENCE, POINTS, Trial, assess_pair, movement
 
 
 def test_pair(trial, scale, seed, flip, save=False):

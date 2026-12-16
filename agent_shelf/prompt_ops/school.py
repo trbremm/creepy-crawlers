@@ -128,4 +128,3 @@ if __name__ == "__main__":
         print("control A B C diff zero tokens top")
         for k,v in d["controls"].items():
             print(k,*(v[i] for i in ("A","B","C","difference","zero","tokens","top")))
-

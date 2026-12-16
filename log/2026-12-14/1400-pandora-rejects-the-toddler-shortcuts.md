@@ -52,3 +52,15 @@ along the forward axis. This answers a workflow question only.
 
 Reopen if a new body, supplier change or goal can carry an old receipt,
 or a replacement keeps the same forces during the intended cut.
+
+### Merge replay
+
+Lookup on toddler genome relay found no joint match. L50 prompted a
+distinction between changing a choice and choosing well. This tests only
+the first. Reused the existing sign-reading colony, trained relay and
+joint torque limits. On main base 4c933c4e the field runtime and metadata
+had changed. A new local Qwen run chose pressure again and reproduced
+the full trace digest 93e630abf4a5fad57240c0331f84cd743b087e549aa5f3f5cba129959fd6b89b.
+The receipt above is for the integration checkout. Text hashes normalize
+Windows line endings. This [pool lead](../../debt/pool/2026-12-14-pandora-toddler-path-changes-delivered-torque.md)
+does not confer shelf readiness.

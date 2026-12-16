@@ -63,9 +63,8 @@ def density_record(meta):
 
 def check(meta, row, compilable):
     d, _ = density_record(meta)
-    return dict(port=bool(row["port"]), links=S.links(meta) == "averaged", density=d != "none",
-                made_of=S.made_of(meta) != "undeclared",
-                no_hand=not any("(hand" in str(v) for v in (meta.get("scaffolds") or {}).values()),
+    return dict(port=bool(row["port"]), links=row["links"] == "averaged", density=d != "none",
+                made_of=row["made_of"] != "undeclared", no_hand=not row["hand_inputs"],
                 compiles=row["id"] in compilable)
 
 

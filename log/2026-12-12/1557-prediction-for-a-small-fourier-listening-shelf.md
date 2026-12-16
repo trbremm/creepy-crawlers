@@ -1,0 +1,4 @@
+## 2026-12-12 15:57 — Prediction for a small Fourier listening shelf
+
+
+The owner asks whether a Fourier volume is worth building and wants topology to do work. Reference the worm's 10 Hz quadrature receiver. Try five parallel open chains of 50 two-component cells. At 50 Hz each cell receives the same current real sample plus its predecessor from the last tick through a rotated connection. The first gets only the new sample. A k-turn winding along a chain should add coherent waves while cancelling others. The tip should equal the 50-sample complex Fourier coefficient relative to the newest sample. Straight joins should lose separation. Reverse the winding and expect the imaginary component to change sign with unchanged magnitude. Try two simultaneous tones, phase reversal, quiet flushing and the thumper itself. If one second cannot resolve fine clock drift, leave the signed phase receiver in control. Exploratory wired reference only.

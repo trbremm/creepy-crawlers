@@ -1,0 +1,328 @@
+{
+ "format": "hand-reference",
+ "note": "The ink tentacle as the toy page runs it (docs/tentacle/index.html build(): makeHoles, 16 segments, brain 'cell', touch 'wrap', skin 0.025, twist 'active', contactPart, capsuleShear, gripSense, makeArmSense), written as want lines AFTER the body card and without running any designer. One arm by default; lines are per arm unless they say 'arms'. Port names: senses/actions as on the card; internal: 'tgt' the point the tip is sent to (x, z, depth), 'e_k' that error seen in segment k's own frame, 'm_k' the reach cell's two message channels, 'f_k' the touch field at segment k, 'site' the gripping cup.",
+ "source": "docs/tentacle/index.html makeHoles (claimJobs, decide, S.step lines 1139-1246, feelIt), cellNet + CELL_STRETCH, makeFeel (bendStep, bendIn, drumField, drumSkinOf); docs/tentacle/spatial.mjs (driveDepth, updateDepthReflex, driveTwist, makeTwistCell); docs/memory/local-reflex.mjs makeSchooledReflex; docs/tentacle/moving-grip.mjs, grip-wave.mjs, pressure-join.mjs, self-sense.mjs; loaded parts feel.json (drum seed 1, field.bend), contact-reflex.json (seed 11), twist-part.json (sum_avg_s2), change-pair.json (twoway_s2). walk/tentcontact.py and walk/tentskin.py were opened only for provenance: the toy's build() does not run the contact school's cells, and its skin is tentskin_drum.py, not tentskin.py.",
+ "lines": [
+  {
+   "want": "/tentacle/arms/claim",
+   "does": "choose",
+   "senses": [
+    "prey_at"
+   ],
+   "acts": [
+    "job"
+   ],
+   "by": [
+    "hand op: claim rule, greedy by distance: the closest (free arm tip, unheld prey within 1.6 m of the hole) pair first; policy 'claim' (the imagination planner exists in the code but the page does not select it)"
+   ]
+  },
+  {
+   "want": "/tentacle/head/locate",
+   "does": "locate",
+   "senses": [
+    "prey_at",
+    "job"
+   ],
+   "acts": [
+    "tgt"
+   ],
+   "by": [
+    "hand op: aim where the prey will be: position + velocity x 0.4 s lead; depth target = the prey's depth"
+   ]
+  },
+  {
+   "want": "/tentacle/arm/stage",
+   "does": "sequence",
+   "senses": [
+    "touch",
+    "held",
+    "job"
+   ],
+   "acts": [
+    "stage",
+    "held",
+    "suckers"
+   ],
+   "by": [
+    "hand op: wait -> reach -> mouth -> eat ladder; a prey touching the outer half (segments 8..15) becomes 'held'; released after 25 ticks without touching it (a slip), dropped after 300 ticks of carrying (and not re-caught for 3 s); the world eats it within 0.2 m + radius of the mouth",
+    "hand op: suckers of the outer half on while holding (overwritten on the outer half by grip/suckers below)"
+   ]
+  },
+  {
+   "want": "/tentacle/arm/wait",
+   "does": "hold",
+   "senses": [
+    "mouth_at"
+   ],
+   "acts": [
+    "tgt"
+   ],
+   "by": [
+    "geometry: no job -> the tip rests 1.25 m out from the hole, 0.6 rad to one side of the line to the mouth (all arms the same way round); waiting depth -0.22 or -0.57 m by arm parity"
+   ]
+  },
+  {
+   "want": "/tentacle/arm/carry",
+   "does": "arrive",
+   "senses": [
+    "prey_at",
+    "mouth_at",
+    "held"
+   ],
+   "acts": [
+    "tgt"
+   ],
+   "by": [
+    "hand op: tgt = tip + (mouth - held prey), pulled in to 1.45 m from the hole; the same in depth: so the PREY, not the tip, goes to the mouth"
+   ]
+  },
+  {
+   "want": "/tentacle/arm/error",
+   "does": "locate",
+   "senses": [
+    "tgt",
+    "bend",
+    "depth_bend"
+   ],
+   "acts": [
+    "e_k"
+   ],
+   "by": [
+    "geometry: the tip's position and every segment's heading are taken from the simulator's pose (forward kinematics the card's joint angles would give); the tip-to-target error is projected on each segment's own axis and its sideways direction, x2, clipped to +-1.5"
+   ]
+  },
+  {
+   "want": "/tentacle/root/side",
+   "does": "mirror",
+   "senses": [
+    "tgt",
+    "bend"
+   ],
+   "acts": [
+    "refl"
+   ],
+   "by": [
+    "hand op 'reflect': which side of the root's heading the target lies on, with a 0.1 m dead band; when flipped, every segment's angle, speed and sideways error are negated and its two muscles swapped (the cell was trained to curl one way only)"
+   ]
+  },
+  {
+   "want": "/tentacle/root/anchor",
+   "does": "re_anchor",
+   "senses": [
+    "bend"
+   ],
+   "acts": [
+    "qref",
+    "muscles"
+   ],
+   "by": [
+    "hand op 'anchor': the root joint has no limit; its muscle pair's rest angle creeps after the joint at rate 2 per second (rewrites the pair's gain and the joint spring's rest), and the cell is told the root angle from that rest, so the arm can face any way round its hole"
+   ]
+  },
+  {
+   "want": "/tentacle/segment/reach",
+   "does": "reach",
+   "senses": [
+    "bend",
+    "e_k",
+    "m_k",
+    "refl",
+    "site"
+   ],
+   "acts": [
+    "muscles",
+    "m_k"
+   ],
+   "by": [
+    "cell CELL_STRETCH, one shared cell per segment (11 inputs -> 12 tanh -> 4; schooled by evolution: mirror school seed 2, hanging in air, then the stretch school in water on 16 segments, seed 2 of 3): inputs own angle, own speed x 0.2, sideways and axial target error, place along the arm k/15 (while holding: k / grip segment, capped at 1), two message numbers from each neighbour; outputs the antagonist pair (sigmoid) and two messages"
+   ]
+  },
+  {
+   "want": "/tentacle/cord/carry_steer",
+   "does": "relay",
+   "senses": [
+    "m_k"
+   ],
+   "acts": [
+    "m_k"
+   ],
+   "by": [
+    "the same reach cell: two tanh message channels handed to both neighbours each tick (zeros at the ends); nothing says what they mean"
+   ]
+  },
+  {
+   "want": "/tentacle/skin/feel",
+   "does": "locate",
+   "senses": [
+    "skin"
+   ],
+   "acts": [
+    "f_k",
+    "site"
+   ],
+   "by": [
+    "cell drum (schooled, walk/tentskin_drum.py seed 1): one local cell per skin cell, 8 pressure readings -> 16 tanh -> (how much, which side), f(x) - f(0) so untouched is exactly 0",
+    "geometry: heat kernel of the skin chain, 0.1 m wide, not trained; each muscle segment reads the field at its centre by linear interpolation",
+    "hand op: at the first touch the skin is filled from the object's true signed distance; after that from contact patches on the outer half (place along the arm, side, force) spread over 9 skin points; grip segment = the pressed segment with the largest field"
+   ]
+  },
+  {
+   "want": "/tentacle/segment/wrap",
+   "does": "curl_round",
+   "senses": [
+    "bend",
+    "touch",
+    "f_k",
+    "b_k",
+    "site"
+   ],
+   "acts": [
+    "muscles",
+    "b_k"
+   ],
+   "by": [
+    "cell field bend (feel.json field.bend, schooled; reads its segment's 16-point ring written from f_k by geometry 'fieldRing'): own angle, speed, sin and cos of the absolute angle, touch, 3 + 3 message numbers from the neighbours, segment length; it takes over the muscles of every segment BELOW the grip segment while something is held, the reach cell keeps those above"
+   ]
+  },
+  {
+   "want": "/tentacle/grip/site",
+   "does": "hand_over",
+   "senses": [
+    "skin",
+    "f_k",
+    "site"
+   ],
+   "acts": [
+    "site",
+    "next",
+    "old"
+   ],
+   "by": [
+    "hand op: the gripping cup follows the pressure: candidate = neighbour whose pressure wins a quarter-turn interference sum (pressure-join.mjs)",
+    "hand op 'grip wave': one-frame memory field with a cos and sin mode per cup; a request must be heard on two successive ticks (power > 0.5) and both cups must be loaded before the old cup is released; a gap or a jump of more than one cup re-acquires without a transfer"
+   ]
+  },
+  {
+   "want": "/tentacle/grip/suckers",
+   "does": "grip",
+   "senses": [
+    "site",
+    "next",
+    "old",
+    "relief"
+   ],
+   "acts": [
+    "suckers"
+   ],
+   "by": [
+    "hand op: on the outer half only the gripping cup, the requested next cup and its neighbours (not the cup just left) are on; strength 1 - relief except the incoming cup, which is full"
+   ]
+  },
+  {
+   "want": "/tentacle/self/effort",
+   "does": "want_level",
+   "senses": [
+    "muscle_feedback",
+    "side_load"
+   ],
+   "acts": [
+    "relief"
+   ],
+   "by": [
+    "hand op (declared stand-in): per joint, demand x lack of travel x resistance -> 'shortfall'",
+    "part twoway_s2 (frozen strip pair, 60 and 220 ms): short, long and change of each outer section's unmet effort and of its shear strain",
+    "hand op: effort = max over sections of unmet(short) x strain(long), sampled every 5 ticks through one more twoway_s2 pair; relief = 2.5 x its long value, 0..1"
+   ]
+  },
+  {
+   "want": "/tentacle/depth/reach",
+   "does": "turn_toward",
+   "senses": [
+    "depth_bend",
+    "tgt"
+   ],
+   "acts": [
+    "depth_muscles"
+   ],
+   "by": [
+    "hand op: Jacobian-transpose spring (9) and damping (3) on the tip's depth error, minus 0.4 x joint angle, plus the simulator's bias and joint-spring compensation; turned into an antagonist pair with 0.28 co-contraction"
+   ]
+  },
+  {
+   "want": "/tentacle/depth/yield",
+   "does": "turn_away",
+   "senses": [
+    "joint_load",
+    "depth_bend"
+   ],
+   "acts": [
+    "depth_muscles"
+   ],
+   "by": [
+    "part contact-reflex (schooled three-state table, seed 11) per depth joint: a leaky charge of the signed arm-on-arm load (filtered 0.75/0.25, dead band 0.5) fires a step of 0.28 x gain away from the push",
+    "hand op: the step counts as accepted only after 1 mrad of measured travel; relief when the load falls to 65 %; above 120 N the reflex stays out"
+   ]
+  },
+  {
+   "want": "/tentacle/twist/align",
+   "does": "turn_toward",
+   "senses": [
+    "twist",
+    "prey_at",
+    "touch",
+    "held"
+   ],
+   "acts": [
+    "twist_muscles"
+   ],
+   "by": [
+    "part sum_avg_s2 (the fly's arrow adder, frozen; gains 1.24 and 0.165 fitted, two updates per tick): at the last segment touching the held prey, the roll error between the segment's sucker side and the prey's direction -> twist command",
+    "hand op: every other twist joint is sprung back to zero (-0.7 q - 0.1 v); tension never below 0.25"
+   ]
+  }
+ ],
+ "new_verbs": [
+  {
+   "verb": "sequence",
+   "meaning": "step through named stages (wait, reach, carry, eat) on events and timers"
+  },
+  {
+   "verb": "mirror",
+   "meaning": "decide which of two mirror-image copies of the same part to run, and flip its inputs and outputs"
+  },
+  {
+   "verb": "re_anchor",
+   "meaning": "let a muscle pair's rest angle creep after its joint so the joint has no preferred direction"
+  },
+  {
+   "verb": "reach",
+   "meaning": "each segment sets its own muscles from the tip-to-target error seen in its own frame, so the chain puts its free end on a point"
+  },
+  {
+   "verb": "curl_round",
+   "meaning": "bend the part of the arm beyond a touch towards the touched side to wrap what is there"
+  },
+  {
+   "verb": "hand_over",
+   "meaning": "move the place that grips from one cup to its neighbour without ever letting go"
+  },
+  {
+   "verb": "grip",
+   "meaning": "switch adhesion on where the thing is held"
+  }
+ ],
+ "not_on_card": [
+  "held: which object the arm holds, and which object touches which segment (the simulator names the object; the card's touch has only force)",
+  "job: the prey this arm has claimed",
+  "stage and its tick counters (wait/reach/mouth/eat, grip-lost count, carry time)",
+  "tgt: the working target; and the prey's velocity and depth (the card's prey_at mentions them but an arrow of 2 cannot hold them)",
+  "tip position, segment headings and the Jacobian: world-frame pose read from the simulator, not computed from bend",
+  "refl (mirror flag) and qref (root rest angle)",
+  "m_k, b_k: the reach cell's and the bend cell's neighbour messages",
+  "f_k, site/next/old, the grip-wave field: the touch field and the moving grip's memory",
+  "muscle_feedback: last activations, actuator torque and the constraint load on each joint; relief (fatigue level)",
+  "the object's true signed-distance shape, used once to fill the skin at first touch",
+  "the simulator's gravity/bias and joint-spring terms used by the depth drive"
+ ],
+ "not_lines": "no clock, no travelling wave, no vigour; no eye (prey position is given). Capsule shear (the cross-section giving way) and the fish's fear and struggle are body and world, not brain. Not run by the page: the imagination planner (policies imagine/selfish/central), the hand Jacobian controller for the in-plane muscles (brain 'hand'), the mirrored-copy blend (w = 0), the older touch GRU + port/field heads (touch 'feel'), shear joints, the walk/tentcontact.py contact-school cells (makeContact) and walk/tentskin.py's GRU skin. The page also draws; nothing in the drawing feeds back."
+}

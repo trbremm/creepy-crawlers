@@ -21,7 +21,25 @@ For `NEXT` alone or a leading `NEXT:`, follow [NEXT](NEXT.md) to continue the cu
 
 For `ADINFINITUM` alone or a leading `ADINFINITUM:`, follow the [owner message rules](AGENTS.md) and [ADINFINITUM](ADINFINITUM.md) to stay on one line until completion, an owner limit or a roadblock.
 
+
+by default. Check the local hive, genome and volumetric path through to
+the body. Keep behavior scores separate from evidence of that path.
+
+For `ADINFINITUM` alone or a leading `ADINFINITUM:`, follow the [owner message rules](AGENTS.md) and [ADINFINITUM](ADINFINITUM.md) to stay on one line until completion, an owner limit or a roadblock.
+
+@AGENTS.md
+
+For `NEWS` alone or a leading `NEWS:`, follow [NEWS](NEWS.md) for a read-only update on recent findings and ongoing work.
+
+For `NEXT` alone or a leading `NEXT:`, follow [NEXT](NEXT.md) to continue the current thread or choose one useful project action.
+
+For `PROMOTE` alone or a leading `PROMOTE:`, follow the same [owner message rules](AGENTS.md) and [editorial workflow](PROMOTE.md).
+
+**Before designing or training a volume, read [How to develop a new volume](DEVELOP_VOLUMES.md).** It covers choosing the shape and topology, testing both with controls, and reusing the extrapolation school's findings.
+
 This folder continues a long research thread (claude.ai project "Moire AI research"). The owner's stubborn idea is that emergent, regular, multiscale patterns (like moiré) can be turned into tools for machine learning. It has since grown into **volumetric networks**: neurons laid out in space, wired only to their neighbours, with structure (clusters, modules) that can be seen, cut and combined.
+
+Read the [original research summary](MOIRE_HISTORY.txt) for the experiments behind that idea. The [specialist coordinator](SPECIALIST_COORDINATOR.md) and [hive backlog](agent_shelf/BACKLOG.md) turn the question of what survives a change of scale into comparisons we can run.
 
 The owner wants to understand and *see* the complexity, not ship a product. Explain results plainly and be honest about what fails. Report results with numbers and how many runs/seeds they rest on. Single-seed results have misled us before.
 
@@ -43,9 +61,11 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Where to find things
 
+- **`LESSONS.md`** and **`python lookup.py <words>`**: what the project already learned, one line each with evidence, and one search over lessons, shelf, datasheets, schools, pool and log. **Run it before you design, wire or tune** ([AGENTS.md](AGENTS.md#before-you-build-look-up-then-say-what-you-reused-owner-2026-12-13)).
 - **`ROADMAP.md`**: the goal, the decisions in force, every line of work with its status, and links to every plan. **Start here.**
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
 - **`log/`**: every run with its numbers. `log/<day>/` holds one file per entry (from 2026-12-08), `log/<day>.md` one file per earlier day; `python log/show.py` gives the index. `LOG.md` is only a pointer now. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
+- **`debt/`**: the channel between the agents working here (any model): research debt, technical debt and the **verification pool** of leads waiting for an independent verdict (`debt/pool/README.md`, AGENTS.md). Run `python debt/show.py` at the start of every session.
 - **`REVIEWER.md`** and **`BACKLOG.md`**: the current reviewer role and the queue for replacing handwritten parts. **`REVIEW.md`** and **`review/<day>.md`** contain historical review notes.
 - **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page is a grid of buttons, one per page; the method is in `docs/method/`, the day-by-day journal in `docs/journal/`, the chapter-form history in `docs/notes/`.
 
@@ -60,6 +80,12 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
   - Plans: `walk/PLAN_flight.md`, `walk/DESIGN_tentacle.md`.
 - **`fly/`**: the flying fruit fly (12-09): the arrow-adder school (`sumcell.py`) and the flight board (`fly.py`: eyes, halteres, ocelli, wing hinge; 5 adders). World from `walk/flight.py`. Toy in `docs/fly/`.
 - **`spider/`**: the web spinner (orb web from shelf eye + steer and the KEEP school); plan `spider/PLAN.md`, toy `docs/spider/`.
+- **`sphero/`**: BOLT, the simulated twin of the Sphero BOLT and SPRK+ (sound map, light memory, recall, motor energy) and the Bluetooth host for the real robots; toy `docs/bolt/` (the featured toy). No result has been checked on a real robot yet (`debt/research/2026-12-12-bolt-real-floor-trials.md`).
+- **`pillbug/`**: the fourteen-legged walker that curls up to roll; plan `pillbug/PLAN.md`, toy `docs/pillbug/`.
+- **`volumes/`**: the volume compiler (descriptors built and verified into artifacts, Godot export; README Quickstart, `volumes/README.md`).
+- **`library/`**: shelf code shared by the creatures (field parts, density schools, bend steering, reversing, antennae, calibration, energy).
+- **`memory/`, `neurons/`, `decide/`, `vision/`, `water/`, `hopper/`, `biped/`, `bug/`, `energy/`, `tm/`**: memory rings and reflexes, typed neurons and plastic links, action selection, eye-ring schools, water creatures, the grasshopper, the human biped, the millipede of trained parts, energy budgets, Turing machines. Each has its line in `ROADMAP.md` and a page under `docs/`.
+- **`agent_shelf/routing/`**: the "hive", routing questions between small local language models (ROADMAP 3h). **`rationality/`**: a deferred backlog only.
 - **`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`**: cognition schools (rhythm, pitch, same-or-different, permanence, extrapolation, orientation, small-world, folding), each with `PREDICTIONS.md` and `RESULTS.md` where written.
 - **`ca/`**: Game of Life volumes (no longer a target, 2026-12-08).
   - `ca.py`: the shared-rule volume (594 weights) and training for Life, HighLife, Day & Night, Seeds.
@@ -111,10 +137,12 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Working agreement: the site (owner, 2026-12-08)
 
+- When a toy is pushed, include its runnable page and assets under `docs/`. Verify the live GitHub Pages route and the assets it loads after deployment.
 - **Update the site after every good result or interesting failure.** In the same PR as the result:
   - add a line to that day in `docs/journal/index.html` (newest day first; ✓ worked, ✗ failed and taught something, ~ partly; say how many runs it rests on; link the page it belongs to);
   - update the page the result belongs to (its numbers, claims table or schematic), or add a page if it deserves one;
-  - a new page gets a button with a small schematic on the landing page (`docs/index.html`) and the Home button (copy it from any sub-page).
+  - a new page is registered in `docs/pages.json` (level, rank, plain blurb, schematic in `docs/style/cards/`), then `python docs/tools/site.py build` regenerates the landing buttons; never edit them in `index.html` by hand.
+- **One look, one guide (2026-12-13):** [docs/style/SITE.md](docs/style/SITE.md). Every page loads `style/site.css` (after its own style) and `style/site.js` (top bar, level, "More" row); start new pages from `docs/style/templates/`. Pages are written for a general reader at their level (creature, part, inside a volume); only method, schools, journal, notes and labs are elaborate. CI (`repo-checks`) runs `python docs/tools/site.py check`.
 - **Keep the animated or interactive part independent of the scrolling text and controls.** On a page with a canvas, animation or other live view, that view must stay in sight while the reader scrolls: lay it out as a sticky column beside the text on wide screens, and load `docs/style/pin.js` (`<script src="../style/pin.js" data-pin="#yourCanvas"></script>`), which moves it to a floating corner pane once the reader scrolls past it. Full-screen demos (`critters/`, `tentacle/`) do it by keeping the stage fixed and scrolling only the panel below.
 
 ## Working agreement: the owner's drawing style (owner, 2026-12-09: "All toys should have my drawing style")
@@ -128,6 +156,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **Every new part is trained with density-averaged links.** What a point hears is divided by the point density (the expected neighbour weight), not summed raw. Use `library/density.py`'s `DenseStrip` with `norm=True` (or the same division in `port.Strip`, `vol.Ribbon`, `wave2` once they get it).
 - **Schools vary the density.** Each batch samples a different density (½× to 3× points, copies jittered about 0.05), as `library/density_school.py` does, so a part learns a rule over a field rather than 16 tuned points.
 - **Test every new part at other densities** (½×, 2×, 3×, with jitter) and put the result on its datasheet in `PARTS.md`.
+- **The density line is checked** (2026-12-12): every ready part needs a `density` block in its JSON or an entry in `library/density_registry.json`, and every PARTS.md reference row a **Density:** sentence. `python library/density_status.py` prints the table; `--check` runs in CI. 16-point parts lose neurons at ½× even with even rings; field parts (`library/fieldpart.py`) hold it.
 - Parts already on the shelf: all field-port parts were retrained with the rule on 12-08 (LOG 17:32). Averaged relay, body wave and number-to-angle replaced the old ones. Seek, angle, wave invert and leg kept their old (summed) parts, because the averaged versions were less precise (seek's cost a third of the bug's food). Cells may need another recipe (see ROADMAP).
 
 ## Working agreement: lab notebook
@@ -146,6 +175,8 @@ For [open exploration](AGENTS.md#leave-room-to-play), a short entry is enough. P
 - Keep raw results as files (JSON or text) under `results/` or next to the script, not only in the chat. Never overwrite earlier result files; add a suffix instead.
 - Use at least three independent training seeds per learned arm and count early failures. For frozen probes, identify the checkpoints and count placements, worlds and repeated readings separately. State which cases selected the model and which tested it.
 - **Before a deliberate test**, log the design and predictions, then compare against them plainly when the results are in. For play, use the short entry above.
+
+- **Before running:** write the design and predictions as a log entry, then compare against them, plainly, when the results are in.
 - **Log stamps come from the clock:** let `log/new.py` stamp the entry (or run `date` in a separate call first if you write a heading by hand). Earlier sessions stamped ahead of the clock.
-- **One shared `main` branch:** other sessions push to it. Fetch and merge before pushing; never force-push, rebase or amend. Stage your own files by name, and leave other sessions' untracked files alone unless the owner asks.
+- **One shared `main` branch:** other sessions merge into it, only through pull requests whose required checks pass ([merge gate](AGENTS.md#merge-gate-on-main-owner-2026-12-12)). Fetch and merge before pushing; never force-push, rebase or amend. Stage your own files by name, and leave other sessions' untracked files alone unless the owner asks.
 - **Plans:** each plan is its own file next to its code, listed in `ROADMAP.md`. Mark a plan's status there when it starts, finishes or is dropped.

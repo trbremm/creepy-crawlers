@@ -38,22 +38,15 @@ with sync_playwright() as pw:
         assert page.evaluate('line.sites.length===0')
         page.click('#listen')
         assert page.evaluate('read.answer') == 'again'
-        assert '0.441' in page.inner_text('#verdict')
+        assert '0.362' in page.inner_text('#verdict')
         page.locator('#gain').press('Home')
         assert page.evaluate('read.answer') is None
-        assert '0.012' in page.inner_text('#verdict')
+        assert '0.009' in page.inner_text('#verdict')
         page.select_option('#scene','13217007')
         assert '3 physical' in page.inner_text('#verdict')
         assert page.evaluate("read.answer==='stop' && !world.parked")
         if len(sys.argv)>1:
             page.locator('#stage').screenshot(path=sys.argv[1]+'weak'+str(width)+'.png')
-        # Preserve the frozen ear's original two numerical checks separately.
-        page.reload()
-        page.evaluate("""() => { HyperBench.volume = (_,h) => new Float64Array(h.length) }""")
-        page.click('#listen')
-        assert '0.362' in page.inner_text('#verdict')
-        page.locator('#gain').press('Home')
-        assert '0.009' in page.inner_text('#verdict')
         assert not errors, errors
         page.close()
     browser.close()

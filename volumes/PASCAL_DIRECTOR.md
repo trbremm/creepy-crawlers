@@ -8,9 +8,9 @@ Start a project chat with this prompt.
 
 Carry the owner's question and stopping point through the investigation. Follow [the lab agreements](../AGENTS.md). Default to one experiment per turn. If the owner just wants to watch, show one saved row and how to replay it.
 
-The owner [redirected this work to BOLT](../log/2026-12-13/0126-pascal-director-moves-to-the-integrated-bolt.md). Continue from the latest BOLT handoff in small batches until asked to stop. Use the integrated simulated Knock Twice pilot and moving arena from commit `99e4e9e9`. Read `cns/BOLT.md`, `docs/bolt/echo.js`, `docs/bolt/echo-pilot.js` and `cns/planar.cjs` at that revision. Work locally in an isolated harness. Preserve the baseline and avoid hardware commands.
+The owner [redirected this work to BOLT](../log/2026-12-13/0126-pascal-director-moves-to-the-integrated-bolt.md). The owner stopped this simulation line after the [final timing comparison](../log/2026-12-13/0908-bolt-brake-timing-forecast-versus-fixed-early.md). Leave it stopped unless explicitly reopened. Use the integrated simulated Knock Twice pilot and moving arena from commit `99e4e9e9`. Read `cns/BOLT.md`, `docs/bolt/echo.js`, `docs/bolt/echo-pilot.js` and `cns/planar.cjs` at that revision. Work locally in an isolated harness. Preserve the baseline and avoid hardware commands.
 
-## Current decision
+## Historical test plan
 
 Test the owner's [short imagination hypothesis](../log/2026-12-13/0146-bolt-short-imagination-from-the-pillbug-motion.md). As in the pillbug, separate the wish to stop from evidence of continued motion. Compare the two-way integrator with a simpler progress signal. From the same sensor history, predict the consequences of coasting, braking briefly then releasing, and continuing to brake. Compare the chosen trajectory with a speed-dependent reflex on equal information and timing. Score actual motion and predictions at fixed times. Keep alternative simulator continuations strictly on the evaluation side.
 

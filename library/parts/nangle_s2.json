@@ -37,5 +37,28 @@
  "minutes": 7.5,
  "log": "LOG 2026-12-08 10:34 (design)",
  "version": "v1",
- "superseded": "nangle_avg3x_s2"
+ "superseded": "nangle_avg3x_s2",
+ "density": {
+  "verdict": "superseded",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": false,
+   "3": false
+  },
+  "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+  "seeds": "5 parts x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".11-.75",
+   "1": ".03-.04",
+   "2": ".06-.18",
+   "3": ".06-.10"
+  },
+  "fix": "replaced by nangle_avg3x_s2 (12-08)",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

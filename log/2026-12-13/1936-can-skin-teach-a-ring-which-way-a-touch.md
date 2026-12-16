@@ -15,3 +15,5 @@ Intact -0.00077, nearest four -0.00204, random four -0.01140, simultaneous -0.00
 Manager decision: stop here. Order can shape propagation before named taps given an imposed timing rule, receptor coupling, candidate geometry and pruning budget. The one-step lag matches the sweep stride. Neither usefulness nor the origin of the rule is established. Next question: would selection favour that timing window if a reflex had to protect the next patch under variable speeds?
 
 Manager also coordinated, two advisers and Treasurer. About 3 minutes elapsed including review, 0.62 and 0.92 s for probes plus a verification replay. Token use unavailable. Unmatched, no credit. Outstanding workflow costs 2,614,784 cached, 38,057 uncached and 12,612 output tokens, none cleared.
+
+Integration note. Exploratory lead. Reused the local skin response and budding primitives where applicable. L33 and L36 guided the seed and control checks before publication.

@@ -1,6 +1,8 @@
 # What did the reader hear?
 
-Open [Context.html](Context.html) locally. The first example asks for B with A=1, B=1 and C=0. Press **Reverse**. The answers in the two earlier demonstrations exchange places. The current question stays unchanged and the forced answer flips. Press **Reset** to remove the history, or move one zero across seven examples. All rows come from saved forward passes. The menu exposes only histories we measured.
+Open [Context.html](Context.html) locally or [try the published replay](https://trbremm.github.io/creepy-crawlers/hive/). The first example asks for B with A=1, B=1 and C=0. Press **Reverse**. The answers in the two earlier demonstrations exchange places. The current question stays unchanged and the forced answer flips. Press **Reset** to remove the history, or move one zero across seven examples. All rows come from saved forward passes. The menu exposes only histories we measured.
+
+The [hive backlog](../BACKLOG.md) lists the controls to run next and the claims this replay leaves open.
 
 ## What survived
 
@@ -33,7 +35,7 @@ python -B -m unittest test_information
 python -B view.py
 ~~~
 
-For fresh inference use the existing [dish](../dish/README.md) environment, local SmolLM2-135M and Qwen3 1.7B Q8. Use a separate copy of the experiment scripts under agent_shelf with no run directories to preserve evidence. In that copy save the score output as report.json before running controls. Volume replay additionally uses the repository's PyTorch and frozen fly parts. All model calls are local. Runs can overlap in time, so do not compare latency.
+For fresh inference use the existing [dish setup](../dish/setup_dish.py) for the Windows environment with PyTorch, local SmolLM2-135M and Qwen3 1.7B Q8. Use a separate copy of the experiment scripts under agent_shelf with no run directories to preserve evidence. In that copy save the score output as report.json before running controls. Volume replay additionally uses the repository's PyTorch and frozen fly parts. All model calls are local. Runs can overlap in time, so do not compare latency.
 
 ~~~powershell
 $py = "../dish/.venv/Scripts/python.exe"

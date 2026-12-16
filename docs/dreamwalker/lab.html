@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="../style/cards/dreamwalker.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamwalker · What changes when it forgets?</title>
+<link rel="stylesheet" href="../ouroboros/bench.css">
+<style>
+#plate canvas{width:100%;display:block;cursor:pointer}
+#bench .cc-stage{position:sticky;top:60px;align-self:start}
+#bench input[type=range]{width:100%;accent-color:#744222}
+#bench button{cursor:pointer} #bench .cc-row{flex-wrap:wrap}
+#bench pre{font-size:.94rem} #bench [hidden]{display:none}
+@media(max-width:850px){#bench .cc-stage{position:static}}
+</style>
+<link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
+</head><body><main id="bench">
+<p class="cc-kicker">Dreamwalker · Intervention lab</p>
+<h1 class="cc-title">What changes when it forgets?</h1>
+<p class="cc-lede">Hold the stored lamp dark. Watch the two rows of flags, then restore the memory.</p>
+<div class="cc-toy"><div class="cc-stage">
+<div id="plate"><canvas id="ring" width="800" height="510" aria-label="Lamp, stored sample, flag and retry. Select a column to rewind."></canvas></div>
+<input id="time" type="range" min="1" value="2" aria-label="Inspect step">
+<div class="cc-row"><button class="cc-btn" id="play">Play</button><button class="cc-btn" id="back">Back</button><button class="cc-btn" id="step">Step</button><button class="cc-btn" id="start">Rewind</button></div>
+<output id="caption" aria-live="polite"></output></div>
+<aside class="cc-side">
+<h2>Send the next lamp</h2>
+<p>Choose a guess, then add a light or a dark beat. The trail follows your new path from the selected step.</p>
+<label>My guess <select id="guess"><option value="">Just watch</option><option value="1">Ring</option><option value="0">Quiet</option></select></label>
+<div class="cc-row"><button class="cc-btn" id="lit">Light</button><button class="cc-btn" id="dark">Dark</button></div>
+<p id="verdict"></p>
+<section><h2>One change</h2><label>Watch <select id="brain"><option value="1">Q · Ouroboros</option><option value="0">P · level alarm</option></select></label>
+<label><input type="checkbox" id="cut"> Hold storage at zero throughout</label>
+<p id="compare"></p></section>
+<section><h2>Follow a thread</h2>
+<label>Ask <select id="ask"><option>Why here?</option><option>Where is the memory?</option><option>What did the host do?</option><option>What could disprove it?</option></select></label>
+<label>Depth <select id="level"><option>Simply</option><option>Mechanism</option><option>Evidence</option><option>Mathematics</option><option>Implementation</option></select></label>
+<output id="answer"></output><pre id="detail"></pre></section>
+<p>Click a trail column to visit it. Rings around beads mark a one. Threads above show the wiring. The lower trail shows executed values.</p>
+<a href="./">Return to the lamp</a>
+</aside></div>
+<section id="nursery">
+<h2>Which turn lit the nursery?</h2>
+<p>Two simulated rooms, the same turns. A 0 means left and a 1 means right. In each room, try 00 and 11. Then reverse direction. Which turn predicts a brighter lamp?</p>
+<label>Room <select id="room"><option>Amber</option><option>Birch</option></select></label>
+<div class="cc-row" id="turns"></div>
+<p id="samples"></p><output id="finding" aria-live="polite"></output>
+<p>Each button reveals a recorded pair from a cold start. Dreamwalker tests all 16 rules for the two turns. A rise above five lux counts as brightening. Repeating a pair reveals the same reading.</p>
+<details><summary>What happened when the forecast changed?</summary>
+<p>In a separate run on continuous trails, the delayed room rewarded using the previous turn. Over eight more steps per seed the average error fell from 15.05 to 4.66 lux. Always offering the delay tied that score. It also offered a change in flat light, where error rose slightly. The experimenter supplied the two forecast options and the switch test.</p></details>
+</section>
+<h2>Other minds · recorded evidence</h2><select id="subject"><option>FrankenBOLT</option><option>Smol graft</option><option>Dreamwalker</option></select><p id="story"></p><details><summary>Inspect the record</summary><pre id="trace"></pre></details>
+</main><script src="../style/pyro.js"></script><script type="module" src="view.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script><script type="module" src="nursery.js"></script></body></html>

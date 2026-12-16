@@ -25,14 +25,11 @@ with sync_playwright() as p:
     assert page.evaluate("focus.cells.every(c=>c.links.length===2)")
     print(page.inner_text("#stats"))
     page.screenshot(path=str(Path.home()/"AppData/Local/Temp/tide-screen.png"))
-    # Generation 16 is a frozen population. Compare the same seed without the skin.
-    page.evaluate("window.skin=window.HyperBench;window.HyperBench=undefined")
     page.click("#reset")
     for i in range(16):
         page.click("#next")
     data=json.loads((root/"volumes/results/tide85.json").read_text())
     assert page.evaluate("pop")==data[1]["pop"]
-    page.evaluate("window.HyperBench=window.skin")
     page.set_viewport_size({"width":390,"height":800})
     assert page.evaluate("document.documentElement.scrollWidth<=390")
     page.click("#pause")

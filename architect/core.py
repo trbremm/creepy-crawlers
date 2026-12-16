@@ -19,7 +19,7 @@ def read(path):
 
 
 def digest(data):
-    return hashlib.sha256(data).hexdigest()
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
 def git(*args):

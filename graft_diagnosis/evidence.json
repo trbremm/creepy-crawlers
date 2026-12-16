@@ -1,0 +1,283 @@
+{
+  "matches_intact": {
+    "11": {
+      "intact": 512,
+      "inner": 0,
+      "outer": 0,
+      "both": 96
+    },
+    "29": {
+      "intact": 512,
+      "inner": 0,
+      "outer": 0,
+      "both": 32
+    },
+    "47": {
+      "intact": 512,
+      "inner": 0,
+      "outer": 0,
+      "both": 64
+    }
+  },
+  "restored_matches_per_seed_per_shift": 512,
+  "known_seed": {
+    "separating_singles": 164,
+    "indices": [
+      36
+    ],
+    "prompts": [
+      "fern gold blue red"
+    ],
+    "tests": {
+      "11": {
+        "intact": [
+          "ivy",
+          "intact"
+        ],
+        "inner": [
+          "moss",
+          "inner"
+        ],
+        "outer": [
+          "pine",
+          "outer"
+        ],
+        "both": [
+          "fern",
+          "both"
+        ],
+        "restored": [
+          "ivy",
+          "intact"
+        ],
+        "inner+2": [
+          "fern",
+          "both"
+        ],
+        "outer+2": [
+          "moss",
+          "inner"
+        ]
+      },
+      "29": {
+        "intact": [
+          "pine",
+          "intact"
+        ],
+        "inner": [
+          "ivy",
+          "inner"
+        ],
+        "outer": [
+          "reed",
+          "outer"
+        ],
+        "both": [
+          "oak",
+          "both"
+        ],
+        "restored": [
+          "pine",
+          "intact"
+        ],
+        "inner+2": [
+          "moss",
+          "unknown"
+        ],
+        "outer+2": [
+          "moss",
+          "unknown"
+        ]
+      },
+      "47": {
+        "intact": [
+          "moss",
+          "intact"
+        ],
+        "inner": [
+          "elm",
+          "inner"
+        ],
+        "outer": [
+          "oak",
+          "outer"
+        ],
+        "both": [
+          "reed",
+          "both"
+        ],
+        "restored": [
+          "moss",
+          "intact"
+        ],
+        "inner+2": [
+          "ivy",
+          "unknown"
+        ],
+        "outer+2": [
+          "fern",
+          "unknown"
+        ]
+      }
+    },
+    "first_prompt_signatures": {
+      "moss": [
+        "intact"
+      ],
+      "reed": [
+        "inner"
+      ],
+      "fern": [
+        "both",
+        "outer"
+      ],
+      "ivy": [
+        "both"
+      ],
+      "oak": [
+        "intact"
+      ],
+      "ash": [
+        "inner",
+        "outer"
+      ],
+      "pine": [
+        "both",
+        "outer"
+      ],
+      "elm": [
+        "inner"
+      ]
+    }
+  },
+  "hidden_seed": {
+    "separating_singles": 1,
+    "indices": [
+      437
+    ],
+    "prompts": [
+      "elm green blue blue"
+    ],
+    "tests": {
+      "11": {
+        "intact": [
+          "ash",
+          "intact"
+        ],
+        "inner": [
+          "pine",
+          "inner"
+        ],
+        "outer": [
+          "reed",
+          "outer"
+        ],
+        "both": [
+          "ivy",
+          "both"
+        ],
+        "restored": [
+          "ash",
+          "intact"
+        ],
+        "inner+2": [
+          "reed",
+          "outer"
+        ],
+        "outer+2": [
+          "oak",
+          "outer"
+        ]
+      },
+      "29": {
+        "intact": [
+          "ash",
+          "intact"
+        ],
+        "inner": [
+          "pine",
+          "inner"
+        ],
+        "outer": [
+          "reed",
+          "outer"
+        ],
+        "both": [
+          "ivy",
+          "both"
+        ],
+        "restored": [
+          "ash",
+          "intact"
+        ],
+        "inner+2": [
+          "oak",
+          "outer"
+        ],
+        "outer+2": [
+          "fern",
+          "unknown"
+        ]
+      },
+      "47": {
+        "intact": [
+          "elm",
+          "intact"
+        ],
+        "inner": [
+          "pine",
+          "inner"
+        ],
+        "outer": [
+          "oak",
+          "outer"
+        ],
+        "both": [
+          "moss",
+          "both"
+        ],
+        "restored": [
+          "elm",
+          "intact"
+        ],
+        "inner+2": [
+          "ash",
+          "intact"
+        ],
+        "outer+2": [
+          "fern",
+          "unknown"
+        ]
+      }
+    },
+    "first_prompt_signatures": {
+      "moss": [
+        "intact"
+      ],
+      "reed": [
+        "inner"
+      ],
+      "fern": [
+        "both",
+        "outer"
+      ],
+      "ivy": [
+        "both"
+      ],
+      "oak": [
+        "intact"
+      ],
+      "ash": [
+        "inner",
+        "outer"
+      ],
+      "pine": [
+        "both",
+        "outer"
+      ],
+      "elm": [
+        "inner"
+      ]
+    }
+  }
+}

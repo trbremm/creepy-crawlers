@@ -7,13 +7,14 @@ import math
 from pathlib import Path
 from queue import Empty, Full, Queue
 import subprocess
-from threading import Thread
-import time
 import sys
-
+from threading import Lock, Thread
+import time
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sphero.power import check_sample, inspect_power, watch_power
+
+
 
 
 PERIOD_MS = 100
@@ -110,6 +111,51 @@ def connected(toy):
         ToyUtil.set_locator_flags(toy, False)
         ToyUtil.reset_locator(toy)
         yield toy
+
+
+def listen(body, args, trace):
+    """Keep accelerometer bursts separate from the motion controller's one-frame queue."""
+    packets = Queue()
+    lock = Lock()
+
+    def receive(raw):
+        # The SDK dispatches callbacks on separate threads. Timestamp and enqueue
+        # together so recorded intervals describe delivery order on the host.
+        with lock:
+            packets.put_nowait((time.monotonic(), raw))
+
+    with body as toy:
+        toy.wake()
+        sensors = toy.sensor_control
+        sensors.set_interval(args.interval_ms)
+        sensors.add_sensor_data_listener(receive)
+        frame = 0
+        announced = False
+        try:
+            sensors.enable("accelerometer")
+            deadline = time.monotonic() + args.seconds
+            while True:
+                try:
+                    received, raw = packets.get(timeout=max(0, deadline - time.monotonic()))
+                except Empty:
+                    break
+                if received > deadline:
+                    break
+                if frame == 0:
+                    first_sample = received
+                    print("Receiving accelerometer samples. Keep still.", file=sys.stderr, flush=True)
+                elif not announced and received - first_sample >= 1.5:
+                    print("Quiet lead-in complete.", file=sys.stderr, flush=True)
+                    announced = True
+                xyz = {axis: raw["accelerometer"][axis] for axis in "xyz"}
+                emit(trace, dict(event="sample", frame=frame, host_t=received,
+                                 raw=dict(accelerometer=xyz)))
+                frame += 1
+        finally:
+            sensors.disable("accelerometer")
+            sensors.remove_sensor_data_listener(receive)
+        if not frame:
+            raise TimeoutError("No accelerometer samples received during listening")
 
 
 def motor_pair(request, limit):
@@ -263,10 +309,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="mode", required=True)
     commands.add_parser("scan", help="List nearby supported robots without connecting")
-    for mode in ("observe", "pulse", "controller", "deploy"):
+    for mode in ("listen", "observe", "pulse", "controller", "deploy"):
         sub = commands.add_parser(mode)
         sub.add_argument("--address", required=True, help="Exact address printed by scan")
         sub.add_argument("--out", required=True, type=Path, help="New JSON Lines recording")
+        if mode == "listen":
+            sub.add_argument("--seconds", type=bounded(0.5, 120), default=30.0)
+            sub.add_argument("--interval-ms", type=int, default=20, choices=range(10, 101),
+                             metavar="MS", help="Requested BOLT accelerometer interval (10 to 100 ms)")
+            continue
         sub.add_argument("--seconds", type=bounded(0.5, 5), default=2.0)
         if mode != "deploy":
             sub.add_argument("--heading-zero", type=bounded(0, 359), default=0.0,
@@ -274,11 +325,14 @@ def main():
         if mode in ("pulse", "controller", "deploy"):
             sub.add_argument("--arm", action="store_true", required=True, help="Enable motor commands")
         if mode == "pulse":
-            sub.add_argument("--pulse-ms", type=int, choices=(100, 200, 300), default=300)
-            sub.add_argument("--pulse-units", type=int, choices=range(1, MAX_MOTOR + 1),
-                             default=20, metavar=f"1..{MAX_MOTOR}", help="Calibration drive units")
             sub.add_argument("--bearing", type=bounded(-180, 180), default=0.0,
                              help="Pulse direction in arena degrees, positive to the left")
+            sub.add_argument("--units", "--pulse-units", type=int, default=20, choices=range(1, MAX_MOTOR + 1),
+                             metavar=f"1..{MAX_MOTOR}", help="Motor units of the push (default 20)")
+            duration = sub.add_mutually_exclusive_group()
+            duration.add_argument("--pulse-ms", type=int, choices=(100, 200, 300))
+            duration.add_argument("--pulse-seconds", type=bounded(0.1, 1.5), default=0.3,
+                             help="Length of the push; the rest of --seconds records the stop")
         if mode == "deploy":
             sub.add_argument("module", help="BOLT controller returning signed left and right motor units")
             sub.add_argument("--motor-limit", type=int, default=MAX_MOTOR, metavar="1..255")
@@ -287,6 +341,8 @@ def main():
             sub.add_argument("--gain", required=True, type=bounded(1, 10000),
                              help="Calibrated motor units per metre/second")
     args = parser.parse_args()
+    if getattr(args, "pulse_ms", None) is not None:
+        args.pulse_seconds = args.pulse_ms / 1000
     if args.mode == "deploy" and not 1 <= args.motor_limit <= 255:
         parser.error("Expected motor limit in 1..255")
 
@@ -307,12 +363,20 @@ def main():
     toy = matches[0]
     if args.mode == "deploy" and not isinstance(toy, BOLT):
         parser.error("Direct deployment requires BOLT")
+    if args.mode == "listen":
+        if not isinstance(toy, BOLT):
+            parser.error("The listen mode requires a BOLT")
+        with args.out.open("x", encoding="utf-8") as trace:
+            emit(trace, dict(event="session", format=1, mode="listen", model=toy.toy_type.display_name,
+                             sensors=["accelerometer"], period_ms=args.interval_ms, seconds=args.seconds))
+            listen(toy, args, trace)
+        return
     context = nullcontext(None)
     if args.mode == "pulse":
         args.gain = 200
 
         def pulse(sample, frame):
-            return dict(speed=args.pulse_units / args.gain if 0.3 <= sample["t"] < (300 + args.pulse_ms)/1000 else 0.0,
+            return dict(speed=args.units / args.gain if 0.3 <= sample["t"] < 0.3 + args.pulse_seconds else 0.0,
                         heading=math.radians(args.bearing))
 
         context = nullcontext(pulse)
@@ -324,7 +388,8 @@ def main():
                          period_ms=PERIOD_MS, heading_zero=getattr(args, "heading_zero", None),
                          motor_limit=getattr(args, "motor_limit", None),
                          gain=getattr(args, "gain", None), controller=getattr(args, "module", None),
-                         bearing=getattr(args, "bearing", None)))
+                         bearing=getattr(args, "bearing", None), units=getattr(args, "units", None),
+                         pulse_seconds=getattr(args, "pulse_seconds", None)))
         try:
             run_body(connected(toy), args, trace, step)
         except BaseException as exc:

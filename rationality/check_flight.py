@@ -1,10 +1,14 @@
 """Exercise the actual toy entry points, locally and served, in Chrome."""
+import argparse
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--base-url', help='Published site root to check instead of the local routes')
+base = parser.parse_args().base_url
 root = Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -14,12 +18,16 @@ Thread(target=server.serve_forever,daemon=True).start()
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='chrome',headless=True)
-        for width, url in [(1280,(root/'rationality/morning.html').as_uri()),
-                           (390,f'http://127.0.0.1:{server.server_port}/fly/rhythm.html')]:
+        routes = [(1280,(root/'rationality/morning.html').as_uri()),
+                           (390,f'http://127.0.0.1:{server.server_port}/fly/rhythm.html')]
+        if base:
+            routes = [(w, base.rstrip('/') + '/fly/rhythm.html') for w in (1280, 390)]
+        for width, url in routes:
             page = browser.new_page(viewport=dict(width=width,height=840),has_touch=width<500)
             errors = []
             page.on('pageerror',lambda e: errors.append(str(e)))
-            page.set_default_timeout(12000)
+            page.on('response', lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
+            page.set_default_timeout(30000 if base else 12000)
             # Retain a handle to the same simulation the UI creates.
             page.add_init_script("""Object.defineProperty(window,'makeLampFlight',{
               set(fn){window.createToy=fn},get(){return ()=>window.live=window.createToy()}

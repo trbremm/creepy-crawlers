@@ -99,6 +99,14 @@ function validate(settings, start, velocity, target) {
   }
 }
 
+export function freeRollVelocity(velocity, command, config, surfaceDrag = 0, surfaceAcceleration = [0, 0]) {
+  const desired = scale(direction(command.heading), clamp(command.speed, 0, config.maxSpeed));
+  const drive = sub(scale(sub(desired, velocity), 1 / config.motorTau), scale(velocity, config.rollingDrag + surfaceDrag));
+  const magnitude = length(drive);
+  const applied = magnitude > config.traction ? scale(drive, config.traction / magnitude) : drive;
+  return add(velocity, scale(add(applied, surfaceAcceleration), config.dt));
+}
+
 export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
                              velocity = [0, 0], target = null, stones = [] } = {}) {
   const config = { ...DEFAULT, ...parameters };
@@ -151,12 +159,7 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     }
     if (!finitePair(surfaceAcceleration)) throw new TypeError('Expected finite surface acceleration');
     command = { speed: clamp(next.speed, 0, config.maxSpeed), heading: next.heading };
-    const desired = scale(direction(command.heading), command.speed);
-    const drive = sub(scale(sub(desired, robot.velocity), 1 / config.motorTau),
-                      scale(robot.velocity, config.rollingDrag + surfaceDrag));
-    const max = length(drive);
-    const applied = max > config.traction ? scale(drive, config.traction / max) : drive;
-    robot.velocity = add(robot.velocity, scale(add(applied, surfaceAcceleration), config.dt));
+    robot.velocity = freeRollVelocity(robot.velocity, command, config, surfaceDrag, surfaceAcceleration);
     if (restrained) robot.velocity = [0, 0];
     let remaining = config.dt;
     let impacts = 0;

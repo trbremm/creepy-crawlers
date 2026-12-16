@@ -63,8 +63,16 @@ def check_geometry(body):
     crown = neutral["head"][2] + body.model.geom_size[body.model.body_geomadr[body.model.body("head").id], 2]
     assert abs(crown - 1.75) < 1e-10
     assert body.contacts() == {"right": True, "left": True}
+    np.testing.assert_allclose([neutral[name][2] for name in ("pelvis", "abdomen", "chest", "head")],
+                               [.9275, .9925, 1.1725, 1.6275])
     for side in SIDES:
         thigh, knee, elbow, wrist = (f"{side}_{x}" for x in ("thigh", "shin", "forearm", "hand"))
+        np.testing.assert_allclose([neutral[name][2] for name in (thigh, knee, f"{side}_foot", f"{side}_upper_arm")],
+                                   [.9275, .49875, .06825, 1.4315])
+        for suffix, bounds in (("hip_pitch", (-25, 120)), ("hip_roll", (-25, 45)),
+                               ("hip_yaw", (-40, 45)), ("elbow", (0, 150))):
+            joint = body.joints[f"{side}_{suffix}"]
+            np.testing.assert_allclose(np.rad2deg(body.model.jnt_range[joint]), bounds)
         flex = pose(body, {f"{side}_hip_pitch": 60, f"{side}_elbow": 90})
         assert flex[knee][0] > neutral[knee][0]
         np.testing.assert_allclose(np.linalg.norm(flex[knee] - flex[thigh]), .42875)
@@ -91,12 +99,22 @@ def check_geometry(body):
 
 def check_actuators(body):
     model = body.model
+    dofs = {name: model.jnt_dofadr[joint] for name, joint in body.joints.items()}
+    for name, actuator in body.actuators.items():
+        assert model.actuator(actuator).name == f"drive_{name}"
+        assert model.actuator_trnid[actuator, 0] == body.joints[name]
+        joint = body.joints[name]
+        assert model.jnt_type[joint] == mujoco.mjtJoint.mjJNT_HINGE
+        assert model.jnt_limited[joint] and model.actuator_ctrllimited[actuator]
+        lo, hi = model.jnt_range[joint]
+        assert lo <= 0 <= hi and lo < hi
     gravity = model.opt.gravity.copy()
     model.opt.gravity[:] = 0
     try:
         for seed in SEEDS:
             velocities = np.random.default_rng(seed).normal(0, .002, model.nv)
-            for name in body.actuators:
+            for name, actuator in body.actuators.items():
+                dof = dofs[name]
                 traces = []
                 for torque in (0., 5.):
                     mujoco.mj_resetData(model, body.data)
@@ -104,10 +122,17 @@ def check_actuators(body):
                     body.data.qvel[:] = velocities
                     body.drive({name: torque})
                     mujoco.mj_forward(model, body.data)
-                    assert body.actuator_feedback()[name]["actuator_force"] == torque
+                    assert body.data.actuator_force[actuator] == torque
+                    assert body.data.qfrc_actuator[dof] == torque
                     body.step()
                     traces.append(body.velocities()[name])
                 assert traces[1] > traces[0], (seed, name, traces)
+        for name, dof in dofs.items():
+            mujoco.mj_resetData(model, body.data)
+            body.data.qpos[2] += .8
+            body.data.qfrc_applied[dof] = -2.
+            mujoco.mj_forward(model, body.data)
+            assert body.data.qfrc_applied[dof] + body.data.qfrc_constraint[dof] == -2., name
     finally:
         model.opt.gravity[:] = gravity
         mujoco.mj_resetData(model, body.data)

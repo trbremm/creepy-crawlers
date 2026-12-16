@@ -181,4 +181,3 @@ def report(root):
 if __name__=="__main__" and sys.argv[1:2]!=["collect"]:
     {"freeze":freeze,"evaluate":evaluate,"report":report}[sys.argv[1]](
         Path(sys.argv[2]) if len(sys.argv)>2 else ROOT)
-

@@ -1,84 +1,58 @@
 'use strict';
-const assert = require('node:assert/strict');
-const {Fly,ommatidia} = require(process.argv[2]+'/body.cjs');
-const {isPulse} = require(process.argv[2]+'/arena.cjs');
-const b1 = require('../bearing/b1.json');
-const detect = require('./tied.cjs')(1);
-const eye = new Fly([0,0,.2],0);
-const axes = Array.from({length:12},(_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
-function wave(ring){
-  let x=0,y=0;
-  ring.forEach((v,i)=>{x+=(v-.05)*axes[i][0];y+=(v-.05)*axes[i][1]});
-  return [x,y];
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {isPulse}=require(process.argv[2]+'/arena.cjs');
+const {run}=require(process.argv[2]+'/flight.cjs');
+const pilot=require('../results/20261212/worker-01/pilot.cjs');
+const makeCadence=require('../school/s1.cjs');
+const {pair,sensor}=require('./rings.cjs');
+const b1=require('../bearing/b1.json'), make=require('../bearing/sensor.cjs').sensor;
+function flight(scene,controller,observe=()=>{},kind='food'){
+  const reject=kind==='reject';
+  return run(pilot,controller,scene,'visual',kind==='sated',{observe,reject,
+    sensorPorts:{makeCadence},brightness:t=>isPulse(t,scene,reject)?1:.25});
 }
-function turn([x,y],[u,v]){
-  return Math.atan2(x*v-y*u,x*u+y*v);
-}
-function difference([x,y],[u,v],a){
-  const c=Math.cos(a),s=Math.sin(a);
-  return [x-c*u+s*v,y-s*u-c*v];
-}
-function observer(){
-  const locate=require('../bearing/sensor.cjs').reader(b1);
-  let past,last,held=0;
-  return ring=>{
-    const now=wave(ring);
-    let result=null;
-    if(past){
-      const bearing=locate(past,ring);
-      if(detect(past,ring)) result={
-        straight:difference(now,last,0), held:difference(now,last,held), bearing
-      };
-      const change=ring.map((v,i)=>{
-        const d=Math.abs(v-past[i]);
-        return .05+d*(b1.local[0]+b1.local[1]*d);
-      });
-      if(Math.hypot(...wave(change))<=b1.gate) held=turn(last,now);
+if(process.argv.includes('live')){
+  const rows=[];
+  for(const [name,controller] of [['baseline',make(b1,require('./tied.cjs')(1))],['straight',sensor(0)],['shift',sensor(1)]]){
+    const passes=[];
+    for(const kind of ['food','reject','sated']){
+      const results=require('./direction-scenes.json').map(scene=>flight(scene,controller,undefined,kind));
+      rows.push({name,kind,results});
+      passes.push(results.filter(r=>r.pass).length);
     }
-    past=ring; last=now;
-    return result;
-  };
-}
-function spot(r,a){
-  return ommatidia(eye,[r*Math.cos(a),r*Math.sin(a),.2],'h');
-}
-function trial(i,target,bg){
-  const scene=require('../bearing/fresh.json')[i], read=observer(), flashes=[];
-  let lit=false;
-  for(let k=0;k<2800;k++){
-    const t=k/1000, pulse=isPulse(t,scene,false);
-    const food=spot(scene.gap,scene.side*scene.angle+target*t);
-    const clutter=spot(.19,-scene.side*.7+bg*t);
-    const ring=Array.from(food,(v,j)=>clutter[j]+scene.contrast*(pulse?1:.25)*(v-.05));
-    const arrows=read(ring);
-    assert.equal(!!arrows,pulse&&!lit);
-    if(arrows) flashes.push({k,arrows});
-    lit=pulse;
+    console.log(name,passes);
   }
-  return flashes;
-}
-const ids=require('./isolate.json').map(row=>row.i);
-const rows=[];
-for(const target of [-1,-.1,0,.1,1]) for(const bg of [-4,0,4]){
-  const runs=ids.map(i=>trial(i,target,bg));
-  for(const lag of [1,4]){
-    const row={target,bg,lag,n:0};
-    for(const flashes of runs) for(let j=lag;j<flashes.length;j++){
-      row.n++;
-      const a=flashes[j-lag],b=flashes[j];
-      for(const key of Object.keys(a.arrows)){
-        const deg=turn(a.arrows[key],b.arrows[key])*180/Math.PI;
-        const score=row[key]??={correct:0,rawSign:0,still:0,worstError:0};
-        const sign=Math.abs(deg)<=1?0:Math.sign(deg);
-        score.correct+=Number(sign===Math.sign(target));
-        score.rawSign+=Number(Math.sign(deg)===Math.sign(target));
-        score.still+=Number(sign===0);
-        score.worstError=Math.max(score.worstError,Math.abs(deg-target*(b.k-a.k)*.18/Math.PI));
+  fs.writeFileSync('direction-live.json',JSON.stringify(rows,null,2));
+}else{
+  const rows=[];
+  for(const {i,on} of require('./isolate.json')){
+    const scene=require('../bearing/fresh.json')[i],steps=[0,1,2,3].map(h=>[pair(h),pair(h)]);
+    let last,peak=null;
+    const tests=[0,1,-1,2,1,1,1].map((k,j)=>({k,h:Math.max(0,j-3),quiet:0,rises:0,energy:0,error:0,max:0,bad:0}));
+    function observe(t,r,a,bright){
+      const states=steps.map(([step,mirror])=>[step(r),mirror([r[0],...r.slice(1).reverse()])]);
+      if(t>=scene.wake){
+        for(const row of tests){
+          const [p,m]=states[row.h];
+          assert(Math.abs(p.used+m.used)<1e-8);
+          const [x,y]=p.read(row.k),[u,v]=m.read(row.k);
+          assert(Math.hypot(x-u,y+v)<1e-9);
+          if(bright===last){
+            row.quiet++;row.energy+=x*x+y*y;
+            if(row.k===0&&(!peak||peak.length<Math.hypot(x,y)))
+              peak={t,length:Math.hypot(x,y),shift:p.used,now:p.now,old:p.delayed,straight:[x,y],aligned:p.read(1)};
+          }else if(bright>last){
+            const e=(x||y)?Math.abs(Math.atan2(y*Math.cos(a)-x*Math.sin(a),x*Math.cos(a)+y*Math.sin(a)))*180/Math.PI:180;
+            row.rises++;row.error+=e*e;row.max=Math.max(row.max,e);if(e>15)row.bad++;
+          }
+        }
       }
+      last=bright;
     }
-    rows.push(row);
-    console.log(target,bg,lag,row.n,...['straight','held','bearing'].map(k=>row[k].correct));
+    assert.deepEqual(flight(scene,make({...b1,gate:0}),observe),on.result);
+    for(const r of tests){r.rms=Math.sqrt(r.error/r.rises);r.q=Math.sqrt(r.energy/r.quiet);}
+    console.log(i,tests.map(r=>[+(r.q/tests[0].q).toFixed(3),+r.rms.toFixed(3),r.bad]));
+    rows.push({i,tests,peak});
   }
+  fs.writeFileSync('direction.json',JSON.stringify(rows,null,2));
 }
-require('node:fs').writeFileSync('direction.json',JSON.stringify({ids,rows},null,2)+'\n');
-

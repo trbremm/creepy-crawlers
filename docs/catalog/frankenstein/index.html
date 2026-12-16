@@ -52,8 +52,21 @@ summary code{font-weight:bold}
 pre{margin:8px 0}
 footer{padding:18px 0;border-top:1px solid #c9c4b4}
 #clear{padding:6px 10px;font-size:14px}
+.made{background:#e4ece8;color:#1d4a3e}
+.made.compiled{background:#e3e6f1;color:#2c3a6b}
+.made.tensor,.made.language-model{background:#f3e6c6;color:#6b4a10}
+.made.geometry{background:#ece6f0;color:#4e3266}
+.made.hand-rule,.made.undeclared{background:#f9dfcb;color:#843c19}
+#beyond{margin-top:28px}
+#beyond table{border-collapse:collapse;width:100%;margin:8px 0 22px;background:#fffcf4;font-size:14px}
+#beyond th,#beyond td{border:1px solid #d5cfbd;padding:7px 10px;text-align:left;vertical-align:top}
+#beyond th{background:#efe9d8;font-weight:600}
+#beyond h3{margin-top:14px}
+#beyond .badge{float:none;margin:0}
 @media(max-width:800px){.layout{grid-template-columns:1fr;gap:18px}nav{grid-template-columns:1fr 1fr}nav button{background:#ebe7d8;font-size:14px;padding:7px;gap:5px}main,header>div{padding:16px}.tools label{flex-grow:1}.tools label:first-child{flex-basis:100%}.tools select{width:100%}summary{padding:10px}summary code{font-size:12px}#stats b{display:inline;font-size:22px;margin-right:5px}#stats{gap:8px 16px}}
 </style>
+<link rel="stylesheet" href="../../style/site.css">
+<script src="../../style/site.js" defer></script>
 <header><div>
 <div class="top"><span class="tag">Creepy Crawlers &nbsp; / &nbsp; Parts library</span><a href="../index.html">Browse the original shelves ↗</a></div>
 <div class="row"><div><h1>DrFrankenstein</h1><p>Find a part by the job it does.</p></div><div id="stats"></div></div>
@@ -62,6 +75,7 @@ footer{padding:18px 0;border-top:1px solid #c9c4b4}
 <div class="tools">
 <label>Search parts<input type="search" id="query" placeholder="Try fear, steer, gate_rest or a checkpoint name"></label>
 <label>School status<select id="status"><option value="">All statuses</option><option value="ready">Ready</option><option value="experimental">Experimental</option><option value="held">Held</option><option value="missing">Missing weights</option></select></label>
+<label>Made of<select id="made"><option value="">Anything</option></select></label>
 <label>Structure<select id="kind"><option value="">All structures</option></select></label>
 <label>Port description<select id="port"><option value="">Any</option><option value="yes">Recorded</option><option value="no">Missing</option></select></label>
 </div>
@@ -72,12 +86,24 @@ footer{padding:18px 0;border-top:1px solid #c9c4b4}
 </aside>
 <section><div class="heading"><h2 id="title">All shelves</h2><span id="count" aria-live="polite"></span></div><div id="list"></div></section>
 </div>
-<footer>Read-only index of <code>library/parts</code>. Paths start at the project root. To refresh after adding a part, run <code>python -m volumes.shelves --build</code>.</footer>
+<section id="beyond">
+<h2>What the parts are made of</h2>
+<p class="muted">The shelf says what a part does; the tag says what it is made of. Only <b>volume</b> parts count toward a claim that a creature is built from volumes. A compiled board is the same frozen volumes run as a tensor schedule. Anything else must declare its type (<code>made_of</code> in its metadata) and stays visible here. Links tell whether a volume's metadata records the density-averaged rule; "not recorded" means the record is silent, not that the links sum.</p>
+<table id="legend"><thead><tr><th>Tag</th><th>Meaning</th><th>Library checkpoints</th></tr></thead><tbody></tbody></table>
+<h3>Outside the parts library</h3>
+<table id="outside"><thead><tr><th>Entry</th><th>Made of</th><th>Job</th><th>Where</th></tr></thead><tbody></tbody></table>
+<h3>Compiled boards: how much is volume</h3>
+<table id="boards"><thead><tr><th>Board</th><th>Kernels (frozen volumes)</th><th>Nodes by type</th><th>Volume nodes</th></tr></thead><tbody></tbody></table>
+<h3 id="door">The shelf door</h3>
+<p class="muted">Before a part may join a compiled board it should pass six checks read from its metadata: a recorded port, density-averaged links, results at other densities, a declared make-up, no handwritten scaffold input, and weights the compiler can load. When the door went up on 12 December none of the 93 ready parts passed all six and the compiler could load only the shelf relay. By that evening, after density results were written into the metadata and the compiler learned one generic strip kernel, 35 of 103 ready parts pass: 97 record a port, 46 record averaged links, 84 were tested beyond 1× density, 93 have no hand input and 72 can be compiled. Links metadata is now the biggest gap. The door is a warning for now: <code>python -m volumes.door</code> prints it and every board build lists the parts it would stop. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/volumes/PLAN_ir.md">The plan</a> fills the metadata first, then teaches the compiler one generic kernel for strip cells (about 50 of the 93), and only then asks whether the door becomes a gate.</p>
+</section>
+<footer>Read-only index of <code>library/parts</code>, <code>volumes/boards</code> and the declared entries in <code>volumes/shelves.py</code>. Paths start at the project root. To refresh after adding a part, run <code>python -m volumes.shelves --build</code>.</footer>
 </main>
 <script src="shelves.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const {parts,shelves}=FRANKENSTEIN;
+const {parts,shelves,made_of:madeOf,outside,boards}=FRANKENSTEIN;
+const slug=t=>t.replace(/ /g,"-");
 const statusNames={ready:"Ready",held:"Held",experimental:"Experimental",missing:"Missing weights"};
 const order=Object.keys(statusNames);
 function el(parent,tag,text,cls){
@@ -86,10 +112,25 @@ function el(parent,tag,text,cls){
  if(cls) node.className=cls;
  parent.append(node); return node;
 }
-for(const [n,name] of [[Object.keys(shelves).length,"Shelves"],[new Set(parts.map(p=>p.job)).size,"Jobs"],[parts.length,"Checkpoints"],[parts.filter(p=>p.status==="ready").length,"Ready"]]){
+for(const [n,name] of [[Object.keys(shelves).length,"Shelves"],[new Set(parts.map(p=>p.job)).size,"Jobs"],[parts.length,"Checkpoints"],[parts.filter(p=>p.status==="ready").length,"Ready"],[parts.filter(p=>p.made_of==="volume").length,"Volumes"]]){
  const item=el($("stats"),"span"); el(item,"b",n); item.append(name);
 }
 for(const k of [...new Set(parts.map(p=>p.kind))].sort()) $("kind").add(new Option(k,k));
+for(const k of Object.keys(madeOf)) $("made").add(new Option(k,k));
+for(const [k,text] of Object.entries(madeOf)){
+ const tr=el($("legend").tBodies[0],"tr"); el(el(tr,"td"),"span",k,"badge made "+slug(k)); el(tr,"td",text);
+ const mine=parts.filter(p=>p.made_of===k),links={};
+ for(const p of mine) if(p.links) links[p.links]=(links[p.links]||0)+1;
+ el(tr,"td",mine.length+(Object.keys(links).length?" (links: "+Object.entries(links).map(([l,n])=>n+" "+l).join(", ")+")":""));
+}
+for(const o of outside){
+ const tr=el($("outside").tBodies[0],"tr"); el(el(tr,"td"),"b",o.id); el(el(tr,"td"),"span",o.made_of,"badge made "+slug(o.made_of));
+ el(tr,"td",o.label+" · "+o.note); el(el(tr,"td"),"code",o.where);
+}
+for(const b of boards){
+ const tr=el($("boards").tBodies[0],"tr"); el(el(tr,"td"),"code",b.where); el(tr,"td",b.kernels.join(", "));
+ el(tr,"td",Object.entries(b.nodes).map(([k,n])=>n+" "+k).join(", ")); el(tr,"td",b.volume_share);
+}
 let selected="";
 const menu={"":"All shelves",...shelves};
 for(const [key,name] of Object.entries(menu)){
@@ -101,8 +142,9 @@ function render(){
  const q=$("query").value.trim().toLowerCase();
  const found=parts.filter(p=>(!$("status").value||p.status===$("status").value)&&
    (!$("kind").value||p.kind===$("kind").value)&&
+   (!$("made").value||p.made_of===$("made").value)&&
    (!$("port").value||Boolean(p.port)===($("port").value==="yes"))&&
-   [p.id,p.job,p.kind,p.label,JSON.stringify(p.port)].join(" ").toLowerCase().includes(q));
+   [p.id,p.job,p.kind,p.made_of,p.label,JSON.stringify(p.port)].join(" ").toLowerCase().includes(q));
  for(const btn of $("shelves").children){
   const k=btn.dataset.shelf;
   btn.setAttribute("aria-pressed",String(k===selected));
@@ -123,9 +165,12 @@ function render(){
    for(const p of rows){
     const detail=el(card,"details"),summary=el(detail,"summary");
     el(summary,"span",statusNames[p.status],"badge "+p.status);
+    el(summary,"span",p.made_of,"badge made "+slug(p.made_of));
     el(summary,"code",p.id);
     const info=el(detail,"div",null,"info");
     el(info,"p",[p.kind,p.field?"continuous field":"",p.seed==null?"":"Seed "+p.seed].filter(Boolean).join(" · "));
+    el(info,"p","Made of "+p.made_of+(p.links?" · links "+p.links:""));
+    if(p.hand_inputs.length) el(info,"p","Leans on handwritten scaffolds for: "+p.hand_inputs.join(", "));
     if(p.declared&&p.declared!==p.id) el(info,"p","Metadata name differs from filename · "+p.declared);
     if(p.held) el(info,"p","On hold · "+p.held);
     el(info,"b","Port"); el(info,"pre",p.port?JSON.stringify(p.port,null,2):"No port recorded. Review before wiring.");
@@ -135,8 +180,8 @@ function render(){
   }
  }
 }
-$("query").oninput=render; $("status").onchange=render; $("kind").onchange=render; $("port").onchange=render;
-$("clear").onclick=()=>{selected="";for(const id of ["query","status","kind","port"]) $(id).value="";render()};
+$("query").oninput=render; $("status").onchange=render; $("kind").onchange=render; $("made").onchange=render; $("port").onchange=render;
+$("clear").onclick=()=>{selected="";for(const id of ["query","status","made","kind","port"]) $(id).value="";render()};
 render();
 </script>
 </html>

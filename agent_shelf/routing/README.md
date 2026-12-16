@@ -2,6 +2,8 @@
 
 The director can ask one of three frozen local Qwen3 1.7B Q8 contexts. Each sees the whole question. One has instructions to add, one to find a distance, and one to choose a maximum. Their names describe the prompts. The model can ignore its role. A fourth, general context sees the three options.
 
+See the [hive backlog](../BACKLOG.md) for the next comparisons on meaning, context and communication.
+
 ## Reproduce the experiment
 
 From this directory with Python and NumPy, replay saved outputs without loading a language model.
@@ -90,7 +92,6 @@ Each label route uses one local call per question, the same cost as each numeric
 
 The [December 7 board experiments](../../log/2026-12-07.md#L837) give a reason to inspect what crosses a join. Even choosing the better sign for each pair put only 6/182 mixed joins above the 90% bar. Parts trained with a [common meaning for carry](../../log/2026-12-07.md#L876) cleared that bar on 40/40 boards at 16 and 32 bits and 39/40 at 64 bits. Four of six training starts supplied those parts. In the hive, the comparable question is whether two requests needing different actions still look different to the next part.
 
-* [Ferry readers](../../log/2026-12-12/1650-hive-readers-and-the-cost-of-changing-answer.md) got 4/4 fresh paraphrases together in one reply and 0/4 when split. Keep a single reader as a control.
 * [Specialist selection](../../log/2026-12-12/1727-hive-router-ties-its-strongest-fixed-reader-on.md) tied the fixed maximum reader at best on transfer. [Digit constraints](../../log/2026-12-12/1737-digits-only-can-turn-rejected-hive-replies-into.md) turned 29 rejections into 24 mistakes and five hits. Count paired successes and track individual changes even if totals tie.
 * [Identity joins](../../log/2026-12-12/1747-hive-chooses-an-operation-before-verified.md) already copied the chosen operation faithfully. Leave the verified Python calculation in place and perturb only the input to the reader.
 

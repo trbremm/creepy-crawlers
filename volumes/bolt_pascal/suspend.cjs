@@ -128,4 +128,3 @@ for(const seed of [1,2,3])for(const floor of ['nominal','slick'])for(const [i,an
  console.log(data.length);
 }
 fs.writeFileSync(process.argv[2],JSON.stringify(data),{flag:'wx'});
-

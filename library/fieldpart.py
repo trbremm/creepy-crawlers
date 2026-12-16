@@ -50,10 +50,11 @@ class FieldPart(torch.nn.Module):
 
 
 class CloudStrip:
-    def __init__(self, slots, m, rng, sigma=None, rule='avg', loop=False, *, capture=None):
+    def __init__(self, slots, m, rng, sigma=None, rule='avg', loop=False, m_field=None, *, capture=None):
+        """m_field: density of the field (port) slices if different from the part slices' m (a diagnosis, log 2026-12-13)"""
         sigma = SIGMA if sigma is None else sigma; S = len(slots); self.S = S
         X, Y, Z, TH, SL, ISF, BASE, A, Bc, Gc, DEN = [], [], [], [], [], [], [], [], [], [], []
-        anyp = next(x for x in slots if x is not None); n_even = max(1, int(round(K * m)))
+        anyp = next(x for x in slots if x is not None); n_even = max(1, int(round(K * (m if m_field is None else m_field))))
         for i, p in enumerate(slots):
             if p is None:
                 off = rng.uniform(0, 2 * math.pi); th = (off + 2 * math.pi * torch.arange(n_even) / n_even).float()
@@ -70,6 +71,7 @@ class CloudStrip:
             B = q2.B if isinstance(q2, FieldPart) else q2['B']; G = q2.G if isinstance(q2, FieldPart) else q2['G']
             Bc.append(B[None].expand(n, 4)); Gc.append(G[None].expand(n, 4))
         x, y, s = torch.cat(X), torch.cat(Y), torch.cat(Z); self.th, self.sl, self.isf = torch.cat(TH), torch.cat(SL), torch.cat(ISF)
+        self.xyz = torch.stack((x, y, s), dim=1)
         self.base, self.A = torch.cat(BASE), torch.cat(A); B, G = torch.cat(Bc), torch.cat(Gc); den = torch.cat(DEN); N = len(x); self.N = N
         dsl = self.sl[:, None] - self.sl[None]
         if loop: dsl = torch.remainder(dsl + S // 2, S) - S // 2

@@ -69,6 +69,16 @@ through 128 leaves across three frozen models, three new placements
 and four emitter densities. The radial control failed at 128 leaves.
 [Matched results](tree/results/router_direction_20261211.json).
 
+**Unpaired field receivers, 12-12.** At half reach, the same three frozen
+models used a local emitter axis and a 25° aperture to route through
+independently jittered receiver clouds at ½×–3× density. The unpaired and
+paired arms passed every tree route, live change and withdrawal through
+128 leaves. Both passed the same-phase rival check through 32 leaves.
+At 128 leaves, jitter moved one rival inside both cones at ½×, causing
+one failure per checkpoint. The next test is angular clearance between
+intended and rival receivers under jitter.
+[Run and controls](../log/2026-12-12/0007-unpaired-directional-routing-meets-the-tree-bar.md).
+
 **Idea.**
 - The same hyperbolic tree as `treevol.py`, but the signal enters at the root and travels toward the leaves.
 - Each internal node gets an address bit (first version: given as an input label per node, as the AND/OR tree's gate labels were).

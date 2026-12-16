@@ -13,4 +13,3 @@ for(const x of require('./results/expiry.json').filter(x=>x.kind==='true')){
  data.push({opts,gap,coast,interference});
 }
 fs.writeFileSync(process.argv[2],JSON.stringify(data),{flag:'wx'});
-

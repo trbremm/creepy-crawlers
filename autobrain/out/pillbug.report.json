@@ -1,0 +1,470 @@
+{
+ "card": "pillbug.body.json",
+ "rules": "general",
+ "sheet_errors_as_merged": [
+  "/pillbug port tips: code must be one of ('dip', 'arrow', 'whole', 'ring', 'flag')",
+  "/pillbug/head/arrive: does must be one of ['add', 'choose', 'demodulate', 'hold', 'locate', 'mix', 'modulate', 'multiply', 'oscillate', 'relay', 'travel_wave', 'turn_toward', 'want_level']",
+  "/pillbug/head/keep_off: does must be one of ['add', 'choose', 'demodulate', 'hold', 'locate', 'mix', 'modulate', 'multiply', 'oscillate', 'relay', 'travel_wave', 'turn_toward', 'want_level']",
+  "/pillbug/leg/step: does must be one of ['add', 'choose', 'demodulate', 'hold', 'locate', 'mix', 'modulate', 'multiply', 'oscillate', 'relay', 'travel_wave', 'turn_toward', 'want_level']"
+ ],
+ "sheet_errors_extended": [
+  "/pillbug port tips: code must be one of ('dip', 'arrow', 'whole', 'ring', 'flag')"
+ ],
+ "plan_errors": [],
+ "door_warnings": [
+  "/pillbug/head/turn: part seek_v3_s1: seek_v3_s1 does not record density-averaged links",
+  "/pillbug/head/keep_off: part steer_s1: steer_s1 does not record density-averaged links",
+  "/pillbug/head/keep_off: part steer_s1: steer_s1 records no density results; density 1 is unchecked",
+  "/pillbug/head/gait: part choose_avg_s1: choose_avg_s1 is not marked ready on the shelf",
+  "/pillbug/head/gait: part choose_avg_s1: choose_avg_s1 records no density results; density 1 is unchecked",
+  "/pillbug/leg/step: part leg_s3: leg_s3 does not record density-averaged links"
+ ],
+ "score": {
+  "wants": 9,
+  "distinct_checkpoints": 8,
+  "ops": 1,
+  "hand_rules": 0,
+  "gaps": 1,
+  "volume_share": "8 of 10",
+  "alternatives": 0,
+  "passes": 0,
+  "open_questions": 0
+ },
+ "orders": [
+  "compiler: export a ring of 7 x wave_invert_field_s1 (volumes/assemblies) so /pillbug/body/clock can lower",
+  "compiler: export a chain of 7 x wave_body_field_H1q_s1 (volumes/assemblies) so /pillbug/body/wave can lower"
+ ],
+ "vs_hand": [
+  {
+   "want": "/pillbug/head/turn",
+   "hand": [
+    "turn_toward",
+    [
+     "gradient"
+    ],
+    [
+     "s"
+    ]
+   ],
+   "generated": [
+    "turn_toward",
+    [
+     "gradient"
+    ],
+    [
+     "s"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "hand op: angle of the scent arrow"
+   ],
+   "generated_by": [
+    "part seek_v3_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/head/keep_off",
+   "hand": [
+    "turn_away",
+    [
+     "whiskers",
+     "s_off",
+     "c"
+    ],
+    [
+     "s_off"
+    ]
+   ],
+   "generated": [
+    "turn_away",
+    [
+     "whiskers"
+    ],
+    [
+     "s_off"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "cell avoid (schooled on a hand formula): a leaky turn that remembers the touch; hand gain 2.05 rad"
+   ],
+   "generated_by": [
+    "part steer_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/head/steer_sum",
+   "hand": [
+    "add",
+    [
+     "s",
+     "s_off"
+    ],
+    [
+     "s_all"
+    ]
+   ],
+   "generated": [
+    "add",
+    [
+     "s",
+     "s_off"
+    ],
+    [
+     "s_all"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "hand op: sum of two angles"
+   ],
+   "generated_by": [
+    "part fsum_L1H3_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/head/gait",
+   "hand": [
+    "choose",
+    [
+     "scent",
+     "need",
+     "tired",
+     "tips",
+     "contact"
+    ],
+    [
+     "roll_want"
+    ]
+   ],
+   "generated": [
+    "choose",
+    [
+     "tips",
+     "contact",
+     "scent"
+    ],
+    [
+     "roll_want"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "cell roll (schooled on a hand formula with 7 typed numbers)"
+   ],
+   "generated_by": [
+    "part choose_avg_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/head/arrive",
+   "hand": [
+    "want_level",
+    [
+     "scent",
+     "need",
+     "cover"
+    ],
+    [
+     "go"
+    ]
+   ],
+   "generated": [
+    "arrive",
+    [
+     "cover"
+    ],
+    [
+     "go"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "cell seek (schooled on a hand formula): slows near the shelter, scales with the need for cover, zero under cover"
+   ],
+   "generated_by": [
+    "gap"
+   ]
+  },
+  {
+   "want": "/pillbug/head/commit",
+   "hand": [
+    "hold",
+    [
+     "roll_want",
+     "curl",
+     "speed"
+    ],
+    [
+     "curl_cmd"
+    ]
+   ],
+   "generated": [
+    "hold",
+    [
+     "roll_want"
+    ],
+    [
+     "curl_cmd"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "cell shell: its own closure and speed feed back (brakes before opening)"
+   ],
+   "generated_by": [
+    "part hold_d97_field_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/body/drive",
+   "hand": [
+    "mix",
+    [
+     "roll_want",
+     "go"
+    ],
+    [
+     "drive"
+    ]
+   ],
+   "generated": null,
+   "line_same": false,
+   "hand_by": [
+    "cell drive"
+   ],
+   "generated_by": null
+  },
+  {
+   "want": "/pillbug/body/clock",
+   "hand": [
+    "oscillate",
+    [
+     "go"
+    ],
+    [
+     "c"
+    ]
+   ],
+   "generated": [
+    "oscillate",
+    [],
+    [
+     "c"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "hand op: a phase that advances with the walking power"
+   ],
+   "generated_by": [
+    "part wave_invert_field_s1 {'ring_slices': 7}"
+   ]
+  },
+  {
+   "want": "/pillbug/leg/step",
+   "hand": [
+    "step",
+    [
+     "c",
+     "s_all"
+    ],
+    [
+     "legs"
+    ]
+   ],
+   "generated": [
+    "step",
+    [
+     "y",
+     "own"
+    ],
+    [
+     "legs"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "hand op: phase offset 0.66 pi per segment, half turn for the right side",
+    "cell leg"
+   ],
+   "generated_by": [
+    "op turn",
+    "part leg_s3"
+   ]
+  }
+ ],
+ "sheet_trace": [
+  {
+   "rule": "G3 rhythm",
+   "lesson": "L102 (a travelling wave turns how long ago into how far away); L07 (school a chain as a chain)",
+   "did": "undulation over 7 joints -> oscillate (period 16) + travel_wave c->y, one slice per joint",
+   "evidence": "measured: fish, millipede, bug bodies"
+  },
+  {
+   "rule": "G4 carry",
+   "lesson": "L100 (deadlines, not windows); L60 (cross rows); L97 decides sharing later, in the plan",
+   "did": "0 head-made wants read at 7 joints -> 0 relay lines; sharing is a plan pass, not a want",
+   "evidence": "measured on the fish (PRs 296, 303); inferred elsewhere"
+  },
+  {
+   "rule": "G5b step",
+   "lesson": "L06 (sign changes by geometry: right legs through a half turn); L07 (school a chain as a chain)",
+   "did": "walk on 7 x 2 legs -> one step line per leg (y, own -> legs), right side mirrored",
+   "evidence": "measured on the bug; added after stage 1 missed it"
+  },
+  {
+   "rule": "G6 twist?",
+   "lesson": "L98 (a twist multiplies)",
+   "did": "no rule asks for a steer-dependent stride gain: the twist the hand bug carries came from the arena's search (stage DT), not from the body; not added",
+   "evidence": "a design the rules cannot derive"
+  },
+  {
+   "rule": "G1c approach (arrow)",
+   "lesson": "L98 (an arrow port carries direction); shelf job angle",
+   "did": "need shelter + arrow sense gradient -> turn_toward (gradient->s)",
+   "evidence": "inferred: new rule for this body"
+  },
+  {
+   "rule": "G10 arrive",
+   "lesson": "a need is over when its own sense says so",
+   "did": "need shelter has arrival sense cover -> arrive (cover->go)",
+   "evidence": "inferred"
+  },
+  {
+   "rule": "G7 keep off",
+   "lesson": "L37 (mirror sides); L60 (cross row with the other want on)",
+   "did": "need to keep off stone + mirror sense whiskers -> turn_away, added to the steer with gain 2.0 (outvotes steer_max 1.0 at full pressure)",
+   "evidence": "inferred: new rule; the gain is a rule, not a fit"
+  },
+  {
+   "rule": "G8 economy",
+   "lesson": "L120 (a cost changes the choice only through a sense of its cause)",
+   "did": "gaits ['walk', 'roll'] + cost table -> choose (tips, contact, scent -> roll_want); break-even smooth 0.47 m, rough ground 2.25 m",
+   "evidence": "inferred: the threshold is arithmetic on the card's costs; not yet run"
+  },
+  {
+   "rule": "G9 commit",
+   "lesson": "PR 329 (medium slopes dither at the tipping point); L72 (a choice needs a ring-wide mean)",
+   "did": "a choice with a one-off switching cost -> hold (roll_want -> curl_cmd)",
+   "evidence": "inferred from one creature"
+  },
+  {
+   "rule": "G11 lead sense",
+   "lesson": "L100 (deadlines): a sense ahead of the body buys time",
+   "did": "tips (ahead) and contact (under the body) report the same cause -> the choice reads tips first",
+   "evidence": "inferred"
+  },
+  {
+   "rule": "blind cost",
+   "lesson": "L120, L80 (oracle first)",
+   "did": "cost cause 'climb' has no fitted sense (rolling up a slope costs motor work that no listed sense reports unless 'load' is fitted) -> no want line. Test order: run with perfect knowledge of the climb; fit ['load'] only if the oracle changes the outcome",
+   "evidence": "procedure; not a line"
+  }
+ ],
+ "plan_trace": [
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/pillbug/head/turn: seek_v3_s1 (ready, misses ['links'], density passed [1.0]) of 27 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions (port, links, density, made_of, no_hand, compiles)",
+   "did": "/pillbug/head/arrive: no shelf part for ('gate',) without a hand scaffold input -> gap",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/pillbug/head/keep_off: steer_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 3 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/pillbug/head/steer_sum: fsum_L1H3_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 6 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/pillbug/head/gait: choose_avg_s1 (held, misses ['density', 'compiles'], density passed None) of 7 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2b port match",
+   "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+   "did": "/pillbug/head/commit: reads what choose_avg_s1 writes (ring): 24 candidates left",
+   "evidence": "stand-in: parsed from free text"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/pillbug/head/commit: hold_d97_field_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 24 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P1 ring length",
+   "lesson": "assemblies ring7 (period 16) and libbug_clock_B (7 slices, period 16)",
+   "did": "/pillbug/body/clock: an inverting ring of n slices + 1 field beats with period 2(n+1) -> n = 7",
+   "evidence": "measured on two rings"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/pillbug/body/clock: wave_invert_field_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 15 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2b port match",
+   "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+   "did": "/pillbug/body/wave: reads what wave_invert_field_s1 writes (arrow): 15 candidates left",
+   "evidence": "stand-in: parsed from free text"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/pillbug/body/wave: wave_body_field_H1q_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 15 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions",
+   "did": "/pillbug/leg/step: leg_s3 (ready, misses ['links']) of 38",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P10 mirror",
+   "lesson": "L06",
+   "did": "/pillbug/leg/step: right legs hear (wave, steer) through a half turn: geometry, no second part",
+   "evidence": "measured on the bug"
+  },
+  {
+   "rule": "P4 share",
+   "lesson": "L97 (merge only slow wants, few readers, beside a clock); owner rule: fewest hand-written parts",
+   "did": "0 relay lines, 0 slow enough (deadline one beat = window, at the edge), 7 readers, decoder is hand ops (4 per reader) -> one cord per want; the shared cord kept as an alternative",
+   "evidence": "measured: capacity 8 wants at 1x-3x (PR 296); inferred: the reader count limit"
+  },
+  {
+   "rule": "P6 choose",
+   "lesson": "L50 (a chooser pays only when cases need incompatible actions); L72 (ring-wide mean)",
+   "did": "chooser with a ring-wide mean on even points",
+   "evidence": "measured (L50 in two bodies)"
+  },
+  {
+   "rule": "P8 lag",
+   "lesson": "L08 (a tick per join), L100 (deadline)",
+   "did": "eye -> tail bend about 9 ticks; the cord alone 7 ticks vs the deadline 15: fits",
+   "evidence": "predicted here; compared with the clash run below"
+  },
+  {
+   "rule": "P9 oracle first",
+   "lesson": "L80, L09",
+   "did": "/pillbug/head/arrive: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+   "evidence": "procedure"
+  }
+ ]
+}

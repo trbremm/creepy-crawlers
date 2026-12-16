@@ -1,0 +1,73 @@
+{
+ "name": "foppose_L1H3_s1",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "cell",
+ "job": "oppose",
+ "seed": 1,
+ "field": true,
+ "sheets": 1,
+ "H": 3,
+ "ready": false,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "whole arrow"
+ },
+ "school": {
+  "script": "library/field_school.py",
+  "env": {
+   "JOB": "oppose",
+   "SEED": 1,
+   "SHEETS": 1,
+   "H": 3,
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "steps": 3000
+ },
+ "scores": {
+  "m0.25": {
+   "rmse_cancel": 0.0703,
+   "rmse_sum": 0.3148,
+   "rmse_diff": 0.346
+  },
+  "m0.5": {
+   "rmse_cancel": 0.024,
+   "rmse_sum": 0.0499,
+   "rmse_diff": 0.0579
+  },
+  "m0.75": {
+   "rmse_cancel": 0.025,
+   "rmse_sum": 0.0342,
+   "rmse_diff": 0.0363
+  },
+  "m1": {
+   "rmse_cancel": 0.0253,
+   "rmse_sum": 0.0383,
+   "rmse_diff": 0.0348
+  },
+  "m2": {
+   "rmse_cancel": 0.0107,
+   "rmse_sum": 0.0307,
+   "rmse_diff": 0.0336
+  },
+  "m3": {
+   "rmse_cancel": 0.0156,
+   "rmse_sum": 0.0318,
+   "rmse_diff": 0.0293
+  }
+ },
+ "minutes": 2.2,
+ "log": "log/2026-12-09 low density"
+}

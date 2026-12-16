@@ -79,5 +79,3 @@ if __name__ == '__main__':
         for high in (False,True):
             crossing(high,continuous)
             print('quarter bound',bound(Q(16 if high else 48),high,continuous))
-
-

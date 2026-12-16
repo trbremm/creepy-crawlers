@@ -1,0 +1,100 @@
+{
+ "version": 1,
+ "description": "Product in the plane, exact geometry only: a and b arrive as unit phases A=(cos \u03b1, sin \u03b1), B=(cos \u03b2, sin \u03b2), with a = cos \u03b1, b = cos \u03b2. Twist A by B and by B mirrored, add, halve: the x of the result is cos \u03b1 cos \u03b2 = a b. One tick, no weights, no hand product.",
+ "parts": {
+  "add": {
+   "kernel": "strip",
+   "id": "fsum_L1H3_s1",
+   "density": 1
+  }
+ },
+ "entry": "plane",
+ "modules": {
+  "plane": {
+   "inputs": {
+    "A": "arrow64",
+    "B": "arrow64"
+   },
+   "nodes": {
+    "Bbar": {
+     "op": "mirror_y",
+     "inputs": [
+      "@B"
+     ]
+    },
+    "up": {
+     "op": "rotate",
+     "inputs": [
+      "@A",
+      "@B"
+     ]
+    },
+    "down": {
+     "op": "rotate",
+     "inputs": [
+      "@A",
+      "Bbar.out"
+     ]
+    },
+    "sum": {
+     "op": "plus",
+     "inputs": [
+      "up.out",
+      "down.out"
+     ]
+    },
+    "half": {
+     "op": "scale",
+     "inputs": [
+      "sum.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "ab": {
+     "op": "x_of",
+     "inputs": [
+      "half.out"
+     ]
+    },
+    "lsum": {
+     "op": "add",
+     "inputs": [
+      "up.out",
+      "down.out"
+     ]
+    },
+    "lhalf": {
+     "op": "scale",
+     "inputs": [
+      "lsum.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "lab": {
+     "op": "x_of",
+     "inputs": [
+      "lhalf.out"
+     ]
+    }
+   },
+   "outputs": {
+    "ab": {
+     "type": "dip64",
+     "source": "ab.out"
+    },
+    "turned": {
+     "type": "arrow64",
+     "source": "up.out"
+    },
+    "ab_learned_add": {
+     "type": "dip64",
+     "source": "lab.out"
+    }
+   }
+  }
+ }
+}

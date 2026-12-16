@@ -12,11 +12,12 @@ from . import artifacts, builder
 from .engine import require
 
 ROOT = builder.HERE.parent
-MODULES = """__main__ artifacts builder diagrams engine field_board genome kit memory_classes
+MODULES = """__main__ artifact fly_artifact fly_full_runner emit_js godot_board drf artifacts builder diagrams engine field_board genome kit memory_classes
 mixed_board mixed_native morph native_board portable relations robot robot_live shelves
 tensor_ir test_builder""".split()
 ASSETS = """
 LICENSE
+library/density_status.py library/density_registry.json
 sphero/check_clock_alignment.mjs
 docs/volume/bodies.js volumes/body_ports.json volumes/genome_buds.cjs
 volumes/body_orbit_79.json volumes/check_bodies.cjs

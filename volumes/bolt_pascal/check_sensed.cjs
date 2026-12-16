@@ -32,4 +32,3 @@ for(const k of ['acc','cmd']){
   for(let i=0;i<6;i++){assert.equal(b.request(i===0,true),i===5?0:-100);b.observe(-1000);}
 }
 fs.writeFileSync(process.argv[3],JSON.stringify(reports,null,2),{flag:'wx'});
-

@@ -9,6 +9,8 @@ name='loops' if '--loops' in sys.argv else 'motion'
 page = (folder/(name+'.html')).read_text(encoding='utf-8-sig')
 page = page.replace('<link rel="stylesheet" href="../style/pyro.css">',
                     '<style>'+(folder/'../style/pyro.css').read_text(encoding='utf-8')+'</style>')
+page = page.replace('<link rel="stylesheet" href="../style/site.css">', '')
+page = page.replace('<script src="../style/site.js" defer></script>', '')
 def inline(match):
     code = (folder/match[1]).read_text(encoding='utf-8-sig').replace('</script', r'<\/script')
     return '<script'+match[2]+'>'+code+'</script>'

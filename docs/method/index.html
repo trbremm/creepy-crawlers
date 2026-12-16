@@ -49,6 +49,11 @@ th{color:var(--mute);font-weight:600}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .schem{margin:14px 0 8px;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
 .schem svg{display:block;width:100%;min-width:720px;height:auto}
+.fit-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.fit-stage{position:sticky;top:12px;width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.fit-controls label,.fit-controls output{display:block}
+.fit-controls output{min-height:3em;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.fit-layout{grid-template-columns:1fr}}
 .s-h{font:600 15px Georgia,"Iowan Old Style",serif;fill:var(--ink)}
 .s-t{font-size:13px;fill:var(--ink)}
 .s-small{font-size:11px;fill:var(--mute)}
@@ -71,17 +76,18 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .s-foot circle{fill:var(--panel);stroke:var(--acc);stroke-width:2}
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
 </style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
 </head>
 <body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <div class="wrap">
 <p class="num">Volumetric networks · the method</p>
 <h1>How it works</h1>
 <p class="lede">Nearby neurons share a local rule. Their layout gives each part some of its behavior, and ports let parts work together. In a creature, a mini school trains how a sensation changes what the animal wants. The assembled body shows what it can do with that urge. <a href="../schools/">School design and examples</a></p>
+<p>First ask what a part would do on its own and what it can do when its inputs, wiring, or training change. Observe those behaviors in a small test. Then ask what it should do in the assembled system and test how well the discovered behavior serves that role.</p>
 <section id="method-glance" style="margin:28px 0 0">
 <h2>The method at a glance</h2>
-<div class="schem" role="img" aria-label="Schematic of the method in five steps: one small rule; the rule repeated over neurons laid out in space, forming a volume; each volume trained alone in a school; the result kept as a part with a datasheet and standard ports; parts joined into a creature with scaffolds for missing capabilities.">
+<div class="schem" role="img" aria-label="Schematic of the method in five steps: one small rule; the rule repeated over neurons laid out in space, forming a volume; each volume trained alone in a school; the result kept as a part with a datasheet and standard ports; parts joined into a creature, partly by hand.">
 <svg viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
   <defs><marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-arrowhead"/></marker></defs>
   <g class="s-box-learned">
@@ -111,10 +117,10 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <text x="640" y="122" class="s-small" text-anchor="middle">datasheet + standard ports</text>
   <!-- 5 creature -->
   <text x="820" y="62" class="s-small" text-anchor="middle">parts joined at ports;</text><text x="820" y="78" class="s-small" text-anchor="middle">a chooser picks which</text><text x="820" y="94" class="s-small" text-anchor="middle">one steers</text>
-  <text x="820" y="122" class="s-small" text-anchor="middle">scaffolded behaviors</text>
+  <text x="820" y="122" class="s-small" text-anchor="middle">glue partly by hand</text>
   <g transform="translate(10,176)">
     <rect x="0" y="-11" width="26" height="14" rx="3" class="s-box-learned"/><text x="34" y="0" class="s-small">learned</text>
-    <rect x="110" y="-11" width="26" height="14" rx="3" class="s-box-hand"/><text x="144" y="0" class="s-small">uses scaffolding</text>
+    <rect x="110" y="-11" width="26" height="14" rx="3" class="s-box-hand"/><text x="144" y="0" class="s-small">still partly built by hand</text>
   </g>
 </svg>
 </div>
@@ -153,7 +159,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <li><a href="#parts">Parts, ports and operations</a></li>
   <li><a href="#compose">Putting parts together</a></li>
   <li><a href="#training">How the numbers are found</a></li>
-  <li><a href="#limits">Where scaffolding remains</a></li>
+  <li><a href="#limits">What is still by hand</a></li>
 </ol>
 </nav>
 
@@ -194,7 +200,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="num">4 · Training</p>
 <h2>What a mini school trains</h2>
 <p>For creature behavior, a mini school trains one emotional reaction. A hungry animal sensing a fish should want to seize it. Measure the urge while varying hunger and the fish cue, then let the assembled body find a way to act. A relay, eye or movement part can have its own school for the operation it contributes.</p>
-<p>Judge the port and its consumer separately. Across three matched feeding worlds with native touch, a confirmed-load filter cut motor pulses from 609 to 374 while deliveries fell from 13 to 4. A quieter reflex alone gave the wrong answer about feeding. <a href="../tentacle/contact-integration.html">Contact trials</a></p>
+<p>Judge the port and its consumer separately. Across three matched feeding worlds with native touch, a confirmed-load filter cut motor pulses from 609 to 374 while deliveries fell from 13 to 4. A quieter reflex alone gave the wrong answer about feeding. <a href="https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/1715-live-integration-trades-reflex-pulses-for.md">Contact trials</a></p>
 <p>The earlier skill schools used the following recipe.</p>
 <ul class="facts">
 <li><b>Isolate:</b> a small world where this skill is the only way to score, and where the brain sees only the senses this skill needs.</li>
@@ -231,7 +237,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <h2>Putting parts together</h2>
 <p>In the <a href="../critters/">live critters</a>, seven senses each feed their own skill part, a chooser decides which skill steers, and one turn command goes down to six legs that all run the same leg rule. <a href="../notes/#map">The wiring diagram</a> is in the notes.</p>
 <ul class="facts">
-<li><b>The skills compose</b> under a handwritten switch scaffold (spider close → flee; something ahead → dodge; cold → warmth; …).</li>
+<li><b>The skills compose</b> under a hand-written switch (spider close → flee; something ahead → dodge; cold → warmth; …).</li>
 <li><b>Showing each skill only its own senses was essential.</b> Blending all skills' outputs at once made them interfere.</li>
 <li>A <b>learned chooser</b> (a ring volume that sees every skill's command) matched the hand switch but didn't beat it.</li>
 <li>Frozen memory lobes from their school, wired in by hand, took the shorter way round a wall on 99–100% of trips after the first (9 of 9).</li>
@@ -241,9 +247,32 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section class="ch" id="training">
 <p class="num">7 · Tools</p>
+<h2 id="reflex-evidence">Keep the evidence and the completed act separate</h2>
+<p>In the learned abstract reflex, actuator acceptance has a separate socket from delayed relief. Training charge, arming, retry and completion independently produced a part that matched the reference with the acceptance socket disconnected. With acceptance available, it avoided repeat and opposite acts on every matched single and two-request fixture. <a href="../memory/#trained-reflex">Run the frozen parts</a>.</p>
+<p>A local reflex can use one volume to remember recent load and travel, a second to hold that an act completed, and a clock to mark when an attempt began. Test those roles separately before connecting them. Insulated boundaries and explicit socket delays keep the paired histories readable.</p>
+<p>On the two-spring plant, a rolling history forgot the confirming travel sample and restarted the drive after all 216 successful requests. Holding completion until a fresh request removed all 216 repeats and preserved all 108 successful second requests. A separate load limit stopped the jammed cases. This benchmark uses a hand-built completion bit and a dynamic spring fixture. The next comparison replaces only the bit with a volume. <a href="../memory/#held-completion">Replay the spring benchmark</a>.</p>
+<div id="curve-fit">
+<h2>Fit a curve from a stream</h2>
+<p>Product traces accumulate evidence from each sample. Coefficient registers settle through repeated residual updates. In this hand-wired scalar benchmark, all 3,105 held-out predictions across 189 streams were within 0.0001 of the corresponding least-squares fit. Reversing the samples left all 27 fixed fits unchanged. Generating the square inside the graph reproduced all 63 runs that received it at a socket.</p>
+<div class="fit-layout">
+<canvas class="fit-stage" id="curve-fit-stage" width="520" height="300" role="img" aria-label="Observed samples, fixed and fading fits, and the known curve"></canvas>
+<div class="fit-controls">
+<label for="fit-basis">Curve</label>
+<select id="fit-basis" disabled><option value="1">Line</option><option value="2" selected>Quadratic</option></select>
+<label for="fit-fixture">Stream</label>
+<select id="fit-fixture" disabled><option value="switch">Curve changes after sample 32</option><option value="stationary">Same curve throughout</option></select>
+<label for="fit-checkpoint">Sample checkpoint</label>
+<input id="fit-checkpoint" type="range" min="0" max="4" value="0" disabled>
+<output for="fit-basis fit-fixture fit-checkpoint" aria-live="polite">Loading the recorded fits.</output>
+<p class="small">The dark line is the fixed fit, the rust line is the fading fit, and the dashed line is the known curve. Larger rings mark samples after 32. Replay uses draw 0 of seed 11.</p>
+</div>
+</div>
+<p>At sample 64 after a change, fading lowered error in all 9 line streams and all 9 quadratic streams. On stationary noisy data it raised mean error for both degrees. Each readout used 96 quiet solver ticks in a well-spread input range. Point-cloud fitting and variable-rate streaming remain open.</p>
+</div>
 <h2>How the numbers are found</h2>
 <p>Plain Python and NumPy on a 4-core laptop, with PyTorch for the memory schools and the point-cloud volumes. Most parts are trained by a simple evolution strategy: try small random changes in pairs (+ and −), rank how they score, and step towards the better ones. The parts are small enough (from 20 to about 600 numbers) that this works without gradients through the body.</p>
 <p>Most claims rest on 3 or more seeds, and a claim that rests on fewer says so. Record the prediction before running. Report independent training seeds separately from checkpoints, worlds and repeated readings.</p>
+<p id="lessons"><b>What the project already learned</b> is kept short on purpose: one line per lesson, each with the experiment that taught it, in <a href="https://github.com/trbremm/creepy-crawlers/blob/main/LESSONS.md">LESSONS.md</a> (at most 80; wrong ones are retired with the reason, not deleted). Before designing a school or wiring a board, every agent runs <code>python lookup.py</code> with the operation it needs, which searches those lessons together with the shelf of trained parts, their datasheets, the worked examples, the open leads and the lab notebook, and then says in its prediction which part or lesson it reused. The lessons are built like the creatures&rsquo; reflexes: each has a cue (the files or part names it guards), a reaction and the evidence that taught it, so a change to the field-part code or a wiring of a shelf adder fires the lessons that guard them, at the moment of the change, without anyone reading the list.</p>
 </section>
 
 <section class="ch" id="density">
@@ -265,9 +294,9 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section class="ch" id="limits">
 <p class="num">9 · Honest limits</p>
-<h2>Where scaffolding remains, and what fails</h2>
+<h2>What is still by hand, and what fails</h2>
 <ul class="facts">
-<li><b>Handwritten parts are scaffolds.</b> Name the signal each supplies and replace it at the same port while the rest of the board stays frozen. The chooser in the creature, the plumbing that asks a memory lobe and uses its answer, and the "lag organ" that lets the feet hear thumps in order are built by hand. Feet without the lag organ heard nothing (0 of 9).</li>
+<li><b>Glue is hand-written.</b> The chooser in the creature, the plumbing that asks a memory lobe and uses its answer, and the "lag organ" that lets the feet hear thumps in order are built by hand. Feet without the lag organ heard nothing (0 of 9).</li>
 <li><b>Not every part is exact.</b> A tree that does logic from its own twisted shape reaches at best 97% of nodes right at 8 inputs, in one seed; others 80–90%.</li>
 <li><b>Traps.</b> Asked to learn HighLife, a small variant of Life, every network learned plain Life and stayed there. Only a part trained first on a general sub-skill (counting neighbours) escaped.</li>
 <li><b>Transfer depends on the part and range.</b> With averaged links and mixed-density training, all three relay seeds followed 12 slices from ¾× to 3×. Report where precision breaks down for each part. <a href="#density">Normalization</a></li>
@@ -279,5 +308,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>Numbers come from the result files and the dated lab notebook in the repository, <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>; each claim says how many seeds it rests on.</p>
 </footer>
 </div>
+<script src="../style/pyro.js"></script>
+<script src="curve-fit.js"></script>
+<script src="../style/pin.js" data-pin="#curve-fit-stage"></script>
 </body>
 </html>

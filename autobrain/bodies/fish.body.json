@@ -1,0 +1,36 @@
+{
+ "format": "body-card",
+ "version": 1,
+ "name": "fish",
+ "written_by": "claude:e7zbqv",
+ "source": "what a person knows about the two-want fish's body (water/water.py, water/twowant.py) without its brain: senses, actions, needs, and the numbers a designer must be told",
+ "sentence": "A fish that steers toward food it sees and swims harder while food is in sight.",
+ "tick_ms": 20,
+ "body": {
+  "segments": 12,
+  "head": "front",
+  "mirror": "left-right",
+  "locomotion": "undulate"
+ },
+ "senses": {
+  "eye": {"code": "ring", "size": 12, "range": [0, 1], "at": "head", "moves_with": "head",
+          "layout": "directions around the head, mirror-paired",
+          "reports": "food", "sign": "intensity of food seen in each of 12 directions, 0 = nothing"}
+ },
+ "actions": {
+  "bends": {"code": "ring", "size": 12, "range": [-1, 1], "at": "joints",
+            "sign": "radians per joint relative to the piece before (water/water.py), clipped to +-1"}
+ },
+ "needs": [
+  {"what": "food", "sensed_by": "eye", "approach": true, "arousal": "while sensed"}
+ ],
+ "numbers": {
+  "note": "numbers no rule derives: the card must give them (PLAN_ir.md: lowering needs numbers the sentence never says; L02: body gains are tuned around the body)",
+  "beat_ticks": 16,
+  "steer_max": 1.5,
+  "vigour": {"full": 1.0, "cruise": 0.4, "max": 1.5},
+  "wave_amp": 0.4,
+  "steer_gain": 0.12,
+  "food_seen_level": 0.3
+ }
+}

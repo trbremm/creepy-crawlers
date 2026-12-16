@@ -60,4 +60,3 @@ class School(unittest.TestCase):
                 self.assertEqual(select(u,v,w),w if u else v)
             for group in NAMES:
                 self.assertEqual(score(group,REVIEW),score(group,program("last","last","selector"),select))
-

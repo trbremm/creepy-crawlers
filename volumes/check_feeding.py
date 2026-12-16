@@ -23,13 +23,10 @@ with sync_playwright() as p:
     page.click("#reset")
     page.evaluate("while(!focus.taken && focus.t<24)tick(); draw()")
     page.screenshot(path=str(Path(tempfile.gettempdir())/"food88.png"))
-    # Generation 16 is a frozen population. Compare the same seed without the skin.
-    page.evaluate("window.skin=window.HyperBench;window.HyperBench=undefined")
     page.click("#reset")
     for _ in range(16):page.click("#next")
     data=json.loads((root/"volumes/results/food88.json").read_text())
     assert page.evaluate("pop")==data["data"][1]["pop"]
-    page.evaluate("window.HyperBench=window.skin")
     page.set_viewport_size({"width":390,"height":800})
     assert page.evaluate("document.documentElement.scrollWidth<=390")
     page.locator("#flow").press("Home")

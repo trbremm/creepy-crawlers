@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width":width,"height":850})
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
-        page.goto((root/"docs/volume/lifecycle-lab.html").as_uri())
+        page.goto((root/"volumes/lifecycle-lab.html").as_uri())
         assert not errors,errors
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.evaluate("preview().r.action")=="wait"

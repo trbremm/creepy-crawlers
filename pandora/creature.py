@@ -31,7 +31,12 @@ def digest(value):
 
 
 def sources(project):
-    return {path: hashlib.sha256((ROOT/path).read_bytes()).hexdigest()
+    def fingerprint(path):
+        data = (ROOT/path).read_bytes()
+        if not path.endswith(".pt"):
+            data = data.replace(b"\r\n", b"\n")
+        return hashlib.sha256(data).hexdigest()
+    return {path: fingerprint(path)
             for path in SOURCES + project.SOURCES}
 
 
@@ -129,4 +134,3 @@ def measure(project, choice):
                     relay=board["part"]["id"], ticks=TICKS,
                     limits="Spring support. Pre-motion development. Influence only. Walking untested.")
     return evidence, raw
-

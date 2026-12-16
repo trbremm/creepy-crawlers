@@ -1,0 +1,1691 @@
+{
+  "host": {
+    "cpu": "AMD Ryzen 7 3750H with Radeon Vega Mobile Gfx  ",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v22.17.1",
+    "v8": "12.4.254.21-node.27"
+  },
+  "fixtureSha256": {
+    "fly_parts.js": "d036b9112167ff2f2ccf2c890ae03978c34b7a369356e268cda4ee66bc3aa656",
+    "fly_norm.js": "4fc80b836c833b454989c78ad6374eabeeca76084489a4af00b4d633b16344f1",
+    "fly_calib.js": "bc9afe32cb6591c4c63764b567055bce96ae90a7cb8f5fe6d63f034e9d291ca1",
+    "fly_field.js": "578e4e8a89dfef3dcf482a8bee7136c0264e8d075d615e8f6f538ca5ff7015d6",
+    "adder.js": "a9a206b5ebc2ab3c7edcbea413c19edcd220c361e2d24918f490396b4ecb7b59",
+    "index.html": "8a15ee1d7b19e61e09b96027332c2dcc031ebbb9dcd490af32baf95a308bb06b"
+  },
+  "seconds": 20,
+  "timedTicksPerWorld": 1024,
+  "pairs": 15,
+  "adders": [
+    "lean",
+    "level",
+    "steady",
+    "climb",
+    "turn"
+  ],
+  "taskAxes": [
+    2,
+    2,
+    2,
+    1,
+    1
+  ],
+  "schedules": {
+    "1": {
+      "full": {
+        "operations": {
+          "mul": 759,
+          "add": 775,
+          "tanh": 16
+        },
+        "slotReads": 2243,
+        "delayedReads": 583,
+        "delayedSources": [
+          "root/h0",
+          "root/h1",
+          "root/h10",
+          "root/h11",
+          "root/h12",
+          "root/h13",
+          "root/h14",
+          "root/h15",
+          "root/h16",
+          "root/h17",
+          "root/h18",
+          "root/h19",
+          "root/h2",
+          "root/h20",
+          "root/h21",
+          "root/h22",
+          "root/h23",
+          "root/h24",
+          "root/h25",
+          "root/h26",
+          "root/h27",
+          "root/h28",
+          "root/h29",
+          "root/h3",
+          "root/h30",
+          "root/h31",
+          "root/h32",
+          "root/h33",
+          "root/h34",
+          "root/h35",
+          "root/h36",
+          "root/h37",
+          "root/h38",
+          "root/h39",
+          "root/h4",
+          "root/h40",
+          "root/h41",
+          "root/h42",
+          "root/h43",
+          "root/h44",
+          "root/h45",
+          "root/h46",
+          "root/h47",
+          "root/h5",
+          "root/h6",
+          "root/h7",
+          "root/h8",
+          "root/h9"
+        ],
+        "rollingArrayWidth": 1554,
+        "rollingArrayDepth": 2,
+        "rollingArraySlots": 3108
+      },
+      "cut": {
+        "operations": {
+          "mul": 743,
+          "add": 759,
+          "tanh": 16
+        },
+        "slotReads": 2196,
+        "delayedReads": 583,
+        "delayedSources": [
+          "root/h0",
+          "root/h1",
+          "root/h10",
+          "root/h11",
+          "root/h12",
+          "root/h13",
+          "root/h14",
+          "root/h15",
+          "root/h16",
+          "root/h17",
+          "root/h18",
+          "root/h19",
+          "root/h2",
+          "root/h20",
+          "root/h21",
+          "root/h22",
+          "root/h23",
+          "root/h24",
+          "root/h25",
+          "root/h26",
+          "root/h27",
+          "root/h28",
+          "root/h29",
+          "root/h3",
+          "root/h30",
+          "root/h31",
+          "root/h32",
+          "root/h33",
+          "root/h34",
+          "root/h35",
+          "root/h36",
+          "root/h37",
+          "root/h38",
+          "root/h39",
+          "root/h4",
+          "root/h40",
+          "root/h41",
+          "root/h42",
+          "root/h43",
+          "root/h44",
+          "root/h45",
+          "root/h46",
+          "root/h47",
+          "root/h5",
+          "root/h6",
+          "root/h7",
+          "root/h8",
+          "root/h9"
+        ],
+        "rollingArrayWidth": 1522,
+        "rollingArrayDepth": 2,
+        "rollingArraySlots": 3044
+      }
+    },
+    "2": {
+      "full": {
+        "operations": {
+          "mul": 836,
+          "add": 852,
+          "tanh": 16
+        },
+        "slotReads": 2474,
+        "delayedReads": 660,
+        "delayedSources": [
+          "root/h0",
+          "root/h1",
+          "root/h10",
+          "root/h11",
+          "root/h12",
+          "root/h13",
+          "root/h14",
+          "root/h15",
+          "root/h16",
+          "root/h17",
+          "root/h18",
+          "root/h19",
+          "root/h2",
+          "root/h20",
+          "root/h21",
+          "root/h22",
+          "root/h23",
+          "root/h24",
+          "root/h25",
+          "root/h26",
+          "root/h27",
+          "root/h28",
+          "root/h29",
+          "root/h3",
+          "root/h30",
+          "root/h31",
+          "root/h32",
+          "root/h33",
+          "root/h34",
+          "root/h35",
+          "root/h36",
+          "root/h37",
+          "root/h38",
+          "root/h39",
+          "root/h4",
+          "root/h40",
+          "root/h41",
+          "root/h42",
+          "root/h43",
+          "root/h44",
+          "root/h45",
+          "root/h46",
+          "root/h47",
+          "root/h5",
+          "root/h6",
+          "root/h7",
+          "root/h8",
+          "root/h9"
+        ],
+        "rollingArrayWidth": 1708,
+        "rollingArrayDepth": 2,
+        "rollingArraySlots": 3416
+      },
+      "cut": {
+        "operations": {
+          "mul": 820,
+          "add": 836,
+          "tanh": 16
+        },
+        "slotReads": 2427,
+        "delayedReads": 660,
+        "delayedSources": [
+          "root/h0",
+          "root/h1",
+          "root/h10",
+          "root/h11",
+          "root/h12",
+          "root/h13",
+          "root/h14",
+          "root/h15",
+          "root/h16",
+          "root/h17",
+          "root/h18",
+          "root/h19",
+          "root/h2",
+          "root/h20",
+          "root/h21",
+          "root/h22",
+          "root/h23",
+          "root/h24",
+          "root/h25",
+          "root/h26",
+          "root/h27",
+          "root/h28",
+          "root/h29",
+          "root/h3",
+          "root/h30",
+          "root/h31",
+          "root/h32",
+          "root/h33",
+          "root/h34",
+          "root/h35",
+          "root/h36",
+          "root/h37",
+          "root/h38",
+          "root/h39",
+          "root/h4",
+          "root/h40",
+          "root/h41",
+          "root/h42",
+          "root/h43",
+          "root/h44",
+          "root/h45",
+          "root/h46",
+          "root/h47",
+          "root/h5",
+          "root/h6",
+          "root/h7",
+          "root/h8",
+          "root/h9"
+        ],
+        "rollingArrayWidth": 1676,
+        "rollingArrayDepth": 2,
+        "rollingArraySlots": 3352
+      }
+    },
+    "3": {
+      "full": {
+        "operations": {
+          "mul": 734,
+          "add": 750,
+          "tanh": 16
+        },
+        "slotReads": 2168,
+        "delayedReads": 558,
+        "delayedSources": [
+          "root/h0",
+          "root/h1",
+          "root/h10",
+          "root/h11",
+          "root/h12",
+          "root/h13",
+          "root/h14",
+          "root/h15",
+          "root/h16",
+          "root/h17",
+          "root/h18",
+          "root/h19",
+          "root/h2",
+          "root/h20",
+          "root/h21",
+          "root/h22",
+          "root/h23",
+          "root/h24",
+          "root/h25",
+          "root/h26",
+          "root/h27",
+          "root/h28",
+          "root/h29",
+          "root/h3",
+          "root/h30",
+          "root/h31",
+          "root/h32",
+          "root/h33",
+          "root/h34",
+          "root/h35",
+          "root/h36",
+          "root/h37",
+          "root/h38",
+          "root/h39",
+          "root/h4",
+          "root/h40",
+          "root/h41",
+          "root/h42",
+          "root/h43",
+          "root/h44",
+          "root/h45",
+          "root/h46",
+          "root/h47",
+          "root/h5",
+          "root/h6",
+          "root/h7",
+          "root/h8",
+          "root/h9"
+        ],
+        "rollingArrayWidth": 1504,
+        "rollingArrayDepth": 2,
+        "rollingArraySlots": 3008
+      },
+      "cut": {
+        "operations": {
+          "mul": 718,
+          "add": 734,
+          "tanh": 16
+        },
+        "slotReads": 2121,
+        "delayedReads": 558,
+        "delayedSources": [
+          "root/h0",
+          "root/h1",
+          "root/h10",
+          "root/h11",
+          "root/h12",
+          "root/h13",
+          "root/h14",
+          "root/h15",
+          "root/h16",
+          "root/h17",
+          "root/h18",
+          "root/h19",
+          "root/h2",
+          "root/h20",
+          "root/h21",
+          "root/h22",
+          "root/h23",
+          "root/h24",
+          "root/h25",
+          "root/h26",
+          "root/h27",
+          "root/h28",
+          "root/h29",
+          "root/h3",
+          "root/h30",
+          "root/h31",
+          "root/h32",
+          "root/h33",
+          "root/h34",
+          "root/h35",
+          "root/h36",
+          "root/h37",
+          "root/h38",
+          "root/h39",
+          "root/h4",
+          "root/h40",
+          "root/h41",
+          "root/h42",
+          "root/h43",
+          "root/h44",
+          "root/h45",
+          "root/h46",
+          "root/h47",
+          "root/h5",
+          "root/h6",
+          "root/h7",
+          "root/h8",
+          "root/h9"
+        ],
+        "rollingArrayWidth": 1472,
+        "rollingArrayDepth": 2,
+        "rollingArraySlots": 2944
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": "1",
+      "replay": [
+        {
+          "world": 751,
+          "physicsTicks": 40000,
+          "inputSha256": "076a8881814aa064a3baa7ee31e3e53cafaa0c23de3e03b8eeaf1910b1700c94",
+          "scores": {
+            "eaten": 10,
+            "crashes": 0,
+            "soft": 10
+          },
+          "boardTicks": 20000,
+          "maxFullCutTaskError": 0,
+          "fullShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cutShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "world": 787,
+          "physicsTicks": 40000,
+          "inputSha256": "2802ec757dbd0e167baf5962db04a45bafd0ee4879ac3eb7248bea7b153e51f4",
+          "scores": {
+            "eaten": 14,
+            "crashes": 0,
+            "soft": 10
+          },
+          "boardTicks": 20000,
+          "maxFullCutTaskError": 0,
+          "fullShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cutShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "timing": {
+        "packed": {
+          "samples": [
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 873215900,
+                "cut": 854552600
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 901601300,
+                "full": 907008900
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 946711600,
+                "cut": 993909800
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 872059900,
+                "full": 865357900
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 867110100,
+                "cut": 977047400
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 924345100,
+                "full": 860326600
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 884395300,
+                "cut": 861627100
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 852635900,
+                "full": 844525800
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 937186300,
+                "cut": 872513700
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 863976200,
+                "full": 879793200
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 865518600,
+                "cut": 840753200
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 867405900,
+                "full": 960149100
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 882552900,
+                "cut": 854164500
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 870333200,
+                "full": 929185000
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 893298700,
+                "cut": 867331800
+              }
+            }
+          ],
+          "fullUsPerBoardTick": {
+            "q1": 423.0050537109375,
+            "median": 430.934033203125,
+            "q3": 448.2895263671875
+          },
+          "cutUsPerBoardTick": {
+            "q1": 418.9891845703125,
+            "median": 423.538037109375,
+            "q3": 433.133544921875
+          },
+          "pairedSavingsPercent": {
+            "q1": -0.867395651287711,
+            "median": 2.1373064782718685,
+            "q3": 3.061739140535358
+          },
+          "pairsFaster": 10
+        },
+        "adapter": {
+          "samples": [
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 855119300,
+                "cut": 887270800
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 952266700,
+                "full": 890848300
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 844891700,
+                "cut": 885591800
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 901414700,
+                "full": 864842300
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 912197600,
+                "cut": 881569900
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 873546100,
+                "full": 867779500
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 874741200,
+                "cut": 941619500
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 871789900,
+                "full": 928195200
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 852049800,
+                "cut": 917900800
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 941056000,
+                "full": 897158700
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 963052600,
+                "cut": 962015700
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1035098600,
+                "full": 891922800
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 920923200,
+                "cut": 891639600
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 901344800,
+                "full": 864196700
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 935610700,
+                "cut": 917810500
+              }
+            }
+          ],
+          "fullUsPerBoardTick": {
+            "q1": 422.128662109375,
+            "median": 434.984521484375,
+            "q3": 447.53925781249995
+          },
+          "cutUsPerBoardTick": {
+            "q1": 432.827783203125,
+            "median": 440.143896484375,
+            "q3": 459.6375732421875
+          },
+          "pairedSavingsPercent": {
+            "q1": -5.89364860869871,
+            "median": -4.228794081880593,
+            "q3": 1.0050950593073473
+          },
+          "pairsFaster": 5
+        }
+      },
+      "board": {
+        "full": {
+          "slotReads": 11215,
+          "delayedReads": 2915,
+          "rollingArraySlots": 15540,
+          "delayedSources": 240,
+          "operations": {
+            "mul": 3795,
+            "add": 3875,
+            "tanh": 80
+          },
+          "totalOperations": 7750
+        },
+        "cut": {
+          "slotReads": 11121,
+          "delayedReads": 2915,
+          "rollingArraySlots": 15412,
+          "delayedSources": 240,
+          "operations": {
+            "mul": 3763,
+            "add": 3843,
+            "tanh": 80
+          },
+          "totalOperations": 7686
+        }
+      }
+    },
+    {
+      "seed": "2",
+      "replay": [
+        {
+          "world": 751,
+          "physicsTicks": 40000,
+          "inputSha256": "bc2778d6882c797dcfcae57d7db8aac153d1dada97071c1570e8038aa908edf3",
+          "scores": {
+            "eaten": 12,
+            "crashes": 0,
+            "soft": 2
+          },
+          "boardTicks": 20000,
+          "maxFullCutTaskError": 0,
+          "fullShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cutShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "world": 787,
+          "physicsTicks": 40000,
+          "inputSha256": "ecc8db2cb74ab9b917f1cef56dc9980506736b6242c44aff83c7e8caa1783350",
+          "scores": {
+            "eaten": 15,
+            "crashes": 0,
+            "soft": 2
+          },
+          "boardTicks": 20000,
+          "maxFullCutTaskError": 0,
+          "fullShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cutShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "timing": {
+        "packed": {
+          "samples": [
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1010833300,
+                "cut": 947753200
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 921152400,
+                "full": 1072685400
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1062499600,
+                "cut": 957342800
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1024112900,
+                "full": 955502600
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 993386400,
+                "cut": 951461300
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1005852400,
+                "full": 933409700
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 977762700,
+                "cut": 955998800
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 994477400,
+                "full": 983657700
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 956738400,
+                "cut": 1136425200
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1048148100,
+                "full": 949463700
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1038425600,
+                "cut": 1054629600
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1003939300,
+                "full": 1009812400
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1019824100,
+                "cut": 956716800
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 976262500,
+                "full": 937165800
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 932400600,
+                "cut": 954629000
+              }
+            }
+          ],
+          "fullUsPerBoardTick": {
+            "q1": 465.07966308593745,
+            "median": 480.301611328125,
+            "q3": 495.765966796875
+          },
+          "cutUsPerBoardTick": {
+            "q1": 466.461865234375,
+            "median": 476.690673828125,
+            "q3": 495.5969970703125
+          },
+          "pairedSavingsPercent": {
+            "q1": -5.6761737204100955,
+            "median": -1.0999456416596953,
+            "q3": 5.204239758394655
+          },
+          "pairsFaster": 7
+        },
+        "adapter": {
+          "samples": [
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1097093000,
+                "cut": 991087900
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1050869200,
+                "full": 1023081200
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 973514200,
+                "cut": 987252000
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1218743500,
+                "full": 1142965500
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1064103900,
+                "cut": 1154381500
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 984245400,
+                "full": 958479400
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1011703000,
+                "cut": 946015900
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1140262400,
+                "full": 1162220500
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1082700300,
+                "cut": 980941700
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1049586300,
+                "full": 964343200
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1232021800,
+                "cut": 1117799400
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 952023300,
+                "full": 947979300
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1009334900,
+                "cut": 1134710700
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1139927100,
+                "full": 1056076600
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 994601600,
+                "cut": 1001592800
+              }
+            }
+          ],
+          "fullUsPerBoardTick": {
+            "q1": 480.49702148437495,
+            "median": 499.5513671875,
+            "q3": 532.1760986328125
+          },
+          "cutUsPerBoardTick": {
+            "q1": 481.322607421875,
+            "median": 512.493310546875,
+            "q3": 555.331494140625
+          },
+          "pairedSavingsPercent": {
+            "q1": -7.284879359319589,
+            "median": -1.4111555845821253,
+            "q3": 4.191024349641033
+          },
+          "pairsFaster": 5
+        }
+      },
+      "board": {
+        "full": {
+          "slotReads": 12370,
+          "delayedReads": 3300,
+          "rollingArraySlots": 17080,
+          "delayedSources": 240,
+          "operations": {
+            "mul": 4180,
+            "add": 4260,
+            "tanh": 80
+          },
+          "totalOperations": 8520
+        },
+        "cut": {
+          "slotReads": 12276,
+          "delayedReads": 3300,
+          "rollingArraySlots": 16952,
+          "delayedSources": 240,
+          "operations": {
+            "mul": 4148,
+            "add": 4228,
+            "tanh": 80
+          },
+          "totalOperations": 8456
+        }
+      }
+    },
+    {
+      "seed": "3",
+      "replay": [
+        {
+          "world": 751,
+          "physicsTicks": 40000,
+          "inputSha256": "43cb4413c5f4780155910f67ecee6f6c7a6281cc0fa8029246574cdd63d226b3",
+          "scores": {
+            "eaten": 8,
+            "crashes": 0,
+            "soft": 8
+          },
+          "boardTicks": 20000,
+          "maxFullCutTaskError": 0,
+          "fullShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cutShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "world": 787,
+          "physicsTicks": 40000,
+          "inputSha256": "5b8bade3f1eae4b43986eb8136e24358dac45ef96510dcd73cfd5c47d4fe5534",
+          "scores": {
+            "eaten": 12,
+            "crashes": 0,
+            "soft": 9
+          },
+          "boardTicks": 20000,
+          "maxFullCutTaskError": 0,
+          "fullShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cutShelfError": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "timing": {
+        "packed": {
+          "samples": [
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1282244000,
+                "cut": 1376219000
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1278350800,
+                "full": 1486109600
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1431650200,
+                "cut": 1634863600
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1507402000,
+                "full": 1463245400
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1598772300,
+                "cut": 1480358600
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1538061500,
+                "full": 1820442500
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1581867100,
+                "cut": 1560689900
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1236992800,
+                "full": 1388002200
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1543738500,
+                "cut": 1905572300
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1415416100,
+                "full": 885992900
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 850801600,
+                "cut": 863058500
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 960081100,
+                "full": 1340279300
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1430595500,
+                "cut": 1288169800
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1009615000,
+                "full": 1006937900
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1177258000,
+                "cut": 1549393700
+              }
+            }
+          ],
+          "fullUsPerBoardTick": {
+            "q1": 600.46435546875,
+            "median": 698.532958984375,
+            "q3": 739.7090087890625
+          },
+          "cutUsPerBoardTick": {
+            "q1": 614.09755859375,
+            "median": 691.121142578125,
+            "q3": 753.7732421875
+          },
+          "pairedSavingsPercent": {
+            "q1": -10.761647753538362,
+            "median": -0.26586545208001405,
+            "q3": 10.417657900537954
+          },
+          "pairsFaster": 7
+        },
+        "adapter": {
+          "samples": [
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1331882500,
+                "cut": 1122333300
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1132190300,
+                "full": 1036848300
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1019701100,
+                "cut": 1137339000
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1357144700,
+                "full": 1111756100
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 931756200,
+                "cut": 1001165300
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 843863900,
+                "full": 830986600
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 876055000,
+                "cut": 909235900
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 901033400,
+                "full": 962179900
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 982401300,
+                "cut": 912948700
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 971891500,
+                "full": 860236200
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 980026000,
+                "cut": 1272279700
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1333558400,
+                "full": 1481890600
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 1215742000,
+                "cut": 1016652200
+              }
+            },
+            {
+              "order": [
+                "cut",
+                "full"
+              ],
+              "elapsedNs": {
+                "cut": 1011137000,
+                "full": 848870600
+              }
+            },
+            {
+              "order": [
+                "full",
+                "cut"
+              ],
+              "elapsedNs": {
+                "full": 938648500,
+                "cut": 875560200
+              }
+            }
+          ],
+          "fullUsPerBoardTick": {
+            "q1": 441.36015625,
+            "median": 478.5283203125,
+            "q3": 524.5616210937501
+          },
+          "cutUsPerBoardTick": {
+            "q1": 444.869287109375,
+            "median": 493.71923828125,
+            "q3": 554.0843017578125
+          },
+          "pairedSavingsPercent": {
+            "q1": -12.258058827006998,
+            "median": -3.7875361706742154,
+            "q3": 6.89543094705007
+          },
+          "pairsFaster": 6
+        }
+      },
+      "board": {
+        "full": {
+          "slotReads": 10840,
+          "delayedReads": 2790,
+          "rollingArraySlots": 15040,
+          "delayedSources": 240,
+          "operations": {
+            "mul": 3670,
+            "add": 3750,
+            "tanh": 80
+          },
+          "totalOperations": 7500
+        },
+        "cut": {
+          "slotReads": 10746,
+          "delayedReads": 2790,
+          "rollingArraySlots": 14912,
+          "delayedSources": 240,
+          "operations": {
+            "mul": 3638,
+            "add": 3718,
+            "tanh": 80
+          },
+          "totalOperations": 7436
+        }
+      }
+    }
+  ]
+}

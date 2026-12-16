@@ -29,4 +29,3 @@ for(const [i,g] of parents.entries()){
   }
 }
 process.stdout.write(JSON.stringify(trials));
-

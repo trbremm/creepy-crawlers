@@ -29,7 +29,7 @@ class RobotShelf(unittest.TestCase):
         expected = ["18/25"] + ["0"] * 15 + ["-18/25", "18/25"]
         self.assertEqual([r["drive_mps"] for r in trace], expected)
         dna["genes"][2]["inputs"]["set"] = False
-        with self.assertRaisesRegex(ValueError, "Tick 16"):
+        with self.assertRaisesRegex(ValueError, "[Tt]ick 16"):
             compile_robot(dna)
         dna["cases"][0]["checks"][-1]["equals"] = "18/25"
         changed = replay(dna, rows + [None, rows[0]])

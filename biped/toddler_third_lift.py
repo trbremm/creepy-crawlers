@@ -2,8 +2,8 @@
 import argparse
 import json
 from pathlib import Path
-from toddler_return_reference import REFERENCE, alternating_pair
-from toddler_weight_shift import Trial, POINTS, summarize
+from toddler_pair import REFERENCE, alternating_pair, Trial, POINTS, summarize
+
 
 
 def assess_sequence(frames, dt, attempts):

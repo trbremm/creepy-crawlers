@@ -1,6 +1,6 @@
 # Rationality research backlog
 
-R1 and R2 remain research questions. [R3](#r3-which-differences-need-to-survive) breaks the committee's observations into small experiments for the [local queue](../LAB.md). [R4](#r4-what-space-can-a-distinction-support) collects open experiments on distinctions and space. No change to the research roadmap.
+R1 and R2 remain research questions. [R3](#r3-which-differences-need-to-survive) breaks the committee's observations into small experiments for the [local queue](../LAB.md). No change to the research roadmap.
 
 ## R1. Can a volume discover a law and decide when to use it?
 
@@ -23,7 +23,11 @@ The conjecture is that a zeta function could reveal a bottleneck in looping or r
 3. On fresh configurations, compare the zeta-based prediction of that crossover with simple depth and measured-cost baselines. If it adds no predictive value, keep the useful summary and drop the proposed trigger.
 4. Test whether a creature can choose between levels to predict the consequences of an action. Check which choices change when the summary misses a relevant distinction.
 
-The [relay scaling observation](../log/2026-12-12/1955-relay-depth-similarity-and-finite-zeta-weights.md) motivates the question. Similar first-arrival curves in a feedforward chain leave recurrence and later behavior open. See the [abstraction test](../SCHOOLS.md#how-to-abstract-a-problem-with-a-homomorphism) and [DrFrankenstein backlog](../volumes/BACKLOG.md).
+The [relay scaling observation](../log/2026-12-12/1955-relay-depth-similarity-and-finite-zeta-weights.md) motivates the question. Similar first-arrival curves in a feedforward chain leave recurrence and later behavior open. See the [abstraction test](../SCHOOLS.md#how-to-abstract-a-problem-with-a-homomorphism) and [DrFrankenstein backlog](../volumes/DRF_BACKLOG.md).
+
+Tested 12-12 as counting rather than as a curve ([log](../log/2026-12-12/2137-zeta-functions-as-compiler-tools-results-loop.md), `zeta/`, `docs/zeta/`): the shelf zeta adds nothing over counting; of the loop zetas only the dynamical zeta at 1 carries signal, about as much as spectral radius. The level-jump question above is still untested.
+
+**Owner's original intent (12-12 21:45):** the zeta function was meant as a guide that lets the compiler design complexity on its own: find where a loop or recursion is worth replacing with a higher-level rule. "We probably didn't find the right abstraction level for it yet." The 12-12 tests checked zeta as a summary of existing boards, not as a guide while the compiler searches designs. That use stays untested until the compiler searches over designs. Related ideas on phase and modes are in the [research backlog, section 6](../BACKLOG.md#6-phase-modes-and-perpendicular-channels-owner-ideas-2026-12-12).
 
 ## R2. Can a creature learn when to expect the consequences of its own actions?
 
@@ -44,7 +48,7 @@ Start with **one pair and one event**. Two histories can give the same answer no
 | [Measure change](#cog-change) and [measure motion](#cog-motion) | [Test progress](#cog-progress) | I coasted, or something else moved |
 | [Find a revealing viewpoint](#cog-viewpoint) | [Choose whether to look](#cog-look) | Two sources overlap, or one source is enough |
 
-Use the native clocks. The fly samples every 1 ms and the pillbug every 20 ms. Record when a signal was captured, when it became available and when its consumer first read it. Test cold start, steady operation and restart. [BOLT's delayed samples](../log/2026-12-13/0824-bolt-timestamp-filtering-and-clean-brake.md) and [an early adder read](../log/2026-12-13/0832-fly-join-reads-the-startup-state-before-the.md) show how easily a timing error can masquerade as missing information.
+Use the native clocks. The fly samples every 1 ms and the pillbug every 20 ms. Record when a signal was captured, when it became available and when its consumer first read it. Test cold start, steady operation and restart. A delayed sample or a read before a message arrives can masquerade as missing information.
 
 ### cog-next-event
 
@@ -64,6 +68,8 @@ Mirror the turn and lateral component together. Forward component, length and ma
 
 ### cog-source
 
+[First routing test](../log/2026-12-14/0355-from-sensed-turn-to-the-next-lamp.md). Turn correction worked on isolated yaw. Preserve uncertainty when the same ray can represent a replacement. A tighter angle gate alone fails after translation.
+
 **Needs cog-turn.** At each real flash, compare the corrected direction with the incoming one. Route the event to a compatible history or leave it unresolved. Freeze the cadence reader. Compare a single shared register, registers fixed to retinal columns and the proposed join. Test a new lamp, a returning lamp after a head turn and [two individually unconvincing trains](../log/2026-12-13/0230-a-stranger-inherits-the-flies-steering-on-its.md). Check which history was updated before checking the steering arrow.
 
 Require a separated stranger to start with its isolated response and a returning source to keep its own response. On a shared ray preserve ambiguity. Lamp IDs belong only to scoring. If both histories decay during a turn, test retention before revising the match.
@@ -82,6 +88,8 @@ Require a separated stranger to start with its isolated response and a returning
 
 ### cog-viewpoint
 
+[First screen](../log/2026-12-14/0351-one-sideways-step-between-two-flashes.md). Try `node rationality/viewpoint_flash.cjs 65 .18`. Change 65 to 48 or 135 ms. The count is out of 12 bearings per side. The fly can separate size-matched alternatives on the long gap. It still needs a way to assign the result to a history.
+
 **Independent geometry screen.** Two lights at different depths on one ray → change in angular separation after one feasible sideways displacement. Borrow the [hopper's peering operation](../hopper/hopper.py), measure reachable displacement in the [flight body](../docs/fly/rhythm-world.js), then replay fixed poses through the actual twelve-column eyes. Compare zero displacement, pure yaw, both lateral signs and equal depths. Match flash phase. Report the first displacement where the measured directions separate beyond their combined error before the next useful beat. If none fits the body and clock, keep the bound and leave active looking blocked.
 
 ### cog-look
@@ -91,17 +99,3 @@ Require a separated stranger to start with its isolated response and a returning
 In live flight compare already separated and overlapping sources, equal-cost shuffled movements and a scrambled reply after the same movement. Require selective looking when the answer can matter, better pursuit of the source that earned the rhythm and loss of that benefit with a scrambled answer. Score source choice separately from contact with either lamp. Save a trajectory where the cheaper reflex wins. This is a proposed test of active sensing. It does not depend on solving omission timing or pillbug agency first.
 
 For each handoff save the smallest failing pair, source and readout, units, observed lag, all starts, reproduction command and the remaining limit. Keep exact observer controls out of the running creature. Apply [the full evidence rules](../SCHOOLS.md) before promoting a part. Queue dependencies describe needed capabilities. A negative probe can settle a question while leaving its consumer blocked.
-
-## R4. What space can a distinction support?
-
-[First probe](../log/2026-12-13/1354-can-we-find-a-space-from-distinctions-alone.md). The following are deferred explorations. Each can start independently unless a dependency is stated.
-
-- **Tossed rods.** Drop identical unmarked rods and give a reader only their contacts. Shuffle contacts while preserving how many each rod has. Can a pulse find a loop or persist longer in the original? Keep the geometry used to toss them separate from what the reader receives.
-- **Points from sameness.** Treat rotations of each [ring word](../log/2026-12-13/1334-space-through-a-single-wire-and-back.md) as one point. Flip a specified cell versus any cell. When do two versions of the same point lead to different next points?
-- **Directions before flow.** Give an agent a road with two possible exits and release a single pulse. Swap the ends, then remove the mark that distinguishes them. What minimum asymmetry lets the agent choose consistently? Keep the available choices separate from actual traffic.
-- **Grow a space.** Start with same, different and related. Change one relationship at a time with no target layout. Track when paths, surfaces or independent moves first become predictable. Compare against random rewiring with the same neighbour counts.
-- **Learn where to look.** Can a [moving detector](../volumes/observer_computation.py) learn which way to move from occasional reward? Test the two-light cases where the answers disagree. Compare a detector that copies with one that intercepts its sample.
-- **Memory between waves.** Replace [whole-ring comparison](../volumes/relational_wave_memory.py) with local coincidence. Can it recover odd versus even spacing after opposite kicks? Remove the shared start signal, then try a landmark and measure the lost message capacity.
-- **Time as a join.** Try different mirror centres on successive [time faces](../volumes/time_gluing.py). Measure drift of an unbiased pulse. Compare a longer path with a folded delay at matched sample counts and separately count cells, ticks and activity.
-- **Change representation.** Follow a travelling pattern in a moving frame and in its frequency components. Test whether a stationary beat pattern retains the order of two inputs. Change the frame while carrying the detector with it.
-- **Learn the geometry.** Compare changing a few connections or distances with changing the same number of weights. Test a new route after blocking a path. Separately compare predictions from one route and from combining several possible histories.

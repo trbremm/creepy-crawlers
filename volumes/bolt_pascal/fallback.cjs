@@ -90,7 +90,7 @@ function reader([before,cue,now],delay,mode,shelf){
  const displacement=vec.map(v=>-.25*v/Math.hypot(...vec));
  const goal=pose.pos.map((v,i)=>v+displacement[i]);
  const end=displacement[0]*Math.cos(pose.th)+displacement[1]*Math.sin(pose.th)<0?-1:1;
- 
+
  let pair;
  for(let j=0;j<=(mode==='one'?0:delay/20);j++){
    const dt=mode==='linear'?j*.02:0;

@@ -13,8 +13,9 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.wrap{max-width:980px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:clamp(8px,2vw,16px) max(3vw,10px) 0}
+.wrap{max-width:980px;width:100%;margin:0 auto;flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:clamp(8px,2vw,16px) max(3vw,10px) 0}
 .stage{flex:0 0 auto}
 .dash{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 0 28px;border-top:1px solid var(--line)}
 .tankwrap{width:min(100%,calc(58dvh * 1.6));margin:0 auto}
@@ -36,23 +37,28 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #offer{background:var(--acc);color:var(--bg)}
 button:disabled{opacity:.55;cursor:default}
 #sense-site{margin:5px 0}
-@media(max-width:560px){#play button{padding:0 10px;font-size:14px}.tankwrap{width:min(100%,65dvh)}}
+.armpick{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:22px;padding:0 4px}.armpick button{border:0;min-width:40px;padding:0;font-size:20px;background:transparent}.armpick b{font:600 14px system-ui;min-width:3.6em;text-align:center}
+@media(max-width:560px){h1{display:none}#play button{padding:0 10px;font-size:14px}.tankwrap{width:min(100%,65dvh)}}
 </style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
 <script src="../style/hyper-slice.js"></script>
 <script src="../style/hyper-bench.js"></script>
 </head>
-<body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;margin:0 10px 0 0;vertical-align:middle;position:relative;top:-3px}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<body data-cc-more="off">
 <div class="wrap">
   <div class="stage">
-  <h1><a class="cc-home" href="https://trbremm.github.io/creepy-crawlers/" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>Ink tentacle</h1>
+  <h1>Ink tentacle</h1>
+  <p><a href="contact-integration.html">Contact lab</a> · <a href="sensory-capacitor.html">Touch and load</a> · <a href="sheared-skin.html">Sheared skin</a></p>
   <div class="tankwrap"><canvas id="cave" width="960" height="600" aria-label="Pyrography-style drawing of a tentacle hanging from a cave roof, catching objects that drift past and bringing them to its mouth"></canvas></div>
   <p class="mute" id="status">Loading the physics engine (MuJoCo, about 6 MB)…</p>
   </div>
   <div class="dash" id="sense-panel">
-      <div data-material="Fish clocks">Send a fish to wake its swimming clock.</div>
+    <div data-material="Fish clocks">Send a fish to wake its swimming clock.</div>
     <div class="row" role="group" id="play" aria-label="Play">
       <button id="offer" type="button">Send a fish</button>
+      <span class="armpick" role="group" aria-label="Arms"><button id="arm-less" type="button" aria-label="One arm fewer">−</button><b id="arm-n">1 arm</b><button id="arm-more" type="button" aria-label="One more arm">+</button></span>
+      <button id="view" type="button" aria-pressed="false">Turn the tank</button>
       <button id="long-reach" type="button">Long reach</button>
       <button id="nudge-arms" type="button">Nudge arms</button>
       <button id="pause" type="button">Pause</button>
@@ -990,6 +996,8 @@ function makeHoles(mj, R, n, opts = {}) {
     const segBall = arms.map(() => new Array(n).fill(-1)), touch = arms.map(() => new Array(n).fill(0)), ballTouch = new Array(K).fill(false); let clash = false, selfClash = false;
     const depthLoad = spatial && arms.map(() => new Float64Array(n));
     const depthCurrent = spatial && arms.map(() => new Float64Array(n));
+    const contactParts = opts.observe && arms.map(() => Array.from({ length: n }, () => [0, 0, 0, 0]));
+    const contactDetails = opts.contactDetails ? [] : null;
     if (capsuleShear) for (const A of arms) for (const section of A.capsuleShear) section?.load.fill(0);
     if (opts.gripSense) for (const A of arms) A.patches = [];
     // MuJoCo's WASM binding returns a native vector copy for d.contact.
@@ -1011,6 +1019,18 @@ function makeHoles(mj, R, n, opts = {}) {
         }
       }
       if (s1) touch[s1[0]][s1[1]] += Math.abs(f); if (s2) touch[s2[0]][s2[1]] += Math.abs(f);
+      if (contactDetails && c.efc_address >= 0 && (s1 || s2)) {
+        if (s1 && s2 && s1[0] !== s2[0]) contactDetails.push({arms: [s1[0], s2[0]], force: Math.abs(f)});
+        else if (s1 && b2 >= 0) contactDetails.push({arm: s1[0], ball: b2, force: Math.abs(f)});
+        else if (s2 && b1 >= 0) contactDetails.push({arm: s2[0], ball: b1, force: Math.abs(f)});
+      }
+      if (contactParts && c.efc_address >= 0) {
+        for (const [site, otherSite, otherBall] of [[s1, s2, b2], [s2, s1, b1]]) {
+          if (!site) continue;
+          const kind = otherSite ? Number(site[0] !== otherSite[0]) : otherBall >= 0 ? 2 : 3;
+          contactParts[site[0]][site[1]][kind] += Math.abs(f);
+        }
+      }
       if (s1 && b2 >= 0) { ballTouch[b2] = true; segBall[s1[0]][s1[1]] = b2; } if (s2 && b1 >= 0) { ballTouch[b1] = true; segBall[s2[0]][s2[1]] = b1; }
       if (s1 && s2 && c.efc_address >= 0) {
         if (spatial) {
@@ -1028,7 +1048,7 @@ function makeHoles(mj, R, n, opts = {}) {
       if (c.delete) c.delete();
     }
     contacts?.delete?.();
-    return { segBall, touch, ballTouch, clash, selfClash, depthLoad, depthCurrent };
+    return { segBall, touch, ballTouch, clash, selfClash, depthLoad, depthCurrent, contactParts, contactDetails };
   }
   function ballDist(i) {      // signed distance to object i, for the skin
     const b = S.ball[i], f2 = fb[i], cx = d.xpos[3 * f2], cz = d.xpos[3 * f2 + 2], az = [d.xmat[9 * f2 + 2], d.xmat[9 * f2 + 8]], ax = [az[1], -az[0]];
@@ -1129,7 +1149,7 @@ function makeHoles(mj, R, n, opts = {}) {
   S.step = function () {
     for (const A of arms) A.P = points(A);
     const armPts = FISH ? arms.flatMap(A => A.P) : null;
-    const { segBall, touch, ballTouch, clash, selfClash, depthLoad, depthCurrent } = sense();
+    const { segBall, touch, ballTouch, clash, selfClash, depthLoad, depthCurrent, contactParts, contactDetails } = sense();
     if (spatial) for (const A of arms) A.muscleFeedback = spatial.muscleFeedback(d, A);
     if (capsuleShear) for (const A of arms) for (const section of A.capsuleShear) {
       if (section) spatial.applyCapsuleShear(m, section, S.capsuleStats);
@@ -1216,6 +1236,12 @@ function makeHoles(mj, R, n, opts = {}) {
       A.readSelf?.(A, d);
       A.act = Array.from({ length: n }, (_, k) => [d.ctrl[A.R[k]], d.ctrl[A.Lm[k]]]); A.touch = touch[A.i];
     }
+    if (opts.observe) opts.observe(arms.map(A => A.qa.map((q, k) => {
+      const bend = Math.hypot(d.qpos[q], A.depth ? d.qpos[A.depth.qa[k]] : 0);
+      const drive = Math.hypot(d.ctrl[A.R[k]] - d.ctrl[A.Lm[k]],
+        A.depth ? d.ctrl[A.depth.pos[k]] - d.ctrl[A.depth.neg[k]] : 0) / Math.SQRT2;
+      return [...contactParts[A.i][k], bend, drive];
+    })), contactDetails);
     ballBits();
     for (let i = 0; i < K; i++) { const b = S.ball[i]; if (b.on && b.flow) { const v = fdof[i]; d.qvel[v] = b.flow; if (!opts.water) for (let k = 1; k < 6; k++) d.qvel[v + k] = 0; else if (!spatial) d.qvel[v + 1] = 0; } }
     if (FISH) for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on || !b.fish || !b.want) continue; const v = fdof[i], bb = fb[i], DT = TICK * 0.002, w = b.want;
@@ -1276,8 +1302,11 @@ const HOLES = [[-.95,1.9],[.95,1.9],[-.95,.78],[.95,.78]];
 const PUN=2;
 let mj, R, FL, S, sensePart, contactPart, twistPart;
 let lastSpawn, acc=0, last=0, paused=false, slow=false, done=false;
+let armCount=1;   // one arm by default: light enough for phones (owner, 2026-12-13); + and − add arms up to the four holes
 function build(reach=false) {
-  const holes=reach ? [[-.75,2.2]] : HOLES;
+  const holes=reach ? [[-.75,2.2]] : HOLES.slice(0,armCount);
+  $('arm-n').textContent=armCount+(armCount===1?' arm':' arms');
+  $('arm-less').disabled=reach||armCount<=1; $('arm-more').disabled=reach||armCount>=HOLES.length;
   const world=makeHoles(mj,R,16,{
     armSpec:holes.map(([x,z])=>({x,z,brain:'cell'})),
     mouth:reach ? [.35,.924] : [0,1.33],
@@ -1301,7 +1330,7 @@ function build(reach=false) {
   $('offer').textContent=reach?'Back to feeding':'Send a fish';
   $('long-reach').textContent=reach?'Try again':'Long reach';
   $('status').textContent=reach?'Follow the gold grip toward the tip. Two gold sections share the load during a pass.':
-    'Drag to turn the tank. Try Long reach to follow a single catch.';
+    (sideView?'Seen from the side. Add arms, or try Long reach to follow a single catch.':'Drag to turn the tank. Try Long reach to follow a single catch.');
 }
 function spawn() {
   const side=Math.random()<.5?-1:1;
@@ -1433,9 +1462,10 @@ function waterInk() {
   g.strokeStyle = BURN2 + '.35)'; for (let i = 0; i < 14; i++) { const x = hn(i * 5) * W + Math.sin(t * 1.3 + i) * 6, y = Hh - ((t * (18 + hn(i) * 22) + hn(i * 9) * Hh) % Hh), r = 1.5 + hn(i * 3) * 3; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); }
 }
 function caption(txt) { g.fillStyle = BURN2 + '.8)'; g.font = 'italic 14px Georgia,serif'; g.fillText(txt, 12, Hh - 12); }
-let yaw = -0.55, SC3 = 205, CY = 566; const EL = 0.42, CX = 480, cE = Math.cos(EL), sE = Math.sin(EL);
+let yaw = 0, SC3 = 205, CY = 566, sideView = true, cE = Math.cos(0.07), sE = Math.sin(0.07); const CX = 480;   // side view by default (a hint of depth); 'Turn the tank' tilts to 0.42 and lets you drag
 function prj(p) { const c = Math.cos(yaw), s = Math.sin(yaw), x = p[0] * c - p[1] * s, y = p[0] * s + p[1] * c; return [CX + SC3 * x, CY - SC3 * ((p[2] - 0.4) * cE + y * sE), y * cE - (p[2] - 0.4) * sE]; }
-{ let drag = null; cv.addEventListener('pointerdown', e => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
+function setView(side) { sideView = side; const el = side ? 0.07 : 0.42; cE = Math.cos(el); sE = Math.sin(el); yaw = side ? 0 : -0.55; cv.style.cursor = side ? 'default' : 'grab'; }
+{ let drag = null; cv.addEventListener('pointerdown', e => { if (sideView) return; drag = e.clientX; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { if (drag === null) return; yaw += (e.clientX - drag) * 0.008 * (W / cv.clientWidth); drag = e.clientX; });
   cv.addEventListener('pointerup', () => { drag = null; }); cv.addEventListener('pointercancel', () => { drag = null; }); }
 function thread(a, b, seed, alpha = 0.3) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 4 + hn(seed) * 4]; g.strokeStyle = BURN2 + alpha + ')'; g.lineWidth = 0.9; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(m[0], m[1], b[0], b[1]); g.stroke(); }
@@ -1561,7 +1591,7 @@ function fishInk3(b) {   // a prey fish in 3-D: its body chain with the sideways
   if (F.danger && F.danger.danger.some(v => v > 0.3)) for (let j = 0; j < 3; j++) wline([[Q[1][0] - 6 + 6 * j, Q[1][1] - half - 5], [Q[1][0] - 8 + 6 * j, Q[1][1] - half - 10]], 1.1, 0.7, seed + 9 + j, false);
 }
 function drawHoles3() {
-  const sc0 = SC3, cy0 = CY; SC3 = 185; CY = 450;   // this scene is taller than the one-arm 3-D world: its own scale
+  const sc0 = SC3, cy0 = CY; SC3 = sideView ? 222 : 185; CY = sideView ? 528 : 450;   // the side view fills the board   // this scene is taller than the one-arm 3-D world: its own scale
   g.drawImage(BG, 0, 0);
   for (let i = -4; i <= 4; i++) thread(prj([i * 0.5, -1.2, 0.4]), prj([i * 0.5, WALLY, 0.4]), i + 10); for (let i = 0; i <= 4; i++) thread(prj([-2, WALLY - i * 0.34, 0.4]), prj([2, WALLY - i * 0.34, 0.4]), i + 30);   // the floor, like a web
   for (let i = -4; i <= 4; i++) thread(prj([i * 0.5, WALLY, 0.4]), prj([i * 0.5, WALLY, 2.3]), i + 60, 0.22); for (let i = 0; i <= 4; i++) thread(prj([-2, WALLY, 0.4 + i * 0.475]), prj([2, WALLY, 0.4 + i * 0.475]), i + 70, 0.22);   // the back wall
@@ -1675,6 +1705,7 @@ try {
   twistPart=twist;
   sensePart=verifyPair(model);
   if(!FL.DRUM || !contactPart || !window.TFISH) throw Error('Missing skin, reflex or fish');
+  setView(true);
   build();
   $('offer').onclick=()=>S.longReach?build():spawn();
   $('long-reach').onclick=()=>build(true);
@@ -1687,6 +1718,9 @@ try {
     slow=!slow;
     $('slow').setAttribute('aria-pressed',String(slow));
   };
+  $('arm-less').onclick=()=>{ if(armCount>1){ armCount--; build(); } };
+  $('arm-more').onclick=()=>{ if(armCount<HOLES.length){ armCount++; build(); } };
+  $('view').onclick=()=>{ setView(!sideView); $('view').setAttribute('aria-pressed',String(!sideView)); $('view').textContent=sideView?'Turn the tank':'Side view'; if(!S.longReach) $('status').textContent=sideView?'Seen from the side. Add arms, or try Long reach to follow a single catch.':'Drag to turn the tank. Try Long reach to follow a single catch.'; };
   $('nudge-arms').onclick=()=>{
     for(const a of S.arms) for(const i of a.depth.dof) S.d.qvel[i]+=3*(Math.random()-.5);
   };

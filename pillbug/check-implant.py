@@ -25,7 +25,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(docs))
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(url)
         page.locator('#gardenStatus').wait_for(state='hidden', timeout=5000)
-        page.select_option('#demo', 'short')
+        assert page.input_value('#mind') == 'extended'
+        assert page.is_hidden('#mind')
+        page.click('#labLink')
+        page.wait_for_function("document.querySelector('#mind').value === 'intact' && document.querySelector('#gardenStatus').hidden")
+        assert page.input_value('#demo') == 'short'
         page.wait_for_function("document.querySelector('#lastChoice').textContent === 'Away (repeat)'", timeout=9000)
         assert page.inner_text('#jumpCount') == '2'
         page.select_option('#mind', 'cut')

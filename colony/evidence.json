@@ -1,0 +1,5869 @@
+{
+  "direct": "01111101",
+  "providers": [
+    {
+      "id": "N",
+      "gene": "10",
+      "online": false,
+      "offer": true
+    },
+    {
+      "id": "S",
+      "gene": "01",
+      "offer": false
+    },
+    {
+      "id": "M",
+      "gene": "11",
+      "offer": true
+    },
+    {
+      "id": "K",
+      "gene": "10",
+      "offer": true
+    },
+    {
+      "id": "T",
+      "gene": "10",
+      "offer": false
+    }
+  ],
+  "trials": {
+    "manual": {
+      "value": 1,
+      "goal": 1,
+      "link": "K",
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "bind",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 1
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "10",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "advert": {
+      "value": 1,
+      "goal": 1,
+      "link": "M",
+      "cost": 2,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "N",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "decline",
+          "id": "N",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "bind",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 2
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "11",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "masked": {
+      "value": 1,
+      "goal": 1,
+      "link": "M",
+      "cost": 5,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "N",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "decline",
+          "id": "N",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "S",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "S",
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "bind",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 5
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "11",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "full": {
+      "value": 1,
+      "goal": 1,
+      "link": "K",
+      "cost": 7,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "N",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "decline",
+          "id": "N",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "S",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "S",
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 7
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 7
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "bind",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 7
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "10",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "warm": {
+      "value": 0,
+      "goal": 0,
+      "link": "K",
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "bind",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 1
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "10",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "exchange": {
+      "value": 1,
+      "goal": 1,
+      "link": "T",
+      "cost": 3,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "T",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "T",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "T",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "T",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "T",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "T",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "bind",
+          "id": "T",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "10",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "thin": {
+      "value": null,
+      "goal": 1,
+      "link": null,
+      "cost": 6,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "N",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "decline",
+          "id": "N",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "S",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "S",
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "budget",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 6
+        }
+      ],
+      "genome": null
+    },
+    "removed": {
+      "value": null,
+      "goal": 0,
+      "link": null,
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "decline",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "cut",
+          "id": "K",
+          "input": [],
+          "output": null,
+          "cost": 1
+        }
+      ],
+      "genome": null
+    },
+    "stale": {
+      "value": 1,
+      "goal": 0,
+      "link": "K",
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "bind",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 1
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "11",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "repair": {
+      "value": 0,
+      "goal": 0,
+      "link": "M",
+      "cost": 4,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "cut",
+          "id": "K",
+          "input": [],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "bind",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 4
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "10",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "maskedStale": {
+      "value": 1,
+      "goal": 1,
+      "link": "K",
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "bind",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 1
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "11",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "helper": {
+      "value": 1,
+      "goal": 1,
+      "link": "nursery",
+      "cost": 3,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "nursery",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "nursery",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "nursery",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "nursery",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "nursery",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "nursery",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "bind",
+          "id": "nursery",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "10",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "simple": {
+      "value": 1,
+      "goal": 1,
+      "link": "K",
+      "cost": 3,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "bind",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "10",
+          [
+            "0110",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "stopEarly": {
+      "value": null,
+      "goal": 1,
+      "link": null,
+      "cost": 3,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "M",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "K",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "budget",
+          "id": "K",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 3
+        }
+      ],
+      "genome": null
+    },
+    "unnecessary": {
+      "value": 1,
+      "goal": 1,
+      "link": null,
+      "cost": 0,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        }
+      ],
+      "genome": null
+    },
+    "blindJudge": {
+      "value": 0,
+      "goal": 1,
+      "link": null,
+      "cost": 0,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        }
+      ],
+      "genome": null
+    }
+  },
+  "orders": {
+    "advert": {
+      "correct": 60,
+      "total": 120,
+      "calls": 160
+    },
+    "probe": {
+      "correct": 120,
+      "total": 120,
+      "calls": 520
+    }
+  },
+  "session": [
+    {
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "K",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "epoch": 1,
+      "tick": 0,
+      "kind": "reset",
+      "id": null,
+      "input": [],
+      "output": null,
+      "cost": 0
+    },
+    {
+      "epoch": 1,
+      "tick": 1,
+      "kind": "ask",
+      "id": "N",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "epoch": 1,
+      "tick": 1,
+      "kind": "decline",
+      "id": "N",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "epoch": 1,
+      "tick": 2,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "epoch": 1,
+      "tick": 2,
+      "kind": "uncertain",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "epoch": 1,
+      "tick": 3,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "epoch": 1,
+      "tick": 3,
+      "kind": "reply",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 3
+    },
+    {
+      "epoch": 1,
+      "tick": 3,
+      "kind": "budget",
+      "id": "K",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "epoch": 2,
+      "tick": 3,
+      "kind": "close",
+      "id": null,
+      "input": [],
+      "output": null,
+      "cost": 3
+    }
+  ],
+  "anatomy": [
+    [
+      [
+        "0110",
+        "x",
+        "y"
+      ],
+      "0111",
+      [
+        "1001",
+        "x",
+        "y"
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    ],
+    [
+      [
+        "0110",
+        "x",
+        "w"
+      ],
+      "0111",
+      [
+        "1001",
+        "x",
+        "y"
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    ],
+    [
+      [
+        "1001",
+        "x",
+        "y"
+      ],
+      "0001",
+      [
+        "1001",
+        "x",
+        "y"
+      ],
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    ]
+  ],
+  "consumer_rejected": [
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
+  "boards": {
+    "direct": {
+      "correct": 4,
+      "total": 8,
+      "misses": [
+        "000",
+        "010",
+        "100",
+        "110"
+      ],
+      "vector": "01111101",
+      "steps": 10
+    },
+    "acquired": {
+      "correct": 8,
+      "total": 8,
+      "misses": [],
+      "vector": "11010111",
+      "steps": 12
+    },
+    "child": {
+      "correct": 8,
+      "total": 8,
+      "misses": [],
+      "vector": "11010111",
+      "steps": 12
+    },
+    "flat": {
+      "correct": 8,
+      "total": 8,
+      "misses": [],
+      "vector": "11010111",
+      "steps": 9
+    },
+    "shuffled": {
+      "correct": 6,
+      "total": 8,
+      "misses": [
+        "001",
+        "010"
+      ],
+      "vector": "10110111",
+      "steps": 12
+    },
+    "replaced": {
+      "correct": 6,
+      "total": 8,
+      "misses": [
+        "010",
+        "100"
+      ],
+      "vector": "11111111",
+      "steps": 5
+    },
+    "cut": {
+      "correct": 4,
+      "total": 8,
+      "misses": [
+        "000",
+        "010",
+        "100",
+        "110"
+      ],
+      "vector": "01111101",
+      "steps": 10
+    },
+    "restored": {
+      "correct": 8,
+      "total": 8,
+      "misses": [],
+      "vector": "11010111",
+      "steps": 12
+    },
+    "double": {
+      "correct": 4,
+      "total": 8,
+      "misses": [
+        "000",
+        "010",
+        "100",
+        "110"
+      ],
+      "vector": "01111101",
+      "steps": 14
+    },
+    "manual": {
+      "correct": 8,
+      "total": 8,
+      "misses": [],
+      "vector": "11010111",
+      "steps": 12
+    },
+    "advert": {
+      "correct": 6,
+      "total": 8,
+      "misses": [
+        "010",
+        "100"
+      ],
+      "vector": "11111111",
+      "steps": 5
+    },
+    "masked": {
+      "correct": 6,
+      "total": 8,
+      "misses": [
+        "010",
+        "100"
+      ],
+      "vector": "11111111",
+      "steps": 5
+    },
+    "exchange": {
+      "correct": 8,
+      "total": 8,
+      "misses": [],
+      "vector": "11010111",
+      "steps": 12
+    },
+    "repair": {
+      "correct": 8,
+      "total": 8,
+      "misses": [],
+      "vector": "11010111",
+      "steps": 12
+    },
+    "stale": {
+      "correct": 6,
+      "total": 8,
+      "misses": [
+        "010",
+        "100"
+      ],
+      "vector": "11111111",
+      "steps": 5
+    }
+  },
+  "individuals": {
+    "0110": 4,
+    "0111": 6,
+    "10": 4,
+    "11": 6,
+    "01": 6
+  },
+  "step_caps": {
+    "9": [
+      "flat"
+    ],
+    "12": [
+      "child",
+      "flat"
+    ]
+  },
+  "graduation": {
+    "zero": {
+      "before": 2,
+      "observed": 1,
+      "calls": 7,
+      "after": 4,
+      "total": 4,
+      "ancestry": "full"
+    },
+    "assisted": {
+      "before": 2,
+      "observed": 1,
+      "calls": 3,
+      "after": 4,
+      "total": 4,
+      "ancestry": "helper"
+    },
+    "dependent": {
+      "before": 2,
+      "observed": 1,
+      "calls": 3,
+      "after": 2,
+      "total": 4,
+      "ancestry": "helper"
+    },
+    "inherited": {
+      "before": 4,
+      "observed": null,
+      "calls": 0,
+      "after": 4,
+      "total": 4,
+      "ancestry": "helper.genome"
+    },
+    "control": {
+      "before": 2,
+      "observed": 1,
+      "calls": 3,
+      "after": 4,
+      "total": 4,
+      "ancestry": "simple"
+    }
+  },
+  "second": {
+    "nested": {
+      "value": 1,
+      "goal": 1,
+      "link": "J",
+      "cost": 10,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "F",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "F",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": null,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": 0,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": null,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": 1,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": null,
+          "cost": 7
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": 1,
+          "cost": 7
+        },
+        {
+          "epoch": 0,
+          "tick": 8,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": null,
+          "cost": 8
+        },
+        {
+          "epoch": 0,
+          "tick": 8,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": 1,
+          "cost": 8
+        },
+        {
+          "epoch": 0,
+          "tick": 9,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": null,
+          "cost": 9
+        },
+        {
+          "epoch": 0,
+          "tick": 9,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": 1,
+          "cost": 9
+        },
+        {
+          "epoch": 0,
+          "tick": 10,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 10
+        },
+        {
+          "epoch": 0,
+          "tick": 10,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 10
+        },
+        {
+          "epoch": 0,
+          "tick": 10,
+          "kind": "bind",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 10
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              [
+                "0110",
+                "x",
+                "w"
+              ],
+              "y"
+            ]
+          ],
+          "z"
+        ],
+        "v"
+      ]
+    },
+    "nestedWarm": {
+      "value": 1,
+      "goal": 1,
+      "link": "J",
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "bind",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 1
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              [
+                "0110",
+                "x",
+                "w"
+              ],
+              "y"
+            ]
+          ],
+          "z"
+        ],
+        "v"
+      ]
+    },
+    "nestedLost": {
+      "value": null,
+      "goal": 1,
+      "link": null,
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "decline",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "cut",
+          "id": "J",
+          "input": [],
+          "output": null,
+          "cost": 1
+        }
+      ],
+      "genome": null
+    },
+    "nestedShort": {
+      "value": null,
+      "goal": 1,
+      "link": null,
+      "cost": 9,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "F",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "F",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": null,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": 0,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": null,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": 1,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": null,
+          "cost": 7
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": 1,
+          "cost": 7
+        },
+        {
+          "epoch": 0,
+          "tick": 8,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": null,
+          "cost": 8
+        },
+        {
+          "epoch": 0,
+          "tick": 8,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": 1,
+          "cost": 8
+        },
+        {
+          "epoch": 0,
+          "tick": 9,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": null,
+          "cost": 9
+        },
+        {
+          "epoch": 0,
+          "tick": 9,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": 1,
+          "cost": 9
+        },
+        {
+          "epoch": 0,
+          "tick": 9,
+          "kind": "budget",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 9
+        }
+      ],
+      "genome": null
+    },
+    "gap1": {
+      "value": null,
+      "goal": 0,
+      "link": null,
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "S",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "S",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 1
+        }
+      ],
+      "genome": null
+    },
+    "gap2": {
+      "value": null,
+      "goal": 0,
+      "link": null,
+      "cost": 1,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "S",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "S",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 1
+        }
+      ],
+      "genome": null
+    },
+    "postWithdrawal": {
+      "value": 0,
+      "goal": 0,
+      "link": "L2",
+      "cost": 6,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "L0",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "L0",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "L0",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "L0",
+          "input": [
+            0
+          ],
+          "output": 0,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "L1",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "L1",
+          "input": [
+            1
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "ask",
+          "id": "L2",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "reply",
+          "id": "L2",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "ask",
+          "id": "L2",
+          "input": [
+            0
+          ],
+          "output": null,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "reply",
+          "id": "L2",
+          "input": [
+            0
+          ],
+          "output": 1,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "ask",
+          "id": "L2",
+          "input": [
+            1
+          ],
+          "output": null,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "reply",
+          "id": "L2",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "bind",
+          "id": "L2",
+          "input": [
+            1
+          ],
+          "output": 0,
+          "cost": 6
+        }
+      ],
+      "genome": [
+        "0001",
+        [
+          "10",
+          [
+            "1001",
+            "x",
+            "y"
+          ]
+        ],
+        "z"
+      ]
+    },
+    "groups": {
+      "value": 1,
+      "goal": 1,
+      "link": "J",
+      "cost": 10,
+      "events": [
+        {
+          "epoch": 0,
+          "tick": 0,
+          "kind": "direct",
+          "id": null,
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 0
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "ask",
+          "id": "F",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 1,
+          "kind": "reply",
+          "id": "F",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 1
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 2,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 2
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": null,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 3,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": 1,
+          "cost": 3
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": null,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 4,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": 0,
+          "cost": 4
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": null,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 5,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": 1,
+          "cost": 5
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 6,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": 0,
+          "cost": 6
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": null,
+          "cost": 7
+        },
+        {
+          "epoch": 0,
+          "tick": 7,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": 1,
+          "cost": 7
+        },
+        {
+          "epoch": 0,
+          "tick": 8,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": null,
+          "cost": 8
+        },
+        {
+          "epoch": 0,
+          "tick": 8,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": 1,
+          "cost": 8
+        },
+        {
+          "epoch": 0,
+          "tick": 9,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": null,
+          "cost": 9
+        },
+        {
+          "epoch": 0,
+          "tick": 9,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": 1,
+          "cost": 9
+        },
+        {
+          "epoch": 0,
+          "tick": 10,
+          "kind": "ask",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": null,
+          "cost": 10
+        },
+        {
+          "epoch": 0,
+          "tick": 10,
+          "kind": "reply",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 10
+        },
+        {
+          "epoch": 0,
+          "tick": 10,
+          "kind": "bind",
+          "id": "J",
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "cost": 10
+        }
+      ],
+      "genome": [
+        "0111",
+        [
+          "0111",
+          [
+            "10",
+            [
+              "0110",
+              [
+                "0001",
+                [
+                  "10",
+                  [
+                    "1001",
+                    "x",
+                    "w"
+                  ]
+                ],
+                "v"
+              ],
+              "y"
+            ]
+          ],
+          "z"
+        ],
+        "q"
+      ]
+    }
+  },
+  "higher": {
+    "correct": 32,
+    "total": 32,
+    "misses": [],
+    "vector": "11011111011111110111111111011111",
+    "steps": 21
+  },
+  "higher_cut": {
+    "correct": 24,
+    "total": 32,
+    "misses": [
+      "00000",
+      "00010",
+      "01000",
+      "01010",
+      "10000",
+      "10010",
+      "11000",
+      "11010"
+    ],
+    "vector": "01111111110111111101111101111111",
+    "steps": 21
+  },
+  "fresh": {
+    "correct": 8,
+    "total": 8,
+    "misses": [],
+    "vector": "00010100",
+    "steps": 12
+  },
+  "paired": {
+    "correct": 64,
+    "total": 64,
+    "misses": [],
+    "vector": "1111110111111111010101111111111111011111111111110111010111111111",
+    "steps": 27
+  },
+  "paired_interventions": [
+    {
+      "path": [
+        1,
+        1
+      ],
+      "correct": 48,
+      "total": 64,
+      "misses": [
+        "000000",
+        "000010",
+        "000100",
+        "000110",
+        "010000",
+        "010010",
+        "010100",
+        "010110",
+        "100000",
+        "100010",
+        "100100",
+        "100110",
+        "110000",
+        "110010",
+        "110100",
+        "110110"
+      ],
+      "vector": "0101011111111111111111011111111101110101111111111101111111111111",
+      "steps": 27
+    },
+    {
+      "path": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "correct": 56,
+      "total": 64,
+      "misses": [
+        "000010",
+        "000110",
+        "010010",
+        "010110",
+        "100010",
+        "100110",
+        "110010",
+        "110110"
+      ],
+      "vector": "1101111111111111011101011111111111111101111111110101011111111111",
+      "steps": 27
+    }
+  ],
+  "adapt": {
+    "neither": 4,
+    "link": 8,
+    "organ": 8,
+    "both": 4
+  },
+  "scavenger": {
+    "order": [
+      "direct",
+      "masked",
+      "child",
+      "flat"
+    ],
+    "columns": [
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "observer": [
+    {
+      "address": [
+        "masked",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        0
+      ],
+      "output": 0,
+      "cost": 0
+    },
+    {
+      "address": [
+        "masked",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "N",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "masked",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "decline",
+      "id": "N",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "masked",
+        3
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "ask",
+      "id": "S",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "address": [
+        "masked",
+        4
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "reply",
+      "id": "S",
+      "input": [
+        0
+      ],
+      "output": 0,
+      "cost": 2
+    },
+    {
+      "address": [
+        "masked",
+        5
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "address": [
+        "masked",
+        6
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 3
+    },
+    {
+      "address": [
+        "masked",
+        7
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 4
+    },
+    {
+      "address": [
+        "masked",
+        8
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 4
+    },
+    {
+      "address": [
+        "masked",
+        9
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 5
+    },
+    {
+      "address": [
+        "masked",
+        10
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 5
+    },
+    {
+      "address": [
+        "masked",
+        11
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "bind",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 5
+    },
+    {
+      "address": [
+        "full",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        0
+      ],
+      "output": 0,
+      "cost": 0
+    },
+    {
+      "address": [
+        "full",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "N",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "full",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "decline",
+      "id": "N",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "full",
+        3
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "ask",
+      "id": "S",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "address": [
+        "full",
+        4
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "reply",
+      "id": "S",
+      "input": [
+        0
+      ],
+      "output": 0,
+      "cost": 2
+    },
+    {
+      "address": [
+        "full",
+        5
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "address": [
+        "full",
+        6
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 3
+    },
+    {
+      "address": [
+        "full",
+        7
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 4
+    },
+    {
+      "address": [
+        "full",
+        8
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 4
+    },
+    {
+      "address": [
+        "full",
+        9
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 5
+    },
+    {
+      "address": [
+        "full",
+        10
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "reply",
+      "id": "K",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 5
+    },
+    {
+      "address": [
+        "full",
+        11
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 6
+    },
+    {
+      "address": [
+        "full",
+        12
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "reply",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 6
+    },
+    {
+      "address": [
+        "full",
+        13
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 7
+    },
+    {
+      "address": [
+        "full",
+        14
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "reply",
+      "id": "K",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 7
+    },
+    {
+      "address": [
+        "full",
+        15
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "bind",
+      "id": "K",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 7
+    },
+    {
+      "address": [
+        "warm",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 0
+    },
+    {
+      "address": [
+        "warm",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "warm",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 1
+    },
+    {
+      "address": [
+        "warm",
+        3
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "bind",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 1
+    },
+    {
+      "address": [
+        "stale",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 0
+    },
+    {
+      "address": [
+        "stale",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "stale",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "address": [
+        "stale",
+        3
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "bind",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "address": [
+        "repair",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 0
+    },
+    {
+      "address": [
+        "repair",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "repair",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "address": [
+        "repair",
+        3
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "cut",
+      "id": "K",
+      "input": [],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "repair",
+        4
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "address": [
+        "repair",
+        5
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 2
+    },
+    {
+      "address": [
+        "repair",
+        6
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "address": [
+        "repair",
+        7
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 3
+    },
+    {
+      "address": [
+        "repair",
+        8
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "ask",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 4
+    },
+    {
+      "address": [
+        "repair",
+        9
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "reply",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 4
+    },
+    {
+      "address": [
+        "repair",
+        10
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "bind",
+      "id": "M",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 4
+    },
+    {
+      "address": [
+        "removed",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 0
+    },
+    {
+      "address": [
+        "removed",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "removed",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "decline",
+      "id": "K",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "removed",
+        3
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "cut",
+      "id": "K",
+      "input": [],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 0
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "F",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "F",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        3
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        4
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 2
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        5
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        6
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "output": 1,
+      "cost": 3
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        7
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "output": null,
+      "cost": 4
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        8
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "output": 0,
+      "cost": 4
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        9
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "output": null,
+      "cost": 5
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        10
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "output": 1,
+      "cost": 5
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        11
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        12
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        13
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "output": null,
+      "cost": 7
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        14
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "output": 1,
+      "cost": 7
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        15
+      ],
+      "epoch": 0,
+      "tick": 8,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "output": null,
+      "cost": 8
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        16
+      ],
+      "epoch": 0,
+      "tick": 8,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "output": 1,
+      "cost": 8
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        17
+      ],
+      "epoch": 0,
+      "tick": 9,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "output": null,
+      "cost": 9
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        18
+      ],
+      "epoch": 0,
+      "tick": 9,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "output": 1,
+      "cost": 9
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        19
+      ],
+      "epoch": 0,
+      "tick": 10,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 10
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        20
+      ],
+      "epoch": 0,
+      "tick": 10,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 10
+    },
+    {
+      "address": [
+        "second",
+        "nested",
+        21
+      ],
+      "epoch": 0,
+      "tick": 10,
+      "kind": "bind",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 10
+    },
+    {
+      "address": [
+        "second",
+        "nestedWarm",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 0
+    },
+    {
+      "address": [
+        "second",
+        "nestedWarm",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nestedWarm",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nestedWarm",
+        3
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "bind",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nestedLost",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 0
+    },
+    {
+      "address": [
+        "second",
+        "nestedLost",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nestedLost",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "decline",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nestedLost",
+        3
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "cut",
+      "id": "J",
+      "input": [],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 0
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "F",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "F",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        3
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        4
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 2
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        5
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        6
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "output": 1,
+      "cost": 3
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        7
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "output": null,
+      "cost": 4
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        8
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "output": 0,
+      "cost": 4
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        9
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "output": null,
+      "cost": 5
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        10
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "output": 1,
+      "cost": 5
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        11
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        12
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        13
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "output": null,
+      "cost": 7
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        14
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "output": 1,
+      "cost": 7
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        15
+      ],
+      "epoch": 0,
+      "tick": 8,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "output": null,
+      "cost": 8
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        16
+      ],
+      "epoch": 0,
+      "tick": 8,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "output": 1,
+      "cost": 8
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        17
+      ],
+      "epoch": 0,
+      "tick": 9,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "output": null,
+      "cost": 9
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        18
+      ],
+      "epoch": 0,
+      "tick": 9,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "output": 1,
+      "cost": 9
+    },
+    {
+      "address": [
+        "second",
+        "nestedShort",
+        19
+      ],
+      "epoch": 0,
+      "tick": 9,
+      "kind": "budget",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 9
+    },
+    {
+      "address": [
+        "second",
+        "gap1",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 0
+    },
+    {
+      "address": [
+        "second",
+        "gap1",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "S",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "gap1",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "S",
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "gap2",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 0
+    },
+    {
+      "address": [
+        "second",
+        "gap2",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "S",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "gap2",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "S",
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 0
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "L0",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "L0",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        3
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "ask",
+      "id": "L0",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        4
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "reply",
+      "id": "L0",
+      "input": [
+        0
+      ],
+      "output": 0,
+      "cost": 2
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        5
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "ask",
+      "id": "L1",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        6
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "reply",
+      "id": "L1",
+      "input": [
+        1
+      ],
+      "output": 1,
+      "cost": 3
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        7
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "ask",
+      "id": "L2",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 4
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        8
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "reply",
+      "id": "L2",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 4
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        9
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "ask",
+      "id": "L2",
+      "input": [
+        0
+      ],
+      "output": null,
+      "cost": 5
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        10
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "reply",
+      "id": "L2",
+      "input": [
+        0
+      ],
+      "output": 1,
+      "cost": 5
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        11
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "ask",
+      "id": "L2",
+      "input": [
+        1
+      ],
+      "output": null,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        12
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "reply",
+      "id": "L2",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "postWithdrawal",
+        13
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "bind",
+      "id": "L2",
+      "input": [
+        1
+      ],
+      "output": 0,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        0
+      ],
+      "epoch": 0,
+      "tick": 0,
+      "kind": "direct",
+      "id": null,
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 0
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        1
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "ask",
+      "id": "F",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        2
+      ],
+      "epoch": 0,
+      "tick": 1,
+      "kind": "reply",
+      "id": "F",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 1
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        3
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 2
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        4
+      ],
+      "epoch": 0,
+      "tick": 2,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 2
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        5
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "output": null,
+      "cost": 3
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        6
+      ],
+      "epoch": 0,
+      "tick": 3,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        1
+      ],
+      "output": 1,
+      "cost": 3
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        7
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "output": null,
+      "cost": 4
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        8
+      ],
+      "epoch": 0,
+      "tick": 4,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "output": 0,
+      "cost": 4
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        9
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "output": null,
+      "cost": 5
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        10
+      ],
+      "epoch": 0,
+      "tick": 5,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        1,
+        1
+      ],
+      "output": 1,
+      "cost": 5
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        11
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        12
+      ],
+      "epoch": 0,
+      "tick": 6,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "output": 0,
+      "cost": 6
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        13
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "output": null,
+      "cost": 7
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        14
+      ],
+      "epoch": 0,
+      "tick": 7,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "output": 1,
+      "cost": 7
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        15
+      ],
+      "epoch": 0,
+      "tick": 8,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "output": null,
+      "cost": 8
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        16
+      ],
+      "epoch": 0,
+      "tick": 8,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "output": 1,
+      "cost": 8
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        17
+      ],
+      "epoch": 0,
+      "tick": 9,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "output": null,
+      "cost": 9
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        18
+      ],
+      "epoch": 0,
+      "tick": 9,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "output": 1,
+      "cost": 9
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        19
+      ],
+      "epoch": 0,
+      "tick": 10,
+      "kind": "ask",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": null,
+      "cost": 10
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        20
+      ],
+      "epoch": 0,
+      "tick": 10,
+      "kind": "reply",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 10
+    },
+    {
+      "address": [
+        "second",
+        "groups",
+        21
+      ],
+      "epoch": 0,
+      "tick": 10,
+      "kind": "bind",
+      "id": "J",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "output": 1,
+      "cost": 10
+    }
+  ],
+  "dreamwalker": {
+    "M": [
+      {
+        "word": "01",
+        "t": 1,
+        "x": 0,
+        "y": 1
+      },
+      {
+        "word": "01",
+        "t": 2,
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "K": [
+      {
+        "word": "010",
+        "t": 1,
+        "x": 0,
+        "y": 1
+      },
+      {
+        "word": "010",
+        "t": 2,
+        "x": 1,
+        "y": 0
+      },
+      {
+        "word": "010",
+        "t": 3,
+        "x": 0,
+        "y": 1
+      }
+    ]
+  },
+  "ancestry": {
+    "community.json": "trials.full.bind",
+    "second.nested": "community.json",
+    "trials.helper": "deterministic nursery export, 10",
+    "second.postWithdrawal": "gap1 + gap2, local unary enumeration",
+    "second.groups": [
+      "second.postWithdrawal",
+      "community.json"
+    ]
+  }
+}

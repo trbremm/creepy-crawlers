@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "description": "The HOLD of the critters library bug's scanning antennae (library/antscan.py Board, walk/web/libbug.js ScanAntenna): a shelf hold part run as a mirror pair, out = (g(f) - g(mirror f)) / 2 with the mirror negating the arrow's x. In: the forward part of the mean feeler arrow; out: the held touch strength. The hand commit that reads it stays in the page (no commit school met its bar).",
+ "parts": {
+  "hold": {"kernel": "strip", "id": "hold_d97_field_s1", "density": 1}
+ },
+ "entry": "scanhold",
+ "modules": {
+  "scanhold": {
+   "inputs": {"touch": "dip64"},
+   "nodes": {
+    "f": {"op": "dip_x", "inputs": ["@touch"]},
+    "m": {"op": "scale", "inputs": ["f.out", {"value": "-1"}]},
+    "g_f": {"op": "hold", "inputs": ["f.out"]},
+    "g_m": {"op": "hold", "inputs": ["m.out"]},
+    "g_m_neg": {"op": "scale", "inputs": ["g_m.out", {"value": "-1"}]},
+    "diff": {"op": "plus", "inputs": ["g_f.out", "g_m_neg.out"]},
+    "half": {"op": "scale", "inputs": ["diff.out", {"value": "1/2"}]},
+    "held": {"op": "x_of", "inputs": ["half.out"]}
+   },
+   "outputs": {"held": {"type": "dip64", "source": "held.out"}}
+  }
+ }
+}

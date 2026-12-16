@@ -74,4 +74,3 @@ with sync_playwright() as p:
         assert max(abs(x-y) for a,b in zip(m,w['m']) for x,y in zip(a,b))<1e-8
     assert not errors,errors
     browser.close()
-

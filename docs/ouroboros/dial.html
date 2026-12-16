@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can a question be skipped?</title>
+<link rel="stylesheet" href="bench.css">
+<style>
+#bench #profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+#profiles button{padding:9px 3px;border-radius:12px}
+#profiles small{display:block;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+#bench section{margin-bottom:18px}
+#bench #meter{font-size:1.45em}
+#bench #stats{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;gap:8px}
+#stats b{display:block;font-size:1.5em;font-variant-numeric:tabular-nums}
+#bench .cc-title{font-size:clamp(2rem,4vw,3.4rem)}
+</style>
+<link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
+</head><body>
+<main id="bench">
+<p class="cc-kicker">Ouroboros III · Energy profiles</p>
+<h1 class="cc-title">When can a question be skipped?</h1>
+<p class="cc-lede">One of two familiar patterns returns. Turn up the cost of a mistake and watch the creature decide how much of its memory to consult.</p>
+<div class="cc-toy"><div class="cc-stage">
+<div id="plate"><canvas width="720" height="458" id="board" aria-label="Round spending gauge, two possible patterns, predictions and actual lights"></canvas></div>
+<div class="cc-row"><button class="cc-btn primary" id="run">Run</button><button class="cc-btn" id="step">Step</button><button class="cc-btn" id="retry">Retry round</button><button class="cc-btn" id="reset">Reset</button></div>
+<output id="note" aria-live="polite"></output>
+<div id="stats"><div>Spent<b id="spent"></b></div><div>Misses / jobs<b id="misses"></b></div><div>Net return<b id="net"></b></div></div>
+</div>
+<aside class="cc-side"><section>
+<h2>Energy profile</h2>
+<div id="profiles"></div>
+<label for="cap">Next round limit <b id="meter"></b></label>
+<input id="cap" type="range" min="0" max="1300" value="800">
+<p id="hint"></p>
+</section>
+<section><h2>Change the world</h2>
+<label>Price of a reading <select id="price"><option>200</option><option>450</option><option selected>700</option><option>950</option><option>1200</option></select></label>
+<label>Cost of a mistake <select id="fine"><option>500</option><option selected>1000</option><option>2000</option></select></label>
+<label>Free corrections <select id="clock"><option>After three jobs</option><option selected>After each job</option></select></label>
+<p>Press <b>Step</b>. Raise the cost of a mistake to <b>2,000</b> and press <b>Retry round</b>. Watch the rings above the columns. Each marks a comparison used to decide whether to ask.</p>
+</section>
+<section><h2>Last round</h2><p id="path"></p><p id="bill"></p><details><summary>How the meter works</summary>
+<p>The dial caps simulated work, including a paid reading. Each job earns 500 and mistake penalties come out of the return. Rest skips all three jobs. Unused allowance expires.</p>
+<p>The host sets aside enough for the worst case. The host keeps the original allowance of 16 for a decision. Reading the prepared rule costs one unit. Each column it checks costs four more. A rule can stop early when every remaining possibility gives the same choice. The creature compares two old patterns at places 1, 2 and 3. It can ask at any place, including 0. Dark beads mean one. With immediate corrections, the first disagreement can settle the rest. The rule pools those past encounters. With delayed corrections it keeps separate estimates for one, two or three disagreements.</p>
+<p>Totals include the rounds on this trail. Retry replaces its last round. Reset clears the trail and keeps your controls. The price, penalty and timing controls change the next round.</p>
+</details></section><p><a href="lab.html#profiles">Compare the profiles in the lab</a> · <a href="lab.html#family">Spend the children’s savings</a> · <a href="metabolism.html">Return to the spark</a></p></aside></div></main>
+<script src="../style/pyro.js"></script><script type="module" src="dial-view.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script></body></html>

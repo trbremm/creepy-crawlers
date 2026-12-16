@@ -108,4 +108,3 @@ switch(process.argv[2]){
   }
   default:test();
 }
-

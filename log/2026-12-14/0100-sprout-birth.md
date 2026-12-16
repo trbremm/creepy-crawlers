@@ -1,4 +1,4 @@
-## 2026-12-14 01:00 - Can a specialist inherit the circumstances of its birth?
+## 2026-12-14 01:00 — Can a specialist inherit the circumstances of its birth?
 
 #126 sprout-birth. Before replay. Can a specialist inherit the circumstances that caused its own birth and use those circumstances to decide which experiences belong to it? Test the winning speaker at the lesson port of [Sprout #120](0015-can-sprout-choose-its-own-lessons-and-graft-site.md), where correct deployment hid competing lessons. This tests attention as selective writing. I coordinate. The blind development adviser predicts an intact pointer beats a swap if identity persists, but later consistency might suffice. The project adviser independently predicts the same and spots the need to keep deployment separate. After exchange both require answers to follow selection. Blind requests order balance, project requests distinct translations throughout.
 

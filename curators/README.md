@@ -2,7 +2,7 @@
 
 The Curators look after core collections across the lab. Projects keep their own records and admission tests. [RobinHood](../robinhood/README.md) brings them behavioral hypotheses, a replay and a case where an appealing rule fails.
 
-## First delivery · Which end is wrong?
+## First delivery Â· Which end is wrong?
 
 | Curator | Responsibility | Use the [paired reads](../robinhood/report.json) |
 |---|---|---|

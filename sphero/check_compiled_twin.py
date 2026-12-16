@@ -16,15 +16,11 @@ def exercise(browser, width):
     assert not errors, errors
     assert p.evaluate("!Franken.World && world instanceof CompiledTwin && document.documentElement.scrollWidth<=innerWidth")
     if width>800:
-        # Keep the original rigid-floor comparison. Test live rolling separately.
-        active=p.evaluate("while(r.t<32)tick(); r.x")
-        p.evaluate("restart(false,false,null)")
         records = p.evaluate('''() => {
             const results=[r];
             while(r.t<132){tick();results.push(r)}
             return results;
         }''')
-        assert abs(active-records[32]['x'])>1e-6
         for a,b in zip(records,saved,strict=True):
             for k in ('x','velocity'):
                 assert abs(a.pop(k)-b[k])<1e-10

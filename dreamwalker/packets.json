@@ -1,0 +1,6 @@
+{
+  "D": "On 01 both give 01 and 01. Both seem to follow the lamp.",
+  "A": "P x → [one step, cold 0] → m. flag ← \"x\". Q x → [one step, cold 0] → m. flag ← [\"pick\",\"x\",[\"pick\",\"~s0\",0,1],\"~s0\"]. Host supplies cold resets, search probes and one retry on first flag strictly after tick 1. x is lamp, ~s0 means m, pick(test,high branch,low branch).",
+  "B": "P lamp pairs 00 01 10 11 → final flags 0101, flags a lit lamp (prior initially dark). Q lamp pairs 00 01 10 11 → final flags 0110, flags a change in either direction (prior initially dark). Host supplies cold resets, search probes and one retry on first flag strictly after tick 1.",
+  "C": "P previous (initially 0), current → flag 0101 in 00 01 10 11 order. It flags a lit lamp. Zero storage → 0101, restore → 0101. Q previous (initially 0), current → flag 0110 in 00 01 10 11 order. It flags a change in either direction. Zero storage → 0101, restore → 0110. Host supplies cold resets, search probes and one retry on first flag strictly after tick 1."
+}

@@ -1,0 +1,5 @@
+## 2026-12-13 00:56 — BOLT frozen planar handoff and fault prediction
+
+[Gain screen](../../cns/echo-gain.json) at .65 continuous 70/72 repeated and sampled 72/72. Choose sampled. [Fresh](../../cns/echo-fresh.json) at offset .81 and noise worlds 57000–57011 had 72/72 for hungry, fed, repeated and history disconnected in their expected directions. Continuous 71/72. Tired projected 0–1 mm rounded. No real robot. In [moving weak checks](../../cns/echo-moving.txt), 13–16 of 80 detected at .10 g, 77 at .12 and 80 at .14 and .17. All detected sides correct. Replay in check script.
+
+Predict the first missing, repeated or invalid observation while a goal is active must suppress both wheels until a new instance. Check handedness by composing the two end reversals, swapping wheels, and physically reversing the sensed direction. Check matched upstream history and both sense polarities. An identical observed vector with opposite possible source sides must expose the remaining ambiguity. Verify frozen replay and browser. No claim of protection if a host does not call step.

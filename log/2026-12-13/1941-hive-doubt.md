@@ -2,7 +2,7 @@
 
 #84 hive-doubt. Could the organ sense its own uncertainty by looking at
 the same variable from different orientations? Use [#80 leaf](1932-hive-turn.md)
-only as motivation. Following [mirrored prediction](../2026-12-11/2312-mirrored-prediction-cancels-input-but-global.md),
+only as motivation. Following mirrored prediction (local note 2312-mirrored-prediction-cancels-input-but-global.md),
 predict an unchanged bit under a turn. Following [BOLT trust](1721-growing-listening-loops-that-earn-trust.md),
 test whether that mismatch is informative about a particular failure.
 A shared cause could fool both views. This is a fixed sensory experiment.
@@ -82,7 +82,9 @@ python agent_shelf/information/doubt.py
 python agent_shelf/information/doubt.py trace orbit quartz pollen 001 pollen
 python agent_shelf/information/doubt.py trace bell horn drum 001 drum
 python agent_shelf/information/doubt.py trace hilltop hill top 010 hill
-python -B -m unittest discover -s agent_shelf/information
+python -B -m unittest discover -s agent_shelf/information -p 'test_organ.py'
+python -B -m unittest discover -s agent_shelf/information -p 'test_turn.py'
+python -B -m unittest discover -s agent_shelf/information -p 'test_doubt.py'
 ~~~
 
 [Saved responses](../../agent_shelf/information/doubt1/fresh.npz).

@@ -1,5 +1,6 @@
 """Exercise the delivered file offline in an installed Chrome."""
 from pathlib import Path
+import sys
 from playwright.sync_api import sync_playwright
 
 
@@ -8,7 +9,7 @@ with sync_playwright() as pw:
     page=browser.new_page(viewport=dict(width=1320,height=920))
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.goto((Path(__file__).resolve().parents[1]/'docs/grammar/index.html').as_uri())
+    page.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'docs/grammar/index.html').as_uri())
     page.set_default_timeout(2800)
     def click(key):
         page.locator('#'+key).click()

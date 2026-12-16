@@ -38,24 +38,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/"autobrain"))
 
-if __name__ == "__main__" and sys.argv[1:] == ["--frankenbolt"]:
-    from mendel import frankenbolt
-    print(frankenbolt.check())
-    sys.exit(0)
-
-if __name__ == "__main__" and sys.argv[1:2] == ["--legacy-root"]:
-    # Read a complete older tree without writing it or changing its baseline.
-    from mendel import frankenbolt
-    print(frankenbolt.check())
-    ROOT = Path(sys.argv[2]).resolve()
-    sys.argv[1:3] = []
-    if "--bless" in sys.argv:
-        sys.exit("Cannot bless an external baseline")
-    sys.path.insert(0, str(ROOT/"autobrain"))
-    sys.path.insert(0, str(ROOT))
-elif not (ROOT/"autobrain/design.py").exists():
-    sys.exit("Full check needs --legacy-root PATH with autobrain and vernier. For the rolling body use --frankenbolt.")
-
 import design                                    # noqa: E402  (autobrain/design.py)
 import gaits                                     # noqa: E402  (autobrain/gaits.py)
 from volumes import genome as pulse, ladder as L  # noqa: E402
@@ -65,11 +47,6 @@ design.EXTRA_FUNCTIONS.update(gaits.FUNCTIONS)
 L.FUNCTIONS.update(design.EXTRA_FUNCTIONS)
 
 REG = json.loads((HERE/"words.json").read_text(encoding="utf-8"))
-if ROOT != HERE.parent:
-    REG["words"] = [w for w in REG["words"] if w["dialect"] != "frankenbolt"]
-    del REG["dialects"]["frankenbolt"]
-    if REG != json.loads((ROOT/"genome/words.json").read_bytes()):
-        sys.exit("Legacy registry differs")
 def dialect_words(d):
     return {w["path"]: w for w in REG["words"] if w["dialect"] == d}
 

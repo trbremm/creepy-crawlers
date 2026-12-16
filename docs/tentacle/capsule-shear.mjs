@@ -23,16 +23,13 @@ export function capsuleCollisionShape(body, strain) {
   return { radius, length, quat: [w, -y / (2 * w * stretch), x / (2 * w * stretch), 0] };
 }
 
-export function platenEquilibrium(body, indentation, rest = [0, 0]) {
+export function platenEquilibrium(body, indentation) {
   const { length, radius, shearModulus, platenStiffness } = body;
   const stiffness = shearModulus * capsuleVolume(body);
   // A positive-side platen compresses the distal cap. In this direction the
   // sheared cap's support point lies on its equator, at material z = length.
-  // Solve about the displaced rest shear. A platen cannot pull the cap
-  // back into contact if it has already moved away from the support.
-  const strain = indentation.map((depth,i) => rest[i] -
-    platenStiffness * Math.max(0, depth + rest[i]*length) * length /
-    (stiffness + platenStiffness * length ** 2));
+  const strain = indentation.map(depth =>
+    -platenStiffness * Math.max(0, depth) * length / (stiffness + platenStiffness * length ** 2));
   const support = strain.map(value => radius + value * length);
   const reaction = support.map((value, k) => platenStiffness * Math.max(0, value - radius + indentation[k]));
   return { strain, reaction, support };

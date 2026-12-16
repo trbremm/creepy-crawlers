@@ -165,4 +165,3 @@ for(const seed of [1,2,3])for(const floor of ['nominal','slick'])for(let i=0;i<5
  console.log(data.length);
 }
 fs.writeFileSync(process.argv[2],JSON.stringify(data),{flag:'wx'});
-

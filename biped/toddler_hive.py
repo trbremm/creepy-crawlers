@@ -109,4 +109,3 @@ def experiment(objective, out):
     return dict(objective=objective, metric=OBJECTIVES[objective], results=report,
                 controls="initial unfitted, live fitted, fixed fitted without births, silent motor cut",
                 limits="Spring harness. Foot movement may be sliding. Scores do not prove walking.")
-

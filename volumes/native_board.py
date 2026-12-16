@@ -39,13 +39,17 @@ def digest(board):
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
-def native_layout(program, kernel):
+ARITY = {"shelf_relay": 1, "fly_field_adder": 2}
+
+
+def native_layout(program, kernel, arity=None):
     """Port indices address inputs, previous outputs, then current outputs."""
+    arity = ARITY[kernel] if arity is None else arity
     inputs = [slot for slot, _ in program["inputs"].values()]
     cells = [slot for slot, _, _ in program["steps"]]
     ports = []
     for index, (_, op, args) in enumerate(program["steps"]):
-        if op != kernel or len(args) != (1 if kernel == "shelf_relay" else 2):
+        if op != kernel or len(args) != arity:
             raise ValueError(f"Native target expects only {kernel} operations")
         for slot, delay, initial in args:
             if initial != "0":
@@ -61,20 +65,28 @@ def native_layout(program, kernel):
     return ports, [cells.index(slot) for slot, _ in program["outputs"].values()]
 
 
+WIDTH = {"dip64": 1, "arrow64": 2}
+
+
 def header(board):
+    from .portable import KERNELS, kernel_layout, kernel_ports
     p, part = board["program"], board["part"]
     w = part["weights"]
     n = w["n"]
-    if board["format"] != "field-board-v1" or part["kernel"] not in ("fly_field_adder","shelf_relay") or type(n) != int or n <= 0:
+    if board["format"] != "field-board-v1" or part["kernel"] not in KERNELS or type(n) != int or n <= 0:
         raise ValueError("Expected a trained field board")
-    dip = part["kernel"] == "shelf_relay"
-    ports, order = native_layout(p,part["kernel"])
+    in_types, out_type = kernel_ports(part)
+    arity = len(in_types)
+    ports, order = native_layout(p, part["kernel"], arity)
     cells = len(p["steps"])
     if not cells or not order:
         raise ValueError("Expected at least one cell and output")
+    widths = [WIDTH[kind] for _, kind in p["inputs"].values()]
+    offsets_in = [sum(widths[:i]) for i in range(len(widths))]
     lines = [f'constexpr char identity[] = "{identity(board)}";',
-             f'constexpr int components={1 if dip else 2};',
-             f'constexpr int neurons={n}, cells={cells}, inputs={len(p["inputs"])}, outputs={len(order)};']
+             f'constexpr int out_width={WIDTH[out_type]}, arity={arity};',
+             f'constexpr int neurons={n}, cells={cells}, inputs={len(p["inputs"])}, outputs={len(order)};',
+             f'constexpr int drive_stride={sum(widths)};']
 
     def number(x):
         if type(x) not in (int, float) or not math.isfinite(x):
@@ -89,19 +101,30 @@ def header(board):
                      + '{' + ','.join(values or ['0']) + '};')
 
     lines.append(f'constexpr double alpha = {number(part["alpha"])};')
-    array("ports", ports, cells * (1 if dip else 2), True)
+    array("ports", ports, cells * arity, True)
     array("order", order, len(order), True)
+    array("drive_offset", offsets_in, len(offsets_in), True)
+    array("in_width", [WIDTH[k] for k in in_types], arity, True)
     array("field", [bool(x) for x in w["isf"]], n, True)
-    array("readable", [x == 1 for x in w["sl"]], n, True)
+    writes, readout = kernel_layout(part)
+    array("readable", [r is not None for r in readout], n, True)
     for symbol, key in [("gain", "A"), ("bias", "base")]:
         array(symbol, w[key], n)
-    for symbol, key in [("fa", "fa"), ("fb", "fb"), ("readout", "rd")]:
-        if dip and key == "fb":
-            array("fb", [0.0], 1)
-            continue
-        if any(len(pair) != 2 for pair in w[key]):
-            raise ValueError(f"Expected pairs for {key}")
-        array(symbol, [x for pair in w[key] for x in pair], 2*n)
+    if any(r is not None and len(r) != 2 for r in readout):
+        raise ValueError("Expected readout pairs")
+    array("readout", [x for r in readout for x in (r or (0.0, 0.0))], 2*n)
+    array("readout_const", list(w.get("rc", (0.0, 0.0))), 2)
+    starts, inputs_of, us = [0], [], []
+    for entries in writes:
+        for i, u in entries:
+            if type(i) != int or not 0 <= i < arity or len(u) != 2:
+                raise ValueError("Invalid field write")
+            inputs_of.append(i)
+            us.extend(u)
+        starts.append(len(inputs_of))
+    array("write_offsets", starts, n + 1, True)
+    array("write_input", inputs_of, len(inputs_of), True)
+    array("write_u", us, len(us))
     rows = [[] for _ in range(n)]
     sparse = w["W"]
     for i, j, weight in zip(sparse["i"], sparse["j"], sparse["w"], strict=True):
@@ -176,9 +199,17 @@ class NativeHandle:
             self.shape = (batch, sum(self.input_widths))
             self.output_shape = (batch, sum(self.output_widths))
             return
-        components = 1 if board["part"]["kernel"] == "shelf_relay" else 2
-        self.shape = (batch, len(self.input_names), components)
-        self.output_shape = (batch, len(board["program"]["outputs"]), components)
+        program = board["program"]
+        self.input_widths = [WIDTH[kind] for _, kind in program["inputs"].values()]
+        self.output_widths = [WIDTH[kind] for _, kind in program["outputs"].values()]
+        components = self.output_widths[0]
+        if set(self.input_widths) == {components}:
+            del self.input_widths, self.output_widths
+            self.shape = (batch, len(self.input_names), components)
+            self.output_shape = (batch, len(program["outputs"]), components)
+        else:  # Ports of different widths are packed in order per batch item, as in mixed boards.
+            self.shape = (batch, sum(self.input_widths))
+            self.output_shape = (batch, sum(self.output_widths))
 
     def reset(self):
         with self.lock:

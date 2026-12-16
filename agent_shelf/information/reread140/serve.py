@@ -73,7 +73,7 @@ class Local(BaseHTTPRequestHandler):
             self.end_headers()
         elif p.startswith('/crawler-') and p.endswith('.py') and len(p)==18 and set(p[9:15])<=set('01'):
             self.send(executable(list(map(int,p[9:15]))).encode(),'text/plain')
-        elif p in ['/style/pyro.js','/style/pyro.css','/style/pin.js','/style/hyper-slice.js','/style/hyper-bench.js','/volume/reread-engine.js','/volume/reread.html']:
+        elif p in ['/style/site.js','/style/site.css','/style/pages.js','/style/pyro.js','/style/pyro.css','/style/pin.js','/volume/reread-engine.js','/volume/reread.html']:
             self.send((DOC/p[1:]).read_bytes(),{'.js':'text/javascript','.html':'text/html','.css':'text/css'}[Path(p).suffix])
         else:
             self.send_error(404)
@@ -96,4 +96,3 @@ class Local(BaseHTTPRequestHandler):
         self.send(json.dumps([project(t) for t in v]).encode(),'application/json')
 print('http://127.0.0.1:8140/volume/reread.html',flush=True)
 HTTPServer(('127.0.0.1',8140),Local).serve_forever()
-

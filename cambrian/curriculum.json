@@ -1,0 +1,310 @@
+{
+  "edits": {
+    "": {
+      "words": 453,
+      "states": 12,
+      "failure": {
+        "fn": "ADBC"
+      }
+    },
+    "AD": {
+      "words": 653,
+      "states": 16,
+      "failure": {}
+    },
+    "BD": {
+      "words": 653,
+      "states": 16,
+      "failure": {}
+    },
+    "CD": {
+      "words": 653,
+      "states": 16,
+      "failure": {}
+    },
+    "AD+BD": {
+      "words": 702,
+      "states": 16,
+      "failure": {}
+    },
+    "AD+CD": {
+      "words": 702,
+      "states": 16,
+      "failure": {}
+    },
+    "BD+CD": {
+      "words": 702,
+      "states": 16,
+      "failure": {}
+    },
+    "AD+BD+CD": {
+      "words": 751,
+      "states": 16,
+      "failure": {}
+    }
+  },
+  "seeds": [
+    "ABCD",
+    "CDAB"
+  ],
+  "fits": 40,
+  "calls": 7867,
+  "tests": [
+    {
+      "code": "AAAA",
+      "q": 3,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "AAAB",
+      "q": 3,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "AABA",
+      "q": 3,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "AABB",
+      "q": 3,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "AABC",
+      "q": 3,
+      "steps": 68,
+      "words": 234,
+      "states": 8,
+      "failure": {}
+    },
+    {
+      "code": "ABAA",
+      "q": 3,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABAB",
+      "q": 3,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABAC",
+      "q": 3,
+      "steps": 68,
+      "words": 234,
+      "states": 8,
+      "failure": {}
+    },
+    {
+      "code": "ABBA",
+      "q": 3,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABBB",
+      "q": 3,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABBC",
+      "q": 3,
+      "steps": 68,
+      "words": 234,
+      "states": 8,
+      "failure": {}
+    },
+    {
+      "code": "ABCA",
+      "q": 3,
+      "steps": 68,
+      "words": 234,
+      "states": 8,
+      "failure": {}
+    },
+    {
+      "code": "ABCB",
+      "q": 3,
+      "steps": 68,
+      "words": 234,
+      "states": 8,
+      "failure": {}
+    },
+    {
+      "code": "ABCC",
+      "q": 3,
+      "steps": 68,
+      "words": 234,
+      "states": 8,
+      "failure": {}
+    },
+    {
+      "code": "ABCD",
+      "q": 3,
+      "steps": 104,
+      "words": 291,
+      "states": 12,
+      "failure": {}
+    },
+    {
+      "code": "deliveries",
+      "q": 3,
+      "steps": 32,
+      "words": 113,
+      "states": 4,
+      "failure": {}
+    },
+    {
+      "code": "AAAA",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "AAAB",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "AABA",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "AABB",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "AABC",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABAA",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABAB",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABAC",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABBA",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABBB",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABBC",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABCA",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABCB",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABCC",
+      "q": 4,
+      "steps": 5,
+      "words": 45,
+      "states": 1,
+      "failure": {}
+    },
+    {
+      "code": "ABCD",
+      "q": 4,
+      "steps": 140,
+      "words": 485,
+      "states": 16,
+      "failure": {}
+    },
+    {
+      "code": "deliveries",
+      "q": 4,
+      "steps": 41,
+      "words": 147,
+      "states": 5,
+      "failure": {}
+    }
+  ]
+}

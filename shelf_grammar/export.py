@@ -3,7 +3,7 @@ import json
 from itertools import product
 from pathlib import Path
 from volumes import engine
-from volumes.relations import RAILS
+from importlib.util import find_spec
 from language_shelf.clause import Scene, NAMES, parse
 from language_shelf.chain import develop
 
@@ -73,9 +73,11 @@ def language():
 if __name__=='__main__':
     save('sign',arithmetic())
     save('follow',language())
-    save('rails',dict(types=dict(bit=['0','1']),inputs=dict(pin='bit'),goal='bit',
+    if find_spec('volumes.relations') is None:
+        print('Using saved rails.json from nuclear-relations-148')
+    else:
+        from volumes.relations import RAILS
+        save('rails',dict(types=dict(bit=['0','1']),inputs=dict(pin='bit'),goal='bit',
                       parts=[dict(id=k,args=['bit'],out='bit',table=list(map(str,v)),
                                   note=f'0 goes to {v[0]}, 1 goes to {v[1]}')
                              for k,v in RAILS.items()]))
-
-

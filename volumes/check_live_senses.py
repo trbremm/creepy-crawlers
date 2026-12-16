@@ -33,4 +33,3 @@ with sync_playwright() as pw:
     assert page.evaluate("b.net.cells.every(c=>c.sensitivity===1)")
     assert not errors,errors
     browser.close()
-

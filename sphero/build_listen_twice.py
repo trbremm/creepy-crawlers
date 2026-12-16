@@ -23,7 +23,7 @@ p{color:#b8cbd8;margin:8px 0 18px}button,select{font:inherit;background:#223847;
 button{cursor:pointer}button:hover{border-color:#72dcca}svg{background:#142734;border-radius:12px;width:100%;display:block;margin:16px 0}
 #verdict{font-size:1.22rem;font-weight:600}.a{color:#74e1ce}.b{color:#ffa876}.c{color:#c0a2ff}#meta{font-variant-numeric:tabular-nums}h2{margin-top:36px}
 </style>
-<small>BOLT &nbsp; / &nbsp; SIMULATED BODY LAB</small><h1>Listen twice</h1>
+<small>BOLT &nbsp; / &nbsp; SIMULATION LEAD</small><h1>Listen twice</h1>
 <p>A knock leaves a line with two possible ends. Change the movement between knocks to see whether a second line gives the ball a direction.</p>
 <select id="trial" aria-label="Recorded trial"></select>
 <select id="act" aria-label="Action"><option value="move">Move across</option><option value="rock">Rock</option><option value="wait">Wait</option></select>
@@ -77,4 +77,4 @@ for(const [j,c] of [grey,mint,orange].entries()){
 }
 el('plot').innerHTML=p+label(55,213,'0 s',grey)+label(382,213,'1 s',grey)+label(710,213,'2 s',grey);
 </script>"""
-(root/'listen-twice.html').write_text(html.replace('PAYLOAD',json.dumps(data,separators=(',',':'))),encoding='utf8')
+(root.parent/'docs/bolt/listen-twice.html').write_text(html.replace('PAYLOAD',json.dumps(data,separators=(',',':'))),encoding='utf8')

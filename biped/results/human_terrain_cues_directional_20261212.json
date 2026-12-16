@@ -1,0 +1,1127 @@
+[
+  {
+    "seed": 123,
+    "lateral_m": 0.02917629811970296,
+    "initial_toe_gap_m": 0.01821528407520889,
+    "flat_parity": {
+      "passed": true,
+      "max_state_delta": 0.0,
+      "contacts_match": true
+    },
+    "flat": {
+      "passed": true,
+      "expected_pitch_deg": 0.0,
+      "expected_geom": "floor",
+      "feet": {
+        "right": {
+          "pitch_deg": 0.0,
+          "load_n": 222.93428284734904,
+          "geoms": [
+            "floor"
+          ]
+        },
+        "left": {
+          "pitch_deg": 0.0,
+          "load_n": 222.934282847349,
+          "geoms": [
+            "floor"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "uphill": {
+      "passed": true,
+      "expected_pitch_deg": 3.0,
+      "expected_geom": "terrain_ramp",
+      "feet": {
+        "right": {
+          "pitch_deg": 2.9999999968153945,
+          "load_n": 59.50467972745703,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        },
+        "left": {
+          "pitch_deg": 2.999999996772917,
+          "load_n": 59.28792086442,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "downhill": {
+      "passed": true,
+      "expected_pitch_deg": -3.0,
+      "expected_geom": "terrain_ramp",
+      "feet": {
+        "right": {
+          "pitch_deg": -2.9999999968021354,
+          "load_n": 10.741696235193189,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        },
+        "left": {
+          "pitch_deg": -2.999999996802136,
+          "load_n": 10.748867628579632,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "step_top": {
+      "passed": true,
+      "expected_pitch_deg": 0.0,
+      "expected_geom": "terrain_tread_0",
+      "feet": {
+        "right": {
+          "pitch_deg": 0.0,
+          "load_n": 208.16523668724395,
+          "geoms": [
+            "terrain_tread_0"
+          ]
+        },
+        "left": {
+          "pitch_deg": 0.0,
+          "load_n": 208.16523668724398,
+          "geoms": [
+            "terrain_tread_0"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "stairs": [
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_0",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724395,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724392,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_1",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724682,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724673,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_2",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.1652366872411,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724108,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_0",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724392,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724395,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_1",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724685,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724682,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_2",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724108,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724108,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      }
+    ],
+    "edge": {
+      "passed": true,
+      "flat_first_touch": {
+        "time_s": 0.06200000000000004,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 0,
+        "sole_up_support_n": 3873.736324787138,
+        "patch_geoms": [
+          "floor"
+        ],
+        "sensed": [
+          true,
+          true,
+          1.1966165828115547e-17,
+          -2.237577271485016e-17,
+          -1.1495015420871432e-19,
+          -0.053339840877014356,
+          -9.897263170297634e-16,
+          55.20717443393414,
+          1.8090418052452158e-17,
+          3.78181652712971e-18,
+          1.8090418052452158e-17,
+          3.7550372654785044e-18,
+          4.476419235288633e-16,
+          4.939611550335158e-17,
+          4.476419235288633e-16,
+          4.132065778210138e-17
+        ],
+        "translated_clearance_m": -0.0007030400000001234,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8189847159247904
+      },
+      "step_first_touch": {
+        "time_s": 0.032000000000000015,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 364.40716004463,
+        "sole_up_support_n": 0.0,
+        "patch_geoms": [
+          "terrain_tread_0"
+        ],
+        "sensed": [
+          true,
+          true,
+          7.520871428103216e-18,
+          -4.957667027483353e-18,
+          -1.3002522753071683e-20,
+          -0.06983337873196127,
+          2.3911376775766393e-16,
+          2.358964472583272,
+          6.423306331271306e-18,
+          1.713052612134442e-18,
+          6.423306331271306e-18,
+          1.71329737733188e-18,
+          3.1974423109204517e-16,
+          8.320268184947596e-17,
+          3.1974423109204517e-16,
+          8.329935019707766e-17
+        ],
+        "translated_clearance_m": -0.030976640000000145,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8009847159247908
+      },
+      "step_first_front": {
+        "time_s": 0.032000000000000015,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 364.40716004463,
+        "sole_up_support_n": 0.0,
+        "patch_geoms": [
+          "terrain_tread_0"
+        ],
+        "sensed": [
+          true,
+          true,
+          7.520871428103216e-18,
+          -4.957667027483353e-18,
+          -1.3002522753071683e-20,
+          -0.06983337873196127,
+          2.3911376775766393e-16,
+          2.358964472583272,
+          6.423306331271306e-18,
+          1.713052612134442e-18,
+          6.423306331271306e-18,
+          1.71329737733188e-18,
+          3.1974423109204517e-16,
+          8.320268184947596e-17,
+          3.1974423109204517e-16,
+          8.329935019707766e-17
+        ],
+        "translated_clearance_m": -0.030976640000000145,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8009847159247908
+      },
+      "compared_precontact_samples": 16,
+      "max_precontact_signal_delta": 0.0,
+      "max_precontact_effort_delta": 0.0,
+      "initial_translated_clearance_m": [
+        0.01999999999999994,
+        -0.025000000000000057
+      ],
+      "final_effort": [
+        -0.0002085700406868198,
+        -0.0007028869778594579
+      ]
+    }
+  },
+  {
+    "seed": 527,
+    "lateral_m": 0.002061247859388618,
+    "initial_toe_gap_m": 0.01989177922382801,
+    "flat_parity": {
+      "passed": true,
+      "max_state_delta": 0.0,
+      "contacts_match": true
+    },
+    "flat": {
+      "passed": true,
+      "expected_pitch_deg": 0.0,
+      "expected_geom": "floor",
+      "feet": {
+        "right": {
+          "pitch_deg": 0.0,
+          "load_n": 222.93428284734907,
+          "geoms": [
+            "floor"
+          ]
+        },
+        "left": {
+          "pitch_deg": 0.0,
+          "load_n": 222.93428284734898,
+          "geoms": [
+            "floor"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "uphill": {
+      "passed": true,
+      "expected_pitch_deg": 3.0,
+      "expected_geom": "terrain_ramp",
+      "feet": {
+        "right": {
+          "pitch_deg": 2.999999996772917,
+          "load_n": 59.42058511042152,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        },
+        "left": {
+          "pitch_deg": 2.9999999967729174,
+          "load_n": 59.4052632082918,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "downhill": {
+      "passed": true,
+      "expected_pitch_deg": -3.0,
+      "expected_geom": "terrain_ramp",
+      "feet": {
+        "right": {
+          "pitch_deg": -2.9999999967172517,
+          "load_n": 10.745577913773658,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        },
+        "left": {
+          "pitch_deg": -2.9999999968445423,
+          "load_n": 10.746084610491684,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "step_top": {
+      "passed": true,
+      "expected_pitch_deg": 0.0,
+      "expected_geom": "terrain_tread_0",
+      "feet": {
+        "right": {
+          "pitch_deg": 0.0,
+          "load_n": 208.16523668724395,
+          "geoms": [
+            "terrain_tread_0"
+          ]
+        },
+        "left": {
+          "pitch_deg": 0.0,
+          "load_n": 208.165236687244,
+          "geoms": [
+            "terrain_tread_0"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "stairs": [
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_0",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724392,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724395,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_1",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724685,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724676,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_2",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724105,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724102,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_0",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724392,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724398,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_1",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724685,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724682,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_2",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.1652366872411,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724108,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      }
+    ],
+    "edge": {
+      "passed": true,
+      "flat_first_touch": {
+        "time_s": 0.06200000000000004,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 0,
+        "sole_up_support_n": 3873.7363247871394,
+        "patch_geoms": [
+          "floor"
+        ],
+        "sensed": [
+          true,
+          true,
+          -5.2948081621105606e-18,
+          -2.3198397772085588e-17,
+          -1.9213374312024033e-20,
+          -0.05333984087703389,
+          -1.6088092696661992e-15,
+          55.207174433934135,
+          1.7791990103432916e-17,
+          3.799862810207266e-18,
+          1.7791990103432916e-17,
+          3.843241883358814e-18,
+          4.263256414560603e-16,
+          4.927807842791111e-17,
+          4.263256414560603e-16,
+          4.66789997977972e-17
+        ],
+        "translated_clearance_m": -0.0007030400000001234,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8173082207761714
+      },
+      "step_first_touch": {
+        "time_s": 0.034000000000000016,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 360.0972013488378,
+        "sole_up_support_n": 0.0,
+        "patch_geoms": [
+          "terrain_tread_0"
+        ],
+        "sensed": [
+          true,
+          true,
+          -7.883953625867675e-18,
+          -3.2313289987930574e-18,
+          -2.3527355981254253e-22,
+          -0.06957307678209945,
+          4.196525322643662e-17,
+          2.3290912219364515,
+          7.233325050037822e-18,
+          1.8844052891893648e-18,
+          7.233325050037822e-18,
+          1.8841417074266583e-18,
+          3.268496584496462e-16,
+          8.558803861425635e-17,
+          3.268496584496462e-16,
+          8.551046496059412e-17
+        ],
+        "translated_clearance_m": -0.031683720000000117,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8005082207761717
+      },
+      "step_first_front": {
+        "time_s": 0.034000000000000016,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 360.0972013488378,
+        "sole_up_support_n": 0.0,
+        "patch_geoms": [
+          "terrain_tread_0"
+        ],
+        "sensed": [
+          true,
+          true,
+          -7.883953625867675e-18,
+          -3.2313289987930574e-18,
+          -2.3527355981254253e-22,
+          -0.06957307678209945,
+          4.196525322643662e-17,
+          2.3290912219364515,
+          7.233325050037822e-18,
+          1.8844052891893648e-18,
+          7.233325050037822e-18,
+          1.8841417074266583e-18,
+          3.268496584496462e-16,
+          8.558803861425635e-17,
+          3.268496584496462e-16,
+          8.551046496059412e-17
+        ],
+        "translated_clearance_m": -0.031683720000000117,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8005082207761717
+      },
+      "compared_precontact_samples": 17,
+      "max_precontact_signal_delta": 0.0,
+      "max_precontact_effort_delta": 0.0,
+      "initial_translated_clearance_m": [
+        0.01999999999999994,
+        -0.025000000000000057
+      ],
+      "final_effort": [
+        -0.0002085700406868238,
+        -0.0006629643065920989
+      ]
+    }
+  },
+  {
+    "seed": 941,
+    "lateral_m": -9.005143580444186e-05,
+    "initial_toe_gap_m": 0.021870350685277797,
+    "flat_parity": {
+      "passed": true,
+      "max_state_delta": 0.0,
+      "contacts_match": true
+    },
+    "flat": {
+      "passed": true,
+      "expected_pitch_deg": 0.0,
+      "expected_geom": "floor",
+      "feet": {
+        "right": {
+          "pitch_deg": 0.0,
+          "load_n": 222.93428284734904,
+          "geoms": [
+            "floor"
+          ]
+        },
+        "left": {
+          "pitch_deg": 0.0,
+          "load_n": 222.93428284734898,
+          "geoms": [
+            "floor"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "uphill": {
+      "passed": true,
+      "expected_pitch_deg": 3.0,
+      "expected_geom": "terrain_ramp",
+      "feet": {
+        "right": {
+          "pitch_deg": 2.9999999967728486,
+          "load_n": 59.41267272046895,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        },
+        "left": {
+          "pitch_deg": 2.9999999967305104,
+          "load_n": 59.413342102879696,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "downhill": {
+      "passed": true,
+      "expected_pitch_deg": -3.0,
+      "expected_geom": "terrain_ramp",
+      "feet": {
+        "right": {
+          "pitch_deg": -2.999999996802136,
+          "load_n": 10.745845080797702,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        },
+        "left": {
+          "pitch_deg": -2.9999999967595894,
+          "load_n": 10.74582294431479,
+          "geoms": [
+            "terrain_ramp"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "step_top": {
+      "passed": true,
+      "expected_pitch_deg": 0.0,
+      "expected_geom": "terrain_tread_0",
+      "feet": {
+        "right": {
+          "pitch_deg": 0.0,
+          "load_n": 208.165236687244,
+          "geoms": [
+            "terrain_tread_0"
+          ]
+        },
+        "left": {
+          "pitch_deg": 0.0,
+          "load_n": 208.165236687244,
+          "geoms": [
+            "terrain_tread_0"
+          ]
+        }
+      },
+      "contact": {
+        "right": true,
+        "left": true
+      }
+    },
+    "stairs": [
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_0",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724395,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724398,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_1",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724685,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724682,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_2",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724105,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724105,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_0",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724398,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724406,
+            "geoms": [
+              "terrain_tread_0"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_1",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724682,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724685,
+            "geoms": [
+              "terrain_tread_1"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      },
+      {
+        "passed": true,
+        "expected_pitch_deg": 0.0,
+        "expected_geom": "terrain_tread_2",
+        "feet": {
+          "right": {
+            "pitch_deg": 0.0,
+            "load_n": 208.1652366872411,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          },
+          "left": {
+            "pitch_deg": 0.0,
+            "load_n": 208.16523668724108,
+            "geoms": [
+              "terrain_tread_2"
+            ]
+          }
+        },
+        "contact": {
+          "right": true,
+          "left": true
+        }
+      }
+    ],
+    "edge": {
+      "passed": true,
+      "flat_first_touch": {
+        "time_s": 0.06200000000000004,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 0,
+        "sole_up_support_n": 3873.736310011452,
+        "patch_geoms": [
+          "floor"
+        ],
+        "sensed": [
+          true,
+          true,
+          -1.2311161670828378e-17,
+          -2.328950014322867e-17,
+          4.550318929427173e-19,
+          -0.055490635746512564,
+          1.0824633180956657e-15,
+          55.20717421449649,
+          1.783462266757852e-17,
+          3.75863779721905e-18,
+          1.783462266757852e-17,
+          3.849097634264871e-18,
+          4.476419235288633e-16,
+          4.067527239096451e-17,
+          4.476419235288633e-16,
+          4.6823629961051535e-17
+        ],
+        "translated_clearance_m": -0.0007030400000001234,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8153296493147216
+      },
+      "step_first_touch": {
+        "time_s": 0.03800000000000002,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 372.0556722062262,
+        "sole_up_support_n": 0.0,
+        "patch_geoms": [
+          "terrain_tread_0"
+        ],
+        "sensed": [
+          true,
+          true,
+          -9.522720362493382e-18,
+          -3.1239035031244537e-18,
+          2.991402723357281e-19,
+          -0.0711684537939774,
+          -9.964497784623809e-08,
+          2.487041567506422,
+          8.42703684611479e-18,
+          2.2358408921919284e-18,
+          8.42703684611479e-18,
+          2.2416861462306265e-18,
+          3.268496584496462e-16,
+          8.954810678963038e-17,
+          3.268496584496462e-16,
+          8.962899078902287e-17
+        ],
+        "translated_clearance_m": -0.033215600000000046,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8009296493147219
+      },
+      "step_first_front": {
+        "time_s": 0.03800000000000002,
+        "contact": {
+          "right": true,
+          "left": true
+        },
+        "front_n": 372.0556722062262,
+        "sole_up_support_n": 0.0,
+        "patch_geoms": [
+          "terrain_tread_0"
+        ],
+        "sensed": [
+          true,
+          true,
+          -9.522720362493382e-18,
+          -3.1239035031244537e-18,
+          2.991402723357281e-19,
+          -0.0711684537939774,
+          -9.964497784623809e-08,
+          2.487041567506422,
+          8.42703684611479e-18,
+          2.2358408921919284e-18,
+          8.42703684611479e-18,
+          2.2416861462306265e-18,
+          3.268496584496462e-16,
+          8.954810678963038e-17,
+          3.268496584496462e-16,
+          8.962899078902287e-17
+        ],
+        "translated_clearance_m": -0.033215600000000046,
+        "speed_mps": 0.6,
+        "front_x_m": 0.8009296493147219
+      },
+      "compared_precontact_samples": 19,
+      "max_precontact_signal_delta": 0.0,
+      "max_precontact_effort_delta": 0.0,
+      "initial_translated_clearance_m": [
+        0.01999999999999994,
+        -0.025000000000000057
+      ],
+      "final_effort": [
+        -0.0002085744559832063,
+        -0.0005957737059049358
+      ]
+    }
+  }
+]

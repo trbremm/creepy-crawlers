@@ -56,4 +56,3 @@ if __name__ == '__main__':
     data = json.loads(FREEZE.read_text())
     for r,o in zip(data,bridge(data)):
         check(r['rule'],r['seed'],{**r,**o})
-

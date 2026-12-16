@@ -43,4 +43,3 @@ for(const pair of [['acc','change'],['change','acc']]){
  if(r)console.log(pair,r.world,r.fault,r.width,r.dir,r.p,r.delta,r.read,r.zero,r.half);
 }
 fs.writeFileSync(process.argv[2],JSON.stringify(groups,null,2),{flag:'wx'});
-

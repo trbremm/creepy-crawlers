@@ -5,6 +5,7 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 from pandora.catalog import catalog
 from pandora.levels import levels
+(root/'spawn/local/pandora-culture-001').mkdir(parents=True,exist_ok=True)
 entries=catalog()
 checks=[levels(entries,"check",format(i,'03b')) for i in range(8)]
 rows=[c["case"] for c in checks]

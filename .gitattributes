@@ -2,3 +2,25 @@
 # LOG.md still receives appends from sessions that started before the change; union-merge keeps both sides' lines
 # (local `git merge` only; GitHub's merge button ignores merge drivers).
 LOG.md merge=union
+
+# Debt channels (2026-12-12): one file per item, notes only appended at the end, so both sides of a local merge keep their notes.
+debt/research/*.md merge=union
+debt/tech/*.md merge=union
+debt/pool/*.md merge=union
+
+# Journal and lessons (2026-12-13, log 2026-12-13 15:09): every thread adds a line at the top of the day or the end of a
+# section, and 65 of 70 conflicted main-into-branch merges since 12-12 were only these two files. A union merge keeps both
+# sides' lines; in 56 of the 70 journal and lessons conflicts it equals what the agent kept by hand. What it cannot settle is caught by a check:
+# two lessons with one id (`python lookup.py --check`; take ids from `python lookup.py --next-id`) and a day heading
+# edited on both sides (`python docs/tools/site.py check`). Local `git merge` only; GitHub's update-branch button ignores it.
+docs/journal/index.html merge=union
+LESSONS.md merge=union
+# Generated from pages.json; a union merge leaves it stale and `site.py check` says to rebuild it.
+docs/style/pages.js merge=union
+
+# Preserve the export bytes for the BOLT school's SHA-256 replay.
+docs/bolt/echo-weights.js text eol=lf
+docs/bolt/knock-weights.js text eol=lf
+
+# Preserve the bytes of the frozen forager motor checked by genome_hunger.cjs.
+volumes/results/genome_capacity.json text eol=lf

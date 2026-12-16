@@ -1,0 +1,174 @@
+{
+ "alternatives": [
+  {
+   "costs": "7 hand-rule ops; saves one 12-slice cord",
+   "differs": "one wave-relay cord shared through a share_channel pass",
+   "id": "shared_cord",
+   "plan": "volumes/ladder/twowant2.plan.json"
+  }
+ ],
+ "answered": [
+  {
+   "answer": "Neither: an experimental condition to learn whether sharing a channel is a design tool (owner, 2026-12-13 09:58). Keep both plans and compare them.",
+   "question": "Is one cord a requirement or a preference?"
+  }
+ ],
+ "format": "capability-plan",
+ "lines": [
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_invert_s3",
+     "kind": "part",
+     "params": {
+      "ring_slices": 7
+     }
+    }
+   ],
+   "want": "/fish/body/clock"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_body_avg_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/body/wave"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "1/2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "in"
+    },
+    {
+     "density": 1,
+     "id": "relay_avg_s2",
+     "kind": "part",
+     "params": {
+      "chain_slices": 12
+     }
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "out"
+    }
+   ],
+   "note": "its own cord: joint k reads the relay's arrow x at slice k. The relay family was schooled on |x| up to about .48, so v = 1.0 is halved into the cord and doubled out (without the gains carry_vigour case 0 fails: 1.0 arrives as .70 at joint 11; compiler thread 12-13)",
+   "want": "/fish/cord/carry_steer"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "1/2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "in"
+    },
+    {
+     "density": 1,
+     "id": "relay_avg_s2",
+     "kind": "part",
+     "params": {
+      "chain_slices": 12
+     }
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "out"
+    }
+   ],
+   "note": "its own cord: joint k reads the relay's arrow x at slice k. The relay family was schooled on |x| up to about .48, so v = 1.0 is halved into the cord and doubled out (without the gains carry_vigour case 0 fails: 1.0 arrives as .70 at joint 11; compiler thread 12-13)",
+   "want": "/fish/cord/carry_vigour"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "bearing_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/head/locate"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "steer_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/head/turn"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "threshold",
+     "params": {
+      "high": "1",
+      "low": "2/5",
+      "over": "1/20",
+      "reads": "the peak of the eye ring"
+     },
+     "retire": "a trained want-level cell (food seen -> vigour) meets the vigour clash at 1/2x-3x, 3 seeds"
+    }
+   ],
+   "want": "/fish/head/vigour"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "retire": "a trained mixer cell per joint"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "product",
+     "retire": "mult"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "add",
+     "retire": "sum"
+    }
+   ],
+   "want": "/fish/joint/bend"
+  }
+ ],
+ "made_by": "claude:1esl7q: the two_cords arm of water/twowant.py as a structured plan for the same sheet as twowant2.plan.json",
+ "open_questions": [],
+ "sheet_sha256": "49d0028097d43fb6df3d20f5fd5ebd8c53a539dc8c370bff7a777c57b63cad8e",
+ "version": 1
+}

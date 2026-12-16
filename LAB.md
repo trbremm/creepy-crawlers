@@ -1,6 +1,6 @@
 # Local research queue
 
-Use this for new coordinated assignments and deferred replacements. Keep sketches in the notebook, strategy in [ROADMAP.md](ROADMAP.md), and results in the experiment logs. The [fly retirement records](BACKLOG.md), [compiler plan](volumes/BACKLOG.md) and [rationality questions](rationality/BACKLOG.md) stay in place. Bring an idea into the queue when it needs coordination.
+Use this for new coordinated assignments and deferred replacements. Keep sketches in the notebook, strategy in [ROADMAP.md](ROADMAP.md), and results in the experiment logs. Shared claims for [debt and verification](debt/README.md) still follow their own rules. The [research backlog](BACKLOG.md), [compiler plan](volumes/BACKLOG.md) and [rationality questions](rationality/BACKLOG.md) stay in place. Bring an idea into the queue when it needs coordination.
 
 ## Look around
 
@@ -14,7 +14,67 @@ python lab.py blocked
 python lab.py paths
 ```
 
-Older branches can call `python C:\Users\trbre\Projects\creepy-crawlers\lab.py list` from their own working directory. Git determines the shared database from the current directory. Separate clones have independent queues. No server or packages are required.
+Older branches can call `python PATH_TO_WORKTREE/lab.py list` from their own working directory. Git determines the shared database from the current directory. Separate clones have independent queues. No server or packages are required.
+
+## Find a checkout and inspect changes
+
+Run `git lab` for a summary of the current checkout against its upstream and the
+local copy of `origin/main`. It never fetches. The two comparisons can differ
+when a research branch has already been merged.
+
+```powershell
+git lab --trees fly
+git lab --report claimed
+git lab --report fly
+git lab --report
+git lab --experiments
+git lab --experiments absent
+git lab --experiments differs
+git lab --check
+git lab --details docs/fly
+git lab --base HEAD walk
+```
+
+Use `--experiments` to see active claims and compare each resolved item's
+evidence file with the base. Search by key, worker, path or result. A match
+means the present file agrees with the base, allowing CRLF conversion.
+An absent path or a difference deserves inspection before cleanup. Files may
+have moved or changed since resolution. The queue records a path, so this
+comparison cannot establish that every associated change was merged.
+
+Paths are relative to the repository root. The check reads changed and untracked
+files and compares their contents with the chosen commit. Details lists paths
+that differ, are absent from that commit, or couldn't be checked. Matching
+files may still have staged edits or mode changes. Review those with
+`git diff --cached` and `git diff --summary` before deciding what to keep.
+
+Start with `--report claimed` for current assignments. Search by worker, task
+key, branch or path to narrow the scan. The full report runs Git status in
+every registered checkout and can take several minutes. It opens the local
+queue read-only, counts resolved items by path and flags claims whose paths
+are no longer registered. Paths can be reused, so a past assignment alone
+doesn't establish which commit contains its evidence.
+
+- **merged** means the checkout's HEAD is reachable from the base. Squashes
+  and cherry-picks can leave equivalent changes outside the base.
+- **no remote ref** means no local remote-tracking ref contains that commit.
+  Run `git fetch origin` to refresh your view. Deleted branches and stale refs
+  can affect the result.
+- **edits** includes staged, unstaged and untracked work. **unchecked** means
+  status failed, timed out or the checkout is unavailable. Even a clean,
+  merged tree may hold ignored files or needed evidence. Review before removal.
+
+The alias is local to this clone and shared by its linked worktrees. It points
+to the script in the checkout where you installed it. To install in a new
+clone or after moving that checkout, run this from its root in PowerShell.
+
+```powershell
+$scriptPath = (Resolve-Path .\git_lab.py).Path.Replace('\', '/')
+git config --local alias.lab ('!python "' + $scriptPath + '"')
+```
+
+You can also run `python git_lab.py` directly. Run `python -m unittest test_git_lab`
+to check the helper in a temporary repository.
 
 ## Find a checkout and inspect changes
 

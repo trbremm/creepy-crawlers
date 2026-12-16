@@ -232,4 +232,3 @@ if __name__ == '__main__':
             observed = evaluate(stem,[a,b],gate,blank,r['genome'])
             assert all(r[k]==v for k,v in observed.items())
             print(r['seed'], observed)
-

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "description": "One body joint of the critters library bug's bend (library/bendsteer.py arm leaky): the trained leaky follow cell hears the leading neighbour's bend / BMAX and gives this joint's bend target / BMAX. The body ticks it once per SEG / RATE of forward travel (the odometer) and runs the joint servo; both stay in the body.",
+ "parts": {
+  "follow": {"kernel": "strip", "id": "follow_chain_avg_s3", "density": 1}
+ },
+ "entry": "bend",
+ "modules": {
+  "bend": {
+   "inputs": {"lead": "dip64"},
+   "nodes": {
+    "lead_arrow": {"op": "dip_x", "inputs": ["@lead"]},
+    "follow_cell": {"op": "follow", "inputs": ["lead_arrow.out"]},
+    "target": {"op": "x_of", "inputs": ["follow_cell.out"]}
+   },
+   "outputs": {"target": {"type": "dip64", "source": "target.out"}}
+  }
+ }
+}

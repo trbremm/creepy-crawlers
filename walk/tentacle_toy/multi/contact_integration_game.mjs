@@ -16,7 +16,7 @@ function extract(start, end) {
 const { makeHoles, makeFeel, CELL_STRETCH, HOLES } = new Function(
   `${extract('var CELL_NIN', '\nconst $ = id =>')}
   ${extract('const SQUISH_ATTR =', ';')};
-  ${extract('const HOLES =', ', ARMS_MAX')};
+  ${extract('const HOLES =', ';')};
   function squishXml(xml) {
     return xml.replace(/<geom name="([A-H]?g\\d+)"/g, '<geom name="$1" ' + SQUISH_ATTR);
   }

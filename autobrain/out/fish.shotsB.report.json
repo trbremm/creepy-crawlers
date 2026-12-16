@@ -1,0 +1,1978 @@
+{
+ "card": "fish.body.json",
+ "sheet_check": [],
+ "sheet_vs_hand": {
+  "wants": [
+   {
+    "want": "/fish/body/clock",
+    "generated": [
+     "oscillate",
+     [],
+     [
+      "c"
+     ]
+    ],
+    "hand": [
+     "oscillate",
+     [],
+     [
+      "c"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "want": "/fish/body/wave",
+    "generated": [
+     "travel_wave",
+     [
+      "c"
+     ],
+     [
+      "y"
+     ]
+    ],
+    "hand": [
+     "travel_wave",
+     [
+      "c"
+     ],
+     [
+      "y"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "want": "/fish/cord/carry_steer",
+    "generated": [
+     "relay",
+     [
+      "s"
+     ],
+     [
+      "s_k"
+     ]
+    ],
+    "hand": [
+     "relay",
+     [
+      "s"
+     ],
+     [
+      "s_k"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "want": "/fish/cord/carry_vigour",
+    "generated": [
+     "relay",
+     [
+      "v"
+     ],
+     [
+      "v_k"
+     ]
+    ],
+    "hand": [
+     "relay",
+     [
+      "v"
+     ],
+     [
+      "v_k"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "want": "/fish/head/locate",
+    "generated": [
+     "locate",
+     [
+      "eye"
+     ],
+     [
+      "bearing"
+     ]
+    ],
+    "hand": [
+     "locate",
+     [
+      "eye"
+     ],
+     [
+      "bearing"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "want": "/fish/head/turn",
+    "generated": [
+     "turn_toward",
+     [
+      "bearing"
+     ],
+     [
+      "s"
+     ]
+    ],
+    "hand": [
+     "turn_toward",
+     [
+      "bearing"
+     ],
+     [
+      "s"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "want": "/fish/head/vigour",
+    "generated": [
+     "want_level",
+     [
+      "eye"
+     ],
+     [
+      "v"
+     ]
+    ],
+    "hand": [
+     "want_level",
+     [
+      "eye"
+     ],
+     [
+      "v"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "want": "/fish/joint/bend",
+    "generated": [
+     "mix",
+     [
+      "s_k",
+      "v_k",
+      "y"
+     ],
+     [
+      "bends"
+     ]
+    ],
+    "hand": [
+     "mix",
+     [
+      "s_k",
+      "v_k",
+      "y"
+     ],
+     [
+      "bends"
+     ]
+    ],
+    "same": true
+   }
+  ],
+  "ports": [
+   {
+    "port": "bearing",
+    "generated": [
+     "internal",
+     "dip",
+     null,
+     [
+      -1,
+      1
+     ]
+    ],
+    "hand": [
+     "internal",
+     "dip",
+     null,
+     [
+      -1,
+      1
+     ]
+    ],
+    "same": true
+   },
+   {
+    "port": "bends",
+    "generated": [
+     "act",
+     "ring",
+     12,
+     [
+      -1,
+      1
+     ]
+    ],
+    "hand": [
+     "act",
+     "ring",
+     12,
+     [
+      -1,
+      1
+     ]
+    ],
+    "same": true
+   },
+   {
+    "port": "c",
+    "generated": [
+     "internal",
+     "arrow",
+     null,
+     [
+      -1,
+      1
+     ]
+    ],
+    "hand": [
+     "internal",
+     "arrow",
+     null,
+     [
+      -1,
+      1
+     ]
+    ],
+    "same": true
+   },
+   {
+    "port": "eye",
+    "generated": [
+     "sense",
+     "ring",
+     12,
+     [
+      0,
+      1
+     ]
+    ],
+    "hand": [
+     "sense",
+     "ring",
+     12,
+     [
+      0,
+      1
+     ]
+    ],
+    "same": true
+   },
+   {
+    "port": "s",
+    "generated": [
+     "internal",
+     "dip",
+     null,
+     [
+      -1.5,
+      1.5
+     ]
+    ],
+    "hand": [
+     "internal",
+     "dip",
+     null,
+     [
+      -1.5,
+      1.5
+     ]
+    ],
+    "same": true
+   },
+   {
+    "port": "s_k",
+    "generated": [
+     "internal",
+     "ring",
+     12,
+     [
+      -1.5,
+      1.5
+     ]
+    ],
+    "hand": [
+     "internal",
+     "ring",
+     12,
+     [
+      -1.5,
+      1.5
+     ]
+    ],
+    "same": true
+   },
+   {
+    "port": "v",
+    "generated": [
+     "internal",
+     "dip",
+     null,
+     [
+      0,
+      1.5
+     ]
+    ],
+    "hand": [
+     "internal",
+     "dip",
+     null,
+     [
+      0,
+      1.5
+     ]
+    ],
+    "same": true
+   },
+   {
+    "port": "v_k",
+    "generated": [
+     "internal",
+     "ring",
+     12,
+     [
+      0,
+      1.5
+     ]
+    ],
+    "hand": [
+     "internal",
+     "ring",
+     12,
+     [
+      0,
+      1.5
+     ]
+    ],
+    "same": true
+   },
+   {
+    "port": "y",
+    "generated": [
+     "internal",
+     "ring",
+     12,
+     [
+      -1,
+      1
+     ]
+    ],
+    "hand": [
+     "internal",
+     "ring",
+     12,
+     [
+      -1,
+      1
+     ]
+    ],
+    "same": true
+   }
+  ]
+ },
+ "plans": {
+  "generated_lowerable": {
+   "errors": [],
+   "door_warnings": 7,
+   "score": {
+    "wants": 8,
+    "distinct_checkpoints": 5,
+    "ops": 8,
+    "hand_rules": 8,
+    "gaps": 0,
+    "volume_share": "5 of 13",
+    "alternatives": 1,
+    "passes": 0,
+    "open_questions": 1
+   },
+   "orders": [],
+   "trace": [
+    {
+     "rule": "P2b port match",
+     "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/locate: reads the body sense eye (ring): 14 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/head/locate: bearing_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 14 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/turn: reads what bearing_s1 writes (arrow): 3 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2c steer sign",
+     "lesson": "L110 (ports need machine-read code, sign and range)",
+     "did": "/fish/head/turn: + must turn right; parts whose steer turns the other way dropped",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/head/turn: steer_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 3 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/vigour: reads the body sense eye (ring): 0 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions (port, links, density, made_of, no_hand, compiles)",
+     "did": "/fish/head/vigour: no shelf part for ('gate_flee', 'gate_rest') without a hand scaffold input -> threshold",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P1 ring length",
+     "lesson": "assemblies ring7 (period 16) and libbug_clock_B (7 slices, period 16)",
+     "did": "/fish/body/clock: an inverting ring of n slices + 1 field beats with period 2(n+1) -> n = 7",
+     "evidence": "measured on two rings"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/body/clock: wave_invert_s2 (ready, misses ['links'], density passed [1.0]) of 15 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/body/wave: reads what wave_invert_s2 writes (dip): 15 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/body/wave: wave_body_avg_s2 (ready, misses nothing, density passed [1.0, 2.0, 3.0]) of 15 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/cord/carry_steer: reads what steer_s1 writes (dip): 20 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/cord/carry_steer: relay_avg_s2 (held, misses ['compiles'], density passed [1.0, 2.0, 3.0]) of 20 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P3 range",
+     "lesson": "L03, L61",
+     "did": "/fish/cord/carry_steer: port s reaches 1.5, relay_avg_s2 was schooled on |x| <= 1.0 (family cord_line) -> gain 1/2 in, 2 out",
+     "evidence": "measured (two cords: v 1.0 -> .70 without)"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/cord/carry_vigour: relay_avg_s2 (held, misses ['compiles'], density passed [1.0, 2.0, 3.0]) of 20 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P3 range",
+     "lesson": "L03, L61",
+     "did": "/fish/cord/carry_vigour: port v reaches 1.5, relay_avg_s2 was schooled on |x| <= 1.0 (family cord_line) -> gain 1/2 in, 2 out",
+     "evidence": "measured (two cords: v 1.0 -> .70 without)"
+    },
+    {
+     "rule": "P5 product",
+     "lesson": "L98",
+     "did": "/fish/joint/bend: a*b by an arrow-port-only part fails by symmetry (1.00 miss, 3 seeds); no shelf mult part is ready -> product stays a named hand op with its retirement",
+     "evidence": "measured"
+    },
+    {
+     "rule": "P4 share",
+     "lesson": "L97 (merge only slow wants, few readers, beside a clock); owner rule: fewest hand-written parts",
+     "did": "2 relay lines, 2 slow enough (deadline one beat = window, at the edge), 12 readers, decoder is hand ops (4 per reader) -> one cord per want; the shared cord kept as an alternative",
+     "evidence": "measured: capacity 8 wants at 1x-3x (PR 296); inferred: the reader count limit"
+    },
+    {
+     "rule": "P6 choose",
+     "lesson": "L50 (a chooser pays only when cases need incompatible actions); L72 (ring-wide mean)",
+     "did": "1 need(s), no two needs pull the action ring apart -> no chooser line",
+     "evidence": "measured (L50 in two bodies)"
+    },
+    {
+     "rule": "P7 efference",
+     "lesson": "L80 (oracle first); L101 (a copy must under-predict); L54 (own turn vs source)",
+     "did": "eye turns with the head, which the bends swing: reafference. Not added: first run the board with the true food bearing (oracle) vs the eye; add a copy only if the gap is large, sized <= 0.8 of the measured reafference",
+     "evidence": "inferred: measured in the fly, not in the fish"
+    },
+    {
+     "rule": "P8 lag",
+     "lesson": "L08 (a tick per join), L100 (deadline)",
+     "did": "eye -> tail bend about 14 ticks; the cord alone 12 ticks vs the deadline 15: fits",
+     "evidence": "predicted here; compared with the clash run below"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/head/vigour: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/cord/carry_steer: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/cord/carry_vigour: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/joint/bend: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    }
+   ],
+   "vs_hand": {
+    "twowant2_two_cords.plan.json": [
+     {
+      "want": "/fish/body/clock",
+      "generated": [
+       "part wave_invert_s2 {'ring_slices': 7}"
+      ],
+      "hand": [
+       "part wave_invert_s3 {'ring_slices': 7}"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/body/wave",
+      "generated": [
+       "part wave_body_avg_s2"
+      ],
+      "hand": [
+       "part wave_body_avg_s2"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/head/locate",
+      "generated": [
+       "part bearing_s1"
+      ],
+      "hand": [
+       "part bearing_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/turn",
+      "generated": [
+       "part steer_s1"
+      ],
+      "hand": [
+       "part steer_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/vigour",
+      "generated": [
+       "op threshold"
+      ],
+      "hand": [
+       "op threshold"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/joint/bend",
+      "generated": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "hand": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "same": true
+     }
+    ],
+    "twowant2.plan.json": [
+     {
+      "want": "/fish/body/clock",
+      "generated": [
+       "part wave_invert_s2 {'ring_slices': 7}"
+      ],
+      "hand": [
+       "part wave_invert_s3 {'ring_slices': 7}"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/body/wave",
+      "generated": [
+       "part wave_body_avg_s2"
+      ],
+      "hand": [
+       "part wave_body_avg_s2"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "pass cord"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "pass cord"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/locate",
+      "generated": [
+       "part bearing_s1"
+      ],
+      "hand": [
+       "part bearing_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/turn",
+      "generated": [
+       "part steer_s1"
+      ],
+      "hand": [
+       "part steer_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/vigour",
+      "generated": [
+       "op threshold"
+      ],
+      "hand": [
+       "op threshold"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/joint/bend",
+      "generated": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "hand": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "same": true
+     }
+    ]
+   },
+   "clash": {
+    "gaps": [
+     "/fish/head/locate",
+     "/fish/head/turn",
+     "/fish/head/vigour"
+    ],
+    "clashes": [
+     {
+      "want": "/fish/head/locate",
+      "status": "not runnable"
+     },
+     {
+      "want": "/fish/head/turn",
+      "status": "not runnable"
+     },
+     {
+      "want": "/fish/head/vigour",
+      "status": "not runnable"
+     },
+     {
+      "want": "/fish/body/clock",
+      "status": "pass"
+     },
+     {
+      "want": "/fish/body/wave",
+      "status": "pass"
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "status": "fail"
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "status": "pass"
+     },
+     {
+      "want": "/fish/joint/bend",
+      "status": "pass"
+     }
+    ],
+    "worst": {
+     "/fish/body/clock": null,
+     "/fish/body/wave": null,
+     "/fish/cord/carry_steer": null,
+     "/fish/cord/carry_vigour": null,
+     "/fish/joint/bend": null
+    }
+   }
+  },
+  "generated_shelfbest": {
+   "errors": [],
+   "door_warnings": 4,
+   "score": {
+    "wants": 8,
+    "distinct_checkpoints": 5,
+    "ops": 8,
+    "hand_rules": 8,
+    "gaps": 0,
+    "volume_share": "5 of 13",
+    "alternatives": 1,
+    "passes": 0,
+    "open_questions": 1
+   },
+   "orders": [
+    "compiler: export a ring of 7 x wave_invert_field_s1 (volumes/assemblies) so /fish/body/clock can lower",
+    "compiler: export a chain of 12 x wave_body_field_H1q_s1 (volumes/assemblies) so /fish/body/wave can lower",
+    "compiler: export a chain of 12 x relay_avg_s3 (volumes/assemblies) so /fish/cord/carry_steer can lower",
+    "compiler: export a chain of 12 x relay_avg_s3 (volumes/assemblies) so /fish/cord/carry_vigour can lower"
+   ],
+   "trace": [
+    {
+     "rule": "P2b port match",
+     "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/locate: reads the body sense eye (ring): 14 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/head/locate: bearing_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 14 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/turn: reads what bearing_s1 writes (arrow): 3 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2c steer sign",
+     "lesson": "L110 (ports need machine-read code, sign and range)",
+     "did": "/fish/head/turn: + must turn right; parts whose steer turns the other way dropped",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/head/turn: steer_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 3 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/vigour: reads the body sense eye (ring): 0 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions (port, links, density, made_of, no_hand, compiles)",
+     "did": "/fish/head/vigour: no shelf part for ('gate_flee', 'gate_rest') without a hand scaffold input -> threshold",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P1 ring length",
+     "lesson": "assemblies ring7 (period 16) and libbug_clock_B (7 slices, period 16)",
+     "did": "/fish/body/clock: an inverting ring of n slices + 1 field beats with period 2(n+1) -> n = 7",
+     "evidence": "measured on two rings"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/body/clock: wave_invert_field_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 15 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/body/wave: reads what wave_invert_field_s1 writes (dip): 15 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/body/wave: wave_body_field_H1q_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 15 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/cord/carry_steer: reads what steer_s1 writes (dip): 20 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/cord/carry_steer: relay_avg_s3 (ready, misses nothing, density passed [1.0, 2.0, 3.0]) of 20 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P3 range",
+     "lesson": "L03, L61",
+     "did": "/fish/cord/carry_steer: port s reaches 1.5, relay_avg_s3 was schooled on |x| <= 1.0 (family cord_line) -> gain 1/2 in, 2 out",
+     "evidence": "measured (two cords: v 1.0 -> .70 without)"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/cord/carry_vigour: relay_avg_s3 (ready, misses nothing, density passed [1.0, 2.0, 3.0]) of 20 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P3 range",
+     "lesson": "L03, L61",
+     "did": "/fish/cord/carry_vigour: port v reaches 1.5, relay_avg_s3 was schooled on |x| <= 1.0 (family cord_line) -> gain 1/2 in, 2 out",
+     "evidence": "measured (two cords: v 1.0 -> .70 without)"
+    },
+    {
+     "rule": "P5 product",
+     "lesson": "L98",
+     "did": "/fish/joint/bend: a*b by an arrow-port-only part fails by symmetry (1.00 miss, 3 seeds); no shelf mult part is ready -> product stays a named hand op with its retirement",
+     "evidence": "measured"
+    },
+    {
+     "rule": "P4 share",
+     "lesson": "L97 (merge only slow wants, few readers, beside a clock); owner rule: fewest hand-written parts",
+     "did": "2 relay lines, 2 slow enough (deadline one beat = window, at the edge), 12 readers, decoder is hand ops (4 per reader) -> one cord per want; the shared cord kept as an alternative",
+     "evidence": "measured: capacity 8 wants at 1x-3x (PR 296); inferred: the reader count limit"
+    },
+    {
+     "rule": "P6 choose",
+     "lesson": "L50 (a chooser pays only when cases need incompatible actions); L72 (ring-wide mean)",
+     "did": "1 need(s), no two needs pull the action ring apart -> no chooser line",
+     "evidence": "measured (L50 in two bodies)"
+    },
+    {
+     "rule": "P7 efference",
+     "lesson": "L80 (oracle first); L101 (a copy must under-predict); L54 (own turn vs source)",
+     "did": "eye turns with the head, which the bends swing: reafference. Not added: first run the board with the true food bearing (oracle) vs the eye; add a copy only if the gap is large, sized <= 0.8 of the measured reafference",
+     "evidence": "inferred: measured in the fly, not in the fish"
+    },
+    {
+     "rule": "P8 lag",
+     "lesson": "L08 (a tick per join), L100 (deadline)",
+     "did": "eye -> tail bend about 14 ticks; the cord alone 12 ticks vs the deadline 15: fits",
+     "evidence": "predicted here; compared with the clash run below"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/head/vigour: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/cord/carry_steer: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/cord/carry_vigour: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/joint/bend: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    }
+   ],
+   "vs_hand": {
+    "twowant2_two_cords.plan.json": [
+     {
+      "want": "/fish/body/clock",
+      "generated": [
+       "part wave_invert_field_s1 {'ring_slices': 7}"
+      ],
+      "hand": [
+       "part wave_invert_s3 {'ring_slices': 7}"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/body/wave",
+      "generated": [
+       "part wave_body_field_H1q_s1"
+      ],
+      "hand": [
+       "part wave_body_avg_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s3 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s3 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/locate",
+      "generated": [
+       "part bearing_s1"
+      ],
+      "hand": [
+       "part bearing_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/turn",
+      "generated": [
+       "part steer_s1"
+      ],
+      "hand": [
+       "part steer_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/vigour",
+      "generated": [
+       "op threshold"
+      ],
+      "hand": [
+       "op threshold"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/joint/bend",
+      "generated": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "hand": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "same": true
+     }
+    ],
+    "twowant2.plan.json": [
+     {
+      "want": "/fish/body/clock",
+      "generated": [
+       "part wave_invert_field_s1 {'ring_slices': 7}"
+      ],
+      "hand": [
+       "part wave_invert_s3 {'ring_slices': 7}"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/body/wave",
+      "generated": [
+       "part wave_body_field_H1q_s1"
+      ],
+      "hand": [
+       "part wave_body_avg_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s3 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "pass cord"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s3 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "pass cord"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/locate",
+      "generated": [
+       "part bearing_s1"
+      ],
+      "hand": [
+       "part bearing_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/turn",
+      "generated": [
+       "part steer_s1"
+      ],
+      "hand": [
+       "part steer_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/vigour",
+      "generated": [
+       "op threshold"
+      ],
+      "hand": [
+       "op threshold"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/joint/bend",
+      "generated": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "hand": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "same": true
+     }
+    ]
+   }
+  },
+  "hand_lowerable": {
+   "errors": [],
+   "door_warnings": 7,
+   "score": {
+    "wants": 8,
+    "distinct_checkpoints": 5,
+    "ops": 8,
+    "hand_rules": 8,
+    "gaps": 0,
+    "volume_share": "5 of 13",
+    "alternatives": 1,
+    "passes": 0,
+    "open_questions": 1
+   },
+   "orders": [],
+   "trace": [
+    {
+     "rule": "P2b port match",
+     "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/locate: reads the body sense eye (ring): 14 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/head/locate: bearing_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 14 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/turn: reads what bearing_s1 writes (arrow): 3 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/head/turn: steer_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 3 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/vigour: reads the body sense eye (ring): 0 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions (port, links, density, made_of, no_hand, compiles)",
+     "did": "/fish/head/vigour: no shelf part for ('gate_flee', 'gate_rest') without a hand scaffold input -> threshold",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P1 ring length",
+     "lesson": "assemblies ring7 (period 16) and libbug_clock_B (7 slices, period 16)",
+     "did": "/fish/body/clock: an inverting ring of n slices + 1 field beats with period 2(n+1) -> n = 7",
+     "evidence": "measured on two rings"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/body/clock: wave_invert_s2 (ready, misses ['links'], density passed [1.0]) of 15 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/body/wave: reads what wave_invert_s2 writes (dip): 15 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/body/wave: wave_body_avg_s2 (ready, misses nothing, density passed [1.0, 2.0, 3.0]) of 15 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/cord/carry_steer: reads what steer_s1 writes (dip): 20 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/cord/carry_steer: relay_avg_s2 (held, misses ['compiles'], density passed [1.0, 2.0, 3.0]) of 20 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P3 range",
+     "lesson": "L03, L61",
+     "did": "/fish/cord/carry_steer: port s reaches 1.5, relay_avg_s2 was schooled on |x| <= 1.0 (family cord_line) -> gain 1/2 in, 2 out",
+     "evidence": "measured (two cords: v 1.0 -> .70 without)"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/cord/carry_vigour: relay_avg_s2 (held, misses ['compiles'], density passed [1.0, 2.0, 3.0]) of 20 candidates [lowerable today]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P3 range",
+     "lesson": "L03, L61",
+     "did": "/fish/cord/carry_vigour: port v reaches 1.5, relay_avg_s2 was schooled on |x| <= 1.0 (family cord_line) -> gain 1/2 in, 2 out",
+     "evidence": "measured (two cords: v 1.0 -> .70 without)"
+    },
+    {
+     "rule": "P5 product",
+     "lesson": "L98",
+     "did": "/fish/joint/bend: a*b by an arrow-port-only part fails by symmetry (1.00 miss, 3 seeds); no shelf mult part is ready -> product stays a named hand op with its retirement",
+     "evidence": "measured"
+    },
+    {
+     "rule": "P4 share",
+     "lesson": "L97 (merge only slow wants, few readers, beside a clock); owner rule: fewest hand-written parts",
+     "did": "2 relay lines, 2 slow enough (deadline one beat = window, at the edge), 12 readers, decoder is hand ops (4 per reader) -> one cord per want; the shared cord kept as an alternative",
+     "evidence": "measured: capacity 8 wants at 1x-3x (PR 296); inferred: the reader count limit"
+    },
+    {
+     "rule": "P6 choose",
+     "lesson": "L50 (a chooser pays only when cases need incompatible actions); L72 (ring-wide mean)",
+     "did": "1 need(s), no two needs pull the action ring apart -> no chooser line",
+     "evidence": "measured (L50 in two bodies)"
+    },
+    {
+     "rule": "P7 efference",
+     "lesson": "L80 (oracle first); L101 (a copy must under-predict); L54 (own turn vs source)",
+     "did": "eye turns with the head, which the bends swing: reafference. Not added: first run the board with the true food bearing (oracle) vs the eye; add a copy only if the gap is large, sized <= 0.8 of the measured reafference",
+     "evidence": "inferred: measured in the fly, not in the fish"
+    },
+    {
+     "rule": "P8 lag",
+     "lesson": "L08 (a tick per join), L100 (deadline)",
+     "did": "eye -> tail bend about 14 ticks; the cord alone 12 ticks vs the deadline 15: fits",
+     "evidence": "predicted here; compared with the clash run below"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/head/vigour: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/cord/carry_steer: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/cord/carry_vigour: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/joint/bend: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    }
+   ],
+   "vs_hand": {
+    "twowant2_two_cords.plan.json": [
+     {
+      "want": "/fish/body/clock",
+      "generated": [
+       "part wave_invert_s2 {'ring_slices': 7}"
+      ],
+      "hand": [
+       "part wave_invert_s3 {'ring_slices': 7}"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/body/wave",
+      "generated": [
+       "part wave_body_avg_s2"
+      ],
+      "hand": [
+       "part wave_body_avg_s2"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/head/locate",
+      "generated": [
+       "part bearing_s1"
+      ],
+      "hand": [
+       "part bearing_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/turn",
+      "generated": [
+       "part steer_s1"
+      ],
+      "hand": [
+       "part steer_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/vigour",
+      "generated": [
+       "op threshold"
+      ],
+      "hand": [
+       "op threshold"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/joint/bend",
+      "generated": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "hand": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "same": true
+     }
+    ],
+    "twowant2.plan.json": [
+     {
+      "want": "/fish/body/clock",
+      "generated": [
+       "part wave_invert_s2 {'ring_slices': 7}"
+      ],
+      "hand": [
+       "part wave_invert_s3 {'ring_slices': 7}"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/body/wave",
+      "generated": [
+       "part wave_body_avg_s2"
+      ],
+      "hand": [
+       "part wave_body_avg_s2"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "pass cord"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "pass cord"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/locate",
+      "generated": [
+       "part bearing_s1"
+      ],
+      "hand": [
+       "part bearing_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/turn",
+      "generated": [
+       "part steer_s1"
+      ],
+      "hand": [
+       "part steer_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/vigour",
+      "generated": [
+       "op threshold"
+      ],
+      "hand": [
+       "op threshold"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/joint/bend",
+      "generated": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "hand": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "same": true
+     }
+    ]
+   },
+   "clash": {
+    "gaps": [
+     "/fish/head/locate",
+     "/fish/head/turn",
+     "/fish/head/vigour"
+    ],
+    "clashes": [
+     {
+      "want": "/fish/head/locate",
+      "status": "not runnable"
+     },
+     {
+      "want": "/fish/head/turn",
+      "status": "not runnable"
+     },
+     {
+      "want": "/fish/head/vigour",
+      "status": "not runnable"
+     },
+     {
+      "want": "/fish/body/clock",
+      "status": "pass"
+     },
+     {
+      "want": "/fish/body/wave",
+      "status": "pass"
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "status": "pass"
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "status": "pass"
+     },
+     {
+      "want": "/fish/joint/bend",
+      "status": "pass"
+     }
+    ],
+    "worst": {
+     "/fish/body/clock": null,
+     "/fish/body/wave": null,
+     "/fish/cord/carry_steer": null,
+     "/fish/cord/carry_vigour": null,
+     "/fish/joint/bend": null
+    }
+   }
+  },
+  "hand_shelfbest": {
+   "errors": [],
+   "door_warnings": 4,
+   "score": {
+    "wants": 8,
+    "distinct_checkpoints": 5,
+    "ops": 8,
+    "hand_rules": 8,
+    "gaps": 0,
+    "volume_share": "5 of 13",
+    "alternatives": 1,
+    "passes": 0,
+    "open_questions": 1
+   },
+   "orders": [
+    "compiler: export a ring of 7 x wave_invert_field_s1 (volumes/assemblies) so /fish/body/clock can lower",
+    "compiler: export a chain of 12 x wave_body_field_H1q_s1 (volumes/assemblies) so /fish/body/wave can lower",
+    "compiler: export a chain of 12 x relay_avg_s3 (volumes/assemblies) so /fish/cord/carry_steer can lower",
+    "compiler: export a chain of 12 x relay_avg_s3 (volumes/assemblies) so /fish/cord/carry_vigour can lower"
+   ],
+   "trace": [
+    {
+     "rule": "P2b port match",
+     "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/locate: reads the body sense eye (ring): 14 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/head/locate: bearing_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 14 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/turn: reads what bearing_s1 writes (arrow): 3 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/head/turn: steer_s1 (ready, misses ['links', 'density', 'compiles'], density passed None) of 3 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/head/vigour: reads the body sense eye (ring): 0 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions (port, links, density, made_of, no_hand, compiles)",
+     "did": "/fish/head/vigour: no shelf part for ('gate_flee', 'gate_rest') without a hand scaffold input -> threshold",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P1 ring length",
+     "lesson": "assemblies ring7 (period 16) and libbug_clock_B (7 slices, period 16)",
+     "did": "/fish/body/clock: an inverting ring of n slices + 1 field beats with period 2(n+1) -> n = 7",
+     "evidence": "measured on two rings"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/body/clock: wave_invert_field_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 15 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/body/wave: reads what wave_invert_field_s1 writes (dip): 15 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/body/wave: wave_body_field_H1q_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 15 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P2b port match",
+     "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+     "did": "/fish/cord/carry_steer: reads what steer_s1 writes (dip): 20 candidates left",
+     "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/cord/carry_steer: relay_avg_s3 (ready, misses nothing, density passed [1.0, 2.0, 3.0]) of 20 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P3 range",
+     "lesson": "L03, L61",
+     "did": "/fish/cord/carry_steer: port s reaches 1.5, relay_avg_s3 was schooled on |x| <= 1.0 (family cord_line) -> gain 1/2 in, 2 out",
+     "evidence": "measured (two cords: v 1.0 -> .70 without)"
+    },
+    {
+     "rule": "P2 door",
+     "lesson": "door conditions, then density passed (L24, L25, L44)",
+     "did": "/fish/cord/carry_vigour: relay_avg_s3 (ready, misses nothing, density passed [1.0, 2.0, 3.0]) of 20 candidates [best on the shelf]",
+     "evidence": "measured (door report)"
+    },
+    {
+     "rule": "P3 range",
+     "lesson": "L03, L61",
+     "did": "/fish/cord/carry_vigour: port v reaches 1.5, relay_avg_s3 was schooled on |x| <= 1.0 (family cord_line) -> gain 1/2 in, 2 out",
+     "evidence": "measured (two cords: v 1.0 -> .70 without)"
+    },
+    {
+     "rule": "P5 product",
+     "lesson": "L98",
+     "did": "/fish/joint/bend: a*b by an arrow-port-only part fails by symmetry (1.00 miss, 3 seeds); no shelf mult part is ready -> product stays a named hand op with its retirement",
+     "evidence": "measured"
+    },
+    {
+     "rule": "P4 share",
+     "lesson": "L97 (merge only slow wants, few readers, beside a clock); owner rule: fewest hand-written parts",
+     "did": "2 relay lines, 2 slow enough (deadline one beat = window, at the edge), 12 readers, decoder is hand ops (4 per reader) -> one cord per want; the shared cord kept as an alternative",
+     "evidence": "measured: capacity 8 wants at 1x-3x (PR 296); inferred: the reader count limit"
+    },
+    {
+     "rule": "P6 choose",
+     "lesson": "L50 (a chooser pays only when cases need incompatible actions); L72 (ring-wide mean)",
+     "did": "1 need(s), no two needs pull the action ring apart -> no chooser line",
+     "evidence": "measured (L50 in two bodies)"
+    },
+    {
+     "rule": "P7 efference",
+     "lesson": "L80 (oracle first); L101 (a copy must under-predict); L54 (own turn vs source)",
+     "did": "eye turns with the head, which the bends swing: reafference. Not added: first run the board with the true food bearing (oracle) vs the eye; add a copy only if the gap is large, sized <= 0.8 of the measured reafference",
+     "evidence": "inferred: measured in the fly, not in the fish"
+    },
+    {
+     "rule": "P8 lag",
+     "lesson": "L08 (a tick per join), L100 (deadline)",
+     "did": "eye -> tail bend about 14 ticks; the cord alone 12 ticks vs the deadline 15: fits",
+     "evidence": "predicted here; compared with the clash run below"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/head/vigour: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/cord/carry_steer: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/cord/carry_vigour: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    },
+    {
+     "rule": "P9 oracle first",
+     "lesson": "L80, L09",
+     "did": "/fish/joint/bend: before schooling its replacement, run the board with the exact rule in place and with it removed; school only if the removal costs the body",
+     "evidence": "procedure"
+    }
+   ],
+   "vs_hand": {
+    "twowant2_two_cords.plan.json": [
+     {
+      "want": "/fish/body/clock",
+      "generated": [
+       "part wave_invert_field_s1 {'ring_slices': 7}"
+      ],
+      "hand": [
+       "part wave_invert_s3 {'ring_slices': 7}"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/body/wave",
+      "generated": [
+       "part wave_body_field_H1q_s1"
+      ],
+      "hand": [
+       "part wave_body_avg_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s3 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s3 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "op gain in 1/2",
+       "part relay_avg_s2 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/locate",
+      "generated": [
+       "part bearing_s1"
+      ],
+      "hand": [
+       "part bearing_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/turn",
+      "generated": [
+       "part steer_s1"
+      ],
+      "hand": [
+       "part steer_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/vigour",
+      "generated": [
+       "op threshold"
+      ],
+      "hand": [
+       "op threshold"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/joint/bend",
+      "generated": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "hand": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "same": true
+     }
+    ],
+    "twowant2.plan.json": [
+     {
+      "want": "/fish/body/clock",
+      "generated": [
+       "part wave_invert_field_s1 {'ring_slices': 7}"
+      ],
+      "hand": [
+       "part wave_invert_s3 {'ring_slices': 7}"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/body/wave",
+      "generated": [
+       "part wave_body_field_H1q_s1"
+      ],
+      "hand": [
+       "part wave_body_avg_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_steer",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s3 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "pass cord"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/cord/carry_vigour",
+      "generated": [
+       "op gain in 1/2",
+       "part relay_avg_s3 {'chain_slices': 12}",
+       "op gain out 2"
+      ],
+      "hand": [
+       "pass cord"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/locate",
+      "generated": [
+       "part bearing_s1"
+      ],
+      "hand": [
+       "part bearing_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/turn",
+      "generated": [
+       "part steer_s1"
+      ],
+      "hand": [
+       "part steer_s2"
+      ],
+      "same": false
+     },
+     {
+      "want": "/fish/head/vigour",
+      "generated": [
+       "op threshold"
+      ],
+      "hand": [
+       "op threshold"
+      ],
+      "same": true
+     },
+     {
+      "want": "/fish/joint/bend",
+      "generated": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "hand": [
+       "op gain",
+       "op product",
+       "op add"
+      ],
+      "same": true
+     }
+    ]
+   }
+  }
+ },
+ "generated_sheet_on_hand_board": [
+  {
+   "want": "/fish/head/locate",
+   "status": "not runnable",
+   "worst": null,
+   "why": "situation sets ['eye'] (not numeric, or not a board input or clamp)"
+  },
+  {
+   "want": "/fish/head/turn",
+   "status": "not runnable",
+   "worst": null,
+   "why": "situation sets ['bearing'] (not numeric, or not a board input or clamp)"
+  },
+  {
+   "want": "/fish/head/vigour",
+   "status": "not runnable",
+   "worst": null,
+   "why": "situation sets ['eye'] (not numeric, or not a board input or clamp)"
+  },
+  {
+   "want": "/fish/body/clock",
+   "status": "pass",
+   "worst": null,
+   "why": null
+  },
+  {
+   "want": "/fish/body/wave",
+   "status": "pass",
+   "worst": null,
+   "why": null
+  },
+  {
+   "want": "/fish/cord/carry_steer",
+   "status": "fail",
+   "worst": null,
+   "why": null
+  },
+  {
+   "want": "/fish/cord/carry_vigour",
+   "status": "pass",
+   "worst": null,
+   "why": null
+  },
+  {
+   "want": "/fish/joint/bend",
+   "status": "pass",
+   "worst": null,
+   "why": null
+  }
+ ],
+ "sheet_trace": [
+  {
+   "rule": "G1 approach",
+   "lesson": "shelf jobs bearing, steer (L48: oracle first)",
+   "did": "need food + directional ring eye -> locate (eye->bearing), turn_toward (bearing->s)",
+   "evidence": "measured on the fish, bug and fly; inferred for other bodies"
+  },
+  {
+   "rule": "G2 arousal",
+   "lesson": "CLAUDE.md: start creature schools from an emotional reaction",
+   "did": "need food with arousal while sensed -> want_level (eye->v)",
+   "evidence": "given by the card (the card names the reaction; no rule invents it)"
+  },
+  {
+   "rule": "G3 rhythm",
+   "lesson": "L102 (a travelling wave turns how long ago into how far away); L07 (school a chain as a chain)",
+   "did": "undulation over 12 joints -> oscillate (period 16) + travel_wave c->y, one slice per joint",
+   "evidence": "measured: fish, millipede, bug bodies"
+  },
+  {
+   "rule": "G4 carry",
+   "lesson": "L100 (deadlines, not windows); L60 (cross rows); L97 decides sharing later, in the plan",
+   "did": "2 head-made wants read at 12 joints -> 2 relay lines; sharing is a plan pass, not a want",
+   "evidence": "measured on the fish (PRs 296, 303); inferred elsewhere"
+  },
+  {
+   "rule": "G5 mix",
+   "lesson": "L98 (a product needs a second ripple); L71 (distinct values per ring element)",
+   "did": "action ring bends: wave x vigour, minus steer, per joint",
+   "evidence": "measured on the fish; the formula is the card's"
+  }
+ ]
+}

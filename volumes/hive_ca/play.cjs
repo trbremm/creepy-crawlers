@@ -46,4 +46,3 @@ terminal.on('line',line=>{
   }
   draw();
 });
-

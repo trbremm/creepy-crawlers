@@ -49,24 +49,6 @@ when the reader's understanding of how the project developed would change.
 Preserve what was known then. Link a later correction and update the
 chapter list and anchors when adding a chapter.
 
-Work with the [Librarian](spawn/README.md#versioned-evidence). Ask for the
-finding ID, original paths, candidate revisions and any evidence under
-review. Read receipts as leads. Check the original log and result together
-at the cited revision. If the notebook has no lead, start from the log.
-
-* In Git, use `git log --follow --name-status -- PATH` to trace renames.
-  In Mercurial use `hg log -f -v -- PATH`. Start from the relevant local
-  branch or changeset. Inspect both parents when a merge obscures the change.
-* Use the linked reader to compare snapshots. Check local edits separately
-  with `git status --short` or `hg status`. Treat untracked work as local.
-  Keep the experiment date distinct from the revision date. A missing file
-  on one branch cannot establish when it was deleted or whether it ever ran.
-* Give the Journalist and Librarian the repository, full revision, path,
-  line or result field, dated observation, caveat and any superseding source.
-  Flag stale leads for review. If history is unavailable, name the gap.
-  Stay read-only with version control. No fetching, switching, restoring,
-  staging or publishing is part of this role.
-
 ### Journalist
 
 Check the historian's account against the run output or implementation.

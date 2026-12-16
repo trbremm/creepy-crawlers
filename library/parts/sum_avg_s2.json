@@ -44,5 +44,28 @@
  "ready": true,
  "bar": "RMSE <= 0.06 (arrow length error) at 1x-3x, sum and difference, 300-tick sequences",
  "minutes": 1.7,
- "log": "log/2026-12-08/2332 (design)"
+ "log": "log/2026-12-08/2332 (design)",
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "RMSE <= 0.06 (arrow length error) at 1x-3x, sum and difference, 300-tick sequences",
+  "seeds": "3 seeds",
+  "source": "PARTS.md Arrow adder",
+  "results": {
+   "0.5": ".09-.19 RMSE",
+   "1": ".025-.045",
+   "2": ".043-.066",
+   "3": ".043-.066"
+  },
+  "fix": "fsum_L1H3 (field part) holds 0.5x; fruit fly default is the field adder",
+  "evidence": [
+   "PARTS.md Arrow adder"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

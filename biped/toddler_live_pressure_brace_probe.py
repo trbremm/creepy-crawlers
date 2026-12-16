@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from toddler_pressure_brace_probe import metrics, mirror_error, pressure_join, trial
-from toddler_support_replay import field_traces, fieldpart
+from toddler_field_replay import field_traces, fieldpart
 from toddler_touch_probe import build_body
 
 

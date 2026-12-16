@@ -95,5 +95,3 @@ if __name__ == '__main__':
                 print(i, seam, check(trial, 2100), flush=True)
     else:
         print(check(recipe))
-
-

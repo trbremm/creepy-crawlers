@@ -4,10 +4,10 @@ Assignment #77 hive-organ. Grow a little sensory organ that recovers B
 from Smol responses and try unfamiliar variable names. Before testing,
 use [#74](1916-hive-return.md) as development data. Interpret many worlds
 as branching an unchanged prompt into alternative assignments, sharing
-the middle line. [#51](1522-growing-neighbours-from-shared-causes.md)
+the middle line. #51 (local note 1522-growing-neighbours-from-shared-causes.md)
 showed how every cause can matter while only one distinction survives.
 Measure actual recoverable B flips as well as sensitivity. Following
-[#43](1354-can-we-find-a-space-from-distinctions-alone.md) check a rival
+#43 (local note 1354-can-we-find-a-space-from-distinctions-alone.md) check a rival
 rule that also fits training.
 
 Manager coordinating. Blind causal adviser expects averaging to help
@@ -115,7 +115,9 @@ and [fresh](../../agent_shelf/information/organ1/confirmation/raw.json) cases.
 ~~~powershell
 python agent_shelf/information/organ.py
 python agent_shelf/information/organ_focus.py
-python -B -m unittest discover -s agent_shelf/information -p 'test_*.py'
+python -B -m unittest discover -s agent_shelf/information -p 'test_organ.py'
+python -B -m unittest discover -s agent_shelf/information -p 'test_turn.py'
+python -B -m unittest discover -s agent_shelf/information -p 'test_doubt.py'
 ~~~
 
 To recollect locally with the installed dish environment, invoke each

@@ -1,0 +1,3418 @@
+{
+  "agreement": [
+    "1001",
+    "x",
+    "y"
+  ],
+  "order": {
+    "one": [
+      [
+        "10",
+        1
+      ],
+      [
+        "00",
+        1
+      ]
+    ],
+    "two": [
+      [
+        "10",
+        1
+      ],
+      [
+        "01",
+        1
+      ]
+    ],
+    "split": [
+      [
+        "10",
+        1
+      ],
+      [
+        "01",
+        1
+      ]
+    ],
+    "agree-one": [
+      [
+        "01",
+        1
+      ],
+      [
+        "01",
+        1
+      ]
+    ],
+    "agree-two": [
+      [
+        "01",
+        1
+      ],
+      [
+        "01",
+        1
+      ]
+    ],
+    "agree-split": [
+      [
+        "01",
+        1
+      ],
+      [
+        "01",
+        1
+      ]
+    ]
+  },
+  "learn": [
+    "either",
+    "old",
+    [
+      "diff",
+      "a",
+      "b"
+    ]
+  ],
+  "split": {
+    "000": 0,
+    "001": 1,
+    "010": 1,
+    "011": 0,
+    "100": 1,
+    "101": 1,
+    "110": 1,
+    "111": 1
+  },
+  "scores": {
+    "shared-same": {
+      "one": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          }
+        ]
+      },
+      "two": {
+        "loss": 27.25,
+        "timeline": [
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          }
+        ]
+      },
+      "split": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-one": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-two": {
+        "loss": 27.25,
+        "timeline": [
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-split": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          }
+        ]
+      }
+    },
+    "shared-turn": {
+      "one": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.0
+          }
+        ]
+      },
+      "two": {
+        "loss": 31.75,
+        "timeline": [
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          }
+        ]
+      },
+      "split": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-one": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-two": {
+        "loss": 31.75,
+        "timeline": [
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-split": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.0
+          }
+        ]
+      }
+    },
+    "sync-same": {
+      "one": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          }
+        ]
+      },
+      "two": {
+        "loss": 27.25,
+        "timeline": [
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          }
+        ]
+      },
+      "split": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-one": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-two": {
+        "loss": 27.25,
+        "timeline": [
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-split": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.0
+          }
+        ]
+      }
+    },
+    "sync-turn": {
+      "one": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.0
+          }
+        ]
+      },
+      "two": {
+        "loss": 31.75,
+        "timeline": [
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          }
+        ]
+      },
+      "split": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-one": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-two": {
+        "loss": 31.75,
+        "timeline": [
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.125,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.875,
+            "different": 0.0
+          }
+        ]
+      },
+      "agree-split": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.0
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.0
+          }
+        ]
+      }
+    },
+    "independent-same": {
+      "one": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "two": {
+        "loss": 18.97187832,
+        "timeline": [
+          {
+            "swapped": 0.015625,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.03380966,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.03434414,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.03453101,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.03458436,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.0345974,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.03460087,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.03460183,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.03460208,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.03460215,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.03460217,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.03460218,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.03460218,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.03460218,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.03460218,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "split": {
+        "loss": 18.5175355,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.01733398,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.02334213,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.0260846,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.02804795,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.02951526,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.03063605,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.03150567,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.0321836,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.03271282,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.03312616,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.03344905,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.0337013,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.03389837,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.03405232,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.0341726,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "agree-one": {
+        "loss": 16.06182489,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.00024414,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.00053787,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.00069851,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.00076719,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.00079343,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.00080287,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.00080615,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.00080727,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.00080765,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.00080777,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.00080781,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.00080783,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.00080783,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.00080783,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.00080783,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "agree-two": {
+        "loss": 17.7664,
+        "timeline": [
+          {
+            "swapped": 0.015625,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.01904297,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.01979065,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.0199542,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.01998998,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.01999781,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.01999952,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.0199999,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.01999998,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.01999999,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.02,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.02,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.02,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.02,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.02,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.02,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "agree-split": {
+        "loss": 17.24722679,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.00366211,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.007267,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.01006204,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.01224033,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.01393874,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.01526489,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.01630075,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.01710997,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.01774217,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.01823607,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.01862193,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.01892338,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.01915889,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.01934288,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.01948663,
+            "different": 0.9807407
+          }
+        ]
+      }
+    },
+    "independent-turn": {
+      "one": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "two": {
+        "loss": 25.88170661,
+        "timeline": [
+          {
+            "swapped": 0.015625,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.03380966,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.03434414,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.03453101,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.03458436,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.0345974,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.03460087,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.78460183,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.93920638,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.95556784,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.96234424,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.9646712,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.96520926,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.96534472,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.96538357,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "split": {
+        "loss": 26.21256699,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.01733398,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.02334213,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.0260846,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.02804795,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.02951526,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.03063605,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.03150567,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.68018101,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.92619537,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.95536948,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.96259042,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.96529345,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.9658517,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.96587838,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.96580846,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "agree-one": {
+        "loss": 31.69534789,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.00024414,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.00053787,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.00069851,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.00076719,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.00079343,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.00080287,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.00080615,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.01580015,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.59330453,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.85439675,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.9498614,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.98268626,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.99371495,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.99738251,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.99859575,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "agree-two": {
+        "loss": 25.13916295,
+        "timeline": [
+          {
+            "swapped": 0.015625,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.01904297,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.01979065,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.0199542,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.01998998,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.01999781,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.01999952,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.0199999,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.76999998,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.93406249,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.96995117,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.97780182,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.97951915,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.97989481,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.97997699,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.97999497,
+            "different": 0.9807407
+          }
+        ]
+      },
+      "agree-split": {
+        "loss": 25.52726415,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.21875
+          },
+          {
+            "swapped": 0.00366211,
+            "different": 0.38964844
+          },
+          {
+            "swapped": 0.007267,
+            "different": 0.52316284
+          },
+          {
+            "swapped": 0.01006204,
+            "different": 0.62747097
+          },
+          {
+            "swapped": 0.01224033,
+            "different": 0.7089617
+          },
+          {
+            "swapped": 0.01393874,
+            "different": 0.77262632
+          },
+          {
+            "swapped": 0.01526489,
+            "different": 0.82236432
+          },
+          {
+            "swapped": 0.01630075,
+            "different": 0.86122212
+          },
+          {
+            "swapped": 0.66510738,
+            "different": 0.89157978
+          },
+          {
+            "swapped": 0.9094916,
+            "different": 0.91529671
+          },
+          {
+            "swapped": 0.96457629,
+            "different": 0.93382555
+          },
+          {
+            "swapped": 0.97757938,
+            "different": 0.94830121
+          },
+          {
+            "swapped": 0.98023046,
+            "different": 0.95961032
+          },
+          {
+            "swapped": 0.98065555,
+            "different": 0.96844556
+          },
+          {
+            "swapped": 0.98061634,
+            "different": 0.9753481
+          },
+          {
+            "swapped": 0.98050445,
+            "different": 0.9807407
+          }
+        ]
+      }
+    },
+    "mixed-same": {
+      "one": {
+        "loss": 18.6225762,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.03289003,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.03289227,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.03289422,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.03289447,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.03289468,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.03289471,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.03289473,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "two": {
+        "loss": 23.29597084,
+        "timeline": [
+          {
+            "swapped": 0.0703125,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.08099365,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.08153105,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.08188572,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.08191336,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.08193276,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.08193502,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.08193617,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.08193634,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.08193641,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.08193642,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.08193643,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.08193643,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.08193643,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.08193643,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.08193643,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "split": {
+        "loss": 20.37662898,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.01947021,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.0310626,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.03727992,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.04244342,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.04680992,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.05066907,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.05409222,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.05713876,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.05985123,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.06226687,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.06441824,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.0663343,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.06804078,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.06956062,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.07091422,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "agree-one": {
+        "loss": 17.01024968,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.00494385,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.01008081,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.01187411,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.01254974,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.01278482,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.01286772,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.01289666,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.01290679,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.01291033,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.01291156,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.012912,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.01291215,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.0129122,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.01291222,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.01291222,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "agree-two": {
+        "loss": 23.04709141,
+        "timeline": [
+          {
+            "swapped": 0.0703125,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.07800293,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.07884407,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.07893607,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.07894613,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.07894723,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.07894735,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "agree-split": {
+        "loss": 19.9516875,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.01263428,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.02438021,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.03112506,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.03667447,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.04134939,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.04548078,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.04914422,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.05240505,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.05530829,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.05789388,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.06019662,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.06224748,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.06407404,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.06570081,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.06714965,
+            "different": 0.84328228
+          }
+        ]
+      }
+    },
+    "mixed-turn": {
+      "one": {
+        "loss": 31.13998775,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.015625,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.02929688,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.03100586,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.03250122,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.03268814,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.0328517,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.03287214,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.12498211,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.78289227,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.87499804,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.94695697,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.95703104,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.96490154,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.96600339,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.96686423,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "two": {
+        "loss": 28.88560859,
+        "timeline": [
+          {
+            "swapped": 0.0703125,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.08099365,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.08153105,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.08188572,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.08191336,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.08193276,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.08193502,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.08193617,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.83193634,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.91127375,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.91591607,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.9177916,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.91794755,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.91804465,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.91805649,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.91806224,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "split": {
+        "loss": 28.75438006,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.01947021,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.0310626,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.03727992,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.04244342,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.04680992,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.05066907,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.05409222,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.53351366,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.87428846,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.9147214,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.93115213,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.93223164,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.93165725,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.93034836,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.92906544,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "agree-one": {
+        "loss": 31.12538754,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.00494385,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.01008081,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.01187411,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.01254974,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.01278482,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.01286772,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.01289666,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.07171294,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.69374292,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.87575945,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.94874329,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.97354695,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.98236584,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.98543507,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.98651029,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "agree-two": {
+        "loss": 28.72022151,
+        "timeline": [
+          {
+            "swapped": 0.0703125,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.07800293,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.07884407,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.07893607,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.07894613,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.07894723,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.07894735,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.07894737,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.82894737,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.91097862,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.91995079,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.92093212,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.92103945,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.92105119,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.92105247,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.92105261,
+            "different": 0.84328228
+          }
+        ]
+      },
+      "agree-split": {
+        "loss": 28.61181695,
+        "timeline": [
+          {
+            "swapped": 0.0,
+            "different": 0.109375
+          },
+          {
+            "swapped": 0.01263428,
+            "different": 0.20678711
+          },
+          {
+            "swapped": 0.02438021,
+            "different": 0.29354477
+          },
+          {
+            "swapped": 0.03112506,
+            "different": 0.37081331
+          },
+          {
+            "swapped": 0.03667447,
+            "different": 0.4396306
+          },
+          {
+            "swapped": 0.04134939,
+            "different": 0.50092101
+          },
+          {
+            "swapped": 0.04548078,
+            "different": 0.55550777
+          },
+          {
+            "swapped": 0.04914422,
+            "different": 0.60412411
+          },
+          {
+            "swapped": 0.52877995,
+            "different": 0.64742303
+          },
+          {
+            "swapped": 0.8574118,
+            "different": 0.68598614
+          },
+          {
+            "swapped": 0.91409187,
+            "different": 0.72033141
+          },
+          {
+            "swapped": 0.93434729,
+            "different": 0.75092016
+          },
+          {
+            "swapped": 0.93609055,
+            "different": 0.77816327
+          },
+          {
+            "swapped": 0.93560622,
+            "different": 0.80242666
+          },
+          {
+            "swapped": 0.93420278,
+            "different": 0.82403624
+          },
+          {
+            "swapped": 0.93283185,
+            "different": 0.84328228
+          }
+        ]
+      }
+    }
+  }
+}

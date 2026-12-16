@@ -1,0 +1,53 @@
+{
+ "name": "wrelay_avg_s3",
+ "kind": "chain",
+ "job": "relay",
+ "seed": 3,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "ready": false,
+ "made_of": "volume",
+ "runtime": "library/density.py DenseStrip (norm=True)",
+ "lead": "perpendicular channels (log 2026-12-13)",
+ "school": {
+  "script": "library/wave_relay_school.py",
+  "env": {
+   "SEED": 3,
+   "INIT": "3"
+  },
+  "steps": 2500,
+  "slices": 12,
+  "init": "relay_avg_s3",
+  "signal": "1/3 cord line, 2/3 two held wants on quadrature carriers of period 8-32 ticks; density 0.5-3 + jitter 0.05 per batch; 0-3 joins"
+ },
+ "scores": {
+  "m0.5": {
+   "followed": 0.75,
+   "rmse_median": 0.19516976177692413,
+   "rmse_tail": 0.25354957580566406,
+   "hear": NaN
+  },
+  "m1.0": {
+   "followed": 1.0,
+   "rmse_median": 0.15227118134498596,
+   "rmse_tail": 0.18472333252429962,
+   "hear": NaN
+  },
+  "m2.0": {
+   "followed": 1.0,
+   "rmse_median": 0.16504444181919098,
+   "rmse_tail": 0.17999865114688873,
+   "hear": NaN
+  },
+  "m3.0": {
+   "followed": 1.0,
+   "rmse_median": 0.18673616647720337,
+   "rmse_tail": 0.18481777608394623,
+   "hear": NaN
+  }
+ }
+}

@@ -37,22 +37,79 @@ def build(spec, reference=None):
     if "parts" in spec:
         from .mixed_board import compile_mixed
         board = compile_mixed(spec)
-        ref = read(FLY_REFERENCE.with_name("mixed.replay.json")) if reference is None else reference
-        require(ref["parts"] == spec["parts"], "Mixed replay parts mismatch")
-        payload = dict(kind="mixed", board=board, cases=ref["cases"],
+        strips = {k: school_replay(u["part"]) for k, u in board["units"].items() if u["part"]["kernel"] == "strip"}
+        if reference is None and strips:
+            cases = probe_cases(board)
+        else:
+            ref = read(FLY_REFERENCE.with_name("mixed.replay.json")) if reference is None else reference
+            require(ref["parts"] == spec["parts"], "Mixed replay parts mismatch")
+            cases = ref["cases"]
+        payload = dict(kind="mixed", board=board, cases=cases,
                        part_sha256={k: digest(v["part"]) for k, v in board["units"].items()})
+        if strips:
+            payload["part_replay"] = strips
     elif "part" in spec:
         board = compile_board(spec)
-        path = FLY_REFERENCE.with_name("relay.replay.json") if spec["part"]["kernel"]=="shelf_relay" else FLY_REFERENCE
-        ref = read(path) if reference is None else reference
-        require(ref["part"]==spec["part"], "Replay part mismatch. Supply matching --reference data")
-        payload = dict(kind="field",board=board,part_sha256=digest(board["part"]),cases=ref["cases"])
+        if spec["part"]["kernel"]=="strip":
+            payload = strip_payload(board, reference)
+        else:
+            path = FLY_REFERENCE.with_name("relay.replay.json") if spec["part"]["kernel"]=="shelf_relay" else FLY_REFERENCE
+            ref = read(path) if reference is None else reference
+            require(ref["part"]==spec["part"], "Replay part mismatch. Supply matching --reference data")
+            payload = dict(kind="field",board=board,part_sha256=digest(board["part"]),cases=ref["cases"])
     else:
         require(reference is None, "Scalar descriptors carry their own checks")
         payload = dict(kind="scalar",cases=engine.execute(spec,prune_dead=True)["runs"])
     artifact = dict(format=FORMAT,version=1,payload=payload,sha256=digest(payload))
     verify(artifact)
     return artifact
+
+
+def strip_unit(part):
+    """The one-cell board on which a strip part's school replay is checked."""
+    from .field_board import strip_compiler
+    from .strip import unit_module
+    graph = strip_compiler(part)(dict(version=1, entry="unit", modules={"unit": unit_module(part)},
+                                      cases=[])).build(prune_dead=True)
+    return dict(format="field-board-v1", program=graph, part=part)
+
+
+def school_replay(part):
+    """A strip part's replay through the school runtime that trained it (exported with the weights)."""
+    from .strip import replay
+    selection = dict(kernel=part["kernel"], id=part["id"], density=part["density"],
+                     **({"out": part["out"]} if "out" in part else {}))
+    school = replay(selection)
+    require(school["part"] == selection, "School replay part mismatch")
+    return school["cases"]
+
+
+def probe_cases(board):
+    """The whole board on deterministic probe drives, recorded from the portable runner.
+
+    These pin the board for other backends (native, toys); they do not test the parts again:
+    each strip part is tested against its school runtime (part_replay)."""
+    from .strip import probe_inputs
+    program = board["program"]
+    runner = field_runner(board)
+    cases = []
+    for name, rows in probe_inputs({k: kind for k, (_, kind) in program["inputs"].items()}):
+        runner.reset()
+        cases.append(dict(name=name, ticks=[dict(inputs=row, outputs=runner.step(row)) for row in rows]))
+    return cases
+
+
+def strip_payload(board, reference):
+    """A board on one strip part: its school replay (part_replay) plus board cases."""
+    part = board["part"]
+    school = school_replay(part)
+    if reference is not None:
+        require(reference["part"] == dict(kernel=part["kernel"], id=part["id"], density=part["density"]),
+                "Replay part mismatch. Supply matching --reference data")
+        cases = reference["cases"]
+    else:
+        cases = probe_cases(board)
+    return dict(kind="field", board=board, part_sha256=digest(part), cases=cases, part_replay=school)
 
 
 def field_replay(payload, runner):
@@ -130,8 +187,18 @@ def verify(artifact):
                     if p["kind"] == "mixed" else digest(board["part"]))
         require(expected == p["part_sha256"], "Field weight identity mismatch")
         worst = field_replay(p,field_runner(board))
+        if "part_replay" in p:
+            replays = p["part_replay"] if p["kind"] == "mixed" else {None: p["part_replay"]}
+            for key, cases in replays.items():
+                unit = strip_unit(board["units"][key]["part"] if key else board["part"])
+                worst = max(worst, field_replay(dict(board=unit, cases=cases), FieldRunner(unit)))
         ticks = sum(len(c["ticks"]) for c in p["cases"])
-        message = (f"{p['kind']} | {len(board['program']['steps'])} operations, {len(names)} cases, "
+        replays = (p.get("part_replay") or {}) if p["kind"] == "mixed" else (
+            {board["part"]["id"]: p["part_replay"]} if "part_replay" in p else {})
+        school = (f", {len(replays)} part{'s' if len(replays) > 1 else ''} replayed against "
+                  f"{'their' if len(replays) > 1 else 'its'} school runtime "
+                  f"({sum(len(c['ticks']) for cs in replays.values() for c in cs)} ticks)") if replays else ""
+        message = (f"{p['kind']} | {len(board['program']['steps'])} operations, {len(names)} cases{school}, "
                    f"{ticks} ticks x 2 with reset, max error {worst:.3g}, tolerance {TOLERANCE:g}")
     require(digest(p)==artifact["sha256"],"Artifact checksum mismatch")
     return message

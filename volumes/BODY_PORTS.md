@@ -1,6 +1,6 @@
 # Body ports for growing brains
 
-[Ordered channels](body_ports.json) · [Touch replay](body_ports.py) · [Research record](../log/2026-12-13/1918-which-body-ports-should-a-genome-inherit.md) · [Genome language](GENOME_LANGUAGE.md)
+[Ordered channels](body_ports.json) · [Touch replay](body_ports.py) · [Research record](../log/2026-12-13/1918-which-body-ports-should-a-genome-inherit.md) · [Genome quickstart](QUICKSTART.md)
 
 Start with **two places to feel a tap and one way to move**. A ciliated cell gives us a remarkably small design. Tap its front and its cilia briefly reverse. Tap its rear and they beat faster in the usual direction. Can a growing circuit discover both responses through the same motor wire?
 
@@ -88,6 +88,6 @@ The two single numbers each convey five distinct messages, yet they answer diffe
 
 ## Where this meets the existing lab
 
-[The hunger chooser](genome_hunger.cjs) already samples scent at growing cell positions, receives a supplied binary need and can release a frozen mover with a pulse. Its cells can move their sampling sites. These proposed profiles anchor sensors to the body instead. To reuse the chooser, keep its pulse adapter explicit and report timing as its achievement. For direct control, replace that adapter with the motor endpoints above. [Tentacle drum skin](../PARTS.md) is a precedent for retaining touch location through a readout. Its pressure calibration belongs to that body.
+The experimental hunger chooser already samples scent at growing cell positions, receives a supplied binary need and can release a frozen mover with a pulse. Its cells can move their sampling sites. These proposed profiles anchor sensors to the body instead. To reuse the chooser, keep its pulse adapter explicit and report timing as its achievement. For direct control, replace that adapter with the motor endpoints above. [Tentacle drum skin](../PARTS.md) is a precedent for retaining touch location through a readout. Its pressure calibration belongs to that body.
 
 The first live question worth trying is whether a larva can recover a useful smell comparison by moving its own head. Freeze a grown controller and replay its own odor sequence with the head locked, then let head motion change the next sample again. Compare mirrored odor fields and record the first point where the commands diverge. A successful fixed replay alone would leave active sampling unproven.

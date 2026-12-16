@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "description": "The two-want fish's shared cord (water/twowant.py, arm shared_wave, brain 2): 12 slices of the wave relay wrelay_avg_s2 as one strip (volumes/assemblies/wrelay_cord12_s2.json). Input: the modulated head G (s c(t) + v c(t-4)) of the previous tick, s steer and v vigour on quadrature carriers of the body's clock. Outputs: what each joint hears (arrow x). The clock, the wave chain and the demodulator (product, 16-tick mean, divide: hand scaffolds) stay in the body. Held: wrelay_avg_s2 is not ready (pool lead debt/pool/2026-12-13-a-relay-schooled-on-waves-wrelay-avg-s1-4.md).",
+ "parts": {
+  "cord": {
+   "kernel": "strip",
+   "id": "wrelay_cord12_s2",
+   "density": 1
+  }
+ },
+ "entry": "cord",
+ "modules": {
+  "cord": {
+   "inputs": {
+    "head": "dip64"
+   },
+   "nodes": {
+    "head": {
+     "op": "dip_x",
+     "inputs": [
+      "@head"
+     ]
+    },
+    "cord": {
+     "op": "cord",
+     "inputs": [
+      {
+       "from": "head.out",
+       "delay": 1
+      }
+     ]
+    },
+    "joint0": {
+     "op": "x_of",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "t2": {
+     "op": "cord@2",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint1": {
+     "op": "x_of",
+     "inputs": [
+      "t2.out"
+     ]
+    },
+    "t3": {
+     "op": "cord@3",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint2": {
+     "op": "x_of",
+     "inputs": [
+      "t3.out"
+     ]
+    },
+    "t4": {
+     "op": "cord@4",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint3": {
+     "op": "x_of",
+     "inputs": [
+      "t4.out"
+     ]
+    },
+    "t5": {
+     "op": "cord@5",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint4": {
+     "op": "x_of",
+     "inputs": [
+      "t5.out"
+     ]
+    },
+    "t6": {
+     "op": "cord@6",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint5": {
+     "op": "x_of",
+     "inputs": [
+      "t6.out"
+     ]
+    },
+    "t7": {
+     "op": "cord@7",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint6": {
+     "op": "x_of",
+     "inputs": [
+      "t7.out"
+     ]
+    },
+    "t8": {
+     "op": "cord@8",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint7": {
+     "op": "x_of",
+     "inputs": [
+      "t8.out"
+     ]
+    },
+    "t9": {
+     "op": "cord@9",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint8": {
+     "op": "x_of",
+     "inputs": [
+      "t9.out"
+     ]
+    },
+    "t10": {
+     "op": "cord@10",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint9": {
+     "op": "x_of",
+     "inputs": [
+      "t10.out"
+     ]
+    },
+    "t11": {
+     "op": "cord@11",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint10": {
+     "op": "x_of",
+     "inputs": [
+      "t11.out"
+     ]
+    },
+    "t12": {
+     "op": "cord@12",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "joint11": {
+     "op": "x_of",
+     "inputs": [
+      "t12.out"
+     ]
+    }
+   },
+   "outputs": {
+    "joint0": {
+     "type": "dip64",
+     "source": "joint0.out"
+    },
+    "joint1": {
+     "type": "dip64",
+     "source": "joint1.out"
+    },
+    "joint2": {
+     "type": "dip64",
+     "source": "joint2.out"
+    },
+    "joint3": {
+     "type": "dip64",
+     "source": "joint3.out"
+    },
+    "joint4": {
+     "type": "dip64",
+     "source": "joint4.out"
+    },
+    "joint5": {
+     "type": "dip64",
+     "source": "joint5.out"
+    },
+    "joint6": {
+     "type": "dip64",
+     "source": "joint6.out"
+    },
+    "joint7": {
+     "type": "dip64",
+     "source": "joint7.out"
+    },
+    "joint8": {
+     "type": "dip64",
+     "source": "joint8.out"
+    },
+    "joint9": {
+     "type": "dip64",
+     "source": "joint9.out"
+    },
+    "joint10": {
+     "type": "dip64",
+     "source": "joint10.out"
+    },
+    "joint11": {
+     "type": "dip64",
+     "source": "joint11.out"
+    }
+   }
+  }
+ }
+}

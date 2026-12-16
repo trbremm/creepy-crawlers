@@ -1,0 +1,1174 @@
+{
+ "version": 1,
+ "description": "Lowered by volumes/lower.py from autobrain/design.py (lowerable today) from fish.body.json (sheet ee8a4b6a322c): \"A fish that steers toward food it sees and swims harder while food is in sight.\" Head lines not lowered: see gaps. kick/closed start the clock ring as compose.Ring does (host-supplied start-up scaffold).",
+ "parts": {
+  "clock": {
+   "kernel": "strip",
+   "id": "libbug_clock_B",
+   "density": 1
+  },
+  "wave": {
+   "kernel": "strip",
+   "id": "fish_wave12",
+   "density": 1
+  },
+  "carry_steer": {
+   "kernel": "strip",
+   "id": "relay_cord12_s2",
+   "density": 1
+  },
+  "carry_vigour": {
+   "kernel": "strip",
+   "id": "relay_cord12_s2",
+   "density": 1
+  }
+ },
+ "entry": "fish",
+ "modules": {
+  "fish/body": {
+   "inputs": {
+    "kick": "arrow64",
+    "closed": "dip64"
+   },
+   "nodes": {
+    "clock__wire__field": {
+     "op": "switch",
+     "inputs": [
+      "@closed",
+      {
+       "from": "clock__wire__t.out",
+       "delay": 1
+      },
+      "@kick"
+     ]
+    },
+    "clock__part": {
+     "op": "clock",
+     "inputs": [
+      "clock__wire__field.out"
+     ]
+    },
+    "clock__wire__t": {
+     "op": "clock@7",
+     "inputs": [
+      "clock__part.out"
+     ]
+    },
+    "clock__wire__c": {
+     "op": "x_of",
+     "inputs": [
+      "clock__part.out"
+     ]
+    },
+    "wave__wire__in": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "clock__wire__c.out",
+       "delay": 1
+      }
+     ]
+    },
+    "wave__part": {
+     "op": "wave",
+     "inputs": [
+      "wave__wire__in.out"
+     ]
+    },
+    "wave__wire__y0": {
+     "op": "x_of",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__t1": {
+     "op": "wave@2",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y1": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t1.out"
+     ]
+    },
+    "wave__wire__t2": {
+     "op": "wave@3",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y2": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t2.out"
+     ]
+    },
+    "wave__wire__t3": {
+     "op": "wave@4",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y3": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t3.out"
+     ]
+    },
+    "wave__wire__t4": {
+     "op": "wave@5",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y4": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t4.out"
+     ]
+    },
+    "wave__wire__t5": {
+     "op": "wave@6",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y5": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t5.out"
+     ]
+    },
+    "wave__wire__t6": {
+     "op": "wave@7",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y6": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t6.out"
+     ]
+    },
+    "wave__wire__t7": {
+     "op": "wave@8",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y7": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t7.out"
+     ]
+    },
+    "wave__wire__t8": {
+     "op": "wave@9",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y8": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t8.out"
+     ]
+    },
+    "wave__wire__t9": {
+     "op": "wave@10",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y9": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t9.out"
+     ]
+    },
+    "wave__wire__t10": {
+     "op": "wave@11",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y10": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t10.out"
+     ]
+    },
+    "wave__wire__t11": {
+     "op": "wave@12",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y11": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t11.out"
+     ]
+    }
+   },
+   "outputs": {
+    "c": {
+     "type": "dip64",
+     "source": "clock__wire__c.out"
+    },
+    "y0": {
+     "type": "dip64",
+     "source": "wave__wire__y0.out"
+    },
+    "y1": {
+     "type": "dip64",
+     "source": "wave__wire__y1.out"
+    },
+    "y2": {
+     "type": "dip64",
+     "source": "wave__wire__y2.out"
+    },
+    "y3": {
+     "type": "dip64",
+     "source": "wave__wire__y3.out"
+    },
+    "y4": {
+     "type": "dip64",
+     "source": "wave__wire__y4.out"
+    },
+    "y5": {
+     "type": "dip64",
+     "source": "wave__wire__y5.out"
+    },
+    "y6": {
+     "type": "dip64",
+     "source": "wave__wire__y6.out"
+    },
+    "y7": {
+     "type": "dip64",
+     "source": "wave__wire__y7.out"
+    },
+    "y8": {
+     "type": "dip64",
+     "source": "wave__wire__y8.out"
+    },
+    "y9": {
+     "type": "dip64",
+     "source": "wave__wire__y9.out"
+    },
+    "y10": {
+     "type": "dip64",
+     "source": "wave__wire__y10.out"
+    },
+    "y11": {
+     "type": "dip64",
+     "source": "wave__wire__y11.out"
+    }
+   }
+  },
+  "fish/cord": {
+   "inputs": {
+    "s": "dip64",
+    "v": "dip64",
+    "c": "dip64",
+    "y0": "dip64",
+    "y1": "dip64",
+    "y2": "dip64",
+    "y3": "dip64",
+    "y4": "dip64",
+    "y5": "dip64",
+    "y6": "dip64",
+    "y7": "dip64",
+    "y8": "dip64",
+    "y9": "dip64",
+    "y10": "dip64",
+    "y11": "dip64"
+   },
+   "nodes": {
+    "carry_steer__gain__in": {
+     "op": "scale_dip",
+     "inputs": [
+      "@s",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "carry_steer__wire__in": {
+     "op": "dip_x",
+     "inputs": [
+      "carry_steer__gain__in.out"
+     ]
+    },
+    "carry_steer__part": {
+     "op": "carry_steer",
+     "inputs": [
+      "carry_steer__wire__in.out"
+     ]
+    },
+    "carry_steer__wire__s0": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__gain__out0": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s0.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t1": {
+     "op": "carry_steer@2",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s1": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t1.out"
+     ]
+    },
+    "carry_steer__gain__out1": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s1.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t2": {
+     "op": "carry_steer@3",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s2": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t2.out"
+     ]
+    },
+    "carry_steer__gain__out2": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s2.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t3": {
+     "op": "carry_steer@4",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s3": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t3.out"
+     ]
+    },
+    "carry_steer__gain__out3": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s3.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t4": {
+     "op": "carry_steer@5",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s4": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t4.out"
+     ]
+    },
+    "carry_steer__gain__out4": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s4.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t5": {
+     "op": "carry_steer@6",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s5": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t5.out"
+     ]
+    },
+    "carry_steer__gain__out5": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s5.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t6": {
+     "op": "carry_steer@7",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s6": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t6.out"
+     ]
+    },
+    "carry_steer__gain__out6": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s6.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t7": {
+     "op": "carry_steer@8",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s7": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t7.out"
+     ]
+    },
+    "carry_steer__gain__out7": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s7.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t8": {
+     "op": "carry_steer@9",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s8": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t8.out"
+     ]
+    },
+    "carry_steer__gain__out8": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s8.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t9": {
+     "op": "carry_steer@10",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s9": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t9.out"
+     ]
+    },
+    "carry_steer__gain__out9": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s9.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t10": {
+     "op": "carry_steer@11",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s10": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t10.out"
+     ]
+    },
+    "carry_steer__gain__out10": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s10.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_steer__wire__t11": {
+     "op": "carry_steer@12",
+     "inputs": [
+      "carry_steer__part.out"
+     ]
+    },
+    "carry_steer__wire__s11": {
+     "op": "x_of",
+     "inputs": [
+      "carry_steer__wire__t11.out"
+     ]
+    },
+    "carry_steer__gain__out11": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_steer__wire__s11.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__gain__in": {
+     "op": "scale_dip",
+     "inputs": [
+      "@v",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "carry_vigour__wire__in": {
+     "op": "dip_x",
+     "inputs": [
+      "carry_vigour__gain__in.out"
+     ]
+    },
+    "carry_vigour__part": {
+     "op": "carry_vigour",
+     "inputs": [
+      "carry_vigour__wire__in.out"
+     ]
+    },
+    "carry_vigour__wire__v0": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__gain__out0": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v0.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t1": {
+     "op": "carry_vigour@2",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v1": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t1.out"
+     ]
+    },
+    "carry_vigour__gain__out1": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v1.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t2": {
+     "op": "carry_vigour@3",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v2": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t2.out"
+     ]
+    },
+    "carry_vigour__gain__out2": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v2.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t3": {
+     "op": "carry_vigour@4",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v3": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t3.out"
+     ]
+    },
+    "carry_vigour__gain__out3": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v3.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t4": {
+     "op": "carry_vigour@5",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v4": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t4.out"
+     ]
+    },
+    "carry_vigour__gain__out4": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v4.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t5": {
+     "op": "carry_vigour@6",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v5": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t5.out"
+     ]
+    },
+    "carry_vigour__gain__out5": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v5.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t6": {
+     "op": "carry_vigour@7",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v6": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t6.out"
+     ]
+    },
+    "carry_vigour__gain__out6": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v6.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t7": {
+     "op": "carry_vigour@8",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v7": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t7.out"
+     ]
+    },
+    "carry_vigour__gain__out7": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v7.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t8": {
+     "op": "carry_vigour@9",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v8": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t8.out"
+     ]
+    },
+    "carry_vigour__gain__out8": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v8.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t9": {
+     "op": "carry_vigour@10",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v9": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t9.out"
+     ]
+    },
+    "carry_vigour__gain__out9": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v9.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t10": {
+     "op": "carry_vigour@11",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v10": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t10.out"
+     ]
+    },
+    "carry_vigour__gain__out10": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v10.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "carry_vigour__wire__t11": {
+     "op": "carry_vigour@12",
+     "inputs": [
+      "carry_vigour__part.out"
+     ]
+    },
+    "carry_vigour__wire__v11": {
+     "op": "x_of",
+     "inputs": [
+      "carry_vigour__wire__t11.out"
+     ]
+    },
+    "carry_vigour__gain__out11": {
+     "op": "scale_dip",
+     "inputs": [
+      "carry_vigour__wire__v11.out",
+      {
+       "value": "2"
+      }
+     ]
+    }
+   },
+   "outputs": {
+    "s0": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out0.out"
+    },
+    "v0": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out0.out"
+    },
+    "s1": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out1.out"
+    },
+    "v1": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out1.out"
+    },
+    "s2": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out2.out"
+    },
+    "v2": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out2.out"
+    },
+    "s3": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out3.out"
+    },
+    "v3": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out3.out"
+    },
+    "s4": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out4.out"
+    },
+    "v4": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out4.out"
+    },
+    "s5": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out5.out"
+    },
+    "v5": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out5.out"
+    },
+    "s6": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out6.out"
+    },
+    "v6": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out6.out"
+    },
+    "s7": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out7.out"
+    },
+    "v7": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out7.out"
+    },
+    "s8": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out8.out"
+    },
+    "v8": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out8.out"
+    },
+    "s9": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out9.out"
+    },
+    "v9": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out9.out"
+    },
+    "s10": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out10.out"
+    },
+    "v10": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out10.out"
+    },
+    "s11": {
+     "type": "dip64",
+     "source": "carry_steer__gain__out11.out"
+    },
+    "v11": {
+     "type": "dip64",
+     "source": "carry_vigour__gain__out11.out"
+    }
+   }
+  },
+  "fish/joint": {
+   "inputs": {
+    "s": "dip64",
+    "v": "dip64",
+    "y": "dip64"
+   },
+   "nodes": {
+    "bend__product__vy": {
+     "op": "times",
+     "inputs": [
+      "@v",
+      "@y"
+     ]
+    },
+    "bend__gain__a": {
+     "op": "scale_dip",
+     "inputs": [
+      "bend__product__vy.out",
+      {
+       "value": "2/5"
+      }
+     ]
+    },
+    "bend__gain__s": {
+     "op": "scale_dip",
+     "inputs": [
+      "@s",
+      {
+       "value": "-3/25"
+      }
+     ]
+    },
+    "bend__add__b_xa": {
+     "op": "dip_x",
+     "inputs": [
+      "bend__gain__a.out"
+     ]
+    },
+    "bend__add__b_xb": {
+     "op": "dip_x",
+     "inputs": [
+      "bend__gain__s.out"
+     ]
+    },
+    "bend__add__b_s": {
+     "op": "plus",
+     "inputs": [
+      "bend__add__b_xa.out",
+      "bend__add__b_xb.out"
+     ]
+    },
+    "bend__add__b": {
+     "op": "x_of",
+     "inputs": [
+      "bend__add__b_s.out"
+     ]
+    }
+   },
+   "outputs": {
+    "bend": {
+     "type": "dip64",
+     "source": "bend__add__b.out"
+    }
+   }
+  },
+  "fish": {
+   "inputs": {
+    "v": "dip64",
+    "s": "dip64",
+    "kick": "arrow64",
+    "closed": "dip64"
+   },
+   "nodes": {
+    "body": {
+     "use": "fish/body",
+     "inputs": {
+      "kick": "@kick",
+      "closed": "@closed"
+     }
+    },
+    "cord": {
+     "use": "fish/cord",
+     "inputs": {
+      "s": "@s",
+      "v": "@v",
+      "c": "body.c",
+      "y0": "body.y0",
+      "y1": "body.y1",
+      "y2": "body.y2",
+      "y3": "body.y3",
+      "y4": "body.y4",
+      "y5": "body.y5",
+      "y6": "body.y6",
+      "y7": "body.y7",
+      "y8": "body.y8",
+      "y9": "body.y9",
+      "y10": "body.y10",
+      "y11": "body.y11"
+     }
+    },
+    "joint0": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s0",
+      "v": "cord.v0",
+      "y": "body.y0"
+     }
+    },
+    "joint1": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s1",
+      "v": "cord.v1",
+      "y": "body.y1"
+     }
+    },
+    "joint2": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s2",
+      "v": "cord.v2",
+      "y": "body.y2"
+     }
+    },
+    "joint3": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s3",
+      "v": "cord.v3",
+      "y": "body.y3"
+     }
+    },
+    "joint4": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s4",
+      "v": "cord.v4",
+      "y": "body.y4"
+     }
+    },
+    "joint5": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s5",
+      "v": "cord.v5",
+      "y": "body.y5"
+     }
+    },
+    "joint6": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s6",
+      "v": "cord.v6",
+      "y": "body.y6"
+     }
+    },
+    "joint7": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s7",
+      "v": "cord.v7",
+      "y": "body.y7"
+     }
+    },
+    "joint8": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s8",
+      "v": "cord.v8",
+      "y": "body.y8"
+     }
+    },
+    "joint9": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s9",
+      "v": "cord.v9",
+      "y": "body.y9"
+     }
+    },
+    "joint10": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s10",
+      "v": "cord.v10",
+      "y": "body.y10"
+     }
+    },
+    "joint11": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s11",
+      "v": "cord.v11",
+      "y": "body.y11"
+     }
+    }
+   },
+   "outputs": {
+    "bend0": {
+     "type": "dip64",
+     "source": "joint0.bend"
+    },
+    "bend1": {
+     "type": "dip64",
+     "source": "joint1.bend"
+    },
+    "bend2": {
+     "type": "dip64",
+     "source": "joint2.bend"
+    },
+    "bend3": {
+     "type": "dip64",
+     "source": "joint3.bend"
+    },
+    "bend4": {
+     "type": "dip64",
+     "source": "joint4.bend"
+    },
+    "bend5": {
+     "type": "dip64",
+     "source": "joint5.bend"
+    },
+    "bend6": {
+     "type": "dip64",
+     "source": "joint6.bend"
+    },
+    "bend7": {
+     "type": "dip64",
+     "source": "joint7.bend"
+    },
+    "bend8": {
+     "type": "dip64",
+     "source": "joint8.bend"
+    },
+    "bend9": {
+     "type": "dip64",
+     "source": "joint9.bend"
+    },
+    "bend10": {
+     "type": "dip64",
+     "source": "joint10.bend"
+    },
+    "bend11": {
+     "type": "dip64",
+     "source": "joint11.bend"
+    }
+   }
+  }
+ }
+}

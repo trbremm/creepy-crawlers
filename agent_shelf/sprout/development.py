@@ -277,4 +277,3 @@ if __name__=='__main__':
                 rows = [trial(body,seed,np.array(line['genome']),i) for i in range(8)]
                 assert json.loads(json.dumps(rows,default=lambda x:x.tolist()))==line['trials']
         summary(data)
-

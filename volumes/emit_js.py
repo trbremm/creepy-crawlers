@@ -5,6 +5,7 @@ import json
 
 EXPRESSIONS = {
     "copy": "{0}",
+    "tanh": "Math.tanh({0})",
     "add": "({0} + {1})",
     "mul": "({0} * {1})",
     "half": "(-{0})",

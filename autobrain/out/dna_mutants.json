@@ -1,0 +1,184 @@
+[
+ {
+  "card": "fish",
+  "why": "unchanged card",
+  "vet_pass": true,
+  "vet_says": [],
+  "designer": "wrote 8 want lines",
+  "wellformed": true
+ },
+ {
+  "card": "libbug",
+  "why": "unchanged card",
+  "vet_pass": true,
+  "vet_says": [],
+  "designer": "wrote 5 want lines",
+  "wellformed": true
+ },
+ {
+  "card": "libbug",
+  "why": "a pair of eyes given 3 entries",
+  "vet_pass": false,
+  "vet_says": [
+   "senses.eyes.size: conflicting values 2 and 3:",
+   "    ./autobrain/dna/schema.cue:18:2"
+  ],
+  "designer": "wrote 5 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "the need is sensed by a sense the body lacks",
+  "vet_pass": false,
+  "vet_says": [
+   "needs.0.sensed_by: conflicting values \"eye\" and \"nose\":",
+   "    ./autobrain/dna/schema.cue:50:10"
+  ],
+  "designer": "stopped: KeyError 'nose'",
+  "wellformed": false
+ },
+ {
+  "card": "libbug",
+  "why": "a walker with no legs per segment",
+  "vet_pass": false,
+  "vet_says": [
+   "body.legs_per_segment: incomplete value >=1 & int",
+   "actions.legs.size: non-concrete value >=1 & int in operand to *:"
+  ],
+  "designer": "wrote 5 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "libbug",
+  "why": "12 legs written as 10 leg actions",
+  "vet_pass": false,
+  "vet_says": [
+   "actions.legs.size: conflicting values 12 and 10:",
+   "    ./autobrain/dna/schema.cue:65:2"
+  ],
+  "designer": "wrote 5 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "an undulating body without its wave amplitude",
+  "vet_pass": false,
+  "vet_says": [
+   "numbers.wave_amp: incomplete value >0:",
+   "    ./autobrain/dna/schema.cue:59:65"
+  ],
+  "designer": "stopped: KeyError 'wave_amp'",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "arousal while sensed, but no vigour levels",
+  "vet_pass": false,
+  "vet_says": [
+   "numbers.vigour.cruise: non-concrete value full for bound <:",
+   "    ./autobrain/dna/schema.cue:62:54"
+  ],
+  "designer": "stopped: KeyError 'vigour'",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "a range written backwards",
+  "vet_pass": false,
+  "vet_says": [
+   "senses.eye.range.1: invalid value 0 (out of bound >1):",
+   "    ./autobrain/dna/schema.cue:14:13"
+  ],
+  "designer": "wrote 8 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "an odd beat (a ring can only beat with an even period)",
+  "vet_pass": false,
+  "vet_says": [
+   "numbers.beat_ticks: conflicting values 14 and 15:",
+   "    ./autobrain/dna/schema.cue:54:15"
+  ],
+  "designer": "wrote 8 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "no needs at all",
+  "vet_pass": false,
+  "vet_says": [
+   "needs: incompatible list lengths (0 and 2)"
+  ],
+  "designer": "wrote 3 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "a port with no sign",
+  "vet_pass": false,
+  "vet_says": [
+   "actions.bends.sign: invalid value \"\" (out of bound !=\"\"):",
+   "    ./autobrain/dna/schema.cue:15:18"
+  ],
+  "designer": "wrote 8 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "a port code outside the vocabulary ('eye')",
+  "vet_pass": false,
+  "vet_says": [
+   "senses.eye.code: 4 errors in empty disjunction:",
+   "senses.eye.code: conflicting values \"arrow\" and \"eye\":"
+  ],
+  "designer": "wrote 5 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "a gait the compiler does not know ('swim')",
+  "vet_pass": false,
+  "vet_says": [
+   "body.locomotion: 2 errors in empty disjunction:",
+   "body.locomotion: conflicting values \"undulate\" and \"swim\":"
+  ],
+  "designer": "wrote 6 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "cruise vigour above full",
+  "vet_pass": false,
+  "vet_says": [
+   "numbers.vigour.cruise: invalid value 1.2 (out of bound <1.0):",
+   "    ./autobrain/dna/schema.cue:62:53"
+  ],
+  "designer": "wrote 8 want lines",
+  "wellformed": false
+ },
+ {
+  "card": "fish",
+  "why": "flees food instead of approaching it",
+  "vet_pass": true,
+  "vet_says": [],
+  "designer": "wrote 5 want lines",
+  "wellformed": true
+ },
+ {
+  "card": "fish",
+  "why": "beat twice as slow (32 ticks)",
+  "vet_pass": true,
+  "vet_says": [],
+  "designer": "wrote 8 want lines",
+  "wellformed": true
+ },
+ {
+  "card": "libbug",
+  "why": "eyes and legs swapped left for right in the sign text",
+  "vet_pass": true,
+  "vet_says": [],
+  "designer": "wrote 5 want lines",
+  "wellformed": true
+ }
+]

@@ -1,0 +1,1061 @@
+{
+ "format": "wants-sheet",
+ "judged_by": "pending: the clashes need a second reader or the owner (agent_shelf/DESIGN.md: the sentence-to-sheet step is the unreliable one)",
+ "preferences": [
+  {
+   "compare": "capability plan: pass share_channel (one cord) vs one relay per want",
+   "kind": "experimental condition",
+   "owner": "2026-12-13 09:58 and 11:00: not a requirement; the cord belongs to an optimisation pass. The sheet asks only that each joint hears steer and vigour apart",
+   "text": "one nerve cord"
+  }
+ ],
+ "scope": {
+  "id": "fish",
+  "ports": {
+   "bends": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "act",
+    "sign": "radians per joint relative to the piece before (water/water.py), clipped to +-1",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "c": {
+    "code": "arrow",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "body clock phase arrow, period 16 ticks",
+    "tick_ms": 20
+   },
+   "eye": {
+    "code": "ring",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "intensity of food seen in each of 12 directions, 0 = nothing",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "s": {
+    "code": "dip",
+    "range": [
+     -1.5,
+     1.5
+    ],
+    "role": "internal",
+    "sign": "the steer seer's own sign (bearing_s*/steer_s*): which way the head should turn",
+    "tick_ms": 20
+   },
+   "s_k": {
+    "code": "ring",
+    "range": [
+     -1.5,
+     1.5
+    ],
+    "role": "internal",
+    "sign": "steer as each joint decodes it, same sign as s",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "v": {
+    "code": "dip",
+    "range": [
+     0,
+     1.5
+    ],
+    "role": "internal",
+    "sign": "vigour: wave amplitude multiplier, 1 = full, 0.4 = cruise",
+    "tick_ms": 20
+   },
+   "v_k": {
+    "code": "ring",
+    "range": [
+     0,
+     1.5
+    ],
+    "role": "internal",
+    "sign": "vigour as each joint decodes it",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "y": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "clock copy at each joint, delayed one tick per joint",
+    "size": 12,
+    "tick_ms": 20
+   }
+  },
+  "scopes": [
+   {
+    "id": "head",
+    "ports": {
+     "bearing": {
+      "code": "arrow",
+      "range": [
+       -1,
+       1
+      ],
+      "role": "internal",
+      "sign": "bearing seer output, an arrow: x = food ahead, y = food to the side (positive = the side of eye directions 1-5, as bearing_s*)",
+      "tick_ms": 20
+     }
+    },
+    "wants": [
+     {
+      "acts": [
+       "bearing"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "component": "y",
+         "interval": [
+          0.05,
+          1
+         ],
+         "port": "bearing",
+         "reads": "sign",
+         "tick": 3
+        },
+        {
+         "case": 1,
+         "component": "y",
+         "interval": [
+          -1,
+          -0.05
+         ],
+         "port": "bearing",
+         "reads": "sign",
+         "tick": 3
+        },
+        {
+         "case": 2,
+         "component": "x",
+         "interval": [
+          0.05,
+          1
+         ],
+         "port": "bearing",
+         "reads": "sign",
+         "tick": 3
+        },
+        {
+         "case": 2,
+         "component": "y",
+         "interval": [
+          -0.05,
+          0.05
+         ],
+         "port": "bearing",
+         "reads": "magnitude",
+         "tick": 3
+        }
+       ],
+       "rules_out": "a reading that reports food presence without side (cases 0 and 1 the same sign), or that calls food straight ahead a side (case 2)",
+       "situations": [
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "one food blob 3 directions right of ahead",
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0
+         ],
+         "note": "the mirror image",
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.3,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "food straight ahead",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "locate",
+      "id": "locate",
+      "paraphrases": {
+       "change": "Notice how much food there is.",
+       "keep": "Notice on which side the food lies."
+      },
+      "senses": [
+       "eye"
+      ]
+     },
+     {
+      "acts": [
+       "s"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.05,
+          1.5
+         ],
+         "port": "s",
+         "reads": "sign",
+         "tick": 3
+        },
+        {
+         "case": 1,
+         "interval": [
+          -1.5,
+          -0.05
+         ],
+         "port": "s",
+         "reads": "sign",
+         "tick": 3
+        },
+        {
+         "arrive": [
+          0,
+          2
+         ],
+         "case": 0,
+         "level": 0.05,
+         "port": "s"
+        }
+       ],
+       "rules_out": "turning away from food (sign swapped), or turning too late (a deadline: by tick 2; sooner is fine)",
+       "situations": [
+        {
+         "bearing": [
+          0,
+          0.5
+         ],
+         "tick": 0
+        },
+        {
+         "bearing": [
+          0,
+          -0.5
+         ],
+         "tick": 0
+        }
+       ]
+      },
+      "does": "turn_toward",
+      "id": "turn",
+      "paraphrases": {
+       "change": "Keep clear of the food.",
+       "keep": "Head for the food."
+      },
+      "senses": [
+       "bearing"
+      ]
+     },
+     {
+      "acts": [
+       "v"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.9,
+          1.1
+         ],
+         "port": "v",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 1,
+         "interval": [
+          0.3,
+          0.5
+         ],
+         "port": "v",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 2,
+         "interval": [
+          0.9,
+          1.1
+         ],
+         "port": "v",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 3,
+         "interval": [
+          0.9,
+          1.1
+         ],
+         "port": "v",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 4,
+         "interval": [
+          0.3,
+          0.5
+         ],
+         "port": "v",
+         "reads": "magnitude",
+         "tick": 0
+        }
+       ],
+       "rules_out": "constant vigour, vigour that reads the eye's mean (case 2), or a sight level outside .03 to .07 (cases 3, 4; the hand fish's 1/20)",
+       "situations": [
+        {
+         "eye": [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+         ],
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "one blob: the peak, not the mean, says food is in sight",
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.07,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "faint food still counts",
+         "tick": 0
+        },
+        {
+         "eye": [
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "note": "fainter than that is nothing",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "want_level",
+      "id": "vigour",
+      "paraphrases": {
+       "change": "Swim hard when no food is in view.",
+       "keep": "Swim hard while food is in view, otherwise cruise."
+      },
+      "senses": [
+       "eye"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "body",
+    "wants": [
+     {
+      "acts": [
+       "c"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "flip": [
+          40,
+          48
+         ],
+         "port": "c"
+        }
+       ],
+       "rules_out": "a clock that settles or runs at another period: x of c changes sign across half a period",
+       "situations": [
+        {
+         "note": "no inputs; the ring's start-up kick is the host's",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "oscillate",
+      "id": "clock",
+      "params": {
+       "period_ticks": 16
+      },
+      "paraphrases": {
+       "change": "Beat only when food is seen.",
+       "keep": "Keep a steady beat for the swimming wave."
+      },
+      "senses": []
+     },
+     {
+      "acts": [
+       "y"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "differ": [
+          0,
+          1
+         ],
+         "min_gap": 0.05,
+         "port": "y",
+         "tick": 16
+        },
+        {
+         "arrive": [
+          7,
+          9
+         ],
+         "case": 0,
+         "element": 6,
+         "level": 0.3,
+         "port": "y"
+        },
+        {
+         "arrive": [
+          12,
+          14
+         ],
+         "case": 0,
+         "element": 11,
+         "level": 0.3,
+         "port": "y"
+        }
+       ],
+       "rules_out": "a chain that loses the beat before the tail or ignores its sign (a one-tick pulse travels as a bump, so the beat is held); or one that delivers it late (arrival at joints 6 and 11: one tick per joint after two at the head)",
+       "situations": [
+        {
+         "c": [
+          0.5,
+          0
+         ],
+         "tick": 0
+        },
+        {
+         "c": [
+          -0.5,
+          0
+         ],
+         "tick": 0
+        }
+       ]
+      },
+      "does": "travel_wave",
+      "id": "wave",
+      "paraphrases": {
+       "change": "Pass the beat from tail to head.",
+       "keep": "Pass the beat from head to tail, one joint per tick."
+      },
+      "senses": [
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cord",
+    "wants": [
+     {
+      "acts": [
+       "s_k"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.3,
+          0.55
+         ],
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 1,
+         "interval": [
+          -0.55,
+          -0.3
+         ],
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 2,
+         "interval": [
+          -0.1,
+          0.1
+         ],
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "arrive": [
+          0,
+          8
+         ],
+         "case": 0,
+         "element": 0,
+         "level": 0.2,
+         "port": "s_k"
+        },
+        {
+         "arrive": [
+          0,
+          15
+         ],
+         "case": 0,
+         "element": 11,
+         "level": 0.2,
+         "port": "s_k"
+        }
+       ],
+       "rules_out": "a joint that loses the steer, flips it, scales it (a halved gain gives about 0.2), or hears vigour as steer (case 2); or one that delivers it too late: the first joint within half a beat (8 ticks), the tail within one beat (15). A deadline, not a window: separate cords arrive sooner (tail at 12) than the shared one (steer 8, vigour 14)",
+       "situations": [
+        {
+         "s": 0.4,
+         "tick": 0,
+         "v": 0.4
+        },
+        {
+         "s": -0.4,
+         "tick": 0,
+         "v": 0.4
+        },
+        {
+         "s": 0,
+         "tick": 0,
+         "v": 0.4
+        }
+       ]
+      },
+      "does": "relay",
+      "id": "carry_steer",
+      "params": {
+       "joints": 12
+      },
+      "paraphrases": {
+       "change": "Every joint learns how hard to swim.",
+       "keep": "Every joint learns which way the head wants to turn."
+      },
+      "senses": [
+       "s"
+      ]
+     },
+     {
+      "acts": [
+       "v_k"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.8,
+          1.2
+         ],
+         "port": "v_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 1,
+         "interval": [
+          0.2,
+          0.6
+         ],
+         "port": "v_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 2,
+         "interval": [
+          -0.1,
+          0.1
+         ],
+         "port": "v_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "arrive": [
+          0,
+          8
+         ],
+         "case": 0,
+         "element": 0,
+         "level": 0.5,
+         "port": "v_k"
+        },
+        {
+         "arrive": [
+          0,
+          15
+         ],
+         "case": 0,
+         "element": 11,
+         "level": 0.5,
+         "port": "v_k"
+        }
+       ],
+       "rules_out": "a joint that loses the vigour or hears steer as vigour (case 2); or one that delivers it too late: the first joint within half a beat (8 ticks), the tail within one beat (15). A deadline, not a window: separate cords arrive sooner (tail at 12) than the shared one (steer 8, vigour 14)",
+       "situations": [
+        {
+         "s": 0,
+         "tick": 0,
+         "v": 1.0
+        },
+        {
+         "s": 0,
+         "tick": 0,
+         "v": 0.4
+        },
+        {
+         "s": 0.4,
+         "tick": 0,
+         "v": 0
+        }
+       ]
+      },
+      "does": "relay",
+      "id": "carry_vigour",
+      "params": {
+       "joints": 12
+      },
+      "paraphrases": {
+       "change": "Every joint learns which way to turn.",
+       "keep": "Every joint learns how hard to swim."
+      },
+      "senses": [
+       "v"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "joint",
+    "wants": [
+     {
+      "acts": [
+       "bends"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.19,
+          0.21
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 1,
+         "interval": [
+          0.07,
+          0.09
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 2,
+         "interval": [
+          -0.13,
+          -0.11
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 3,
+         "interval": [
+          [
+           0.015,
+           0.025
+          ],
+          [
+           0.035,
+           0.045
+          ],
+          [
+           0.055,
+           0.065
+          ],
+          [
+           0.075,
+           0.085
+          ],
+          [
+           0.095,
+           0.105
+          ],
+          [
+           0.115,
+           0.125
+          ],
+          [
+           0.135,
+           0.145
+          ],
+          [
+           0.155,
+           0.165
+          ],
+          [
+           0.175,
+           0.185
+          ],
+          [
+           0.195,
+           0.205
+          ],
+          [
+           0.215,
+           0.225
+          ],
+          [
+           0.235,
+           0.245
+          ]
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 4,
+         "interval": [
+          [
+           0.007,
+           0.013
+          ],
+          [
+           0.017,
+           0.023
+          ],
+          [
+           0.027,
+           0.033
+          ],
+          [
+           0.037,
+           0.043
+          ],
+          [
+           0.047,
+           0.053
+          ],
+          [
+           0.057,
+           0.063
+          ],
+          [
+           0.067,
+           0.073
+          ],
+          [
+           0.077,
+           0.083
+          ],
+          [
+           0.087,
+           0.093
+          ],
+          [
+           0.097,
+           0.103
+          ],
+          [
+           0.107,
+           0.113
+          ],
+          [
+           0.117,
+           0.123
+          ]
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 5,
+         "interval": [
+          [
+           -0.009,
+           -0.003
+          ],
+          [
+           -0.015,
+           -0.009
+          ],
+          [
+           -0.021,
+           -0.015
+          ],
+          [
+           -0.027,
+           -0.021
+          ],
+          [
+           -0.033,
+           -0.027
+          ],
+          [
+           -0.039,
+           -0.033
+          ],
+          [
+           -0.045,
+           -0.039
+          ],
+          [
+           -0.051,
+           -0.045
+          ],
+          [
+           -0.057,
+           -0.051
+          ],
+          [
+           -0.063,
+           -0.057
+          ],
+          [
+           -0.069,
+           -0.063
+          ],
+          [
+           -0.075,
+           -0.069
+          ]
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        }
+       ],
+       "rules_out": "vigour that does not scale the wave (0.2 vs 0.08), or steer leaning the wrong way (-0.12); or a joint that reads another joint's wave (case 3, per joint); or a joint that reads another joint's vigour or steer (cases 4, 5)",
+       "situations": [
+        {
+         "s_k": 0,
+         "tick": 0,
+         "v_k": 1,
+         "y": 0.5
+        },
+        {
+         "s_k": 0,
+         "tick": 0,
+         "v_k": 0.4,
+         "y": 0.5
+        },
+        {
+         "s_k": 1,
+         "tick": 0,
+         "v_k": 0,
+         "y": 0.5
+        },
+        {
+         "note": "a different y on every joint, so a joint wired to another joint's wave shows (L56)",
+         "s_k": 0,
+         "tick": 0,
+         "v_k": 1,
+         "y": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6
+         ]
+        },
+        {
+         "note": "vigour differs per joint",
+         "s_k": 0,
+         "tick": 0,
+         "v_k": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6
+         ],
+         "y": 0.5
+        },
+        {
+         "note": "steer differs per joint",
+         "s_k": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6
+         ],
+         "tick": 0,
+         "v_k": 0,
+         "y": 0.5
+        }
+       ]
+      },
+      "does": "mix",
+      "id": "bend",
+      "params": {
+       "AMP": 0.4,
+       "GS": 0.12
+      },
+      "paraphrases": {
+       "change": "Lean toward the steer only.",
+       "keep": "Swim with the beat, harder with more vigour, and lean toward the steer."
+      },
+      "senses": [
+       "s_k",
+       "v_k",
+       "y"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "A fish that steers toward food it sees and swims harder while food is in sight, sending both wishes down one nerve cord to its twelve joints.",
+ "source": "water/twowant.py; v2 (12-13): sharing the cord moved from the sheet to the plan's share_channel pass, per the owner",
+ "version": 1,
+ "written_by": "claude:1esl7q"
+}

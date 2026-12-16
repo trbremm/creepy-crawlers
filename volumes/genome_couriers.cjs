@@ -58,8 +58,7 @@ function step(s,genes,opt={},record=null){
     const dst=Math.floor((p-1)/6),k=(p-1)%6;
     action[dst]+=opt.constant?opt.constant[k]:opt.direct?read(k,input[dst]):table[k][input[dst]];
   }
-  const recoil=opt.material?.bank(s,v.map(x=>x/1.6));
-  for(let j=0;j<2;j++)v[j]=.69*v[j]+.49*Math.sign(action[j])-.1*(recoil?.[j]??0);
+  for(let j=0;j<2;j++)v[j]=.69*v[j]+.49*Math.sign(action[j]);
   s.x+=v[0];s.y+=v[1];s.t++;
   const ate=Math.hypot(target[0]-s.x,target[1]-s.y)<.92;
   if(ate){

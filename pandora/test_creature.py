@@ -58,4 +58,3 @@ class CreaturePath(unittest.TestCase):
                 hive.verify(folder)
             with patch.object(c, "measure", return_value=({}, {})), self.assertRaisesRegex(ValueError, "replay"):
                 hive.verify(folder)
-

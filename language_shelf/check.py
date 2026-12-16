@@ -86,4 +86,3 @@ def collision():
 if __name__ == "__main__":
     print(json.dumps(dict(steps=len(build()["steps"]), checks=audit(), classes=classes(),
                           varied=classes(True), trace=collision()), indent=2))
-

@@ -130,4 +130,3 @@ try{
  }
 }finally{RollingBall.prototype.step=move;}
 fs.writeFileSync(process.argv[2],JSON.stringify(records),{flag:'wx'});
-

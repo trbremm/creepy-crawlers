@@ -1,6 +1,6 @@
 ## 2026-12-13 00:09 — Will two visits to one cup ring together?
 
-The [moving grip](0004-moving-grip.md) used a candidate identity test and overlap counter to wait one loaded tick. Borrow relative phase from the [listening tree](../2026-12-12/1450-two-rhythms-steer-a-frozen-tree-router.md). The [odd-lag intervention](0006-pascal-director-finds-the-alternating-input.md) motivates a polarity control, not a claim that this arm has a Pascal tail.
+The [moving grip](0004-moving-grip.md) used a candidate identity test and overlap counter to wait one loaded tick. Borrow relative phase from the [listening tree](../2026-12-12/1450-two-rhythms-steer-a-frozen-tree-router.md). The odd-lag intervention in a parallel Pascal experiment motivates a polarity control, not a claim that this arm has a Pascal tail.
 
 Use a single 16-point field per arm. Eight outer cup locations get half-integer spatial frequencies, i.e. an antiperiodic seam. Cosine carries a request and sine carries powered contact. Reverse the sign on successive frames. Align the previous wave against the present at a one-tick delay. The listening tree's squared amplitude divided by four should be above .5 only for a repeat at the same location. The delayed quadrature must also preserve which cups bore load. Remove stored candidate comparison, overlap count and shared-load flag. Leave selection, actuator scaling and confirmation after transfer separate.
 

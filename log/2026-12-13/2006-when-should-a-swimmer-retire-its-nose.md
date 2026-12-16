@@ -9,7 +9,7 @@ Three frozen #86 anatomies (11,29,47), three policy starts per arm. Each adult l
 
 ### What happened
 
-[Open the live lab](../../docs/volume/lifecycle-lab.html). Line 47 opens just before tide three. Give it an 85% injury and it replaces a two-tide-old nose. Untick carry taste and the same new nose steers toward red. Restart and inflict the same injury on tide one. The young nose gets repaired. This is a closed steering loop within each patch. Every subsequent patch is positioned relative to the swimmer, so paths cannot change future patch difficulty. Maintenance happens between trips. The adult begins with one taste sample and never tastes again to update memory.
+[Open the live lab](../../volumes/lifecycle-lab.html). Line 47 opens just before tide three. Give it an 85% injury and it replaces a two-tide-old nose. Untick carry taste and the same new nose steers toward red. Restart and inflict the same injury on tide one. The young nose gets repaired. This is a closed steering loop within each patch. Every subsequent patch is positioned relative to the swimmer, so paths cannot change future patch difficulty. Maintenance happens between trips. The adult begins with one taste sample and never tastes again to update memory.
 
 Mean net meal units over 128 lifetimes per line, using the same 64 schedules with both tastes. The two tastes share a schedule, and all three lines face the same worlds. Treat the schedule as the comparison unit.
 

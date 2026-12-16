@@ -1,0 +1,913 @@
+{
+  "base": {
+    "coverage": 133,
+    "candidates": 1389,
+    "shelf": {
+      "nand": "1110"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "nand",
+          [
+            "nand",
+            "a",
+            "b"
+          ],
+          [
+            "nand",
+            "c",
+            [
+              "nand",
+              1,
+              "a"
+            ]
+          ]
+        ],
+        "calls": 4,
+        "first": 412,
+        "steps": 17,
+        "operands": 34
+      },
+      "reset": {
+        "tree": [
+          "nand",
+          [
+            "nand",
+            "a",
+            [
+              "nand",
+              1,
+              "c"
+            ]
+          ],
+          [
+            "nand",
+            "b",
+            [
+              "nand",
+              1,
+              "c"
+            ]
+          ]
+        ],
+        "calls": 5,
+        "first": 996,
+        "steps": 21,
+        "operands": 42
+      },
+      "sum": {
+        "nearest": [
+          "nand",
+          [
+            "nand",
+            "a",
+            "b"
+          ],
+          [
+            "nand",
+            [
+              "nand",
+              "a",
+              "c"
+            ],
+            [
+              "nand",
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        "witness": [
+          0,
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      "carry": {
+        "nearest": [
+          "nand",
+          [
+            "nand",
+            1,
+            "a"
+          ],
+          [
+            "nand",
+            "b",
+            "c"
+          ]
+        ],
+        "witness": [
+          1,
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      "grant": {
+        "nearest": 0,
+        "witness": [
+          1,
+          0,
+          0
+        ],
+        "expected": 1
+      }
+    }
+  },
+  "selector": {
+    "coverage": 256,
+    "candidates": 135548,
+    "shelf": {
+      "pick": "01010011"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "pick",
+          "a",
+          "b",
+          "c"
+        ],
+        "calls": 1,
+        "first": 70,
+        "steps": 9,
+        "operands": 20
+      },
+      "reset": {
+        "tree": [
+          "pick",
+          "c",
+          0,
+          [
+            "pick",
+            "a",
+            1,
+            "b"
+          ]
+        ],
+        "calls": 2,
+        "first": 669,
+        "steps": 17,
+        "operands": 38
+      },
+      "sum": {
+        "tree": [
+          "pick",
+          [
+            "pick",
+            "a",
+            "b",
+            [
+              "pick",
+              "b",
+              0,
+              1
+            ]
+          ],
+          "c",
+          [
+            "pick",
+            "c",
+            0,
+            1
+          ]
+        ],
+        "calls": 4,
+        "first": 106007,
+        "steps": 33,
+        "operands": 74
+      },
+      "carry": {
+        "tree": [
+          "pick",
+          [
+            "pick",
+            "a",
+            "b",
+            "c"
+          ],
+          "b",
+          "c"
+        ],
+        "calls": 2,
+        "first": 1670,
+        "steps": 17,
+        "operands": 38
+      },
+      "grant": {
+        "tree": [
+          "pick",
+          "b",
+          0,
+          [
+            "pick",
+            "c",
+            0,
+            "a"
+          ]
+        ],
+        "calls": 2,
+        "first": 552,
+        "steps": 17,
+        "operands": 38
+      }
+    }
+  },
+  "algebra": {
+    "coverage": 229,
+    "candidates": 6584,
+    "shelf": {
+      "both": "0001",
+      "xor": "0110"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "xor",
+          "c",
+          [
+            "both",
+            "a",
+            [
+              "xor",
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        "calls": 3,
+        "first": 595,
+        "steps": 15,
+        "operands": 32
+      },
+      "reset": {
+        "tree": [
+          "both",
+          [
+            "xor",
+            1,
+            "c"
+          ],
+          [
+            "xor",
+            "a",
+            [
+              "both",
+              "b",
+              [
+                "xor",
+                1,
+                "a"
+              ]
+            ]
+          ]
+        ],
+        "calls": 5,
+        "first": 3130,
+        "steps": 24,
+        "operands": 51
+      },
+      "sum": {
+        "tree": [
+          "xor",
+          "a",
+          [
+            "xor",
+            "b",
+            "c"
+          ]
+        ],
+        "calls": 2,
+        "first": 167,
+        "steps": 11,
+        "operands": 24
+      },
+      "carry": {
+        "tree": [
+          "xor",
+          "a",
+          [
+            "both",
+            [
+              "xor",
+              "a",
+              "b"
+            ],
+            [
+              "xor",
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "calls": 4,
+        "first": 1732,
+        "steps": 20,
+        "operands": 43
+      },
+      "grant": {
+        "tree": [
+          "both",
+          "a",
+          [
+            "both",
+            [
+              "xor",
+              1,
+              "b"
+            ],
+            [
+              "xor",
+              1,
+              "c"
+            ]
+          ]
+        ],
+        "calls": 4,
+        "first": 899,
+        "steps": 19,
+        "operands": 40
+      }
+    }
+  },
+  "observed": {
+    "coverage": 256,
+    "candidates": 322000,
+    "shelf": {
+      "route": "01010011",
+      "hold": "00101010"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "route",
+          "a",
+          "b",
+          "c"
+        ],
+        "calls": 1,
+        "first": 70,
+        "steps": 9,
+        "operands": 20
+      },
+      "reset": {
+        "tree": [
+          "hold",
+          "a",
+          "b",
+          "c"
+        ],
+        "calls": 1,
+        "first": 195,
+        "steps": 10,
+        "operands": 23
+      },
+      "sum": {
+        "tree": [
+          "route",
+          [
+            "route",
+            "a",
+            "b",
+            [
+              "route",
+              "b",
+              0,
+              1
+            ]
+          ],
+          "c",
+          [
+            "route",
+            "c",
+            0,
+            1
+          ]
+        ],
+        "calls": 4,
+        "first": 150991,
+        "steps": 33,
+        "operands": 74
+      },
+      "carry": {
+        "tree": [
+          "route",
+          [
+            "route",
+            "a",
+            "b",
+            "c"
+          ],
+          "b",
+          "c"
+        ],
+        "calls": 2,
+        "first": 1945,
+        "steps": 17,
+        "operands": 38
+      },
+      "grant": {
+        "tree": [
+          "route",
+          "b",
+          0,
+          [
+            "route",
+            "c",
+            0,
+            "a"
+          ]
+        ],
+        "calls": 2,
+        "first": 722,
+        "steps": 17,
+        "operands": 38
+      }
+    }
+  },
+  "expanded": {
+    "coverage": 256,
+    "candidates": 273152,
+    "shelf": {
+      "nand": "1110",
+      "xor": "0110",
+      "both": "0001",
+      "pick": "01010011"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "pick",
+          "a",
+          "b",
+          "c"
+        ],
+        "calls": 1,
+        "first": 145,
+        "steps": 9,
+        "operands": 20
+      },
+      "reset": {
+        "tree": [
+          "pick",
+          "c",
+          0,
+          [
+            "pick",
+            "a",
+            1,
+            "b"
+          ]
+        ],
+        "calls": 2,
+        "first": 1865,
+        "steps": 17,
+        "operands": 38
+      },
+      "sum": {
+        "tree": [
+          "xor",
+          "a",
+          [
+            "xor",
+            "b",
+            "c"
+          ]
+        ],
+        "calls": 2,
+        "first": 605,
+        "steps": 11,
+        "operands": 24
+      },
+      "carry": {
+        "tree": [
+          "pick",
+          [
+            "xor",
+            "a",
+            "b"
+          ],
+          "c",
+          "a"
+        ],
+        "calls": 2,
+        "first": 3013,
+        "steps": 14,
+        "operands": 31
+      },
+      "grant": {
+        "tree": [
+          "pick",
+          "b",
+          0,
+          [
+            "pick",
+            "c",
+            0,
+            "a"
+          ]
+        ],
+        "calls": 2,
+        "first": 1713,
+        "steps": 17,
+        "operands": 38
+      }
+    }
+  },
+  "without_nand": {
+    "coverage": 256,
+    "candidates": 210970,
+    "shelf": {
+      "xor": "0110",
+      "both": "0001",
+      "pick": "01010011"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "pick",
+          "a",
+          "b",
+          "c"
+        ],
+        "calls": 1,
+        "first": 120,
+        "steps": 9,
+        "operands": 20
+      },
+      "reset": {
+        "tree": [
+          "pick",
+          "c",
+          0,
+          [
+            "pick",
+            "a",
+            1,
+            "b"
+          ]
+        ],
+        "calls": 2,
+        "first": 1387,
+        "steps": 17,
+        "operands": 38
+      },
+      "sum": {
+        "tree": [
+          "xor",
+          "a",
+          [
+            "xor",
+            "b",
+            "c"
+          ]
+        ],
+        "calls": 2,
+        "first": 241,
+        "steps": 11,
+        "operands": 24
+      },
+      "carry": {
+        "tree": [
+          "pick",
+          [
+            "xor",
+            "a",
+            "b"
+          ],
+          "c",
+          "a"
+        ],
+        "calls": 2,
+        "first": 2373,
+        "steps": 14,
+        "operands": 31
+      },
+      "grant": {
+        "tree": [
+          "pick",
+          "b",
+          0,
+          [
+            "pick",
+            "c",
+            0,
+            "a"
+          ]
+        ],
+        "calls": 2,
+        "first": 1250,
+        "steps": 17,
+        "operands": 38
+      }
+    }
+  },
+  "without_xor": {
+    "coverage": 256,
+    "candidates": 187935,
+    "shelf": {
+      "nand": "1110",
+      "both": "0001",
+      "pick": "01010011"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "pick",
+          "a",
+          "b",
+          "c"
+        ],
+        "calls": 1,
+        "first": 120,
+        "steps": 9,
+        "operands": 20
+      },
+      "reset": {
+        "tree": [
+          "pick",
+          "c",
+          0,
+          [
+            "pick",
+            "a",
+            1,
+            "b"
+          ]
+        ],
+        "calls": 2,
+        "first": 1387,
+        "steps": 17,
+        "operands": 38
+      },
+      "sum": {
+        "tree": [
+          "pick",
+          [
+            "pick",
+            "a",
+            "b",
+            [
+              "nand",
+              1,
+              "b"
+            ]
+          ],
+          "c",
+          [
+            "nand",
+            1,
+            "c"
+          ]
+        ],
+        "calls": 4,
+        "first": 157683,
+        "steps": 25,
+        "operands": 54
+      },
+      "carry": {
+        "tree": [
+          "pick",
+          [
+            "pick",
+            "a",
+            "b",
+            "c"
+          ],
+          "b",
+          "c"
+        ],
+        "calls": 2,
+        "first": 2645,
+        "steps": 17,
+        "operands": 38
+      },
+      "grant": {
+        "tree": [
+          "pick",
+          "b",
+          0,
+          [
+            "pick",
+            "c",
+            0,
+            "a"
+          ]
+        ],
+        "calls": 2,
+        "first": 1250,
+        "steps": 17,
+        "operands": 38
+      }
+    }
+  },
+  "without_both": {
+    "coverage": 256,
+    "candidates": 258922,
+    "shelf": {
+      "nand": "1110",
+      "xor": "0110",
+      "pick": "01010011"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "pick",
+          "a",
+          "b",
+          "c"
+        ],
+        "calls": 1,
+        "first": 120,
+        "steps": 9,
+        "operands": 20
+      },
+      "reset": {
+        "tree": [
+          "pick",
+          "c",
+          0,
+          [
+            "pick",
+            "a",
+            1,
+            "b"
+          ]
+        ],
+        "calls": 2,
+        "first": 1507,
+        "steps": 17,
+        "operands": 38
+      },
+      "sum": {
+        "tree": [
+          "xor",
+          "a",
+          [
+            "xor",
+            "b",
+            "c"
+          ]
+        ],
+        "calls": 2,
+        "first": 580,
+        "steps": 11,
+        "operands": 24
+      },
+      "carry": {
+        "tree": [
+          "pick",
+          [
+            "xor",
+            "a",
+            "b"
+          ],
+          "c",
+          "a"
+        ],
+        "calls": 2,
+        "first": 2658,
+        "steps": 14,
+        "operands": 31
+      },
+      "grant": {
+        "tree": [
+          "pick",
+          "b",
+          0,
+          [
+            "pick",
+            "c",
+            0,
+            "a"
+          ]
+        ],
+        "calls": 2,
+        "first": 1358,
+        "steps": 17,
+        "operands": 38
+      }
+    }
+  },
+  "without_pick": {
+    "coverage": 256,
+    "candidates": 20601,
+    "shelf": {
+      "nand": "1110",
+      "xor": "0110",
+      "both": "0001"
+    },
+    "solutions": {
+      "route": {
+        "tree": [
+          "xor",
+          "c",
+          [
+            "both",
+            "a",
+            [
+              "xor",
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        "calls": 3,
+        "first": 1114,
+        "steps": 15,
+        "operands": 32
+      },
+      "reset": {
+        "tree": [
+          "nand",
+          [
+            "nand",
+            "a",
+            [
+              "nand",
+              1,
+              "c"
+            ]
+          ],
+          [
+            "nand",
+            "b",
+            [
+              "nand",
+              1,
+              "c"
+            ]
+          ]
+        ],
+        "calls": 5,
+        "first": 9147,
+        "steps": 21,
+        "operands": 42
+      },
+      "sum": {
+        "tree": [
+          "xor",
+          "a",
+          [
+            "xor",
+            "b",
+            "c"
+          ]
+        ],
+        "calls": 2,
+        "first": 228,
+        "steps": 11,
+        "operands": 24
+      },
+      "carry": {
+        "tree": [
+          "nand",
+          [
+            "nand",
+            "a",
+            "b"
+          ],
+          [
+            "nand",
+            "c",
+            [
+              "xor",
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        "calls": 4,
+        "first": 2556,
+        "steps": 18,
+        "operands": 37
+      },
+      "grant": {
+        "tree": [
+          "xor",
+          "a",
+          [
+            "nand",
+            [
+              "nand",
+              "a",
+              "b"
+            ],
+            [
+              "nand",
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "calls": 4,
+        "first": 3998,
+        "steps": 18,
+        "operands": 37
+      }
+    }
+  }
+}

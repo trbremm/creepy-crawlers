@@ -169,6 +169,3 @@ if __name__ == "__main__" and sys.argv[1:2] in (["write"], ["last"]):
     write(Path(sys.argv[2]), *sys.argv[3:], last=sys.argv[1]=="last")
 elif __name__ == "__main__" and sys.argv[1:2] != ["collect"]:
     replay(Path(sys.argv[2]) if len(sys.argv)>2 else ROOT, sys.argv[1:2] == ["fit"])
-
-
-

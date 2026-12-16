@@ -1,0 +1,21 @@
+{
+  "threshold": 8,
+  "clip": 12,
+  "actuation": 8,
+  "gain_denominator": 8,
+  "small_signal_gain_numerators": {"subcritical": 7, "critical": 8, "supercritical": 9, "relief": 9, "relief_switch": 9},
+  "quiet_gain_numerator": 4,
+  "relief_edges": ["relief", "relief_switch"],
+  "gain_switch": "relief_switch",
+  "seam_half_turns": 1,
+  "tick_graph": {
+    "stimulus[t]": [], "trace[t-1]": [], "armed[t-1]": [],
+    "realized[t-delay]": [], "plant_enabled[t]": [],
+    "relief[t]": ["realized[t-delay]"],
+    "armed[t]": ["armed[t-1]", "stimulus[t]", "relief[t]"],
+    "gain[t]": ["armed[t]"],
+    "trace[t]": ["stimulus[t]", "trace[t-1]", "relief[t]", "gain[t]"],
+    "action[t]": ["trace[t]"],
+    "realized[t]": ["action[t]", "plant_enabled[t]"]
+  }
+}

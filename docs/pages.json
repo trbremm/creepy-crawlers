@@ -1,0 +1,1192 @@
+{
+ "about": "The site registry: every page in docs/, its level and rank. Edit, then run python docs/tools/site.py build. Guide: docs/style/SITE.md.",
+ "levels": [
+  {
+   "id": "idea",
+   "n": "",
+   "title": "The idea",
+   "line": "What the project believes, from a burnt dot to an animal that wants.",
+   "landing": false
+  },
+  {
+   "id": "creatures",
+   "n": "I",
+   "title": "Creatures",
+   "line": "Small animals you can poke. Each one is a stack of tiny skills, learned one at a time."
+  },
+  {
+   "id": "parts",
+   "n": "II",
+   "title": "Parts",
+   "line": "The skills on the shelf. Each was trained alone, then frozen and reused in many bodies."
+  },
+  {
+   "id": "volume",
+   "n": "III",
+   "title": "Inside a volume",
+   "line": "Points in space that only listen to their neighbours. The shape does part of the thinking."
+  },
+  {
+   "id": "method",
+   "n": "IV",
+   "title": "Method",
+   "line": "How we work, what failed, and the notebooks behind every claim."
+  },
+  {
+   "id": "archive",
+   "n": "",
+   "title": "Side paths",
+   "line": "Older toys and dropped ideas, kept for the record."
+  }
+ ],
+ "pages": [
+  {
+   "path": "idea/",
+   "level": "idea",
+   "rank": "feature",
+   "title": "The idea, at six distances",
+   "blurb": "What the project believes, told from a burnt dot on wood to a small animal that wants something.",
+   "card": "style/cards/idea.svg"
+  },
+  {
+   "path": "bolt/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "BOLT",
+   "blurb": "A rolling ball robot with a memory. Place targets, nudge it, and watch remembered paths change how it rolls. A simulated twin of the real Sphero.",
+   "image": "bolt/icon.png",
+   "question": "Can remembered approaches change how a ball rolls?"
+  },
+  {
+   "path": "frankenbolt/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Frankenbolt",
+   "blurb": "Change the beacon’s rhythm. Watch a rolling ball grow two cells and tuck them away again.",
+   "card": "style/cards/frankenbolt.svg",
+   "question": "Can a ball refold its clock without missing a step?"
+  },
+  {
+   "path": "frankenbolt/compiled.html",
+   "rank": "sub",
+   "parent": "frankenbolt/",
+   "title": "Listening Frankenbolt"
+  },
+  {
+   "path": "brain-garden/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Tidepool",
+   "blurb": "Four stem cells race for fruit. Reverse the tide and watch their private maps change.",
+   "card": "style/cards/tidepool.svg",
+   "question": "Which cell finds the fruit after the tide turns?"
+  },
+  {
+   "path": "frankenbolt/rooms.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The light rooms",
+   "blurb": "Drag a lamp, paint shade and ice, then move FrankenBOLT into another room. Watch what its memory gets wrong.",
+   "card": "style/cards/light-rooms.svg",
+   "question": "Can the ball remember which way gets brighter?"
+  },
+  {
+   "path": "frankenbolt/whole.html",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Can it hear over itself?",
+   "blurb": "Its own push is seven times louder than a knock. Change how Frankenbolt listens, change the beat, then knock Stop and Here.",
+   "card": "style/cards/frankenbolt-whole.svg",
+   "question": "Can a ball hear the floor over its own pushes?"
+  },
+  {
+   "path": "frankenbolt/loops.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Who gets trusted?",
+   "blurb": "Change how a table rings. Watch the ear grow a second loop and switch back when the old rhythm returns.",
+   "card": "style/cards/frankenbolt-loops.svg"
+  },
+  {
+   "path": "frankenbolt/motion.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "After the knock",
+   "blurb": "Teach your phone how the table rings. See what it can predict on the next tap.",
+   "card": "style/cards/frankenbolt-motion.svg"
+  },
+  {
+   "path": "frankenbolt/ear.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The missing knock",
+   "blurb": "Teach Frankenbolt four words without ever saying one whole.",
+   "card": "style/cards/frankenbolt-ear.svg"
+  },
+  {
+   "path": "frankenbolt/rollear.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Was that me?",
+   "blurb": "Knock on the floor while the ball pushes itself. One ear hears every push as a knock. The other listens across its own push.",
+   "card": "style/cards/frankenbolt-rollear.svg"
+  },
+  {
+   "path": "frankenbolt/onestream.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "One floor, two listeners",
+   "blurb": "Knock words on a floor that already carries a beat. See how the ball tells yours from the beat with nobody cutting them out.",
+   "card": "style/cards/frankenbolt-onestream.svg"
+  },
+  {
+   "path": "pillbug/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Pillbug",
+   "blurb": "Fourteen legs and a shell. Move its shelter and watch it decide whether to walk, roll up, or turn away.",
+   "card": "style/cards/pillbug.svg",
+   "question": "Can a shelter memory borrowed from BOLT steer a new body?"
+  },
+  {
+   "path": "fly/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "A fruit fly",
+   "blurb": "Two wings, two eye rings and a brain made of five copies of one small trained part. Drop fruit and watch it fly.",
+   "card": "style/cards/fly.svg",
+   "question": "Can five copies of one small part fly a fly?"
+  },
+  {
+   "path": "tentacle/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Ink tentacle",
+   "blurb": "One tiny rule in every segment. Real physics in the page; start with one arm, add more, and it curls round whatever drifts by.",
+   "card": "style/cards/tentacle.svg",
+   "question": "Can one tiny rule per segment catch and carry food?"
+  },
+  {
+   "path": "critters/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Live critters",
+   "blurb": "A bug built from trained parts. It sees pits and water and steers away. Drop a moth, or pull off a leg.",
+   "card": "style/cards/critters.svg",
+   "shell": "float",
+   "question": "Do parts trained apart make a bug that copes?"
+  },
+  {
+   "path": "biped/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "A walker with arms",
+   "blurb": "A human body balancing on small shelf parts: it stands, takes pushes and walks at the speed you ask.",
+   "card": "style/cards/biped.svg",
+   "question": "Can shelf parts balance a body with arms?"
+  },
+  {
+   "path": "spider/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The web spinner",
+   "blurb": "A spider lays an orb web by feel, from a few small parts.",
+   "card": "style/cards/spider.svg",
+   "question": "Can a few small parts spin a web by feel?"
+  },
+  {
+   "path": "water/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Water creatures",
+   "blurb": "A fish, an octopus and a crab in a still pond, made from the same shelf of parts.",
+   "card": "style/cards/water.svg",
+   "question": "Does the same shelf work under water?"
+  },
+  {
+   "path": "bodygen/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Grow a body",
+   "blurb": "A fish whose body and brain grow from one description. Stretch it, mirror its joints, and let it try its own tail before it hunts.",
+   "card": "style/cards/bodygen.svg",
+   "question": "What must a brain be told about the body it wakes up in?"
+  },
+  {
+   "path": "joint/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "A sentence becomes a fish",
+   "blurb": "Two sentences, six genes, one card, one fish. See which of your words reach the animal and which fall out on the way.",
+   "card": "style/cards/joint.svg",
+   "question": "What survives when a description is handed from one reader to another?"
+  },
+  {
+   "path": "hopper/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "A peering grasshopper",
+   "blurb": "It sways its head to judge a distance, then loads its jump to match.",
+   "card": "style/cards/hopper.svg",
+   "question": "Can peering judge how far to jump?"
+  },
+  {
+   "path": "bolt/bodycard.html",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Meet a new ball",
+   "blurb": "A ball you have never met writes its own body card from a few pushes. One number it cannot find alone.",
+   "card": "style/cards/bolt-bodycard.svg",
+   "question": "What can a body learn about itself by pushing?"
+  },
+  {
+   "path": "bolt/echo.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Knock twice",
+   "blurb": "Feed BOLT, tire it out or let it go hungry. The same knock sends it different ways.",
+   "card": "style/cards/bolt-echo.svg",
+   "question": "Does hunger change what the same knock means?"
+  },
+  {
+   "path": "bolt/taps.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The little sandworm",
+   "blurb": "Plant a thumper. BOLT learns its rhythm between rolls and follows it through the sand.",
+   "card": "style/cards/bolt-taps.svg",
+   "question": "Can a rhythm be learned between rolls?"
+  },
+  {
+   "path": "bolt/ear.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The toddler ear",
+   "blurb": "A still BOLT listens for pairs of knocks, with an ear schooled on its worst sensor first.",
+   "card": "style/cards/bolt-ear.svg",
+   "question": "Does schooling on the worst sensor first help?"
+  },
+  {
+   "path": "fly/rhythm.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Who gets the next flash?",
+   "blurb": "Two lamps pass a rhythm between them. Can a stranger steal the fly’s attention?",
+   "card": "style/cards/fly-rhythm.svg",
+   "question": "Can a stranger steal the fly’s attention?"
+  },
+  {
+   "path": "antennae/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Antennae that scan",
+   "blurb": "Feelers swept by the bug’s own clock help it out of a jam in the wood pile.",
+   "card": "style/cards/antennae.svg",
+   "question": "Can sweeping feelers get a bug out of a jam?"
+  },
+  {
+   "path": "reverse/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Backing out",
+   "blurb": "Long bugs learn when to walk backwards, and a chain of relays tells them when to stop.",
+   "card": "style/cards/reverse.svg",
+   "question": "When should a long bug walk backwards?"
+  },
+  {
+   "path": "bend/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Turning by bending",
+   "blurb": "A bend starts at the head and travels down the body as the bug walks.",
+   "card": "style/cards/bend.svg",
+   "question": "Can a bend travel down a body to turn it?"
+  },
+  {
+   "path": "tentacle-skin/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "A skin for the tentacle",
+   "blurb": "Touch cells with their own spacing: one skin fits every arm size.",
+   "card": "style/cards/tentacle-skin.svg",
+   "question": "Can one skin fit every arm size?"
+  },
+  {
+   "path": "hybrid/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Where was the food last time?",
+   "blurb": "A volume body and memory strip with one attention step. Swap where the food is and see which kind of recall changes its mind.",
+   "card": "style/cards/hybrid.svg",
+   "question": "What does a hybrid of volume and transformer explain?"
+  },
+  {
+   "path": "babel/keeper.html",
+   "rank": "sub",
+   "parent": "babel/",
+   "title": "Will the keeper ask again?"
+  },
+  {
+   "path": "babel/",
+   "level": "parts",
+   "rank": "card",
+   "title": "The first word",
+   "blurb": "Two creatures share one bit. Swap scouts and try to repair their first misunderstanding.",
+   "card": "style/cards/babel.svg"
+  },
+  {
+   "path": "librarian/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Which question goes first?",
+   "blurb": "Give Scavenger two questions to find a machine. Let Librarian rearrange the questions and see who gets found.",
+   "card": "style/cards/librarian.svg"
+  },
+  {
+   "path": "dreamwalker/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Can darkness ring a bell?",
+   "blurb": "Step inside an alarm. Choose the next lamp and see when the observer asks again.",
+   "card": "style/cards/dreamwalker.svg"
+  },
+  {
+   "path": "dreamwalker/wheels.html",
+   "rank": "sub",
+   "parent": "dreamwalker/",
+   "title": "Which wheel slipped?"
+  },
+  {
+   "path": "dreamwalker/lab.html",
+   "rank": "sub",
+   "parent": "dreamwalker/",
+   "title": "What changes when it forgets?"
+  },
+  {
+   "path": "colony/questions.html",
+   "level": "parts",
+   "rank": "card",
+   "title": "Which question comes next?",
+   "blurb": "The beetle can test a neighbour. Hide the evidence, change the answer or pass its way of asking to a fresh colony.",
+   "card": "style/cards/questions.svg"
+  },
+  {
+   "path": "colony/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Who can turn a bit over?",
+   "blurb": "Two beetles disagree. Offer them a translator, cut the bond or grow the whole colony from a single tree.",
+   "card": "style/cards/colony.svg"
+  },
+  {
+   "path": "colony/lab.html",
+   "rank": "sub",
+   "parent": "colony/",
+   "title": "Can you trust an offer?"
+  },
+  {
+   "path": "ouroboros/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Can a creature learn to notice?",
+   "blurb": "Grow a tiny observer. Let it follow two trails and discover when it needs to remember the difference.",
+   "card": "style/cards/ouroboros.svg"
+  },
+  {
+   "path": "ouroboros/metabolism.html",
+   "level": "parts",
+   "rank": "card",
+   "title": "Can curiosity pay for itself?",
+   "blurb": "Let a creature spend its reserve on a question. Remove one of its rules and watch the next prediction.",
+   "card": "style/cards/metabolism.svg"
+  },
+  {
+   "path": "ouroboros/dial.html",
+   "level": "parts",
+   "rank": "card",
+   "title": "When can a question be skipped?",
+   "blurb": "Set a limit on thought. Change the price of a mistake and retry the same three predictions.",
+   "card": "style/cards/dial.svg"
+  },
+  {
+   "path": "ouroboros/lab.html",
+   "rank": "sub",
+   "parent": "ouroboros/",
+   "title": "Take away the observer"
+  },
+  {
+   "path": "grammar/",
+   "level": "parts",
+   "rank": "card",
+   "title": "What can grow here?",
+   "blurb": "Change a shelf and watch its genome language grow. Swap two branches and ask again.",
+   "card": "style/cards/grammar.svg"
+  },
+  {
+   "path": "volume/smooth.html",
+   "level": "parts",
+   "rank": "card",
+   "title": "When a line remembers",
+   "blurb": "Turn up the feedback and see a smooth loop find two resting places. How small a pulse can it remember?",
+   "card": "style/cards/smooth.svg"
+  },
+  {
+   "path": "volume/zeta.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Zeta loops and hold arms",
+   "blurb": "Compare read sockets, leakage, and recall on three loops traced by the zeta function.",
+   "card": "style/cards/zeta-loops.svg"
+  },
+  {
+   "path": "volume/memory-tiers.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Fast, delay and hold memory",
+   "blurb": "Follow one cue change through a fast bit, three delay rings and a gated bit.",
+   "card": "style/cards/memory-tiers.svg"
+  },
+  {
+   "path": "tentacle/sensory-capacitor.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Touch and joint load",
+   "blurb": "Replay glancing taps, intermittent obstacles, and touch dropout through the tentacle reflex.",
+   "card": "style/cards/sensory-capacitor.svg"
+  },
+  {
+   "path": "tentacle/contact-integration.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Live contact integration",
+   "blurb": "Compare buffered reflexes in feeding and replay contact moving between hinges.",
+   "card": "style/cards/contact-integration.svg"
+  },
+  {
+   "path": "tentacle/sheared-skin.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Sensory volumes on shearing capsules",
+   "blurb": "Compare patch positions, touch direction and handoffs as capsules deform.",
+   "card": "style/cards/sheared-skin.svg"
+  },
+  {
+   "path": "basis/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Which thread remembers?",
+   "blurb": "Wire a bit back into its own rule. Fold the tree into one part and see which threads you can cut.",
+   "card": "style/cards/basis.svg"
+  },
+  {
+   "path": "catalog/",
+   "level": "parts",
+   "rank": "feature",
+   "title": "The parts shelves",
+   "blurb": "Every trained part, drawn from its learned points, with a card: what it does, how well, on how many seeds.",
+   "card": "style/cards/catalog.svg",
+   "question": "What does each part do, and how sure are we?"
+  },
+  {
+   "path": "bestiary/",
+   "level": "parts",
+   "rank": "feature",
+   "title": "Bestiary",
+   "blurb": "Every working creature as a little diagram of the parts it is made of and the ports that join them.",
+   "card": "style/cards/bestiary.svg",
+   "question": "Which parts make which animals?"
+  },
+  {
+   "path": "bestiary/genomes.html",
+   "level": "parts",
+   "rank": "card",
+   "title": "The bestiary as genomes",
+   "blurb": "Nine animals written as genomes and grown back. Three return; six show what a genome has no word for yet.",
+   "card": "style/cards/bestiary-genomes.svg",
+   "question": "Can a short text grow each animal's brain?"
+  },
+  {
+   "path": "autobrain/chain.html",
+   "level": "parts",
+   "rank": "card",
+   "title": "The body read backwards",
+   "blurb": "Say what moves what in a body and the brain grows as that chain turned round. The fly comes back and flies; five others mostly do not.",
+   "card": "style/cards/autobrain-chain.svg",
+   "question": "Which new word lets a genome say the most?"
+  },
+  {
+   "path": "vision/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Eyes",
+   "blurb": "An insect eye as a ring of units sharing one rule: where the light is and which way the world slides.",
+   "card": "style/cards/vision.svg",
+   "question": "Can one shared rule make an eye?"
+  },
+  {
+   "path": "flyvision/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Seeing what you cause",
+   "blurb": "One cell predicts what the bug’s own turn will look like; another turns to make the world move as it wants.",
+   "card": "style/cards/flyvision.svg",
+   "question": "Can a bug tell its own motion from the world’s?"
+  },
+  {
+   "path": "memory/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Memory rings",
+   "blurb": "A relay closed into a ring holds a bit. One twist in the ring makes it a clock.",
+   "card": "style/cards/memory.svg",
+   "question": "Can a ring remember, and a twist make it a clock?"
+  },
+  {
+   "path": "neurons/",
+   "level": "parts",
+   "rank": "card",
+   "title": "A chooser",
+   "blurb": "Some points calm their neighbours. A ring of them picks one option among several.",
+   "card": "style/cards/neurons.svg",
+   "question": "Can calming neighbours pick one option?"
+  },
+  {
+   "path": "habit/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Getting used to it",
+   "blurb": "A link that tires of its own traffic: the ring stops startling at a repeated touch, not at a new one.",
+   "card": "style/cards/habit.svg",
+   "question": "Can a link get used to a repeated touch?"
+  },
+  {
+   "path": "decide/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Choosing",
+   "blurb": "Two small cells read hunger, tiredness and fear and pick: forage, flee or rest.",
+   "card": "style/cards/decide.svg",
+   "question": "Can two small cells weigh hunger, fear and tiredness?"
+  },
+  {
+   "path": "channels/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Two messages, one path",
+   "blurb": "Two wants travel down one cord without mixing, when their carriers are at right angles.",
+   "card": "style/cards/channels.svg",
+   "question": "Can two messages share one path?"
+  },
+  {
+   "path": "tm/",
+   "level": "parts",
+   "rank": "card",
+   "title": "An imprecise Turing machine",
+   "blurb": "A binary counter run by trained volumes along a tape, checked step by step.",
+   "card": "style/cards/tm.svg",
+   "question": "Can trained volumes run a Turing machine?"
+  },
+  {
+   "path": "lab/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Make your own brain",
+   "blurb": "Wire real trained units together and watch a bug live with the brain you built.",
+   "card": "style/cards/lab.svg",
+   "question": "What happens with a brain you wire yourself?"
+  },
+  {
+   "path": "energy/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Energy balance",
+   "blurb": "How much activity and information crosses each join, creature by creature.",
+   "card": "style/cards/energy.svg",
+   "question": "Where does activity and information flow?"
+  },
+  {
+   "path": "volume/poles.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Between two pulls",
+   "blurb": "Scatter the readings of a tangled web. Watch a line form and test it with a random walk.",
+   "card": "style/cards/volume-poles.svg"
+  },
+  {
+   "path": "volume/tensors.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Can a volume do what a tensor does?",
+   "blurb": "A ring of points multiplies and chooses at any density; a list of connections cannot be resampled. Shake the points and see which skill survives.",
+   "card": "style/cards/volume-tensors.svg",
+   "question": "Can volumes do what tensors do, and vice versa?"
+  },
+  {
+   "path": "volume/products.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Paying for a product",
+   "blurb": "Signals move one neighbour per tick, so a·b must be paid for: count b out in time, flip a's sign like a radio mixer, or carry both as angles and turn.",
+   "card": "style/cards/volume-products.svg",
+   "question": "Can a local network multiply without a jump in time?"
+  },
+  {
+   "path": "volume/universe.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "What does a tiny universe remember?",
+   "blurb": "Events born where neighbours meet. A ring of 8 forgets everything; a ring of 7 keeps all but one bit for ever. Change the law of existence and watch.",
+   "card": "style/cards/volume-universe.svg",
+   "question": "If existence needs a distinction, what persists?"
+  },
+  {
+   "path": "volume/transformers.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Remembering in a travelling wave",
+   "blurb": "How long ago becomes how far away. A strip of rings recalls what followed a returning token, like a transformer, until its points get too sparse.",
+   "card": "style/cards/volume-transformers.svg",
+   "question": "Can volumes do what transformers do?"
+  },
+  {
+   "path": "volume/growing.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A brain that grows",
+   "blurb": "A part learns while small, then grows new points. Carrying what it learned, only when it learned something, and then practising matches learning anew in a live bug.",
+   "card": "style/cards/volume-growing.svg",
+   "question": "How can a brain grow while it learns?"
+  },
+  {
+   "path": "volume/fringe-life.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Life in the fringes",
+   "blurb": "Plant a patch of cells. Their births and deaths bend the moiré bands that choose their neighbours.",
+   "card": "style/cards/volume-fringe-life.svg",
+   "question": "Can cells change their own neighbourhood?"
+  },
+  {
+   "path": "volume/inheritance.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Two speeds of forgetting",
+   "blurb": "Give a rolling larva a dim light. Switch to darkness and watch which cells hold on to the change.",
+   "card": "style/cards/volume-inheritance.svg",
+   "question": "Which cells benefit from forgetting?"
+  },
+  {
+   "path": "volume/habitats.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "The reach of a sense",
+   "blurb": "Touch a freshwater polyp or turn the light around a rolling marine larva. Follow the signal through twelve cells.",
+   "card": "style/cards/volume-habitats.svg",
+   "question": "How far does a signal need to travel?"
+  },
+  {
+   "path": "volume/feeding.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "A meal on the current",
+   "blurb": "Send a bead of food downstream. How long can a soft ring keep it against its skin?",
+   "card": "style/cards/volume-feeding.svg",
+   "question": "Does a meal require movement?"
+  },
+  {
+   "path": "volume/tide.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "The quiet tide pool",
+   "blurb": "Press a soft ring, alter the current and let the longest survivors breed.",
+   "card": "style/cards/volume-tide.svg",
+   "question": "What survives when movement costs energy?"
+  },
+  {
+   "path": "volume/bodies.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Five little nervous systems",
+   "blurb": "Tap a swimmer, move a lamp or feed a worm. Watch the grown cells answer.",
+   "card": "style/cards/volume-bodies.svg",
+   "question": "Can a single seed grow a circuit that steers a body?"
+  },
+  {
+   "path": "volume/development-lab.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A second nose",
+   "blurb": "Grow two feelers as you drift. Can a new organ remember the taste of the first berry?",
+   "card": "style/cards/volume-development-lab.svg",
+   "question": "Can a new organ inherit a taste?"
+  },
+  {
+   "path": "volume/organ-lab.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Change an organ mid-stride",
+   "blurb": "Swap a forager’s pulse organ. Does it still reach the fruit if you leave its memory behind?",
+   "card": "style/cards/volume-organ-lab.svg",
+   "question": "Can a pulse survive a change of organ?"
+  },
+  {
+   "path": "volume/genome.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Grow a pulse",
+   "blurb": "Ask for a beat and watch a chain fold into a clock. Open the tip to catch the pulse.",
+   "card": "style/cards/volume-genome.svg",
+   "question": "Can a short loop keep a long beat?"
+  },
+  {
+   "path": "volume/relations.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "The hidden crossing",
+   "blurb": "Two twists bring you home. Can you tell them from a straight path by flipping the signal halfway?",
+   "card": "style/cards/volume-relations.svg",
+   "question": "Can an edit uncover two hidden crossings?"
+  },
+  {
+   "path": "volume/vernier.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A spark that moves its own door",
+   "blurb": "Two rings touch where two points line up. Each meeting slips the rings, and the slip sets the beat.",
+   "card": "style/cards/volume-vernier.svg",
+   "question": "Can a signal move the wiring that carries it?"
+  },
+  {
+   "path": "graft/",
+   "level": "volume",
+   "rank": "card",
+   "title": "Two rings teach a language model a beat",
+   "blurb": "An organ of 20 cells tells a frozen language model where to look back. The model keeps the beat and finds the word itself.",
+   "card": "style/cards/graft.svg",
+   "question": "Can a genome's skill be grafted onto a language model without training it?"
+  },
+  {
+   "path": "volume/learnbeat.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A clock that learns your beat",
+   "blurb": "Tap twice. Two rings hear the gap once, move their own contacts, and keep your beat after you stop.",
+   "card": "style/cards/volume-learnbeat.svg",
+   "question": "Can a circuit change its own wiring to learn a rhythm?"
+  },
+  {
+   "path": "volume/checkerboard.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A clock on a checkerboard",
+   "blurb": "A spark on a grid changes colour at every step, so a grown clock can only keep even beats. One slow link fixes it.",
+   "card": "style/cards/volume-checkerboard.svg",
+   "question": "Why can't a grown clock keep an odd beat?"
+  },
+  {
+   "path": "volume/couriers.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Two couriers",
+   "blurb": "Move the food. Watch two cells spend their last messages on a swimming stroke.",
+   "card": "style/cards/volume-couriers.svg",
+   "question": "Can cells choose which instructions to send?"
+  },
+  {
+   "path": "volume/reread.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A sentence takes root",
+   "blurb": "Give a crawler two instructions. Watch its nerves grow, then see what a tiny writer forgets.",
+   "card": "style/cards/volume-reread.svg",
+   "question": "Can two brains move alike and still need different memories?"
+  },
+  {
+   "path": "volume/colonies.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "The dividing ear",
+   "blurb": "Grow copies of a cluster. Send the same two flashes and change the question one cell answers.",
+   "card": "style/cards/volume-colonies.svg",
+   "question": "Can a message change how a cell listens?"
+  },
+  {
+   "path": "volume/seams.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "How seams work",
+   "blurb": "Twist one join of a trained loop and it computes something else. No retraining.",
+   "card": "style/cards/volume-seams.svg",
+   "question": "Can a twist change what a loop computes?"
+  },
+  {
+   "path": "volume/",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Volume viewer",
+   "blurb": "Points, not wires: neurons placed by training, hearing their neighbours through one distance curve.",
+   "card": "style/cards/volume.svg",
+   "question": "What does a trained volume look like?"
+  },
+  {
+   "path": "volume/moire.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "The listening tree",
+   "blurb": "Move a firefly among 128 leaves. Two rhythms scan the rim and find it.",
+   "card": "style/cards/volume-moire.svg",
+   "question": "Can two rhythms find a firefly?"
+  },
+  {
+   "path": "volume/router.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A tree that routes",
+   "blurb": "Signals choose their way down a curved tree.",
+   "card": "style/cards/volume-router.svg",
+   "question": "Can a curved tree route signals?"
+  },
+  {
+   "path": "volume/comparison.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Comparing",
+   "blurb": "Greater than, equal to, and a chain of local swaps.",
+   "image": "volume/comparison-sockets.png",
+   "question": "Can local swaps compare and sort?"
+  },
+  {
+   "path": "density/",
+   "level": "volume",
+   "rank": "card",
+   "title": "Parts as fields",
+   "blurb": "Why parts broke when thinned out, and how smooth fields of points fixed it.",
+   "card": "style/cards/density.svg",
+   "question": "Why did parts fail when thinned, and what fixed it?"
+  },
+  {
+   "path": "method/",
+   "level": "method",
+   "rank": "feature",
+   "title": "The method",
+   "blurb": "How it works: one shared local rule, shape that computes, small schools, parts joined at ports.",
+   "card": "style/cards/method.svg"
+  },
+  {
+   "path": "schools/",
+   "level": "method",
+   "rank": "feature",
+   "title": "Schools that compound",
+   "blurb": "How a small skill is taught alone, tested in a body, and kept on the shelf.",
+   "card": "style/cards/schools.svg"
+  },
+  {
+   "path": "journal/",
+   "level": "method",
+   "rank": "card",
+   "title": "Journal",
+   "blurb": "Day by day: what worked, what failed and taught us something, and how many runs it rests on.",
+   "card": "style/cards/journal.svg"
+  },
+  {
+   "path": "timeline/",
+   "level": "method",
+   "rank": "card",
+   "title": "The painted cave",
+   "blurb": "Guide a moth across seven drawings. Choose a day to try the experiment behind it.",
+   "card": "style/cards/cave.svg"
+  },
+  {
+   "path": "notes/",
+   "level": "method",
+   "rank": "card",
+   "title": "Field notes",
+   "blurb": "The whole story as chapters, from the first experiments to walking, flying and rolling bugs.",
+   "card": "style/cards/notes.svg"
+  },
+  {
+   "path": "toys/",
+   "level": "method",
+   "rank": "card",
+   "title": "How the toys are fed",
+   "blurb": "Toy brains are compiled from the shelf and rebuilt on every change, so the toys run the current research.",
+   "card": "style/cards/toys.svg"
+  },
+  {
+   "path": "transplant/",
+   "level": "method",
+   "rank": "card",
+   "title": "Which box will it open?",
+   "blurb": "Move one reader between two language models. Cover a bit and predict whether it asks or guesses.",
+   "card": "style/cards/transplant.svg",
+   "question": "Does the same wiring survive in another model?"
+  },
+  {
+   "path": "hive/",
+   "level": "method",
+   "rank": "card",
+   "title": "What did the reader hear?",
+   "blurb": "Small language models routing questions to each other: swap two examples and see the answer flip.",
+   "card": "style/cards/hive.svg",
+   "question": "Do small language models really read the examples?"
+  },
+  {
+   "path": "workflow/",
+   "level": "method",
+   "rank": "card",
+   "title": "Does the workflow follow its own rules?",
+   "blurb": "Agents as the points of a volume: rules hold where they sit at the act, and every agent now reads everything.",
+   "card": "style/cards/workflow.svg",
+   "question": "Is the workflow a summing part?"
+  },
+  {
+   "path": "calib/",
+   "level": "method",
+   "rank": "card",
+   "title": "The sleep probe",
+   "blurb": "Recalibrating frozen parts without retraining: a part listens to itself and sets one gain.",
+   "card": "style/cards/calib.svg",
+   "question": "Can a part recalibrate itself while it sleeps?"
+  },
+  {
+   "path": "fly/rhythm-lab.html",
+   "level": "method",
+   "rank": "card",
+   "title": "The rhythm lab",
+   "blurb": "Recorded replies of the fly to a familiar lamp and a stranger, side by side.",
+   "card": "style/cards/fly-rhythm-lab.svg"
+  },
+  {
+   "path": "godot-fly/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Godot fly",
+   "blurb": "The compiled fly controller running in a game engine.",
+   "card": "style/cards/godot-fly.svg"
+  },
+  {
+   "path": "arena/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Evolution arena",
+   "blurb": "Bugs compete for food and evolution picks which trained parts fill each slot.",
+   "card": "style/cards/arena.svg"
+  },
+  {
+   "path": "terrain/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Terrain arena",
+   "blurb": "A valley with a river and bridges; an eye made of shelf parts keeps bugs out of the water.",
+   "card": "style/cards/terrain.svg"
+  },
+  {
+   "path": "zeta/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Zeta functions",
+   "blurb": "An idea tested honestly: counting the shelf like primes. Mostly negative.",
+   "card": "style/cards/zeta.svg"
+  },
+  {
+   "path": "vivarium/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Vivarium",
+   "blurb": "A floating island grown from a seed. Dropped direction, kept as a sketch.",
+   "card": "style/cards/vivarium.svg"
+  },
+  {
+   "path": "bolt/duet.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Two shells"
+  },
+  {
+   "path": "bolt/habit.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "A change underfoot"
+  },
+  {
+   "path": "bolt/light-loop.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "A room remembered"
+  },
+  {
+   "path": "bolt/light.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Light and direction"
+  },
+  {
+   "path": "bolt/listen-twice.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Listen twice"
+  },
+  {
+   "path": "bolt/moving-eye.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "The moving eye"
+  },
+  {
+   "path": "bolt/place-memory.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Place memory"
+  },
+  {
+   "path": "bolt/recall.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Memory arena"
+  },
+  {
+   "path": "bolt/senses.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Senses"
+  },
+  {
+   "path": "sphero/impacts.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Impact diagnostics"
+  },
+  {
+   "path": "biped/two-palms.html",
+   "rank": "sub",
+   "parent": "biped/",
+   "title": "Two hands in turn"
+  },
+  {
+   "path": "biped/third-lift.html",
+   "rank": "sub",
+   "parent": "biped/",
+   "title": "The third lift"
+  },
+  {
+   "path": "tentacle/lab.html",
+   "rank": "sub",
+   "parent": "tentacle/",
+   "title": "Tentacle lab"
+  },
+  {
+   "path": "tentacle/capsule-shear.html",
+   "rank": "sub",
+   "parent": "tentacle/",
+   "title": "Capsule shear"
+  },
+  {
+   "path": "catalog/table.html",
+   "rank": "sub",
+   "parent": "catalog/",
+   "title": "The periodic table (history)"
+  },
+  {
+   "path": "catalog/frankenstein/index.html",
+   "rank": "sub",
+   "parent": "catalog/",
+   "title": "Parts by capability"
+  },
+  {
+   "path": "volume/lattice.html",
+   "rank": "sub",
+   "parent": "volume/",
+   "title": "Early lattice volumes"
+  },
+  {
+   "path": "volume/passes.html",
+   "rank": "sub",
+   "parent": "volume/",
+   "title": "Clustering passes"
+  },
+  {
+   "path": "volume/rhythm.html",
+   "rank": "sub",
+   "parent": "volume/",
+   "title": "Three gaps in memory"
+  },
+  {
+   "path": "volume/branch.html",
+   "rank": "sub",
+   "parent": "volume/",
+   "title": "Which question next?"
+  },
+  {
+   "path": "vivarium/sketch.html",
+   "rank": "sub",
+   "parent": "vivarium/",
+   "title": "Vivarium sketch"
+  },
+  {
+   "path": "sphero/index.html",
+   "rank": "skip",
+   "why": "redirect"
+  },
+  {
+   "path": "volume/ribbon.html",
+   "rank": "skip",
+   "why": "redirect"
+  },
+  {
+   "path": "godot-fly/game.html",
+   "rank": "skip",
+   "why": "frame"
+  },
+  {
+   "path": "bend/results.html",
+   "rank": "skip",
+   "why": "fragment"
+  },
+  {
+   "path": "bend/template.html",
+   "rank": "skip",
+   "why": "template"
+  },
+  {
+   "path": "terrain/results_note.html",
+   "rank": "skip",
+   "why": "fragment"
+  },
+  {
+   "path": "autobrain/",
+   "level": "method",
+   "rank": "card",
+   "title": "A brain from a body",
+   "blurb": "Give a program a body's senses, actions and needs; it wires a brain from the project's lessons. The fish's matches the hand design line for line.",
+   "card": "style/cards/autobrain.svg",
+   "question": "Can the compiler design a brain from senses and actions?"
+  },
+  {
+   "path": "genome/",
+   "level": "method",
+   "rank": "card",
+   "title": "The genome language",
+   "blurb": "Every word a creature's genome may use, and a judge that flips each word and reads back what the brain became.",
+   "card": "style/cards/genome.svg",
+   "question": "When does a word belong in the genome?"
+  },
+  {
+   "path": "scavenger/",
+   "level": "method",
+   "rank": "card",
+   "title": "Which question splits the pair?",
+   "blurb": "Ask a hidden circuit for one reply. Grow a copy and put it to work choosing Scavenger’s next question.",
+   "card": "style/cards/scavenger.svg",
+   "question": "Can a circuit choose the question that reveals another circuit?"
+  },
+  {
+   "path": "symbiont/",
+   "level": "method",
+   "rank": "card",
+   "title": "Which pocket?",
+   "blurb": "Two beetles share a memory. Switch the beetle and try to repair the conversation.",
+   "card": "style/cards/symbiont.svg",
+   "question": "Can a memory move between hosts?"
+  }
+ ]
+}

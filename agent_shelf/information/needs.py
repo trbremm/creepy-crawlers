@@ -103,4 +103,3 @@ if __name__ == '__main__':
               results[seed]['four_corners'],results[seed]['full_sweep'],flush=True)
     data = dict(names=NAMES,profiles=PROFILES.tolist(),results=results,rows=rows)
     (HERE/('needs_sparse.json' if sparse else 'needs.json')).write_text(json.dumps(data,indent=None),encoding='utf8')
-

@@ -105,4 +105,3 @@ class BuilderTests(unittest.TestCase):
         recipe["imports"]["bench"] = {"source":"latch"}
         with self.assertRaisesRegex(ValueError,"Duplicate module"):
             builder.link(recipe)
-

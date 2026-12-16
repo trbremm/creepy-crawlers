@@ -69,4 +69,3 @@ for(const interval of [.02,.1]) for(const base of [251000,261000,271000]){
   console.error('finished',interval,base);
 }
 console.log(JSON.stringify({paths,trials},null,2));
-

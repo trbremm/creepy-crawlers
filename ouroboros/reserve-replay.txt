@@ -1,0 +1,34 @@
+tick site address guess reply credit income probes left pending
+(2, 10, 7, 0, 0, 1, 0, [], 1, [])
+(4, 10, 15, 0, 1, 1, 0, [(11, 1)], 0, [])
+(7, 10, 4, 1, 0, 0, 0, [], 0, [12])
+(8, 10, 9, 0, 1, 0, 0, [], 0, [12, 1, 13])
+(10, 10, 9, 1, 1, 0, 1, [(13, 1)], 0, [12, 1, 5])
+burst 64 batches x 256 visits
+earned {'queries': 1392, 'correct': 14811, 'income': 7262, 'first': 3827, 'first_correct': 2254, 'unknown': 8015, 'net': 5870}
+passive {'queries': 0, 'correct': 14304, 'income': 6755, 'first': 3827, 'first_correct': 1747, 'unknown': 8461, 'net': 6755}
+one {'queries': 691, 'correct': 14451, 'income': 6902, 'first': 3827, 'first_correct': 1894, 'unknown': 8024, 'net': 6211}
+two {'queries': 1276, 'correct': 14565, 'income': 7016, 'first': 3827, 'first_correct': 2008, 'unknown': 7689, 'net': 5740}
+unpruned {'queries': 1964, 'correct': 14921, 'income': 7372, 'first': 3827, 'first_correct': 2364, 'unknown': 7680, 'net': 5408}
+prepaid {'queries': 1392, 'correct': 14812, 'income': 7263, 'first': 3827, 'first_correct': 2255, 'unknown': 8020, 'net': 5871}
+shuffled {'queries': 723, 'correct': 14488, 'income': 6939, 'first': 3827, 'first_correct': 1931, 'unknown': 8069, 'net': 6216}
+pool {'queries': 1392, 'correct': 14897, 'income': 7348, 'first': 3827, 'first_correct': 2340, 'unknown': 8203, 'net': 5956}
+return {'queries': 1392, 'correct': 14905, 'income': 7356, 'first': 3827, 'first_correct': 2348, 'unknown': 8217, 'net': 5964}
+uniform 64 batches x 256 visits
+earned {'queries': 3554, 'correct': 12437, 'income': 4906, 'first': 9176, 'first_correct': 5229, 'unknown': 1365, 'net': 1352}
+passive {'queries': 0, 'correct': 11434, 'income': 3903, 'first': 9176, 'first_correct': 4226, 'unknown': 3112, 'net': 3903}
+one {'queries': 1017, 'correct': 11869, 'income': 4338, 'first': 9176, 'first_correct': 4661, 'unknown': 2796, 'net': 3321}
+two {'queries': 2000, 'correct': 12169, 'income': 4638, 'first': 9176, 'first_correct': 4961, 'unknown': 2465, 'net': 2638}
+unpruned {'queries': 4509, 'correct': 12871, 'income': 5340, 'first': 9176, 'first_correct': 5663, 'unknown': 1306, 'net': 831}
+prepaid {'queries': 3554, 'correct': 12615, 'income': 5084, 'first': 9176, 'first_correct': 5407, 'unknown': 1711, 'net': 1530}
+shuffled {'queries': 3081, 'correct': 12467, 'income': 4936, 'first': 9176, 'first_correct': 5259, 'unknown': 1948, 'net': 1855}
+pool {'queries': 3554, 'correct': 12673, 'income': 5142, 'first': 9176, 'first_correct': 5465, 'unknown': 1877, 'net': 1588}
+return {'queries': 3554, 'correct': 12652, 'income': 5121, 'first': 9176, 'first_correct': 5444, 'unknown': 1824, 'net': 1567}
+fresh (True, 'earned') {'queries': 1367, 'correct': 14825, 'income': 7370, 'first': 3826, 'first_correct': 2267, 'unknown': 8038, 'net': 6003}
+fresh (True, 'defer') {'queries': 945, 'correct': 14820, 'income': 7365, 'first': 3826, 'first_correct': 2262, 'unknown': 8451, 'net': 6420}
+fresh (True, 'one') {'queries': 668, 'correct': 14459, 'income': 7004, 'first': 3826, 'first_correct': 1901, 'unknown': 8045, 'net': 6336}
+fresh (True, 'deferOnce') {'queries': 255, 'correct': 14461, 'income': 7006, 'first': 3826, 'first_correct': 1903, 'unknown': 8456, 'net': 6751}
+fresh (False, 'earned') {'queries': 3538, 'correct': 12385, 'income': 4872, 'first': 9226, 'first_correct': 5227, 'unknown': 1314, 'net': 1334}
+fresh (False, 'defer') {'queries': 3526, 'correct': 12374, 'income': 4861, 'first': 9226, 'first_correct': 5216, 'unknown': 1309, 'net': 1335}
+fresh (False, 'one') {'queries': 1012, 'correct': 11791, 'income': 4278, 'first': 9226, 'first_correct': 4633, 'unknown': 2747, 'net': 3266}
+fresh (False, 'deferOnce') {'queries': 1012, 'correct': 11781, 'income': 4268, 'first': 9226, 'first_correct': 4623, 'unknown': 2737, 'net': 3256}

@@ -1,0 +1,61 @@
+{
+ "format": "body-card-overlay",
+ "version": 1,
+ "name": "fly",
+ "written_by": "blind writer (body card only)",
+ "moved_by": {
+  "halt": [
+   {"by": "phi0", "part": "x"},
+   {"by": "stroke", "part": "y", "through": "difference"}
+  ],
+  "tilt": [
+   {"by": "halt"}
+  ],
+  "r": [
+   {"by": "yaw"}
+  ],
+  "flow": [
+   {"by": "tilt"}
+  ],
+  "vz": [
+   {"by": "stroke", "through": "sum"}
+  ],
+  "eyeH": [
+   {"by": "r", "part": "y"},
+   {"by": "flow"}
+  ],
+  "eyeV": [
+   {"by": "tilt", "part": "y"},
+   {"by": "vz", "part": "y"},
+   {"by": "flow", "part": "x"}
+  ],
+  "loom": [
+   {"by": "eyeH"},
+   {"by": "eyeV"}
+  ]
+ },
+ "needs": [
+  {"what": "upright", "keep": "tilt", "at": [0, 0]},
+  {"what": "weight carried", "keep": "vz", "at": 0},
+  {"what": "fruit", "sensed_by": "eyeH", "also_sensed_by": ["eyeV"], "approach": true, "done_when": "loom"},
+  {"what": "soft landing", "keep": "flow", "at": [0, 0], "done_when": "loom"},
+  {"what": "floor and walls", "sensed_by": null, "approach": false}
+ ],
+ "cannot_say": [
+  {"what": "tilt moved by halt and flow moved by tilt are component-wise (x by x, y by y); `part` names only the part of the moved sense and `through` only all/sum/difference, so 'x of the mover moves x of this sense' is not writable. Same for eyeH: flow x moves its ahead/behind part and flow y its left/right part."},
+  {"what": "the haltere and yaw senses are rates set by a command against damping (0.05 s): a wing command moves the rate almost at once, the rate moves the angle, the angle moves the velocity (also damped), the velocity moves the fruit's bearing. The words give the chain but not that each link is an integration with its own time scale, nor the gains (roll 7357, pitch 1349, yaw 307 rad/s per unit; 2.45 m/s per unit tan tilt)."},
+  {"what": "signs: a larger right stroke gives positive roll rate, which is NEGATIVE halt y and tilt y; + phi0 is nose up, which is NEGATIVE halt x and tilt x. `moved_by` has no sign."},
+  {"what": "stroke sum moves vz only as lift minus weight: at 2.487 rad nothing moves, and the lift grows with the square of the amplitude. Lift is along the body's up axis, so tilt also takes from vz (cos tilt) and the stroke sum also feeds flow when tilted; written only as the nearest links (vz by stroke sum, flow by tilt)."},
+  {"what": "roll (tilt y) also turns the plane of eyeH and pitch turns eyeV's zero; the eyes ride the body, the arrow senses are in the heading frame. Only eyeV up/down by tilt is written; a fruit leaving a ring's 75 degree band by roll has no word."},
+  {"what": "yaw rate r turns the heading frame, so it rotates flow and tilt arrows as seen by the fly, and there is no heading sense on the card for r to move; r's only written effect is on eyeH left/right."},
+  {"what": "eyeH and eyeV are also moved by the fruit itself: it jumps elsewhere when eaten. That cause is neither a sense nor an action."},
+  {"what": "loom is two unrelated scalars (one per ring), not a direction: its first value is moved by eyeH and its second by eyeV, but `part` x/y means ahead/left, so the split is left out. Loom is the ring's mean brightness, i.e. nearness, which in truth is moved by the fly's velocity toward the fruit (flow, vz); written only through the rings."},
+  {"what": "the fruit is one target in 3-D seen by two rings together (left/right from eyeH, up/down from eyeV, ahead seen twice); `sensed_by` takes one sense, so also_sensed_by is carried over from the card."},
+  {"what": "arrival is a place and a speed: within 0.02 m and slower than 0.05 m/s. 'keep flow at [0,0]' should bind only as loom rises (a target speed that falls with nearness), and should include vz; the words have no 'at a value that depends on another sense' except tracking it one-to-one, and no threshold on done_when (loom about 0.96 at 2 cm)."},
+  {"what": "the needs conflict by physics and the words give only an order: moving to the fruit REQUIRES tilt off [0,0] (speed = 2.45 x tan tilt) and vz off 0 when the fruit is higher or lower. In truth 'upright' is a bound (crash beyond 80 degrees) with level as the rest state, and the approach should set the tilt and climb targets; `at: {need: ...}` cannot name an approach need's direction as a target."},
+  {"what": "halt (and r) should be held near zero as the fast path of staying upright; written only as tilt at [0,0], since halt is tilt's mover and a second keep would say the same thing twice. Whether r must be kept at 0 is not a stated need of the card."},
+  {"what": "floor and walls: touching the floor or leaving the room by 2 cm is a crash, and no sense reports floor, wall, height or position. No moved_by link and no keep can be written; height is the integral of vz with no sense for it."},
+  {"what": "optional gusts push the body (they move flow, vz) and are neither sense nor action."},
+  {"what": "timing: the body is unstable within a few ms (tick 1 ms, 2 physics steps per tick); nothing in these words says how soon a moved sense follows its mover."}
+ ]
+}

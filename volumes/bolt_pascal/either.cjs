@@ -55,4 +55,3 @@ try{
  }
 }finally{RollingBall.prototype.step=move;Pilot.prototype.step=step;}
 fs.writeFileSync(process.argv[2],JSON.stringify({cut,rows}),{flag:'wx'});
-

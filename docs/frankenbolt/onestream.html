@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One floor, two listeners · Frankenbolt</title>
+<style>
+#log{list-style:none;padding:0;margin:0;font-size:15.5px;min-height:118px}
+#log li{display:flex;gap:10px;margin-bottom:4px}#log b{min-width:58px}
+#tally{font-family:Georgia,serif;font-size:18px}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+  <p class="cc-kicker">Frankenbolt · simulated</p>
+  <h1 class="cc-title">One floor, two listeners</h1>
+  <p class="cc-lede">Somebody knocks a steady beat on the floor. You knock words on the same floor. The ball has one ear. Nobody tells it which knocks are yours.</p>
+
+  <div class="cc-toy">
+    <div class="cc-stage" id="stage"><canvas id="board" width="1800" height="1200" aria-label="The last eight seconds of knocks, what the ear is left with, the ring that forecasts the beat, and the rolling ball"></canvas></div>
+    <div class="cc-side">
+      <div class="cc-controls">
+        <div class="cc-row"><label>Say</label>
+          <button class="cc-btn" type="button" data-say="stop">stop</button><button class="cc-btn" type="button" data-say="here">here</button>
+          <button class="cc-btn" type="button" data-say="again">again</button><button class="cc-btn" type="button" data-say="me">me</button></div>
+        <div class="cc-row"><label><input type="checkbox" id="twice"> say it twice</label>
+          <label><input type="checkbox" id="lossy" checked> the ear loses 1 knock in 20</label></div>
+        <div class="cc-row"><label>Beat</label>
+          <span class="cc-seg" id="beat"><button class="cc-btn on" type="button" data-beat="8">1.6 s</button><button class="cc-btn" type="button" data-beat="12">2.4 s</button><button class="cc-btn" type="button" data-beat="0">none</button></span></div>
+        <div class="cc-row"><label for="ear">Ear</label>
+          <select id="ear">
+            <option value="forecastLong">Forecast the beat, then wait for silence</option>
+            <option value="softHitSure">The same, with a graded gain for the word's knocks</option>
+            <option value="soft100">A graded gain for everything</option>
+            <option value="forecast">Forecast the beat, short silence</option>
+            <option value="open">Any four of five knocks</option>
+            <option value="silence">Wait for silence, no forecast</option>
+            <option value="supplied">Somebody cuts the words out</option>
+          </select></div>
+        <div class="cc-row"><label>Speed</label>
+          <span class="cc-seg" id="speed"><button class="cc-btn on" type="button" data-speed="1">real time</button><button class="cc-btn" type="button" data-speed="4">fast</button></span>
+          <button class="cc-btn" type="button" id="pause">Pause</button></div>
+      </div>
+      <p id="tally" aria-live="polite">Say stop, then here.</p>
+      <ul id="log" aria-live="polite"></ul>
+      <p>Start with the first ear. Say <b>stop</b> and the ball should stop pushing. Say <b>here</b> and it rolls again. Then switch the beat while you talk, or pick <b>any four of five knocks</b> and watch a beat knock finish a word you never said.</p>
+      <div class="cc-note"><b>Honest note.</b> Nothing here is trained. The ear's contacts come from the four-word ear; the forecast, the silence rule and the beat reader are written by hand. The ear gets clean knock times with small damage, not a real sensor, and the ball's own pushes do not shake the floor. Numbers below are from 120 simulated worlds in 3 batches that were not used to design the ear.</div>
+      <details class="cc-more-text"><summary>How to read the board</summary>
+        <p>Time runs left to right and the right edge is now. The top row is the floor. Plain knots are the beat, warm ones are your words. The colour is for you: the ball hears only knocks. Green bands are the moments where the ring expects a beat knock. The second row is what the word ear is left with after it ignores those moments.</p>
+        <p>A word counts when at least four of its five knocks are there and nothing else is heard for 1.3 s before and after. That silence is the frame. On the raw floor it never comes, because the beat knocks inside every word. With the beat forecast away it does.</p>
+        <p>Below are the ring that keeps the beat and the ball. Stop cuts the pushes, here restores them. Again and me only show their names.</p>
+      </details>
+      <details class="cc-more-text"><summary>What it costs</summary>
+        <table class="cc-claims"><tr><th>Ear</th><th>Obeyed</th><th>Wrong command</th><th>Runs</th></tr>
+          <tr><td>Somebody cuts the words out</td><td>91.9%</td><td>0</td><td rowspan="5">1,014 sayings, 120 worlds, 3 batches</td></tr>
+          <tr><td>Wait for silence, no forecast</td><td class="bad">6.3%</td><td>0.4%</td></tr>
+          <tr><td>Any four of five knocks</td><td>46.1%</td><td class="bad">48.5%</td></tr>
+          <tr><td>Forecast the beat, short silence</td><td>68.1%</td><td>2.5%</td></tr>
+          <tr><td>Forecast the beat, then wait for silence</td><td>58.6%</td><td class="ok">0.1%</td></tr>
+          <tr><td>A graded gain for everything</td><td class="bad">31.7%</td><td>0</td><td rowspan="3">1,029 sayings, 120 other worlds, 3 batches</td></tr>
+          <tr><td>Forecast and silence, on those worlds</td><td>56.4%</td><td>0.1%</td></tr>
+          <tr><td>Graded gain for the word's knocks, silence kept by a gate</td><td>61.4%</td><td>0.3%</td></tr>
+          <tr><td>Forecast and silence, every word said twice</td><td>77.5%</td><td class="ok">0.3%</td><td>726 requests, 120 worlds</td></tr></table>
+        <p>The ball pays for sharing the floor with silence, not with wrong commands. It goes deaf for about six seconds after the beat changes, while the ring still expects the old beat. If the forecast were perfect it would obey 75.7%.</p>
+        <p>Turning the beat knocks down instead of off fails: each keeps a little weight, and two or three of them inside the silence break it. Weighing only the word's own knocks, and keeping the silence by a plain on-off rule, helps by five points.</p>
+        <p>Two earlier designs failed first. Letting an ignored moment stand in for a knock gave 27% wrong commands. A short silence let "stop, pause, stop" be heard as "again". <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/1931-one-knock-stream-results-a-forecast-beat-and-a.md">Read the entry</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/sphero/ONE_STREAM.md">Notes for builders</a></p>
+      </details>
+      <p><a href="./">Back to the growing clock</a> · <a href="ear.html">Grow the four-word ear</a></p>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script><script src="parts.js"></script><script src="live.js"></script>
+<script src="listening.js"></script><script src="onestream.js"></script><script src="floor.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body>
+</html>

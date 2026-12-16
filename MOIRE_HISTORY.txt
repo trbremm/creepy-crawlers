@@ -1,0 +1,367 @@
+THE INTELLECTUAL JOURNEY OF THE MOIRÉ AI RESEARCH PROJECT
+A summary of the ideas, hunches and inspirations, November to December 2026
+
+------------------------------------------------------------
+0. THE SEED
+------------------------------------------------------------
+
+It began with one stubborn intuition. Two regular patterns that are almost
+the same, laid over each other with a small twist, produce a big new
+pattern that neither has alone. Twisted sheets of graphene are the physical
+image behind it. The hunch was that this kind of emergence across scales
+could become a tool for machine learning or automation.
+
+The early hopes were:
+- Constructive overlap: stacked, slightly mismatched patterns might
+  supply the complexity a task needs, so it would not have to be learned
+  from scratch.
+- Whole-domain coverage: a pattern that spans the whole input lets every
+  unit "see" everything, which a local kernel cannot do.
+- Scale: the payoff might only show up at larger scale, the way physical
+  moiré depends on the twist angle.
+
+From the start there was a second commitment: test the idea honestly, with
+fair rivals and no special treatment for the favourite. In the end that
+commitment shaped the project as much as the idea did.
+
+
+------------------------------------------------------------
+1. MOIRÉ AS AN INGREDIENT, AND MOSTLY NO
+------------------------------------------------------------
+
+The first phase used moiré as a feature or encoding: moiré features in
+small learning tasks, genetic search over twist angles and scales,
+computer vision and segmentation, and golden-ratio stacks of dials.
+Again and again, plainer methods matched it or won: random features,
+ordinary multi-scale bases, wavelets.
+
+Many early "wins" turned out to be leaks: memorisation, an optimiser
+carrying state between runs, a capped parameter range, a periodic gate
+that leaked the answer, a mask shifted on only one lattice. That gave the
+project's first motto:
+
+  When moiré looks surprisingly good, look for a leak first.
+
+There was also self-criticism. The person behind the idea noticed they
+kept forcing an imagined solution into places it did not fit, or where
+something better already existed.
+
+
+------------------------------------------------------------
+2. THE FIRST SURVIVOR: A SELF-CORRECTING MULTI-SCALE STATE
+------------------------------------------------------------
+
+One result held up. A running quantity (a position, a count, elapsed
+time) is kept as the phases of several periodic "hands" of growing size,
+like an odometer or a clock. The value is read from the coarsest hand
+down, with the same small rule at every scale, and the reading is fed
+back to keep the noisy hands in step. In path integration and homing
+tests it beat LSTMs and linear integrators, and it stayed precise in
+worlds 16 times bigger than the one it was trained in.
+
+The deeper lessons were about where generalisation lives:
+- The readout rule generalises, not the hands. A learned readout given
+  exactly the same hands failed as soon as the world grew, because during
+  training it never saw the slow hands move. This reproduced in miniature
+  why rotary position embeddings fail beyond their training length.
+- Range comes from adding hands that are read by the same rule.
+- Feedback matters once the parts are noisy.
+- Evolution could not rediscover the rule. It found the coarse half but
+  not the refinement step, and on the way it kept memorising the training
+  world's scale. "What you reward decides what is found." Varying the
+  scales during training was the trick that pushed search toward
+  scale-free solutions.
+
+The honest framing was that this is close to how grid cells are thought
+to work (residue codes, nested coarse-to-fine decoding). It counts as a
+proven building block, not a discovery. Strictly, a x2 odometer is not even
+moiré. The surviving principle is broader: periodic codes at several
+scales, plus coarse-to-fine error correction.
+
+
+------------------------------------------------------------
+3. REFRAMING: MOIRÉ AS A MECHANISM, AND TIME OVER SPACE
+------------------------------------------------------------
+
+The idea changed from moiré as a source of complexity to moiré as a
+mechanism for carrying structure across scales:
+- upward, a tiny fine difference becomes a large, clean coarse pattern;
+- downward, nudging the coarse pattern makes a precise fine change;
+- taming, only the relationship between the two layers reaches the
+  coarse scale.
+
+This led to "moiré pooling", deliberate downsampling with reference
+gratings as an alternative to aliasing or blurring. Ideas from optics and
+signal processing came in: scattering transforms and wavelet phase
+harmonics.
+
+One pattern kept coming back, both in the experiments and in a side
+project with animated landscapes:
+
+  Periodic multi-scale structure helps with things that evolve or add up
+  over time, not with static data.
+
+The beat between close frequencies drifts smoothly and never jumps.
+Moiré's real strength is coherent change.
+
+
+------------------------------------------------------------
+4. A DETOUR INTO COGNITION: THE CLAP GAME
+------------------------------------------------------------
+
+An improvisation game became a model problem: a player searches for a
+hidden goal, and the only feedback is graded applause. People tend to fail
+by jumping to whole-goal hypotheses instead of following the feedback.
+
+What came out of it:
+- The "abstraction thermostat": go one level finer after a drop and one
+  level coarser after flat tries, jump to a whole new guess when lost,
+  and keep re-checking the audience. Re-checking ("stay with the
+  audience") was the strongest single effect in the study.
+- Moiré added only one thing here: dithering, swaying across a threshold
+  to recover intensity from yes/no feedback.
+- A new hypothesis: abstraction as energy saving. Over-hypothesising is
+  not just a bias. It is a cost trade-off, because a guessed whole goal is
+  cheap to think and replaces expensive trial and error. Simulations
+  showed guessing pays as soon as the audience is even slightly
+  predictable. The real error is not abstraction but holding on to it.
+  The same thermostat works one level up: let feedback decide how far to
+  trust your abstractions.
+- LLM players became subjects too. They searched carefully, learned the
+  audience on their own, and told confident stories that were partly
+  wrong but still useful.
+- A methodological lesson: ablate the rivals as well as the hero. Weak
+  rival design can manufacture wins.
+
+Further side tests showed that clever coverage patterns lose to plain
+independent randomness plus a good prior. Knowing where goals tend to be
+is worth more than any exploration pattern.
+
+
+------------------------------------------------------------
+5. THE NORTH STAR: BANDWIDTH
+------------------------------------------------------------
+
+A "philosopher's stone" was named: encode more on the same network, as if
+increasing its bandwidth. The hard limit was accepted first. A network
+cannot store more than its parameters allow, so any success means using
+capacity that would otherwise sit idle, not raising the ceiling.
+
+Inspirations:
+- Structured illumination microscopy, where a striped pattern shifts
+  detail beyond the lens's limit into its passband. This is a literal
+  bandwidth gain from moiré.
+- Superposition in neural networks: many features in few neurons, as
+  slightly overlapping directions.
+- Many models in one set of weights, and multiplexed inputs.
+
+The common mechanism is modulate, share the channel, demodulate. A
+related experiment on stitching separately trained networks gave a sharp
+methodological insight: moiré appears when representations are
+multiplied. Subtractive comparisons (stitching, CKA, Procrustes) are blind
+to beats by construction.
+
+Close-ratio ("vernier") hands then gave a sobering, clarifying result.
+Counted honestly, moiré relocates cost rather than reducing it. Fewer
+stored variables, but more readout. Range has to be paid for somewhere.
+
+
+------------------------------------------------------------
+6. VOLUMES: NETWORKS WITH SPACE INSTEAD OF LAYERS
+------------------------------------------------------------
+
+A new line of thought: neurons living in a volume, connected to their
+spatial neighbours, with depth but no layers. The hope was that tools at
+different scales would emerge as patches.
+
+- Pruning by activity patches made modules, but they were location
+  columns ("where"), not shape tools ("what"). Co-activity reflects
+  position before function.
+- Alternating growth and pruning ("hyper-connecting") helped slightly
+  when the cut was by strength. A modularity imposed from co-activity
+  fought against accuracy.
+- The most important lesson of this line was one shared local rule
+  across space. A volume that runs Game of Life exactly, addition that
+  carries to much longer numbers, and time laid out as space on a
+  conveyor all generalise where untied or global models memorise. It is
+  the same lesson as the odometer: the same rule at every place, like
+  the same rule at every scale.
+
+
+------------------------------------------------------------
+7. BUILDING CREATURES: SKILLS, SCHOOLS, MEMORY, BODIES
+------------------------------------------------------------
+
+The research turned toward artificial creatures and a design philosophy
+of building a brain like a circuit board, from small parts that are
+trained in isolation and then joined.
+
+- Skill schools: seek, avoid, flee, trail, listen, warm, and more,
+  each learned in isolation and transplanted onto different legs. The
+  recipe: teach the body what its drives mean, then teach a lobe to use
+  them.
+- Composition needs attention. Blending commands interferes, switching
+  works, and the whole was not automatically better than its best part.
+- Memory schools: memory was never the obstacle. Coarse rewards were. A
+  lobe that learned "learn it on the first try, reuse it" in a school
+  with no walls worked when transplanted into a world with walls.
+- Brain-inspired questions tested as engineering: two mirror hemispheres,
+  crossed against uncrossed wiring, a link between the halves, a "brain
+  stem" hub, tiring units, a dopamine-like surprise signal. Predictions
+  were written down before each run.
+- Insect-inspired learning in the moment: a mushroom-body rule for
+  one-shot learning. A deep lesson came from it: avoidance seals itself.
+  The cure is forgetting plus a little curiosity, because a fading bad
+  memory deserves to be tried again.
+- Energy costs applied after a skill exists trim it without harm, while
+  the same pressure from the start prevents learning. Timing of
+  pressures matters.
+
+
+------------------------------------------------------------
+8. SCHOOLS FOR THE FUNDAMENTALS OF COGNITION
+------------------------------------------------------------
+
+The idea: schools for the basic operations of thought, such as
+interpolate, extrapolate, link actions to feedback in time, accumulate,
+compare, expect.
+
+- "Which flashes did my pokes cause?" Lattice timers (the odometer
+  again) and a tape volume with one shared rule generalised to delays
+  never practised, while plain recurrent networks learned only the
+  practised rhythms.
+- Emergent Fourier: a free memory asked to cover a wide range of delays
+  grew slowly fading waves with spread periods by itself. This is the
+  shape of the lattice hands, found without being given.
+- Relative coordinates carry anywhere, and absolute ones fail outside the
+  box they learned in.
+- Doppler, bats, and a log-pitch cochlea: the axis with a shared rule
+  handles the shift. The moiré offset of the sensors added nothing.
+- A neural conveyor regenerates its signal through saturation, like
+  nodes of Ranvier rebuilding a nerve pulse.
+
+
+------------------------------------------------------------
+9. GEOMETRY SELECTS THE COMPUTATION
+------------------------------------------------------------
+
+This was the turn the project itself treated as a breakthrough. In a
+point-cloud volume where the "wiring" is only distance, the shape of the
+volume chooses the arithmetic:
+- close it into a loop and it learns end-around-carry addition;
+- put one seam (a half-turn, a Möbius twist) in the loop and it learns
+  the other arithmetic, the carry re-entering turned over;
+- once trained, seams become placeable parts. Move them, add them,
+  remove them, and the volume computes accordingly, with no retraining.
+
+From this came a principle: build volumes whose shape shares the
+problem's intrinsic pattern, and trust visual intuition.
+- A shape scales when every neighbourhood stays the same as it grows.
+  Topology, marks at single places, and curvature built into distances
+  survive growth. Bending in space does not.
+- Trees in the hyperbolic plane computed AND/OR logic far beyond their
+  training depth, where flat trees collapsed.
+- A sphere focuses a wave onto the opposite point, and finds the circle
+  halfway between two directions.
+- Untested ideas waiting: the saddle as the shape of XOR or
+  multiplication, mixed curvature.
+
+
+------------------------------------------------------------
+10. EMBODIMENT FROM TOUCH: THE TENTACLE
+------------------------------------------------------------
+
+A soft arm, one shared cell per segment, no eye, no clock, no teacher.
+The guiding thought: teach the objective, not the strategy. "The hook is
+a strategy for later." Reward contact time and the arm learns to push.
+Mirror the same cell and give it suckers and it pulls. Surround the
+object with a touch-through layer and wrapping appears. A wrap already
+is a grab. A target teaches it to deliver and let go. Each lesson builds
+on the cells of the one before.
+
+
+------------------------------------------------------------
+11. TOWARD INTEGRATION: AN IMPRECISE TURING MACHINE
+------------------------------------------------------------
+
+The next horizon is a small Turing machine assembled from the project's
+own parts: seamed-loop memory as tape, tree logic as controller, a
+standard port as joint, and a new part, a moving head. It is not meant
+to prove universality. It is an integration test, and a celebration of
+imprecision:
+- an error rate per step becomes a component's datasheet number;
+- noise in a controller can be useful exploration;
+- error correction (voting copies) becomes a measurable design tool;
+- a brain built like a circuit board must make reliable behaviour from
+  unreliable parts anyway.
+
+
+------------------------------------------------------------
+12. RECURRING THREADS
+------------------------------------------------------------
+
+Ideas that kept returning in different clothes:
+- Same rule at every scale, same rule at every place. This is where
+  generalisation and extrapolation come from.
+- Range is paid for somewhere. Structure relocates cost; it rarely
+  removes it.
+- Time and accumulation, not static data, is where periodic multi-scale
+  structure earns its keep.
+- Multiply, don't subtract, to see a beat.
+- Let feedback set the level, whether step size, trust in a guess, or
+  confidence in a memory. The failure is not abstraction but failing to
+  re-check it.
+- Forgetting plus curiosity beats perfect memory in a changing world.
+- What you reward decides what is found. Learners memorise the scale of
+  their training world unless that scale is varied.
+- Train parts in isolation, then join them. Pressures applied after a
+  skill exists shape it. Pressures applied too early prevent it.
+- Shape as computation: topology and curvature as the program.
+
+
+------------------------------------------------------------
+13. INSPIRATIONS DRAWN ON
+------------------------------------------------------------
+
+Physics and optics: twisted graphene, moiré and vernier scales,
+structured illumination microscopy, interference, the Möbius strip,
+hyperbolic and spherical geometry.
+
+Neuroscience and biology: grid cells and their residue codes, nested
+coarse-to-fine decoding, brain rhythms and the gap between their
+scales, hemispheres and crossed wiring, commissures, dopamine as
+prediction error, the insect mushroom body, nodes of Ranvier, bat
+Doppler compensation, insect bodies and gaits, octopus arms.
+
+Mathematics and computing: odometers, mixed-radix and residue (Chinese
+remainder) codes, end-around-carry adders, quasi-random sequences,
+Game of Life and cellular automata, the Neural GPU, Turing machines.
+
+Machine learning: rotary and sinusoidal position embeddings and their
+length-extrapolation failure, superposition, multiplexing many models
+into one set of weights, scattering transforms, alias-free networks,
+sparse training (RigL), grokking as wave multiplication, the number and
+calendar circles found inside language models.
+
+Cognitive science: bounded rationality and resource-rational analysis,
+the free-energy principle, the value of information, improvisation and
+the audience as a teacher.
+
+Philosophy (side conversations): determinism, computation as
+fundamental, measurement, locality and Bell's theorem, halting and
+entropy.
+
+
+------------------------------------------------------------
+14. THE ARC IN ONE PARAGRAPH
+------------------------------------------------------------
+
+The journey started with the hope that moiré would be a magic ingredient
+and moved, by honest testing, to a more precise and more interesting
+view. Moiré itself rarely won. The principles it pointed toward kept
+winning: periodic codes across scales, coarse-to-fine reading with one
+shared rule, structure that carries over time, and geometry that decides
+what a system can compute. The original question, "can emergent
+multi-scale patterns become a tool?", grew into "can shape, scale and
+shared local rules be used as a design language for building minds from
+small, imperfect, composable parts?"

@@ -1,0 +1,2119 @@
+{
+  "rules": [
+    "always",
+    "never",
+    "midpoint",
+    "scan32"
+  ],
+  "stepsPerDeck": 2804,
+  "early": {
+    "gene": {
+      "fn": "0110",
+      "cols": [
+        1,
+        2,
+        3
+      ]
+    },
+    "threshold": 236967419,
+    "rows": [
+      {
+        "seed": 38,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 158587142.34088522,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 208,
+        "seen": 32
+      },
+      {
+        "seed": 38,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 211731665.3308099,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 199,
+        "seen": 32
+      },
+      {
+        "seed": 38,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "loss": 217299307.1406935,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 141,
+        "seen": 19
+      },
+      {
+        "seed": 38,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 200233308.8331744,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 201,
+        "seen": 32
+      },
+      {
+        "seed": 39,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 217511874.08533034,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 154,
+        "seen": 32
+      },
+      {
+        "seed": 39,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 265941217.31662592,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 179,
+        "seen": 32
+      },
+      {
+        "seed": 39,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 290918012.0557021,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 159,
+        "seen": 32
+      },
+      {
+        "seed": 39,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 280757187.79985,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 151,
+        "seen": 32
+      },
+      {
+        "seed": 40,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 226734723.90400004,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 178,
+        "seen": 32
+      },
+      {
+        "seed": 40,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 268911893.91094553,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 66,
+        "seen": 4
+      },
+      {
+        "seed": 40,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 259750401.22848842,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 169,
+        "seen": 32
+      },
+      {
+        "seed": 40,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 268292409.5240555,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 174,
+        "seen": 32
+      },
+      {
+        "seed": 41,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 192797335.27040583,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 169,
+        "seen": 32
+      },
+      {
+        "seed": 41,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 237744984.75376025,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 174,
+        "seen": 32
+      },
+      {
+        "seed": 41,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 246513442.9254505,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 166,
+        "seen": 32
+      },
+      {
+        "seed": 41,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 238007659.31969103,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 169,
+        "seen": 30
+      },
+      {
+        "seed": 42,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 245505888.58502352,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 191,
+        "seen": 32
+      },
+      {
+        "seed": 42,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 287554554.6018265,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 42,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 294450351.96834064,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 186,
+        "seen": 32
+      },
+      {
+        "seed": 42,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 288271455.99405175,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 101,
+        "seen": 11
+      },
+      {
+        "seed": 43,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 194338667.98262906,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 197,
+        "seen": 32
+      },
+      {
+        "seed": 43,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 250090627.06106102,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 174,
+        "seen": 32
+      },
+      {
+        "seed": 43,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 260622471.0962167,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 166,
+        "seen": 32
+      },
+      {
+        "seed": 43,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 254253424.58327138,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 186,
+        "seen": 32
+      },
+      {
+        "seed": 44,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 193716457.48790097,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 176,
+        "seen": 32
+      },
+      {
+        "seed": 44,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 234740197.2267868,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 194,
+        "seen": 32
+      },
+      {
+        "seed": 44,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 233121014.469022,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 184,
+        "seen": 32
+      },
+      {
+        "seed": 44,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 241895768.27707052,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 179,
+        "seen": 32
+      },
+      {
+        "seed": 45,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 224040478.43675366,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 184,
+        "seen": 32
+      },
+      {
+        "seed": 45,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 257311705.176384,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 171,
+        "seen": 32
+      },
+      {
+        "seed": 45,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 252844358.53002098,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 186,
+        "seen": 32
+      },
+      {
+        "seed": 45,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 255720336.27349898,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 135,
+        "seen": 23
+      },
+      {
+        "seed": 46,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 184251995.71212623,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 214,
+        "seen": 32
+      },
+      {
+        "seed": 46,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 249067605.3984882,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 216,
+        "seen": 32
+      },
+      {
+        "seed": 46,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 257440855.68266934,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 197,
+        "seen": 24
+      },
+      {
+        "seed": 46,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 248004822.45993635,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 218,
+        "seen": 32
+      },
+      {
+        "seed": 47,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 231807715.37746313,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 47,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 303076579.5507246,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 47,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 305091159.4509115,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 47,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 304642619.19257987,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 184,
+        "seen": 32
+      },
+      {
+        "seed": 48,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 222858519.9246377,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 194,
+        "seen": 32
+      },
+      {
+        "seed": 48,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 274742725.5494696,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 48,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 261997648.12920442,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 194,
+        "seen": 32
+      },
+      {
+        "seed": 48,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 272001483.8111627,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 194,
+        "seen": 32
+      },
+      {
+        "seed": 49,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 227460944.53880012,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 191,
+        "seen": 32
+      },
+      {
+        "seed": 49,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 296968532.8506241,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 186,
+        "seen": 32
+      },
+      {
+        "seed": 49,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 285549258.766282,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 194,
+        "seen": 32
+      },
+      {
+        "seed": 49,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 291680901.4651706,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 162,
+        "seen": 24
+      }
+    ],
+    "costs": {
+      "fitCost": 1624848,
+      "gateCost": 3696,
+      "scanCost": 8516,
+      "seen": 1447
+    }
+  },
+  "fresh": {
+    "gene": {
+      "fn": "0110",
+      "cols": [
+        1,
+        2,
+        3
+      ]
+    },
+    "threshold": 236967419,
+    "rows": [
+      {
+        "seed": 86,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 192390261.4168041,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 156,
+        "seen": 32
+      },
+      {
+        "seed": 86,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "loss": 224996698.4152924,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 186,
+        "seen": 31
+      },
+      {
+        "seed": 86,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 234687739.63965032,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 166,
+        "seen": 32
+      },
+      {
+        "seed": 86,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 240524831.31825197,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 80,
+        "seen": 13
+      },
+      {
+        "seed": 87,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 207277405.86765283,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 204,
+        "seen": 32
+      },
+      {
+        "seed": 87,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 259025818.0292783,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 194,
+        "seen": 32
+      },
+      {
+        "seed": 87,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 256510185.8108217,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 186,
+        "seen": 32
+      },
+      {
+        "seed": 87,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 268303648.0261424,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 204,
+        "seen": 32
+      },
+      {
+        "seed": 88,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 214474383.0310086,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 88,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 277834141.49651366,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 171,
+        "seen": 32
+      },
+      {
+        "seed": 88,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 285340056.0840642,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 184,
+        "seen": 32
+      },
+      {
+        "seed": 88,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 289668820.42651117,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 89,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 232565408.5861456,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 239,
+        "seen": 32
+      },
+      {
+        "seed": 89,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 273942493.1207551,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 205,
+        "seen": 23
+      },
+      {
+        "seed": 89,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 271123989.1581471,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 214,
+        "seen": 25
+      },
+      {
+        "seed": 89,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 272026017.73811144,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 186,
+        "seen": 19
+      },
+      {
+        "seed": 90,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 203338650.67150334,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 171,
+        "seen": 32
+      },
+      {
+        "seed": 90,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 262722619.57821643,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 102,
+        "seen": 14
+      },
+      {
+        "seed": 90,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 267728102.03074685,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 184,
+        "seen": 32
+      },
+      {
+        "seed": 90,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 256444334.37610418,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 171,
+        "seen": 32
+      },
+      {
+        "seed": 91,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 200044920.33309132,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 223,
+        "seen": 32
+      },
+      {
+        "seed": 91,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 247948492.34618163,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 208,
+        "seen": 32
+      },
+      {
+        "seed": 91,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 242130865.92116776,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 206,
+        "seen": 32
+      },
+      {
+        "seed": 91,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 244743797.94205385,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 216,
+        "seen": 32
+      },
+      {
+        "seed": 92,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 203184494.8684451,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 224,
+        "seen": 32
+      },
+      {
+        "seed": 92,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 265208228.7903844,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 148,
+        "seen": 22
+      },
+      {
+        "seed": 92,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 263033112.47327328,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 224,
+        "seen": 32
+      },
+      {
+        "seed": 92,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 261131466.11427975,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 224,
+        "seen": 32
+      },
+      {
+        "seed": 93,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 182219142.17237762,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 214,
+        "seen": 32
+      },
+      {
+        "seed": 93,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 243474714.7491439,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 93,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 239694708.27373433,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 209,
+        "seen": 32
+      },
+      {
+        "seed": 93,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 236588306.59352192,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 211,
+        "seen": 32
+      },
+      {
+        "seed": 94,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 236030230.16593736,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 181,
+        "seen": 32
+      },
+      {
+        "seed": 94,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 289579265.0868008,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 133,
+        "seen": 17
+      },
+      {
+        "seed": 94,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 288605383.1706723,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 189,
+        "seen": 32
+      },
+      {
+        "seed": 94,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 285296170.2041982,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 184,
+        "seen": 32
+      },
+      {
+        "seed": 95,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 209775833.70687738,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 198,
+        "seen": 32
+      },
+      {
+        "seed": 95,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 267723791.2812245,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 193,
+        "seen": 32
+      },
+      {
+        "seed": 95,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 269555753.5907336,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 189,
+        "seen": 32
+      },
+      {
+        "seed": 95,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 267443693.44697902,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 194,
+        "seen": 32
+      },
+      {
+        "seed": 96,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 234190954.24179363,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 224,
+        "seen": 32
+      },
+      {
+        "seed": 96,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 306606565.4620139,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 231,
+        "seen": 32
+      },
+      {
+        "seed": 96,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 308531675.62398565,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 224,
+        "seen": 32
+      },
+      {
+        "seed": 96,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "loss": 302262796.9968274,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 228,
+        "seen": 32
+      },
+      {
+        "seed": 97,
+        "swap": 0,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "loss": 201834358.32688785,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 234,
+        "seen": 32
+      },
+      {
+        "seed": 97,
+        "swap": 1,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 258582790.3507018,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 234,
+        "seen": 32
+      },
+      {
+        "seed": 97,
+        "swap": 2,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 249793491.4693563,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 265,
+        "seen": 32
+      },
+      {
+        "seed": 97,
+        "swap": 3,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "loss": 251367044.48171332,
+        "fitCost": 33851,
+        "gateCost": 77,
+        "scanCost": 234,
+        "seen": 32
+      }
+    ],
+    "costs": {
+      "fitCost": 1624848,
+      "gateCost": 3696,
+      "scanCost": 9388,
+      "seen": 1444
+    }
+  },
+  "plans": [
+    {
+      "file": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "00",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "00",
+          "01"
+        ],
+        "guesses": [
+          0,
+          null,
+          null,
+          null
+        ]
+      },
+      "informative": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "00",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "00",
+          "01"
+        ],
+        "guesses": [
+          0,
+          null,
+          null,
+          null
+        ]
+      },
+      "librarian": {
+        "pair": [
+          0,
+          2
+        ],
+        "key": [
+          "11",
+          "00",
+          "00",
+          "01"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "00",
+          "00"
+        ],
+        "guesses": [
+          0,
+          null,
+          null,
+          null
+        ]
+      },
+      "fixed": {
+        "pair": [
+          2,
+          7
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "10"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          0,
+          1,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "file": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          0,
+          1,
+          null,
+          1
+        ]
+      },
+      "informative": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          0,
+          1,
+          null,
+          1
+        ]
+      },
+      "librarian": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          0,
+          1,
+          null,
+          1
+        ]
+      },
+      "fixed": {
+        "pair": [
+          2,
+          7
+        ],
+        "key": [
+          "11",
+          "00",
+          "11",
+          "01"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "11",
+          "01"
+        ],
+        "guesses": [
+          null,
+          1,
+          null,
+          3
+        ]
+      }
+    },
+    {
+      "file": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "11",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "guesses": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "informative": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "11",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "guesses": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "librarian": {
+        "pair": [
+          0,
+          3
+        ],
+        "key": [
+          "11",
+          "00",
+          "11",
+          "01"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          null,
+          1,
+          3,
+          1
+        ]
+      },
+      "fixed": {
+        "pair": [
+          2,
+          7
+        ],
+        "key": [
+          "11",
+          "00",
+          "11",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "11",
+          "00"
+        ],
+        "guesses": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "file": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "00",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "guesses": [
+          0,
+          null,
+          null,
+          null
+        ]
+      },
+      "informative": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "00",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "guesses": [
+          0,
+          null,
+          null,
+          null
+        ]
+      },
+      "librarian": {
+        "pair": [
+          0,
+          3
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          0,
+          null,
+          2,
+          null
+        ]
+      },
+      "fixed": {
+        "pair": [
+          2,
+          7
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "10",
+          "00"
+        ],
+        "guesses": [
+          0,
+          1,
+          null,
+          1
+        ]
+      }
+    },
+    {
+      "file": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "guesses": [
+          0,
+          null,
+          2,
+          2
+        ]
+      },
+      "informative": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "guesses": [
+          0,
+          null,
+          2,
+          2
+        ]
+      },
+      "librarian": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        "guesses": [
+          0,
+          null,
+          2,
+          2
+        ]
+      },
+      "fixed": {
+        "pair": [
+          2,
+          7
+        ],
+        "key": [
+          "11",
+          "00",
+          "11",
+          "10"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "11",
+          "00"
+        ],
+        "guesses": [
+          null,
+          1,
+          null,
+          1
+        ]
+      }
+    },
+    {
+      "file": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          0,
+          null,
+          2,
+          null
+        ]
+      },
+      "informative": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          0,
+          null,
+          2,
+          null
+        ]
+      },
+      "librarian": {
+        "pair": [
+          0,
+          1
+        ],
+        "key": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "01",
+          "00"
+        ],
+        "guesses": [
+          0,
+          null,
+          2,
+          null
+        ]
+      },
+      "fixed": {
+        "pair": [
+          2,
+          7
+        ],
+        "key": [
+          "11",
+          "00",
+          "11",
+          "01"
+        ],
+        "answers": [
+          "11",
+          "00",
+          "11",
+          "00"
+        ],
+        "guesses": [
+          null,
+          1,
+          null,
+          1
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "file": {
+      "early": 8,
+      "relabeled": 12,
+      "correct": 8,
+      "wrong": 2,
+      "abstain": 14,
+      "checkedCost": 409244
+    },
+    "informative": {
+      "early": 8,
+      "relabeled": 12,
+      "correct": 8,
+      "wrong": 2,
+      "abstain": 14,
+      "checkedCost": 409244
+    },
+    "librarian": {
+      "early": 12,
+      "relabeled": 11,
+      "correct": 10,
+      "wrong": 4,
+      "abstain": 10,
+      "checkedCost": 409369
+    },
+    "fixed": {
+      "early": 12,
+      "relabeled": 6,
+      "correct": 9,
+      "wrong": 4,
+      "abstain": 11,
+      "checkedCost": 409552
+    }
+  },
+  "allEight": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ]
+}

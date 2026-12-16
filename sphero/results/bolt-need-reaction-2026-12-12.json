@@ -1,0 +1,1487 @@
+{
+  "tickMs": 20,
+  "reference": {
+    "cadences": [
+      {
+        "cadenceMs": 20,
+        "values": {
+          "pickup": 0.81,
+          "lowNeed": 0.108,
+          "release": 0
+        },
+        "passed": true,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 1.3877787807814457e-17,
+          "previous": 0.81,
+          "after500Ms": 0.81,
+          "firstFreshZero": 0
+        },
+        "cases": 24,
+        "settledCount": 2281,
+        "changedStalePayloads": 0,
+        "settledRmse": 0,
+        "allTickRmse": 0
+      },
+      {
+        "cadenceMs": 40,
+        "values": {
+          "pickup": 0.81,
+          "lowNeed": 0.108,
+          "release": 0
+        },
+        "passed": true,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 1.3877787807814457e-17,
+          "previous": 0.81,
+          "after500Ms": 0.81,
+          "firstFreshZero": 0
+        },
+        "cases": 24,
+        "settledCount": 2248,
+        "changedStalePayloads": 0,
+        "settledRmse": 0,
+        "allTickRmse": 0
+      },
+      {
+        "cadenceMs": 60,
+        "values": {
+          "pickup": 0.81,
+          "lowNeed": 0.108,
+          "release": 0
+        },
+        "passed": true,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 1.3877787807814457e-17,
+          "previous": 0.81,
+          "after500Ms": 0.81,
+          "firstFreshZero": 0
+        },
+        "cases": 24,
+        "settledCount": 2259,
+        "changedStalePayloads": 0,
+        "settledRmse": 0,
+        "allTickRmse": 0
+      }
+    ],
+    "passed": true
+  },
+  "cueOnly": {
+    "cadences": [
+      {
+        "cadenceMs": 20,
+        "values": {
+          "pickup": 0.9,
+          "lowNeed": 0.9,
+          "release": 0
+        },
+        "passed": false,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 0.78,
+          "previous": 0.9,
+          "after500Ms": 0.9,
+          "firstFreshZero": 0
+        },
+        "cases": 24,
+        "settledCount": 2281,
+        "changedStalePayloads": 0,
+        "settledRmse": 0.33483187417622895,
+        "allTickRmse": 0.33433391906166593
+      },
+      {
+        "cadenceMs": 40,
+        "values": {
+          "pickup": 0.9,
+          "lowNeed": 0.9,
+          "release": 0
+        },
+        "passed": false,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 0.78,
+          "previous": 0.9,
+          "after500Ms": 0.9,
+          "firstFreshZero": 0
+        },
+        "cases": 24,
+        "settledCount": 2248,
+        "changedStalePayloads": 0,
+        "settledRmse": 0.2799460697185861,
+        "allTickRmse": 0.2984066124004174
+      },
+      {
+        "cadenceMs": 60,
+        "values": {
+          "pickup": 0.9,
+          "lowNeed": 0.9,
+          "release": 0
+        },
+        "passed": false,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 0.78,
+          "previous": 0.9,
+          "after500Ms": 0.9,
+          "firstFreshZero": 0
+        },
+        "cases": 24,
+        "settledCount": 2259,
+        "changedStalePayloads": 0,
+        "settledRmse": 0.32755358742333807,
+        "allTickRmse": 0.3337487760213295
+      }
+    ],
+    "passed": false
+  },
+  "needOnly": {
+    "cadences": [
+      {
+        "cadenceMs": 20,
+        "values": {
+          "pickup": 0.9,
+          "lowNeed": 0.12,
+          "release": 0.9
+        },
+        "passed": false,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 0,
+          "previous": 0.9,
+          "after500Ms": 0.9,
+          "firstFreshZero": 0.9
+        },
+        "cases": 24,
+        "settledCount": 2281,
+        "changedStalePayloads": 0,
+        "settledRmse": 0.4281468993903606,
+        "allTickRmse": 0.4106285551450698
+      },
+      {
+        "cadenceMs": 40,
+        "values": {
+          "pickup": 0.9,
+          "lowNeed": 0.12,
+          "release": 0.9
+        },
+        "passed": false,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 0,
+          "previous": 0.9,
+          "after500Ms": 0.9,
+          "firstFreshZero": 0.9
+        },
+        "cases": 24,
+        "settledCount": 2248,
+        "changedStalePayloads": 0,
+        "settledRmse": 0.40772469562953834,
+        "allTickRmse": 0.3896793747535358
+      },
+      {
+        "cadenceMs": 60,
+        "values": {
+          "pickup": 0.9,
+          "lowNeed": 0.12,
+          "release": 0.9
+        },
+        "passed": false,
+        "outage": {
+          "holdError": 0,
+          "needShiftError": 0,
+          "previous": 0.9,
+          "after500Ms": 0.9,
+          "firstFreshZero": 0.9
+        },
+        "cases": 24,
+        "settledCount": 2259,
+        "changedStalePayloads": 0,
+        "settledRmse": 0.36920243863082935,
+        "allTickRmse": 0.37242836569848214
+      }
+    ],
+    "passed": false
+  },
+  "shelf": [
+    {
+      "seed": 1,
+      "density": 1,
+      "placement": 11,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.7481157956621545,
+            "lowNeed": 0.09974877275495392,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.7142598836654467,
+            "after500Ms": 0.7142598836654467,
+            "firstFreshZero": 0.7142540026741608
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.02376274880239178,
+          "allTickRmse": 0.07626213966952382
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7252752029574867,
+            "lowNeed": 0.09670336039433156,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7195922023350969,
+            "after500Ms": 0.7195922023350969,
+            "firstFreshZero": 0.7175937500886753
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.019611939740108584,
+          "allTickRmse": 0.09756024027842727
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5885569798733905,
+            "lowNeed": 0.07847426398311873,
+            "release": 0.039014615773519994
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7398514317122141,
+            "after500Ms": 0.7398514317122141,
+            "firstFreshZero": 0.7326098027029962
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.03983862088691313,
+          "allTickRmse": 0.12024682588567132
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 1,
+      "density": 1,
+      "placement": 23,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.7644176791341439,
+            "lowNeed": 0.10192235721788585,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7504656209314456,
+            "after500Ms": 0.7504656209314456,
+            "firstFreshZero": 0.7503495066661311
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.03938441924594554,
+          "allTickRmse": 0.08650890256297812
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.6693849811445427,
+            "lowNeed": 0.08925133081927236,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7573553842432917,
+            "after500Ms": 0.7573553842432917,
+            "firstFreshZero": 0.7557715615405252
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.03839562303216592,
+          "allTickRmse": 0.10664255060330587
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.4978353341543719,
+            "lowNeed": 0.06637804455391626,
+            "release": 0.1116636322144918
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.7651642117274545,
+            "after500Ms": 0.7651642117274545,
+            "firstFreshZero": 0.7634583185583688
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.051663227169413795,
+          "allTickRmse": 0.12484789393748222
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 1,
+      "density": 1,
+      "placement": 47,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.7614062182255761,
+            "lowNeed": 0.10152082909674347,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7503007227875788,
+            "after500Ms": 0.7503007227875788,
+            "firstFreshZero": 0.7506990427520347
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.02587814931977347,
+          "allTickRmse": 0.07957040672396658
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7099038706042448,
+            "lowNeed": 0.09465384941389929,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.7432276869868312,
+            "after500Ms": 0.7432276869868312,
+            "firstFreshZero": 0.7434874651112455
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.026348973458959604,
+          "allTickRmse": 0.10108218086203746
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5433502387790629,
+            "lowNeed": 0.07244669850387504,
+            "release": 0.15489372820867783
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.7561940753788948,
+            "after500Ms": 0.7561940753788948,
+            "firstFreshZero": 0.7498810650277153
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.04410055243093582,
+          "allTickRmse": 0.12184160073510808
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 1,
+      "density": 2,
+      "placement": 11,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.803361463342404,
+            "lowNeed": 0.10711486177898719,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.7966710518443209,
+            "after500Ms": 0.7966710518443209,
+            "firstFreshZero": 0.7966770110316591
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.017302822564852577,
+          "allTickRmse": 0.07854402179720517
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7339181013048325,
+            "lowNeed": 0.09785574684064431,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.7972045410451695,
+            "after500Ms": 0.7972045410451695,
+            "firstFreshZero": 0.7966424687061083
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.017072719452747638,
+          "allTickRmse": 0.10102634937072627
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5594600416846801,
+            "lowNeed": 0.074594672224624,
+            "release": 0.05598736494486657
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8036023450725885,
+            "after500Ms": 0.8036023450725885,
+            "firstFreshZero": 0.8019284270209245
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.03969890763081652,
+          "allTickRmse": 0.12429436279365691
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 1,
+      "density": 2,
+      "placement": 23,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.7864305577610808,
+            "lowNeed": 0.10485740770147743,
+            "release": 0.005662645977245164
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7874409178843045,
+            "after500Ms": 0.7874409178843045,
+            "firstFreshZero": 0.7874934032869533
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.01142681457599586,
+          "allTickRmse": 0.0757853846924958
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7569095219493426,
+            "lowNeed": 0.10092126959324567,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7861414905086984,
+            "after500Ms": 0.7861414905086984,
+            "firstFreshZero": 0.7862232093709756
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.013741699470991015,
+          "allTickRmse": 0.09863537261482047
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.6068776897819055,
+            "lowNeed": 0.08091702530425406,
+            "release": 0.07448503403691117
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7866604671993905,
+            "after500Ms": 0.7866604671993905,
+            "firstFreshZero": 0.7869488703104984
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.03732446413841994,
+          "allTickRmse": 0.12300212004316857
+        }
+      ],
+      "passed": true
+    },
+    {
+      "seed": 1,
+      "density": 2,
+      "placement": 47,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.7659175754535514,
+            "lowNeed": 0.10212234339380685,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.762244763686951,
+            "after500Ms": 0.762244763686951,
+            "firstFreshZero": 0.7622926413977348
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.016152173103999277,
+          "allTickRmse": 0.07650410181477417
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7459490263781003,
+            "lowNeed": 0.09945987018374672,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7606198477795241,
+            "after500Ms": 0.7606198477795241,
+            "firstFreshZero": 0.7608335974179146
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.015340371005886186,
+          "allTickRmse": 0.09850883310998898
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5807868256328718,
+            "lowNeed": 0.07743824341771623,
+            "release": 0.06529567200583632
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7616163452414426,
+            "after500Ms": 0.7616163452414426,
+            "firstFreshZero": 0.7604575767958454
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.03838345471059051,
+          "allTickRmse": 0.12174407635149972
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 2,
+      "density": 1,
+      "placement": 11,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8127335348007856,
+            "lowNeed": 0.1083644713067714,
+            "release": 0.04755650994132983
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8147927470258796,
+            "after500Ms": 0.8147927470258796,
+            "firstFreshZero": 0.8147929336785878
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.04828007160557425,
+          "allTickRmse": 0.09012217874550194
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7808833196168149,
+            "lowNeed": 0.10411777594890866,
+            "release": 0.034207901449321045
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8155871712846716,
+            "after500Ms": 0.8155871712846716,
+            "firstFreshZero": 0.8141664816748074
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.05148099410474683,
+          "allTickRmse": 0.11188778078949278
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5778315054275693,
+            "lowNeed": 0.0770442007236759,
+            "release": 0.35216435644203226
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8059570845655095,
+            "after500Ms": 0.8059570845655095,
+            "firstFreshZero": 0.810622044398376
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.05580954251348579,
+          "allTickRmse": 0.13523769362866067
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 2,
+      "density": 1,
+      "placement": 23,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.7839096633217117,
+            "lowNeed": 0.10452128844289489,
+            "release": 0.015797127235885867
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7900012631967089,
+            "after500Ms": 0.7900012631967089,
+            "firstFreshZero": 0.7900436686210403
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.018496786440179342,
+          "allTickRmse": 0.07922204947648957
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7685248533550548,
+            "lowNeed": 0.10246998044734064,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7894159403889035,
+            "after500Ms": 0.7894159403889035,
+            "firstFreshZero": 0.7879226898917789
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.024724126083170584,
+          "allTickRmse": 0.10294946929196047
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5570701634287722,
+            "lowNeed": 0.07427602179050295,
+            "release": 0.2897506310936363
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7778888125339173,
+            "after500Ms": 0.7778888125339173,
+            "firstFreshZero": 0.7885827591238699
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.04244811073049788,
+          "allTickRmse": 0.12785273591890733
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 2,
+      "density": 1,
+      "placement": 47,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.7816363895659763,
+            "lowNeed": 0.10421818527546349,
+            "release": 0.03794631560373713
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8013729841970946,
+            "after500Ms": 0.8013729841970946,
+            "firstFreshZero": 0.8013585338282373
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.043212783002502066,
+          "allTickRmse": 0.08749714750034977
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7764697364692972,
+            "lowNeed": 0.10352929819590628,
+            "release": 0.028953755074074338
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.7978766925230415,
+            "after500Ms": 0.7978766925230415,
+            "firstFreshZero": 0.7991104877266887
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.045830881166633024,
+          "allTickRmse": 0.10960449977603907
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5642602922835805,
+            "lowNeed": 0.07523470563781073,
+            "release": 0.37233972788442826
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.7855922390575437,
+            "after500Ms": 0.7855922390575437,
+            "firstFreshZero": 0.8023976046708382
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.052329210840371385,
+          "allTickRmse": 0.13316916241908058
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 2,
+      "density": 2,
+      "placement": 11,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8195451741950545,
+            "lowNeed": 0.10927268989267393,
+            "release": 0.007477902040774025
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8208484792626072,
+            "after500Ms": 0.8208484792626072,
+            "firstFreshZero": 0.8208516138456886
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.038817113041534866,
+          "allTickRmse": 0.08783886692125413
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7776918431530889,
+            "lowNeed": 0.1036922457537452,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8212490744305176,
+            "after500Ms": 0.8212490744305176,
+            "firstFreshZero": 0.820334622850016
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.04398629764862643,
+          "allTickRmse": 0.11139768766880415
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5703524933133962,
+            "lowNeed": 0.07604699910845282,
+            "release": 0.345572136322662
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.814308479024765,
+            "after500Ms": 0.814308479024765,
+            "firstFreshZero": 0.8182766374891349
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.05220730387443921,
+          "allTickRmse": 0.13601180454256212
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 2,
+      "density": 2,
+      "placement": 23,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.770202930877598,
+            "lowNeed": 0.10269372411701305,
+            "release": 0.01588611965018879
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7717179611107694,
+            "after500Ms": 0.7717179611107694,
+            "firstFreshZero": 0.7717265068322121
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.023952143308768884,
+          "allTickRmse": 0.07939220504291346
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7668007679003656,
+            "lowNeed": 0.10224010238671541,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7716176259211158,
+            "after500Ms": 0.7716176259211158,
+            "firstFreshZero": 0.7706601815846703
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.027492913927059697,
+          "allTickRmse": 0.10240264129724858
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5707673499426965,
+            "lowNeed": 0.07610231332569287,
+            "release": 0.2614836904724498
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.7641541093019458,
+            "after500Ms": 0.7641541093019458,
+            "firstFreshZero": 0.7710461106198835
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.04308364570128013,
+          "allTickRmse": 0.1270846992345542
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 2,
+      "density": 2,
+      "placement": 47,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8101386455310107,
+            "lowNeed": 0.10801848607080142,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8067197386319777,
+            "after500Ms": 0.8067197386319777,
+            "firstFreshZero": 0.8067225016784433
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.030572038441122173,
+          "allTickRmse": 0.08406449806572044
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.7724846898208025,
+            "lowNeed": 0.10299795864277367,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8073334836332907,
+            "after500Ms": 0.8073334836332907,
+            "firstFreshZero": 0.8063022961917922
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.036648176277262245,
+          "allTickRmse": 0.10793087330155215
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.5646406010101029,
+            "lowNeed": 0.07528541346801372,
+            "release": 0.3247201977079538
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.801733198282244,
+            "after500Ms": 0.801733198282244,
+            "firstFreshZero": 0.8041746117062296
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.04837362783077017,
+          "allTickRmse": 0.13295292054477878
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 3,
+      "density": 1,
+      "placement": 11,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8328391683886167,
+            "lowNeed": 0.11104522245181556,
+            "release": 0.01584000084740695
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8295267560996077,
+            "after500Ms": 0.8295267560996077,
+            "firstFreshZero": 0.8295520413424418
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.06724927725212375,
+          "allTickRmse": 0.10291245255929139
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.812934139665822,
+            "lowNeed": 0.1083912186221096,
+            "release": 0.008789546157269219
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8290549427997957,
+            "after500Ms": 0.8290549427997957,
+            "firstFreshZero": 0.828960802329081
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.06895406988579068,
+          "allTickRmse": 0.12505293659074582
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.7331175765385007,
+            "lowNeed": 0.09774901020513342,
+            "release": 0.17434373221045407
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8324445297093787,
+            "after500Ms": 0.8324445297093787,
+            "firstFreshZero": 0.831012959906793
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.0706083449557515,
+          "allTickRmse": 0.14804520935271914
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 3,
+      "density": 1,
+      "placement": 23,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8380798611764365,
+            "lowNeed": 0.11174398149019153,
+            "release": 0.07873151972643476
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8351581169855566,
+            "after500Ms": 0.8351581169855566,
+            "firstFreshZero": 0.835122451502002
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.06499209317160778,
+          "allTickRmse": 0.10160987837577969
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.8072309401309395,
+            "lowNeed": 0.1076307920174586,
+            "release": 0.03687685625950598
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8367433687839406,
+            "after500Ms": 0.8367433687839406,
+            "firstFreshZero": 0.8364378487864123
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.06897343449320387,
+          "allTickRmse": 0.12423584038825643
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.7187498532755094,
+            "lowNeed": 0.09583331377006792,
+            "release": 0.21876568357936782
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8387114128542853,
+            "after500Ms": 0.8387114128542853,
+            "firstFreshZero": 0.8382478695707898
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.0716356016433781,
+          "allTickRmse": 0.1474311238905243
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 3,
+      "density": 1,
+      "placement": 47,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8258308131944201,
+            "lowNeed": 0.11011077509258935,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8275671295397034,
+            "after500Ms": 0.8275671295397034,
+            "firstFreshZero": 0.8275686557566317
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.059701799307792625,
+          "allTickRmse": 0.09851999608887829
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.8039450881073381,
+            "lowNeed": 0.10719267841431174,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8270148682807681,
+            "after500Ms": 0.8270148682807681,
+            "firstFreshZero": 0.8271741508823908
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.06319265495023993,
+          "allTickRmse": 0.12075122160912909
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.7213331112946241,
+            "lowNeed": 0.09617774817261654,
+            "release": 0.20457289839936857
+          },
+          "passed": false,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8263613333454357,
+            "after500Ms": 0.8263613333454357,
+            "firstFreshZero": 0.8264349141360632
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.0659197773460111,
+          "allTickRmse": 0.1450245349065553
+        }
+      ],
+      "passed": false
+    },
+    {
+      "seed": 3,
+      "density": 2,
+      "placement": 11,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8270575640535215,
+            "lowNeed": 0.11027434187380286,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.818076611381852,
+            "after500Ms": 0.818076611381852,
+            "firstFreshZero": 0.8180696971906262
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.0474838888549756,
+          "allTickRmse": 0.09179369671506542
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.8161028783477176,
+            "lowNeed": 0.108813717113029,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8194755592310836,
+            "after500Ms": 0.8194755592310836,
+            "firstFreshZero": 0.819040316246357
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.05246805188759017,
+          "allTickRmse": 0.11425311002930447
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.7242890460993254,
+            "lowNeed": 0.09657187281324339,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8249100086402453,
+            "after500Ms": 0.8249100086402453,
+            "firstFreshZero": 0.8227118307877253
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.05901194082901187,
+          "allTickRmse": 0.13972836907549221
+        }
+      ],
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "density": 2,
+      "placement": 23,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8145863665008043,
+            "lowNeed": 0.10861151553344058,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8045944327431956,
+            "after500Ms": 0.8045944327431956,
+            "firstFreshZero": 0.8046110417139769
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.045699793021377944,
+          "allTickRmse": 0.09004851372305052
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.8048634741832087,
+            "lowNeed": 0.10731512989109449,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8056401270418913,
+            "after500Ms": 0.8056401270418913,
+            "firstFreshZero": 0.8051547147637417
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.0478014397238042,
+          "allTickRmse": 0.11175545087242474
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.7130845174311025,
+            "lowNeed": 0.09507793565748032,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 0,
+            "previous": 0.8125965280505271,
+            "after500Ms": 0.8125965280505271,
+            "firstFreshZero": 0.8098416488772763
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.05521446506390834,
+          "allTickRmse": 0.13699735422103435
+        }
+      ],
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "density": 2,
+      "placement": 47,
+      "cadences": [
+        {
+          "cadenceMs": 20,
+          "values": {
+            "pickup": 0.8394538525710861,
+            "lowNeed": 0.11192718034281147,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8389179659392213,
+            "after500Ms": 0.8389179659392213,
+            "firstFreshZero": 0.8389210663597024
+          },
+          "cases": 24,
+          "settledCount": 2281,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.06622842217411128,
+          "allTickRmse": 0.10157470746107697
+        },
+        {
+          "cadenceMs": 40,
+          "values": {
+            "pickup": 0.8182975880136827,
+            "lowNeed": 0.10910634506849101,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.838603387794424,
+            "after500Ms": 0.838603387794424,
+            "firstFreshZero": 0.8386545883147167
+          },
+          "cases": 24,
+          "settledCount": 2248,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.06940389194114674,
+          "allTickRmse": 0.12220760481646681
+        },
+        {
+          "cadenceMs": 60,
+          "values": {
+            "pickup": 0.7321119954035371,
+            "lowNeed": 0.09761493272047161,
+            "release": 0
+          },
+          "passed": true,
+          "outage": {
+            "holdError": 0,
+            "needShiftError": 1.3877787807814457e-17,
+            "previous": 0.8392856395002898,
+            "after500Ms": 0.8392856395002898,
+            "firstFreshZero": 0.8388752423926034
+          },
+          "cases": 24,
+          "settledCount": 2259,
+          "changedStalePayloads": 0,
+          "settledRmse": 0.07004624175479228,
+          "allTickRmse": 0.14572230054403482
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

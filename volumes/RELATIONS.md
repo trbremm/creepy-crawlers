@@ -13,7 +13,7 @@ python -m volumes.relations relation.json path.json
 python -m volumes verify path.json
 '{"bit":true}' | python -m volumes run path.json
 python -m volumes.relations relation.json short.json --fold
-python -m unittest volumes.test_relations volumes.test_robot
+python -m unittest volumes.test_relations
 python -m volumes.check_relation_volume
 python -m volumes.check_relations_page
 ~~~
@@ -36,7 +36,7 @@ assert table(graft(twins,"RL","Z")) == (1,1)
 xor = build(indexed("I","X"))
 ~~~
 
-The same tree fits a [robot genome](robots/README.md) gene. Insert this gene, wire the stroke's reverse input to seam.answer and replay the existing actuator checks. The [inheritance test](test_relations.py) does this on Frankenbolt.
+The scalar robot registry includes the relation gene. The same tree fits a robot genome gene. Insert this gene, wire the stroke's reverse input to seam.answer and replay the existing actuator checks. The [inheritance test](test_relations.py) does this on Frankenbolt.
 
 ~~~json
 {"id":"seam","part":"relation","inputs":{"bit":"heading.reverse"},"params":{"tree":["X","X"]}}
@@ -115,9 +115,9 @@ Read each row as a proposed minimum context and the smallest way to break the an
 
 - **Mathematics and topology.** These are endomorphisms of a two-element set. The associative law comes from substitution. With the discrete topology every preimage is open, so continuity cannot pick a generator here. Incidence, oriented attachment and access to a cut do matter. Compare [time gluing](time_gluing.py) on a torus, where changing the seam can change which paths close. Extending to graded fields would need a metric and error bound.
 - **Physics.** A half-period offset can turn reinforcement into cancellation under superposition ([OpenStax](https://openstax.org/books/physics/pages/17-1-understanding-diffraction-and-interference)). Two Xs cancel by permutation alone. The [moiré intersection](moire_intersection.py) and [time-face experiment](../log/2026-12-13/1222-walking-around-the-time-face-of-a-hypervolume.md) suggest moving the observer while preserving the pattern. A moving fringe, summed wave and crossed track have different update laws.
-- **Information and criticality.** Ask which intervention survives, as in the [transformer two-bit channel](../transformer_shelf/README.md) and [hive reader](../agent_shelf/information/README.md). Conditioning on the address matters ([MIT information measures](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/)). The fall in transmission is combinatorial. It supplies no critical point. The [feedback checks](check_criticality.py) concern dynamics.
-- **Language and cognition.** A continuation can distinguish histories ([Stanford notes](https://web.stanford.edu/class/archive/cs/cs103/cs103.1254/guide_to_myhill_nerode)). Editing the interior expands the experiment. Try clearing hunger after an exception versus a cancellation in the [language shelf](../language_shelf/README.md). [Compositional semantics](https://plato.stanford.edu/entries/compositionality/) motivates keeping scope. [Gentner's analogy proposal](https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf) suggests testing transfer of relational organization while changing objects. Here we supplied the correspondence.
+- **Information and criticality.** Ask which intervention survives, as in the [transformer two-bit channel](../transformer_shelf/README.md) and [hive reader](../agent_shelf/information/README.md). Conditioning on the address matters ([MIT information measures](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/)). The fall in transmission is combinatorial. It supplies no critical point. The local feedback checks concern dynamics.
+- **Language and cognition.** A continuation can distinguish histories ([Stanford notes](https://web.stanford.edu/class/archive/cs/cs103/cs103.1254/guide_to_myhill_nerode)). Editing the interior expands the experiment. Try clearing hunger after an exception versus a cancellation in the [language shelf](https://github.com/trbremm/creepy-crawlers/blob/e085b9ef9facbab99013f9a2e0254fdfe9eb3647/language_shelf/README.md). [Compositional semantics](https://plato.stanford.edu/entries/compositionality/) motivates keeping scope. [Gentner's analogy proposal](https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf) suggests testing transfer of relational organization while changing objects. Here we supplied the correspondence.
 - **Development.** Borrow the strategy of assaying variants in a common background from [developmental enhancer comparisons](https://pmc.ncbi.nlm.nih.gov/articles/PMC13131660/). In the [genome lab](GENOME_LANGUAGE.md), copy a working child, keep its neighbors fixed and mutate one addressed join. Selection could favor paths preserving a late cue. Neither biological irreducibility nor spontaneous emergence follows from our constructed genes.
-- **Compiler and hive.** The [interaction diagrams](diagrams.py) retain children when a vertex is reused. A hive worker could transmit a table for evaluation, a suffix for a specified clamp, or a tree for future grafts. Test two workers given equal-size messages and an edit announced later. This would test the self-assembling workflow beyond this hand-built handoff.
+- **Compiler and hive.** The [interaction diagrams](https://github.com/trbremm/creepy-crawlers/blob/bcba308ad93855b6934582a49f2a496289abcfa5/volumes/diagrams.py) retain children when a vertex is reused. A hive worker could transmit a table for evaluation, a suffix for a specified clamp, or a tree for future grafts. Test two workers given equal-size messages and an edit announced later. This would test the self-assembling workflow beyond this hand-built handoff.
 
 The next discriminating experiment is a delayed join. Put a one-tick delay initialized to 0 before X or after X. On a steady stream the two paths agree after startup. On reset the first expects 1 and the second 0. If the reader can reset the circuit, the table must grow a time boundary.

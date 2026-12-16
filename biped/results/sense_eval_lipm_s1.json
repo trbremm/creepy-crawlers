@@ -1,0 +1,161 @@
+{
+ "map": "biped/results/sense_toddler_lifts2_s1.json",
+ "gains": "biped/results/growth_toddler_s1_senselipm.json",
+ "vel": "lipm",
+ "lifts": true,
+ "retune_T": 240.0,
+ "kick": 3.0,
+ "test_seeds": [
+  900000,
+  900001,
+  900002,
+  900003,
+  900004,
+  900005,
+  900006,
+  900007
+ ],
+ "rows": [
+  {
+   "g": 0.0,
+   "sense": "ideal",
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16
+  },
+  {
+   "g": 0.0,
+   "sense": "frozen",
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "lift_rmse_L": 0.01146
+  },
+  {
+   "g": 0.0,
+   "sense": "retuned",
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "lift_rmse_L": 0.01146,
+   "retune_updates": 0,
+   "retune_hist": [
+    {
+     "T": 230.06,
+     "rmse_L": 0.01629,
+     "mismatch": 0.1865,
+     "updates": 0
+    },
+    {
+     "T": 234.96,
+     "rmse_L": 0.02299,
+     "mismatch": 0.2214,
+     "updates": 0
+    },
+    {
+     "T": 239.85,
+     "rmse_L": 0.01803,
+     "mismatch": 0.1781,
+     "updates": 0
+    }
+   ]
+  },
+  {
+   "g": 0.5,
+   "sense": "ideal",
+   "n": 16,
+   "recovered": 11,
+   "lifted": 12,
+   "unloaded": 16
+  },
+  {
+   "g": 0.5,
+   "sense": "frozen",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 16,
+   "lift_rmse_L": 0.04104
+  },
+  {
+   "g": 0.5,
+   "sense": "retuned",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 5,
+   "unloaded": 8,
+   "lift_rmse_L": 0.04408,
+   "retune_updates": 4509,
+   "retune_hist": [
+    {
+     "T": 229.71,
+     "rmse_L": 0.0247,
+     "mismatch": 0.2027,
+     "updates": 4248
+    },
+    {
+     "T": 234.59,
+     "rmse_L": 0.02632,
+     "mismatch": 0.2506,
+     "updates": 4248
+    },
+    {
+     "T": 239.48,
+     "rmse_L": 0.00218,
+     "mismatch": 0.3047,
+     "updates": 4447
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "sense": "ideal",
+   "n": 16,
+   "recovered": 4,
+   "lifted": 8,
+   "unloaded": 16
+  },
+  {
+   "g": 1.0,
+   "sense": "frozen",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 16,
+   "lift_rmse_L": 0.06049
+  },
+  {
+   "g": 1.0,
+   "sense": "retuned",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 6,
+   "lift_rmse_L": 0.11595,
+   "retune_updates": 10672,
+   "retune_hist": [
+    {
+     "T": 227.39,
+     "rmse_L": 0.02102,
+     "mismatch": 0.2295,
+     "updates": 9855
+    },
+    {
+     "T": 232.34,
+     "rmse_L": 0.00879,
+     "mismatch": 0.3601,
+     "updates": 10066
+    },
+    {
+     "T": 237.28,
+     "rmse_L": 0.0165,
+     "mismatch": 0.4305,
+     "updates": 10453
+    }
+   ]
+  }
+ ]
+}

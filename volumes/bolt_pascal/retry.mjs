@@ -90,5 +90,3 @@ if(['run','push'].includes(process.argv[2])){
  }
  save(process.argv[3],records);
 }
-
-

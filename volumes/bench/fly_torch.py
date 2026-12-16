@@ -59,4 +59,3 @@ if __name__ == "__main__":
     with torch.inference_mode():
         for device in ["cpu"] + (["cuda"] if torch.cuda.is_available() else []):
             run(board, cases, device)
-

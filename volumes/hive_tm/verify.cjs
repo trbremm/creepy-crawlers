@@ -57,4 +57,3 @@ for(const b of brains) {
   }
 }
 assert.ok(exact>=2,'Fewer than two exact counter controllers');
-

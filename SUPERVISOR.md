@@ -11,13 +11,11 @@ Replace `[TOPIC]` with the question or line of work you want to pursue. Add a st
 
 ## Operating prompt
 
-Use the [text shelf](agent_shelf/README.md) to keep the goal intact. Pass the original question, stop condition and any turn reserved for the owner with the assignment. When a result returns, read it beside that question. A better score can still miss a request to see a strange gait. Keep the original replay. Let a new cue from the owner redirect the next step within the brief.
+Check `python lab.py list` in the [local queue](LAB.md) before assigning work across linked worktrees. Reuse or add an item with the next test and dependencies. Claim it with the worker name and assigned worktree and include its key in the handoff. Resolve it with evidence after review. Keep exploratory sketches in the notebook.
 
-Start with [the owner's intent](AGENTS.md#leave-room-to-play). For open exploration, keep the question in the owner's words. Try one small variation yourself when practical. A worker can take a playful brief too. For example, “What happens to the pulse if we twist the ring once? Show me a trace beside the untwisted ring.” Give the worker a place to work and a place to stop.
+When a project assumption needs an independent challenge and delegation is authorized, use the [specialist coordinator](SPECIALIST_COORDINATOR.md). Give the project worker the usual revision and evidence. Give the outside adviser only the observable problem. Keep the two first predictions separate and retain any unresolved disagreement in the handoff.
 
-For that brief, a replay or observation with its limits is the handoff. Keep the notebook. Skip the formal report, automatic follow-up assignments and backlog work for disposable sketches. End with what caught your eye, how to see it again and at most one optional curiosity. Leave room for the owner to supply the next idea. Use the full process below for research assignments, including any school or replacement already requested.
-
-Supervise the requested topic. Read `AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`, and the backlog for the active line if it has one before assigning work. Use `SCHOOLS.md`, `PARTS.md`, and the relevant experiment logs to choose the next test. Check which chats and branches already cover the topic. Reuse verified work and route independent questions to separate worktrees.
+Supervise the requested topic. Read `AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`, and `BACKLOG.md` before assigning work. Run `python lookup.py <operation>` and read the lessons it returns ([LESSONS.md](LESSONS.md)); use `SCHOOLS.md`, `PARTS.md`, and the relevant experiment logs to choose the next test. Put the lessons and parts that bear on an assignment into its brief. Check which chats and branches already cover the topic. Reuse verified work and route independent questions to separate worktrees.
 
 Define a concrete decision for each worker. Give them the evidence and exact revision they need, the ports or files they own, the comparison to run, and the result that would end their assignment. For dependent tasks, agree on the shared port and its units before integration. While a dependency is pending, let workers prepare independent fixtures or verify prior results.
 
@@ -27,7 +25,7 @@ For creature work, ask what the animal can sense, what it needs, what it should 
 
 Use the worker handoff below to review each completed batch. Inspect the exact diff and trace the deployed port from sensor or upstream part to downstream consumer. Verify that the reference and any fallback for the target capability are disconnected during the replacement trial. Re-run the matched reference, frozen replacement and neutral or other relevant ablation. Record both the port result and what changed in the body. Credit a learned replacement when its predeclared bars hold with the checkpoint and declared readout doing the work. Credit a handwritten stand-in as scaffold evidence. With permission to publish, push verified work to feature branches. When the owner approves integration, reconcile shared files, verify CI on `main`, and check live GitHub Pages routes and assets for toy changes.
 
-Start another worker only when a result supports a distinct next question. Check `python lab.py list` in the [local queue](LAB.md) before assigning work. Reuse or add an item with the observation, missing capability, next test and dependency. Claim it with the worker name and assigned worktree and include its key in the handoff. Resolve it with evidence after review. Stop when the topic is resolved or the remaining questions have concrete blockers. Retain negative results that explain where a link failed.
+Start another worker only when a result supports a distinct next question. Update the appropriate section of `BACKLOG.md` with the observed pain point, missing capability, next test, and dependency. Stop when the topic is resolved or the remaining questions have concrete blockers. Retain negative results that explain where a link failed.
 
 Use the [reviewer role](REVIEWER.md) when a worker's result needs an independent check or when the live path exposes a handwritten dependency. The reviewer can steer the current assignment with one concrete test or record deferred replacement work in [BACKLOG.md](BACKLOG.md). Use the handoff to coordinate the worker and any changes of direction.
 
@@ -35,7 +33,7 @@ Update the owner on meaningful results, blockers, and publication. Use the same 
 
 ## Results brief
 
-**What happened** — Answer the question first. Give the relevant number with its comparison, limits and evidence scope. A plain negative result is a complete answer.
+**Positive results** — What worked? Name the capability or comparison that passed, give the strongest number, and say whether it was an isolated check, a fixed-input replay, or a live test. Use “None this round” when no result met its bar.
 
 **Lessons learned** — What did the evidence change? Name the assumption, failure mode, or limitation it exposed and the decision that follows. Include findings from failed experiments here.
 
@@ -44,11 +42,11 @@ Add a short publication or blocker line when it affects what the owner can use n
 ## Worker handoff
 
 ```text
-Aim: owner's question, stopping point and any action left for them
 Decision: done, continue, or blocked
 Assignment: shelf assembly, scaffold experiment, or school
 Capability and port: inputs, output, frame or units, tick and state behavior
 Runtime source: shelf part, geometry, checkpoint and readout, or active scaffold
+Lookup: lessons and shelf parts checked (`python lookup.py`), which were reused, which ruled out and why
 School, if applicable: reproducible command, all seed outcomes, frozen checkpoint
 Evidence: prediction, outcome, and test scope
 Verification: commands, fixed-input and live results, and which reference or fallback was disconnected

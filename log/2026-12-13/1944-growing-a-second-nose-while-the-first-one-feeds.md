@@ -41,3 +41,5 @@ python volumes/check_development_lab.py
 Reran selection and testing in a temporary directory, both files byte-identical to the originals. [Exporter](../../volumes/build_development.py) shares the host with the lab. [Playwright checks](../../volumes/check_development_lab.py) in Chrome passed at 1280 and 390 pixels, including warm, cold, attachment, flip food, supply, lineage, play, pause and restart. Desktop replay reproduced the three held-out meal counts. Local files only.
 
 Advisers agreed on the conditional claim. The blind adviser supplied the founder and adult-from-birth checks and the project adviser asked to separate navigation from biting. Treasurer supported the attachment diagnostic and recommended consolidation. About eight minutes elapsed including manager coordination, two advisers, CPU simulations and checks. No aggregate token meter, no evidence batches or credit. Outstanding cached 2,614,784, uncached 38,057, output 12,612 tokens, none cleared.
+
+Publication note. Lead for independent review. Reused the attachment control (L36) and pinned the frozen motor file to LF after a Windows replay exposed the L38 line-ending problem.

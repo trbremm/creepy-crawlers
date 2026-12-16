@@ -15,7 +15,7 @@ One 16-section arm in the page engine, contact reflex buffered, twist active, sp
 | Far development | 0 → 0 | 0 → 9 | 24 → 15 | 6.04 → 4.39 | .7681 → .6178 |
 | Far new | 0 → 0 | 2 → 6 | 10 → 6 | 5.20 → 3.71 | .3803 → .3007 |
 
-All 12 new far pairs showed lower early integral, down 20.9% in aggregate. The existing [fixed contact reach bound](../2026-12-11/2203-far-mouth-carry-has-a-fixed-contact-reach-limit.md) explains why it matters where the animal holds. Near trials include instant deliveries. Test slower, reachable holds before treating relief as useful for feeding. Yield bend remains a comparison because the first prediction failed. Near total down 11.2%, contact ticks 129 → 121, far total up 3.4%. Both modes have identical delivery counts to Off on development cases. Watch matched the unmodified early strain and contact traces, ending tick and deliveries at zero degrees on each segment and distance.
+All 12 new far pairs showed lower early integral, down 20.9% in aggregate. The existing fixed contact reach bound explains why it matters where the animal holds. Near trials include instant deliveries. Test slower, reachable holds before treating relief as useful for feeding. Yield bend remains a comparison because the first prediction failed. Near total down 11.2%, contact ticks 129 → 121, far total up 3.4%. Both modes have identical delivery counts to Off on development cases. Watch matched the unmodified early strain and contact traces, ending tick and deliveries at zero degrees on each segment and distance.
 
 ### Which parts do the work?
 

@@ -8,7 +8,7 @@ import tempfile
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = ROOT/'volumes/results/DrFrankenstein-builder-v2.zip'
+KIT = ROOT/'volumes/results/DrFrankenstein-builder-v3.zip'
 PAGE = ROOT/'docs/frankenbolt/compiled.html'
 BRAIN = ROOT/'sphero/results/frankenbolt.compiled.json'
 
@@ -54,14 +54,14 @@ def browser_runtime(kit, board):
 def render(kit, board):
     docs = ROOT/'docs'
     original = read(docs/'frankenbolt/index.html')
-    html = original[:original.index('<script src=')]
+    html = original[:original.index('<script src="../style/pyro.js"')]
     html = ''.join(line for line in html.splitlines(keepends=True) if 'class="compiled-link"' not in line)
     html = replace(html, '<link rel="stylesheet" href="../style/pyro.css">',
                    '<style>'+read(docs/'style/pyro.css')+'</style>')
     html = html.replace('A growing clock','The listening clock').replace('BOLT simulation','Compiled twin')
     html += """<script>if(location.protocol==='file:' && !location.pathname.includes('/docs/frankenbolt/'))
-document.querySelector('.cc-home').href='#stage';</script>"""
-    html = replace(html, '<p><a href="ear.html">Grow an ear from incomplete words →</a></p>', """
+document.querySelector('.cc-home')?.setAttribute('href','#stage');</script>"""
+    html = replace(html, '<small>Change the beacon</small>', """
 <small>Four knocks · one missing</small>
 <h2>Talk to Frankenbolt</h2>
 <div class="row"><button data-word="stop">Stop</button><button data-word="here">Here</button>
@@ -69,19 +69,18 @@ document.querySelector('.cc-home').href='#stage';</script>"""
 <p><strong id="heard" aria-live="polite"></strong></p>
 <p>Send <b>Stop</b> and change the beacon to 12. Watch the loop grow while the ball rests.
 Send <b>Here</b> to release the brake. <b>Again</b> and <b>Me</b> leave it alone.</p>
-<article></article>""")
+<small>Change the beacon</small>""")
     html = html.replace('Frankenbolt pushes when','With the brake off, Frankenbolt pushes when')
     html = replace(html, '<p><a href="../volume/genome.html">Grow a clock from scratch</a></p>',
         '<p>A hollow circle marks a blocked push. The score counts predictions even while parked. '
         'Each button sends the first four knocks of a five-knock phrase. The ear grew from incomplete examples. '
         'A paused command advances one tick. Replay clears the two memory bits.</p>'
-        '<p>DrFrankenstein v2 · listening genome · '+json.loads(board)['sha256'][:12]+'</p>')
+        '<p>DrFrankenstein v3 · listening genome · '+json.loads(board)['sha256'][:12]+'</p>')
     # Exclude the reference World entirely. Only its shared ring and beacon are used.
     live = read(kit/'docs/frankenbolt/live.js')
     live = live[:live.index('  class World ')] + live[live.index('  class Lamp '):]
     live = replace(live,'Ring,Brain,World,Lamp','Ring,Brain,Lamp')
-    sources = [read(docs/'style/hyper-slice.js'), read(docs/'style/hyper-bench.js'),
-               read(docs/'style/pyro.js'), read(kit/'docs/frankenbolt/parts.js'), live,
+    sources = [read(docs/'style/pyro.js'), read(kit/'docs/frankenbolt/parts.js'), live,
                read(kit/'docs/frankenbolt/listening.js'), read(kit/'docs/bolt/tapear.js'),
                read(kit/'docs/bolt/tapear-weights.js'), browser_runtime(kit,board),
                read(docs/'frankenbolt/view.js')]
@@ -94,8 +93,8 @@ Send <b>Here</b> to release the brake. <b>Again</b> and <b>Me</b> leave it alone
 
 
 def main():
-    if hashlib.sha256(KIT.read_bytes()).hexdigest() != '1052deabafea6abf7b8e2af9cabe23714cfb61d3457af0be2d0b8253440cf636':
-        raise ValueError('Expected the verified DrFrankenstein builder v2 archive')
+    if hashlib.sha256(KIT.read_bytes()).hexdigest() != '8b58d4bb8ea6b84016e5bcb1d81cdffff8a09809ffe92263dc1b59f30a0c0db6':
+        raise ValueError('Expected the verified DrFrankenstein builder v3 archive')
     with tempfile.TemporaryDirectory() as temp:
         with ZipFile(KIT) as z:
             z.extractall(temp)
@@ -108,7 +107,7 @@ def main():
         subprocess.run(['node','sphero/check_robot_live.mjs',str(brain)],cwd=ROOT,check=True)
         html = render(kit,read(brain))
         BRAIN.write_bytes(brain.read_bytes())
-        PAGE.write_text(html,encoding='utf-8',newline='\n')
+        PAGE.write_text("\n".join(line.rstrip() for line in html.splitlines())+"\n",encoding='utf-8',newline='\n')
 
 
 if __name__ == '__main__':

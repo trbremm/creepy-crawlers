@@ -65,4 +65,3 @@ writeFileSync(new URL(soft ? '../../results/tentacle_self_sense_soft.json' : '..
               JSON.stringify({dt:.02,trials})+'\n');
 for(const {mode,side,reach,trace} of trials) if(side===1)
   console.log(mode,reach,Object.values(trace[51]).map(v=>v.toFixed(4)));
-

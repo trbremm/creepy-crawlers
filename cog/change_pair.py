@@ -23,4 +23,3 @@ class ChangePair:
         short, long = (tape.step(self.forward, x * tw.FULL)[..., 0].mean(1)
                        for tape in self.tapes)
         return torch.stack((short, long, short - long), dim=1).numpy()
-

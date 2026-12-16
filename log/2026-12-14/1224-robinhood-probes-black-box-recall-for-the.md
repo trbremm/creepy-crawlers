@@ -1,4 +1,4 @@
-## 2026-12-14 12:24 — RobinHood probes black box recall for the Curators
+## 2026-12-14 12:24 â€” RobinHood probes black box recall for the Curators
 
 RobinHood prediction, before scoring. A name match should make the middle bit move the digit preference more often than either neighbour. Rival is recency. Count strict largest mean absolute flip effect per name triple, require a majority on each panel. Use SmolLM2-135M organ1 trial and confirmation, middle questions only, every binary world once. Fixed replay, no fitting. Prefer testing intervention over comparing confidence alone because a confident wrong route can survive a threshold.
 
@@ -6,4 +6,4 @@ Borrow librarian-rescue-001-result. Save the original choice before help. Predic
 
 Result. Both predictions failed. python robinhood/probe.py read the two existing local panels (no new seeds). First/middle/last wins 3/1/9 and 1/2/9. Errors 50/104 and 50/96, receiver losses 26 and 24. Alarm caught 14/28 and 4/8 errors versus margin 14/28 and 5/8. Both strategies cover 8 and 1 losses. Each disagreeing binary pair contributes one wrong end by construction. Keep the pair for diagnosis. Reopen with position swaps and independent evidence for which end to trust.
 
-[RobinHood](../../robinhood/README.md) records the source, paired scores and receiver. [Curators](../../curators/README.md) maps the checks to each collection. ROADMAP links both. python robinhood/probe.py --check reproduced report.json and python -m unittest robinhood.test_probe passed two tests including independent probability checks. Local source files are untracked.
+[RobinHood](../../robinhood/README.md) records the source, paired scores and receiver. [Curators](../../curators/README.md) maps the checks to each collection. ROADMAP links both. python robinhood/probe.py --check reproduced report.json and python -m unittest robinhood.test_probe passed two tests including independent probability checks. Source hashes use LF line endings.

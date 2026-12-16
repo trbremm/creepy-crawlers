@@ -4,8 +4,8 @@ from typing import Callable
 
 from . import artifacts, engine, genome
 from .engine import keys, name, require, scalar
-from .genome import node
 from .relations import relation
+from .genome import node
 
 
 def literal(x):

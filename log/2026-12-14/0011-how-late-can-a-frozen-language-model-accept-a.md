@@ -8,9 +8,9 @@ One local frozen SmolLM2-135M. Four colours, ordered distinct pairs, both unused
 First result. Plain completion 0/24 both correct (colour_graft.json), about 50 seconds including startup. Stop before grafts. As in the hive middle-bit failure, check the reader first. Treasurer backs one calibration instead of more layers. Try explicit Q/A then only if no eligible edit try copy on cat/dog. Freeze first usable format for ball/box. Same criteria, previously inspected objects, fresh question wording. Predict Q/A improves paired recovery.
 
 Q/A recovered both on 6/24 cat/dog calibration scenes and 7/24 ball/box scenes. Keep the explicit reader check. No copy retry. The two questions get the same donor signal from before the question. Site replaces one vector. Facts replaces the span from that site through the last fact period, leaving later host query states untouched. Reverse changes which object carried the donor colour, sham uses the old colour with that same name swap. All comparisons are restricted next-token choices, on fixed prompts with overwritten activations. Embedding substitution matched literal edits exactly on all four logits. The word order, single-token colour check, port location and four-way readout are supplied. The frozen model supplies all binding and answering.
- 
+
 Replay from the project root in PowerShell. Use unused output names for a fresh CPU run. The report takes an optional trace path and zero-based world index.
- 
+
 ~~~powershell
 python agent_shelf/dish/colour_graft_report.py
 Set-Location agent_shelf/dish

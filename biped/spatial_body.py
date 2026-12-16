@@ -53,22 +53,41 @@ def xml():
 
 
 class SpatialBody:
-    def __init__(self, *, morphology='foundation'):
-        self.fall_height = .55
+    def __init__(self, *, morphology='foundation', terrain=None, growth=None, stance=1.0, toddler_touch=False):
+        if terrain is not None and morphology != 'human':
+            raise ValueError('terrain fixtures require the human morphology')
         if morphology == 'foundation':
             self.model = mujoco.MjModel.from_xml_string(xml())
-        elif morphology == 'human':
-            path = Path(__file__).with_name('human_spatial.xml')
-            self.model = mujoco.MjModel.from_xml_path(str(path))
         elif morphology == 'toddler':
+            if growth is not None or stance != 1.0:
+                raise ValueError('the fixed kneeling toddler has no growth or stance parameters')
             if __package__:
                 from .toddler_body import FALL_HEIGHT_FRACTION, toddler_xml
             else:
                 from toddler_body import FALL_HEIGHT_FRACTION, toddler_xml
-
+            if toddler_touch:
+                if __package__:
+                    from .toddler_touch import touch_xml as toddler_xml
+                else:
+                    from toddler_touch import touch_xml as toddler_xml
             self.model = mujoco.MjModel.from_xml_string(toddler_xml())
-            root = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, 'root')
-            self.fall_height = FALL_HEIGHT_FRACTION * self.model.qpos0[self.model.jnt_qposadr[root] + 2]
+            self.hands = {side: int(self.model.body(side + '_hand').geomadr[0])
+                          for side in ('right', 'left')}
+        elif morphology == 'human':
+            path = Path(__file__).with_name('human_spatial.xml')
+            if growth is not None or stance != 1.0:
+                if terrain is not None:
+                    raise ValueError('terrain fixtures use the adult human only')
+                try:
+                    from .growth import grown_xml
+                except ImportError:
+                    from growth import grown_xml
+                self.model = mujoco.MjModel.from_xml_string(
+                    grown_xml(1.0 if growth is None else growth, stance))
+            elif terrain is None:
+                self.model = mujoco.MjModel.from_xml_path(str(path))
+            else:
+                self.model = mujoco.MjModel.from_xml_string(terrain.model_xml(path))
         else:
             raise ValueError(f'unknown spatial morphology: {morphology!r}')
         self.data = mujoco.MjData(self.model)
@@ -80,14 +99,19 @@ class SpatialBody:
             self.joints[name] = joint
             self.actuators[name] = actuator
         self.floor = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, 'floor')
+        self.ground_geoms = {self.floor}
+        if terrain is not None:
+            self.ground_geoms.update(i for i in range(self.model.ngeom)
+                                     if self.model.geom(i).name.startswith('terrain_'))
         self.feet = {s: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, s + '_sole') for s in ('right', 'left')}
-        self.hands = {}
-        for side in ('right', 'left'):
-            hand = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, side + '_hand')
-            if hand >= 0:
-                self.hands[side] = int(self.model.body_geomadr[hand])
         self.vestibular_sensors = {name: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SENSOR, 'vestibular_' + name) for name in ('gyro', 'accel')}
         mujoco.mj_forward(self.model, self.data)
+        # Fall line: the adult's .55 m pelvis height, scaled with a grown body.
+        z0 = float(self.data.xpos[mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, 'pelvis'), 2])
+        self.fall_z = .55 if (growth is None and stance == 1.0) else .55 * z0 / .9275
+
+        if morphology == 'toddler':
+            self.fall_z = FALL_HEIGHT_FRACTION * z0
 
     def vestibular(self):
         """Head-frame angular velocity (rad/s) and specific force (m/s²)."""
@@ -106,46 +130,19 @@ class SpatialBody:
         self.data.ctrl[:] = 0
         for name, value in torque.items(): self.data.ctrl[self.actuators[name]] = value
 
-    def actuator_feedback(self, targets=None):
-        """Ideal diagnostic scaffold, sampled from the current MuJoCo state.
-
-        External load is generalized applied + constraint torque, not a
-        complete measurement of gravity, passive or inertial resistance.
-        Position targets, when provided, are explicit controller intentions.
-        """
-        targets = {} if targets is None else targets
-        unknown = set(targets) - self.joints.keys()
-        if unknown: raise ValueError(f'unknown targets: {sorted(unknown)}')
-        out = {}
-        for name, joint in self.joints.items():
-            dof = self.model.jnt_dofadr[joint]
-            actuator = self.actuators[name]
-            command = float(self.data.ctrl[actuator])
-            load = float(self.data.qfrc_applied[dof] + self.data.qfrc_constraint[dof])
-            angle = float(self.data.qpos[self.model.jnt_qposadr[joint]])
-            target = targets.get(name)
-            out[name] = dict(command=command, actuator_force=float(self.data.actuator_force[actuator]),
-                             angle=angle, velocity=float(self.data.qvel[dof]), signed_load=load,
-                             opposition=max(0., -np.sign(command) * load) if command else None,
-                             target=None if target is None else float(target),
-                             position_error=None if target is None else float(target) - angle)
-        return out
-
     def contacts(self):
-        return self._floor_contacts(self.feet)
-
-    def hand_contacts(self):
-        """Left/right hand geometry touching the floor, for models with hands."""
-        return self._floor_contacts(self.hands)
-
-    def _floor_contacts(self, geoms):
-        pairs = [{self.data.contact[i].geom1, self.data.contact[i].geom2} for i in range(self.data.ncon)]
-        return {side: {self.floor, geom} in pairs for side, geom in geoms.items()}
+        touched = set()
+        for contact in self.data.contact:
+            if contact.geom1 in self.ground_geoms:
+                touched.add(contact.geom2)
+            if contact.geom2 in self.ground_geoms:
+                touched.add(contact.geom1)
+        return {side: geom in touched for side, geom in self.feet.items()}
 
     def fallen(self):
         pelvis = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, 'pelvis')
         up = self.data.xmat[pelvis].reshape(3, 3)[2, 2]
-        return bool(self.data.xpos[pelvis, 2] < self.fall_height or up < np.cos(1.0))
+        return bool(self.data.xpos[pelvis, 2] < self.fall_z or up < np.cos(1.0))
 
     def step(self):
         mujoco.mj_step(self.model, self.data)

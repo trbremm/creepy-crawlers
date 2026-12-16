@@ -8,7 +8,10 @@ from pathlib import Path
 import sys
 
 import numpy as np
-from field_board import compile_board
+if __package__:
+    from .field_board import compile_board
+else:
+    from field_board import compile_board
 
 
 def components(program):

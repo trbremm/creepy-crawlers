@@ -31,4 +31,3 @@ for(const fault of ['ok','drop','lost','clamp']){
  console.log('example',fault,sample.opts.seed,sample.local.stale.map(q=>q.t),sample.latch.stops[0].slots.map(q=>[q.v,q.sent,q.truth]));
 }
 save(process.argv[2],report);
-

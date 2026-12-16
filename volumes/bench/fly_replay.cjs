@@ -13,10 +13,11 @@ const ctx = vm.createContext({ window: {}, seed: board.part.seed, density: board
 for (const asset of ['fly_parts', 'fly_field', 'fly_norm', 'fly_calib', 'adder']) {
   vm.runInContext(read(asset + '.js'), ctx);
 }
-const controller = [...read('index.html').matchAll(/<script>([\s\S]*?)<\/script>/g)]
-  .map(match => match[1]).find(script => script.includes('class Fly {') && script.includes('class Brain {'));
-assert(controller && /\/\/ -+ drawing/.test(controller), 'Cannot locate the fly controller and drawing boundary');
-const headless = controller.split(/\/\/ -+ drawing/)[0];
+const html = read('index.html');
+const start = html.indexOf('<script>', html.indexOf('src="fly_field.js"')) + '<script>'.length;
+const end = html.indexOf('// ---------------------------------------------------------------- drawing', start);
+assert(end > start);
+const headless = html.slice(start, end);
 vm.runInContext(headless, ctx);
 const runner = new FieldRunner(board);
 const cases = [];
@@ -41,13 +42,6 @@ for (const brake of [false, true]) {
   cases.push(trace);
 }
 console.log('Exact replay passed for both brake settings, including reset.');
-if (process.argv[3] === '--fixture') {
-  const {kernel,seed,density} = board.part;
-  const fixture = {part:{kernel,seed,density},cases:cases.map((rows,i) =>
-    ({name:i ? 'brake_on' : 'brake_off',ticks:rows.slice(0,20)}))};
-  fs.writeFileSync(process.argv[4], JSON.stringify(fixture,null,1)+'\n', {flag:'wx'});
-  process.exit(0);
-}
 if (process.argv[3]) fs.writeFileSync(process.argv[3], JSON.stringify(cases), {flag: 'wx'});
 
 // Current serial CPU implementation, including named input/output interface.

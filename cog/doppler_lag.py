@@ -31,5 +31,3 @@ for layout in ("uniform_broad", "moire"):
                             accuracy(first+second+last)])
         print(layout, 'ramp' if ramp else 'steady', 'rest, lag1, lag4, mean vs rest')
         print(np.round(results, 2), np.round(np.mean(results, axis=0), 2))
-
-

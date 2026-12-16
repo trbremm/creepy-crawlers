@@ -45,4 +45,3 @@ class Body:
         if abs(d.time-before-.04) > 1e-8 or not np.isfinite(d.qpos).all():
             raise ValueError("Interrupted physics")
         return delivered.tolist(), d.qpos.tolist()
-

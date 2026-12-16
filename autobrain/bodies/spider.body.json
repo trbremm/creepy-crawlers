@@ -1,0 +1,117 @@
+{
+ "format": "body-card",
+ "version": 1,
+ "name": "spider",
+ "written_by": "claude:ox8z4o",
+ "source": "body and world of the web spinner as the toy page docs/spider/ runs it: spider/web.py lines 1-75 (constants, frame, ray, feels, beacon_eye, hub_eye, inside), Spider.move, attach, thread_segs, foot; library/vision.py ring_eyes; spider/PLAN.md; docs/spider/index.html intro and the speed loop. Honest caveat: spider/web.py mixes body and sequencer in one 200-line file, so the run loop (which world tests switch the modes) was seen while collecting the senses; the part wiring (library/vision.py Seer, spider/keep_school.py, choose_school.py, docs/spider/spider.js, engine.js, parts.json) was not read before this card was written. The card was not edited after phase 2.",
+ "sentence": "A spider, a point that walks and turns inside a convex frame of five to seven anchors, that leaves a thread behind it and must spin an orb web: even radii from the hub to the frame, then one sticky spiral inward at a fixed spacing that never crosses itself.",
+ "tick_ms": 4,
+ "body": {
+  "segments": 1,
+  "head": "none: a kinematic point with a heading; legs are drawn, not simulated",
+  "mirror": "none",
+  "locomotion": "glide",
+  "handedness": "right: both feelers are on the right side, the hub is kept on the left while spiralling"
+ },
+ "senses": {
+  "eye": {
+   "code": "ring", "size": 12, "range": [0, 1], "at": "body", "moves_with": "body",
+   "layout": "12 columns round the body, column k looks at heading + k * 30 degrees (counter-clockwise), each about one column wide (Gaussian, sigma 15 degrees); mirror-paired k <-> -k",
+   "reports": "one light at a time: either the hub (the web's centre, brightness (1 - distance / 15 m), bump height up to 1) or a far beacon in a chosen direction (30 m out, fixed brightness 0.8 whatever the distance: a direction, not a thing)",
+   "sign": "brightness of the light in each of 12 directions, 0 = nothing"
+  },
+  "feelers": {
+   "code": "pair", "size": 2, "range": [0, 1], "at": "right side", "moves_with": "body",
+   "layout": "two right legs reaching 1.2 m: side (-90 degrees from the heading) and front-right (-40 degrees). NOT a mirror pair: both on the right",
+   "reports": "thread: the frame and the taut spiral already laid, except the last 2 glue points; radii are not felt",
+   "sign": "1 - distance to the nearest thread along the feeler / 1.2 m: 0 = nothing within reach, 1 = touching; order (side, front-right)"
+  },
+  "frame_ahead": {
+   "code": "dip", "size": 1, "range": [0, 10], "at": "front",
+   "reports": "frame",
+   "sign": "metres to the frame straight ahead (ray, capped at 10 m); the spiral starts when this drops under the spacing 0.45 m",
+   "modelled": "read straight from the world by the sequencer, not a receptor with a port"
+  },
+  "outside": {
+   "code": "dip", "size": 1, "range": [0, 1], "at": "body",
+   "reports": "frame",
+   "sign": "1 once the body has stepped over the frame (no longer inside the convex polygon), else 0",
+   "modelled": "world test, not a receptor with a port"
+  },
+  "hub_dist": {
+   "code": "dip", "size": 1, "range": [0, 7], "at": "body", "proprio": true,
+   "reports": "hub",
+   "sign": "metres from the hub (the world origin, where the spider starts); home is < 0.15 m, the free zone that ends the spiral is < 1.3 m",
+   "modelled": "the body's own world position, read directly (path integration in a real animal)"
+  },
+  "radii_at_hub": {
+   "code": "list of angles", "size": "0 to about 16, grows by one per trip", "range": [-3.1416, 3.1416], "at": "hub",
+   "reports": "radii laid so far",
+   "sign": "world direction (radians) of each radius thread leaving the hub; PLAN.md calls a ring form of it 'the hub's touch ring' (GAP school, failed)",
+   "modelled": "the world's record of where each radius ended; available at the hub"
+  },
+  "heading": {
+   "code": "dip", "size": 1, "range": [0, 6.2832], "at": "body", "proprio": true,
+   "sign": "world heading in radians, counter-clockwise; used to place the first radius where the spider faces and to break ties toward ahead",
+   "modelled": "body state read directly"
+  }
+ },
+ "actions": {
+  "steer": {
+   "code": "dip", "size": 1, "range": [-1, 1], "at": "body",
+   "sign": "+ = turn left; heading changes by 0.10 rad per tick at |steer| = 1. Speed is not commanded: 0.06 m per tick times (1 - 0.7 |steer|), so the body never stops"
+  },
+  "turn_jump": {
+   "code": "dip", "size": 1, "range": [0, 3.1416], "at": "body",
+   "sign": "an instant turn to the left in one tick: half a turn (pi) at the frame to go home, a quarter turn (pi/2) to start the spiral with the frame on the right"
+  },
+  "thread": {
+   "code": "event", "size": 1, "range": [0, 1], "at": "spinneret",
+   "sign": "fix the thread: (a) on crossing the frame, a taut radius hub -> that point; (b) at spiral start, glue the spiral's first end to the nearest frame point; (c) while spiralling, the world glues the thread wherever a step crosses a radius (once per radius in a row), taut between glue points. Glue is off for the first 25 ticks of the spiral"
+  }
+ },
+ "needs": [
+  {"what": "radii: no gap between neighbouring radii wider than 36 degrees", "sensed_by": "radii_at_hub", "approach": "build: go out through the middle of the widest gap, attach, come home, repeat until done", "done_when": "widest gap < 36 degrees"},
+  {"what": "frame", "sensed_by": "eye", "approach": true, "arrive": "outside", "note": "the 'light' is a direction the spider chose itself, not a thing in the world"},
+  {"what": "hub", "sensed_by": "eye", "approach": true, "arrive": "hub_dist"},
+  {"what": "thread on the right (frame on the first lap, then the turn before)", "sensed_by": "feelers", "approach": "keep at a distance: 0.45 m to the right, parallel; neither toward nor away", "done_when": "hub_dist < 1.3 m or outside"},
+  {"what": "order: radii first, then the spiral, then stop", "sensed_by": "radii_at_hub", "approach": "a sequence of needs, each starting when the one before is done"}
+ ],
+ "numbers": {
+  "note": "numbers no rule derives. There is no rhythm in this body: beat_ticks is null. tick_ms is not in the code either (lengths are per tick); the toy runs 4 ticks per animation frame by default (1, 4, 20 or 400), so about 4 ms.",
+  "beat_ticks": null,
+  "steer_max": 1.0,
+  "speed_m_per_tick": 0.06,
+  "slow_when_turning": 0.7,
+  "turn_rad_per_tick": 0.10,
+  "eye_columns": 12,
+  "eye_see_m": 15.0,
+  "beacon_brightness": 0.8,
+  "beacon_dist_m": 30.0,
+  "feeler_len_m": 1.2,
+  "feeler_angles_deg": [-90, -40],
+  "spacing_m": 0.45,
+  "gap_max_deg": 36,
+  "home_m": 0.15,
+  "hub_free_m": 1.3,
+  "settle_ticks": 25,
+  "feel_skip_glue_points": 2,
+  "frame": {"anchors": [5, 7], "radius_m": [4.5, 6.5], "shape": "convex, counter-clockwise, angles jittered by a quarter of a sector"},
+  "give_up_ticks": {"python": 20000, "toy": 30000},
+  "good_web": "reaches the hub with >= 4 laps, no crossings, no two turns closer than 0.2 m (page: hand rule gives 16 radii, 5.3-7.4 laps, spacing 0.48-0.51 m)"
+ },
+ "cannot_say": [
+  {"field": "body.locomotion", "true": "glide: a point with a heading that always moves forward and turns by a steer; no legs, no wave", "schema_allows": "undulate | walk", "why_it_matters": "both allowed words make the designer write a clock, a wave and per-leg step lines; this body needs none of them, its only motor port is steer"},
+  {"field": "body.head", "true": "none (one point; the eye looks all round, the feelers are on the right)", "schema_allows": "front", "why_it_matters": "there is no head-to-tail cord to carry a steer along"},
+  {"field": "body.mirror", "true": "none in the feelers (right-handed), left-right in the eye ring", "schema_allows": "one word for the whole body", "why_it_matters": "the mirror trick (one part plus its mirror image) applies to the eye but would be wrong for the feelers: the spiral has a handedness"},
+  {"field": "senses.feelers.code", "true": "two feelers on the same side at -90 and -40 degrees", "schema_allows": "pair = a left-right mirror pair", "why_it_matters": "a turn_toward on a mirror pair steers by left minus right; here the two readings give a line's slant and distance, a different computation"},
+  {"field": "senses.radii_at_hub", "true": "a list of angles that grows (a memory of the world: where radii were laid)", "schema_allows": "ring | pair | dip | arrow of fixed size", "why_it_matters": "choosing the next radius needs the widest empty arc, which no fixed port holds; the ring form of it failed as a school"},
+  {"field": "senses.eye.reports", "true": "a light whose identity changes with the job (hub, or a beacon the spider itself placed)", "schema_allows": "one 'reports' thing per sense", "why_it_matters": "the same eye serves two needs; and one of its targets is set by the brain, so the sense is partly an internal goal shown to the eye"},
+  {"field": "actions.thread", "true": "discrete events that change the world (attach, glue) and leave a permanent trace", "schema_allows": "continuous ports with a range", "why_it_matters": "the creature's product is the trace it leaves, and its feelers later sense that trace (stigmergy): the world is the memory"},
+  {"field": "actions.turn_jump", "true": "an instantaneous turn of pi or pi/2", "schema_allows": "a ranged port driven every tick", "why_it_matters": "it is a reflex fired once at an event, not a signal"},
+  {"field": "needs[].approach", "true": "keep a spacing from a thread on one side (neither approach nor avoid); build radii until the gaps are small; do the needs in order", "schema_allows": "approach: true | false", "why_it_matters": "the spiral is a regulate-at-a-setpoint need, the radii need is satisfied by counting what was built, and the three needs are a sequence, not a mix; no chooser by level would order them"},
+  {"field": "numbers.beat_ticks", "true": "no beat at all", "schema_allows": "even integer >= 4", "why_it_matters": "a designer would write an oscillator nobody uses"},
+  {"field": "tick_ms", "true": "undefined in the code (the toy runs 1-400 ticks per frame)", "schema_allows": "int > 0", "why_it_matters": "4 is a display rate, not physics"},
+  {"field": "body.legs_per_segment", "true": "8 drawn legs, 0 simulated; 2 of them are the feelers", "schema_allows": "legs imply leg actions", "why_it_matters": "PLAN.md lists a legged body as future work"}
+ ]
+}

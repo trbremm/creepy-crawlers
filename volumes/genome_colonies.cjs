@@ -118,8 +118,6 @@ function signal(net,word,scene,cut={}){
   }
   const out=[history[0]];
   for(let t=1;t<T;t++){
-    const bend=cut.material?.sites(net,history.subarray((t-1)*N,t*N),
-      ()=>net.nodes.slice().sort((a,b)=>a.id-b.id).map(({p:[x,y,z]})=>({x,y,z})));
     for(const c of net.nodes){
       let sum=0;
       for(const e of c.inputs){
@@ -135,7 +133,7 @@ function signal(net,word,scene,cut={}){
       const pulse=scene.pulse;
       if(pulse && pulse.tick===t)
         drive+=c.sense*pulse.value*max(0,1-distance(c.p,pulse.point)/1.65);
-      history[t*N+c.id]=tanh(drive+.1*(bend?.[c.id]??0));
+      history[t*N+c.id]=tanh(drive);
     }
     out.push(history[t*N]);
   }

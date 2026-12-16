@@ -1,10 +1,36 @@
 """Independent checks of the static feedback analysis."""
 import unittest
 import numpy as np
-from criticality_report import components, summarize, jacobian, cell_update, analyze
+from .criticality_report import components, summarize, jacobian, cell_update, analyze
 
 
 class CriticalityChecks(unittest.TestCase):
+    def test_fly_port_in_portable_runner(self):
+        import json
+        from pathlib import Path
+        from .field_board import compile_board
+        from .portable import FieldRunner
+
+        here = Path(__file__).parent
+        for seed, period in ((1, 2), (2, 1), (3, 2)):
+            with self.subTest(seed=seed):
+                spec = json.loads((here / "boards/fly.json").read_text())
+                spec["part"]["seed"] = seed
+                board = compile_board(spec)
+                report = analyze(board, np.zeros((2, 2)))["cell"]
+                record = here / "results" / f"fly_static_port_s{seed}_20261211.json"
+                saved = json.loads(record.read_text())["cell"]
+                self.assertEqual(report["period"], period)
+                np.testing.assert_allclose(report["output_arrows"], saved["output_arrows"], atol=1e-8)
+                runner = FieldRunner(board)
+                # Only lean has the two inputs being probed (eye, flow).
+                zero = {name: [0., 0.] for name in board["program"]["inputs"]}
+                for _ in range(report["iterations"] - 1):
+                    runner.step(zero)
+                for tick in range(3):
+                    np.testing.assert_allclose(runner.step(zero)["lean"],
+                                               report["output_arrows"][tick % period], atol=1e-8)
+
     def test_known_modes(self):
         for value in (.8, 1., 1.2):
             self.assertAlmostEqual(summarize(np.diag([value, .5]))['spectral_radius'], value)

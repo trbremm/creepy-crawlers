@@ -13,7 +13,7 @@ function pond(w,straight=false) {
     pellet(w.x,straight?0:w.y,w.top,true),pellet(w.x+(straight?1:0),straight?0:-w.y,-w.top,true)];
 }
 
-function hatch(g,w,mode='normal',straight=false,material=null) {
+function hatch(g,w,mode='normal',straight=false) {
   const recipe={...g,heading:Math.PI/2,sweep:Math.PI,fork:0,shift:Math.PI/2,
     hunger:0,affinity:0};
   const cells=[],food=pond(w,straight);
@@ -59,7 +59,7 @@ function hatch(g,w,mode='normal',straight=false,material=null) {
           level+=p.flavor*Math.exp(-d2/8);
         }
       }
-      c.signal=c.send*Math.tanh(level+(material?.point(c,c.signal)??0));
+      c.signal=c.send*Math.tanh(level);
     }
     const links=cells[0]?.incoming??[];
     const input=links.reduce((a,c)=>a+c.signal,0)/Math.max(1,links.length);

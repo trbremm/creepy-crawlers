@@ -93,4 +93,3 @@ def describe(data):
     else:
         lines.append("Test locally in a terminal with python -m pandora it --probe")
     return "\n".join(lines)
-

@@ -26,7 +26,6 @@ aside button{min-width:76px}
 <footer><button id="send" class="primary">Send both</button><button id="play">Pause</button><button id="step">Step</button><output id="answer"></output></footer>
 </figure>
 <aside>
-<div data-material="Dividing ear">Send both again. The same 32 sites carry their bends into the next burst.</div>
 <small>Two flashes at once</small>
 <h2>Change a sign</h2>
 <p>Choose a sign for each source and send them together. Can the ringed cell tell you both signs?</p>
@@ -50,7 +49,6 @@ aside button{min-width:76px}
 <p><a href="genome.html">Try the folded pulse clock</a></p></details>
 </aside></section></main>
 <script src="../style/pyro.js"></script>
-<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script>
 'use strict';
 /* GROWTH */
@@ -131,7 +129,7 @@ function readTick(){
 function launch(withMessage=false){
   stage=steps.length-1;
   const record={};
-  trace=signal(net,word,{points:fields,amp:[1,1]},{record,material:globalThis.HyperBench}).map(quantize);
+  trace=signal(net,word,{points:fields,amp:[1,1]},{record}).map(quantize);
   tape=record.history;tick=0;
   el('translated').value='No messenger';
   if(withMessage){

@@ -35,4 +35,3 @@ for(const {id,target,actual,mixed,grouped,routed,literal} of read('reads.json'))
   }
   console.log(JSON.stringify(result));
 }
-

@@ -2,9 +2,9 @@
 import json
 from pathlib import Path
 import numpy as np
-import volume_reader as vr
+import growth_replay as vr
 
-b = vr.b
+b = vr
 N, K, CYCLES = 1024, 6, 64
 MODES = ('dormant','strict','active','active_strict','redraw','unguarded')
 # Cue-major order. Neither the old branch nor the gate sees the cue directly.

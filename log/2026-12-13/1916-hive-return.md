@@ -2,7 +2,7 @@
 
 #74 hive-return. What can today's learning do for the LLM hive?
 Manager coordinating. Before replay, transfer [BOLT's residual](1651-predicting-the-vibration-after-a-knock.md)
-and [the clock's distinguishing pairs](1901-which-memories-survive-a-genome-clock-swap.md)
+and the clock's distinguishing pairs (local note 1901-which-memories-survive-a-genome-clock-swap.md)
 to the [morning hive](0835-two-full-bits-through-the-hive-can-lose-the.md).
 Predict subtracting the digit preference for C from that for B helps
 on ABC when B differs from C but can erase agreement. Blind adviser

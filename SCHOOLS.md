@@ -1,5 +1,7 @@
 # Schools: how to design and run one
 
+Start with [How to develop a new volume](DEVELOP_VOLUMES.md) for geometry, topology, and matched controls. This page gives the training recipe and the results of past schools.
+
 Written 2026-12-08 at the owner's request ("get the workers to think like I have been thinking to come up with mini skill schools that
 compound"; "a document in the repo to instruct workers, with examples of how we reached the currently working ones").
 Site version, with an animated diagram: `docs/schools/`. Datasheets of finished parts: `PARTS.md`. Numbers: the log entries cited as LOG.
@@ -35,6 +37,12 @@ The [text shelf](agent_shelf/README.md) lets a single agent or a team pass the s
 - **Supervisor.** State at assignment time whether success means assembly, scaffold evidence or a learned replacement. Set the acceptance test before running. Trace the live path, check which state and decisions the deployed part actually carries, and verify that the reference and any task-specific fallback for that capability are disconnected during the replacement trial. Carry other active scaffolds forward in the handoff.
 - **Reviewer.** Check the worker's claim against the code and evidence. Steer the worker when a finding changes the current experiment. Give remaining handwritten runtime dependencies a port and a retirement test in the replacement backlog. [Reviewer role](REVIEWER.md) · [Replacement backlog](BACKLOG.md)
 - **[Specialist coordinator](SPECIALIST_COORDINATOR.md).** Pair a domain specialist working without project history with a specialist in current lab methods. Preserve their independent predictions, exchange objections and turn the disagreement into a controlled comparison.
+
+- **Creature builder.** Start from the creature brief and the shelf datasheets. Compose frozen parts, standard ports and verified geometric operations. Check the assembled behavior in the live body. If a capability is missing, give the school worker the first uncertain link, the signal the animal can actually observe, the required timing and the consumer's pass condition. A reference behind the intended port can keep the rest of the body testable.
+- **School worker.** Own the missing operation or reaction at that port. Reuse compatible parts and geometry. If the assignment calls for learning, make the frozen part carry the target operation at runtime. Supply the reproducible school, settings, all seed outcomes, frozen checkpoint and standard readout. First test it on fresh isolated inputs or fixed histories. Then enable it at the same port and test it with the surrounding board frozen, where the body is available.
+- **Supervisor.** State at assignment time whether success means assembly, scaffold evidence or a learned replacement. Set the acceptance test before running. Trace the live path, check which state and decisions the deployed part actually carries, and verify that the reference and any task-specific fallback for that capability are disconnected during the replacement trial. Carry other active scaffolds forward in the handoff.
+- **[Specialist coordinator](SPECIALIST_COORDINATOR.md).** Keep the domain adviser independent of the lab's prior results. Ask the project specialist which shelf operation or earlier failure bears on the same question. Record both predictions, exchange objections and test what would distinguish them.
+- **Reviewer.** Check the worker's claim against the code and evidence. Steer the worker when a finding changes the current experiment. Give remaining handwritten runtime dependencies a port and a retirement test in the replacement backlog. [Reviewer role](REVIEWER.md) · [Replacement backlog](BACKLOG.md)
 
 A shelf handoff is complete when the next builder can load the part from its datasheet and test it through the same port without reconstructing the school or the experiment.
 
@@ -96,6 +104,7 @@ The restriction matters. Both `1100` and `0011` contain two ones. The same up-ti
 
 Freeze the reaction and present the fish on either side in fresh scenes. Read the urge at the port before movement, then observe which arm reaches and whether it catches the fish. Replay the same scenes with the urge held neutral. If the urge tracks hunger but neutralizing it leaves reaching unchanged, investigate the connection to the movement parts. If the urge stays high after the cue disappears, revisit the reaction school. These are proposed tests. The worked examples below record earlier experiments.
 
+- **Ask what the part would and can do.** Observe its existing behavior, then vary its local signals, wiring, or training to find what the mechanism supports. Use what it should do in an assembled circuit to set the transfer test. [Volume development guide](DEVELOP_VOLUMES.md)
 - **Smallest skill that can be judged alone.** If you cannot write its bar in one line ("every slice follows the line one tick later",
   "RMSE to the teacher under 0.10"), it is too big. Split it.
 - **Shape first, training last.** Ask what geometry or an operation already gives you (a ring makes a clock, a twist multiplies, a seam
@@ -119,6 +128,12 @@ If a candidate could change the decision, try the smallest matched comparison on
 
 In the [turn-memory trial](log/2026-12-11/2318-ring-turn-memory-holds-but-misses-the-overwrite.md), the ring held a turn but only 48 of 96 bouts per layout had the right sign continuously from tick six. The proposed next test kept the ring and changed where the board listened. If a slice beside the writer reports the new sign on time while the four-slice average lags, check the readout before training another memory.
 
+Search [parts by capability](volumes/SHELVES.md), [datasheets](PARTS.md), [lessons](LESSONS.md) and earlier failures for that operation (`python lookup.py <operation>` does all of them). Look at how a part was joined, clocked or read. Even a failed assembly can suggest a control. Check the candidate against the signals actually available and the consumer's deadline.
+
+If a candidate could change the decision, try the smallest matched comparison on the saved cases with the rest frozen. In the next prediction or handoff, say what the shelf suggested or which specific mismatch ruled it out. Revisit the search when the evidence changes the job. Repeating the same lookup for every seed adds little.
+
+Suppose a ring holds a turn but misses the deadline when the animal needs to reverse. Keep the ring and change where the board listens. If a slice beside the writer reports the new sign on time while the four-slice average lags, check the readout before training another memory.
+
 ### Comparisons by uncertainty
 
 | What is uncertain? | Smallest informative comparison | What the project has seen |
@@ -127,6 +142,11 @@ In the [turn-memory trial](log/2026-12-11/2318-ring-turn-memory-holds-but-misses
 | Does a stronger or quieter signal help the body? | Freeze the downstream board and compare live runs in the same worlds. Record the port trace and the animal's outcome separately. | Filtering native touch reduced motor pulses in all three variants. The raw reflex still delivered 13 prey across three worlds, versus 4–7 with filtering. [Live feeding trials](log/2026-12-11/1715-live-integration-trades-reflex-pulses-for.md) |
 | Can the body express the reaction? | Give the movement part a known drive and measure what it can reach from the actual pose. If it stalls, examine the grip and workspace before changing the reaction. | Two carry controllers each maintained contact in 24/24 far-mouth trials and delivered in 0/24. Reachability from those grips was still open. [Carry trials](log/2026-12-11/0932-coupled-carry-stalls-with-the-learned-spatial.md) |
 | Does the shape supply the required timing? | Give competing layouts the same budget and test the actual query times. For stored state, include a second write without a reset. | Two 56-slice layouts tied at 592/768 overall and succeeded at different query ages. An explicit write gate retained and replaced a bit in 64/64 paired cases using one checkpoint. [Memory comparisons](log/2026-12-11/1408-fast-and-gated-memory-separate-and-delay.md) |
+
+| Does the animal have the cue? | Replay the same contact with one change to the sensor. Measure pickup, sign, direction and latency before movement. | Across eight sheared slides, carrying the patches with the skin reduced missed section-ticks from 38/187 to 1/187. Carrying their normals also reduced bearing error from 12.6° to 5.9°. [Matched sensory fixtures](https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/2059-shearing-sensory-patches-preserves-pickup.md) |
+| Does a stronger or quieter signal help the body? | Freeze the downstream board and compare live runs in the same worlds. Record the port trace and the animal's outcome separately. | Filtering native touch reduced motor pulses in all three variants. The raw reflex still delivered 13 prey across three worlds, versus 4–7 with filtering. [Live feeding trials](https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/1715-live-integration-trades-reflex-pulses-for.md) |
+| Can the body express the reaction? | Give the movement part a known drive and measure what it can reach from the actual pose. If it stalls, examine the grip and workspace before changing the reaction. | Two carry controllers each maintained contact in 24/24 far-mouth trials and delivered in 0/24. Reachability from those grips was still open. [Carry trials](log/2026-12-11/0932-coupled-carry-stalls-with-the-learned-spatial.md) |
+| Does the shape supply the required timing? | Give competing layouts the same budget and test the actual query times. For stored state, include a second write without a reset. | Two 56-slice layouts tied at 592/768 overall and succeeded at different query ages. An explicit write gate retained and replaced a bit in 64/64 paired cases using one checkpoint. [Memory comparisons](https://github.com/trbremm/creepy-crawlers/blob/c2c21c4a118dcb732e0ee3cb4d45397d4d59dd8b/log/2026-12-11/1408-fast-and-gated-memory-separate-and-delay.md) |
 
 For the fish proposal, the counted hunger drive in worked example 20 is a candidate input. Its three checkpoints counted within 2.5–4% at 1×–3× density. That establishes a source of internal state. Whether hunger changes the urge elicited by a fish, and whether that urge helps the body seize it, are the two open questions.
 
@@ -164,6 +184,9 @@ they average far below it, σ is too large.
 - [ ] For behavior, record cue, need, urge at the port, and its rise and release criteria. For a supporting operation, record its input, output and accuracy bar.
 - [ ] For behavior, test the frozen urge in a fresh body situation and compare with the same situation with the urge held neutral
 - [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
+
+- [ ] Lookup done (`python lookup.py <operation>`): lessons by id that apply ([LESSONS.md](LESSONS.md)), shelf parts it stands on, which operation could replace it
+- [ ] A lesson this result teaches, if it would change someone else's next decision, added as one line to LESSONS.md
 - [ ] Identify handwritten scaffolds, what each supplies during training or live use, and the same-port comparison that would retire it.
 - [ ] Trace the deployed target port and run the frozen replacement with its teacher and fallback disconnected. Record fixed-input and live evidence separately.
 - [ ] Port meaning, reachable input range, measured delay, and expected behavior after a change, release or overwrite
@@ -171,6 +194,7 @@ they average far below it, σ is too large.
 - [ ] Prediction, baseline and early screen logged before running. Report training seeds separately from placements and worlds. Keep selection cases separate from fresh tests.
 - [ ] Tests: other densities, other sizes, unseen inputs, late input / worst start, in the board
 - [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
+- [ ] What it is made of: a volume by default; anything else (tensor, language model, hand rule) declares `"made_of"` and does not count toward "built from volumes" ([PARTS.md](PARTS.md#parts-list-datasheets))
 - [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
 
@@ -207,6 +231,7 @@ These are dated accounts of the objectives used at the time. The earlier seek, g
   (b, √(1−b²)). Then x = a·b. Map: 5/6 seeds under 0.05. Product: RMSE 0.019–0.033 (3–19× better than the best flat cell). Two twists in a
   row (a·b·c): 0.016–0.022, errors do not grow. The leg's gain through it: turning 1.09–1.12 of the teacher, 5/5 (LOG 14:39).
 - **Lesson:** let shape do the operation; train only the map the shape cannot know. It is the seam lesson again.
+- **Why the flat cell failed (2026-12-13, L98):** it heard a and b as first ripples round its ring and spoke through the arrow port, which reads the first ripple only. With a round base that map is odd, and a·b is even, so the port could not carry it (miss 1.00 on 3/3 seeds in a ring model). Reading the second ripple with four ring slices made a·b at ½x-8x ([tensorvol](tensorvol/README.md)). The twist works because turning an arrow is itself a product.
 
 ### 5. The eye stack: lamina, then medulla on the frozen lamina
 - **Lamina** (`vision/lamina.py`): each column's own change (high-pass). 2/3 at first: seed 1 settles to a constant output, as it did in

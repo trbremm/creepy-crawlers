@@ -141,4 +141,3 @@ if __name__=='__main__':
         data[seed] = dict(school=stats,params={k:v.tolist() for k,v in params.items()},tests=tests)
         print(seed,stats['fixed'],tests['failures'],tests['growth']['learned'],flush=True)
         (HERE/'silence.json').write_text(json.dumps(data,indent=2))
-

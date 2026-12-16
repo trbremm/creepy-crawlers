@@ -74,4 +74,3 @@ function predict(weights, row) {
 }
 
 module.exports = {fit, predict};
-

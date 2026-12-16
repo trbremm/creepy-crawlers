@@ -1,8 +1,6 @@
 # A text shelf for a research body
 
-The [communication school](communication/README.md) asks what a colleague can recover after a handoff. Try [The late question](../docs/volume/hive.html) or print the [research board](communication.board).
-
-Try the [local whisper dish](dish/README.md) to watch tensors circulate, then pass the trace to a text board without an external API.
+Try the [two lantern crossings](lanterns/README.md) to play with the result of a supervised coding handoff. Both run locally with Python alone.
 
 The goal is to help the owner see something for themselves and trust what we say about it. One agent can operate the whole board. Splitting it across people or chats should preserve the question and the evidence.
 
@@ -25,6 +23,7 @@ Each board line gives an output name, a part name, then input names in order. Th
 python agent_shelf/compose.py agent_shelf/play.board
 python agent_shelf/compose.py agent_shelf/investigate.board
 python agent_shelf/compose.py agent_shelf/together.board
+python agent_shelf/compose.py agent_shelf/curiosity.board
 python -m unittest agent_shelf.test_compose
 ~~~
 
@@ -32,7 +31,7 @@ Use [play](play.board) for a look, [investigate](investigate.board) for an evide
 
 ## A living loop
 
-When deciding whether a helper earns its cost, [borrow a check](../spawn/README.md#borrow-a-check) from earlier experiments. Keep the unaided answer so the next reader can see which decisions the helper changed.
+When deciding whether a helper earns its cost, borrow a check from earlier experiments. Keep the unaided answer so the next reader can see which decisions the helper changed.
 
 Use the [batch reader and Treasurer](TREASURY.md) for independent notebook lookups. Keep a receipt only while you can still see the source text.
 

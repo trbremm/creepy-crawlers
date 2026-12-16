@@ -16,7 +16,6 @@ canvas{cursor:crosshair;touch-action:none;aspect-ratio:760/480}
 <footer><button class="primary" id="play">Swim</button><button id="step">Step</button><button id="new">New trail</button><output id="count"></output></footer>
 </figure>
 <aside>
-<div data-material="Two muscles">Step through the trail. Each muscle carries a trace of its own speed.</div>
 <small>One meal at a time</small><h2>Move the food</h2>
 <p>Step through the first five beats. Watch the sign after “Scent”. The writer keeps sending the same message. Why does the muscle reverse?</p>
 <p>Start again and tap the upper left of the wood to put the red seed there. Who sends first now?</p>
@@ -28,7 +27,6 @@ canvas{cursor:crosshair;touch-action:none;aspect-ratio:760/480}
 <details><summary>What grew here?</summary><p>We gave this swimmer its shape, two writers and two muscles. Each muscle reads its own signals through a copy of the <a href="colonies.html">dividing ear</a>. Only the writers’ local choices evolved on meals. The swimmer here uses the first of three lineages.</p></details>
 </aside></section></main>
 <script src="../style/pyro.js"></script>
-<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script>
 'use strict';
 const {cos,sin,PI}=Math;
@@ -78,7 +76,7 @@ function draw(){
   el('step').disabled=s.t===frames;
 }
 function reset(){s=animal(courses[index]);history=[];playing=false;draw()}
-function advance(){if(s.t<frames)step(s,genes,{material:globalThis.HyperBench},history);if(s.t>=frames)playing=false;draw()}
+function advance(){if(s.t<frames)step(s,genes,{},history);if(s.t>=frames)playing=false;draw()}
 canvas.onpointerdown=e=>{
   if(s.t===frames)reset();
   const r=canvas.getBoundingClientRect();

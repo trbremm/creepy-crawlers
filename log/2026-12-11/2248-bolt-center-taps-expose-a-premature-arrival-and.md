@@ -1,0 +1,7 @@
+## 2026-12-11 22:48 — BOLT center taps expose a premature arrival and a short-stopping pilot
+
+
+Both race pilots used to finish 10.5 cm from the selected point. With the new 1.8 cm acceptance radius alone the default brain stopped 9.6 cm short of the first ordinary target after 100 simulated seconds; none of 24 training targets were reached in 15 seconds by the original field. The ghost finished all four default marks under the tighter rule on balanced and weak-drive bodies. The tap now maps to its physical location up to the sphere-radius wall clearance.
+
+The brain kept its recurrent motor, relief weights and curved tree. We supplied a smooth near-target sensory gain profile, then selected its sensitivity and reach by live arrivals on 24 training targets. A constant gain of six passed 88/96 on a preliminary evaluation. The chosen localized profile (12, 0.08 m) reached 96/96 on the same evaluation set; that set informed the choice of profile family. Repeat on a fresh independent seed below. Practice scores the first 300 ms of a center encounter, with alignment expressed in units of the new tolerance. Retrained forward practice improved satisfaction; rear-target practice could score below fresh weights. Existing motor calibration survives migration, while old perimeter-trained practice writes are replaced. This exam counts passage through the point, without requiring the sphere to park.
+Fresh confirmation seed 732849: 96/96 within 15 s, maximum credited distance 1.776 cm. Mobile browser test passed the two-target queue and restart.

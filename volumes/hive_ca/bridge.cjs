@@ -28,4 +28,3 @@ function run({seed,y,brain}) {
   return out;
 }
 console.log(JSON.stringify(requests.map(run)));
-

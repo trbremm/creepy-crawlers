@@ -3,10 +3,8 @@ import json
 import re
 
 from .reflection import reflect, summary
-from contextvars import ContextVar
+from .freud import observer
 from .registry import registry
-
-observer = ContextVar("pandora_freud",default=None)
 
 
 def levels(entries, operation=None, bits=None, *, screen=False):

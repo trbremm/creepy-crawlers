@@ -2,7 +2,7 @@
 
 Ported the seed-2 fly shelf arrow adder and the two gains from the twist school into the live spatial tentacles. The outer eight sections per arm have opposing axial actuators. On an outer segment in contact with held prey, the new cell drives the section's marked radial face toward the prey centre projected into its own plane. Other twist joints drive toward neutral. The existing reach, depth reflex, suckers and hook still supply their usual commands. The toy has an opt-in switch and radial marks, with the tracked segment marked darker. In open-loop replay the browser module agreed with the school adder to 1e-12 over 150 samples including reset.
 
-Ran `node walk/tentacle_toy/multi/spatial_probe.mjs <11|29|47> compare-twist`. Four arms, 16 sections, 24 s per world. Matched eight drifting prey at varying depths and kicks per seed. The neutral condition uses the same added axial hinges and actuators as active twist, but holds them toward neutral. The original body has no axial hinges. All three conditions use the buffered depth reflex.
+Ran `node walk/tentacle_toy/multi/capsule_feeding_probe.mjs <11|29|47> compare-twist`. Four arms, 16 sections, 24 s per world. Matched eight drifting prey at varying depths and kicks per seed. The neutral condition uses the same added axial hinges and actuators as active twist, but holds them toward neutral. The original body has no axial hinges. All three conditions use the buffered depth reflex.
 
 | Mode | Deliveries by seed | Catches | Slips | Mean bearing error | Tracking samples within 15 degrees |
 |---|---:|---:|---:|---:|---:|

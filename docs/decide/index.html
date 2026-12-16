@@ -26,6 +26,17 @@ code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
 .fig{position:relative;min-height:500px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .side{display:flex;flex-direction:column;gap:10px}
+.attention{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.attention button{padding:5px 10px}
+.attention label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.attention input{width:18px;height:18px;accent-color:var(--ember)}
+.attention p{margin:0}
+#retina{display:block;width:100%;height:auto;color:var(--ink)}
+.attention{min-width:0;grid-template-columns:minmax(0,1fr)}
+#sample{position:absolute;top:10px;left:14px;right:14px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35;pointer-events:none}
+#sample b{color:var(--ink)}
+#charge{width:100%;height:4px;background:var(--line);margin:5px 0}
+#charge i{display:block;height:100%;background:var(--ember);transform-origin:left}
 .row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .row>span{min-width:76px;color:var(--dim)}
 button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
@@ -43,23 +54,46 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
 @media(min-width:861px){.stage .fig{position:sticky;top:10px}}
 </style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
 <script src="../style/hyper-slice.js"></script>
 <script src="../style/hyper-places.js"></script>
 <script src="../style/hyper-bench.js"></script>
 </head>
 <body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <section class="band">
 <div class="wrap">
   <h1>Choosing: a decision volume on drives</h1>
-  <p class="lede">A bug on a floating meadow has three things it can do: <b>forage</b> (go to the food it sees, else walk on), <b>flee</b> (away from the spider) and <b>rest</b> (stand still to recover). Bugs on this site so far just <i>add</i> their steering arrows. Here two small trained cells read the bug's <b>drives</b> (hunger, fatigue, fear and a held "I am resting" bit) and <b>gate</b> the skills. The eyes, the fear and the memory bit are shelf parts. Hunger and fatigue are now <b>counted</b> by an up/down integrator made of a trained chain part (switch to "read from the body" for the old stand-ins). The rest latch's set and reset thresholds are still hand-written. Everything runs live from the trained numbers. On hills, an effort cell sets how hard the legs push, and fatigue is counted from that push.</p>
+  <p class="lede">A bug on a floating meadow has three things it can do: <b>forage</b> (go to the food it sees, else walk on), <b>flee</b> (away from the spider) and <b>rest</b> (stand still to recover).</p>
+<details class="cc-fold"><summary>More</summary><p>Bugs on this site so far just <i>add</i> their steering arrows. Here two small trained cells read the bug's <b>drives</b> (hunger, fatigue, fear and a held "I am resting" bit) and <b>gate</b> the skills. The eyes, the fear and the memory bit are shelf parts. Hunger and fatigue are now <b>counted</b> by an up/down integrator made of a trained chain part (switch to "read from the body" for the old stand-ins). The rest latch's set and reset thresholds are still hand-written. Everything runs live from the trained numbers. On hills, an effort cell sets how hard the legs push, and fatigue is counted from that push.</p></details>
   <div class="stage">
-    <div class="fig"><canvas id="cv" aria-label="A floating round meadow seen from above at an angle, with food, a spider and the bug. The bug's colour wash shows what it chose."></canvas></div>
+    <div class="fig">
+      <canvas id="cv" aria-label="A floating meadow with food, a spider and the bug. Its colour wash shows its choice. A ray marks the direction sampled by the listening tree."></canvas>
+      <div id="sample">
+        <b id="signal"></b>
+        <div id="charge" hidden><i></i></div>
+        <div id="meal"></div>
+      </div>
+    </div>
     <div class="side">
       <div data-material="Meadow eyes">Watch the food and danger rings together.</div>
+      <div class="attention">
+        <div class="row"><span>Food eye</span><button data-vision="full">Full ring</button><button data-vision="tree">Tree</button><button data-vision="phase">Phase only</button><button data-vision="instant">Instant</button></div>
+        <div class="row"><span>Start</span><button data-fork="0">Meadow</button><button data-fork="1">Two bites</button></div>
+        <div class="row"><label><input id="blink" type="checkbox">Blink food</label><button id="restart">Replay day</button><button id="pause">Pause</button><button id="one">Step</button></div>
+        <svg id="retina" viewBox="0 0 360 94" role="img" aria-label="Food brightness by bearing. Outlines show the raw signal. Solid bars reach the eye. The triangle shows the eye's direction.">
+          <path d="M180 18V74 M0 74H360" stroke="currentColor" opacity=".3"/>
+          <g font-size="12" fill="currentColor"><text x="0" y="13">Left</text><text x="180" y="13" text-anchor="middle">Ahead</text><text x="360" y="13" text-anchor="end">Right</text></g>
+          <g id="columns"></g><path id="bearing" d="M0 76l-6 10h12Z" fill="var(--ember)"/>
+        </svg>
+        <p class="note">The outlines show the 24 food signals. Solid bars enter the eye. The triangle shows the eye’s answer before the bug chooses how to move. Step through <b>Two bites</b> with <b>Full ring</b> to see it point between meals.</p>
+        <p class="note">The <a href="../volume/moire.html">listening tree</a> samples a 60° window. <b>Tree</b> can replay a glimpse through a blink. <b>Phase only</b> holds the direction without replay. <b>Instant</b> bypasses the relay. Switch eyes to replay the same start.</p>
+        <details class="note"><summary>Inside the food eye</summary>
+          <p>Two waves route the scan to one of 128 directions. Each miss below the 3% threshold advances the scan by 49 leaves. The frozen relay controls how long a glimpse lasts. A rule we wrote saves the bright columns and shifts them as the bug turns. A blink hides food from the eye, but the bug can still eat it.</p>
+        </details>
+      </div>
       <div class="row"><span>Brain</span><button data-a="dial" class="on">choice dial</button><button data-a="trained">trained gates</button><button data-a="hand">hand rule</button><button data-a="blend">today's blend</button></div>
-      <div class="row"><span>Memory</span><button data-l="bit" class="on">trained ring bit</button><button data-l="hand">hand latch</button></div>
+      <div class="row"><span>Memory</span><button data-l="bit" class="on">trained ring bit</button><button data-l="cmp">bit + trained comparators</button><button data-l="hand">hand latch</button></div>
       <div class="row"><span>Ground</span><button data-g="effort" class="on">hills + effort</button><button data-g="hills">hills, no effort</button><button data-g="flat">flat</button></div>
       <div class="row"><span>Drives</span><button data-d="chain" class="on">counted (two-way chain)</button><button data-d="body">read from the body</button></div>
       <div class="row"><span>Seed</span><button data-s="1" class="on">1</button><button data-s="2">2</button><button data-s="3">3</button></div>
@@ -78,9 +112,10 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <ul>
     <li><b>Senses (shelf):</b> the mirror-paired bearing eye, once on the food and once on the spider. A <b>calibration probe</b> (no training) subtracts each eye's arrow on an empty scene. Without it, at 2× point density the eye "saw" a spider that was not there, and every board fled until exhausted.</li>
     <li><b>Fear (shelf):</b> the hold cell from the antennae, on the danger arrow's length: a fading memory of the spider.</li>
-    <li><b>Held (shelf):</b> the memory thread's ring bit. It is set while fatigue is above 0.75 and reset below 0.15. The bit replaced the hand latch with <b>no retraining</b> of anything: the port was designed for it.</li>
-    <li><b>Drives (shelf, new):</b> hunger and fatigue are <b>counted</b>, not read from the body. Each is a chain of 16 slices of the new <b>two-way relay</b> holding a thermometer code: a run of full arrows from the head, then empty ones. An <i>up</i> tick shifts a full arrow in at the head; a <i>down</i> tick runs the same points with the links' direction term flipped (the chain seen end for end) and shifts an empty arrow in at the tail. Between ticks the chain is not stepped, so it holds with no leak; full and empty saturate by themselves. The level is the mean arrow, with no trained read-out. Hunger ticks up with a clock and down on each meal (the "ate" sense); fatigue ticks up with effort (speed²) and down while standing still. The spike makers (a rate turned into ticks) are the hand-written part. The shelf relay alone could not do it: its mirror carries backwards but sags (level off by 11 to 24%), so a small school taught one part both ways. It counts within 2.5 to 4% at 1× to 3× (3 of 3 seeds), not at ½×. Two fixes with no training: a tick fires at half a tick pending, and a power-on probe reads the empty and the full chain to scale the level. On 256 fresh meadows per board the counted drives score the same as the body's numbers at 1× to 3× (hand rule −0.13 points on average over 9 boards, trained gates −0.11 over 12; every board within noise; 3 of 3 part seeds), and a little worse at ½× (−0.4, −0.25).</li>
-    <li><b>Scaffolds:</b> the latch's set and reset thresholds, and the spike makers of the drives.</li>
+    <li><b>Held (shelf):</b> the memory thread's ring bit. It is set while fatigue is above 0.75 and reset below 0.15. The bit replaced the hand latch with <b>no retraining</b> of anything: the port was designed for it.
+      <b>New (12-12, a lead):</b> who decides "above 0.75" and "below 0.15" can now be a trained part too. One small <b>compare</b> cell answers "is a above b?". Two copies of it, one fed 0.75 and one fed 0.15 on its second field, write the bit: (s(fatigue, 0.75) + s(fatigue, 0.15)) / 2 is +1 above, −1 below and 0 between. On 256 fresh meadows × 3 part seeds × 1× to 3×, it scores the same as the hand comparators: +0.25 ± 0.15 points with the hand selector, −0.25 ± 0.17 with the dial. Without any latch the bug loses 0.8 to 1.2 points and stays exhausted 4 to 6 times longer. A single cell that tried the whole window failed 9 of 9 runs: cells drift to one S curve, and a comparator <i>is</i> one S curve. Try it with the <b>bit + trained comparators</b> button. It waits for an independent check before becoming the default. <a href="../journal/">Journal 12-12</a></li>
+    <li><b>Drives (shelf, new):</b> hunger and fatigue are <b>counted</b>, not read from the body. Each is a chain of 16 slices of the new <b>two-way relay</b> holding a thermometer code: a run of full arrows from the head, then empty ones. An <i>up</i> tick shifts a full arrow in at the head; a <i>down</i> tick runs the same points with the links' direction term flipped (the chain seen end for end) and shifts an empty arrow in at the tail. Between ticks the chain is not stepped, so it holds with no leak; full and empty saturate by themselves. The level is the mean arrow, with no trained read-out. Hunger ticks up with a clock and down on each meal (the "ate" sense); fatigue ticks up with effort (speed²) and down while standing still. The spike makers (a rate turned into ticks) are the hand-written part. The shelf relay alone could not do it: its mirror carries backwards but sags (level off by 11 to 24%), so a small school taught one part both ways. It counts within 2.5 to 4% at 1× to 3× (3 of 3 seeds), not at ½×. Two fixes with no training: a tick fires at half a tick pending, and a power-on probe reads the empty and the full chain to scale the level. On 256 fresh meadows per board the counted drives score the same as the body's numbers at 1× to 3× (hand rule −0.13 points on average over 9 boards, trained gates −0.11 over 12; every board within noise; 3 of 3 part seeds), and a little worse at ½× (−0.4, −0.25). <b>Spike makers from shelf parts (13 Dec):</b> the hunger clock is now a 4-slice relay ring with a half-turn seam, read by trained compare copies (a tie at 1× to 3×). The meal is a pulse stretcher (a relay line read front minus back, then one compare copy) around a 16-slice delay line and the ring bit: exactly 18 down ticks per spaced meal, but a second meal while the first is counting is lost. That ties the hand meal size on the hand board and loses 0.9 points at 1× on the dial (3 seeds, 256 fresh worlds), so it stays an option (<code>HMEAL=1</code>). <b>Effort ticks (14 Dec, failed):</b> effort ticks need a clock that reads a wave at every phase. Two clocks with seams both have even periods and lock together. A ring with no seam carries a pattern written at birth around a lap of 7.3 ticks, so the lock goes and the effort rate follows speed² at 1×. Away from 1× it fails: with no seam nothing keeps the swing loud, and it fades to a level the compare part misreads.</li>
+    <li><b>Scaffolds:</b> the latch's set and reset rule (unless the trained comparators are chosen; then only the two threshold numbers and a 3-tick reset at birth remain), and the spike makers of the drives.</li>
     <li><b>Teacher:</b> a hand rule (sums inside a squashing function) is the school's target, one tick late. It is scaffolding too.</li>
   </ul>
 
@@ -111,6 +146,34 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Points.</b> No clear change: 7.3&ndash;7.9 with effort against 7.3&ndash;8.2 without (seed spread about &plusmn;0.8). Braking downhill gives up speed the hills offered for free.</li>
   </ul>
   <p class="note">Code: <code>decide/effort_body.py</code>, <code>decide/meadow.py</code> (HILLS, EFFORT), <code>decide/integrator.py</code> (FEED=drive), <code>decide/effort_meadow.py</code>; table <code>decide/results/effort/summary.md</code>; log 2026-12-09 effort into fatigue.</p>
+  <h2 id="motion-shortfall">Local motion shortfall and the effort ledger</h2>
+  <p>Zero movement at rest and zero movement while pushing have the same speed signal. The probe subtracts signed movement from the motor command before filtering. The shelf effort cell passed all 36 configurations across three part seeds and ½× to 3× density.</p>
+  <p>Each motor kept its own signal. Pooling first let one motor moving faster than commanded cancel the other motor’s stall. The global command-effort proxy was identical in the balanced and both split cases. This bench used prescribed motion and a fixed ledger.</p>
+  <label for="shortfall-case">Recorded bench case</label>
+  <select id="shortfall-case">
+    <option value="split_a">A stalled, B moving faster</option>
+    <option value="split_b">B stalled, A moving faster</option>
+    <option value="balanced">Both following their commands</option>
+    <option value="rest">Rest</option>
+    <option value="forward_stall">Forward command, no motion</option>
+    <option value="reverse_stall">Reverse command, no motion</option>
+    <option value="following">Single motor following its command</option>
+    <option value="wrong_way">Single motor moving the wrong way</option>
+  </select>
+  <p id="shortfall-readout" class="note" aria-live="polite"></p>
+  <script>
+  (() => {
+    const rows = {"rest":[0.0,0.0,0.0,0.0],"forward_stall":[0.428,0.0,0.276,81.0],"reverse_stall":[0.428,0.0,0.276,81.0],"following":[0.0,0.0,0.0,81.0],"wrong_way":[0.501,0.0,0.428,81.0],"split_a":[0.335,0.0,0.0,72.0],"balanced":[0.0,0.0,0.0,72.0],"split_b":[0.0,0.335,0.0,72.0]};
+    const select = document.getElementById('shortfall-case');
+    const readout = document.getElementById('shortfall-readout');
+    function show() {
+      const [a, b, pooled, effort] = rows[select.value];
+      readout.textContent = `Local A ${a.toFixed(3)} · Local B ${b.toFixed(3)} · Pooled ${pooled.toFixed(3)} · Effort proxy ${effort}`;
+    }
+    select.addEventListener('change', show);
+    show();
+  })();
+  </script>
   <h2>Results</h2>
   <div id="results"><p class="note">Fresh meadows (worlds 9000 to 9255, never used for any choice), 256 per row, 120 s each. Points = food − 5 × dead.</p></div>
   <div class="honest" id="honest"></div>
@@ -121,6 +184,12 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <script src="../style/pyro.js"></script>
 <script src="decide_parts.js"></script>
 <script src="brain.js"></script>
+<script src="../volume/moire_data.js"></script>
+<script src="../volume/tree_core.js"></script>
+<script src="../volume/beat_counter_data.js"></script>
+<script src="../volume/beat_counter.js"></script>
+<script src="../volume/attention.js"></script>
+<script src="food_attention.js"></script>
 <script src="../style/effortcell_parts.js"></script>
 <script src="../style/effortcell.js"></script>
 <script src="results.js"></script>
@@ -138,7 +207,9 @@ function ring(objs) {   // brightness per column from [[bearing, dist], ...]
     for (let i = 0; i < N; i++) { const dd = ((2 * Math.PI * i / N - ang + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; b[i] = Math.max(b[i], c * Math.exp(-dd * dd / (2 * (acc * acc + sz * sz)))); } }
   return b.map(x => 0.05 + 0.6 * x);
 }
-const opt = {arm: 'dial', latch: 'bit', drives: 'chain', seed: '1', speed: 3, ground: 'effort'};
+const listening = new URLSearchParams(location.search).get('listen') === '1';
+const opt = {arm: 'dial', latch: 'bit', drives: 'chain', seed: '1', speed: listening ? 1 : 3, ground: 'effort',
+             vision: listening ? 'tree' : 'full', fork: listening, blink: listening};
 // hills and effort (decide/meadow.py HILLS=1 + decide/effort_body.py; log 2026-12-09 effort into fatigue): 4 round hills (or hollows) per meadow;
 // the ground speed is drive x (1 - KG grade); the effort body layer (the shelf effort cell, docs/style/effortcell.js) pushes harder uphill and
 // holds back downhill; fatigue is paid for the drive, and the fatigue counter counts the drive copy (FEED=drive).
@@ -153,6 +224,10 @@ function newWorld() {
   W = {p, th: rnd() * 6.283, food: Array.from({length: C.NFOOD}, () => disc()), sp, sth: rnd() * 6.283, E: 0.7, F: 0.2, exh: false, alive: true, t: 0, eaten: 0,
        chase: 0, tired: 0, v: 0, ate: 0, trail: [], strail: [], how: '', choice: 'forage',
        H: opt.ground === 'flat' ? [] : grow(day), cell: opt.ground === 'effort' && window.EffortCell ? new EffortCell(+opt.seed) : null, grade: 0, D: 1, drive: 0};
+  if (opt.fork) setupFork(W, day);
+  W.attention = new FoodAttention(opt.vision);
+  W.dark = false;
+  W.firstMeal = null;
   brain = new Brain(P, opt.seed, opt.arm, opt.latch, opt.drives);
 }
 function obs() {
@@ -162,7 +237,12 @@ function obs() {
 }
 function tick() {
   if (!W.alive) return;
-  const {arrow, speed} = brain.step(obs()), DT = C.DT;
+  const senses = obs();
+  W.dark = opt.blink && Math.round(W.t/C.DT)%10 >= 7;
+  W.rawFood = W.dark ? senses.fe.map(() => .05) : senses.fe;
+  senses.fe = W.attention.step(senses.fe, W.th, W.dark);
+  W.eyeFood = senses.fe;
+  const {arrow, speed} = brain.step(senses), DT = C.DT;
   const om = Math.max(-C.TURN_MAX, Math.min(C.TURN_MAX, C.TURN_K * Math.atan2(arrow[1], arrow[0])));
   let v = C.VMAX * Math.max(0, Math.min(1, speed)); if (W.exh) v = Math.min(v, C.EXH_V);
   W.th += om * DT; let drv = v;
@@ -176,6 +256,7 @@ function tick() {
   W.exh = W.F >= 1 ? true : W.F < C.EXH_OFF ? false : W.exh;
   W.ate = 0; W.food.forEach((q, j) => { if (Math.hypot(q[0] - W.p[0], q[1] - W.p[1]) < C.EAT_D) { W.eaten++; W.ate++; W.E = Math.min(1, W.E + C.EAT_E); W.food[j] = disc(); } });
   const sv = [W.p[0] - W.sp[0], W.p[1] - W.sp[1]], sd = Math.hypot(...sv), chasing = sd < C.CHASE_D && W.tired <= 0 && W.chase < C.CHASE_T;
+  if (W.ate && W.firstMeal === null) W.firstMeal = W.t + DT;
   W.chase = chasing ? W.chase + DT : sd > C.CHASE_D + 1 ? 0 : W.chase;
   if (W.chase >= C.CHASE_T && W.tired <= 0) W.tired = C.TIRED_T; else W.tired -= DT; if (W.tired > 0) W.chase = 0;
   W.sth = chasing ? Math.atan2(sv[1], sv[0]) : W.sth + gauss() * 0.6 * Math.sqrt(DT); W.chasing = chasing;
@@ -214,8 +295,35 @@ function drawScene() {
       if (pts.length > 2) PY.line(pts, {w: 0.9, a: h[2] > 0 ? 0.45 : 0.3, seed: 300 + j * 7 + Math.round(f * 10), ends: false}); }
     const c = iso(h[0] + 0.8, h[1] + 0.8, 0.35 * hgt(W.H, h[0], h[1])); PY.stipple(c[0], c[1], sc * 1.4, {ry: sc * 0.8, n: 60, seed: 330 + j, a: h[2] > 0 ? 0.45 : 0.25}); });
   const hz = (x, y) => W.H.length ? 0.35 * hgt(W.H, x, y) : 0;
-  // food
-  W.food.forEach((q, j) => { const s = iso(q[0], q[1], hz(q[0], q[1])); PY.ball(s[0], s[1] - 3, 3.4, {seed: 20 + j}); PY.smudge(s[0], s[1] - 3, 6, 5, {tint: 'ochre', a: 0.35}); });
+  // Draw the sampled world bearing, clipped to the meadow rim.
+  const eye = W.attention;
+  if (opt.vision !== 'full' && Number.isFinite(eye.angle) && W.t > 0) {
+    const dx = Math.cos(eye.angle), dy = Math.sin(eye.angle), [x, y] = W.p;
+    const dot = x * dx + y * dy;
+    const end = Math.min(C.SEE, Math.sqrt(Math.max(0, C.R*C.R - x*x - y*y + dot*dot)) - dot);
+    const point = d => iso(x + d*dx, y + d*dy, hz(x + d*dx, y + d*dy) + 0.12);
+    const tint = eye.heard ? 'ember' : eye.locked ? 'rust' : 'clay';
+    const tip = point(end);
+    cx.save();
+    cx.beginPath();
+    rim.forEach((q, i) => i ? cx.lineTo(...q) : cx.moveTo(...q));
+    cx.clip();
+    cx.beginPath();
+    cx.moveTo(...point(0));
+    for (let k = -8; k <= 8; k++) {
+      const a = eye.angle + k * Math.PI / 48;
+      const u = x + C.SEE * Math.cos(a), v = y + C.SEE * Math.sin(a);
+      cx.lineTo(...iso(u, v, hz(u, v) + 0.12));
+    }
+    cx.closePath();
+    cx.fillStyle = Pyro.tint(tint, eye.locked ? 0.24 : 0.13);
+    cx.fill();
+    cx.restore();
+    PY.line([point(0), tip], {tint, w:eye.locked ? 2.4 : 1.4, a:0.92, seed:213});
+    PY.smudge(...tip, 6, 5, {tint, a:0.55});
+  }
+  // Food remains edible while its cue is dark.
+  if (!W.dark) W.food.forEach((q, j) => { const s = iso(q[0], q[1], hz(q[0], q[1])); PY.ball(s[0], s[1] - 3, 3.4, {seed: 20 + j}); PY.smudge(s[0], s[1] - 3, 6, 5, {tint: 'ochre', a: 0.35}); });
   // trails
   if (W.trail.length > 1) PY.trail(W.trail.map(q => iso(q[0], q[1])), {w: 1.4, a: 0.5});
   if (W.strail.length > 1) PY.trail(W.strail.map(q => iso(q[0], q[1])), {w: 1.2, a: 0.35, tint: 'plum'});
@@ -252,7 +360,7 @@ function drawBoard() {
     gauge(PB, 16, 56, 110, W.F, 'fatigue · read from the body', 'clay', 12);
   }
   gauge(PB, 16, 78, 110, L.fear, 'fear · shelf hold cell', 'ember', 13);
-  gauge(PB, 16, 100, 110, held, opt.latch === 'bit' ? 'held · trained ring bit' : 'held · hand latch', 'sea', 14);
+  gauge(PB, 16, 100, 110, held, opt.latch === 'bit' ? 'held · trained ring bit' : opt.latch === 'cmp' ? 'held · bit + trained comparators' : 'held · hand latch', 'sea', 14);
   PB.arrow(220, 126, 220, 150, {w: 1.2});
   c.fillText(opt.arm === 'dial' ? 'the choice dial (a head on a ring)' : opt.arm === 'trained' ? 'two trained gate cells' : opt.arm === 'hand' ? 'hand rule (the teacher)' : 'no gates: arrows summed', 16, 146);
   if (opt.arm === 'dial' && brain.dial) {        // the dial: 12 slices of the two-way relay; the head is the half that points (+), drawn as a hand
@@ -275,19 +383,86 @@ function drawBoard() {
 }
 // ---------------------------------------------------------------- loop and controls
 let last = performance.now(), debt = 0, frameN = 0;
+const columns = document.getElementById('columns'), bearing = document.getElementById('bearing');
+// The back column wraps at the two ends of the strip. Positive yaw turns clockwise on the projected meadow.
+const strips = Array.from({length:25}, (_, j) => {
+  const bar = solid => {
+    const r = document.createElementNS(columns.namespaceURI, 'rect');
+    r.setAttribute('x',15*j-(solid?4:6)); r.setAttribute('width',solid?8:12);
+    r.setAttribute('fill',solid?'var(--ember)':'none');
+    if (!solid) r.setAttribute('stroke','currentColor');
+    columns.append(r);
+    return r;
+  };
+  return [bar(false), bar(true)];
+});
+function drawRetina() {
+  strips.forEach((pair,j) => pair.forEach((r,k) => {
+    const value = (k ? W.eyeFood : W.rawFood)?.[(j+12)%24] ?? .05;
+    const h = Math.max(0,(value-.05)*85);
+    r.setAttribute('height',h); r.setAttribute('y',74-h);
+    r.style.visibility = h < .2 ? 'hidden' : 'visible';
+  }));
+  const [x,y] = brain.vf;
+  bearing.style.visibility = Math.hypot(x,y) < .01 ? 'hidden' : 'visible';
+  bearing.setAttribute('transform','translate('+(180+Math.atan2(y,x)*180/Math.PI)+' 0)');
+}
+let paused = false;
+const pauseButton = document.getElementById('pause');
+function pause(value) {
+  paused = value;
+  pauseButton.textContent = value ? 'Play' : 'Pause';
+  debt = 0;
+}
+pauseButton.onclick = () => pause(!paused);
+document.getElementById('one').onclick = () => { pause(true); tick(); };
+const charge = document.getElementById('charge'), signal = document.getElementById('signal'), meal = document.getElementById('meal');
+function showAttention() {
+  const eye = W.attention, full = opt.vision === 'full';
+  const state = full ? 'Full ring' : eye.heard ? 'Hit' : eye.locked ? 'Holding' : 'Scanning';
+  const level = Math.min(1, Math.max(0, eye.level || 0));
+  charge.hidden = full;
+  charge.firstElementChild.style.transform = 'scaleX(' + level + ')';
+  const meter = full ? '' : ' · ' + (opt.vision === 'instant' ? 'instant ' : 'relay ') + Math.round(100*level) + '%';
+  signal.textContent = state + meter + (W.dark ? ' · dark' : '');
+  meal.textContent = 'Day ' + day + ' · ' + (W.firstMeal === null ? 'No bite yet' : 'First bite at ' + W.firstMeal.toFixed(1) + ' s') + ' · ' + W.eaten + ' eaten';
+}
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; debt += dt * opt.speed; let n = 0;
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!paused) debt += dt * opt.speed; let n = 0;
   while (debt > C.DT && n < 60) { tick(); debt -= C.DT; n++; if (W.alive && (n % 2 === 0)) { W.trail.push(W.p.slice()); W.strail.push(W.sp.slice()); if (W.trail.length > 160) W.trail.shift(); if (W.strail.length > 160) W.strail.shift(); } }
   if (n >= 60) debt = 0;
   drawScene(); drawBoard();
+  showAttention();
+  drawRetina();
   document.getElementById('r1').textContent = `day ${day}: ${W.eaten} food eaten${W.alive ? '' : ' · ' + W.how}`;
-  document.getElementById('r2').textContent = `${opt.arm === 'dial' ? 'choice dial (two-way ring seed ' + opt.seed + ')' : opt.arm === 'trained' ? 'trained gates (seed ' + opt.seed + ')' : opt.arm === 'hand' ? 'hand rule' : "today's blend"} · eye and hold seed ${opt.seed} · memory: ${opt.latch === 'bit' ? 'trained ring bit' : 'hand latch'} · drives: ${opt.drives === 'chain' ? 'counted' : 'from the body'}`;
+  document.getElementById('r2').textContent = `${opt.arm === 'dial' ? 'choice dial (two-way ring seed ' + opt.seed + ')' : opt.arm === 'trained' ? 'trained gates (seed ' + opt.seed + ')' : opt.arm === 'hand' ? 'hand rule' : "today's blend"} · eye and hold seed ${opt.seed} · memory: ${opt.latch === 'bit' ? 'trained ring bit' : opt.latch === 'cmp' ? 'ring bit set and reset by a trained compare part' : 'hand latch'} · drives: ${opt.drives === 'chain' ? 'counted' : 'from the body'}`;
   requestAnimationFrame(frame);
 }
 function group(attr, key, conv) { document.querySelectorAll(`button[data-${attr}]`).forEach(b => b.onclick = () => {
   document.querySelectorAll(`button[data-${attr}]`).forEach(x => x.classList.toggle('on', x === b)); opt[key] = conv ? conv(b.dataset[attr]) : b.dataset[attr]; if (key !== 'speed') newWorld(); }); }
 group('a', 'arm'); group('g', 'ground'); group('l', 'latch'); group('d', 'drives'); group('s', 'seed'); group('v', 'speed', Number);
 document.getElementById('nw').onclick = () => { day++; newWorld(); };
+const blink = document.getElementById('blink');
+function syncEyes() {
+  for (const [attr, value] of [['vision', opt.vision], ['fork', Number(opt.fork)], ['v', opt.speed]]) {
+    document.querySelectorAll('button[data-' + attr + ']').forEach(b => {
+      const on = b.dataset[attr] === String(value);
+      b.classList.toggle('on', on);
+      if (attr !== 'v') b.setAttribute('aria-pressed', on);
+    });
+  }
+  blink.checked = opt.blink;
+}
+function replay() { debt = 0; syncEyes(); newWorld(); }
+document.querySelectorAll('button[data-vision]').forEach(b => b.onclick = () => { opt.vision = b.dataset.vision; replay(); });
+document.querySelectorAll('button[data-fork]').forEach(b => b.onclick = () => { opt.fork = b.dataset.fork === '1'; replay(); });
+blink.onchange = () => { opt.blink = blink.checked; replay(); };
+document.getElementById('restart').onclick = replay;
+if (listening) {
+  document.querySelector('h1').textContent = 'Two bites and a listening tree';
+  document.querySelector('.lede').textContent = 'Two meals lie equally far away. Watch the fan of light when the food goes dark. Will the bug keep looking in the same direction? The tree filters only the food eye. The bug still decides when to flee or rest.';
+}
+syncEyes();
 if (window.DECIDE_RESULTS) { document.getElementById('results').insertAdjacentHTML('beforeend', window.DECIDE_RESULTS.table); document.getElementById('honest').innerHTML = window.DECIDE_RESULTS.honest; }
 addEventListener('resize', size); size(); newWorld(); requestAnimationFrame(frame);
 }

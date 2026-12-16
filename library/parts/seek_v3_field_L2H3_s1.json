@@ -40,5 +40,28 @@
  "log": "LOG 2026-12-08 10:34 (design)",
  "version": "v3",
  "field": true,
- "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05"
+ "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05",
+ "density": {
+  "verdict": "fails-own-bar",
+  "tested": {
+   "0.5": false,
+   "1": false,
+   "2": false,
+   "3": false
+  },
+  "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
+  "seeds": "3 seeds x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".16-.26 RMSE",
+   "1": ".15-.17",
+   "2": ".15-.20",
+   "3": ".16-.22"
+  },
+  "note": "flat across density but above the .10 bar everywhere",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

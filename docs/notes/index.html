@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" href="../volume/slits.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it developed · creepy crawlers field notes</title>
@@ -72,10 +71,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .s-foot circle{fill:var(--panel);stroke:var(--acc);stroke-width:2}
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
 </style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
 </head>
 <body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <div class="wrap">
 
 <p class="num">Field notes · how it developed</p>
@@ -83,7 +82,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">Neurons laid out in space, each wired only to its neighbours, and one small rule shared by all of them. This is a notebook of what such rules learned to do on a laptop: walk on any number of legs, wriggle as a snake or a worm, steer, dodge, listen, choose between skills and remember which way round a wall is shorter. It also covers what they failed to learn.</p>
 <p>The aim is to <em>see</em> what emerges, not to beat other methods. Every result says how many independent runs (seeds) it rests on, because single runs have misled us before. Where a part was built by hand rather than learned, the notes say so.</p>
 
-<p class="small"><a href="../timeline/">The painted cave, an interactive timeline</a> · <a href="../method/">The method, briefly</a> · <a href="../journal/">the journal, day by day</a></p>
+<p class="small"><a href="../method/">The method, briefly</a> · <a href="../journal/">the journal, day by day</a> · <a href="../timeline/">The painted cave</a></p>
 
 
 <section id="map" style="margin:28px 0 0">
@@ -226,7 +225,6 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <li><a href="#failed">What did not work</a></li>
   <li><a href="#how">How it is built</a></li>
   <li><a href="#crossing">Why keep the middle?</a></li>
-  <li><a href="#windows">How much light is enough?</a></li>
 </ol>
 </nav>
 
@@ -433,16 +431,6 @@ turn = np.clip(dr - dl, -1, 1)</code></pre>
 <div class="honest"><b>Try to fool the test.</b> In <a href="../volume/relations.html">The hidden crossing</a>, choose <b>Flip</b> instead. Both paths switch sides. Does that mean a flip can never tell two matching paths apart?</div>
 <p>Try <b>Zero first</b> and <b>Zero last</b>. Left alone, both paths always finish at zero. Flip after the signal reaches zero and it escapes to one. Flip before it gets there and the last join wipes out the change.</p>
 <p>That gave us a question to ask before replacing a part. <b>Where will we want to touch it later?</b> The toy draws the short answer below the full path and keeps the joins in the saved tree. The <a href="../journal/#crossing">count for all 120 pairs</a> comes from checking both inputs by hand-coded rules. No training was involved.</p>
-</section>
-
-<section class="ch" id="windows">
-<p class="num">Chapter 15 · 14 December</p>
-<h2>How much light is enough?</h2>
-<p>Imagine cutting a window in a mask so a spot of light shines through when two dials nearly agree. To recognise a second position, we copied the window to the opposite side. We asked a simple question. Did more light get through than the mask blocked?</p>
-<p>The search picked a design that split the light exactly in half at every one of the 256 dial settings. It answered no every time. We’d given it credit for getting 150 of 240 test cases right. All 150 were misses it was supposed to reject.</p>
-<p>We went back to the same 2,464 designs. Could the dimmest match outshine the brightest miss? For two opposite windows, 19 designs left a gap. We could put the cutoff anywhere inside it. Insisting on half the light had hidden every one of them.</p>
-<div class="honest"><b>Find the edge.</b> In <a href="../volume/windows.html">The light trap</a>, start with one window. Nudge the slider right once, then once more. Which signal is brighter now?</div>
-<p>At the <a href="../journal/#windows">exact tie</a>, the two patches of light still fall in different places. The meter throws that information away when it adds up the light. Where could we put a second meter to tell them apart?</p>
 </section>
 
 <footer>

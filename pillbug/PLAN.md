@@ -90,8 +90,7 @@ Before using progress shortfall in a reflex on a real BOLT, measure it at the ho
 
 The [prototype scores](results-20261212.json) cover the earlier world-aware reference.
 
-## BOLT transplant, December 13
 
-The toy opens with BOLT's frozen decision circuit. Choose Original pillbug to recover the previous controller. Try Twice at 720 ms, then switch to BOLT with memory off. Compare the second turn. At 1.3 seconds try the four-second version. Back and forth repeats a pursuit until the animal exhausts. Place shelter over the animal to revive it.
+## BOLT memory, December 13
 
-[Wiring, controls and evidence](../log/2026-12-13/0151-bolt-pillbug-extends-scent-history-to-four.md) / [Live probe](implant-probe.mjs) / [Browser checks](check-implant.py). The new input is a jump in scent. Neither version has a learned sense of futile effort. Run python pillbug/export-echo.py only to regenerate the packaged donor from its pinned Git revision.
+[Play](../docs/pillbug/index.html) with four seconds of memory or [compare brains](../docs/pillbug/index.html?lab=1) on the 720 ms replay. The earlier scent links still run the original pillbug. See [the experiment](../log/2026-12-13/0151-bolt-pillbug-extends-scent-history-to-four.md) for the donor revision, interventions, measured outcomes and limits.

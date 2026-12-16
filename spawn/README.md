@@ -32,38 +32,6 @@ When the research line is uncertain, keep its result separate from the general s
 
 The outcome describes the original prediction. Even a refuted prediction can supply a good control. Recheck the relevant original in its own authorized environment before relying on it. Keep the receiving project's test and stopping rule explicit. [SPAWN example](../SPAWN.md#borrow-a-check-when-it-could-change-the-decision)
 
-## Versioned evidence
-
-The Librarian finds a lead. The [Historian](../PROMOTE.md#historian)
-checks what the original files said. Start with a notebook lookup, read
-the finding and its question under `spawn/local/director/`, then pass the
-source addresses from their evidence to the Historian. For example, in
-the lab checkout with the Librarian branch available locally, run
-
-~~~powershell
-python spawn/director.py lookup creepy-crawlers --query "search cost fallback" --source librarian
-python -B -S -m spawn.historian librarian/witness_transfer.json --at 46750489 --finding librarian-rescue-001-result --text
-python -B -S -m spawn.historian log/2026-12-14/1117-must-librarian-sacrifice-a-choice-to-learn.md --at 46750489 --text
-python -B -S -m spawn.historian ROADMAP.md --before 4c2ed263 --at b5bdef0b --text
-~~~
-
-The reader reports the full revision, revision date, literal path and
-SHA-256 of stored bytes. Reopen with the full ID. Use `--text` for UTF-8
-contents or a two-snapshot diff. Supply `--old-path` with `--before` for
-a rename. The comparison assumes no ancestry. A missing path gives
-`present: false`. An unavailable revision stops the read.
-
-Use `--repo` for another authorized local Git or Mercurial root with its
-client on PATH. The default revision is Git HEAD or Mercurial's working
-parent. Use a single changeset ID for Mercurial. Run
-`python -B -S -m unittest spawn.test_historian` to check installed clients.
-
-`--finding` always checks the lab notebook, independently of the snapshot.
-Omit it when no local card exists. Return changed or missing evidence for
-review. Even an unchanged receipt only verifies the receipt bytes. Compare
-its target with the pinned log and artifact before reporting a claim.
-Keep corrections in a fresh entry linked to the earlier finding.
-
 ## Replay Pascal results with Supernova and Singularity
 
 The [joint experiment](../log/2026-12-14/1229-supernova-and-singularity-share-selective.md) pairs Singularity's shared row calculation with Supernova's selective storage. Use a fresh archive name and a new destination directory. Run from the lab root.

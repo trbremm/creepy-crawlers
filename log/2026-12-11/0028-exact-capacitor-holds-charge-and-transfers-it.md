@@ -1,0 +1,5 @@
+## 2026-12-11 00:28 — Exact capacitor holds charge and transfers it through a delayed socket
+
+Ran the [pre-logged bench](0026-pre-run-capacitor-volume-charge-storage-and.md) with `python volumes/capacitor_probe.py`. The two fixed cases passed 16 hard checks. The independent rational reference checked 2,304 store-ticks in 36 seeded cases (3 seeds × 2 link states × 2 capacities × 3 retentions). The isolated second store stayed empty. The linked second store received each release one tick later. A reference formatting error that promoted a bounded integer to a floating-point release was corrected before the successful collection. No fixture or criteria changed.
+
+Python emitted the [complete portable trace](../../volumes/results/capacitor_20261210T232725243594Z.json). The JavaScript runner checked all 1,167 circuit ticks, with maximum difference 5.55e-17 from the rational reference. All seven existing descriptor engine checks passed. Chromium verified the fixed replay's controls and receiving meter. The circuit uses hand-wired scalar primitives. A spatial realization and trained retention are open.

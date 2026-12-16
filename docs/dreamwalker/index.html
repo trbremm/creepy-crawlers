@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="../style/cards/dreamwalker.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamwalker · Can darkness ring a bell?</title>
+<link rel="stylesheet" href="../ouroboros/bench.css">
+<style>
+#plate canvas{width:100%;display:block;cursor:pointer}
+#bench .cc-stage{position:sticky;top:60px;align-self:start}
+#bench input[type=range]{width:100%;accent-color:#744222}
+#bench button{cursor:pointer} #bench .cc-row{flex-wrap:wrap}
+#bench pre{font-size:.94rem} #bench [hidden]{display:none}
+@media(max-width:850px){#bench .cc-stage{position:static}}
+</style>
+<link rel="stylesheet" href="../style/site.css"><script defer src="../style/site.js"></script>
+</head><body><main id="bench">
+<p class="cc-kicker">Dreamwalker · Inside Ouroboros</p>
+<h1 class="cc-title">Can darkness ring a bell?</h1>
+<p class="cc-lede">The lamp has stayed bright for two beats. Try one more light. Then turn it off. Which beat earns another look?</p>
+<div class="cc-toy"><div class="cc-stage">
+<div id="plate"><canvas id="ring" width="800" height="510" aria-label="Lamp, stored sample, flag and retry. Select a column to rewind."></canvas></div>
+<input id="time" type="range" min="1" value="2" aria-label="Inspect step">
+<div class="cc-row"><button class="cc-btn" id="play">Play</button><button class="cc-btn" id="back">Back</button><button class="cc-btn" id="step">Step</button><button class="cc-btn" id="start">Rewind</button></div>
+<output id="caption" aria-live="polite"></output></div>
+<aside class="cc-side">
+<h2>Send the next lamp</h2>
+<p>Choose a guess, then add a light or a dark beat. The trail follows your new path from the selected step.</p>
+<label>My guess <select id="guess"><option value="">Just watch</option><option value="1">Ring</option><option value="0">Quiet</option></select></label>
+<div class="cc-row"><button class="cc-btn" id="lit">Light</button><button class="cc-btn" id="dark">Dark</button></div>
+<p id="verdict"></p>
+
+<section><h2>Follow a thread</h2>
+<label>Ask <select id="ask"><option>Why here?</option><option>Where is the memory?</option><option>What did the host do?</option><option>What could disprove it?</option></select></label>
+<label>Depth <select id="level"><option>Simply</option><option>Mechanism</option><option>Evidence</option><option>Mathematics</option><option>Implementation</option></select></label>
+<output id="answer"></output><pre id="detail"></pre></section>
+<p>Click a trail column to visit it. Rings around beads mark a one. Threads above show the wiring. The lower trail shows executed values.</p>
+<a href="lab.html">Cut the memory and compare alarms in the lab</a>
+<p><a href="wheels.html">Can three replies tell you which wheel slipped?</a></p>
+</aside></div>
+
+</main><script src="../style/pyro.js"></script><script type="module" src="view.js"></script>
+<script src="../style/pin.js" data-pin="#plate"></script></body></html>

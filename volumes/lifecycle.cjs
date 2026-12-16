@@ -77,10 +77,7 @@ function passage(b,w,taste,gain,track){
     const x=tick*.32,dx2=(x-w.x)**2;
     const upper=y+reach,lower=y-reach;
     const smell=z=>w.top*(Math.exp(-(dx2+(z-w.y)**2)/8)-Math.exp(-(dx2+(z+w.y)**2)/8));
-    const odor=[smell(upper),smell(lower)];
-    // A track owns one passage. Previews never write into the next swimmer.
-    const bend=track && globalThis.HyperBench?.bank(track,odor);
-    const signal=b.upper*Math.tanh(odor[0]+(bend?.[0]??0))+b.lower*Math.tanh(odor[1]+(bend?.[1]??0));
+    const signal=b.upper*Math.tanh(smell(upper))+b.lower*Math.tanh(smell(lower));
     if(track)track.push([x,y]);
     if(dx2+(y-(taste===w.top?w.y:-w.y))**2<=.62**2){ate=taste;break;}
     y+=.38*Math.tanh(amp*signal);

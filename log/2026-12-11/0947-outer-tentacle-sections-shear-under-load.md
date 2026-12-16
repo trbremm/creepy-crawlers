@@ -4,7 +4,7 @@ Added independent, passive transverse sliders on the outer eight sections of eac
 
 The original soft limits allowed 55.6-57.2 mm radial peaks in the first runs, so tightened just the limit constraints (4 ms reference time and higher impedance), then repeated all three worlds. In an isolated MuJoCo spring test, 3.6 N and -1.8 N gave 6 mm and -3 mm. At +/-30 N, static displacement settled to +/-12.025 mm, then returned to zero when unloaded. In feeding, brief peak per-axis values still reached 19.9-20.2 mm, with 25.1 mm vector magnitude. Average section displacement was about 10 mm in each world.
 
-Ran `node walk/tentacle_toy/multi/spatial_probe.mjs <11|29|47> shear` on the same starts, prey and kicks as the saved active-twist baseline. Four arms, 16 sections, 24 s per world.
+Ran `node walk/tentacle_toy/multi/capsule_feeding_probe.mjs <11|29|47> shear` on the same starts, prey and kicks as the saved active-twist baseline. Four arms, 16 sections, 24 s per world.
 
 | Mode | Deliveries by seed | Catches | Slips | Self-contact seconds | Between-arm contact seconds |
 |---|---:|---:|---:|---:|---:|

@@ -1,0 +1,112 @@
+{
+ "bug": "B",
+ "ns": 8,
+ "m": 2.0,
+ "mods": [
+  "twist"
+ ],
+ "swap": [
+  "twist"
+ ],
+ "spec": {
+  "segments": 8,
+  "clock": {
+   "part": "wave_invert_s2",
+   "n": 7
+  },
+  "wave": [
+   [
+    "wave_invert_s2",
+    4
+   ],
+   [
+    "wave_invert_s2",
+    4
+   ]
+  ],
+  "seek": "seek_v3_s2",
+  "antenna": null,
+  "cord": [
+   [
+    "relay_s3",
+    4
+   ],
+   [
+    "relay_s1",
+    4
+   ]
+  ],
+  "legs": [
+   "leg_s2",
+   "leg_s2",
+   "leg_s2",
+   "leg_s2",
+   "leg_s3",
+   "leg_s3",
+   "leg_s3",
+   "leg_s3",
+   "leg_s3",
+   "leg_s3",
+   "leg_s3",
+   "leg_s2",
+   "leg_s2",
+   "leg_s2",
+   "leg_s3",
+   "leg_s3"
+  ],
+  "twist": "angle_field_s3"
+ },
+ "worlds": [
+  {
+   "world": 300000,
+   "eaten": 5,
+   "dist": 21.32771626309952
+  },
+  {
+   "world": 300001,
+   "eaten": 4,
+   "dist": 33.581629404989506
+  },
+  {
+   "world": 300002,
+   "eaten": 9,
+   "dist": 38.11406278487586
+  },
+  {
+   "world": 300003,
+   "eaten": 8,
+   "dist": 15.43402250027281
+  },
+  {
+   "world": 300004,
+   "eaten": 13,
+   "dist": 16.6789307717361
+  },
+  {
+   "world": 300005,
+   "eaten": 12,
+   "dist": 20.82767064091838
+  },
+  {
+   "world": 300006,
+   "eaten": 6,
+   "dist": 63.18768348449392
+  },
+  {
+   "world": 300007,
+   "eaten": 4,
+   "dist": 19.061906400405388
+  },
+  {
+   "world": 300008,
+   "eaten": 5,
+   "dist": 53.711191865265945
+  },
+  {
+   "world": 300009,
+   "eaten": 5,
+   "dist": 41.55912067098729
+  }
+ ],
+ "food": 7.1
+}

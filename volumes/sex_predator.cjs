@@ -21,15 +21,10 @@ function scenes(seed,n,reflect){
   });
 }
 // Local concentration differences only. A steeper field makes hunter odor short range.
-function smell(x,y,k,threshold,key){
+function smell(x,y,k,threshold){
   const bin=d=>d>threshold?1:d< -threshold?-1:0;
   const c=(a,b)=>1/(1+k*((x-a)**2+(y-b)**2));
-  const samples=[c(.55,0),c(-.55,0),c(0,.55),c(0,-.55)];
-  if(key){
-    const d=key.material.sites(key,samples,()=>[[.55,0],[-.55,0],[0,.55],[0,-.55]].map(([x,y])=>({x,y,z:0})));
-    for(let i=0;i<4;i++) samples[i]*=1-d[i];
-  }
-  return 4+bin(samples[0]-samples[1])+3*bin(samples[2]-samples[3]);
+  return 4+bin(c(.55,0)-c(-.55,0))+3*bin(c(0,.55)-c(0,-.55));
 }
 function moves(g,mode='live'){
   const sums=[false,true].map(()=>cues.map(()=>[0,0]));
@@ -49,12 +44,11 @@ function moves(g,mode='live'){
     return r<1e-9?[0,0]:[.42*(x+u)/r,.42*(y+v)/r];
   }));
 }
-function run(m,s,safe=false,mode='live',trace=null,foodThreshold=.012,material=null){
-  const nose=material?[{material},{material}]:[];
+function run(m,s,safe=false,mode='live',trace=null,foodThreshold=.012){
   let x=0,y=0,n=0,[fx,fy]=s.w[0],{px,py}=s;
   for(let t=0;t<80;t++){
-    const food=smell(fx-x,fy-y,.045,foodThreshold,nose[0]);
-    const predator=safe||mode==='blind'?4:smell(px-x,py-y,.35,.10,nose[1]);
+    const food=smell(fx-x,fy-y,.045,foodThreshold);
+    const predator=safe||mode==='blind'?4:smell(px-x,py-y,.35,.10);
     const [u,v]=m[9*food+(mode==='reverse'?8-predator:predator)];
     // The pursuer moves toward the position at the start of this tick.
     if(!safe){

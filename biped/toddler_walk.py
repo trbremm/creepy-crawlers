@@ -217,4 +217,3 @@ def render(frames, path):
 
 if __name__ == "__main__":
     main()
-

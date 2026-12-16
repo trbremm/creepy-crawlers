@@ -91,7 +91,6 @@ function simulate(){
   $('hz').textContent=hz+' Hz';
   let seed=341;
   function noise(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed/4294967296-.5)*.032;}
-  const surface={};
   const rows=Array.from({length:600},(_,i)=>{
     let v=0;
     for(const [j,start] of [78,138,198,258,378,438,498,558].entries()){
@@ -100,7 +99,6 @@ function simulate(){
       v+=wave(i-start);
       if(j>=4&&j<4+extra)v+=.75*wave(i-start-4);
     }
-    v=V.table(surface,v);
     return {t:i/60,x:.25*v+noise(),y:noise(),z:9.81+v+noise()};
   });
   report(rows,'Simulated table');

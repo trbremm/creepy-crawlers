@@ -1,11 +1,5 @@
 # Project Mendel
 
-**Experimental T1 reader and writer.** [travel.py](travel.py) varies a delayed
-connection between two field adders. The reader accepts a shelf seed and
-a delay in ticks, then checks the compiled connection. The [T1 experiment](../pandora/PIPELINE.md#offline-t1-run)
-uses a separate fitted readout. Admission to the genome language and bank
-remains pending. The current bank covers gratings and pulses.
-
 Keep the recipe, each occasion it was found, and what the reader made of it. [The bank](bank.json) holds 22 records for eight simulated genomes. [Prediction and result](../log/2026-12-14/1140-mendel-banks-recipes-and-tests-letter-effects.md)
 
 ## A width you cannot see until two letters change

@@ -1,7 +1,7 @@
 """Move a conditioning history between two BOLT capacitors before a fixed paired probe."""
 import json
 import math
-import subprocess
+
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -56,8 +56,8 @@ def commands(seed, grants):
 
 
 def main():
-    descriptor = json.loads(subprocess.check_output(
-        ["git", "show", "ec340eed:volumes/examples/capacitor.json"], cwd=ROOT))
+    descriptor = json.loads((ROOT / "volumes/examples/capacitor.json").read_text())
+
     descriptor["entry"] = "capacitor"
     archive = json.loads((RESULTS/"relay_local_20261211.json").read_text())
     selected = json.loads((RESULTS/"relay_disagreement_20261211.json").read_text())

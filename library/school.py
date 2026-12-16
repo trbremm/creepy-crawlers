@@ -39,14 +39,18 @@ if AVG:
 # FIELD=1 (log 2026-12-09, "Crack the low-density scaling problem"): the part is a library/fieldpart.FieldPart (place and drive smooth
 # functions of angle, sampled afresh by every strip) and every strip is a fieldpart.CloudStrip (field slices at even angles, links averaged,
 # jitter 0.05). While schooling each strip draws its density from MS_AVG; frozen parts run at m = 1 (jittered). Saved as <job><ver>_field_s<seed>.
-FIELD = int(os.environ.get('FIELD', '0'))
+FIELD = int(os.environ.get('FIELD', '0')); ARC = int(os.environ.get('ARC', '0'))
+if ARC: os.environ.setdefault('Q', 'auto')
 if FIELD:
     import fieldpart as FP
     _frng = np.random.default_rng(SEED + 77)
     def _field_strip(slots, loop=False):
         p = next(x for x in slots if x is not None)
         train = isinstance(p, FP.FieldPart) and p.A.requires_grad
-        return FP.CloudStrip(slots, float(_frng.choice(MS_AVG)) if train else 1.0, _frng, loop=loop)
+        m = float(_frng.choice(MS_AVG)) if train else 1.0
+        if ARC:                                   # ARC=1 (log 2026-12-13, owner chose "explore it as a school"): arc links, each point stands for its arc
+            import legwhy; return legwhy.GroupStrip(slots, m, _frng, loop=loop)
+        return FP.CloudStrip(slots, m, _frng, loop=loop)
     PT.Strip = _field_strip
 
 
@@ -306,11 +310,15 @@ def leg_fields(y, s, a, h, side):
     return np.stack([np.stack([y * side, s * side], 1), np.stack([a / C.AMAX, 2 * h - 1], 1)], 1)
 
 
-def leg_rollout(p, ns, P, ph, sline, steps, rng, beta, record=True, noise=0.05):
+def leg_rollout(p, ns, P, ph, sline, steps, rng, beta, record=True, noise=0.05, roll_m=None):
     import milli as M
     from handcheck import teacher
     lay, outs = LAYOUT['leg']; e = M.Millipede(ns); e.reset(int(rng.integers(1 << 30))); side, sg = e.side, e.sg; X, Y = [], []
-    st = PT.Strip([None if s == 'F' else p for s in lay]) if p is not None else None; hh = st.zeros(e.n) if st else None
+    slots = [None if s == 'F' else p for s in lay]
+    if p is not None and roll_m is not None:                 # LEG_MIXROLL: the frozen leg drives the body at another point density
+        import fieldpart as FP; st = FP.CloudStrip(slots, roll_m, rng)
+    else: st = PT.Strip(slots) if p is not None else None
+    hh = st.zeros(e.n) if st else None
     for t in range(steps):
         y = np.array([(-1) ** i * np.sin(2 * np.pi * (t - (i + 1)) / P + ph) for i in range(ns)]) + noise * rng.standard_normal(ns); s = np.full(ns, sline[t])
         f = leg_fields(y[sg], s[sg], e.a, e.h, side); sw, lf = teacher(y[sg], e.a, e.h, s[sg], side); tgt = np.stack([sw, lf], 1)
@@ -328,17 +336,23 @@ def leg_dataset(p, n, rng, beta, ns=4, steps=240):
     Xs, Ys = [], []
     for _ in range(n):
         P = rng.uniform(12, 28); ph = rng.uniform(0, 2 * np.pi); sl = line(1, steps, rng)[0].numpy() * (rng.random() < 0.7)
-        (X, Y), _ = leg_rollout(p, ns, P, ph, sl, steps, rng, beta); Xs.append(X.transpose(1, 0, 2, 3)); Ys.append(Y.transpose(1, 0, 2))
+        rm = float(rng.choice(MS_AVG)) if (LEG_MIXROLL and p is not None) else None
+        (X, Y), _ = leg_rollout(p, ns, P, ph, sl, steps, rng, beta, roll_m=rm); Xs.append(X.transpose(1, 0, 2, 3)); Ys.append(Y.transpose(1, 0, 2))
     return torch.tensor(np.concatenate(Xs), dtype=torch.float32), torch.tensor(np.concatenate(Ys), dtype=torch.float32)
 
 
-def leg_walk(p, ns, P=16.0, s=0.0, steps=500, seed=0, teach=False):
-    rng = np.random.default_rng(seed); _, info = leg_rollout(None if teach else p, ns, P, 0.0, np.full(steps, s), steps, rng, beta=0.0, record=False)
+def leg_walk(p, ns, P=16.0, s=0.0, steps=500, seed=0, teach=False, m=None):
+    rng = np.random.default_rng(seed); _, info = leg_rollout(None if teach else p, ns, P, 0.0, np.full(steps, s), steps, rng, beta=0.0, record=False, roll_m=m)
     return dict(dist=float(np.hypot(info['x'], info['y'])), heading=float(info['heading']), belly=float(info['belly']))
 
 
+LEG_MIXROLL = int(os.environ.get('LEG_MIXROLL', '0'))   # 1 (log 2026-12-13): DAgger rollouts with the frozen field leg at a density drawn from MS; LEG_BEST then
+                                                     # keeps the round with the best mean walk over 0.5x, 1x, 2x (one jittered cloud each)
+LEG_BEST = int(os.environ.get('LEG_BEST', '0'))   # 1 (log 2026-12-12 density director): keep the DAgger round whose part walked furthest straight (later rounds can unlearn)
+
+
 def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=120):
-    lay, outs = LAYOUT['leg']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time(); data = leg_dataset(None, 24, rng, 1.0)
+    best = None; lay, outs = LAYOUT['leg']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time(); data = leg_dataset(None, int(os.environ.get('LEG_N', '24')), rng, 1.0)   # LEG_N: teacher rollouts in round 0
     for r in range(rounds):
         X, Y = data; Tn = X.shape[1]
         for step in range(1, steps + 1):
@@ -348,8 +362,12 @@ def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=
             if step % 250 == 0 or step == 1: print(f'leg s{SEED} round {r} step {step} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
         p = net.part(True); w = leg_walk(p, 4); tw = leg_walk(p, 4, teach=True); hist.append(dict(round=r, loss=round(loss.item(), 5), walk=w, teacher=tw))
         print(f'leg s{SEED} round {r}: walk {w} teacher {tw}', flush=True)
+        sel = float(np.mean([leg_walk(p, 4, m=mm)['dist'] for mm in (0.5, 1.0, 2.0)])) if LEG_MIXROLL else w['dist']
+        if LEG_MIXROLL: print(f'leg s{SEED} round {r}: mean walk over 0.5x/1x/2x {sel:.1f} m', flush=True)
+        if LEG_BEST and (best is None or sel > best[0]): best = (sel, r, p)          # keep the round that walked furthest (school world, seed 0)
         if r < rounds - 1: new = leg_dataset(p, 24, rng, 0.0); data = tuple(torch.cat([a, b]) for a, b in zip(data, new))
-    p = net.part(True); sc = {}
+    p = net.part(True) if not LEG_BEST else best[2]; sc = {}
+    if LEG_BEST: print(f'leg s{SEED}: kept round {best[1]} (walk {best[0]:.1f} m)', flush=True)
     for ns in (3, 4, 8, 16):
         for P in (16, 22):
             for s in (-0.5, 0.0, 0.5):
@@ -358,7 +376,7 @@ def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=
                                      f"s=+0.5 heading part {sc[f'ns{ns}_P16_s+0.5']['part']['heading']:.2f} teacher {sc[f'ns{ns}_P16_s+0.5']['teacher']['heading']:.2f}", flush=True)
     k = 'ns4_P16_s+0.0'; ratio = sc[k]['part']['dist'] / max(1e-6, sc[k]['teacher']['dist'])
     turn = min(abs(sc[f'ns4_P16_s{q}']['part']['heading']) / abs(sc[f'ns4_P16_s{q}']['teacher']['heading']) for q in ('+0.5', '-0.5'))
-    meta = dict(kind='cell', job='leg', seed=SEED, port=dict(slots=lay, out_slices=outs, fields=['(wave, steer); right legs through a half turn', '(swing angle / AMAX, 2 lift - 1)'],
+    meta = dict(kind='cell', job='leg', seed=SEED, kept_round=best[1] if LEG_BEST else None, port=dict(slots=lay, out_slices=outs, fields=['(wave, steer); right legs through a half turn', '(swing angle / AMAX, 2 lift - 1)'],
                 outputs=['swing speed', 'lift speed']),
                 school=dict(script='library/school.py', env=dict(JOB='leg', SEED=SEED), steps=steps, rounds=rounds, teacher='bug/handcheck.py reflex teacher; DAgger on 4 segments; wave period 12-28'),
                 scores=dict(walk_ratio_ns4_P16=ratio, turn_ratio_ns4_P16=turn, **sc), ready=ratio >= 0.8 and turn >= 0.7,
@@ -407,14 +425,17 @@ def wave_score(p, job, pieces, seed, B=64):
 
 def main():
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 31); net = FP.FieldPart(SEED) if FIELD else Part(SEED); t0 = time.time()
+    if FIELD and os.environ.get('INIT'):                      # INIT=<field part>: start from a shelf field part (compounding school)
+        net.load_state_dict(FP.load(os.environ['INIT']).state_dict()); net.requires_grad_(True)
     steps = int(os.environ.get('STEPS', dict(relay=4000, seek=2000, leg=1500, antenna=2000, mult=3000, angle=2000, nangle=2000, wave_body=4000, wave_invert=4000)[JOB]))
     p, hist, meta = dict(relay=school_relay, seek=school_seek, leg=school_leg, antenna=school_antenna, mult=school_mult, angle=school_angle, nangle=school_nangle,
                          wave_body=school_wave, wave_invert=school_wave)[JOB](net, rng, steps)
     meta['minutes'] = round((time.time() - t0) / 60, 1); meta['log'] = 'LOG 2026-12-08 10:34 (design)'
-    meta['version'] = VER.strip('_') or 'v1'; nm = f'{JOB}{VER}{"_avg" if AVG else ""}{"_field" if FIELD else ""}{os.environ.get("TAG", "")}_s{SEED}'
+    meta['version'] = VER.strip('_') or 'v1'; nm = f'{JOB}{VER}{"_avg" if AVG else ""}{"_field" if FIELD else ""}{"_arc" if ARC else ""}{os.environ.get("TAG", "")}_s{SEED}'
     if AVG: meta.update(rule='averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05', log='LOG 2026-12-08 (shelf retrain with averaging)')
     if FIELD:
         meta.update(field=True, rule='field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05')
+        if ARC: meta.update(arc=True, rule='field part with ARC links (each point stands for its arc, read at >= 2x; legwhy.GroupStrip, Q=auto), no jitter, schooled at 0.5-3x', ready=False, meets_school_bar=meta['ready'])
         FP.save(nm, p, meta)
     else: lib.save(nm, p, meta)
     json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/school_{nm}.json', 'w'), indent=1)

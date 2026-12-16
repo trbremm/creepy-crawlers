@@ -1,7 +1,7 @@
 """Schools for FIELD PARTS (library/fieldpart.py; log 2026-12-09 "Crack the low-density scaling problem"). The same jobs, teachers and
 losses as the shelf schools (relay: library/school.py; arrow adder: fly/sumcell.py), but the part is a field sampled afresh every batch at a
 density m drawn from MS (default 0.5, 0.75, 1, 2, 3), field slices at even angles, links averaged, jitter 0.05.
-  JOB=relay|sum SEED=1 [SHEETS=1 H=3 STEPS=..] python library/field_school.py -> library/parts/f<job>_<tag>_s<seed>.{pt,json}
+  JOB=relay|sum|oppose SEED=1 [SHEETS=1 H=3 STEPS=..] python library/field_school.py -> library/parts/f<job>_<tag>_s<seed>.{pt,json}
 Test (fieldtest): the job's test at m = 0.25, 0.5, 0.75, 1, 2, 3, 3 fresh clouds each; old shelf parts can be run through the same test."""
 import os, sys, json, time
 import numpy as np, torch
@@ -44,9 +44,12 @@ def fieldtest(job, p, draws=3):
                 SK.DARK = 0.5; x = SK.eyes_seq(256, 400, np.random.default_rng(999)); y = SK.teacher(x[..., 0], x[..., 1])
                 FP.use(m, np.random.default_rng(sd)); out = SC.cell_run(p, ['F', 'P', 'P'], [1], x[:, :, None])[..., 0]; yl = torch.cat([y[:, :1], y[:, :-1]], 1)
                 r = dict(rmse_late1=float(torch.sqrt(((out[:, 5:] - yl[:, 5:]) ** 2).mean())))
-            elif job == 'sum':
+            elif job in ('sum', 'oppose'):
                 import sumcell as SU
                 r = {}
+                rng = np.random.default_rng(sd + 9); a = SU.arrows_seq(128, 300, rng); b = -a + SU.arrows_seq(128, 300, rng, amax=0.06)
+                o = sum_run(p, a, b, m, rng, 1.0); y = SU.late(a + b)
+                r['rmse_cancel'] = float(torch.sqrt(((o - y)[:, 10:] ** 2).sum(-1).mean()))
                 for sign in (1.0, -1.0):
                     rng = np.random.default_rng(sd + (5 if sign < 0 else 0)); a, b = SU.arrows_seq(128, 300, rng), SU.arrows_seq(128, 300, rng)
                     o = sum_run(p, a, b, m, rng, sign); y = SU.late(a + sign * b)
@@ -72,7 +75,10 @@ def school(net, rng, steps):
             loss = (((out - Y) ** 2) * mk[None])[:, :, di].sum() / (mk[:, di].sum() * 32)
         else:
             import sumcell as SU
-            sign = float(rng.choice([1.0, -1.0])); a, b = SU.arrows_seq(32, 80, rng), SU.arrows_seq(32, 80, rng); y = SU.late(a + sign * b)
+            sign = float(rng.choice([1.0, -1.0])); a, b = SU.arrows_seq(32, 80, rng), SU.arrows_seq(32, 80, rng)
+            if JOB == 'oppose' and rng.random() < 0.5:   # near-cancelling pulls: b = -sign a + a small arrow (balance feedback, log 2026-12-12)
+                b = -sign * a + SU.arrows_seq(32, 80, rng, amax=0.06)
+            y = SU.late(a + sign * b)
             o = sum_run(P(net), a, b, m, rng, sign, PT.NOISE); loss = ((o - y)[:, 3:] ** 2).sum(-1).mean()
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step()
         if step % 250 == 0 or step == 1:

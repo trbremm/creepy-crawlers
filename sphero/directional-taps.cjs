@@ -88,4 +88,3 @@ for(const interval of [.02,.1]) for(const base of compare ? [61000,71000,81000] 
 }
 console.log(JSON.stringify(runs,null,2));
 }
-

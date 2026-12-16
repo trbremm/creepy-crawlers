@@ -51,4 +51,3 @@ rl.on('line',line=>{
   else console.log('Try bits 0000, four, flip, cut, join, reset, seed 29, run 6 or q.');
   show();rl.prompt();
 });
-

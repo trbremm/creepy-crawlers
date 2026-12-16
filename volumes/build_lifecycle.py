@@ -16,7 +16,7 @@ def main():
         section("lifecycle.cjs", "// BEGIN lifetime", "function body("),
         section("lifecycle.cjs", "function begin(", "// END lifetime"),
         "return {lines,begin,tide,life,schedules,world:schedules(910099,1)[0]};})();"])
-    (HERE.parent/"docs/volume/lifecycle-host.js").write_text(source, encoding="utf-8")
+    (HERE/"lifecycle-host.js").write_text(source, encoding="utf-8")
 
 
 if __name__ == "__main__":

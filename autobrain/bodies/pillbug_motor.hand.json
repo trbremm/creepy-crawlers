@@ -1,0 +1,139 @@
+{
+ "format": "hand-reference",
+ "note": "The hand-designed pillbug (docs/pillbug/sim.mjs createPillbug, pillbug/school.py teachers) written as want lines AFTER the designer ran on the pillbug card (log 2026-12-13 16:28; the card and the rules were committed first, d7fb0372 and the commit after it). Port names follow the designer's sheet where the function is the same, so lines can be compared; senses the card does not have (need, tired, curl, speed) keep the hand design's names.",
+ "source": "docs/pillbug/sim.mjs sample(), step(), walk(), roll(); pillbug/school.py examples()",
+ "lines": [
+  {
+   "want": "/pillbug_motor/head/turn",
+   "does": "turn_toward",
+   "senses": [
+    "gradient"
+   ],
+   "acts": [
+    "s"
+   ],
+   "by": [
+    "hand op: angle of the scent arrow"
+   ]
+  },
+  {
+   "want": "/pillbug_motor/head/keep_off",
+   "does": "turn_away",
+   "senses": [
+    "whiskers",
+    "s_off",
+    "c"
+   ],
+   "acts": [
+    "s_off"
+   ],
+   "by": [
+    "cell avoid (schooled on a hand formula): a leaky turn that remembers the touch; hand gain 2.05 rad"
+   ]
+  },
+  {
+   "want": "/pillbug_motor/head/steer_sum",
+   "does": "add",
+   "senses": [
+    "s",
+    "s_off"
+   ],
+   "acts": [
+    "s_all"
+   ],
+   "by": [
+    "hand op: sum of two angles"
+   ]
+  },
+  {
+   "want": "/pillbug_motor/head/gait",
+   "does": "choose",
+   "senses": [
+    "scent",
+    "need",
+    "tired",
+    "tips",
+    "contact"
+   ],
+   "acts": [
+    "roll_want"
+   ],
+   "by": [
+    "cell roll (schooled on a hand formula with 7 typed numbers)"
+   ]
+  },
+  {
+   "want": "/pillbug_motor/head/arrive",
+   "does": "want_level",
+   "senses": [
+    "scent",
+    "need",
+    "cover"
+   ],
+   "acts": [
+    "go"
+   ],
+   "by": [
+    "cell seek (schooled on a hand formula): slows near the shelter, scales with the need for cover, zero under cover"
+   ]
+  },
+  {
+   "want": "/pillbug_motor/head/commit",
+   "does": "hold",
+   "senses": [
+    "roll_want",
+    "curl",
+    "speed"
+   ],
+   "acts": [
+    "curl_cmd"
+   ],
+   "by": [
+    "cell shell: its own closure and speed feed back (brakes before opening)"
+   ]
+  },
+  {
+   "want": "/pillbug_motor/body/drive",
+   "does": "mix",
+   "senses": [
+    "roll_want",
+    "go"
+   ],
+   "acts": [
+    "drive"
+   ],
+   "by": [
+    "cell drive"
+   ]
+  },
+  {
+   "want": "/pillbug_motor/body/clock",
+   "does": "oscillate",
+   "senses": [
+    "go"
+   ],
+   "acts": [
+    "c"
+   ],
+   "by": [
+    "hand op: a phase that advances with the walking power"
+   ]
+  },
+  {
+   "want": "/pillbug_motor/leg/step",
+   "does": "step",
+   "senses": [
+    "c",
+    "s_all"
+   ],
+   "acts": [
+    "legs"
+   ],
+   "by": [
+    "hand op: phase offset 0.66 pi per segment, half turn for the right side",
+    "cell leg"
+   ]
+  }
+ ],
+ "not_lines": "no travelling wave (the phase offset per segment is computed, not carried); the BOLT echo memory (implant.mjs) and the scent eye are lab options, not part of the original pillbug"
+}

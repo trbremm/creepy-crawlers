@@ -70,7 +70,7 @@ def experiment():
         bank = read_panel(raw)
         if len(bank) != size:
             raise ValueError(label)
-        panels[label] = dict(sha256=hashlib.sha256(raw).hexdigest(), **replay(bank))
+        panels[label] = dict(sha256=hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(), **replay(bank))
     return panels
 
 

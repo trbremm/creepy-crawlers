@@ -1,0 +1,5 @@
+## 2026-12-11 08:03 — Pre-run finite equality band versus exact cancellation
+
+The original school saved `comparison_school_20261211T064920532794Z.json`. All 8,976 clean and fine-gap paired reset comparisons passed. Both trained paired bands chose zero as the lowest training-error cutoff and all 408 ties failed after positive prior state, or after read noise. The split bands often tolerated a stale zero but merged many small differences.
+
+Refine the paired equality fitting by choosing the largest balanced-error minimizer among the candidate intervals from the same training data. This chooses a midpoint between the strongest tie and the weakest detectable difference when training classes are separated. Keep strict paired decoding and the split readout as frozen controls. Rerun the same rejection diagnostics for direct comparison, and report a fresh pair of cloud seeds (163 and 179) for the refined band. The expected tradeoff is improved rejection of read noise and poorer strict fine-gap discrimination. No band becomes a candidate for stable sorting unless it passes all clean comparisons. Leave the strict chain pass unchanged.

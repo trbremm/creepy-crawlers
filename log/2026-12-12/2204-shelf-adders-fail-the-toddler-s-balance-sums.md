@@ -1,0 +1,24 @@
+## 2026-12-12 22:04 — Shelf adders fail the toddler's balance sums when the pulls nearly cancel
+
+
+Tests the [prediction](2131-prediction-shelf-field-adders-compute-the.md). Ran `python biped/growth_parts.py --gains biped/results/growth_toddler_s<k>.json --seed <k> --out biped/results/growth_parts_s<k>.json` for k = 1, 2, 3 (MuJoCo 4.1.0, torch 2.15 CPU). Recovered (lift and return, standing at 24 T) out of 16 fresh starts:
+
+| gains / adder seed | g | hand | exact (1 tick late) | part ½× | 1× | 2× | 3× |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0 / .5 / 1 | 16 / 16 / 16 | 16 / 16 / 16 | 14 / 13 / 14 | 14 / 14 / 14 | 15 / 14 / 15 | 16 / 16 / 15 |
+| 2 | 0 / .5 / 1 | 16 / 16 / 16 | 16 / 16 / 16 | 16 / 16 / 15 | 16 / 16 / 16 | 16 / 16 / 16 | 16 / 16 / 16 |
+| 3 | 0 / .5 / 1 | 16 / 16 / 16 | 16 / 16 / 16 | **2** / 5 / 7 | 3 / 5 / 9 | 3 / 9 / 11 | 5 / 9 / 13 |
+
+Prediction failed for seed 3 and partly for seed 1. One tick of lag is harmless (exact = hand everywhere).
+
+**Diagnosis.** (1) Crossing gains and adders at g=0, 1×, 8 starts: gains 3 + adder 1 → 1/8, gains 3 + adder 2 → 8/8, gains 1 + adder 3 → 5/8, gains 2 + adder 3 → 5/8. Both the gain vector and the adder copy matter. (2) The adders are accurate on held and moving arrows (step settles in one tick; gain .93–1.10 per component from 3 to 125 Hz) and have a bias ≤ .012 at rest. Subtracting the resting output (a "sleep probe" offset) did not help (gains 3: 1/8, 2/8). Using one adder per law (no cross-talk between components) did not help (1/8). (3) In a failing run the adder's error grows exactly when its two inputs are large and opposite: at 13 T, a = .242 and b = −.212 should give .030 and the adder gives .001. **Balance feedback is a small difference of two large opposing pulls** (the pull back toward the foot and the damping of the motion toward it), and the shelf adder was schooled on independent random arrows. Measured on held pairs that sum to |s| < .05: mean error .001–.015 when the inputs are below .1, .004–.094 when they are above .3 (3 seeds × ½×, 1×, 3×); worst at ½×–1×, nearly gone at 3×. That matches the live density ranking. Field test on the shelf's own test streams (`biped/results/growth_fsum_cancel_test.json`): RMSE on near-cancelling pairs .022–.057 at ½×–1× for targets that are at most .06 long.
+
+**A fix that did not work.** Schooling the toddler's gains against adder-like errors (`growth_school.py --jitter .15`, 15 and 20 generations from each toddler result): first per-output gain errors (results `*_jitout0.15*`, partial parts test `growth_parts_jitout_s*.partial.txt`: seed 3 improved to 7–13/16, seed 1 fell to 10/16 at 1×), then per-input-path gain errors (`*_jit0.15*`, `growth_parts_jit_s*.json`): worse, e.g. seed 1 at g=0 7, 8, 13, 14/16 at ½×–3×, and seed 2 lost 2–3 starts even with hand sums. A gain error model does not capture an error that grows with the size of opposing inputs.
+
+**What it teaches.** Standing on one foot is mostly cancellation: two opposing commands, each large, with the useful signal in their small difference. A part that is accurate "on average" over random inputs can be useless exactly there. The shelf needs a part schooled on the statistics balance actually produces.
+
+**Next (running).** `JOB=oppose` in `library/field_school.py`: the same field adder recipe (3000 steps, densities ½×–3×, averaged links, seeds 1–3, trained from scratch like `fsum`), with half of the batches made of near-cancelling pairs (b = −a + an arrow of at most .06). New test column `rmse_cancel`. Control: the `fsum` seeds on the same test (above). Prediction: `rmse_cancel` ≤ .01 at 1×–3× and ≤ .02 at ½×, with `rmse_sum` no worse than `fsum` by more than .01; then the toddler holds ≥ 15/16 at every density with all three gain seeds.
+
+**Opposition adder result (failed).** `JOB=oppose SEED=1..3 python library/field_school.py` (3000 steps, ~2 min each) → `library/parts/foppose_L1H3_s{1,2,3}` (ready: false). `rmse_cancel` at ½× / 1× / 2× / 3×: s1 .024 / .025 / .011 / .016, s2 .043 / .044 / .016 / .025, s3 .019 / .020 / .010 / .013. The `fsum` controls on the same test: s1 .025 / .035 / .013 / .018, s2 .036 / .057 / .021 / .023, s3 .022 / .024 / .011 / .014. At most a small gain in 2 of 3 seeds, and seed 2 got worse on ordinary sums (.060 vs .048 at 1×). Prediction (≤ .01 at 1×–3×) failed. The L1H3 field cell seems to have a precision floor of a few percent of its input size whatever it is shown; the data alone does not fix it. A more precise part would need a different cell (more sheets or hidden units), which is a separate school.
+
+**Next (running).** School the nine gains with the real adders in the loop (`growth_school.py toddler --parts <seed> --init growth_toddler_s<seed>.json --gens 20`; density drawn per world from ½×, 1×, 2×, 3×), as the planar biped board did with noisy sums.

@@ -1,0 +1,394 @@
+{
+ "TRUE_board": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ },
+ "M1_swap_s_v_at_cord": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": false,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    0.427,
+    0.493
+   ]
+  ]
+ },
+ "M2_swap_s_v_at_joint5": {
+  "ramp_bend_pass": false,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.12,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ },
+ "M3_modulate_quarter_delay_0": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": false,
+  "tight_steer": [
+   [
+    0.836,
+    0.894
+   ],
+   [
+    -0.0,
+    0.002
+   ]
+  ]
+ },
+ "M4_demod_vigour_quarter_delay_0": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ },
+ "M5_steer_sign_flipped": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ },
+ "M6_decode5_reads_clock_copy_0": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": false,
+  "tight_steer": [
+   [
+    -0.556,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.234
+   ]
+  ]
+ },
+ "M7_joint5_bends_on_clock_copy_6": {
+  "ramp_bend_pass": false,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ },
+ "M8_decoded_steer_gain_2_to_1": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": false,
+  "tight_steer": [
+   [
+    0.204,
+    0.245
+   ],
+   [
+    -0.244,
+    -0.214
+   ]
+  ]
+ },
+ "M9_vigour_offset_dropped": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ },
+ "M10_range_adapter_1_2_dropped": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": false,
+  "tight_steer": [
+   [
+    0.721,
+    0.804
+   ],
+   [
+    -0.923,
+    -0.846
+   ]
+  ]
+ },
+ "M11_bend_amplitude_halved": {
+  "ramp_bend_pass": false,
+  "ramp_bend": [
+   -0.11,
+   -0.09,
+   -0.07,
+   -0.05,
+   -0.03,
+   -0.01,
+   0.01,
+   0.03,
+   0.05,
+   0.07,
+   0.09,
+   0.11
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ },
+ "M12_joint5_hears_vigour_of_joint0": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ },
+ "C0_identity_inserted": {
+  "ramp_bend_pass": true,
+  "ramp_bend": [
+   -0.22,
+   -0.18,
+   -0.14,
+   -0.1,
+   -0.06,
+   -0.02,
+   0.02,
+   0.06,
+   0.1,
+   0.14,
+   0.18,
+   0.22
+  ],
+  "tight_steer_pass": true,
+  "tight_steer": [
+   [
+    0.409,
+    0.491
+   ],
+   [
+    -0.489,
+    -0.428
+   ]
+  ]
+ }
+}

@@ -38,7 +38,7 @@ def main():
         section("genome_foragers.cjs","function random(","const bounds="),
         section("genome_foragers.cjs","function worlds(","function hatch("),
         section("genome_hunger.cjs","function makeChooser(","function run("),
-        host, section("engine.mjs","const ops =", "export function run(").replace("export ", ""),
+        host, section("engine.mjs","const ops =", "export function createStepper(").replace("export ", ""),
         "return {data,worlds,makeChooser,live,prepare,number};})();"])
     (HERE.parent/"docs/volume/organ-host.js").write_text(source, encoding="utf-8")
 

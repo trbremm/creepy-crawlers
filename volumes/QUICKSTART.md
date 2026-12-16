@@ -1,6 +1,8 @@
 # DrFrankenstein volume quickstart
 
-Use Python 3.10 or later in the repository root. Portable builds and verification use only the standard library. Choose new output names. The compiler checks the descriptor and replay before writing each JSON file.
+[Five little nervous systems](../docs/volume/bodies.html) · [Body ports and budding engine](BODY_PORTS.md)
+
+Use Python 3.10 or later in the repository root. Portable builds and verification use only the standard library. Choose new output names. `python -m volumes` is the one entry point: it writes DrFrankenstein artifacts for trained boards, and for a scalar descriptor such as the latch you ask for one with `--target drf` (without it you get the portable artifact of the [README quickstart](README.md), which `verify` also reads but `run` does not). `python -m volumes.drf` still works as an alias. The compiler checks the descriptor and replay before writing each JSON file.
 
 ## Grow a pulse clock
 
@@ -74,7 +76,7 @@ python -m volumes morph parent8/circuit.json child8/circuit.json --out pair8.jso
 python -m volumes verify pair8.json
 ~~~
 
-Both commands check the first case of each verified scalar artifact unless
+Use DrFrankenstein artifacts from grow or build --target drf. Both commands check the first case of each verified scalar artifact unless
 you pass `--left-case NAME` and `--right-case NAME`. A mismatch reports a
 shortest input trace and exits unsuccessfully. The compiler compares named
 inputs and ordered outputs, including types. It tries every combination
@@ -151,6 +153,16 @@ node volumes/colony_marks.cjs
 [What can this genome encode?](GENOME_LANGUAGE.md) explains the four
 gene groups, the two-sign task and the limits of the current readout.
 
+## Predict a memory before replay
+
+Try the optional [static distinction analysis](DISTINCTIONS.md) with NumPy and SymPy installed.
+
+~~~powershell
+python -m volumes predict volumes/examples/three_resting_states.json volumes/observers/three_observer.json
+~~~
+
+Change the observer's output from `signed` to `power` in a copy. The same three restoring states then give just two distinct final readings. No runner or case checks are invoked by this command.
+
 ## Watch a pulse travel
 
 ~~~powershell
@@ -166,12 +178,12 @@ The [shelf](SHELVES.md) checkpoint is relay_avg_s3, density 1. Its one input is 
 ## Change a connection
 
 ~~~powershell
-python -m volumes build volumes/examples/latch.json --out latch.json
+python -m volumes build volumes/examples/latch.json --target drf --out latch.json
 python -m volumes verify latch.json
 '{"write":1,"reset":false,"extra":0}','{"write":0,"reset":false,"extra":0}' | python -m volumes run latch.json
 ~~~
 
-The latch reports false at tick 0 and true at tick 1. In a copy of [latch.json](examples/latch.json), replace the entire value of the set input on the state node with the string `"pulse.out"`. Rebuild that copy. The compiler rejects the unexpected early write with `early_write: Tick 0, held: got True, expected False`. The original checks make a timing change visible.
+The latch reports false at tick 0 and true at tick 1. In a copy of [latch.json](examples/latch.json), replace the entire value of the set input on the state node with the string `"pulse.out"`. Rebuild that copy. The compiler rejects the unexpected early write with `early_write: tick 0, port held: expected False, observed True`. The original checks make a timing change visible.
 
 Scalar cases retain exact rational arithmetic and Boolean flags. Supply integers or rational strings for numbers. The scalar runner uses the first parameter case unless you pass `--case NAME`. Every input must be present on every line, including unused declared inputs. A line containing JSON null clears all state and history without producing a tick. The latch's reset port is an ordinary input on a tick.
 
@@ -251,3 +263,70 @@ over 24 ticks. The [reference generator](export_mixed.py) evaluates the fly
 with a separate CPU PyTorch backend. For other wiring use --reference with
 matching parts and independent expected outputs. An axis change can pass the
 type checker and still fail the original replay.
+
+## Any shelf strip part: the generic kernel
+
+```
+python -m volumes.strip list                       # which ready parts fit, and why the others do not
+python -S -m volumes build volumes/boards/strip_relay.json --out strip_relay.json
+python -S -m volumes verify strip_relay.json
+python -S -m volumes native strip_relay.json --out strip_relay-native
+```
+
+A board selects a shelf part by id: `"part": {"kernel": "strip", "id": "sum_avg_s1", "density": 1}`.
+Its operation is `strip`; each field slice is an input in slot order and the out slice is
+the output. Chains (relay, body wave, invert) read and write the dip code (`dip64`); cells
+read whole arrows (`arrow64`) and write a whole arrow unless the part declares a dip out code.
+The weights come from `volumes/boards/strip/<id>.d<density>.weights.json`, exported from the
+checkpoint by `python -m volumes.strip export <id>` (needs torch). Every build checks the
+checkpoint's SHA-256 against the export and refuses a changed checkpoint. The artifact carries
+two checks: the part alone against the school runtime that trained it (`part_replay`, from
+library/density.py in float64) and the whole board on probe drives. 75 of the 103 ready parts
+fit today, including field parts (library/fieldpart.py), which are resampled at the export
+density: `python -m volumes.strip export fsum_L1H3_s1 --density 0.5`. A part with several out
+slices (gear, leg, chains) gives its first out slice at its node; a **tap** node
+`{"op": "<part>@<slice>", "inputs": ["<node>.out"]}` reads another out slice from the same state on
+the same tick (or select one with `"out": <slice>`; [gear mirror pair](boards/strip_gear.json)).
+
+**Assemblies**: several shelf parts in one strip, as `library/compose.py` builds a bug's chains and
+clock ring. `volumes/assemblies/<name>.json` is `{"kind": "chain", "pieces": [[part, n], ...]}` or
+`{"kind": "ring", "part": id, "n": n}`; `python -m volumes.strip export <name>` writes one export
+pinned to every piece's checkpoint (`<id>@1x` is a field part baked at 1x, as the toys run it).
+Every field slice is an input; joins are wired in the board with a tap one tick late
+([bug B's cord](held/libbug_cord.json), [its clock](held/libbug_clock.json), both equal to
+compose.Chain / compose.Ring to 1e-12 and kept in held/ until their parts pass the shelf door).
+Rings of columns do not fit yet. [The fly board on the shelf adder](boards/strip_fly.json).
+`shelf_relay` and `fly_field_adder` remain as aliases for the existing boards.
+
+Several strip parts on one board: give each part a name under `parts` and use that name
+as the node's `op` ([example](boards/strip_mixed.json): a relay, an inverter and an adder
+compute a − b). Adapters `dip_x`/`dip_y` turn a dip into an arrow; names of adapters are reserved.
+
+Geometry in the wiring (no weights): `x_of`, `y_of` (arrow to dip), `dip_x`, `dip_y`, `mirror_y`,
+`scale` and `scale_dip` (times a constant), `scale_xy` (one constant per axis), `shift` and
+`shift_dip` (plus a constant), `clip` and `clip_dip` (clamp to ±k), `pack` (two dips into one arrow),
+`plus` (v + u, exact), `switch` (flag ≥ ½ picks the first arrow: a time switch from the body),
+`times` (a·b) and `over` (a / max(b, k)): hand rules for scaffolds such as a carrier demodulator; `volumes/lower.py`
+emits delays, moving means and the fish's demodulator from them,
+`rotate` (turn v by the angle of u). Constants are literal values at the operation, for example
+`{"op": "scale", "inputs": ["sum.out", {"value": "-37/100"}]}`, or module parameters
+(`{"value": {"param": "eye_gain"}}`); there are no gain ports. [The fly brake as a board](boards/strip_glue.json); [the biped's Stand controller](boards/strip_stand.json).
+
+## Input ranges
+
+A frozen part only knows the input sizes its school showed it. `python -m volumes.ranges audit
+<artifact or board> --traffic rows.jsonl` runs a board on recorded inputs (one JSON object per
+tick, a blank line between episodes) and reports, per part node, the median and 95th percentile
+of its largest input against the school's (`volumes/school_ranges.json`, sampled from the
+schools' own generators by `python -m volumes.ranges measure`): `cold` (median below a third of
+the school's), `hot` (above 1.5x its maximum) or `ok`. For parts whose job has an exact teacher
+(the adders) it replays the part on that traffic at input scales 1/4 to 4 and proposes a scale
+only where the error drops by a quarter and the largest recorded input, scaled, stays within the
+school's maximum: two of the three shelf adders gain from a bigger scale
+on the toddler's traffic, the third does not care ([log](../log/2026-12-13/0917-specialist-exchange-should-the-compiler-check.md)).
+It never changes a board: a proposal is a flag for a blind live A/B, and the scale is a literal the
+wiring's author writes in only after that test. Warning only.
+`--draws N` also re-places each strip part N times at ½x to 3x and counts, per density, the draws on
+which a bigger scale helps. A board ships one draw, so the plain audit speaks for that board; the
+count speaks for the part. On the toddler the count ranked live recovery by adder and density far
+better than the error itself ([log](../log/2026-12-13/0944-range-check-on-the-live-code-path-densities.md)).

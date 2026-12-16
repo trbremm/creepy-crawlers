@@ -42,4 +42,3 @@ if(process.argv[2]==='hatch'){
   });
   process.stdout.write(JSON.stringify(out));
 }
-

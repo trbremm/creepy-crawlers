@@ -17,4 +17,3 @@ return {cell,bud,spec:${JSON.stringify(spec,null,2)}};
 const file=path.join(__dirname,'../docs/volume/body-kernel.js');
 if(process.argv.includes('--check')) require('node:assert/strict').equal(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'),bundle);
 else fs.writeFileSync(file,bundle);
-
