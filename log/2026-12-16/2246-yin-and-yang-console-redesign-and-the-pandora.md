@@ -35,3 +35,19 @@ stay on screen.
 
 Next: mailbox note to Astra with the guide; board cards for moving `/sprk`, `/bolt`, `/original`,
 `/light`, `/choices` and `/` to it.
+
+### Update 23:40 (owner 23:28: "that's it? I am deeply underwhelmed")
+
+v1 was a restyle. v2 makes the page an instrument, still layout and drawing only (protocol code unchanged):
+- One shared pyrography floor (`/pyro.js`) with both balls at one scale: wood board, burnt fading trails,
+  stippled balls, glow sized by motor, burnt heading arrow, a sagging thread between the partners (darker if
+  the server ever reports partner traffic), scale bar, "forward is up for each ball".
+- Per ball: dial (heading needle, motor arc vs cap, peak tick), 30 s speed trace over a motor/cap shade,
+  mode ribbon with legend, readouts (speed, distance, heading, peak).
+- "What happened" feed diffed from the snapshots (run start, first sample, mode changes, cap changes,
+  stop requests, run end, connection errors), run clock, Esc = Stop both, phone buzz on Stop,
+  Wake Lock during a live run, Start/Stop docked at the bottom on phones.
+- Caught two bugs while looking: `position:fixed` inside a `backdrop-filter` bar stuck the phone dock to the
+  top; `#feed` is styled rust by `original.css` (renamed `#events`). Both now in pandora/UI.md rule 12.
+Checked: test_pair_control 4/4 (Chromium), screenshots 390x844 and 1366x860 with a simulated two-ball run
+(circling Yin, weaving Yang, mode switches), no page errors.
