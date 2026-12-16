@@ -123,12 +123,24 @@ def breed(table,line,shuffle):
     return records,population[ranks[0]]
 
 
+def same(a,b,tol=1e-9):
+    """Equal records, floats within tol: numpy and libm differ in the last bit across machines."""
+    if isinstance(a,dict):
+        return isinstance(b,dict) and a.keys()==b.keys() and all(same(a[k],b[k],tol) for k in a)
+    if isinstance(a,list):
+        return isinstance(b,list) and len(a)==len(b) and all(same(x,y,tol) for x,y in zip(a,b))
+    if isinstance(a,float) or isinstance(b,float):
+        return (isinstance(a,(int,float)) and isinstance(b,(int,float)) and not isinstance(a,bool)
+                and abs(a-b)<=tol*max(1.0,abs(a),abs(b)))
+    return a==b
+
+
 def run(folder,verify=False):
     def check(name,data):
         path=folder/(name+".json")
         raw=json.dumps(data,allow_nan=False,sort_keys=True,indent=2 if name!="lineage" else None)
         if verify:
-            if json.loads(raw)!=read(path):
+            if not same(json.loads(raw),read(path)):
                 raise ValueError(path)
         else:
             path.write_text(raw)

@@ -18,7 +18,7 @@
   "lived-genome:core": 2,
   "symbiont:trial": 5
  },
- "cards": 10,
+ "cards": 11,
  "conform": [
   "fish",
   "libbug",
@@ -3554,6 +3554,13 @@
    "exact": 5,
    "phantoms": 1
   },
+  "kraken": {
+   "sheet": "c51661f62477",
+   "stopped": "KeyError: 'vigour'",
+   "lines": null,
+   "exact": null,
+   "phantoms": null
+  },
   "libbug": {
    "sheet": "38511a3e9721",
    "stopped": null,
@@ -3600,6 +3607,7 @@
   "body.locomotion": [
    "bolt",
    "fly",
+   "kraken",
    "spider",
    "tentacle"
   ],
@@ -3623,10 +3631,14 @@
    "hopper",
    "spider"
   ],
+  "needs[].arousal": [
+   "kraken"
+  ],
   "needs[].arrive": [
    "biped",
    "bolt",
    "hopper",
+   "kraken",
    "tentacle"
   ],
   "numbers.beat_ticks": [
@@ -3746,6 +3758,7 @@
   "bolt: outside the core in 8 place(s), e.g. body.head: \"none: the drive axis has a forward direction (th) is not one of front",
   "fly: outside the core in 3 place(s), e.g. body.locomotion: \"fly\" is not one of undulate | walk",
   "hopper: outside the core in 3 place(s), e.g. needs[].approach: \"neither: a quantity to be measured (by swaying th is not bool",
+  "kraken: outside the core in 3 place(s), e.g. body.locomotion: \"jet: the mantle squeezes water out through a funn is not one of undulate | walk",
   "spider: outside the core in 9 place(s), e.g. body.head: \"none: a kinematic point with a heading; legs are  is not one of front",
   "tentacle: outside the core in 4 place(s), e.g. body.head: \"none\" is not one of front"
  ],

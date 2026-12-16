@@ -9,6 +9,7 @@ import sys
 from . import __version__
 from .catalog import ROOT, KINDS, brief, catalog, doctor, preview, reply, search
 from .registry import LAYERS, bind, handoff
+from .routes import BODIES, ROUTES, accepts, module as route_module
 
 
 def parser(commands=None):
@@ -27,8 +28,8 @@ def parser(commands=None):
     grow = sub.add_parser("grow", help="run a creature goal through the local hive, genome and field board")
     grow.add_argument("request")
     grow.add_argument("--out", required=True, help="new directory for the audit")
-    grow.add_argument("--body", choices=["T1","Frankenbolt"], help="scope a want to a body")
-    grow.add_argument("--test", choices=["travel-memory","strain","shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","designer_fair","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread","aster","aster_glands","aster_timing","aster_resonance","aster_survival","aster_turtles","aster_turtles_port","aster_planes","aster_receptors","aster_chart","aster_atlas","prism","prism_ir","prism_arena","partner_link","voice","voice_port","talk_air"], help="bind a previously agreed test")
+    grow.add_argument("--body", choices=["T1",*BODIES], help="scope a want to a body (Lab: hive or designer experiments)")
+    grow.add_argument("--test", choices=["travel-memory","strain",*ROUTES], help="bind a previously agreed test")
     grow.add_argument("--from-need", type=int, help="link an unresolved need to the T1 investigation")
     grow.add_argument("--intake-only", action="store_true", help="stop after the T1 wants sheet and plan")
     grow.add_argument("--reference", action="store_true", help="explicitly run an earlier comparison route")
@@ -166,14 +167,18 @@ def main():
     if opts.action == "communication":
         from agent_shelf.communication.runner import main as communication_main
         return communication_main(opts)
-    bolt_tests = ("shadow","molt","pressure","critical","surfaces","opponent","tips","unary","simmer","somatic_buds","curious","whole","roam","births","seam_births","resistance","drift","hypercloud","effort","critical_stream","octet_roll","lobes","inertial_lobes","extrapolator","imagination","tree_t1","fractal_t1","harmonics","stem_modes","phase_trace","stem_echo","recollection","reciprocal","recall_chain","after_d","self_rehearsal","oriented_rehearsal","horizon","oriented","oriented_fine","composition","composition_roll","composition_slip","design_school","designer","designer_fair","guilds","plastic_search","neighbours","crossing","recursive_cross","simmer_grids","simmer_spread","aster","aster_glands","aster_timing","aster_resonance","aster_survival","aster_turtles","aster_turtles_port","aster_planes","aster_receptors","aster_chart","aster_atlas","prism","prism_ir","prism_arena","partner_link","voice","voice_port","talk_air")
-    if opts.action == "grow" and (opts.body == "Frankenbolt" or opts.test in bolt_tests):
-        if (opts.body != "Frankenbolt" or opts.test not in bolt_tests or (opts.reference and opts.test != "lobes")
+    if opts.action == "grow" and not opts.reference and not opts.body and not opts.test and re.search(r"\b(kraken|octopus|octopi|cephalopods?)\b", opts.request, re.I):
+        from . import kraken
+        print(json.dumps(kraken.grow(opts.request, opts.out), indent=2))
+        return 0
+    bolt_tests = tuple(ROUTES)
+    if opts.action == "grow" and (opts.body in BODIES or opts.test in bolt_tests):
+        if (not accepts(opts.test, opts.body) or (opts.reference and opts.test != "lobes")
                 or opts.from_need is not None or opts.intake_only):
-            p.error("Choose --body Frankenbolt with --test " + ", ".join(bolt_tests))
+            p.error("Choose " + "; ".join(f"--body {kind} with --test " + ", ".join(k for k, v in ROUTES.items() if v == kind)
+                                          for kind in BODIES))
         from importlib import import_module
-        test = "inertial_lobes" if opts.test == "lobes" and not opts.reference else opts.test
-        route = import_module("."+test, __package__)
+        route = import_module("."+route_module(opts.test, opts.reference), __package__)
         print(json.dumps(route.grow(opts.request, opts.out), indent=2))
         return 0
     if opts.action == "grow" and opts.test == "strain":
@@ -213,6 +218,12 @@ def main():
             if opts.goal is not None and recorded["request"] != opts.goal:
                 p.error("Different goal")
             print(json.dumps(route.verify(opts.folder), indent=2))
+            return 0
+        if recorded.get("operation") == "pandora/kraken.py":
+            from . import kraken
+            if opts.goal is not None and recorded["request"] != opts.goal:
+                p.error("Different goal")
+            print(json.dumps(kraken.verify(opts.folder), indent=2))
             return 0
         if recorded.get("operation") == "pandora/strain.py":
             from . import strain
