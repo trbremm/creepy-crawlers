@@ -28,6 +28,8 @@ Read [what we are trying to build](PRINCIPLES.md) first. The principles guide ho
 
 **Calibrate an inherited asymmetry.** The [Kraken study](kraken/README.md) recovered the funnel sign on 30/30 simulated days in each orientation. Forcing the plain sign on the mirror dropped consumption from 2.13 to .07 shrimp per day. The trial arithmetic, drive, sucker and elbow latch were supplied. Fetch and restart failed their criteria. Keep these separate from live volumetric qualification.
 
+**Measure what an active volume keeps.** In [Chorus](chorus-criticality/README.md), keeping the volume near criticality did poorly on memory and parity. Across 1k, 4k and 16k sites, steady gain 1.5 beat the [multiscale ladders](chorus-ladder/README.md) at all four ratios tested. The best ratio changed with size. With fixed gain, memory fell through R² = .5 near delay nine at all three sizes. This is a fitted readout on fresh streams. Try the [toy](docs/volume/chorus.html) before assuming a visible wave helps a reader.
+
 ## What should I reuse?
 
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.
