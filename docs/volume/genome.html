@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grow a pulse · DrFrankenstein</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6ebd5;color:#422611;font:17px/1.5 system-ui,sans-serif}
+main{width:min(1190px,94%);margin:18px auto 55px}
+header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:22px;border-bottom:1px solid #c9ab7c;padding-bottom:18px}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:1.1}h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.04em}
+h2{font-size:26px;margin-top:8px}p{margin:10px 0 18px}
+small,.tag{font:700 12px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#824120}
+section{display:grid;grid-template-columns: minmax(0,2.25fr) minmax(275px,1fr);gap:30px}
+figure{margin:0;position:sticky;top:10px;align-self:start;border-radius:18px;overflow:hidden;background:#efdbb6;border:1px solid #b99869;box-shadow:0 6px 20px #59300c14}
+canvas{display:block;width:100%;aspect-ratio:760/485}
+footer{padding:12px;background:#fff7e6;border-top:1px solid #c9ab7c}
+button,select{font:bold 16px system-ui;color:#582d18;background:#fff9e9;border:1px solid #a87c52;border-radius:22px;padding:9px 16px;cursor:pointer}
+button:hover,select:hover{background:#f5d6a1}button:disabled{opacity:.5;cursor:default}
+.primary{color:#fff7e6;background:#843912;border-color:#843912}.primary:hover{background:#602608}
+label{font:22px Georgia,serif}select{font-size:19px;padding:6px 10px}
+#note{min-height:4.6em}#contact{margin-left:auto}
+aside{padding:10px 0}article{border-top:1px solid #c9ab7c;padding-top:16px;margin-top:20px}
+a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:12px}main{margin-top:8px}header{gap:16px}footer{gap:5px;padding:8px}button{padding:8px 11px;font-size:14px}#note{min-height:0}}
+</style></head><body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<main>
+<header><div><small>DrFrankenstein &nbsp; / &nbsp; A growing circuit</small><h1>Grow a pulse</h1></div>
+<div class="row"><label>Flash every <select id="period" aria-label="Ticks between flashes"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option><option>14</option><option>16</option></select> ticks.</label>
+<button id="grow" class="primary">Grow again</button></div></header>
+<section>
+<figure id="stage">
+<canvas width="1520" height="970" aria-label="A chain folds and a signed pulse travels cell by cell. The lamp marks positive returns."></canvas>
+<footer><button id="pause">Pause</button><button id="step">Step</button>
+<button id="seed">Send pulse</button><button id="contact">Open tip</button></footer>
+</figure>
+<aside>
+<div data-material="Light-sensitive patch">Compare four and eight ticks. Can the patch relax enough to see the next flash?</div>
+<div class="row"><label>Glow <select id="glow"><option>1</option><option>2</option><option>3</option></select> ticks</label>
+<button id="burst">Run 8 periods</button></div>
+<p id="detector"></p>
+<p>The lamp drives a second, slower detector. It counts a flash when bend crosses 15% from below. Try three ticks of glow to leave a dent.</p>
+<div id="phase" class="tag"></div><h2 id="heading"></h2>
+<p id="note"></p>
+<output id="cost"></output>
+<article><small>Try it</small><h2>Catch the return</h2>
+<p>Pause and step until the pulse is one cell before the tip. Open the tip and step again. Where did the pulse go?</p>
+<p>Close the tip and send a fresh pulse. Then change the request to ten ticks. Can the chain still fold in half?</p></article>
+<p><a href="colonies.html">What if a whole cluster could copy itself?</a> Watch four populations share two flashes.</p>
+<details><summary>What does the compiler do?</summary>
+<p>DrFrankenstein grows a chain one cell at a time and tries up to two right-angle bends. The tip can dock beside the first cell. A twist reverses the pulse on its way home.</p>
+<p>This toy tests compiled candidates against your request and picks the fewest operations per tick. It draws that build and runs its scalar program. The compiler supplies the growth rules, bends and sign choices. The lamp lights only for a positive arrival.</p>
+<p><a href="../frankenbolt/index.html">Watch Frankenbolt refold this clock while rolling</a> · <a href="seams.html">Explore other seams</a></p></details>
+</aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
+<script src="../style/pyro.js"></script><script src="genome-bank.js"></script>
+<script src="genome.js"></script><script src="../style/pin.js" data-pin="#stage"></script>
+</body></html>
+

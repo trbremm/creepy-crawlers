@@ -5,8 +5,9 @@ const P = window.MEMPARTS; MEMBRAIN.load(P.consts);
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), PY = Pyro.kit(ctx);
 let seam = false, relay = 'relay_avg_s3', nR = 8, nB = 6, wd = 3, speed = 1, paused = false;
 let R, B, wR = 0, wRv = 0, wB = 0, wBv = 0; const trR = [], trB = [], TL = 300;
-function newR() { R = new MEMBRAIN.RelayRing(P.parts[relay], nR); trR.length = 0; }
-function newB() { B = new MEMBRAIN.BitRing(P.parts[P.bits[0]], nB); trB.length = 0; }
+let sleeping = 0, waking = 0;
+function newR() { R = new MEMBRAIN.RelayRing(P.parts[relay], nR); R.layers = R.st.attach(R.h, HyperSlice); trR.length = 0; }
+function newB() { B = new MEMBRAIN.BitRing(P.parts[P.bits[0]], nB); B.left = B.st.attach(B.ha, HyperSlice); B.right = B.st.attach(B.hb, HyperSlice); trB.length = 0; }
 newR(); newB();
 function sel(attr, fn) { document.querySelectorAll('[' + attr + ']').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[' + attr + ']').forEach(x => x.classList.remove('on')); b.classList.add('on'); fn(b.getAttribute(attr)); })); }
 sel('data-seam', v => { seam = v === '1'; }); sel('data-relay', v => { relay = v; newR(); }); sel('data-wd', v => { wd = +v; }); sel('data-v', v => { speed = +v; });
@@ -17,9 +18,39 @@ $('wRp').onclick = () => { wR = 12; wRv = 0.9; }; $('wRm').onclick = () => { wR 
 $('wBp').onclick = () => { wB = wd; wBv = 0.9; }; $('wBm').onclick = () => { wB = wd; wBv = -0.9; }; $('wBf').onclick = () => { wB = 3; wBv = (Math.random() < 0.5 ? -1 : 1) * 0.12; };
 $('pause').onclick = e => { paused = !paused; e.target.classList.toggle('on', paused); e.target.textContent = paused ? 'play' : 'pause'; };
 let xR = new Array(nR).fill(0), xB = new Array(nB).fill(0), cNow = 0;
+function napControls(active) {
+  document.querySelectorAll('#nap,#wRp,#wRm,#wBp,#wBm,#wBf,#nR,#nB,[data-relay],[data-seam]').forEach(el => el.disabled = active);
+}
+$('nap').onclick = () => {
+  if (paused) $('pause').click();
+  wR = wB = cNow = 0;
+  sleeping = 50;
+  napControls(true);
+  R.h.fill(0); R.ar.forEach(v => v.fill(0));
+  B.ha.fill(0); B.hb.fill(0);
+};
+$('fresh').onclick = () => {
+  sleeping = waking = wR = wB = cNow = 0;
+  napControls(false);
+  newR(); newB();
+  xR = Array(nR).fill(0); xB = Array(nB).fill(0);
+  $('echo').textContent = 'Fresh rings. Write a sign on the right, then try a nap.';
+};
 function tick() {
-  xR = R.step(seam, wR > 0 ? wRv : null); if (wR > 0) wR--;
-  cNow = wB > 0 ? wBv : 0; xB = B.step(cNow); if (wB > 0) wB--;
+  if (sleeping) {
+    R.st.advance(R.h); B.st.advance(B.ha); B.st.advance(B.hb);
+    xR.fill(0); xB.fill(0);
+    $('echo').textContent = 'Quiet for another ' + sleeping + ' ticks. The dents remain.';
+    if (--sleeping === 0) waking = 3;
+  } else {
+    xR = R.step(seam, wR > 0 ? wRv : null); if (wR > 0) wR--;
+    cNow = wB > 0 ? wBv : 0; xB = B.step(cNow); if (wB > 0) wB--;
+    if (waking && --waking === 0) {
+      const v = xB[Math.floor(nB/2)];
+      $('echo').textContent = 'Right middle slice, third tick awake  ' + (v > 0 ? '+' : '') + v.toFixed(4) + '. Watch where it settles.';
+      napControls(false);
+    }
+  }
   trR.push(xR[Math.floor(nR / 2)]); trB.push(xB[Math.floor(nB / 2)]); if (trR.length > TL) trR.shift(); if (trB.length > TL) trB.shift();
 }
 // kick the relay ring once so it has something to hold
@@ -40,6 +71,14 @@ function ring(cx, cy, rad, xs, o) {
     PY.label('half turn', jx, jy - 22 * d, { size: 12 * d, align: 'center' }); }
   if (o.write) { PY.smudge(jx, jy, 14 * d, 14 * d, { a: Math.min(0.5, Math.abs(o.write)) }); }
   xs.forEach((x, i) => { const [bx, by] = at(i + 1), a = Math.min(1, Math.abs(x));
+    const dent = o.dent(i);
+    if (dent > .01) {
+      const arc = Array.from({length:25}, (_, j) => {
+        const t = -Math.PI/2 + j/24*dent*2*Math.PI;
+        return [bx + (br+3*d)*Math.cos(t), by + (br+3*d)*Math.sin(t)];
+      });
+      PY.line(arc, {w:1.6*d, seed:i+31, a:.85, wob:.25*d, ends:false});
+    }
     PY.wash(g => g.arc(bx, by, br, 0, 7), x >= 0 ? 'ash' : 'ember', 0.12 + 0.55 * a);
     if (a > 0.05) PY.stipple(bx, by, br * 0.95, { seed: o.seed * 7 + i, n: Math.round(6 + 40 * a * br / (12 * d)), a: 0.25 + 0.5 * a });
     PY.circle(bx, by, br, { seed: o.seed * 11 + i, w: 1.3 * d, a: 0.85 });
@@ -58,12 +97,17 @@ function period(tr) { const z = []; for (let i = Math.max(1, tr.length - 120); i
 function draw() {
   const W = cv.width, H = cv.height, d = devicePixelRatio || 1; PY.ground(W, H, 5);
   const rad = 0.17 * W;
-  PY.label('relay ring (shelf part, no training)', 0.27 * W, 0.06 * H, { size: 15 * d, align: 'center' });
-  PY.label('bit ring (bit school)', 0.73 * W, 0.06 * H, { size: 15 * d, align: 'center' });
-  ring(0.27 * W, 0.36 * H, rad, xR, { seed: 3, seam, write: wR > 0 ? wRv : 0 });
-  ring(0.73 * W, 0.36 * H, rad, xB, { seed: 9, seam: false, write: cNow });
-  trace(0.07 * W, 0.72 * H, 0.38 * W, 0.22 * H, trR, { seed: 21, title: 'one slice, last 300 ticks' });
-  trace(0.55 * W, 0.72 * H, 0.38 * W, 0.22 * H, trB, { seed: 22, title: 'one slice, last 300 ticks' });
+  PY.label('Relay ring', 0.27 * W, 0.06 * H, { size: 15 * d, align: 'center' });
+  PY.label('Mirrored bit', 0.73 * W, 0.06 * H, { size: 15 * d, align: 'center' });
+  ring(0.27 * W, 0.36 * H, rad, xR, { seed: 3, dent:i => R.layers[i]?.peak() || 0, seam, write: wR > 0 ? wRv : 0 });
+  ring(0.73 * W, 0.36 * H, rad, xB, { seed: 9, dent:i => Math.max(B.left[i]?.peak() || 0, B.right[i]?.peak() || 0), seam: false, write: cNow });
+  trace(0.07 * W, 0.72 * H, 0.38 * W, 0.22 * H, trR, { seed: 21, title: 'Middle slice' });
+  trace(0.55 * W, 0.72 * H, 0.38 * W, 0.22 * H, trB, { seed: 22, title: 'Middle slice' });
+  if (sleeping || waking) {
+    $('r1').textContent = sleeping ? 'Both rings quiet' : 'Waking…';
+    $('r2').textContent = 'No write input.';
+    return;
+  }
   const pr = period(trR), mR = xR.reduce((a, b) => a + b, 0) / nR, mB = xB.reduce((a, b) => a + b, 0) / nB;
   $('r1').textContent = seam ? (pr ? `Left ticks: period ${pr.toFixed(1)} ticks (2(n+1) = ${2 * (nR + 1)})` : 'Left: starting up…') : `Left holds ${mR >= 0 ? '+' : '−'} (mean ${mR.toFixed(2)})`;
   $('r2').textContent = `Right holds ${mB >= 0 ? '+' : '−'} (mean ${mB.toFixed(2)})${Math.abs(mB) < 0.3 ? ', not yet decided' : ''}. Part ${P.bits[0]}.`;

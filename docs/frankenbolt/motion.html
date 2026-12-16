@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the knock · Frankenbolt</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6ebd5;color:#422611;font:16px/1.48 system-ui,sans-serif;color-scheme:light}
+main{width:min(1210px,94%);margin:10px auto 55px}
+header,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:18px;border-bottom:1px solid #c9ab7c;padding-bottom:15px;justify-content:space-between}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:1.1}h1{font-size:clamp(35px,5vw,56px);letter-spacing:-.04em}
+h2{font-size:25px;margin:6px 0 10px}p{margin:8px 0 14px}
+small,.tag{font:700 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#824120}
+section{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(305px,1fr);gap:26px}
+figure{margin:0;position:sticky;top:8px;align-self:start;border-radius:16px;overflow:hidden;background:#efdbb6;border:1px solid #b99869;box-shadow:0 6px 20px #59300c14}
+canvas{display:block;width:100%;height:auto}
+footer{padding:10px 12px;background:#fff7e6;border-top:1px solid #c9ab7c}
+button,select{font:bold 15px system-ui;color:#582d18;background:#fff9e9;border:1px solid #a87c52;border-radius:24px;padding:9px 14px;cursor:pointer}
+button:hover,select:hover{background:#f5d6a1}button:disabled{opacity:.55;cursor:default}
+.primary,button[aria-pressed=true]{color:#fff7e6;background:#843912;border-color:#843912}.primary:hover{background:#602608}
+#speed{margin-left:auto}#change{min-height:110px}
+aside{padding-top:2px}article{border-top:1px solid #c9ab7c;padding-top:13px;margin-top:12px}
+a{color:#813911}details{font-size:15px}summary{cursor:pointer;font-weight:bold}
+#events{padding:0;list-style:none;font-size:15px;min-height:120px}li{display:flex;gap:10px;margin-bottom:6px}
+li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
+#score{font:19px Georgia,serif;color:#69381c}
+@media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:14px}main{margin-top:8px}header{gap:10px}footer{gap:5px;padding:8px}button,select{padding:8px 10px;font-size:14px}#change{min-height:0}#events{min-height:0}}
+@media(max-width:850px){html{scroll-padding-bottom:36vh}main{padding-bottom:36vh}}
+</style></head><body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../index.html" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<main>
+<header><div><small>Frankenbolt / Motion bench</small><h1>After the knock</h1></div>
+<a href="ear.html">Grow a listening ear</a></header>
+<section>
+<figure id="stage">
+<canvas width="1440" height="920" aria-label="Measured motion, predicted motion and prediction error on a shared vertical scale"></canvas>
+<footer><button id="start" class="primary">Use phone motion</button><button id="cancel" disabled>Cancel</button>
+<output id="cue" aria-live="polite"></output></footer>
+</figure>
+<aside>
+<div data-material="Table vibration">Run a simulated knock train. Only the simulated surface bends. Phone and file data bypass it.</div>
+<p><a href="loops.html">Grow loops that listen to your taps</a></p>
+<small>One sample ahead</small>
+<h2 id="result"></h2>
+<p id="info"></p>
+<article><h2>Try your table</h2>
+<p>Lay the phone flat. Start motion, allow access, then leave it still. When prompted, tap the <b>table beside the phone</b> gently, about once per second. Repeat for the test. Keep this page visible.</p>
+<p>The first second measures stillness. Seconds 1–5 teach four delays. After a pause, seconds 6–10 test the frozen rule. Try a different tapping spot during the test.</p>
+<p>Motion only, no microphone or uploads. Requires a secure page and a browser with motion access.</p>
+<div class="row"><button id="save" disabled>Save CSV</button><button id="clear" disabled>Forget trace</button></div>
+<p><label>Open a recording<br><input type="file" id="file" accept=".csv,text/csv" style="max-width:100%"></label></p>
+<details><summary>CSV from another sensor app</summary>
+<p>Use at least ten seconds of time in seconds and three acceleration axes in m/s², in that order. A header and extra columns are fine. Use decimal points and commas, tabs or semicolons between columns. Include gravity and follow the timing above.</p></details></article>
+<article><small>Simulated table</small><h2>Change the ringing</h2>
+<p>The model learns an 8 Hz table. Change the vibration frequency during the test, or add an extra knock.</p>
+<label>Test frequency <output id="hz">8 Hz</output><input type="range" min="3" max="25" value="8" id="freq" style="width:100%"></label>
+<div class="row"><button id="sim">Run simulation</button><button id="extra" aria-pressed="false">Extra knock</button></div>
+</article>
+<details><summary>How to read the score</summary>
+<p>All three traces show vector lengths. The bottom trace measures the difference between vectors. The score compares squared error with predicting no motion relative to the quiet position. A tilt or drift can also be predictable. This test measures motion prediction only.</p></details>
+</aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
+<script src="../style/pyro.js"></script><script src="vibration.js"></script><script src="motion.js"></script><script src="capture.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script></body></html>
+

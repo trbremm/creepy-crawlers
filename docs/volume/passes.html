@@ -40,10 +40,12 @@
   <input type="range" id="time" min="0" max="1000" value="0">
   <div class="row"><button id="play">Play</button><span id="now"></span></div>
   <div class="legend" id="legend"></div>
+<div data-material="Speaking sites">Try loading twice, waiting and reversing.</div><div data-receiver="Relative signed activity at the selected training snapshot."></div>
   <canvas id="curve" width="960" height="160"></canvas>
-  <p class="dim">Lower line: share of active cells the tissue gets wrong on random Life boards, over training (0 to 30%). Vertical marks: the passes. Squares on the floor are board cells; the strongly drawn neurons belong to the middle cell, the faint ones are the same neurons above the neighbouring cells. One recorded run per entry; nothing is simulated in this page.</p>
+  <p class="dim">Lower line: share of active cells the tissue gets wrong on random Life boards, over training (0 to 30%). Vertical marks: the passes. Squares on the floor are board cells; the strongly drawn neurons belong to the middle cell, the faint ones are the same neurons above the neighbouring cells. Each entry shows one recorded run. The separate receiver samples the selected snapshot live.</p>
 </main>
 
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="passes_data.js"></script>
 <script>
@@ -83,6 +85,7 @@
     }
     list.sort(function (a, b) { return a.z - b.z; });
     var smax = Math.max.apply(null, st.speak.map(Math.abs)) || 1, r = W / 4.6 * 0.085;
+  HyperReceiver.sample(()=>HyperReceiver.normalize(st.speak),()=>st.pos.map(([x,y,z])=>({x,y,z})));
     list.forEach(function (d) {
       var col = what === "speak" ? mix(st.speak[d.k] / smax) : (st.clusters ? GROUP[st.clusters[d.k]] : "#8f959c");
       ctx.globalAlpha = d.main ? 1 : 0.22;

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frankenbolt · A growing clock</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6ebd5;color:#422611;font:16px/1.48 system-ui,sans-serif;color-scheme:light}
+main{width:min(1210px,94%);margin:10px auto 55px}
+header,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:18px;border-bottom:1px solid #c9ab7c;padding-bottom:15px;justify-content:space-between}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:1.1}h1{font-size:clamp(35px,5vw,56px);letter-spacing:-.04em}
+h2{font-size:25px;margin:6px 0 10px}p{margin:8px 0 14px}
+small,.tag{font:700 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#824120}
+section{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(305px,1fr);gap:26px}
+figure{margin:0;position:sticky;top:8px;align-self:start;border-radius:16px;overflow:hidden;background:#efdbb6;border:1px solid #b99869;box-shadow:0 6px 20px #59300c14}
+canvas{display:block;width:100%;height:auto}
+footer{padding:10px 12px;background:#fff7e6;border-top:1px solid #c9ab7c}
+button,select{font:bold 15px system-ui;color:#582d18;background:#fff9e9;border:1px solid #a87c52;border-radius:24px;padding:9px 14px;cursor:pointer}
+button:hover,select:hover{background:#f5d6a1}button:disabled{opacity:.55;cursor:default}
+.primary,button[aria-pressed=true]{color:#fff7e6;background:#843912;border-color:#843912}.primary:hover{background:#602608}
+#speed{margin-left:auto}#change{min-height:110px}
+aside{padding-top:2px}article{border-top:1px solid #c9ab7c;padding-top:13px;margin-top:12px}
+a{color:#813911}details{font-size:15px}summary{cursor:pointer;font-weight:bold}
+#events{padding:0;list-style:none;font-size:15px;min-height:120px}li{display:flex;gap:10px;margin-bottom:6px}
+li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
+#score{font:19px Georgia,serif;color:#69381c}
+@media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:14px}main{margin-top:8px}header{gap:10px}footer{gap:5px;padding:8px}button,select{padding:8px 10px;font-size:14px}#change{min-height:0}#events{min-height:0}}
+</style></head><body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../index.html" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<main>
+<header><div><small>DrFrankenstein &nbsp; / &nbsp; BOLT simulation</small><h1>Frankenbolt</h1></div>
+<div><div class="tag">Beats caught</div><output id="score"></output></div></header>
+<section>
+<figure id="stage">
+<canvas width="1640" height="1120" aria-label="The folded pulse circuit, rolling BOLT and recent beats"></canvas>
+<footer><button id="pause" class="primary">Pause</button><button id="step">Step</button>
+<button id="restart">Replay 8 → 12 → 8</button>
+<select id="speed" aria-label="Playback speed"><option value="480">Slow</option><option value="215" selected>Normal</option><option value="85">Fast</option></select></footer>
+</figure>
+<aside>
+<div data-material="A yielding track">Step the ball along the track. Pressure leaves a shallow rut that changes rolling drag.</div>
+<p class="compiled-link"><a href="compiled.html">Park the ball with four knocks →</a></p>
+<p><a href="ear.html">Grow an ear from incomplete words →</a></p>
+<small>Change the beacon</small>
+<h2>Set the next interval</h2>
+<div class="row"><button id="auto">Auto</button><button data-n="8">8</button><button data-n="12">12</button><button data-n="16">16</button><button id="skip">Skip one</button></div>
+<p><button id="shift">Restart one tick late</button></p>
+<p id="source"></p>
+<article id="change"><small id="state"></small><h2 id="title"></h2><p id="reason"></p></article>
+<article><small>Field notes &nbsp; / &nbsp; tick</small><ul id="events"></ul></article>
+<details><summary>How to follow the pulse</summary>
+<p>Frankenbolt pushes when a positive pulse reaches the detector at the top left. It starts on A. The beacon flashes independently. A cross marks a disagreement. A single skipped beat usually leaves the ring alone.</p>
+<p>Three slashes mark the seam that changes + to − and back. Two matching gaps after a surprise can reshape the loop. Watch at tick 101. The pulse stays on D while the arrows reverse and the seam moves above it. Step to 108 to see the next push.</p>
+<p>Auto starts with eight ticks, slows after tick 24 and speeds up after 84. Manual intervals take effect from the last scheduled flash, or next tick if overdue. Replay starts a new animal.</p>
+<p>Restart one tick late shifts the first three flashes to 1, 9 and 17. The normal schedule resumes at 24. At tick 49 the pulse is on A, so the handwritten fold rule gives D the detector and keeps the pulse on A. Watch them meet the next flash at 60. The ball chooses its push before it reads the flash.</p>
+<p><a href="../volume/genome.html">Grow a clock from scratch</a></p></details>
+</aside></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
+<script src="../style/pyro.js"></script><script src="parts.js"></script><script src="live.js"></script><script src="view.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script></body></html>

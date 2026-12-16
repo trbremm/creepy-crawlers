@@ -54,6 +54,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig" id="stageBox"><canvas id="cv" aria-label="Top-down pond: islands, the leaf, and the grasshopper walking, peering and jumping"></canvas></div>
     <div class="side">
+<div data-material="Spring and sway">Try loading twice, waiting and reversing.</div><div data-receiver="Spring charge divided by ten and head sway over the last eight seconds. Scrub past the first jump."></div>
       <div class="row"><span>Range from</span><button data-a="parts" class="on">trained parts</button><button data-a="hand">true distance</button><button data-a="nopeer">no peering (6 m)</button></div>
       <div class="row"><span>Pond</span><button data-w="0" class="on">1</button><button data-w="1">2</button><button data-w="2">3</button></div>
       <div class="row"><span>Speed</span><button data-v="1" class="on">real time</button><button data-v="0.3">slow</button><button data-v="3">3×</button><button id="pause">pause</button></div>
@@ -93,6 +94,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <h2>What is still by hand</h2>
   <p>The physics (catapult, flight, splash) and a small sequencer: stop when the water is 1 m ahead, turn toward the eye's arrow, sway for 2.5 cycles, then charge. The sway is a hand sine because the shelf's clock ring only keeps time at period 16, not 24. A "decide" school (walk or jump, how long to peer) is the next part to train.</p>
 </div></section>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="worlds.js"></script>
 <script>
@@ -158,6 +160,7 @@ function draw(){
 function meter(R,F){
   const W=mt.width,H=mt.height;PM.ground(W,H,8);
   const n=Math.round(8/HOP.dt),a=Math.max(0,fi-n),ys=v=>H*.6-v*H*.048;
+  HyperReceiver.sample(()=>[HyperReceiver.peak(F.slice(a,fi+1).map(f=>f[5]/10)),HyperReceiver.peak(F.slice(a,fi+1).map(f=>f[4]))]);
   PM.label('the last 8 s: range part, true distance (thread), spring charge, head sway',10,18,{size:13});
   for(let m=0;m<=10;m+=2){PM.thread([30,ys(m)],[W-6,ys(m)],{a:.18,sag:0,seed:m});PM.label(String(m),10,ys(m)+4,{size:12,a:.6});}
   const X=i=>30+(i-a)/n*(W-36);

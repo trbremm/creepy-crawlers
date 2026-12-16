@@ -19,6 +19,7 @@ class Strip {
     const K = C.K, S = slots.length, N = S * K; this.K = K; this.S = S; this.N = N;
     const FTH = Array.from({ length: K }, (_, k) => 2 * Math.PI * k / K), first = slots.find(p => p);
     this.fidx = []; slots.forEach((p, i) => { if (!p) this.fidx.push(i); });
+    this.materialSlots = slots;
     const r = new Float64Array(N), th = new Float64Array(N), z = new Float64Array(N); this.A = new Float64Array(N); this.base = new Float64Array(N);
     for (let n = 0; n < N; n++) { const s = Math.floor(n / K), k = n % K, p = slots[s];
       if (p) { r[n] = p.r[k]; th[n] = p.th[k]; z[n] = p.z[k]; this.A[n] = p.A; this.base[n] = p.base[k]; } else { r[n] = C.FIELD_R; th[n] = FTH[k]; z[n] = C.FIELD_Z; } }
@@ -36,6 +37,7 @@ class Strip {
   step(h, fields) {                                 // fields [[mx, my]] per field slice -> arrows [S][2]
     const N = this.N, K = this.K, a = C.ALPHA, u = this.u;
     for (let n = 0; n < N; n++) u[n] = this.A[n] * h[n] + this.base[n];
+    if (this.materialSlots) globalThis.HyperBench?.strip(h,u,this.materialSlots);
     for (let e = 0; e < this.I.length; e++) u[this.I[e]] += this.Wv[e] * h[this.J[e]];
     for (let n = 0; n < N; n++) h[n] = (1 - a) * h[n] + a * Math.tanh(u[n]);
     this.fidx.forEach((s, j) => { const f = fields[j] || [0, 0]; for (let k = 0; k < K; k++) h[s * K + k] = f[0] * Math.cos(this.FTH[k]) + f[1] * Math.sin(this.FTH[k]); });
@@ -47,6 +49,7 @@ class Strip {
 // ---------- vol.Ribbon: older parts with trained input gains and read-outs (the shelf eye and steer) ----------
 class Ribbon {
   constructor(p, S, loop = false) {
+    this.materialSlots = Array(S).fill(p);
     const K = C.K, N = S * K; this.S = S; this.N = N; this.K = K;
     const g2 = v => Array.isArray(v) ? v : [v]; this.Cn = g2(p.gin[0]).length; this.On = g2(p.ro[0]).length;
     this.gin = new Float64Array(N * this.Cn); this.ro = new Float64Array(N * this.On); this.bias = new Float64Array(N); this.A = p.A; this.c = g2(p.c);
@@ -63,6 +66,7 @@ class Ribbon {
   step(h, x) {                                      // x [S][Cn] -> read-outs [S][On]
     const N = this.N, K = this.K, a = C.ALPHA, u = this.u, Cn = this.Cn, On = this.On;
     for (let n = 0; n < N; n++) { const xs = x[Math.floor(n / K)]; let dr = this.bias[n]; for (let c = 0; c < Cn; c++) dr += (xs[c] || 0) * this.gin[n * Cn + c]; u[n] = this.A * h[n] + dr; }
+    if (this.materialSlots) globalThis.HyperBench?.strip(h,u,this.materialSlots);
     for (let e = 0; e < this.I.length; e++) u[this.I[e]] += this.Wv[e] * h[this.J[e]];
     for (let n = 0; n < N; n++) h[n] = (1 - a) * h[n] + a * Math.tanh(u[n]);
     const out = []; for (let s = 0; s < this.S; s++) { const o = this.c.slice(); for (let k = 0; k < K; k++) { const n = s * K + k; for (let q = 0; q < On; q++) o[q] += h[n] * this.ro[n * On + q]; } out.push(o); }

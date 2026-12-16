@@ -40,9 +40,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:72ch}
+.pair-stage{margin-top:12px}
+.pair-stage canvas{display:block;width:100%;height:auto}
+@media(min-width:861px){.pair-stage canvas{position:sticky;top:10px}}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
 @media(min-width:861px){.stage .fig{position:sticky;top:10px}}
 </style>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-places.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
@@ -54,6 +60,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="Isometric room with the flying fly, its path, its shadow and the fruit. Click the floor to drop a fruit."></canvas></div>
     <div class="side">
+      <div data-material="Flight eyes">Move the fruit and watch both pairs of eyes.</div>
       <div class="row"><span>Adders</span><button data-a="field" class="on">trained, field part</button><button data-a="part">trained, 16 points</button><button data-a="exact">exact (a + b)</button></div>
       <div class="row"><span>Landing brake</span><button data-b="on" class="on">on</button><button data-b="off">off</button></div>
       <div class="row"><span>Seed</span><button data-s="1" class="on">1</button><button data-s="2">2</button><button data-s="3">3</button></div>
@@ -98,6 +105,78 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <tr><td><b>Trained adders and trained eye</b>, seeds 1 / 2 / 3</td><td class="n"><b>18.7 / 21.2 / 21.2</b></td><td class="n">18.8 / 18.3 / 18.4</td><td class="n">19.1 / 19.6 / 17.3</td><td class="n">12.2 / 6.0 / 8.8</td></tr>
   </table></div>
   <p>No crashes at 1×–3× (90 worlds). At ½×, which no part is trained to hold, the fly eats half or less and crashes in 2 of 3 seeds (5 and 20 crashes). The trained adders cost little: 92–104% of exact adders with the same eye. The eye costs more: its arrow comes out about 0.8 long instead of 1, so the fly cruises a fifth slower.</p>
+  <h2 id="social-probe">Following a moving neighbour</h2>
+  <section id="pair-assembly" data-pair-replay="pair_assembly_20261211.json">
+    <h3>Two-agent blind assembly trial</h3>
+    <p>Two agents independently wrote social-control scaffolds for the same frozen flight boards. Ideal sensors supplied neighbour position and heading. Each assembly passed all 12 hidden cases. The spacing reaction came from the scaffold. The cruise control passed none. Each point below is a recorded body position, viewed from above. One body receives a sideways impulse at 1.0 s.</p>
+    <label>Controller <select data-replay-arm><option value="method">Method and API</option><option value="api">API only</option><option value="baseline">Cruise control</option></select></label>
+    <label>Case <select data-replay-case></select></label>
+    <label>Time <input type="range" min="0" max="49" value="49" data-replay-time></label>
+    <canvas data-replay-plot width="520" height="250" style="display:block;width:min(100%,520px);height:auto" aria-label="Top-down recorded paths of both simulated flyers"></canvas>
+    <output data-replay-readout></output>
+  </section>
+  <section id="lantern-handoff">
+    <h3>Lantern fly handoff</h3>
+    <p>Six fresh agents received a stock fly and the task of hovering when sated and intercepting a pulsing food light when hungry. Three received the methodology alongside the API. Three received the API and the same shelf assets. Each agent froze its controller before scoring.</p>
+    <p>Both groups qualified 3/3 submissions. Every visual controller captured in 12/12 hidden hungry flights, including all six scenes with a steady distractor, and passed all 12 sated flights. Quieting the bearing stopped every capture. The readers separated the pulse from the steady light before steering with the frozen motor board. All controllers reached the qualification ceiling.</p>
+    <p><a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/1133-blind-lantern-fly-handoff-comparison.md">Protocol and recorded scores</a></p>
+  </section>
+  <section id="rhythm-handoff">
+    <h3>Building a missing rhythm part</h3>
+    <p><a href="rhythm.html">Fly between two lamps.</a> Pass the beat across the room while the fly is chasing it, or <a href="rhythm-lab.html">try a single flash in the lab</a>.</p>
+    <p>Six fresh agents built a reader that accepts alternating short and long flashes and rejects grouped flashes with the same average interval. Both packets qualified 3/3 submissions. Every reader passed its fixed pulse streams. In live flight each controller caught 12/12 food lights and ignored 12/12 grouped lights. Forcing only the new port open lost every rejection.</p>
+    <p>The existing flight board handled movement. The agents supplied handwritten temporal rules at a shared pulse-and-time port. Both groups reached the qualification ceiling. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/1147-blind-rhythm-fly-shelf-gap-comparison.md">Protocol and recorded scores</a></p>
+  </section>
+  <section id="rejoin" data-pair-replay="rejoin_replay_20261211.json">
+    <h3>Replacing the urge to rejoin</h3>
+    <div class="stage pair-stage">
+      <canvas id="rejoin-plot" data-replay-plot width="520" height="250" aria-label="Top-down flight paths for the matched rejoin trials"></canvas>
+      <div class="side">
+        <p>A shelf cell encodes separation as an angle. A twist uses that angle to scale the fly’s social need into an urge to approach. The flight board uses the neighbour’s bearing to choose the direction.</p>
+        <p>Each of three shelf checkpoints matched the handwritten pilot in all 12 live worlds. When only rejoin was silenced, the six close starts passed and the six distant starts failed. The isolated urge passed all 27 placements at 1×–3× density and 4 of 9 at ½×.</p>
+        <p>The board still receives ideal range and bearing and a supplied social need. Crowd avoidance, heading, altitude and range-rate damping still use handwritten rules.</p>
+        <label>Rejoin port <select data-replay-arm><option value="method">Handwritten reference</option><option value="neutral">Silenced</option><option value="1" selected>Shelf twist, seed 1</option><option value="2">Shelf twist, seed 2</option><option value="3">Shelf twist, seed 3</option></select></label>
+        <label>Case <select data-replay-case></select></label>
+        <label>Time <input type="range" min="0" max="49" value="49" data-replay-time></label>
+        <output data-replay-readout aria-live="polite"></output>
+      </div>
+    </div>
+  </section>
+  <section id="social-range">
+    <h3>What the fly can see about distance</h3>
+    <p>The existing landing cell’s output varies little between 9.5 and 20.7 cm and becomes constant at half contrast. With a stationary target and a known sideways translation, two of the three frozen eyes gave bearings accurate enough to recover range at both tested contrasts.</p>
+    <div class="scroll"><table>
+      <caption>90th-percentile range error at a 2 cm translation, 36 fixed scenes per contrast</caption>
+      <tr><th scope="col">Bearing</th><th scope="col">Nominal contrast</th><th scope="col">Half contrast</th></tr>
+      <tr><th scope="row">Frozen eye 1</th><td>0.26 cm</td><td>2.24 cm</td></tr>
+      <tr><th scope="row">Frozen eye 2</th><td>0.31 cm</td><td>1.55 cm</td></tr>
+      <tr><th scope="row">Frozen eye 3</th><td>1.69 cm</td><td>1.77 cm</td></tr>
+    </table></div>
+    <p>A larger, farther peer can move so it casts the same image throughout the observer’s translation as a smaller, nearer stationary peer. The live pair still uses ideal range.</p>
+  </section>
+  <p>The existing flight board saw a scripted neighbour through the fruit renderer. Across three frozen checkpoint sets and two mirrored starts, the follower closed to 5.51–6.57 cm after 0.40 seconds. Holding the horizontal eye output at zero left 11.97–12.11 cm. Both arms retained the vertical eye and stabilization loops.</p>
+  <label>Checkpoint <select id="social-seed"><option>1</option><option>2</option><option>3</option></select></label>
+  <label>Neighbour <select id="social-side"><option value="-1">Right</option><option value="1">Left</option></select></label>
+  <label>Recorded time <input id="social-time" type="range" min="0" max="19" value="19"></label>
+  <p><output id="social-reading">Loading recorded distances…</output></p>
+  <script>
+  (() => {
+    const seed = document.querySelector('#social-seed'), side = document.querySelector('#social-side');
+    const time = document.querySelector('#social-time'), reading = document.querySelector('#social-reading');
+    fetch('social_probe_20261211.json').then(response => response.json()).then(rows => {
+      function show() {
+        const pair = rows.filter(row => row.seed === Number(seed.value) && row.side === Number(side.value));
+        function gap(enabled) {
+          const sample = pair.find(row => row.enabled === enabled).samples[Number(time.value)];
+          return (100 * Math.hypot(...sample.follower.map((x, i) => x - sample.leader[i]))).toFixed(2);
+        }
+        reading.textContent = ((Number(time.value) + 1) * 0.02).toFixed(2) + ' s · Distance with cue ' + gap(true) + ' cm · Neutral ' + gap(false) + ' cm';
+      }
+      for (const control of [seed, side, time]) control.addEventListener('input', show);
+      show();
+    }).catch(() => { reading.textContent = 'Recorded distances unavailable.'; });
+  })();
+  </script>
   <h2 id="landing">School 2: landing on the fruit</h2>
   <p>Without help the fly flies through the fruit at 25–29 cm/s. A real fly brakes when the target looms. The <b>loom cell</b> (<code>fly/loomcell.py</code>) is the only new school: it reads how bright each eye ring is on average (a near fruit is wide, so the whole ring brightens) and writes g, the share of the cruise speed to keep: 1 beyond 10 cm, 0 at 1 cm. Everything else is from the shelf. The number-to-angle cell turns g into a twist control at angle arccos g. Two twist joins turn the eye's arrow by +φ and −φ into one more adder, and R(+φ)v + R(−φ)v = 2 cos φ · v: the eye's arrow scaled by g. Climbing gets one twist.</p>
   <div class="scroll"><table>
@@ -119,10 +198,13 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="honest">The senses (what each eye column sees, the tilt, the haltere rates, the optic flow) and the wing hinge (arrow → stroke settings) are written by hand, as the bug's eyes and joints are. So are the eight wiring gains between parts. They were taken from the hand controller, with one change the fly forced: the wings have enormous authority over a 1 mg body, so the old hand controller's gains made the attitude chatter at any 1 ms delay. The hinge gains are about 30 times smaller now. The flight physics averages over each wingbeat; the wings on screen are drawn from the current stroke settings, not simulated.</div>
 </div></section>
 <script src="../style/pyro.js"></script>
+<script src="pair_replay.js"></script>
+<script src="../style/pin.js" data-pin="#rejoin-plot"></script>
 <script src="fly_parts.js"></script>
 <script src="fly_calib.js"></script>
 <script src="fly_norm.js"></script>
 <script src="fly_field.js"></script>
+<script src="adder.js"></script>
 <script>
 'use strict';
 const P = window.FLY_PARTS, C = P.consts, W = P.W;
@@ -180,8 +262,6 @@ function senses(fly, fruit) {
   return {tilt: [up[0], up[1]], halt: [w[1], -w[0]], r: w[2], flow: [v[0], v[1]], vz: v[2], bh: ommatidia(fly, fruit, 'h'), bv: ommatidia(fly, fruit, 'v')};
 }
 // ---------------------------------------------------------------- parts
-class Sparse { constructor(n, W) { this.n = n; this.i = Int32Array.from(W.i); this.j = Int32Array.from(W.j); this.w = Float64Array.from(W.w); }
-  mul(h, out) { out.fill(0); const I = this.i, J = this.j, w = this.w; for (let k = 0; k < w.length; k++) out[I[k]] += w[k] * h[J[k]]; return out; } }
 class Eye {   // vision/stack.Stack at density 1, run as a mirror pair
   constructor(e, gain = 1) { this.e = e; this.gain = gain; this.W = new Sparse(e.n, e.W); this.h = [new Float64Array(e.n), new Float64Array(e.n)]; this.tmp = new Float64Array(e.n);
     this.mi = [...Array(NOM).keys()].map(i => (NOM - i) % NOM); this.o = new Float64Array(NOM); }
@@ -189,6 +269,7 @@ class Eye {   // vision/stack.Stack at density 1, run as a mirror pair
     const e = this.e, o2 = [new Float64Array(NOM), new Float64Array(NOM)];
     for (let r = 0; r < 2; r++) {
       const x = r === 0 ? b : this.mi.map(i => b[i]), h = this.h[r]; this.W.mul(h, this.tmp);
+        globalThis.HyperBench?.eye(h,this.tmp,e);
       for (let k = 0; k < e.n; k++) { const dr = x[e.col[k]] * e.gin[k] + e.bias[k]; h[k] = (1 - AL) * h[k] + AL * Math.tanh(e.A[k] * h[k] + this.tmp[k] + dr); }
       for (let k = 0; k < NOM; k++) o2[r][k] = e.c;
       for (let k = 0; k < e.n; k++) o2[r][e.col[k]] += h[k] * e.ro[k];
@@ -198,20 +279,8 @@ class Eye {   // vision/stack.Stack at density 1, run as a mirror pair
     return [this.gain * ax * 2 / NOM, this.gain * ay * 2 / NOM];   // gain: the sleep probe's eye calibration (fly_calib.js), 1 = as shelved
   }
 }
-class Adder {  // library/density.DenseStrip [field a, sum part, field b], averaged links
-  constructor(a, gain = 1) { this.a = a; this.gain = gain; this.W = new Sparse(a.n, a.W); this.h = new Float64Array(a.n); this.tmp = new Float64Array(a.n); this.out = [0, 0]; this.inp = [[0,0],[0,0]]; }
-  step(x, y) {
-    const a = this.a, h = this.h; this.W.mul(h, this.tmp); this.inp = [x.slice(), y.slice()];
-    for (let k = 0; k < a.n; k++) {
-      if (a.isf[k]) h[k] = x[0] * a.fa[k][0] + x[1] * a.fa[k][1] + y[0] * a.fb[k][0] + y[1] * a.fb[k][1];
-      else h[k] = (1 - AL) * h[k] + AL * Math.tanh(a.A[k] * h[k] + this.tmp[k] + a.base[k]);
-    }
-    let ox = 0, oy = 0; for (let k = 0; k < a.n; k++) if (a.sl[k] === 1) { ox += h[k] * a.rd[k][0]; oy += h[k] * a.rd[k][1]; }
-    this.out = [this.gain * ox, this.gain * oy]; return this.out;
-  }
-}
 class NormEye {  // fly/fly.py NormEye: the eye's arrow through a shelf normalizer cell (norm_e05_avg, fly_norm.js), one more port tick
-  constructor(eye, c) { this.e = eye; this.c = new Adder(c); }
+  constructor(eye, c) { this.e = eye; this.c = new Adder(c, AL); }
   step(b) { return this.c.step(this.e.step(b), [0, 0]).slice(); }
 }
 class Exact { constructor() { this.out = [0, 0]; this.inp = [[0,0],[0,0]]; } step(x, y) { this.inp = [x.slice(), y.slice()]; this.out = [x[0] + y[0], x[1] + y[1]]; return this.out; } }
@@ -222,7 +291,7 @@ const loomIn = b => { let m = 0; for (const x of b) m += x; m /= b.length; retur
 const teacherG = d => Math.max(0, Math.min(1, (d - P.D_NEAR) / (P.D_FAR - P.D_NEAR)));
 class Brake {  // fly/fly.py Brake: loom cell -> g; number-to-angle cell -> u; two opposite twists into one more adder = 2 g v
   constructor(S, m, exact, ga = 1) { this.exact = exact; this.g = 1; this.u = [1, 0]; this.out = [0, 0]; this.dist = 1;
-    if (!exact) { this.loom = new Adder(S.loom[m]); this.nang = new Adder(S.nangle[m]); this.add = new Adder(S.adder[m], ga); } else this.add = new Exact(); }
+    if (!exact) { this.loom = new Adder(S.loom[m], AL); this.nang = new Adder(S.nangle[m], AL); this.add = new Adder(S.adder[m], AL, ga); } else this.add = new Exact(); }
   step(s, eh, dist) {
     const g0 = this.g, u0 = this.u, a = turnA(eh, u0), b = turnA(eh, [u0[0], -u0[1]]), gc = Math.max(-1, Math.min(1, g0));
     if (!this.exact) { this.g = this.loom.step([loomIn(s.bh), loomIn(s.bv)], [0, 0])[0]; this.u = this.nang.step([gc, 0], [0, 0]).slice(); }
@@ -236,7 +305,7 @@ class Brain {
     if (cal === 'norm') { const nc = window.FLY_NORM.seeds[seed][m]; this.eH = new NormEye(this.eH, nc); this.eV = new NormEye(this.eV, nc); }   // sleep probe (fly/export_calib.py): eye scaled to a unit arrow, adders matched to their own 1x response
     this.B = brake ? new Brake(S, m, adder === 'exact', ga) : null; this.sc = [0, 0];
     const FA = adder === 'field' ? window.FLY_FIELD.seeds[seed][m] : null;   // field adders (fly/export_field.py; log 2026-12-09 integration): the board's 5 adders; the brake keeps the shelf adder
-    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : FA ? new Adder(FA, 1) : new Adder(S.adder[m], ga)); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
+    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : FA ? new Adder(FA, AL) : new Adder(S.adder[m], AL, ga)); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
   call(fly, fruit) {
     const s = senses(fly, fruit), o = this.o, sc = (v, g) => [g * v[0], g * v[1]]; this.s = s;
     const eyeIn = this.B ? sc(this.sc, 0.5) : this.eh;

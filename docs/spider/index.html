@@ -37,6 +37,8 @@ ul{max-width:68ch;padding-left:20px}
 code{font:0.9em ui-monospace,Consolas,monospace}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
 </style>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
@@ -48,6 +50,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <div class="stage">
 <div class="fig" id="fig">
+      <div data-material="Eyes and steering">Follow the eyes, then the spiral keeper.</div>
   <div class="ctl">
     <button id="new">New frame</button><button id="pause">Pause</button>
     <span>Speed</span><button data-sp="1">1×</button><button data-sp="4" class="on">4×</button><button data-sp="20">20×</button><button data-sp="400">done</button>
@@ -107,9 +110,10 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <script src="../style/pyro.js"></script>
 <script src="engine.js"></script>
 <script src="spider.js"></script>
+<script src="parts.js"></script>
 <script>
-(async function () {
-  const parts = await (await fetch('parts.json')).json(); SPIDER.load(parts);
+(function () {
+  const parts = window.SpiderParts; SPIDER.load(parts);
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), st = document.getElementById('status');
   let seed = 1, keeper = 'keep_c13_avg_s3', speed = 4, paused = false, sp = null, D0 = 0.45, showWalk = false, legT = 0;
   const kbox = document.getElementById('keepers');

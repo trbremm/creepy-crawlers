@@ -61,6 +61,7 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="Top view of the wood-pile arena: the bug, its feelers, the wood and the food"></canvas></div>
     <div class="side">
+<div data-material="Two feelers">Try loading twice, waiting and reversing.</div><div data-receiver="Peak left and right touch and steering over the last 120 frames."></div>
       <div class="row" id="arms"></div>
       <div class="row" id="worlds"><span>World</span></div>
       <div class="row"><button id="play" class="on">Pause</button><button id="view">Whole arena</button><label for="spd">Speed</label><input type="range" id="spd" min="1" max="8" value="2"><input type="range" id="tt" min="0" max="749" value="0" aria-label="Time in the day"></div>
@@ -136,6 +137,20 @@ JOB=override SEED=1 python library/commit.py
 DECAY=0.97 python library/antscan_export.py    # this page's days</div>
   <p class="note">The scanning antennae are also in the <a href="../critters/">critters toy</a>: choose the Library bug, then Scan s1, s2 or s3. There the board runs in JavaScript and matches Python to within 4e-6 over 3,000 ticks of recorded inputs (3 of 3; <code>walk/web/scan_test.js</code>). In the toy the committed turn is drawn as a blue arc at the head. It has not been scored in the toy yet.</p>
 </div></section>
+<section class="band" id="ring-commit"><div class="wrap">
+  <h2>Ring memory for turn commitment</h2>
+  <p>A frozen shelf ring kept a turn through contact and released its steering when the hold signal fell. In fixed-input trials, replacing the stored direction took seven elapsed ticks at 1×–3×. The board needed the new turn two ticks earlier.</p>
+  <table>
+    <caption>Nine matched 60-second wood-pile trials per arm</caption>
+    <tr><th scope="col">Turn memory</th><th scope="col">Food per day</th><th scope="col">Stuck time</th></tr>
+    <tr><th scope="row">Handwritten</th><td>9.89</td><td>2.0%</td></tr>
+    <tr><th scope="row">Exact memory with a five-tick pause</th><td>9.00</td><td>1.0%</td></tr>
+    <tr><th scope="row">Shelf ring with the same pause</th><td>8.11</td><td>1.0%</td></tr>
+    <tr><th scope="row">Direction read afresh</th><td>5.67</td><td>36.4%</td></tr>
+  </table>
+  <p>The deployed board keeps the handwritten latch. The onset pause cost food even with exact memory, and the ring lost more.</p>
+</div></section>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script>
 const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
 const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
@@ -166,6 +181,7 @@ function draw() {
   ctx.fillStyle = ok; for (const [x, y] of food) { ctx.beginPath(); ctx.arc(X(x), Y(y), 0.35 * s, 0, 2 * Math.PI); ctx.fill(); }
   ctx.strokeStyle = ink; for (let k = Math.max(1, t - 120); k <= t; k++) { ctx.globalAlpha = 0.5 * (1 - (t - k) / 120); ctx.beginPath(); ctx.moveTo(X(A.f[k - 1][0]), Y(A.f[k - 1][1])); ctx.lineTo(X(A.f[k][0]), Y(A.f[k][1])); ctx.stroke(); } ctx.globalAlpha = 1;
   const [hx, hy, th, ph, tc, st, cs, dd, hp] = fr;
+  HyperReceiver.sample(()=>{const rows=A.f.slice(Math.max(0,t-119),t+1);return [0,1,2].map(i=>HyperReceiver.peak(rows.map(q=>i===2?q[5]:q[4][i])));});
   ctx.fillStyle = ink; for (const [x, y] of cs) { ctx.beginPath(); ctx.ellipse(X(x), Y(y), 0.42 * s, 0.42 * s, 0, 0, 2 * Math.PI); ctx.fill(); }
   const fixed = A.arm === 'v3s1', L = D.flen;
   if (A.arm !== 'none') for (let k = 0; k < 2; k++) { const a = th + ph[k], v = tc[k]; ctx.strokeStyle = v > 0 ? ember : ink; ctx.lineWidth = 1.2 + 4 * v;

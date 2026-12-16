@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frankenbolt · Two childhoods</title>
+<style>/*pyro.css*/
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;background:var(--bg);color:var(--ink)}
+main{width:min(1200px,94%);margin:12px auto 70px}
+header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p{margin:0 0 10px}h1,h2{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.04em;line-height:1.04}
+h2{font-size:27px}small,summary{color:var(--acc);font-weight:650}small{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns: minmax(0,2fr) minmax(310px,1fr);gap:24px;align-items:start}
+#stage{position:sticky;top:8px;background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+section{padding:18px 0;border-top:1px solid var(--line)}
+.pad{padding:12px}button,select{background:var(--panel);border:1px solid var(--dim);color:var(--ink);border-radius:22px;font:inherit;font-weight:550;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ember);color:var(--ember)}button.primary{background:var(--acc);color:var(--panel)}
+button:disabled{opacity:.5}a{color:var(--acc)}input{accent-color:var(--acc)}input[type=range]{width:100%;margin:12px 0}
+output{display:block;font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+pre{font-size:13px;overflow:auto}summary{cursor:pointer}aside{min-width:0}label{display:block;margin:10px 0}
+@media(max-width:850px){.layout{display:block}#stage{position:relative;top:0;margin-bottom:14px}button,select{font-size:14px;padding:8px 11px}header{margin-bottom:10px}}
+#stage.cc-pinned .pad{display:none}#stage.cc-pinned{height:auto!important}
+@media(max-width:850px){main{padding-bottom:36vh}button,input,select{scroll-margin-bottom:36vh}}
+</style></head><body>
+<!--home-->
+<main><header><div><small>Frankenbolt &nbsp; / &nbsp; Organism 01</small><h1>Two childhoods</h1></div>
+<a href="compiled.html">Listening board ↗</a></header>
+<div class="layout"><div id="stage">
+<canvas width="1520" height="1080" aria-label="Two linked habitats with plastic spring clouds. Tap near a ball to cast a shadow."></canvas>
+<div class="pad"><div class="row"><button id="reach" class="primary">Reach for both</button><button id="pause">Pause</button><button id="anatomy">Magnify tissue</button></div>
+<output id="event" aria-live="polite"></output></div></div>
+<aside>
+<div data-material="Living springs">Reach for the pair. Each bond in the live test carries extra strain history. Freeze suspends this layer too.</div>
+<section><small>01 &nbsp; Habitat</small><h2>Will they slip away?</h2>
+<p>Tap a ball or drag a hand over it. Both twins get the same approach relative to their bodies. The fingers close after 1.2 seconds.</p>
+<p>A learned with a brake following each shadow. B felt the same number of brakes at unrelated times.</p>
+<details><summary>What surprised us?</summary><p>In 128 tests per group, A cleared the hand 52 times and B twice. The light returned halfway to the brake. When the shadow lasted through braking, neither group escaped. Brightening alone got A moving in all 128 tests. Try dimming the lamp, then restoring it.</p></details>
+<label>Room light <span id="level"></span><input id="lamp" type="range" min="10" max="90" value="60"></label>
+<div class="row"><button id="dim">Dim lamp</button><button id="interrupt">Lift hand</button></div>
+<label><input id="freeze" type="checkbox"> Freeze further learning</label>
+<label><input id="quiet" type="checkbox"> Remove sensor noise</label>
+</section>
+<section><small>02 &nbsp; Anatomy</small><h2>What did the tissue keep?</h2>
+<p>Rust lines show retained shortening, blue shows elastic strain. Discs show field activity. The spring lengths change along each bond, drawn here on the original scaffold.</p>
+<output id="metrics"></output>
+<div class="row"><button id="clear">Clear transients</button><button id="birth">Newborns</button></div>
+</section>
+<section><small>03 &nbsp; Genome</small><h2>Change one gene</h2>
+<p>How long can an earlier signal still be changed by what happens next?</p>
+<label>Eligibility <select id="gene"><option value="0">900 ms</option><option value="1">120 ms</option></select></label>
+<label>Brake delay for A <select id="delay"><option value="10">1 second</option><option value="5">0.5 seconds</option><option value="16">1.6 seconds</option></select></label>
+<label><input id="long" type="checkbox"> Keep the shadow through braking in A’s childhood and match its duration in B’s</label>
+<button id="grow" class="primary">Grow &amp; replay childhoods</button>
+<details><summary>Read the current genome</summary><pre id="genes"></pre>
+<p>Cloud selects geometry. Recovery sets elastic decay. Contraction and diffusion govern local strain. Plasticity and yield govern what persists. Drive sets the exploration speed.</p></details>
+</section>
+<section><small>04 &nbsp; Lineage</small><h2>Replay an encounter</h2>
+<output id="lineage"></output>
+<label>Last minute · <span id="time">Live</span><input id="scrub" type="range" min="0" max="0" value="0"></label>
+<div class="row"><button id="save">Checkpoint</button><button id="restore" disabled>Restore</button><button id="live">Back to live</button></div>
+<p>Scrubbing pauses the view. A checkpoint keeps both living brains and their surroundings for this visit.</p>
+<details><summary>What the comparison means</summary><p>The school uses a position-independent brake during development. Your hand catches only a body within 11 cm. The sensor measures brightness. A lamp can fool both twins. The live demonstration uses seed 701 with shared sensor noise of up to one light unit. All motion here is simulated.</p></details>
+</section></aside></div></main>
+<script>/*pyro.js*/</script><script>/*hyper-slice.js*/</script>
+<script>/*hyper-bench.js*/</script>
+<script type="module">/*experiment*/</script>
+<script data-pin="#stage">/*pin.js*/</script></body></html>

@@ -43,6 +43,9 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
 @media(min-width:861px){.stage .fig{position:sticky;top:10px}}
 </style>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-places.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
@@ -54,6 +57,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="A floating round meadow seen from above at an angle, with food, a spider and the bug. The bug's colour wash shows what it chose."></canvas></div>
     <div class="side">
+      <div data-material="Meadow eyes">Watch the food and danger rings together.</div>
       <div class="row"><span>Brain</span><button data-a="dial" class="on">choice dial</button><button data-a="trained">trained gates</button><button data-a="hand">hand rule</button><button data-a="blend">today's blend</button></div>
       <div class="row"><span>Memory</span><button data-l="bit" class="on">trained ring bit</button><button data-l="hand">hand latch</button></div>
       <div class="row"><span>Ground</span><button data-g="effort" class="on">hills + effort</button><button data-g="hills">hills, no effort</button><button data-g="flat">flat</button></div>

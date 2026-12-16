@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillbug &middot; Creepy Crawlers</title>
+<meta name="description" content="Move the shelter and watch a pillbug choose between walking and rolling.">
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5eee1, #1d1813);
+  --panel: light-dark(#fbf6ed, #292018);
+  --ink: light-dark(#352416, #f0dfc7);
+  --muted: light-dark(#66513c, #cbb495);
+  --edge: light-dark(#d5c3a9, #63503b);
+  --accent: light-dark(#854a2b, #e5a678);
+}
+* { box-sizing: border-box }
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.35 system-ui, sans-serif;
+}
+header, main { width: min(1540px, 100%); margin-inline: auto }
+header { display: flex; align-items: center; gap: 12px; padding: 8px clamp(10px, 2vw, 24px) }
+h1, h2 { font: 500 24px/1.05 Georgia, serif; margin: 0 }
+h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.035em }
+.cc-home {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 8px; border: 1px solid var(--edge); border-radius: 6px;
+  color: var(--ink); text-decoration: none; font-weight: 600;
+}
+.cc-home:hover { border-color: var(--accent) }
+.cc-home svg { width: 14px; height: 14px }
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(254px, 25vw, 326px);
+  min-height: 0;
+  gap: clamp(8px, 2vw, 22px);
+  padding: 0 clamp(10px, 2vw, 24px) 10px;
+}
+.viewport {
+  display: grid; place-items: start center;
+  min-width: 0; min-height: 0;
+  container-type: size;
+}
+.stage {
+  position: relative; width: min(100%, calc(100cqh * 100 / 62)); aspect-ratio: 100 / 62;
+  border-radius: 8px; overflow: hidden; background: #e8c99b;
+  box-shadow: 0 2px 12px #41240e29;
+}
+canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: manipulation }
+#gardenStatus {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  margin: 0; padding: 20px; text-align: center; color: #352416; background: #e8c99b;
+}
+[hidden] { display: none !important }
+aside {
+  min-height: 0; min-width: 0; padding: 2px 8px 12px 2px;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+  scroll-padding: 10px;
+}
+.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px }
+#gapControls:not([hidden]) { display: contents }
+.field { min-width: 0 }
+.field label { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-bottom: 3px }
+label { font-size: 13px; font-weight: 650 }
+button, select {
+  min-height: 34px; padding: 4px 6px; border: 1px solid var(--edge);
+  border-radius: 5px; background: var(--panel); color: inherit; font: inherit; font-size: 13px;
+}
+select, input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent) }
+input[type="range"] { margin: 0; min-height: 29px }
+button { cursor: pointer }
+button:hover { border-color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.buttons { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px }
+.primary { background: var(--accent); color: var(--paper); border-color: transparent }
+.readout, details { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--edge) }
+.readout h2 { margin-bottom: 7px; font-size: 21px }
+.gauge {
+  display: grid; grid-template-columns: 74px minmax(0, 1fr) 32px; gap: 6px; align-items: center;
+  margin-block: 4px;
+}
+meter { width: 100%; accent-color: var(--accent) }
+output, dd { font-variant-numeric: tabular-nums }
+.gauge output { text-align: right }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; margin: 8px 0 0; font-size: 13px }
+dt, details p { color: var(--muted) }
+dd { margin: 0; text-align: right }
+summary { cursor: pointer; color: var(--accent); font-weight: 650 }
+details p { margin: 6px 0 0 }
+@media (max-width: 700px) and (orientation: portrait), (max-width: 490px) {
+  .board { grid-template-columns: 1fr; grid-template-rows: min(46dvh, 62vw) minmax(0, 1fr); gap: 8px }
+  aside { padding-left: 2px }
+  button, select { min-height: 39px }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  header { padding-block: 4px }
+  h1 { font-size: 23px }
+  .board { padding-bottom: 5px }
+}
+</style>
+</head>
+<body>
+<header>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<h1>Pillbug &middot; BOLT brain</h1>
+</header>
+<main class="board">
+<div class="viewport">
+  <div class="stage" id="stage">
+    <p id="gardenStatus" role="status">Loading garden&hellip;</p>
+    <canvas id="garden" width="1000" height="620" aria-label="Pillbug arena. Click the ground to move the shelter, or use the near and far shelter buttons."></canvas>
+  </div>
+</div>
+<aside tabindex="0" aria-label="Pillbug controls and observations">
+<div data-material="Shell and drive">Move the shelter near, then far.</div>
+<section class="controls">
+<div class="field">
+  <label for="mind">Brain</label>
+  <select id="mind">
+    <option value="intact">BOLT &middot; 1 s</option>
+    <option value="extended">BOLT &middot; 4 s</option>
+    <option value="cut">BOLT &middot; memory off</option>
+    <option value="original">Original pillbug</option>
+  </select>
+</div>
+<div class="field">
+  <label for="demo">Move shelter</label>
+  <select id="demo">
+    <option value="manual">By hand</option>
+    <option value="short">Twice &middot; 720 ms</option>
+    <option value="long">Twice &middot; 1.3 s</option>
+    <option value="shuttle">Back and forth</option>
+  </select>
+</div>
+<div class="buttons">
+  <button id="pause" class="primary" type="button">Pause</button>
+  <button id="reset" type="button">Restart</button>
+  <button id="near" type="button" aria-label="Near shelter">Near</button>
+  <button id="far" type="button" aria-label="Far shelter">Far</button>
+</div>
+<div class="field">
+  <label for="ground">Terrain</label>
+  <select id="ground"><option value="spatial">Hillside garden</option><option value="gap">Narrowing gap</option><option value="stones">Level stony garden</option><option value="uneven">Uneven gravel</option><option value="mixed">Gravel crossing</option><option value="smooth">Smooth ground</option><option value="gravel">All gravel</option></select>
+</div>
+<div class="field">
+  <label for="camera">View</label>
+  <select id="camera"><option value="relief">3D relief</option><option value="plan">Overhead</option></select>
+</div>
+<div id="gapControls" hidden>
+  <div class="field">
+    <label for="gapWidth">Gap (diameters)</label>
+    <select id="gapWidth"><option value="0.85">0.85</option><option value="0.98">0.98</option><option selected value="1.05">1.05</option><option value="1.30">1.30</option><option value="1.80">1.80</option><option value="2.40">2.40</option></select>
+  </div>
+  <div class="field">
+    <label for="gapTrial">Gap trial</label>
+    <select id="gapTrial"><option value="0">Approach A</option><option value="1">Approach B</option><option value="2">Approach C</option></select>
+  </div>
+</div>
+<div class="field">
+  <label for="sensing">Ground sensing</label>
+  <select id="sensing"><option value="feelers">Feelers and contact</option><option value="contact">Contact only</option></select>
+</div>
+<div class="field">
+  <label for="initialNeed">Starting need <output id="initialNeedValue" for="initialNeed">80%</output></label>
+  <input id="initialNeed" type="range" min="0" max="100" value="80">
+</div>
+<div class="field">
+  <label for="initialReserve">Starting reserve <output id="initialReserveValue" for="initialReserve">84%</output></label>
+  <input id="initialReserve" type="range" min="0" max="100" value="84">
+</div>
+<div class="field" id="azimuthRow">
+  <label for="azimuth">Camera angle</label>
+  <input id="azimuth" type="range" min="-48" max="48" value="-14">
+</div>
+</section>
+<section class="readout">
+<h2 id="posture" role="status">Walking</h2>
+<div id="echoPanel">
+  <dl>
+    <dt>Scent jumps</dt><dd id="jumpCount">0</dd>
+    <dt>Last choice</dt><dd id="lastChoice">&mdash;</dd>
+    <dt>Motor command</dt><dd id="echoDrive">Following</dd>
+  </dl>
+  <div class="gauge"><label for="restGate">Rest</label><meter id="restGate" max="1"></meter><output id="restValue"></output></div>
+</div>
+<div class="gauge"><label for="seekWant">Seek cover</label><meter id="seekWant" max="1"></meter><output id="seekValue"></output></div>
+<div class="gauge"><label for="rollWant">Roll</label><meter id="rollWant" max="1"></meter><output id="rollValue"></output></div>
+<div class="gauge"><label for="need">Cover need</label><meter id="need" max="1"></meter><output id="needValue"></output></div>
+<div class="gauge"><label for="energy">Reserve</label><meter id="energy" max="1"></meter><output id="energyValue"></output></div>
+<dl><dt>Spent on curl / walk / roll</dt><dd id="energySpent"></dd><dt>Speed</dt><dd id="speed"></dd><dt>Shelter scent</dt><dd id="scent"></dd><dt>Ground pickups</dt><dd id="texture"></dd><dt id="whiskerRow">Whisker touch</dt><dd id="whiskers"></dd><dt>Body height</dt><dd id="elevation"></dd><dt id="gapReadout" hidden>Gap outcome</dt><dd id="gapResult" hidden></dd><dt>Trip time</dt><dd id="time"></dd></dl>
+</section>
+<details><summary>How the simulation works</summary>
+<p>Try Twice at 720 ms. Watch the second choice, then switch the brain to memory off to replay. At 1.3 seconds only the longer memory should recognize the repeat. Automatic runs start on smooth ground. Click the arena to take over.</p>
+<p>BOLT senses sudden changes in scent. Its frozen gates adjust effort and can briefly turn the animal away. The rest meter shows the gate output. A committed command lasts up to 1.4 seconds. The shell and legs still have to carry it out. At zero reserve, place shelter directly on the animal to recharge it.</p>
+<p>Click open ground to move the shelter, or use Near and Far.</p>
+<p>The shelter gives off a simulated scent. The pillbug samples it around its body and feels the ground at two forward points and under its shell. The three ground readings are shown in left, centre and right order. The contact-only setting gives all three inputs the underbody reading.</p>
+<p>Exposure builds the need for cover. Curling spends energy up front. Rolling then costs less per metre than walking, with a smaller saving on rough ground. Shelter restores the reserve. Learned parts turn these cues into desires to seek cover and roll. Other learned parts respond with leg, shell and rolling reflexes. Whisker contact drives a learned turn that fades as the pillbug clears a stone. On the hillside, the ground tilts the walking body and changes how the curled shell rolls.</p>
+</details>
+</aside>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
+<script>
+  const showGardenLoadError = () => {
+    document.getElementById('gardenStatus').textContent =
+      'The garden could not start. Reload the page or open it through the project preview.';
+  };
+  if (location.protocol === 'file:') {
+    const script = document.createElement('script');
+    script.src = './view-offline.js';
+    script.addEventListener('error', showGardenLoadError);
+    window.addEventListener('error', event => {
+      if (event.filename === script.src) showGardenLoadError();
+    });
+    document.body.append(script);
+  } else {
+    import('./view.mjs').catch(error => {
+      console.error(error);
+      showGardenLoadError();
+    });
+  }
+</script>
+</body>
+</html>

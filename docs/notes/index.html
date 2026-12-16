@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="../volume/slits.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it developed · creepy crawlers field notes</title>
@@ -82,7 +83,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">Neurons laid out in space, each wired only to its neighbours, and one small rule shared by all of them. This is a notebook of what such rules learned to do on a laptop: walk on any number of legs, wriggle as a snake or a worm, steer, dodge, listen, choose between skills and remember which way round a wall is shorter. It also covers what they failed to learn.</p>
 <p>The aim is to <em>see</em> what emerges, not to beat other methods. Every result says how many independent runs (seeds) it rests on, because single runs have misled us before. Where a part was built by hand rather than learned, the notes say so.</p>
 
-<p class="small"><a href="../method/">The method, briefly</a> · <a href="../journal/">the journal, day by day</a></p>
+<p class="small"><a href="../timeline/">The painted cave, an interactive timeline</a> · <a href="../method/">The method, briefly</a> · <a href="../journal/">the journal, day by day</a></p>
 
 
 <section id="map" style="margin:28px 0 0">
@@ -224,6 +225,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <li><a href="#ribbon">A volume with no ends</a></li>
   <li><a href="#failed">What did not work</a></li>
   <li><a href="#how">How it is built</a></li>
+  <li><a href="#crossing">Why keep the middle?</a></li>
+  <li><a href="#windows">How much light is enough?</a></li>
 </ol>
 </nav>
 
@@ -421,9 +424,30 @@ turn = np.clip(dr - dl, -1, 1)</code></pre>
 <p>Everything, including the dated lab notebook with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Start with <code>LOG.md</code> (today; earlier days in <code>log/</code>); the walking work is in <code>walk/</code>.</p>
 </section>
 
+<section class="ch" id="crossing">
+<p class="num">Chapter 14 · 14 December</p>
+<h2>Why keep the middle?</h2>
+<p>In the <a href="#halves">first crossed wires</a> experiment, we changed which legs each half of a crawler drove and watched where it went. A smaller puzzle came later. If two paths always take us to the same place, can we throw one away?</p>
+<p>Trace a thread through two crossings. You finish on the side where you started. A straight thread does the same job. If all we can do is attach another piece at the end, we can safely draw both paths as a single straight line.</p>
+<p>Now reach halfway in and put the signal on rail zero. The straight path leaves it there. The second crossing carries it to rail one. The shortcut erased the very place where we wanted to put a finger.</p>
+<div class="honest"><b>Try to fool the test.</b> In <a href="../volume/relations.html">The hidden crossing</a>, choose <b>Flip</b> instead. Both paths switch sides. Does that mean a flip can never tell two matching paths apart?</div>
+<p>Try <b>Zero first</b> and <b>Zero last</b>. Left alone, both paths always finish at zero. Flip after the signal reaches zero and it escapes to one. Flip before it gets there and the last join wipes out the change.</p>
+<p>That gave us a question to ask before replacing a part. <b>Where will we want to touch it later?</b> The toy draws the short answer below the full path and keeps the joins in the saved tree. The <a href="../journal/#crossing">count for all 120 pairs</a> comes from checking both inputs by hand-coded rules. No training was involved.</p>
+</section>
+
+<section class="ch" id="windows">
+<p class="num">Chapter 15 · 14 December</p>
+<h2>How much light is enough?</h2>
+<p>Imagine cutting a window in a mask so a spot of light shines through when two dials nearly agree. To recognise a second position, we copied the window to the opposite side. We asked a simple question. Did more light get through than the mask blocked?</p>
+<p>The search picked a design that split the light exactly in half at every one of the 256 dial settings. It answered no every time. We’d given it credit for getting 150 of 240 test cases right. All 150 were misses it was supposed to reject.</p>
+<p>We went back to the same 2,464 designs. Could the dimmest match outshine the brightest miss? For two opposite windows, 19 designs left a gap. We could put the cutoff anywhere inside it. Insisting on half the light had hidden every one of them.</p>
+<div class="honest"><b>Find the edge.</b> In <a href="../volume/windows.html">The light trap</a>, start with one window. Nudge the slider right once, then once more. Which signal is brighter now?</div>
+<p>At the <a href="../journal/#windows">exact tie</a>, the two patches of light still fall in different places. The meter throws that information away when it adds up the light. Where could we put a second meter to tell them apart?</p>
+</section>
+
 <footer>
 <p>Field notes, updated as the exploration goes on. Numbers come from the result files in the repository; each claim says how many seeds it rests on. Written with Claude (Claude Code for the experiments, Claude on claude.ai as the reviewer).</p>
-<p>Last updated 2026-12-08.</p>
+<p>Last updated 2026-12-14.</p>
 </footer>
 </div>
 </body>

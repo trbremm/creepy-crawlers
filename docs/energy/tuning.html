@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a volume bends · Creepy Crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+body{background:#f8eedb;color:#482918;margin:auto;max-width:1180px;padding:1rem;font:17px/1.53 Georgia,serif}
+main{display:grid;grid-template-columns:1.75fr 1fr;gap:2rem;align-items:start}
+figure{margin:0;position:sticky;top:12px}canvas{width:100%;border-radius:8px;display:block}
+h1{font-size:clamp(34px,5vw,62px);line-height:1;margin:24px 0}
+h2{font-size:23px;margin:0 0 8px}a{color:#773b20}input{width:100%;accent-color:#753918}
+button{color:inherit;background:#f9e1b5;border:1px solid #936443;border-radius:20px;padding:9px 16px;font:inherit;cursor:pointer}
+output,figcaption,table,small{font:14px/1.6 system-ui}output{float:right}figcaption{padding:9px 0}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:6px;border-bottom:1px solid #bc9267}td:first-child,th:first-child{text-align:left}
+@media(max-width:770px){main{display:block}figure{position:static}section{margin-top:20px}}
+</style></head><body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<h1>How a volume bends</h1>
+<main><figure><canvas width="820" height="580" aria-label="Spring cloud and response in the complex plane"></canvas>
+<figcaption id="reading"></figcaption></figure>
+<section><h2>Drive a patch of tissue</h2>
+<p>Turn up the frequency. Watch the moving points fall behind the force, then follow the dot on the curve below. Click an interior point to move the force there.</p>
+<label>Drive <output id="hz"></output><input type="range" min="0" max="31" value="15" id="drive"></label>
+<button id="pause">Pause</button> <button id="reset">Original patch</button>
+<p>The graph shows in-phase response to the right and lag downward. Each point on the curve is a different frequency. The 48 modes come from the spring network of the first trained cloud. Motion is magnified and playback slowed at high frequencies.</p>
+<p>The live calculation uses small displacements near rest. It shows the elastic part of the experiment. No plastic changes are written here.</p>
+<h2>Lab · two memories and a question</h2>
+<p>Write a horizontal cue, wait several seconds, then add a vertical cue. Ask whether a new horizontal arrow matches the first. Can one reader recover all three answers?</p>
+<table><thead><tr><th>Reader</th><th>Old</th><th>Recent</th><th>Match</th></tr></thead><tbody></tbody></table>
+<p>Means over three clouds, each with 96 balanced cases. Chance is 50% per column. The fading links were better at naming the older cue. Bending kept a useful comparison inside the cells. Much of it disappeared at the output.</p>
+<h2>Which reader can see it?</h2>
+<p>After 100 ms the reader trained on both cues got 93% of comparisons right. A reader trained on resting shape got 51%. After 1.5 seconds their scores were 64% and 93%. The same cells supplied both readers at each instant.</p>
+<h2 id="receiver">Can a second volume feel the first?</h2>
+<div data-material="Six receiver ticks">Move neighbour mixing. Each of the 32 trials starts fresh.</div>
+<p>Try mixing the signals from neighbouring points. Each adjustment runs a second spring volume on 32 saved shapes and questions from the first cloud. The frequency control above belongs to the separate elastic experiment.</p>
+<label>Neighbour mixing <output id="bleed"></output><input id="leak" type="range" min="0" max="100" value="0"></label>
+<label>Contact saturation <select id="limit"><option value="0">Off</option><option value=".001">Moderate</option><option value=".0001">Strong</option></select></label>
+<p><label>Plastic response <output id="stored"></output><input id="yield" type="range" min="0" max="100" value="0"></label></p>
+<h2 id="correct" aria-live="polite"></h2><small id="details"></small>
+<p>Each delay has eight cases, from 100 to 1,500 ms. The receiver never sees these times. Plastic response varies the fraction of the allowed rest shift written within each trial. Every question starts fresh.</p>
+<a href="contact.html">Draw a path on one contact</a> · <a href="./">Back to energy balance</a></section></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
+<script src="../style/pyro.js"></script><script src="tuning-data.js"></script><script src="tuning.js"></script>
+<script src="receiver-data.js"></script><script src="receiver.js"></script>
+<script src="../style/pin.js" data-pin="figure"></script></body></html>

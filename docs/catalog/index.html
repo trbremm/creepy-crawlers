@@ -79,6 +79,8 @@ footer{margin-top:44px;font-size:13.5px;color:var(--mute)}
 .seam{stroke:var(--acc);stroke-width:2.2;stroke-linecap:round}
 .dots{font:13px Georgia,serif;fill:var(--mute)}
 </style>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
@@ -86,6 +88,9 @@ footer{margin-top:44px;font-size:13.5px;color:var(--mute)}
 <div class="wrap">
 <a class="back" href="../method/">the method</a> <span class="mute small">·</span> <a class="back" href="../bestiary/">what the parts make →</a>
 <h1>The parts shelves</h1>
+<p><a href="../volume/branch.html#prompt"><b>Hive byte scanner</b></a> · One radial cell reads a byte and its previous state, then chooses a new state and a write command. All three starts packed 4,608 questions each without a misplaced byte. The tape advances on each copy.</p>
+<p><a href="../volume/branch.html"><b>Hive reader and branch</b></a> · Two radial cells, each with 72 learned numbers and three passing seeds. One carries agreement across name bits. The other passes the matching value or a whole dialogue branch. With the first branch checkpoint, all three readers found the right line on 3,168 structured queries each.</p>
+<p><a class="back" href="frankenstein/index.html">DrFrankenstein · Browse by capability, school status and structure →</a></p>
 <p class="lede">Every trained part, on a shelf. Each one is drawn from the places its school left for its points: nothing in the drawings is placed by hand, and there are no wires, because links come only from distances. Every seed stands on the shelf. A faded one did not pass its part's bar.</p>
 <p>The price card says what the part does and gives its key numbers, with how many seeds they rest on. The price is the count of learned numbers in one copy of the part. A part that runs in every slice of a body still costs that price once.</p>
 
@@ -96,13 +101,24 @@ footer{margin-top:44px;font-size:13.5px;color:var(--mute)}
 </div>
 
 <div id="shelves"></div>
+<section id="retinal-onset" class="unit">
+<div class="sign">Seeing a flash · two frames</div>
+<p class="note">A single neuron compares the average brightness of two eye rings a millisecond apart. All three trained copies caught all 840 flashes on time in flight. They missed two or three faint rises in a wider test of 10,000 pairs. Disconnect the pulses and the hungry fly misses every meal.</p>
+</section>
+<section id="cadence" class="unit">
+<div class="sign">Fly cadence · three gaps of memory</div>
+<p class="note">Two copies of one small network read overlapping pairs of gaps. The lower score gates steering. In a replay with 48 and 113 ms gaps, seed 1 gave 0.988 evidence at 371 ms. A second short gap at 419 ms dropped it below 0.001. Alternation brought it back to 0.988 at 806 ms without a reset.</p>
+<p class="note">All three trained readers each caught 12 of 12 food lights and ignored 12 of 12 grouped lights on the same board. With the gate held open, the fly chased every decoy. The retinal pulse detector remains handwritten.</p>
+</section>
 
 <section id="bench" class="unit bench">
 <div class="sign">On the bench: a·b·c by two turns</div>
 <div class="benchgrid">
 <div id="twfig"><canvas id="twc" aria-label="Two dials and a trace: the number a turned twice, once by b's angle and once by c's"></canvas></div>
 <div class="benchtext">
+      <div data-material="Angle cells">Hold b still, then reverse its sign.</div>
 <p>Two <b>number-to-angle</b> parts from the shelf, running here in your browser with their trained weights. Each reads one number through its field slice and points its arrow at angle arccos of that number. A <b>twist join</b> turned by that arrow multiplies whatever crosses it: the arrow (a, 0) turned by arccos b comes out with x = a·b. Turned again by arccos c, it gives a·b·c. Nothing in the chain is trained to multiply; the turn does it.</p>
+<p>In the two-fly board, the same operation combines excess separation with social need to supply the urge to rejoin. <a href="../fly/#rejoin">Replay the flight comparison</a>.</p>
 <div class="ctl">
  <label>a <input type="range" id="twa" min="-1" max="1" step="0.01" value="0.8"><output id="twav"></output></label>
  <label>b <input type="range" id="twb" min="-1" max="1" step="0.01" value="0.6"><output id="twbv"></output></label>

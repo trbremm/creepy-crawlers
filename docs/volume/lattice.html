@@ -52,6 +52,7 @@
       <div class="scale"><span id="lo">-1</span><i></i><span id="hi">+1</span></div>
     </div>
     <div class="side">
+<div data-material="Lattice sample">Try loading twice, waiting and reversing.</div><div data-receiver="Current colour values in site order, scaled to their peak."></div>
       <h2>Pattern to remember</h2><canvas id="tgt" width="500" height="333"></canvas>
       <h2>Answer if asked now</h2><canvas id="ans" width="500" height="333"></canvas>
       <p id="score" class="dim"></p>
@@ -70,9 +71,10 @@
     <span><span class="sw" style="background:#d9902f"></span>another pattern shown without the store signal (to ignore)</span>
     <span><span class="sw" style="background:#7a5cc4"></span>recall signal</span>
   </div>
-  <p class="dim" style="margin-top:18px">What is drawn is one episode of a trained network, recorded step by step. Nothing is simulated in this page. "Answer if asked now" is what the neurons would give back if the recall signal came at this step. One seed per volume; other seeds may look different.</p>
+  <p class="dim" style="margin-top:18px">What is drawn is one episode of a trained network, recorded step by step. The separate receiver loads the current values into a live copy of the site layout. "Answer if asked now" is what the neurons would give back if the recall signal came at this step. One seed per volume; other seeds may look different.</p>
 </main>
 
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="scene_pat_near_1.js"></script>
 <script src="scene_pat_solo_1.js"></script>
@@ -116,6 +118,8 @@
   function draw() {
     if (!cur) return;
     var W = view.width, H = view.height, ink = css("--ink"), v = values(), pts = cur.pos.map(project);
+  HyperReceiver.sample(()=>HyperReceiver.normalize(v),
+    ()=>cur.pos.map(([x,y,z])=>({x:2*x/cur.span,y:2*y/cur.span,z:2*z/cur.span})));
     ctx.clearRect(0, 0, W, H); ctx.drawImage(Pyro.board(W, H), 0, 0);
     if ($("links").checked && cur.hmax) {
       ctx.strokeStyle = ink;

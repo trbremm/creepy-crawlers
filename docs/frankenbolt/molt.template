@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frankenbolt · First molt</title>
+<style>/*pyro.css*/
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;background:var(--bg);color:var(--ink)}
+main{width:min(1200px,94%);margin:12px auto 70px}
+header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p{margin:0 0 10px}h1,h2{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.04em;line-height:1.04}
+h2{font-size:27px}small,summary{color:var(--acc);font-weight:650}small{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns: minmax(0,2fr) minmax(310px,1fr);gap:24px;align-items:start}
+#stage{position:sticky;top:8px;background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+section{padding:18px 0;border-top:1px solid var(--line)}
+.pad{padding:12px}button,select{background:var(--panel);border:1px solid var(--dim);color:var(--ink);border-radius:22px;font:inherit;font-weight:550;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ember);color:var(--ember)}button.primary{background:var(--acc);color:var(--panel)}
+button:disabled{opacity:.5}a{color:var(--acc)}input{accent-color:var(--acc)}input[type=range]{width:100%;margin:12px 0}
+output{display:block;font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+pre{font-size:13px;overflow:auto}summary{cursor:pointer}aside{min-width:0}label{display:block;margin:10px 0}
+@media(max-width:850px){.layout{display:block}#stage{position:relative;top:0;margin-bottom:14px}button,select{font-size:14px;padding:8px 11px}header{margin-bottom:10px}}
+#stage.cc-pinned .pad{display:none}#stage.cc-pinned{height:auto!important}
+@media(max-width:850px){main{padding-bottom:36vh}button,input,select{scroll-margin-bottom:36vh}}
+</style></head><body>
+<!--home-->
+<main><header><div><small>Frankenbolt &nbsp; / &nbsp; Phase II</small><h1>The first molt</h1></div>
+<a href="shadow.html">Two childhoods ↗</a></header>
+<div class="layout"><div id="stage">
+<canvas width="1560" height="960" aria-label="Rotatable living spring cloud with a close-up of the first sprout"></canvas>
+<div class="pad"><div class="row"><button id="play" class="primary">Continue</button><button id="block">Next 6.2 s</button><button id="skip">Skip to molt or end</button><button id="reset">Reset</button></div>
+<output id="clock"></output></div></div>
+<aside>
+<div data-material="Living springs">Advance a block. Each new bond begins with a fresh material history.</div>
+<section><small>01 &nbsp; Continue a lifetime</small><h2 id="status"></h2>
+<p>Choose a childhood and press Continue. The clock stops at the first new site. Press Continue again to watch the new bonds acquire their own history.</p>
+<label>Starting brain <select id="origin"><option value="paired">A · paired</option><option value="independent">B · unrelated</option></select></label>
+<label>First join <select id="mode"><option value="local">Wait for a trace</option><option value="immediate">Connect immediately</option><option value="fixed">Keep anatomy fixed</option></select></label>
+<label><input type="checkbox" id="free"> Remove further brakes</label>
+<output id="proof"></output></section>
+<section><small>02 &nbsp; What grows</small><h2>One little loop</h2>
+<p>The inherited cloud has 48 sites. When a spring reaches its storage limit, a new mechanical site bridges its ends. The original spring stays. The close-up is schematic. The full view shows actual coordinates.</p>
+<p>The first 16 trials pair a short shadow with a brake. In the next 16 the shade lasts through the brake. The new site can receive strain before it can feed back.</p></section>
+<section><small>03 &nbsp; The test</small><h2>Does a new path help?</h2>
+<p>Across 16 simulated lives, connecting immediately lost one of 25 successful clearances at growth. Waiting preserved all 25. After more practice, even the fixed tissue cleared 64 of 64. Growth had no demonstrated advantage on this task.</p>
+<p>This is a simulation. The growth rule is supplied. The tissue determines the location and time through its own accumulated strain.</p></section>
+</aside></div></main>
+<script>/*pyro.js*/</script><script>/*hyper-slice.js*/</script>
+<script>/*hyper-bench.js*/</script>
+<script type="module">/*experiment*/</script>
+<script data-pin="#stage">/*pin.js*/</script></body></html>

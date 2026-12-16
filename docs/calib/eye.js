@@ -12,6 +12,7 @@
       const e = this.e, o2 = [new Float64Array(NOM), new Float64Array(NOM)];
       for (let r = 0; r < 2; r++) {
         const x = r === 0 ? b : this.mi.map(i => b[i]), h = this.h[r]; this.W.mul(h, this.tmp);
+        globalThis.HyperBench?.eye(h,this.tmp,e);
         for (let k = 0; k < e.n; k++) { const dr = x[e.col[k]] * e.gin[k] + e.bias[k]; h[k] = (1 - AL) * h[k] + AL * Math.tanh(e.A[k] * h[k] + this.tmp[k] + dr); }
         for (let k = 0; k < NOM; k++) o2[r][k] = e.c;
         for (let k = 0; k < e.n; k++) o2[r][e.col[k]] += h[k] * e.ro[k];

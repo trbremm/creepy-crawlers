@@ -69,6 +69,8 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:901px){.stage .fig{position:sticky;top:10px}}
 </style>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
@@ -80,6 +82,7 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
   <div class="stage">
     <div class="fig" id="fig"><canvas id="arena" tabindex="0" aria-label="The arena from above: each bug is a coloured line with legs, food is small dots. Click a bug to watch it in the glossary."></canvas></div>
     <div class="side">
+      <div data-material="Walking clocks">Watch the clocks across the whole arena.</div>
       <div class="kpis" aria-live="off">
         <div class="kpi">Generation<b id="kGen">0</b><div class="prog"><i id="kProg"></i></div></div>
         <div class="kpi">Best this season<b id="kBest">0</b></div>
@@ -177,7 +180,18 @@ function tick() { if (I.step()) onSeasonEnd(); }
 
 $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').classList.toggle('on', playing); $('play').setAttribute('aria-pressed', playing); };
 document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { speed = +b.dataset.sp; document.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b)); });
-$('skip').onclick = () => { const g = I.gen, t0 = performance.now(); while (I.gen === g && performance.now() - t0 < 20000) I.step(); onSeasonEnd(); };
+$('skip').onclick = () => {
+  // Long material runs yield between batches so the stage remains interactive.
+  const island = I, generation = I.gen;
+  $('skip').disabled = true;
+  function batch() {
+    const start = performance.now();
+    while (I === island && I.gen === generation && performance.now()-start < 24) tick();
+    if (I === island && I.gen === generation) requestAnimationFrame(batch);
+    else $('skip').disabled = false;
+  }
+  batch();
+};
 $('reset').onclick = newRun;
 
 // ---------- the arena: fast glyphs ----------

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" href="../volume/slits.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volume viewer: points and one distance curve · creepy crawlers</title>
@@ -13,7 +14,8 @@
   h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:15px; margin:18px 0 6px; } p { margin:6px 0; } .dim { color:var(--dim); } a { color:inherit; }
   .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:12px 0; }
   select, button { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:5px 9px; }
-  label { display:flex; gap:6px; align-items:center; }
+  label { display:flex; gap:6px; align-items:center; max-width:100%; }
+  #vol { min-width:0; }
   .stage { display:grid; grid-template-columns: 1fr 300px; gap:14px; }
   @media (max-width:820px) { .stage { grid-template-columns:1fr; } }
   canvas { background:var(--panel); border:1px solid var(--line); border-radius:8px; width:100%; display:block; touch-action:none; }
@@ -34,6 +36,11 @@
 <a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <main>
   <h1>Volume viewer: points and one distance curve</h1>
+  <p><a href="router.html">Replay the downward tree router</a></p>
+  <p><a href="windows.html">The light trap</a> · slide the stripes until a match and a miss give the same reading.</p>
+  <p><a href="moire.html">Play the listening tree</a> · steer 128 leaves with two rhythms.</p>
+  <p><a href="zeta.html">Compare zeta loops and hold arms</a></p>
+  <p><a href="memory-tiers.html">Replay the fast, delay and hold tiers</a></p>
   <p class="dim">This is how a volume is built now: <b>points, not wires</b>. Each point is a neuron at a place that training chose. Nothing says which point talks to which: how strongly two points act on each other is read off <b>one curve shared by the whole volume</b>, from how far apart they are (right), plus, in most of these volumes, a part that depends on whether the other point lies up or down the axis. Move a point and its neighbours change. Here the volume is a loop of slices, 16 points per slice, one slice per bit, as in the wrap-round adders. Drag to turn.</p>
   <p class="dim">Separate volumes meet at <b>ports</b>, where one volume's activity is read by the next; there are no wires there either. The <a href="../bestiary/">bestiary</a> draws each working join, and <a href="seams.html">how seams work</a> runs these weights live. Older pages, kept as history: <a href="lattice.html">early lattice volumes</a> · <a href="passes.html">clustering passes</a>.</p>
 
@@ -59,6 +66,7 @@
     </div>
     <div>
       <p id="facts"></p>
+<div data-material="A single slice">Try loading twice, waiting and reversing.</div><div data-receiver="Selected property at each of the sixteen sites, scaled by magnitude."></div>
       <h2>One slice, looking along the axis</h2>
       <canvas id="cross" width="600" height="600"></canvas>
       <p class="dim" style="font-size:13px">Dot size: how far up the slice the neuron sits (small = low). Grey lines: from where the neuron started to where training put it.</p>
@@ -71,9 +79,10 @@
   <h2>All volumes, side by side</h2>
   <p class="dim">One slice of each, looking along the axis, coloured as above. Click one to open it. Seeds 1, 2 and 3 start from the same random layouts in every task, so compare down a column of seeds as well as across tasks.</p>
   <div class="grid" id="grid"></div>
-  <p class="dim" style="margin-top:16px">Trained weights from the runs in <code>ribbon/</code> (other clone: wrap-around addition; this laptop: inverted carry, 2026-12-07). Nothing is trained or simulated in this page; it only draws the stored numbers.</p>
+  <p class="dim" style="margin-top:16px">Trained weights from the runs in <code>ribbon/</code> (other clone: wrap-around addition; this laptop: inverted carry, 2026-12-07). The drawing shows stored numbers. The receiver uses the selected property to load a live slice.</p>
 </main>
 
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="ribbon_data.js"></script>
 <script>
@@ -127,6 +136,7 @@
   function draw() {
     if (!cur) return; var v = cur, n = +$("nsl").value, what = $("what").value, W = view.width, H = view.height, ink = css("--ink");
     var pull = pulls(v), sc = scaleOf(v, what, pull), P = pts(v, n, false), Q = P.map(function (p) { return proj(p, n); });
+  HyperReceiver.sample(()=>Array.from({length:C.K},(_,i)=>value(v,i,what,pull)/sc),()=>pts(v,1,false));
     ctx.clearRect(0, 0, W, H); ctx.drawImage(Pyro.board(W, H), 0, 0);
     for (var t = 0; t <= n; t++) {                    // slice boundaries as rings
       ctx.strokeStyle = css("--line"); ctx.lineWidth = 1.2; ctx.beginPath();

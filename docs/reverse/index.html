@@ -53,6 +53,7 @@ li{margin:.3em 0}
   <div class="stage">
     <div class="fig" id="figbox"><canvas id="cv" aria-label="Two copies of the same bug in the same scene: forward only on the left, with the trained gear on the right"></canvas></div>
     <div class="side">
+<div data-material="Two trails">Try loading twice, waiting and reversing.</div><div data-receiver="Forward and geared runs. Head displacement on each axis over 60 frames."></div>
       <div class="row" role="group" aria-label="Scene" id="scenes"></div>
       <div class="row"><button id="play" class="on">pause</button><button id="restart">restart</button><button id="fast">speed 1×</button></div>
       <div class="readout" id="ro"></div>
@@ -122,6 +123,7 @@ li{margin:.3em 0}
 <p class="note">Code: <code>library/reverse.py</code> (scenes, trial school, cell, ruler, tests). Log 2026-12-09 08:44 (design) and the results entry. In the <a href="../critters/">critters toy</a>, choose the library bug and set Walk to <b>auto</b>.</p>
 </div>
 </section>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="../style/pin.js" data-pin="#figbox"></script>
 <script>
@@ -159,6 +161,7 @@ function draw() {
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; P = Pyro.kit(g); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0); const w = r.width, h = r.height; P.ground(w, h);
   const s = D.scenes[sc]; P.thread([w / 2, 8], [w / 2, h - 8]);
+  HyperReceiver.sample(()=>[s.runs.fwd,s.runs.gear].flatMap(r=>{const i=Math.min(f,r.path.length-1);return [0,1].map(j=>(r.path[i][j]-r.path[Math.max(0,i-60)][j])/4);}));
   lane(s, s.runs.fwd, 0, w / 2, h, 'forward only'); lane(s, s.runs.gear, w / 2, w / 2, h, 'trained gear');
   const t = (f * 0.1).toFixed(1), G = s.runs.gear, F = s.runs.fwd;
   document.getElementById('ro').innerHTML = `<b>${NAMES[s.kind]}</b>, t = ${t} s<br>forward only: ${F.eaten ? 'reached the food in ' + F.time.toFixed(1) + ' s' : 'did not reach it in 30 s'}<br>trained gear: ${G.eaten ? 'reached it in ' + G.time.toFixed(1) + ' s' : 'did not reach it'}, walking backwards ${(100 * G.rev).toFixed(0)}% of the time`;

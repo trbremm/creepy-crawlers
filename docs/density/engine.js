@@ -52,14 +52,19 @@
     this.pts = pts; this.N = N; this.W = W; this.cnt = cnt; this.P = P; this.C = C; this.h = new Float32Array(N);
     this.A = pts.map(q => q.s === 1 ? P.A : 0);
   }
+  Strip.prototype.attach = function (Slice) {
+    this.drive = new Float64Array(this.N);
+    this.layer = new Slice(this.pts.filter(q => q.s === 1), this.cnt[0]);
+  };
   Strip.prototype.step = function (a, b) {
     const { N, W, pts, C } = this, h = this.h, hn = new Float32Array(N);
+    if (this.layer) this.layer.advance(h, this.drive);
     for (let i = 0; i < N; i++) {
       const q = pts[i];
       if (q.s === 0) { hn[i] = a[0] * Math.cos(q.th) + a[1] * Math.sin(q.th); continue; }
       if (q.s === 2) { hn[i] = b[0] * Math.cos(q.th) + b[1] * Math.sin(q.th); continue; }
       let dr = 0; const row = i * N; for (let j = 0; j < N; j++) dr += W[row + j] * h[j];
-      hn[i] = (1 - C.ALPHA) * h[i] + C.ALPHA * Math.tanh(this.A[i] * h[i] + dr + q.base);
+      hn[i] = (1 - C.ALPHA) * h[i] + C.ALPHA * Math.tanh(this.A[i] * h[i] + dr + q.base + (this.drive ? this.drive[i] : 0));
     }
     this.h = hn; return this.arrow(1);
   };

@@ -6,11 +6,18 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 - `method/index.html`: the method, briefly (moved off the landing page 2026-12-08).
 - `journal/index.html`: day by day, newest first, the good results and interesting failures with their run counts, each day linking to its log.
 - `notes/index.html`: the field notes, the development history as chapters.
+- `timeline/index.html`: The painted cave. Seven interactive illustrations keyed to Journal dates. Edit the stops in `timeline/cave.js` and their drawings in `timeline/paint.js`. No build step.
 - `critters/index.html`: a **copy** of `walk/web/index.html` (the live demo). After changing the demo, copy it again: `cp walk/web/index.html docs/critters/index.html`.
 - `arena/index.html`: the evolution arena (Volume bugs compete for food; evolution picks trained seeds per slot). `arena/parts.js` is generated: after changing the toy run `python docs/arena/build.py`. `arena/run_node.js` runs the same engine headless.
 - Other pages: `tentacle/`, `tm/` (the Turing machines), `catalog/` (the parts shelves: `index.html` draws every trained part from its learned points, read from the runs by `python docs/catalog/build.py` into `shelf_points.js`; `table.html` is the older periodic table, kept as history with the reactions), `lab/`, `bestiary/` (one schematic per working composition of parts), and `volume/`: `index.html` the volume viewer (point-cloud loops: points and one distance curve, no wires), `seams.html`, and two history pages, `lattice.html` (early wired-lattice memory volumes) and `passes.html` (clustering passes). `ribbon.html` only redirects to the viewer.
 
 ## Rules for every page (owner, 2026-12-08)
+
+For a worked example, compare the [two-lamp toy](fly/rhythm.html) with its [fixed-input lab](fly/rhythm-lab.html). The toy runs the fly, the lab compares recorded replies. Rebuild the flight runtime and local notebook entry point with `python rationality/build_flight.py`. Rebuild both lab copies with `node rationality/stranger.cjs`.
+
+The [toy backlog](TOY_BACKLOG.md) breaks the delivery check into gesture, view and working copy.
+
+- **Keep toys for play (owner, 2026-12-12).** Run the most complete current version. Keep controls for direct interaction with the toy. Keep version choices, component switches and comparisons in the lab.
 
 - **After a good result or an interesting failure, update the site:** a line in `journal/`, the page the result belongs to, and, for a new page, a button with a schematic on the landing page.
 - **Every sub-page has the Home button** (the `cc-home` snippet at the top of `<body>`; copy it from any sub-page).

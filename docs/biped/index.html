@@ -54,6 +54,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig" id="stageBox"><canvas id="cv" aria-label="The biped on a floating ledge, seen at an angle; drag to turn the view"></canvas></div>
     <div class="side">
+<div data-material="Balance sample">Try loading twice, waiting and reversing.</div><div data-receiver="Lean, speed and foot placement relative to the chart ranges."></div>
       <div class="row" id="scen" style="display:none"></div>
       <div class="row"><span>Speed</span><button data-v="1" class="on">real time</button><button data-v="0.25">slow</button><button data-v="2">2×</button><button id="pause">pause</button></div>
       <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
@@ -65,6 +66,62 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </section>
 <section class="band"><div class="wrap" style="max-width:900px">
+  <div id="toddler">
+    <h2>Start with the spatial toddler</h2>
+    <p>The 0.928 m, 13 kg simulation profile keeps the adult’s 29 named motors and adds named palm contacts. The aim is to build a repertoire in the small body and carry it into later physical and neural growth through live practice and tuning.</p>
+    <p>The upright toddler fell in all three quiet starts. On hands and feet, all four supports carried load at release, but the pose also collapsed. A wider hands-and-knees pose held with a fixed motor preload and pose servo in all six quiet starts, including three reflected ones. The same pose fell under lateral shoves of 15% body weight.</p>
+    <p>When started in a tripod pose, the toddler kept one palm clear of the floor for 1.22–1.24 seconds on three loaded contacts. In the first live transitions, the planted hand moved toward its next position too slowly and a rear contact unloaded.</p>
+    <p>Body-local simulated touch zones measured hand and knee-region loads on the live body. The wider zones detected every loaded patch sample in the eighteen test runs. A smaller region near the knee missed about one in ten rear samples.</p>
+    <p>In a fixed replay, all three touch-habituation checkpoints carried their short-term memory through 1× → 2× → 3× neural density when the touch identities and live link traces persisted. The first live support skill is still open.</p>
+    <p><a href="https://github.com/trbremm/creepy-crawlers/blob/main/biped/PLAN_toddler_growth.md">Toddler growth plan and experiment logs</a></p>
+  </div>
+  <div id="toddler-transfer">
+    <h3>Shifting weight and bracing on four supports</h3>
+    <div class="stage">
+      <div class="fig" id="toddler-transfer-fig" style="aspect-ratio:2/1;cursor:auto">
+        <canvas aria-label="Recorded toddler support motion or sideways displacement after a shove"></canvas>
+      </div>
+      <div class="side">
+        <p data-trial-description></p>
+        <label for="toddler-transfer-side" data-side-label>Hand to unload</label>
+        <select id="toddler-transfer-side" disabled><option value="left">Left</option><option value="right">Right</option></select>
+        <label for="toddler-transfer-trial">Trial</label>
+        <select id="toddler-transfer-trial" disabled><option value="transfer">Planned weight transfer</option><option value="brace">Brace against a shove</option></select>
+        <label for="toddler-transfer-time">Time in the replay</label>
+        <input id="toddler-transfer-time" type="range" min="0" max="0" value="0" disabled>
+        <output for="toddler-transfer-time" class="note">Loading the recorded comparison.</output>
+      </div>
+    </div>
+  </div>
+  <div id="toddler-elbow">
+    <h3>Keeping elbow timing as load changes</h3>
+    <div class="stage">
+      <div class="fig" id="toddler-elbow-fig" style="aspect-ratio:2/1;cursor:auto">
+        <canvas aria-label="Angle error for three recorded elbow motions, with the growth period shaded"></canvas>
+      </div>
+      <div class="side">
+        <p>These isolated MuJoCo replays compare an 80% increase in arm mass and inertia with temporary external resistance. The trunk is fixed and gravity and ground contact are off.</p>
+        <label for="toddler-elbow-trial">Trial</label>
+        <select id="toddler-elbow-trial" disabled><option value="growth">Mass increase</option><option value="resistance">Temporary resistance</option></select>
+        <p class="note" data-legend></p>
+        <label for="toddler-elbow-time">Time in the replay</label>
+        <input id="toddler-elbow-time" type="range" min="0" max="0" value="0" disabled>
+        <output for="toddler-elbow-time" class="note">Loading the recorded comparison.</output>
+        <p class="note">After resistance release, angle RMSE was 0.0017 rad at a 2 ms delivery delay, 0.0071 at 20 ms, and 0.0325 at 80 ms.</p>
+      </div>
+    </div>
+  </div>
+  <div id="gravity-replay">
+    <h2>Expected weight and unexpected contact</h2>
+    <p>A shared learned rule predicts the load due to gravity from hip pose and body orientation. Compare recorded fixed-pose fixtures: the difference between the sensed and expected load is the mismatch. These are simulator holding-torque proxies, not biological strain sensors or a walking controller.</p>
+    <div class="row"><label for="gravity-condition">Fixture</label><select id="gravity-condition"><option value="normal">No obstacle</option><option value="right">Obstacle at right foot</option><option value="left">Obstacle at left foot</option></select><label for="gravity-pose">Pose <span id="gravity-pose-value">1</span> of 128</label></div>
+    <input id="gravity-pose" type="range" min="0" max="127" value="0">
+    <div class="scroll"><table><thead><tr><th>Joint</th><th>Expected (N m)</th><th>Sensed proxy (N m)</th><th>Mismatch (N m)</th></tr></thead><tbody id="gravity-values"></tbody></table></div>
+    <output aria-live="polite">Loading recorded fixtures.</output>
+    <p class="note">A contact is not guaranteed for every pose. In the 128 held-out poses per side, 123 right and 117 left fixtures made contact; the mismatch exceeded 3 N m on the contacted side in 121 and 116 of those cases. The other hip did not exceed the threshold. This display uses seed 1.</p>
+    <p class="note">The owner now asks for a nervous system without runtime scaffolding. This replay is a reference using ideal simulated inputs and hand-built features, not the finished system. Three neural fields trained directly on angle and gravity missed their accuracy bar, even with longer training; they have not been connected to an animal.</p>
+    <p class="note">The goal is broader than gravity: bodily struggle means a wanted action is meeting resistance or failing to produce the intended movement. A first school on synthetic wanting, motor, position, velocity and load histories missed its bar in all three neural starts. It does not yet supply a live body's awareness.</p>
+  </div>
   <details><summary>How it was built, and the numbers</summary>
   <h2>What was wrong the first time</h2>
   <p>On 12-01 the biped was the standard Walker2d robot, and whole controllers were trained by evolution: an oscillator volume, a small neural net, open-loop sines. The volume fell after two or three seconds in all 3 seeds; the net stayed up but limped or hopped on one leg, with a different gait in each seed. The lesson then: <b>balance, not rhythm, was the bottleneck</b>.</p>
@@ -124,6 +181,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </div>
 </details>
 </div></section>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script><script src="../style/hyper-receiver.js"></script>
 <script src="../style/pyro.js"></script>
 <script src="runs.js"></script>
 <script>{ const t = location.hash && document.querySelector(location.hash), d = t && t.closest('details'); if (d) { d.open = true; t.scrollIntoView(); } }</script>
@@ -150,6 +208,7 @@ function at(R, tt) { const i = tt / R.dt, i0 = Math.floor(i), a = i - i0, f0 = f
 function draw() {
   const R = RUNS[cur]; if (!R) return; const d = size(cv), W = cv.width, H = cv.height, f = at(R, t);
   camx += ((f[1]) - camx) * 0.08; if (t === 0) camx = f[1];
+  HyperReceiver.sample(()=>[f[25]/.5,f[26]/1.6,f[27]]);
   const s = Math.min(W, H) * (R.body === 'human' ? 0.34 : 0.40), cy = Math.cos(yaw), sy = Math.sin(yaw), ox = W * 0.5, oy = H * (R.body === 'human' ? 0.72 : 0.66);
   // ramp runs: the floor bends up (or down) at R.ramp[0] by R.ramp[1] rad; the body's floor-frame points bend with it (log 2026-12-09 effort)
   const rx0 = R.ramp ? R.ramp[0] : 1e9, rth = R.ramp ? R.ramp[1] : 0, rc = Math.cos(rth), rs = Math.sin(rth);
@@ -225,6 +284,9 @@ requestAnimationFrame(loop);
 if (window.BIPED_RESULTS) document.getElementById('resultsBody').innerHTML = window.BIPED_RESULTS;
 }
 </script>
-<script src="../style/pin.js" data-pin=".stage .fig"></script>
+<script src="../style/pin.js" data-pin="#stageBox, #toddler-transfer-fig, #toddler-elbow-fig"></script>
+<script src="gravity_expectation_view.js"></script>
+<script src="toddler-support-motion-view.js"></script>
+<script src="toddler-elbow-view.js"></script>
 </body>
 </html>

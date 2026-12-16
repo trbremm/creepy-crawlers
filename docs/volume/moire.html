@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The listening tree · Creepy Crawlers</title>
+<style>
+body{background:#f8ecd5;color:#422915;max-width:1120px;margin:3vh auto;padding:0 4vw;font:17px/1.48 Georgia,serif}
+header,section,label,button,select,output,small{font:600 14px/1.5 system-ui}
+header{border-bottom:1px solid #ae906c;padding:10px 0;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,56px);font-weight:400;line-height:1.04;margin:20px 0 8px}
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:4%;margin-top:20px}
+canvas{display:block;width:100%;border-radius:12px}
+button,select{background:#fff7e6;color:inherit;border:1px solid #98714c;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{background:#eddbb9}button:first-child{background:#50311b;color:#fff4db}
+input{accent-color:#934624}input[type=range]{width:100%;margin:7px 0 12px}
+section,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}
+nav button{flex:auto}p{margin:8px 0 16px}details{margin:18px 0}summary{cursor:pointer}
+small{font-weight:400}a{color:inherit}output{color:#8e3915}aside{min-width:0}
+@media(max-width:820px){main{display:block}aside{margin-top:14px}}
+</style>
+<header>Creepy Crawlers &nbsp; / &nbsp; Curved volumes</header>
+<h1>The listening tree</h1>
+Two rhythms enter the root. Seven forks later, one of 128 leaves answers.
+<main><div>
+<canvas id="tree" width="1280" height="1280" aria-label="Radial schematic of 128 leaves, with active nodes and a fading history of leaf arrivals"></canvas>
+<section><span id="time"></span><output id="leaf"></output></section>
+<nav><button id="run">Play</button><button id="step">One tick</button><button id="reset">Reset</button></nav>
+</div>
+<aside>
+<div data-material="Listening forks">Step through the tree. Each sibling pair bends separately. The reference check runs disconnected.</div>
+<canvas id="waves" width="880" height="340" aria-label="Two root waves and the interference envelope over one cycle"></canvas>
+<small>Amber shows the power difference between the two root sockets.</small>
+<section><label for="speed">Cycles per 128 ticks</label>
+<select id="speed"><option value="1">16 &amp; 17 · forward</option><option value="0">16 &amp; 16 · hold</option><option value="-1">16 &amp; 15 · reverse</option></select></section>
+<label for="phase">Shift both waves &nbsp; <output id="degrees"></output></label>
+<input id="phase" type="range" min="0" max="360" value="0">
+<label for="drift">Shift only the second &nbsp; <output id="offset"></output></label>
+<input id="drift" type="range" min="0" max="127" value="0">
+<section><label><input id="solo" type="checkbox"> Mute second wave</label>
+<label><input id="hold" type="checkbox"> Skip doubling</label></section>
+<p>Press Play. Match the frequencies and watch the old signals finish their journey. Now slide both phases together. Try moving just the second one.</p>
+<p>Each tick launches a new pair. Dark knots show activity at different depths from different launches. The amber rim remembers recent arrivals.</p>
+<details><summary>Inside a fork</summary>
+<p>Two angular waves overlap at two sockets. Power above half opens a socket through a frozen gate. Each hop doubles both phases so a finer part of the same relative phase decides the next fork.</p>
+<p>The gate and distance filter come from checkpoint 1. The 25° cone, phase rule, threshold, common clock and frequency controls are designed. The radial drawing spreads out the original hyperbolic tree for legibility. The waves are imposed signals.</p>
+<small id="check"></small></details>
+<a href="router.html">Compare with the bit-addressed router</a>
+</aside></main>
+<script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
+<script src="../style/pyro.js"></script><script src="moire_data.js"></script>
+<script src="moire.js"></script></html>

@@ -63,6 +63,8 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.facts li{grid-template-columns:4.4em minmax(0,1fr)}}
 @media(min-width:821px){.stage .fig,.play .fig{position:sticky;top:10px;align-self:start}}
 </style>
+<script src="../style/hyper-slice.js"></script>
+<script src="../style/hyper-bench.js"></script>
 </head>
 <body>
 <style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
@@ -70,6 +72,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band">
 <div class="wrap">
   <h1>How a seam works in a looping volume</h1>
+  <p><a href="genome.html">Grow a pulse</a> to see a compiler choose when to twist a loop.</p>
   <p class="lede">Nine short steps, drawn from the real trained volumes in <code>ribbon/</code>. The dots are the volume's own 16 points per slice, and in steps 3, 7 and 8 the page runs their real trained weights in your browser.</p>
   <div class="stage">
     <div class="fig" id="stageFig"><canvas id="stage" aria-label="Animated drawing of the looping volume"></canvas></div>
@@ -98,6 +101,8 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="play">
     <div class="fig" id="playFig"><canvas id="playc" aria-label="Trained volume; click a join to toggle a seam"></canvas></div>
     <div class="side">
+      <div data-material="Carry loop">Move a seam and let the next sum inherit the dents.</div>
+      <p class="note">The live loop keeps its material between sums. Changing length or volume starts fresh. The 100-sum check uses frozen parts.</p>
       <div class="row">
         <label for="pvol">Volume</label>
         <select id="pvol"></select>
@@ -175,7 +180,7 @@ function links(v, T, seams, kind) {
   }
   return Float64Array.from(L);
 }
-function run(v, T, seams, kind, a, b, keep) {
+function run(v, T, seams, kind, a, b, keep, material) {
   const N = T * K, L = links(v, T, seams, kind), drive = new Float64Array(N), frames = [];
   for (let i = 0; i < N; i++) { const t = Math.floor(i / K), k = i % K; drive[i] = (2 * a[t] - 1) * v.ga[k] + (2 * b[t] - 1) * v.gb[k] + v.bias[k]; }
   let h = new Float64Array(N);
@@ -183,6 +188,7 @@ function run(v, T, seams, kind, a, b, keep) {
   if (keep) frames.push({ h: h.slice(), o: read(h) });
   for (let st = 1; st <= 3 * T; st++) {
     const heard = new Float64Array(N);
+    if (material) heard.set(HyperBench.volume(material,h,material.slots));
     for (let e = 0; e < L.length; e += 3) heard[L[e]] += L[e + 2] * h[L[e + 1]];
     const nh = new Float64Array(N);
     for (let i = 0; i < N; i++) nh[i] = .5 * h[i] + .5 * Math.tanh(v.A * h[i] + heard[i] + drive[i]);
@@ -394,7 +400,14 @@ const cvP = $('playc'); let ctxP = setup(cvP);
 const PV = VOLS.filter(v => v.task === 'inv').concat(VOLS.filter(v => v.task === 'wrap'));
 $('pvol').innerHTML = PV.map((v, i) => `<option value="${i}">${v.task === 'inv' ? (v.seam === 'seam_half' ? 'Trained with a half-turn seam' : 'Trained with a mirror seam') : 'Plain loop, never saw a seam'}, seed ${v.seed}</option>`).join('');
 const P = { v: PV[0], T: 8, seams: new Set([0]), a: EX.a.slice(), b: EX.b.slice(), frames: null, start: 0, joins: [] };
-function prun() { P.frames = run(P.v, P.T, P.seams, kindOf(P.v), P.a, P.b, true); P.start = performance.now(); $('pbatch').textContent = ''; }
+function prun() {
+  if (P.material?.slots.length !== P.T || P.material.slots[0] !== P.v)
+    P.material = {slots:Array(P.T).fill(P.v)};
+  P.frames = run(P.v, P.T, P.seams, kindOf(P.v), P.a, P.b, true, P.material);
+  P.done = false;
+  P.start = performance.now();
+  $('pbatch').textContent = '';
+}
 function drawPlay() {
   if (!P.frames) return; const { g, W, H } = ctxP; g.clearRect(0, 0, W, H); g.drawImage(Pyro.board(W, H, 12), 0, 0, W, H);
   const n = P.frames.length - 1, idx = reduce ? n : Math.max(0, Math.min(n, Math.floor((performance.now() - P.start) / 1000 * 9))), f = P.frames[idx], T = P.T, V = makeView(W, H, T, { padY: 70, ext: 2.3 });
