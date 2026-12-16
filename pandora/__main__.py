@@ -167,6 +167,10 @@ def main():
     if opts.action == "communication":
         from agent_shelf.communication.runner import main as communication_main
         return communication_main(opts)
+    if opts.action == "grow" and not opts.reference and not opts.body and not opts.test and re.search(r"\b(kraken|octopus|octopi|cephalopods?)\b", opts.request, re.I):
+        from . import kraken
+        print(json.dumps(kraken.grow(opts.request, opts.out), indent=2))
+        return 0
     bolt_tests = tuple(ROUTES)
     if opts.action == "grow" and (opts.body in BODIES or opts.test in bolt_tests):
         if (not accepts(opts.test, opts.body) or (opts.reference and opts.test != "lobes")
@@ -214,6 +218,12 @@ def main():
             if opts.goal is not None and recorded["request"] != opts.goal:
                 p.error("Different goal")
             print(json.dumps(route.verify(opts.folder), indent=2))
+            return 0
+        if recorded.get("operation") == "pandora/kraken.py":
+            from . import kraken
+            if opts.goal is not None and recorded["request"] != opts.goal:
+                p.error("Different goal")
+            print(json.dumps(kraken.verify(opts.folder), indent=2))
             return 0
         if recorded.get("operation") == "pandora/strain.py":
             from . import strain

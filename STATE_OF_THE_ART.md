@@ -26,6 +26,8 @@ Read [what we are trying to build](PRINCIPLES.md) first. The principles guide ho
 
 **Spend a limited search budget carefully.** The [ranking gate](log/2026-12-16/2221-hive-3-0-gate-re-judge-until-the-ranking-is.md) spent 44% on rescoring at both budgets. At 12 evaluations it lost 11.45 to 9.96 against plain proposing. Unreliable near-ties can be cheap to get wrong. Replay the distinct [breeding comparison](pandora/designer_fair.py) with `python -m pandora verify frankenbolt-horizon/designers-fair`.
 
+**Calibrate an inherited asymmetry.** The [Kraken study](kraken/README.md) recovered the funnel sign on 30/30 simulated days in each orientation. Forcing the plain sign on the mirror dropped consumption from 2.13 to .07 shrimp per day. The trial arithmetic, drive, sucker and elbow latch were supplied. Fetch and restart failed their criteria. Keep these separate from live volumetric qualification.
+
 ## What should I reuse?
 
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.

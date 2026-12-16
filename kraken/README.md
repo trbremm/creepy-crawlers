@@ -1,0 +1,32 @@
+# The kraken
+
+[Toy](../docs/kraken/index.html) · [Predictions](../log/2026-12-16/2217-prediction-the-kraken-eight-arms-and-a-jet-in.md) · [Results](../log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md) · [Pandora route](../pandora/kraken.py) · [Mendel reader](../mendel/kraken.py)
+
+Owner, 2026-12-16: "let's try approaching the tentacle again with the state of the art of the project? let's call it the kraken. It will have a full body and 8 tentacles and live in simple water simulation" and "you better be using pandora, I want to stress test and improve it as we go".
+
+A mantle that jets through a steerable funnel, eight sucker arms of eight pieces round a mouth, eyes, a balance organ (statocyst), in the drag water of `water/web/water.js` plus mass. It hunts shrimp that dart away from anything that comes near.
+
+## Run it through Pandora
+
+~~~powershell
+python -m pandora grow "let's call it the kraken. It will have a full body and 8 tentacles and live in simple water simulation." --out spawn/local/kraken-1
+python -m pandora verify spawn/local/kraken-1
+~~~
+
+Pandora keeps the words, writes the wants sheet from the [body card](../autobrain/bodies/kraken.body.json), labels every supplier, has Mendel read and regrow the [genome](genome.json), runs the creature in a separate Node process with no hive module, judges it against the test fixed in the prediction entry, asks the hive (bounded) which open line to test next and files the open lines in Needs. About 3.5 minutes on 4 cores.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `../autobrain/bodies/kraken.body.json` | the body card; the funnel's sign is left out on purpose (`cannot_say`) |
+| `kraken.shape.json`, `genome.json` | geometry the card does not hold; what the kraken is born with |
+| `grown/clock16/` | the mantle's rhythm: `python -m volumes grow "Flash every 16 ticks"` |
+| `../docs/kraken/kraken.js` | grow, water with momentum and a jet, the brain, the lagoon (browser and Node) |
+| `lab.cjs`, `experiment.cjs`, `run.sh` | the shelf runtime in Node and the first test (11 arms x 3 eye seeds x 10 worlds) -> `results/first.json` |
+| `build_page.py` | writes `docs/kraken/genome.js` for the toy (`--check` in CI) |
+| `../pandora/kraken.py`, `../pandora/test_kraken.py`, `../mendel/kraken.py` | the Pandora route, its fast tests, Mendel's reader |
+
+## What it found (30 days per arm)
+
+Its own balance organ reads the funnel's sign at birth: 30 of 30 on the plain and on the mirrored build, which then eat alike (2.17 and 2.13 shrimp a day); the plain sign typed into the mirrored body starves it (0.07). An elbow where two arm cords meet brings grips to the mouth (.83 eaten per grip) where a coiling arm does not (.48). Drag-only water flatters it (7.9 a day: no coasting through the open-fan refill). Approach is the weak link. Scaffolds: sucker reflex, elbow latch, the trial's arithmetic, the drive rule.
