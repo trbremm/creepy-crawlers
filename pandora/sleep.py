@@ -158,19 +158,28 @@ def worker(folder,stage):
     (folder/(stage+".json")).write_text(json.dumps(rows,allow_nan=False))
 
 
-def run(path,verify):
+def run(path,verify,*,rare_goal=None):
     from mendel import sleep
     parent = ROOT/"frankenbolt-grain/strip"
     genome = sleep.write(json.loads((parent/"genome.json").read_bytes()))
-    board = sleep.grow(genome)
+    module = "sleep" if rare_goal is None else "rare"
+    if rare_goal is not None:
+        from mendel import rare
+        genome = rare.write(genome)
+        board = rare.grow(genome)
+    else:
+        board = sleep.grow(genome)
     request = dict(request=GOAL,operation="pandora/sleep.py",body="simulated ring",
                    need="Pay for memory, then compare five same-age forks before feedback",
                    missing=["autonomous sleep onset","physical transfer","learned replay timing"])
+    if rare_goal is not None:
+        request.update(request=rare_goal,operation="pandora/rare.py",body="simulated moving strip",
+                       need="Learn omission costs and probe held-out rare encounters across five forks")
     with tempfile.TemporaryDirectory() as name:
         temp = Path(name)
         save(temp/"board.json",board)
         def execute(stage):
-            subprocess.run([sys.executable,"-B","-m","pandora.sleep",name,stage],cwd=ROOT,check=True)
+            subprocess.run([sys.executable,"-B","-m","pandora."+module,name,stage],cwd=ROOT,check=True)
             return json.loads((temp/(stage+".json")).read_bytes())
         train = execute("train")
         tail = execute("resume")

@@ -84,6 +84,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L220** Equal force did not imply equal benefit from recall. **Do:** swap protection between one-off contacts with the same force and check the first choice as well as structural survival. ([rare](frankenbolt-rare/README.md)) · fires on: `volumes/rare.py` `pandora/rare.py` `~consequences of forgetting|rare memories`
 - **L219** Replay with pruning reduced later strain but cost older forecast accuracy. 239 contacts removed lost 243 probe matches through shared addresses. **Do:** count structural removals separately and score old, recent and novel inputs before feedback. ([sleep](frankenbolt-sleep/README.md)) · fires on: `volumes/sleep.py` `pandora/sleep.py` `~structural pruning|memory upkeep`
 - **L218** Harmless contacts prompted an untried turn that helped in 4122 and hurt in 4111. **Do:** check which alternative was actually experienced before crediting foresight. ([ring](frankenbolt-incidental/README.md)) · fires on: `volumes/incidental.py` `pandora/incidental.py` `~latent learning|incidental memory`
 - **L217** Seed 913 chose the old useful booth under familiar pressure but failed to select the recent one. **Do:** require both mappings before crediting recovery, then subtract the decayed old writes. ([return](frankenbolt-return/README.md)) · fires on: `volumes/recurrence.py` `pandora/recurrence.py` `~recurring circumstances|dormant memory`

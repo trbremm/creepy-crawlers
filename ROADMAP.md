@@ -1,5 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
+2026-12-16 · [One encounter](frankenbolt-rare/README.md). Random recall cuts taught which textures benefited from remembering. After pruning, 61 of 64 one-off avoidable contacts survived against 35 equally strong unavoidable ones.
+
 2026-12-16 · [Heat and sleep](frankenbolt-sleep/README.md). Selective decay protected predictable contacts. Pruning and replay reduced later strain while passive rest preserved older predictions better.
 
 2026-12-16 · [Harmless memory](frankenbolt-incidental/README.md). Early sensory writes changed the first strained turn on five rings. A familiar bad option could prompt an untried one. No scheduled need or reset.

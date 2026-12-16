@@ -1,0 +1,10 @@
+## 2026-12-16 20:17 — Can forgetting teach a one-visit memory what to keep
+
+<!-- Lookup for this title (python lookup.py <words> for more):
+  lesson L01 A part that wins alone can still lose inside the creature: the creature was limited by another part. **Do:** find the limiting part with a per-part control first, then swap on fresh worlds and jud
+  lesson L02 A board's gains are tuned around one part's quirks. **Do:** re-school the gains with the new part in the loop before judging a swap (field adders in the biped: ½x fixed, 1x worse until re-schooled
+  lesson L08 One shelf part per board join adds a tick of lag; a chain at 1 tick per join was too slow for a steering loop. **Do:** count the loop's lag budget and run fast chains in sub-ticks. ([SCHOOLS failu
+Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
+
+Prediction before exposure. Previous predictive credit spared repeatable contacts but does not estimate what their absence costs. Match the size of rare pushes. One family can be avoided by a different turn, the other cannot. Reverse the relation between texture and family across seeds. Let temporary recall cuts on repeated contacts train a local estimate, then give each new pattern just one exposure. Expect less strain on its first return than predictive credit or reversed credit. Require selectivity against equal-force distractions and frequent small pushes. If only force magnitude matters, reject an advantage over a magnitude rule. L219 and the prior five forks suggest structural counts separate from frozen old, recent and novel probes, then bodily strain after waking. Same 32 paired worlds, no new feedback at probe. An exploratory simulation.
+Result. The [rare contact experiment](../../frankenbolt-rare/README.md) kept 31/32 old turns correct before sleep against 18 with prediction savings and 32 at higher upkeep with magnitude. Combined sleep kept 61/64 consequential contacts, versus 35 after swapping rare protection. The heat saving traded off against two fewer correct old probes than rest. Break the tactile family resemblance next.
