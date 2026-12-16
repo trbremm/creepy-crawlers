@@ -122,3 +122,27 @@ def crosstalk(train, test, delays=12, ridge=1e-4):
             r2 = (pc * yc).sum(0) ** 2 / ((pc * pc).sum(0) * (yc * yc).sum(0) + 1e-12)
             out[name + "_" + key] = float(r2.sum())
     return out
+
+
+def reach(J, side):
+    """One-way path sums: the resolvent's off-diagonal blocks.
+
+    (I - J)^-1 sums every path with its weight, so its (B, A) block is everything that
+    reaches B from A, loops included. Unlike the zeta defect it is not symmetric, so it
+    tells "A cannot reach B" apart from "they cannot reach each other". It needs the whole
+    matrix, so it is an instrument for us, never something a creature could compute.
+    """
+    M = np.linalg.inv(np.eye(len(J)) - J)
+    return dict(a_to_b=float(np.linalg.norm(M[np.ix_(~side, side)])),
+                b_to_a=float(np.linalg.norm(M[np.ix_(side, ~side)])))
+
+
+def own_echo(J, lengths=16):
+    """Each point's own loops: the diagonal of J^n, which is the weight of its closed
+    walks of length n. A point sits on no loop of that length when it is zero."""
+    P = J.copy()
+    out = []
+    for _ in range(lengths):
+        out.append(np.diag(P).copy())
+        P = P @ J
+    return np.array(out)
