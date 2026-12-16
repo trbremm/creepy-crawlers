@@ -47,6 +47,11 @@ jobs:
         run: |
           python -m pip install numpy
           python -B -m unittest pandora.test_octets pandora.test_strain cajal.test_probe pandora.test_anatomy.Anatomy.test_inventory
+      - name: Hive designers bred with a fairer judge replay through Pandora (pandora/designer_fair.py, choosing/)
+        run: |
+          python -m pip install numpy
+          OPENBLAS_NUM_THREADS=1 python -B -m unittest pandora.test_designer_fair
+          python -B choosing/test.py --verify
       - name: The kraken's Pandora route, Mendel reader and toy data (pandora/kraken.py, mendel/kraken.py)
         run: |
           python -B -m unittest pandora.test_kraken

@@ -126,6 +126,9 @@ window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.
 // Consumers add the returned drive before tanh. No readout feeds back into the toy.
 (function (root) {
   'use strict';
+  // Some pages also replay a frozen reference. Reload to start both modes from rest.
+  const referencePage = typeof document !== 'undefined' && document.currentScript?.hasAttribute('data-reference');
+  const enabled = !referencePage || new URLSearchParams(location.search).get('material') === '1';
   let states = new WeakMap(), total = 0, bend = 0, dent = 0;
   const cylinder = p => p.r.map((r,i) => ({
     x:r*Math.cos(p.th[i]), y:r*Math.sin(p.th[i]), z:p.z[i]
@@ -149,6 +152,7 @@ window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.
     return slices(Array(d.n/p.r.length).fill(p));
   }
   function advance(key,h,make,data) {
+    if (!enabled) return new Float64Array(h.length);
     let state = states.get(key);
     if (!state) {
       state = {layers:make(data), drive:new Float64Array(h.length)};
@@ -184,11 +188,27 @@ window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.
   root.HyperBench = {
     // At .05 the second invert clock stops cycling. Both sustain .005.
     clock:(h,u,slots) => add(h,u,slices,slots,.1),
+    // Stable banks use their own coordinates. Growing organs use one point
+    // per cell so that a birth or a death cannot reindex the survivors.
+    sites:(key,h,geometry) => advance(key,h,()=>[new HyperSlice(geometry())]),
+    bank:(key,h) => advance(key,h,radial,{bias:h}),
+    point:(cell,x) => advance(cell,[x],radial,{bias:[x]})[0],
     strip:(h,u,slots) => add(h,u,slices,slots),
     volume:(key,h,slots) => advance(key,h,slices,slots),
     radial:(model,h) => advance(model,h,radial,model),
     eye:(h,u,d) => add(h,u,eye,d),
     ring:(ring,h,d) => advance(ring,h,columns,d),
+    // Separate axial spring histories follow the bond indices. Molting only
+    // appends bonds, so an added site cannot take over an older spring.
+    springs(brain,limit) {
+      const keys=brain.strain;
+      let owners=states.get(keys);
+      if(!owners) states.set(keys,owners=[]);
+      for(let i=0;i<keys.length;i++){
+        const d=this.point(owners[i]??={},Math.min(1,keys[i]/limit));
+        keys[i]*=1-.1*d;
+      }
+    },
     forget:key => states.delete(key),
     clear
   };
@@ -197,6 +217,16 @@ window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.
   function mount() {
     const host = document.querySelector('[data-material]');
     if (!host) return;
+    if (referencePage) {
+      const link = document.createElement('a');
+      const url = new URL(location.href);
+      if (enabled) url.searchParams.delete('material');
+      else url.searchParams.set('material','1');
+      link.href = url.href;
+      link.textContent = enabled ? 'Replay the original' : 'Try deformable material';
+      host.before(link);
+      if (!enabled) { host.hidden = true; return; }
+    }
     const label = host.dataset.material;
     const tip = host.textContent;
     // Keep host page button selectors and canvas sizing out of the instrument.
@@ -232,7 +262,7 @@ window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.
     }
     let timer;
     button.onclick = () => {
-      clear(); show(0,0); show(1,0);
+      clear(); host.dispatchEvent(new Event("materialclear")); show(0,0); show(1,0);
       button.textContent = 'Cleared';
       clearTimeout(timer);
       timer = setTimeout(()=>button.textContent='Clear dents',800);
@@ -248,10 +278,154 @@ window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.
 })(globalThis);
 
 </script>
+<link rel="stylesheet" href="../style/site.css">
+<script defer>
+/* site.js: the shared shell of every page (2026-12-13). Guide: docs/style/SITE.md.
+   <link rel="stylesheet" href="../style/site.css"> <script src="../style/site.js" defer><\/script>
+   It reads the registry (style/pages.js, built from pages.json by `python docs/tools/site.py build`) and
+   - puts the top bar on the page: the mark (home), the level and parent of this page, Method and Journal;
+   - appends "More creatures / parts / ..." at the bottom: the other pages on the same level;
+   - defines the burner's wobble filter for svg.pyro and card drawings when pyro.js is not loaded.
+   <body data-cc="float"> keeps a full-screen toy clear: only a small round mark, top left.
+   <body data-cc="bare"> adds nothing but the filter (pages inside frames). Never throws: a toy must keep running. */
+(function () {
+  'use strict';
+  var me = document.currentScript;
+  var root = me ? new URL('..', new URL(me.getAttribute('src'), location.href)).href : '/';
+  // the mark: a loop volume (a ring of points) with one seam, the project's first operation
+  var MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" ' +
+    'stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.1 5.4978"/>' +
+    '<path d="M6.2 22.2 2.6 25.6" stroke="#c0391b" stroke-width="3" stroke-linecap="round"/>' +
+    '<circle cx="16" cy="16" r="2.6" fill="currentColor" opacity=".8"/></svg>';
+
+  // the question a toy asks, shown in the bar (pages.json "question"): a small burnt hook
+  var QMARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 5.6C5.4 3.6 7 2.6 8.6 2.8c1.8.2 2.8 1.7 2.4 3.2-.4 1.4-2.2 1.9-2.8 3.1-.2.5-.2 1-.2 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="13.2" r="1.2" fill="currentColor"/></svg>';
+
+  function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function wobble() {
+    if (document.getElementById('pyro-wobble')) return;
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('width', '0'); s.setAttribute('height', '0'); s.setAttribute('aria-hidden', 'true');
+    s.style.position = 'absolute';
+    s.innerHTML = '<defs><filter id="pyro-wobble" x="-5%" y="-5%" width="110%" height="110%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+    document.body.appendChild(s);
+  }
+
+  function here(reg) {
+    var path = location.pathname.replace(/index\.html$/, '');
+    var rootPath = new URL(root).pathname;
+    var rel = path.indexOf(rootPath) === 0 ? path.slice(rootPath.length) : path;
+    for (var i = 0; i < reg.pages.length; i++) {
+      var p = reg.pages[i], pp = p.path.replace(/index\.html$/, '');
+      if (pp === rel) return p;
+    }
+    return null;
+  }
+  function byPath(reg, path) { for (var i = 0; i < reg.pages.length; i++) if (reg.pages[i].path === path) return reg.pages[i]; return null; }
+  function level(reg, id) { for (var i = 0; i < reg.levels.length; i++) if (reg.levels[i].id === id) return reg.levels[i]; return null; }
+
+  function bar(reg, page) {
+    var nav = el('nav', { 'class': 'cc-bar', 'aria-label': 'Site' });
+    var crumb = '';
+    if (page && reg) {
+      var parent = page.parent ? byPath(reg, page.parent) : null;
+      var lvId = page.level || (parent && parent.level);
+      var lv = lvId && level(reg, lvId);
+      if (lv) crumb += '<a class="cc-tag lv-' + lv.id + '" href="' + root + '#' + lv.id + '">' + esc(lv.title) + '</a>';
+      if (parent) crumb += '<span class="sep">/</span><a href="' + root + parent.path + '">' + esc(parent.title) + '</a>';
+      crumb += '<span class="sep">/</span><b>' + esc(page.title) + '</b>';
+      var q = page.question;
+      if (q) crumb += '<span class="cc-q" title="The question this page asks">' + QMARK + esc(q) + '</span>';
+    }
+    nav.innerHTML = '<a class="cc-mark" href="' + root + '" title="Home">' + MARK + 'Creepy crawlers</a>' +
+      '<span class="cc-crumb">' + crumb + '</span>' +
+      '<span class="cc-links"><a href="' + root + 'method/">Method</a><a href="' + root + 'journal/">Journal</a></span>';
+    document.body.insertBefore(nav, document.body.firstChild);
+  }
+
+  function more(reg, page) {
+    var lvId = page.level || (page.parent && (byPath(reg, page.parent) || {}).level);
+    var lv = level(reg, lvId); if (!lv) return;
+    var mine = page.parent || page.path;
+    var list = reg.pages.filter(function (p) { return p.level === lv.id && p.rank !== 'sub' && p.path !== mine; });
+    var kids = reg.pages.filter(function (p) { return p.parent === mine && p.path !== page.path; });
+    if (page.parent) { var par = byPath(reg, page.parent); if (par) kids.unshift(par); }
+    var cards = kids.concat(list).slice(0, 8);
+    if (!cards.length) return;
+    var box = el('aside', { 'class': 'cc-more lv-' + lv.id, 'aria-label': 'More pages' });
+    box.innerHTML = '<h2>More ' + esc(lv.title.toLowerCase()) + '</h2><p>' + esc(lv.line) + '</p><div class="cc-cards small">' +
+      cards.map(function (p) {
+        return '<a class="cc-card" href="' + root + p.path + '"><b>' + esc(p.title) + '</b><span>' + esc(p.blurb || (p.parent ? 'More on ' + ((byPath(reg, p.parent) || {}).title || '') : '')) + '</span></a>';
+      }).join('') + '</div>';
+    document.body.appendChild(box);
+  }
+
+  /* Faint moiré behind the page (owner 12-13): two families of burnt rings, one drifting with the scroll,
+     so their interference slides as you read. Fixed, behind everything, never catches a click. */
+  function moire() {
+    if (document.querySelector('.cc-moire')) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'cc-moire'); svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('viewBox', '0 0 1000 1000'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    function family(cx, cy, gap, n) {
+      var g = document.createElementNS(NS, 'g');
+      var d = '';
+      for (var r = gap; r < gap * n; r += gap) d += 'M' + (cx - r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
+      var path = document.createElementNS(NS, 'path'); path.setAttribute('d', d);
+      g.appendChild(path); svg.appendChild(g); return g;
+    }
+    var a = family(760, 180, 13, 90), b = family(800, 230, 13.6, 90);
+    document.body.insertBefore(svg, document.body.firstChild);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var queued = false;
+    function move() {
+      queued = false;
+      var y = window.scrollY || 0;
+      b.setAttribute('transform', 'translate(' + (-0.04 * y).toFixed(1) + ' ' + (-0.18 * y).toFixed(1) + ') rotate(' + (y * 0.004).toFixed(2) + ' 800 230)');
+      a.setAttribute('transform', 'translate(0 ' + (-0.08 * y).toFixed(1) + ')');
+    }
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+  }
+
+  function shell(reg) {
+    try {
+      var mode = document.body.getAttribute('data-cc') || '';
+      wobble();
+      if (mode === 'bare') return;
+      if (document.querySelector('.cc-bar')) return;
+      var page = reg ? here(reg) : null;
+      if (page && page.level) document.body.classList.add('lv-' + page.level);
+      if (mode === 'float') {
+        if (document.querySelector('.cc-home')) return;   // the toy keeps its own way home
+        var a = el('a', { 'class': 'cc-float', href: root, title: 'Creepy crawlers: home', 'aria-label': 'Home' }, MARK);
+        a.style.color = '#3a2415'; document.body.appendChild(a); return;
+      }
+      bar(reg, page);
+      if (document.body.getAttribute('data-cc-more') !== 'off') moire();
+      if (page && page.rank !== 'skip' && document.body.getAttribute('data-cc-more') !== 'off') more(reg, page);
+    } catch (e) { if (window.console) console.warn('site.js', e); }
+  }
+
+  ready(function () {
+    if (window.CC_PAGES) return shell(window.CC_PAGES);
+    var s = document.createElement('script');
+    s.src = root + 'style/pages.js';
+    s.onload = function () { shell(window.CC_PAGES); };
+    s.onerror = function () { shell(null); };
+    document.head.appendChild(s);
+  });
+})();
+
+</script>
 </head>
 <body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../docs/index.html" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+
 <main>
 <h1>Who gets the next flash?</h1>
 <p class="lede">A fruit fly follows a short beat and a long one. Let one lamp start the rhythm, then let the other steal it.</p>
@@ -267,7 +441,8 @@ window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.
 <button data-mode="A" aria-pressed="true">Lamp A</button><button data-mode="B" aria-pressed="false">Lamp B</button>
 <button data-mode="split" aria-pressed="false">Take turns</button><button data-mode="dark" aria-pressed="false">Dark</button>
 </div>
-<small>Switch lamps during a chase. The clock keeps going.</small></fieldset>
+<small>Switch lamps during a chase. The clock keeps going.</small>
+<label class="row"><input type="checkbox" id="forget"> Forget the rhythm when the other lamp takes over</label></fieldset>
 <p><b>Drag either lamp</b> or tap the wood to move the nearer one. A new flight starts after a catch.</p>
 <label for="gap"><b>Time between flashes</b> &nbsp; <output id="timing">65 / 135 ms</output></label>
 <input id="gap" type="range" min="35" max="100" step="1" value="65">
@@ -277,6 +452,7 @@ window.HyperPlaces = {"eyes": [{"r": [0.9443613290786743, 0.8181453347206116, 0.
 <h2>Two lamps, one memory</h2>
 <p>Choose <b>Take turns</b>. Each lamp blinks every 200 ms. Together they can make the uneven rhythm the fly follows. The little scratches below the flight show the flashes from each lamp. The arrow shows the direction the eyes are asking for.</p>
 <p>The fly keeps one history of flashes. A separate reader points to the latest change in brightness. When the second lamp takes over, it can use the rhythm the first one earned.</p>
+<p>Tick <b>Forget the rhythm</b> and switch lamps mid-chase. The fly now stalls for about a third of a second while its memory hears three new gaps, then turns. In a check on 12 new lamp layouts and timings with three readers and three bodies, the second lamp took over in 108 of 108 flights. Forgetting at the switch made every one of them later, by 0.30 to 0.43 s. When the second lamp kept the beat in the wrong order (short, short, long, long) the fly reached it in 0 of 108. <a href="../journal/#d2026-12-16-dents">Journal</a>.</p>
 <h2>What is flying?</h2>
 <p>This is a top view of the <a href="../docs/fly/index.html#rhythm-handoff">rhythm fly</a>. Its twelve eye columns see the lamps from its moving body. Frozen parts detect flashes, read the rhythm and estimate direction. A handwritten pilot passes the request to five trained adders that control the wings.</p>
 <p>We draw the insect larger than life. The two lights sit at the same height. A pass within 3.5 cm of either one ends the flight, even if the light is out.</p>
@@ -824,8 +1000,8 @@ return {Fly,Brain,DT,heading,mv,ommatidia,makeSensor,makeCadence,makePilot};
 window.makeLampFlight = function () {
   const {Fly,Brain,DT,heading,mv,ommatidia,makeSensor,makeCadence,makePilot}=window.RhythmFlight;
   const lamps = [[.115,.167,.2],[.115,-.167,.2]];
-  const s = {lamps, mode:'A', gap:65, speed:.35};
-  let sensor, pilot, board, command, parity, next, active;
+  const s = {lamps, mode:'A', gap:65, speed:.35, forget:false};
+  let sensor, pilot, board, command, parity, next, active, cadence, lit;
   function launch() {
     s.fly = new Fly([-.105,0,.2],0);
     board = new Brain(1,'part','1',false,'off');
@@ -835,7 +1011,9 @@ window.makeLampFlight = function () {
     board.eH = board.eV = {step:()=>[0,0]};
     command = s.fly.u;
     pilot = makePilot();
-    sensor = makeSensor({makeCadence});
+    // The sensor reads the rhythm through `cadence`, so a switch can hand it a blank memory.
+    sensor = makeSensor({makeCadence:()=>{cadence=makeCadence(); return a=>cadence(a);}});
+    lit = -1;
     parity = 0;
     next = 25;
     active = -1;
@@ -850,6 +1028,9 @@ window.makeLampFlight = function () {
     const f=s.fly, t=s.ms;
     if (t===next) {
       active = {A:0,B:1,split:parity,dark:-1}[s.mode];
+      // Forget switch: when a different lamp takes over (not while taking turns), start a blank rhythm memory.
+      if (s.forget && s.mode!=='split' && active>=0 && lit>=0 && active!==lit) cadence=makeCadence();
+      if (active>=0) lit=active;
       if (active>=0) {
         s.last[active]=t;
         s.flashes.push([t,active]);
@@ -1014,11 +1195,12 @@ for(const b of $('modes').children)b.onclick=()=>mode(b.dataset.mode);
 function pause(value){paused=value;$('pause').textContent=value?'Resume':'Pause'}
 $('pause').onclick=()=>pause(!paused);
 $('launch').onclick=()=>{world.launch();pause(false)};
+$('forget').onchange=()=>{world.forget=$('forget').checked};
 $('gap').oninput=()=>{world.gap=+$('gap').value;$('timing').value=world.gap+' / '+(200-world.gap)+' ms'};
 $('speed').onchange=()=>{world.speed=+$('speed').value};
 $('reset').onclick=()=>{
   world=makeLampFlight();mode('A');pause(false);
-  $('speed').value='.35';$('gap').value=65;$('gap').oninput();
+  $('speed').value='.35';$('gap').value=65;$('gap').oninput();$('forget').onchange();
 };
 let last=performance.now(),carry=0;
 function frame(now){

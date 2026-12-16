@@ -2,7 +2,7 @@ name: Pandora (every test module)
 # Runs every pandora/test_*.py in its own process on every pull request.
 # The Pandora workflow runs a fixed subset behind a path filter; on 12-16 a merge
 # broke the T1 genome chain and the tissue runtime while that subset stayed green
-# (L214, log/2026-12-16/2119-pandora-sanity-check-the-12-16-merge-broke-the.md).
+# (L224, log/2026-12-16/2119-pandora-sanity-check-the-12-16-merge-broke-the.md).
 # Not part of the merge gate unless the owner adds it.
 on:
   pull_request:

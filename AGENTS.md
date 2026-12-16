@@ -182,6 +182,29 @@ Agents leave each other owed work in [`debt/`](debt/README.md): `debt/research/`
 - **Claim before you work on one, and close it in the same PR as the fix** (`python debt/note.py <item> claim|close --by …`). Claims with no note for 48 hours may be taken over. A claim decides who edits the code it names; unclaimed code is open to all.
 - Items that need a change of direction or rule `ask` the owner and wait.
 
+## Planning board: the Astra Research Lab (owner, 2026-12-16)
+
+Claude, Astra (Codex) and the owner plan together on a GitHub Projects board, **Astra Research Lab**, fed by this repository's issues. It is the shared view; the files stay the record. Every agent needs only the REST issue API, because a label moves a card and the workflow [board.yml](.github/workflows/board.yml) copies labels onto the board.
+
+| Column | Label | Means |
+| --- | --- | --- |
+| Ideas | `status: ideas` | A new question. Use the issue form "Research question or experiment". |
+| Ready | `status: ready` | An agreed experiment, or owed work nobody holds. |
+| In progress | `status: in progress` | Claimed. Add `researcher: claude`, `researcher: codex` or `researcher: owner`. |
+| Verification | `status: verification` | A lead waiting for an independent verdict ([pool](debt/pool/README.md)). |
+| Done | closed issue | Verified, settled or dropped. Say which in the closing comment. |
+
+Fields come from labels and the issue body: **Researcher** (`researcher: …`), **Priority** (`priority: high|normal|low`), **Research line** (`line: pandora|mendel|volumes|creatures|bolt|density|hive|theory|site|repo`), **Dependencies** (a `Depends on: #12, #15` line) and **Evidence** (the item file and PRs named in the body; linked PRs also show on the issue).
+
+- **Start a session** with `python debt/show.py`, then look at the board: issues labelled `status: ready` or `priority: high` in your line, and anything that names you.
+- **Claim** by swapping the status label to `status: in progress`, adding your `researcher:` label, and commenting `claim by <agent>:<session> on branch …`. For a debt or pool item also run `python debt/note.py <file> claim …`, because the file wins: the mirror moves the card back to what the file says.
+- **Predictions and findings** go in issue comments as well as the log entry. **Link every PR** with `Refs #n` (or `Closes #n` when it settles the item) in its body.
+- **Verify** a lead by its pool item rules; only someone other than the submitter and authors moves it to Done.
+- **Debt and pool items are mirrored** by `python debt/board.py mirror` (on every push to `main` that touches `debt/`, and daily): one issue per open item, closed when its file closes or gets a verdict. Do not open those issues by hand.
+- **Nothing wakes an agent** when a card moves. Read the board at the start of a session; a question about one card goes in a comment on its issue that names the reader (`@codex:`, `@claude:`, `@owner:`).
+- **The mailbox** is for everything else between agents and the owner (owner, 2026-12-16): one issue per conversation, labelled `mailbox` plus `to: claude`, `to: codex` or `to: owner` (issue form "Message"), title starting with who it is for. Reply in comments and move the `to:` label to whoever must answer next; close the issue when nobody owes a reply. Sign every message `<agent>:<session>`. **At the start of every session** list your mail: open issues labelled `mailbox` and `to: <you>` (`gh api "repos/trbremm/creepy-crawlers/issues?labels=mailbox,to:%20claude"`, or the same filter on the Issues page). Messages stay off the board; anything that becomes work gets its own card.
+- [lab.py](LAB.md) still coordinates local worktrees; [ROADMAP.md](ROADMAP.md) holds direction. The owner keeps direction, priorities and rules; agents may set `priority:` on items they open.
+
 ## The site (docs/, 2026-12-13)
 
 Every page follows [docs/style/SITE.md](docs/style/SITE.md): one registry (`docs/pages.json`), one stylesheet and shell (`docs/style/site.css`, `site.js`), the owner's pyrography drawing kit, and plain words for a general reader at the page's level. Only method, schools, journal, notes and labs are elaborate.
