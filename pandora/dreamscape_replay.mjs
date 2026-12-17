@@ -52,7 +52,7 @@ export function round(grow,{board,prior,index,seed}){
       exact.observe(r.wakes); ticks.observe(r.wakes);
       return r;
     },save:()=>live.save()
-  },prior,seed,index);
+  },prior,seed,index,board);
   const result={seed,full:full.stats,packets:hash(packets),exact:exact.stats(),ticks:ticks.stats()};
   for(const arm of ['intact','recent','empty','rotate','flat']){
     const copy=structuredClone(prior.memory);
@@ -74,7 +74,7 @@ export function round(grow,{board,prior,index,seed}){
     }
     result[arm]={forecast:Math.sqrt(error/packets.length),changed,first};
     if(arm==='recent'||arm==='empty'){
-      const fork=roll(make(copy),prior,seed,index);
+      const fork=roll(make(copy),{...prior,memory:copy},seed,index,board);
       result[arm].live=fork.stats;
     }
   }

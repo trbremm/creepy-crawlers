@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import {packet,rollInput,landInput,waterInput,changes,rollingMemory,rest} from './dreamscape_health.mjs';
 import {createTwin} from '../docs/sphero/twin.mjs';
 import {course, createPillbug} from '../docs/pillbug/sim.mjs';
 import {grownHead} from '../docs/pillbug/grown.mjs';
@@ -7,7 +9,11 @@ const floors = ['smooth','mixed','gravel','hills','ramp','stones'];
 const rooms = ['still','sand','crosswind','checker','gusts','dusk'];
 const {cos,sin,hypot,PI} = Math;
 
-export function roll(brain, prior, seed, index) {
+export function roll(brain, prior, seed, index, board=null) {
+  const before=board?brain.save():null;
+  if(board&&prior)assert.deepEqual(before,prior.memory,'rolling memory not restored');
+  let tx=prior?.tx??null,effortWrites=0,returns=0,emissions=0;
+
   const phase = seed * 2.39996323;
   const room = rooms[index % rooms.length];
   const world = createTwin({seed, parameters:{width:.30,height:.23,observeEvery:20,
@@ -21,8 +27,21 @@ export function roll(brain, prior, seed, index) {
     const {position:[x,y],velocity,acceleration}=sample;
     const a=phase+k/10;
     const light=room==='dusk'? 5+500*Math.exp(-300*((x-.15-.1*cos(a))**2+(y-.115)**2)):35;
-    const intent=brain.sense({t:tick/10,velocity,light,ports:{
-      velocity,acceleration,speed:[hypot(...velocity)],applied_roll:applied}});
+    const input=board?packet(sample,tick/10,light,applied,world.config.radius,tx):
+      {t:tick/10,velocity,light,ports:{velocity,acceleration,speed:[hypot(...velocity)],applied_roll:applied}};
+    if(board)rollInput(input,board);
+    const intent=brain.sense(input);
+    if(board){
+      assert.equal(intent.memory?.length,board.body.ports.ring_memory.scale.length,'ring read');
+      assert(intent.memory.every(Number.isFinite),'invalid ring read');
+      if(intent.dose>0)effortWrites++;
+      returns+=intent.wakes?.length??0;
+      if(board.voice){
+        const [byte,...bits]=intent.actions.ir;
+        tx=bits.some(Boolean)?[byte>>5,...bits]:null;
+        if(tx)emissions++;
+      }
+    }
     if(intent.aster?.error!=null){
       error+=intent.aster.error;
       baseline+=intent.aster.baseline;
@@ -41,22 +60,47 @@ export function roll(brain, prior, seed, index) {
     if(speed && d<.001)stalled++;
     cells.add(Math.floor(u/.04)+','+Math.floor(v/.04));
   }
-  const memory=brain.save();
+  let memory=brain.save();
+  let audit;
+  if(board){
+    audit={samples:180,effortWrites,returns,emissions,
+      ...rollingMemory(board,before,memory,tick)};
+    if(board.delay){
+      const slept=rest(brain,memory);
+      memory=slept.after;
+      audit.rest=slept.stats;
+    }
+  }
   if(memory.aster && memory.aster.writes!==tick-1)throw Error('missing Aster writes');
-  return {state:{memory,sample,applied,tick}, stats:{room,distance,stalled,cells:cells.size,
+  return {state:{memory,sample,applied,tick,...(board?.voice?{tx}:{})}, stats:{...(audit?{audit}:{}),room,distance,stalled,cells:cells.size,
     writes:memory.aster?.writes,forecast:scores?Math.sqrt(error/scores):null,
     baseline:scores?Math.sqrt(baseline/scores):null}};
 }
 
-function land(memory,seed,index,density){
+function land(memory,seed,index,density,monitor){
   const room=floors[index%6], brain=grownHead({memory:memory??null});
+  const before=brain.memory();
+  if(memory)assert.deepEqual(before,memory,'pillbug memory not restored');
+  let samples=0,touches=0;
+  const step=brain.step;
+  brain.step=(s,b)=>{
+    landInput(s,b);
+    samples++;
+    if(Math.max(...s.whiskers)>.08)touches++;
+    return step(s,b);
+  };
   const bug=createPillbug({world:course(room,seed),seed:1,density,rollCost:'motor',legClimb:true,brain});
   let s=bug.snapshot();
   while(s.arrivedAt===null && s.time<90){bug.step();s=bug.snapshot();}
-  return {state:brain.memory(),stats:{room,arrival:s.arrivedAt,energy:s.energy}};
+  const state=brain.memory();
+  assert(samples>0);
+  const {lessons,grew,stalls,rolls}=brain.report();
+  const audit={samples,touches,lessons,grew,stalls,rolls,
+    changed:changes(before,state,['cost.walk','cost.roll','cells','switchCost','entries','usual'])};
+  return {state,stats:{room,arrival:s.arrivedAt,energy:s.energy,...(monitor?{audit}:{})}};
 }
 
-export function round(grow,{boards,states,index,seed}){
+export function round(grow,{boards,states,index,seed,legacy=false}){
   const next={},stats={};
   function keep(id,{state,stats:row}){
     if(!state)throw Error('missing checkpoint '+id);
@@ -64,20 +108,39 @@ export function round(grow,{boards,states,index,seed}){
     stats[id]=row;
   }
   for(const [id,board] of Object.entries(boards)){
-    keep(id,roll(grow(id,board,states[id]?.memory),states[id],seed,index));
+    if(index>0&&!states[id]?.memory)throw Error('missing rolling memory '+id);
+    keep(id,roll(grow(id,board,states[id]?.memory),states[id],seed,index,legacy?null:board));
   }
   if(!boards.aster){
     return {states:next,stats};
   }
   for(const density of [8,32]){
     const id='pillbug'+density;
-    keep(id,land(states[id],seed,index,density));
+    if(index>0&&!states[id])throw Error('missing pillbug memory '+id);
+    keep(id,land(states[id],seed,index,density,!legacy));
   }
   for(const axis of ['plain','mirrored']){
     const id='kraken-'+axis;
     const [body,brain]=L.make({axis,belief:states[id]??null});
+    if(index>0&&!states[id])throw Error('missing kraken memory '+id);
+    if(states[id])assert.deepEqual(brain.memory().belief,states[id]);
+    let samples=0,contacts=0,held=0,curls=0;
+    const step=brain.step.bind(brain);
+    brain.step=s=>{
+      waterInput(s,body.plan.arms,L.K.KC.NEYE);
+      samples++;
+      if(s.skin.some(a=>a.some(Boolean)))contacts++;
+      if(s.held.some(Boolean))held++;
+      const command=step(s);
+      if(brain.curl.some(a=>a.some(Boolean)))curls++;
+      return command;
+    };
     const {eaten,grabs,dist}=L.K.day(body,brain,seed,{secs:18});
-    keep(id,{state:brain.memory().belief,stats:{room:axis,eaten,grabs,dist}});
+    const state=brain.memory().belief;
+    assert(samples&&state?.size>0&&Math.abs(state.sign)===1&&Number.isFinite(brain.gain),'invalid funnel calibration');
+    if(states[id])assert.deepEqual(state,states[id]);
+    const audit={samples,contacts,held,curls,calibration:states[id]?'retained':'learned',gain:brain.gain};
+    keep(id,{state,stats:{room:axis,eaten,grabs,dist,...(legacy?{}:{audit})}});
   }
   return {states:next,stats};
 }

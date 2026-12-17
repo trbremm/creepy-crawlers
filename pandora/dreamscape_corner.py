@@ -25,7 +25,7 @@ def study(folder):
         for arm in ("original", "centre"):
             if arm == "centre":
                 prior["sample"]["position"] = [.15, .115]
-            r = play(boards, {"yin": prior}, n, saved["seed"])
+            r = play(boards, {"yin": prior}, n, saved["seed"], legacy="profile" not in saved)
             trial[arm] = dict(r["stats"]["yin"], end=r["states"]["yin"]["sample"]["position"])
             if arm == "original" and n < len(rounds):
                 assert r["stats"]["yin"] == rounds[n]["yin"]

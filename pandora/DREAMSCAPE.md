@@ -19,6 +19,48 @@ screen sleep and stops at a round boundary on battery. Leave the lid open.
 One worker starts at most once a minute in timed runs. A round already
 running at the deadline can finish.
 
+## Checking senses and memory
+
+Add `--lumen` to include Lumen in the regular rotation. Start a fresh folder
+for the new sensor checks. Archived planar runs keep the old rolling inputs.
+The report names quiet stores and separates replay from changed values.
+
+* The twin supplies velocity and planar acceleration. Light comes from the
+  room and delivered roll from the rounded command. The adapter computes
+  speed, acceleration in g with a level 1 g vertical axis, and no-slip
+  shell rotation in degrees per second with zero yaw. Infrared is dark in
+  each separate box. Lumen gets his own emission feedback. No peer messages,
+  power, pose, physical impacts or hidden coordinates are supplied.
+* Pillbugs get scent, cover, contact, gradient, tips, whiskers, energy,
+  need, curl, displacement, speed, tilt, turn, rolling state and acceleration.
+  Krakens get eyes, skin and grip by arm, energy and statocyst feedback.
+* Lumen carries the original genome from c4f6483d. After each room he
+  replays his archive and consolidates his map. The recoil trace survives.
+  The vertical fixture enables paired light and motion observations.
+  It cannot teach real terrain height.
+
+Run the bounded regression in a new directory. Keep the two local checkpoints
+private. Only the [aggregate](dreamscape_health.json) belongs in source control.
+
+~~~powershell
+node --test pandora/test_dreamscape_health.mjs volumes/test_dreamscape_sleep.mjs
+python -m pandora.dreamscape_audit spawn/local/check/standard-1
+python -m pandora.dreamscape_audit spawn/local/check/growing-1 --growing
+python -m pandora.dreamscape_audit spawn/local/check/standard-1 --reads
+python -m pandora.dreamscape_audit spawn/local/check/growing-1 --growing --reads
+python -m pandora.dreamscape_audit spawn/local/check --summary
+~~~
+
+Each list follows six consecutive rooms from seed 171217. The restart check
+repeats room two. `changedRooms` counts rooms with a different end value.
+Each probe replaces one bank with its fresh value on a copy after room six.
+Over 16 identical synthetic packets per pair, `read` counts differences in
+selected diagnostics, `raw` in motion intent and `roll` in rounded commands.
+Lumen also gets a test message and repeated stop. `replayChanged` compares
+episode selections at the next rest. A separate vertical control compares
+a level platform with sinusoidal motion at 1 Hz and 3 mm peak.
+These probes establish sensitivity only. See the [run log](../log/2026-12-17/1630-dreamscape-senses.md).
+
 ## What survives
 
 * Aster, Glands, Timing, Resonance, two Asters at compliance 0.4 and 6.4

@@ -93,7 +93,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
-- **L238** Dreamscape Resonance lost almost no mean forecast accuracy after trimming history, yet 122 of 1080 replay commands changed. **Do:** compare commands on matched packets and then let each copy move before calling a memory cut harmless. ([replay](log/2026-12-17/0901-dreamscape-forgetting.md)) · fires on: `pandora/dreamscape*` `volumes/aster_resonance.mjs`
+- **L238** Trimming Resonance barely changed error but changed 122/1080 commands. Lumen replayed with an empty map. **Do:** check paired writes, compare matched commands including stops, then let both move. ([replay](log/2026-12-17/0901-dreamscape-forgetting.md), [sensor checks](log/2026-12-17/1630-dreamscape-senses.md)) · fires on: `pandora/dreamscape*` `volumes/aster_resonance.mjs`
 
 - **L210** Prism's first stress control also silenced hypercloud restoring force and changed a command before any memory returned. **Do:** check intervention names down the whole call path and require identical outputs before the first eligible event. ([Prism](log/2026-12-16/1933-prism.md)) · fires on: `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py`
 

@@ -31,7 +31,7 @@ function live(grow,id,board,prior,seed,index){
       commands.push(cmd(r));
       return r;
     },save:()=>brain.save()
-  },prior,seed,index);
+  },prior,seed,index,board);
   return {...result,packets,commands};
 }
 
@@ -84,7 +84,7 @@ function yin(grow,{boards,prior,seed,index}){
           commands.push(cmd(intent));
           return intent;
         },save:()=>brain.save()
-      },start,seed,index);
+      },start,seed,index,board);
       const intoCorner=commands.filter(([v,h])=>v>0&&Math.cos(h*Math.PI/180)<-1e-10&&
         Math.sin(h*Math.PI/180)<-1e-10).length;
       arms[noEffortWrite?'cut':'intact']={commands,intoCorner,distance:r.stats.distance,

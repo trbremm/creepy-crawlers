@@ -12,7 +12,9 @@ def check(folder, number):
 
     record = read(f"round-{number:05}.json")
     prior = {} if number == 1 else read(f"save-{number-1:05}.json")["states"]
-    result = play(roster("aster_turtles" in record["stats"]), prior, number-1, record["seed"]-number+1)
+    boards = roster("aster_turtles" in record["stats"], "lumen" in record["stats"])
+    legacy = "audit" not in next(iter(record["stats"].values()))
+    result = play(boards, prior, number-1, record["seed"]-number+1, legacy=legacy)
     for row in result["stats"].values():
         if "arrival" in row:
             row["arrived"] = int(row["arrival"] is not None)

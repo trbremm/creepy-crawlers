@@ -15,15 +15,22 @@ from .seam_births import ROOT, core_command
 FAMILY = (aster, aster_glands, aster_timing, aster_resonance)
 
 
-def roster(growing=False):
+def roster(growing=False, include_lumen=False):
+    if growing and include_lumen:
+        raise ValueError("Choose either growing readers or the regular roster with Lumen")
     if growing:
         from mendel import dreamscape
         return {name: dreamscape.grow(dreamscape.write(name)) for name in dreamscape.READERS}
     check = mendel_step()
     if not check["regrow"]["same"] or not all(check["refused"].values()):
         raise ValueError("Kraken genome")
-    return {m.__name__.split(".")[-1]: m.grow(m.write()) for m in FAMILY} | {
+    boards = {m.__name__.split(".")[-1]: m.grow(m.write()) for m in FAMILY} | {
         "soft": aster.grow(aster.write(.4)), "firm": aster.grow(aster.write(6.4)), "yang": partners.yang(), "yin": partners.yin()}
+
+    if include_lumen:
+        from mendel import lumen
+        boards["lumen"] = lumen.grow(lumen.write())
+    return boards
 
 
 def worker_command(boards, probe=False):
@@ -33,15 +40,16 @@ def worker_command(boards, probe=False):
         raise ValueError("Ring worker changed")
     src = src.replace("function grow(board,saved)", "function grow(id,board,saved)")
     src = src.replace("develop(board,", "cores[id](board,")
+    src = src.replace("    sense(sample,cut={}){", "    dream:core.dream,\n    sense(sample,cut={}){")
     for key in boards:
         name = {"yin":"effort", "soft":"aster", "firm":"aster"}.get(key, key)
         src += f"import {{develop as {key}}} from './volumes/{name}.mjs';\n"
     cmd[2:2] = ["--allow-fs-read="+p for p in (
         "volumes", "docs", "walk/web", "water/web", "kraken", "autobrain/bodies",
-        "pandora/dreamscape.mjs")]
+        "pandora/dreamscape.mjs", "pandora/dreamscape_health.mjs")]
     module = "dreamscape"
     if probe:
-        module = "dreamscape_sleep" if probe == "sleep" else "dreamscape_replay"
+        module = {"sleep":"dreamscape_sleep", "reads":"dreamscape_reads"}.get(probe,"dreamscape_replay")
         cmd.insert(2, f"--allow-fs-read=pandora/{module}.mjs")
     cmd[-1] = src + "const cores={" + ",".join(boards) + "};" + """
 import {round} from './pandora/dreamscape.mjs';
@@ -57,9 +65,11 @@ for await(const line of createInterface({input:process.stdin})){
     return cmd
 
 
-def play(boards, states, index, seed):
+def play(boards, states, index, seed, legacy=False):
     cmd = worker_command(boards)
-    data = dict(boards=boards, states=states, index=index, seed=seed+index)
+    if legacy and "lumen" in boards:
+        raise ValueError("Lumen requires senses-v1")
+    data = dict(boards=boards, states=states, index=index, seed=seed+index, legacy=legacy)
     result = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=300,
                       input=json.dumps(data, allow_nan=False).encode()))
 
@@ -77,6 +87,40 @@ def put(path, data):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(data, encoding="utf-8")
     tmp.replace(path)
+
+
+def health_lines(stats):
+    lines = ["", "## Input and memory check", "",
+             "Rolling measurements come from the twin. Light comes from the room. "
+             "Roll feedback uses the previous delivered command. The level accelerometer "
+             "assumes 1 g vertically. The gyro assumes rolling without slip and no yaw spin. "
+             "Infrared receivers are dark in isolated boxes. Messages and unmodelled "
+             "hardware channels are absent. No world position enters the brain.", "",
+             "A change is evidence of activity. It need not improve a decision. "
+             "A quiet store can be waiting for contact, a new light level or a gait change.", ""]
+    for name, row in stats.items():
+        a = row.get("audit")
+        if not a:
+            lines.append(f"- {name} has no sensor audit in this archived record.")
+            continue
+        changed = a.get("changed", {})
+        notes = [f"{a['samples']} checked packets"]
+        if changed:
+            notes.append(f"{sum(changed.values())}/{len(changed)} tracked stores changed")
+            quiet = [k for k, v in changed.items() if not v]
+            if quiet:
+                notes.append("unchanged " + ", ".join(quiet))
+        for key in ("effortWrites", "returns", "expired", "touches", "lessons", "grew",
+                    "held", "contacts", "calibration", "placeSamples", "motionWrites"):
+            if key in a:
+                notes.append(f"{key} {a[key]}")
+        if "rest" in a:
+            rest = a["rest"]
+            notes.extend([f"{len(rest['replayed'])} replayed",
+                          f"forecast loss changed {rest['lossChanged']}",
+                          f"map values changed {rest['mapChanged']}"])
+        lines.append(f"- **{name}** " + " | ".join(notes))
+    return lines
 
 
 def report(folder, state, status):
@@ -111,6 +155,10 @@ def report(folder, state, status):
         lines += ["## Growing memory", "", "Creature | Pending | History | Total",
                   "---|---:|---:|---:", *records, "",
                   "Each write is still pending or has returned as a history entry.", ""]
+    if state.get("profile") == "senses-v1":
+        lines.extend(health_lines(state["stats"]))
+    else:
+        lines.extend(["", "Archived planar sensor profile. Memory coverage unverified."])
     put(folder/"Dreamscape.md", "\n".join(lines))
 
 
@@ -121,15 +169,22 @@ def plugged_in():
     return ctypes.windll.kernel32.GetSystemPowerStatus(power) and power[0] == 1
 
 
-def train(folder, hours, seed, limit, growing=False):
-    boards = roster(growing)
+def train(folder, hours, seed, limit, growing=False, include_lumen=False):
+    boards = roster(growing, include_lumen)
     checkpoint = folder/"latest.json"
     if checkpoint.exists():
         state = json.loads(checkpoint.read_text())
-        if state["seed"] != seed or not boards.keys() <= state["states"].keys():
-            raise ValueError("Different seed for this run")
+        expected = set(boards)
+        if "aster" in boards:
+            expected.update(("pillbug8", "pillbug32", "kraken-plain", "kraken-mirrored"))
+        if state["seed"] != seed or expected != set(state["states"]):
+            raise ValueError("Different seed or roster for this run")
+        if state.get("profile") not in (None, "senses-v1"):
+            raise ValueError("Unknown Dreamscape sensor profile")
+        if "profile" not in state:
+            print("Continuing archived planar profile. Start a fresh folder for sensor checks.")
     else:
-        state = dict(index=0, seed=seed, states={}, stats={}, totals={})
+        state = dict(profile="senses-v1", index=0, seed=seed, states={}, stats={}, totals={})
     end = time.time()+3600*hours
     start = state["index"]
     status = "Finished"
@@ -148,7 +203,7 @@ def train(folder, hours, seed, limit, growing=False):
             status = "Storage budget reached. Checkpoint preserved"
             break
         try:
-            result = play(boards, state["states"], i, seed)
+            result = play(boards, state["states"], i, seed, legacy="profile" not in state)
         except Exception:
             report(folder, state, "Interrupted. Check the error log")
             raise
@@ -175,6 +230,7 @@ def train(folder, hours, seed, limit, growing=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--lumen", action="store_true", help="Add original Lumen to the regular roster")
     parser.add_argument("--growing", action="store_true")
     parser.add_argument("--hours", type=float, default=8)
     parser.add_argument("--seed", type=int, default=171217)
@@ -185,7 +241,7 @@ if __name__ == "__main__":
     with lock.open("x") as f:
         f.write(str(os.getpid()))
     try:
-        train(args.folder, args.hours, args.seed, args.rounds, args.growing)
+        train(args.folder, args.hours, args.seed, args.rounds, args.growing, args.lumen)
     finally:
         if os.name == "nt":
             ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)
