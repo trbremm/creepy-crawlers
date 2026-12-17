@@ -1,0 +1,13 @@
+{
+  "topic": "river-valve-mendel",
+  "intent": "Separate traffic history from original inlet chemistry.",
+  "intervention": "Transpose training counts with source tags fixed per visit. Cross F/R tests and switch histories on seeds 237-240 at gap two.",
+  "observation": "Of 6144 pairs F training scores 6083 F and 4 R, R training 4 F and 6079 R for both routes. FR closes every strict bond. FRR scores 6076 R like RRR, including 126/183 new cases. RFF scores 6080 F like FFF. Ordinary FRR scores zero R with 6141 silent seconds vs 11 strict. Matched shuffled FRR scores 481 R.",
+  "interpretation": "The supplied net-count comparison recovers after a majority reversal. Ordinary contacts retain both directions.",
+  "uncertainty": "Checkpoint replay repeats the same walks. Source tags clamped, chemical dose matched within epoch count. Ordinary FRR opens 1926 links vs 963 strict. No autonomous inlet reversal.",
+  "next_test": "Compare last-use orientation at one link per bond during noisy switches. Retire strict if recovery, transfer and silence match.",
+  "source": "log/2026-12-17/1420-valve-mendel.md",
+  "revision": "2112676e8b71366d23551019481a0938ff2d0055",
+  "outcome": "supports",
+  "audience": "Oppenheimer and Pandora, lab 217"
+}
