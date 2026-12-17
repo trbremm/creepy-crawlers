@@ -1,0 +1,13 @@
+{
+  "topic": "weighted-log-retrieval",
+  "intent": "Can a fresh Codex thread recover the earlier study?",
+  "intervention": "Compare weighted ranking with plain full text and shuffled addresses at five slots.",
+  "observation": "Both full-text methods recovered the same four of six studies. Shuffled addresses recovered zero.",
+  "interpretation": "Extra ranking complexity earned no gain on these cases.",
+  "uncertainty": "Hand-selected historical cases measure retrieval alone.",
+  "next_test": "Compare downstream choices on fresh cases, holding the readable corpus fixed.",
+  "source": "log/2026-12-17/1219-astra-memory-across-codex-threads.md",
+  "revision": "4e77b7c7432afe8380b336cf987d644a3fe896f7",
+  "outcome": "challenges",
+  "audience": "Astra ranking, associative recall, Codex project memory"
+}
