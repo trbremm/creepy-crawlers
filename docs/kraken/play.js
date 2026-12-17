@@ -11,10 +11,10 @@ const hints={
 async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
-  const [genes,glands]=await Promise.all([json('plasticity.json'),json('glands.json')]);
+  const [genes,glands,reward]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json')]);
   const selector=el('brain');
   const requested=new URLSearchParams(location.search).get('brain');
-  selector.value=['forecast','glands'].includes(requested)?requested:'original';
+  selector.value=['original','forecast','glands','reward'].includes(requested)?requested:'reward';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const drive=el('drive');
   const requestedDrive=new URLSearchParams(location.search).get('drive');
@@ -22,8 +22,10 @@ async function play(){
   let origin;
   const recent=[];
   function rebirth(){
-    sea.plasticity=selector.value==='glands'?{...genes,glands}:selector.value==='forecast'?genes:null;
+    sea.plasticity=selector.value==='reward'?{...genes,glands,reward}:selector.value==='glands'?{...genes,glands}:selector.value==='forecast'?genes:null;
     el('regulation').hidden=!sea.plasticity?.glands;
+    el('swimOrgan').hidden=!sea.plasticity?.reward;
+    el('blockReward').checked=false;
     el('clamp').checked=false;
     el('school').hidden=!sea.plasticity;
     el('freeze').checked=false;el('mute').checked=false;
@@ -33,6 +35,7 @@ async function play(){
   function advance(){
     if(!sea.plasticity){sea.step();return;}
     sea.brain.cut.rates=el('clamp').checked?Array(8).fill(genes.rate):null;
+    sea.brain.cut.blockReward=el('blockReward').checked;
     sea.brain.cut.freeze=el('freeze').checked;
     sea.brain.cut.mute=el('mute').checked;
     const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
@@ -96,6 +99,14 @@ async function play(){
   const chart=Pyro.kit(el('fluids').getContext('2d'));
   function drawGlands(){
     const lobes=sea.brain.lobes;
+    if(sea.brain.reward){
+      const o=sea.brain.reward;
+      el('rewardLevel').value=o.level;
+      const status=sea.drive==='jet'?'Jet on':sea.hand?'Held':el('freeze').checked?'Learning frozen':
+        el('blockReward').checked?'Receptors blocked':o.points.length<=2*reward.half?'Sampling':'Receptors open';
+      const max=Math.max(...lobes.flatMap(l=>l.contacts.flat().map(c=>Math.abs(c.change))));
+      el('rewardReadout').textContent=status+' / level '+o.level.toFixed(3)+' / largest weight change '+max.toFixed(4);
+    }
     const gain=rates(lobes,sea.plasticity).map(v=>el('freeze').checked?0:el('clamp').checked?1:v/genes.rate);
     chart.ground(600,232);
     const y=v=>172-42*v;

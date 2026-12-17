@@ -1,3 +1,4 @@
+import {organ,sample,contacts,reinforce} from './reward.js';
 import {tissue,update} from './forecast.js';
 // The Ink motor arm, in its original x,z plane. Replace only its fixed base.
 // All nine bodies (mantle and eight chains) share one mass matrix.
@@ -26,7 +27,9 @@ export class Cortex {
     this.cut={};
     this.nodes = nodes;
     this.lobes = angles.map(()=>({history:[zeros(32),zeros(32),zeros(32)], expected:zeros(32)}));
+    if(plasticity?.reward)this.reward=organ();
     if(plasticity)for(const l of this.lobes){
+      if(this.reward)l.contacts=contacts(nodes);
       l.learn=tissue(plasticity.depth);
       if(plasticity.glands)l.fluid={fast:0,slow:0};
     }
@@ -44,12 +47,20 @@ export class Cortex {
         const error = raw[id]-expected[id];
         expected[id] += .025*error;
         let sum = 0;
-        for (const e of inputs) sum += e.weight*history[e.delay-1][e.from];
+        for(let k=0;k<inputs.length;k++){
+          const e=inputs[k];
+          const weight=this.reward?e.weight+this.lobes[i].contacts[id][k].change:e.weight;
+          sum+=weight*history[e.delay-1][e.from];
+        }
         const lateral = .09*(neighbour(-1)[id]+neighbour(1)[id]);
         return Math.tanh(hold*history[0][id]+gain*sum+lateral+
           sense*(.45*raw[id]+s.curiosity*(prediction?error-prediction[i][id]:error)));
       });
     });
+    if(this.reward){
+      const level=this.cut.blockReward?0:(this.cut.dose??this.reward.level);
+      this.lobes.forEach((l,i)=>reinforce(l,this.nodes,next[i],this.plasticity.reward,level,this.cut.freeze));
+    }
     next.forEach((v,i)=>{const h=this.lobes[i].history; h.pop(); h.unshift(v);});
     // Fixed readout. Opposing motor terminals and left/right funnel fibres.
     const mean = f=>next.reduce((sum,v,i)=>sum+f(v,i),0)/8;
@@ -155,6 +166,8 @@ export class Sea {
   step(silent=false) {
     const d=this.d, s=this.sense();
     this.last=s;
+    if(this.brain.reward&&(this.hand||this.drive==='jet'||silent))
+      sample(this.brain.reward,this.plasticity.reward,null,false);
     const request=silent?null:this.brain.step(s);
     const cmd=this.cmd=request&&this.drive!=='jet'?{...request,jet:0,steer:0}:request;
     const power = this.power = Math.min(1,this.energy/.08);
@@ -186,6 +199,8 @@ export class Sea {
       for(let k=3;k<67;k++) work+=Math.abs(d.qfrc_actuator[k]*d.qvel[k])*.002;
     }
     this.mj.mj_forward(this.m,d);
+    if(this.brain.reward)sample(this.brain.reward,this.plasticity.reward,this.massCenter,
+      this.drive!=='jet'&&!this.hand&&work>1e-10);
     this.effort=work+.4*power*(cmd?.jet||0);
     this.energy=Math.max(0,this.energy-.00003-.00007*this.effort);
     this.gut=Math.max(0,this.gut-.0003);
@@ -211,15 +226,17 @@ export class Sea {
     const {t,energy,gut,curiosity,effort,meals,hand,shadow}=this;
     const d=this.d;
     return structuredClone({...(this.drive==='jet'?{}:{drive:this.drive}),...(this.plasticity?{version:2,plasticity:this.plasticity}:{version:1}),t,energy,gut,curiosity,effort,meals,hand,shadow,
+      ...(this.brain.reward?{swimReward:this.brain.reward}:{}),
       lobes:this.brain.lobes,q:[...d.qpos],v:[...d.qvel],warm:[...d.qacc_warmstart],ctrl:[...d.ctrl]});
   }
   restore(snapshot){
     if(snapshot.version!==(this.plasticity?2:1)||this.plasticity&&
       JSON.stringify(snapshot.plasticity)!==JSON.stringify(this.plasticity))throw Error('Unknown birth');
-    const {lobes,q,v,warm,ctrl,version,plasticity,...state}=structuredClone(snapshot);
+    const {lobes,q,v,warm,ctrl,version,plasticity,swimReward,...state}=structuredClone(snapshot);
     this.reset();
     this.drive=snapshot.drive??'jet';
     Object.assign(this,state);
+    if(this.brain.reward)this.brain.reward=swimReward;
     this.brain.lobes=lobes;
     const d=this.d;
     d.qpos.set(q); d.qvel.set(v); d.ctrl.set(ctrl); d.qacc_warmstart.set(warm);

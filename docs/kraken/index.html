@@ -18,7 +18,7 @@
 <main class="cc-wide">
 <p class="cc-kicker">Creature · simulated water · experimental brain</p>
 <h1 class="cc-title">The kraken</h1>
-<p class="cc-lede">The jet is off. Each arm pushes against the water as it sweeps sideways. Watch the small ring marking the centre of mass. Eight <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
+<p class="cc-lede">At birth the jet is off. Each arm pushes against the water as it sweeps sideways. Watch the small ring marking the centre of mass. Eight <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
 <div class="cc-toy">
 <div class="cc-stage"><canvas id="stage" width="900" height="740" aria-label="Eight jointed tentacles on a floating mantle. Drag an arm to pull it."></canvas></div>
 <div class="cc-side" id="play">
@@ -45,14 +45,20 @@
 <label>Curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
 </div>
 <div class="cc-row"><label for="brain">Brain at rebirth</label>
-<select id="brain" class="cc-btn"><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
+<select id="brain" class="cc-btn"><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
+<div id="swimOrgan" hidden>
+<label>Swim reward <meter id="rewardLevel" min="0" max="1" value="0"></meter></label>
+<p id="rewardReadout"></p>
+<label><input type="checkbox" id="blockReward"> Block reward receptors</label>
+<p>The gland compares two half-second moves of the whole body. Continued travel in a similar direction releases a signal that changes recently active connections. Returning to water visited in the last five seconds reduces the reward. Dragging or using the jet clears it. Blocking stops new reward updates and keeps earlier changes.</p>
+</div>
 <div id="school" hidden>
 <p>Pull a tip, then let go. Every cell learns the next sensation from its own history and the nearby lobes. Compare the next 20 ms of joint movement across all 64 hinges.</p>
 <div id="regulation" hidden>
 <p>Pull a tip and watch its lobe. Each bar shows the learning rate for the next update. A fast signal tracks recent surprise. A slower one tracks what has become usual. Both spread to adjacent lobes.</p>
 <canvas id="fluids" width="600" height="232" style="width:100%;height:auto" aria-label="Learning rate relative to the original rate for lobes one to eight"></canvas>
 <p id="chemistry"></p>
-<label><input type="checkbox" id="clamp"> Hold learning speed at 1x</label>
+<label><input type="checkbox" id="clamp"> Hold forecast learning at 1x</label>
 </div>
 <p id="accuracy"></p>
 <label><input type="checkbox" id="freeze"> Freeze learning</label>
@@ -62,7 +68,8 @@
 <p id="stats" aria-live="off"></p>
 <p>The small circles mark suckers. Dark ones are active. A meal counts when food reaches the mouth at the centre of the crown.</p>
 <div class="cc-note">The brain gets light, touch, joint motion and internal needs. It can feel strain and a passing shadow. Whether it learns to protect itself, save energy or find food is still open.</div>
-<p>Changing the swimming mode starts a fresh body. Both arm modes have more flexible joints. Switch off the paddles to remove the extra sideways water resistance. The original jet restores the old joints and funnel. The trail follows the whole animal, including the arms.</p>
+<p>Changing the swimming mode starts a fresh body. Both arm modes have more flexible joints. Switch off the paddles to remove the extra sideways water resistance. The original jet restores the old joints and funnel. Select Original under Brain to reproduce the earlier swimmer. The trail follows the whole animal, including the arms.</p>
+<p><a href="../journal/index.html#kraken-reward">The first reward trials</a> mostly changed the first few strokes. Try blocking the receptors before the first second, then compare with a fresh swim.</p>
 <p>In <a href="../journal/index.html#kraken-paddles">our empty-water test</a>, the body could swim with a travelling wave. His own strokes still mostly rock him in place.</p>
 <details><summary>Earlier swims with the jet</summary>
 <p><b>Watch the pulse.</b> Leave the arms alone after rebirth. Around the third second, the suckers darken and the jet flashes about twice a second. In <a href="../journal/index.html#kraken-pulse">one swim</a>, changing how strongly the brain felt a turn changed the tempo.</p>
