@@ -8,6 +8,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Trusted adapters own executable code. A research record cannot supply script or HTML.
 PORTS = {
     "record": {},
+    "highlife": {"seed": (11,), "speed": range(1,9), "instant": range(1,13)},
     "clock": {"cells": range(4, 17, 2), "slow": (True, False), "speed": range(1, 13)},
     "heading": {"dial": range(360), "move": range(360), "secs": range(9), "after": range(21)},
 }

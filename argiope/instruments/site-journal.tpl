@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <article class="day" id="d2026-12-17-zeta">
   <h2>@@AG:fields:h2@@</h2>
+  <p><a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">HighLife from nine cells</a> gives the brain nine separate signals. Remove one of the six neighbours, then step. Can you keep the centre empty? Try the replicator for twelve steps.</p>
   <p>Find <a href="../volume/smooth.html">When a line remembers</a> in the <a href="../argiope/index.html">expanded library</a>. Turn the feedback below one and watch the fan of readings narrow. The starting gain now lives in the page genome.</p>
   <p><a href="../argiope/index.html">Argiope</a> grows a playground and a lab from one experiment genome. Try the clock and the newborn. One extra tick changes when the spark comes home. Reversing a spring changes which way the newborn points.</p>
   <h3 id="lumen">@@AG:fields:h3@@</h3>

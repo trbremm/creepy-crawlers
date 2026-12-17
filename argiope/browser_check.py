@@ -20,7 +20,7 @@ def check(browser, width):
 
     visit("argiope/index.html")
     ink = page.locator("#weaver").evaluate("c => c.toDataURL()")
-    page.fill("#find", "delayed link")
+    page.fill("#find", "checkerboard delayed link")
     assert ink != page.locator("#weaver").evaluate("c => c.toDataURL()")
     page.fill("#find", "directed readout")
     assert page.locator("[data-terms]:visible").count() == 1
@@ -59,8 +59,36 @@ def check(browser, width):
     assert page.locator("tbody tr").count() == 5
     visit("argiope/one-description.html")
     assert page.locator("tbody tr").count() >= 2
+    visit("argiope/index.html")
+    page.fill("#find", "HighLife")
+    page.locator('[href*="play.2026-12-17-2110-highlife"]').click()
+    canvas = page.locator("#garden-board")
+    assert "come alive" in page.inner_text("#reading")
+    rect = canvas.bounding_box()
+    canvas.click(position={"x": rect["width"]*332/1060, "y": rect["height"]*360/815})
+    assert page.inner_text("#living") == "5"
+    assert "stay empty" in page.inner_text("#reading")
+    page.click("#step")
+    assert "is empty" in page.inner_text("#reading")
+    page.click("#again")
+    page.click("#step")
+    assert "is alive" in page.inner_text("#reading")
+    page.select_option("#start","copy")
+    assert page.inner_text("#living") == "12"
+    page.evaluate("() => {for(let i=0;i<12;i++) document.querySelector('#step').click()}")
+    assert page.inner_text("#living") == "24"
+    page.locator("#instant").press("Home")
+    assert page.inner_text("#number") == "1"
+    page.click("#run")
+    page.wait_for_function("Number(document.querySelector('#generation').innerText)>12")
+    page.click("#run")
+    page.get_by_role("link", name="Open the lab").click()
+    for seed, correct in [("swap",342),(11,341),(29,225),(47,340)]:
+        page.select_option("#colony",str(seed))
+        page.click("#probe")
+        assert f"512 of 512 with all links and {correct} of 512" in page.inner_text("#probe-results")
     assert not errors, errors
-    print(width, "px: heading, balance, roll, clock, evidence, search OK")
+    print(width, "px: heading, balance, roll, clock, evidence, search, HighLife and cuts OK")
     page.close()
 
 

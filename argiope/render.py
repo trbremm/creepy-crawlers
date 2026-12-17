@@ -6,9 +6,11 @@ from string import Template
 from urllib.parse import quote
 
 HOME = Path(__file__).parent
-ART = {"clock": "volume-checkerboard", "heading": "newborn-heading", "record": "argiope"}
+ART = {"highlife": "highlife", "clock": "volume-checkerboard", "heading": "newborn-heading", "record": "argiope"}
 LEGACY = {"slow-link": "volume/checkerboard.html", "first-heading": "frankenbolt/heading.html"}
-SCRIPTS = {"clock": ["argiope/clock.js"],
+BRAIN_FILES = {"argiope/highlife-"+s: "playground/highlife/"+s for s in ("frozen.js","brain.js","reader.js")}
+SCRIPTS = {"highlife": [*BRAIN_FILES,"argiope/highlife.js"],
+           "clock": ["argiope/clock.js"],
            "heading": ["frankenbolt/heading-data.js", "frankenbolt/heading-law.js", "argiope/heading.js"],
            "record": []}
 
@@ -52,12 +54,16 @@ def nav(g, style, lab):
 def playground(g, style):
     kind = g["instrument"]
     key, w, height = ("stage", 900, 600) if kind == "clock" else ("view", 1800, 1300)
+    if kind == "highlife":
+        key, w, height = "garden-board", 1060, 815
     initial = g["initial"].copy()
     if "slow" in initial:
         initial["slow"] = " checked" if initial["slow"] else ""
     controls = Template((HOME / (kind+".tpl")).read_text(encoding="utf8")).substitute(initial)
     check = '<p id="check"></p>' if kind == "clock" else ""
     caption = "Pulse replay" if kind == "clock" else "Heading model"
+    if kind == "highlife":
+        caption = "HighLife playground"
     body = f'''<main class="cc-wide">
 <p class="cc-kicker">{h(style["title"])} · {caption}</p>
 <h1 class="cc-title">{h(g["title"])}</h1>
@@ -84,6 +90,15 @@ def report(g, style, all_genes, receipt):
 <tbody>{rows}</tbody></table><p>{h(g["limits"])}</p>"""
     anatomy = f"""<h2>{h(style["parts"])}</h2><p>{" · ".join(map(h,g["parts"]))}</p>
 {mechanism}<p>{related}</p>"""
+    scripts = []
+    if g["instrument"] == "highlife":
+        scripts = [*BRAIN_FILES, "argiope/highlife-lab.js"]
+        findings += """<h2>Do the groups need each other?</h2>
+<p>Keep the reader fixed. Run every pattern once, then silence the links between groups and repeat.</p>
+<div class="cc-row"><label for="colony">Colony seed</label>
+<select id="colony" class="cc-btn"><option value="swap">11 with inferred swaps</option><option>29</option><option>11</option><option>47</option></select>
+<button type="button" class="cc-btn" id="probe">Test all 512 patterns</button></div>
+<p id="probe-results" aria-live="polite"></p>"""
     sections = findings + anatomy if style["layout"] == "evidence-first" else anatomy + findings
     return page(g["title"] + " · Lab", f'''<article class="cc-read">
 {nav(g, style, True)}
@@ -97,7 +112,7 @@ def report(g, style, all_genes, receipt):
 <ul>{evidence}</ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{h(json.dumps(receipt, ensure_ascii=False, indent=2))}</pre></details>
-</article>''')
+</article>''', scripts)
 
 
 def library(genes, style, docs, directory=""):

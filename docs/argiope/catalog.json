@@ -63,8 +63,161 @@
       "sha256": {
         "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md": "19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6",
         "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
-        "argiope/browser_check.py": "d9807fc368ed82a683b74495e876b1c9a0ab09d122cb00a732d89fca95366c8c",
+        "argiope/browser_check.py": "00fdd85bd660e6b07e08b97aa34a7aad8251c008bd631749dc16704fd8e8cc49",
         "argiope/site.py": "56e59ab2a2da234b964aa96131ed7c05c53115104e329c9a84cc373621b65ef9"
+      }
+    },
+    {
+      "genome": {
+        "title": "HighLife from nine cells",
+        "question": "Can a brain play HighLife without being told the count?",
+        "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nThe school supplied examples and the idea of trying sensor swaps. The playground uses colony 11 with the reader trained on 384 labels and 126 inferred labels. The other lab choices used all 512 labels. On the board each decision runs the frozen brain again.",
+        "try": "Press Step, then Reset. Tap a living cell to remove it and step again. For two copies, choose the replicator and step twelve times. Use arrow keys on the board to move the ring and Space to flip a cell.",
+        "observe": "Watch a ring of six wake the empty centre. Then try the replicator and see one shape become two.",
+        "prediction": "Six neighbours should bring the empty centre to life. Five should leave it empty.",
+        "control": "Run the lab with the links between groups cut. The same reader now sees different pulses.",
+        "procedure": "Run python -m playground.highlife.train, python -m playground.highlife.swaps and python -m playground.highlife.check --swaps. Omit --swaps for the fully labelled comparison.",
+        "limits": "Training happens offline. The board keeps its cells between turns. Each brain starts fresh for each decision.",
+        "status": "demonstration",
+        "version": 1,
+        "id": "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live",
+        "phase": "ship",
+        "instrument": "highlife",
+        "initial": {
+          "seed": 11,
+          "speed": 3,
+          "instant": 6
+        },
+        "source_revision": "7169d72ca5fabad8332baedae3981362202872dc",
+        "sources": [
+          "log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md",
+          "playground/highlife/brain.js",
+          "playground/highlife/bench.cjs",
+          "playground/highlife/train.py",
+          "playground/highlife/check.py",
+          "playground/highlife/evidence.json",
+          "playground/highlife/training.json",
+          "playground/highlife/swaps.py",
+          "playground/highlife/swap-evidence.json",
+          "playground/highlife/reader.js",
+          "playground/highlife/frozen.js"
+        ],
+        "related": [
+          "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade"
+        ],
+        "parts": [
+          "Nine sensors",
+          "Colony",
+          "Delayed links",
+          "Linear reader"
+        ],
+        "claims": [
+          [
+            "Three fully labelled colonies",
+            "512 of 512 each",
+            "All local arrangements"
+          ],
+          [
+            "Playground brain",
+            "512 of 512",
+            "Selected after fitting"
+          ],
+          [
+            "Between groups cut",
+            "342 of 512",
+            "Same playground reader"
+          ],
+          [
+            "Board with feedback",
+            "200 exact generations",
+            "One 16 by 16 starting board"
+          ],
+          [
+            "Fresh process",
+            "Identical replay",
+            "Same start"
+          ]
+        ]
+      },
+      "play": "argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html",
+      "lab": "argiope/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html",
+      "sha256": {
+        "log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md": "e79cd243c98fbb501ec9f58eca3b3c347c502c629a6d2f10849d1298574f92d7",
+        "playground/highlife/brain.js": "e1365ed8033958fb8c8f4c621758f1c73cfd2b9212617ef5339ab041d3db7ee7",
+        "playground/highlife/bench.cjs": "3a34993fe8a6d01cd84f2e47f02865e7a6ad82a2c5d18b5b9f0706ed3cdc587c",
+        "playground/highlife/train.py": "4fe92e1c9e9cc113bcf23d33e4ae10e384ff0be72983fac1aff29d53c8ec447b",
+        "playground/highlife/check.py": "5324d842f49c386917da6b19a7e9d5a1802dea5ed7031b9934c99ca70ad84a29",
+        "playground/highlife/evidence.json": "56163cee761c2e40b4b322d41ac351a18f5a58344004f784798b089f5240bbca",
+        "playground/highlife/training.json": "965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416",
+        "playground/highlife/swaps.py": "f7c71f4d45f22387e079a04ba297ea977db4ab5f71e5fad1ae4de856ca97c3ff",
+        "playground/highlife/swap-evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7",
+        "playground/highlife/reader.js": "9c9143105be2825d034b81c42071e41d22cc6cd341a37f17b3330c03ff95213a",
+        "playground/highlife/frozen.js": "d18fab89e5edadd8286c96db0dc2054163f4936c84d08f9ff4c1830b69b1b7f3",
+        "docs/argiope/highlife-lab.js": "3d6a27415b23f99b1c66abd3f1cf7253c5fd2f24866950a3df907f5545e7c820",
+        "docs/argiope/highlife.js": "0b67ee41b200bb5f4e9da13ab5654c525d09fb3d4e6df2c08c60e1e53be5aa5b"
+      }
+    },
+    {
+      "genome": {
+        "title": "Which sensors can trade places?",
+        "question": "Can examples reveal which parts of a pattern matter?",
+        "mechanism": "The school checks each pair of input positions against 384 labelled examples. It accepts a swap after at least sixteen matched pairs agree with no exceptions. It then uses those swaps to label more arrangements. Only the colony and its fitted reader run during play.",
+        "try": "In the playground, trade a living neighbour for an empty one while leaving the centre alone. Now trade one for the centre.",
+        "observe": "The marked cell has a special role. The school found the other eight could trade places.",
+        "prediction": "The eight outer squares should be interchangeable. Trading one for the centre should sometimes change the answer.",
+        "control": "Train the same reader on the same examples without adding any inferred labels.",
+        "procedure": "Run python -m playground.highlife.swaps. The first split was used for development. The next five each withhold 128 labels. The three colonies share the same splits.",
+        "limits": "Swaps supplied 638 of 640 withheld labels across the five fresh splits. The one remaining error was an empty patch. These are repeated decisions on one rule.",
+        "status": "lead",
+        "version": 1,
+        "id": "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "7169d72ca5fabad8332baedae3981362202872dc",
+        "sources": [
+          "log/2026-12-17/2113-can-highlife-infer-which-sensors-can-trade.md",
+          "playground/highlife/swaps.py",
+          "playground/highlife/swaps.json",
+          "playground/highlife/train.py",
+          "playground/highlife/training.json",
+          "playground/highlife/swap-evidence.json"
+        ],
+        "related": [
+          "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live"
+        ],
+        "parts": [
+          "Paired examples",
+          "Sensor swaps",
+          "Reader"
+        ],
+        "claims": [
+          [
+            "Exchanges accepted",
+            "28 of 36",
+            "All six splits"
+          ],
+          [
+            "Direct training",
+            "835 misses",
+            "1,920 decisions across five fresh splits"
+          ],
+          [
+            "With inferred examples",
+            "One miss",
+            "Same decisions"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.html",
+      "lab": "argiope/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.html",
+      "sha256": {
+        "log/2026-12-17/2113-can-highlife-infer-which-sensors-can-trade.md": "dc146db70474bf74f1dce13685b09b1be470af8794c4ba03cb03a50aff711d0a",
+        "playground/highlife/swaps.py": "f7c71f4d45f22387e079a04ba297ea977db4ab5f71e5fad1ae4de856ca97c3ff",
+        "playground/highlife/swaps.json": "e62bd8e2e36bdc889952366fff46df01ec95a11c71e2e5ce4a1b304ac311fa3f",
+        "playground/highlife/train.py": "4fe92e1c9e9cc113bcf23d33e4ae10e384ff0be72983fac1aff29d53c8ec447b",
+        "playground/highlife/training.json": "965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416",
+        "playground/highlife/swap-evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
       }
     },
     {
@@ -198,7 +351,7 @@
       "play": "argiope/one-description.html",
       "lab": "argiope/one-description.html",
       "sha256": {
-        "argiope/browser_check.py": "d9807fc368ed82a683b74495e876b1c9a0ab09d122cb00a732d89fca95366c8c",
+        "argiope/browser_check.py": "00fdd85bd660e6b07e08b97aa34a7aad8251c008bd631749dc16704fd8e8cc49",
         "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
         "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md": "9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674"
       }
@@ -4130,8 +4283,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "e9a479e9ed1af9aff2fc248e7772ed21e0839f136dab24409c0e2bfc86269a9d",
-      "instrument_sha256": "762593f36913c31ba1f2348ebcd87bfa572f75fa90e2e4b0c9b4e42d4d6d593c",
-      "output_sha256": "928d95cfb2eeae04f78a329a755172627b5d5dc64113125f7ef29e30b8f17434"
+      "instrument_sha256": "72e3ea69612dae7d2d4ae444783f389788684fed6f971b6f405355a8a5aff30e",
+      "output_sha256": "3d8bf0fe0e0a189d257c04899d4b26e4830b15c389703f7b24cfedba8b48fa5a"
     },
     {
       "id": "site-choosing",
@@ -5826,7 +5979,7 @@
       },
       "genome_sha256": "c5eaa1f298d339c87b9e7bf95647340b634bdb93ac29da25b707d875f03fcf9a",
       "instrument_sha256": "7c6cf4c8adbf4dfd260c00f29df2461bf0975673150a334412315c88f82fdc14",
-      "output_sha256": "e8dd43cb8f82ea019eb8ccdb5605c6205bc0da61448ec1da9da9ad77e5bcc91b"
+      "output_sha256": "93b49b1dc26baa4b3a8e97bd6740a626408009a162f05c6e3b200711fdaa3861"
     },
     {
       "id": "site-material-local-arms",

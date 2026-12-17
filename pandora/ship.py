@@ -61,14 +61,25 @@ def deliver(root=ROOT):
     catalogue = []
     for key, g in genes.items():
         toy, lab = render.paths(g)
-        deps = [*g["sources"], *("docs/"+s for s in render.SCRIPTS[g["instrument"]])]
+        deps = list(g["sources"])
+        if g["instrument"] == "highlife":
+            deps.append("docs/argiope/highlife-lab.js")
+        for script in render.SCRIPTS[g["instrument"]]:
+            source = render.BRAIN_FILES.get(script, "docs/"+script)
+            deps.append(source)
+            if script in render.BRAIN_FILES:
+                files[script] = (root/source).read_text(encoding="utf8")
         receipt = dict(genome=g, play=toy, lab=lab, sha256={s:digest(root/s) for s in deps})
         catalogue.append(receipt)
         if toy != lab:
             if key in render.LEGACY:
                 pages[toy].update(title=g["title"], question=g["question"], blurb=g["observe"])
             else:
-                add(toy, g["title"], rank="sub", parent="argiope/")
+                if g["instrument"] == "highlife":
+                    add(toy, g["title"], rank="feature", level="volume", question=g["question"],
+                        card="style/cards/highlife.svg", blurb=g["observe"])
+                else:
+                    add(toy, g["title"], rank="sub", parent="argiope/")
             files[toy] = render.playground(g, style)
         add(lab, g["title"]+" · Lab", rank="sub", parent="argiope/" if toy == lab else toy)
         files[lab] = render.report(g, style, genes, receipt)

@@ -18,7 +18,7 @@ MEASUREMENTS = {
 
 
 def target(path):
-    require(isinstance(path, str) and re.fullmatch(r'(?:[\w-]+/)*(?:[\w-]+\.html)?', path),
+    require(isinstance(path, str) and re.fullmatch(r'(?:[\w-]+/)*(?:[\w-]+(?:\.[\w-]+)*\.html)?', path),
             f'invalid route {path}')
     return path if path.endswith('.html') else path + 'index.html'
 
