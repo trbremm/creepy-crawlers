@@ -63,6 +63,11 @@ def inventory():
     from pathlib import Path
     from .routes import FRANKENBOLT, LAB, files
     owned = {path for row in rows.values() for path in row["files"]}
+    # Offline Chorus comparisons accompany the grow routes, without a new route.
+    rows["field_studies"]["files"].extend(
+        "pandora/chorus_" + name + ".py" for name in (
+            "echo", "irregular", "irregular_report", "outer", "pulse_axis",
+            "return", "rhythm", "rhythm_report"))
     for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon")):
         rows[card]["files"] += [path for path in files(Path(__file__).resolve().parents[1]).get(kind, [])
                                 if path not in owned]
