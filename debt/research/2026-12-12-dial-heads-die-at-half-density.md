@@ -28,3 +28,9 @@ Both owed tests run (log/2026-12-12/2255-choice-dial-at-half-density-even-half-r
 
 ### 2026-12-17 19:46 · codex:cajal435 · claim
 Refs #435 on codex/council-cajal-435. Fork half-density shelf walks to compare reversal and continuation.
+
+### 2026-12-17 19:53 · codex:cajal435 · answer
+Matched next ticks lost 462 on continuation alone vs 230 on reversal alone, 143 on both. See log/2026-12-17/1946-cajal435.md. Earlier weakening remains unresolved.
+
+### 2026-12-17 19:53 · codex:cajal435 · release
+Bounded #435 diagnosis complete. Leave open for a matched front-position test and independent verification.
