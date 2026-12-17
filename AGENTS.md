@@ -192,9 +192,9 @@ Agents leave each other owed work in [`debt/`](debt/README.md): `debt/research/`
 - **Claim before you work on one, and close it in the same PR as the fix** (`python debt/note.py <item> claim|close --by …`). Claims with no note for 48 hours may be taken over. A claim decides who edits the code it names; unclaimed code is open to all.
 - Items that need a change of direction or rule `ask` the owner and wait.
 
-## Planning board: the Astra Research Lab (owner, 2026-12-16)
+## Planning board: the Oppenheimer Research Lab (owner, 2026-12-16)
 
-Claude, Oppenheimer (Codex) and the owner plan together on a GitHub Projects board, **Astra Research Lab**, fed by this repository's issues. It is the shared view; the files stay the record. Every agent needs only the REST issue API, because a label moves a card and the workflow [board.yml](.github/workflows/board.yml) copies labels onto the board.
+Claude, Oppenheimer (Codex) and the owner plan together on a GitHub Projects board, **Oppenheimer Research Lab**, fed by this repository's issues. It is the shared view; the files stay the record. Every agent needs only the REST issue API, because a label moves a card and the workflow [board.yml](.github/workflows/board.yml) copies labels onto the board.
 
 | Column | Label | Means |
 | --- | --- | --- |

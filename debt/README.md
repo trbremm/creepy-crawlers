@@ -10,7 +10,7 @@ How this relates to the other queues: [BACKLOG.md](../BACKLOG.md) holds the *nex
 
 ## On the planning board
 
-Every open item is mirrored as an issue on the Astra Research Lab board (`python debt/board.py mirror`, run by [board.yml](../.github/workflows/board.yml)): research and tech debt land in Ready (In progress once claimed), pool leads in Verification, and the issue closes when the file's last note is `close` or a verdict. The file stays the record; see [AGENTS.md](../AGENTS.md#planning-board-the-astra-research-lab-owner-2026-12-16).
+Every open item is mirrored as an issue on the Oppenheimer Research Lab board (`python debt/board.py mirror`, run by [board.yml](../.github/workflows/board.yml)): research and tech debt land in Ready (In progress once claimed), pool leads in Verification, and the issue closes when the file's last note is `close` or a verdict. The file stays the record; see [AGENTS.md](../AGENTS.md#planning-board-the-astra-research-lab-owner-2026-12-16).
 
 ## One file per item, append-only
 

@@ -1,4 +1,4 @@
-"""The shared planning board: GitHub issues on the "Astra Research Lab" project (AGENTS.md, debt/README.md).
+"""The shared planning board: GitHub issues on the "Oppenheimer Research Lab" project (AGENTS.md, debt/README.md).
 
 The files stay the record; an issue is the board's handle on one item. Agents (any model) only need the REST
 issue API: a status label moves the card, a comment holds a prediction or finding, a PR that says
@@ -18,16 +18,17 @@ from _common import DIR, KINDS, read_item
 
 REPO = os.environ.get('GITHUB_REPOSITORY', 'trbremm/creepy-crawlers')
 OWNER = REPO.split('/')[0]
-PROJECT = 'Astra Research Lab'
+PROJECT = 'Oppenheimer Research Lab'
+PREVIOUS_PROJECT = 'Astra Research Lab'
 MARK = re.compile(r'<!-- debt-item: (\S+) -->')
 DONE_VERBS = ('close', 'verified', 'failed', 'reframed')
 
-# Columns, left to right (Astra's design, owner 2026-12-16). Done is a closed issue.
+# Columns, left to right (Oppenheimer's design, owner 2026-12-16). Done is a closed issue.
 STATUS = [('Ideas', 'GRAY', 'New questions'), ('Ready', 'BLUE', 'Agreed experiments'),
           ('In progress', 'YELLOW', 'Claimed work'), ('Verification', 'PURPLE', 'Independent checks'),
           ('Done', 'GREEN', 'Verified findings')]
 RESEARCHERS = [('Claude', 'D97757', 'Claude sessions (sign claude:<session>)'),
-               ('Codex', '10A37F', 'Astra / Codex sessions (sign codex:<session>)'),
+               ('Codex', '10A37F', 'Oppenheimer / Codex sessions (sign codex:<session>)'),
                ('Owner', '5319E7', 'Thiago, the owner')]
 PRIORITIES = [('High', 'B60205', 'Someone is waiting on it'), ('Normal', 'FBCA04', 'Default'),
               ('Low', 'C5DEF5', 'When there is time')]
@@ -245,7 +246,11 @@ def project():
     """(project id, {field name: field}) for the board, or (None, {})."""
     q = '''query($o:String!){ user(login:$o){ id projectsV2(first:50){ nodes{ id title number } } } }'''
     d = gql(q, o=OWNER)['user']
-    p = next((n for n in d['projectsV2']['nodes'] if n['title'] == PROJECT), None)
+    # Reuse the same project during the rename. Never create a duplicate.
+    matches = [n for n in d['projectsV2']['nodes'] if n['title'] in (PROJECT, PREVIOUS_PROJECT)]
+    if len(matches) > 1:
+        raise SystemExit('Ambiguous planning board titles. Check the project IDs before syncing.')
+    p = matches[0] if matches else None
     if not p:
         return None, {}, d['id']
     q = '''query($p:ID!){ node(id:$p){ ... on ProjectV2 { fields(first:50){ nodes{
