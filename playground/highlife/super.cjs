@@ -110,19 +110,22 @@ function nest(word) {
   }
   return frames;
 }
-const checks=scan();
-const closure=windows();
-const pair=draw([0,4]), moved=draw([0]);
-for(const p of draw([4])) moved.add(p+1);
-const target=draw([-2,6]);
-const displaced=evolve(moved,12,brain.predict);
-const controls={
-  displacedPopulation:displaced.size,
-  aligned:difference(evolve(pair,12,brain.predict),target),
-  displaced:difference(displaced,target),
-  cutFirstTick:difference(step(pair,b=>brain.predict(b,true)),step(pair,ref)),
-  cutBlank:brain.predict(Array(9).fill(0),true)
-};
-const word=process.argv[2]??'1101';
-console.log(JSON.stringify({checks,closure,controls,word,frames:experiment(word),nested:nest(word)},null,2));
-assert.equal(closure.wrong,0);
+module.exports={brain,xy,offsets,draw,evolve,scan,difference};
+if(require.main===module) {
+  const checks=scan();
+  const closure=windows();
+  const pair=draw([0,4]), moved=draw([0]);
+  for(const p of draw([4])) moved.add(p+1);
+  const target=draw([-2,6]);
+  const displaced=evolve(moved,12,brain.predict);
+  const controls={
+    displacedPopulation:displaced.size,
+    aligned:difference(evolve(pair,12,brain.predict),target),
+    displaced:difference(displaced,target),
+    cutFirstTick:difference(step(pair,b=>brain.predict(b,true)),step(pair,ref)),
+    cutBlank:brain.predict(Array(9).fill(0),true)
+  };
+  const word=process.argv[2]??'1101';
+  console.log(JSON.stringify({checks,closure,controls,word,frames:experiment(word),nested:nest(word)},null,2));
+  assert.equal(closure.wrong,0);
+}
