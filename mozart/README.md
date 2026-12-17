@@ -1,5 +1,18 @@
 # Mozart
 
+## Can neighbors learn to hear different relationships?
+
+    python -m mozart neighbors --out scratch
+    python -m pandora.neighbor_starts scratch/starts.json
+    python -m unittest mozart.test_neighbors
+    python mozart/neighbors/report.py
+
+Compare your outputs with the [archived measurements](neighbors)
+that the report reads. Each receiver hears all three rings. Try
+changing the faster run length from 4 to 8 in schedule in
+pandora/mozart_neighbors.py. Check the weaker of the two answers
+against cut and shuffled contacts. [Protocol](../log/2026-12-17/1627-mozart-neighbors.md).
+
 ## Can the same experiences grow two different questions?
 
     python -m mozart angles --out scratch

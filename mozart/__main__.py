@@ -10,6 +10,9 @@ from . import inspect
 def main():
     parser = argparse.ArgumentParser(description="Mozart | inspect rhythms in simulated tissue")
     sub = parser.add_subparsers(dest="action", required=True)
+    neighbors = sub.add_parser("neighbors", help="test learned lateral subtraction")
+    neighbors.add_argument("--out", type=Path, required=True)
+    neighbors.add_argument("--seeds", nargs="+", type=int, default=list(range(261,267)))
     angles = sub.add_parser("angles", help="grow a projection from neighboring chords")
     angles.add_argument("--out", type=Path, required=True)
     angles.add_argument("--seeds", nargs="+", type=int, default=list(range(251,257)))
@@ -43,6 +46,9 @@ def main():
     rings.add_argument("--out", type=Path, required=True)
     rings.add_argument("--traces", action="store_true", help="also save one CSV per pairing")
     args = parser.parse_args()
+    if args.action == "neighbors":
+        from pandora.mozart_neighbors import main as neighbors_main
+        return neighbors_main(args.out, args.seeds)
     if args.action == "angles":
         from pandora.mozart_angles import main as angles_main
         return angles_main(args.out, args.seeds)
