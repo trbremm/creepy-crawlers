@@ -89,7 +89,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L147** A cost moves a choice only through a sense of its cause, and is learned right only if that cause is sensed: a pillbug learning costs from its tiredness blamed start-up and slope on the floor (hills 0/18) until it felt tilt. **Do:** measure a card's costs; put lethal ones in the genome. ([log](log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md)) · fires on: `pillbug/*` `energy/*` `autobrain/gaits.py`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
-- **L231** A body can read its own port's sign: the kraken's card leaves the funnel sign blank; its statocyst read it at birth on plain and mirrored builds (30/30 each, 2.17 vs 2.13 shrimp/day); a typed sign starved the mirror (0.07). **Do:** keep body-decided signs out of genomes; give newborns a sense of their own effect. ([log](log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md)) · fires on: `kraken/*`
+- **L231** Test [sign][krs], [pull][kra], [phase][krh], [mass][krm]. Split [readout][kre] from field. Test [ticks][krt], [replies][krl] and [later cycles][krp]. Compare [both to baseline][krr]. Check [double pulses][krn]. Split [reset from replay][kro]. Test [paired taps](log/2026-12-17/0844-kraken-two-tips.md). [Match RMS per layout](log/2026-12-17/1139-kraken-match.md). · fires on: `kraken/*` `docs/kraken/*`
 
 ## Evidence and verification
 
@@ -199,3 +199,15 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [omit166]: log/2026-12-14/0416-when-the-library-agrees-on-a-wrong-answer.md
 [quorum165]: log/2026-12-14/0404-reset-lessons-for-a-silent-quorum.md
 [relay153]: log/2026-12-14/0250-how-much-history-does-a-relay-reader-need.md
+
+[krt]: log/2026-12-17/0323-kraken-touch.md
+[krm]: log/2026-12-17/0122-kraken-stroke.md
+[krl]: log/2026-12-17/0431-kraken-lateral.md
+[krh]: log/2026-12-17/0112-kraken-pulse.md
+[krp]: log/2026-12-17/0534-kraken-phase.md
+[kre]: log/2026-12-17/0226-kraken-effort.md
+[krr]: log/2026-12-17/0629-kraken-return.md
+[kra]: log/2026-12-17/0057-kraken-moving-arms.md
+[krn]: log/2026-12-17/0807-kraken-nudge.md
+[kro]: log/2026-12-17/0816-kraken-relative-phase.md
+[krs]: log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md
