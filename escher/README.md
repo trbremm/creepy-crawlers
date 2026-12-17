@@ -243,3 +243,19 @@ adapter](davinci_rig.js) translates the fish plan. The browser uses
 `studio(...).useRig(DrawingRig.grow(card,drawingForms))`.
 Run `python -m pandora.escher_rig` to regenerate the bundled cards,
 test both paths and export the studies. See [measurements and dependencies](../log/2026-12-17/2249-escher-general.md).
+
+### Shaped outlines
+
+[Moon moth](../docs/escher/index.html#moth) · [Fish](../docs/escher/index.html#fish) · [Barbell](../docs/escher/index.html#barbell)
+
+Pause and move the shape slider. It adjusts the wing margins and eyespots,
+the fork and scale arcs, or the bevels. The slider is a drawing control
+outside the joint DNA. Local form names in the editor include fore_l,
+fore_r, hind_l, hind_r, thorax, gill, scute, fork, grip and sleeve.
+The older form names still work. In docs/escher/contours.js each path
+vertex gives x, y, optional signed bend and optional mark kind. A closed
+path uses the first vertex's bend on the return edge.
+
+Rebuild the four frozen pen performances with
+`python -m pandora.escher_contours`, then run `python -m escher.study_contours`.
+See [the measurements](../log/2026-12-17/2302-escher-contours.md).

@@ -116,14 +116,36 @@ function studio(canvas,assets) {
       g.restore();
       g.lineCap='round';
       g.strokeStyle=ink;
+      // Stroke new profiles in the part's rotating frame without stretching the nib.
+      const kx=loop.profile?sx:1, ky=loop.profile?sy:1;
+      g.save();
+      if(loop.profile) g.scale(1/kx,1/ky);
       for(let i=1;i<pts.length;i++) {
         const [x,y]=pts[i-1],[u,v]=pts[i];
         const normal=angle+Math.atan2(-(u-x)*sx,(v-y)*sy)+(sy<0?Math.PI:0);
         const value=interpolate(ring,16+normal*16/tau);
-        g.lineWidth=cut==='weight'?1.1:.42+interpolate(weights,value)*.15;
-        g.beginPath(); g.moveTo(x,y); g.lineTo(u,v); g.stroke();
+        const weight=cut==='weight'?1.1:.42+interpolate(weights,value)*.15;
+        g.lineWidth=weight;
+        g.beginPath(); g.moveTo(x*kx,y*ky); g.lineTo(u*kx,v*ky); g.stroke();
       }
-      if(cut!=='detail') escher(g,details,null,'pen');
+      g.restore();
+      if(cut!=='detail') {
+        if(!loop.profile) escher(g,details,null,'pen');
+        else {
+          g.save();
+          if(name!=='thorax') g.clip(path);
+          for(const detail of details) {
+            if(detail.paint) {
+              g.beginPath();
+              detail.points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+              g.fillStyle=detail.paint==='ink'?ink:detail.paint==='paper'?'#ffedc8':Pyro.tint(detail.paint,.86);
+              g.fill();
+            }
+            escher(g,[detail],null,'pen');
+          }
+          g.restore();
+        }
+      }
     }
 
     function creature(index) {

@@ -1,14 +1,33 @@
 const byId=id=>document.getElementById(id);
-const paper=byId('paper'), art=studio(paper,apprentice), state=art.settings;
+const liveAssets={...apprentice,strokes:{...apprentice.strokes},radii:{...apprentice.radii}};
+const liveForms={...drawingForms}, liveCards=structuredClone(drawingCards);
+function contours() {
+  const forms=composeContours(+byId('curve').value);
+  for(const [name,{strokes,radius}] of Object.entries(forms)) {
+    liveForms[name]=name;
+    liveAssets.strokes[name]=strokes;
+    liveAssets.radii[name]=radius;
+  }
+}
+contours();
+liveCards.moth=makeMoth();
+for(const card of [liveCards.fish,liveCards.barbell]) for(const part of card.parts)
+  part.form=({fin:'fork',head:'gill',spine:'scute',shaft:'grip',weight:'sleeve'})[part.role]||part.form;
+const paper=byId('paper'), art=studio(paper,liveAssets), state=art.settings;
+byId('curve').oninput=()=>{contours();redraw();};
 const ctx=paper.getContext('2d');
 let running=!matchMedia('(prefers-reduced-motion: reduce)').matches, last=0;
 const subject=byId('subject');
 const initialHint=byId('hint').textContent;
-const rigs=Object.fromEntries(Object.entries(drawingCards).map(([key,dna])=>
-  [key,DrawingRig.grow(dna,drawingForms)]));
+const rigs=Object.fromEntries(Object.entries(liveCards).map(([key,dna])=>
+  [key,DrawingRig.grow(dna,liveForms)]));
 function changeSubject() {
   const insect=subject.value==='insect',rig=rigs[subject.value], dna=rig?.save();
   const rod=subject.value==='barbell', custom=subject.value==='custom';
+  const moth=subject.value==='moth';
+  byId('curveRow').hidden=insect;
+  byId('curveRow').querySelector('label').textContent=rod?'Bevel':moth?'Scallops':custom?'Contour':'Tail fork';
+  byId('bend').parentElement.querySelector('label').textContent=moth?'Wing tilt':'Spine bend';
   const driven=dna?.drive.some(v=>v!==0);
   const locks=dna?.joints.filter(j=>j.kind==='lock' && j.between[0]===dna.root) || [];
   byId('releaseRow').hidden=!driven || !locks.length;
@@ -28,7 +47,7 @@ function changeSubject() {
   byId('travel').value=0;
   state.time=0;
   art.useRig(insect?null:rigs[subject.value]);
-  byId('hint').textContent=insect?initialHint:custom?'Show the joints to check your drawing. Each orange dot marks a hinge or a released joint.':rod?
+  byId('hint').textContent=insect?initialHint:moth?'Pause and slide Scallops to change the edges. Follow the eyespots as the two pairs of wings move on separate hinges.':custom?'Show the joints to check your drawing. Each orange dot marks a hinge or a released joint.':rod?
     'Choose a weight to release. Drag the turn slider to scrub the motion. Show the joints to see the gap open.':
     'Show the joints and bend the spine. The tail fin turns around the last orange joint. Pale joints hold the eyes in place.';
   redraw();
@@ -37,7 +56,7 @@ subject.onchange=changeSubject;
 byId('apply').onclick=()=>{
   let next;
   try {
-    next=DrawingRig.grow(JSON.parse(byId('gene').value),drawingForms);
+    next=DrawingRig.grow(JSON.parse(byId('gene').value),liveForms);
   } catch {
     byId('message').textContent='Check the JSON, forms and joint anchors. The current drawing is unchanged.';
     return;
@@ -113,6 +132,6 @@ byId('pair').onclick=()=>{
   redraw();
 };
 byId('crowd').onclick=()=>{art.reset(180,42);redraw();};
-if(location.hash==='#fish'||location.hash==='#barbell') subject.value=location.hash.slice(1);
+if(location.hash==='#moth'||location.hash==='#fish'||location.hash==='#barbell') subject.value=location.hash.slice(1);
 changeSubject();
 requestAnimationFrame(tick);

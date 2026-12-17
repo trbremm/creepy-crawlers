@@ -21,13 +21,14 @@
 <main class="cc-wide">
 <p class="cc-kicker">Drawing school · Escher and DaVinci</p>
 <h1 class="cc-title">Where does the shadow go?</h1>
-<p class="cc-lede">Move the sun. Bend a fish’s tail or release a weight from its shaft. Watch which parts travel together.</p>
+<p class="cc-lede">Drag the sun across a moth’s wings. Change their scalloped edges, bend a fish’s tail or release a weight from its shaft.</p>
 <div class="cc-toy">
 <div class="cc-stage"><canvas id="paper" width="1200" height="780" aria-label="Jointed creature drawn in ink. Drag to move the light or use the Sun slider."></canvas></div>
 <div class="cc-side">
 <div class="cc-controls">
 <div class="cc-row"><label for="subject">Drawing</label>
-<select id="subject"><option value="insect">Winged creature</option><option value="fish">Jointed fish</option><option value="barbell">Barbell</option></select></div>
+<select id="subject"><option value="insect">Winged creature</option><option value="moth">Moon moth</option><option value="fish">Jointed fish</option><option value="barbell">Barbell</option></select></div>
+<div class="cc-row" id="curveRow"><label for="curve">Wing scallops</label><input id="curve" type="range" min="0" max="1" step=".01" value=".65"></div>
 <div class="cc-row" id="releaseRow" hidden><label for="release">Release</label>
 <select id="release"><option value="">Neither weight</option><option value="left">Left weight</option><option value="right">Right weight</option></select></div>
 <div class="cc-row" id="travelRow" hidden><label for="travel">Turn the rod</label><input id="travel" type="range" min="0" max="1.5" step=".01" value="0"></div>
@@ -44,7 +45,7 @@
 <p id="hint">Pause, bend the spine and slide the wings toward the tail. Each wing travels with its joint. The light stays where you left it.</p>
 <p>Add a friend, then push it into the distance. The drawing measures the gap between the two silhouettes. On the next frame Escher can shift them apart or draw them closer.</p>
 <details class="cc-more-text" id="editor" hidden><summary>Edit the drawing DNA</summary>
-<p>Try changing a part’s material from <code>solid</code> to <code>thin</code>. Apply the change and watch the same joint move with a lighter texture. Edits stay on this page until you reload.</p>
+<p>Try a form such as <code>gill</code>, <code>scute</code>, <code>fork</code>, <code>grip</code> or <code>sleeve</code>. Change a part’s material from <code>solid</code> to <code>thin</code>. Apply the change and watch the same joint move with a lighter texture. Edits stay on this page until you reload.</p>
 <textarea id="gene" rows="10" spellcheck="false" aria-label="Drawing DNA as JSON"></textarea>
 <button id="apply" type="button" class="cc-btn">Apply DNA</button>
 <output id="message" role="status"></output></details>
@@ -56,6 +57,8 @@
 <script src="pupil.js"></script>
 <script src="engine.js"></script>
 <script src="rigs.js"></script>
+<script src="marks.js"></script>
+<script src="contours.js"></script>
 <script src="play.js"></script>
 <script src="../style/pin.js" data-pin=".cc-stage"></script>
 </body></html>
