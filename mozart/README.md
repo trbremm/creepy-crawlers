@@ -1,5 +1,18 @@
 # Mozart
 
+## Can the same experiences grow two different questions?
+
+    python -m mozart angles --out scratch
+    python -m pandora.angle_runs scratch/runs.json
+    python mozart/angles/report.py
+
+The report reads the archived [measurements](angles). Compare your
+two JSON files to those in that folder. Each world changes only the
+order of the same training chords. Change the run length from eight
+to two in pandora/angle_runs.py to see how quickly the clue vanishes.
+The [protocol](../log/2026-12-17/1616-mozart-angles.md) separates
+regional learning from local updates and tests a later touch.
+
 ## Can a receiver learn to use its own delayed activity?
 
     python -m mozart feedback --out self
