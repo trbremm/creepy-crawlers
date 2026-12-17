@@ -1,0 +1,62 @@
+{
+  "slug": "lab-chorus-levels",
+  "kind": "lab",
+  "level": "method",
+  "card": "volume-chorus",
+  "title": "Does one volume hold several levels at once?",
+  "date": "2026-12-17",
+  "source": "levels.json",
+  "notes": "README.md",
+  "blurb": "Follow the mean of “total” as you change “levels”. Explore 60 recorded observations.",
+  "journal": "Move the marker along the levels axis. Read the mean at each position. Switch groups to compare readings at the same position.",
+  "method": "Stems run from zero to the mean. Beads show individual readings with a ring around their mean. The scale stays fixed across groups for each measure. Positions are equally spaced. Gaps mean no recorded value. Each line represents one arm. The plotted fields are total, drive_std, total_ticks.",
+  "limit": "Recorded observations only. Each matching row has equal weight. Moving the marker does not run the experiment again.",
+  "controls": [
+    {
+      "id": "column",
+      "label": "Levels",
+      "min": 1,
+      "initial": 1,
+      "max": 4,
+      "captions": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "group",
+      "label": "Arm",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "captions": [
+        "levels",
+        "equal",
+        "slow only",
+        "nested",
+        "scramble"
+      ]
+    },
+    {
+      "id": "metric",
+      "label": "Measure",
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "captions": [
+        "total",
+        "drive std",
+        "total ticks"
+      ]
+    }
+  ],
+  "try": "Move the marker along the levels axis. Read the mean at each position. Switch groups to compare readings at the same position."
+}

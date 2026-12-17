@@ -58,11 +58,63 @@ def payload(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
 
 
-def generate(folder):
+def develop(folder, grow, source):
+    from mendel import toy as genome
+    from .hive import consult
+    path = folder / "toy.genome.json"
+    products = [folder / "toy.json", folder / "toy.js"]
+    if any(p.is_symlink() for p in (path, *products)):
+        raise ValueError("Refusing redirected genome outputs")
+    notes = read(public_file(folder, "README.md", ".md"))
+    if grow:
+        if not path.exists() and any(p.exists() for p in products):
+            raise ValueError("Preserve the hand-authored recipe and renderer in this folder")
+        previous = json.loads(read(path)) if path.exists() else {}
+        source = source or previous.get("source")
+        if not source:
+            matches = []
+            for candidate in sorted(folder.glob("*.json")):
+                if candidate.name in ("toy.json", "toy.genome.json", "request.json"):
+                    continue
+                try:
+                    raw = read(public_file(folder, candidate.name, ".json"))
+                    genome.choices(genome.table(json.loads(raw)))
+                except ValueError:
+                    continue
+                matches.append(candidate.name)
+            if len(matches) != 1:
+                raise ValueError(f"Choose one public table with --source. Matches: {matches}")
+            source = matches[0]
+        if source in ("toy.json", "toy.genome.json") or Path(source).name != source:
+            raise ValueError("Choose a research JSON filename")
+        raw = read(public_file(folder, source, ".json"))
+        options = genome.choices(genome.table(json.loads(raw)))
+        name = re.sub("[^a-z0-9]+", "-", folder.name.lower()).strip("-")
+        genes = dict(version=genome.VERSION, source=source,
+                     slug=previous.get("slug", "lab-" + name),
+                     date=previous.get("date", date.today().isoformat()),
+                     inputs=[genome.digest(raw), genome.digest(notes)],
+                     **genome.select(options, notes, consult))
+    else:
+        genes = json.loads(read(path))
+        raw = read(public_file(folder, genes["source"], ".json"))
+    spec, renderer, data = genome.express(genes, raw, notes)
+    def dump(obj):
+        return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+    outputs = {path: dump(genes), products[0]: dump(spec), products[1]: renderer}
+    return spec, renderer, data, outputs
+
+
+def generate(folder, *, grow=False, source=None):
     folder = Path(folder).resolve()
     relative = folder.relative_to(ROOT).as_posix()
-    recipe = public_file(folder, "toy.json", ".json")
-    spec = json.loads(read(recipe))
+    outputs = {}
+    if grow or (folder / "toy.genome.json").exists():
+        spec, renderer, data, outputs = develop(folder, grow, source)
+    else:
+        spec = json.loads(read(public_file(folder, "toy.json", ".json")))
+        renderer = read(public_file(folder, "toy.js", ".js"))
+        data = json.loads(read(public_file(folder, spec["source"], ".json")))
     key = slug(spec["slug"])
     card = slug(spec["card"])
     if spec["level"] not in ("creatures", "volume", "parts", "method"):
@@ -72,8 +124,6 @@ def generate(folder):
     day = date.fromisoformat(spec["date"])
     source = public_file(folder, spec["source"], ".json")
     notes = public_file(folder, spec["notes"], ".md")
-    renderer = public_file(folder, "toy.js", ".js")
-    data = json.loads(read(source))
     fields = {}
     for name in ("title", "blurb", "try", "method", "limit", "journal"):
         if not spec[name].strip():
@@ -83,6 +133,11 @@ def generate(folder):
     fields["data"] = payload(dict(controls=controls(spec["controls"]), data=data))
     def link(path):
         return "https://github.com/trbremm/creepy-crawlers/blob/main/" + quote(path.relative_to(ROOT).as_posix())
+    fields["recorded"] = " data-recorded" if spec["kind"] == "lab" else ""
+    fields["genome"] = ""
+    if outputs:
+        url = link(folder / "toy.genome.json")
+        fields["genome"] = f' · <a href="{url}">Toy genome</a>'
     fields["notes"] = link(notes)
     fields["source"] = link(source)
     fields["digest"] = sha256(read(source).encode()).hexdigest()
@@ -120,7 +175,7 @@ def generate(folder):
         if "<!-- toy " in text[:pos]:
             pos = text.index("<!-- toy ")
         text = text[:pos] + block + "\n\n" + text[pos:]
-    return {out / "index.html": html, out / "toy.js": read(renderer),
+    return {**outputs, out / "index.html": html, out / "toy.js": renderer,
             Path(site.REG): json.dumps(reg, ensure_ascii=False, indent=1) + "\n",
             journal: text, Path(site.LANDING): site.built_landing(reg),
             Path(site.PAGES_JS): site.built_pages_js(reg)}
@@ -140,11 +195,13 @@ def advise(folder):
                    "Do not invent results or write code.", json.dumps(prompt, ensure_ascii=False), limit=100)
 
 
-def run(folder, *, check=False, hive=False):
+def run(folder, *, check=False, hive=False, grow=False, source=None):
+    if source and not grow:
+        raise ValueError("--source requires --grow")
     if hive:
         print(advise(Path(folder).resolve()))
         return 0
-    files = generate(folder)
+    files = generate(folder, grow=grow, source=source)
     changed = [p for p in files if not p.exists() or read(p) != files[p]]
     for path in changed:
         print("stale" if check else "building", path.relative_to(ROOT))

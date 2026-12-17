@@ -48,3 +48,61 @@ class Pipeline(unittest.TestCase):
                 toy.slug(value)
         with self.assertRaises(ValueError):
             toy.controls([dict(id="delay", label="Delay", min=1, initial=3, max=2)])
+
+
+class Genome(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(dir=toy.ROOT)
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        (self.folder / "README.md").write_text("# How far?\n")
+        self.table = self.folder / "observations.json"
+        self.table.write_text(json.dumps([
+            {"group": "alpha", "time": 1, "read": {"distance": -2}},
+            {"group": "alpha", "time": 2, "read": {"distance": 5}},
+            {"group": "beta", "time": 1, "read": {"distance": 7}},
+        ]))
+
+    def test_from_scratch_and_replay(self):
+        with patch("pandora.hive.consult", return_value="0 beads") as ask:
+            files = toy.generate(self.folder, grow=True)
+            ask.assert_called_once()
+        path = self.folder / "toy.genome.json"
+        genes = json.loads(files[path])
+        self.assertEqual(genes["first"], "read.distance")
+        self.assertEqual(genes["axis"], "time")
+        self.assertIn('let mark = "beads"', files[self.folder / "toy.js"])
+        html = files[toy.DOCS / genes["slug"] / "index.html"]
+        self.assertIn('"values":[7]},null]', html)
+        self.assertIn("data-recorded", html)
+        path.write_text(files[path], encoding="utf8")
+        with patch("pandora.hive.consult", side_effect=AssertionError):
+            self.assertEqual(files, toy.generate(self.folder))
+        genes["mark"] = "run arbitrary code"
+        path.write_text(json.dumps(genes))
+        with self.assertRaisesRegex(ValueError, "Unknown display"):
+            toy.generate(self.folder)
+        path.write_text(files[path], encoding="utf8")
+        self.table.write_text("[]")
+        with self.assertRaisesRegex(ValueError, "Research changed"):
+            toy.generate(self.folder)
+
+    def test_no_guessing_or_overwriting(self):
+        with patch("pandora.hive.consult", return_value="unrecognized"):
+            with self.assertRaisesRegex(ValueError, "outside"):
+                toy.generate(self.folder, grow=True)
+        self.assertFalse((self.folder / "toy.genome.json").exists())
+        (self.folder / "another.json").write_text(self.table.read_text())
+        with self.assertRaisesRegex(ValueError, "Choose one"):
+            toy.generate(self.folder, grow=True)
+        with patch("pandora.hive.consult", return_value="0 stems"):
+            toy.generate(self.folder, grow=True, source=self.table.name)
+        (self.folder / "toy.js").write_text("handmade")
+        with self.assertRaisesRegex(ValueError, "hand-authored"):
+            toy.generate(self.folder, grow=True)
+
+    def test_real_genome(self):
+        files = toy.generate(toy.ROOT / "chorus-levels")
+        self.assertEqual(len(files), 9)
+        for path, content in files.items():
+            self.assertEqual(toy.read(path), content, str(path))

@@ -741,6 +741,59 @@ writes physical commands or changes the CLI evidence.
 
 ## From research files to a toy or recorded lab
 
+### Grow a toy genome
+
+Start with a research folder inside the repository, a public README.md
+and a public JSON table. The first command uses the installed local hive.
+The next two work with the hive disconnected.
+
+```sh
+python -m pandora toy chorus-levels --grow
+python -m pandora toy chorus-levels --check
+python -m pandora toy chorus-levels
+```
+
+Open [the resulting lab](../docs/lab-chorus-levels/index.html). Move the
+slider and switch groups. Open **Try a drawing gene** and switch to beads.
+The individual readings appear and the mean stays fixed. **Save genome**
+downloads a copy. Replace the research folder's toy.genome.json with that
+copy and run the third command to keep the new drawing. You can also edit
+`first` to open on another listed measure. A fresh --grow asks the hive
+again and replaces those choices.
+
+- **Pandora** discovers the table, ignoring request.json and generated
+  files. Use `--grow --source levels.json` to select among multiple
+  tables. It sends a notes excerpt and field choices to the local hive.
+  The hive picks an opening measure and either stems or beads. Its answer
+  must match the grammar. Model failure stops growth before any writes.
+- **Mendel** validates the [display genome](../chorus-levels/toy.genome.json)
+  and generates toy.json and toy.js from a fixed grammar. The heading
+  supplies the title. A shared renderer template supplies the drawing
+  operations. The hive supplies no executable code or numbers. Source and
+  notes hashes use UTF-8 with normalized line endings. Changed research
+  requires a fresh --grow. Edit the genome or generator rather than its
+  generated products.
+- **The site builder** adds a recorded lab, registry entry, navigation,
+  landing card and journal note. Inspect the inferred fields, groupings,
+  averages and copy before publishing. The page embeds group names and
+  all plotted values. All matching rows count equally, including repeats.
+  Other dimensions can be pooled together. This is a view of observations,
+  with no causal or live creature claim.
+
+Version 1 accepts 2–10,000 records in a JSON array, a rows object or an
+array of runs each containing rows. It flattens nested objects, ignores
+vectors and uses shared numeric fields. The smallest varying numeric
+column with at most 16 settings supplies the axis if another measure
+exists. Otherwise up to 16 rows can be indexed directly. The first short
+text column with 2–7 distinct values groups rows. At most eight measures
+are shown. Provide a smaller public export for other shapes. For a live
+engine or a custom visualization use the manual route below.
+
+Run `python chorus-levels/check_toy.py` with Chrome and Playwright for
+the raw-data comparison, gene flip, download and browser checks.
+
+### Hand-authored recipes and live engines
+
 Run from the root of a clean branch. Start with a research folder containing
 a public README.md and a small public JSON export. The optional local hive can
 suggest copy from the first 1,800 characters of the notes, even before you
@@ -778,5 +831,5 @@ python -m pandora toy chorus-pack --check
    Adapt its assertions to your own gesture and expected result.
    Run `python -m unittest pandora.test_toy` for generator regressions.
 
-No model is used during generation or playback. The command builds local
+Saved recipes and genomes rebuild and play without a model. The command builds local
 files only. It does not publish the site.
