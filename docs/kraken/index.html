@@ -42,10 +42,17 @@
 </div>
 <label>Hunger <input id="hunger" type="range" min="0" max="100" value="45"></label>
 <label>Energy left <input id="energy" type="range" min="0" max="100" value="86"></label>
-<label>Curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
+<label>Base curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
 </div>
 <div class="cc-row"><label for="brain">Brain at rebirth</label>
-<select id="brain" class="cc-btn"><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
+<select id="brain" class="cc-btn"><option value="curious">Curiosity gland</option><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
+<div id="interest" hidden>
+<p><b>What is getting easier to predict?</b> Each arm compares its forecast with repeating the last sensation. When that advantage grows, the lobe becomes more sensitive to surprise.</p>
+<canvas id="curves" width="600" height="196" style="width:100%;height:auto" aria-label="Curiosity levels in the eight arm lobes"></canvas>
+<label><input type="checkbox" id="noInterest"> Disconnect curiosity gland</label>
+<p id="focus"></p>
+<p>In <a href="../journal/index.html#kraken-curiosity">nine trials</a> the gland changed motion but did not increase average travel. <a href="phase.html#lag">Test Cajal with two signals</a>.</p>
+</div>
 <div id="swimOrgan" hidden>
 <label>Swim reward <meter id="rewardLevel" min="0" max="1" value="0"></meter></label>
 <div id="adaptation" hidden>

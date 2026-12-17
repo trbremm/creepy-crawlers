@@ -1,0 +1,13 @@
+{
+  "topic": "handoff-recovery",
+  "intent": "Keep the identity of a changed condition",
+  "intervention": "Check the example against the original alarm table and its generator.",
+  "observation": "The positions 0, 1, 10 are exposure conditions within each seed. The earlier note initially called them seeds.",
+  "interpretation": "Preserving the values alone leaves the axis ambiguous.",
+  "uncertainty": "This is a correction to the worked example. The synthetic handoff trial used different data.",
+  "next_test": "Swap only the exposure labels and ask which condition changed.",
+  "source": "log/2026-12-13/1225-hive-compression.md",
+  "revision": "a822c0ab559b0565e765734d797ed1b89e681251",
+  "outcome": "open",
+  "audience": "Codex summarization, provenance, research translation"
+}

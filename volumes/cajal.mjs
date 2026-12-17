@@ -5,7 +5,7 @@ import {tissue} from './voice.mjs';
 export function develop(board, saved) {
   const {gene:g, tissue:mesh, contacts} = board;
   const n = contacts.length;
-  const version = g.format==="cajal-v2" ? 2 : 1;
+  const version = g.format==="cajal-v5" ? 5 : g.format==="cajal-v2" ? 2 : 1;
   const state = saved ? structuredClone(saved) : {
     version, seed:g.seed, rng:g.seed, rounds:0, probe:[], report:[], pending:null
   };
@@ -26,8 +26,12 @@ export function develop(board, saved) {
 
   function pulse(bank, voltage, cut) {
     const packet = tissue(mesh).save();
-    for (const c of contacts)
-      packet.v[c.ear] = (cut.drive ? 0 : g.drive) + c.normal*g.receptor_gain*voltage;
+    for (const c of contacts){
+      const signal=Array.isArray(voltage)
+        ? c.mix[0]*voltage[0]+c.mix[1]*voltage[1]
+        : c.normal*voltage;
+      packet.v[c.ear] = (cut.drive ? 0 : g.drive) + g.receptor_gain*signal;
+    }
     const wave = tissue({...mesh, substeps:g.clock}, packet);
     wave.step({}, {split:cut.split});
     const arriving = wave.save();
@@ -54,7 +58,10 @@ export function develop(board, saved) {
       return state.pending.probe.choice;
     },
     report(voltage, cut={}) {
-      if (!state.pending || state.pending.report || !Number.isFinite(voltage))
+      const valid=version===5
+        ? Array.isArray(voltage)&&voltage.length===2&&voltage.every(Number.isFinite)
+        : Number.isFinite(voltage);
+      if (!state.pending || state.pending.report || !valid)
         throw Error('invalid observation');
       state.pending.report = pulse(state.report, cut.deaf ? 0 : voltage, cut);
       return state.pending.report.choice;

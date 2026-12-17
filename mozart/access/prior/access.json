@@ -1,0 +1,1322 @@
+[
+ {
+  "seed": 211,
+  "rows": {
+   "cue": {
+    "during": {
+     "B": 0.5859375,
+     "C": 0.5546875,
+     "joint": 0.34375,
+     "paired_current": 1.0,
+     "paired_state": 1.0,
+     "swap_B": 0.1875,
+     "swap_C": 0.109375,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.2578125,
+     "phase_ABC": 0.2734375
+    },
+    "after": {
+     "B": 0.5078125,
+     "C": 0.5078125,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.640625,
+     "swap_B": 0.078125,
+     "swap_C": 0.015625,
+     "phase_A": 0.25,
+     "phase_B": 0.24609375,
+     "phase_C": 0.25,
+     "phase_AB": 0.2578125,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.21875
+    },
+    "switches": {
+     "cue": 0.9375,
+     "B": 0.96875,
+     "C": 0.9375
+    },
+    "prior_during": 0.96875,
+    "counterfactual_during": 1.0,
+    "prior_after": 0.3359375,
+    "counterfactual_after": 0.5
+   },
+   "blank": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.125,
+     "swap_C": 0.0625,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.265625,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.234375,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.09375,
+     "swap_C": 0.03125,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.21875
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.171875,
+     "C": 0.0
+    },
+    "prior_during": 0.2890625,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.3046875,
+    "counterfactual_after": 0.25
+   },
+   "cut": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "prior_during": 0.25,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.25,
+    "counterfactual_after": 0.25
+   },
+   "mixed": {
+    "during": {
+     "B": 0.5078125,
+     "C": 0.5,
+     "joint": 0.2578125,
+     "paired_current": 1.0,
+     "paired_state": 1.0,
+     "swap_B": 0.015625,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25390625,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25390625,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.2578125
+    },
+    "after": {
+     "B": 0.4921875,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.28125,
+     "paired_state": 0.4375,
+     "swap_B": 0.015625,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25390625,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.2265625
+    },
+    "switches": {
+     "cue": 0.328125,
+     "B": 0.46875,
+     "C": 0.375
+    },
+    "prior_during": 0.6171875,
+    "counterfactual_during": 0.8203125,
+    "prior_after": 0.2890625,
+    "counterfactual_after": 0.3671875
+   },
+   "novel": {
+    "during": {
+     "B": 0.4765625,
+     "C": 0.515625,
+     "joint": 0.265625,
+     "paired_current": 0.46875,
+     "paired_state": 0.453125,
+     "swap_B": 0.140625,
+     "swap_C": 0.125,
+     "phase_A": 0.25,
+     "phase_B": 0.25390625,
+     "phase_C": 0.25,
+     "phase_AB": 0.24609375,
+     "phase_AC": 0.26171875,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.1875
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.28125,
+     "paired_state": 0.390625,
+     "swap_B": 0.0625,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.26953125,
+     "phase_AC": 0.2421875,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.2265625
+    },
+    "switches": {
+     "cue": 0.0625,
+     "B": 0.359375,
+     "C": 0.28125
+    },
+    "prior_during": 0.3828125,
+    "counterfactual_during": 0.4609375,
+    "prior_after": 0.296875,
+    "counterfactual_after": 0.484375
+   }
+  }
+ },
+ {
+  "seed": 212,
+  "rows": {
+   "cue": {
+    "during": {
+     "B": 0.5078125,
+     "C": 0.5859375,
+     "joint": 0.3046875,
+     "paired_current": 1.0,
+     "paired_state": 1.0,
+     "swap_B": 0.015625,
+     "swap_C": 0.15625,
+     "phase_A": 0.25,
+     "phase_B": 0.2578125,
+     "phase_C": 0.25390625,
+     "phase_AB": 0.2421875,
+     "phase_AC": 0.25390625,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.234375
+    },
+    "after": {
+     "B": 0.5234375,
+     "C": 0.5,
+     "joint": 0.2421875,
+     "paired_current": 0.375,
+     "paired_state": 0.40625,
+     "swap_B": 0.265625,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.25390625,
+     "phase_C": 0.25,
+     "phase_AB": 0.244140625,
+     "phase_AC": 0.259765625,
+     "phase_BC": 0.234375,
+     "phase_ABC": 0.267578125
+    },
+    "switches": {
+     "cue": 0.828125,
+     "B": 0.828125,
+     "C": 0.875
+    },
+    "prior_during": 0.9140625,
+    "counterfactual_during": 1.0,
+    "prior_after": 0.390625,
+    "counterfactual_after": 0.46875
+   },
+   "blank": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2421875,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.03125,
+     "swap_C": 0.1875,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25390625,
+     "phase_AC": 0.25,
+     "phase_BC": 0.2578125,
+     "phase_ABC": 0.21875
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.21875,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.25,
+     "swap_C": 0.0625,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.2421875,
+     "phase_AC": 0.2578125,
+     "phase_BC": 0.234375,
+     "phase_ABC": 0.234375
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.046875,
+     "C": 0.15625
+    },
+    "prior_during": 0.3125,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.28125,
+    "counterfactual_after": 0.25
+   },
+   "cut": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "prior_during": 0.25,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.25,
+    "counterfactual_after": 0.25
+   },
+   "mixed": {
+    "during": {
+     "B": 0.5,
+     "C": 0.4609375,
+     "joint": 0.234375,
+     "paired_current": 0.0,
+     "paired_state": 0.0,
+     "swap_B": 0.0,
+     "swap_C": 0.078125,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.2578125,
+     "phase_AC": 0.2421875,
+     "phase_BC": 0.2734375,
+     "phase_ABC": 0.2734375
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.265625,
+     "paired_current": 0.140625,
+     "paired_state": 0.234375,
+     "swap_B": 0.1875,
+     "swap_C": 0.0625,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.24609375,
+     "phase_AB": 0.2421875,
+     "phase_AC": 0.26953125,
+     "phase_BC": 0.2734375,
+     "phase_ABC": 0.2421875
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.03125,
+     "C": 0.0
+    },
+    "prior_during": 0.0546875,
+    "counterfactual_during": 0.03125,
+    "prior_after": 0.21875,
+    "counterfactual_after": 0.1640625
+   },
+   "novel": {
+    "during": {
+     "B": 0.5078125,
+     "C": 0.484375,
+     "joint": 0.2421875,
+     "paired_current": 0.375,
+     "paired_state": 0.375,
+     "swap_B": 0.015625,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.24609375,
+     "phase_C": 0.25,
+     "phase_AB": 0.23828125,
+     "phase_AC": 0.26171875,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.2109375
+    },
+    "after": {
+     "B": 0.5078125,
+     "C": 0.5,
+     "joint": 0.2265625,
+     "paired_current": 0.3125,
+     "paired_state": 0.3125,
+     "swap_B": 0.296875,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.26171875,
+     "phase_AC": 0.234375,
+     "phase_BC": 0.234375,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.046875,
+     "B": 0.125,
+     "C": 0.1875
+    },
+    "prior_during": 0.265625,
+    "counterfactual_during": 0.40625,
+    "prior_after": 0.359375,
+    "counterfactual_after": 0.4453125
+   }
+  }
+ },
+ {
+  "seed": 213,
+  "rows": {
+   "cue": {
+    "during": {
+     "B": 0.5390625,
+     "C": 0.5234375,
+     "joint": 0.296875,
+     "paired_current": 1.0,
+     "paired_state": 1.0,
+     "swap_B": 0.0625,
+     "swap_C": 0.046875,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.2734375,
+     "phase_AB": 0.23828125,
+     "phase_AC": 0.26953125,
+     "phase_BC": 0.28125,
+     "phase_ABC": 0.28125
+    },
+    "after": {
+     "B": 0.5078125,
+     "C": 0.5078125,
+     "joint": 0.2578125,
+     "paired_current": 0.203125,
+     "paired_state": 0.28125,
+     "swap_B": 0.078125,
+     "swap_C": 0.34375,
+     "phase_A": 0.25,
+     "phase_B": 0.23828125,
+     "phase_C": 0.27734375,
+     "phase_AB": 0.2265625,
+     "phase_AC": 0.28125,
+     "phase_BC": 0.265625,
+     "phase_ABC": 0.265625
+    },
+    "switches": {
+     "cue": 0.953125,
+     "B": 0.953125,
+     "C": 0.96875
+    },
+    "prior_during": 0.9765625,
+    "counterfactual_during": 1.0,
+    "prior_after": 0.3359375,
+    "counterfactual_after": 0.4453125
+   },
+   "blank": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.24609375,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.265625
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2421875,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.03125,
+     "swap_C": 0.3125,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.24609375,
+     "phase_AC": 0.2578125,
+     "phase_BC": 0.21875,
+     "phase_ABC": 0.28125
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.359375
+    },
+    "prior_during": 0.390625,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.4375,
+    "counterfactual_after": 0.25
+   },
+   "cut": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "prior_during": 0.25,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.25,
+    "counterfactual_after": 0.25
+   },
+   "mixed": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.0,
+     "paired_state": 0.0,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.220703125,
+     "phase_AB": 0.25390625,
+     "phase_AC": 0.220703125,
+     "phase_BC": 0.220703125,
+     "phase_ABC": 0.236328125
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5078125,
+     "joint": 0.2421875,
+     "paired_current": 0.421875,
+     "paired_state": 0.171875,
+     "swap_B": 0.21875,
+     "swap_C": 0.171875,
+     "phase_A": 0.25,
+     "phase_B": 0.24609375,
+     "phase_C": 0.205078125,
+     "phase_AB": 0.24609375,
+     "phase_AC": 0.201171875,
+     "phase_BC": 0.162109375,
+     "phase_ABC": 0.162109375
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "prior_during": 0.0234375,
+    "counterfactual_during": 0.0390625,
+    "prior_after": 0.25,
+    "counterfactual_after": 0.1875
+   },
+   "novel": {
+    "during": {
+     "B": 0.5,
+     "C": 0.484375,
+     "joint": 0.25,
+     "paired_current": 0.359375,
+     "paired_state": 0.359375,
+     "swap_B": 0.0625,
+     "swap_C": 0.03125,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.2421875,
+     "phase_AB": 0.2421875,
+     "phase_AC": 0.23828125,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.2734375
+    },
+    "after": {
+     "B": 0.4921875,
+     "C": 0.4765625,
+     "joint": 0.2421875,
+     "paired_current": 0.25,
+     "paired_state": 0.3125,
+     "swap_B": 0.078125,
+     "swap_C": 0.34375,
+     "phase_A": 0.25,
+     "phase_B": 0.2578125,
+     "phase_C": 0.2421875,
+     "phase_AB": 0.25390625,
+     "phase_AC": 0.24609375,
+     "phase_BC": 0.2109375,
+     "phase_ABC": 0.203125
+    },
+    "switches": {
+     "cue": 0.140625,
+     "B": 0.25,
+     "C": 0.328125
+    },
+    "prior_during": 0.359375,
+    "counterfactual_during": 0.46875,
+    "prior_after": 0.2578125,
+    "counterfactual_after": 0.34375
+   }
+  }
+ },
+ {
+  "seed": 214,
+  "rows": {
+   "cue": {
+    "during": {
+     "B": 0.5078125,
+     "C": 0.5859375,
+     "joint": 0.3125,
+     "paired_current": 1.0,
+     "paired_state": 1.0,
+     "swap_B": 0.015625,
+     "swap_C": 0.171875,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25390625,
+     "phase_AB": 0.25390625,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.234375,
+     "paired_current": 0.359375,
+     "paired_state": 0.390625,
+     "swap_B": 0.125,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25390625,
+     "phase_C": 0.25,
+     "phase_AB": 0.2578125,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.2734375
+    },
+    "switches": {
+     "cue": 0.46875,
+     "B": 0.46875,
+     "C": 0.6875
+    },
+    "prior_during": 0.71875,
+    "counterfactual_during": 0.953125,
+    "prior_after": 0.4140625,
+    "counterfactual_after": 0.484375
+   },
+   "blank": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2578125,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.03125,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.2578125,
+     "phase_AC": 0.2578125,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.09375,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.2578125,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.265625
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.046875,
+     "C": 0.34375
+    },
+    "prior_during": 0.421875,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.296875,
+    "counterfactual_after": 0.25
+   },
+   "cut": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "prior_during": 0.25,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.25,
+    "counterfactual_after": 0.25
+   },
+   "mixed": {
+    "during": {
+     "B": 0.5,
+     "C": 0.4921875,
+     "joint": 0.2421875,
+     "paired_current": 0.0,
+     "paired_state": 0.0,
+     "swap_B": 0.0,
+     "swap_C": 0.015625,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.265625
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2265625,
+     "paired_current": 0.21875,
+     "paired_state": 0.234375,
+     "swap_B": 0.09375,
+     "swap_C": 0.03125,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.24609375,
+     "phase_AC": 0.25390625,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.2734375
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.015625
+    },
+    "prior_during": 0.0703125,
+    "counterfactual_during": 0.1015625,
+    "prior_after": 0.1640625,
+    "counterfactual_after": 0.0703125
+   },
+   "novel": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2578125,
+     "paired_current": 0.609375,
+     "paired_state": 0.609375,
+     "swap_B": 0.0,
+     "swap_C": 0.03125,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.4765625,
+     "C": 0.5,
+     "joint": 0.2265625,
+     "paired_current": 0.3125,
+     "paired_state": 0.296875,
+     "swap_B": 0.109375,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.24609375,
+     "phase_AC": 0.25,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.0625,
+     "B": 0.140625,
+     "C": 0.3125
+    },
+    "prior_during": 0.34375,
+    "counterfactual_during": 0.5078125,
+    "prior_after": 0.3203125,
+    "counterfactual_after": 0.40625
+   }
+  }
+ },
+ {
+  "seed": 215,
+  "rows": {
+   "cue": {
+    "during": {
+     "B": 0.515625,
+     "C": 0.5546875,
+     "joint": 0.296875,
+     "paired_current": 0.96875,
+     "paired_state": 0.984375,
+     "swap_B": 0.03125,
+     "swap_C": 0.109375,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.234375
+    },
+    "after": {
+     "B": 0.515625,
+     "C": 0.5,
+     "joint": 0.265625,
+     "paired_current": 0.40625,
+     "paired_state": 0.453125,
+     "swap_B": 0.0625,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.265625,
+     "phase_C": 0.24609375,
+     "phase_AB": 0.265625,
+     "phase_AC": 0.2421875,
+     "phase_BC": 0.234375,
+     "phase_ABC": 0.28125
+    },
+    "switches": {
+     "cue": 0.65625,
+     "B": 0.65625,
+     "C": 0.8125
+    },
+    "prior_during": 0.828125,
+    "counterfactual_during": 0.96875,
+    "prior_after": 0.421875,
+    "counterfactual_after": 0.3984375
+   },
+   "blank": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2578125,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.03125,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25390625,
+     "phase_AC": 0.24609375,
+     "phase_BC": 0.21875,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2578125,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.03125,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.2578125,
+     "phase_ABC": 0.265625
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.03125,
+     "C": 0.265625
+    },
+    "prior_during": 0.3671875,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.3359375,
+    "counterfactual_after": 0.25
+   },
+   "cut": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "prior_during": 0.25,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.25,
+    "counterfactual_after": 0.25
+   },
+   "mixed": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.0,
+     "paired_state": 0.0,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.24609375,
+     "phase_AC": 0.25,
+     "phase_BC": 0.265625,
+     "phase_ABC": 0.2578125
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.234375,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.26171875,
+     "phase_C": 0.25,
+     "phase_AB": 0.26171875,
+     "phase_AC": 0.2578125,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.03125,
+     "C": 0.0
+    },
+    "prior_during": 0.078125,
+    "counterfactual_during": 0.140625,
+    "prior_after": 0.203125,
+    "counterfactual_after": 0.1328125
+   },
+   "novel": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5078125,
+     "joint": 0.265625,
+     "paired_current": 0.359375,
+     "paired_state": 0.34375,
+     "swap_B": 0.0,
+     "swap_C": 0.046875,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.26171875,
+     "phase_BC": 0.234375,
+     "phase_ABC": 0.234375
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2578125,
+     "paired_current": 0.234375,
+     "paired_state": 0.1875,
+     "swap_B": 0.03125,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.23828125,
+     "phase_C": 0.24609375,
+     "phase_AB": 0.25,
+     "phase_AC": 0.24609375,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.078125,
+     "B": 0.125,
+     "C": 0.265625
+    },
+    "prior_during": 0.2890625,
+    "counterfactual_during": 0.390625,
+    "prior_after": 0.3125,
+    "counterfactual_after": 0.34375
+   }
+  }
+ },
+ {
+  "seed": 216,
+  "rows": {
+   "cue": {
+    "during": {
+     "B": 0.5703125,
+     "C": 0.5546875,
+     "joint": 0.328125,
+     "paired_current": 1.0,
+     "paired_state": 1.0,
+     "swap_B": 0.140625,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.24609375,
+     "phase_AC": 0.25390625,
+     "phase_BC": 0.2578125,
+     "phase_ABC": 0.265625
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2734375,
+     "paired_current": 0.453125,
+     "paired_state": 0.6875,
+     "swap_B": 0.0,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.24609375,
+     "phase_C": 0.25,
+     "phase_AB": 0.2421875,
+     "phase_AC": 0.26171875,
+     "phase_BC": 0.2265625,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.9375,
+     "B": 0.96875,
+     "C": 0.9375
+    },
+    "prior_during": 0.96875,
+    "counterfactual_during": 1.0,
+    "prior_after": 0.4609375,
+    "counterfactual_after": 0.46875
+   },
+   "blank": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.265625,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0625,
+     "swap_C": 0.0625,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.23828125,
+     "phase_AC": 0.24609375,
+     "phase_BC": 0.265625,
+     "phase_ABC": 0.2421875
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2734375,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.2578125,
+     "phase_AC": 0.25390625,
+     "phase_BC": 0.234375,
+     "phase_ABC": 0.2421875
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.03125,
+     "C": 0.09375
+    },
+    "prior_during": 0.265625,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.2578125,
+    "counterfactual_after": 0.25
+   },
+   "cut": {
+    "during": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.25,
+     "swap_B": 0.0,
+     "swap_C": 0.0,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.25
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "prior_during": 0.25,
+    "counterfactual_during": 0.25,
+    "prior_after": 0.25,
+    "counterfactual_after": 0.25
+   },
+   "mixed": {
+    "during": {
+     "B": 0.4765625,
+     "C": 0.5,
+     "joint": 0.234375,
+     "paired_current": 0.0,
+     "paired_state": 0.0,
+     "swap_B": 0.046875,
+     "swap_C": 0.0625,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25390625,
+     "phase_AC": 0.25,
+     "phase_BC": 0.2421875,
+     "phase_ABC": 0.2421875
+    },
+    "after": {
+     "B": 0.4921875,
+     "C": 0.5,
+     "joint": 0.25,
+     "paired_current": 0.25,
+     "paired_state": 0.1875,
+     "swap_B": 0.015625,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.25,
+     "phase_AC": 0.25,
+     "phase_BC": 0.25,
+     "phase_ABC": 0.2421875
+    },
+    "switches": {
+     "cue": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "prior_during": 0.0390625,
+    "counterfactual_during": 0.0234375,
+    "prior_after": 0.328125,
+    "counterfactual_after": 0.296875
+   },
+   "novel": {
+    "during": {
+     "B": 0.484375,
+     "C": 0.53125,
+     "joint": 0.2734375,
+     "paired_current": 0.5,
+     "paired_state": 0.5,
+     "swap_B": 0.0625,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.2421875,
+     "phase_AC": 0.24609375,
+     "phase_BC": 0.2734375,
+     "phase_ABC": 0.234375
+    },
+    "after": {
+     "B": 0.5,
+     "C": 0.5,
+     "joint": 0.2734375,
+     "paired_current": 0.296875,
+     "paired_state": 0.296875,
+     "swap_B": 0.0,
+     "swap_C": 0.09375,
+     "phase_A": 0.25,
+     "phase_B": 0.25,
+     "phase_C": 0.25,
+     "phase_AB": 0.23828125,
+     "phase_AC": 0.24609375,
+     "phase_BC": 0.2265625,
+     "phase_ABC": 0.234375
+    },
+    "switches": {
+     "cue": 0.359375,
+     "B": 0.46875,
+     "C": 0.4375
+    },
+    "prior_during": 0.484375,
+    "counterfactual_during": 0.5234375,
+    "prior_after": 0.3828125,
+    "counterfactual_after": 0.3828125
+   }
+  }
+ }
+]

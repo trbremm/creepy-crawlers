@@ -30,6 +30,11 @@ def branching(seed=11):
                 initial_probe=.82, initial_report=.50)
 
 
+def paired(seed=11):
+    # Tonic bias and both polarities let the tissue respond to joint inputs.
+    return dict(adaptive(seed), format="cajal-v5", drive=16, receptor_gain=24)
+
+
 def canonical(obj):
     return json.dumps(obj, sort_keys=True, allow_nan=False)
 
@@ -55,6 +60,15 @@ def grow(card):
         receptors = [2, 5, 7, 9, 15, 17, 19]
         return dict(gene=gene, tissue=mesh, receptors=receptors,
                     sites=[i+100 for i in receptors], motors=[0, 4, 20, 24])
+    if card.get("format") == "cajal-v5":
+        gene = paired(card["seed"])
+        if canonical(gene) != canonical(card):
+            raise ValueError("Invalid paired genome")
+        board = grow(adaptive(card["seed"]))
+        board["gene"] = gene
+        for i, contact in enumerate(board["contacts"]):
+            contact["mix"] = [[1,1],[1,-1],[-1,1],[-1,-1],[0,0]][i//2]
+        return board
     writer = adaptive if card.get("format") == "cajal-v2" else write
     gene = writer(card["seed"], card["rate"])
     if canonical(gene) != canonical(card):
