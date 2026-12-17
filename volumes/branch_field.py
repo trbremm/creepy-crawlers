@@ -233,15 +233,24 @@ class PriorityField:
         self.tags = {}
         self.background = 0
 
+    width = 2
+
+    def choose_original(self, key):
+        a,b = self.weights.get(key, (0.,0.))
+        return a > b
+
+    def coordinates(self, a, b):
+        return a,b
+
     def sense(self, background):
         if type(background) is not int or background not in (0, 1):
             raise ValueError('Expected a binary background')
         self.background = background
 
     def tick(self, active):
-        for key, tag in self.tags.items():
-            tag[0] *= self.card['decay']
-            tag[1] *= self.card['decay']
+        for tag in self.tags.values():
+            for i in range(self.width):
+                tag[i] *= self.card['decay']
         inherited = self.trace.propagate(active)
         local = {}
         competing = {}
@@ -251,16 +260,16 @@ class PriorityField:
             if old == now:
                 continue
             key = (site, self.background)
-            w = self.weights.get(key, (0., 0.))
             # The stronger synapse gates expression only. The original trace
             # continues downstream even when this site prefers the broadcast.
-            local[site] = old if w[0] > w[1] else now
-            competing[site] = (self.field.current(site, old), self.field.current(site, now))
+            local[site] = old if self.choose_original(key) else now
+            competing[site] = self.coordinates(self.field.current(site, old),
+                                                self.field.current(site, now))
         events = self.trace.base.tick(local, local_bias=local)
         for site, output in events.items():
             if site in competing:
                 key = (site, self.background)
-                tag = self.tags.setdefault(key, [0., 0.])
+                tag = self.tags.setdefault(key, [0.] * self.width)
                 for i, current in enumerate(competing[site]):
                     tag[i] += current * output
         return events
@@ -271,8 +280,8 @@ class PriorityField:
             raise ValueError('Invalid consequence')
         if pulse:
             for key, tag in self.tags.items():
-                w = self.weights.setdefault(key, [0., 0.])
-                for i in range(2):
+                w = self.weights.setdefault(key, [0.] * self.width)
+                for i in range(self.width):
                     w[i] = self.card['retention'] * w[i] + pulse * tag[i]
         self.tags.clear()
 
@@ -297,7 +306,18 @@ class PriorityField:
             for p, b, w in state[name]:
                 key = (tuple(p), b)
                 if (tuple(p) not in net.field.tissue or b not in (0, 1) or key in values
-                        or len(w) != 2 or any(type(v) is not float or not isfinite(v) for v in w)):
+                        or len(w) != net.width or any(type(v) is not float or not isfinite(v) for v in w)):
                     raise ValueError('Invalid local trace')
                 values[key] = w.copy()
         return net
+
+
+class ContrastField(PriorityField):
+    """One signed difference per site and context. Presence retains update timing."""
+    width = 1
+
+    def choose_original(self, key):
+        return self.weights.get(key, (0.,))[0] > 0
+
+    def coordinates(self, a, b):
+        return (a-b,)
