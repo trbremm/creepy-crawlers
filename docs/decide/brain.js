@@ -1,6 +1,6 @@
 /* The meadow bug's brain in the browser (decide/choose.py Brain at density 1), stepped from the exported trained numbers (decide_parts.js).
    Shelf parts: the mirror-paired bearing eye (food ring and spider ring), the hold cell (fear), the two gate cells (flee, rest), and the
-   memory thread's ring bit. Scaffolds (hand-written, labelled): hunger = 1 - energy, fatigue = the body's fatigue, the rest latch.
+   memory thread's ring bit. Feedback uses the trained comparator twice, with supplied reference levels, gain and zero birth state.
    Or (drives 'chain'): hunger and fatigue counted by two up/down integrators made of the two-way chain part (library/twoway.py).
    Works in the page and in node (decide/toy_test.js checks it against Python). */
 (function (root) {
@@ -123,6 +123,8 @@
       this.hold = new Strip(S.hold, C.ALPHA, true);
       this.gates = arm === 'trained' ? [new Strip(S.gates.flee, C.ALPHA, false), new Strip(S.gates.rest, C.ALPHA, false)] : null;
       this.dial = arm === 'dial' ? new Dial(S.dial, P.dialRate) : null; this.urge = arm === 'dial' ? S.dial.urge : null; this.head = 0;
+      // The selected fatigue part stays fixed while eye and dial seeds vary.
+      this.feedback = latch === 'feedback' ? new Strip(P.seeds[2].cmp, C.ALPHA, false) : null;
       this.bit = latch === 'bit' || latch.startsWith('cmp') ? new Strip(P.bit, C.ALPHA, true) : null; this.bt = 0; this.held = 0;
       // latch 'cmp': the bit's set/reset writes come from two copies of one trained compare part (library/compare_school.py)
       this.cmp = latch.startsWith('cmp') ? [new Strip(S.cmp, C.ALPHA, false), new Strip(S.cmp, C.ALPHA, false)] : null;
@@ -130,7 +132,21 @@
     }
     latch(f) {
       const C = this.C;
-      if (!this.bit) { this.held = f > C.LATCH_ON ? 1 : f < C.LATCH_OFF ? 0 : this.held; return this.held; }
+      if (this.latchKind === 'feedback') {
+        const cell = this.feedback, gain = cell.s.gain;
+        const level = Math.fround(f);
+        const ref = Math.fround(C.LATCH_ON + (C.LATCH_OFF - C.LATCH_ON) * this.held);
+        const compare = (a,b) => {
+          const fields = [[gain*a,0], [gain*b,0]];
+          cell.h[0].fill(0);
+          cell.step(fields);
+          return cell.step(fields)[0][0];
+        };
+        this.bt++;
+        this.held = clip(this.held + 2**20 * (compare(level,ref)-compare(ref,level)), 0, 1);
+        return this.held;
+      }
+      if (this.latchKind === 'hand') { this.held = f > C.LATCH_ON ? 1 : f < C.LATCH_OFF ? 0 : this.held; return this.held; }
       let c;
       if (this.cmp) {   // c = (s(f, on) + s(f, off)) / 2, s = sign(a - b) from the compare part (one tick late); as Python, the copies start after the power-on reset
         if (this.bt < 3) c = -1;

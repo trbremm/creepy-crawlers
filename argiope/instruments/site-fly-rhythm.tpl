@@ -53,6 +53,8 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 <button data-mode="split" aria-pressed="false">@@AG:fields:button-6@@</button><button data-mode="dark" aria-pressed="false">@@AG:fields:button-7@@</button>
 </div>
 <small>Switch lamps during a chase. The clock keeps going.</small>
+<label class="row"><input type="checkbox" id="hungry" checked> @@AG:fields:hunger@@</label>
+<small>Untick before a flight. Let the light build a strong signal, then tick again. Watch when the fly leaves its starting place.</small>
 <label class="row"><input type="checkbox" id="forget"> Forget the rhythm when the other lamp takes over</label></fieldset>
 <p><b>Drag either lamp</b> or tap the wood to move the nearer one. A new flight starts after a catch.</p>
 <label for="gap"><b>Time between flashes</b> &nbsp; <output id="timing">65 / 135 ms</output></label>
@@ -63,9 +65,9 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 <h2>@@AG:fields:h2@@</h2>
 <p>@@AG:fields:p-2@@ <b>Take turns</b>. Each lamp blinks every 200 ms. Together they can make the uneven rhythm the fly follows. The little scratches below the flight show the flashes from each lamp. The arrow shows the direction the eyes are asking for.</p>
 <p>@@AG:fields:p-3@@</p>
-<p>@@AG:fields:p-4@@ <b>Forget the rhythm</b> and switch lamps mid-chase. The fly now stalls for about a third of a second while its memory hears three new gaps, then turns. In a check on 12 new lamp layouts and timings with three readers and three bodies, the second lamp took over in 108 of 108 flights. Forgetting at the switch made every one of them later, by 0.30 to 0.43 s. When the second lamp kept the beat in the wrong order (short, short, long, long) the fly reached it in 0 of 108. <a href="../journal/#two-lamp">Journal</a>.</p>
+<p>@@AG:fields:p-4@@ <b>Forget the rhythm</b> and switch lamps mid-chase. The fly now stalls for about a third of a second while its memory hears three new gaps, then turns. In the earlier flight with the original pilot, on 12 new lamp layouts and timings with three readers and three bodies, the second lamp took over in 108 of 108 flights. Forgetting at the switch made every one of them later, by 0.30 to 0.43 s. When the second lamp kept the beat in the wrong order (short, short, long, long) the fly reached it in 0 of 108. <a href="../journal/#two-lamp">Journal</a>.</p>
 <h2>@@AG:fields:h2-2@@</h2>
-<p>@@AG:fields:p-5@@ <a href="index.html#rhythm-handoff">rhythm fly</a>. Its twelve eye columns see the lamps from its moving body. Frozen parts detect flashes, read the rhythm and estimate direction. A handwritten pilot passes the request to five trained adders that control the wings.</p>
+<p>@@AG:fields:p-5@@ <a href="index.html#rhythm-handoff">rhythm fly</a>. Its twelve eye columns see the lamps from its moving body. Frozen parts detect flashes, read the rhythm and estimate direction. A colony of 32 sites weighs hunger and the strength of the signal. Its output blends pursuit with hovering. Steering gains and altitude control are still supplied. Five trained adders control the wings.</p>
 <p>@@AG:fields:p-6@@</p>
 <p><a href="rhythm-lab.html">Visit the lab and read the committee’s notebook</a> to try a single flash on a still head and see what the fly remembers in the dark.</p>
 </aside>

@@ -10,8 +10,8 @@ disconnected. Keep reference implementations available for comparison.
 | Local queue | Decision and evidence | Next test |
 |---|---|---|
 | 247 · HighLife school · replaced in the default path | [The old school](../playground/highlife/swaps.py) tried input exchanges and accepted them after 16 agreements without a contradiction. [The replacement](projection.py) learns weights directly. | [Isolated rebuild](test_erasure.py), [replay](evidence.json), [split results](results.json) and [limits](../log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md). |
-| 248 · fatigue · deferred | [make_latch and Brain.reset](../decide/choose.py) select the hand latch by default. BitLatch retains manual comparisons. WindowLatch and CompareLatch already exist. | Compare both on identical reset, threshold and hysteresis traces. Run fresh live starts on both boards at the required densities. Test a cut, disable fallbacks and account for the supplied power-on reset before changing defaults. |
-| 21 · fly pursuit · deferred | [The pilot](../fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) gates pursuit with hunger and cue magnitude. | Follow [the open test](../BACKLOG.md#rhythm-fly-pursuit). Hold steering and altitude fixed. Cross hunger with mirrored cues and flow. Require live capture, rejection and satiety with the old gate absent. |
+| 248 · fatigue · replaced in both defaults | [FeedbackLatch](../decide/choose.py) uses a frozen comparison in opposite input orders. [The browser](../docs/decide/index.html) uses the same part and feedback. The thresholds, zero start and gain are supplied. | [Confirmation](fatigue/confirm.py) matched 76,800 samples on two boards. Keep the float32 counterexample in [the regression test](fatigue/test_default.py). |
+| 21 · fly pursuit · replaced in the rhythm flight | [The colony](../fly/rhythm_handoff/pursuit/pilot.cjs) blends chase and hover from hunger and cue strength. The [old pilot](../fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) remains the reference. | [Live check](../fly/rhythm_handoff/pursuit/live.json) passed 36 visual flights. Probe the seven near-threshold differences in [fixed.json](../fly/rhythm_handoff/pursuit/fixed.json). |
 
 ## How to work a case
 
@@ -63,3 +63,25 @@ On nine bits it considers 9,841 directions per stage. That cost grows
 exponentially. The playing colony still uses prescribed receptor wiring,
 12 pulses, a supervised reader and a sign test. The next training challenge
 is to recover rare exceptions without sacrificing previously correct rows.
+
+## Try the two replacements
+
+In [the meadow](../docs/decide/index.html), start with trained feedback.
+Switch to the hand latch to replay the same day. The eye and choice seeds
+can change while the new latch keeps comparator seed 2. The earlier ring
+options remain available for comparison.
+
+In [the flight](../docs/fly/rhythm.html), clear the hunger box, launch
+and let the light flash for a second. Restore hunger and watch the chase.
+The pilot still receives cue magnitude and uses supplied steering gains,
+hover bias and altitude correction. The saved [morning](../rationality/morning.html)
+uses the same pilot. The historical lab's fixed-input measurements retain
+their original pilot.
+
+Run `python -m erasure.fatigue.test_default` and
+`python fly/rhythm_handoff/pursuit/run.py restart` from the repository root.
+Run `python erasure/consumers.py` with Playwright for both browser consumers.
+Rebuild the site with `python -m pandora ship build`, refresh the flight
+bundle with `python rationality/build_flight.py` and ship again if the
+bundle changed. The [audit](../log/2026-12-17/2258-erasure-audit-of-the-meadow-and-flight-consumers.md)
+links the two branches to the delivered controls.

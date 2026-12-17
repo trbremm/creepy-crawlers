@@ -46,7 +46,7 @@ Use the same split for a page, a creature or a future work breakdown. Put the po
 
 ### Rhythm fly pursuit
 
-Deferred as `fly-pursuit-drive`. The [worker pilot](fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) currently decides whether to pursue from hunger and cue length. It also scales direction, damps drift, stores bias and controls altitude. [Live consumer](docs/fly/rhythm-world.js) fixes hunger at one. Use the [arena](fly/creature_handoff/arena.cjs) to vary hunger.
+[Project Erasure](erasure/README.md) replaced the pursuit gate for the live rhythm toy in `fly-pursuit-drive`. The original comparison follows. The [worker pilot](fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) currently decides whether to pursue from hunger and cue length. It also scales direction, damps drift, stores bias and controls altitude. [Live consumer](docs/fly/rhythm-world.js) now exposes hunger. Use the [arena](fly/creature_handoff/arena.cjs) to vary hunger.
 
 First isolate the decision to pursue. Feed hunger and cue strength to a single graded pursuit output. Mirror the bearing and vary flow independently. The urge should follow hunger and evidence and stay invariant to side. Hold the existing steering, hover correction and altitude paths fixed. The handwritten decision can teach or serve as the reference. For retirement disconnect that decision, including fallbacks, test frozen starts on fresh weak and strong cues, then apply the [live capture, rejection and sated bars](fly/rhythm_handoff/API.md). Cut the new output to verify the consumer relies on it. This retires only the pursuit decision. The earlier single-source results below retain their original scope.
 
@@ -220,7 +220,7 @@ The [hive backlog](agent_shelf/BACKLOG.md) starts with two histories that change
 
 ### Rhythm fly pursuit
 
-Deferred as `fly-pursuit-drive`. The [worker pilot](fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) currently decides whether to pursue from hunger and cue length. It also scales direction, damps drift, stores bias and controls altitude. [Live consumer](docs/fly/rhythm-world.js) fixes hunger at one. Use the [arena](fly/creature_handoff/arena.cjs) to vary hunger.
+[Project Erasure](erasure/README.md) replaced the pursuit gate for the live rhythm toy in `fly-pursuit-drive`. The original comparison follows. The [worker pilot](fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) currently decides whether to pursue from hunger and cue length. It also scales direction, damps drift, stores bias and controls altitude. [Live consumer](docs/fly/rhythm-world.js) now exposes hunger. Use the [arena](fly/creature_handoff/arena.cjs) to vary hunger.
 
 First isolate the decision to pursue. Feed hunger and cue strength to a single graded pursuit output. Mirror the bearing and vary flow independently. The urge should follow hunger and evidence and stay invariant to side. Hold the existing steering, hover correction and altitude paths fixed. The handwritten decision can teach or serve as the reference. For retirement disconnect that decision, including fallbacks, test frozen starts on fresh weak and strong cues, then apply the [live capture, rejection and sated bars](fly/rhythm_handoff/API.md). Cut the new output to verify the consumer relies on it. This retires only the pursuit decision. The earlier single-source results below retain their original scope.
 
