@@ -1,5 +1,46 @@
 # Mozart
 
+## Can a receiver learn to use its own delayed activity?
+
+    python -m mozart feedback --out self
+    python -m mozart feedback --out self --replay
+    python -m mozart feedback --regulate --out balanced --seeds 231 232 233 234 235 236
+
+The receiver gets only the uncued regions. Each site hears its own
+earlier activity. It learns a signed return weight during exposure,
+without a supplied difference signal. Compare delayed with absent
+and redirect. In redirect, activity returns from a blank twin during
+reminders. Check both, the fraction of cases where the terminal
+distinguishes the full scenes and recognizes both reminders by sign.
+Order asks only whether an observer can rank two responses.
+[Protocol](../log/2026-12-17/1541-mozart-return.md) and [weights](feedback).
+
+## Can one patch remind the other two regions?
+
+    python -m mozart access --baseline --out reminder --seeds 211 212 213 214 215 216
+
+Open [the saved run](access/prior/access.json). Compare cue with novel
+and mixed. In each, during.joint scores the two hidden states as they
+stand. prior_during asks which way they moved from their own dark
+activity. switches.B requires both missing patches correct before and
+after swapping B's association. after.phase_ABC tests a different idea,
+whether the relative rhythm identifies the missing pair after release.
+[Study and limitations](../log/2026-12-17/1500-mozart-access.md).
+
+## What develops when nobody supplies a chord?
+
+    python -m mozart sight --out light
+    python -m mozart sight --out light --replay
+
+Three rings see the brightness of a moving spot. Their sensory
+connections and a fourth region's output change with local activity.
+No direction labels enter development. Compare intact motion, the same
+frames out of order and learning disabled. Try --seeds 183 on the
+first command to see why a good three-ring score can be misleading.
+Compare C and ABC in checks.json, then look at terminal. Only the
+last is the fourth region's own answer from rest in darkness.
+[Experiment](../log/2026-12-17/1442-mozart-sight.md) and [weights](sight/sight.json).
+
 ## Can another region hear it without Mozart?
 
 Run the [transport experiment](../log/2026-12-17/1413-mozart-receiver.md)
