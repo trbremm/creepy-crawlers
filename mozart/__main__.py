@@ -10,6 +10,10 @@ from . import inspect
 def main():
     parser = argparse.ArgumentParser(description="Mozart | inspect rhythms in simulated tissue")
     sub = parser.add_subparsers(dest="action", required=True)
+    sight = sub.add_parser("sight", help="develop on unlabeled moving light or replay saved weights")
+    sight.add_argument("--out", type=Path, required=True)
+    sight.add_argument("--seeds", nargs="+", type=int, default=list(range(181, 187)))
+    sight.add_argument("--replay", action="store_true")
     listen = sub.add_parser("listen", help="measure named columns of a CSV, one row per tick")
     listen.add_argument("csv", type=Path)
     listen.add_argument("--columns", nargs="+", help="use only these signal columns")
@@ -27,6 +31,10 @@ def main():
     rings.add_argument("--out", type=Path, required=True)
     rings.add_argument("--traces", action="store_true", help="also save one CSV per pairing")
     args = parser.parse_args()
+    if args.action == "sight":
+        from pandora.mozart_sight import main as sight_main
+        return sight_main(["--out", str(args.out), "--seeds", *map(str, args.seeds)]
+                          + (["--replay"] if args.replay else []))
     if args.action == "listen":
         data = np.genfromtxt(args.csv, delimiter=",", names=True, ndmin=1)
         columns = args.columns or data.dtype.names

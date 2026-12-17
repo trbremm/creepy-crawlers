@@ -1,5 +1,19 @@
 # Mozart
 
+## What develops when nobody supplies a chord?
+
+    python -m mozart sight --out light
+    python -m mozart sight --out light --replay
+
+Three rings see the brightness of a moving spot. Their sensory
+connections and a fourth region's output change with local activity.
+No direction labels enter development. Compare intact motion, the same
+frames out of order and learning disabled. Try --seeds 183 on the
+first command to see why a good three-ring score can be misleading.
+Compare C and ABC in checks.json, then look at terminal. Only the
+last is the fourth region's own answer from rest in darkness.
+[Experiment](../log/2026-12-17/1442-mozart-sight.md) and [weights](sight/sight.json).
+
 ## Can another region hear it without Mozart?
 
 Run the [transport experiment](../log/2026-12-17/1413-mozart-receiver.md)
