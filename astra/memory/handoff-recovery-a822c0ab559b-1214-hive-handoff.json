@@ -1,0 +1,13 @@
+{
+  "topic": "handoff-recovery",
+  "intent": "Preserve evidence for a changed question",
+  "intervention": "Compare verdict alone, inline rows and reopened references.",
+  "observation": "Workflow readers recovered 6/6 exact answers with inline or reopened rows and abstained on all six verdicts alone.",
+  "interpretation": "A source address allowed recovery in this synthetic swap task.",
+  "uncertainty": "The deadline was always met. Other readers can still misread the rows.",
+  "next_test": "Move the saving to another name while holding totals fixed.",
+  "source": "log/2026-12-13/1214-hive-handoff.md",
+  "revision": "a822c0ab559b0565e765734d797ed1b89e681251",
+  "outcome": "supports",
+  "audience": "Codex summarization, hive readers, cross-thread memory"
+}
