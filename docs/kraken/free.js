@@ -1,0 +1,181 @@
+// The Ink motor arm, in its original x,z plane. Replace only its fixed base.
+// All nine bodies (mantle and eight chains) share one mass matrix.
+export const angles = Array.from({length:8}, (_,i) => (i-3.5)*.57);
+const slides = '<joint type="slide" axis="1 0 0"/><joint type="slide" axis="0 0 1"/>';
+export function model(xml) {
+  const links = xml.slice(xml.indexOf('<body name="s0"'),xml.indexOf('<body name="f0"')).trim().replace(/<\/body>$/, '');
+  const drives = xml.split('<actuator>')[1].split('</actuator>')[0];
+  const copy = (s,i) => s.replace(/(name|joint|body)="/g, '$1="arm'+i+'_');
+  return `<mujoco><compiler angle="radian"/>
+    <option timestep=".002" gravity="0 0 0" integrator="implicitfast" density="24" viscosity=".015"/>
+    <worldbody><body name="mantle">${slides}<joint axis="0 -1 0"/>
+    <geom type="ellipsoid" pos="-.32 0 0" size=".54 .23 .32" mass="12" contype="0" conaffinity="0"/>
+    ${angles.map((a,i)=>`<body pos="${.22*Math.cos(a)} 0 ${.22*Math.sin(a)}"
+      axisangle="0 -1 0 ${a+Math.PI/2}">${copy(links,i)}</body>`).join('')}
+    </body>
+    ${angles.map((_,i)=>`<body name="food${i}">${slides}
+      <geom type="sphere" size=".055" mass=".1" contype="2" conaffinity="1" friction="1 .01 .001"/></body>`).join('')}
+    </worldbody><actuator>${angles.map((_,i)=>copy(drives,i)).join('')}</actuator></mujoco>`;
+}
+
+const zeros = n => Array(n).fill(0);
+export class Cortex {
+  constructor(nodes) {
+    this.nodes = nodes;
+    this.lobes = angles.map(()=>({history:[zeros(32),zeros(32),zeros(32)], expected:zeros(32)}));
+  }
+  // Continuous extension of volumes/genome_colonies.cjs signal(). Each cell
+  // has an adapting receptor. Homologous cells share weak lateral input.
+  step(s) {
+    const next = this.lobes.map(({history,expected},i)=>{
+      const raw = [...s.touch[i], ...s.angle[i], ...s.speed[i],
+        s.eye[i], s.turn, s.hunger, s.effort, s.depletion, s.curiosity, s.pressure[i], s.shadow[i]];
+      const neighbour = j=>this.lobes[(i+j+8)%8].history[0];
+      return this.nodes.map(({id,hold,sense,gain,inputs})=>{
+        const error = raw[id]-expected[id];
+        expected[id] += .025*error;
+        let sum = 0;
+        for (const e of inputs) sum += e.weight*history[e.delay-1][e.from];
+        const lateral = .09*(neighbour(-1)[id]+neighbour(1)[id]);
+        return Math.tanh(hold*history[0][id]+gain*sum+lateral+
+          sense*(.45*raw[id]+s.curiosity*error));
+      });
+    });
+    next.forEach((v,i)=>{const h=this.lobes[i].history; h.pop(); h.unshift(v);});
+    // Fixed readout. Opposing motor terminals and left/right funnel fibres.
+    const mean = f=>next.reduce((sum,v,i)=>sum+f(v,i),0)/8;
+    return {
+      torque:next.map(v=>angles.map((_,k)=>.12*(v[k]-v[15-k]))),
+      suck:next.map(v=>angles.map((_,k)=>Math.max(0,v[16+k]))),
+      jet:mean(v=>Math.abs(v[25]-v[27])/2),
+      steer:mean((v,i)=>Math.sign(angles[i])*(v[29]-v[31]))
+    };
+  }
+}
+
+export class Sea {
+  constructor(mj, xml, nodes) {
+    this.mj=mj;
+    this.m=mj.MjModel.from_xml_string(model(xml));
+    this.d=new mj.MjData(this.m);
+    this.nodes=nodes;
+    this.ids=angles.map((_,i)=>angles.map((_,k)=>mj.mj_name2id(this.m,1,'arm'+i+'_s'+k)));
+    this.reset();
+  }
+  reset() {
+    this.mj.mj_resetData(this.m,this.d);
+    this.brain=new Cortex(this.nodes);
+    Object.assign(this,{t:0,power:1,energy:.86,gut:.55,curiosity:.55,effort:0,meals:0,hand:null,shadow:null,cmd:null});
+    angles.forEach((a,i)=>this.place(i,[2.15*Math.cos(a),2.15*Math.sin(a)]));
+    this.mj.mj_forward(this.m,this.d);
+  }
+  place(i,p) {
+    this.d.qpos.set(p,67+2*i);
+    this.d.qvel.fill(0,67+2*i,69+2*i);
+  }
+  point(b) {return [this.d.xpos[3*b],this.d.xpos[3*b+2]];}
+  get center() {return this.point(1);}
+  get food() {return angles.map((_,i)=>Array.from(this.d.qpos.slice(67+i*2,69+i*2)));}
+  get arms() {
+    return this.ids.map(ids=>{
+      const p=ids.map(b=>this.point(b)), b=ids[7], r=this.d.xmat;
+      p.push([p[7][0]-.2*r[9*b+2],p[7][1]-.2*r[9*b+8]]);
+      return p;
+    });
+  }
+  sense() {
+    const d=this.d,[x,z]=this.center, food=this.food;
+    const touch=this.ids.map(()=>zeros(8)), pressure=zeros(8);
+    for(let n=0;n<d.ncon;n++){
+      const c=d.contact.get(n);
+      for(const g of c.geom) {
+        const index=g-1;
+        if(index>=0 && index<64) {
+          const i=index>>3;
+          touch[i][index%8]=1;
+          pressure[i]+=Math.max(0,-c.dist)*60;
+        }
+      }
+      c.delete?.();
+    }
+    const parts = arr=>angles.map((_,i)=>Array.from(arr.slice(3+i*8,11+i*8)));
+    const retina = points=>angles.map(a=>points.reduce((sum,[u,v])=>{
+      const r=Math.hypot(u-x,v-z), delta=Math.atan2(v-z,u-x)-d.qpos[2]-a;
+      return sum+Math.max(0,Math.cos(delta))**12/(1+r*r);
+    },0));
+    if(this.hand) pressure[this.hand.i]+=this.hand.load;
+    return {touch,pressure,angle:parts(d.qpos),speed:parts(d.qvel),turn:d.qvel[2],
+      eye:retina(food),shadow:retina(this.shadow?[this.shadow]:[]),hunger:1-this.gut,
+      depletion:1-this.energy,effort:this.effort,curiosity:this.curiosity};
+  }
+  step(silent=false) {
+    const d=this.d, s=this.sense();
+    this.last=s;
+    const cmd=this.cmd=silent?null:this.brain.step(s);
+    const power = this.power = Math.min(1,this.energy/.08);
+    d.ctrl.fill(0);
+    if(cmd) for(let i=0;i<8;i++){
+      d.ctrl.set(cmd.torque[i],16*i);
+      d.ctrl.set(cmd.suck[i],16*i+8);
+    }
+    for(let i=0;i<d.ctrl.length;i++) d.ctrl[i]*=power;
+    let work=0;
+    for(let j=0;j<10;j++){
+      d.xfrc_applied.fill(0);
+      if(cmd){
+        const f=45*power*cmd.jet, a=d.qpos[2]+cmd.steer;
+        d.xfrc_applied[6]=f*Math.cos(a);
+        d.xfrc_applied[8]=f*Math.sin(a);
+        d.xfrc_applied[10]=-f*.35*Math.sin(cmd.steer);
+      }
+      if(this.hand){
+        const h=this.hand, b=this.ids[h.i][h.k], p=this.point(b);
+        const force=h.p.map((v,k)=>65*(v-p[k]));
+        h.load=Math.hypot(...force)/30;
+        d.xfrc_applied[6*b]=force[0]/Math.max(1,h.load);
+        d.xfrc_applied[6*b+2]=force[1]/Math.max(1,h.load);
+      }
+      this.mj.mj_step(this.m,d);
+      for(let k=3;k<67;k++) work+=Math.abs(d.qfrc_actuator[k]*d.qvel[k])*.002;
+    }
+    this.mj.mj_forward(this.m,d);
+    this.effort=work+.4*power*(cmd?.jet||0);
+    this.energy=Math.max(0,this.energy-.00003-.00007*this.effort);
+    this.gut=Math.max(0,this.gut-.0003);
+    const [x,z]=this.center;
+    this.food.forEach(([u,v],i)=>{
+      // A moving window of drifting food. Recycle only outside the viewport.
+      const distance=Math.hypot(u-x,v-z);
+      if(distance>5){
+        const a=i*2.4+this.t*.031;
+        this.place(i,[x+3.4*Math.cos(a),z+3.4*Math.sin(a)]);
+      }
+      if(distance<.22){
+        this.meals++;
+        this.gut=Math.min(1,this.gut+.3);
+        this.energy=Math.min(1,this.energy+.25);
+        const a=this.meals*2.4;
+        this.place(i,[x+3*Math.cos(a),z+3*Math.sin(a)]);
+      }
+    });
+    this.t++;
+  }
+  save(){
+    const {t,energy,gut,curiosity,effort,meals,hand,shadow}=this;
+    const d=this.d;
+    return structuredClone({version:1,t,energy,gut,curiosity,effort,meals,hand,shadow,
+      lobes:this.brain.lobes,q:[...d.qpos],v:[...d.qvel],warm:[...d.qacc_warmstart],ctrl:[...d.ctrl]});
+  }
+  restore(snapshot){
+    if(snapshot.version!==1) throw Error('Unknown birth');
+    const {lobes,q,v,warm,ctrl,version,...state}=structuredClone(snapshot);
+    this.reset();
+    Object.assign(this,state);
+    this.brain.lobes=lobes;
+    const d=this.d;
+    d.qpos.set(q); d.qvel.set(v); d.ctrl.set(ctrl); d.qacc_warmstart.set(warm);
+    this.mj.mj_forward(this.m,d);
+    d.qacc_warmstart.set(warm);
+  }
+  close(){this.d.delete();this.m.delete();}
+}
