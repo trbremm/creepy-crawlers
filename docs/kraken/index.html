@@ -45,9 +45,16 @@
 <label>Curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
 </div>
 <div class="cc-row"><label for="brain">Brain at rebirth</label>
-<select id="brain" class="cc-btn"><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
+<select id="brain" class="cc-btn"><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
 <div id="swimOrgan" hidden>
 <label>Swim reward <meter id="rewardLevel" min="0" max="1" value="0"></meter></label>
+<div id="adaptation" hidden>
+<label>Satisfaction <meter id="slowLevel" min="0" max="1" value="0"></meter></label>
+<label>Next dose <meter id="doseLevel" min="0" max="1" value="0"></meter></label>
+<p id="doseReadout"></p>
+<label><input type="checkbox" id="bypass"> Bypass satisfaction</label>
+<p>As rewards accumulate, less of each signal reaches the connections. Bypass the gland during a strong stroke to see the dose rise. Sensitivity recovers as reward fades. In <a href="../journal/index.html#kraken-satisfaction">nine swims</a> this left more connections below their limits without improving average travel.</p>
+</div>
 <p id="rewardReadout"></p>
 <label><input type="checkbox" id="blockReward"> Block reward receptors</label>
 <p>The gland compares two half-second moves of the whole body. Continued travel in a similar direction releases a signal that changes recently active connections. Returning to water visited in the last five seconds reduces the reward. Dragging or using the jet clears it. Blocking stops new reward updates and keeps earlier changes.</p>

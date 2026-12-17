@@ -1,3 +1,4 @@
+import {effective} from './reward.js';
 import load from '../tentacle/mujoco.js';
 import {rates} from './forecast.js';
 import {Sea} from './free.js';
@@ -11,10 +12,10 @@ const hints={
 async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
-  const [genes,glands,reward]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json')]);
+  const [genes,glands,reward,satisfaction]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json')]);
   const selector=el('brain');
   const requested=new URLSearchParams(location.search).get('brain');
-  selector.value=['original','forecast','glands','reward'].includes(requested)?requested:'reward';
+  selector.value=['original','forecast','glands','reward','satisfaction'].includes(requested)?requested:'satisfaction';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const drive=el('drive');
   const requestedDrive=new URLSearchParams(location.search).get('drive');
@@ -22,7 +23,10 @@ async function play(){
   let origin;
   const recent=[];
   function rebirth(){
-    sea.plasticity=selector.value==='reward'?{...genes,glands,reward}:selector.value==='glands'?{...genes,glands}:selector.value==='forecast'?genes:null;
+    sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
+      reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction}})[selector.value];
+    el('adaptation').hidden=!sea.plasticity?.satisfaction;
+    el('bypass').checked=false;
     el('regulation').hidden=!sea.plasticity?.glands;
     el('swimOrgan').hidden=!sea.plasticity?.reward;
     el('blockReward').checked=false;
@@ -35,6 +39,7 @@ async function play(){
   function advance(){
     if(!sea.plasticity){sea.step();return;}
     sea.brain.cut.rates=el('clamp').checked?Array(8).fill(genes.rate):null;
+    sea.brain.cut.bypass=el('bypass').checked;
     sea.brain.cut.blockReward=el('blockReward').checked;
     sea.brain.cut.freeze=el('freeze').checked;
     sea.brain.cut.mute=el('mute').checked;
@@ -102,6 +107,13 @@ async function play(){
     if(sea.brain.reward){
       const o=sea.brain.reward;
       el('rewardLevel').value=o.level;
+      if(sea.plasticity.satisfaction){
+        const dose=el('freeze').checked||el('blockReward').checked?0:
+          effective(o,satisfaction,el('bypass').checked);
+        el('slowLevel').value=o.satisfaction;
+        el('doseLevel').value=dose;
+        el('doseReadout').textContent='Satisfaction '+o.satisfaction.toFixed(3)+' / next dose '+dose.toFixed(3);
+      }
       const status=sea.drive==='jet'?'Jet on':sea.hand?'Held':el('freeze').checked?'Learning frozen':
         el('blockReward').checked?'Receptors blocked':o.points.length<=2*reward.half?'Sampling':'Receptors open';
       const max=Math.max(...lobes.flatMap(l=>l.contacts.flat().map(c=>Math.abs(c.change))));
