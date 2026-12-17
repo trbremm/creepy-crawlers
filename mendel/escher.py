@@ -6,8 +6,13 @@ def write(seed=11):
     return dict(chomsky.write(seed), format="escher-v1", capacity=4, alphabet=4, actions=16)
 
 
+def scenes(seed=11):
+    return dict(chomsky.write(seed), format="escher-scenes-v1", capacity=16, alphabet=12, actions=16)
+
+
 def grow(card):
-    gene = write(card["seed"])
+    writer = scenes if card.get("format") == "escher-scenes-v1" else write
+    gene = writer(card["seed"])
     if cajal.canonical(card) != cajal.canonical(gene):
         raise ValueError("Invalid Escher genome")
     board = chomsky.grow(chomsky.write(gene["seed"]))

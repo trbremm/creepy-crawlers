@@ -41,6 +41,15 @@ export function develop(board,saved) {
     return {action,loads,contacts,total,held,heard};
   }
   return {
+    // Three pen banks. A nonzero pulse latches its bank for this scene.
+    illustrate(cells,cut={}) {
+      const plan=[0,0,0];
+      for (const [state,token] of cells) {
+        const bank=token%3;
+        if (!plan[bank]) plan[bank]=decide(encode(state,cut),token,cut).action;
+      }
+      return plan;
+    },
     probe(state,token,cut={}) {
       return decide(encode(state,cut),token,cut);
     },

@@ -1,4 +1,37 @@
-# Escher’s first drawing lesson
+# Escher illustrates an experiment
+
+[Twenty cards](scenes/panel.svg) · [Change a word](scenes/changes.svg) · [Experiment log](../log/2026-12-17/2008-escher-scenes.md)
+
+Try the saved pupil from the repository root with Python and Node 22.17.
+
+```
+python -m pandora.escher_scenes --text "A fly follows fruit" --file fly.svg
+python -m pandora.escher_scenes --text "A fly follows a lamp" --file lamp.svg
+python -m pandora.escher_scenes --text "A bug walks backwards" --file bug.svg
+```
+
+Rebuild all 20 illustrations, eight comparison drawings and the three checkpoints
+with `python -m pandora.escher_scenes`. Run `python -m unittest pandora.test_escher_scenes`.
+The two PNGs are browser captures. SVG files 01–20 follow the order of the
+[card rubric](../pandora/escher_scenes.py), followed by four pairs in 21–28.
+
+The [school](words.py) shows individual words, including words to ignore.
+Each word has three addresses. The pupil picks a pen for the subject,
+setting and action, including a pen that leaves the slot open. A fixed
+first-nonzero latch in the organ holds each selection for one description.
+The worker receives numerical addresses only. The teacher grades trials
+on isolated words. Unknown words disappear and an unsupported subject
+stops the single-card command. No model or website artwork is needed.
+
+[Ink](ink.py) supplies hand-drawn shapes, hatching and stipple.
+[Composition](pictures.py) supplies poses, placement, motion cues and
+scale from the selected pens. A pond includes an octopus and crab by
+construction. The pupil learned which pens to use. It did not invent the
+strokes. A dictionary ties it on this vocabulary. Selection of the most
+important action in a sentence and recognition by readers remain open.
+The earlier trace lesson below is retained as a comparison.
+
+## Earlier measurement lesson
 
 [Open the local panel](results/panel.svg) or [one card](results/bearing_s1.svg).
 Read left to right. Brown follows the original pulse trial. Dashed blue
