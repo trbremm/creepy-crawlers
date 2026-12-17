@@ -52,3 +52,22 @@ class Stopping(unittest.TestCase):
         self.assertEqual(whole["rows"][40:], rest["rows"])
         self.assertEqual(whole["state"], rest["state"])
         self.assertNotEqual(whole["state"]["weights"], free["state"]["weights"])
+
+    def test_paid_reference_only_rescales_a(self):
+        from pandora.cajal_calibration import score
+        trials = lab.uneven(self.cases, 2)
+        refs = [dict(w, mask=0, noise=[0]*4) for w in trials]
+        order = [[3, 0]]*8
+        job = dict(saved=self.saved["live"], trials=trials, price=.12)
+        plain, pulse = lab.run(self.board, [
+            dict(job, cut=dict(sequences=order)),
+            dict(job, cut=dict(sequences=order, references=refs))])
+        for w, row, before, after in zip(trials, pulse["rows"], plain["examples"],
+                                         pulse["examples"], strict=True):
+            self.assertEqual(before[:2], after[:2])
+            self.assertEqual(before[2]["field"][1:], after[2]["field"][1:])
+            gain = w["gain"]*len(w["paths"][0])/w["width"]
+            self.assertAlmostEqual(after[2]["field"][0], 1+row[1][1][1]/gain)
+        paid = score(pulse["rows"], 1)
+        self.assertEqual(paid["taps"], 24)
+        self.assertAlmostEqual(paid["net"], paid["exact"]/8-.36)

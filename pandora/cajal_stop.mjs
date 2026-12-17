@@ -25,10 +25,15 @@ export function run({board,specimenMesh,saved,trials,teach=false,price,cut={}}) 
   for (const w of trials) {
     const free=[0,1,2,3], reports=[4,5,6,7,8,9,10,11];
     const probes=[], trace=[];
+    // Exam-only instrument interventions. The study bills the reference separately.
+    const replay=cut.sequences?.[rows.length];
+    const reference=cut.references?.[rows.length];
+    const scale=reference ? measure(specimenMesh,reference,0) : 1;
+    if (!(scale>0)) throw Error('bad reference');
     for (;;) {
       // Single-use electrodes. Fixed counts only restrict the control arms.
       const k=cut.count;
-      const allowed=k===undefined ? [...free,...reports] : probes.length<k ? free : reports;
+      const allowed=replay ? (probes.length<replay.length ? [replay[probes.length]] : reports) : k===undefined ? [...free,...reports] : probes.length<k ? free : reports;
       const step=pupil.choose(allowed,teach,cut);
       if (rows.length<8) trace.push(step);
       const a=step.action;
@@ -42,7 +47,7 @@ export function run({board,specimenMesh,saved,trials,teach=false,price,cut={}}) 
       const value=measure(specimenMesh,w,a);
       probes.push([a,value]);
       free.splice(free.indexOf(a),1);
-      pupil.sense(value,price,cut);
+      pupil.sense(a===0 ? value/scale : value,price,cut);
     }
     if (rows.length<=8) examples.push(trace);
   }
