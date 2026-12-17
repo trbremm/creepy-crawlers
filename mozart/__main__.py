@@ -10,6 +10,11 @@ from . import inspect
 def main():
     parser = argparse.ArgumentParser(description="Mozart | inspect rhythms in simulated tissue")
     sub = parser.add_subparsers(dest="action", required=True)
+    feedback = sub.add_parser("feedback", help="test an unlabeled receiver with delayed self-input")
+    feedback.add_argument("--out", type=Path, required=True)
+    feedback.add_argument("--regulate", action="store_true", help="adapt excitability during growth")
+    feedback.add_argument("--replay", action="store_true", help="check saved receiver weights")
+    feedback.add_argument("--seeds", nargs="+", type=int, default=list(range(221, 227)))
     access = sub.add_parser("access", help="cue one visual patch after unlabeled experience")
     access.add_argument("--out", type=Path, required=True)
     access.add_argument("--baseline", action="store_true", help="compare with preceding dark activity")
@@ -35,6 +40,9 @@ def main():
     rings.add_argument("--out", type=Path, required=True)
     rings.add_argument("--traces", action="store_true", help="also save one CSV per pairing")
     args = parser.parse_args()
+    if args.action == "feedback":
+        from pandora.mozart_return import main as feedback_main
+        return feedback_main(args.out, args.seeds, args.regulate, args.replay)
     if args.action == "access":
         from pandora.mozart_access import main as recall
         return recall(args.out, args.seeds, args.baseline)

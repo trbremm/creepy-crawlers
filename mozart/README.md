@@ -1,5 +1,20 @@
 # Mozart
 
+## Can a receiver learn to use its own delayed activity?
+
+    python -m mozart feedback --out self
+    python -m mozart feedback --out self --replay
+    python -m mozart feedback --regulate --out balanced --seeds 231 232 233 234 235 236
+
+The receiver gets only the uncued regions. Each site hears its own
+earlier activity. It learns a signed return weight during exposure,
+without a supplied difference signal. Compare delayed with absent
+and redirect. In redirect, activity returns from a blank twin during
+reminders. Check both, the fraction of cases where the terminal
+distinguishes the full scenes and recognizes both reminders by sign.
+Order asks only whether an observer can rank two responses.
+[Protocol](../log/2026-12-17/1541-mozart-return.md) and [weights](feedback).
+
 ## Can one patch remind the other two regions?
 
     python -m mozart access --baseline --out reminder --seeds 211 212 213 214 215 216

@@ -23,7 +23,7 @@ def show(patches, indices):
     return patches[torch.arange(len(patches))[:, None], torch.arange(3), indices]
 
 
-def develop(rings, starts, patches, seed):
+def develop(rings, starts, patches, seed, observe=None):
     n = len(patches)
     net = Junction(rings, [s[:1].repeat(n*8, 1) for s in starts])
     rng = np.random.default_rng([seed, 1501])
@@ -35,8 +35,12 @@ def develop(rings, starts, patches, seed):
         frame = show(patches.repeat_interleave(8, 0), idx.repeat(n, 1))
         for _ in range(24):
             net.step(frame, True)
+            if observe is not None:
+                observe(net.read())
         for _ in range(12):
             net.step(torch.zeros_like(frame), True)
+            if observe is not None:
+                observe(net.read())
         if t == 11:
             twin = Junction(rings, net.h)
             twin.restore(net.save())
