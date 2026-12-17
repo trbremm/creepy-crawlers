@@ -1,0 +1,13 @@
+{
+  "intent": "Move the sun around a jointed drawing with local feedback",
+  "uncertainty": "Authored structure and motion, prescribed gap and normals. No flight behaviour or human evaluation.",
+  "outcome": "supports",
+  "topic": "escher-live-paper",
+  "source": "log/2026-12-17/2156-escher-elements.md",
+  "observation": "Head shadow switched sides. Frozen poses gave gaps of 23 and 24 pixels from -257 and 168. With feedback cut neither moved.",
+  "audience": "DaVinci, Escher and Artists",
+  "next_test": "Compare projected extents to local gaps between curved contours",
+  "revision": "c22f74307e37bd0c0f2b730e6380b76016001b96",
+  "intervention": "Rotate light, move wing roots and disconnect measured spacing",
+  "interpretation": "Ink envelopes can drive the next frame of composition in a local browser."
+}
