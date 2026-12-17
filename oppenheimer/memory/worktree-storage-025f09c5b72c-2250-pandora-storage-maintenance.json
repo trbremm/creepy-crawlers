@@ -1,0 +1,13 @@
+{
+  "intent": "Reduce worktree disk use without migrating readers",
+  "intervention": "Request NTFS compression on clean tracked result JSON and JSONL of at least 1 MiB. Verify SHA-256 around each change and rerun maintenance.",
+  "observation": "Two checkouts verified 145 and 141 files. Windows estimated 340367365 and 335506751 bytes saved. Reruns skipped all, and Pascal widths checks passed.",
+  "interpretation": "Readers can retain their paths while local NTFS storage shrinks.",
+  "audience": "Pandora, Project IT and evidence archivists",
+  "topic": "worktree-storage",
+  "next_test": "Use the dry run in a fresh sparse checkout before expanding the results directories.",
+  "outcome": "supports",
+  "uncertainty": "Two overlapping local checkouts. No reduction in Git object size or guarantee for other filesystems.",
+  "source": "log/2026-12-17/2250-pandora-storage-maintenance.md",
+  "revision": "025f09c5b72c2ae92611133ec18696e8c4073c84"
+}
