@@ -112,7 +112,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L227** A judge with noise σ keeps τ/√(τ²+σ²) of its contenders' spread τ, so good search makes choice a coin, in memory too (own-life judge split in time lost 1.91 vs 1.01 mm/s²). **Do:** report found vs chosen; re-judge finalists on more evidence; split judge and exam in time. ([hive 3.0](log/2026-12-16/2206-hive-3-0-menu-test-results-and-a-correction.md)) · fires on: `frankenbolt-horizon/*` `pandora/*design*` `choosing/*`
 - **L228** A lamp-blind rhythm memory hands its evidence to any new emitter: a second lamp continuing the beat took over 108/108, a blank memory at the switch cost 371 ms, the wrong order got 0/108. **Do:** reset the memory at the switch and try a rejected rhythm before crediting the new source. ([log](log/2026-12-16/2224-two-lamp-rhythm-fly-handoff-verified-on-fresh.md)) · fires on: `fly/rhythm_handoff/*` `docs/fly/rhythm-*.js`
 - **L233** [4 slices](chorus-arrow/README.md) 26 vs 17. **Do:** [pulses](log/2026-12-17/0824-pulse-axis.md) halve fast, check leak at 32. Leads: [swap](log/2026-12-17/0849-outer-seams.md) helps fast, hurts pulse 6/6. [Return](log/2026-12-17/0910-seam-return.md) try .5 too. [Tempo](log/2026-12-17/1108-seam-rhythm.md) refit. [Irregular](log/2026-12-17/1152-chorus-echo.md) vary spacing. · fires on: `volumes/chorus*` `mendel/chorus.py` `pandora/chorus*` `~criticalit|lyapunov|harmonic|level|horizon|timescale`
-- **L237** Zeta sees loops. One-way cuts factor while B reads A. **Do:** try [re-entry](chorus-slow/README.md), [delay one path](log/2026-12-17/1413-mozart-receiver.md), then [test pairs and streams](log/2026-12-17/1430-river-receivers.md) before opening unused contacts. [Compare signed paths directly](log/2026-12-17/1658-resonance.md). · fires on: `pandora/resonance_school.py` `volumes/chorus_*.py` `autobrain/design.py` `~zeta|valve|slow.tissue|patience` `volumes/branch_field.py` `pandora/valve_*.py`
+- **L237** Zeta sees loops but misses one-way transfer. **Do:** test [re-entry][cr1], [delay][cr2], [pairs and streams][cr3], [signed paths][cr4] and [which wave emitted first](log/2026-12-17/2116-executive-transfer.md). · fires on: `pandora/resonance_school.py` `volumes/chorus_*.py` `autobrain/design.py` `~zeta|valve|slow.tissue|patience` `volumes/branch_field.py` `pandora/valve_*.py` `pandora/priority_school.py`
 
 ## Compiler, CI and tooling
 
@@ -222,3 +222,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krrock]: log/2026-12-17/1415-kraken-reward.md
 [krdose]: log/2026-12-17/1425-kraken-satisfaction.md
 [krlags]: log/2026-12-17/1435-kraken-curiosity.md
+[cr1]: chorus-slow/README.md
+[cr2]: log/2026-12-17/1413-mozart-receiver.md
+[cr3]: log/2026-12-17/1430-river-receivers.md
+[cr4]: log/2026-12-17/1658-resonance.md
