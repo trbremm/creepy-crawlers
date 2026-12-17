@@ -100,7 +100,7 @@ def inventory():
             "escher_contrast.py", "escher_hatch.py", "escher_marks.mjs",
             "escher_marks.py", "escher_parts.py", "escher_polarity.py",
             "brownian.py", "brownian_large.py", "brownian_read.py", "brownian_peaks.py",
-            "escher_contours.py", "escher_elements.py", "escher_interference.py",
+            "escher_ears.py", "escher_contours.py", "escher_elements.py", "escher_interference.py",
             "escher_language.py", "escher_rig.py",
             "escher_scenes.py", "escher_school.mjs", "escher_school.py",
             "escher_vision.mjs", "escher_vision.py", "executive_repair.py",

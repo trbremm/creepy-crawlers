@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two rings of memory ? Creepy crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+#plate{width:100%;display:block;border-radius:12px}
+#reply{font:1.28rem/1.35 Georgia,serif;padding:.65rem .25rem;min-height:3em}
+#panel select{font:inherit;padding:.25rem .4rem;border-radius:.4rem}
+#panel label{white-space:nowrap} #panel .cc-row{margin:.5rem 0}
+#panel input{max-width:100%}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script defer src="../style/site.js"></script>
+</head><body><main class="cc-wide">
+<p class="cc-kicker">Memory lab &middot; HighLife</p>
+<h1 class="cc-title">Two rings of memory</h1>
+<p class="cc-lede">Give the rings two numbers. Can they tell a number they saw from one that just fits the pattern?</p>
+<div class="cc-toy">
+<div class="cc-stage"><canvas id="plate" width="880" height="510" aria-label="Two HighLife grids. Each dot is a live cell. The upper left square is the readout."></canvas>
+<div id="reply" aria-live="polite"></div></div>
+<div class="cc-side" id="panel">
+<div class="cc-controls">
+<div class="cc-row"><label>First <select id="a"></select></label><label>Partner <select id="b"></select></label>
+<button class="cc-btn" id="store">Store pair</button></div>
+<div class="cc-row"><label>Cue <select id="q"></select></label><button class="cc-btn" id="play">Watch cells</button></div>
+<div class="cc-row"><label for="tick">Tick <output id="time">96</output></label><input id="tick" type="range" min="0" max="192" value="96"></div>
+<div class="cc-row"><button class="cc-btn" id="cut">Release second ring</button><button class="cc-btn" id="swap">Replace trace with 4</button></div>
+<label><input id="mute" type="checkbox"> Disconnect the second readout</label>
+</div>
+<p>Try cue <b>4</b> after storing 1 and 2. The first ring answers 7. Now store <b>4 and 7</b> and try the same cue. Which ring changed?</p>
+<p>Release the second ring and add it back. A fresh ring is empty. Store the pair again to give it a trace.</p>
+<div class="cc-note">You supply the timing and the extra space. The second ring remembers only the first number. Replacing its trace can make an unfamiliar cue look familiar.</div>
+<details class="cc-more-text"><summary>Read the cells</summary>
+<p>Each ring is a square with its opposite edges joined. We put four-bit numbers along its diagonal. The first ring receives both numbers. The second receives the first and a blank. After 96 ticks we erase the input sites and wait 192 ticks. Each probe runs on a copy.</p>
+<p>At tick 96 or 192 after the cue, a blank readout on the second ring signals a matching first number. The page labels this signal. The rings have no built-in concept of familiarity. Try reading one tick early.</p></details>
+</div></div></main>
+<script src="../style/pyro.js"></script><script src="rings.js"></script><script src="lab.js"></script>
+<script src="../style/pin.js" data-pin=".cc-stage"></script>
+</body></html>

@@ -31,9 +31,15 @@
 <div class="cc-stage"><canvas id="paper" width="1200" height="780" aria-label="Jointed creature drawn in ink. Drag to move the light or use the Sun slider."></canvas></div>
 <div class="cc-side">
 <form id="say">
+<label><input id="learned" type="checkbox"> Try the reader trained on examples</label>
+<div id="earHint" hidden>
+<label>Longest phrase <select id="earWidth"><option value="2">Two words</option><option value="3">Three words</option></select></label>
+<button class="cc-btn" id="earChallenge" type="button">Try opposite sides</button>
+<small>Try “Could you sketch a fish beneath glass?” Check the guess before drawing. The reader can miss words like “not”. Detailed sketches use the regular reader.</small></div>
 <label for="request"><b>Tell Escher what to draw</b></label>
 <textarea id="request" rows="4" maxlength="1200" spellcheck="false">Draw a moon moth under glass with light from the upper left.</textarea>
-<button type="submit" class="cc-btn">Draw</button> <a class="cc-btn" id="saveInk" download="drawing.png">Save PNG</a>
+<button type="submit" class="cc-btn" id="drawRequest">Draw</button>
+<button type="button" class="cc-btn" id="applyEar" hidden>Draw this guess</button> <a class="cc-btn" id="saveInk" download="drawing.png">Save PNG</a>
 <output id="response" role="status"></output>
 <small>For detailed sketches, try a tentacle, stem, leaf, feather, ribbon or simple shape. Give it a colour, a curve and counted marks. Start another sentence to add a shape.</small>
 <details><summary>Try a sentence</summary>
@@ -90,5 +96,8 @@
 <script src="description.js"></script>
 <script src="play.js"></script>
 <script src="requests.js"></script>
+<script src="ear-pupil.js"></script>
+<script src="ear-triples.js"></script>
+<script src="ears.js"></script>
 <script src="../style/pin.js" data-pin=".cc-stage"></script>
 </body></html>

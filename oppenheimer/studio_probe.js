@@ -1,4 +1,4 @@
-([start, end, phase, stride=.16]) => {
+([start, end, phase, stride]) => {
   const check = (v, why) => { if (!v) throw Error(why); };
   const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
   function valid(parts, mount) {
@@ -17,7 +17,9 @@
     let checked=0, fault=false;
     for(let i=-14;i<12;i++){
       const mount=i<0 ? start : end;
-      Object.assign(toy.settings,{feedback:i<0 || enabled, mount, time:phase+(i<=0 ? .16*Math.max(0,i+6) : .16*6+stride*i)});
+      // Preserve the mount pilot's multiplication order for exact pose replay.
+      const offsetTime = stride === undefined || i <= 0 ? .16*Math.max(0,i+6) : .16*6+stride*i;
+      Object.assign(toy.settings,{feedback:i<0 || enabled, mount, time:phase+offsetTime});
       const {subjects,gap,offset}=toy.draw();
       check(subjects.length===2,'pair');
       const frames=[];

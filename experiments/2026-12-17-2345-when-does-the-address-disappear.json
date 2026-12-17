@@ -2,7 +2,7 @@
   "title": "When does the address disappear?",
   "question": "If the missing word returns, can we tell which order the three words were in?",
   "mechanism": "Three words sit on a ring of cells. Each word has four marks that can be on or off. The third word marks where the first two differ. We erase one nonempty word and watch the cells update. Different starts can turn into exactly the same picture.",
-  "try": "Imagine three possible orders. Look only at the board at tick 48. Now point to the position that was erased. Which uncertainty vanishes?",
+  "try": "Try Two rings of memory on the parts shelf. Write a pair, release the second ring and add an empty one. Compare that with keeping the second ring from the start. The toy uses a different writing protocol from the erasures below.",
   "observe": "Count a history only if every start that yields this picture agrees on the original order.",
   "prediction": "Every twelve ticks, more histories should become indistinguishable until the original order is uncertain in every case.",
   "control": "Give the observer the erased value instead of its location. The value resolves 630 of 720 histories at tick 96. The location resolves all 720.",

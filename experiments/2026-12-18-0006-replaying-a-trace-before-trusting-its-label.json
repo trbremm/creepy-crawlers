@@ -1,0 +1,35 @@
+{
+  "title": "Replaying a trace before trusting its label",
+  "question": "Do equal measurements imply the same poses?",
+  "mechanism": "Compare pose hashes on the same renderer with the original mount and clock runs.",
+  "try": "Run the replay with and without the strict check.",
+  "observe": "Compare both records with the saved pair.",
+  "prediction": "Restoring the multiplication order should recover the saved poses.",
+  "control": "Change a single pose digest while leaving gaps alone.",
+  "procedure": "python -B -m oppenheimer.studio_study --chain --verify --check-poses",
+  "limits": "Same-platform comparison. No difference in visible gaps was observed.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-18-0006-replaying-a-trace-before-trusting-its-label",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-18/0006-replaying-a-trace-before-trusting-its-label.md",
+    "oppenheimer/studio_probe.js",
+    "oppenheimer/studio_study.py"
+  ],
+  "related": [],
+  "parts": [
+    "Escher",
+    "Oppenheimer"
+  ],
+  "claims": [
+    [
+      "Mount study",
+      "14 changed pose hashes before the fix, zero after",
+      "Pinned Edge run"
+    ]
+  ]
+}

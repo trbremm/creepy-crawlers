@@ -93,6 +93,16 @@ def next_plan(record):
     return CLOCK if len(set(record['result']['pilot_mae'])) == 1 else None
 
 
+def verify_poses(record):
+    """Two fresh runs can agree even if both drifted from the original poses."""
+    name = "studio-clock" if record.get("question") == "clock" else "studio-study"
+    saved = json.loads((ROOT / "oppenheimer/results" / (name + ".json")).read_bytes())
+    for stage in ("pilot", "confirmation"):
+        def poses(data):
+            return [(row["move"], row["phase"], row["pose_sha256"]) for row in data[stage]]
+        require(poses(record) == poses(saved), f"{name} {stage} pose mismatch")
+
+
 def fingerprint(record):
     text = json.dumps(record, indent=2, allow_nan=False) + chr(10)
     return hashlib.sha256(text.encode()).hexdigest()
@@ -148,6 +158,8 @@ if __name__ == '__main__':
                        help='Start with fresh mount pilots. Investigate clock only on a tie.')
     parser.add_argument('--verify', action='store_true',
                         help='Repeat in a new browser and require a matching record')
+    parser.add_argument('--check-poses', action='store_true',
+                        help='Also require exact saved pose hashes for same-platform replication')
     args = parser.parse_args()
     def execute():
         return chain(run) if args.chain else run(args.follow)
@@ -155,4 +167,7 @@ if __name__ == '__main__':
     record = execute()
     if args.verify:
         require(record == execute(), 'replay mismatch')
+    if args.check_poses:
+        for result in (record.values() if args.chain else [record]):
+            verify_poses(result)
     print(json.dumps(record, indent=2, allow_nan=False))

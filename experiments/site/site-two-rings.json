@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "site-two-rings",
+  "routes": [
+    {
+      "path": "two-rings/",
+      "level": "parts",
+      "rank": "card",
+      "title": "Two rings of memory",
+      "blurb": "Give a pattern a partner. Take away a ring and see which memory survives.",
+      "card": "style/cards/two-rings.svg",
+      "question": "Can a ring tell a familiar cue from a lucky fit?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "rings.js",
+    "lab.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "tick": "96"
+  },
+  "fields": {
+    "title": "Two rings of memory ? Creepy crawlers",
+    "p": "Memory lab",
+    "p-2": "HighLife",
+    "h1": "Two rings of memory",
+    "p-3": "Give the rings two numbers. Can they tell a number they saw from one that just fits the pattern?",
+    "label": "First",
+    "label-2": "Partner",
+    "button": "Store pair",
+    "label-3": "Cue",
+    "button-2": "Watch cells",
+    "label-4": "Tick",
+    "button-3": "Release second ring",
+    "button-4": "Replace trace with 4",
+    "p-4": "Try cue",
+    "p-5": "Release the second ring and add it back. A fresh ring is empty. Store the pair again to give it a trace.",
+    "summary": "Read the cells",
+    "p-6": "Each ring is a square with its opposite edges joined. We put four-bit numbers along its diagonal. The first ring receives both numbers. The second receives the first and a blank. After 96 ticks we erase the input sites and wait 192 ticks. Each probe runs on a copy.",
+    "p-7": "At tick 96 or 192 after the cue, a blank readout on the second ring signals a matching first number. The page labels this signal. The rings have no built-in concept of familiarity. Try reading one tick early."
+  }
+}

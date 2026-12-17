@@ -3,13 +3,19 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import unittest
-from .studio_study import choose, metrics, review, MENU, PILOT, CLOCK, next_plan, verdict, chain
+from .studio_study import choose, metrics, review, MENU, PILOT, CLOCK, next_plan, verdict, chain, verify_poses
 
 
 class Study(unittest.TestCase):
     def setUp(self):
         path = Path(__file__).resolve().parents[1]/'oppenheimer/results/studio-study.json'
         self.record = json.loads(path.read_text())
+
+    def test_pose_drift_with_identical_gaps(self):
+        verify_poses(self.record)
+        self.record["pilot"][0]["pose_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "pose mismatch"):
+            verify_poses(self.record)
 
     def test_choice_tracks_measurement(self):
         for target in MENU:

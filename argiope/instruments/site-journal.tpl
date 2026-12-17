@@ -100,6 +100,9 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <h3 id="escher-sketch">Which side has the suckers?</h3>
   <p>Change twelve to six in <a href="../escher/#describe">the tentacle drawing</a>. Turn the curl left and watch where the marks go. This sketch tool follows written rules for English and geometry.</p>
   <p>Can a fly catch a lamp with its climb control unplugged? It can. In the <a href="../fly/rhythm.html">flight</a>, choose Dark and lift the fly to see the correction that a catch could hide. In the <a href="../decide/index.html">meadow</a>, the bug now learns its two resting limits from examples. <a href="../argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html">Try the checks.</a></p>
+  <h3 id="escher-ears">Which left belongs to the weight?</h3>
+  <p>In <a href="../escher/#ears">Escher's English experiment</a>, try opposite sides. The two-word reader puts the lamp on the wrong side. Choose three words and check again. Both learned from examples and both can miss a refusal.</p>
+  <p>In <a href="../two-rings/">Two rings of memory</a>, 210 pairs left only 15 different patterns. Giving the first number its own ring kept all 210 histories distinct. We supplied the extra ring and decided when to read it.</p>
   <h3 id="ring-deadline">Can a memory put its words back in order?</h3>
   <p>Erase one word on a ring. By tick 96 it is back, but the other two have traded places. <a href="../argiope/2026-12-17-2345-when-does-the-address-disappear.html">Count how many original orders a snapshot can still reveal</a>. Then give the reader one clue about where the damage happened.</p>
   <h3 id="escher-glass">Can you draw glass by bending a line?</h3>
