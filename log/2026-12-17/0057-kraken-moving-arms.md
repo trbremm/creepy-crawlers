@@ -27,3 +27,7 @@ The Ink motor XML supplies all 64 hinges, damping, taper, gear and contact adhes
 - Browser check `python kraken/check_free.py` with Edge and Playwright. Windows served mjs as plain text and initial jet opacity was undefined. Switched browser modules to js and initialized power. Tried pulling, shadow, slow time, reset, curiosity and placing food at the mouth. The placed meal is a controls test. Next compare paired naive and familiar exposures with new placements and check whether costly motion falls while approaching food.
 
 [Independent mechanical check requested](../../debt/pool/2026-12-17-pulling-one-unpowered-ink-arm-turns-a-shared.md).
+
+## Unassisted swim recording
+
+[16 seconds of live motion](../../kraken/results/free-swim.mp4) from 3e655028. Load docs/kraken/index.html in Edge over local HTTP with initial values unchanged. Capture the stage at birth and every 40 ms of simulated time through 15.96 s (400 frames at 25 fps, silent H.264). Only the animation frame timestamps were advanced for capture. No pointer, reset, slider, shadow or food placement. The camera tracks the mantle. The swimmer passes food and its arms change shape without outside handling. This clip does not establish purposeful pursuit.
