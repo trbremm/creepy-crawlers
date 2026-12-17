@@ -76,7 +76,7 @@ def inventory():
         ["pandora/einstein_time.py", "pandora/einstein_time.mjs", "pandora/einstein_school.py"])
     rows["field_studies"]["files"].extend(
         "pandora/" + name + ".py" for name in (
-            "lumen_probe", "lumen_report", "flow_school", "kraken_curiosity", "medium_school", "priority_school", "valve_continuous",
+            "lumen_probe", "lumen_report", "kraken_curiosity", "priority_school", "valve_continuous",
             "valve_council", "mozart_access", "mozart_return", "mozart_sight"))
     # Offline Chorus comparisons accompany the grow routes, without a new route.
     rows["field_studies"]["files"].extend(

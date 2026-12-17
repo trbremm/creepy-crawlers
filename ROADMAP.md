@@ -2,8 +2,6 @@
 
 The [foundational principles](PRINCIPLES.md) describe what should survive changes in architecture, research direction and experimental results.
 
-2026-12-17 · [Choosing a question](log/2026-12-17/1555-paired-choice.md). Report both colours correct alongside single answers. Keep spikes as the paired baseline, and test a silent trace separately for missing replies. Require a single-cue test before interpreting paired ranking as recognition.
-
 2026-12-17 · [River receivers](log/2026-12-17/1430-river-receivers.md). Keep strict passage for continuous site timing. Score the exact replies and their use separately before changing the wiring. In Kraken compare late travel and a matched constant dose before crediting reward timing.
 
 2026-12-17 · [Five studies](log/2026-12-17/1215-five-studies.md). Keep a matched replay beside the free choice. Cajal gained correct reports at a higher price. Keep Spark II’s arrival read until a reverse crossing can be tested in isolation.
