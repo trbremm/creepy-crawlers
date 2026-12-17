@@ -62,6 +62,7 @@ def check(browser, width):
     visit("argiope/index.html")
     page.fill("#find", "HighLife")
     page.locator('[href*="play.2026-12-17-2110-highlife"]').click()
+    assert page.evaluate("typeof HighFreeze === 'undefined' && typeof SwapReader === 'undefined'")
     canvas = page.locator("#garden-board")
     assert "come alive" in page.inner_text("#reading")
     rect = canvas.bounding_box()
@@ -83,7 +84,7 @@ def check(browser, width):
     page.wait_for_function("Number(document.querySelector('#generation').innerText)>12")
     page.click("#run")
     page.get_by_role("link", name="Open the lab").click()
-    for seed, correct in [("swap",342),(11,341),(29,225),(47,340)]:
+    for seed, correct in [("erasure",342),("swap",342),(11,341),(29,225),(47,340)]:
         page.select_option("#colony",str(seed))
         page.click("#probe")
         assert f"512 of 512 with all links and {correct} of 512" in page.inner_text("#probe-results")

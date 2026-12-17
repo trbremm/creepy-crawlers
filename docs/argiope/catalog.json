@@ -63,7 +63,7 @@
       "sha256": {
         "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md": "19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6",
         "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
-        "argiope/browser_check.py": "00fdd85bd660e6b07e08b97aa34a7aad8251c008bd631749dc16704fd8e8cc49",
+        "argiope/browser_check.py": "874bd8aca87ddc9d957ddb4edd7c848fbf2812d928dd260b972b9c20843539ba",
         "argiope/site.py": "56e59ab2a2da234b964aa96131ed7c05c53115104e329c9a84cc373621b65ef9"
       }
     },
@@ -71,12 +71,12 @@
       "genome": {
         "title": "HighLife from nine cells",
         "question": "Can a brain play HighLife without being told the count?",
-        "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nThe school supplied examples and the idea of trying sensor swaps. The playground uses colony 11 with the reader trained on 384 labels and 126 inferred labels. The other lab choices used all 512 labels. On the board each decision runs the frozen brain again.",
+        "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nProject Erasure gave a teacher 384 examples. It learned to weigh the outer cells together and read the centre separately. That supplied 126 more examples. The board runs colony 11 on raw cells. You can compare the older swap teacher and fully labelled colonies below.",
         "try": "Press Step, then Reset. Tap a living cell to remove it and step again. For two copies, choose the replicator and step twelve times. Use arrow keys on the board to move the ring and Space to flip a cell.",
         "observe": "Watch a ring of six wake the empty centre. Then try the replicator and see one shape become two.",
         "prediction": "Six neighbours should bring the empty centre to life. Five should leave it empty.",
         "control": "Run the lab with the links between groups cut. The same reader now sees different pulses.",
-        "procedure": "Run python -m playground.highlife.train, python -m playground.highlife.swaps and python -m playground.highlife.check --swaps. Omit --swaps for the fully labelled comparison.",
+        "procedure": "Run python -m erasure.freeze and python -m playground.highlife.check --erasure. Compare the earlier training with --swaps. Omit both flags to check fully labelled colonies.",
         "limits": "Training happens offline. The board keeps its cells between turns. Each brain starts fresh for each decision.",
         "status": "demonstration",
         "version": 1,
@@ -88,7 +88,7 @@
           "speed": 3,
           "instant": 6
         },
-        "source_revision": "7169d72ca5fabad8332baedae3981362202872dc",
+        "source_revision": "af2ccc95bd49d633691e12510ce372463862b797",
         "sources": [
           "log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md",
           "playground/highlife/brain.js",
@@ -100,10 +100,17 @@
           "playground/highlife/swaps.py",
           "playground/highlife/swap-evidence.json",
           "playground/highlife/reader.js",
-          "playground/highlife/frozen.js"
+          "playground/highlife/frozen.js",
+          "erasure/projection.py",
+          "erasure/examples.json",
+          "erasure/freeze.py",
+          "erasure/player.js",
+          "erasure/evidence.json",
+          "playground/highlife/readout.py"
         ],
         "related": [
-          "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade"
+          "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade",
+          "2026-12-17-2232-project-erasure-highlife-without-a-handwritten"
         ],
         "parts": [
           "Nine sensors",
@@ -144,17 +151,23 @@
       "sha256": {
         "log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md": "e79cd243c98fbb501ec9f58eca3b3c347c502c629a6d2f10849d1298574f92d7",
         "playground/highlife/brain.js": "e1365ed8033958fb8c8f4c621758f1c73cfd2b9212617ef5339ab041d3db7ee7",
-        "playground/highlife/bench.cjs": "3a34993fe8a6d01cd84f2e47f02865e7a6ad82a2c5d18b5b9f0706ed3cdc587c",
-        "playground/highlife/train.py": "4fe92e1c9e9cc113bcf23d33e4ae10e384ff0be72983fac1aff29d53c8ec447b",
-        "playground/highlife/check.py": "5324d842f49c386917da6b19a7e9d5a1802dea5ed7031b9934c99ca70ad84a29",
+        "playground/highlife/bench.cjs": "0e1b9b31106849765b3f72713a05fb0e090bc278f2bec2d1a299d513cfd65a08",
+        "playground/highlife/train.py": "108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680",
+        "playground/highlife/check.py": "7d785035c772c41cd47e6bcb298556407db277b021a3431289fb9f0c74409695",
         "playground/highlife/evidence.json": "56163cee761c2e40b4b322d41ac351a18f5a58344004f784798b089f5240bbca",
         "playground/highlife/training.json": "965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416",
         "playground/highlife/swaps.py": "f7c71f4d45f22387e079a04ba297ea977db4ab5f71e5fad1ae4de856ca97c3ff",
         "playground/highlife/swap-evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7",
         "playground/highlife/reader.js": "9c9143105be2825d034b81c42071e41d22cc6cd341a37f17b3330c03ff95213a",
         "playground/highlife/frozen.js": "d18fab89e5edadd8286c96db0dc2054163f4936c84d08f9ff4c1830b69b1b7f3",
-        "docs/argiope/highlife-lab.js": "3d6a27415b23f99b1c66abd3f1cf7253c5fd2f24866950a3df907f5545e7c820",
-        "docs/argiope/highlife.js": "0b67ee41b200bb5f4e9da13ab5654c525d09fb3d4e6df2c08c60e1e53be5aa5b"
+        "erasure/projection.py": "de3caba38061194881fd4c44e792ce30ada95a9a205ceb2b826b635f93cd01f5",
+        "erasure/examples.json": "61133e2fa510f227886396710de824aaecfbb104d236d2ad0541df7c383a158a",
+        "erasure/freeze.py": "d8aa5c12681131cc5fe0fc35fe530be5d546e3c10c6678b5055169c53f17528b",
+        "erasure/player.js": "1347d94293fecf0fd898143d47d513d4d6397141fc9b5bd3efef49c7d6744306",
+        "erasure/evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7",
+        "playground/highlife/readout.py": "3cccac35a0271cbfcc40ad9b04ea32f99241ffd39c4e48525b3605708a55cbd5",
+        "docs/argiope/highlife-lab.js": "106751a5dc5eaa6a06db05ee8828c59e5832f5ce8466e7b8ff7f94d40a2f9abe",
+        "docs/argiope/highlife.js": "bf804570b431ee273b8adbb986ec84a34af5ab8002b937103f9302786a51fe9b"
       }
     },
     {
@@ -215,9 +228,82 @@
         "log/2026-12-17/2113-can-highlife-infer-which-sensors-can-trade.md": "dc146db70474bf74f1dce13685b09b1be470af8794c4ba03cb03a50aff711d0a",
         "playground/highlife/swaps.py": "f7c71f4d45f22387e079a04ba297ea977db4ab5f71e5fad1ae4de856ca97c3ff",
         "playground/highlife/swaps.json": "e62bd8e2e36bdc889952366fff46df01ec95a11c71e2e5ce4a1b304ac311fa3f",
-        "playground/highlife/train.py": "4fe92e1c9e9cc113bcf23d33e4ae10e384ff0be72983fac1aff29d53c8ec447b",
+        "playground/highlife/train.py": "108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680",
         "playground/highlife/training.json": "965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416",
         "playground/highlife/swap-evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
+      }
+    },
+    {
+      "genome": {
+        "title": "Project Erasure",
+        "question": "Can we take away the instruction to swap cells?",
+        "mechanism": "The old teacher tried swapping cells and accepted a swap after sixteen matches without a contradiction. The new teacher searches for two weighted sums that sort examples by outcome. It gives each cell a weight of minus one, zero or one. It can count, but we leave it to find the cells worth counting.\n\nThe teacher grouped the eight outer positions and kept the centre separate. It labelled 126 extra patterns and left two unanswered. A reader learned from those examples and the original 384. Only the colony and reader play the game.",
+        "try": "Open HighLife below and follow the link to its lab. Test colony 11 with learned weights and again with inferred swaps. Compare the cuts.",
+        "observe": "Move the centre input to the first position and the teacher follows it. A single hidden exception still fools it.",
+        "prediction": "If the teacher learns which positions matter, changing the order of the inputs should move the weights with them.",
+        "control": "Compare both readers on identical boards, remove the old teacher during training and cut the links between groups at play time.",
+        "procedure": "Run python -m unittest erasure.test_erasure for the isolated rebuild. Run python -m erasure.trial for all 11 splits and python -m playground.highlife.check --erasure for live replay.",
+        "limits": "Both schools made five mistakes across the same 1,920 fresh decisions. These repeat examples across three colonies. Training still uses examples and a supplied family of weighted sums.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2232-project-erasure-highlife-without-a-handwritten",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "af2ccc95bd49d633691e12510ce372463862b797",
+        "sources": [
+          "log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md",
+          "erasure/README.md",
+          "erasure/projection.py",
+          "erasure/freeze.py",
+          "erasure/trial.py",
+          "erasure/results.json",
+          "erasure/test_erasure.py",
+          "erasure/evidence.json"
+        ],
+        "related": [
+          "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live"
+        ],
+        "parts": [
+          "Nine sensors",
+          "Learned weights",
+          "Colony",
+          "Reader"
+        ],
+        "claims": [
+          [
+            "Positions exchanged",
+            "Centre weight followed the input",
+            "One reorder"
+          ],
+          [
+            "Fresh splits",
+            "Five misses for each school",
+            "Five splits across three colonies"
+          ],
+          [
+            "Hidden exception",
+            "Missed until revealed",
+            "Pattern 60"
+          ],
+          [
+            "Board",
+            "200 exact generations",
+            "One starting board"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html",
+      "lab": "argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html",
+      "sha256": {
+        "log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md": "a4771948d1326133ebc265e76d71ec4c2707a9a88e03ff05efb7c236fada54a0",
+        "erasure/README.md": "6446635aa6531e9e4c8ddd0328fab786e688008f07b76aa06e706190446f6078",
+        "erasure/projection.py": "de3caba38061194881fd4c44e792ce30ada95a9a205ceb2b826b635f93cd01f5",
+        "erasure/freeze.py": "d8aa5c12681131cc5fe0fc35fe530be5d546e3c10c6678b5055169c53f17528b",
+        "erasure/trial.py": "3f7e6e094f04ecb55b0e713bac8937743454cbba4edcbc83ad250e15b48b0367",
+        "erasure/results.json": "d5dd15bd81038d504aaab06a49f42f28016e63a19d69636d688964fdccf5d626",
+        "erasure/test_erasure.py": "5f67ddd89ce1352e2273b026302713853a5564cd16c224e8a1ed15651c84bd40",
+        "erasure/evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
       }
     },
     {
@@ -351,7 +437,7 @@
       "play": "argiope/one-description.html",
       "lab": "argiope/one-description.html",
       "sha256": {
-        "argiope/browser_check.py": "00fdd85bd660e6b07e08b97aa34a7aad8251c008bd631749dc16704fd8e8cc49",
+        "argiope/browser_check.py": "874bd8aca87ddc9d957ddb4edd7c848fbf2812d928dd260b972b9c20843539ba",
         "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
         "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md": "9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674"
       }
@@ -4283,8 +4369,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "e9a479e9ed1af9aff2fc248e7772ed21e0839f136dab24409c0e2bfc86269a9d",
-      "instrument_sha256": "72e3ea69612dae7d2d4ae444783f389788684fed6f971b6f405355a8a5aff30e",
-      "output_sha256": "3d8bf0fe0e0a189d257c04899d4b26e4830b15c389703f7b24cfedba8b48fa5a"
+      "instrument_sha256": "43798f23b312ec90efb93df9fdc21ddb6ca7d74761a6503219af47915eaeb238",
+      "output_sha256": "3f97ed552ea0ce7be268a8890755f55545d7f4ef3a21df23d465305e400c23a5"
     },
     {
       "id": "site-choosing",

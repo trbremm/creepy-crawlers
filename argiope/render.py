@@ -9,7 +9,8 @@ HOME = Path(__file__).parent
 ART = {"highlife": "highlife", "clock": "volume-checkerboard", "heading": "newborn-heading", "record": "argiope"}
 LEGACY = {"slow-link": "volume/checkerboard.html", "first-heading": "frankenbolt/heading.html"}
 BRAIN_FILES = {"argiope/highlife-"+s: "playground/highlife/"+s for s in ("frozen.js","brain.js","reader.js")}
-SCRIPTS = {"highlife": [*BRAIN_FILES,"argiope/highlife.js"],
+BRAIN_FILES["argiope/highlife-player.js"] = "erasure/player.js"
+SCRIPTS = {"highlife": ["argiope/highlife-brain.js","argiope/highlife-player.js","argiope/highlife.js"],
            "clock": ["argiope/clock.js"],
            "heading": ["frankenbolt/heading-data.js", "frankenbolt/heading-law.js", "argiope/heading.js"],
            "record": []}
@@ -96,7 +97,7 @@ def report(g, style, all_genes, receipt):
         findings += """<h2>Do the groups need each other?</h2>
 <p>Keep the reader fixed. Run every pattern once, then silence the links between groups and repeat.</p>
 <div class="cc-row"><label for="colony">Colony seed</label>
-<select id="colony" class="cc-btn"><option value="swap">11 with inferred swaps</option><option>29</option><option>11</option><option>47</option></select>
+<select id="colony" class="cc-btn"><option value="erasure">11 with learned weights</option><option value="swap">11 with inferred swaps</option><option>29</option><option>11</option><option>47</option></select>
 <button type="button" class="cc-btn" id="probe">Test all 512 patterns</button></div>
 <p id="probe-results" aria-live="polite"></p>"""
     sections = findings + anatomy if style["layout"] == "evidence-first" else anatomy + findings

@@ -1,0 +1,59 @@
+{
+  "title": "Project Erasure",
+  "question": "Can we take away the instruction to swap cells?",
+  "mechanism": "The old teacher tried swapping cells and accepted a swap after sixteen matches without a contradiction. The new teacher searches for two weighted sums that sort examples by outcome. It gives each cell a weight of minus one, zero or one. It can count, but we leave it to find the cells worth counting.\n\nThe teacher grouped the eight outer positions and kept the centre separate. It labelled 126 extra patterns and left two unanswered. A reader learned from those examples and the original 384. Only the colony and reader play the game.",
+  "try": "Open HighLife below and follow the link to its lab. Test colony 11 with learned weights and again with inferred swaps. Compare the cuts.",
+  "observe": "Move the centre input to the first position and the teacher follows it. A single hidden exception still fools it.",
+  "prediction": "If the teacher learns which positions matter, changing the order of the inputs should move the weights with them.",
+  "control": "Compare both readers on identical boards, remove the old teacher during training and cut the links between groups at play time.",
+  "procedure": "Run python -m unittest erasure.test_erasure for the isolated rebuild. Run python -m erasure.trial for all 11 splits and python -m playground.highlife.check --erasure for live replay.",
+  "limits": "Both schools made five mistakes across the same 1,920 fresh decisions. These repeat examples across three colonies. Training still uses examples and a supplied family of weighted sums.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-17-2232-project-erasure-highlife-without-a-handwritten",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "af2ccc95bd49d633691e12510ce372463862b797",
+  "sources": [
+    "log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md",
+    "erasure/README.md",
+    "erasure/projection.py",
+    "erasure/freeze.py",
+    "erasure/trial.py",
+    "erasure/results.json",
+    "erasure/test_erasure.py",
+    "erasure/evidence.json"
+  ],
+  "related": [
+    "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live"
+  ],
+  "parts": [
+    "Nine sensors",
+    "Learned weights",
+    "Colony",
+    "Reader"
+  ],
+  "claims": [
+    [
+      "Positions exchanged",
+      "Centre weight followed the input",
+      "One reorder"
+    ],
+    [
+      "Fresh splits",
+      "Five misses for each school",
+      "Five splits across three colonies"
+    ],
+    [
+      "Hidden exception",
+      "Missed until revealed",
+      "Pattern 60"
+    ],
+    [
+      "Board",
+      "200 exact generations",
+      "One starting board"
+    ]
+  ]
+}
