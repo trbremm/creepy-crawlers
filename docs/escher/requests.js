@@ -140,7 +140,19 @@ function executeRequest(plan) {
 byId('say').onsubmit=event=>{
   event.preventDefault();
   let plan;
-  try {plan=readRequest(byId('request').value);}
+  try {
+    const text=byId('request').value;
+    const next=describe(text);
+    if(next) {
+      sketch=next;
+      if(!subject.querySelector('[value=sketch]'))subject.add(new Option('My sketch','sketch'));
+      executeRequest({subject:'sketch',mode:next.mode,sun:next.sun});
+      byId('response').textContent='Sketch · '+next.scene.map(o=>[o.paint,o.kind,o.bend,o.anchor,
+        ...o.marks.map(m=>m.count+' '+m.name+' '+m.side)].filter(Boolean).join(' ')).join(' · ');
+      return;
+    }
+    plan=readRequest(text);
+  }
   catch(error) {byId('response').textContent=error.message;return;}
   byId('response').textContent=executeRequest(plan);
 };
@@ -148,9 +160,16 @@ for(const text of ['Draw a moon moth under glass with light from the upper left.
     'Show two ripples over the fish.','Show two ripples and cancel them.',
     'Draw a barbell and release the left weight.',
     'Draw a winged creature and move the wings to segment five.',
-    'Sketch two moths under polished silver.']) {
+    'Sketch two moths under polished silver.',...descriptions]) {
   const b=document.createElement('button');
   b.type='button';b.className='cc-btn';b.textContent=text;
   b.onclick=()=>{byId('request').value=text;byId('request').focus();};
   byId('phrases').append(b);
+}
+
+byId('saveInk').href='#';
+byId('saveInk').onclick=()=>{byId('saveInk').href=paper.toDataURL();};
+if(location.hash==='#describe'){
+  byId('request').value=descriptions[0];
+  byId('say').requestSubmit();
 }

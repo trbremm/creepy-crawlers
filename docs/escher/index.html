@@ -32,13 +32,15 @@
 <div class="cc-side">
 <form id="say">
 <label for="request"><b>Tell Escher what to draw</b></label>
-<textarea id="request" rows="2" maxlength="220" spellcheck="false">Draw a moon moth under glass with light from the upper left.</textarea>
-<button type="submit" class="cc-btn">Draw</button>
+<textarea id="request" rows="4" maxlength="1200" spellcheck="false">Draw a moon moth under glass with light from the upper left.</textarea>
+<button type="submit" class="cc-btn">Draw</button> <a class="cc-btn" id="saveInk" download="drawing.png">Save PNG</a>
 <output id="response" role="status"></output>
+<small>For detailed sketches, try a tentacle, stem, leaf, feather, ribbon or simple shape. Give it a colour, a curve and counted marks. Start another sentence to add a shape.</small>
 <details><summary>Try a sentence</summary>
 <p>Choose one to put it in the box. Press Draw to apply it. With two ripples, reverse one and slide the source gap down to zero.</p>
 <div id="phrases"></div>
-<p>Chomsky reads a small English grammar. Try combining a subject, glass, silver or water, and a light direction. Join actions with “and”.</p>
+<p>The sketch tool uses handwritten English and geometry rules. Try dots, stripes, leaves, spikes or suckers along the left, right or both sides. Counts apply per side. Use “at the tip” to attach a flower. Place shapes on the left, in the middle or on the right.</p>
+<p>For the four jointed drawings, Chomsky reads a small English grammar. Try combining a subject, glass, silver or water, and a light direction. Join actions with “and”.</p>
 </details></form>
 <div class="cc-controls">
 <div class="cc-row"><label for="subject">Drawing</label>
@@ -85,6 +87,7 @@
 <script src="wave.js"></script>
 <script src="material.js"></script>
 <script src="language.js"></script>
+<script src="description.js"></script>
 <script src="play.js"></script>
 <script src="requests.js"></script>
 <script src="../style/pin.js" data-pin=".cc-stage"></script>

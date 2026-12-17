@@ -41,7 +41,18 @@ const subject=byId('subject');
 const initialHint=byId('hint').textContent;
 const rigs=Object.fromEntries(Object.entries(liveCards).map(([key,dna])=>
   [key,DrawingRig.grow(dna,liveForms)]));
+let sketch=null;
 function changeSubject() {
+  const detailed=subject.value==='sketch';
+  byId('pair').hidden=byId('bones').parentElement.hidden=byId('depth').parentElement.hidden=detailed;
+  byId('crowd').hidden=detailed||!state.pair;
+  if(detailed) {
+    for(const id of ['curveRow','releaseRow','travelRow','editor']) byId(id).hidden=true;
+    for(const id of ['mount','bend']) byId(id).parentElement.hidden=true;
+    state.time=0;
+    byId('hint').textContent='Change the description and press Draw. Try switching left to right or changing a count.';
+    redraw();return;
+  }
   const insect=subject.value==='insect',rig=rigs[subject.value], dna=rig?.save();
   const rod=subject.value==='barbell', custom=subject.value==='custom';
   const moth=subject.value==='moth';
@@ -99,9 +110,10 @@ byId('travel').oninput=e=>{
   redraw();
 };
 function redraw() {
-  const view=art.draw(), a=state.sun*Math.PI/180;
+  const view=subject.value==="sketch"?drawDescription(sketch,ctx,state.time,state.sun):art.draw(), a=state.sun*Math.PI/180;
   optics.apply(state.time,view.dark);
   const x=600+545*Math.cos(a), y=390+335*Math.sin(a);
+  if(subject.value!=='sketch') {
   ctx.save();
   ctx.translate(x,y);
   ctx.strokeStyle='#a6531b';
@@ -112,6 +124,7 @@ function redraw() {
     ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(21,0);ctx.lineTo(30,0);ctx.stroke();
   }
   ctx.restore();
+  }
   byId('reading').textContent='Light '+state.sun+'°'+(state.pair?' · Ink gap '+view.gap+' px':' · One drawing');
   byId('joint').value=state.mount;
   byId('pause').textContent=running?'Pause':'Play';
