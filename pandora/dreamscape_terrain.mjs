@@ -16,7 +16,7 @@ export const grip=([x,y])=>Math.sin(54*x+12*y)*Math.cos(51*y) > .28 ? .003 : .32
 
 export function terrainTwin(options,prior,{height=relief,friction=grip,telemetry=false}={}){
   // Disable the planar motor. Pass the actual traction force only once.
-  const twin=createTwin({...options,parameters:{...options.parameters,traction:0}});
+  let twin=createTwin({...options,parameters:{...options.parameters,traction:0}});
   const {dt,radius:r,motorTau,rollingDrag}=twin.config;
   const sensors=telemetry?instruments(twin.config,prior):null;
   const grade=p=>slopeAt(height,p);
@@ -36,7 +36,11 @@ export function terrainTwin(options,prior,{height=relief,friction=grip,telemetry
     }
     return sample;
   }
-  function interval(command,{surfaceDrag,surfaceAcceleration},ticks){
+  function* advance(command,{surfaceDrag,surfaceAcceleration},ticks,shared=false){
+    const initial=body.velocity;
+    let last=null;
+    const peers=new Set();
+    if(shared)metrics.peerTicks??=0;
     const startZ=lift(body.velocity,grade(body.position))[2];
     for(let i=0;i<ticks;i++){
       const p=body.position,s=grade(p),d=1+norm(s)**2;
@@ -58,6 +62,20 @@ export function terrainTwin(options,prior,{height=relief,friction=grip,telemetry
       sensors?.advance(omega,drive);
       twin.step(command,{surfaceAcceleration:add(external,scale(impulse,1/dt)).slice(0,2)},false);
       body=twin.snapshot().robot;
+      if(shared){
+        if(twin.contactCount('wall')){
+          last=twin.events().at(-1);
+          metrics.contacts+=twin.contactCount('wall');
+        }
+        const b=yield {p:body.position,v:body.velocity,restitution:twin.config.restitution};
+        for(const id of b.peers)peers.add(id);
+        metrics.contacts+=b.walls;
+        last=b.event??last;
+        // Rebase just the planar integrator after a correction or wall event.
+        // Spin, drive energy and orientation stay with the same shell.
+        if(b.changed||twin.contactCount('wall'))
+          twin=createTwin({parameters:twin.config,start:b.p,velocity:b.v});
+      }
       metrics.steps++;
       if(slip>1e-8)metrics.slipping++;
       metrics.maxSlip=Math.max(metrics.maxSlip,slip);
@@ -65,10 +83,16 @@ export function terrainTwin(options,prior,{height=relief,friction=grip,telemetry
     }
     const az=(lift(body.velocity,grade(body.position))[2]-startZ)/(ticks*dt);
     const sample=observe(az);
-    metrics.contacts=twin.contactCount('wall');
+    if(shared){
+      if(peers.size)metrics.peerTicks++;
+      sample.acceleration=scale(add(body.velocity,scale(initial,-1)),1/(ticks*dt));
+      sample.imu.accelerometer=[...scale(sample.acceleration,1/G),1+az/G];
+      sensors.read(sample,last);
+    }else metrics.contacts=twin.contactCount('wall');
     metrics.peakVerticalG=Math.max(metrics.peakVerticalG,Math.abs(az/G));
     metrics.peakYaw=Math.max(metrics.peakYaw,Math.abs(sample.imu.gyroscope[2]));
     return sample;
   }
-  return {config:twin.config,observe,interval,metrics};
+  const interval=(...args)=>advance(...args).next().value;
+  return {config:twin.config,observe,interval,advance,metrics};
 }

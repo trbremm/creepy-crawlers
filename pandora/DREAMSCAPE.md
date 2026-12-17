@@ -260,3 +260,24 @@ calibration. Gyro saturation, wheel, LED and matrix feedback remain absent.
 The [two-room experiment](../log/2026-12-17/1930-dreamscape-telemetry.md)
 compares a muted copy on matched packets with the live run. Keep the
 original --terrain --lumen as a separate control.
+
+## Three Lumens in one room
+
+~~~powershell
+python -m pandora.dreamscape spawn/local/trio --together --rounds 2
+python -m pandora.check_dreamscape spawn/local/trio 1
+python -m pandora.check_dreamscape spawn/local/trio 2
+~~~
+
+Use a fresh folder, then repeat the first command there to continue.
+This profile runs only three independently grown Lumens, sharing the
+same surfaces, light, clock and walls. Each keeps its own charge, spin,
+memory and previous send. Every 5 ms, Prism's equal-mass contact rule
+resolves overlapping shells after terrain motion. Peer impact ticks count
+100 ms intervals with a closing impulse, including repeated pressure.
+
+Previous sends reach other centres within 16 cm at reception. Receiver
+bits combine by OR. If two codes differ, the message port stays absent.
+There is no directional attenuation or occlusion. Brains get neither
+peer identities nor coordinates. The separate-box --telemetry control
+remains available. See the [first run](../log/2026-12-17/1941-dreamscape-together.md).

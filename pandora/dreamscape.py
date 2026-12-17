@@ -15,7 +15,12 @@ from .seam_births import ROOT, core_command
 FAMILY = (aster, aster_glands, aster_timing, aster_resonance)
 
 
-def roster(growing=False, include_lumen=False, telemetry=False):
+def roster(growing=False, include_lumen=False, telemetry=False, together=False):
+    if together:
+        if growing:
+            raise ValueError("Shared room requires Lumen")
+        from mendel import lumen
+        return {key: lumen.grow(lumen.write()) for key in ("lumen", "lumen_peer", "lumen_third")}
     include_lumen |= telemetry
     if growing and include_lumen:
         raise ValueError("Choose either growing readers or the regular roster with Lumen")
@@ -45,10 +50,11 @@ def worker_command(boards, probe=False):
     src = src.replace("develop(board,", "cores[id](board,")
     src = src.replace("    sense(sample,cut={}){", "    dream:core.dream,\n    sense(sample,cut={}){")
     for key in boards:
-        name = {"lumen_peer":"lumen", "yin":"effort", "soft":"aster", "firm":"aster"}.get(key, key)
+        name = {"lumen_third":"lumen", "lumen_peer":"lumen", "yin":"effort", "soft":"aster", "firm":"aster"}.get(key, key)
         src += f"import {{develop as {key}}} from './volumes/{name}.mjs';\n"
     cmd[2:2] = ["--allow-fs-read="+p for p in (
         "volumes", "docs", "walk/web", "water/web", "kraken", "autobrain/bodies",
+        "pandora/dreamscape_together.mjs", "pandora/prism_arena.mjs",
         "pandora/dreamscape.mjs", "pandora/dreamscape_health.mjs", "pandora/dreamscape_telemetry.mjs", "pandora/dreamscape_terrain.mjs")]
     module = "dreamscape"
     if probe:
@@ -126,6 +132,8 @@ def health_lines(stats):
                 notes.append(f"{key} {a[key]}")
         if "telemetry" in a:
             p = a["telemetry"]
+            if "peerTicks" in a["terrain"]:
+                notes.extend([f"peer impact ticks {a['terrain']['peerTicks']}", f"ambiguous {p.get('ambiguous', 0)}"])
             notes.extend([f"received {p['messages']}", f"impact packets {p['impacts']}", f"{p['volts']:.5f} V"])
         if "terrain" in a:
             m = a["terrain"]
@@ -172,7 +180,7 @@ def report(folder, state, status):
         lines += ["## Growing memory", "", "Creature | Pending | History | Total",
                   "---|---:|---:|---:", *records, "",
                   "Each write is still pending or has returned as a history entry.", ""]
-    if state.get("profile") in ("senses-v1", "terrain-v1", "telemetry-v1"):
+    if state.get("profile") in ("senses-v1", "terrain-v1", "telemetry-v1", "together-v1"):
         lines.extend(health_lines(state["stats"]))
     else:
         lines.extend(["", "Archived planar sensor profile. Memory coverage unverified."])
@@ -186,10 +194,11 @@ def plugged_in():
     return ctypes.windll.kernel32.GetSystemPowerStatus(power) and power[0] == 1
 
 
-def train(folder, hours, seed, limit, growing=False, include_lumen=False, terrain=False, telemetry=False):
+def train(folder, hours, seed, limit, growing=False, include_lumen=False, terrain=False, telemetry=False, together=False):
+    telemetry |= together
     terrain |= telemetry
-    boards = roster(growing, include_lumen, telemetry)
-    profile = "telemetry-v1" if telemetry else "terrain-v1" if terrain else "senses-v1"
+    boards = roster(growing, include_lumen, telemetry, together)
+    profile = "together-v1" if together else "telemetry-v1" if telemetry else "terrain-v1" if terrain else "senses-v1"
     checkpoint = folder/"latest.json"
     if checkpoint.exists():
         state = json.loads(checkpoint.read_text())
@@ -249,6 +258,7 @@ def train(folder, hours, seed, limit, growing=False, include_lumen=False, terrai
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--together", action="store_true", help="Three Lumens sharing one terrain room")
     parser.add_argument("--telemetry", action="store_true", help="Terrain, virtual instruments and two linked Lumens")
     parser.add_argument("--terrain", action="store_true", help="Use relief and finite grip for rolling guests")
     parser.add_argument("--lumen", action="store_true", help="Add original Lumen to the regular roster")
@@ -262,7 +272,7 @@ if __name__ == "__main__":
     with lock.open("x") as f:
         f.write(str(os.getpid()))
     try:
-        train(args.folder, args.hours, args.seed, args.rounds, args.growing, args.lumen, args.terrain, args.telemetry)
+        train(args.folder, args.hours, args.seed, args.rounds, args.growing, args.lumen, args.terrain, args.telemetry, args.together)
     finally:
         if os.name == "nt":
             ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)

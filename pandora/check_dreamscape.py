@@ -12,7 +12,8 @@ def check(folder, number):
 
     record = read(f"round-{number:05}.json")
     prior = {} if number == 1 else read(f"save-{number-1:05}.json")["states"]
-    boards = roster("aster_turtles" in record["stats"], "lumen" in record["stats"], "lumen_peer" in record["stats"])
+    boards = roster("aster_turtles" in record["stats"], "lumen" in record["stats"], "lumen_peer" in record["stats"],
+                    together="lumen_third" in record["stats"])
     legacy = "audit" not in next(iter(record["stats"].values()))
     terrain = "terrain" in next(iter(record["stats"].values())).get("audit", {})
     result = play(boards, prior, number-1, record["seed"]-number+1, legacy=legacy, terrain=terrain)

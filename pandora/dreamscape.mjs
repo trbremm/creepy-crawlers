@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {packet,rollInput,landInput,waterInput,changes,rollingMemory,rest} from './dreamscape_health.mjs';
+import {starts,together} from './dreamscape_together.mjs';
 import {terrainTwin} from './dreamscape_terrain.mjs';
 import {createTwin} from '../docs/sphero/twin.mjs';
 import {course, createPillbug} from '../docs/pillbug/sim.mjs';
@@ -10,7 +11,7 @@ const floors = ['smooth','mixed','gravel','hills','ramp','stones'];
 const rooms = ['still','sand','crosswind','checker','gusts','dusk'];
 const {cos,sin,hypot,PI} = Math;
 
-function* life(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180, telemetry=false) {
+function* life(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180, telemetry=false, start=null) {
   const before=board?brain.save():null;
   if(board&&prior)assert.deepEqual(before,prior.memory,'rolling memory not restored');
   let tx=prior?.tx??null,effortWrites=0,returns=0,emissions=0;
@@ -21,7 +22,7 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
   if(prior && Boolean(prior.sample.imu)!==terrain)throw Error('sensor profile changed');
   const options={seed, parameters:{width:.30,height:.23,observeEvery:20,
     motorTau:.14+.035*(seed%5),rollingDrag:.15+.1*(seed%4),restitution:.15+.1*(seed%6)},
-    start:prior?.sample.position ?? [.15+.09*cos(phase),.115+.063*sin(phase)],
+    start:prior?.sample.position ?? start ?? [.15+.09*cos(phase),.115+.063*sin(phase)],
     velocity:prior?.sample.velocity};
   const received={messages:0,impacts:0};
   if(prior&&Boolean(prior.sample.telemetry)!==telemetry)throw Error('telemetry profile changed');
@@ -36,11 +37,13 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
     const input=board?packet(sample,tick/10,light,applied,world.config.radius,tx):
       {t:tick/10,velocity,light,ports:{velocity,acceleration,speed:[hypot(...velocity)],applied_roll:applied}};
     if(telemetry){
-      const peer=yield tx;
+      const peer=yield (start?{tx,p:sample.position}:tx);
       if(peer){
-        input.ports.message=[peer[0]];
+        if(peer[0]!==null){
+          input.ports.message=[peer[0]];
+          received.messages++;
+        }else received.ambiguous=(received.ambiguous??0)+1;
         input.ports.ir=peer.slice(1);
-        received.messages++;
       }
       if(input.ports.collision)received.impacts++;
     }
@@ -69,7 +72,8 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
     const surfaceAcceleration=room==='crosswind'?[.08*cos(a),.08*sin(a)]:
       room==='gusts'&&sin(2*a)>.55?[.22*cos(phase),.22*sin(phase)]:[0,0];
     const contacts=terrain?world.metrics.contacts:world.contactCount("wall");
-    sample=world.interval({speed,heading},{surfaceDrag,surfaceAcceleration},20);
+    const move=[{speed,heading},{surfaceDrag,surfaceAcceleration},20];
+    sample=start?yield* world.advance(...move,true):world.interval(...move);
     const [u,v]=sample.position;
     const d=hypot(u-x,v-y);
     if(observe)observe({input,intent,speed,heading,position:[u,v],d,
@@ -132,6 +136,17 @@ export function round(grow,{boards,states,index,seed,legacy=false,terrain=false,
     if(!state)throw Error('missing checkpoint '+id);
     next[id]=state;
     stats[id]=row;
+  }
+  if(boards.lumen_third){
+    const ids=['lumen','lumen_peer','lumen_third'];
+    assert(terrain&&telemetry&&!legacy&&Object.keys(boards).length===3);
+    const lives=ids.map((id,i)=>{
+      if(index>0)assert(states[id]?.memory);
+      return life(grow(id,boards[id],states[id]?.memory),states[id],seed,index,
+        boards[id],true,null,180,true,starts[i]);
+    });
+    together(lives,(i,row)=>keep(ids[i],row));
+    return {states:next,stats};
   }
   const lives={};
   if(telemetry)assert(terrain&&!legacy&&boards.lumen?.voice&&boards.lumen_peer?.voice);
