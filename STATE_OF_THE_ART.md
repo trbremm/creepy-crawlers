@@ -40,6 +40,10 @@ The [Windows replay](debt/research/2026-12-17-chorus-criticality-select-replay-d
 
 **Give different delays different locations.** [Slower tissue](chorus-slow/README.md) averaged the input and lost fast detail. In the [time-axis experiment](chorus-arrow/README.md), four slices fed at one end reached 26.3 delays on average. A flat volume thinned to the same link count reached 16–17 across the three seeds. Sixteen slices fell to 14.7. Check input placement and points per slice before extending the axis. Transfer to pulsed slow inputs remains open.
 
+**Check the path before counting combinations.** In [two delay ladders](chorus-moire/README.md), preferred delay tracked the sum of positions. At 3×4 the grid scored 15.02 versus 17.87 for a single seven-slice axis. Closing the grid into rings scored 15.35. Try the [time-axis toy](docs/volume/arrow.html) and check what survives a full circuit.
+
+**Check which fields move together.** [Genome dimensions](genome/dims.py) found 38 distinct change sets with binary rank 37. Of 703 word pairs, 544 touched disjoint fields. In 134 of the 159 overlapping pairs, neither set contained the other. Inspect `python genome/dims.py --word NAME` before assuming edits are independent. This measures changed sheet fields, not independent behaviours.
+
 ## What should I reuse?
 
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.
