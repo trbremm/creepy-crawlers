@@ -1,4 +1,5 @@
 import load from '../tentacle/mujoco.js';
+import {rates} from './forecast.js';
 import {Sea} from './free.js';
 const el=id=>document.getElementById(id);
 const cv=el('stage'), P=Pyro.kit(cv.getContext('2d')), scale=149;
@@ -10,13 +11,16 @@ const hints={
 async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
-  const genes=await json('plasticity.json');
+  const [genes,glands]=await Promise.all([json('plasticity.json'),json('glands.json')]);
   const selector=el('brain');
-  selector.value=new URLSearchParams(location.search).get('brain')==='forecast'?'forecast':'original';
+  const requested=new URLSearchParams(location.search).get('brain');
+  selector.value=['forecast','glands'].includes(requested)?requested:'original';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const recent=[];
   function rebirth(){
-    sea.plasticity=selector.value==='forecast'?genes:null;
+    sea.plasticity=selector.value==='glands'?{...genes,glands}:selector.value==='forecast'?genes:null;
+    el('regulation').hidden=!sea.plasticity?.glands;
+    el('clamp').checked=false;
     el('school').hidden=!sea.plasticity;
     el('freeze').checked=false;el('mute').checked=false;
     sea.reset();trail=[];cursor=0;pointer=null;recent.length=0;
@@ -24,6 +28,7 @@ async function play(){
   }
   function advance(){
     if(!sea.plasticity){sea.step();return;}
+    sea.brain.cut.rates=el('clamp').checked?Array(8).fill(genes.rate):null;
     sea.brain.cut.freeze=el('freeze').checked;
     sea.brain.cut.mute=el('mute').checked;
     const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
@@ -84,7 +89,25 @@ async function play(){
   };
   cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))move(e);};
   cv.onlostpointercapture=()=>{pointer=null;sea.hand=null;sea.shadow=null;};
+  const chart=Pyro.kit(el('fluids').getContext('2d'));
+  function drawGlands(){
+    const lobes=sea.brain.lobes;
+    const gain=rates(lobes,sea.plasticity).map(v=>el('freeze').checked?0:el('clamp').checked?1:v/genes.rate);
+    chart.ground(600,232);
+    const y=v=>172-42*v;
+    chart.seg(45,y(1),573,y(1),{a:.55,w:2});
+    chart.label('1x',10,y(1)+6,{size:20});
+    gain.forEach((v,i)=>{
+      const x=80+65*i;
+      if(v>0)chart.seg(x,172,x,y(Math.min(v,3)),{w:14,a:.8});
+      chart.label(v.toFixed(2),x,y(Math.min(v,3))-12,{size:20,align:'center'});
+      chart.label(String(i+1),x,209,{size:24,align:'center',bold:true});
+    });
+    const level=k=>(lobes.reduce((s,l)=>s+l.fluid[k],0)/8).toFixed(3);
+    el('chemistry').textContent='Mean levels    Fast '+level('fast')+' / Slow '+level('slow');
+  }
   function draw(){
+    if(sea.plasticity?.glands)drawGlands();
     const [x,z]=sea.center, a=sea.d.qpos[2], arms=sea.arms;
     const local=(u,v)=>screen([x+u*Math.cos(a)-v*Math.sin(a),z+u*Math.sin(a)+v*Math.cos(a)]);
     P.ground(900,740);

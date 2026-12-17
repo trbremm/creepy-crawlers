@@ -39,9 +39,15 @@
 <label>Curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
 </div>
 <div class="cc-row"><label for="brain">Brain at rebirth</label>
-<select id="brain" class="cc-btn"><option value="original">Original</option><option value="forecast">Learn a forecast</option></select></div>
+<select id="brain" class="cc-btn"><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
 <div id="school" hidden>
 <p>Pull a tip, then let go. Every cell learns the next sensation from its own history and the nearby lobes. Compare the next 20 ms of joint movement across all 64 hinges.</p>
+<div id="regulation" hidden>
+<p>Pull a tip and watch its lobe. Each bar shows the learning rate for the next update. A fast signal tracks recent surprise. A slower one tracks what has become usual. Both spread to adjacent lobes.</p>
+<canvas id="fluids" width="600" height="232" style="width:100%;height:auto" aria-label="Learning rate relative to the original rate for lobes one to eight"></canvas>
+<p id="chemistry"></p>
+<label><input type="checkbox" id="clamp"> Hold learning speed at 1x</label>
+</div>
 <p id="accuracy"></p>
 <label><input type="checkbox" id="freeze"> Freeze learning</label>
 <label><input type="checkbox" id="mute"> Disconnect forecasts from motion</label>

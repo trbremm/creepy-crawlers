@@ -28,7 +28,7 @@ def parser(commands=None):
     grow = sub.add_parser("grow", help="run a creature goal through the local hive, genome and field board")
     grow.add_argument("request")
     grow.add_argument("--out", required=True, help="new directory for the audit")
-    grow.add_argument("--body", choices=["T1","free-kraken",*BODIES], help="scope a want to a body (Lab: hive or designer experiments)")
+    grow.add_argument("--body", choices=["T1","free-kraken","kraken-glands",*BODIES], help="scope a want to a body (Lab: hive or designer experiments)")
     grow.add_argument("--test", choices=["travel-memory","strain",*ROUTES], help="bind a previously agreed test")
     grow.add_argument("--from-need", type=int, help="link an unresolved need to the T1 investigation")
     grow.add_argument("--intake-only", action="store_true", help="stop after the T1 wants sheet and plan")
@@ -167,11 +167,11 @@ def main():
     if opts.action == "communication":
         from agent_shelf.communication.runner import main as communication_main
         return communication_main(opts)
-    if opts.action == "grow" and opts.body == "free-kraken":
+    if opts.action == "grow" and opts.body in ("free-kraken", "kraken-glands"):
         if opts.reference or opts.test or opts.from_need is not None or opts.intake_only:
             p.error("The free swimmer accepts a goal and output directory")
         from . import kraken_forecast
-        print(json.dumps(kraken_forecast.grow(opts.request, opts.out), indent=2))
+        print(json.dumps(kraken_forecast.grow(opts.request, opts.out, glands=opts.body=="kraken-glands"), indent=2))
         return 0
     if opts.action == "grow" and not opts.reference and not opts.body and not opts.test and re.search(r"\b(kraken|octopus|octopi|cephalopods?)\b", opts.request, re.I):
         from . import kraken

@@ -26,7 +26,10 @@ export class Cortex {
     this.cut={};
     this.nodes = nodes;
     this.lobes = angles.map(()=>({history:[zeros(32),zeros(32),zeros(32)], expected:zeros(32)}));
-    if(plasticity)for(const l of this.lobes)l.learn=tissue(plasticity.depth);
+    if(plasticity)for(const l of this.lobes){
+      l.learn=tissue(plasticity.depth);
+      if(plasticity.glands)l.fluid={fast:0,slow:0};
+    }
   }
   // Continuous extension of volumes/genome_colonies.cjs signal(). Each cell
   // has an adapting receptor. Homologous cells share weak lateral input.
