@@ -4,7 +4,7 @@ import torch
 from .council_harmonics import Growing, Unary, anatomy, births, SEED, drive, isolate
 
 
-def run(pattern, swap):
+def run(pattern, swap, export=False):
     K, F, _, _ = anatomy()
     c = Unary(F)
     length, bend = births(c)
@@ -41,6 +41,12 @@ def run(pattern, swap):
     result['strand'] = {k: c.write(z.lengths[0].tolist()) for k,z in twins.items()}
     for k,z in twins.items():
         assert c.read(result['strand'][k]) == z.lengths[0].tolist()
+    if export:
+        # Same two inherited fields as bud_life.inherit, for a single pair.
+        result['cards'] = [
+            dict(strand=result['strand'][k], seed=(0.2 * twins[k].bend[0, c.docks]).tolist())
+            for k in ('live', 'cut')
+        ]
     return result
 
 
