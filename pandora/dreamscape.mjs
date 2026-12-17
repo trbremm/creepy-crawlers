@@ -7,7 +7,7 @@ const floors = ['smooth','mixed','gravel','hills','ramp','stones'];
 const rooms = ['still','sand','crosswind','checker','gusts','dusk'];
 const {cos,sin,hypot,PI} = Math;
 
-function roll(brain, prior, seed, index) {
+export function roll(brain, prior, seed, index) {
   const phase = seed * 2.39996323;
   const room = rooms[index % rooms.length];
   const world = createTwin({seed, parameters:{width:.30,height:.23,observeEvery:20,

@@ -26,7 +26,7 @@ def roster(growing=False):
         "soft": aster.grow(aster.write(.4)), "firm": aster.grow(aster.write(6.4)), "yang": partners.yang(), "yin": partners.yin()}
 
 
-def play(boards, states, index, seed):
+def worker_command(boards, probe=False):
     cmd = core_command("aster")
     src, sep, _ = cmd[-1].partition("for await(const line")
     if not sep or src.count("develop(board,") != 2:
@@ -39,6 +39,10 @@ def play(boards, states, index, seed):
     cmd[2:2] = ["--allow-fs-read="+p for p in (
         "volumes", "docs", "walk/web", "water/web", "kraken", "autobrain/bodies",
         "pandora/dreamscape.mjs")]
+    module = "dreamscape"
+    if probe:
+        module = "dreamscape_replay"
+        cmd.insert(2, "--allow-fs-read=pandora/dreamscape_replay.mjs")
     cmd[-1] = src + "const cores={" + ",".join(boards) + "};" + """
 import {round} from './pandora/dreamscape.mjs';
 for await(const line of createInterface({input:process.stdin})){
@@ -49,6 +53,12 @@ for await(const line of createInterface({input:process.stdin})){
     return v;
   }));
 }"""
+    cmd[-1] = cmd[-1].replace("./pandora/dreamscape.mjs", f"./pandora/{module}.mjs")
+    return cmd
+
+
+def play(boards, states, index, seed):
+    cmd = worker_command(boards)
     data = dict(boards=boards, states=states, index=index, seed=seed+index)
     result = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=300,
                       input=json.dumps(data, allow_nan=False).encode()))

@@ -93,6 +93,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
+- **L238** Dreamscape Resonance lost almost no mean forecast accuracy after trimming history, yet 122 of 1080 replay commands changed. **Do:** compare commands on matched packets and then let each copy move before calling a memory cut harmless. ([replay](log/2026-12-17/0901-dreamscape-forgetting.md)) · fires on: `pandora/dreamscape*` `volumes/aster_resonance.mjs`
+
 - **L210** Prism's first stress control also silenced hypercloud restoring force and changed a command before any memory returned. **Do:** check intervention names down the whole call path and require identical outputs before the first eligible event. ([Prism](log/2026-12-16/1933-prism.md)) · fires on: `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py`
 
 - **L209** A single nearby phrase suggested a local tool on all four unsupported remote requests. **Do:** test an unfamiliar substitution alongside each new combination and check that a failed part leaves the editor unchanged. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`

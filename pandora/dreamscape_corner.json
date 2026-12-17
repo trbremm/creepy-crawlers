@@ -1,0 +1,350 @@
+{
+  "rooms": {
+    "yin": {
+      "checker": {
+        "rounds": 80,
+        "stalled": 14382,
+        "whole": 70
+      },
+      "crosswind": {
+        "rounds": 80,
+        "stalled": 13908,
+        "whole": 35
+      },
+      "dusk": {
+        "rounds": 80,
+        "stalled": 13722,
+        "whole": 40
+      },
+      "gusts": {
+        "rounds": 80,
+        "stalled": 9544,
+        "whole": 31
+      },
+      "sand": {
+        "rounds": 80,
+        "stalled": 14379,
+        "whole": 79
+      },
+      "still": {
+        "rounds": 80,
+        "stalled": 14301,
+        "whole": 79
+      }
+    },
+    "yang": {
+      "checker": {
+        "rounds": 80,
+        "stalled": 8120,
+        "whole": 0
+      },
+      "crosswind": {
+        "rounds": 80,
+        "stalled": 6528,
+        "whole": 0
+      },
+      "dusk": {
+        "rounds": 80,
+        "stalled": 5737,
+        "whole": 0
+      },
+      "gusts": {
+        "rounds": 80,
+        "stalled": 5971,
+        "whole": 0
+      },
+      "sand": {
+        "rounds": 80,
+        "stalled": 12485,
+        "whole": 14
+      },
+      "still": {
+        "rounds": 80,
+        "stalled": 7768,
+        "whole": 0
+      }
+    }
+  },
+  "tests": [
+    {
+      "after": 60,
+      "start": [
+        0.03600024575414176,
+        0.03600024575414176
+      ],
+      "applied": [
+        -0.01510911925612281,
+        -0.015109119256122811
+      ],
+      "original": {
+        "room": "still",
+        "distance": 4.174749130154871e-06,
+        "stalled": 180,
+        "cells": 1,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.03600032233621585,
+          0.03600025183665235
+        ]
+      },
+      "centre": {
+        "room": "still",
+        "distance": 0.16626658121714877,
+        "stalled": 102,
+        "cells": 6,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.03600033507457729,
+          0.03600023462174488
+        ]
+      }
+    },
+    {
+      "after": 120,
+      "start": [
+        0.03600014136084861,
+        0.03600031750166436
+      ],
+      "applied": [
+        -0.00869095391187607,
+        -0.01952020208638036
+      ],
+      "original": {
+        "room": "still",
+        "distance": 5.7728193386503365e-05,
+        "stalled": 180,
+        "cells": 1,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.036000262932611965,
+          0.03600031335088492
+        ]
+      },
+      "centre": {
+        "room": "still",
+        "distance": 0.16026680770391202,
+        "stalled": 111,
+        "cells": 5,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.054817847013179766,
+          0.03600039689998041
+        ]
+      }
+    },
+    {
+      "after": 180,
+      "start": [
+        0.036000294738132335,
+        0.03600018417282573
+      ],
+      "applied": [
+        -0.01812068581530825,
+        -0.011323061201564207
+      ],
+      "original": {
+        "room": "still",
+        "distance": 4.088478480095544e-06,
+        "stalled": 180,
+        "cells": 1,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.036000381881567595,
+          0.03600014659059944
+        ]
+      },
+      "centre": {
+        "room": "still",
+        "distance": 0.1521173900615075,
+        "stalled": 106,
+        "cells": 6,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.036000198311631766,
+          0.03600035776365414
+        ]
+      }
+    },
+    {
+      "after": 240,
+      "start": [
+        0.036000250005713386,
+        0.03600024142771105
+      ],
+      "applied": [
+        -0.015370508554244686,
+        -0.014843127573910197
+      ],
+      "original": {
+        "room": "still",
+        "distance": 2.9440439200489307e-06,
+        "stalled": 180,
+        "cells": 1,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.03600038903017138,
+          0.036000126403565105
+        ]
+      },
+      "centre": {
+        "room": "still",
+        "distance": 0.15513972969405065,
+        "stalled": 100,
+        "cells": 6,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.03600028924240311,
+          0.03600028924240311
+        ]
+      }
+    },
+    {
+      "after": 300,
+      "start": [
+        0.036000232555566246,
+        0.03600025827912226
+      ],
+      "applied": [
+        -0.014297662529035433,
+        -0.01587916293755116
+      ],
+      "original": {
+        "room": "still",
+        "distance": 4.068657192134841e-06,
+        "stalled": 180,
+        "cells": 1,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.03600031335088492,
+          0.036000262932611965
+        ]
+      },
+      "centre": {
+        "room": "still",
+        "distance": 0.1704811267790333,
+        "stalled": 97,
+        "cells": 6,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.03661590012309801,
+          0.03600040898822891
+        ]
+      }
+    },
+    {
+      "after": 360,
+      "start": [
+        0.03600025418113084,
+        0.03600023702773912
+      ],
+      "applied": [
+        -0.015627215846563472,
+        -0.01457261453124997
+      ],
+      "original": {
+        "room": "still",
+        "distance": 4.03304195519527e-06,
+        "stalled": 180,
+        "cells": 1,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.036000262932611965,
+          0.03600031335088492
+        ]
+      },
+      "centre": {
+        "room": "still",
+        "distance": 0.15672216626169538,
+        "stalled": 116,
+        "cells": 5,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.04755242202916637,
+          0.03600040600152868
+        ]
+      }
+    },
+    {
+      "after": 420,
+      "start": [
+        0.0360001943468451,
+        0.0360002881310469
+      ],
+      "applied": [
+        -0.011948566313477493,
+        -0.0177144780460479
+      ],
+      "original": {
+        "room": "still",
+        "distance": 3.7648935033280194e-06,
+        "stalled": 180,
+        "cells": 1,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.036000350624738046,
+          0.036000210676597144
+        ]
+      },
+      "centre": {
+        "room": "still",
+        "distance": 0.16463070859476078,
+        "stalled": 112,
+        "cells": 6,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.03600033092882975,
+          0.03600024043386856
+        ]
+      }
+    },
+    {
+      "after": 480,
+      "start": [
+        0.036000250005713386,
+        0.03600024142771105
+      ],
+      "applied": [
+        -0.015370508554244686,
+        -0.014843127573910197
+      ],
+      "original": {
+        "room": "still",
+        "distance": 0.002495191788638995,
+        "stalled": 180,
+        "cells": 1,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.036000222784885544,
+          0.03600034305863972
+        ]
+      },
+      "centre": {
+        "room": "still",
+        "distance": 0.16347601258380418,
+        "stalled": 118,
+        "cells": 5,
+        "forecast": null,
+        "baseline": null,
+        "end": [
+          0.04441945291645873,
+          0.03600040506967766
+        ]
+      }
+    }
+  ]
+}
