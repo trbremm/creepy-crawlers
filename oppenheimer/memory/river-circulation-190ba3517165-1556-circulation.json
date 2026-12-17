@@ -1,0 +1,13 @@
+{
+  "topic": "river-circulation",
+  "intent": "Can activity grow circulation that alters later activity?",
+  "intervention": "Start with zero conductance. Reinforce neighbouring successive spikes. Trace four-edge laps and mask only returning uptake at the source for one tick.",
+  "observation": "All 32 volumes have some repeat mass at release tick 24, no decisive own return then. Across release ticks 0 to 63, 56 single-spike flips on 23/24 repeat seeds. Every flip changed later routes. Reversal increased repeat mass.",
+  "interpretation": "Local conductance growth and receptor feedback close a causal loop on supplied tissue.",
+  "uncertainty": "Four phases favour short loops. Existing lattice, prescribed release and no task or body. Changes in flow do not establish benefit.",
+  "next_test": "Vary refractory duration independently of transit time and compare influential loop lengths.",
+  "source": "log/2026-12-17/1556-circulation.md",
+  "revision": "190ba35171652d8d4a0af17830ebd90e35f67a16",
+  "outcome": "supports",
+  "audience": "Chorus, Rivers, Cajal, Mendel, Pandora"
+}
