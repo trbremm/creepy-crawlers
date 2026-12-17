@@ -70,12 +70,13 @@ class Field:
                 return neighbour(site, k)
         return None
 
-    def current(self, site):
+    def current(self, site, question=None):
         cell = self.tissue.get(site)
         if cell is None or any(sum(abs(a-b) for a, b in zip(site, p)) < self.card['clearance']
                                for p in self.ports):
             return 0
-        active = [s for s, n in zip(self.question, cell[:4]) if n >= self.card['threshold']]
+        q = self.question if question is None else question
+        active = [s for s, n in zip(q, cell[:4]) if n >= self.card['threshold']]
         # Opposing currents veto local firing. Unsupported cells stay silent.
         if not active or (self.identity and len(active) > 1):
             return 0
@@ -143,13 +144,13 @@ class Relay:
             return True
         return forward > reverse
 
-    def tick(self, active):
+    def tick(self, active, *, local_bias=None):
         incoming = self.pending.pop(0)
         outgoing = set()
         events = {}
         for site in active:
             if site not in incoming:
-                drive = self.field.current(site)
+                drive = self.field.current(site, local_bias[site] if local_bias is not None else None)
                 if not drive:
                     continue
                 events[site] = drive
@@ -175,3 +176,44 @@ class Relay:
         result.field = field
         result.pending = [set(map(tuple, values)) for values in state['pending']]
         return result
+
+
+class QuestionRelay:
+    """One tick of locally expressed question at each currently active site."""
+    def __init__(self, base, bias_route):
+        self.base = base
+        self.field = base.field
+        self.bias_route = Relay(self.field, bias_route, 1)
+        self.previous = {}
+
+    def tick(self, active):
+        bias = {}
+        for site in active:
+            incoming = set()
+            for k in range(6):
+                origin = neighbour(site, k)
+                if origin in self.previous and self.bias_route.permits(origin, k ^ 1, site):
+                    incoming.add(self.previous[origin])
+            bias[site] = incoming.pop() if len(incoming) == 1 else self.field.question
+        self.previous = bias
+        return self.base.tick(bias.keys(), local_bias=bias)
+
+    def checkpoint(self):
+        return dict(version=1, base=self.base.checkpoint(), bias=self.bias_route.route,
+                    previous=sorted(self.previous.items()))
+
+    @classmethod
+    def restore(cls, state):
+        from mendel.branch_field import grow_question, question
+        base = Relay.restore(state['base'])
+        if state['version'] != 1 or base.route != 'valve' or len(base.pending) != 1:
+            raise ValueError('Invalid question checkpoint')
+        net = grow_question(question(state['bias']), base.field.ports)
+        net.base = base
+        net.field = net.bias_route.field = base.field
+        for site, q in state['previous']:
+            if (len(site) != 3 or any(type(x) is not int for x in site)
+                    or len(q) != 4 or any(x not in (-1, 1) for x in q)):
+                raise ValueError('Invalid local bias')
+            net.previous[tuple(site)] = tuple(q)
+        return net

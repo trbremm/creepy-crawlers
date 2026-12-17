@@ -31,3 +31,16 @@ def grow_relay(card, ports):
             or type(card['lag']) is not int or card['lag'] not in (1, 2)):
         raise ValueError('Invalid relay genome')
     return Relay(grow(card['field'], ports), card['route'], card['lag'])
+
+
+def question(bias='valve'):
+    return dict(format='branch-question-v1', bias=bias)
+
+
+def grow_question(card, ports):
+    from volumes.branch_field import QuestionRelay
+    if (type(card) is not dict or set(card) != set(question()) or
+            card['format'] != 'branch-question-v1' or
+            card['bias'] not in ('valve', 'all', 'flip', 'forward')):
+        raise ValueError('Invalid question genome')
+    return QuestionRelay(grow_relay(relay('valve'), ports), card['bias'])
