@@ -139,7 +139,7 @@ def same(a, b, tol=1e-6):
 
 
 def verify(folder):
-    """Replay a sample of the select stage and compare exactly."""
+    """Replay a sample of the select stage and allow rounding differences in numerical readouts."""
     folder = Path(folder)
     rows = json.loads((folder / "select.json").read_bytes())
     sample = [r for r in rows if r["seed"] == 1 and r["centre"] == 1.0 and r["spread"] in (0.0, .3)]

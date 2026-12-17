@@ -185,7 +185,8 @@ class Pandora(unittest.TestCase):
             try:
                 def request(method, path, body=None, origin="http://" + server.host):
                     conn = http.client.HTTPConnection(server.host, timeout=5)
-                    conn.request(method, path, json.dumps(body),
+                    # GET handlers do not consume a payload. An unread JSON null can reset the socket.
+                    conn.request(method, path, None if body is None else json.dumps(body),
                                  {"Origin": origin, "Content-Type": "application/json"})
                     response = conn.getresponse()
                     result = response.status, response.read()

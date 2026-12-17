@@ -30,6 +30,16 @@ Read [what we are trying to build](PRINCIPLES.md) first. The principles guide ho
 
 **Measure what an active volume keeps.** In [Chorus](chorus-criticality/README.md), keeping the volume near criticality did poorly on memory and parity. Across 1k, 4k and 16k sites, steady gain 1.5 beat the [multiscale ladders](chorus-ladder/README.md) at all four ratios tested. The best ratio changed with size. With fixed gain, memory fell through R² = .5 near delay nine at all three sizes. This is a fitted readout on fresh streams. Try the [toy](docs/volume/chorus.html) before assuming a visible wave helps a reader.
 
+The [Windows replay](debt/research/2026-12-17-chorus-criticality-select-replay-differs-on.md) reproduced six ladder samples. The criticality selection sample diverged, including both adaptive arms. The nine browser reference comparisons cover a separate check.
+
+**Check both directions.** In [Chorus Zeta](chorus-zeta/README.md), two halves shared no loop but one could still transmit to the other. Check directional reach before inferring isolation from a factored determinant. A large reach value alone was a poor measure of information transfer. In [Cajal](cajal/README.md) the contacts are reciprocal. Its hop count would need directed edges for this experiment.
+
+**Separate link count from placement.** [Echo-driven growth](chorus-growth/README.md) settled near 5,765 links from 3,600 and scored 16.11, above the sparse and fully connected controls. Random growth scored 16.06 with a different final count (6,092). Match realized counts before crediting the placement rule. In the [two-stream valve test](chorus-valve/README.md), recovery stayed between 8.95 and 9.13 across grown arms. Similar scores hid different turnover. At episode 20 the echo rule opened 30 links and closed 21, compared with 145 and 149 under random growth. Pruning loops did not increase the share of one-way links.
+
+**Measure duration and capacity separately.** In [the rate study](chorus-levels/README.md), independent streams retained about 7–9 volume ticks across input rates. Count both elapsed ticks and the number of input changes. In [the packing study](chorus-pack/README.md), total capacity rose from 12.0 with one stream to 35.5 with six superposed streams, versus 27.7 with separate regions. Each individual stream retained less. These figures describe a fitted reader under the tested drive and geometry.
+
+**Give different delays different locations.** [Slower tissue](chorus-slow/README.md) averaged the input and lost fast detail. In the [time-axis experiment](chorus-arrow/README.md), four slices fed at one end reached 26.3 delays on average. A flat volume thinned to the same link count reached 16–17 across the three seeds. Sixteen slices fell to 14.7. Check input placement and points per slice before extending the axis. Transfer to pulsed slow inputs remains open.
+
 ## What should I reuse?
 
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.
