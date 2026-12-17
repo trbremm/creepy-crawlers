@@ -34,10 +34,7 @@ def leaks(board, arm, slow=.2):
     return a
 
 
-def run(board, arm, seed, ticks, gain, periods=(1, 16), loudness=.6, slow=.2, *, inlet=None, stream_gains=None):
-    idx, w = board["idx"], board["w"]
-    n = len(idx)
-    a = leaks(board, arm, slow)
+def signals(board, seed, ticks, periods):
     rng = np.random.default_rng([board["card"]["seed"], seed, 91])
     sig = []
     for p in periods:                            # single-tick pulses, equal energy a step
@@ -45,9 +42,18 @@ def run(board, arm, seed, ticks, gain, periods=(1, 16), loudness=.6, slow=.2, *,
         s = np.zeros(ticks)
         s[::p] = bits[:len(s[::p])] * np.sqrt(p)
         sig.append(s)
-    sig = np.array(sig)
+    return np.array(sig)
+
+
+def run(board, arm, seed, ticks, gain, periods=(1, 16), loudness=.6, slow=.2, *, inlet=None, stream_gains=None, reverse_ports=False):
+    idx, w = board["idx"], board["w"]
+    n = len(idx)
+    a = leaks(board, arm, slow)
+    sig = signals(board, seed, ticks, periods)
     ports = np.random.default_rng([board["card"]["seed"], 92]).standard_normal((len(periods), n))
     ports /= np.sqrt(len(periods))
+    if reverse_ports:
+        ports = ports[::-1].copy()
     if inlet is not None:
         ports *= inlet
     scale = loudness / (np.std(sig.T @ ports) + 1e-12)
