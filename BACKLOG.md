@@ -1,5 +1,7 @@
 # Research backlog
 
+[Project Erasure](erasure/README.md) tracks handwritten decisions, their current suppliers and the tests for retiring them.
+
 ## From a recovery to a reusable part
 
 The [two-lamp flight](log/2026-12-13/0820-live-rhythm-fly-follows-a-stolen-beat-and.md) exposed two different questions. Can the owner change the animal's experience? Can the animal tell which experience belongs to which lamp?
