@@ -39,9 +39,11 @@ def run(target, limit, seconds, enabled, report):
     yang = select(Sprk2, BODY, load(HOME/"memory.json")["body"]) if target != "yin" else None
     atlas = upgraded.PAIR.is_dir()
     selected_core = os.environ.get("PANDORA_YIN_CORE")
-    adaptive = yin is not None and selected_core in ("spark_adaptive", "spark_ii")
+    adaptive = yin is not None and selected_core in ("spark_adaptive", "spark_ii", "spark_ii1")
     if adaptive:
-        if selected_core == "spark_ii":
+        if selected_core == "spark_ii1":
+            from . import spark_ii1_live as spark_live
+        elif selected_core == "spark_ii":
             from . import spark_ii_live as spark_live
         else:
             from . import spark_live

@@ -15,6 +15,11 @@ def stamp(board):
 
 
 def core_command(core):
+    if core in ("spark_ii1", "spark_ii1_stream"):
+        cmd = core_command("spark_ii_stream" if core.endswith("_stream") else "spark_ii")
+        cmd.insert(2, "--allow-fs-read=volumes/spark_ii1.mjs")
+        cmd[-1] = cmd[-1].replace("./volumes/spark_ii.mjs", "./volumes/spark_ii1.mjs")
+        return cmd
     if core in ("spark_ii", "spark_ii_stream"):
         cmd = core_command("spark_stream" if core.endswith("_stream") else "spark_adaptive")
         cmd[2:2] = ["--allow-fs-read=volumes/spark_episodic.mjs", "--allow-fs-read=volumes/spark_ii.mjs"]
