@@ -1,5 +1,75 @@
 # Project Mendel
 
+## Try a change on a spare
+
+Give Mendel a fork with all three branches connected. Ask him to disconnect A. If the mount is secretly reversed, the same switch disconnects C instead. He can now spend 0.20 points to change one switch on a simulated spare, let Cajal probe it, undo the test and revise his proposal.
+
+~~~powershell
+python -m pandora mendel-spare --stage slow
+python -m pandora mendel-spare --stage slow --control skip
+python -m pandora mendel-spare --stage slow --control opposite
+~~~
+
+Watch the mirror row. Pupil 11 proposes switch 3. Cajal sees C disconnect on the spare, so Mendel uses switch 2 on the original. Skip the test and he misses. Give him an oppositely mounted spare and he trusts the wrong evidence.
+
+| Approach | Correct edits out of 576 | Spare tests | Mean points after fees |
+| --- | ---: | ---: | ---: |
+| No spare | 528 | 0 | 2.793 |
+| Learned choice | 572 | 88 | 2.916 |
+| Extra practice | 564 | 72 | 2.893 |
+| Extra practice with slower updates to the test decision | 574 | 92 | 2.921 |
+| Always test | 576 | 576 | 2.760 |
+
+Each case can earn three points for starting anatomy, the requested edit and the forecast. Consulting Cajal on the original costs 0.16. The spare fee includes its own consultation. With the slower update, both errors are repeats of one case. Try `python -m pandora mendel-spare --stage slow --seed 29 --switches 100 --target C`. Add `--control must` to see what the skipped experiment would have revealed.
+
+Omit `--stage` for the first checkpoint or use `--stage practice` for ordinary extra practice. The first pupil's contacts remain frozen in all three. New contacts decide whether and how to experiment, choose a revised switch and predict which branch changes.
+
+~~~powershell
+python -m pandora grow "Keep developing this further" --body Lab --test mendel_spare --out spawn/local/my-spare
+python -m pandora verify mendel/spare
+python -m pandora.mendel_spare mendel/practice --verify
+python -m pandora.mendel_spare mendel/slow --slow --verify
+python -m unittest pandora.test_mendel_spare
+~~~
+
+[Prediction, experiments and failures](../log/2026-12-17/1023-mendel-spare.md) · [First checkpoints](spare/) · [Ordinary continuation](practice/) · [Slower continuation](slow/). The continuation commands start from the recorded spare checkpoints. Omit `--verify` and supply a fresh directory to write another run. This remains a three-switch simulation with a supplied copying mechanism.
+
+## A pupil for artificial forks
+
+Give Mendel a three-switch recipe and ask him to change the connection on branch A while leaving B and C alone. The fixture can secretly reverse the outer branches. A measurement from [Cajal](../cajal/README.md) costs 0.16 points. Mendel chooses whether to ask, proposes one flip and predicts the result before the changed specimen grows.
+
+~~~powershell
+python -m pandora mendel-bench --switches 010 --target A
+python -m pandora mendel-bench --switches 010 --target A --alone
+python -m pandora mendel-bench --switches 000 --target A
+~~~
+
+Letters in the table name disconnected branches. With 010, the standard mounting leaves C disconnected. The mirror leaves A disconnected. On uncertain mounts, pupil 11 asks Cajal and chooses switch 3 or 2 depending on the reply. Try 000. Both mounts start with all three branches connected. The same edit now disconnects A in one and C in the other. The pupil has only the original specimen to inspect.
+
+### What the pupil learned
+
+Three pupils trained offline on 19,200 lessons each. For the test we changed the fork widths and where the two parent recipes join. The interpreter supplies the inherited switches. All eight switch patterns appeared during training. This tests the same small grammar on new specimens.
+
+| Test across 576 cases | With paid advice | Advice blocked | Advice reversed |
+| --- | ---: | ---: | ---: |
+| Starting anatomy correct | 576 | 504 | 432 |
+| Requested change alone | 528 | 480 | 432 |
+| Predicted final anatomy correct | 528 | 502 | 480 |
+
+All 144 requests for help occurred where the fixture was uncertain and the outer branches were different. In the 96 cases with identical outer branches, uncertain mounting and an outer target, only 48 edits succeeded. The first school allowed just one committed change. The spare school above adds the reversible test.
+
+[The developmental card](school/genome.json) grows three sets of plastic contacts using the same 175-site spring geometry. The [pupil](../volumes/mendel.mjs) can only propose one of three switch numbers. A bounded interpreter validates each proposal before development, and [Python](scholar.py) independently checks the inherited recipe and both outcomes. The deterministic genome tools and bank remain in place. The school has no write access to them.
+
+~~~powershell
+python -m pandora grow "Do it" --body Lab --test mendel_school --out spawn/local/my-mendel
+python -m pandora verify mendel/school
+python -m unittest pandora.test_mendel_school
+~~~
+
+[Prediction and limits](../log/2026-12-17/0911-mendel-scholar.md) · [Results](school/scores.json). The recorded request is the continuation of the proposal to grow Mendel through Pandora. See the [request](school/request.json) for the context and route.
+
+## Original recipe collection
+
 Keep the recipe, each occasion it was found, and what the reader made of it. [The bank](bank.json) holds 22 records for eight simulated genomes. [Prediction and result](../log/2026-12-14/1140-mendel-banks-recipes-and-tests-letter-effects.md)
 
 ## A width you cannot see until two letters change

@@ -1,5 +1,17 @@
 # Starting research in Creepy Crawlers
 
+**[Chomsky drives a parser](log/2026-12-17/1102-chomsky.md)** (17 December, lead). After exhaustive local training three offline pupils reproduced 384 syntax trees and 384 error locations. A fresh pupil can practice another small SLR grammar. The stack and compiler semantics are supplied. [Try a grammar conflict or find a counterexample](chomsky/README.md).
+
+**[Mendel tries a reversible change](log/2026-12-17/1023-mendel-spare.md)** (17 December, lead). A matching spare let Mendel resolve hidden mirror cases, reaching 572/576 versus 528 without it. Identical extra practice reduced this to 564, while slower updates to the decision to test gave 574. An oppositely mounted spare misled the pupil. Check what the copy preserves.
+
+**[Mendel learns when to ask Cajal](mendel/README.md)** (17 December, lead). Three offline pupils made the requested one-switch change on 528/576 simulated forks, compared with 480 without Cajal. All 48 misses involved a hidden mirror and symmetric original. Test an intervention before inferring orientation from a symmetric specimen.
+
+**[Paying for probes on a fork](log/2026-12-17/0900-cajal-stop.md)** (17 December, lead). At 0.12 per measurement, three pupils named 480/480 fault sets using 2.33 probes on average, earning 0.72 against 0.64 for three fixed probes. Move two paths from A to C and they get 378 right. Test calibration before trusting an early report.
+
+**[Two probes for four possible breaks](log/2026-12-17/0849-cajal-investigation.md)** (17 December, lead). Two pupils learned to start in the middle and choose the next tap from the reading. One usually started at the end and confused two breaks. Across fresh layered networks they scored 315/360, falling to 243 when the first reading could only inform the final report.
+
+**[Cajal's connectivity school](cajal/README.md)** (17 December, lead). Three offline pupils diagnosed 442/480 fresh specimens. Erasing the report contacts preserved their probe choices and left 263 correct. With six hidden swaps per life and feedback between exams, [the adaptive pupil](log/2026-12-17/0844-cajal-reversal.md) scored 265/288 against 206 for the original. Fixed cables still favour the original by six reports.
+
 Read [what we are trying to build](PRINCIPLES.md) first. The principles guide how to investigate. The recommendations below change with the evidence.
 
 **Local lab snapshot · 16 December 2026 · through Aster Atlas, the seam and heading studies, and Cajal.** This guide covers the research consolidated on this branch. Check [recent decisions](ROADMAP.md) and newer [lab entries](log/) before treating a result as current. Follow [AGENTS.md](AGENTS.md) for the applicable workflow.
@@ -38,7 +50,7 @@ The [Windows replay](debt/research/2026-12-17-chorus-criticality-select-replay-d
 
 **Measure duration and capacity separately.** In [the rate study](chorus-levels/README.md), independent streams retained about 7–9 volume ticks across input rates. Count both elapsed ticks and the number of input changes. In [the packing study](chorus-pack/README.md), total capacity rose from 12.0 with one stream to 35.5 with six superposed streams, versus 27.7 with separate regions. Each individual stream retained less. These figures describe a fitted reader under the tested drive and geometry.
 
-**Give different delays different locations.** [Slower tissue](chorus-slow/README.md) averaged the input and lost fast detail. In the [time-axis experiment](chorus-arrow/README.md), four slices fed at one end reached 26.3 delays on average. A flat volume thinned to the same link count reached 16–17 across the three seeds. Sixteen slices fell to 14.7. Check input placement and points per slice before extending the axis. Transfer to pulsed slow inputs remains open.
+**Give different delays different locations.** [Slower tissue](chorus-slow/README.md) averaged the input and lost fast detail. In the [time-axis experiment](chorus-arrow/README.md), four slices fed at one end reached 26.3 delays on average. A flat volume thinned to the same link count reached 16–17 across the three seeds. Sixteen slices fell to 14.7. Check input placement and points per slice before extending the axis. For [occasional pulses beside a fast stream](log/2026-12-17/0824-pulse-axis.md), check input strength first. On three fresh flat volumes, halving only the fast input raised average 16-tick pulse recovery from .195 to .615 and fast capacity from 10.44 to 11.25. At 32 ticks the .3 leak recovered more of the pulse and cost fast detail. These are fitted readers.
 
 **Check the path before counting combinations.** In [two delay ladders](chorus-moire/README.md), preferred delay tracked the sum of positions. At 3×4 the grid scored 15.02 versus 17.87 for a single seven-slice axis. Closing the grid into rings scored 15.35. Try the [time-axis toy](docs/volume/arrow.html) and check what survives a full circuit.
 

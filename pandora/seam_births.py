@@ -15,6 +15,41 @@ def stamp(board):
 
 
 def core_command(core):
+    if core in ("spark_ii", "spark_ii_stream"):
+        cmd = core_command("spark_stream" if core.endswith("_stream") else "spark_adaptive")
+        cmd[2:2] = ["--allow-fs-read=volumes/spark_episodic.mjs", "--allow-fs-read=volumes/spark_ii.mjs"]
+        cmd[-1] = cmd[-1].replace("./volumes/spark_adaptive.mjs", "./volumes/spark_ii.mjs")
+        return cmd
+    if core == "spark_stream":
+        cmd = core_command("spark_adaptive")
+        cmd[-1] = cmd[-1].replace("state:brain.save()", "state:q.stream?null:brain.save()")
+        return cmd
+    if core == "spark_adaptive":
+        cmd = core_command("spark_scale")
+        cmd.insert(2, "--allow-fs-read=volumes/spark_adaptive.mjs")
+        cmd[-1] = cmd[-1].replace("./volumes/spark_scale.mjs", "./volumes/spark_adaptive.mjs")
+        cmd[-1] = cmd[-1].replace("    sense(sample,cut={}){", "    dream:core.dream,\n    sense(sample,cut={}){")
+        cmd[-1] = cmd[-1].replace("const result=q.samples?", "const result=q.rest?{replayed:brain.dream(q.rest),state:brain.save(),attempts}:q.samples?")
+        return cmd
+    if core == "spark_scale":
+        cmd = core_command("partner_thump")
+        cmd.insert(2, "--allow-fs-read=volumes/spark_scale.mjs")
+        cmd[-1] = cmd[-1].replace("./volumes/partner_thump.mjs", "./volumes/spark_scale.mjs")
+        return cmd
+    if core == "partner_thump":
+        cmd = core_command("partner_atlas")
+        files = ["volumes/partner_thump.mjs", "docs/bolt/tapear.js", "docs/bolt/tapear-weights.js"]
+        cmd[2:2] = ["--allow-fs-read="+f for f in files]
+        cmd[-1] = cmd[-1].replace("./volumes/partner_atlas.mjs", "./volumes/partner_thump.mjs")
+        return cmd
+    if core == "partner_atlas":
+        from .aster_atlas import FILES
+        cmd = core_command("yang")
+        files = [f for f in FILES if f.startswith("volumes/")]
+        files += ["volumes/voice.mjs", "volumes/aster.mjs", "volumes/partner_atlas.mjs"]
+        cmd[2:2] = ["--allow-fs-read="+f for f in files]
+        cmd[-1] = cmd[-1].replace("./volumes/yang.mjs", "./volumes/partner_atlas.mjs")
+        return cmd
     if core in ("voice_spark", "voice_yang"):
         base = "effort" if core == "voice_spark" else "yang"
         cmd = core_command(base)

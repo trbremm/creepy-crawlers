@@ -1,5 +1,11 @@
 # Pandora
 
+**[Chomsky](../chomsky/README.md)** drives a parser with learned actions. Try `python -m pandora chomsky "a | b & c" --compare "(a | b) & c"` or inspect a custom grammar with `--grammar chomsky/messages.json --analyze`.
+
+**[Mendel pupil](../mendel/README.md)** learns to predict a simulated fork and propose one change. Try `python -m pandora mendel-bench` and compare `--alone`. The deterministic genome tools retain validation.
+
+**[Cajal's connectivity school](../cajal/README.md)** (17 December, lead). Three offline pupils diagnosed 442/480 fresh specimens. Erasing the report contacts preserved their probe choices and left 263 correct. Try swapping the two cables on the bench.
+
 **[Pandora from A to Z](PIPELINE.md).** Pandora receives wants and needs.
 The hive helps decompose them, builds tools and translates. Mendel handles
 genome operations. The live volumetric brain must operate and learn with all LLMs

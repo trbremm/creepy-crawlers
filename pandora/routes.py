@@ -14,10 +14,11 @@ Kinds say what the experiment is about, not which code runs it:
 FRANKENBOLT = "Frankenbolt"
 LAB = "Lab"
 
-_LAB = ("design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
+_LAB = ("chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
         "crossing", "recursive_cross")
 
 _ORDER = (
+    "chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal",
     "shadow", "molt", "pressure", "critical", "surfaces", "opponent", "tips", "unary",
     "simmer", "somatic_buds", "curious", "whole", "roam", "births", "seam_births",
     "resistance", "drift", "hypercloud", "effort", "critical_stream", "octet_roll",
@@ -29,7 +30,7 @@ _ORDER = (
     "recursive_cross", "simmer_grids", "simmer_spread", "aster", "aster_glands",
     "aster_timing", "aster_resonance", "aster_survival", "aster_turtles",
     "aster_turtles_port", "aster_planes", "aster_receptors", "aster_chart", "aster_atlas",
-    "prism", "prism_ir", "prism_arena", "partner_link", "voice", "voice_port", "talk_air",
+    "prism", "prism_ir", "prism_arena", "partner_link", "voice", "voice_port", "talk_air", "spark_adaptive", "spark_ii",
     "chorus", "chorus_ladder", "chorus_zeta", "chorus_grow", "chorus_valve", "chorus_pack", "chorus_levels", "chorus_slow", "chorus_arrow", "chorus_moire",
 )
 

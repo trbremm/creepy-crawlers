@@ -1,0 +1,1918 @@
+{
+ "adapter": "f79638e9382e8a933165c65d5cd29b69f41a99e6",
+ "language": "cb4ea024cdff4f97bd8fa44d40340f05938a1968",
+ "substrate": "cff656855eb0db14c5ec493bb8b94429e1bee628",
+ "enabled": [
+  "add",
+  "less",
+  "select"
+ ],
+ "sources": [
+  "(a & b) & c",
+  "a & (b & c)",
+  "(a & b) | c",
+  "a & (b | c)",
+  "(a & b) == c",
+  "a & (b == c)",
+  "(a & b) -> c",
+  "a & (b -> c)",
+  "(a | b) & c",
+  "a | (b & c)",
+  "(a | b) | c",
+  "a | (b | c)",
+  "(a | b) == c",
+  "a | (b == c)",
+  "(a | b) -> c",
+  "a | (b -> c)",
+  "(a == b) & c",
+  "a == (b & c)",
+  "(a == b) | c",
+  "a == (b | c)",
+  "(a == b) == c",
+  "a == (b == c)",
+  "(a == b) -> c",
+  "a == (b -> c)",
+  "(a -> b) & c",
+  "a -> (b & c)",
+  "(a -> b) | c",
+  "a -> (b | c)",
+  "(a -> b) == c",
+  "a -> (b == c)",
+  "(a -> b) -> c",
+  "a -> (b -> c)",
+  "a | b & c",
+  "a -> b -> c",
+  "let x = !a in x -> b",
+  "let x = a in let x = !x in x == b",
+  "a == true",
+  "0 == 0",
+  "1 == 2",
+  "2 == 1",
+  "let x = 17 in x == 17",
+  "!(p -> q) == (q | (!r == p))",
+  "!(p -> (q)) == (q | (!r == p))",
+  "!(p -> q & r) == (q | (!r == p))",
+  "!(p -> (q & r)) == (q | (!r == p))",
+  "let n = 23 in (n == 23) -> (!q | p)",
+  "let z = (p | q) in let z = !z in (z & p) -> r",
+  "((!p | q) -> !r) -> (p == (!q | r))",
+  "((p & q) | (q & r)) == (q & (p | r))",
+  "(!(!p) == (q -> r)) | (true & !false)",
+  "let n = 42 in (n == 41) == (7 == 8)",
+  "((p -> (q -> (r -> p))) & (!q | r))",
+  "((((((((((((((((((((((((((((((((p -> !(!q | r)))))))))))))))))))))))))))))))))",
+  "",
+  "!(p | )",
+  "p -> (q & )",
+  "p & (q | r",
+  "let z = (p | q) in",
+  "p == q == r",
+  "p -> -> r",
+  "(p | !q))",
+  "let z = in !q",
+  "(!p q)"
+ ],
+ "cold": {
+  "11": {
+   "shift": 2,
+   "reduce": 6
+  },
+  "29": {
+   "shift": 13,
+   "reduce": 18
+  },
+  "47": {
+   "shift": 3,
+   "reduce": 18
+  }
+ },
+ "pupils": [
+  {
+   "seed": 11,
+   "arm": "full",
+   "last_pass": 450,
+   "transcript": "dfb34f95f3f2c71b570085861384bc48d09edc085d11b472a3ae32d2ed4609c3",
+   "summary": {
+    "baseline/reduce": {
+     "cases": 11,
+     "trace": 11,
+     "tree": 11,
+     "program": 11,
+     "possible": 88,
+     "evaluated": 88,
+     "correct": 88,
+     "reversed_errors": 6
+    },
+    "baseline/neither": {
+     "cases": 26,
+     "trace": 26,
+     "tree": 26,
+     "program": 26,
+     "possible": 166,
+     "evaluated": 166,
+     "correct": 166,
+     "reversed_errors": 32
+    },
+    "baseline/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "tree": 1,
+     "program": 1,
+     "possible": 8,
+     "evaluated": 8,
+     "correct": 8,
+     "reversed_errors": 4
+    },
+    "baseline/shift": {
+     "cases": 3,
+     "trace": 3,
+     "tree": 3,
+     "program": 3,
+     "possible": 24,
+     "evaluated": 24,
+     "correct": 24,
+     "reversed_errors": 12
+    },
+    "nested/neither": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 25,
+     "evaluated": 25,
+     "correct": 25,
+     "reversed_errors": 8
+    },
+    "nested/shift": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 28,
+     "evaluated": 28,
+     "correct": 28,
+     "reversed_errors": 9
+    },
+    "nested/reduce": {
+     "cases": 3,
+     "trace": 3,
+     "tree": 3,
+     "program": 3,
+     "possible": 24,
+     "evaluated": 24,
+     "correct": 24,
+     "reversed_errors": 8
+    },
+    "nested/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "tree": 1,
+     "program": 1,
+     "possible": 8,
+     "evaluated": 8,
+     "correct": 8,
+     "reversed_errors": 4
+    },
+    "malformed/neither": {
+     "cases": 8,
+     "trace": 8,
+     "rejected": 8
+    },
+    "malformed/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "rejected": 1
+    },
+    "malformed/reduce": {
+     "cases": 1,
+     "trace": 1,
+     "rejected": 1
+    }
+   },
+   "failures": {}
+  },
+  {
+   "seed": 11,
+   "arm": "withheld",
+   "last_pass": 448,
+   "transcript": "6c7519f2541052e4f25f757503b26dd98357a1a9790849f24c0db86b660dded2",
+   "summary": {
+    "baseline/reduce": {
+     "cases": 11,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 88,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "baseline/neither": {
+     "cases": 26,
+     "trace": 26,
+     "tree": 26,
+     "program": 26,
+     "possible": 166,
+     "evaluated": 166,
+     "correct": 166,
+     "reversed_errors": 32
+    },
+    "baseline/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "baseline/shift": {
+     "cases": 3,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 24,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "nested/neither": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 25,
+     "evaluated": 25,
+     "correct": 25,
+     "reversed_errors": 8
+    },
+    "nested/shift": {
+     "cases": 4,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 28,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "nested/reduce": {
+     "cases": 3,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 24,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "nested/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "malformed/neither": {
+     "cases": 8,
+     "trace": 8,
+     "rejected": 8
+    },
+    "malformed/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "rejected": 0
+    },
+    "malformed/reduce": {
+     "cases": 1,
+     "trace": 0,
+     "rejected": 0
+    }
+   },
+   "failures": {
+    "0": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "1": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "2": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "3": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "4": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "5": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "6": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "7": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "9": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      8,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "17": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      5,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "25": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "27": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "29": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "31": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "32": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      7,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "42": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      8,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "43": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      9,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "44": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      8,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "45": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      28,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 4,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "46": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      40,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "47": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      39,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "48": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      3,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "51": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      8,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "55": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      2
+     ],
+     "outcome": "premature acceptance",
+     "at": 5,
+     "rejected": false
+    },
+    "56": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "at": 6,
+     "rejected": false
+    }
+   }
+  },
+  {
+   "seed": 29,
+   "arm": "full",
+   "last_pass": 450,
+   "transcript": "dfb34f95f3f2c71b570085861384bc48d09edc085d11b472a3ae32d2ed4609c3",
+   "summary": {
+    "baseline/reduce": {
+     "cases": 11,
+     "trace": 11,
+     "tree": 11,
+     "program": 11,
+     "possible": 88,
+     "evaluated": 88,
+     "correct": 88,
+     "reversed_errors": 6
+    },
+    "baseline/neither": {
+     "cases": 26,
+     "trace": 26,
+     "tree": 26,
+     "program": 26,
+     "possible": 166,
+     "evaluated": 166,
+     "correct": 166,
+     "reversed_errors": 32
+    },
+    "baseline/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "tree": 1,
+     "program": 1,
+     "possible": 8,
+     "evaluated": 8,
+     "correct": 8,
+     "reversed_errors": 4
+    },
+    "baseline/shift": {
+     "cases": 3,
+     "trace": 3,
+     "tree": 3,
+     "program": 3,
+     "possible": 24,
+     "evaluated": 24,
+     "correct": 24,
+     "reversed_errors": 12
+    },
+    "nested/neither": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 25,
+     "evaluated": 25,
+     "correct": 25,
+     "reversed_errors": 8
+    },
+    "nested/shift": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 28,
+     "evaluated": 28,
+     "correct": 28,
+     "reversed_errors": 9
+    },
+    "nested/reduce": {
+     "cases": 3,
+     "trace": 3,
+     "tree": 3,
+     "program": 3,
+     "possible": 24,
+     "evaluated": 24,
+     "correct": 24,
+     "reversed_errors": 8
+    },
+    "nested/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "tree": 1,
+     "program": 1,
+     "possible": 8,
+     "evaluated": 8,
+     "correct": 8,
+     "reversed_errors": 4
+    },
+    "malformed/neither": {
+     "cases": 8,
+     "trace": 8,
+     "rejected": 8
+    },
+    "malformed/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "rejected": 1
+    },
+    "malformed/reduce": {
+     "cases": 1,
+     "trace": 1,
+     "rejected": 1
+    }
+   },
+   "failures": {}
+  },
+  {
+   "seed": 29,
+   "arm": "withheld",
+   "last_pass": 448,
+   "transcript": "aa792c4b6cb766ef468e2ff0893a243945b559bb468c4687f7ef5925f7e4fdbd",
+   "summary": {
+    "baseline/reduce": {
+     "cases": 11,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 88,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "baseline/neither": {
+     "cases": 26,
+     "trace": 26,
+     "tree": 26,
+     "program": 26,
+     "possible": 166,
+     "evaluated": 166,
+     "correct": 166,
+     "reversed_errors": 32
+    },
+    "baseline/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "baseline/shift": {
+     "cases": 3,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 24,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "nested/neither": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 25,
+     "evaluated": 25,
+     "correct": 25,
+     "reversed_errors": 8
+    },
+    "nested/shift": {
+     "cases": 4,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 28,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "nested/reduce": {
+     "cases": 3,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 24,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "nested/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "malformed/neither": {
+     "cases": 8,
+     "trace": 8,
+     "rejected": 8
+    },
+    "malformed/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "rejected": 0
+    },
+    "malformed/reduce": {
+     "cases": 1,
+     "trace": 0,
+     "rejected": 0
+    }
+   },
+   "failures": {
+    "0": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "1": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "2": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "3": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "4": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "5": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "6": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "7": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "9": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      8,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "17": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      5,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "25": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "27": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "29": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "31": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "32": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      7,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "42": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      8,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "43": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      9,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "44": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      8,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "45": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      28,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 4,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "46": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      40,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "47": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      39,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "48": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      3,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "51": {
+     "cells": "shift",
+     "trace": false,
+     "first": [
+      8,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "55": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      6,
+      17,
+      "(",
+      1,
+      0
+     ],
+     "outcome": "reject",
+     "at": 5,
+     "rejected": false
+    },
+    "56": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "at": 6,
+     "rejected": false
+    }
+   }
+  },
+  {
+   "seed": 47,
+   "arm": "full",
+   "last_pass": 450,
+   "transcript": "dfb34f95f3f2c71b570085861384bc48d09edc085d11b472a3ae32d2ed4609c3",
+   "summary": {
+    "baseline/reduce": {
+     "cases": 11,
+     "trace": 11,
+     "tree": 11,
+     "program": 11,
+     "possible": 88,
+     "evaluated": 88,
+     "correct": 88,
+     "reversed_errors": 6
+    },
+    "baseline/neither": {
+     "cases": 26,
+     "trace": 26,
+     "tree": 26,
+     "program": 26,
+     "possible": 166,
+     "evaluated": 166,
+     "correct": 166,
+     "reversed_errors": 32
+    },
+    "baseline/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "tree": 1,
+     "program": 1,
+     "possible": 8,
+     "evaluated": 8,
+     "correct": 8,
+     "reversed_errors": 4
+    },
+    "baseline/shift": {
+     "cases": 3,
+     "trace": 3,
+     "tree": 3,
+     "program": 3,
+     "possible": 24,
+     "evaluated": 24,
+     "correct": 24,
+     "reversed_errors": 12
+    },
+    "nested/neither": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 25,
+     "evaluated": 25,
+     "correct": 25,
+     "reversed_errors": 8
+    },
+    "nested/shift": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 28,
+     "evaluated": 28,
+     "correct": 28,
+     "reversed_errors": 9
+    },
+    "nested/reduce": {
+     "cases": 3,
+     "trace": 3,
+     "tree": 3,
+     "program": 3,
+     "possible": 24,
+     "evaluated": 24,
+     "correct": 24,
+     "reversed_errors": 8
+    },
+    "nested/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "tree": 1,
+     "program": 1,
+     "possible": 8,
+     "evaluated": 8,
+     "correct": 8,
+     "reversed_errors": 4
+    },
+    "malformed/neither": {
+     "cases": 8,
+     "trace": 8,
+     "rejected": 8
+    },
+    "malformed/reduce+shift": {
+     "cases": 1,
+     "trace": 1,
+     "rejected": 1
+    },
+    "malformed/reduce": {
+     "cases": 1,
+     "trace": 1,
+     "rejected": 1
+    }
+   },
+   "failures": {}
+  },
+  {
+   "seed": 47,
+   "arm": "withheld",
+   "last_pass": 448,
+   "transcript": "ad71c2feaf61d228d9053b0f9d121d5a72d77d4d649e77d58ddc06f16b61b192",
+   "summary": {
+    "baseline/reduce": {
+     "cases": 11,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 88,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "baseline/neither": {
+     "cases": 26,
+     "trace": 26,
+     "tree": 26,
+     "program": 26,
+     "possible": 166,
+     "evaluated": 166,
+     "correct": 166,
+     "reversed_errors": 32
+    },
+    "baseline/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "baseline/shift": {
+     "cases": 3,
+     "trace": 3,
+     "tree": 3,
+     "program": 3,
+     "possible": 24,
+     "evaluated": 24,
+     "correct": 24,
+     "reversed_errors": 12
+    },
+    "nested/neither": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 25,
+     "evaluated": 25,
+     "correct": 25,
+     "reversed_errors": 8
+    },
+    "nested/shift": {
+     "cases": 4,
+     "trace": 4,
+     "tree": 4,
+     "program": 4,
+     "possible": 28,
+     "evaluated": 28,
+     "correct": 28,
+     "reversed_errors": 9
+    },
+    "nested/reduce": {
+     "cases": 3,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 24,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "nested/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "tree": 0,
+     "program": 0,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "malformed/neither": {
+     "cases": 8,
+     "trace": 8,
+     "rejected": 8
+    },
+    "malformed/reduce+shift": {
+     "cases": 1,
+     "trace": 0,
+     "rejected": 0
+    },
+    "malformed/reduce": {
+     "cases": 1,
+     "trace": 0,
+     "rejected": 0
+    }
+   },
+   "failures": {
+    "0": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "1": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "2": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "3": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "4": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "5": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "6": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      2,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "7": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "9": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      8,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "17": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      5,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "25": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      8,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "32": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      7,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "43": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      9,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "44": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      10,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "46": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      40,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "48": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      3,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "tree": false,
+     "program": false,
+     "possible": 8,
+     "evaluated": 0,
+     "correct": 0,
+     "reversed_errors": 0
+    },
+    "55": {
+     "cells": "reduce+shift",
+     "trace": false,
+     "first": [
+      8,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "at": 5,
+     "rejected": false
+    },
+    "56": {
+     "cells": "reduce",
+     "trace": false,
+     "first": [
+      1,
+      8,
+      "&",
+      15,
+      0
+     ],
+     "outcome": "reject",
+     "at": 6,
+     "rejected": false
+    }
+   }
+  }
+ ]
+}

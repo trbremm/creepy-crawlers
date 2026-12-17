@@ -1,0 +1,26 @@
+# When is another measurement worth it?
+
+Let's give Cajal branching networks, multiple simultaneous faults and a cost for every measurement. Let him learn when he knows enough to stop investigating.
+
+Prediction before running at 732817cf. Interpret as independent failures of three branch bundles after a shared trunk. Four single-use electrodes, one per branch and one summing their displacements. All eight fault masks equally likely. The animal can name any mask immediately or after any touch. One point for the exact set, less the price of every probe. L147 suggests tying the charge directly to the movement. Reuse the v3 live wave, plastic motor contacts and offline bench. Compare matched births taught at different prices. No supplied stopping threshold, candidate set or diagnosis.
+
+At 0.12 I expect an aggregate reading to pay off. Extreme totals should permit earlier reports than intermediate totals. Three individual probes always suffice at net 0.64. I predict at least two of three births can exceed that on fresh specimens. A high price of 0.40 should suppress probing even at the expense of correctness. A pupil blind to the readings should lose the advantage. Test voluntary reports separately from exhausting the instrument and replay a restart. No claim for arbitrary topology or a cost cue at exam.
+
+
+## Observation in the simulated fork
+
+[Run and replay](../../cajal/README.md). [Scores](../../cajal/stopping/scores.json). In development the independent displacement check caught a missing first-step damping factor (0.87). Calibrate all first arrivals by damping and axial attenuation. A corrected 8,000-lesson pilot, seed 11, scored 80/80 at 0.12 with 0.73 net on development worlds. The recorded run uses 12,000 lessons per birth and price, followed by new worlds and no updates. All three 0.12 restarts at lesson 6,000 matched every subsequent row and the final state. The offline worker permits only the specimen school and two volume sources, with network attempts blocked and counted.
+
+Mendel reuses the 5 by 5 by 7 tissue. A tap pulse traverses the lattice to the middle sheet. Four sites hold calibrated displacements until the report. Overlapping receptive fields tuned to combinations of these values drive plastic projections to twelve motor lanes through the last two layers. The largest available distal displacement wins, with 32% random exploration during school. Four outputs touch electrodes and eight submit exact reports, including an empty fault set. Used electrodes disconnect. The report contact learns from exact correctness. Each probe contact learns toward the next best available displacement minus the bill, a temporal difference update. The price is learned across lessons. It is not a live input to the frozen pupil. Rebilled frozen choices match. The supplied assumptions include labelled sockets, one-shot use, unit calibration, fixed clock and held sensory sites. No confidence threshold, required first measurement or stopping schedule was supplied.
+
+A physical spring graph within the simulator carries the pulse from a trunk through independent branch roots and parallel paths to A, B and C, then a junction. The first arrival at the junction adds branch amplitudes. Calibrated by nominal width, it gives a noisy indication of how many branches conduct. All eight complete root failure sets occur once per fork, including none. Training widths 2 and 4, test widths 3 and 5, with common gain from 0.97 to 1.03 and tap noise within 0.03. Twenty fresh sets of eight per seed. The 480 rows are paired cases within this family. They do not represent 480 distinct topologies.
+
+| Seed | Exact at 0.12 | One / two / three / four readings | Mean net | One path moved | Two paths moved |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 11 | 160 | 20 / 40 / 100 / 0 | 0.70 | 160 | 141 |
+| 29 | 160 | 40 / 40 / 80 / 0 | 0.73 | 160 | 116 |
+| 47 | 160 | 40 / 40 / 80 / 0 | 0.73 | 160 | 121 |
+
+All reports at 0.12 were voluntary before exhaustion. 1,120 measurements instead of 1,440 with exactly three. Forcing zero through four measurements while retaining learned tap choices yielded mean net 0.125, 0.38, 0.51, 0.64 and 0.52. Learned stopping reached 0.72. Separately trained free pupils took four readings 478 times and three twice. Costly pupils at 0.40 guessed immediately and got 60/480. No claim of immediate repricing. Blocking the input or cutting the middle of the brain gave 60/480 at 0.12, retaining only the latest reading gave 220/480, newborns got 20/480. The first touch matched the sensory interventions and restoration reproduced the original traces.
+
+[Unequal branches](../../cajal/uneven.json) are a post-training stress test. With one path moved from A to C all reports remained correct, but 50 cases used every tap. Moving two produced 378/480. On network 73 seed 29 calls broken A healthy after a junction reading of 2.75, and sometimes gets the set wrong even after four measurements. Calibration affects both acquisition and diagnosis. Next compare a pupil raised with unequal widths to one given an initial calibration pulse. This evidence does not establish self-assessed certainty, general fault diagnosis or physical operation. [Independent verification pending](../../debt/pool/2026-12-17-cajal-learns-to-stop-probing-a-fork-before.md).

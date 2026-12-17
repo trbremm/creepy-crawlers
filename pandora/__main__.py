@@ -21,6 +21,47 @@ def parser(commands=None):
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
+    linguist = sub.add_parser("chomsky", help="parse hive conditions or analyze an SLR grammar offline")
+    linguist.add_argument("source", nargs="?", help="expression, or space-separated terminals for a custom grammar")
+    linguist.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    linguist.add_argument("--grammar", help="JSON list of [head, ...body] rules")
+    linguist.add_argument("--analyze", action="store_true", help="inspect grammar without a pupil")
+    linguist.add_argument("--formal", action="store_true", help="run the deterministic reference only")
+    linguist.add_argument("--trace", action="store_true", help="show parser decisions")
+    linguist.add_argument("--env", help="JSON object of Boolean or integer input values")
+    linguist.add_argument("--compare", help="test equivalence over up to twelve Boolean inputs")
+    spare = sub.add_parser("mendel-spare", help="try a reversible change on a simulated spare fork")
+    spare.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    spare.add_argument("--switches", default="000")
+    spare.add_argument("--target", choices=("A", "B", "C"), default="A")
+    spare.add_argument("--stage", dest="practice", choices=("practice", "slow"), help="load a later checkpoint")
+    spare.add_argument("--control", choices=("skip", "opposite", "block", "must"))
+    pupil = sub.add_parser("mendel-bench", help="ask a grown Mendel to toggle one simulated fork branch")
+    pupil.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    pupil.add_argument("--switches", default="010")
+    pupil.add_argument("--target", choices=("A", "B", "C"), default="A")
+    pupil.add_argument("--alone", action="store_true")
+    stopping = sub.add_parser("cajal-stop", help="diagnose simultaneous branch failures at a price")
+    stopping.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    stopping.add_argument("--network", type=int, default=73)
+    stopping.add_argument("--price", type=float, choices=(0, .12, .40), default=.12,
+                          help="select the pupil trained at this price")
+    stopping.add_argument("--uneven", type=int, choices=(1, 2), default=0,
+                          help="move paths from A to C")
+    stopping.add_argument("--force-count", type=int, choices=range(5), help="control only")
+    investigate = sub.add_parser("cajal-investigate", help="move a break and watch two live probes")
+    investigate.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    investigate.add_argument("--network", type=int, default=73)
+    investigate.add_argument("--blind-choice", action="store_true")
+    swaps = sub.add_parser("cajal-switch", help="watch Cajal adapt to hidden cable swaps")
+    swaps.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    swaps.add_argument("--freeze-probe", action="store_true")
+    swaps.add_argument("--fixed", action="store_true")
+    bench = sub.add_parser("cajal-bench", help="ask a schooled Cajal to probe two matched specimens")
+    bench.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    bench.add_argument("--sockets", type=int, nargs=2, choices=range(8), default=[0, 2])
+    bench.add_argument("--cut", choices=("deaf", "split", "motor", "unplug", "drive"))
+    bench.add_argument("--newborn", action="store_true")
     from . import anatomy
     anatomy.arguments(sub)
     from .needs import arguments
@@ -160,6 +201,37 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "chomsky":
+        from .chomsky_school import bench
+        try:
+            print(json.dumps(bench(opts), indent=2))
+        except (ValueError, OSError) as exc:
+            p.error(str(exc))
+        return
+    if opts.action == "mendel-spare":
+        from .mendel_spare import bench
+        print(bench(opts.seed, opts.switches, opts.target, opts.control, opts.practice))
+        return
+    if opts.action == "mendel-bench":
+        from .mendel_school import bench
+        print(bench(opts.seed, opts.switches, opts.target, opts.alone))
+        return
+    if opts.action == "cajal-stop":
+        from .cajal_stop import bench
+        print(bench(opts.seed, opts.network, opts.price, opts.force_count, opts.uneven))
+        return
+    if opts.action == "cajal-investigate":
+        from .cajal_inquiry import investigate
+        print(investigate(opts.seed, opts.network, opts.blind_choice))
+        return
+    if opts.action == "cajal-switch":
+        from .cajal_reversal import demonstrate
+        print(demonstrate(opts.seed, opts.freeze_probe, opts.fixed))
+        return
+    if opts.action == "cajal-bench":
+        from .cajal_school import bench
+        print(json.dumps(bench(opts.seed, opts.sockets, opts.cut, opts.newborn), indent=2))
+        return
     if opts.action == "cajal":
         from cajal import probe
         print(json.dumps(probe(opts.founder, opts.channel), indent=2))

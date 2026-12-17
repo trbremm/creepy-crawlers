@@ -38,7 +38,15 @@ export function tissue(g,saved){
     }
     return g.ports.map(([a,b])=>g.coupling*Math.tanh(s.x[a]-s.x[b]));
   }
-  return {step,save:()=>structuredClone(s)};
+  // Repeated isolated impulses from rest, with a direct displacement readout.
+  // Keep the normal step and spring dynamics, avoiding a checkpoint per pulse.
+  function pulse(inputs, values, outputs, cut={}) {
+    s.x.fill(0); s.v.fill(0); s.load.fill(0);
+    inputs.forEach((site,i)=>{ s.v[site]=values[i]; });
+    step({},cut);
+    return outputs.map(site=>s.x[site]);
+  }
+  return {step,pulse,save:()=>structuredClone(s)};
 }
 
 export function develop(board,saved,body){

@@ -2,6 +2,8 @@
 
 The [foundational principles](PRINCIPLES.md) describe what should survive changes in architecture, research direction and experimental results.
 
+2026-12-17 · [Five studies](log/2026-12-17/1215-five-studies.md). Keep a matched replay beside the free choice. Cajal gained correct reports at a higher price. Keep Spark II’s arrival read until a reverse crossing can be tested in isolation.
+
 2026-12-16 · [Integrated findings](STATE_OF_THE_ART.md#what-survives-the-trip-to-a-receiver). Ask [Cajal](cajal/README.md) whether a silent tap received two equal signals. Check the sites before changing the genome.
 
 2026-12-16 · [Cross-thread findings](log/2026-12-16/1528-what-survives-and-what-gets-chosen.md). Oriented memory protected taught sequences. Recursive search found strong candidates that the judge often missed. Compare the options available with the choices made, and test whether remembering the concrete edits helps.

@@ -1,0 +1,87 @@
+{
+  "format": "cajal-v1",
+  "seed": 11,
+  "rate": 0.09,
+  "lattice": {
+    "format": "ear-voice-v1",
+    "founder": "spark",
+    "shape": [
+      5,
+      5,
+      7
+    ],
+    "substeps": 3,
+    "lateral": 0.075,
+    "axial": 0.29,
+    "damping": 0.87,
+    "restore": 0.025,
+    "plasticity": 0.045,
+    "fatigue": 6.0,
+    "coupling": 0.65,
+    "copy": 0.45,
+    "ears": [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "taps": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "receptor_gain": 50,
+  "field_gain": 32,
+  "output_gain": 18,
+  "motor_depth": 4,
+  "clock": 6,
+  "output_ticks": 3,
+  "drive": 0.55,
+  "initial": 0.04
+}
