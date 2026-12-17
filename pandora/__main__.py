@@ -18,6 +18,10 @@ def parser(commands=None):
     sub = p.add_subparsers(dest="action")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
+    ship = sub.add_parser("ship", help="Deliver experiment genomes to Argiope locally")
+    ship.add_argument("mode", choices=["new", "build", "check"], default="build", nargs="?")
+    ship.add_argument("source", nargs="?")
+    ship.add_argument("--title")
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
@@ -204,6 +208,12 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "ship":
+        from .ship import command
+        try:
+            return command(opts)
+        except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+            p.error(str(exc))
     if opts.action == "einstein":
         from .einstein_time import predict
         try:

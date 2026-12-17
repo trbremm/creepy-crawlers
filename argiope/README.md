@@ -1,0 +1,72 @@
+# Argiope
+
+[Open the library](../docs/argiope/index.html). Search for **spark**, open
+the checkerboard and put one extra tick on the first link. The lab records
+the control. Follow the connection to the newborn and reverse a spring.
+
+## Write once
+
+1. Start a notebook entry with `python log/new.py "Your question"`. Keep
+   the printed log and matching `experiments/<date>-<entry>.json` together.
+   For an existing notebook use
+   `python -m pandora ship new log/YYYY-MM-DD/HHMM-name.md --title "Your question"`.
+   A single investigation can cite several logs in one genome.
+2. Fill the draft using [a record](../experiments/one-description.json),
+   [the clock](../experiments/slow-link.json) or [the heading model](../experiments/first-heading.json).
+   Leave unfinished studies in draft. A negative or inconclusive result can ship.
+3. Set phase to `ship`. Run `python -m pandora ship build` from the root.
+   Open the local library and exercise the controls. Commit the sources,
+   genome, changed pages, catalogue and site registry together.
+4. `python -m pandora ship check` checks without writing. CI uses the same
+   delivery through `python docs/tools/site.py check`. No command deploys.
+
+## Experiment genome v1
+
+The filename stem is the stable id. Use lowercase letters, digits and hyphens.
+Use version 1. The notebook and measurements remain the scientific record.
+
+| Fields | Meaning |
+|---|---|
+| title, question, status | Use lead, comparison, demonstration or inconclusive. The generator cannot qualify a part. |
+| instrument, initial | Choose a trusted adapter below and its starting conditions. |
+| mechanism, parts | How the part works and an ordered list of searchable component names. |
+| try, observe | One intervention a visitor can make and the signal to watch. |
+| prediction, control, procedure | What could fail, the distinguishing comparison and a recipe including seeds or a replay command. |
+| claims | Rows of three strings giving observation, result and scope. Include counts and failed predictions. |
+| limits | What was supplied, what remains untested and missing capabilities. |
+| sources | Existing public repository paths to notebooks, code or data. SHA-256 fingerprints use LF line endings. Links point to main after integration. |
+| related | Other shipped ids. Evidence links can run both ways. |
+
+The default **record** takes `{}` and produces a lab and library entry.
+**clock** takes even cells 4–16, boolean slow and integer speed 1–12.
+**heading** takes dial and move in degrees 0–359, secs 0–8 and after 0–20
+in whole seconds at start. The live controls also allow fractions of a second.
+The two original URLs remain canonical. More studies can reuse either
+instrument with their own initial state. A missing instrument stays an
+explicit gap. Never use a presentation script to stand in for a live brain.
+
+## Where to change a rule
+
+- [Mendel](../mendel/experiment.py) validates this description separately
+  from developmental genomes. It accepts no code from a study.
+- [Pandora](../pandora/ship.py) checks the collection, gathers evidence,
+  fingerprints dependencies and hands the delivery to Argiope. Missing
+  sources, references to drafts and obsolete generated pages stop a build.
+  Retire obsolete pages deliberately after checking incoming links.
+- [Argiope's genome](genome.json) governs shared labels and report order.
+  Set layout to `mechanism-first` or `evidence-first`.
+  The [renderer](render.py) uses the site's reading and toy conventions.
+  The library and reports also work from disk without a server.
+- A genuinely new instrument needs a reviewed control contract in Mendel,
+  a matching template, drawing and runtime in the adapter registry, and
+  an intervention test. Reuse an existing mechanism where possible.
+  The website never modifies a creature genome or decides how it moves.
+- `python -m unittest argiope.test_ship` exercises the boundaries.
+  `python argiope/browser_check.py` opens the actual pages at two widths
+  with Playwright and Edge on Windows or Chromium elsewhere.
+  `node docs/frankenbolt/heading-check.cjs` compares the original numerical
+  engine against the saved Python predictions.
+
+Legacy pages outside the two migrated instruments still use their own
+builds. The site registry remains shared. Historical notebooks are not
+automatically interpreted as public scientific claims.

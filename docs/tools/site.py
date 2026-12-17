@@ -92,7 +92,17 @@ def built_pages_js(reg):
             'window.CC_PAGES = ' + json.dumps(slim, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
+def delivery(check):
+    sys.path.insert(0, os.path.dirname(DOCS))
+    from pandora.ship import ship
+    try:
+        ship(check=check)
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f'Argiope: {exc}') from exc
+
+
 def build():
+    delivery(False)
     reg = load()
     wr(LANDING, built_landing(reg))
     wr(PAGES_JS, built_pages_js(reg))
@@ -128,6 +138,7 @@ def target(rel_from, link):
 
 
 def check():
+    delivery(True)
     errs, warns = [], []
     reg = load()
     seen = {}

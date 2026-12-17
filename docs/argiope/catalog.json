@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "expression": {
+    "version": 1,
+    "layout": "evidence-first",
+    "title": "Argiope",
+    "intro": "Follow a question from the first small change to the evidence it left behind.",
+    "play": "Try it",
+    "lab": "Open the lab",
+    "library": "Experiment library",
+    "record": "Research record",
+    "parts": "Parts and connections"
+  },
+  "experiments": [
+    {
+      "genome": {
+        "title": "Where does a newborn want to go?",
+        "question": "Can the same body start in a different direction?",
+        "mechanism": "The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain's readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).\n\nS can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.\n\nHow strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn's heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.",
+        "try": "Click a spring to reverse its arrow, or turn the dial. Balance the springs and see whether the body still wants to move.",
+        "observe": "The long arrow shows the direction a newborn would take. Its springs stay in place.",
+        "prediction": "Reversing the direction in which springs are read should turn the arrow without moving the points.",
+        "control": "Balance the arrows on cloud 1. The original prediction was scattered departures. Instead the command fell below the movement threshold.",
+        "procedure": "Choose cloud 1 and read by number. Record its heading, then balance the arrows. Restore the original reading. Run node docs/frankenbolt/heading-check.cjs to compare the browser law with the Python reference.",
+        "limits": "This is a calculation for a still body. The roll control uses a simplified history with ring memory disconnected. It does not drive hardware.",
+        "status": "comparison",
+        "version": 1,
+        "id": "first-heading",
+        "phase": "ship",
+        "instrument": "heading",
+        "initial": {
+          "dial": 90,
+          "move": 0,
+          "secs": 4,
+          "after": 0
+        },
+        "sources": [
+          "log/2026-12-16/2128-a-newborn-s-heading-is-the-sum-of-its-numbered.md",
+          "mendel/heading.py",
+          "frankenbolt-heading/fresh.json",
+          "frankenbolt-heading/README.md",
+          "frankenbolt-births/README.md",
+          "docs/frankenbolt/heading-check.cjs"
+        ],
+        "related": [
+          "slow-link"
+        ],
+        "parts": [
+          "Spring cloud",
+          "Directed readout",
+          "Arrow network",
+          "Fading trace"
+        ],
+        "claims": [
+          [
+            "Input heading = direction of Σ a (with the ring contact)",
+            "within 0.00004°",
+            "20 bodies × 20 births"
+          ],
+          [
+            "Command heading, part included",
+            "within 0.00001°",
+            "same"
+          ],
+          [
+            "Heading while rolling and fading back (exact form)",
+            "within 0.00001°",
+            "3 clouds × 8 directions"
+          ],
+          [
+            "Written heading, decided before birth",
+            "12 of 12 within 0.00003°",
+            "12 bodies × 50 fresh births"
+          ],
+          [
+            "Balanced bodies scatter (predicted)",
+            "no: 2 of 3 never moved",
+            "3 bodies × 50 births"
+          ]
+        ]
+      },
+      "play": "frankenbolt/heading.html",
+      "lab": "argiope/first-heading.html",
+      "sha256": {
+        "log/2026-12-16/2128-a-newborn-s-heading-is-the-sum-of-its-numbered.md": "9d772b13987bbbf3021c4235403ea1fb311c711be7f0a2ea97a2410293ec19aa",
+        "mendel/heading.py": "9531ce238db9cae5cf79c9320805d991b8b245824dab888164df8c8838270023",
+        "frankenbolt-heading/fresh.json": "09325ed48a131dfe6897031add8916b4d98d774ff5219eb79b288af1132e3c04",
+        "frankenbolt-heading/README.md": "084a92a065d753eacb7362c1f5d997316cf27ac3f6e599244934d4a49606bc30",
+        "frankenbolt-births/README.md": "0615fb231fc1e238e9dc7add29c322a4aa3d1720b939c3eecc6529f3297fce0f",
+        "docs/frankenbolt/heading-check.cjs": "53c658ec1b2a8b67c48e7402b374d1feb6ba4f70ed098e8987b013fd5a1b5d97",
+        "docs/frankenbolt/heading-data.js": "b17f58e67387287f66a52548db0596d615c588762ccfa5afe614045413dea5d0",
+        "docs/frankenbolt/heading-law.js": "ed303404121cb60966cf0ed3d05961b9641706e0cd87e14a3acd16cf557bd788",
+        "docs/argiope/heading.js": "c5ccea3bf25a650c589e1f1a2f41613deea74e244c3dba339a30ef4b5d66b142"
+      }
+    },
+    {
+      "genome": {
+        "title": "One description, two views",
+        "question": "Can a playground and a lab share one experiment?",
+        "mechanism": "Mendel checks the description. Pandora gathers the sources and records their fingerprints. Argiope makes the controls, the lab and this library. Each toy keeps its own way of drawing and calculating.",
+        "try": "Open either study below. Change a single control, then visit its lab and find the comparison.",
+        "observe": "Compare the playground with the starting values inside the lab’s genome.",
+        "prediction": "A change to the starting conditions should reach the playground and its lab together.",
+        "control": "Change one source after building. The site check should flag a stale delivery.",
+        "procedure": "Run python -m unittest argiope.test_ship for the isolated build tests. Run python argiope/browser_check.py with Playwright for the two display sizes.",
+        "limits": "The two instruments reuse existing calculations. Passing the website checks cannot establish whether a scientific claim is true.",
+        "status": "demonstration",
+        "version": 1,
+        "id": "one-description",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "sources": [
+          "argiope/browser_check.py",
+          "argiope/test_ship.py",
+          "pandora/ship.py",
+          "mendel/experiment.py"
+        ],
+        "related": [
+          "first-heading",
+          "slow-link"
+        ],
+        "parts": [
+          "Experiment genome",
+          "Mendel",
+          "Pandora",
+          "Argiope"
+        ],
+        "claims": [
+          [
+            "First return on eight cells",
+            "8 ticks, then 9 with the delay",
+            "Two display widths"
+          ],
+          [
+            "Heading on cloud 1",
+            "323.27° by number, below threshold when balanced",
+            "Two display widths"
+          ]
+        ]
+      },
+      "play": "argiope/one-description.html",
+      "lab": "argiope/one-description.html",
+      "sha256": {
+        "argiope/browser_check.py": "f2dfb113463915bfb666563565cade30960df5f2d6c9fd4e1a77bd9aac3b7721",
+        "argiope/test_ship.py": "b8a01eabe514334285f3f430796b5a1148d53b96a8f01021b700daef8ea27460",
+        "pandora/ship.py": "b41ddce3b72cd2310f53c39e03308ef59e3ae5a5a926c55aa3dc76f23f43453d",
+        "mendel/experiment.py": "e84545edc9e6ce8c83e7c55d7a95f35e245548bb533d4e2c6b30c9117337e4ee"
+      }
+    },
+    {
+      "genome": {
+        "title": "A clock on a checkerboard",
+        "question": "Can eight cells keep a nine-tick beat?",
+        "mechanism": "Colour the grid like a checkerboard. Neighbours always have different colours, so a spark that moves one cell per tick is on a dark square at even ticks and a light one at odd ticks. A cell can only be busy on one kind of tick, and every gap it can time is even. That costs a clock one bit: of the beats up to 16 it can make 7 of 13 (4, 6, 8 … 16).\n\nFor the two-ring clock (a clock that learns your beat) it costs everything. Its two rings must share no factor, but two even rings share 2. And a ring's spark can only re-enter at a cell of the other colour, so half the re-entries are missing. Counted over the 34 ring pairs up to 12 cells: 0 beats with plain links; 608 of 1,647 with a slow link inside a ring; 1,442 with slow links on the ring and its contact, which is every beat for all 23 pairs whose rings have at least 4 cells.\n\nThree things break the rule: a link that takes two ticks, a cell that hears its own last value (every memory latch does), and a cell that fires on silence (a pacemaker). In a body, a slow link is a slower nerve. The genome needs it as a gene: where the slow link sits is part of the beat.",
+        "try": "Keep eight cells. Give one link an extra tick, then try another ring size.",
+        "observe": "Watch the spark change squares. Count the ticks between flashes at the top left.",
+        "prediction": "If each step changes square colour, a spark must take an even number of steps to come home.",
+        "control": "Keep eight cells and remove the extra delay. The interval should return to eight ticks.",
+        "procedure": "Start with eight cells. Let the lamp flash twice. Switch on the slow link and compare the next two flashes. For the original grid study run python autobrain/dna/parity.py.",
+        "limits": "This is one ring with a single spark. The two-ring coverage count is a calculation. The whole two-ring grid was not grown in that test.",
+        "status": "comparison",
+        "version": 1,
+        "id": "slow-link",
+        "phase": "ship",
+        "instrument": "clock",
+        "initial": {
+          "cells": 8,
+          "slow": false,
+          "speed": 4
+        },
+        "sources": [
+          "log/2026-12-13/2202-genome-the-checkerboard-costs-a-clock-one-bit.md",
+          "autobrain/dna/parity.py",
+          "autobrain/out/parity.json"
+        ],
+        "related": [
+          "first-heading"
+        ],
+        "parts": [
+          "Square grid",
+          "Ring of cells",
+          "Delayed link",
+          "Flash detector",
+          "Spark"
+        ],
+        "claims": [
+          [
+            "Grown clocks with an odd beat",
+            "0 of 42",
+            "every fold of 4 to 16 cells, 0 to 3 hinges, every sign"
+          ],
+          [
+            "Random grid circuits with an odd gap",
+            "0 of 6,000",
+            "3 seeds × 2,000, 64 ticks"
+          ],
+          [
+            "The same, with one slow link",
+            "1,450 of 6,000",
+            "same draws"
+          ],
+          [
+            "Odd beats 5 to 15 with one slow link",
+            "6 of 6, exact replay",
+            "compiled artifacts"
+          ],
+          [
+            "Two-ring clocks with every beat",
+            "0 → 23 of 34 pairs",
+            "plain links → slow links on ring and contact"
+          ]
+        ]
+      },
+      "play": "volume/checkerboard.html",
+      "lab": "argiope/slow-link.html",
+      "sha256": {
+        "log/2026-12-13/2202-genome-the-checkerboard-costs-a-clock-one-bit.md": "d5a5421c9746fb318440dc04a64fac0d7b3ad9e197afa85b57b480a316ae2d4e",
+        "autobrain/dna/parity.py": "36d6953c950a61049594d4cdf0eeb8e9d5008dd91e03acfa444ba0d407611c3f",
+        "autobrain/out/parity.json": "2539fe41dcd7d8dc7bc1046692f1bc7e23bf6326ac67c8c3a1d6586675beb25a",
+        "docs/argiope/clock.js": "f2dfc97f76dc27f86409fe8d76e64985da25ef81466388ab4243cc335c1b58af"
+      }
+    }
+  ]
+}
