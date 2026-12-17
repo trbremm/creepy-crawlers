@@ -259,3 +259,21 @@ path uses the first vertex's bend on the return edge.
 Rebuild the four frozen pen performances with
 `python -m pandora.escher_contours`, then run `python -m escher.study_contours`.
 See [the measurements](../log/2026-12-17/2302-escher-contours.md).
+
+### Chomsky and Escher • material studies
+
+Open [glass](../docs/escher/index.html#glass), [silver](../docs/escher/index.html#silver)
+or [ripples](../docs/escher/index.html#water). Drag on the picture to move
+the effect. With bare paper the same gesture moves the sun. For a controlled
+comparison pause and turn on **Show bending alone**.
+
+Try “Draw a moon moth under glass with light from the upper left”,
+“Show two ripples over the fish”, then “Cancel them”. Try “Draw a
+barbell and release the left weight” or “Show a winged creature and
+move the wings to segment five”. The box accepts a small English grammar
+and uses the live local parser. The lexicon, reference checks and translation
+to controls are supplied. Unknown requests leave the current setup intact.
+
+See [the measurements](../log/2026-12-17/2317-escher-material.md). Regenerate with
+`python -m pandora.escher_interference` and `python -m pandora.escher_language`.
+Run `python -m escher.material_test` to exercise the shipped page offline.

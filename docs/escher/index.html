@@ -7,7 +7,12 @@
 <link rel="stylesheet" href="../style/pyro.css">
 <style>
 [hidden]{display:none!important}
-#subject,#release{font:inherit;color:inherit;background:#f9edce;border:1px solid #aa8557;border-radius:6px;padding:.3em .6em}
+#request{width:100%;font:16px/1.35 Georgia;box-sizing:border-box;padding:.6em;border:1px solid #aa8557;border-radius:6px;background:#fff3d6;color:inherit}
+#response{display:block;overflow-wrap:anywhere;font-size:15px}
+#phrases{display:grid;gap:6px}
+#phrases .cc-btn{white-space:normal;text-align:left}
+#waterControls{display:grid;gap:8px}
+#subject,#release,#medium{font:inherit;color:inherit;background:#f9edce;border:1px solid #aa8557;border-radius:6px;padding:.3em .6em}
 #gene{width:100%;max-width:100%;box-sizing:border-box;font:13px monospace}
 #paper{touch-action:none;cursor:crosshair}
 .cc-row input{min-width:80px;flex:1}
@@ -21,13 +26,31 @@
 <main class="cc-wide">
 <p class="cc-kicker">Drawing school · Escher and DaVinci</p>
 <h1 class="cc-title">Where does the shadow go?</h1>
-<p class="cc-lede">Drag the sun across a moth’s wings. Change their scalloped edges, bend a fish’s tail or release a weight from its shaft.</p>
+<p class="cc-lede">Ask Escher to draw a scene. Drag the glass or the ripples across the ink. Watch what happens to a line as it passes through.</p>
 <div class="cc-toy">
 <div class="cc-stage"><canvas id="paper" width="1200" height="780" aria-label="Jointed creature drawn in ink. Drag to move the light or use the Sun slider."></canvas></div>
 <div class="cc-side">
+<form id="say">
+<label for="request"><b>Tell Escher what to draw</b></label>
+<textarea id="request" rows="2" maxlength="220" spellcheck="false">Draw a moon moth under glass with light from the upper left.</textarea>
+<button type="submit" class="cc-btn">Draw</button>
+<output id="response" role="status"></output>
+<details><summary>Try a sentence</summary>
+<p>Choose one to put it in the box. Press Draw to apply it. With two ripples, reverse one and slide the source gap down to zero.</p>
+<div id="phrases"></div>
+<p>Chomsky reads a small English grammar. Try combining a subject, glass, silver or water, and a light direction. Join actions with “and”.</p>
+</details></form>
 <div class="cc-controls">
 <div class="cc-row"><label for="subject">Drawing</label>
 <select id="subject"><option value="insect">Winged creature</option><option value="moth">Moon moth</option><option value="fish">Jointed fish</option><option value="barbell">Barbell</option></select></div>
+<div class="cc-row"><label for="medium">Material</label>
+<select id="medium"><option value="paper">Bare paper</option><option value="glass">Glass</option><option value="silver">Polished silver</option><option value="water">Two ripples</option></select></div>
+<div class="cc-row" id="sizeRow" hidden><label for="size">Size</label><input id="size" type="range" min="70" max="245" value="157"></div>
+<div id="waterControls" hidden>
+<div class="cc-row"><label for="separation">Source gap</label><input type="range" id="separation" min="0" max="460" value="210"></div>
+<label><input type="checkbox" id="reverse"> Reverse the second ripple</label>
+<button type="button" class="cc-btn" id="cancel">Cancel waves</button></div>
+<label id="plainRow" hidden><input type="checkbox" id="plain"> Show bending alone</label>
 <div class="cc-row" id="curveRow"><label for="curve">Wing scallops</label><input id="curve" type="range" min="0" max="1" step=".01" value=".65"></div>
 <div class="cc-row" id="releaseRow" hidden><label for="release">Release</label>
 <select id="release"><option value="">Neither weight</option><option value="left">Left weight</option><option value="right">Right weight</option></select></div>
@@ -51,7 +74,7 @@
 <output id="message" role="status"></output></details>
 <details class="cc-more-text"><summary>Who draws what?</summary>
 <p>DaVinci supplied the spine. Mendel’s drawing instructions name each joint. A written motion cycle turns the joints. The barbell replays a turn from the start. A released weight carries on along the tangent. Escher uses practised pen strokes and three small trained networks for light, ink and spacing. The paper, colours and part shapes come from the drawing kit and the creature design.</p>
-<p>He reads a surface direction supplied by the outline. He has yet to find a light source in a photograph. The drawing loop runs on this device.</p></details>
+<p>The glass and silver sample the drawing beneath them. Their optics are hand-built. A trained volume combines the two ripple signals. Drag on bare paper to move the sun.</p><p>He reads a surface direction supplied by the outline. He has yet to find a light source in a photograph. The drawing loop runs on this device.</p></details>
 </div></div></main>
 <script src="../style/pyro.js"></script>
 <script src="pupil.js"></script>
@@ -59,6 +82,10 @@
 <script src="rigs.js"></script>
 <script src="marks.js"></script>
 <script src="contours.js"></script>
+<script src="wave.js"></script>
+<script src="material.js"></script>
+<script src="language.js"></script>
 <script src="play.js"></script>
+<script src="requests.js"></script>
 <script src="../style/pin.js" data-pin=".cc-stage"></script>
 </body></html>

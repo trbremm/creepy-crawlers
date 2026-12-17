@@ -15,7 +15,27 @@ for(const card of [liveCards.fish,liveCards.barbell]) for(const part of card.par
   part.form=({fin:'fork',head:'gill',spine:'scute',shaft:'grip',weight:'sleeve'})[part.role]||part.form;
 const paper=byId('paper'), art=studio(paper,liveAssets), state=art.settings;
 byId('curve').oninput=()=>{contours();redraw();};
-const ctx=paper.getContext('2d');
+const ctx=paper.getContext('2d'), optics=materialStudy(ctx), medium=optics.scene;
+function syncMedium() {
+  byId('medium').value=medium.mode;
+  byId('waterControls').hidden=medium.mode!=='water';
+  byId('sizeRow').hidden=byId('plainRow').hidden=medium.mode==='paper';
+  byId('separation').value=medium.gap;
+  byId('reverse').checked=medium.reverse;
+  byId('plain').checked=medium.plain;
+}
+byId('medium').onchange=e=>{
+  Object.assign(medium,{mode:e.target.value,reverse:false,gap:210,plain:false});
+  syncMedium();redraw();
+};
+byId('size').oninput=e=>{medium.radius=+e.target.value;redraw();};
+byId('separation').oninput=e=>{medium.gap=+e.target.value;redraw();};
+byId('reverse').onchange=e=>{medium.reverse=e.target.checked;redraw();};
+byId('plain').onchange=e=>{medium.plain=e.target.checked;redraw();};
+byId('cancel').onclick=()=>{
+  Object.assign(medium,{gap:0,reverse:true});
+  syncMedium();redraw();
+};
 let running=!matchMedia('(prefers-reduced-motion: reduce)').matches, last=0;
 const subject=byId('subject');
 const initialHint=byId('hint').textContent;
@@ -80,6 +100,7 @@ byId('travel').oninput=e=>{
 };
 function redraw() {
   const view=art.draw(), a=state.sun*Math.PI/180;
+  optics.apply(state.time,view.dark);
   const x=600+545*Math.cos(a), y=390+335*Math.sin(a);
   ctx.save();
   ctx.translate(x,y);
@@ -113,6 +134,13 @@ for(const key of ['sun','mount','bend','depth']) byId(key).oninput=event=>{
 };
 function shine(event) {
   const rect=paper.getBoundingClientRect();
+  if(medium.mode!=='paper') {
+    medium.x=Math.round(1200*(event.clientX-rect.left)/rect.width);
+    medium.y=Math.round(780*(event.clientY-rect.top)/rect.height);
+    medium.x=Math.max(0,Math.min(1200,medium.x));
+    medium.y=Math.max(0,Math.min(780,medium.y));
+    redraw();return;
+  }
   const a=Math.atan2(((event.clientY-rect.top)/rect.height-.5)*780/335,
                      ((event.clientX-rect.left)/rect.width-.5)*1200/545);
   state.sun=Math.round((360+a*180/Math.PI)%360);
@@ -133,5 +161,9 @@ byId('pair').onclick=()=>{
 };
 byId('crowd').onclick=()=>{art.reset(180,42);redraw();};
 if(location.hash==='#moth'||location.hash==='#fish'||location.hash==='#barbell') subject.value=location.hash.slice(1);
+if(['#glass','#silver','#water'].includes(location.hash)) {
+  subject.value='moth';medium.mode=location.hash.slice(1);
+}
+syncMedium();
 changeSubject();
 requestAnimationFrame(tick);

@@ -1,0 +1,125 @@
+{
+  "rules": [
+    "request clause",
+    "request request and clause",
+    "clause scene",
+    "clause scene lamp direction",
+    "clause lamp direction",
+    "clause move wings at qty",
+    "clause release weight",
+    "clause cancel effect",
+    "clause draw effect",
+    "clause draw qty effect",
+    "scene draw subject",
+    "scene draw qty subject",
+    "scene scene under effect",
+    "scene draw effect over subject",
+    "scene draw qty effect over subject",
+    "scene scene under qty effect"
+  ],
+  "cases": [
+    "draw subject under effect lamp direction",
+    "draw qty effect over subject and cancel effect",
+    "move wings at qty",
+    "release weight",
+    "draw qty subject",
+    "draw subject and move wings at qty and lamp direction",
+    "draw subject under qty effect",
+    "draw under subject",
+    "release subject",
+    "move wings qty",
+    "draw subject and"
+  ],
+  "runs": [
+    {
+      "seed": 11,
+      "trained": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "naive": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "restarted": true
+    },
+    {
+      "seed": 29,
+      "trained": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "naive": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "restarted": true
+    },
+    {
+      "seed": 47,
+      "trained": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "naive": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "restarted": true
+    }
+  ]
+}
