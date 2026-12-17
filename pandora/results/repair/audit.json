@@ -1,0 +1,591 @@
+{
+  "controls": {
+    "blind": {
+      "0": 2069,
+      "1": 3392
+    },
+    "timing": {
+      "4": 108,
+      "8": 54,
+      "12": 12,
+      "16": 1,
+      "0": 81
+    },
+    "reference": {
+      "intact": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "swap": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "repeat": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "contacts": {
+      "sites": 2688,
+      "lamp": 117,
+      "lamp_boards": 8,
+      "touch": 121,
+      "touch_boards": 8,
+      "all": 8,
+      "all_boards": 2
+    }
+  },
+  "witness": [
+    {
+      "senses": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "active_sites": 92,
+      "drive": [
+        0.4385961786773438,
+        0.6553906626346476,
+        0.4658627848914855,
+        -0.41487491281232475
+      ],
+      "physical": [
+        1,
+        1,
+        1,
+        3,
+        false
+      ]
+    },
+    {
+      "senses": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "active_sites": 92,
+      "drive": [
+        0.4350395094330547,
+        0.5358561984437201,
+        0.7442288206678436,
+        0.22428575251861008
+      ],
+      "physical": [
+        3,
+        2,
+        2,
+        3,
+        false
+      ]
+    },
+    {
+      "senses": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "active_sites": 92,
+      "drive": [
+        0.5775019797024837,
+        0.3706710249676662,
+        -0.05538274161437065,
+        -0.866466869435222
+      ],
+      "physical": [
+        3,
+        0,
+        0,
+        2,
+        false
+      ]
+    },
+    {
+      "senses": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "active_sites": 92,
+      "drive": [
+        0.4350395094330547,
+        0.5358561984437201,
+        0.7442288206678436,
+        0.22428575251861008
+      ],
+      "physical": [
+        2,
+        2,
+        2,
+        2,
+        false
+      ]
+    },
+    {
+      "senses": [
+        0,
+        0,
+        -1,
+        1
+      ],
+      "active_sites": 92,
+      "drive": [
+        0.2825033214782323,
+        0.4558269180203678,
+        0.19554215168299696,
+        -0.5354032123275856
+      ],
+      "physical": [
+        2,
+        1,
+        1,
+        0,
+        false
+      ]
+    },
+    {
+      "senses": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "active_sites": 92,
+      "drive": [
+        0.4350395094330547,
+        0.5358561984437201,
+        0.7442288206678436,
+        0.22428575251861008
+      ],
+      "physical": [
+        0,
+        2,
+        2,
+        0,
+        false
+      ]
+    },
+    {
+      "senses": [
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "active_sites": 92,
+      "drive": [
+        0.6028449902880602,
+        0.6215763535106816,
+        0.7702284304849437,
+        1.0229729548486883
+      ],
+      "physical": [
+        0,
+        3,
+        3,
+        0,
+        true
+      ]
+    }
+  ],
+  "adapt": {
+    "prior": [
+      237,
+      240,
+      242,
+      243,
+      246,
+      248,
+      260
+    ],
+    "stable_accepts": [
+      237,
+      242,
+      248
+    ],
+    "stable_checks": [
+      246
+    ],
+    "stable_verified": [
+      246
+    ],
+    "stable_full": [
+      237,
+      240,
+      242,
+      243,
+      246
+    ],
+    "changed_accepts": [
+      248
+    ],
+    "changed_checks": [
+      240,
+      243
+    ],
+    "changed_verified": [],
+    "changed_full": [
+      237,
+      242,
+      246,
+      260
+    ]
+  },
+  "occasional": {
+    "prior": [
+      240,
+      241,
+      247,
+      252,
+      254,
+      259
+    ],
+    "stable_accepts": [
+      252
+    ],
+    "stable_checks": [
+      240,
+      254
+    ],
+    "stable_verified": [
+      254
+    ],
+    "stable_full": [
+      241,
+      252
+    ],
+    "changed_accepts": [],
+    "changed_checks": [
+      240,
+      259
+    ],
+    "changed_verified": [
+      259
+    ],
+    "changed_full": [
+      252,
+      259
+    ]
+  },
+  "first": {
+    "intact": 15,
+    "intact_full": 1,
+    "cut": 0,
+    "cut_full": 0,
+    "swap": 13,
+    "swap_full": 0,
+    "repeat": 11,
+    "repeat_full": 0,
+    "motor": 0,
+    "motor_full": 0,
+    "mistake": 14,
+    "recovered": 4,
+    "prevented": 4,
+    "moved": 18,
+    "lamp_first": 16,
+    "natural_boards": 7,
+    "natural_full": 0,
+    "trusted_full": 0,
+    "trusted": 2,
+    "accepted_errors": 4,
+    "accepted_recovered": 0,
+    "intact_0": 6,
+    "intact_1": 3,
+    "intact_2": 3,
+    "intact_3": 3,
+    "intact_contacts": 57,
+    "cut_0": 0,
+    "cut_1": 0,
+    "cut_2": 0,
+    "cut_3": 0,
+    "cut_contacts": 144,
+    "swap_0": 6,
+    "swap_1": 2,
+    "swap_2": 3,
+    "swap_3": 2,
+    "swap_contacts": 60,
+    "repeat_0": 6,
+    "repeat_1": 5,
+    "repeat_2": 0,
+    "repeat_3": 0,
+    "repeat_contacts": 38,
+    "motor_0": 0,
+    "motor_1": 0,
+    "motor_2": 0,
+    "motor_3": 0,
+    "motor_contacts": 144,
+    "apart": 5,
+    "apart_full": 1,
+    "joined": 3,
+    "joined_full": 0
+  },
+  "repeat": {
+    "intact": 34,
+    "intact_full": 4,
+    "cut": 1,
+    "cut_full": 0,
+    "swap": 22,
+    "swap_full": 0,
+    "repeat": 26,
+    "repeat_full": 0,
+    "motor": 0,
+    "motor_full": 0,
+    "mistake": 27,
+    "recovered": 9,
+    "prevented": 11,
+    "moved": 42,
+    "lamp_first": 26,
+    "natural_boards": 14,
+    "natural_full": 3,
+    "trusted_full": 1,
+    "trusted": 4,
+    "accepted_errors": 8,
+    "accepted_recovered": 2,
+    "intact_0": 14,
+    "intact_1": 8,
+    "intact_2": 6,
+    "intact_3": 6,
+    "intact_contacts": 135,
+    "cut_0": 1,
+    "cut_1": 0,
+    "cut_2": 0,
+    "cut_3": 0,
+    "cut_contacts": 312,
+    "swap_0": 14,
+    "swap_1": 4,
+    "swap_2": 2,
+    "swap_3": 2,
+    "swap_contacts": 140,
+    "repeat_0": 14,
+    "repeat_1": 12,
+    "repeat_2": 0,
+    "repeat_3": 0,
+    "repeat_contacts": 80,
+    "motor_0": 0,
+    "motor_1": 0,
+    "motor_2": 0,
+    "motor_3": 0,
+    "motor_contacts": 312,
+    "joined": 5,
+    "joined_full": 1,
+    "apart": 11,
+    "apart_full": 3
+  },
+  "direct": {
+    "intact": 59,
+    "intact_full": 10,
+    "cut": 3,
+    "cut_full": 0,
+    "swap": 29,
+    "swap_full": 0,
+    "repeat": 30,
+    "repeat_full": 0,
+    "motor": 0,
+    "motor_full": 0,
+    "mistake": 41,
+    "recovered": 21,
+    "prevented": 7,
+    "moved": 71,
+    "lamp_first": 50,
+    "natural_boards": 22,
+    "natural_full": 9,
+    "trusted_full": 2,
+    "trusted": 6,
+    "accepted_errors": 12,
+    "accepted_recovered": 6,
+    "intact_0": 22,
+    "intact_1": 14,
+    "intact_2": 11,
+    "intact_3": 12,
+    "intact_contacts": 197,
+    "cut_0": 3,
+    "cut_1": 0,
+    "cut_2": 0,
+    "cut_3": 0,
+    "cut_contacts": 456,
+    "swap_0": 22,
+    "swap_1": 3,
+    "swap_2": 2,
+    "swap_3": 2,
+    "swap_contacts": 217,
+    "repeat_0": 22,
+    "repeat_1": 8,
+    "repeat_2": 0,
+    "repeat_3": 0,
+    "repeat_contacts": 136,
+    "motor_0": 0,
+    "motor_1": 0,
+    "motor_2": 0,
+    "motor_3": 0,
+    "motor_contacts": 456,
+    "apart": 16,
+    "apart_full": 5,
+    "joined": 8,
+    "joined_full": 5
+  },
+  "sham": {
+    "intact": 20,
+    "intact_full": 0,
+    "cut": 12,
+    "cut_full": 0,
+    "swap": 20,
+    "swap_full": 0,
+    "repeat": 19,
+    "repeat_full": 0,
+    "motor": 0,
+    "motor_full": 0,
+    "mistake": 28,
+    "recovered": 0,
+    "prevented": 4,
+    "moved": 21,
+    "lamp_first": 12,
+    "natural_boards": 18,
+    "natural_full": 0,
+    "trusted_full": 0,
+    "trusted": 1,
+    "accepted_errors": 2,
+    "accepted_recovered": 0,
+    "intact_0": 18,
+    "intact_1": 1,
+    "intact_2": 0,
+    "intact_3": 1,
+    "intact_contacts": 136,
+    "cut_0": 12,
+    "cut_1": 0,
+    "cut_2": 0,
+    "cut_3": 0,
+    "cut_contacts": 288,
+    "swap_0": 18,
+    "swap_1": 1,
+    "swap_2": 0,
+    "swap_3": 1,
+    "swap_contacts": 135,
+    "repeat_0": 18,
+    "repeat_1": 1,
+    "repeat_2": 0,
+    "repeat_3": 0,
+    "repeat_contacts": 128,
+    "motor_0": 0,
+    "motor_1": 0,
+    "motor_2": 0,
+    "motor_3": 0,
+    "motor_contacts": 288,
+    "apart": 16,
+    "apart_full": 0,
+    "joined": 8,
+    "joined_full": 0
+  },
+  "sham_direct": {
+    "intact": 13,
+    "intact_full": 0,
+    "cut": 9,
+    "cut_full": 0,
+    "swap": 14,
+    "swap_full": 0,
+    "repeat": 14,
+    "repeat_full": 0,
+    "motor": 0,
+    "motor_full": 0,
+    "mistake": 30,
+    "recovered": 0,
+    "prevented": 1,
+    "moved": 14,
+    "lamp_first": 30,
+    "natural_boards": 20,
+    "natural_full": 0,
+    "trusted_full": 0,
+    "trusted": 1,
+    "accepted_errors": 2,
+    "accepted_recovered": 0,
+    "intact_0": 13,
+    "intact_1": 0,
+    "intact_2": 0,
+    "intact_3": 0,
+    "intact_contacts": 173,
+    "cut_0": 9,
+    "cut_1": 0,
+    "cut_2": 0,
+    "cut_3": 0,
+    "cut_contacts": 312,
+    "swap_0": 13,
+    "swap_1": 1,
+    "swap_2": 0,
+    "swap_3": 0,
+    "swap_contacts": 172,
+    "repeat_0": 13,
+    "repeat_1": 1,
+    "repeat_2": 0,
+    "repeat_3": 0,
+    "repeat_contacts": 160,
+    "motor_0": 0,
+    "motor_1": 0,
+    "motor_2": 0,
+    "motor_3": 0,
+    "motor_contacts": 312,
+    "apart": 16,
+    "apart_full": 0,
+    "joined": 8,
+    "joined_full": 0
+  },
+  "spread": {
+    "intact": 49,
+    "intact_full": 5,
+    "cut": 1,
+    "cut_full": 0,
+    "swap": 35,
+    "swap_full": 0,
+    "repeat": 37,
+    "repeat_full": 0,
+    "motor": 0,
+    "motor_full": 0,
+    "mistake": 41,
+    "recovered": 13,
+    "prevented": 15,
+    "moved": 60,
+    "lamp_first": 42,
+    "natural_boards": 21,
+    "natural_full": 3,
+    "trusted_full": 1,
+    "trusted": 6,
+    "accepted_errors": 12,
+    "accepted_recovered": 2,
+    "intact_0": 20,
+    "intact_1": 11,
+    "intact_2": 9,
+    "intact_3": 9,
+    "intact_contacts": 192,
+    "cut_0": 1,
+    "cut_1": 0,
+    "cut_2": 0,
+    "cut_3": 0,
+    "cut_contacts": 456,
+    "swap_0": 20,
+    "swap_1": 6,
+    "swap_2": 5,
+    "swap_3": 4,
+    "swap_contacts": 200,
+    "repeat_0": 20,
+    "repeat_1": 17,
+    "repeat_2": 0,
+    "repeat_3": 0,
+    "repeat_contacts": 118,
+    "motor_0": 0,
+    "motor_1": 0,
+    "motor_2": 0,
+    "motor_3": 0,
+    "motor_contacts": 456,
+    "apart": 16,
+    "apart_full": 4,
+    "joined": 8,
+    "joined_full": 1
+  }
+}
