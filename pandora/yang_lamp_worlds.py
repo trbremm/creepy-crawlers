@@ -11,10 +11,12 @@ from .roam import ROOT, reconnect
 from .seam_births import core_command
 
 
-def simulate(board, state, seed):
+def simulate(board, state, seed, probe=None):
     cmd = core_command(CORE)
     files = ("pandora/yang_lamp_worlds.mjs", "pandora/prism_arena.mjs", "docs/sphero/twin.mjs")
     cmd[2:2] = ["--allow-fs-read="+f for f in files]
+    if probe:
+        cmd.insert(2, "--allow-fs-read=pandora/yang_retention.mjs")
     prefix, sep, _ = cmd[-1].partition("for await(const line")
     if not sep:
         raise ValueError("Unexpected worker")
@@ -26,7 +28,9 @@ for await(const line of createInterface({input:process.stdin})){
   console.log(JSON.stringify(result));
 }
 """
-    data = json.dumps(dict(board=board, state=state, seed=seed)).encode()
+    if probe:
+        cmd[-1] = cmd[-1].replace("./pandora/yang_lamp_worlds.mjs", "./pandora/yang_retention.mjs")
+    data = json.dumps(dict(board=board, state=state, seed=seed, probe=probe)).encode()
     return json.loads(subprocess.check_output(cmd, cwd=ROOT, input=data))
 
 
