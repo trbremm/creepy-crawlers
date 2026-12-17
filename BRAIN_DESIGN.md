@@ -1,8 +1,32 @@
-# Brain design · 16 December 2026
+# Brain design · 17 December 2026
 
-**Keep Aster as the integrated T1 reference. Let a candidate learn beside it before connecting that candidate to steering.** The first design question is whether a better estimate of movement helps the animal get moving again without shrinking the area it explores.
+**Keep Aster as the integrated T1 reference. Let a candidate learn beside it before connecting that candidate to steering.** First check whether timing extra effort helps under drag. Test forecast-driven steering separately.
 
 This is a proposal for the next comparison. No genome, active memory or motor setting has changed. See the [research guide](STATE_OF_THE_ART.md) for other bodies and the [evidence log](log/2026-12-16/2348-brain-design.md) for the starting revisions.
+
+## 17 December · Which change gets tested first?
+
+**Test Spark's local effort response first in its own moving twin.** Aster remains the T1 stall reference. The [paired checks](log/2026-12-17/0846-brain-design.md) cover four unmerged leads and use saved scores. The earlier [Aster comparison](#atlas-steering-comparison) stays separate.
+
+[Adaptive Spark](https://github.com/trbremm/creepy-crawlers/blob/fa5f2d8d/frankenbolt-spark-adaptive/README.md) projects delivered roll and sensed motion onto 107 bonds. A shortfall raises strain locally. Strain relaxes and spreads to neighbouring bonds. Its projection along the chosen heading adjusts motor gain. The genome supplies this response law. A turn, a blockage and drag can all cause a shortfall.
+
+| Mean absolute speed error relative to 2.4 cm/s, three twins | Before drag | Under drag | Recovery |
+|---|---:|---:|---:|
+| Fixed gain, selective recall | 0.253 | 1.311 | 0.294 |
+| Adaptive gain, same recall | 0.371 | 0.629 | 0.211 |
+
+The direction held in each seed. Mean command under drag rose from 24.16 to 38.73. This makes effort timing the next question. The result says nothing yet about escape from a wall.
+
+**Proposed test.** On fresh simulated starts vary drag onset and include clear travel, a sharp turn and a blocked path. Keep the brake, command ceiling, recall and body fixed. Compare adaptive gain with the original fixed gain and a constant gain calibrated on separate development runs to match mean command. Add a diagnostic replay with the adaptive run's command magnitudes circularly shifted in time while the twin chooses heading. Keep that external replay strictly as a control. Check actual command totals after braking before calling budgets matched.
+
+Score speed error during drag and recovery, overshoot on clear travel, powered time against the blockage, coverage and command totals. If matched effort ties the adaptive arm, withdraw the timing claim. If powered blockage increases, keep the mechanism out of the integrated brain. Only after these checks try a gain-only change in Aster with its signed feedback intact and rerun the original stall comparisons.
+
+### Three lessons for the other connections
+
+* **Input strength.** In [Chorus](https://github.com/trbremm/creepy-crawlers/blob/0cdb233a/log/2026-12-17/0824-pulse-axis.md) halving only the fast input raised previous-pulse squared correlation from .195 to .615 and fast capacity from 10.44 to 11.25 across seeds 81–83. Both improved on every seed. Try this before adding delay layers. The fitted reader knew when to check the sign. Test unknown event times separately.
+* **Active sensing.** In the [Cajal school](https://github.com/trbremm/creepy-crawlers/blob/a0225685/log/2026-12-17/0826-cajal-school.md) pupils diagnosed 442/480 cases versus 262 without writes. Erasing report contacts left 456 right-socket choices intact but only 263 correct answers. Score probe choice and interpretation separately. Swap the informative socket mid-life before claiming flexible inquiry.
+* **Replay.** In [Spark's archive study](https://github.com/trbremm/creepy-crawlers/blob/726e8b69/frankenbolt-spark-episodic/README.md) recent priority won on recent timing. No rest narrowly beat lifetime replay on both old and unfamiliar timing. Keep the archive experimental. Compare against no rest and uniform replay on a fresh timing change before connecting replay to effort.
+
 
 ## Follow one stalled roll
 
@@ -22,7 +46,7 @@ Pandora coordinates the experiment and Mendel validates the genome. All sensing,
 | [Partner Atlas](https://github.com/trbremm/creepy-crawlers/blob/d2264834/frankenbolt-partner-atlas/results.json), three paired simulations on a separate branch. Yin's local prediction error was 0.115 versus 0.147 for first-level routes. Coverage was 5.33 squares versus 10 with the pull muted. Both partners changed together. | Change one partner at a time. Keep learning enabled when muting the pull. The motion score alone cannot justify steering. |
 | [Yin box replay](https://github.com/trbremm/creepy-crawlers/blob/f8ba4728/log/2026-12-16/2339-yin-box-events.md), one recorded interval. Muting light changes altered 51 of 60 headings and muting impacts altered 10. | Trace sensory influence through quantization. The replay cannot identify who tapped or where Yin would have gone. |
 
-## Next comparison
+## Atlas steering comparison
 
 Fork the same fresh start into unchanged Aster, a silent learning reader, an active reader and a shuffled reader. Replace only the correction input in the active arms. Hold motor limits, exposure time and starting conditions fixed. Require exact command and inherited state parity for the silent arm. Score forecasts on matched packets separately from movement in closed loop.
 
