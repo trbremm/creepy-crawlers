@@ -62,6 +62,8 @@ def check(browser, width):
     visit("argiope/index.html")
     page.fill("#find", "HighLife")
     page.locator('[href*="play.2026-12-17-2110-highlife"]').click()
+    # Navigation may expose the empty live region before prepare() draws.
+    page.wait_for_function("document.querySelector('#reading')?.textContent.length > 0")
     canvas = page.locator("#garden-board")
     assert "come alive" in page.inner_text("#reading")
     rect = canvas.bounding_box()
@@ -87,6 +89,10 @@ def check(browser, width):
         page.select_option("#colony",str(seed))
         page.click("#probe")
         assert f"512 of 512 with all links and {correct} of 512" in page.inner_text("#probe-results")
+    visit("journal/index.html")
+    page.locator('[href="../argiope/reading-the-swap.html"]').first.click()
+    page.wait_for_selector("tbody tr")
+    assert "28 swaps before revealing it, 21 after" in page.inner_text("tbody")
     assert not errors, errors
     print(width, "px: heading, balance, roll, clock, evidence, search, HighLife and cuts OK")
     page.close()
