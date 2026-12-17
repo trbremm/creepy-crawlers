@@ -12,3 +12,18 @@ Their separation grew from 18.15° to 19.63° while familiarity faded.
 Ten of twelve random brains peaked late. The stock brain peaked immediately.
 These are motor requests from live simulated brains given identical inputs.
 Try `python -m pandora.brownian_read brownian-panel` and look for 1704.
+
+## 02 · Same count, different siblings
+
+[17 December 2026 · 120 fresh siblings](log/2026-12-17/2204-brownian-large.md)
+
+First a push east, then one north. Each time 94 brains reached their
+largest difference from a memory-off twin after the push ended.
+Look closer and two traded places. 1814 peaked late only on the first
+push, 1909 only on the second, by a hair (0.004° extra).
+
+For a bigger surprise, watch 1851 at ticks 162–163. Its requested direction
+swung 42° in a tenth of a second while the twin held steady. Sibling 1836
+barely reacted to either push. Try `python -m pandora.brownian_peaks brownian-large`.
+All pushes were simulated velocity signals. Would swapping their order
+change which siblings trade places?
