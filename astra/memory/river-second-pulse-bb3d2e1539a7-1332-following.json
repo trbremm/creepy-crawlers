@@ -1,0 +1,13 @@
+{
+  "topic": "river-second-pulse",
+  "intent": "Keep the next pulse while suppressing extra replies.",
+  "intervention": "Repeat a held-out walk two ticks later. Compare all neighbours, learned outgoing directions and a recent-site veto.",
+  "observation": "On reused boards 237-260 the three arms gave 0, 36113 and 645 correct second replies out of 36864. All neighbours matched first-reply scoring on single walks.",
+  "interpretation": "The return can travel backward into a following pulse. Withholding it from every recently active site also breaks inhibition on the follower.",
+  "uncertainty": "Fixed speed, identical paths per pair, supplied inhibition rule and inlet traces. No proof that learned directions are necessary.",
+  "next_test": "Vary speed and use distinct overlapping paths. Score misses separately from repeats.",
+  "source": "log/2026-12-17/1332-following.md",
+  "revision": "bb3d2e1539a76cec7fc484d3318659bc1b025b49",
+  "outcome": "supports",
+  "audience": "River, branch and event timing experiments"
+}
