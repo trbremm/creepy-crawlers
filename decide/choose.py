@@ -11,7 +11,7 @@ and the same skills (arrows in the body frame):
 SCAFFOLDS (hand-written stand-ins for parts that do not exist yet; each enters through the selector's port and can be swapped for a part):
   hunger  1 - energy                          (later: a drive part, e.g. a slow integrator of time since food)
   fatigue the body's fatigue                  (later: a drive part integrating effort)
-  held    frozen comparator with feedback by default. Thresholds, gain and zero birth state are supplied.
+  held    frozen comparator with feedback by default. Fitted references and gain, supplied zero start.
   DRIVES=chain swaps hunger and fatigue for two up/down chain integrators (decide/integrator.py, library/twoway.py) fed by senses
 Boards (ARM):
   blend   the board as bugs have it today: arrows summed (v_F + v_X), full speed, no choice
@@ -94,23 +94,29 @@ class FeedbackLatch:
 
     The native arrow answers one substep late. Hold both fields for two
     substeps. Opposite orders cancel the cell's bias at equal levels.
-    Positive feedback moves the reference from .75 at birth to .15 at rest.
-    Residual gain 2**20 resolves tiny contrasts near a threshold. A zero
-    arrow difference keeps the old activity. This is a declared, supplied
-    high-gain recurrent readout. It is not exact for sub-float32 inputs.
+    The rest school fits both references and the residual gain. The
+    original feedback:<part> comparison retains its supplied values.
+    Sub-float32 differences can still disappear.
     """
-    def __init__(self, W, m, rng, name):
+    def __init__(self, W, m, rng, name, readout=None):
         import compare_school as CS
         self.v = np.zeros(W)
         self.cell = CS.Comparator(lib.load(name), 2 * W, m, rng, lib.meta(name)['port']['gain'])
+        if readout is None:  # explicit legacy feedback comparison
+            self.on, self.off, self.gain = LATCH_ON, LATCH_OFF, 2**20
+        else:
+            self.on, self.off, self.gain = readout
 
-    def step(self, fatigue):
-        ref = LATCH_ON + (LATCH_OFF - LATCH_ON) * self.v
+    def contrast(self, fatigue, ref):
         a, b = np.concatenate((fatigue, ref)), np.concatenate((ref, fatigue))
         self.cell.h.zero_()  # Fresh stateless comparisons. Only the returned arrow recirculates.
         self.cell.step(a, b)
         left, right = np.split(self.cell.step(a, b), 2)
-        self.v = np.clip(self.v + 2**20 * (left - right), 0, 1)
+        return left - right
+
+    def step(self, fatigue):
+        ref = self.on + (self.off - self.on) * self.v
+        self.v = np.clip(self.v + self.gain * self.contrast(fatigue, ref), 0, 1)
         return self.v
 
 
@@ -174,8 +180,16 @@ def rot(v, u):
 
 
 def make_latch(kind, W, m, rng):
-    """LATCH=feedback:<part> (default: compare_g4_avg_s2) | hand (scaffold) | bit (ring bit, hand comparators) | cell:<part> (ring bit, trained window cell) | cmp:<part> (ring bit, two
+    """LATCH=rest (default, fitted) | feedback:<part> (legacy) | hand (scaffold) | bit (ring bit, hand comparators) | cell:<part> (ring bit, trained window cell) | cmp:<part> (ring bit, two
     copies of a trained compare part) | none (control)"""
+    if kind == 'rest':
+        import json
+        from pathlib import Path
+        r = json.loads((Path(ROOT)/'erasure'/'rest'/'readout.json').read_text(encoding='utf8'))
+        values = r['on'], r['off'], r['gain']
+        if not (np.isfinite(values).all() and 0 <= r['off'] < r['on'] <= 1 and r['gain'] > 0):
+            raise ValueError('invalid fitted rest readout')
+        return FeedbackLatch(W, m, rng, r['part'], values)
     if kind.startswith('feedback:'): return FeedbackLatch(W, m, rng, kind.split(':', 1)[1])
     if kind == 'bit': return BitLatch(W, m, rng)
     if kind.startswith('cell:'): return WindowLatch(W, m, rng, kind.split(':', 1)[1])
@@ -185,7 +199,7 @@ def make_latch(kind, W, m, rng):
     raise ValueError(f'unknown fatigue latch: {kind}')
 
 
-DEFAULT_LATCH = 'feedback:compare_g4_avg_s2'
+DEFAULT_LATCH = 'rest'
 
 
 class Brain:
@@ -197,7 +211,7 @@ class Brain:
         self.eyes = Eyes(W, self.seed, self.m, rng, self.exact_eyes, cal=int(os.environ.get('CAL', '1')))
         kind = os.environ.get('LATCH', DEFAULT_LATCH)
         # Keep the original hold cell and downstream jitter fixed when swapping this port.
-        latch_rng = np.random.default_rng(451 + int(10 * self.m)) if kind.startswith('feedback:') else rng
+        latch_rng = np.random.default_rng(451 + int(10 * self.m)) if kind == 'rest' or kind.startswith('feedback:') else rng
         self.latch = make_latch(kind, W, self.m, latch_rng)
         self.hold = Cell(self.hold_name, W, self.m, rng, pair=True) if self.hold_name != 'hand' else None; self.fear = np.zeros(W); self.hm = np.zeros(W)
         self.vf, self.vd = np.zeros((W, 2)), np.zeros((W, 2)); self.g = np.zeros((W, 2)); self.last = {}
