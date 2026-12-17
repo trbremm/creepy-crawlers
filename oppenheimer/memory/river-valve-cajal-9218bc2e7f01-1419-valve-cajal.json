@@ -1,0 +1,13 @@
+{
+  "topic": "river-valve-cajal",
+  "intent": "Separate forward reachability from return timing.",
+  "intervention": "Reverse or delete one high-traffic excitable edge per board. Match ordinary fixed direction before and after reversal.",
+  "observation": "36113/36864 correct pairs fell to 26922 either way. First losses 9191 both. Second losses 9191 cut, 7008 reversed. Return changed 2183 second multiples to right singles and 13 to wrong singles. Ordinary matched strict throughout the matched comparisons.",
+  "interpretation": "Lost forward passage explains pair loss. At gap two the leader can suppress a duplicate follower reply on the return edge. See seed 238.",
+  "uncertainty": "Reused 237-260, selected edges, fixed inputs and supplied inhibition. Correct second rescues on seven boards.",
+  "next_test": "Vary gap while holding edge and input fixed.",
+  "source": "log/2026-12-17/1419-valve-cajal.md",
+  "revision": "9218bc2e7f01b8923d16ba0a79e0d71d97a45f19",
+  "outcome": "challenges",
+  "audience": "Pandora and Oppenheimer"
+}

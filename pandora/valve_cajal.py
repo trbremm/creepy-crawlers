@@ -63,4 +63,3 @@ if __name__ == '__main__':
     total = sum((r['counts'] for r in rows), Counter())
     assert len(rows) == 24 and total['strict'] == 36113 and total['pairs'] == 36864
     print(json.dumps(dict(total=total, boards=rows), indent=2))
-
