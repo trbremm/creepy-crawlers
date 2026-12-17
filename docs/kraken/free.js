@@ -1,4 +1,4 @@
-import {organ,sample,contacts,reinforce} from './reward.js';
+import {organ,sample,contacts,reinforce,effective,acclimate} from './reward.js';
 import {tissue,update} from './forecast.js';
 // The Ink motor arm, in its original x,z plane. Replace only its fixed base.
 // All nine bodies (mantle and eight chains) share one mass matrix.
@@ -28,6 +28,7 @@ export class Cortex {
     this.nodes = nodes;
     this.lobes = angles.map(()=>({history:[zeros(32),zeros(32),zeros(32)], expected:zeros(32)}));
     if(plasticity?.reward)this.reward=organ();
+    if(plasticity?.satisfaction)this.reward.satisfaction=0;
     if(plasticity)for(const l of this.lobes){
       if(this.reward)l.contacts=contacts(nodes);
       l.learn=tissue(plasticity.depth);
@@ -58,7 +59,8 @@ export class Cortex {
       });
     });
     if(this.reward){
-      const level=this.cut.blockReward?0:(this.cut.dose??this.reward.level);
+      const level=this.cut.blockReward?0:(this.cut.dose??effective(this.reward,this.plasticity.satisfaction,this.cut.bypass));
+      if(this.plasticity.satisfaction)acclimate(this.reward,this.plasticity.satisfaction);
       this.lobes.forEach((l,i)=>reinforce(l,this.nodes,next[i],this.plasticity.reward,level,this.cut.freeze));
     }
     next.forEach((v,i)=>{const h=this.lobes[i].history; h.pop(); h.unshift(v);});

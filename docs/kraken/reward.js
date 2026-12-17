@@ -28,6 +28,13 @@ export function sample(o,g,point,active){
   }
   o.level+=g.release*(o.release-o.level);
 }
+// Slow exposure discounts repeated success. It recovers when reward fades.
+export function effective(o,g,blocked=false){
+  return !g||blocked?o.level:o.level/(1+g.gain*o.satisfaction);
+}
+export function acclimate(o,g){
+  o.satisfaction+=g.rate*(o.level-o.satisfaction);
+}
 export function contacts(nodes){
   return nodes.map(n=>n.inputs.map(()=>({trace:0,change:0})));
 }
