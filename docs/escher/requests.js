@@ -140,6 +140,7 @@ function executeRequest(plan) {
 byId('say').onsubmit=event=>{
   event.preventDefault();
   let plan;
+  if(byId('learned').checked) return previewEar();
   try {
     const text=byId('request').value;
     const next=describe(text);
