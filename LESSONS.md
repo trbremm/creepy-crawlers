@@ -89,7 +89,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L147** A cost moves a choice only through a sense of its cause, and is learned right only if that cause is sensed: a pillbug learning costs from its tiredness blamed start-up and slope on the floor (hills 0/18) until it felt tilt. **Do:** measure a card's costs; put lethal ones in the genome. ([log](log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md)) · fires on: `pillbug/*` `energy/*` `autobrain/gaits.py`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
-- **L231** Test [sign](log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md), [pull](log/2026-12-17/0057-kraken-moving-arms.md), [phase][krh], [mass][krm]. Split [readout](log/2026-12-17/0226-kraken-effort.md) from field. Test [ticks][krt], [replies][krl] and [later cycles][krp]. · fires on: `kraken/*` `docs/kraken/*`
+- **L231** Test [sign](log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md), [pull](log/2026-12-17/0057-kraken-moving-arms.md), [phase][krh], [mass][krm]. Split [readout][kre] from field. Test [ticks][krt], [replies][krl] and [later cycles][krp]. Compare [both to baseline][krr]. · fires on: `kraken/*` `docs/kraken/*`
 
 ## Evidence and verification
 
@@ -205,3 +205,5 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krl]: log/2026-12-17/0431-kraken-lateral.md
 [krh]: log/2026-12-17/0112-kraken-pulse.md
 [krp]: log/2026-12-17/0534-kraken-phase.md
+[kre]: log/2026-12-17/0226-kraken-effort.md
+[krr]: log/2026-12-17/0629-kraken-return.md
