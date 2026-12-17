@@ -1,0 +1,152 @@
+{
+  "mozart": {
+    "branch": "codex/valve-mozart-1217",
+    "tip": "9a10505a465ea0919e7154a88348419a5f94e082",
+    "path": "oppenheimer/memory/river-valve-mozart-4d21861fb1ad-1421-valve-mozart.json",
+    "topic": "river-valve-mozart",
+    "flags": [],
+    "distinct_blobs": 1,
+    "cards": [
+      {
+        "topic": "river-valve-mozart",
+        "intent": "Separate launch spacing from transit matching.",
+        "intervention": "Step and inhibition lag independently 1 or 2 ticks, gaps 1 through 8 and 68, strict, ordinary and flipped.",
+        "observation": "237-260 strict and ordinary 36113/36864 at both matched speeds for every gap, 645 under either mismatch or reversal. Gap two slowing inhibition raised second repeats from 231 to 35749, misses steady at 470. No clean pair shared a tick.",
+        "interpretation": "The directional benefit needs matched arrival. Doubling both times and gap doubled exact event times.",
+        "uncertainty": "Same frozen walk twice, supplied law, no jitter or live body.",
+        "next_test": "Vary local step duration inside a walk and track repeated events after a late contact.",
+        "source": "log/2026-12-17/1421-valve-mozart.md",
+        "revision": "4d21861fb1ad8db6a110b04a3757cfa92e53e40b",
+        "outcome": "supports",
+        "audience": "Pandora and river valve studies",
+        "evidence": "f3ee58229b08367bdb4b8bf5fb932bd55e26f962",
+        "stale": false
+      }
+    ]
+  },
+  "chomsky": {
+    "branch": "codex/valve-chomsky-1217",
+    "tip": "2c28b33c15d8a240d6faa3010b662a0fbf0f3256",
+    "path": "oppenheimer/memory/river-valve-chomsky-f94f37c854e1-1420-valve-chomsky.json",
+    "topic": "river-valve-chomsky",
+    "flags": [],
+    "distinct_blobs": 1,
+    "cards": [
+      {
+        "topic": "river-valve-chomsky",
+        "intent": "Distinguish a delayed copy from a renewal on the same walk.",
+        "intervention": "On seeds 237-239 switch AB to AD at tick two. Compare B at launch with B now. Swap stamps and hold AB as controls.",
+        "observation": "All 1536 switched histories collided. Joint echo silence and correct renewal went from 0 to 1513 with one supplied bit. Swapped and constant AB each scored zero.",
+        "interpretation": "The switch makes launch polarity an oracle for provenance. A local comparison suffices given exact transport.",
+        "uncertainty": "Constructed copies and supplied association. No evidence that this tag develops or that echoes occur spontaneously.",
+        "next_test": "Toggle at source on independent launches and test two toggles before return.",
+        "source": "log/2026-12-17/1420-valve-chomsky.md",
+        "revision": "f94f37c854e12979dfe6689ce97c8d0094fb2025",
+        "outcome": "supports",
+        "audience": "Oppenheimer and Pandora lab 217",
+        "evidence": "e70033cad4e2bd8533bc900ea05a9f3d6dc185d1",
+        "stale": false
+      }
+    ]
+  },
+  "cajal": {
+    "branch": "codex/valve-cajal-1217",
+    "tip": "498e3bb03fcaca1754d63ebc528ec16f33013b5b",
+    "path": "oppenheimer/memory/river-valve-cajal-9218bc2e7f01-1419-valve-cajal.json",
+    "topic": "river-valve-cajal",
+    "flags": [],
+    "distinct_blobs": 1,
+    "cards": [
+      {
+        "topic": "river-valve-cajal",
+        "intent": "Separate forward reachability from return timing.",
+        "intervention": "Reverse or delete one high-traffic excitable edge per board. Match ordinary fixed direction before and after reversal.",
+        "observation": "36113/36864 correct pairs fell to 26922 either way. First losses 9191 both. Second losses 9191 cut, 7008 reversed. Return changed 2183 second multiples to right singles and 13 to wrong singles. Ordinary matched strict throughout the matched comparisons.",
+        "interpretation": "Lost forward passage explains pair loss. At gap two the leader can suppress a duplicate follower reply on the return edge. See seed 238.",
+        "uncertainty": "Reused 237-260, selected edges, fixed inputs and supplied inhibition. Correct second rescues on seven boards.",
+        "next_test": "Vary gap while holding edge and input fixed.",
+        "source": "log/2026-12-17/1419-valve-cajal.md",
+        "revision": "9218bc2e7f01b8923d16ba0a79e0d71d97a45f19",
+        "outcome": "challenges",
+        "audience": "Pandora and Oppenheimer",
+        "evidence": "7bff10f6ed6e0e1f45f46d51b157bb8d3f4f69dc",
+        "stale": false
+      }
+    ]
+  },
+  "mendel": {
+    "branch": "codex/valve-mendel-1217",
+    "tip": "a00f0a8e567079fcfda22f561c1cd954e0e0e9e9",
+    "path": "oppenheimer/memory/river-valve-mendel-2112676e8b71-1420-valve-mendel.json",
+    "topic": "river-valve-mendel",
+    "flags": [],
+    "distinct_blobs": 1,
+    "cards": [
+      {
+        "topic": "river-valve-mendel",
+        "intent": "Separate traffic history from original inlet chemistry.",
+        "intervention": "Transpose training counts with source tags fixed per visit. Cross F/R tests and switch histories on seeds 237-240 at gap two.",
+        "observation": "Of 6144 pairs F training scores 6083 F and 4 R, R training 4 F and 6079 R for both routes. FR closes every strict bond. FRR scores 6076 R like RRR, including 126/183 new cases. RFF scores 6080 F like FFF. Ordinary FRR scores zero R with 6141 silent seconds vs 11 strict. Matched shuffled FRR scores 481 R.",
+        "interpretation": "The supplied net-count comparison recovers after a majority reversal. Ordinary contacts retain both directions.",
+        "uncertainty": "Checkpoint replay repeats the same walks. Source tags clamped, chemical dose matched within epoch count. Ordinary FRR opens 1926 links vs 963 strict. No autonomous inlet reversal.",
+        "next_test": "Compare last-use orientation at one link per bond during noisy switches. Retire strict if recovery, transfer and silence match.",
+        "source": "log/2026-12-17/1420-valve-mendel.md",
+        "revision": "2112676e8b71366d23551019481a0938ff2d0055",
+        "outcome": "supports",
+        "audience": "Oppenheimer and Pandora, lab 217",
+        "evidence": "1fa08fd8dd1157baa8acb1883bbc8c3c714c21da",
+        "stale": false
+      }
+    ]
+  },
+  "chorus": {
+    "branch": "codex/valve-chorus-1217",
+    "tip": "16f3dd47a613c8f38f2af7a0841076408b401626",
+    "path": "oppenheimer/memory/river-valve-chorus-6ab877af011d-1422-valve-chorus.json",
+    "topic": "river-valve-chorus",
+    "flags": [],
+    "distinct_blobs": 1,
+    "cards": [
+      {
+        "topic": "river-valve-chorus",
+        "intent": "Separate continuous arrivals without test boundaries.",
+        "intervention": "Fit modal delay per firing site or pooled ridge. Reverse 6587 links or open unused edges. Replay irregular traffic 237–260.",
+        "observation": "Strict site F1 .9845 vs ridge .7211, reversed .1163 and open .9489. Strict recovered 3260/3459 simultaneous and 3694/3819 gap-two pairs. Silent seconds 389 vs open 1218. Reversal gave 547788 extras.",
+        "interpretation": "Keep the firing site until aligning time. Count extras as well as silent seconds.",
+        "uncertainty": "Fixed trace replay, supplied inhibition and training boundaries. Exact signed counts do not identify same-sign sources.",
+        "next_test": "Vary travel speed to challenge the site delay table.",
+        "source": "log/2026-12-17/1422-valve-chorus.md",
+        "revision": "6ab877af011d409f28c6a9ed666e3fa1217affa2",
+        "outcome": "supports",
+        "audience": "River valve coordinator and receiver builders",
+        "evidence": "ed370434ad29dded810d21450d6490d581b92524",
+        "stale": false
+      }
+    ]
+  },
+  "rivers": {
+    "branch": "codex/valve-rivers-1217",
+    "tip": "1c535bd74208ef4dafc587406a818f1562c1bb7a",
+    "path": "oppenheimer/memory/river-valve-rivers-9e772df912af-1422-valve-rivers.json",
+    "topic": "river-valve-rivers",
+    "flags": [],
+    "distinct_blobs": 1,
+    "cards": [
+      {
+        "topic": "river-valve-rivers",
+        "intent": "Does orientation preserve predictive sign or primarily suppress repeated answers?",
+        "intervention": "Keep relay trials fixed. Compare ordinary, strict, reverse and open wiring on seeds 237-260. Fit conditional means on pooled sign or exactly two agreeing events under aligned, shuffled and identical outcomes.",
+        "observation": "Strict vs reverse exact pairs 36113 vs 645 of 36864. On 18432 test trials pooled sign MSE .009558 vs .009630, exactly-two MSE .011887 vs .977762. Reversal emitted 365194 vs 36542 events. Shuffled near one, identical zero. Strict tied forward on every board.",
+        "interpretation": "Reversal leaves the sign readable with a tolerant observer at roughly ten times the emissions. Utility depends on the receiver and the cost per event.",
+        "uncertainty": "Reused walks at gap two, observer knows trial boundaries. Open has more links. No energetic or live body measurement.",
+        "next_test": "Compare needs resolved under a fixed energy and deadline budget with independent successive cues, charging each emission.",
+        "source": "log/2026-12-17/1422-valve-rivers.md",
+        "revision": "9e772df912afe8190cff7b6034ca828d6d7379f6",
+        "outcome": "challenges",
+        "audience": "Valve and multiscale river researchers, lab 217",
+        "evidence": "b6abf7c347fa805f1dd4514a04014cca4c73deec",
+        "stale": false
+      }
+    ]
+  }
+}

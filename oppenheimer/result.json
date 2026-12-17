@@ -1,0 +1,94 @@
+{
+  "base": "a822c0ab559b0565e765734d797ed1b89e681251",
+  "seed": 41,
+  "budget": 5,
+  "title_weight": 2,
+  "hits": {
+    "shuffled": 0,
+    "none": 0,
+    "keyword": 0,
+    "titles": 2,
+    "body": 4,
+    "associated": 4
+  },
+  "trials": [
+    {
+      "task": "1127-workflow-and-hive",
+      "expected": "log/2026-12-13/0835-two-full-bits-through-the-hive-can-lose-the.md",
+      "available": 363,
+      "ranks": {
+        "shuffled": null,
+        "none": null,
+        "keyword": null,
+        "titles": null,
+        "body": null,
+        "associated": null
+      }
+    },
+    {
+      "task": "1214-hive-handoff",
+      "expected": "log/2026-12-13/1127-workflow-and-hive.md",
+      "available": 380,
+      "ranks": {
+        "shuffled": null,
+        "none": null,
+        "keyword": null,
+        "titles": null,
+        "body": null,
+        "associated": null
+      }
+    },
+    {
+      "task": "1225-hive-compression",
+      "expected": "log/2026-12-13/1214-hive-handoff.md",
+      "available": 388,
+      "ranks": {
+        "shuffled": null,
+        "none": null,
+        "keyword": null,
+        "titles": 1,
+        "body": 1,
+        "associated": 1
+      }
+    },
+    {
+      "task": "1925-hive-organ",
+      "expected": "log/2026-12-13/1916-hive-return.md",
+      "available": 490,
+      "ranks": {
+        "shuffled": null,
+        "none": null,
+        "keyword": null,
+        "titles": 1,
+        "body": 1,
+        "associated": 2
+      }
+    },
+    {
+      "task": "1932-hive-turn",
+      "expected": "log/2026-12-13/1925-hive-organ.md",
+      "available": 494,
+      "ranks": {
+        "shuffled": null,
+        "none": null,
+        "keyword": null,
+        "titles": null,
+        "body": 1,
+        "associated": 1
+      }
+    },
+    {
+      "task": "1941-hive-doubt",
+      "expected": "log/2026-12-13/1932-hive-turn.md",
+      "available": 498,
+      "ranks": {
+        "shuffled": null,
+        "none": null,
+        "keyword": null,
+        "titles": null,
+        "body": 1,
+        "associated": 1
+      }
+    }
+  ]
+}
