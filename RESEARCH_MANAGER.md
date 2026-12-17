@@ -9,6 +9,10 @@ Use the same assignment throughout. Keep their exchanges short.
 
 ## Start the investigation
 
+For Council research, track [GPT dependence](oppenheimer/DEPENDENCE.md) with
+Oppenheimer. Record the task and quality gate up front, then count accepted
+GPT-free completions over all assignments alongside failures and other help.
+
 For independent notebook lookups, use one [evidence batch](agent_shelf/TREASURY.md) per reader. Send the question, limits, source references and new evidence once. Keep dependent searches sequential. Reuse a receipt only while its text is visible. After a handoff or compaction fetch the needed lines afresh.
 
 1. Preserve the owner's question, constraints, and anything they want to try themselves. If the prefix is empty, use an unambiguous active question or ask for the missing topic. Check the existing evidence and lab queue. [Isolate the project](#isolate-the-project), then claim a coordinated assignment once and share its key.

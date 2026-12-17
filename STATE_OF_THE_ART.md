@@ -93,6 +93,10 @@ Read one row and its linked experiment first. Each result is bounded by the test
 
 ## Leave evidence the next agent can use
 
+For Council research, track [GPT dependence](oppenheimer/DEPENDENCE.md) with
+Oppenheimer. Record the task and quality gate up front, then count accepted
+GPT-free completions over all assignments alongside failures and other help.
+
 Record the question, prediction, evidence type (isolated part, fixed replay, closed-loop twin or physical body), supplied design choices, unchanged parent, strongest control, fresh split, replay command and result path. Name one observation that would overturn the conclusion. Update the relevant row when a comparison changes the recommended starting point.
 
 Use [parts](PARTS.md) for component contracts, [schools](SCHOOLS.md) for qualification and the [cross-thread synthesis](log/2026-12-16/1528-what-survives-and-what-gets-chosen.md) for earlier comparisons. Scores from different tasks, budgets and worlds are not a leaderboard.

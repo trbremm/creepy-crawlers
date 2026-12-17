@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "site-material-local-arms",
+  "routes": [
+    {
+      "path": "material-local/arms.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Ink tentacle"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Ink tentacle",
+    "h1": "Ink tentacle",
+    "p": "Loading the physics engine (MuJoCo, about 6 MB)…",
+    "button": "Live training",
+    "button-2": "Fast ×8",
+    "button-3": "Forget training",
+    "button-4": "Solid arm (no passing through itself)",
+    "button-5": "Shake",
+    "button-6": "Reset",
+    "button-7": "Slow motion",
+    "h2": "What I found offline",
+    "summary": "How it works",
+    "p-2": "The tentacle is the MuJoCo model from the tentacle branch with the redesigned muscles: 8 or 16 segments, 1.6 m long, an antagonist muscle pair on every joint and a sucker on every segment. It runs live in your browser."
+  }
+}

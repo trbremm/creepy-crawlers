@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-ear",
+  "routes": [
+    {
+      "path": "frankenbolt/ear.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "The missing knock",
+      "blurb": "Teach Frankenbolt four words without ever saying one whole.",
+      "card": "style/cards/frankenbolt-ear.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "parts.js",
+    "live.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../bolt/tapear.js",
+    "../bolt/tapear-weights.js",
+    "listening.js",
+    "ear.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "gain": "100"
+  },
+  "fields": {
+    "title": "The missing knock · Frankenbolt",
+    "h1": "The missing knock",
+    "button": "Pause",
+    "button-2": "Step",
+    "h2": "Never say a whole word",
+    "p": "Teach one round at a time. Each word loses a different knock each round. Watch which row fills in first.",
+    "button-3": "Teach a round",
+    "button-4": "Forget",
+    "h2-2": "Leave a hole",
+    "option": "stop",
+    "option-2": "here",
+    "option-3": "again",
+    "option-4": "me",
+    "option-5": "All five",
+    "option-6": "Skip first",
+    "option-7": "Skip second",
+    "option-8": "Skip third",
+    "option-9": "Skip fourth",
+    "option-10": "Skip last",
+    "button-5": "Send",
+    "p-2": "Try stop, then here. The fourth knock was present in every lesson.",
+    "h2-3": "Did that knock happen?",
+    "p-3": "Each direction has 12 channels. Each channel bends across the 16 directions, advancing 20 ms per sensor sample on its own simulation clock. Listen keeps those dents between phrases. Forget clears them with the lessons.",
+    "p-4": "Replay a word with one knock missing. Fade a second impact all the way to zero. The same background vibration stays in the room.",
+    "option-11": "Again · fade 2",
+    "option-12": "Here · fade 5",
+    "button-6": "Listen",
+    "label": "Impact strength",
+    "p-5": "Listen grows any remaining rows first. These readings leave the motor alone.",
+    "summary": "How to read the trace",
+    "p-6": "Dots show the ear’s onset score over the last 3.2 seconds. With exactly three detections above the upper line (0.50), the ear checks which other times could complete a word. Green marks those times. It accepts the strongest compatible local peak above the lower line (0.20). A ring marks its choice.",
+    "p-7": "The reader looks back over a whole phrase. Try Here with zero strength. What does the ear think it heard?",
+    "p-8": "Time runs left to right. Blue dots are the knocks received. Orange centres mark the contacts they reached. A hollow contact in the winning row marks one possible gap.",
+    "p-9": "Stop cuts the pushes and here restores them. Again and me only show their names. The clock keeps ticking while the ball coasts.",
+    "summary-2": "What grows?",
+    "p-10": "A teacher names each group of four knocks. A fixed rule slides recordings over each other. When only one five-knock shape fits, the ear puts five contacts on a shared delay line. Each pulse stays active for 160 ms.",
+    "p-11": "Sending gives the ear one isolated phrase at exact times. It tries every alignment and speaks only for a single matching word. Try skipping opposite ends of here. Both sound the same."
+  }
+}

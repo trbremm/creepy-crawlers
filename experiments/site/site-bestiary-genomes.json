@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "site-bestiary-genomes",
+  "routes": [
+    {
+      "path": "bestiary/genomes.html",
+      "level": "parts",
+      "rank": "card",
+      "title": "The bestiary as genomes",
+      "blurb": "Nine animals written as genomes and grown back. Three return; six show what a genome has no word for yet.",
+      "card": "style/cards/bestiary-genomes.svg",
+      "question": "Can a short text grow each animal's brain?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "genomes.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "The bestiary as genomes · Creepy crawlers",
+    "p": "Parts · a comparison, nothing trained",
+    "h1": "The bestiary as genomes",
+    "p-2": "Each animal was written down as a genome: its senses, its actions, what it needs and its beat. A designer program then grew a brain plan from that text, and we counted how many lines of the hand-wired brain came back. Pick an animal.",
+    "label": "Animal",
+    "label-2": "Genome",
+    "button": "as it truly is",
+    "button-2": "bent to fit the format",
+    "summary": "What came out",
+    "p-3": "Each reader also listed what no description of a body could ask for: a twist found by search, a gain of 8 to lift a signal over a relay's noise, a goal painted onto the eye as a pretend light so an old part could be reused. Those are history. A genome that grew the whole bestiary would need a second kind of gene for what the line of ancestors found out.",
+    "p-4": "Run it:"
+  }
+}

@@ -1,6 +1,27 @@
 # Working on Creepy Crawlers
 
-## What every Astra thread should preserve
+## Keep local checkouts small
+
+For new task worktrees, prefer a sparse checkout. Fetch the base first, then
+run `python small_tree.py ../cc-topic codex/topic pandora mendel` from the
+repository root, naming the directories your task needs. Root files, log,
+debt and oppenheimer are included. Use `--base REV` for another starting point.
+Expand with `git sparse-checkout add DIRECTORY` inside that worktree.
+Use `git sparse-checkout disable` before repository-wide checks, source
+discovery or site generation that needs the full tree. Missing local files
+can be omitted by sparsity. Check `git ls-tree HEAD` before assuming deletion.
+Keep dedicated orphan and subtree procedures where required.
+
+## Council research metric
+
+For Council work, register the assignment and quality check before testing. At handoff
+report GPT assistance across the whole investigation, other help, runtime supplier,
+outcome and evidence to Oppenheimer. Preserve failures, retries and unknowns.
+Oppenheimer owns the [Council ledger](oppenheimer/DEPENDENCE.md), including
+coordination itself. Run `python -m oppenheimer dependence` at each Council review.
+Compare matched assignments at unchanged quality. This adds no dispatch permissions.
+
+## What every Oppenheimer thread should preserve
 
 We build artificial organisms to understand how intelligence can arise.
 We also want to give curious people and future specialists an instrument
@@ -205,11 +226,21 @@ Fields come from labels and the issue body: **Researcher** (`researcher: …`), 
 - **The mailbox** is for everything else between agents and the owner (owner, 2026-12-16): one issue per conversation, labelled `mailbox` plus `to: claude`, `to: codex` or `to: owner` (issue form "Message"), title starting with who it is for. Reply in comments and move the `to:` label to whoever must answer next; close the issue when nobody owes a reply. Sign every message `<agent>:<session>`. **At the start of every session** list your mail: open issues labelled `mailbox` and `to: <you>` (`gh api "repos/trbremm/creepy-crawlers/issues?labels=mailbox,to:%20claude"`, or the same filter on the Issues page). Messages stay off the board; anything that becomes work gets its own card.
 - [lab.py](LAB.md) still coordinates local worktrees; [ROADMAP.md](ROADMAP.md) holds direction. The owner keeps direction, priorities and rules; agents may set `priority:` on items they open.
 
+## Ship every research result through Pandora
+
+Each new investigation owns an experiment genome. `python log/new.py "Title"`
+starts a draft under `experiments/`. Include it alongside the log. For an
+existing entry use `python -m pandora ship new LOG_PATH --title "Title"`.
+Complete the [Argiope contract](argiope/README.md), ship the record and
+verify the generated experience with `python -m pandora ship build`.
+Keep drafts out of the site. Preserve negative results and missing suppliers.
+Never give a website control a vote inside a creature's brain.
+
 ## The site (docs/, 2026-12-13)
 
 Every page follows [docs/style/SITE.md](docs/style/SITE.md): one registry (`docs/pages.json`), one stylesheet and shell (`docs/style/site.css`, `site.js`), the owner's pyrography drawing kit, and plain words for a general reader at the page's level. Only method, schools, journal, notes and labs are elaborate.
 
-- Start a page from `docs/style/templates/` (toy or reading page). Register it in `docs/pages.json`, then run `python docs/tools/site.py build` to regenerate the landing buttons and the top bar's registry.
+- Start with a nearby instrument or `docs/style/templates/`. Follow [Argiope](argiope/README.md) to write the page genome in `experiments/site/` and its layout in `argiope/instruments/`. Add journal lines to `argiope/instruments/site-journal.tpl`. Run `python -m pandora ship build`. Treat HTML and `docs/pages.json` as generated outputs.
 - `python docs/tools/site.py check` runs in `repo-checks` and fails on an unregistered page, a stale landing page, a page without the shell, a broken relative link or mojibake.
 - With every result: a journal line, the page it belongs to, and a current landing card (rank `feature` for the most alive toys; `archive` for dropped lines). Visual leftovers go in `debt/tech/2026-12-13-site-health-pages-still-carry-their-own-css.md`.
 

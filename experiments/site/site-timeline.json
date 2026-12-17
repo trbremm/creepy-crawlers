@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "site-timeline",
+  "routes": [
+    {
+      "path": "timeline/",
+      "level": "method",
+      "rank": "card",
+      "title": "The painted cave",
+      "blurb": "Guide a moth across seven drawings. Choose a day to try the experiment behind it.",
+      "card": "style/cards/cave.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "paint.js",
+    "cave.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "The painted cave · Creepy Crawlers timeline",
+    "h1": "The painted cave",
+    "button": "Pause"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-volume-genome",
+  "routes": [
+    {
+      "path": "volume/genome.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "Grow a pulse",
+      "blurb": "Ask for a beat and watch a chain fold into a clock. Open the tip to catch the pulse.",
+      "card": "style/cards/volume-genome.svg",
+      "question": "Can a short loop keep a long beat?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "genome-bank.js",
+    "genome.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Grow a pulse · DrFrankenstein",
+    "h1": "Grow a pulse",
+    "label": "Flash every",
+    "option": "4",
+    "option-2": "6",
+    "option-3": "8",
+    "option-4": "10",
+    "option-5": "12",
+    "option-6": "14",
+    "option-7": "16",
+    "button": "Grow again",
+    "button-2": "Pause",
+    "button-3": "Step",
+    "button-4": "Send pulse",
+    "button-5": "Open tip",
+    "label-2": "Glow",
+    "option-8": "1",
+    "option-9": "2",
+    "option-10": "3",
+    "button-6": "Run 8 periods",
+    "p": "The lamp drives a second, slower detector. It counts a flash when bend crosses 15% from below. Try three ticks of glow to leave a dent.",
+    "h2": "Catch the return",
+    "p-2": "Pause and step until the pulse is one cell before the tip. Open the tip and step again. Where did the pulse go?",
+    "p-3": "Close the tip and send a fresh pulse. Then change the request to ten ticks. Can the chain still fold in half?",
+    "summary": "What does the compiler do?",
+    "p-4": "DrFrankenstein grows a chain one cell at a time and tries up to two right-angle bends. The tip can dock beside the first cell. A twist reverses the pulse on its way home.",
+    "p-5": "This toy tests compiled candidates against your request and picks the fewest operations per tick. It draws that build and runs its scalar program. The compiler supplies the growth rules, bends and sign choices. The lamp lights only for a positive arrival."
+  }
+}

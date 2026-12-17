@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "site-volume-transformers",
+  "routes": [
+    {
+      "path": "volume/transformers.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "Remembering in a travelling wave",
+      "blurb": "How long ago becomes how far away. A strip of rings recalls what followed a returning token, like a transformer, until its points get too sparse.",
+      "card": "style/cards/volume-transformers.svg",
+      "question": "Can volumes do what transformers do?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "transformers_data.js"
+  ],
+  "initial": {
+    "dens": "0"
+  },
+  "fields": {
+    "title": "Remembering in a travelling wave · Creepy crawlers",
+    "p": "Inside a volume · question",
+    "h1": "Remembering in a travelling wave",
+    "p-2": "A transformer remembers by looking everything up at once. A volume can remember by letting the past travel down a strip: how long ago becomes how far away. Here the strip plays a transformer's favourite trick. When a token comes back, it answers with the token that followed it last time.",
+    "label": "Density",
+    "label-2": "Points",
+    "button": "even",
+    "button-2": "even, shaken",
+    "button-3": "scattered",
+    "label-3": "Link width",
+    "button-4": "narrow",
+    "button-5": "wide",
+    "label-4": "Tokens",
+    "button-6": "4",
+    "button-7": "8",
+    "button-8": "16",
+    "button-9": "Play a sequence",
+    "button-10": "Run 200 quietly",
+    "button-11": "New strip",
+    "p-3": "Then try",
+    "summary": "Volumes and transformers, plainly",
+    "p-4": "Write-up:"
+  }
+}

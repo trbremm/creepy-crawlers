@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "site-volume-vernier",
+  "routes": [
+    {
+      "path": "volume/vernier.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "A spark that moves its own door",
+      "blurb": "Two rings touch where two points line up. Each meeting slips the rings, and the slip sets the beat.",
+      "card": "style/cards/volume-vernier.svg",
+      "question": "Can a signal move the wiring that carries it?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "vernier.js",
+    "vernier_data.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "beat": "7",
+    "kick": "7"
+  },
+  "fields": {
+    "title": "A spark that moves its own door · Creepy crawlers",
+    "p": "Inside a volume · exact, nothing trained",
+    "h1": "A spark that moves its own door",
+    "p-2": "Two rings of points share a circle. They touch only where two points line up, and that one door is a moiré: slip a ring a hair and the door jumps a whole point. Here each meeting of two sparks slips the rings. Ask for a beat and the rings keep it.",
+    "label": "Rings",
+    "label-2": "Ask for a beat",
+    "label-3": "Slip per meeting",
+    "label-4": "Who slips the rings",
+    "button": "the meetings",
+    "button-2": "a clock",
+    "button-3": "nobody",
+    "label-5": "A meeting is",
+    "button-4": "two sparks at the door",
+    "button-5": "one spark crossing",
+    "button-6": "Ride the door",
+    "button-7": "Scramble the door map",
+    "button-8": "Pause",
+    "button-9": "Step",
+    "button-10": "Fresh sparks",
+    "button-11": "slow",
+    "button-12": "steady",
+    "button-13": "fast",
+    "p-3": "Type a beat, then count the gaps on the right. Press",
+    "summary": "How it works, and what it rests on",
+    "p-4": "Ring A has p points, ring B has q, and p and q share no factor. Then exactly one pair of points lines up, wherever the rings sit. A slip of one fine step (1/(p×q) of a turn) moves that door a whole point: the vernier of a caliper. Sparks walk one point per tick.",
+    "p-5": "When each meeting slips the rings by the same small amount, the door moves by the same jump every time, so the sparks meet it again after the same wait. The size of the slip is the beat. One number sets any beat from 1 to p×q, on p+q points. With the right slip the door moves exactly as fast as the sparks and they meet at every tick.",
+    "p-6": "On the right, time runs down the board. Sparks are slanted rows of dots, the door is the hollow ring, a meeting is a burn. Changing the slip tilts the row of burns: a beat is a slant in space and time. That is how the",
+    "p-7": "A lone spark that crosses the door (the second kind of meeting) bounces between the rings; it crosses at every tick for one slip only, and a different one. Every one of 146 slip settings on 7 ring pairs forgot part of its start, 0.8 to 4.7 bits, except the still rings, which forget nothing and never make a beat longer than p+q.",
+    "p-8": "Write-up and genome proposal:"
+  }
+}

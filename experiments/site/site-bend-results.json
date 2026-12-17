@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "site-bend-results",
+  "routes": [
+    {
+      "path": "bend/results.html",
+      "rank": "skip",
+      "why": "fragment"
+    }
+  ],
+  "scripts": [],
+  "initial": {},
+  "fields": {
+    "p": "Each row: bugs A, B, C (toy part mixes). Turn: steer 0.5 held 8 s after 4 s straight; slalom: steer +-0.5 switched every 3 s; one start per bug and sign (6 runs per cell). Sideways = share of segment-centre motion across the segment's own axis (0.5 s windows). Food: bug.py arena (20 m disc, 10 food, 60 s), 6 worlds per bug and direction; tail first the eyes sit at the tail. FOLLOW rows: the shelved cell follow_chain_avg_s3 (1 of 3 seeds holds at 16 segments; all 3 at 12; LOG 2026-12-09 09:08)."
+  }
+}

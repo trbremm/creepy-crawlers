@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "site-material-local-context",
+  "routes": [
+    {
+      "path": "material-local/context.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "What did the reader hear?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "What did the reader hear?",
+    "h1": "What did the reader hear?",
+    "p": "Ask for B. Change the examples above it. Watch the answer move even though the question stays the same.",
+    "label": "Prompts",
+    "label-2": "Earlier answers",
+    "button": "Reverse",
+    "button-2": "Reset",
+    "button-3": "Try 01 versus 10",
+    "button-4": "Move one zero across seven examples",
+    "h2": "Inside the context"
+  }
+}

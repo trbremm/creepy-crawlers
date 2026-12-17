@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "site-catalog-frankenstein",
+  "routes": [
+    {
+      "path": "catalog/frankenstein/index.html",
+      "rank": "sub",
+      "parent": "catalog/",
+      "title": "Parts by capability"
+    },
+    {
+      "path": "catalog/frankenstein/",
+      "rank": "sub",
+      "parent": "catalog/",
+      "title": "DrFrankenstein · Parts by capability"
+    }
+  ],
+  "scripts": [
+    "../../style/site.js",
+    "shelves.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "DrFrankenstein · Parts by capability",
+    "h1": "DrFrankenstein",
+    "p": "Find a part by the job it does.",
+    "label": "Search parts",
+    "label-2": "School status",
+    "option": "All statuses",
+    "option-2": "Ready",
+    "option-3": "Experimental",
+    "option-4": "Held",
+    "option-5": "Missing weights",
+    "label-3": "Made of",
+    "option-6": "Anything",
+    "label-4": "Structure",
+    "option-7": "All structures",
+    "label-5": "Port description",
+    "option-8": "Any",
+    "option-9": "Recorded",
+    "option-10": "Missing",
+    "p-2": "Ready means the school marked the checkpoint ready and it has no hold. Check its port, timing and evidence before connecting it.",
+    "button": "Reset filters",
+    "h2": "All shelves",
+    "h2-2": "What the parts are made of",
+    "p-3": "The shelf says what a part does; the tag says what it is made of. Only",
+    "h3": "Outside the parts library",
+    "h3-2": "Compiled boards: how much is volume",
+    "h3-3": "The shelf door",
+    "p-4": "Before a part may join a compiled board it should pass six checks read from its metadata: a recorded port, density-averaged links, results at other densities, a declared make-up, no handwritten scaffold input, and weights the compiler can load. When the door went up on 12 December none of the 93 ready parts passed all six and the compiler could load only the shelf relay. By that evening, after density results were written into the metadata and the compiler learned one generic strip kernel, 35 of 103 ready parts pass: 97 record a port, 46 record averaged links, 84 were tested beyond 1× density, 93 have no hand input and 72 can be compiled. Links metadata is now the biggest gap. The door is a warning for now:"
+  }
+}

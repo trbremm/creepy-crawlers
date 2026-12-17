@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "site-volume-tensors",
+  "routes": [
+    {
+      "path": "volume/tensors.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "Can a volume do what a tensor does?",
+      "blurb": "A ring of points multiplies and chooses at any density; a list of connections cannot be resampled. Shake the points and see which skill survives.",
+      "card": "style/cards/volume-tensors.svg",
+      "question": "Can volumes do what tensors do, and vice versa?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "tensors_data.js"
+  ],
+  "initial": {
+    "a": "0.7",
+    "b": "-0.5",
+    "dens": "1",
+    "gap": "0.05"
+  },
+  "fields": {
+    "title": "Volumes and tensors · Creepy crawlers",
+    "p": "Inside a volume · question",
+    "h1": "Can a volume do what a tensor does?",
+    "p-2": "A tensor is a list of connections. A volume is a rule over space, so it can make more of itself at any density. Here a ring of points multiplies two numbers and picks the taller of a few near-equal bumps. Change the density, shake the points, and see which skill survives.",
+    "label": "Multiplier",
+    "button": "ring, arrow port",
+    "button-2": "ring, 4 slices",
+    "button-3": "tensor",
+    "button-4": "tensor, dropout",
+    "label-2": "a",
+    "label-3": "b",
+    "label-4": "Density",
+    "label-5": "Points",
+    "button-5": "even",
+    "button-6": "even, shaken",
+    "button-7": "scattered",
+    "button-8": "New draw",
+    "label-6": "Choose with",
+    "button-9": "ring-wide mean",
+    "button-10": "local, 1 rad",
+    "label-7": "Taller by",
+    "label-8": "Options",
+    "button-11": "2",
+    "button-12": "3",
+    "button-13": "4",
+    "button-14": "Restart",
+    "button-15": "Run 50 quietly",
+    "p-3": "On the right, press",
+    "summary": "The answer, plainly",
+    "p-4": "Full write-up:"
+  }
+}

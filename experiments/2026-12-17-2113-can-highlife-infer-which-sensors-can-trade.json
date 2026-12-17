@@ -1,0 +1,51 @@
+{
+  "title": "Which sensors can trade places?",
+  "question": "Can examples reveal which parts of a pattern matter?",
+  "mechanism": "The school checks each pair of input positions against 384 labelled examples. It accepts a swap after at least sixteen matched pairs agree with no exceptions. It then uses those swaps to label more arrangements. Only the colony and its fitted reader run during play.",
+  "try": "In the playground, trade a living neighbour for an empty one while leaving the centre alone. Now trade one for the centre.",
+  "observe": "The marked cell has a special role. The school found the other eight could trade places.",
+  "prediction": "The eight outer squares should be interchangeable. Trading one for the centre should sometimes change the answer.",
+  "control": "Train the same reader on the same examples without adding any inferred labels.",
+  "procedure": "Run python -m playground.highlife.swaps. The first split was used for development. The next five each withhold 128 labels. The three colonies share the same splits.",
+  "limits": "Swaps supplied 638 of 640 withheld labels across the five fresh splits. The one remaining error was an empty patch. These are repeated decisions on one rule.",
+  "status": "lead",
+  "version": 1,
+  "id": "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "7169d72ca5fabad8332baedae3981362202872dc",
+  "sources": [
+    "log/2026-12-17/2113-can-highlife-infer-which-sensors-can-trade.md",
+    "playground/highlife/swaps.py",
+    "playground/highlife/swaps.json",
+    "playground/highlife/train.py",
+    "playground/highlife/training.json",
+    "playground/highlife/swap-evidence.json"
+  ],
+  "related": [
+    "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live"
+  ],
+  "parts": [
+    "Paired examples",
+    "Sensor swaps",
+    "Reader"
+  ],
+  "claims": [
+    [
+      "Exchanges accepted",
+      "28 of 36",
+      "All six splits"
+    ],
+    [
+      "Direct training",
+      "835 misses",
+      "1,920 decisions across five fresh splits"
+    ],
+    [
+      "With inferred examples",
+      "One miss",
+      "Same decisions"
+    ]
+  ]
+}

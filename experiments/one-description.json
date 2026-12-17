@@ -1,0 +1,45 @@
+{
+  "title": "One description, two views",
+  "question": "Can a playground and a lab share one experiment?",
+  "mechanism": "Mendel checks the description. Pandora gathers the sources and records their fingerprints. Argiope makes the controls, the lab and this library. Each toy keeps its own way of drawing and calculating.",
+  "try": "Open either study below. Change a single control, then visit its lab and find the comparison.",
+  "observe": "Compare the playground with the starting values inside the lab’s genome.",
+  "prediction": "A change to the starting conditions should reach the playground and its lab together.",
+  "control": "Change one source after building. The site check should flag a stale delivery.",
+  "procedure": "Run python -m unittest argiope.test_ship for the isolated build tests. Run python argiope/browser_check.py with Playwright for the two display sizes.",
+  "limits": "The two instruments reuse existing calculations. Passing the website checks cannot establish whether a scientific claim is true.",
+  "status": "demonstration",
+  "version": 1,
+  "id": "one-description",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "sources": [
+    "argiope/browser_check.py",
+    "argiope/test_ship.py",
+    "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md"
+  ],
+  "related": [
+    "first-heading",
+    "slow-link"
+  ],
+  "parts": [
+    "Experiment genome",
+    "Mendel",
+    "Pandora",
+    "Argiope"
+  ],
+  "claims": [
+    [
+      "First return on eight cells",
+      "8 ticks, then 9 with the delay",
+      "Two display widths"
+    ],
+    [
+      "Heading on cloud 1",
+      "323.27° by number, below threshold when balanced",
+      "Two display widths"
+    ]
+  ],
+  "source_revision": "d460dcf8f10e4fa71cb4c4cc75779ffa46d514e7"
+}

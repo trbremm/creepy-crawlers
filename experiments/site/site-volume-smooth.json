@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-volume-smooth",
+  "routes": [
+    {
+      "path": "volume/smooth.html",
+      "level": "parts",
+      "rank": "card",
+      "title": "When a line remembers",
+      "blurb": "Turn up the feedback and see a smooth loop find two resting places. How small a pulse can it remember?",
+      "card": "style/cards/smooth.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "smooth-program.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "time": "12",
+    "gain": "116",
+    "pulse": "1"
+  },
+  "fields": {
+    "title": "When a line remembers · Creepy Crawlers",
+    "h1": "When a line remembers",
+    "p": "Send a whole range of pulses through one smooth feedback loop. Then let it go quiet.",
+    "label": "Time",
+    "button": "Play",
+    "button-2": "Start over",
+    "button-3": "Quiet for 400 ticks",
+    "h2": "Turn up the echo",
+    "p-2": "Each pulse lasts one tick. The loop feeds its reading back into itself. A smooth brake grows stronger as the reading moves away from zero.",
+    "label-2": "Feedback gain",
+    "p-3": "Try a gain below 1. Then move just above 1 and drag time forward. How many resting places do you see?",
+    "h2-2": "Follow one pulse",
+    "label-3": "Starting pulse",
+    "button-4": "One trillionth",
+    "button-5": "Exact zero",
+    "button-6": "Reverse",
+    "p-4": "The bold trail follows your pulse. Compare exact zero with a tiny push. Watch how long they seem identical.",
+    "h2-3": "Can it remember?",
+    "p-5": "At tick 200, push the highlighted trace toward the other side. The fine threads stay undisturbed.",
+    "button-7": "Nudge 0.1",
+    "button-8": "Push 0.9",
+    "button-9": "Clear push",
+    "p-6": "Try this at gain 1.16. Which push leaves a lasting mark?",
+    "h2-4": "Inside the loop",
+    "p-7": "New reading = old reading",
+    "p-8": "(gain",
+    "p-9": "old reading squared / 4) + pulse."
+  }
+}

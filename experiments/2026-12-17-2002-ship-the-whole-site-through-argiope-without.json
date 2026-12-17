@@ -1,0 +1,45 @@
+{
+  "title": "Can a website grow back?",
+  "question": "What happens if we take away every finished page?",
+  "mechanism": "Each page carries its words and settings in a small file called a genome. Pandora checks the files. Argiope fits the words and settings back into the original instruments.",
+  "try": "Search the library for When a line remembers. Move Feedback gain to its lowest setting.",
+  "observe": "Watch the colored lines close in as the feedback weakens.",
+  "prediction": "The same instruments should open at the same settings after a rebuild.",
+  "control": "Change the feedback gain in one genome and check that only its instrument receives that value.",
+  "procedure": "Run python -m unittest argiope.test_ship and python argiope/browser_check.py. The first blocks reads of finished pages. The second opens the library and tries the controls.",
+  "limits": "The build checks every registered route. We tried a sample of the running toys. The old experiments keep their original code and evidence.",
+  "status": "demonstration",
+  "version": 1,
+  "id": "2026-12-17-2002-ship-the-whole-site-through-argiope-without",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md",
+    "argiope/test_ship.py",
+    "argiope/browser_check.py",
+    "argiope/site.py"
+  ],
+  "related": [
+    "one-description"
+  ],
+  "parts": [
+    "Page genome",
+    "Instrument",
+    "Library",
+    "Registry"
+  ],
+  "claims": [
+    [
+      "Before the journal update",
+      "175 pages matched their originals",
+      "Compared after normalizing line endings"
+    ],
+    [
+      "Feedback gain",
+      "Changing the gain redrew the fan of readings",
+      "When a line remembers"
+    ]
+  ]
+}

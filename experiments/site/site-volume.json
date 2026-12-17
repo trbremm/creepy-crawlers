@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "site-volume",
+  "routes": [
+    {
+      "path": "volume/",
+      "level": "volume",
+      "rank": "feature",
+      "title": "Volume viewer",
+      "blurb": "Points, not wires: neurons placed by training, hearing their neighbours through one distance curve.",
+      "card": "style/cards/volume.svg",
+      "question": "What does a trained volume look like?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "ribbon_data.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Volume viewer: points and one distance curve · creepy crawlers",
+    "h1": "Volume viewer: points and one distance curve",
+    "p": "This is how a volume is built now:",
+    "p-2": "Separate volumes meet at",
+    "label": "Volume",
+    "label-2": "Colour shows",
+    "option": "what it adds to the answer",
+    "option-2": "how much it takes in of bit a",
+    "option-3": "how much it takes in of bit b",
+    "option-4": "its bias",
+    "option-5": "how strongly its neighbours act on it",
+    "label-3": "Slices",
+    "option-6": "3",
+    "option-7": "4",
+    "option-8": "6",
+    "h2": "One slice, looking along the axis",
+    "p-3": "Dot size: how far up the slice the neuron sits (small = low). Grey lines: from where the neuron started to where training put it.",
+    "h2-2": "Strength against distance",
+    "p-4": "Solid: the part that depends on distance alone. Dashed: the up-or-down part, for a neighbour straight along the axis. Distance 1 = one slice.",
+    "h2-3": "All volumes, side by side",
+    "p-5": "One slice of each, looking along the axis, coloured as above. Click one to open it. Seeds 1, 2 and 3 start from the same random layouts in every task, so compare down a column of seeds as well as across tasks.",
+    "p-6": "Trained weights from the runs in"
+  }
+}

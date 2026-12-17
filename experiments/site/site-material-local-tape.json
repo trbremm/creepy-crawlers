@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "site-material-local-tape",
+  "routes": [
+    {
+      "path": "material-local/tape.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Learning to count · Plastic Turing machine"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "bits": "1",
+    "start": "0",
+    "noise": "0"
+  },
+  "fields": {
+    "title": "Learning to count · Plastic Turing machine",
+    "h1": "Learning to count",
+    "p": "One bit. Two ways to count it. Step through a saved head, then change to two bits and see where the routine breaks.",
+    "button": "Step",
+    "button-2": "Run",
+    "button-3": "Reset tape",
+    "button-4": "Clear activity",
+    "h2": "Observed transitions",
+    "p-2": "Each node groups similar activity fields. Its arrow shows movement. A dot means stay. Click a tape cell to cycle its symbol. Bars under each symbol show the probabilities of 0, 1 and blank.",
+    "h2-2": "The head",
+    "label": "Checkpoint",
+    "button-5": "Back to birth",
+    "button-6": "Reload checkpoint",
+    "label-2": "Memory",
+    "option": "Original ribbon",
+    "option-2": "Soft tape",
+    "label-3": "Bits",
+    "label-4": "Start",
+    "label-5": "Perturbation",
+    "button-7": "Develop for 100 attempts",
+    "button-8": "Save head",
+    "button-9": "Load saved head",
+    "p-3": "Save and load use this browser.",
+    "p-4": "Development connects the evaluator, enables learning and uses 0.05 perturbations on the selected tape. It keeps your chosen width and start. Each pulse follows a whole attempt. Disconnect to test the result."
+  }
+}

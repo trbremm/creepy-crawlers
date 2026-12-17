@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "site-chatter",
+  "routes": [
+    {
+      "path": "chatter/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Talking through one air",
+      "blurb": "Two balls share the air. Cut a signal, test a spare fork with Darwin or swap the measuring sockets with Gauss.",
+      "card": "style/cards/chatter.svg",
+      "question": "Does interference make two balls invent a language?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Talking through one air · Creepy crawlers",
+    "p": "Creature · simulated twins of Yin (BOLT) and Yang (SPRK+)",
+    "h1": "Talking through one air",
+    "p-2": "Only Yin sees which corner is lit, and the light is Yang's food. Only Yang feels which corner is warm, and the warmth is Yin's food. They share one energy store. Nobody gives a sound a meaning. When both speak at once their waves add, and opposite sounds cancel. Does a language appear anyway?",
+    "label": "Air",
+    "button": "private wire",
+    "button-2": "shared air",
+    "button-3": "air + own voice known",
+    "button-4": "no need",
+    "label-2": "Voice",
+    "button-5": "8 pitches",
+    "button-6": "2 opposite pitches",
+    "label-3": "Time",
+    "button-7": "watch",
+    "button-8": "fast",
+    "button-9": "very fast",
+    "button-10": "Pause",
+    "label-4": "Tamper",
+    "button-11": "Cut the air",
+    "button-12": "Swap in old sounds",
+    "button-13": "New brains",
+    "p-3": "Start on",
+    "p-4": "Compare",
+    "summary": "What we found",
+    "p-5": "Code:"
+  }
+}

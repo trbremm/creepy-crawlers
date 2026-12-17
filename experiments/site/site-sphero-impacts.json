@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "site-sphero-impacts",
+  "routes": [
+    {
+      "path": "sphero/impacts.html",
+      "rank": "sub",
+      "parent": "bolt/",
+      "title": "Impact diagnostics"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js",
+    "../style/effortcell_parts.js",
+    "../style/effortcell.js",
+    "view.mjs"
+  ],
+  "initial": {
+    "speed": "0.62",
+    "angle": "0",
+    "bounce": "0.48",
+    "time": "0"
+  },
+  "fields": {
+    "title": "Sphero impact diagnostics · Creepy Crawlers",
+    "h1": "Sphero impact diagnostics",
+    "p": "Compare matched simulated impacts and inspect hardware recordings.",
+    "p-2": "Enable JavaScript to run the simulator.",
+    "h2": "Impact trial",
+    "button": "Still",
+    "button-2": "Approaching",
+    "button-3": "Receding",
+    "label": "Drive speed",
+    "label-2": "Launch angle",
+    "label-3": "Restitution",
+    "button-4": "Play",
+    "button-5": "Reset time",
+    "button-6": "Export trials",
+    "label-4": "Time",
+    "h2-2": "First target impact",
+    "p-3": "Targets run at 0.24 m/s. The chart shows sampled acceleration. The table and export include simulator truth for scoring.",
+    "p-4": "The planar ball parameters are provisional until measured on the hardware.",
+    "h2-3": "Robot recording",
+    "p-5": "Open a JSON Lines recording from the SPRK+ or BOLT host runner. The plot follows odometry and the commanded speed over the run.",
+    "label-5": "Open recording",
+    "button-7": "Return to twin"
+  }
+}

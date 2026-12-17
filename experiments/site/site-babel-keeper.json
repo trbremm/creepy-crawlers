@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "site-babel-keeper",
+  "routes": [
+    {
+      "path": "babel/keeper.html",
+      "rank": "sub",
+      "parent": "babel/",
+      "title": "Will the keeper ask again?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "keeper-board.js",
+    "keeper.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Will the keeper ask again? · Babel",
+    "h1": "Will the keeper ask again?",
+    "p": "Hide a seed behind a door. The keeper can buy one extra signal from the scout. What happens when only paying customers find out if they were right?",
+    "h2": "Hide the next seed",
+    "button": "Left · 0",
+    "button-2": "Right · 1",
+    "button-3": "Start over",
+    "p-2": "Try",
+    "label": "Feedback after each turn",
+    "option": "Tell it hit or miss",
+    "option-2": "Only after paying",
+    "option-3": "Swap hit and miss",
+    "option-4": "Say nothing",
+    "label-2": "Scout",
+    "option-5": "Always sends 1",
+    "option-6": "Sends the opposite door",
+    "label-3": "Practice doors, oldest first",
+    "option-7": "00011",
+    "option-8": "10001",
+    "option-9": "00000",
+    "option-10": "00111",
+    "option-11": "11111",
+    "summary": "What can it know?",
+    "p-3": "The scout sends one pulse per seed. Before that pulse the keeper may ask what the scout would send for a seed on the right. A reply of 0 identifies a mirror. A reply of 1 identifies the constant scout.",
+    "p-4": "The keeper sees its own last choice. With just two doors a miss points to the other one. No feedback leaves its five beads untouched. Changing practice starts a fresh keeper. Other controls affect the next encounter.",
+    "p-5": "Try 00011 and 10001 with the same scout. Both have two ones. Hide a seed on the right twice. Which keeper drops a one first?",
+    "p-6": "The compiled board runs here. A hand-built rule makes the purchase. A search wired"
+  }
+}

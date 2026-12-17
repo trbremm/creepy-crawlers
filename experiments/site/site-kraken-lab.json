@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "site-kraken-lab",
+  "routes": [
+    {
+      "path": "kraken/lab.html",
+      "rank": "sub",
+      "parent": "kraken/",
+      "title": "Kraken comparison"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js",
+    "../bodygen/runtime.js",
+    "kraken.js",
+    "genome.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "The kraken · Creepy crawlers",
+    "p": "Creature · simulated · grown through Pandora",
+    "h1": "The earlier kraken",
+    "p-2": "A mantle that squeezes water out of a funnel and eight sucker arms round a mouth, in simple water. It chases the shrimp it sees, holds the ones its arms touch, and folds the arm at an elbow to bring them to its mouth. Nobody told it which way its funnel turns it: it felt that with its own balance organ in its first second of life.",
+    "label": "Speed",
+    "button": "slow",
+    "button-2": "real time",
+    "button-3": "×4",
+    "button-4": "Pause",
+    "button-5": "New lagoon",
+    "label-2": "Body",
+    "button-6": "as grown",
+    "button-7": "funnel mirrored",
+    "label-3": "Funnel sign",
+    "button-8": "felt at birth",
+    "button-9": "typed by us",
+    "label-4": "Arms",
+    "button-10": "fold at an elbow",
+    "button-11": "coil",
+    "label-5": "Water",
+    "button-12": "with momentum",
+    "button-13": "drag only (old)",
+    "label-6": "Cut",
+    "button-14": "eyes",
+    "button-15": "balance organ",
+    "button-16": "suckers",
+    "button-17": "arm cords",
+    "label-7": "Brain",
+    "button-18": "eye seed 1",
+    "button-19": "2",
+    "button-20": "3",
+    "p-3": "Try this first:",
+    "summary": "How it works"
+  }
+}

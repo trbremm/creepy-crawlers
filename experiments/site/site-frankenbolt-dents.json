@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-dents",
+  "routes": [
+    {
+      "path": "frankenbolt/dents.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "How long does a dent last?",
+      "blurb": "Push Frankenbolt and half its springs turn round. Silence never undoes it. Push across the first push and watch dents come undone.",
+      "card": "style/cards/frankenbolt-dents.svg",
+      "question": "What can erase a memory written into the body?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../memory/engine.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "restoring": "2.4"
+  },
+  "fields": {
+    "title": "Frankenbolt · How long does a dent last? · Creepy crawlers",
+    "p": "Creature · simulated · the live seam worker",
+    "h1": "How long does a dent last?",
+    "p-2": "Frankenbolt's 107 springs can each turn round. Push the ball one way and about half of them flip. The flips stay through any silence. Another push can erase some of them, but only if it crosses the first one.",
+    "label": "Push",
+    "button": "Push 4 s",
+    "button-2": "10 minutes of silence",
+    "label-2": "Speed",
+    "button-3": "real time",
+    "button-4": "10×",
+    "button-5": "Pause",
+    "button-6": "New birth",
+    "label-3": "Tissue",
+    "button-7": "plain seams",
+    "button-8": "Aster's tissue",
+    "label-4": "Cloud push back",
+    "p-3": "Click anywhere on the board to aim. Push once and wait: the dent stays. Push straight back: almost nothing returns. Now aim across the first push and push again: rings mark the seams the theory expects to turn back, before you press.",
+    "summary": "What the math says",
+    "p-4": "Each seam reads one number, its load: how much more familiar its own direction of motion is than its neighbours' (",
+    "p-5": "Read the",
+    "summary-2": "Aster's tissue: a clock that erases",
+    "p-6": "Switch the tissue to",
+    "p-7": "Read the"
+  }
+}

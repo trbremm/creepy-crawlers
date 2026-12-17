@@ -35,5 +35,9 @@ note = ('Each row: bugs A, B, C (toy part mixes). Turn: steer 0.5 held 8 s after
         'Food: bug.py arena (20 m disc, 10 food, 60 s), 6 worlds per bug and direction; tail first the eyes sit at the tail. '
         'FOLLOW rows: the shelved cell follow_chain_avg_s3 (1 of 3 seeds holds at 16 segments; all 3 at 12; LOG 2026-12-09 09:08).')
 open(f'{HERE}/results/bendsteer_summary.md', 'w').write('\n'.join(md) + '\n\n' + note + '\n')
-open(f'{HERE}/../docs/bend/results.html', 'w').write('\n'.join(html) + f'\n<p class="note">{note}</p>\n')
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pandora.ship import write_pages
+write_pages({"bend/results.html": '\n'.join(html) + f'\n<p class="note">{note}</p>\n'})
 print('\n'.join(md)); print(note)

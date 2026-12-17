@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "site-graft",
+  "routes": [
+    {
+      "path": "graft/",
+      "level": "volume",
+      "rank": "card",
+      "title": "Two rings teach a language model a beat",
+      "blurb": "An organ of 20 cells tells a frozen language model where to look back. The model keeps the beat and finds the word itself.",
+      "card": "style/cards/graft.svg",
+      "question": "Can a genome's skill be grafted onto a language model without training it?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "per": "1",
+    "lper": "7",
+    "str": "10"
+  },
+  "fields": {
+    "title": "Two rings teach a language model to keep a beat · Creepy crawlers",
+    "p": "Inside a volume · a graft onto a language model",
+    "h1": "Two rings teach a language model to keep a beat",
+    "p-2": "A small language model reads",
+    "label": "Graft",
+    "button": "none",
+    "button-2": "ring organ",
+    "button-3": "scrambled rings",
+    "label-2": "Beat",
+    "label-3": "Words",
+    "label-4": "Last accent",
+    "button-4": "as before",
+    "button-5": "swapped for \"moon\"",
+    "button-6": "Let it write",
+    "p-3": "Try",
+    "summary": "Run the real model in this page",
+    "p-4": "The recorded runs above came from Python. The same model also runs here, in plain JavaScript, checked against Python word for word. It needs the model's file (about 550 MB) once; your browser keeps it.",
+    "button-7": "Fetch the model",
+    "label-5": "…or pick the files",
+    "p-5": "Fetched from the model's public repository on Hugging Face (openai-community/gpt2). To pick files instead: model.safetensors, vocab.json and merges.txt from that repository.",
+    "label-6": "Your words",
+    "label-7": "Beat",
+    "label-8": "Strength",
+    "button-8": "Let it write, live",
+    "button-9": "Stop",
+    "p-6": "About a fifth of a second per word on a laptop. Graft and \"last accent\" above apply here too.",
+    "summary-2": "How it works",
+    "p-7": "Numbers, controls and the failures:"
+  }
+}

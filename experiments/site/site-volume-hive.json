@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "site-volume-hive",
+  "routes": [
+    {
+      "path": "volume/hive.html",
+      "rank": "sub",
+      "parent": "volume/",
+      "title": "The late question · Creepy Crawlers"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "hive-trace.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "before": "68",
+    "after": "82"
+  },
+  "fields": {
+    "title": "The late question · Creepy Crawlers",
+    "h1": "The late question",
+    "p": "Two readers pass a note about Pip’s run. Once the note arrives, you choose what to ask.",
+    "h2": "Write the note",
+    "label": "Experiment",
+    "option": "Editable reference",
+    "option-2": "Recorded Qwen trial",
+    "label-2": "Before ·",
+    "label-3": "After ·",
+    "label-4": "Connection",
+    "option-3": "Change alone",
+    "option-4": "Both readers",
+    "option-5": "Starting value alone",
+    "button": "Shift both by 5",
+    "button-2": "Remember missing reader",
+    "button-3": "Reset memory",
+    "label-5": "Saved handoff",
+    "option-6": "Prose",
+    "option-7": "Named facts",
+    "option-8": "Relative prompt",
+    "option-9": "Paired",
+    "option-10": "Full record",
+    "option-11": "Compact record",
+    "option-12": "Shared transcript",
+    "option-13": "Duplicate",
+    "h2-2": "Ask afterwards",
+    "option-14": "What was the starting value?",
+    "option-15": "Did the time go down?",
+    "option-16": "Correct the start to 76. What was the finish?",
+    "option-17": "What was the weather?",
+    "h2-3": "Find the blind spot",
+    "p-2": "Send only the change and shift both times. The note stays the same. Can you tell whether Pip got faster? Can you recover the start?",
+    "p-3": "The editable circuit uses arithmetic. Remembering adds one missing connection for the next note until you reset it. This is a manual demonstration of memory.",
+    "p-4": "The recording shows a frozen local Qwen model on one example. It received all four questions together after the note. Try the named facts and check what the reader actually answered. Some notes end at the token limit."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "site-colony-lab",
+  "routes": [
+    {
+      "path": "colony/lab.html",
+      "rank": "sub",
+      "parent": "colony/",
+      "title": "Can you trust an offer?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "colony.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "price": "1"
+  },
+  "fields": {
+    "title": "Can you trust an offer? · Creepy crawlers",
+    "h1": "Can you trust an offer?",
+    "p": "Two neighbours offer the same service. One always says yes. How much is it worth spending to catch the mistake?",
+    "label": "Message price",
+    "button": "False offer first",
+    "button-2": "Keep bonds",
+    "p-2": "Each row tries all eight inputs in order, with 32 units per turn. Keep bonds to carry the selected address forward between turns. Spending is summed over the row.",
+    "h2": "Who supplies the answer?",
+    "p-3": "In the assisted row we give the socket one deterministic helper (10). In the independent search it tests the two neighbours (11 and 10) itself. The rules for testing and selecting are handmade.",
+    "p-4": "The offer row trusts an advertisement. The last row shuts off messages. All rows use the same target, (x = y) OR z. An answer can match by accident when z is on.",
+    "h2-2": "Which question worked?",
+    "p-5": "Recorded trials from Colony II. Each socket first tried 000. We gave it one more trial per neighbour. Counts show how many of 120 arrival orders led to a board that passed all eight cases.",
+    "p-6": "The columns reverse the menu, keeping the initial trial fixed. A uniform draw succeeded one time in four. The original prescribed 010 also solved all orders. Allowing eight attempts rescued simple enumeration."
+  }
+}

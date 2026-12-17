@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "site-reverse",
+  "routes": [
+    {
+      "path": "reverse/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Backing out",
+      "blurb": "Long bugs learn when to walk backwards, and a chain of relays tells them when to stop.",
+      "card": "style/cards/reverse.svg",
+      "question": "When should a long bug walk backwards?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Backing out of tight spots",
+    "h1": "Backing out of tight spots",
+    "p": "A 12-segment bug turns by bending its body. Its head's tightest turn is a circle 3.6–4.4 m wide, and its body is 9.6 m long.",
+    "summary": "More",
+    "p-2": "Walk it nose first into a crevice or a wedge of logs and it pushes against the wood and stays there. Here it learns when to walk backwards. There's no hand-written rule: copies of the bug tried both ways, and whatever reached the food sooner taught the gear. The shelf comparison shows forward-only walking beside the trained gear. The short-pulse probe compares that gear with four ways to repeat a brief reverse. Both play back Python recordings.",
+    "button": "Shelf comparison",
+    "button-2": "Short-pulse probe",
+    "button-3": "pause",
+    "button-4": "restart",
+    "button-5": "speed 1×",
+    "p-3": "Ember wash: the bug is walking backwards. Green: the food it wants (it eats within 1.5 m of its head).",
+    "h2": "How it works",
+    "h2-2": "Results",
+    "p-4": "Fresh starts the school never saw: 24 per scene (bugs A, B and C × 8), 12 segments. Numbers are food reached / 24 and mean time (30 s if not reached).",
+    "h2-3": "Tired of doing the same thing (habituation)",
+    "p-5": "The owner asked how real animals decide this: they get tired of doing the same thing and try something else. So each action (go on, back up) gets a",
+    "h2-4": "Can a short reverse restore a stalled movement?",
+    "p-6": "A separate hand-built probe ran the same frozen 12-segment crawler on 72 fresh starts across three shelf variants and the stock wall, crevice, wedge and open-turn fixtures. After a shared forward start, the probe gave a stalled push or turn a 1.5 s straight reverse. Fading delayed repeats after recent use. Dopamine-like feedback raised or lowered the estimated payoff for the correction taken, using realized forward motion or yaw and the time spent reversing.",
+    "p-7": "Recovery means two consecutive half-seconds of productive forward motion or yaw. Recovery times average successful recoveries. Reverse and wasted times average all 36 initially stalled starts, with waste counting stalled forward time and scored unsuccessful reverse time. Shelf reversals did not yield the two complete forward windows and preceding stall evidence needed to score a bout. The open fixture yielded zero reversals in 18 starts per controller. One variant had zero initial push stalls.",
+    "p-8": "The adaptive arms reversed less and accumulated more stalled forward time, missing the pre-run effort criterion. Short pulses restored turning more often than the shelf gear, while the shelf reached 24 of 36 food targets in crevices and wedges. The four short-pulse arms reached 0, 1, 0 and 1 there. Choose",
+    "h2-5": "Does the shortfall signal work on the crawler?",
+    "p-9": "On 72 fresh forward-only worlds, the passive push signal detected 808 of 816 contact-confirmed stalled blocks and gave zero alarms in 77 clear open blocks. Only two push clearing events were observed, so recovery coverage fell short. The turn signal detected 609 of 611 stalls and also alarmed on 56 of 61 clear open turns. Its nominal yaw reference was roughly twice the observed median yaw in open turns. Both signals remain passive.",
+    "p-10": "The average squared leg action was close across fixtures. Mean frictional slip loss in the wedge was about three times the open-turn value. These measurements leave the energy budget unchanged.",
+    "h2-6": "A half-turn seam beside the leg reflex",
+    "p-11": "On the six-legged obstacle crawler, we recorded the front-left leg’s ray response, grip, command and motion. The half-turn seam reduced the joined signal on aligned intervals in 70–72 of 72 recordings at each density. Rotating the same inputs exposed directional bias in the frozen relay, and the closed return produced an offset even in a silent control.",
+    "p-12": "The smaller soft-bump bench used an exact leaky touch trace and the existing steer input. The seam pointed the added steer away on all 2,258 eligible ticks and was silent on all 12 clear starts. The body turned at least 0.02 radians farther away in 26 of 48 matched bumps, short of the pre-run bar. The probe stopped at glancing bumps.",
+    "p-13": "A free-walking gain bench tried pooled and grip-dependent calibration. All nine fitted groups fell below the pre-run response floor and kept the original gain. Eight of 36 held-out pulse pairs produced zero or opposite yaw, so increasing a positive gain would leave an unresolved direction problem.",
+    "h2-7": "What failed, and what's open",
+    "p-14": "Code:"
+  }
+}

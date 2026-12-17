@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "site-fly-rhythm-lab",
+  "routes": [
+    {
+      "path": "fly/rhythm-lab.html",
+      "level": "method",
+      "rank": "card",
+      "title": "The rhythm lab",
+      "blurb": "Recorded replies of the fly to a familiar lamp and a stranger, side by side.",
+      "card": "style/cards/fly-rhythm-lab.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "age": "135"
+  },
+  "fields": {
+    "title": "Who earned the next flash? · Cognition notebook",
+    "h1": "Who earned the next flash?",
+    "p": "A lamp to the left flashes five times. A second lamp, 120° away, flashes just once. Can it borrow the first lamp’s reputation?",
+    "option": "Seed 1",
+    "option-2": "Seed 2",
+    "option-3": "Seed 3",
+    "label": "Time since flash five",
+    "button": "65 ms",
+    "button-2": "95 ms",
+    "button-3": "135 ms",
+    "p-2": "Choose what happens now. Each row is a separate replay.",
+    "button-4": "Stay dark",
+    "button-5": "Same lamp",
+    "button-6": "Stranger",
+    "p-3": "Bars show the strength of the visual cue, from 0 to 1. Arrows show the pilot’s lateral request. Green ticks mark earlier flashes on the left. Rust marks the test flash.",
+    "p-4": "The fly remembers",
+    "summary": "What did we actually run?",
+    "p-5": "Frozen onset 1, bearing 1 and three cadence readers, with the handwritten worker-01 pilot hungry at zero flow. We replayed synthetic retinal samples every millisecond. Each earlier flash lasted 14 ms. Values here are taken at the test onset or the same instant in darkness. The first two rows alternate 65 and 135 ms gaps in opposite orders. No flight or choice of probe occurred.",
+    "p-6": "At both matching beats the stranger scored at least 0.999817 across all three readers. With no earlier flashes it scored at most 0.000047. The side swap preserved cue strength at every tested delay. These are related replays, not independent animals. The original single-target school did not require tracking two lights.",
+    "p-7": "Rebuild from the project root with",
+    "h2": "What is cognition?",
+    "p-8": "Our working answer is the ability to use experience to tell possible futures apart and let the difference guide what to do next. The directors disagreed about how much of that the animal must do for itself.",
+    "h3": "Time · Can silence be a sensation?",
+    "p-9": "One flash was overdue. The other was still early. For 320 ms of darkness the two histories produced identical steering evidence. Yet asking a copy of the reader “what if a flash came now?” revealed different windows of acceptance. All 738 paired checks at legal times separated the two replies. Some windows also admitted very early flashes.",
+    "p-10": "The timing director would look for a prediction in how the animal responds to a possible future. We supplied the copies and the imaginary flashes. The fly has yet to show that it can do this for itself.",
+    "h3-2": "Skeptic · Which experience belongs to whom?",
+    "p-11": "Two lights taking turns created a food rhythm neither earned alone. Keeping the previous direction sounds like an easy fix. Then we turned the observer. A familiar lamp after a turn and a stranger seen from a still head gave the same 1,201 retinal samples. An observer given the actual turn could separate these two cases.",
+    "p-12": "The skeptic wants to see the animal keep track of a source while its own point of view changes. Even perfect turn information leaves two lights on the same ray ambiguous.",
+    "h3-3": "Agency · Can a pause ask a question?",
+    "p-13": "A walking pillbug approached cover. In a second world we moved shelter to replay the same relative positions regardless of walking. A movie that included a scheduled pause matched all 81 samples of scent, cover and effort. Moving the pause 400 ms earlier exposed the illusion on the next 20 ms sample for all three bugs. Their drive stayed the same across worlds.",
+    "p-14": "Then the bugs curled up. With drive cut for 300 ms, they coasted 11–12 cm toward fixed shelter. Scent improved almost exactly as much as when the rig helped a stationary walker. The agency director wants to see the animal choose when to ask and use its answer. First it needs to know whether its body actually stopped.",
+    "h3-4": "Chair · Does hesitation ever pay?",
+    "p-15": "I expected the pillbug with memory to beat the one with prior evidence disconnected if shelter returned to where the chase began. It won only one of three pairs and spent more energy in all three. In two runs with prior evidence cut, the scent direction flipped 180° without a new pulse. The steering pathway could sense a change that went missing on the way into memory.",
+    "h2-2": "One question for tomorrow",
+    "p-16": "Place two lights on the same line, one nearer. A sideways step separates them against the background. Let a hungry fly take that step or go straight. Sometimes the lights are already easy to distinguish. Compare with a fly given exactly as many sideways steps at shuffled times. If it spends the step when the answer matters, then follows the lamp that earned the rhythm, we would have something worth watching.",
+    "p-17": "First check whether one feasible step separates the lights on the actual retina. This question remains open."
+  }
+}

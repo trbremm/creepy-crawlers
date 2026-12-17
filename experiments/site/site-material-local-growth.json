@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "site-material-local-growth",
+  "routes": [
+    {
+      "path": "material-local/growth.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Where the carry branches"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "outlet": "90",
+    "factor": "1",
+    "bits": "8",
+    "start": "255"
+  },
+  "fields": {
+    "title": "Where the carry branches",
+    "h1": "Where the carry branches",
+    "p": "Start with eight ones. Run with the outlet open, then close it and replay. Watch which sites divide and whether the head can still respond to a blank.",
+    "button": "Run",
+    "button-2": "Step",
+    "button-3": "Reset",
+    "button-4": "Finish",
+    "p-2": "Five slices from sensation to movement. A fork marks a site that crossed its local threshold on the last step. The bars count these events. The branch totals track absolute signal amplitude in model units.",
+    "label": "Material",
+    "option": "Dividing tips",
+    "option-2": "Selective clearing only",
+    "option-3": "Shared branches",
+    "option-4": "Original travelling head",
+    "label-2": "Outlet per step",
+    "label-3": "Where activity leaves",
+    "option-5": "All sites",
+    "option-6": "Outer surface",
+    "option-7": "Core",
+    "option-8": "Sensory face",
+    "option-9": "Motor face",
+    "option-10": "Left",
+    "option-11": "Right",
+    "option-12": "Top",
+    "option-13": "Bottom",
+    "label-4": "Tuning",
+    "option-14": "Fixed threshold",
+    "option-15": "Flexible threshold",
+    "option-16": "Flexible threshold and response rate",
+    "label-5": "Storage per site",
+    "option-17": "Unlimited",
+    "option-18": "1",
+    "option-19": "2",
+    "option-20": "4",
+    "label-6": "Threshold multiplier",
+    "label-7": "Width in bits",
+    "label-8": "Starting number",
+    "button-5": "All ones",
+    "button-6": "Long carry"
+  }
+}

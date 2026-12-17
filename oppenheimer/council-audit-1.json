@@ -1,0 +1,234 @@
+{
+  "results": {
+    "Cajal": {
+      "passed": true,
+      "measured": {
+        "clean": [
+          937,
+          1041,
+          2198
+        ],
+        "invert": [
+          61,
+          165,
+          2198
+        ],
+        "restore_switch": [
+          937,
+          1041,
+          2198
+        ],
+        "restore_emission": [
+          249,
+          353,
+          2198
+        ],
+        "pause": [
+          2,
+          1100,
+          2198
+        ]
+      },
+      "fault_rejected": "clean: got [938, 1041, 2198], expected [937, 1041, 2198]"
+    },
+    "Chomsky": {
+      "passed": true,
+      "measured": {
+        "routes": {
+          "Plain": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Rider": [
+            16,
+            16,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Read gain": [
+            16,
+            16,
+            2,
+            2,
+            2,
+            2
+          ],
+          "Swap mapping": [
+            16,
+            16,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "steering": [
+          [
+            1.029338,
+            -1.053039
+          ],
+          [
+            1.029826,
+            -1.053231
+          ],
+          [
+            1.030346,
+            -1.053547
+          ]
+        ]
+      },
+      "fault_rejected": "Rider: got [16, 16, 2, 1, 1, 1], expected [16, 16, 1, 1, 1, 1]"
+    },
+    "Darwin": {
+      "passed": true,
+      "measured": {
+        "live": [
+          384,
+          384,
+          192,
+          0
+        ],
+        "fixed": [
+          384,
+          384,
+          384,
+          0
+        ],
+        "mismatch": [
+          384,
+          288
+        ]
+      },
+      "fault_rejected": "live: got [384, 384, 192, 1], expected [384, 384, 192, 0]"
+    },
+    "Einstein": {
+      "passed": true,
+      "measured": {
+        "ring1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ring2": [
+          5.204170427930421e-18,
+          6.938893903907228e-18,
+          0.0
+        ],
+        "ring3": [
+          5.204170427930421e-18,
+          1.3877787807814457e-17,
+          0.0
+        ],
+        "drum1": [
+          -0.028601704454575758,
+          -0.05957800255793244,
+          -0.087890625
+        ],
+        "drum5": [
+          0.0006508686614841996,
+          -0.02367077775009166,
+          -0.033203125
+        ],
+        "drum7": [
+          0.009409719629494134,
+          -0.024326759608879894,
+          -0.08203125
+        ]
+      },
+      "fault_rejected": "ring error: got False, expected True"
+    },
+    "Gauss": {
+      "passed": true,
+      "measured": {
+        "11": {
+          "live": 160,
+          "fixed": 160,
+          "swap": 80,
+          "edge": 159
+        },
+        "29": {
+          "live": 160,
+          "fixed": 160,
+          "swap": 80,
+          "edge": 157
+        },
+        "47": {
+          "live": 160,
+          "fixed": 160,
+          "swap": 80,
+          "edge": 157
+        }
+      },
+      "fault_rejected": "11swap: got [80, 81], expected [80, 80]"
+    },
+    "Mendel": {
+      "passed": true,
+      "measured": {
+        "intent": 64,
+        "plain_full": 0,
+        "rider_full": 64,
+        "board_intent": 64,
+        "straight_intent": 16,
+        "general_turns": 64,
+        "general_away": 0,
+        "changed_of_32": {
+          "food.away": 32,
+          "hunter.away": 32,
+          "bud.stride": 0,
+          "copy.distance": 0,
+          "dock.reach": 0,
+          "fire.gain": 0
+        }
+      },
+      "fault_rejected": "wiring: got {'food.away': 32, 'hunter.away': 32, 'bud.stride': 0, 'copy.distance': 0, 'dock.reach': 0, 'fire.gain': 1}, expected {'food.away': 32, 'hunter.away': 32, 'bud.stride': 0, 'copy.distance': 0, 'dock.reach': 0, 'fire.gain': 0}"
+    },
+    "Mozart": {
+      "passed": true,
+      "measured": {
+        "gaps": {
+          "11": 5,
+          "29": 4,
+          "47": 6
+        },
+        "caught": 288,
+        "written": 288
+      },
+      "fault_rejected": "tap controls: got [{11: 5, 29: 4, 47: 6}, 288, 289], expected [{11: 5, 29: 4, 47: 6}, 288, 288]"
+    },
+    "Oppenheimer": {
+      "passed": true,
+      "measured": [
+        241,
+        144,
+        603
+      ],
+      "fault_rejected": "growth: got [242, 144, 603], expected [241, 144, 603]"
+    },
+    "Turing": {
+      "passed": true,
+      "measured": {
+        "Full": [
+          12,
+          0,
+          11,
+          "((((()))))"
+        ],
+        "Freeze close at four": [
+          11,
+          41,
+          52,
+          "(((())))"
+        ]
+      },
+      "fault_rejected": "Freeze close at four: got [11, 41, 51, '(((())))'], expected [11, 41, 52, '(((())))']"
+    }
+  },
+  "failed": [],
+  "dropped_checked": 9
+}

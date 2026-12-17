@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "site-volume-growing",
+  "routes": [
+    {
+      "path": "volume/growing.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "A brain that grows",
+      "blurb": "A part learns while small, then grows new points. Carrying what it learned, only when it learned something, and then practising matches learning anew in a live bug.",
+      "card": "style/cards/volume-growing.svg",
+      "question": "How can a brain grow while it learns?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "growing_data.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "A brain that grows · Creepy crawlers",
+    "p": "Inside a volume · question",
+    "h1": "A brain that grows",
+    "p-2": "A part learns something while it is small, then grows: new points appear between the old ones. What should the new brain keep? Copying each point's learned setting keeps only part of the skill. On isolated parts, replaying what the small self",
+    "label": "Part",
+    "button": "relay",
+    "button-2": "wave invert",
+    "button-3": "seek",
+    "button-4": "number angle",
+    "button-5": "angle",
+    "label-2": "Learned while small",
+    "button-6": "a new skill",
+    "button-7": "nothing new",
+    "label-3": "Life stage",
+    "button-8": "small (½x)",
+    "button-9": "grown (1x)",
+    "button-10": "grown (2x)",
+    "button-11": "pruned (1x → ½x)",
+    "label-4": "It carries",
+    "p-3": "Then switch to",
+    "summary": "What a growing brain keeps, plainly",
+    "p-4": "Skill kept: 1 means as good as learning at the new size, 0 the genome alone, below 0 worse than the genome. Medians over 15 lineages; the two numbers are lineages 0-2 and 3 fresh ones per part. Write-up with the rules for a growing brain and the next tests:"
+  }
+}

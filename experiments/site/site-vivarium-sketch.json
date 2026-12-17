@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "site-vivarium-sketch",
+  "routes": [
+    {
+      "path": "vivarium/sketch.html",
+      "rank": "sub",
+      "parent": "vivarium/",
+      "title": "Vivarium sketch"
+    }
+  ],
+  "scripts": [
+    "../style/pyro.js",
+    "../style/vivarium.js",
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js"
+  ],
+  "initial": {
+    "post": "5"
+  },
+  "fields": {
+    "title": "Vivarium sketch: a small world of chunks, ramps and cliffs",
+    "label": "Post",
+    "button": "Pull",
+    "button-2": "Release"
+  }
+}

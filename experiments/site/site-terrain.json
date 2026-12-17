@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "site-terrain",
+  "routes": [
+    {
+      "path": "terrain/",
+      "level": "archive",
+      "rank": "card",
+      "title": "Terrain arena",
+      "blurb": "A valley with a river and bridges; an eye made of shelf parts keeps bugs out of the water.",
+      "card": "style/cards/terrain.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "../arena/parts.js",
+    "../arena/arena.js",
+    "adders.js",
+    "terrain.js",
+    "results.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Terrain arena",
+    "h1": "Terrain arena",
+    "p": "The",
+    "button": "Pause",
+    "button-2": "1×",
+    "button-3": "4×",
+    "button-4": "16×",
+    "button-5": "Max",
+    "button-6": "Finish season",
+    "label": "Danger eye",
+    "option": "evolves (a quarter start with it)",
+    "option-2": "every bug has it",
+    "option-3": "nobody has it",
+    "label-2": "Bugs",
+    "option-4": "12",
+    "option-5": "24",
+    "button-7": "New run",
+    "h3": "Each season",
+    "h2": "The danger eye: a board of shelf parts",
+    "p-2": "Every box is a frozen part off the shelf; nothing new is trained. The danger ring is a second copy of the bearing part the food eye already uses, fed with what is near: the water's edge within 4 m. Its arrow is turned round by a",
+    "h2-2": "What it did (headless, same code)",
+    "h2-3": "How it works"
+  }
+}

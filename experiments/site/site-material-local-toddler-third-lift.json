@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "site-material-local-toddler-third-lift",
+  "routes": [
+    {
+      "path": "material-local/toddler_third_lift.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "The third lift"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js"
+  ],
+  "initial": {
+    "range": "440"
+  },
+  "fields": {
+    "title": "The third lift",
+    "h1": "The third lift",
+    "p": "Simulated toddler · Moving arm in amber · Joint landmarks viewed from the front",
+    "option": "6741 · 3° · Recovery",
+    "option-2": "6741 · 4° · Fall",
+    "option-3": "6743 · 3° · Hand stays down",
+    "option-4": "6747 · 3° · High lift, fall",
+    "button": "Play at half speed",
+    "button-2": "Third lift",
+    "p-2": "First compare the two runs of seed 6741. Changing the second shoulder offset from 4° to 3° lets the third lift succeed. Then compare seeds at 8.40 s. Watch the right knee load as the left hand prepares to rise. Brief losses between 20 ms frames can be invisible here."
+  }
+}

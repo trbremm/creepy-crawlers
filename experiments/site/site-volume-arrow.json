@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "site-volume-arrow",
+  "routes": [
+    {
+      "path": "volume/arrow.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "Where in a volume does a moment of the past live?",
+      "blurb": "Send a pulse into one end and watch it travel. Switch to input everywhere and see which moments each slice can still recall.",
+      "card": "style/cards/volume-arrow.svg",
+      "question": "Is a volume's memory a length along a time axis?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "slices": "4"
+  },
+  "fields": {
+    "title": "Where in a volume does a moment of the past live? · Creepy crawlers",
+    "p": "Inside a volume · 1,000 points, each listening to its 12 nearest neighbours",
+    "h1": "Where in a volume does a moment of the past live?",
+    "p-2": "A volume forgets after about eight ticks, however you tune it, and making its points slower does not help. But cut the same points into slices, let the input arrive at the first slice only, and the past spreads out along the cut: each slice ends up holding a different moment, and the volume remembers half again as far back.",
+    "label": "Slices",
+    "label-2": "Links between slices",
+    "button": "forward only",
+    "button-2": "both ways",
+    "label-3": "Where the input arrives",
+    "button-3": "first slice",
+    "button-4": "every slice",
+    "label-4": "Input",
+    "button-5": "a random bit a tick",
+    "button-6": "one pulse, then silence",
+    "button-7": "Pulse again",
+    "label-5": "Time",
+    "button-8": "slow",
+    "button-9": "fast",
+    "button-10": "Pause",
+    "p-3": "You look down on the cloud. The faint threads are the slice boundaries; darker dots are more excited. The bars underneath show, for each slice,",
+    "p-4": "Try",
+    "summary": "What we found",
+    "p-5": "Try one pulse, then switch from the first slice to every slice. Watch when the far end responds. In a separate test with two streams, the extra reach for a steady stream did not reliably help a rare pulse.",
+    "p-6": "Try switching from the first slice to every slice. In a separate rolling test, a ball had to act on a flash 22 ticks old. Feeding one end gave 402 correct first rolls out of 576. Feeding every slice gave 318. This early result covers three brain seeds.",
+    "p-7": "Write-ups:"
+  }
+}

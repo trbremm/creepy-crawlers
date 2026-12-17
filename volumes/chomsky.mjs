@@ -36,11 +36,23 @@ export function develop(board,saved) {
       }
     for (const [index,f] of contacts)
       memory.weights[index].forEach((w,k)=>{packet[k]+=w*f/total;});
-    const loads=motor.pulse(drive,packet,outputs).map(v=>v/(mesh.damping*mesh.axial**2));
+    const loads=motor.pulse(drive,cut.muteMotor ? packet.map(()=>0) : packet,outputs).map(v=>v/(mesh.damping*mesh.axial**2));
     const action=motors.reduce((a,b)=>loads[a]>=loads[b]?a:b);
-    return {action,loads,contacts,total};
+    return {action,loads,contacts,total,held,heard};
   }
   return {
+    // Three pen banks. A nonzero pulse latches its bank for this scene.
+    illustrate(cells,cut={}) {
+      const plan=[0,0,0];
+      for (const [state,token] of cells) {
+        const bank=token%3;
+        if (!plan[bank]) plan[bank]=decide(encode(state,cut),token,cut).action;
+      }
+      return plan;
+    },
+    probe(state,token,cut={}) {
+      return decide(encode(state,cut),token,cut);
+    },
     respond(state,token) {
       return decide(encode(state,{}),token).action;
     },

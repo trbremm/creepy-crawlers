@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "site-bolt-duet",
+  "routes": [
+    {
+      "path": "bolt/duet.html",
+      "rank": "sub",
+      "parent": "bolt/",
+      "title": "Two shells"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../arena/parts.js",
+    "../style/effortcell_parts.js",
+    "../style/effortcell.js",
+    "twin.js",
+    "taps.js",
+    "duet-view.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Two shells · BOLT and SPRK+",
+    "h1": "Two shells, one floor",
+    "p": "Can BOLT and SPRK+ find each other by knocking? Each hears a rhythm and a strength. Neither knows where the other is.",
+    "button": "Pause",
+    "button-2": "Replay",
+    "button-3": "New starts",
+    "option": "1×",
+    "option-2": "4×",
+    "option-3": "8×",
+    "option-4": "16×",
+    "label": "Rhythm",
+    "option-5": "Hold still for two readings",
+    "option-6": "Trade after each move",
+    "label-2": "Transmission",
+    "option-7": "Fades with distance",
+    "option-8": "Uneven · loud patches",
+    "option-9": "Equal strength everywhere",
+    "option-10": "Silent floor",
+    "label-3": "First caller",
+    "option-11": "BOLT",
+    "option-12": "SPRK+",
+    "h2": "BOLT",
+    "h2-2": "SPRK+",
+    "button-4": "Try the false meeting",
+    "summary": "How the game works",
+    "p-2": "A quick pair of knocks invites a step. In the first rhythm the caller stays still and repeats the pair four seconds later. The listener compares the two strengths, keeps its heading if it got warmer, turns 120° otherwise, then calls back. The faster rhythm lets both move between readings.",
+    "p-3": "A strong signal prompts a long pair to end the exchange. The balls can be fooled. The observer counts a meeting only when both stop exchanging calls within 20 cm. The run ends after 48 probes or five simulated minutes.",
+    "p-4": "Both use the same rolling twin and the existing tap detector. The controller knows its own pose. Idealized knocks travel at 4 m/s in this simulated material. The rhythm, threshold, step and turn rules are handwritten. Real shells producing and sensing knocks, model differences, self-vibration and noisy floors remain open experiments. Total energy adds 0.38 W per ball to modeled drive energy. Knocks have no energy cost in this model. The toy sends no hardware commands."
+  }
+}

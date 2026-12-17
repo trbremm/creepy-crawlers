@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "site-ouroboros",
+  "routes": [
+    {
+      "path": "ouroboros/",
+      "level": "parts",
+      "rank": "card",
+      "title": "Can a creature learn to notice?",
+      "blurb": "Grow a tiny observer. Let it follow two trails and discover when it needs to remember the difference.",
+      "card": "style/cards/ouroboros.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Can a creature learn to notice? · Ouroboros",
+    "p": "Ouroboros · live observatory",
+    "h1": "Can a creature learn to notice?",
+    "p-2": "Two trails end in silence. Try the same step after each. If only one answers, the creature needs a way to tell its pasts apart.",
+    "button": "Run",
+    "button-2": "Step",
+    "button-3": "Reset",
+    "button-4": "Replay",
+    "h2": "Choose a world",
+    "h2-2": "What needs remembering?",
+    "h2-3": "Try the copy",
+    "button-5": "Send 0",
+    "button-6": "Send 1",
+    "button-7": "Clear trail",
+    "label": "Test against",
+    "button-8": "Investigate this world",
+    "summary": "From the shelf to the genome",
+    "p-3": "Start with 0, 1 and",
+    "p-4": "The investigator supplies resets, search, questions and the clock. Each ~ reads a cell one tick ago, starting at zero. The input is x.",
+    "summary-2": "Unfold into individual choices"
+  }
+}

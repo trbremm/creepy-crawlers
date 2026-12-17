@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "site-colony-questions",
+  "routes": [
+    {
+      "path": "colony/questions.html",
+      "level": "parts",
+      "rank": "card",
+      "title": "Which question comes next?",
+      "blurb": "The beetle can test a neighbour. Hide the evidence, change the answer or pass its way of asking to a fresh colony.",
+      "card": "style/cards/questions.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "colony.js",
+    "inquiry.js",
+    "questions.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "budget": "32",
+    "price": "1"
+  },
+  "fields": {
+    "title": "Which question comes next? · Creepy crawlers",
+    "p": "Colony observatory II ·",
+    "h1": "Which question comes next?",
+    "p-2": "A neighbour says one when it hears zero. Will it always say one? Try",
+    "button": "Pick a question",
+    "button-2": "Try 000",
+    "label": "View",
+    "option": "Experimenter",
+    "option-2": "Creature",
+    "option-3": "Observer",
+    "button-3": "Start over",
+    "label-2": "Your pick",
+    "summary": "Field notes",
+    "h2": "Change the world",
+    "p-3": "Switch to Observer to see or change the hidden neighbour.",
+    "label-3": "Neighbour",
+    "option-4": "Always one",
+    "option-5": "Flipper",
+    "option-6": "Echo",
+    "option-7": "Always zero",
+    "option-8": "Absent",
+    "button-4": "New stranger",
+    "label-4": "Allow",
+    "option-9": "All eight questions",
+    "option-10": "Only hidden outcomes",
+    "option-11": "Only matching pairs",
+    "option-12": "Only unequal pairs",
+    "label-5": "Budget",
+    "label-6": "Price per trial",
+    "button-5": "Switch task and clear notes",
+    "h2-2": "Borrow a method",
+    "p-4": "Invite a specialist. Its colony charges one unit per possible question it checks. Cut the line to use the local beetle again.",
+    "button-6": "Invite specialist",
+    "button-7": "Disconnect",
+    "button-8": "Save genome",
+    "button-9": "Grow fresh colony",
+    "button-10": "Hatch a novice",
+    "p-5": "A novice tries any new wire. Allow only hidden outcomes and let it spend one trial. Watch its rule change, then save it and grow a new colony.",
+    "summary-2": "How to fool the beetle",
+    "p-6": "Start over. In Observer, choose Flipper and try 000. Switch the same neighbour to Always zero. Pick a question and try it. Now retest 000. What changed?",
+    "p-7": "The four possibilities below the beetles assume a steady neighbour. Read each pair as its replies to zero and one. A new reply can replace the old one for that same input. A hidden outcome can reveal a reply without testing whether it helps.",
+    "p-8": "The selector runs a gate tree. We supply the possible questions, the bookkeeping, the verdict and the choice between ties. A copy takes the tree alone into a new colony."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-volume-router",
+  "routes": [
+    {
+      "path": "volume/router.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "A tree that routes",
+      "blurb": "Signals choose their way down a curved tree.",
+      "card": "style/cards/volume-router.svg",
+      "question": "Can a curved tree route signals?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "router_replay.js",
+    "router_school_replay.js",
+    "router_direction_replay.js",
+    "router_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Downward tree router · creepy crawlers",
+    "h1": "Downward tree router",
+    "label": "Router",
+    "option": "Half-length sockets",
+    "option-2": "Trained",
+    "option-3": "Hand-built",
+    "label-2": "From",
+    "option-4": "Blank",
+    "label-3": "To",
+    "button": "Restart",
+    "button-2": "Next tick",
+    "p": "The root sends a signal down the tree. Each node uses its address bit to select an output socket. The hand-built router listens to the nearest socket in the preceding phase. The trained router learns a gate and a distance filter shared across the tree.",
+    "p-2": "Choose a router and an address, then step through recorded Python runs. Start from another address to see its old activity clear. The ring marks the requested leaf. Heavy lines mark active receivers and connect them to their strongest input.",
+    "p-3": "All three curved models trained at eight leaves and routed every fresh address and tested live change at 8, 32, and 128 leaves, at ½×, 1×, 2× and 3× emitter density. At 128 leaves that is 1,536 fresh trials and 6,144 changes. The trained flat models reached zero exact addresses at 128 leaves.",
+    "p-4": "Both routers use geometric output sockets and phase labels. The hand-built curved baseline passed all 48,768 ordered address changes at 128 leaves. The trained router’s large-tree check used four changes per address and varied the unused address bits independently.",
+    "p-5": "A second training run varied the socket positions. Its three curved models remained exact when sockets reached only 75% of the way to each child. Removing phase labels after training also worked at full and 75% reach in new 128-leaf placements. Training without the labels at shorter reaches fell short of the three-seed target.",
+    "p-6": "At half reach without phase labels, a competing socket was at least as close as the intended one in 458 of 1,524 receiver checks. With phase labels, the intended sockets stayed separate. Widening the filter recovered all 2,304 fresh addresses and 9,216 tested changes at half reach with the labels present.",
+    "p-7": "The half-length replay compares two curved trees with phase labels removed. An oriented pair of points lets each directional socket send along its branch. The radial socket sends equally in every direction. With a 25° or 40° emission half-angle, each directional arm got all 4,608 fresh routes and 18,432 live changes right at 128 leaves. The 15° cone missed some intended receivers."
+  }
+}

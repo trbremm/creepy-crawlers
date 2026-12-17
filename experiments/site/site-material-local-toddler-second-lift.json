@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "site-material-local-toddler-second-lift",
+  "routes": [
+    {
+      "path": "material-local/toddler_second_lift.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Left hand, then right"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js"
+  ],
+  "initial": {
+    "range": "240"
+  },
+  "fields": {
+    "title": "Left hand, then right",
+    "h1": "Left hand, then right",
+    "p": "Simulated toddler · Moving arm in amber · Joint landmarks viewed from the front",
+    "option": "6683 · Shoulder offset",
+    "option-2": "6683 · No offset",
+    "option-3": "6681 · Brief knee unloading",
+    "button": "Play at half speed",
+    "button-2": "Second lift",
+    "p-2": "Compare the right hand at 4.80 s. Without the shoulder offset the hand rises higher, but the body tips. Seed 6681 settles after a brief knee unloading at 4.408 s, too short to see at this replay sampling rate."
+  }
+}

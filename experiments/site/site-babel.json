@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "site-babel",
+  "routes": [
+    {
+      "path": "babel/",
+      "level": "parts",
+      "rank": "card",
+      "title": "The first word",
+      "blurb": "Two creatures share one bit. Swap scouts and try to repair their first misunderstanding.",
+      "card": "style/cards/babel.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "draws.js",
+    "bench.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "price": "0",
+    "hurt": "0"
+  },
+  "fields": {
+    "title": "The first word · Babel",
+    "p": "Babel · the observatory ·",
+    "h1": "The first word",
+    "p-2": "Only the scout sees which seed has opened. One pulse crosses the thread. Can the keeper learn which door to lift?",
+    "button": "Watch them learn",
+    "button-2": "One change",
+    "button-3": "New pair",
+    "h2": "Touch the thread",
+    "p-3": "Try a reversal once both doors work. Leave the creatures frozen or press play to let them adjust.",
+    "button-4": "Change seed",
+    "button-5": "Reverse",
+    "button-6": "Cut",
+    "button-7": "Restore wire",
+    "label": "Replace the pulse",
+    "option": "As sent",
+    "option-2": "0",
+    "option-3": "1",
+    "label-2": "Price of a bright pulse",
+    "p-4": "A correct door earns one. Learning compares total return across both seeds. Delay tests all four histories. Cut leaves only silence, read as zero.",
+    "h2-2": "Across the valley",
+    "p-5": "Grow two pairs apart. Bring the second scout to the first keeper. A translator can try one example with seed 0.",
+    "button-8": "Grow apart",
+    "button-9": "Swap scouts",
+    "button-10": "Fit translator",
+    "label-3": "Who sends?",
+    "option-4": "One scout",
+    "option-5": "Three scouts voting",
+    "option-6": "Three cells inside one body",
+    "label-4": "Reversed voters",
+    "summary": "Language genome",
+    "button-11": "Keep this scout",
+    "button-12": "Grow saved scout",
+    "summary-2": "Laboratory · who changes after a miss?",
+    "p-6": "Try one encounter at a time. On a miss each creature tosses its own coin to decide whether to flip the entry it just used. What if both always change?",
+    "button-13": "Begin silent",
+    "button-14": "One encounter",
+    "p-7": "Uses door feedback only. Begin silent clears the wire and the price. The main play button resumes selection on both seeds.",
+    "summary-3": "Laboratory · the lost prefix",
+    "p-8": "The first winning search result used these pulse pairs. They were 00, 01 and 10. Reset the memory just before the second pulse. Which two worlds look alike?",
+    "label-5": "World",
+    "option-7": "0",
+    "option-8": "1",
+    "option-9": "2",
+    "p-9": "In 512 runs, requiring immediate improvement stranded all 128 double-constant starts. Accepting ties freed all 128. Try the same proposals.",
+    "button-15": "Replay the first start"
+  }
+}

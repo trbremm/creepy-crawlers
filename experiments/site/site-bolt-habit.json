@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "site-bolt-habit",
+  "routes": [
+    {
+      "path": "bolt/habit.html",
+      "rank": "sub",
+      "parent": "bolt/",
+      "title": "A change underfoot"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "habit-runs.js"
+  ],
+  "initial": {
+    "step": "11"
+  },
+  "fields": {
+    "title": "BOLT · A change underfoot",
+    "h1": "A change underfoot",
+    "p": "BOLT has mapped a thumper. Each time it heads back, it chooses which end leads. Only you can see when the floor changes. Can the ball recognize a familiar surface by how much effort it takes to move?",
+    "label": "Thumper position (m)",
+    "label-2": "Sensor seed block",
+    "option": "701",
+    "option-2": "801",
+    "option-3": "901",
+    "label-3": "Floor sequence",
+    "option-4": "Firm → slick → firm",
+    "option-5": "Always firm",
+    "button": "←",
+    "button-2": "→",
+    "summary": "What each trip measures",
+    "p-2": "Bars start at zero. Higher bars mean more supply energy. The dark line uses the same simulated floor and sensor seed with the preference frozen after eight trips. Both begin with a trained choice, then try the other end. The ball starts from the same pose on every trip.",
+    "p-3": "The ear integrates changes in phase to estimate progress. The frozen visual circuit senses changes in motor power. Its score sums squared responses. The learner compares supply joules per metre of heard progress with experience. A surprising cost can prompt another test or recall an earlier pair of experiences. The thresholds are handwritten. The floor label and endpoint error are only for evaluation."
+  }
+}

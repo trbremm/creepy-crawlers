@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "site-autobrain-chain",
+  "routes": [
+    {
+      "path": "autobrain/chain.html",
+      "level": "parts",
+      "rank": "card",
+      "title": "The body read backwards",
+      "blurb": "Say what moves what in a body and the brain grows as that chain turned round. The fly comes back and flies; five others mostly do not.",
+      "card": "style/cards/autobrain-chain.svg",
+      "question": "Which new word lets a genome say the most?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "chain-data.js",
+    "chain.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "The body read backwards · Creepy crawlers",
+    "p": "Parts · a comparison and one flight, nothing trained",
+    "h1": "The body read backwards",
+    "p-2": "A genome used to say what an animal senses, what it can do and what it wants to reach. We added two words. One says what moves what in the body: the wings turn the body, turning tilts it, tilt makes it drift. The other says a state to keep, such as level. A brain plan then grows by reading that chain backwards, one line per link. Pick an animal, then cut a link.",
+    "label": "Animal",
+    "label-2": "Read as",
+    "button": "a chain",
+    "button-2": "no chain",
+    "button-3": "Mend all links",
+    "summary": "What came out",
+    "p-3": "The other five animals mostly decide, remember, take turns or probe the world by moving. A chain of corrections does not say those, and there it grows many lines no animal has. Order got a small rule here (one line); memory and sensing by moving are still without words.",
+    "p-4": "Run it:"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "site-workflow",
+  "routes": [
+    {
+      "path": "workflow/",
+      "level": "method",
+      "rank": "card",
+      "title": "Does the workflow follow its own rules?",
+      "blurb": "Agents as the points of a volume: rules hold where they sit at the act, and every agent now reads everything.",
+      "card": "style/cards/workflow.svg",
+      "question": "Is the workflow a summing part?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "pr": "0"
+  },
+  "fields": {
+    "title": "Does the workflow follow its own rules? · Creepy crawlers",
+    "p": "Method",
+    "h1": "Does the workflow follow its own rules?",
+    "p-2": "Only where a rule is wired to the moment it guards. Treating the agents as the points of a volume and the shared files as its links, the project's own finding,",
+    "h2": "What we found",
+    "h2-2": "Try it",
+    "p-3": "Drag through the pull requests merged since 12-12 evening. Each dot is an open item an agent was asked to read at the start of that session (the summed list). The lit dots are the ones whose named files sit next to what that pull request changed: the local list a bounded workflow would show. Switch the view to see what each agent would read. The counts are measured; which dot is lit is only placement.",
+    "h2-3": "Why this reading of the principles",
+    "p-4": "A part that sums over its neighbours works only at the density it was schooled at (finding 11); a part that averages keeps working as points are added. In the workflow the points are agents and the links are the files they read and write. Every new rule, lesson, debt item and lead is added to what every agent reads: a sum. LESSONS.md already does the opposite for lessons (an 80-line cap, and each lesson fires only on the files it guards). The question was whether the rest of the workflow behaves like a summing part, and whether rules wired locally hold better.",
+    "p-5": "They do, and the measure that separates them is not CI. The log-name rule held at 97% before any check existed, because the tool everyone uses writes the name. The lesson rule held at 86% where the tool pasted the lessons into the entry and 22% where it did not.",
+    "h2-4": "What it suggests (proposals, not yet rules)",
+    "h2-5": "Many writers, one journal",
+    "p-6": "Every thread adds its journal line at the top of the day, so the journal was the place where work collided. Replaying all 259 merges of main into a work branch since 12-12: 70 conflicted, and 65 of those were only the journal (62), the lessons file (8) or a generated list (4). These were two people adding lines next to each other, not two people disagreeing.",
+    "p-7": "The fix asks no one to change a habit. Git now merges those files by keeping both sides",
+    "p-8": "lines (a",
+    "p-9": "Not done yet: one file per journal line, assembled like the lab log. That would also let a log entry carry its own journal line, so the journal would get written at the moment of the result.",
+    "h2-6": "A research run that says its question back",
+    "p-10": "The owner starts an investigation with one line,",
+    "p-11": "Two fresh readers got the result of 23 past investigations with the owner",
+    "p-12": "s question removed and wrote the question back. A third marked which parts of the real question they had recovered.",
+    "p-13": "The wish comes back and its conditions do not. It is the same shape as the",
+    "p-14": "The proposed procedure (",
+    "p-15": "Log:",
+    "p-16": "A rival line (Codex) asks what agents should",
+    "p-17": "Log:",
+    "label": "PR"
+  }
+}

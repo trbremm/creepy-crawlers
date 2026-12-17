@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "site-colony",
+  "routes": [
+    {
+      "path": "colony/",
+      "level": "parts",
+      "rank": "card",
+      "title": "Who can turn a bit over?",
+      "blurb": "Two beetles disagree. Offer them a translator, cut the bond or grow the whole colony from a single tree.",
+      "card": "style/cards/colony.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "colony.js",
+    "view.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "price": "1"
+  },
+  "fields": {
+    "title": "Who can turn a bit over? · Creepy crawlers",
+    "p": "Colony observatory ·",
+    "h1": "Who can turn a bit over?",
+    "p-2": "A lights up when two bits differ. B needs to hear when they agree. Add a neighbour and watch the empty socket ask for help.",
+    "button": "Pause",
+    "button-2": "Step",
+    "h2": "Invite a neighbour",
+    "option": "Flipper · 10",
+    "option-2": "False offer · 11",
+    "option-3": "Echo · 01",
+    "option-4": "Twin flipper · 10",
+    "option-5": "Handmade helper · 10",
+    "button-3": "Add",
+    "button-4": "Cut bond",
+    "button-5": "Ask again",
+    "button-6": "Messages on",
+    "label": "Price per message",
+    "h2-2": "Look inside",
+    "label-2": "View",
+    "summary": "Last exchange",
+    "h2-3": "Grow a copy",
+    "p-3": "Compile a bond, remove its neighbours, then regrow the saved tree. Try the copy as one neighbour in a larger colony.",
+    "button-7": "Compile",
+    "button-8": "Regrow",
+    "button-9": "Expand",
+    "button-10": "Join larger colony",
+    "button-11": "Start over"
+  }
+}

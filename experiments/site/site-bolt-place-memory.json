@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "site-bolt-place-memory",
+  "routes": [
+    {
+      "path": "bolt/place-memory.html",
+      "rank": "sub",
+      "parent": "bolt/",
+      "title": "Place memory"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../arena/parts.js",
+    "../style/effortcell_parts.js",
+    "../style/effortcell.js",
+    "twin.js",
+    "place-memory.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "BOLT · Place memory",
+    "h1": "On-demand place memory",
+    "p": "Visit a patch twice, then change its grip and visit again. BOLT repeats the same push. The forecast circuit can ask how far that push went here before. The observer records the new distance after the push.",
+    "label": "Patch",
+    "label-2": "Forecast",
+    "option": "Ask for recent visits",
+    "option-2": "Ask for all visits",
+    "option-3": "Make no request",
+    "option-4": "Ask the paired patch",
+    "button": "Visit patch",
+    "button-2": "Change patch grip",
+    "p-2": "No visits yet.",
+    "p-3": "Orange ring shows the first forecast, green ring shows the revision from sensed motion and weaker recall, and the blue dot shows where the ball went."
+  }
+}

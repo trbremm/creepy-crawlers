@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "site-volume-bodies",
+  "routes": [
+    {
+      "path": "volume/bodies.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "Five little nervous systems",
+      "blurb": "Tap a swimmer, move a lamp or feed a worm. Watch the grown cells answer.",
+      "card": "style/cards/volume-bodies.svg",
+      "question": "Can a single seed grow a circuit that steers a body?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "body-kernel.js",
+    "bodies.js",
+    "body-view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Five little nervous systems · Creepy Crawlers",
+    "h1": "Five little nervous systems",
+    "button": "Lift",
+    "button-2": "Pause",
+    "button-3": "Step",
+    "button-4": "Regrow",
+    "h2": "Try this",
+    "h2-2": "Inside the strip",
+    "p": "One seed buds a row of sensing cells. Each grows a motor daughter. The lower drawing shows the active wiring. Larger dots carry stronger signals.",
+    "p-2": "The growth rules and connection strengths were set by hand. The cells compute each movement as you play. These are simplified bodies inspired by real creatures."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "site-material-local-join",
+  "routes": [
+    {
+      "path": "material-local/join.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Sixteen numbers · Creepy Crawlers"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Sixteen numbers · Creepy Crawlers",
+    "h1": "Sixteen numbers between us",
+    "p": "Two tiny models learned the same game separately. Give each animal a direction, then ask the first model for one animal’s direction. Its partner gets only a signal of sixteen numbers.",
+    "label": "Ant",
+    "label-2": "Moth",
+    "label-3": "Ask about",
+    "option": "ant",
+    "option-2": "moth",
+    "label-4": "Models",
+    "option-3": "1 → 2",
+    "option-4": "2 → 3",
+    "option-5": "3 → 1",
+    "button": "Straight wire",
+    "button-2": "Align the axes",
+    "button-3": "Disconnect"
+  }
+}

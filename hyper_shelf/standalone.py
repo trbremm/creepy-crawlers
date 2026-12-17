@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs/material-local"
+PAGES = {}
 LOCAL = ROOT / "spawn/local"
 
 
@@ -34,11 +34,10 @@ function materialGain() {return document.getElementById('returnBend').checked ? 
 
 
 def save(name, page):
-    home = re.search(r'<style id="cc-home-style">.*?</style>\s*<a class="cc-home".*?</a>',
-                     read(ROOT/'docs/volume/genome.html'), re.S)[0]
-    if 'class="cc-home"' in page:
-        home = ''
-    nav = home + '<a href="../journal/index.html#material-4" style="display:inline-block;margin:10px;color:inherit">Material toys</a>'
+    if '../style/site.js' not in page:
+        shell = '<link rel="stylesheet" href="../style/site.css">\n<script src="../style/site.js" defer></script>\n'
+        page = page.replace('</head>', shell+'</head>', 1) if '</head>' in page else shell+page
+    nav = '<a href="../journal/index.html#material-4" style="display:inline-block;margin:10px;color:inherit">Material toys</a>'
     body = re.search(r'<body[^>]*>', page)
     if body:
         page = replace(page, body[0], body[0] + nav)
@@ -48,7 +47,7 @@ def save(name, page):
     if pin:
         script = f'<script src="../style/pin.js" data-pin="{pin}"></script>'
         page = replace(page, '</html>', script+'</html>') if '</html>' in page else page+script
-    (OUT / (name+'.html')).write_text(page, encoding='utf-8', newline='\n')
+    PAGES[f"material-local/{name}.html"] = page
 
 
 def bundle(folder):
@@ -183,7 +182,13 @@ canvas{position:sticky;top:0;background:#101d27;z-index:1;max-height:52vh;object
 
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True)
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from pandora.ship import write_pages, ship
+    if "--recapture-archives" not in sys.argv:
+        ship()
+        sys.exit(0)
     live()
     arms()
     receivers()
+    write_pages(PAGES)

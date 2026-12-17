@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "site-index",
+  "routes": [
+    {
+      "path": "",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Creepy crawlers: small rules, living shapes"
+    }
+  ],
+  "scripts": [
+    "style/pyro.js",
+    "style/hero.js",
+    "style/site.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Creepy crawlers: small rules, living shapes",
+    "p": "Volumetric networks · an exploration, not a paper",
+    "h1": "Creepy crawlers",
+    "p-2": "Every brain on this site is built from small learned parts: neurons laid out in space, each listening only to its neighbours, each skill taught alone and then joined to the others. The aim is not to beat big networks. It is to make minds lean enough to look inside.",
+    "figcaption": "A loop of points, one rule each. Click the ring to add a seam; it turns the pulse over. Two seams cancel.",
+    "h3": "Shape does some of the thinking",
+    "p-3": "A loop adds with a carry because it is a loop. A curved tree spreads out without crowding. Learned at 8 bits, the loop still adds at 128.",
+    "h3-2": "A twist is an operation",
+    "p-4": "Turn one join of a trained loop over and it computes something else, with no retraining. Seams were the first surprise; they still are.",
+    "h3-3": "Skills are taught one at a time",
+    "p-5": "A small school teaches one reaction: hungry and near food, want it. The body decides how to reach. Parts that pass go on the shelf and get reused.",
+    "h3-4": "Failures are kept",
+    "p-6": "Every claim says how many runs it rests on, and what broke. Single runs have fooled us before; the journal keeps the misses next to the wins.",
+    "h2": "Creatures",
+    "p-7": "Small animals you can poke. Each one is a stack of tiny skills, learned one at a time.",
+    "h2-2": "Parts",
+    "p-8": "The skills on the shelf. Each was trained alone, then frozen and reused in many bodies.",
+    "h2-3": "Inside a volume",
+    "p-9": "Points in space that only listen to their neighbours. The shape does part of the thinking.",
+    "h2-4": "Method",
+    "p-10": "How we work, what failed, and the notebooks behind every claim.",
+    "summary": "Side paths",
+    "p-11": "Everything, with every command, seed and number, is in the repository:"
+  }
+}

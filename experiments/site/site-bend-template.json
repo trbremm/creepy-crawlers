@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "site-bend-template",
+  "routes": [
+    {
+      "path": "bend/template.html",
+      "rank": "skip",
+      "why": "template"
+    }
+  ],
+  "scripts": [
+    "../style/pyro.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "ns": "12",
+    "sp": "3"
+  },
+  "fields": {
+    "title": "Turning by bending",
+    "h1": "Turning by bending",
+    "p": "Long library bugs used to turn like a tank: a stiff body, the legs on one side striding harder, the tail sliding sideways.\nNow the steer bends the leading joint, and the bend travels down the body as the body walks, so every segment turns where the head turned.\nWalking backwards, the tail leads and the bend travels forwards. Since 9 December the bend is passed on by a small trained cell, a",
+    "h3": "Legs steer, stiff body",
+    "h3-2": "Body bends",
+    "button": "head first",
+    "button-2": "tail first",
+    "button-3": "A",
+    "button-4": "B",
+    "button-5": "C",
+    "button-6": "new world",
+    "p-2": "Both bugs run the same library parts in the same world, from the same start: clock ring, wave chain, seek cell (two eyes at the leading end), cord, a leg cell per leg with its twist join. On the right the legs hear no steer; only the body turns. Replayed against Python (",
+    "h2": "How it works",
+    "p-3": "Hand-written: the odometer, the head gain and the joint servo (bend speed = gap to the target, clipped), like the other port conventions. Trained: the FOLLOW cell (shelf part",
+    "h2-2": "Results",
+    "h2-3": "What failed",
+    "p-4": "Code:"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-dreamwalker",
+  "routes": [
+    {
+      "path": "dreamwalker/",
+      "level": "parts",
+      "rank": "card",
+      "title": "Can darkness ring a bell?",
+      "blurb": "Step inside an alarm. Choose the next lamp and see when the observer asks again.",
+      "card": "style/cards/dreamwalker.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "view.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "time": "2"
+  },
+  "fields": {
+    "title": "Dreamwalker · Can darkness ring a bell?",
+    "p": "Dreamwalker · Inside Ouroboros",
+    "h1": "Can darkness ring a bell?",
+    "p-2": "The lamp has stayed bright for two beats. Try one more light. Then turn it off. Which beat earns another look?",
+    "button": "Play",
+    "button-2": "Back",
+    "button-3": "Step",
+    "button-4": "Rewind",
+    "h2": "Send the next lamp",
+    "p-3": "Choose a guess, then add a light or a dark beat. The trail follows your new path from the selected step.",
+    "label": "My guess",
+    "option": "Just watch",
+    "option-2": "Ring",
+    "option-3": "Quiet",
+    "button-5": "Light",
+    "button-6": "Dark",
+    "h2-2": "Follow a thread",
+    "label-2": "Ask",
+    "option-4": "Why here?",
+    "option-5": "Where is the memory?",
+    "option-6": "What did the host do?",
+    "option-7": "What could disprove it?",
+    "label-3": "Depth",
+    "option-8": "Simply",
+    "option-9": "Mechanism",
+    "option-10": "Evidence",
+    "option-11": "Mathematics",
+    "option-12": "Implementation",
+    "p-4": "Click a trail column to visit it. Rings around beads mark a one. Threads above show the wiring. The lower trail shows executed values."
+  }
+}

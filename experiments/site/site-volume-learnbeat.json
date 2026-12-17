@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "site-volume-learnbeat",
+  "routes": [
+    {
+      "path": "volume/learnbeat.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "A clock that learns your beat",
+      "blurb": "Tap twice. Two rings hear the gap once, move their own contacts, and keep your beat after you stop.",
+      "card": "style/cards/volume-learnbeat.svg",
+      "question": "Can a circuit change its own wiring to learn a rhythm?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "learnbeat_traces.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "speed": "6"
+  },
+  "fields": {
+    "title": "A clock that learns your beat · Creepy crawlers",
+    "p": "Inside a volume · exact replay",
+    "h1": "A clock that learns your beat",
+    "p-2": "Tap twice. The circuit hears the gap once, moves two of its own contacts, and keeps flashing at your beat after you stop.",
+    "button": "Tap (space)",
+    "button-2": "Pause",
+    "button-3": "Step",
+    "label": "Rings",
+    "option": "3 and 4 (beats up to 12)",
+    "option-2": "4 and 5 (up to 20)",
+    "option-3": "5 and 7 (up to 35)",
+    "option-4": "7 and 8 (up to 56)",
+    "label-2": "Learn by",
+    "option-5": "last gap (the circuit)",
+    "option-6": "a vote on each ring",
+    "button-4": "Clear votes",
+    "label-3": "Speed",
+    "p-3": "Heard gap:",
+    "p-4": "Gaps heard:",
+    "p-5": "Tap once, wait, tap again. From then on the lamp flashes every gap you tapped, even after you stop. Tap a new gap and it relearns. A gap longer than the two rings multiplied wraps round. The rings can only tell that many moments apart.",
+    "summary": "How it works",
+    "p-6": "The",
+    "p-7": "The",
+    "p-8": "The learned beat is stored as two contact positions, log2(35) ≈ 5.1 bits, and nothing else. The circuit forgets when you first tapped. It keeps only the gap. Contacts are read only when a spark is at the top, so changing them can never lose or double a spark (",
+    "p-9": "The vote is now a compiled circuit (",
+    "p-10": "9 knocks at 5 beats from 0.25 to 1.2 s, each knock off by about 50 ms like a person's; the trained tap ear (3 seeds) hears them; 20 rhythms per beat and sensor. A tick finer than the hand can keep spreads the votes flat, so the vote finds nothing; a tick about twice the hand's wobble gives it a peak to find. A lost knock doubles the gap, which lands on a different cell, so the vote cannot save the worst sensor."
+  }
+}

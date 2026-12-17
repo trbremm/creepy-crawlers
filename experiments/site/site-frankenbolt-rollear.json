@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-rollear",
+  "routes": [
+    {
+      "path": "frankenbolt/rollear.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Was that me?",
+      "blurb": "Knock on the floor while the ball pushes itself. One ear hears every push as a knock. The other listens across its own push.",
+      "card": "style/cards/frankenbolt-rollear.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "parts.js",
+    "live.js",
+    "../bolt/tapear.js",
+    "../bolt/tapear-weights.js",
+    "whole.js",
+    "rollear-weights.js",
+    "rollear.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "self": "2",
+    "lift": "0"
+  },
+  "fields": {
+    "title": "Was that me? · Frankenbolt",
+    "p": "Frankenbolt · simulated ball",
+    "h1": "Was that me?",
+    "p-2": "The ball listens for knocks with the same sensor its own pushes shake. Knock, push, or do both at once, and see which ear can tell them apart.",
+    "button": "Knock",
+    "button-2": "Push",
+    "button-3": "Both at once",
+    "label": "Own push shakes it",
+    "label-2": "Push also lifts it",
+    "label-3": "New ear",
+    "option": "schooled while rolling",
+    "option-2": "the old ear again",
+    "option-3": "schooled without listening across (failed)",
+    "label-4": "Speed",
+    "option-4": "real time",
+    "option-5": "slow",
+    "button-4": "Pause",
+    "button-5": "New ball",
+    "p-3": "Grey bands are the ball's own pushes. Orange dots are knocks on the floor. A green pulse is a knock heard. A red pulse is something else taken for a knock.",
+    "p-4": "Untick listening across and the new ear hears its pushes too. Raise the lift and start a new ball: it finds the new direction by itself.",
+    "summary": "How it works",
+    "p-5": "Before anything knocks, the ball pushes twice in silence. Whatever those pushes did to its sensor points along one direction. That direction is \"me\". While a push lasts, the new ear is given the sensor with that direction taken out, so a push leaves almost nothing and a knock, which rings across it, stays.",
+    "p-6": "Being told about the push was not enough by itself. Ears schooled with only the motor command learned to stop listening while they pushed. Ears schooled where knocks often came with pushes learned to expect a knock at every push.",
+    "p-7": "The whole animal lives on"
+  }
+}

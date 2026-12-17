@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-hopper",
+  "routes": [
+    {
+      "path": "hopper/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "A peering grasshopper",
+      "blurb": "It sways its head to judge a distance, then loads its jump to match.",
+      "card": "style/cards/hopper.svg",
+      "question": "Can peering judge how far to jump?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "worlds.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "scrub": "0"
+  },
+  "fields": {
+    "title": "A grasshopper that judges a jump by peering",
+    "h1": "A grasshopper that judges a jump by peering",
+    "p": "A six-legged grasshopper lives on a pond of small islands. It walks on the library bug's parts. To reach a leaf on another island it stops at the shore, turns to face the leaf,",
+    "button": "trained parts",
+    "button-2": "parts + ring sway",
+    "button-3": "true distance",
+    "button-4": "no peering (6 m)",
+    "button-5": "1",
+    "button-6": "2",
+    "button-7": "3",
+    "button-8": "real time",
+    "button-9": "slow",
+    "button-10": "3×",
+    "button-11": "pause",
+    "p-2": "These are recorded runs of the Python board (",
+    "h2": "How it judges the distance",
+    "p-3": "A grasshopper's eyes are too close together for stereo, so it moves its head instead. Sway the head 0.6 m to the left and 0.6 m to the right, and a leaf 2 m away seems to swing through about 33°, one 10 m away through about 7°. The swing says the distance. Here every step of that is a part from the shelf, joined at the field port, except one:",
+    "h2-2": "Results",
+    "p-4": "Ten ponds of 90 s per arm (the same ten for every arm). Range parts 1 and 3 stand on eye seeds 1 and 3; part 4 is a second try on eye seed 2. Density is the point density of every trained part on the board at once (eye, delay line, both adders, range cell).",
+    "p-5": "The same board without the trained parts shows where the work is. A one-reading map from parallax to distance, fit by hand to the eye's output, is right to 0.24–0.41 m (median); through the shelf's relay and adder at 1×, without a gain on the eye's output, the signal drowns in the parts' own noise (median error 1.9 m, chance). A wiring gain of 8 on the eye and a sway-locked seam that turns the parallax upright brought it back.",
+    "h2-3": "One ring moves the head and times the eye (13 Dec, a lead)",
+    "p-6": "The sway used to be a hand-written sine, and the rectifying seam was switched by that sine's phase. Now both can come from one shelf relay ring: ten slices closed through a half-turn seam keep time at 23 brain ticks at every density. The ring holds the last half swing of a square wave, so the",
+    "p-7": "The old range cells were taught on the sine, and with the triangle one of them read leaves 0.6–0.9 m too far at 2× and 3×. So the range cell was schooled again on the ring's own sway (3 seeds; seed 2's eye is dead, as before). On 64 fresh ponds per row, the same ponds for both:",
+    "h2-4": "What is still by hand",
+    "p-8": "The physics (catapult, flight, splash) and a small sequencer: stop when the water is 1 m ahead, turn toward the eye's arrow until it is centred, then peer and charge. A \"decide\" school (walk or jump, how long to peer) is the next part to train."
+  }
+}

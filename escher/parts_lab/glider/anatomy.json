@@ -1,0 +1,259 @@
+{
+  "description": "A honey body with four segments, two wings on segment 1, two legs on segment 4, a forked tail, a head and one eye.",
+  "items": [
+    {
+      "count": 1,
+      "traits": [
+        "honey"
+      ],
+      "part": "body",
+      "mount": null
+    },
+    {
+      "count": 4,
+      "traits": [],
+      "part": "segment",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "wing",
+      "mount": 1
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "leg",
+      "mount": 4
+    },
+    {
+      "count": 1,
+      "traits": [
+        "forked"
+      ],
+      "part": "tail",
+      "mount": null
+    },
+    {
+      "count": 1,
+      "traits": [],
+      "part": "head",
+      "mount": null
+    },
+    {
+      "count": 1,
+      "traits": [],
+      "part": "eye",
+      "mount": null
+    }
+  ],
+  "spec": {
+    "body": {
+      "count": 1,
+      "traits": [
+        "honey"
+      ],
+      "mount": null
+    },
+    "segment": {
+      "count": 4,
+      "traits": [],
+      "mount": null
+    },
+    "wing": {
+      "count": 2,
+      "traits": [],
+      "mount": 1
+    },
+    "leg": {
+      "count": 2,
+      "traits": [],
+      "mount": 4
+    },
+    "tail": {
+      "count": 1,
+      "traits": [
+        "forked"
+      ],
+      "mount": null
+    },
+    "head": {
+      "count": 1,
+      "traits": [],
+      "mount": null
+    },
+    "eye": {
+      "count": 1,
+      "traits": [],
+      "mount": null
+    }
+  },
+  "mounts": [
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        32.25,
+        0
+      ],
+      "segment": 1,
+      "layer": 2,
+      "strokes": [
+        52,
+        66
+      ],
+      "visible_delta": 64
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        10.75,
+        0
+      ],
+      "segment": 2,
+      "layer": 2,
+      "strokes": [
+        66,
+        80
+      ],
+      "visible_delta": 130
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        -10.75,
+        0
+      ],
+      "segment": 3,
+      "layer": 2,
+      "strokes": [
+        80,
+        94
+      ],
+      "visible_delta": 141
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        -32.25,
+        0
+      ],
+      "segment": 4,
+      "layer": 2,
+      "strokes": [
+        94,
+        108
+      ],
+      "visible_delta": 123
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -32.25,
+        -11.969999999999999
+      ],
+      "segment": 4,
+      "layer": 1,
+      "strokes": [
+        44,
+        48
+      ],
+      "visible_delta": 20
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -32.25,
+        11.969999999999999
+      ],
+      "segment": 4,
+      "layer": 1,
+      "strokes": [
+        48,
+        52
+      ],
+      "visible_delta": 20
+    },
+    {
+      "part": "wing",
+      "form": "wing",
+      "anchor": [
+        32.25,
+        -9.24
+      ],
+      "segment": 1,
+      "layer": 0,
+      "strokes": [
+        0,
+        19
+      ],
+      "visible_delta": 222
+    },
+    {
+      "part": "wing",
+      "form": "wing",
+      "anchor": [
+        32.25,
+        9.24
+      ],
+      "segment": 1,
+      "layer": 0,
+      "strokes": [
+        19,
+        38
+      ],
+      "visible_delta": 222
+    },
+    {
+      "part": "tail",
+      "form": "fluke",
+      "anchor": [
+        -39.0,
+        0
+      ],
+      "segment": null,
+      "layer": 0,
+      "strokes": [
+        38,
+        44
+      ],
+      "visible_delta": 166
+    },
+    {
+      "part": "head",
+      "form": "skull",
+      "anchor": [
+        53.0,
+        0
+      ],
+      "segment": null,
+      "layer": 3,
+      "strokes": [
+        108,
+        109
+      ],
+      "visible_delta": 154
+    },
+    {
+      "part": "eye",
+      "form": "eye",
+      "anchor": [
+        57.0,
+        0.0
+      ],
+      "segment": null,
+      "layer": 4,
+      "strokes": [
+        109,
+        111
+      ],
+      "visible_delta": 25
+    }
+  ]
+}

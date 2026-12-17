@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "site-toys",
+  "routes": [
+    {
+      "path": "toys/",
+      "level": "method",
+      "rank": "card",
+      "title": "How the toys are fed",
+      "blurb": "Toy brains are compiled from the shelf and rebuilt on every change, so the toys run the current research.",
+      "card": "style/cards/toys.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "How the toys are fed: compiled boards from the shelf",
+    "h1": "How the toys are fed",
+    "p": "The toys should show the research as it is now, not as it was when someone last ran an export script. So a toy's brain is built from the parts shelf by the volume compiler, checked, and written as a small bundle the page runs. When a part on the shelf changes, CI fails until the bundle is rebuilt from it, so a stale toy cannot slip through.",
+    "h2": "What is checked",
+    "h2-2": "Which toys are fed this way",
+    "p-2": "A toy moves over when its board can be written as a wiring file the compiler understands. What the compiler still needs for that (a vision-stack kernel, mixed tick rates, a home for state-dependent routing such as the biped's leg swap) is listed in"
+  }
+}

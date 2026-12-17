@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "site-critters",
+  "routes": [
+    {
+      "path": "critters/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Live critters",
+      "blurb": "A bug built from trained parts. It sees pits and water and steers away. Drop a moth, or pull off a leg.",
+      "card": "style/cards/critters.svg",
+      "shell": "float",
+      "question": "Do parts trained apart make a bug that copes?"
+    }
+  ],
+  "scripts": [
+    "../style/vivarium.js",
+    "../vivarium/world.js",
+    "../vivarium/floors.js",
+    "../vivarium/draw.js",
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "../style/volumes.js",
+    "compiled/twist.js",
+    "compiled/bend.js",
+    "compiled/scanhold.js",
+    "compiled/scanover.js",
+    "../style/effortcell_parts.js",
+    "../style/effortcell.js"
+  ],
+  "initial": {
+    "spd": "1",
+    "size": "12"
+  },
+  "fields": {
+    "title": "Ink critters",
+    "p": "Tap another bug, or use the arrows, to watch it. Zoom with the magnifier buttons, the mouse wheel or a pinch. The target button switches between following the bug and panning: drag to look around. Tap the ground to drop a moth. Tap a foot to pull off a leg (tap again to put it back).",
+    "h2": "1 · Type",
+    "h2-2": "2 · Body",
+    "p-2": "Segments, head first. Tap one to give it more leg pairs (0 to 4, then back to 0).",
+    "summary": "About this critter",
+    "p-3": "Little creatures that taught themselves to walk, and a handful of skills they learned one at a time. Pick a critter, shape its body, then watch its brain get it through a day.",
+    "p-4": "The island floats, and more floors float round it, over it and below it (grown from a seed each world): rope bridges, floating stairs and ramps join them, a bug that steps off a floor drifts down to whatever lies below, and each bug senses only the floor it is on. The arena is an island with water all round. The ground has height: gentle swells, hills, flat-topped rises and hollows, drawn with contour lines. Walking uphill is slower, and a steep bank cannot be climbed; each rise and hollow has one gentle side. Feelers feel a bank that rises ahead, a branch, a log, a pond and the shore. There are no walls and no maze any more: fallen trees, branches and logs lie where they fell, with one tangle of branches and loose twigs that are only drawn. The land changes from place to place without sharp edges: wet ground lies low, round the ponds and by the sea, and the wettest of it is mud that slows a bug down; stones gather in stone fields, big in the middle and small at the edge; grass, bushes and fallen wood stand where things grow. The marks on the ground show which is which (ripples for wet, pebbles for stony, blades for growth) and the soft colour shows warm (orange) and cold (blue). It is warmer where the ground tilts towards the light and on stony ground, cooler where it is wet and near the shore. A cold bug is a slow bug, and only the three small frosty places can freeze one. The dark holes are tunnel mouths: a bug that steps into one walks underground and comes out of its partner. There are more moths than before, and berry bushes whose berries grow back.",
+    "p-5": "An arena of eight bugs of four kinds (two insects, two ants, two centipedes, two caterpillars), each with its own body and its own copy of the brain. They can die: caught by the spider, sliding into an ant-lion pit (the feelers only notice the funnel when close), starving or freezing (60 s fully hungry or fully cold). When you lose the bug you watch, you follow another survivor, of its kind if one is left; tap any bug to watch it. When four or fewer are left, survivors breed: a new bug hatches every 2 s until there are eight again, with its parent's body and look, its parent's remembered places, and skill brains copied from its parent and a partner of its kind, each number nudged by a little noise, so the brains drift by selection over the generations. The mate is the nearest bug of the same kind; it chirps, and after a visit the two walk together for 12 s. Only the bug you watch practises in its head. Each bug has one brain, put together from parts the laptop trained separately, each in its own little world: finding food and dodging (each two mirror halves joined by a link), running from the spider, seeking warmth, following scent trails, hearing the mate chirp, feeling it drum through the feet, and a map of its own that starts empty. Nobody tells a bug where it is, where the walls are, or where the warm spot and the pantry are. It reckons its position from its own steps, and that reckoning drifts a little. Whatever its feelers touch leaves a mark on the map; marks fade in about three minutes. It learns the warm spot by getting there (until then it heads the way the warmth it remembers rises) and the pantry by seeing it or eating there, and it finds its way through its own marks. The way-finding is a small learned rule, not a search: a sheet of cells over the map, every cell running the same rule and talking only to its neighbours, settles until each cell leans towards the goal. While the bug you watch is on such a trip, the sheet is drawn on the ground as small purple arrows, one per cell, each pointing the way that cell would send it, with a ring on the cell it is heading for. The dots burnt into the ground and the Memory card show the map of the bug you watch. This map is hand-built, not trained. A simple rule decides which part steers: spider close → run; something in front → dodge; cold → the warm spot, very hungry → the pantry if it knows one (each by its own map); scent → follow it; fed → go to the mate by ear or by feel, then walk with it for a while, keeping 5 m behind; otherwise → food. Bugs walk with the Pivoter's leg rule, which can spin on the spot. All the while it practises in its head, on imagined copies of its own body: walking, and in turn each skill in that skill's own little practice world. It keeps a change only if it clearly does better on fresh practice runs, never strays far from what it was taught (at most 12% change), and stops once practice no longer finds anything better. The world is busy, as real ones are: gusts of wind push it about, moth look-alikes flutter past, leaves blow against its feelers, another cricket chirps to its own rhythm, stray scents lead nowhere, warm and cool puffs drift by, and rain drops thump the ground.",
+    "summary-2": "How it works (the nerdy bit)"
+  }
+}

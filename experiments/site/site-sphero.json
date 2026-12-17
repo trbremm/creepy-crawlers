@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "site-sphero",
+  "routes": [
+    {
+      "path": "sphero/index.html",
+      "rank": "skip",
+      "why": "redirect"
+    },
+    {
+      "path": "sphero/",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Sphero twin · Creepy Crawlers"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "../style/pin.js",
+    "view.mjs"
+  ],
+  "initial": {
+    "speed": "0.62",
+    "angle": "0",
+    "bounce": "0.48",
+    "time": "0"
+  },
+  "fields": {
+    "title": "Sphero twin · Creepy Crawlers",
+    "h1": "Sphero twin",
+    "p": "A rolling beetle for testing motor commands, contact, and the signals a controller can learn from.",
+    "p-2": "Enable JavaScript to run the simulator.",
+    "h2": "Impact trial",
+    "button": "Run trials again",
+    "p-3": "Pressure changes drag under the rolling ball. The three simulations use separate floors. Hardware recordings bypass them.",
+    "button-2": "Still",
+    "button-3": "Approaching",
+    "button-4": "Receding",
+    "label": "Drive speed",
+    "label-2": "Launch angle",
+    "label-3": "Restitution",
+    "button-5": "Play",
+    "button-6": "Reset time",
+    "button-7": "Export trials",
+    "label-4": "Time",
+    "h2-2": "First target impact",
+    "p-4": "Targets run at 0.24 m/s. The chart shows sampled acceleration. The table and export include simulator truth for scoring.",
+    "p-5": "The beetle is drawn around a planar ball model. The ball parameters are provisional until measured on the hardware.",
+    "h2-3": "Robot recording",
+    "p-6": "Open a JSON Lines recording from the SPRK+ or BOLT host runner. The plot follows odometry and the commanded speed over the run.",
+    "label-5": "Open recording",
+    "button-8": "Return to twin"
+  }
+}
