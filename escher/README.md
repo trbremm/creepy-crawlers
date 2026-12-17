@@ -210,3 +210,9 @@ for the local DaVinci dependency, controls and limits.
 
 Run `python -m pandora.escher_hatch` to see [the separate pen passes](hatch/stages.png)
 and [the shaded creature](hatch/study.png). [Controls and replay](../log/2026-12-17/2145-escher-hatch.md).
+
+### The living drawing
+
+Open [Escher](../docs/escher/index.html) directly in a browser. Drag the
+lamp, show the joints and change the wing mount. Add a second figure and
+nudge them together. [School, measurements and replay](../log/2026-12-17/2156-escher-elements.md).
