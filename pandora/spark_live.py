@@ -38,10 +38,16 @@ def initial(address):
 
 @contextmanager
 def volume(address,folder):
-    board,state,parent=initial(address)
-    path=HOME/"yin-live.json"
+    with session(address, folder, HOME, initial, gene, "spark_adaptive", "spark_stream") as active:
+        yield active
+
+
+@contextmanager
+def session(address, folder, home, prepare, genome, name, stream):
+    board,state,parent=prepare(address)
+    path=home/"yin-live.json"
     original=path.read_bytes() if path.exists() else None
-    with brain(core="spark_stream") as worker:
+    with brain(core=stream) as worker:
         worker(dict(board=board,saved=state),10)
         def call(msg):
             return worker(dict(msg,stream=True),.4)
@@ -53,12 +59,12 @@ def volume(address,folder):
                 result=worker(dict(samples=[]),10)
                 last=result["state"]
                 if last["time"] is not None:
-                    doc=dict(core="spark_adaptive",body=address,genome=gene.write(),parent=parent,state=last)
+                    doc=dict(core=name,body=address,genome=genome.write(),parent=parent,state=last)
                     data=json.dumps(dict(doc,checksum=digest(doc)),allow_nan=False).encode()
                     with (folder/"checkpoint.json").open("xb") as out:
                         out.write(data)
                     if (path.read_bytes() if path.exists() else None)!=original:
                         raise ValueError("Concurrent Yin memory change")
-                    with tempfile.NamedTemporaryFile(dir=HOME,delete=False) as out:
+                    with tempfile.NamedTemporaryFile(dir=home,delete=False) as out:
                         out.write(data)
                     Path(out.name).replace(path)

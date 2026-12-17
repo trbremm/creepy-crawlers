@@ -38,9 +38,13 @@ def run(target, limit, seconds, enabled, report):
     yin = select(BOLT, "SB-978B", ADDRESS) if target != "yang" else None
     yang = select(Sprk2, BODY, load(HOME/"memory.json")["body"]) if target != "yin" else None
     atlas = upgraded.PAIR.is_dir()
-    adaptive = yin is not None and os.environ.get("PANDORA_YIN_CORE")=="spark_adaptive"
+    selected_core = os.environ.get("PANDORA_YIN_CORE")
+    adaptive = yin is not None and selected_core in ("spark_adaptive", "spark_ii")
     if adaptive:
-        from . import spark_live
+        if selected_core == "spark_ii":
+            from . import spark_ii_live as spark_live
+        else:
+            from . import spark_live
         spark_live.HOME.mkdir(exist_ok=True)
         folder=spark_live.HOME/datetime.now().strftime("yin-%Y%m%d-%H%M%S-%f")
     elif yin and not atlas:
