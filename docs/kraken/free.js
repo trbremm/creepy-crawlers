@@ -1,3 +1,4 @@
+import {progress,sensitivity} from './curiosity.js';
 import {organ,sample,contacts,reinforce,effective,acclimate} from './reward.js';
 import {tissue,update} from './forecast.js';
 // The Ink motor arm, in its original x,z plane. Replace only its fixed base.
@@ -31,6 +32,7 @@ export class Cortex {
     if(plasticity?.satisfaction)this.reward.satisfaction=0;
     if(plasticity)for(const l of this.lobes){
       if(this.reward)l.contacts=contacts(nodes);
+      if(plasticity.curiosity)l.interest={fast:0,slow:0,level:0};
       l.learn=tissue(plasticity.depth);
       if(plasticity.glands)l.fluid={fast:0,slow:0};
     }
@@ -40,6 +42,13 @@ export class Cortex {
   step(s) {
     const inputsByLobe=angles.map((_,i)=>[...s.touch[i], ...s.angle[i], ...s.speed[i],
         s.eye[i], s.turn, s.hunger, s.effort, s.depletion, s.curiosity, s.pressure[i], s.shadow[i]]);
+    const organGene=this.plasticity?.curiosity;
+    const attention=this.lobes.map((l,i)=>{
+      if(!organGene)return s.curiosity;
+      const level=this.cut.noInterest?0:(this.cut.interest?.[i]??l.interest.level);
+      progress(l,inputsByLobe[i],organGene);
+      return sensitivity(s.curiosity,level,organGene);
+    });
     const prediction=this.plasticity?update(this.lobes,inputsByLobe,this.plasticity,this.cut):null;
     const next = this.lobes.map(({history,expected},i)=>{
       const raw=inputsByLobe[i];
@@ -55,7 +64,7 @@ export class Cortex {
         }
         const lateral = .09*(neighbour(-1)[id]+neighbour(1)[id]);
         return Math.tanh(hold*history[0][id]+gain*sum+lateral+
-          sense*(.45*raw[id]+s.curiosity*(prediction?error-prediction[i][id]:error)));
+          sense*(.45*raw[id]+attention[i]*(prediction?error-prediction[i][id]:error)));
       });
     });
     if(this.reward){
