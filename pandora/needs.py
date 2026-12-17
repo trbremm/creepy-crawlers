@@ -182,6 +182,7 @@ def inspect_need(db, entries, key, ask=None, *, experimental=False):
     from . import hive
     from .introspection import compare, diagnose
 
+    live_review = ask is None
     ask = ask or hive.consult
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -271,6 +272,10 @@ def inspect_need(db, entries, key, ask=None, *, experimental=False):
                     db, key, "review unavailable", {"error": str(exc)[:900], "reflection": result}
                 )
         raise
+    if live_review:
+        from .vocabulary import observe, eligible
+        if eligible(obs["goal"]):
+            observe(result.get("question",""),"needs.review")
     return get(db, key)
 
 
@@ -385,12 +390,25 @@ def run_observed(entries, opts):
     try:
         if opts.action == "grow":
             operation = hive.creature.target(opts.request)
+        from . import vocabulary
+        extra = {}
+        if opts.action=="hive" and not opts.experiment:
+            # Only advisory hive calls receive terms. Experiment prompts stay frozen.
+            suffix = vocabulary.advisory(vocabulary.context(opts.request))
+            def advisory(role, prompt):
+                if suffix and not (folder/"vocabulary.json").exists():
+                    hive.save(folder,"vocabulary",dict(append_to_each_prompt=suffix))
+                result = hive.consult(role,prompt+suffix)
+                if vocabulary.eligible(opts.request):
+                    vocabulary.observe(result,"hive.reply")
+                return result
+            extra["ask"] = advisory
         hive.run(
             entries,
             operation,
             opts.request,
             folder,
-            experiment=opts.action == "grow" or opts.experiment,
+            experiment=opts.action == "grow" or opts.experiment, **extra,
         )
     except Exception as exc:
         error = exc
@@ -489,6 +507,8 @@ def report(db, key=None):
                     row["lead"] = lead["name"]
         if key is not None:
             row["history"] = history(db, key)
+            from .vocabulary import attach
+            attach(row,row["goal"])
     return rows
 
 

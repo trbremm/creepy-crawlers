@@ -35,6 +35,24 @@ async function ask(message) {
     document.querySelector('#count').textContent = data.size + ' local entries';
     choices = data.choices;
     const block = turn('Pandora', data.answer, data.answer.length > 420);
+    if (message==='/words' || message.startsWith('/words ') || data.answer.startsWith('Proposed meaning #')) {
+      for (const [label,request] of [['Review proposals','/words pending'],
+           ['Recurring words','/words recurring'],['All meanings','/words list']]) {
+        const button=add(block,'button',label);
+        button.dataset.q=request;
+      }
+    }
+    for (const row of data.proposals || []) {
+      const item=add(block,'p','#'+row.id+' · '+row.phrase+' = '+row.meaning+' ('+row.source+')');
+      for (const [label,op] of [['Approve','approve'],['Forget','forget']]) {
+        const button=add(item,'button',label+' #'+row.id);
+        button.onclick=()=>{
+          if(busy)return;
+          for(const b of item.querySelectorAll('button'))b.disabled=true;
+          ask('/words '+op+' '+row.id);
+        };
+      }
+    }
     choices.forEach((name, i) => {
       const button = document.createElement('button');
       button.textContent = (i + 1) + ' · ' + name;

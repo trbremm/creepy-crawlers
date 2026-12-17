@@ -12,7 +12,8 @@ import json
 from pathlib import Path
 import webbrowser
 
-from .catalog import ROOT, reply
+from .catalog import ROOT
+from . import vocabulary
 from . import needs, workbench
 from . import knock
 
@@ -237,11 +238,21 @@ class Handler(BaseHTTPRequestHandler):
         except (KeyError, TypeError, ValueError, RecursionError):
             return self.send_error(400)
         try:
-            answer, choices = reply(self.server.entries, message, previous)
+            answer, choices = vocabulary.respond(self.server.entries, message, previous, source="web")
         except (ValueError, OSError) as exc:
             answer, choices = str(exc), []
         key = needs.observe_search(message,answer)
-        body = json.dumps(dict(answer=answer, choices=choices, size=len(self.server.entries),need=key))
+        payload = dict(answer=answer,choices=choices,size=len(self.server.entries),need=key)
+        if message.strip()=="/words pending" and answer.startswith("#"):
+            try:
+                rows = vocabulary.Shelf().entries("pandora")
+                payload["proposals"] = [dict(id=r["id"],phrase=r["phrase"],meaning=r["meaning"],
+                                              source=r["source"]) for r in rows if not r["approved"]]
+                if payload["proposals"]:
+                    payload["answer"] = "Review these proposals before Pandora uses them."
+            except (OSError, sqlite3.Error):
+                pass
+        body = json.dumps(payload)
         self.send(body.encode(), "application/json")
 
 

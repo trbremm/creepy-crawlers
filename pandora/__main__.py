@@ -7,7 +7,8 @@ import subprocess
 import sys
 
 from . import __version__
-from .catalog import ROOT, KINDS, brief, catalog, doctor, preview, reply, search
+from .catalog import ROOT, KINDS, brief, catalog, doctor, preview, search
+from . import vocabulary
 from .registry import LAYERS, bind, handoff
 from .routes import BODIES, ROUTES, accepts, module as route_module
 
@@ -16,6 +17,9 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    words = sub.add_parser("words", help="review shared vocabulary or receive an agent turn")
+    words.add_argument("--source", help="agent name for a read or proposal")
+    words.add_argument("line", nargs="*")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
@@ -178,7 +182,7 @@ def chat(entries, save_routes=None):
                 line = missed
                 print(f"Learned {line!r} for this session.")
             missed = None
-            answer, previous = reply(entries, line or "help", previous)
+            answer, previous = vocabulary.respond(entries, line or "help", previous, source="terminal")
             print(answer)
             from .needs import observe_search
             observe_search(line,answer)
@@ -204,6 +208,11 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "words":
+        print(vocabulary.manage(" ".join(opts.line),source=("agent:"+opts.source if opts.source else "terminal"),
+                                agent=opts.source is not None))
+        return 0
+    vocabulary.intake(opts)
     if opts.action == "einstein":
         from .einstein_time import predict
         try:
@@ -374,6 +383,8 @@ def main():
         return command(entries,opts)
     if opts.action in ("grow","hive"):
         from .needs import run_observed
+        if opts.action=="hive" and not opts.experiment:
+            vocabulary.locate()
         run_observed(entries,opts)
         return 0
     if opts.action == "verify":
@@ -389,7 +400,7 @@ def main():
         from .steampunk import SearchIndex
         entries.search_index = SearchIndex(entries)
     if opts.action == "ask":
-        answer, choices = reply(entries, " ".join(opts.question))
+        answer, choices = vocabulary.respond(entries, " ".join(opts.question), source="ask")
         from .needs import observe_search
         observe_search(" ".join(opts.question),answer)
         if opts.json:
@@ -406,6 +417,8 @@ def main():
         return 0
     if opts.action == "port":
         packet = bind(entries, opts.operation, opts.level, " ".join(opts.request))
+        if opts.level in ("linguistic","agentic","organizational","pandora"):
+            vocabulary.attach(packet,packet["request"])
         print(handoff(packet) if opts.text else json.dumps(packet, indent=2))
         return 0
     if opts.action == "freud":
@@ -452,7 +465,7 @@ def main():
             return 0
         if not opts.agent:
             p.error("--agent requires an explicit command")
-        return subprocess.run(opts.agent, cwd=ROOT, input=(message + "\n").encode()).returncode
+        return vocabulary.run_agent(opts.agent,message,ROOT)
     entry = entries.get(opts.name) or entries.get(opts.name.upper())
     if not entry:
         p.error("Unknown entry. Try list followed by a topic.")

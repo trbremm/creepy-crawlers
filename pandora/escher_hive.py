@@ -9,7 +9,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 from escher.role_review import review
-from . import hive
+from . import hive, vocabulary
 from .lexicon import Shelf
 from .server import Handler
 
@@ -41,18 +41,7 @@ count ::= [1-9] | [1-3] [0-9] | "4" [0-8]
 '''.strip()
 
 
-def locate():
-    """Use the shared dish installation in a linked worktree, without copying weights."""
-    from agent_shelf.dish import words
-    if not (words.HOME / ".venv/models/qwen.gguf").exists():
-        common = subprocess.check_output(
-            ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
-            cwd=ROOT, text=True).strip()
-        dish = Path(common).parent / "agent_shelf/dish"
-        if not (dish / ".venv/models/qwen.gguf").is_file():
-            raise FileNotFoundError("Install the local dish first")
-        words.HOME = dish
-    return words.HOME / ".venv/models/qwen.gguf"
+locate = vocabulary.locate
 
 
 def translate(text):
@@ -211,10 +200,14 @@ class Studio(Handler):
             if op == "draft":
                 text = body.get("original")
                 answers = body.get("answers", [])
+                if not answers:
+                    vocabulary.observe(text,"studio","sketch",shelf=shelf,propose=False)
                 if re.search(r"\bbarbell\b",text,re.I):
                     result = rig_review(text,answers,shelf)
                 else:
                     result = intake(text,answers,self.server.ask)
+                if result.get("draft") and vocabulary.eligible(text):
+                    vocabulary.observe(result["draft"],"studio.draft","sketch",shelf=shelf,propose=False)
             elif op == "find":
                 result = shelf.review("sketch",body["text"])
             elif op in ("save","list","forget"):

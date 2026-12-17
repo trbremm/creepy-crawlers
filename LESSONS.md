@@ -95,7 +95,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 - **L210** Prism's first stress control also silenced hypercloud restoring force and changed a command before any memory returned. **Do:** check intervention names down the whole call path and require identical outputs before the first eligible event. ([Prism](log/2026-12-16/1933-prism.md)) · fires on: `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py`
 
-- **L209** Nearby phrases misled 4/4 requests. **Do:** test an unfamiliar substitution, leave failed edits untouched and pass normalized spans with meanings. [Pandora][lp209] [Monkeys][lm209] [Sketch](log/2026-12-17/2347-escher-hive-translation.md) · fires on: `pandora/lexicon.py` `docs/escher/consult.js` `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`
+- **L209** Nearby phrases misled 4/4 requests. **Do:** test an unfamiliar substitution, leave failed edits untouched and pass normalized spans with meanings. [Swap and remove][swap209] [Pandora][lp209] [Monkeys][lm209] [Sketch](log/2026-12-17/2347-escher-hive-translation.md) · fires on: `pandora/lexicon.py` `pandora/vocabulary.py` `docs/escher/consult.js` `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`
 
 - **L218** A plastic seam latches one contrast (own familiarity minus its neighbours'): 10 min of silence flipped 0 of 24 dents back, a push straight back 0-4 seams, a crossing push some every time (24/24). **Do:** erase or probe a dent by pushing across it; check a resistance genome's resting load against 0.0474. ([Dents](log/2026-12-16/2128-dent-memory-in-plastic-seams-what-the-math.md)) · fires on: `volumes/seams.mjs` `volumes/resistance.mjs` `frankenbolt-dents/*`
 - **L208** A walking toddler bypassed its intended brain. **Do:** swap the hive choice, cut communication in the developed genome and disconnect the field. Check delivered motor forces and pose before crediting those suppliers. Score walking separately. ([toddler](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)) · fires on: `pandora/*` `biped/toddler_*`
@@ -241,3 +241,4 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 [lp209]: log/2026-12-14/1654-pandora-phrase-combinations.md
 [lm209]: log/2026-12-14/1659-monkeys-reviewed-phrases.md
+[swap209]: log/2026-12-18/0009-pandora-living-vocabulary.md

@@ -330,6 +330,60 @@ Restart the server to pick up new files. The browser can read previews, replay f
 examples and prepare requests. Commands and agent launches stay in the terminal.
 Use a trusted machine because other local users can reach the port.
 
+## Living vocabulary
+
+Run `python -m pandora` or double-click **Open Pandora.cmd** on Windows.
+Choose **Chat → Language shelf**. Say “Dawn sail means a translucent wing”.
+Click **Review proposals**, check the wording and approve the entry.
+After a restart ask “What does dawn sail mean?” A correction can coexist
+with an older meaning. Pandora shows the alternatives. Use `/words forget 3`
+with the actual ID to remove an outdated entry.
+
+In terminal chat use `/words pending`, `/words approve 3`, `/words list`,
+`/words find dawn sail` or `/words recurring`. The latter shows up to 40
+words from multiple turns and the number of source labels. Labels identify
+interfaces or supplied names, not authenticated individuals. Use
+`/words clear-counts` to clear the counts independently of definitions.
+Insert a scope after the command, as in `/words @sketch find lantern reed`.
+A drawing recipe stays in its own scope unless you teach another one.
+
+An agent can send a turn and inspect matches in one command.
+
+~~~sh
+python -m pandora words --source Chomsky hear "dawn sail means a translucent wing"
+python -m pandora words --source Chomsky hear "inspect the dawn sail"
+python -m pandora words pending
+~~~
+
+The source-labelled interface accepts hear, propose and find. A proposal
+needs local review. Only trusted local users should run the server or have
+access to these files. Anyone with local command access can also use the
+human interface. Other chat applications must explicitly send turns here.
+
+| Boundary | What crosses |
+| --- | --- |
+| Chat, ask, local web | Eligible word counts and short definitions. Approved whole phrases appear with replies. Workflow briefs keep their original wording. |
+| Agentic, linguistic, organizational and Pandora ports | Approved records accompany the unchanged request as data. |
+| List, brief, grow and hive | Request observations and local vocabulary on stderr. A brief keeps agent stdin intact. Successful short UTF-8 stdout from a launched agent can propose a meaning. |
+| Advisory hive | A bounded glossary suffix accompanies both prompts. The saved vocabulary.json records the suffix for replay with the base prompts. Conflicts request clarification. |
+| Needs | Detailed reports can show related vocabulary. Live review questions can supply words. |
+| Escher | Studio requests and drafts contribute sketch counts. The existing drawing approval and recall controls remain separate. |
+
+Ordinary turns contribute unordered local counts, once per word per turn.
+A short declaration using means, stands for or refers to can also store its
+wording for review. The vocabulary layer does not archive conversations.
+Other Pandora features such as Needs and experiment records keep their own
+data. Automatic intake skips long messages and common private, blind, path
+or credential markers. These heuristics cannot identify all sensitive data.
+Set `PANDORA_WORDS=off` to disable the new interaction layer for a session.
+Explicit Escher shelf actions and the standalone lexicon utility still have
+their own storage access. Use `PANDORA_WORDS_DB` for a separate SQLite file.
+The default is language.sqlite3 beside Needs in the shared Git directory.
+
+The shelf never dispatches an operation, rewrites an experiment goal or
+trains a brain. Formal replay and the creature loop do not query it.
+See [the controls and results](../log/2026-12-18/0009-pandora-living-vocabulary.md).
+
 ## Teach Pandora a phrase
 
 In terminal chat, correct an unanswered question on the next line.
