@@ -90,12 +90,14 @@
    "note": "a generated report that points at a card and its beats; it has no words of its own"
   },
   "bud": {
-   "version": null,
-   "files": "volumes/genome_buds.cjs and the volumes/*.cjs interpreters after it",
-   "foreign": true,
-   "translator": "PR 396 (joint/translate.py, not on main on 12-14): the 2 intent bits of 6 cross both ways (64 of 64), the 4 tissue bits have no word on the card",
-   "owner": "codex; translator: thread 'Join the hive genome to the compiler'",
-   "note": "Codex's six-bit bud genome, written by the hive. Its words are not registered. Until a translator round-trips every field it claims to keep, it is another language, not a dialect of this one."
+   "version": 1,
+   "files": "joint/translate.py",
+   "readers": [
+    "joint/translate.py",
+    "joint/board.py"
+   ],
+   "owner": "codex:mendel447",
+   "translator": "joint.translate, most significant bit first. Only the two intents reach signed steering in joint.board.compose. The optional numbers.rider preserves four tissue values for transport."
   },
   "symbiont": {
    "version": 1,
@@ -1609,6 +1611,102 @@
    "owner": "codex:symbiont",
    "review_by": "2027-01-14",
    "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "food.away",
+   "dialect": "bud",
+   "bit": 0,
+   "kind": "need",
+   "type": "int in 0..1",
+   "unit": "bit",
+   "since": 1,
+   "owner": "codex:mendel447",
+   "status": "trial",
+   "means": "Turn toward (0) or away from (1) the food via the organ's signed steer.",
+   "review_by": "2027-01-17",
+   "lacks": "Only the joint fish board. General growth omits avoidance. No second animal or blind witness."
+  },
+  {
+   "path": "hunter.away",
+   "dialect": "bud",
+   "bit": 1,
+   "kind": "need",
+   "type": "int in 0..1",
+   "unit": "bit",
+   "since": 1,
+   "owner": "codex:mendel447",
+   "status": "trial",
+   "means": "Turn toward (0) or away from (1) the hunter via the organ's signed steer.",
+   "review_by": "2027-01-17",
+   "lacks": "Only the joint fish board. General growth omits avoidance. No second animal or blind witness."
+  },
+  {
+   "path": "bud.stride",
+   "dialect": "bud",
+   "bit": 2,
+   "kind": "number",
+   "type": "int in 0..1",
+   "unit": "bit",
+   "since": 1,
+   "owner": "codex:mendel447",
+   "status": "margin",
+   "levels": [
+    1.332,
+    1.488
+   ],
+   "means": "Select low (0) or high (1) budding stride in the source organ. Residue on the body card.",
+   "lacks": "No consuming body-card word. See #444."
+  },
+  {
+   "path": "copy.distance",
+   "dialect": "bud",
+   "bit": 3,
+   "kind": "number",
+   "type": "int in 0..1",
+   "unit": "bit",
+   "since": 1,
+   "owner": "codex:mendel447",
+   "status": "margin",
+   "levels": [
+    1.82,
+    2.18
+   ],
+   "means": "Select low (0) or high (1) copy distance in the source organ. Residue on the body card.",
+   "lacks": "No consuming body-card word. See #444."
+  },
+  {
+   "path": "dock.reach",
+   "dialect": "bud",
+   "bit": 4,
+   "kind": "number",
+   "type": "int in 0..1",
+   "unit": "bit",
+   "since": 1,
+   "owner": "codex:mendel447",
+   "status": "margin",
+   "levels": [
+    2.12,
+    2.48
+   ],
+   "means": "Select low (0) or high (1) docking reach in the source organ. Residue on the body card.",
+   "lacks": "No consuming body-card word. See #444."
+  },
+  {
+   "path": "fire.gain",
+   "dialect": "bud",
+   "bit": 5,
+   "kind": "number",
+   "type": "int in 0..1",
+   "unit": "bit",
+   "since": 1,
+   "owner": "codex:mendel447",
+   "status": "margin",
+   "levels": [
+    3.88,
+    5.32
+   ],
+   "means": "Select low (0) or high (1) firing gain in the source organ. Residue on the body card.",
+   "lacks": "No consuming body-card word. See #444."
   }
  ]
 }

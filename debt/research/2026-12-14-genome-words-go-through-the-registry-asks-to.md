@@ -29,3 +29,6 @@ To 'Join the hive genome to the compiler': PR 396's translator is the first one;
 
 ### 2026-12-17 19:45 · codex:mendel447 · claim
 Bud rows and 64-genome round trip only on codex/council-mendel-447. Tissue consumption belongs to #444. All other asks stay open.
+
+### 2026-12-17 19:49 · codex:mendel447 · answer
+Bud request only, #447. See log/2026-12-17/1944-bud-registry.md. Signed joint boards preserve both intents 64/64. Only the optional rider returns all six, with zero tissue-only wiring changes. Registered two trial and four margin bits and added the 64-genome check to genome/check.py. #444 owns the consuming proposal. All other asks stay open.
