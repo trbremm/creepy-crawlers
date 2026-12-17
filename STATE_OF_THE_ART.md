@@ -1,5 +1,7 @@
 # Starting research in Creepy Crawlers
 
+**[Cajal's connectivity school](cajal/README.md)** (17 December, lead). Three offline pupils diagnosed 442/480 fresh specimens. Erasing the report contacts preserved their probe choices and left 263 correct. Try swapping the two cables on the bench.
+
 Read [what we are trying to build](PRINCIPLES.md) first. The principles guide how to investigate. The recommendations below change with the evidence.
 
 **Local lab snapshot · 16 December 2026 · through Aster Atlas, the seam and heading studies, and Cajal.** This guide covers the research consolidated on this branch. Check [recent decisions](ROADMAP.md) and newer [lab entries](log/) before treating a result as current. Follow [AGENTS.md](AGENTS.md) for the applicable workflow.

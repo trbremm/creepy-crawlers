@@ -1,6 +1,43 @@
 # Cajal studies connections
 
-Ask Pandora where a signal disappears. Cajal reads the graph that [Mendel](../mendel/voice.py) grew and measures what the [isolated tissue](../volumes/voice.mjs) actually transmits. The specialist has no access to the rolling loop or saved memories.
+## Grow a pupil
+
+Cajal gets one pulse to spend. Which socket should he use to tell whether a seam is intact? One socket can give silence even when every wire works. Try the same trained brain twice, moving only the cables.
+
+~~~powershell
+python -m pandora cajal-bench --seed 29
+python -m pandora cajal-bench --seed 29 --sockets 2 0
+~~~
+
+He chooses the right socket both times. On channel 2 he puts the chance of reporting intact at 98.5% for connected tissue and 5.2% for severed tissue. On channel 0 both readings vanish and he calls both severed. Try `--newborn` or `--cut split` to change the pupil. Each command runs two copies with identical starting randomness.
+
+[Mendel](../mendel/cajal.py) develops a [validated genome](school/genome.json) into a 5 by 5 by 7 spring lattice using Spark's tissue interpreter. [The brain](../volumes/cajal.mjs) sends a pulse from the near face to ten plastic contacts. Their output moves the far face. Opposing displacements bias a sampled left or right choice. The chosen socket stimulates a separate specimen. A second pulse carries the signed difference between two sites on that specimen into the same brain, using a separate bank of contacts to report intact or severed.
+
+[The school](../pandora/cajal_school.mjs) supplies the clock, resets fast motion between pulses and returns +1 or -1 after the report. Both banks learn from that single reward, weighted by local activity, orientation and how far the sampled action differed from its probability. Cajal never sees the graph or the correct label. The school defines the task and the available actions.
+
+| Birth | First 80 lessons | Last 80 lessons | Fresh exam out of 160 |
+| --- | ---: | ---: | ---: |
+| 11 | 57 | 73 | 150 |
+| 29 | 44 | 76 | 149 |
+| 47 | 44 | 75 | 143 |
+
+After 480 lessons each, the three brains scored 442/480 without feedback on new channels with altered lateral links. Swapping sockets after school gave 251/480. Separate pupils trained from birth with swapped sockets scored 454/480. This is a lead about choosing an informative intervention in one family of tissues. Cajal has yet to find an unknown break or decide for himself when to investigate.
+
+### Replay or grow again
+
+Use Node 22.17.1 and Python from the repository root. Give each new run a fresh output directory.
+
+~~~powershell
+python -m pandora verify cajal/school
+python -m pandora grow "Let's try growing Cajal himself through Pandora. Give him his own genome, a volumetric brain and a school where he can learn to understand connectivity." --body Lab --test cajal_school --out spawn/local/my-cajal
+python -m unittest pandora.test_cajal_school
+~~~
+
+[Prediction and controls](../log/2026-12-17/0826-cajal-school.md) · [Scores](school/scores.json) (correct reports, right socket choices). Each numbered file contains the genome, learned checkpoint, example traces and exam rows in order of intact flag, socket, channel, voltage, report and reward.
+
+## Inspect the original reference instrument
+
+Ask Pandora where a signal disappears. Cajal reads the graph that [Mendel](../mendel/voice.py) grew and measures what the [isolated tissue](../volumes/voice.mjs) actually transmits. This reference runs separately from the learner and the rolling loop.
 
 ~~~powershell
 python -m pandora shelf cajal

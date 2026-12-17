@@ -1,0 +1,41 @@
+"""A bounded developmental card for Cajal's bench body."""
+import json
+
+from . import voice
+
+
+def write(seed=11, rate=.09):
+    if type(seed) is not int or not 1 <= seed < 2**31:
+        raise ValueError("Invalid founder seed")
+    if type(rate) is not float or not 0 <= rate <= .25:
+        raise ValueError("Invalid learning rate")
+    return dict(format="cajal-v1", seed=seed, rate=rate, lattice=voice.write("spark"),
+                receptor_gain=50, field_gain=32, output_gain=18, motor_depth=4,
+                clock=6, output_ticks=3, drive=.55, initial=.04)
+
+
+def canonical(obj):
+    return json.dumps(obj, sort_keys=True, allow_nan=False)
+
+
+def grow(card):
+    gene = write(card["seed"], card["rate"])
+    if canonical(gene) != canonical(card):
+        raise ValueError("Unrecognised Cajal genome")
+    lattice = voice.grow(gene["lattice"])["voice"]
+    nx, ny, nz = lattice["shape"]
+    # One opposed pair per row. The same geometry serves probe and report.
+    contacts = []
+    for y in range(ny):
+        for x, normal in ((0, -1), (nx - 1, 1)):
+            i = nx*y + x
+            contacts.append(dict(ear=i, site=i+nx*ny*gene["motor_depth"],
+                                 exit=i+nx*ny*(nz-1), normal=normal))
+    return dict(gene=gene, tissue=lattice, contacts=contacts)
+
+
+def say_back(board):
+    gene = board["gene"]
+    if canonical(grow(gene)) != canonical(board):
+        raise ValueError("Cajal development drift")
+    return gene

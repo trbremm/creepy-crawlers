@@ -1,5 +1,7 @@
 # Pandora
 
+**[Cajal's connectivity school](../cajal/README.md)** (17 December, lead). Three offline pupils diagnosed 442/480 fresh specimens. Erasing the report contacts preserved their probe choices and left 263 correct. Try swapping the two cables on the bench.
+
 **[Pandora from A to Z](PIPELINE.md).** Pandora receives wants and needs.
 The hive helps decompose them, builds tools and translates. Mendel handles
 genome operations. The live volumetric brain must operate and learn with all LLMs
