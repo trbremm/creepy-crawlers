@@ -1,0 +1,13 @@
+{
+  "topic": "river-valve-reversal",
+  "intent": "Separate loop evidence from useful one-way transport.",
+  "intervention": "Reverse every strict valve, keeping support, link count and wiring zeta fixed. Also allow unfamiliar contacts.",
+  "observation": "On reused 189-260, strict and prior forward scored 106925/110592 pairs. Reverse gave 1245. Open unknown sites gave 107516, with 89 additional silent second pulses.",
+  "interpretation": "Traffic had already supplied one-way connections. Zeta alone cannot select their useful orientation.",
+  "uncertainty": "Same path twice at a fixed two-tick interval. The adjacency zeta does not measure nonlinear firing.",
+  "next_test": "Vary speeds and overlap independent paths with matched connectivity.",
+  "source": "log/2026-12-17/1407-valves.md",
+  "revision": "94d717acbf6c49054bdf4c23935783f9d127ad29",
+  "outcome": "supports",
+  "audience": "Chorus zeta, river and branch experiments"
+}
