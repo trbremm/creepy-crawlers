@@ -61,7 +61,7 @@ print(json.dumps([len(g.states), len(g.tokens), formal, pupils]))
 """
 
 
-def bench(school):
+def bench(school, *, on_program=None):
     if not (school / "pandora/chomsky_school.py").is_file():
         raise ValueError("Point --school at a checkout containing Pandora's Chomsky school")
     words = [s + list(t) for s, t in product(primitive.selectors(), product(*primitive.STAGES))]
@@ -93,6 +93,8 @@ def bench(school):
             original = interpreter.probe(w[:-3], w[-3:])
             if values != primitive.teacher(original, rows, 2):
                 raise ValueError("Execution mismatch")
+            if on_program is not None:
+                on_program(seed, program)
             if w[:2] == ["keep", "first"] and len(w) == 5 and w[-2:] == ["once", "copy"]:
                 payloads[w[-3]] = values
         for w, tree in zip(invalid, batch[-len(invalid):], strict=True):

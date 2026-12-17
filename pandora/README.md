@@ -1019,6 +1019,36 @@ conditions and sends valid programs to the grown trace interpreter.
 No live hive messages or creature decisions pass through this bench.
 See the [three-seed comparison](../log/2026-12-17/1123-chomsky-traces.md).
 
+### How much of the join must travel?
+
+    python -m library.methods.trace_flow
+    python -m library.methods.trace_flow --school ../cc-cajal16
+
+The first command enumerates the language. The second runs Chomsky's
+three-seed exam in a trusted checkout and uses the decoded programs.
+Both run the [offline transfer experiment](../library/methods/trace_flow.py).
+No messages go to a live hive.
+
+Let A have error 7 and B have error 2. A A B and A B A both have three
+readings, total error 16 and squared error sum 102. Those three numbers
+suffice for bias, RMSE and population spread. For a concatenation,
+add the summaries of its two blocks. This is a homomorphism. It only
+applies after each block has been produced. Filtering two chunks for
+the first occurrence of a value may give a different result from
+filtering their concatenation.
+
+Ask for the final error as well. A A B ends in 2 and A B A ends in 7.
+To compose this richer summary, keep the last error of the right block
+unless it is empty. The receiver groups candidate join words by the
+answer it needs. It asks a membership question only when alternatives
+give different answers. The sender must retain the original word if
+a later question could require refinement.
+
+The receiver already has the block summaries and join definitions.
+The [measurements](../log/2026-12-17/1155-join-abstraction.md) count
+only binary replies about the join, excluding the questions, shared
+context, trace summaries and transport costs.
+
 ### Grow missing compiler rules
 
 The live Python route can now grow a [compiler genome](../library/compiler/README.md)
