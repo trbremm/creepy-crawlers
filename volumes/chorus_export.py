@@ -36,7 +36,30 @@ def reference(board, ticks=300):
     return dict(ticks=ticks, gain=1.5, spread=c["spread"], bits=bits.tolist(), y0=y0, arms=out)
 
 
+ARROW = [("arrow", 1), ("arrow", 4), ("arrow", 8), ("loop", 4), ("wide", 4)]
+
+
+def arrow_reference(board, ticks=200):
+    """A noise-free reference for the time-axis page (volumes/chorus_arrow.py)."""
+    from volumes import chorus_arrow as arrow
+    c = dict(board["card"], noise=0.0)
+    b = dict(board, card=c)
+    rng = np.random.default_rng([c["seed"], 3])
+    bits = rng.choice(np.array([-1.0, 1.0]), ticks)
+    out = {}
+    for arm, slices in ARROW:
+        idx, w, s_of, mask = arrow.layered(b, slices, "arrow_wide" if arm == "wide" else arm)
+        inp = b["inp"] * mask
+        inp = inp / (np.std(inp[mask > 0]) + 1e-12)
+        x = np.zeros(len(idx))
+        for t in range(ticks):
+            x = np.tanh(1.5 * (w * x[idx]).sum(1) + b["bias"] + .6 * bits[t] * inp)
+        out[f"{arm}-{slices}"] = dict(x=x[:50].tolist(), absmean=float(np.abs(x).mean()))
+    return dict(ticks=ticks, gain=1.5, loudness=.6, bits=bits.tolist(), arms=out)
+
+
 if __name__ == "__main__":
     board = dna.grow(dna.write(points=1000, seed=1, spread=.3, arms=["moving"]))
     json.dump(board_json(board), open("docs/volume/chorus-board.json", "w"), separators=(",", ":"))
     json.dump(reference(board), open("volumes/chorus_reference.json", "w"), separators=(",", ":"))
+    json.dump(arrow_reference(board), open("volumes/arrow_reference.json", "w"), separators=(",", ":"))
