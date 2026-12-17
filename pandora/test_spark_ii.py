@@ -1,4 +1,7 @@
 from unittest import TestCase
+from unittest.mock import patch
+
+from . import spark_ii
 
 from .seam_births import worker
 from .spark_ii import gene
@@ -10,6 +13,17 @@ def packet(i):
 
 
 class SparkII(TestCase):
+    def test_saved_request_and_genome(self):
+        # Check the real replay preflight, including shared sources such as
+        # voice.mjs. Leave the 45 full simulations to the offline audit.
+        class StartTrial(Exception):
+            pass
+
+        folder = spark_ii.ROOT / "frankenbolt-spark-ii" / "paired"
+        with patch.object(spark_ii, "run", side_effect=StartTrial):
+            with self.assertRaises(StartTrial):
+                spark_ii.verify(folder)
+
     def test_isolation(self):
         card = gene.write()
         board = gene.grow(card)

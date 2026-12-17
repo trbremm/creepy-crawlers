@@ -58,3 +58,17 @@ and direction on Chorus and Arrow, copy a voice in Chatter, advance a
 register in Grammar, swap the Kraken arm axis, pick a single beat and feed
 the swimmer. The meal counter went from zero to one. The five pool threads
 carry the next controls. Retain the five original independent review requests.
+
+### Combined replay correction
+
+On 8cfdc0f1, the 60 Spark boundary rows matched but the full replay
+rejected the saved request. Cajal commit 777ed340 added a pulse helper
+in volumes/voice.mjs, the only changed file in the Spark source digest.
+Running pandora.spark_ii.study with GOAL and a fresh output directory
+recreated all 18 trials, 27 transfers, the genome and aggregate results
+exactly. Only the request source digest changed from 4f326598 to 2e0a398a.
+Use that regenerated request with the original measurements. A short
+test now runs the same source and genome checks before the first trial.
+It rejected the old request. Preserve this guard when changing shared
+sources. The combined unit run also passed 42 school, route, inventory
+and isolation tests plus 13 Chorus tests before adding this guard.
