@@ -39,6 +39,13 @@ for await(const line of createInterface({input:process.stdin})){
   assert.equal(before.sleep.events.length,64);
   assert.equal(before.sleep.events[0].tick,4);
   const order=[...before.sleep.events].sort((a,b)=>b.error-a.error).slice(0,8).map(e=>e.tick);
+  const mixed=dreamBrain(grow,board,structuredClone(before));
+  const ids=mixed.dream();
+  assert.equal(new Set(ids).size,8);
+  assert.deepEqual(ids.slice(4),order.slice(0,4));
+  const ordinary=before.sleep.events.filter(e=>!order.slice(0,4).includes(e.tick));
+  assert.deepEqual(ids.slice(0,4),[7,22,37,52].map(i=>ordinary[i].tick));
+  assert.deepEqual(mixed.dream(),[]);
   assert.deepEqual(restored.dream('none'),[]);
   assert.deepEqual(restored.save(),before);
   assert.deepEqual(child.dream('priority'),order);

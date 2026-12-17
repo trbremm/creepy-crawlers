@@ -11,7 +11,8 @@ from .roam import ROOT, digest, load, reconnect, save
 from .seam_births import core_command
 
 GOAL = "Let's do that. Give Yang dreams and try it in simulation first"
-MODES = ("none", "uniform", "priority")
+CYCLE_GOAL = "Do that, and add that as a regular part of Dreamscape"
+MODES = ("none", "uniform", "priority", "cycle")
 FILES = ("pandora/yang_dream.mjs", "volumes/yang_dream.mjs", "pandora/yang_lamp_worlds.mjs",
          "pandora/prism_arena.mjs", "docs/sphero/twin.mjs")
 
@@ -44,7 +45,7 @@ def starting():
 
 
 def study(request, folder, verify=False):
-    if request != GOAL:
+    if request not in (GOAL, CYCLE_GOAL):
         raise ValueError("Unexpected goal")
     root = Path(folder)
     if not verify:
@@ -92,4 +93,4 @@ def grow(request, folder):
 
 
 def verify(folder):
-    return study(GOAL, folder, True)
+    return study(load(Path(folder)/"request.json")["request"], folder, True)

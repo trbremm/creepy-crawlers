@@ -28,12 +28,16 @@ export function develop(grow,board,saved){
     time=p.t;
     return out;
   }
-  function dream(mode='priority'){
-    if(!['none','priority','uniform'].includes(mode))throw Error('Unknown dream mode');
+  function dream(mode='cycle'){
+    if(!['none','priority','uniform','cycle'].includes(mode))throw Error('Unknown dream mode');
     if(mode==='none'||!s.events.length)return [];
     const n=Math.min(budget,s.events.length);
-    const chosen=mode==='priority'?[...s.events].sort((a,b)=>b.error-a.error).slice(0,n):
-      Array.from({length:n},(_,i)=>s.events[Math.floor((i+.5)*s.events.length/n)]);
+    const high=mode==='uniform'?0:mode==='cycle'?Math.floor(n/2):n;
+    const surprise=[...s.events].sort((a,b)=>b.error-a.error).slice(0,high);
+    const ordinary=s.events.filter(e=>!surprise.includes(e));
+    const spaced=Array.from({length:n-high},(_,i)=>
+      ordinary[Math.floor((i+.5)*ordinary.length/(n-high))]);
+    const chosen=[...spaced,...surprise];
     const waking=core.save();
     for(const e of chosen){
       const copy=structuredClone(waking);
