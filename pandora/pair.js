@@ -15,8 +15,10 @@ for(const [id,name,model,brain,url] of [
   ['yin','Yin','BOLT','Spark','/bolt#t1'],['yang','Yang','SPRK+','Motion memory','/sprk']
 ]){
   document.querySelector('.bodies').insertAdjacentHTML('beforeend',`
-    <article><div class="head"><h2>${name}</h2><small>${model}</small></div>
-    <a href="${url}">${brain} ↗</a>
+    <article><div class="head"><h2>${name}</h2><small><a href="${url}">${model} ↗</a></small></div>
+    <label class="brain">Brain<select id="${id}Brain" aria-label="${name} brain" disabled>
+      <option>${brain}</option></select></label>
+    <span class="note" id="${id}Note"></span>
     <div class="plot">
       <canvas id="${id}" aria-label="${name} estimated trajectory"></canvas>
       <div class="stats">
@@ -67,6 +69,11 @@ function draw(id,r,active){
     active?'Connecting…':'Waiting for samples';
 }
 let legacyLease=null,state,pending=false,seq=0,timer;
+for(const id of ['yin','yang']){
+  $(id+'Brain').onchange=e=>{
+    if(state&&!pending&&!state.active)update({op:'brain',target:id,brain:e.target.value,ticket:state.ticket});
+  };
+}
 function paint(s){
   const wasActive=state?.active;
   state=s;
@@ -84,7 +91,19 @@ function paint(s){
   $('runHelp').hidden=!s?.continuous;
   $('state').textContent=s?.status || 'Viewer only · Open the control server';
   for(const el of document.querySelectorAll('.start,select')) el.disabled=!s||s.active||pending;
-  for(const id of ['yin','yang']) draw(id,s?.readings[id],s?.active&&s.selected.includes(id)&&!s.stopped.includes(id));
+  for(const id of ['yin','yang']){
+    const pick=$(id+'Brain'), choices=s?.brainOptions?.[id], key=s?.brains?.[id];
+    if(choices?.[key]){
+      const signature=JSON.stringify(choices);
+      if(pick.dataset.options!==signature){
+        pick.replaceChildren(...Object.entries(choices).map(([v,[label]])=>new Option(label,v)));
+        pick.dataset.options=signature;
+      }
+      if(pick.value!==key)pick.value=key;
+      $(id+'Note').textContent=choices[key][1];
+    }else pick.disabled=true;
+    draw(id,s?.readings[id],s?.active&&s.selected.includes(id)&&!s.stopped.includes(id));
+  }
 }
 async function send(data){
   const response=await fetch('/pair/state',data?{method:'POST',headers:{'Content-Type':'application/json'},
@@ -96,6 +115,11 @@ async function send(data){
 async function update(data){
   clearTimeout(timer);
   const n=++seq;
+  if(data?.op==='brain'){
+    pending=true;
+    for(const el of document.querySelectorAll('.start,select'))el.disabled=true;
+    $('state').textContent='Selecting brain…';
+  }
   if(data?.op==='start'){
     pending=true;
     paint(state);

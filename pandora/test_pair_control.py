@@ -4,11 +4,12 @@ import time
 import unittest
 from unittest.mock import patch
 
+from .pair_brains import YIN, YANG
 from .remote import Remote
 from .server import build_server
 
 
-def simulated(target,limit,seconds,enabled,report):
+def simulated(target,limit,seconds,enabled,report,*,brains=None):
     assert seconds is None
     for i in range(300):
         running = [key for key in ("yin","yang") if enabled(key)]
@@ -66,10 +67,35 @@ class Controls(unittest.TestCase):
             time.sleep(.15)
             self.assertFalse(pair.active)
 
+    def test_selection(self):
+        with patch("pandora.pair_control.catalogue",return_value=dict(yin=YIN,yang=YANG)):
+            pair=Remote().pair
+        cmd=dict(op="brain",target="yin",brain="spark_ii1",ticket=pair.ticket)
+        for extra in (dict(target="both"),dict(target="yang"),dict(brain="unknown"),
+                      dict(brain=[]),dict(ticket="old"),dict(speed=100)):
+            with self.assertRaises(ValueError):
+                pair.request(dict(cmd,**extra))
+        pair.request(cmd)
+        with self.assertRaises(ValueError):
+            pair.request(cmd)
+        self.assertFalse(pair.active)
+        self.assertEqual(pair.snapshot()["brains"]["yin"],"spark_ii1")
+        with patch("pandora.paired_roll.run",side_effect=simulated) as runner:
+            try:
+                pair.request(dict(op="start",target="both",limit=7,ticket=pair.ticket))
+                time.sleep(.15)
+                self.assertEqual(runner.call_args.kwargs["brains"]["yin"],"spark_ii1")
+                with self.assertRaises(ValueError):
+                    pair.request(dict(cmd,brain="spark_ii",ticket=pair.ticket))
+            finally:
+                pair.request(dict(op="stop"))
+                time.sleep(.15)
+
     def test_web(self):
         from playwright.sync_api import sync_playwright
         with patch("pandora.paired_roll.run",simulated),build_server({}) as server,sync_playwright() as pw:
-            server.remote=Remote()
+            with patch("pandora.pair_control.catalogue",return_value=dict(yin=YIN,yang=YANG)):
+                server.remote=Remote()
             threading.Thread(target=server.serve_forever,daemon=True).start()
             browser=pw.chromium.launch(channel="msedge")
             try:
@@ -80,10 +106,22 @@ class Controls(unittest.TestCase):
                     page.wait_for_selector(".start:enabled")
                     self.assertLessEqual(page.evaluate("document.body.scrollWidth"),width)
                     self.assertEqual(page.locator("#limit").input_value(),"255")
+                    for key,choice in (("yin","spark_ii1"),("yang","motion")):
+                        pick=page.locator("#"+key+"Brain")
+                        pick.select_option(choice)
+                        page.wait_for_selector("#"+key+"Brain:enabled")
+                        self.assertEqual(server.remote.pair.brains[key],choice)
+                        self.assertFalse(server.remote.pair.active)
+                    page.reload()
+                    page.wait_for_selector("#yinBrain:enabled")
+                    self.assertEqual(page.locator("#yinBrain").input_value(),"spark_ii1")
+                    self.assertEqual(page.locator("#yangBrain").input_value(),"motion")
                     page.locator("#limit").fill("7")
                     self.assertEqual(page.locator("#seconds").count(),0)
                     page.click('.start[data-target="'+target+'"]')
                     page.get_by_text("Peak 7").first.wait_for()
+                    self.assertTrue(page.locator("#yinBrain").is_disabled())
+                    self.assertTrue(page.locator("#yangBrain").is_disabled())
                     if target=="both":
                         page.locator("#limit").fill("255")
                         page.get_by_text("Motor 255",exact=True).first.wait_for()

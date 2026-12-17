@@ -1,6 +1,6 @@
 """Run one pair of independent live volumes on the same host clock."""
 import argparse
-import os
+from .pair_brains import catalogue, defaults
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager, ExitStack
 from datetime import datetime
@@ -23,7 +23,13 @@ def main():
     run("both", 10, 1.8, lambda key:True, None)
 
 
-def run(target, limit, seconds, enabled, report):
+def run(target, limit, seconds, enabled, report, *, brains=None):
+    options = catalogue()
+    if brains is None:
+        brains = defaults(options)
+    for key in options:
+        if target in (key, "both") and brains.get(key) not in options[key]:
+            raise RuntimeError("Brain unavailable for "+key)
     from spherov2 import scanner
     from spherov2.toy.sprk2 import Sprk2
     from spherov2.toy.bolt import BOLT
@@ -37,8 +43,8 @@ def run(target, limit, seconds, enabled, report):
 
     yin = select(BOLT, "SB-978B", ADDRESS) if target != "yang" else None
     yang = select(Sprk2, BODY, load(HOME/"memory.json")["body"]) if target != "yin" else None
-    atlas = upgraded.PAIR.is_dir()
-    selected_core = os.environ.get("PANDORA_YIN_CORE")
+    selected_core = brains["yin"]
+    atlas = selected_core == "atlas"
     adaptive = yin is not None and selected_core in ("spark_adaptive", "spark_ii", "spark_ii1")
     if adaptive:
         if selected_core == "spark_ii1":
@@ -119,7 +125,7 @@ def run(target, limit, seconds, enabled, report):
             if yin:
                 jobs.append(pool.submit(linked, "yin", run_yin, call, power, alerts))
             if yang:
-                jobs.append(pool.submit(linked, "yang", explore, yang, trace, connection=together(), atlas=atlas,
+                jobs.append(pool.submit(linked, "yang", explore, yang, trace, connection=together(), atlas=brains["yang"]=="atlas",
                                        live=lambda:enabled("yang"), limit=limit, seconds=seconds, report=report, link=link))
             for job in jobs:
                 job.result()

@@ -24,6 +24,12 @@ output{display:block;font-variant-numeric:tabular-nums}
 canvas{width:100%;aspect-ratio:5/4}
 .details{font-size:14px;min-height:48px;margin:10px 0}
 @media(max-width:600px){article{padding:9px}.bodies,.options,.keys{gap:7px}article .keys{grid-template-columns:1fr}h2{font-size:27px}small{font-size:10px}#state{font-size:17px}header{margin-bottom:10px}.details{font-size:13px;min-height:64px}article a{font-size:14px}}
+.brain{margin:10px 0 0;display:block}
+.brain select{width:100%;font-size:16px;min-height:44px;background:#fffaf0;color:#34251b}
+.brain select:disabled{opacity:1;color:#635443;cursor:default}
+.note{display:block;color:#705b48;font-size:14px;min-height:42px;margin-top:5px}
+article .head a{font:inherit;color:inherit}
+@media(max-width:600px){.note{font-size:12px;min-height:72px}.brain select{font-size:14px;padding:8px 3px}}
 </style></head>
 <body><main>
 <header><a href="/">← Pandora</a><small>Live hardware · Bluetooth</small></header>
@@ -36,6 +42,7 @@ canvas{width:100%;aspect-ratio:5/4}
 <p id="runMode">Checking server…</p>
 </div>
 <div class="bodies"></div>
+<footer>Choose a brain while both robots are idle. Each choice uses its own saved memory. Changing brains does not start a run.</footer>
 <footer>Release the slider to change the maximum motor command. Zero pauses drive while the brains keep running. Each brain chooses how much of the range to use.</footer>
 <footer>Each trail estimates motion from measured velocity in its own frame. Forward is up. The arrow shows the commanded heading. Paths drift and omit long gaps.</footer>
 <footer id="runHelp" hidden>Pandora keeps running when you close the page or lock your phone. Reopen this console to stop either ball or both.</footer>

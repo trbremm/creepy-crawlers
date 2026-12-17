@@ -6,6 +6,7 @@ import threading
 import traceback
 
 from .workbench import _bluetooth
+from .pair_brains import catalogue, defaults
 
 NAMES = ("yin","yang")
 
@@ -21,10 +22,12 @@ class Pair:
         self.status = "Ready"
         self.limit = 255
         self.scopes = {}
+        self.options = catalogue()
+        self.brains = defaults(self.options)
 
     def snapshot(self):
         with self.lock:
-            return dict(active=self.active, ticket=self.ticket, status=self.status,
+            return dict(brains=self.brains.copy(), brainOptions=self.options, active=self.active, ticket=self.ticket, status=self.status,
                         selected=sorted(self.selected), stopped=sorted(self.stopped),
                         readings=self.readings.copy(), limit=self.limit, maxLimit=255, continuous=True)
 
@@ -60,6 +63,18 @@ class Pair:
                     if self.stopped:
                         self.status = "Stop requested · "+" and ".join(sorted(self.stopped))
                 return self.snapshot()
+            if op=="brain":
+                key=data.get("brain")
+                if (set(data)!={"op","target","brain","ticket"} or target not in NAMES
+                        or self.active or data["ticket"]!=self.ticket or not isinstance(key,str)
+                        or key not in self.options[target]):
+                    raise ValueError()
+                if key != self.brains[target]:
+                    self.readings.pop(target, None)
+                    self.status = "Ready"
+                self.brains[target]=key
+                self.ticket=secrets.token_hex(16)
+                return self.snapshot()
             if type(data.get("limit")) is not int or not 0<=data["limit"]<=255:
                 raise ValueError()
             if op=="cap" and set(data)=={"op","ticket","limit"}:
@@ -85,7 +100,7 @@ class Pair:
         status = "Interrupted · Check the balls"
         try:
             from .paired_roll import run
-            run(target,lambda:self.limit,None,self.live,self.report)
+            run(target,lambda:self.limit,None,self.live,self.report,brains=self.brains.copy())
             status = "Run ended · stop commands sent" if self.readings else "Cancelled"
         except Exception as exc:
             traceback.print_exc()
