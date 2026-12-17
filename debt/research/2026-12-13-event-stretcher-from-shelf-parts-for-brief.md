@@ -26,3 +26,6 @@ input pulses, compared with the handwritten pulse stages there; logged, and the 
 
 ### 2026-12-17 19:44 · codex:mozart440 · claim
 Refs #440 on codex/council-mozart-440. Test minimum separable pulse spacing in fixed replay.
+
+### 2026-12-17 19:50 · codex:mozart440 · answer
+See log/2026-12-17/1946-tap-spacing.md. Five samples separate detector impulses at 1x through 3x, six across all draws. Slow BOLT missed deadlines. Recommend keeping onset timestamps. Fly edge fixtures passed. Adoption remains with the owning lines.
