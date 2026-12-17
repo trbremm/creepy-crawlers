@@ -21,6 +21,9 @@ def parser(commands=None):
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
+    clock = sub.add_parser("einstein", help="predict selector use from ordered events offline")
+    clock.add_argument("events", nargs="*", help="0 1 read route wait, in time order")
+    clock.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
     linguist = sub.add_parser("chomsky", help="parse hive conditions or analyze an SLR grammar offline")
     linguist.add_argument("source", nargs="?", help="expression, or space-separated terminals for a custom grammar")
     linguist.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
@@ -201,6 +204,13 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "einstein":
+        from .einstein_time import predict
+        try:
+            print(json.dumps(predict(opts.events, opts.seed), indent=2))
+        except (ValueError, OSError) as exc:
+            p.error(str(exc))
+        return
     if opts.action == "chomsky":
         from .chomsky_school import bench
         try:
