@@ -53,7 +53,7 @@ export function simulate(grow,{board,state,seed},probe){
   const v=freeRollVelocity(b.v,b.drive,{...DEFAULT,motorTau:.18});
   const angle=bearing(v), gap=.069+hypot(...v)*DEFAULT.dt/2;
   const post={p:b.p.map((x,i)=>x+gap*[cos(angle),sin(angle)][i]),v:[0,0],r:.033};
-  const run=(s,k,mode)=>episode(s,b,k,length,mode,post);
+  const run=(s,k,mode,observe)=>episode(s,b,k,length,mode,post,observe);
   const open=run(warm.state,offset,'open'), first=run(warm.state,offset,'post');
   if(probe){
     if(!first.rows[0].hit)throw Error('missing first contact');
