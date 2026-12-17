@@ -1,0 +1,13 @@
+{
+  "topic": "river-valve-mozart",
+  "intent": "Separate launch spacing from transit matching.",
+  "intervention": "Step and inhibition lag independently 1 or 2 ticks, gaps 1 through 8 and 68, strict, ordinary and flipped.",
+  "observation": "237-260 strict and ordinary 36113/36864 at both matched speeds for every gap, 645 under either mismatch or reversal. Gap two slowing inhibition raised second repeats from 231 to 35749, misses steady at 470. No clean pair shared a tick.",
+  "interpretation": "The directional benefit needs matched arrival. Doubling both times and gap doubled exact event times.",
+  "uncertainty": "Same frozen walk twice, supplied law, no jitter or live body.",
+  "next_test": "Vary local step duration inside a walk and track repeated events after a late contact.",
+  "source": "log/2026-12-17/1421-valve-mozart.md",
+  "revision": "4d21861fb1ad8db6a110b04a3757cfa92e53e40b",
+  "outcome": "supports",
+  "audience": "Pandora and river valve studies"
+}
