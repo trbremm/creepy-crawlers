@@ -2,33 +2,8 @@
 import numpy as np
 import torch
 
-from library import fieldpart
+from pandora.ring_fixture import PART, WINDOW, strip, warm
 from mozart import frequency, phasors
-
-PART = "wave_invert_field_s2"
-WINDOW = 512
-
-
-def strip(n, seed, density):
-    part = fieldpart.load(PART)
-    return fieldpart.CloudStrip([None]+[part]*n, density, np.random.default_rng(seed),
-                                sigma=.05, loop=True)
-
-
-def warm(ring, n):
-    # Same finite birth input as library.compose.Ring. Then only re-entry.
-    h = ring.zeros(1)
-    f = torch.zeros(1, 1, 2)
-    snapshots = []
-    for t in range(WINDOW+13):
-        if t < n+1:
-            f[0, 0, 0] = np.sin(np.pi*t/(n+1))
-        else:
-            f = out[:, -1:]
-        h, out = ring.step(h, f)
-        if t >= WINDOW and (t-WINDOW) % 4 == 0:
-            snapshots.append(h.clone())
-    return torch.cat(snapshots)
 
 
 @torch.no_grad()

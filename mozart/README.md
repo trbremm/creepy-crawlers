@@ -1,5 +1,20 @@
 # Mozart
 
+## Can another region hear it without Mozart?
+
+Run the [transport experiment](../log/2026-12-17/1413-mozart-receiver.md)
+on the [six frozen receivers](receiver). Copy the checkpoint folder first
+if you want to keep its transport.json unchanged.
+
+    python -m pandora.chord_receiver --out fourth
+    python -m pandora.chord_transport fourth
+
+The first command schools and freezes a terminal on each Chorus volume.
+The second runs the frozen receivers behind three live strips. Neither
+imports Mozart. Compare same_window, delay8 and delay16 in transport.json.
+Only the third path changes. To replay a single school, add --seeds 171
+to the first command. Try 175 for the weakest transfer.
+
 ## Can three regions remember something that no pair can?
 
     python -m mozart chord --out sweep

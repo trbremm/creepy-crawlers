@@ -4,16 +4,7 @@ import numpy as np
 import torch
 
 from mozart import phasors
-from pandora.mozart import strip, warm, WINDOW
-
-
-def sweep(common=False):
-    """Sensory delays in ticks. Label +1 means equal adjacent steps modulo 16."""
-    if common:
-        return np.array([[0, 0, 0], [8, 8, 8]]), np.array([1, -1])
-    rows = np.array([(a, (a+d) % 16, (a+2*d+8*q) % 16, 1-2*q)
-                     for a, d, q in product(range(16), range(16), range(2))])
-    return rows[:, :3], rows[:, 3]
+from pandora.ring_fixture import strip, warm, WINDOW, sweep
 
 
 @torch.no_grad()
