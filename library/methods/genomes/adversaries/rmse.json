@@ -1,0 +1,30 @@
+{
+  "name": "rmse",
+  "version": "paired-adversary-v1",
+  "proposal": [
+    "truncate",
+    "echo"
+  ],
+  "challenges": {
+    "truncate": [
+      128,
+      "stretch",
+      8
+    ],
+    "clip": [
+      40,
+      "shift",
+      42
+    ],
+    "unique": [
+      0,
+      "echo",
+      1
+    ],
+    "trim": [
+      1,
+      "loop",
+      1
+    ]
+  }
+}

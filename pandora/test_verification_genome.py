@@ -32,16 +32,16 @@ class Verification(unittest.TestCase):
 
     def test_grow_repair_replay(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(genome, "SHELF", Path(folder)):
-            ask = Mock(side_effect=["raw signed mean identity", "swap twice", "negate"])
+            ask = Mock(side_effect=["raw signed mean identity", "swap twice", "negate", "unique echo"])
             rows = [[0, 3], [0, -4]]
             measure(rows, method="bias", grow=True, ask=ask)
-            evidence = json.loads(ask.call_args_list[-1].args[1])
+            evidence = json.loads(ask.call_args_list[2].args[1])
             self.assertTrue(all(a == -b for a, b in evidence["measurements"]))
             path = Path(folder, "verification/bias.json")
             gene = json.loads(path.read_text(encoding="utf8"))
             self.assertEqual(gene["revision"], "negate")
             measure(rows, method="bias", grow=True, ask=ask)
-            self.assertEqual(ask.call_count, 3)
+            self.assertEqual(ask.call_count, 4)
             for key, value in (("name", "rmse"), ("laws", {}), ("proposal", ["exec", "twice"]),
                                ("laws", {**gene["laws"], "swap": "same"})):
                 path.write_text(json.dumps({**gene, key: value}), encoding="utf8")

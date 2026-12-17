@@ -24,18 +24,18 @@ class Growth(unittest.TestCase):
         self.assertFalse(menu(grow=True)["rmse"]["saved"])
         with self.assertRaisesRegex(ValueError, "Missing method"):
             measure(rows, method="rmse")
-        ask = Mock(side_effect=["rmse", "raw absolute mean identity", "swap same"])
+        ask = Mock(side_effect=["rmse", "raw absolute mean identity", "swap same", "clip shift"])
         cold = measure(rows, goal="root mean square error", grow=True, ask=ask)
-        self.assertEqual(ask.call_count, 3)
+        self.assertEqual(ask.call_count, 4)
         self.assertAlmostEqual(cold["result"]["value"], 12.5**.5)
         self.assertNotEqual(cold["result"]["proposal"], cold["result"]["recipe"])
         self.assertTrue(menu()["rmse"]["saved"])
         warm = measure([[1, 4], [2, 5]], method="rmse", grow=True, ask=ask)
         self.assertEqual(warm["result"]["value"], 3)
-        self.assertEqual(ask.call_count, 3)
+        self.assertEqual(ask.call_count, 4)
         self.assertEqual(genome.replay()["rmse"], cold["result"]["recipe"])
 
-    @patch("pandora.hive.consult", side_effect=["bias", "raw signed mean identity", "swap negate", "direct"])
+    @patch("pandora.hive.consult", side_effect=["bias", "raw signed mean identity", "swap negate", "unique echo", "direct"])
     def test_nested_growth(self, ask):
         from pandora.research_toy import research_compiler
         compiler = research_compiler(True)
@@ -62,7 +62,7 @@ class Growth(unittest.TestCase):
 
     def test_tampering(self):
         path = genome.path_for("bias")
-        gene = genome.grow("bias", Mock(side_effect=["raw signed mean identity", "swap negate"]))
+        gene = genome.grow("bias", Mock(side_effect=["raw signed mean identity", "swap negate", "truncate stretch"]))
         for key, value in (("name", "spread"), ("recipe", ["raw", "eval", "mean", "sqrt"]),
                            ("recipe", ["raw", "square", "mean", "sqrt"])):
             path.write_text(json.dumps({**gene, key: value}), encoding="utf8")

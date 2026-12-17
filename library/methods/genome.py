@@ -81,7 +81,7 @@ def verify(name, gene, ask=None, *, report=False):
     if not matches(name, gene["recipe"], TRAIN) or not matches(name, gene["recipe"], holdout()):
         raise ValueError("Method failed replay")
     from . import verification
-    verifier = verification.check(name, gene["recipe"], ask)
+    verifier = verification.check(name, gene["recipe"], ask, adversaries=report == "adversaries")
     return verifier if report else gene
 
 

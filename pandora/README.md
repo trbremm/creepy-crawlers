@@ -840,6 +840,37 @@ are supplied code. These checks cover finite paired scalar examples.
 See the [saved verifiers](../library/methods/genomes/verification)
 and [cold run and controls](../log/2026-12-17/0900-verification-genome.md).
 
+### Grow an adversary genome
+
+    python -m pandora methods --adversaries --grow
+    python -m pandora methods --adversaries
+
+The first command asks the local hive for a fault and probe when a
+metric lacks a saved adversary. The second replays the shelf offline.
+Each entry records the proposed pair and four checked challenges.
+Read a challenge as [fault parameter, probe, probe parameter].
+
+| Fault | Parameter | Probe | Action |
+| --- | --- | --- | --- |
+| truncate | rows kept from start | stretch | Repeat each pair N times |
+| clip | cap both readings at 2^k | shift | Add 2^N to both columns |
+| unique | 0 means keep first occurrence | echo | Repeat the first reading N extra times |
+| trim | remove one repeated endpoint | loop | Append the first N readings |
+
+Pandora first checks that the faulty calculator passes the earlier
+examples and laws. It then searches for a change that exposes an
+error on each of three traces. All four probe types must be present.
+On three separate traces, trusted math must reject the fault and
+agree with the candidate method. Every method replay repeats the
+checks. A missing adversary can grow inside verifier growth. An
+altered challenge fails replay. The injected faults only run inside
+the numerical tests. The original source and user rows stay untouched.
+
+The [search](../library/methods/adversary.py) has a bounded menu of
+faults and trace changes. See the [saved challenges](../library/methods/genomes/adversaries)
+and [experiment](../log/2026-12-17/0907-adversary-genome.md) for what
+escaped the first search and how to repeat it.
+
 ### Grow missing compiler rules
 
 The live Python route can now grow a [compiler genome](../library/compiler/README.md)

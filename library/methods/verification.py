@@ -106,7 +106,7 @@ def grow(name, ask, reference):
                 laws=discover(reference, (shift, revision)))
 
 
-def check(name, recipe, ask=None):
+def check(name, recipe, ask=None, *, adversaries=False):
     """Calibrate against trusted math before testing the candidate interpreter."""
     genome.path_for(name)
     folder = genome.SHELF / "verification"
@@ -128,9 +128,11 @@ def check(name, recipe, ask=None):
     for law in gene["laws"].items():
         if not passes(candidate, law, fixtures(True)):
             raise ValueError(f"Method {name} failed verifier law {law}")
+    from . import adversary
+    attacks = adversary.check(name, reference, candidate, gene["laws"], ask)
     if cold:
         folder.mkdir(parents=True, exist_ok=True)
         with path.open("x", encoding="utf8", newline="\n") as out:
             json.dump(gene, out, indent=2)
             out.write("\n")
-    return gene
+    return attacks if adversaries else gene
