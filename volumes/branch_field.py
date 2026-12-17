@@ -321,3 +321,83 @@ class ContrastField(PriorityField):
 
     def coordinates(self, a, b):
         return (a-b,)
+
+
+class AssociationField:
+    """Compete on local predictive consistency at developed contact sites."""
+    def __init__(self, card, field):
+        self.card = card
+        self.field = field
+        self.contacts = {}
+        self.memory = {}
+        self.pending = None
+
+    def mature(self):
+        if self.memory or self.pending is not None:
+            raise RuntimeError('Cannot change contact addresses during learning')
+        self.contacts = {}
+        for site, cell in sorted(self.field.tissue.items()):
+            if any(sum(abs(a-b) for a,b in zip(site,p)) < self.field.card['clearance']
+                   for p in self.field.ports):
+                continue
+            local = tuple(i for i,n in enumerate(cell[:4]) if n >= self.field.card['threshold'])
+            if local:
+                self.contacts[site] = local
+        if not self.contacts:
+            raise ValueError('No developed contacts')
+
+    def respond(self, signs):
+        if not self.contacts or self.pending is not None:
+            raise RuntimeError('Mature tissue and settle the previous outcome first')
+        if len(signs) != 4 or any(s not in (-1,1) for s in signs):
+            raise ValueError('Expected four polarities')
+        best = -1.
+        active = []
+        for p, channels in self.contacts.items():
+            key = p, tuple(signs[i] for i in channels)
+            active.append(key)
+            support, count = self.memory.get(key,(0.,0.))
+            strength = abs(support)/(self.card['prior']+count)
+            if strength > best:
+                best = strength
+                winner = key
+                reply = 1 if support >= 0 else -1
+        self.pending = active, reply
+        return reply, winner, best
+
+    def consequence(self, pulse):
+        if self.pending is None or pulse not in (-1,0,1):
+            raise ValueError('Expected a pending reply and signed outcome')
+        active, reply = self.pending
+        if pulse:
+            keep = self.card['retention']
+            for key in active:
+                support, count = self.memory.get(key,(0.,0.))
+                self.memory[key] = (keep*support + pulse*reply, keep*count + 1.)
+        self.pending = None
+
+    def checkpoint(self):
+        if self.pending is not None:
+            raise RuntimeError('Checkpoint between outcomes')
+        return dict(card=dict(self.card,field=self.card['field'].copy()),
+                    field=self.field.checkpoint(),
+                    memory=[[p,x,s,n] for (p,x),(s,n) in sorted(self.memory.items())])
+
+    @classmethod
+    def restore(cls, state):
+        from mendel.branch_field import grow_association
+        field = Field.restore(state['field'])
+        net = grow_association(state['card'],field.ports)
+        if net.field.card != field.card:
+            raise ValueError('Different tissue')
+        net.field = field
+        net.mature()
+        for p,x,s,n in state['memory']:
+            key = tuple(p),tuple(x)
+            if (key in net.memory or key[0] not in net.contacts or
+                    len(x) != len(net.contacts[key[0]]) or any(v not in (-1,1) for v in x)
+                    or type(s) is not float or type(n) is not float
+                    or not 0 < n < float('inf') or not abs(s) <= n):
+                raise ValueError('Invalid association')
+            net.memory[key] = s,n
+        return net

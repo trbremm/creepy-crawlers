@@ -63,3 +63,17 @@ def grow_priority(card, ports):
         raise ValueError('Invalid priority genome')
     cls = ContrastField if card['format'] == contrast()['format'] else PriorityField
     return cls(card.copy(), grow_question(question(), ports))
+
+def association():
+    return dict(format='branch-association-v1', field=write(), retention=.9, prior=2.)
+
+
+def grow_association(card, ports):
+    from volumes.branch_field import AssociationField
+    if (type(card) is not dict or set(card) != set(association()) or
+            card['format'] != association()['format'] or
+            type(card['retention']) is not float or not 0 < card['retention'] <= 1 or
+            type(card['prior']) is not float or not 0 < card['prior'] <= 32):
+        raise ValueError('Invalid association genome')
+    field = grow(card['field'],ports)
+    return AssociationField(dict(card,field=field.card.copy()),field)
