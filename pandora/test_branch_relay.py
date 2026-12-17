@@ -60,7 +60,7 @@ print(json.dumps([net.checkpoint(), events, attempts]))
             self.assertEqual((end, full), (resumed, head+tail))
 
     def test_fixture(self):
-        expected = json.loads((ROOT/'log/2026-12-17/branch-relay.json').read_bytes())
+        expected = json.loads((ROOT/'pandora/results/valves/branch-relay.json').read_bytes())
         rows = json.loads(PATHS.read_bytes())
         for i in (0, 24, 51):
             self.assertEqual(assay(rows[i]), expected[i])

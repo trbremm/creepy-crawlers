@@ -56,7 +56,7 @@ so a match on the word duplicate did not justify borrowing its alarm.
 ## Replay
 
 [Volume](../../volumes/branch_field.py), [validated card](../../mendel/branch_field.py),
-[assay](../../pandora/branch_relay.py), [rows](branch-relay.json).
+[assay](../../pandora/branch_relay.py), [rows](../../pandora/results/valves/branch-relay.json).
 The previous volume predicted that a downstream cell would answer.
 Here its anticipatory inhibition is cut. A site that actually answers
 sends inhibition one lattice step. An active site receiving inhibition

@@ -12,7 +12,7 @@ Replay 237 through 260, same walks and questions, no development changes.
 ## Method
 
 Run python -m pandora.valve_mozart from the root and compare the emitted
-valve_mozart.json with the copy beside this log. Keys give route, ticks
+valve_mozart.json with the [saved copy](../../pandora/results/valves/valve_mozart.json). Keys give route, ticks
 between consecutive input sites, inhibition lag and launch gap in ticks.
 The input visits each site for one tick, leaving empty ticks when slow.
 Gap parity changes relative phase on a two-tick grid. No autonomous clock

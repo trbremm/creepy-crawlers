@@ -24,7 +24,7 @@ class Valves(unittest.TestCase):
 
     def test_transpose_and_measurement(self):
         rows = json.loads(PATHS.read_bytes())
-        saved = json.loads((Path(__file__).parents[1]/'log/2026-12-17/branch-valves.json').read_bytes())
+        saved = json.loads((Path(__file__).parents[1]/'pandora/results/valves/branch-valves.json').read_bytes())
         for i in (32, 48, 49, 50):
             row = rows[i]
             a, b = [grow_relay(relay(mode), row['ports']) for mode in ('valve', 'flip')]

@@ -36,7 +36,7 @@ test. Pair spacing also changes the amount of silence. Compare a frozen
 delay table with raw site events on the same overlapping frames next.
 Retain strict for this reader. No live animal or new independent draws.
 
-[Original](valve_chorus.json) · [spaced](valve_spaced.json) ·
+[Original](../../pandora/results/valves/valve_chorus.json) · [spaced](../../pandora/results/valves/valve_spaced.json) ·
 [paired checks](../../pandora/test_valve_receivers.py) ·
 [review request](../../debt/pool/2026-12-17-opening-unused-river-contacts-helps-exact-pairs.md)
 

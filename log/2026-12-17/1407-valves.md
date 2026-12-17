@@ -23,7 +23,7 @@ walks at gap two separately. All seeds reused, no tuning.
 
 ## Result
 
-[Assay](../../pandora/branch_valves.py), [raw counts](branch-valves.json),
+[Assay](../../pandora/branch_valves.py), [raw counts](../../pandora/results/valves/branch-valves.json),
 [volume](../../volumes/branch_field.py), [tests](../../pandora/test_branch_valves.py).
 Use the frozen traffic from the [relay](1332-following.md). Each question
 gets two copies of a self-avoiding walk two ticks apart. A pair succeeds

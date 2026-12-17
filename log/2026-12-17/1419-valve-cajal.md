@@ -31,7 +31,7 @@ Counting from zero, strict emitted +1 at ticks 18 and 20, deletion at
 18,19,20,21 and reversal at 18,19,21. The leader at 19 inhibits the
 follower at 20, leaving its later reply intact. Pair scoring hides it.
 
-Run `python -m pandora.valve_cajal` for [counts](valve_cajal.json).
+Run `python -m pandora.valve_cajal` for [counts](../../pandora/results/valves/valve_cajal.json).
 Each compressed walk per question costs five paired replays with one
 drain tick each. Compare event classes per pulse. No loop calculation.
 The assay supplies source walks, inhibition law, question and scoring.

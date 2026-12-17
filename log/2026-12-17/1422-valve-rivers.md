@@ -15,7 +15,7 @@ outside the field. No messages from the observer into the circuit.
 
 ## Outcome relevance on frozen traffic
 
-[Assay](../../pandora/valve_rivers.py), [per-board sums](valve_rivers.json),
+[Assay](../../pandora/valve_rivers.py), [per-board sums](../../pandora/results/valves/valve_rivers.json),
 [original](1407-valves.md). Run python -m pandora.valve_rivers. The
 [relay](../../pandora/branch_relay.py) supplies event replay and
 [Mendel](../../mendel/branch_field.py) supplies the relay. The field

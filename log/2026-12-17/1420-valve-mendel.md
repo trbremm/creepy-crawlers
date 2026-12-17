@@ -10,7 +10,7 @@ would remove the case for strict valves here. Test seeds 237-240.
 ## Fixed-input replay
 
 Run `python -m pandora.valve_mendel` and compare parsed stdout to
-[per-seed counts](1420-valve-mendel.json). Each letter repeats the same
+[per-seed counts](../../pandora/results/valves/1420-valve-mendel.json). Each letter repeats the same
 512 training walks, forward or reversed. Transpose outgoing counts for R,
 keeping the original chemical tag on every visit and clearance at the
 original ports. This is a checkpoint intervention because develop requires

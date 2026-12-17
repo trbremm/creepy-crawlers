@@ -10,7 +10,7 @@ from .branch_valves import links
 from mendel.branch_field import grow_relay, relay
 from volumes.branch_field import neighbour
 
-OUT = Path(__file__).resolve().parents[1]/"log/2026-12-17/valve_rivers.json"
+OUT = Path(__file__).resolve().parents[1]/"pandora/results/valves/valve_rivers.json"
 
 
 def groups(row, q, seed):

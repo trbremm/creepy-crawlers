@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
-LOG = Path(__file__).resolve().parents[1] / "log/2026-12-17"
+LOG = Path(__file__).resolve().parents[1] / "pandora/results/valves"
 
 
 def read(name):

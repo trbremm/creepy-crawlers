@@ -100,7 +100,7 @@ class BranchField(unittest.TestCase):
             self.assertTrue(any(v for q in whole[1] for walk in q for v in walk))
 
     def test_measured_cases(self):
-        evidence = json.loads((ROOT/'log/2026-12-17/branch-fields.json').read_bytes())
+        evidence = json.loads((ROOT/'pandora/results/valves/branch-fields.json').read_bytes())
         self.assertEqual([r['seed'] for r in self.rows], list(range(189, 261)))
         for r in self.rows:
             if r['seed'] in (189, 234, 237, 240, 253, 254, 258):

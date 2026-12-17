@@ -12,7 +12,7 @@ reader. Count false replies as well as misses.
 
 Run python -m pandora.valve_chorus with OPENBLAS_NUM_THREADS=1
 and python -m unittest pandora.test_valve_chorus. See
-[rows](valve_chorus.json) and [code](../../pandora/valve_chorus.py).
+[rows](../../pandora/results/valves/valve_chorus.json) and [code](../../pandora/valve_chorus.py).
 24 reused boards 237–260, three questions, 36,864 event signs over
 299,505 ticks. Predict positive and negative counts 32 ticks after
 onset. Every correct event requires exact timing and sign. Extra
