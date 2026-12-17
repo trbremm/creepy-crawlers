@@ -45,3 +45,8 @@ The pond keeps eight bends. The lab starts at twelve. The garden uses
 The walker still assumes unit legs and its controller expects seven pairs.
 The garden supplies curl, lift, shell outline and shading. Run
 `node bodygen/davinci.cjs` to check the projection and shell.
+
+In the body lab select Drawing → Leonardo · pen study. The ink follows the
+pose in a body-centred view. The pond fish and overhead garden also offer
+pen outlines. Pyrography remains the default. The plate studies are
+[fish](results/leonardo/fish.png) and [pillbug](results/leonardo/pillbug.png).

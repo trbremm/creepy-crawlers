@@ -1,6 +1,7 @@
 import { toyBoard } from './board.mjs';
 import { spatialView } from './spatial-view.mjs';
 import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT, shellPlan } from './sim.mjs?v=grown1';
+import '../bodygen/leonardo.js';
 import { checkEye } from './lamina.mjs';
 import { reference } from './lamina-weights.mjs';
 import { implant } from './implant.mjs';
@@ -165,9 +166,10 @@ function drawShelter(state) {
 }
 
 function drawBug(state) {
+  const B = $('drawing').value === 'pen' ? globalThis.DaVinci.pen(P) : P;
   const [x, y] = map(state.position), tuck = state.curl;
   const rx = 34 - 16 * tuck, ry = 13 + 5 * tuck;
-  P.smudge(x + 4, y + 5, rx + 11, ry + 9, { rot: state.heading, a: 0.44 });
+  B.smudge(x + 4, y + 5, rx + 11, ry + 9, { rot: state.heading, a: 0.44 });
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(state.heading);
@@ -179,22 +181,22 @@ function drawBug(state) {
       const hip = [hx * unit, hy * unit];
       const foot = [fx * unit, (fy - side * state.lift[i] * 0.25) * unit];
       const knee = [(hx + fx) * unit / 2 + 1.8, (hy + fy) * unit / 2 + side * 4.5];
-      P.leg([hip, knee, foot], [1.05, 0.92, 0.32], { seed: i + 71, w: 1 });
+      B.leg([hip, knee, foot], [1.05, 0.92, 0.32], { seed: i + 71, w: 1 });
     });
     for (const side of [-1, 1]) {
-      P.line([[rx - 7, side * 6], [rx + 4, side * 11], [rx + 11, side * 14]], { w: 1.07, seed: side + 55 });
+      B.line([[rx - 7, side * 6], [rx + 4, side * 11], [rx + 11, side * 14]], { w: 1.07, seed: side + 55 });
     }
     ctx.globalAlpha = 1;
   }
-  P.ball(0, 0, rx, { ry, n: 410, a: 0.95, sa: 0.7, wash: colors.shell, seed: 92 });
+  B.ball(0, 0, rx, { ry, n: 410, a: 0.95, sa: 0.7, wash: colors.shell, seed: 92 });
   ctx.save();
   ctx.beginPath();
   ctx.ellipse(0, 0, rx - 1, ry - 0.5, 0, 0, Math.PI * 2);
   ctx.clip();
   if (tuck > 0) ctx.rotate(tuck * state.spin);
-  globalThis.DaVinci.shell(P, shellPlan, rx, ry);
+  globalThis.DaVinci.shell(B, shellPlan, rx, ry);
   ctx.restore();
-  if (tuck < 0.65) for (const side of [-1, 1]) P.knot(rx * 0.80, side * 5, 1.65, 1 - tuck);
+  if (tuck < 0.65) for (const side of [-1, 1]) B.knot(rx * 0.80, side * 5, 1.65, 1 - tuck);
   ctx.restore();
 }
 

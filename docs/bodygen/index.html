@@ -26,6 +26,7 @@
       <div class="cc-controls">
         <div class="cc-row"><label>Body</label>
           <span class="cc-seg" id="who"><button class="cc-btn on" type="button" data-v="fish">fish, alive</button><button class="cc-btn" type="button" data-v="pillbug">pillbug, plan only</button></span></div>
+        <div class="cc-row"><label for="drawing">Drawing</label><select id="drawing"><option value="wood">Pyrography</option><option value="pen">Leonardo · pen study</option></select></div>
         <div id="fishctl">
         <div class="cc-row bg-row"><label for="pieces">Pieces</label><input id="pieces" type="range" min="6" max="24" step="1" value="12"><output id="o_pieces"></output></div>
         <div class="cc-row bg-row"><label for="plen">Piece length</label><input id="plen" type="range" min="0.15" max="0.4" step="0.01" value="0.25"><output id="o_plen"></output></div>
@@ -61,6 +62,7 @@
 <script src="grow.js"></script>
 <script src="draw.js"></script>
 <script src="davinci.js"></script>
+<script src="leonardo.js"></script>
 <script src="brain.js"></script>
 <script>
 (function () {
@@ -99,7 +101,11 @@ function tick() {
 }
 const K = 30; let cam = [0, 0];
 const sc = p => [W / 2 + 60 + K * (p[0] - cam[0]), H / 2 - K * (p[1] - cam[1])];
+const drawing = document.getElementById('drawing');
 function drawFish() {
+  if (drawing.value === 'pen') return DaVinci.study(P, plan, {
+    bends: body.bends[0].map((v, i) => v * plan.joints[i].axis)
+  });
   if (ticks < 2) cam = [body.x, body.y];
   cam = [cam[0] + 0.08 * (body.x - cam[0]), cam[1] + 0.08 * (body.y - cam[1])];
   P.ground(W, H, 7);
@@ -119,6 +125,7 @@ function drawPill() {
   P.ground(W, H, 9);
   if (!pill) pill = DaVinci.build(G.pillbug);
   const t = performance.now() / 1000, legs = pill.limbs.map((L, i) => 0.45 * Math.sin(2 * Math.PI * t / 1.6 - Math.floor(i / 2) * 0.9 + (i % 2) * Math.PI));
+  if (drawing.value === 'pen') return DaVinci.study(P, pill, { legs });
   BodyDraw.drawPlan(P, pill, { x: W * 0.3, y: H / 2, th: 0, legs }, { scale: 36, ports: true, seed: 21 });
   P.label('pillbug, grown from its card: 7 segments, 14 legs, 4 whiskers, 2 feeler tips', W / 2, 34, { size: 17, align: 'center' });
   P.label('hips equal the hand-made walker exactly; legs swing here for show, no brain runs', W / 2, H - 26, { size: 14, align: 'center' });

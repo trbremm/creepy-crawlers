@@ -72,6 +72,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="row"><span class="lab">Creatures</span>
         <button data-who="all" class="on">All three</button><button data-who="fish">Fish</button><button data-who="octo">Octopus</button><button data-who="crab">Crab</button></div>
       <div class="row"><span class="lab">Muscles</span><select id="mus" aria-label="Muscle at each joint (fish and octopus)"></select></div>
+      <div class="row"><label for="drawing" class="lab">Fish ink</label><select id="drawing"><option value="wood">Pyrography</option><option value="pen">Leonardo · pen study</option></select></div>
       <div class="row"><span class="lab">Body wave</span><select id="wave" aria-label="Body-wave chain (fish and octopus)"><option value="avg">shelf chain (wave_body_avg_s2)</option><option value="field">field part (seed = mix; no gain in the pond)</option></select></div>
       <div class="row"><span class="lab">Eye seed</span><select id="mix" aria-label="Seed of the eye, steer and leg parts"><option value="1">mix 1</option><option value="2">mix 2</option><option value="3">mix 3</option></select></div>
       <div class="row"><span class="lab">Speed</span><button data-sp="1" class="on">1×</button><button data-sp="3">3×</button><button data-sp="8">8×</button><button id="pause">Pause</button><button id="restart">Restart</button></div>
@@ -142,6 +143,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <script src="../bodygen/grow.js"></script>
 <script src="../bodygen/draw.js"></script>
 <script src="../bodygen/davinci.js"></script>
+<script src="../bodygen/leonardo.js"></script>
 <script>
 // JavaScript port of walk/crawl.py (Crawler), walk/crawl_es.py (LegRule: leg / leg3) and walk/chain.py (Chain, SegRule).
 // Same equations, same constants; checked step by step against the Python originals (see test.js).
@@ -1139,7 +1141,7 @@ const X = p => [O[0] + (p[0] - CAM[0]) * S, O[1] - (p[1] - CAM[1]) * S];
 let PK = null;                                         // the owner's pyrography kit (docs/style/pyro.js), drawn in pixels
 const px = pts => pts.map(X), Tn = (n, a) => Pyro.tint(n, a);
 function fishDraw(c) {
-  DaVinci.drawFish(PK, c.body, X, { scale: S, seed: 21, eyes: true });
+  DaVinci.drawFish(document.getElementById("drawing").value === "pen" ? DaVinci.pen(PK) : PK, c.body, X, { scale: S, seed: 21, eyes: true });
 }
 function octoDraw(c) {
   const b = c.body; b.points().forEach((pts, i) => { const q = px(pts); PK.tube(q, q.map((_, k) => Math.max(0.8, S * (0.09 - 0.075 * k / (q.length - 1)))), { wash: Tn('plum', 0.25), seed: 30 + i, cap: false }); });
