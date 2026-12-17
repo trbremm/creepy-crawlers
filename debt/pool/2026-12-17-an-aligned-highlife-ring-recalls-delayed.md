@@ -31,4 +31,3 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-17 23:45 · codex:oppenheimer-local · submit
-
