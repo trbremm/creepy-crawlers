@@ -1,4 +1,45 @@
-# Escher illustrates an experiment
+# Drawing by sight
+
+[First pencils](drawings/panel.svg) · [Contrast school](drawings/contrast/panel.svg) · [Findings and controls](../log/2026-12-17/2020-escher-strokes.md)
+
+Watch the upper right leg of the pillbug between the first two rows.
+Escher sees five pixels by five at a time. Every two pixels he decides
+whether to lift the pen or lay a short line horizontally, vertically
+or along one of two diagonals. The arm is a fixed scanner. The eye
+never sees a species label, skeleton, SVG instruction or complete pose.
+
+Try the saved pupil from the repository root with Python 3.13 and Node 22.17.
+
+```
+python -m pandora.escher_vision --pupil separate --camera escher/retinas/pillbug0.pgm --file before.svg
+python -m pandora.escher_vision --pupil separate --camera escher/retinas/pillbug1.pgm --file after.svg
+```
+
+Substitute any grayscale 240 by 120 PGM with exact header
+`P5\n240 120\n255\n` followed by 28,800 bytes. White is 255.
+Use `--pupil shared` to see what happens if a light edge and dark
+edge must activate the same motor. Use `--pupil 11` for line training alone.
+The earlier word school below is separate. A description cannot yet drive
+these elementary pens without a visual reference.
+
+### Reproduce offline
+
+```
+python -m pandora.escher_vision
+python -m pandora.escher_polarity
+python -m pandora.escher_contrast
+python -m unittest pandora.test_escher_vision pandora.test_escher_scenes pandora.test_escher_school
+```
+
+The six frozen camera views come from BodyGen. To regenerate them separately
+use `python -m escher.observe` with Playwright and Edge installed. Rasterization
+may vary by machine. The tests use the recorded bytes. PNGs are browser
+captures of the two SVG panels. The two eyes use the same local materials.
+See [contacts](../volumes/escher.mjs), [camera and pen sweep](../pandora/escher_vision.mjs),
+[measurements](strokes.py), [base report](drawings/report.json),
+[polarity](drawings/polarity.json) and [matched comparison](drawings/contrast.json).
+
+## Earlier scene school
 
 [Twenty cards](scenes/panel.svg) · [Change a word](scenes/changes.svg) · [Experiment log](../log/2026-12-17/2008-escher-scenes.md)
 
