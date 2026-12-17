@@ -33,6 +33,11 @@ function test(){
     console.log('steering cut captures',rows.filter(r=>r.pass).length);
     return rows;
   }
+  if(name==='edges'){
+    const result=visual(()=>pilot(undefined,true),scenes[0]);
+    console.log("Cut motor group links",result);
+    return result;
+  }
   if(name==='vertical'){
     const offsetRun=require(packet+'/offset.cjs').run;
     const rows=[];
