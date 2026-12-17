@@ -1,0 +1,319 @@
+{
+  "checks": {
+    "errors": 0,
+    "cutErrors": 170
+  },
+  "result": {
+    "origin": [
+      7,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "uncutAt192": [
+      8,
+      7,
+      8,
+      0,
+      -1
+    ],
+    "test": {
+      "5": {
+        "intact": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": true,
+          "alive": 140,
+          "children": [
+            5,
+            -1
+          ],
+          "delta": 132
+        },
+        "toggle": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": true,
+          "alive": 48,
+          "children": [
+            5,
+            5
+          ],
+          "delta": 0
+        }
+      },
+      "7": {
+        "intact": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": false,
+          "alive": 72,
+          "children": [
+            7,
+            7
+          ],
+          "delta": 0
+        },
+        "toggle": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": false,
+          "alive": 99,
+          "children": [
+            0,
+            -1
+          ],
+          "delta": 123
+        }
+      },
+      "13": {
+        "intact": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": true,
+          "alive": 118,
+          "children": [
+            0,
+            -1
+          ],
+          "delta": 158
+        },
+        "toggle": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": true,
+          "alive": 72,
+          "children": [
+            13,
+            13
+          ],
+          "delta": 0
+        }
+      },
+      "14": {
+        "intact": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": false,
+          "alive": 98,
+          "children": [
+            15,
+            0
+          ],
+          "delta": 98
+        },
+        "toggle": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": false,
+          "alive": 98,
+          "children": [
+            15,
+            0
+          ],
+          "delta": 98
+        }
+      },
+      "15": {
+        "intact": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": false,
+          "alive": 96,
+          "children": [
+            15,
+            15
+          ],
+          "delta": 0
+        },
+        "toggle": {
+          "neighbours": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "natural": false,
+          "alive": 96,
+          "children": [
+            15,
+            15
+          ],
+          "delta": 0
+        }
+      }
+    },
+    "stress": [
+      {
+        "5": 1,
+        "7": 1
+      },
+      {
+        "5": 1,
+        "7": 2,
+        "-1": 1
+      },
+      {
+        "0": 2,
+        "5": 1,
+        "7": 4,
+        "-1": 1
+      }
+    ],
+    "neutral": [
+      {
+        "5": 1,
+        "7": 1
+      },
+      {
+        "5": 2,
+        "7": 2
+      },
+      {
+        "5": 4,
+        "7": 4
+      }
+    ]
+  }
+}
