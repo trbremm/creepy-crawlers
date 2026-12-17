@@ -201,3 +201,9 @@ To try another lesson, change the exam order to (omitted, original) as in
 the reversed input control. The colours should exchange positions while
 common points stay put. Before adding detail, test whether readers can
 spot the altered region with names covered. See the [log](../log/2026-12-17/1953-escher.md).
+
+### DaVinci and Escher
+
+Run `python -m pandora.escher_atelier` to build [facets](atelier/facets.png)
+and [pen](atelier/pen.png). See the [experiment](../log/2026-12-17/2132-escher-apprentice.md)
+for the local DaVinci dependency, controls and limits.
