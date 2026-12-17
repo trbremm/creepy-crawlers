@@ -10,7 +10,7 @@ python -m astra replay
 ~~~
 
 A brief preserves the owner's words, optional `--limit` and `--stop`, and the
-current commit. It searches committed dated log files at HEAD. Read a hit
+current commit. It searches committed dated log files at HEAD. Use `--ref origin/codex/astra-memory-20261217` to search a fetched branch without switching worktrees. Role definitions and cards come from your checkout. Read a hit
 with `git show REVISION:PATH`. Check the experimental control. A preview
 is the start of the note and can contain a prediction. A match is a place
 to look. It carries no authority. The full brief includes a typed

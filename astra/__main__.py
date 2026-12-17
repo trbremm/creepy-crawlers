@@ -16,6 +16,7 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     brief = commands.add_parser("brief", help="retrieve evidence and express a shelf board")
     brief.add_argument("question")
+    brief.add_argument("--ref", default="HEAD", help="local commit or branch containing the log corpus")
     brief.add_argument("--role", default="researcher")
     brief.add_argument("--limit", default="Use the current owner's scope.")
     brief.add_argument("--stop", default="Stop at the requested deliverable or a specific blocker.")
@@ -45,9 +46,9 @@ def main():
     else:
         if args.role not in boards:
             parser.error(f"Choose one of {list(boards)}")
-        revision = git("rev-parse", "HEAD").decode().strip()
+        revision = git("rev-parse", "--verify", "--end-of-options", args.ref + "^{commit}").decode().strip()
         library = archive(revision)
-        groups = consolidate()
+        groups = consolidate(revision=revision)
         # Index a handoff by its audience as well as by its original vocabulary.
         enriched = dict(library)
         for group in groups:

@@ -31,12 +31,12 @@ def remember(card, directory=HOME / "memory"):
     return path
 
 
-def consolidate(directory=HOME / "memory"):
+def consolidate(directory=HOME / "memory", revision="HEAD"):
     groups = defaultdict(list)
     for path in sorted(directory.glob("*.json")):
         card = json.loads(read(path))
         blob = validate(card)
-        current = git("ls-tree", "HEAD", "--", card["source"]).split()
+        current = git("ls-tree", revision, "--", card["source"]).split()
         groups[card["topic"]].append(dict(card, evidence=blob.decode(),
                                            stale=not current or current[2] != blob))
     result = []
