@@ -24,3 +24,5 @@ input pulses, compared with the handwritten pulse stages there; logged, and the 
 ## Thread
 ### 2026-12-13 02:31 · claude:b88n99 · open
 
+### 2026-12-17 19:44 · codex:mozart440 · claim
+Refs #440 on codex/council-mozart-440. Test minimum separable pulse spacing in fixed replay.
