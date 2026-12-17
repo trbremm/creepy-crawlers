@@ -5,24 +5,7 @@ def write():
     return dict(format='branch-field-v1', threshold=4, clearance=3, reach=16)
 
 
-def flow(drift=.75, diffusion=.0, uptake=.125):
-    return dict(drift=drift, diffusion=diffusion, uptake=uptake)
-
-
-def validate_flow(spec):
-    if (type(spec) is not dict or set(spec) != set(flow()) or
-            any(type(v) not in (int, float) or not -1 <= v <= 1 for v in spec.values()) or
-            spec['uptake'] < 0 or spec['diffusion'] < 0 or
-            abs(spec['drift']) + spec['diffusion'] > 1):
-        raise ValueError('Invalid flow fractions')
-    return spec.copy()
-
-
 def validate(card):
-    if type(card) is dict and 'flow' in card:
-        base = card.copy()
-        spec = validate_flow(base.pop('flow'))
-        return dict(validate(base), flow=spec)
     if (type(card) is not dict or set(card) != set(write()) or
             card['format'] != 'branch-field-v1' or
             any(type(card[k]) is not int or not 1 <= card[k] <= 16
@@ -67,30 +50,10 @@ def priority():
     return dict(format='branch-priority-v1', retention=0.75, decay=0.99)
 
 
-def medium(route='local'):
-    return dict(priority(), format='branch-medium-v1', medium=route)
-
-
-def flowing(**options):
-    return dict(priority(), format='branch-flow-v1', flow=flow(**options))
-
-
 def grow_priority(card, ports):
-    if type(card) is dict and 'flow' in card:
-        if set(card) != set(flowing()) or card.get('format') != 'branch-flow-v1':
-            raise ValueError('Invalid flow genome')
-        base = card.copy()
-        spec = validate_flow(base.pop('flow'))
-        base['format'] = priority()['format']
-        net = grow_priority(base, ports)
-        net.field.enable_flow(spec)
-        net.card = dict(card, flow=spec)
-        return net
     from volumes.branch_field import PriorityField
-    spec = medium() if type(card) is dict and 'medium' in card else priority()
-    if (type(card) is not dict or set(card) != set(spec) or
-            card['format'] != spec['format'] or
-            card.get('medium', 'local') not in ('local', 'half', 'valve', 'flip', 'all') or
+    if (type(card) is not dict or set(card) != set(priority()) or
+            card['format'] != 'branch-priority-v1' or
             any(type(card[k]) is not float or not 0 < card[k] < 1
                 for k in ('retention', 'decay'))):
         raise ValueError('Invalid priority genome')

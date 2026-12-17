@@ -25,5 +25,4 @@ volumes/voice.mjs. The shared pulse helper on 0b13f60e changes it to
 112 lives, both genomes and the summary exactly. Only the request source
 digest changed. The new preflight test rejected the stale request.
 The saved simulation excludes the hardware, dashboard and private
-recording lineage. Compare missed movement and coverage together, as
-in the [two measures for river replies](1555-paired-choice.md).
+recording lineage. Compare missed movement and coverage together.
