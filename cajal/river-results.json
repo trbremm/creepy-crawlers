@@ -1,0 +1,4208 @@
+{
+  "first": {
+    "cases": 288,
+    "totals": {
+      "adaptive": {
+        "correct": 121,
+        "motor": 96,
+        "first16": 113
+      },
+      "restart": {
+        "correct": 121,
+        "motor": 96,
+        "first16": 113
+      },
+      "frozen": {
+        "correct": 86,
+        "motor": 148,
+        "first16": 144
+      },
+      "locked": {
+        "correct": 121,
+        "motor": 148,
+        "first16": 144
+      },
+      "deaf": {
+        "correct": 150,
+        "motor": 135,
+        "first16": 168
+      },
+      "motor": {
+        "correct": 164,
+        "motor": 288,
+        "first16": 288
+      },
+      "lateral": {
+        "correct": 150,
+        "motor": 0,
+        "first16": 0
+      },
+      "twice": {
+        "correct": 112,
+        "motor": 73,
+        "first16": 107
+      },
+      "equal": {
+        "correct": 121,
+        "motor": 95,
+        "first16": 113
+      },
+      "pool": {
+        "correct": 150,
+        "motor": 135,
+        "first16": 168
+      },
+      "scaled": {
+        "correct": 116,
+        "motor": 73,
+        "first16": 108
+      },
+      "flipped": {
+        "correct": 284,
+        "motor": 282,
+        "first16": 179
+      },
+      "scaled_motor": {
+        "correct": 38,
+        "motor": 288,
+        "first16": 288
+      },
+      "flipped_motor": {
+        "correct": 287,
+        "motor": 288,
+        "first16": 288
+      },
+      "positive": {
+        "correct": 279,
+        "motor": 274,
+        "first16": 182
+      },
+      "calibrated_locked": {
+        "correct": 219,
+        "motor": 148,
+        "first16": 144
+      },
+      "calibrated_equal": {
+        "correct": 284,
+        "motor": 282,
+        "first16": 183
+      },
+      "calibrated_pool": {
+        "correct": 151,
+        "motor": 282,
+        "first16": 183
+      },
+      "calibrated_swap": {
+        "correct": 3,
+        "motor": 282,
+        "first16": 183
+      }
+    },
+    "by_seed": [
+      {
+        "adaptive": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 2,
+              "first16": 4
+            },
+            {
+              "correct": 6,
+              "motor": 5,
+              "first16": 6
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 5
+            },
+            {
+              "correct": 5,
+              "motor": 2,
+              "first16": 8
+            },
+            {
+              "correct": 4,
+              "motor": 11,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 3,
+              "first16": 7
+            }
+          ],
+          "digest": "17659c0ef907f9f10b73390115783b6443dba403a15c7c113361dca8b0ecc0b9"
+        },
+        "restart": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 2,
+              "first16": 4
+            },
+            {
+              "correct": 6,
+              "motor": 5,
+              "first16": 6
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 5
+            },
+            {
+              "correct": 5,
+              "motor": 2,
+              "first16": 8
+            },
+            {
+              "correct": 4,
+              "motor": 11,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 3,
+              "first16": 7
+            }
+          ],
+          "digest": "17659c0ef907f9f10b73390115783b6443dba403a15c7c113361dca8b0ecc0b9"
+        },
+        "frozen": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 2
+            },
+            {
+              "correct": 3,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 0
+            },
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 6,
+              "motor": 2,
+              "first16": 2
+            },
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 14
+            }
+          ],
+          "digest": "4fdabbfb912ebb46b7a2cb66d841abbb1c4ab246cc44de778b6a71a4117dac14"
+        },
+        "locked": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 2
+            },
+            {
+              "correct": 3,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 0
+            },
+            {
+              "correct": 5,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 2
+            },
+            {
+              "correct": 7,
+              "motor": 15,
+              "first16": 14
+            }
+          ],
+          "digest": "0cba54ed0be976672679d00e87adc293f06f99f764bbdaa3dfc229518a7df1a4"
+        },
+        "deaf": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 8,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 5,
+              "first16": 6
+            },
+            {
+              "correct": 8,
+              "motor": 14,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 10
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 10
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 8
+            }
+          ],
+          "digest": "f4f9307c3f7fd5a266e390097de79676b839b740492c3af8bd5d1419d0ffe70e"
+        },
+        "motor": {
+          "blocks": [
+            {
+              "correct": 2,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 4,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 6,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "fa7f54593097ec93584fa3aa31be512b61deb527afd6b5249c50c60c1b9b34d5"
+        },
+        "lateral": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "1d68cf924fd48dd477a7472c7bb1279a4a2aaf5d4098cd3d159da7ac0b2df1af"
+        },
+        "twice": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 3
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 7
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 5
+            },
+            {
+              "correct": 5,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 5,
+              "motor": 6,
+              "first16": 7
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 6
+            }
+          ],
+          "digest": "462e315df312cdbf78743aa2ee9ca257426800527f3445ff2da0db031ea2bbcf"
+        },
+        "equal": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 2,
+              "first16": 4
+            },
+            {
+              "correct": 6,
+              "motor": 5,
+              "first16": 6
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 5
+            },
+            {
+              "correct": 5,
+              "motor": 2,
+              "first16": 8
+            },
+            {
+              "correct": 4,
+              "motor": 11,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 7
+            }
+          ],
+          "digest": "769a90ff0f6ffb0855013ee36624896d67bf9e00663a057e0b9e80490a5ad021"
+        },
+        "pool": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 8,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 5,
+              "first16": 6
+            },
+            {
+              "correct": 8,
+              "motor": 14,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 10
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 10
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 8
+            }
+          ],
+          "digest": "8af83bb36762d5c7e65d6eafc53a9decaa42c22ba2c6d40fc53bdce8a1c14c3e"
+        },
+        "scaled": {
+          "blocks": [
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 3
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 7
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 5
+            },
+            {
+              "correct": 5,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 2,
+              "motor": 11,
+              "first16": 7
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            }
+          ],
+          "digest": "150c9aa69f0b8a4738d7a4f275d4c840a85ee3ffeb1097a912730944e0f8533b"
+        },
+        "flipped": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 10
+            }
+          ],
+          "digest": "150e98346a3a430a23ba146cd710290740ad4d631415e1658eb1c3d5c674bb95"
+        },
+        "scaled_motor": {
+          "blocks": [
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "a09806c00710081479afc10b55a2d36c1f0893aefbf7209c2f4a8e05ba939a5c"
+        },
+        "flipped_motor": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "5a9b404343cc4ee7ab98b3f3824edb1a472399c797afdc571abc8fc1205a422a"
+        },
+        "positive": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 10
+            }
+          ],
+          "digest": "b6e2f586253f774adf42ac503bcde6b3785c2d2356d991d538656a7147f5b33d"
+        },
+        "calibrated_locked": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 2
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 2,
+              "first16": 0
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 8,
+              "motor": 2,
+              "first16": 2
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 14
+            }
+          ],
+          "digest": "39f544dcd7e03a121a4ab7066e8c86cd08119891c5327851fec685943bda769a"
+        },
+        "calibrated_equal": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 10
+            }
+          ],
+          "digest": "a7f484b64df26e04d4faddc93593bef7ccb1048cb5ec1d01a3b45cd5090a5925"
+        },
+        "calibrated_pool": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 7,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 7,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 7,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 10
+            }
+          ],
+          "digest": "ac8acff44fbb068ca1279b483990f1bab2ddf82dabcc68495358efbcccd3c52b"
+        },
+        "calibrated_swap": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 0,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 10
+            }
+          ],
+          "digest": "98a3812413bd738a3e3e74961cbe0e1c8d98337f7765c1185a78da6e0f75a3f9"
+        }
+      },
+      {
+        "adaptive": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 3
+            },
+            {
+              "correct": 6,
+              "motor": 3,
+              "first16": 8
+            },
+            {
+              "correct": 5,
+              "motor": 8,
+              "first16": 8
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 5,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 6,
+              "first16": 5
+            }
+          ],
+          "digest": "2768ed6c8a1cd61479ee0f455c81b667dd59ab4b7b8322ee209d8c3bce22db4d"
+        },
+        "restart": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 3
+            },
+            {
+              "correct": 6,
+              "motor": 3,
+              "first16": 8
+            },
+            {
+              "correct": 5,
+              "motor": 8,
+              "first16": 8
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 5,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 6,
+              "first16": 5
+            }
+          ],
+          "digest": "2768ed6c8a1cd61479ee0f455c81b667dd59ab4b7b8322ee209d8c3bce22db4d"
+        },
+        "frozen": {
+          "blocks": [
+            {
+              "correct": 10,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 2,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 1
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "3eef6376a3da21b8a28580994e05656b2f02dcb3204e166920bb589071e109f9"
+        },
+        "locked": {
+          "blocks": [
+            {
+              "correct": 10,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 2,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 6,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 1
+            },
+            {
+              "correct": 9,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "dd99aa8e1e13668e341cc19175ba82474f00e07b4d0af0818ad2f964237aac66"
+        },
+        "deaf": {
+          "blocks": [
+            {
+              "correct": 10,
+              "motor": 3,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 12
+            },
+            {
+              "correct": 8,
+              "motor": 3,
+              "first16": 12
+            },
+            {
+              "correct": 9,
+              "motor": 5,
+              "first16": 10
+            },
+            {
+              "correct": 9,
+              "motor": 8,
+              "first16": 13
+            }
+          ],
+          "digest": "cb627ea3d0c53de738b3e9f268dc6638c1c9683f44c71d585a22f4cf380ddfa8"
+        },
+        "motor": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 4,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 5,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 11,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "5a5d5630e687b5435f7bddad302121f1711d05211091da969d2d69db820aca7d"
+        },
+        "lateral": {
+          "blocks": [
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "12f1f2a4bf6d00d77304c167c458033aa5b8c6f07b2873758535f5829f4bc362"
+        },
+        "twice": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 3
+            },
+            {
+              "correct": 6,
+              "motor": 3,
+              "first16": 8
+            },
+            {
+              "correct": 4,
+              "motor": 8,
+              "first16": 8
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 5
+            },
+            {
+              "correct": 7,
+              "motor": 4,
+              "first16": 5
+            },
+            {
+              "correct": 7,
+              "motor": 6,
+              "first16": 8
+            }
+          ],
+          "digest": "c02fef02016f69d3886df09d7278007c6c9389e733d23f59ff14415ddf015c29"
+        },
+        "equal": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 3
+            },
+            {
+              "correct": 6,
+              "motor": 3,
+              "first16": 8
+            },
+            {
+              "correct": 5,
+              "motor": 8,
+              "first16": 8
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 5,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 6,
+              "first16": 5
+            }
+          ],
+          "digest": "2d94a23e311b75ffa10e9422ac3555b950799843a39c8a99f9f3fde5cd62c66a"
+        },
+        "pool": {
+          "blocks": [
+            {
+              "correct": 10,
+              "motor": 3,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 12
+            },
+            {
+              "correct": 8,
+              "motor": 3,
+              "first16": 12
+            },
+            {
+              "correct": 9,
+              "motor": 5,
+              "first16": 10
+            },
+            {
+              "correct": 9,
+              "motor": 8,
+              "first16": 13
+            }
+          ],
+          "digest": "3444a099bbe69e2e6a0dc60a63055a2b58d4444cf67e95bb23a29a22c8844f4e"
+        },
+        "scaled": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 3
+            },
+            {
+              "correct": 6,
+              "motor": 3,
+              "first16": 7
+            },
+            {
+              "correct": 4,
+              "motor": 8,
+              "first16": 8
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 4,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 6,
+              "first16": 8
+            }
+          ],
+          "digest": "4b5d7c15b18488f1a6f947d9dca375e96b3ed19f8dd250742968ba564dc30227"
+        },
+        "flipped": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 7
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 14
+            }
+          ],
+          "digest": "4984fce15ebe6fcf9aa29393252edab34ac7f14118e7e25f3d581433f83ecb7a"
+        },
+        "scaled_motor": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "06b46fe6b401e6d23e7e32753c1820e9fb7c3d37480b94c3d95d79de328ccc50"
+        },
+        "flipped_motor": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "519d9cd8659a1571507ba4a1d2088cae64a5e2751125827f47cbc9f4c6932a86"
+        },
+        "positive": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 14
+            }
+          ],
+          "digest": "d984b65c54b87fd582a75e0dbf0ab3d9bbf6804c537ba5759c60e3c3fa097efa"
+        },
+        "calibrated_locked": {
+          "blocks": [
+            {
+              "correct": 11,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 1
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "bc5d83924df78d1d754f77929b683f0789e99a22b329bd763ae4d90af0bed9ea"
+        },
+        "calibrated_equal": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 14
+            }
+          ],
+          "digest": "a1ab03b44eed7544dc04cda1f7e1a249adc75cd41691abd5f3dc9534c5e3996e"
+        },
+        "calibrated_pool": {
+          "blocks": [
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 8,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 9,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 9,
+              "motor": 16,
+              "first16": 14
+            }
+          ],
+          "digest": "a1260279877b78f248912e8f545bcfa56ae5dc7833cf10ad097d471c3670cafe"
+        },
+        "calibrated_swap": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 14
+            }
+          ],
+          "digest": "3ced7e0c2f140e812fc2d4a26e6f7b88b954d2e12de274375eff785827ed885d"
+        }
+      },
+      {
+        "adaptive": {
+          "blocks": [
+            {
+              "correct": 3,
+              "motor": 9,
+              "first16": 4
+            },
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 8
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 7
+            },
+            {
+              "correct": 10,
+              "motor": 10,
+              "first16": 7
+            }
+          ],
+          "digest": "92828ee2ab338c06864d54b4b1d2ce40a59c52a3ef8aae0e848c2eba1d47e5dc"
+        },
+        "restart": {
+          "blocks": [
+            {
+              "correct": 3,
+              "motor": 9,
+              "first16": 4
+            },
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 8
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 7
+            },
+            {
+              "correct": 10,
+              "motor": 10,
+              "first16": 7
+            }
+          ],
+          "digest": "92828ee2ab338c06864d54b4b1d2ce40a59c52a3ef8aae0e848c2eba1d47e5dc"
+        },
+        "frozen": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 2,
+              "first16": 0
+            },
+            {
+              "correct": 2,
+              "motor": 15,
+              "first16": 15
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 3,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 2,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "61459f795f8530a191c73112b37f61aa96ba6bfd454c92283e0af5c5a22b8237"
+        },
+        "locked": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 2,
+              "first16": 0
+            },
+            {
+              "correct": 3,
+              "motor": 15,
+              "first16": 15
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 5,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 11,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "d596cb52902187175d5825a35a722f3fcebe8fa2b3acc28fbda274fa14bdf14d"
+        },
+        "deaf": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 10,
+              "motor": 6,
+              "first16": 13
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 15,
+              "first16": 10
+            },
+            {
+              "correct": 10,
+              "motor": 9,
+              "first16": 8
+            },
+            {
+              "correct": 9,
+              "motor": 10,
+              "first16": 12
+            }
+          ],
+          "digest": "b7f6028247dfca98ee6d2aa6819d5e0bdab91a6d8202d3d0d55f686832b26752"
+        },
+        "motor": {
+          "blocks": [
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 6,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 13,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "7d8324c2145220e40d6ba9d434799b7781ce7585a915f5b70f85069fda17aed8"
+        },
+        "lateral": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "0a7bc6615c1abf5eb40ff62b37f83bd8c1cf5a12e3c39daaa8ba813be13ac687"
+        },
+        "twice": {
+          "blocks": [
+            {
+              "correct": 2,
+              "motor": 9,
+              "first16": 4
+            },
+            {
+              "correct": 9,
+              "motor": 1,
+              "first16": 5
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 5,
+              "motor": 8,
+              "first16": 7
+            },
+            {
+              "correct": 3,
+              "motor": 12,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 5
+            }
+          ],
+          "digest": "a626b3a9d440db8938648527fe77a26428fc218fa1a56ccc768803ab5d00e10d"
+        },
+        "equal": {
+          "blocks": [
+            {
+              "correct": 3,
+              "motor": 9,
+              "first16": 4
+            },
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 8
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 7
+            },
+            {
+              "correct": 10,
+              "motor": 10,
+              "first16": 7
+            }
+          ],
+          "digest": "5deddde765085f337cf88320cb0de78b4ec16588f3e1b3c742cbeba0b1c9a410"
+        },
+        "pool": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 10,
+              "motor": 6,
+              "first16": 13
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 15,
+              "first16": 10
+            },
+            {
+              "correct": 10,
+              "motor": 9,
+              "first16": 8
+            },
+            {
+              "correct": 9,
+              "motor": 10,
+              "first16": 12
+            }
+          ],
+          "digest": "ed4e7ef0a61ef166e796f8d59ae2bf8cdb8a9b8d203f15e8421551e3cb2bc0b5"
+        },
+        "scaled": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 9,
+              "motor": 1,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 5,
+              "motor": 8,
+              "first16": 7
+            },
+            {
+              "correct": 3,
+              "motor": 12,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 5
+            }
+          ],
+          "digest": "28147c050339ac2b73cc89f5c5a4444d4beaf6ced55c698b884329de68f089c5"
+        },
+        "flipped": {
+          "blocks": [
+            {
+              "correct": 14,
+              "motor": 14,
+              "first16": 2
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 10
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            }
+          ],
+          "digest": "7b339e0e0787efaf8c4b40cf923b4337378d5e120db8451c3fe2454dfe8df068"
+        },
+        "scaled_motor": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 5,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 14,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "46791b3fc8814edf6ada812e05e053112680cfd50239d7f613a2c7d0d6899f4a"
+        },
+        "flipped_motor": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "f28d5650e2ccc46b08afdd4c0101358eb1b1058f8933586e8ca718774cf9bd4c"
+        },
+        "positive": {
+          "blocks": [
+            {
+              "correct": 12,
+              "motor": 10,
+              "first16": 6
+            },
+            {
+              "correct": 15,
+              "motor": 11,
+              "first16": 14
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 10
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            }
+          ],
+          "digest": "ef30ff3f2f38bb777279aec530efe3aff01586d05f01d10bdba65ca85a4239a3"
+        },
+        "calibrated_locked": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 2,
+              "first16": 0
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 15
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "845259a93d8bdab732c86c46808a8c643696ea67898b72d02de9038127e24bd9"
+        },
+        "calibrated_equal": {
+          "blocks": [
+            {
+              "correct": 14,
+              "motor": 14,
+              "first16": 8
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 10
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 11
+            }
+          ],
+          "digest": "c5317990948713fe9a7a506419a62b32a727fc2ecc6cd048c8aaa1e74f60454d"
+        },
+        "calibrated_pool": {
+          "blocks": [
+            {
+              "correct": 9,
+              "motor": 14,
+              "first16": 8
+            },
+            {
+              "correct": 10,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 8,
+              "motor": 15,
+              "first16": 10
+            },
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 11
+            }
+          ],
+          "digest": "9200622abaffe008e1499426e226b4254d62d2e49077ba6c4d70cda976bb6fa0"
+        },
+        "calibrated_swap": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 14,
+              "first16": 8
+            },
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 10
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 11
+            }
+          ],
+          "digest": "02e08835cb39b78a3bdc22d43df0c0ea760bf08eb8c55babed9ae60e6aab6746"
+        }
+      }
+    ]
+  },
+  "second": {
+    "cases": 288,
+    "totals": {
+      "adaptive": {
+        "correct": 116,
+        "motor": 106,
+        "first16": 121
+      },
+      "restart": {
+        "correct": 116,
+        "motor": 106,
+        "first16": 121
+      },
+      "frozen": {
+        "correct": 83,
+        "motor": 140,
+        "first16": 144
+      },
+      "locked": {
+        "correct": 105,
+        "motor": 140,
+        "first16": 144
+      },
+      "deaf": {
+        "correct": 144,
+        "motor": 144,
+        "first16": 143
+      },
+      "motor": {
+        "correct": 174,
+        "motor": 288,
+        "first16": 288
+      },
+      "lateral": {
+        "correct": 144,
+        "motor": 0,
+        "first16": 0
+      },
+      "twice": {
+        "correct": 99,
+        "motor": 85,
+        "first16": 103
+      },
+      "equal": {
+        "correct": 118,
+        "motor": 102,
+        "first16": 123
+      },
+      "pool": {
+        "correct": 144,
+        "motor": 144,
+        "first16": 143
+      },
+      "scaled": {
+        "correct": 99,
+        "motor": 81,
+        "first16": 103
+      },
+      "flipped": {
+        "correct": 280,
+        "motor": 277,
+        "first16": 178
+      },
+      "scaled_motor": {
+        "correct": 43,
+        "motor": 288,
+        "first16": 288
+      },
+      "flipped_motor": {
+        "correct": 287,
+        "motor": 288,
+        "first16": 288
+      },
+      "positive": {
+        "correct": 273,
+        "motor": 273,
+        "first16": 172
+      },
+      "calibrated_locked": {
+        "correct": 216,
+        "motor": 140,
+        "first16": 144
+      },
+      "calibrated_equal": {
+        "correct": 281,
+        "motor": 277,
+        "first16": 178
+      },
+      "calibrated_pool": {
+        "correct": 145,
+        "motor": 277,
+        "first16": 178
+      },
+      "calibrated_swap": {
+        "correct": 5,
+        "motor": 277,
+        "first16": 178
+      }
+    },
+    "by_seed": [
+      {
+        "adaptive": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 7,
+              "motor": 6,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 4,
+              "motor": 12,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 7,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 16,
+              "first16": 9
+            }
+          ],
+          "digest": "f567267ffc8f3d8656a424aa9077794934f70385398eee211394c8137f0b9e92"
+        },
+        "restart": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 7,
+              "motor": 6,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 4,
+              "motor": 12,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 7,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 16,
+              "first16": 9
+            }
+          ],
+          "digest": "f567267ffc8f3d8656a424aa9077794934f70385398eee211394c8137f0b9e92"
+        },
+        "frozen": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 14
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 0,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 1,
+              "motor": 14,
+              "first16": 14
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 2
+            }
+          ],
+          "digest": "eac0f211b99057825ef21c1a1c8b3d79b30c7fbd77e0b33f70a8cd965854d5ae"
+        },
+        "locked": {
+          "blocks": [
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 14
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 1,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 5,
+              "motor": 14,
+              "first16": 14
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 2
+            }
+          ],
+          "digest": "64dfe012885ff095a3a9cbc304172de7312de61706e64f3a38b6685762b78bf8"
+        },
+        "deaf": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 13,
+              "first16": 5
+            },
+            {
+              "correct": 9,
+              "motor": 3,
+              "first16": 8
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 14,
+              "first16": 3
+            },
+            {
+              "correct": 8,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 8,
+              "motor": 13,
+              "first16": 14
+            }
+          ],
+          "digest": "56d031fa485f53de1b92ec046132e7f068a717939b90a1c6fb31b747194c0c40"
+        },
+        "motor": {
+          "blocks": [
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 4,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 12,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 14,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "d49abc8f39f884e7d166e6aa8180820cd9cde9d41fa0c13284ac97d211511b29"
+        },
+        "lateral": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "7c857780d86d69e2e18008b6c06e1d6ea7a5d2d27ad1b872aa9cb494c746c367"
+        },
+        "twice": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 5,
+              "motor": 9,
+              "first16": 8
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 4
+            },
+            {
+              "correct": 5,
+              "motor": 3,
+              "first16": 6
+            },
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 5
+            },
+            {
+              "correct": 4,
+              "motor": 7,
+              "first16": 6
+            }
+          ],
+          "digest": "38376c18fd7ff4b0033524876b052a1721e520f2a27e1714a43bb99cb825ceb2"
+        },
+        "equal": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 7,
+              "motor": 6,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 4,
+              "motor": 12,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 7,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 16,
+              "first16": 9
+            }
+          ],
+          "digest": "29ff521952c05e3caf79e82ca0e8930ca925b0f9805cceea0f7b84c09acb4515"
+        },
+        "pool": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 13,
+              "first16": 5
+            },
+            {
+              "correct": 9,
+              "motor": 3,
+              "first16": 8
+            },
+            {
+              "correct": 8,
+              "motor": 12,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 14,
+              "first16": 3
+            },
+            {
+              "correct": 8,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 8,
+              "motor": 13,
+              "first16": 14
+            }
+          ],
+          "digest": "448d32e927634515103d8c56f32182febc9f93fa626de5df6d2cc91f49dfa99a"
+        },
+        "scaled": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 4,
+              "motor": 9,
+              "first16": 8
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 4
+            },
+            {
+              "correct": 5,
+              "motor": 3,
+              "first16": 6
+            },
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 5
+            },
+            {
+              "correct": 4,
+              "motor": 7,
+              "first16": 6
+            }
+          ],
+          "digest": "099a8770522396c06a772799e36debdfa9fa1a3613df86e7525bc9e7ae0ee3d8"
+        },
+        "flipped": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 14
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 14,
+              "motor": 14,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 5
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 7
+            }
+          ],
+          "digest": "1c319ccdcfe014fd568591b9e6796490b4a156cc8e76469b3d6592707974dfa1"
+        },
+        "scaled_motor": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 11,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "8c6d7d0c284036d1e4df44e680933c60f51e4a6cf68394945d265e0538f5aabe"
+        },
+        "flipped_motor": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "4a50ab88a83741979245f60a700fc5a8af49b208249fe6057f32328059d95c47"
+        },
+        "positive": {
+          "blocks": [
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 14
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 14,
+              "motor": 14,
+              "first16": 9
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 7
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 7
+            }
+          ],
+          "digest": "c17837285c34bba43388c0696f2f243850134e308d902ee45885dc177b79a714"
+        },
+        "calibrated_locked": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 14
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 14,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 0
+            },
+            {
+              "correct": 15,
+              "motor": 14,
+              "first16": 14
+            },
+            {
+              "correct": 9,
+              "motor": 1,
+              "first16": 2
+            }
+          ],
+          "digest": "c41f344bca5e8a3a5f840000d5b5aaab625e70ec48adffc792e9a91b296a48c6"
+        },
+        "calibrated_equal": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 14
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 14,
+              "motor": 14,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 5
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 7
+            }
+          ],
+          "digest": "965f24f86db1de96e88dec561b589827cd117085515d32df19b31f114d315b6f"
+        },
+        "calibrated_pool": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 14
+            },
+            {
+              "correct": 9,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 9,
+              "motor": 14,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 16,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 7
+            }
+          ],
+          "digest": "1b50fa503a20f58638cb62623158e9c18b3cdd770efd8e4681ffef91f09b235b"
+        },
+        "calibrated_swap": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 14
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 10
+            },
+            {
+              "correct": 0,
+              "motor": 14,
+              "first16": 9
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 5
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 9
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 7
+            }
+          ],
+          "digest": "f70ca3d57ce46655046c3770fff52aedc1cd7540efde96a0b7832b0da1b52a59"
+        }
+      },
+      {
+        "adaptive": {
+          "blocks": [
+            {
+              "correct": 4,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 3,
+              "first16": 6
+            },
+            {
+              "correct": 4,
+              "motor": 9,
+              "first16": 6
+            },
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 9
+            },
+            {
+              "correct": 3,
+              "motor": 12,
+              "first16": 5
+            }
+          ],
+          "digest": "69fd5841e085065d35ea68c1e29eea2fd7357c060d0fd4d9e717563ec3957db3"
+        },
+        "restart": {
+          "blocks": [
+            {
+              "correct": 4,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 3,
+              "first16": 6
+            },
+            {
+              "correct": 4,
+              "motor": 9,
+              "first16": 6
+            },
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 9
+            },
+            {
+              "correct": 3,
+              "motor": 12,
+              "first16": 5
+            }
+          ],
+          "digest": "69fd5841e085065d35ea68c1e29eea2fd7357c060d0fd4d9e717563ec3957db3"
+        },
+        "frozen": {
+          "blocks": [
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 0,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 15
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "6f9f0f4e52c7b34b50306818330cff86cafcb68748f4deab14dbfa7753237cb1"
+        },
+        "locked": {
+          "blocks": [
+            {
+              "correct": 2,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 2,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 4,
+              "motor": 16,
+              "first16": 15
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "8cb9db9c17a3ce73a6fbcd095fd1cdd39b0b2f0acf6c2a8ac372b3410e333584"
+        },
+        "deaf": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 10
+            },
+            {
+              "correct": 9,
+              "motor": 8,
+              "first16": 7
+            },
+            {
+              "correct": 8,
+              "motor": 6,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 10,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 5,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 12,
+              "first16": 6
+            }
+          ],
+          "digest": "37367b911da3de30a93046fb6fbfa778cc51853f9c8a046527ae5b54154788c7"
+        },
+        "motor": {
+          "blocks": [
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 5,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 4,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 14,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "0dd2c288e971e5f99367bb0e20eecc56beffc76d9afaf2a2243c64cd14740c4a"
+        },
+        "lateral": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "73c16cc47d33c3c6ad0643bc0480810251ce976d56afaca26b8639dc5ee8e094"
+        },
+        "twice": {
+          "blocks": [
+            {
+              "correct": 4,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 5,
+              "motor": 6,
+              "first16": 6
+            },
+            {
+              "correct": 2,
+              "motor": 13,
+              "first16": 6
+            },
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 2,
+              "first16": 8
+            },
+            {
+              "correct": 2,
+              "motor": 6,
+              "first16": 4
+            }
+          ],
+          "digest": "3a9f953f0440fb1bb3ce2d1a6bad55a7cc8b372086d46d030b5506e6ed16aad0"
+        },
+        "equal": {
+          "blocks": [
+            {
+              "correct": 4,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 3,
+              "first16": 6
+            },
+            {
+              "correct": 4,
+              "motor": 9,
+              "first16": 6
+            },
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 9
+            },
+            {
+              "correct": 4,
+              "motor": 8,
+              "first16": 9
+            }
+          ],
+          "digest": "4df33374e5d7cbef5dc1e9cd2863dba41ff812cabcfe477bc24ee393869d4428"
+        },
+        "pool": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 8,
+              "first16": 10
+            },
+            {
+              "correct": 9,
+              "motor": 8,
+              "first16": 7
+            },
+            {
+              "correct": 8,
+              "motor": 6,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 10,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 5,
+              "first16": 9
+            },
+            {
+              "correct": 7,
+              "motor": 12,
+              "first16": 6
+            }
+          ],
+          "digest": "5e338e7b386c3d664e4bc91e1b959dbb802583af6a916e609b4a7cf35e9b67c2"
+        },
+        "scaled": {
+          "blocks": [
+            {
+              "correct": 5,
+              "motor": 2,
+              "first16": 6
+            },
+            {
+              "correct": 5,
+              "motor": 6,
+              "first16": 6
+            },
+            {
+              "correct": 2,
+              "motor": 13,
+              "first16": 6
+            },
+            {
+              "correct": 6,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 7,
+              "motor": 1,
+              "first16": 8
+            },
+            {
+              "correct": 2,
+              "motor": 6,
+              "first16": 4
+            }
+          ],
+          "digest": "5bff2609fd30998e8bb77cc4122f64645b648e14035ddc25f7ebd0585a9973e8"
+        },
+        "flipped": {
+          "blocks": [
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 15,
+              "motor": 14,
+              "first16": 10
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 1
+            }
+          ],
+          "digest": "bc68b726704290b26ec70c677c43a579035951a9c5fadc17ab6ec670dc24f30a"
+        },
+        "scaled_motor": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "dea7ac75eab57a166e28dc66d1af2f88948d10f3c2d0b435aadfd6d40832b262"
+        },
+        "flipped_motor": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "d4db8acca594b2549589c08779ca5e5a642a72e15897fa93b625fba54cefa53b"
+        },
+        "positive": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 15,
+              "motor": 14,
+              "first16": 10
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 7
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 8
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 1
+            }
+          ],
+          "digest": "77d66762c58e4f1a797567e74f31a23205410ef0e15bd050a0b2ac9b4bf5522d"
+        },
+        "calibrated_locked": {
+          "blocks": [
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 15
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "612c819b66eaf85e43b02360f76748ea83bfcd8c0fec0ad4807246b1fcc6c3e5"
+        },
+        "calibrated_equal": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 15,
+              "motor": 14,
+              "first16": 10
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 1
+            }
+          ],
+          "digest": "9934a32c1684d827fcca7f51975464a6b6e2736f363c5bbfc0174714a79a8248"
+        },
+        "calibrated_pool": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 14,
+              "first16": 10
+            },
+            {
+              "correct": 8,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 7,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 7,
+              "motor": 15,
+              "first16": 1
+            }
+          ],
+          "digest": "fea3f524d46946f3d3b5811ebf4c3da3ae87a094230a854169587a77e55ee560"
+        },
+        "calibrated_swap": {
+          "blocks": [
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 16
+            },
+            {
+              "correct": 1,
+              "motor": 14,
+              "first16": 10
+            },
+            {
+              "correct": 0,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 12
+            },
+            {
+              "correct": 0,
+              "motor": 15,
+              "first16": 1
+            }
+          ],
+          "digest": "939be4935267e2f61ce6d5b45bd2df4dd5076e72c064d632d5c56827ef3e9e79"
+        }
+      },
+      {
+        "adaptive": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 8,
+              "first16": 5
+            },
+            {
+              "correct": 3,
+              "motor": 13,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 7
+            },
+            {
+              "correct": 10,
+              "motor": 9,
+              "first16": 10
+            }
+          ],
+          "digest": "8feb207029454a8008022fe5219a21ca56d6ed942325275265ac76e3f997af77"
+        },
+        "restart": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 7,
+              "motor": 8,
+              "first16": 5
+            },
+            {
+              "correct": 3,
+              "motor": 13,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 7
+            },
+            {
+              "correct": 10,
+              "motor": 9,
+              "first16": 10
+            }
+          ],
+          "digest": "8feb207029454a8008022fe5219a21ca56d6ed942325275265ac76e3f997af77"
+        },
+        "frozen": {
+          "blocks": [
+            {
+              "correct": 5,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 10,
+              "motor": 1,
+              "first16": 1
+            },
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "f168515ebedb4459f3cc90303a000ec6cf79d34e69bd516193043ab8642c0eda"
+        },
+        "locked": {
+          "blocks": [
+            {
+              "correct": 5,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 1,
+              "first16": 1
+            },
+            {
+              "correct": 4,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "42189b02536a34125b734eb6dc799f49956346c17f9a98a165872e1f71fd002e"
+        },
+        "deaf": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 6,
+              "first16": 14
+            },
+            {
+              "correct": 10,
+              "motor": 6,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 13,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 13
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 10
+            },
+            {
+              "correct": 9,
+              "motor": 10,
+              "first16": 11
+            }
+          ],
+          "digest": "8ad74a7d33968c1418881d571182dd2122e5fe9888df974ab1ceee7ba9314fce"
+        },
+        "motor": {
+          "blocks": [
+            {
+              "correct": 4,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 9,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 13,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "d24360839bca3a63e93c17c7ac3626af8241365d231775c67415f7336bdbb4a0"
+        },
+        "lateral": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 0
+            },
+            {
+              "correct": 9,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "bf060a1aed46e2beb6c7d5b28c7e24032094a5264362f4050ec4a8580436d985"
+        },
+        "twice": {
+          "blocks": [
+            {
+              "correct": 6,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 6,
+              "motor": 10,
+              "first16": 5
+            },
+            {
+              "correct": 7,
+              "motor": 4,
+              "first16": 4
+            },
+            {
+              "correct": 5,
+              "motor": 4,
+              "first16": 6
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 5,
+              "motor": 9,
+              "first16": 7
+            }
+          ],
+          "digest": "05ac93662b8b36f8cbdda9515503e779a6fe3cbe7520d7d8f2a7821cf5cb7fb9"
+        },
+        "equal": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 2,
+              "first16": 7
+            },
+            {
+              "correct": 9,
+              "motor": 6,
+              "first16": 5
+            },
+            {
+              "correct": 3,
+              "motor": 13,
+              "first16": 4
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 7
+            },
+            {
+              "correct": 10,
+              "motor": 9,
+              "first16": 9
+            }
+          ],
+          "digest": "e3a4aba468b58d720c2ce4d88f7f6a2d47722e25b31fd632d00c70f4d3e58c1a"
+        },
+        "pool": {
+          "blocks": [
+            {
+              "correct": 8,
+              "motor": 6,
+              "first16": 14
+            },
+            {
+              "correct": 10,
+              "motor": 6,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 13,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 13
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 10
+            },
+            {
+              "correct": 9,
+              "motor": 10,
+              "first16": 11
+            }
+          ],
+          "digest": "348692d89847e0cc74e956789a07c02f152b5fb1c8498cfbced5e6f84e002328"
+        },
+        "scaled": {
+          "blocks": [
+            {
+              "correct": 5,
+              "motor": 2,
+              "first16": 8
+            },
+            {
+              "correct": 6,
+              "motor": 10,
+              "first16": 5
+            },
+            {
+              "correct": 8,
+              "motor": 0,
+              "first16": 4
+            },
+            {
+              "correct": 5,
+              "motor": 4,
+              "first16": 6
+            },
+            {
+              "correct": 7,
+              "motor": 0,
+              "first16": 5
+            },
+            {
+              "correct": 5,
+              "motor": 10,
+              "first16": 7
+            }
+          ],
+          "digest": "4cbddd7fdc93eeb0aebf003787fdaa66e03c55c4c0571f9fc845ca7541c648ef"
+        },
+        "flipped": {
+          "blocks": [
+            {
+              "correct": 15,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 9
+            }
+          ],
+          "digest": "85c0fe4ed0b4cff18b69730dbb9781156c63e849bf1994e8d6464d4da2234408"
+        },
+        "scaled_motor": {
+          "blocks": [
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 1,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 2,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 13,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "5ae854bea08f55228be478c6f6779454550730b7f0cb316138e188dd8937370b"
+        },
+        "flipped_motor": {
+          "blocks": [
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 16
+            }
+          ],
+          "digest": "fa5c8e823ef3fa0c60c68ffd2f708568b72cb7f71426d3aaa3372919260c03cb"
+        },
+        "positive": {
+          "blocks": [
+            {
+              "correct": 13,
+              "motor": 12,
+              "first16": 15
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 15,
+              "motor": 15,
+              "first16": 6
+            },
+            {
+              "correct": 15,
+              "motor": 13,
+              "first16": 12
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 13
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 9
+            }
+          ],
+          "digest": "1cb09bccbd2d892752433a6843de0de49f467ef9416f5af70307a8ff2403a8b6"
+        },
+        "calibrated_locked": {
+          "blocks": [
+            {
+              "correct": 15,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 11,
+              "motor": 1,
+              "first16": 1
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 14
+            },
+            {
+              "correct": 8,
+              "motor": 1,
+              "first16": 2
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 16
+            },
+            {
+              "correct": 10,
+              "motor": 0,
+              "first16": 0
+            }
+          ],
+          "digest": "065364abd82964f06904139d68f41528fdb9a76c2aaacda6e9e0344b1c171b83"
+        },
+        "calibrated_equal": {
+          "blocks": [
+            {
+              "correct": 15,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 16,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 15,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 16,
+              "motor": 16,
+              "first16": 9
+            }
+          ],
+          "digest": "964864c47afc3d90063b0286cd01e84b60f04fb9cd1a8ca944242d85a5e6ff5b"
+        },
+        "calibrated_pool": {
+          "blocks": [
+            {
+              "correct": 7,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 8,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 8,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 8,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 10,
+              "motor": 16,
+              "first16": 9
+            }
+          ],
+          "digest": "269e034c56bb30a26f20ed40323a12c5d0eeb642cc2bfb72d4ce5a5dfb968adb"
+        },
+        "calibrated_swap": {
+          "blocks": [
+            {
+              "correct": 1,
+              "motor": 14,
+              "first16": 16
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 6
+            },
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 9
+            },
+            {
+              "correct": 1,
+              "motor": 15,
+              "first16": 12
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 11
+            },
+            {
+              "correct": 0,
+              "motor": 16,
+              "first16": 9
+            }
+          ],
+          "digest": "049ceefe36ed9f1f3191c1b8ee3fd9c748fe061d0337869c82f6925be32a99e5"
+        }
+      }
+    ]
+  }
+}
