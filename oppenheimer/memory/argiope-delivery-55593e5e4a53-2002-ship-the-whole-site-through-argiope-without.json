@@ -1,0 +1,13 @@
+{
+  "topic": "argiope-delivery",
+  "intent": "Rebuild the whole site from experiment-owned genomes through Pandora.",
+  "intervention": "Split 176 remaining files into page genomes and trusted layouts. Preserve aliases. Refresh measured data separately from the runtime.",
+  "observation": "175 pages matched before the journal edit. The home page had duplicate shell links. Old authors could lose new controls on regeneration. All 185 routes passed after adding the migration report. Eleven tests and two browser widths passed.",
+  "interpretation": "Use experiments/site and argiope/instruments as the sources. Use pandora.ship.refresh_data for registered measurement slots or write_pages for reviewed layouts. Run python -m pandora ship build.",
+  "uncertainty": "Browser checks sample three toys. Original local material archives are incomplete. Page genomes preserve existing evidence without requalifying it.",
+  "next_test": "When extending a writer, change one setting or measurement and verify the live result while keeping the current controls.",
+  "source": "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md",
+  "revision": "55593e5e4a5311f9929a1f0cb94c3765c13de37a",
+  "outcome": "supports",
+  "audience": "Pandora and Argiope maintainers, experiment authors, PROMOTE"
+}
