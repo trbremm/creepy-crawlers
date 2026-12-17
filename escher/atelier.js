@@ -62,7 +62,12 @@ function escher(g,strokes,paint,mode) {
   for(const [index,{points,width,fill}] of strokes.entries()) {
     g.beginPath();
     points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
-    if(index===0 && paint) {
+    if(index===0 && paint?.bands) {
+      // Canvas save/restore does not preserve the current path.
+      hatch(g,points,paint);
+      g.beginPath();
+      points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+    } else if(index===0 && paint) {
       g.save();
       g.clip();
       const bounds=k=>points.map(p=>p[k]);
@@ -97,7 +102,7 @@ function compare({mode,plans,paints,strokes}) {
     sheet.textAlign='center';
     sheet.fillText(artist?'Escher':'DaVinci',artist*w+w/2,40);
     sheet.font='16px Georgia';
-    sheet.fillText(artist?'Learned strokes and colour tiles':(mode==='pen'?'Pen and wash':'Cut facets'),artist*w+w/2,65);
+    sheet.fillText(artist?(paints.plate.bands?'Learned crosshatching':'Learned strokes and colour tiles'):(mode==='pen'?'Pen and wash':'Cut facets'),artist*w+w/2,65);
     function render(rows,skip) {
       g.fillStyle=bg;
       g.fillRect(0,0,w,h);

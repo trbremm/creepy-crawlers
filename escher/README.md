@@ -207,3 +207,6 @@ spot the altered region with names covered. See the [log](../log/2026-12-17/1953
 Run `python -m pandora.escher_atelier` to build [facets](atelier/facets.png)
 and [pen](atelier/pen.png). See the [experiment](../log/2026-12-17/2132-escher-apprentice.md)
 for the local DaVinci dependency, controls and limits.
+
+Run `python -m pandora.escher_hatch` to see [the separate pen passes](hatch/stages.png)
+and [the shaded creature](hatch/study.png). [Controls and replay](../log/2026-12-17/2145-escher-hatch.md).
