@@ -41,8 +41,8 @@ def worker_command(boards, probe=False):
         "pandora/dreamscape.mjs")]
     module = "dreamscape"
     if probe:
-        module = "dreamscape_replay"
-        cmd.insert(2, "--allow-fs-read=pandora/dreamscape_replay.mjs")
+        module = "dreamscape_sleep" if probe == "sleep" else "dreamscape_replay"
+        cmd.insert(2, f"--allow-fs-read=pandora/{module}.mjs")
     cmd[-1] = src + "const cores={" + ",".join(boards) + "};" + """
 import {round} from './pandora/dreamscape.mjs';
 for await(const line of createInterface({input:process.stdin})){

@@ -21,3 +21,18 @@ def grow(card):
     board = READERS[name].grow(card["parent"])
     board["resonance"]["capacity"] = LIMIT
     return board
+
+
+def sleep_card(name):
+    return dict(format="dreamscape-sleep-v1", parent=write(name),
+                summary="delay-10" if name == "aster_resonance" else "log-64")
+
+
+def grow_sleeper(card):
+    if not isinstance(card, dict) or "parent" not in card:
+        raise ValueError("Invalid sleep card")
+    board = grow(card["parent"])
+    if card != sleep_card(card["parent"]["reader"]):
+        raise ValueError("Invalid sleep genome")
+    board["resonance"]["summary"] = card["summary"]
+    return board

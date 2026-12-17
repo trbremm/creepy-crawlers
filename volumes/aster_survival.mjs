@@ -1,5 +1,5 @@
 import {develop as timing} from './aster_timing.mjs';
-import {estimate} from './aster_resonance.mjs';
+import {estimate,checkSummary} from './aster_resonance.mjs';
 
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const vector=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
@@ -18,6 +18,7 @@ export function develop(board,saved){
        !vector(h.amplitude,n)||typeof h.away!=='boolean'||
        Object.keys(h).sort().join()!=='amplitude,away,direction,key,tag'))
     throw Error('invalid survival checkpoint');
+  checkSummary(state,g,'log-64');
   let wakes;
   function update({s,cut,key,face,read,target,actual,gain,tag}){
     const eta=a.rate*gain/dot(key,key);
@@ -32,7 +33,7 @@ export function develop(board,saved){
         // caused by the surviving write after all intervening contractions.
         const effect=read.map((r,i)=>r*projection*h.amplitude[i]);
         const strength=Math.max(g.minimum,Math.sqrt(dot(effect,effect)/n));
-        const {local,pool}=estimate(state.history,strength,g);
+        const {local,pool}=estimate(state.history,strength,g,state.summary);
         const ratio=Math.min(2,(local+law.floor)/(pool+law.floor));
         const weight=cut.equal?1:cut.inverse?2-ratio:ratio;
         const omitted=target.reduce((sum,y,i)=>sum+

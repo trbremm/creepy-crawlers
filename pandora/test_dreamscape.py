@@ -13,6 +13,17 @@ class Growth(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dreamscape.grow(dict(card, capacity=2**31))
 
+    def test_sleep_genome(self):
+        for name in dreamscape.READERS:
+            card = dreamscape.sleep_card(name)
+            board = dreamscape.grow_sleeper(card)
+            self.assertEqual(board["resonance"].pop("summary"), card["summary"])
+            self.assertEqual(board, dreamscape.grow(card["parent"]))
+            with self.assertRaises(ValueError):
+                dreamscape.grow_sleeper(dict(card, summary="foreign"))
+            with self.assertRaises(ValueError):
+                dreamscape.grow_sleeper(dict(card, heading=90))
+
     def test_return(self):
         seed = 171217
         original = {name: m.grow(m.write()) for name, m in dreamscape.READERS.items()}
