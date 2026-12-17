@@ -1,7 +1,7 @@
 // Node 22. Only predict() supplies cell updates. Group logic is an observer.
 const assert=require('node:assert/strict');
 const {brain,xy,draw,evolve,scan,difference}=require('./super.cjs');
-const word=process.argv[2]??'1101';
+const word=require.main===module?(process.argv[2]??'1101'):'1101';
 assert.match(word,/^(?=.*1)[01]{4}$/);
 const bits=s=>[...s].map(Number);
 const marks=bits(word).flatMap((b,i)=>b?[4*i]:[]);
@@ -111,7 +111,9 @@ function movie(n) {
   }
   return frames;
 }
-if(process.argv[3]==='frames') {
+if(require.main!==module) {
+  module.exports={torus};
+} else if(process.argv[3]==='frames') {
   console.log(JSON.stringify([movie(3),movie(4)]));
   process.exitCode=0;
 } else {
