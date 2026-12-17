@@ -956,10 +956,44 @@ still passed the eight deployed programs on their replay examples.
 The [runtime](../library/methods/interpreter.py) checks the schema and
 compares the outputs of 918 programs on three separate traces with a
 fixed digest from the previous interpreter. It only needs the teacher
-during growth. The Python loop, registers, arithmetic, available choices
-and reference digest are supplied. These are finite checks for paired
+during growth. Python supplies the loop, register storage, available choices and
+reference digest. The substrate below supplies the scalar circuits. These are finite checks for paired
 traces. See the [experiment](../log/2026-12-17/1058-interpreter-genome.md)
 for a disposable cold run and the offline controls.
+
+### Grow the scalar substrate
+
+    python -m pandora methods --substrate --grow
+    python -m pandora methods --substrate
+
+The first command fills a missing [substrate genome](../library/methods/substrates/trace.json).
+The second reconstructs and checks it offline. Growth can also start
+inside interpreter training or method replay with --grow. A missing
+substrate stops offline execution. A modified circuit fails replay.
+
+The hive proposes a gate to omit. Pandora checks all 256 subsets of
+eight gate types. It ranks solutions by distinct gate types, then by
+total gates in seven expression trees. The proposal breaks remaining
+ties. See proposal_loses for what breaks when removing the suggestion
+from the full menu. Each ablations entry tests a further deletion from
+the selected basis.
+
+In this [scalar grammar](../library/methods/substrate.py), comparisons
+read two finite ordered inputs. Boolean gates can compose until there
+are no shorter truth tables. Numeric results may add the two inputs,
+take their minimum or choose an input using a comparison circuit.
+The Boolean constants and input wires are free. The search found 38
+working subsets. Only add, less and select suffice with three gate
+types. For example, to keep the first reading on a tie, choose b when
+b is less than a and choose a otherwise. Equality means neither
+reading is less than the other.
+
+The interpreter now uses the circuits for register tests, predicate
+logic, memory updates, offsets and caps. Repeated addition doubles a
+unit to compute powers of two. Python still supplies iteration,
+storage, indexing, numeric representations and the gate operations.
+The [experiment](../log/2026-12-17/1107-substrate-genome.md) compares
+the old executor with the grown one and measures the cost tradeoff.
 
 ### Grow missing compiler rules
 

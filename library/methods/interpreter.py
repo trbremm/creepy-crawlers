@@ -8,7 +8,7 @@ import json
 import operator
 from pathlib import Path
 
-from . import primitive
+from . import primitive, substrate
 
 PATH = Path(__file__).with_name("interpreters") / "trace.json"
 VERSION = "trace-machine-v1"
@@ -31,7 +31,8 @@ def probe(selector, stages):
     return dict(name="echo", selector=selector, stages=stages)
 
 
-def execute(machine, program, rows, k):
+def baseline(machine, program, rows, k):
+    """Previous executor for direct experimental comparisons only."""
     if type(k) is not int or k not in primitive.GRIDS[program["name"]]:
         raise ValueError("Unsupported primitive strength")
     direction, memory, fold = machine["policy"]
@@ -57,6 +58,10 @@ def execute(machine, program, rows, k):
     return [row for part in machine["joins"][join].split("+") for row in buffers[part]]
 
 
+def execute(machine, program, rows, k):
+    return substrate.engine().execute(machine, program, rows, k)
+
+
 def stages():
     for joins, counts, values in product(permutations(JOINS), permutations(COUNTS), permutations(VALUES)):
         yield {key: dict(zip(tokens, mapping, strict=True))
@@ -64,7 +69,7 @@ def stages():
                                                primitive.STAGES, (joins, counts, values), strict=True)}
 
 
-def training(machine, teacher):
+def training(machine, teacher, run):
     """Identify stage wiring, then isolate one predicate at a time."""
     selectors = list(primitive.selectors())
     empty = selectors[0]
@@ -74,7 +79,7 @@ def training(machine, teacher):
     labels = [(p, r, k, teacher(p, r, k)) for p, r, k in trials]
     for wiring in stages():
         machine.update(wiring)
-        if all(execute(machine, p, r, k) == expected for p, r, k, expected in labels):
+        if all(run(machine, p, r, k) == expected for p, r, k, expected in labels):
             break
     else:
         return False
@@ -90,12 +95,12 @@ def training(machine, teacher):
             single = [case for case in labels if case[0]["selector"][1:] == [term]]
             for expr in product(COMPARE, REGISTERS, REGISTERS):
                 machine["tests"][term] = list(expr)
-                if all(execute(machine, p, r, k) == expected for p, r, k, expected in single):
+                if all(run(machine, p, r, k) == expected for p, r, k, expected in single):
                     break
             else:
                 break
         else:
-            if all(execute(machine, p, r, k) == expected for p, r, k, expected in labels):
+            if all(run(machine, p, r, k) == expected for p, r, k, expected in labels):
                 return True
     return False
 
@@ -111,9 +116,10 @@ def grow(ask, teacher):
                    grammar='root ::= ' + ' " " '.join(map(choice, POLICIES))).strip().split()
     if tuple(proposal) not in product(*POLICIES):
         raise ValueError("Invalid hive interpreter proposal")
+    run = substrate.engine(ask).execute
     for policy in [proposal, *map(list, product(*POLICIES))]:
         machine = dict(version=VERSION, proposal=proposal, policy=policy)
-        if training(machine, teacher):
+        if training(machine, teacher, run):
             return machine
     raise ValueError("No compatible trace interpreter")
 
@@ -134,7 +140,7 @@ def fingerprint(run):
 EXPECTED = "8085d8d6cf330cf401714c27b17a7c99a845d3ae6fc362ce1e319d2738be46e6"
 
 
-def validate(machine):
+def validate(machine, engine=None):
     if (not isinstance(machine, dict)
             or set(machine) != {"version", "proposal", "policy", "tests", "modes", "joins", "values", "counts"}
             or machine["version"] != VERSION
@@ -147,27 +153,27 @@ def validate(machine):
                    for expr in machine["tests"].values())
             or {k: machine[k] for k in ("joins", "counts", "values")} not in stages()):
         raise ValueError("Invalid trace interpreter genome")
-    if fingerprint(lambda *args: execute(machine, *args)) != EXPECTED:
+    if fingerprint(partial((engine or substrate.engine()).execute, machine)) != EXPECTED:
         raise ValueError("Trace interpreter failed independent replay")
 
 
 @lru_cache(maxsize=2)
-def _checked(text):
-    validate(json.loads(text))
+def _checked(text, engine):
+    validate(json.loads(text), engine)
 
 
-def load(ask=None):
+def load(ask=None, *, engine=None):
     if PATH.is_symlink() or PATH.parent.is_symlink():
         raise ValueError("Redirected interpreter shelf")
     if PATH.exists():
         text = PATH.read_text(encoding="utf8")
-        _checked(text)
+        _checked(text, engine or substrate.engine(ask))
         return json.loads(text)
     if not ask:
         raise ValueError("Missing interpreter. Run methods --interpreter --grow")
     machine = grow(ask, primitive.teacher)
     text = json.dumps(machine, indent=2) + "\n"
-    _checked(text)
+    _checked(text, engine or substrate.engine(ask))
     PATH.parent.mkdir(exist_ok=True)
     with PATH.open("x", encoding="utf8", newline="\n") as out:
         out.write(text)
@@ -178,7 +184,10 @@ _active = ContextVar("trace_runner", default=None)
 
 
 def runner(ask=None):
-    return _active.get() or partial(execute, load(ask))
+    if _active.get() is not None:
+        return _active.get()
+    engine = substrate.engine(ask)
+    return partial(engine.execute, load(ask, engine=engine))
 
 
 @contextmanager

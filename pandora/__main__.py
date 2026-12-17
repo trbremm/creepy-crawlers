@@ -41,6 +41,7 @@ def parser(commands=None):
     choice.add_argument("--ask", help="goal for the local hive")
     choice.add_argument("--method", help="run a named method offline")
     choice.add_argument("--verify", action="store_true", help="replay saved methods and their verification checks")
+    choice.add_argument("--substrate", action="store_true", help="grow or audit scalar circuits for the trace interpreter")
     choice.add_argument("--interpreter", action="store_true", help="grow or audit the trace interpreter")
     choice.add_argument("--instructions", action="store_true", help="check the smallest trace instruction set")
     choice.add_argument("--primitives", action="store_true", help="replay the trace primitive shelf")
@@ -189,7 +190,12 @@ def main():
         from library.methods import menu, measure, genome
         from .hive import consult
         try:
-            if opts.interpreter:
+            if opts.substrate:
+                from library.methods import substrate
+                if opts.rows is not None:
+                    p.error("substrate replay takes no rows")
+                result = substrate.load(consult if opts.grow else None)
+            elif opts.interpreter:
                 from library.methods import interpreter
                 if opts.rows is not None:
                     p.error("interpreter replay takes no rows")

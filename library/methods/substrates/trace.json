@@ -1,0 +1,93 @@
+{
+  "version": "scalar-circuit-v1",
+  "proposal": "select",
+  "proposal_loses": [],
+  "enabled": [
+    "add",
+    "less",
+    "select"
+  ],
+  "viable": 38,
+  "cost": 12,
+  "circuits": {
+    "every": [
+      "select",
+      "a",
+      "b",
+      "a"
+    ],
+    "any": [
+      "select",
+      "a",
+      "a",
+      "b"
+    ],
+    "same": [
+      "select",
+      "a",
+      "b",
+      [
+        "select",
+        "b",
+        "a",
+        true
+      ]
+    ],
+    "less": [
+      "less",
+      "a",
+      "b"
+    ],
+    "equal": [
+      "select",
+      [
+        "less",
+        "a",
+        "b"
+      ],
+      false,
+      [
+        "select",
+        [
+          "less",
+          "b",
+          "a"
+        ],
+        false,
+        true
+      ]
+    ],
+    "sum": [
+      "add",
+      "a",
+      "b"
+    ],
+    "minimum": [
+      "select",
+      [
+        "less",
+        "b",
+        "a"
+      ],
+      "b",
+      "a"
+    ]
+  },
+  "ablations": {
+    "add": [
+      "sum"
+    ],
+    "less": [
+      "equal",
+      "less",
+      "minimum"
+    ],
+    "select": [
+      "any",
+      "equal",
+      "every",
+      "minimum",
+      "same"
+    ]
+  }
+}
