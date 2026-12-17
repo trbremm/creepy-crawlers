@@ -4,6 +4,17 @@
 
 This is a proposal for the next comparison. No genome, active memory or motor setting has changed. See the [research guide](STATE_OF_THE_ART.md) for other bodies and the [evidence log](log/2026-12-16/2348-brain-design.md) for the starting revisions.
 
+## 17 December · A reading can guide the next question
+
+[Rechecked branch results](log/2026-12-17/0857-brain-design.md) advance two sensing decisions. The matched-effort comparison below remains first for movement.
+
+**Separate learning across attempts from choice within an attempt.** Cajal V2 adapted to hidden socket switches, with 265/288 correct ungraded reports versus 207 with probe learning frozen. Keep the stable-wiring control because V1 still led there. V3 used the first reading to choose a second probe and located 315/360 single breaks. Hiding that reading only during the choice reduced the score to 243. These were separate simulated schools. Combining their capabilities remains open.
+
+**Keep birth 29 as the difficult case.** It scored 82/120, below the fixed-pair ceiling of 90. The other births scored 117 and 116. Before transferring to a creature, fork the trained pupils and force only the first tap to the middle as an external diagnostic. Compare live and blinded second choices on the same fresh networks. If birth 29 recovers, investigate how the first preference forms. Otherwise trace the second choice and report separately. The school still supplies exactly two taps and calibrated readings.
+
+**Try local calibration alongside manual attenuation.** Chorus used each port's recent absolute input to set its gain. At 16 ticks, pulse R² averaged .553 versus .154 fixed, .317 common gain and .600 manual. Fast capacity reached 11.30 versus 10.73 manual. Keep both controls and vary pulse spacing at matched mean magnitude. The fitted readers have yet to demonstrate a benefit in a moving body.
+
+
 ## 17 December · Which change gets tested first?
 
 **Test Spark's local effort response first in its own moving twin.** Aster remains the T1 stall reference. The [paired checks](log/2026-12-17/0846-brain-design.md) cover four unmerged leads and use saved scores. The earlier [Aster comparison](#atlas-steering-comparison) stays separate.
@@ -24,7 +35,7 @@ Score speed error during drag and recovery, overshoot on clear travel, powered t
 ### Three lessons for the other connections
 
 * **Input strength.** In [Chorus](https://github.com/trbremm/creepy-crawlers/blob/0cdb233a/log/2026-12-17/0824-pulse-axis.md) halving only the fast input raised previous-pulse squared correlation from .195 to .615 and fast capacity from 10.44 to 11.25 across seeds 81–83. Both improved on every seed. Try this before adding delay layers. The fitted reader knew when to check the sign. Test unknown event times separately.
-* **Active sensing.** In the [Cajal school](https://github.com/trbremm/creepy-crawlers/blob/a0225685/log/2026-12-17/0826-cajal-school.md) pupils diagnosed 442/480 cases versus 262 without writes. Erasing report contacts left 456 right-socket choices intact but only 263 correct answers. Score probe choice and interpretation separately. Swap the informative socket mid-life before claiming flexible inquiry.
+* **Active sensing.** In the [Cajal school](https://github.com/trbremm/creepy-crawlers/blob/a0225685/log/2026-12-17/0826-cajal-school.md) pupils diagnosed 442/480 cases versus 262 without writes. Erasing report contacts left 456 right-socket choices intact but only 263 correct answers. Score probe choice and interpretation separately. The V2 reversal above tests this on the same apparatus.
 * **Replay.** In [Spark's archive study](https://github.com/trbremm/creepy-crawlers/blob/726e8b69/frankenbolt-spark-episodic/README.md) recent priority won on recent timing. No rest narrowly beat lifetime replay on both old and unfamiliar timing. Keep the archive experimental. Compare against no rest and uniform replay on a fresh timing change before connecting replay to effort.
 
 
