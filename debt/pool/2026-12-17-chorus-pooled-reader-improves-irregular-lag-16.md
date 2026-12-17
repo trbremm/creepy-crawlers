@@ -54,3 +54,10 @@ Check event count and energy separately before attributing all of this to spacin
 consistent phase reversal after two common beats. Site ranking 53.86%
 fell to 50.22% on fresh boards. The +12 delay alone merits a fresh test.
 Run python -m pandora.chorus_phase and python -m pandora.chorus_phase_fork.
+
+### 2026-12-17 12:30 · codex:card608 · note
+
+[Valve follow-up](../../log/2026-12-17/1228-chorus-local.md), python -m
+pandora.chorus_local. Indirect B sites ranked driven phase at 98.70%.
+Check the severed seam and last-pulse control before crediting an echo.
+No new shelf part. Fixed density and externally aligned measurements.
