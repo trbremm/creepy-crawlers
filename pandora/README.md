@@ -893,7 +893,7 @@ the original or after it.
 
 For example, echo selects the first pair and prepends k copies. Loop
 appends the first k pairs. A repeated pair in the middle survives trim
-and disappears under unique. The [interpreter](../library/methods/primitive.py)
+and disappears under unique. The [primitive search](../library/methods/primitive.py)
 uses the previous implementations only to label and verify examples.
 The programs execute the faults and probes during adversary search.
 Parameter choices stay within the original grids. Input traces contain
@@ -922,13 +922,44 @@ The [saved instruction set](../library/methods/primitives/instructions/trace.jso
 uses 15 of 16 names. The three programs that used all now drop any row
 that is both first and previously seen. No such row exists. This costs
 six extra tokens overall and requires tracking seen rows. The minimum
-applies to the supplied grammar and eight tasks. The interpreter and
-meaning of each instruction remain fixed.
+applies to the supplied grammar and eight tasks. The search holds the interpreter
+and instruction meanings fixed while comparing vocabularies.
 
 The adversary validates the source shelf and runs the reduced programs.
 New primitive searches respect the saved vocabulary. The original source
 programs stay available via --primitives. See the [experiment and cold
 replay](../log/2026-12-17/1022-instruction-genome.md).
+
+### Grow the trace interpreter
+
+    python -m pandora methods --interpreter --grow
+    python -m pandora methods --interpreter
+
+The first command fills a missing [interpreter genome](../library/methods/interpreters/trace.json).
+The second checks it offline. Existing programs use it during primitive
+growth, instruction search, verification and adversary replay. A missing
+file stops offline execution. A corrupt file fails even with --grow.
+
+The hive translates a description of the intended behavior into a
+traversal direction, memory policy and way of combining conditions.
+Pandora tries that policy first. It compares candidate rules with the
+[previous interpreter](../library/methods/primitive.py) on three training
+traces. It identifies how to join buffers, copy rows and change values,
+then searches register comparisons for the five filter conditions.
+
+Try reading the seen test. A pair's origin is its earliest input position.
+If origin is less than the current position, the pair has appeared before.
+With two identical rows, keep seen returns the second one. A machine
+that remembers only accepted rows returns nothing. That faulty machine
+still passed the eight deployed programs on their replay examples.
+
+The [runtime](../library/methods/interpreter.py) checks the schema and
+compares the outputs of 918 programs on three separate traces with a
+fixed digest from the previous interpreter. It only needs the teacher
+during growth. The Python loop, registers, arithmetic, available choices
+and reference digest are supplied. These are finite checks for paired
+traces. See the [experiment](../log/2026-12-17/1058-interpreter-genome.md)
+for a disposable cold run and the offline controls.
 
 ### Grow missing compiler rules
 

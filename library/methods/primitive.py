@@ -46,6 +46,11 @@ def selectors():
 
 
 def run(program, rows, k):
+    from . import interpreter
+    return interpreter.runner()(program, rows, k)
+
+
+def teacher(program, rows, k):
     """Filter original rows, emit copies, then concatenate at most once."""
     if type(k) is not int or k not in GRIDS[program["name"]]:
         raise ValueError("Unsupported primitive strength")
@@ -100,8 +105,9 @@ def synthesis_cases(name):
 
 
 def grow(name, ask):
-    from . import instructions
+    from . import instructions, interpreter
 
+    execute = interpreter.runner(ask)
     language = instructions.read()
     enabled = language["enabled"] if language else instructions.TOKENS
 
@@ -124,7 +130,7 @@ def grow(name, ask):
             gene = dict(name=name, version=VERSION, proposal=proposal, stages=stages, selector=selector)
             if not set(instructions.words(gene)).issubset(enabled):
                 continue
-            if all(run(gene, r, k) == expected for r, k, expected in cases):
+            if all(execute(gene, r, k) == expected for r, k, expected in cases):
                 return gene
     raise ValueError(f"No primitive reproduced {name}")
 
@@ -136,9 +142,11 @@ def verify(name, gene):
             or gene["selector"] not in selectors()
             or any(gene[key] not in map(list, product(*STAGES)) for key in ("proposal", "stages"))):
         raise ValueError("Invalid primitive genome")
+    from . import interpreter
+    execute = interpreter.runner()
     for held in (False, True):
         for rows, k in examples(name, held):
-            if run(gene, rows, k) != reference(rows, name, k):
+            if execute(gene, rows, k) != reference(rows, name, k):
                 raise ValueError(f"Primitive {name} failed replay")
     return gene
 
@@ -162,4 +170,6 @@ def load(name, ask=None):
 
 
 def replay(ask=None):
-    return {name: load(name, ask) for name in GRIDS}
+    from . import interpreter
+    with interpreter.session(ask):
+        return {name: load(name, ask) for name in GRIDS}

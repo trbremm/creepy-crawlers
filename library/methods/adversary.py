@@ -4,7 +4,7 @@ import json
 import math
 import random
 
-from . import genome, instructions, primitive, verification
+from . import genome, instructions, interpreter, primitive, verification
 
 VERSION = "paired-adversary-v1"
 FAULTS = primitive.FAULTS
@@ -88,6 +88,11 @@ def propose(name, ask):
 
 
 def check(name, reference, candidate, laws, ask=None):
+    with interpreter.session(ask):
+        return _check(name, reference, candidate, laws, ask)
+
+
+def _check(name, reference, candidate, laws, ask):
     genome.path_for(name)
     folder = genome.SHELF / "adversaries"
     path = folder / (name + ".json")

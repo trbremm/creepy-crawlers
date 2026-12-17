@@ -3,7 +3,7 @@ from functools import lru_cache
 from itertools import product
 import json
 
-from . import primitive
+from . import interpreter, primitive
 
 VERSION = "trace-language-v1"
 TOKENS = tuple(dict.fromkeys(token for part in (*primitive.STAGES, *primitive.selectors())
@@ -21,6 +21,7 @@ def mask(tokens):
 @lru_cache(maxsize=1)
 def catalogue():
     """Enumerate the original grammar, retaining all matching implementations."""
+    execute = interpreter.runner()
     result = []
     for name in primitive.GRIDS:
         trials = [(r, k, primitive.reference(r, name, k))
@@ -28,7 +29,7 @@ def catalogue():
         matches = []
         for stages, selector in product(product(*primitive.STAGES), primitive.selectors()):
             gene = dict(name=name, stages=stages, selector=selector)
-            if all(primitive.run(gene, r, k) == target for r, k, target in trials):
+            if all(execute(gene, r, k) == target for r, k, target in trials):
                 matches.append((mask(words(gene)), tuple(selector), stages))
         if not matches:
             raise ValueError(f"No program for {name}")
@@ -111,6 +112,11 @@ def read():
 
 def develop(ask=None):
     """Check original programs, derive or audit the language, then link replacements."""
+    with interpreter.session(ask):
+        return _develop(ask)
+
+
+def _develop(ask):
     gene = read()
     cold = gene is None
     if cold and not ask:

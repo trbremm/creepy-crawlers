@@ -1,0 +1,59 @@
+{
+  "version": "trace-machine-v1",
+  "proposal": [
+    "forward",
+    "input",
+    "every"
+  ],
+  "policy": [
+    "forward",
+    "input",
+    "every"
+  ],
+  "modes": {
+    "all": true,
+    "drop": false,
+    "keep": true
+  },
+  "tests": {
+    "first": [
+      "equal",
+      "zero",
+      "position"
+    ],
+    "last": [
+      "equal",
+      "position",
+      "end"
+    ],
+    "prefix": [
+      "less",
+      "position",
+      "strength"
+    ],
+    "seen": [
+      "less",
+      "origin",
+      "position"
+    ],
+    "matches_first": [
+      "equal",
+      "zero",
+      "origin"
+    ]
+  },
+  "joins": {
+    "replace": "out",
+    "prepend": "out+in",
+    "append": "in+out"
+  },
+  "counts": {
+    "once": "unit",
+    "times": "strength"
+  },
+  "values": {
+    "copy": "x",
+    "add": "sum",
+    "cap": "minimum"
+  }
+}
