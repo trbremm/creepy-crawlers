@@ -1,0 +1,13 @@
+{
+  "topic": "erasure-pursuit",
+  "intent": "Can the fly see its target and still choose to hover?",
+  "intervention": "A 32-site colony receives hunger and cue strength. A trained reader turns twelve pulses into a drive between zero and one. The drive blends pursuit and hovering. The original decision supplied training examples.",
+  "observation": "Each of three colonies captured all twelve food lights, rejected twelve unsuitable lights and hovered in all twelve sated flights. 36 of 36 per colony within flight limits",
+  "interpretation": "Cutting the drive removed all twelve captures. Holding the rhythm gate open lost all twelve rejections.",
+  "uncertainty": "Colony 11 differed from the old decision on seven hungry inputs near 0.1. Cue magnitude, steering gains, hover bias, altitude correction and clamps are supplied. Learning happens offline.",
+  "next_test": "Check weak-cue differences under noise before extending the pilot to new tasks.",
+  "source": "log/2026-12-17/2258-erasure-fly-pursuit-through-a-trained-live.md",
+  "revision": "a35af6fd513619debf10a0e5619893291ee8024f",
+  "outcome": "supports",
+  "audience": "Project Erasure, meadow and rhythm fly maintainers"
+}
