@@ -21,6 +21,12 @@ def parser(commands=None):
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
+    spare = sub.add_parser("mendel-spare", help="try a reversible change on a simulated spare fork")
+    spare.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    spare.add_argument("--switches", default="000")
+    spare.add_argument("--target", choices=("A", "B", "C"), default="A")
+    spare.add_argument("--stage", dest="practice", choices=("practice", "slow"), help="load a later checkpoint")
+    spare.add_argument("--control", choices=("skip", "opposite", "block", "must"))
     pupil = sub.add_parser("mendel-bench", help="ask a grown Mendel to toggle one simulated fork branch")
     pupil.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
     pupil.add_argument("--switches", default="010")
@@ -186,6 +192,10 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "mendel-spare":
+        from .mendel_spare import bench
+        print(bench(opts.seed, opts.switches, opts.target, opts.control, opts.practice))
+        return
     if opts.action == "mendel-bench":
         from .mendel_school import bench
         print(bench(opts.seed, opts.switches, opts.target, opts.alone))

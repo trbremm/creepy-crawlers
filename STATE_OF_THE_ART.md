@@ -1,5 +1,7 @@
 # Starting research in Creepy Crawlers
 
+**[Mendel tries a reversible change](log/2026-12-17/1023-mendel-spare.md)** (17 December, lead). A matching spare let Mendel resolve hidden mirror cases, reaching 572/576 versus 528 without it. Identical extra practice reduced this to 564, while slower updates to the decision to test gave 574. An oppositely mounted spare misled the pupil. Check what the copy preserves.
+
 **[Mendel learns when to ask Cajal](mendel/README.md)** (17 December, lead). Three offline pupils made the requested one-switch change on 528/576 simulated forks, compared with 480 without Cajal. All 48 misses involved a hidden mirror and symmetric original. Test an intervention before inferring orientation from a symmetric specimen.
 
 **[Paying for probes on a fork](log/2026-12-17/0900-cajal-stop.md)** (17 December, lead). At 0.12 per measurement, three pupils named 480/480 fault sets using 2.33 probes on average, earning 0.72 against 0.64 for three fixed probes. Move two paths from A to C and they get 378 right. Test calibration before trusting an early report.

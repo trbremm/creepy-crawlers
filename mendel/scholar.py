@@ -11,7 +11,39 @@ def write(seed=11):
                 initial_report=.50, probe_rate=.12, verdict_rate=.16, exploration=.25)
 
 
+def experimental(seed=11):
+    return dict(write(seed), format="mendel-pupil-v2", exploration=.30)
+
+
+def consolidation(seed=11):
+    return dict(experimental(seed), format="mendel-pupil-v2-slow", plan_rate=.025)
+
+
 def grow(card):
+    if card.get("format") == "mendel-pupil-v2-slow":
+        gene = consolidation(card["seed"])
+        if cajal.canonical(card) != cajal.canonical(gene):
+            raise ValueError("Invalid continuation")
+        board = grow(experimental(card["seed"]))
+        board["gene"] = gene
+        board["extra"][0]["gene"]["verdict_rate"] = gene["plan_rate"]
+        return board
+    if card.get("format") == "mendel-pupil-v2":
+        gene = experimental(card["seed"])
+        if cajal.canonical(card) != cajal.canonical(gene):
+            raise ValueError("Invalid experimenter")
+        prior = grow(write(gene["seed"]))
+        extra = []
+        # Plan, choose a final switch and predict the resulting branch change.
+        for i, size in enumerate((4, 3, 3)):
+            coords = ([range(2)]*4 + [range(3)] if i == 0 else
+                      [range(-1, 2)]*3 + [range(3)]*2)
+            receptors = [0, 4, 20, 24, 12]
+            extra.append(dict(gene=dict(gene, seed=gene["seed"]+3+i),
+                              tissue=prior["banks"][0]["tissue"], receptors=receptors,
+                              sites=[j+100 for j in receptors], centres=list(map(list, product(*coords))),
+                              motors=list(range(0, 2*size, 2)), probes=0))
+        return dict(gene=gene, banks=prior["banks"], extra=extra)
     gene = write(card["seed"])
     if cajal.canonical(card) != cajal.canonical(gene):
         raise ValueError("Invalid pupil genome")

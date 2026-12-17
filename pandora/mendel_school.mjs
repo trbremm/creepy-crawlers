@@ -1,4 +1,4 @@
-import {develop} from '../volumes/mendel.mjs';
+import {develop,experimenter} from '../volumes/mendel.mjs';
 import {run as diagnose, measure} from './cajal_stop.mjs';
 
 // This bounded interpreter is the only writer on the bench.
@@ -13,9 +13,10 @@ function compile(bits, mirror, flip=null) {
   return roots[0]+2*roots[1]+4*roots[2];
 }
 
-export function run({board,specimenMesh,advisor,saved,trials,teach=false,price,cut={}}) {
+export function run({board,specimenMesh,advisor,saved,trials,teach=false,price,cut={},prior,fee}) {
   if (teach && Object.keys(cut).length) throw Error('exam only');
-  const pupil=develop(board,saved), rows=[], examples=[];
+  const extra=board.extra ? experimenter(board,saved) : null;
+  const pupil=develop(board,extra ? prior : saved), rows=[], examples=[];
   for (const w of trials) {
     const bits=[0,1,2].map(i=>((i<w.seam?w.left:w.right)>>i)&1);
     const original={...w,mask:compile(bits,w.mirror)};
@@ -26,7 +27,27 @@ export function run({board,specimenMesh,advisor,saved,trials,teach=false,price,c
       [,probes,reply]=session.rows[0];
       return cut.reverse ? ((reply&1)<<2)|(reply&2)|((reply&4)>>2) : reply;
     }
-    const p=pupil.trial(bits,w.variable,w.target,consult,teach,price,cut);
+    const p=pupil.trial(bits,w.variable,w.target,consult,teach && !extra,price,cut);
+    const initial=p.flip;
+    let trial=null, observed=null, restored=original.mask, spareProbes=[];
+    function experiment(j) {
+      trial=j;
+      const spare=bits.slice();
+      const side=cut.opposite ? !w.mirror : w.mirror;
+      const mask=compile(spare,side,j);
+      spare[j]^=1;
+      const session=diagnose({board:advisor.board,saved:advisor.state,specimenMesh,
+                              trials:[{...w,mask}],price:.12});
+      [,spareProbes,observed]=session.rows[0];
+      // Undo the test on the copy, with no writes to the original recipe.
+      restored=compile(spare,side,j);
+      spare[j]^=1;
+      if (restored!==compile(bits,side) || spare.some((v,i)=>v!==bits[i]) ||
+          compile(bits,w.mirror)!==original.mask) throw Error('rollback failed');
+      restored=compile(bits,w.mirror);
+      return observed;
+    }
+    if (extra) extra.revise(p,bits,w.variable,w.target,experiment,teach,cut);
     const child={...w,mask:compile(bits,w.mirror,p.flip)};
     // Score actual conduction through the two separately grown specimens.
     function observe(specimen) {
@@ -35,9 +56,12 @@ export function run({board,specimenMesh,advisor,saved,trials,teach=false,price,c
     const before=observe(original), after=observe(child);
     const rewards=[Number(p.prediction===before),Number((before^after)===(1<<w.target)),
                    Number(p.expected===after)];
-    pupil.finish(rewards,teach);
+    pupil.finish(rewards,teach && !extra);
+    if (extra) extra.finish(rewards,teach,fee);
     rows.push([before,p.unaided,reply,p.prediction,p.flip,p.expected,after,...rewards,probes.length]);
-    if (examples.length<3) examples.push({bits,probes,trace:p.trace});
+    if (extra) rows.at(-1).push(trial,observed,restored,spareProbes.length,initial,
+                               compile(bits,w.mirror,initial));
+    if (examples.length<3) examples.push({bits,probes,trace:p.trace,...(extra ? {spareProbes} : {})});
   }
-  return {state:pupil.save(),rows,examples};
+  return {state:extra ? extra.save() : pupil.save(),rows,examples};
 }

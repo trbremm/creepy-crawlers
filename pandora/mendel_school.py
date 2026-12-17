@@ -44,6 +44,11 @@ def worker(board, jobs):
         raise ValueError("Cajal growth drift")
     data = dict(board=board, jobs=jobs, specimenMesh=voice.grow(voice.write("spark"))["voice"],
                 advisor=dict(board=advisor, state=saved["checkpoints"]["live"]))
+    if "extra" in board:
+        prior = json.loads((ROOT / f"mendel/school/{board['gene']['seed']}.json").read_bytes())
+        if digest(dict(gene=prior["genome"], banks=board["banks"])) != prior["board"]:
+            raise ValueError("Prior pupil drift")
+        data["jobs"] = [dict(job, prior=prior["checkpoint"]) for job in jobs]
     files = ["pandora/mendel_school.mjs", "pandora/cajal_stop.mjs", "volumes/voice.mjs",
              "volumes/cajal_stop.mjs", "volumes/mendel.mjs"]
     script = WORKER.replace("pandora/cajal_school.mjs", files[0]).replace("board, specimenMesh", "board, advisor, specimenMesh")
@@ -61,6 +66,17 @@ def worker(board, jobs):
             before = scholar.fork(gene, w["mirror"])
             after = scholar.fork(gene, w["mirror"], r[4])
             expected = [r[3] == before, before ^ after == 1 << w["target"], r[5] == after]
+            if "extra" in board:
+                trial, observed, restored, touches, initial, baseline = r[11:17]
+                if restored != before or baseline != scholar.fork(gene, w["mirror"], initial):
+                    raise ValueError("Original or baseline changed")
+                if trial is None:
+                    if observed is not None or touches or initial != r[4]:
+                        raise ValueError("Phantom test")
+                else:
+                    side = w["mirror"] ^ job.get("cut", {}).get("opposite", False)
+                    if observed != scholar.fork(gene, side, trial) or not 1 <= touches <= 4:
+                        raise ValueError("Spare measurement mismatch")
             if (r[0] != before or r[6] != after or r[7:10] != expected or
                     (r[2] is None) != (r[10] == 0) or not 0 <= r[10] <= 4):
                 raise ValueError("Fork transcript drift")

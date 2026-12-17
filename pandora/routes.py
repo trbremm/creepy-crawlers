@@ -14,11 +14,11 @@ Kinds say what the experiment is about, not which code runs it:
 FRANKENBOLT = "Frankenbolt"
 LAB = "Lab"
 
-_LAB = ("mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
+_LAB = ("mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
         "crossing", "recursive_cross")
 
 _ORDER = (
-    "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal",
+    "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal",
     "shadow", "molt", "pressure", "critical", "surfaces", "opponent", "tips", "unary",
     "simmer", "somatic_buds", "curious", "whole", "roam", "births", "seam_births",
     "resistance", "drift", "hypercloud", "effort", "critical_stream", "octet_roll",
