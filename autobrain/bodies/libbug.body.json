@@ -14,18 +14,50 @@
   "locomotion": "walk"
  },
  "senses": {
-  "eyes": {"code": "pair", "size": 2, "range": [0, 1], "at": "head", "moves_with": "head",
-           "layout": "left and right eye, a mirror pair",
-           "reports": "food", "sign": "brightness of food in the left and the right eye"},
-  "own": {"code": "ring", "size": 12, "range": [-1, 1], "at": "legs", "proprio": true,
-          "sign": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right"}
+  "eyes": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    0,
+    1
+   ],
+   "at": "head",
+   "moves_with": "head",
+   "layout": "left and right eye, a mirror pair",
+   "reports": "food",
+   "sign": "brightness of food in the left and the right eye"
+  },
+  "own": {
+   "code": "ring",
+   "size": 12,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "legs",
+   "proprio": true,
+   "sign": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right"
+  }
  },
  "actions": {
-  "legs": {"code": "ring", "size": 12, "range": [-1, 1], "at": "legs",
-           "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right"}
+  "legs": {
+   "code": "ring",
+   "size": 12,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "legs",
+   "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right"
+  }
  },
  "needs": [
-  {"what": "food", "sensed_by": "eyes", "approach": true}
+  {
+   "what": "food",
+   "sensed_by": "eyes",
+   "approach": true,
+   "patience_ticks": 20
+  }
  ],
  "numbers": {
   "note": "numbers no rule derives: the card must give them",

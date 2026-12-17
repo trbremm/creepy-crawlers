@@ -55,6 +55,18 @@ def port(role, code, rng, sign, tick, size=None):
     return p
 
 
+# The volume's own memory window, in ticks: measured on the chorus volume, the same for every input
+# rate (chorus-levels/README.md, 3 seeds). A need that must outlive it needs slower tissue, not a
+# slower input, so the designer grows a holding line instead of leaving it to the state.
+WINDOW_TICKS = 8
+
+
+def vernier_pitches(ticks):
+    """The smallest pair of coprime ring pitches whose re-entry can be `ticks` long (vernier/grow.py)."""
+    from vernier.grow import pitches
+    return pitches(ticks)
+
+
 def ramp(n, step=0.05):
     return [round(step*(k + 1), 4) for k in range(n)]
 
@@ -145,6 +157,42 @@ def derive_sheet(card, T, rules="general"):
             T.add("G2 arousal", "CLAUDE.md: start creature schools from an emotional reaction",
                   f"need {need['what']} with arousal while sensed -> want_level ({eye}->v)",
                   "given by the card (the card names the reaction; no rule invents it)")
+
+        # G6 (12-17): evidence that must outlive the volume's own window -> a holding line on slow tissue.
+        # The window is about 8 ticks whatever the input's rate: capacity in a stream's own steps halves
+        # when its rate halves, and a pulsed level 8 ticks apart keeps 0.42 of 20, one 16 apart 0.01
+        # (chorus-levels/README.md, 3 seeds). Longer than that cannot be left to the state.
+        patience = need.get("patience_ticks")
+        if patience and patience > WINDOW_TICKS:
+            # The card says how long, never how slow: two coprime ring pitches whose re-entry IS that
+            # many ticks (vernier/grow.py, L142), so the holding time is derived and can be said back.
+            # The owner, 12-17 01:04: use seams to modulate it. A ring that re-enters is the seam
+            # placement, not a decay number, and the same object latches when it is plastic (dents).
+            rings = vernier_pitches(patience)
+            root["ports"]["m"] = port("internal", "dip", [0, 1],
+                                      f"held evidence of {need['what']}: 1 just after it was sensed, "
+                                      f"fading over {patience} ticks", tick)
+            once = [0.0]*(sense.get("size") or 1)
+            once[len(once)//2] = nums.get("food_seen_level", 1.0)
+            head["wants"].append(dict(
+                id="hold", does="hold", senses=[eye], acts=["m"],
+                params=dict(patience_ticks=patience, window_ticks=WINDOW_TICKS,
+                            pitches=list(rings), entries=[patience % rings[0], patience % rings[1]],
+                            cells=sum(rings)),
+                clash=dict(situations=[{eye: once, "tick": 0}],
+                           expect=[dict(port="m", tick=max(1, patience - 1), case=0,
+                                        interval=[0.3, 1.0], reads="magnitude"),
+                                   dict(port="m", tick=3*patience, case=0,
+                                        interval=[0.0, 0.2], reads="magnitude")],
+                           rules_out=f"a state that forgets inside the volume's own {WINDOW_TICKS}-tick window, "
+                                     f"and rings whose re-entry is not {patience} ticks"),
+                paraphrases=dict(keep=f"Keep knowing about {need['what']} for {patience} ticks after it is gone.",
+                                 change=f"Forget {need['what']} as soon as it is out of sight.")))
+            T.add("G6 patience", "L233 (a volume's memory is a duration, not a count); L142 (a beat is two "
+                  "ring sizes and a re-entry)",
+                  f"need {need['what']} with patience_ticks {patience} > {WINDOW_TICKS} -> hold ({eye}->m) "
+                  f"on rings {rings[0]} and {rings[1]}, {sum(rings)} cells",
+                  "measured on the chorus volume (chorus-levels/README.md); no creature has worn it yet")
 
     # G3: locomotion by undulation over N joints -> a clock and a travelling wave, one slice per joint
     if card["body"]["locomotion"] == "undulate" or (general and card["body"]["locomotion"] == "walk"):

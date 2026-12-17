@@ -13,8 +13,24 @@
   "belief": "what is inherited and then revised in life"
  },
  "dialects": {
-  "frankenbolt": {"version":1,"files":"genome/frankenbolt.json","closed":true,"readers":["mendel/frankenbolt.py"],"owner":"Mendel"},
-  "babel-word": {"version":1,"files":"babel/word.json","closed":true,"readers":["babel/check.py"],"owner":"codex:babel-word"},
+  "frankenbolt": {
+   "version": 1,
+   "files": "genome/frankenbolt.json",
+   "closed": true,
+   "readers": [
+    "mendel/frankenbolt.py"
+   ],
+   "owner": "Mendel"
+  },
+  "babel-word": {
+   "version": 1,
+   "files": "babel/word.json",
+   "closed": true,
+   "readers": [
+    "babel/check.py"
+   ],
+   "owner": "codex:babel-word"
+  },
   "body-card": {
    "version": 1,
    "files": "autobrain/bodies/*.body.json",
@@ -140,22 +156,255 @@
   }
  ],
  "words": [
-  {"path":"format","dialect":"frankenbolt","kind":"envelope","type":"one of frankenbolt-v1","status":"trial","since":1,"means":"Fixed sensory, rolling and mobility anatomy","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path":"cloud","dialect":"frankenbolt","kind":"body","type":"int","status":"trial","since":1,"means":"Select a compiled spatial cloud","min":1,"max":3,"unit":"index","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path":"eligibility_ms","dialect":"frankenbolt","kind":"rhythm","type":"int","status":"trial","since":1,"means":"Decay time for local eligibility","min":50,"max":2500,"unit":"ms","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path":"recovery_ms","dialect":"frankenbolt","kind":"rhythm","type":"int","status":"trial","since":1,"means":"Elastic recovery time","min":100,"max":900,"unit":"ms","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path":"plasticity","dialect":"frankenbolt","kind":"belief","type":"number","status":"trial","since":1,"means":"Fraction of excess strain retained per unit dose","min":0,"max":1,"unit":"ratio","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path":"yield_strain","dialect":"frankenbolt","kind":"number","type":"number","status":"trial","since":1,"means":"Elastic strain threshold","min":0,"max":0.05,"unit":"ratio","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path":"contraction","dialect":"frankenbolt","kind":"number","type":"number","status":"trial","since":1,"means":"Peak local contraction","min":0,"max":0.18,"unit":"ratio","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path":"diffusion","dialect":"frankenbolt","kind":"number","type":"number","status":"trial","since":1,"means":"Exchange rate along neighbouring bonds","min":0,"max":6,"unit":"1/s","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path":"drive_mps","dialect":"frankenbolt","kind":"need","type":"number","status":"trial","since":1,"means":"Intrinsic exploration speed","min":0.02,"max":0.08,"unit":"m/s","owner":"Mendel","review_by":"2027-01-15","lacks":"Independent animal and blind witness","read_by_other":["mendel/frankenbolt.py"]},
-  {"path": "speaker", "dialect": "babel-word", "kind": "belief", "type": "basis expression", "status": "trial", "since": 1, "means": "Expression from a private bit to the pulse.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
-  {"path": "listener", "dialect": "babel-word", "kind": "belief", "type": "basis expression", "status": "trial", "since": 1, "means": "Expression from a received pulse to a door.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
-  {"path": "language", "dialect": "babel-word", "kind": "belief", "type": "map", "status": "trial", "since": 1, "means": "Local basis gate tables available to both compilers.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
-  {"path": "development", "dialect": "babel-word", "kind": "belief", "type": "map", "status": "trial", "since": 1, "means": "Initial tables, proposal seed, limit and neutral acceptance.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
-  {"path": "stranger", "dialect": "babel-word", "kind": "belief", "type": "basis expression", "status": "trial", "since": 1, "means": "Independently grown replacement speaker expression.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
-  {"path": "adapter", "dialect": "babel-word", "kind": "belief", "type": "basis expression", "status": "trial", "since": 1, "means": "Expression applied between stranger and listener.", "owner": "codex:babel-word", "review_by": "2026-12-21", "lacks": "Independent verification beyond the first two conventions.", "read_by_other": ["babel/check.py"]},
-
+  {
+   "path": "format",
+   "dialect": "frankenbolt",
+   "kind": "envelope",
+   "type": "one of frankenbolt-v1",
+   "status": "trial",
+   "since": 1,
+   "means": "Fixed sensory, rolling and mobility anatomy",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "cloud",
+   "dialect": "frankenbolt",
+   "kind": "body",
+   "type": "int",
+   "status": "trial",
+   "since": 1,
+   "means": "Select a compiled spatial cloud",
+   "min": 1,
+   "max": 3,
+   "unit": "index",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "eligibility_ms",
+   "dialect": "frankenbolt",
+   "kind": "rhythm",
+   "type": "int",
+   "status": "trial",
+   "since": 1,
+   "means": "Decay time for local eligibility",
+   "min": 50,
+   "max": 2500,
+   "unit": "ms",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "recovery_ms",
+   "dialect": "frankenbolt",
+   "kind": "rhythm",
+   "type": "int",
+   "status": "trial",
+   "since": 1,
+   "means": "Elastic recovery time",
+   "min": 100,
+   "max": 900,
+   "unit": "ms",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "plasticity",
+   "dialect": "frankenbolt",
+   "kind": "belief",
+   "type": "number",
+   "status": "trial",
+   "since": 1,
+   "means": "Fraction of excess strain retained per unit dose",
+   "min": 0,
+   "max": 1,
+   "unit": "ratio",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "yield_strain",
+   "dialect": "frankenbolt",
+   "kind": "number",
+   "type": "number",
+   "status": "trial",
+   "since": 1,
+   "means": "Elastic strain threshold",
+   "min": 0,
+   "max": 0.05,
+   "unit": "ratio",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "contraction",
+   "dialect": "frankenbolt",
+   "kind": "number",
+   "type": "number",
+   "status": "trial",
+   "since": 1,
+   "means": "Peak local contraction",
+   "min": 0,
+   "max": 0.18,
+   "unit": "ratio",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "diffusion",
+   "dialect": "frankenbolt",
+   "kind": "number",
+   "type": "number",
+   "status": "trial",
+   "since": 1,
+   "means": "Exchange rate along neighbouring bonds",
+   "min": 0,
+   "max": 6,
+   "unit": "1/s",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "drive_mps",
+   "dialect": "frankenbolt",
+   "kind": "need",
+   "type": "number",
+   "status": "trial",
+   "since": 1,
+   "means": "Intrinsic exploration speed",
+   "min": 0.02,
+   "max": 0.08,
+   "unit": "m/s",
+   "owner": "Mendel",
+   "review_by": "2027-01-15",
+   "lacks": "Independent animal and blind witness",
+   "read_by_other": [
+    "mendel/frankenbolt.py"
+   ]
+  },
+  {
+   "path": "speaker",
+   "dialect": "babel-word",
+   "kind": "belief",
+   "type": "basis expression",
+   "status": "trial",
+   "since": 1,
+   "means": "Expression from a private bit to the pulse.",
+   "owner": "codex:babel-word",
+   "review_by": "2026-12-21",
+   "lacks": "Independent verification beyond the first two conventions.",
+   "read_by_other": [
+    "babel/check.py"
+   ]
+  },
+  {
+   "path": "listener",
+   "dialect": "babel-word",
+   "kind": "belief",
+   "type": "basis expression",
+   "status": "trial",
+   "since": 1,
+   "means": "Expression from a received pulse to a door.",
+   "owner": "codex:babel-word",
+   "review_by": "2026-12-21",
+   "lacks": "Independent verification beyond the first two conventions.",
+   "read_by_other": [
+    "babel/check.py"
+   ]
+  },
+  {
+   "path": "language",
+   "dialect": "babel-word",
+   "kind": "belief",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Local basis gate tables available to both compilers.",
+   "owner": "codex:babel-word",
+   "review_by": "2026-12-21",
+   "lacks": "Independent verification beyond the first two conventions.",
+   "read_by_other": [
+    "babel/check.py"
+   ]
+  },
+  {
+   "path": "development",
+   "dialect": "babel-word",
+   "kind": "belief",
+   "type": "map",
+   "status": "trial",
+   "since": 1,
+   "means": "Initial tables, proposal seed, limit and neutral acceptance.",
+   "owner": "codex:babel-word",
+   "review_by": "2026-12-21",
+   "lacks": "Independent verification beyond the first two conventions.",
+   "read_by_other": [
+    "babel/check.py"
+   ]
+  },
+  {
+   "path": "stranger",
+   "dialect": "babel-word",
+   "kind": "belief",
+   "type": "basis expression",
+   "status": "trial",
+   "since": 1,
+   "means": "Independently grown replacement speaker expression.",
+   "owner": "codex:babel-word",
+   "review_by": "2026-12-21",
+   "lacks": "Independent verification beyond the first two conventions.",
+   "read_by_other": [
+    "babel/check.py"
+   ]
+  },
+  {
+   "path": "adapter",
+   "dialect": "babel-word",
+   "kind": "belief",
+   "type": "basis expression",
+   "status": "trial",
+   "since": 1,
+   "means": "Expression applied between stranger and listener.",
+   "owner": "codex:babel-word",
+   "review_by": "2026-12-21",
+   "lacks": "Independent verification beyond the first two conventions.",
+   "read_by_other": [
+    "babel/check.py"
+   ]
+  },
   {
    "path": "format",
    "dialect": "body-card",
@@ -641,6 +890,25 @@
    "owner": "claude:e7zbqv (thread 'Design brains automatically from senses and actions')",
    "review_by": "2026-12-21",
    "lacks": "it is a kept state in disguise: the keep word of PR 393 would replace it"
+  },
+  {
+   "path": "needs[].patience_ticks",
+   "dialect": "body-card",
+   "kind": "need",
+   "type": "int",
+   "status": "trial",
+   "since": 1,
+   "means": "How long the evidence for this need must still be available, in ticks. Above the volume's own window the designer grows a holding line on slow tissue instead of leaving it to the state.",
+   "min": 1,
+   "max": 2000,
+   "unit": "ticks",
+   "rival": "without it a long-lived need is left to the volume's state, whose window is about 8 ticks whatever the input rate: capacity in a stream's own steps halves with its rate, and with a pulsed input a level 8 ticks apart keeps 0.42 of 20 and one 16 apart 0.01 (chorus-levels/README.md, 3 seeds)",
+   "owner": "claude:o5pq7q (thread 'Overlap harmonics to sustain productive criticality')",
+   "review_by": "2026-12-24",
+   "lacks": "a blind witness (G9); the sheet does not state the word back, so G4 is n/a; and no body has been grown with the holding line. One remedy is already refuted: giving points a longer time constant (a leak) does not hold a pulsed level 16 ticks apart, best 0.54 of 20 at more than half the fast level's cost, and scattering the slow points does as well as gathering them (chorus-slow/README.md, 3 seeds). A leak averages; a ring re-entry delays, which is why the line names pitches and not a decay",
+   "read_by_other": [
+    "autobrain/design.py"
+   ]
   },
   {
    "path": "numbers",

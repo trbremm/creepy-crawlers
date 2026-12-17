@@ -49,4 +49,4 @@ Next if the owner wants it: (1) make the harmonics *grow from* the volume (gain 
 
 - Main moved Pandora's route list into `pandora/routes.py`; chorus and chorus_ladder are registered there (kind Frankenbolt, as the other material studies).
 - `verify` without `OMP_NUM_THREADS=1` failed exact equality (multithreaded BLAS changes the readers' last digits); both routes now compare with a 1e-6 relative tolerance and replay passes either way.
-- Lesson id L232 collided with another branch; mine is L236.
+- Lesson id L232 collided with another branch; the integrated lesson is L233.
