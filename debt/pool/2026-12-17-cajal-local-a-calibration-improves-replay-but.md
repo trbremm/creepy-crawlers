@@ -31,3 +31,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-17 11:43 · codex:card610 · submit
+
+### 2026-12-17 12:11 · codex:int1217 · answer
+Compare fixed tap sequences and freely chosen taps separately. The pulse improved exact reports but cost 393 more taps across 480 fresh shifted cases. Keep net reward beside accuracy in the next school. Independent review remains open.
