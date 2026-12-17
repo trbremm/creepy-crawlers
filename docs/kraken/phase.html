@@ -50,6 +50,61 @@
 </div><p id="pairText" aria-live="polite"></p>
 <p>Each bar measures how much the response changes when we leave out one touch. Choose each touch alone to compare with no touch. The scale adjusts to the largest mean in view.</p>
 <p>With both tips active, each touch contributed about 44% of its solo effect on the commands. Moving one signal a segment inward restored almost the full tip effect in a fixed replay. The tip signals last 20 milliseconds. We measure the first local reply or the next 200 milliseconds in arm 6. These are recorded trials on one swimmer. We shifted the senders' activity histories ourselves.</p>
+</div></div></section><section id="trace">
+<h2>Where two touches stop adding</h2>
+<p>Follow two signals from arms 5 and 7 into lobe 6. The bars show the size of the change from no touch at 11.46 seconds. Compare the sum of two separate changes with the change when both arrive together.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="pathway" width="800" height="630" style="width:100%;height:auto;display:block" aria-label="Separate changes added together compared with simultaneous response in cells 7, 5 and 6"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<div class="cc-row"><label for="strength">Signals</label><select class="cc-btn" id="strength">
+<option value="matched">Equal strength</option><option value="natural">Original touches</option><option value="raw">Original recordings</option>
+<option>0.1</option><option>0.4</option><option>0.8</option></select></div>
+<div class="cc-row"><label for="sites">Sites</label><select class="cc-btn" id="sites">
+<option value="77">Two tips</option><option value="66">Both inward</option><option value="76">Tip and inward</option></select></div>
+<div class="cc-row"><label for="cell">Cell</label><select class="cc-btn" id="cell"></select></div>
+<div class="cc-row"><label for="stepNo">Update</label><select class="cc-btn" id="stepNo"></select></div>
+</div><p id="cellReply" aria-live="polite"></p>
+<details><summary>How to read this</summary>
+<p>Each row has its own scale. The chart follows the tip path. For inward signals inspect cell 6 at update 2. Signed changes below the controls show the selected cell. Each update takes 20 ms.</p>
+<p>All trials replay the senses of one swimmer. Original touches let both sending lobes respond. The other trials play recorded outputs. Equal strength scales the total change across all 32 channels and ten updates to the same size for each sender. Numbers select a single downward pulse of that size instead.</p></details>
+</div></div></section><section id="recovery"><h2>When can cell 6 respond again?</h2>
+<p>Read across six beats of the original jet pulse. Each point marks when the second signal arrived. Its height shows the gap needed for the response to resemble a touch on its own.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="delayMap" width="800" height="620" style="width:100%;height:auto;display:block" aria-label="Recovery time across six beats or interference by route and delay"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<div class="cc-row"><label for="viewTime">Test</label><select class="cc-btn" id="viewTime">
+<option value="shift">Move arm 4 contact</option><option value="arms">Two taps</option><option value="routes">Change route</option></select></div>
+<div class="cc-row"><label for="timeArm">Compare</label><select class="cc-btn" id="timeArm"></select></div>
+<div class="cc-row"><label for="tolerance">Measure</label><select class="cc-btn" id="tolerance"></select></div>
+</div><p id="timingText" aria-live="polite"></p>
+<details><summary>What counts as recovery?</summary>
+<p>Compare the second touch with and without the first, subtracting the appropriate background each time. The ten updates must match within the chosen tolerance at this gap and all longer tested gaps, every 20 ms through 540 ms. A point above 540 means the test ran out of time.</p>
+<p>The usual tolerance scales with that moment's solo response. The fixed tolerance uses the original mean solo response. Reset and carry change just the first tip's expectation or keep only that change after the first tap. These trials and the arm 4 controls start at 20 ms. Direct pulses replace the outgoing signals with recordings plus one test increment.</p>
+<p>These are replays from a single swimmer with the sensory background fixed. Moving arm 4 changes only its tip contact bit. Beat boundaries always follow the original recording.</p></details>
+</div></div></section><section id="river"><h2>Which arm started the ripple?</h2>
+<p>In a sensory replay, a touch on one neighbouring tip predicts a touch on arm 6 one tick later. Halfway through, the other tip takes over. The two neighbours send equally many signals.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="sourcePlot" width="800" height="600" style="width:100%;height:auto;display:block" aria-label="Prediction difference during a reversal or prediction error after two routes merge"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<div class="cc-row"><label for="riverMode">Learning</label><select class="cc-btn" id="riverMode"><option value="glands">With glands</option><option value="fixed">Fixed rate</option></select></div>
+<div class="cc-row"><label for="riverSite">Signals</label><select class="cc-btn" id="riverSite"><option value="-1">Distinct tips</option><option value="0">River upstream</option><option value="1">River downstream</option></select></div>
+</div><p id="riverReply" aria-live="polite"></p>
+<details><summary>What enters the brain?</summary><p>The first chart follows the two learned inputs to cell 7 in lobe 6. The difference is how much more contact it predicts after the first cue than after the other in a quiet probe. Each round includes both tips. The curve averages six layouts with each side taking a turn as the first cue.</p>
+<p>The other charts use recorded crossing counts from a separate lattice experiment. A crossing activates one tip and absence activates the other. We score prediction error before and after the routes change, then after more practice. Each chart averages three shuffled orders on one selected junction. The animal receives no source labels or scores. This is a recorded test with supplied timing.</p></details>
+<details id="cajal"><summary>Can Cajal tell which arm taught him?</summary>
+<p>On frozen copies we touched arm 5, then compared that with touching arm 7. Cajal could pick one reading per pair. We exchanged the cables between lessons in blocks. With the probe leads the right way around and the signal amplified 50 times, he identified the predictive arm in 280 of 288 ungraded trials. Locking his choice preferences gave 216.</p>
+<p>We held the ordinary lateral input constant. He still got 281 right. Averaging the two learned prediction weights left him near chance at 145. Swapping them left just 5 right against the original labels. His answers followed the memory we moved.</p>
+<p>These are later test windows from the same six recordings. We supplied paired touches and feedback during lessons. Cajal never steered the animal.</p></details>
+</div></div></section>
+<section id="watch"><h2>Where does Cajal look?</h2>
+<p>Eight binary choices open one of 256 scrambled sockets. Cajal gets a point if the signal moves more than .25 from low to high within a fifth of a second. He gets no arm names, cell numbers or target rhythm.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="watchPlot" width="800" height="940" style="width:100%;height:auto;display:block" aria-label="Arm chosen in each window and the later signal of the most visited cell"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<div class="cc-row"><label for="watchRun">Recorded swim</label><select class="cc-btn" id="watchRun"><option value="first">Original</option><option value="rotate">Rotated food</option></select></div>
+<div class="cc-row"><label for="watchEye">Observer</label><select class="cc-btn" id="watchEye"><option value="0">11</option><option value="1">29</option><option value="2">47</option></select></div>
+</div><p id="watchReply" aria-live="polite"></p>
+<p>The dots show choices once feedback stopped. The trace is an independent recording after the last choice. Cajal never sends a signal back to the swimmer.</p>
 </div></div></section></main>
 <script src="../style/pyro.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>
@@ -111,4 +166,121 @@ function drawPair(){
 }
 for(const id of ['pairMode','pairKey','pairBeat'])el(id).onchange=drawPair;
 drawPair();
-</script></body></html>
+</script><script src="cell-data.js"></script>
+<script>
+const ink=Pyro.kit(el('pathway').getContext('2d'));
+for(let i=0;i<32;i++)el('cell').add(new Option(i,i));
+for(let i=1;i<=10;i++)el('stepNo').add(new Option(i,i-1));
+el('cell').value='6';el('stepNo').value='3';
+function drawTrace(){
+ const mode=el('strength').value,original=mode==='natural';
+ if(original)el('sites').value='77';
+ el('sites').disabled=original;
+ const data=cellData[original?mode:mode+'-'+el('sites').value];
+ const num=x=>Math.abs(x)<1e-10?'0':x.toPrecision(4);
+ ink.ground(800,630);
+ ink.label('Two touches in lobe 6',42,56,{size:40,bold:true});
+ ink.label(el('strength').selectedOptions[0].text+'  /  '+el('sites').selectedOptions[0].text+'  /  11.46 s',42,103,{size:26});
+ [[1,7],[2,5],[3,6]].forEach(([n,j],i)=>{
+   const [a,b,z]=data.cells[n][j],y=166+i*141;
+   ink.label('Cell '+j+'   /   update '+(n+1),42,y,{size:30,bold:true});
+   const max=Math.max(Math.abs(a+b),Math.abs(z),1e-10);
+   [Math.abs(a+b),Math.abs(z)].forEach((v,k)=>{
+     const h=y+36+40*k;
+     ink.label(k?'Together':'Sum',42,h+9,{size:26});
+     if(v)ink.seg(185,h,185+415*v/max,h,{a:k?.96:.44,w:15});
+     ink.label(num(v),624,h+9,{size:25});
+   });
+ });
+ ink.label('Change from baseline  /  each row scaled separately',42,600,{size:25});
+ const [x,y,z,e]=data.cells[el('stepNo').value][el('cell').value];
+ el('cellReply').textContent='At 11.46 s the separate changes were '+num(x)+' and '+num(y)+'. Together they gave '+num(z)+'. Across 160 starts the RMS difference from addition was '+num(e)+'. Each signal kept '+(100*data.ratio).toFixed(1)+'% of its solo effect on arm commands on average.';
+}
+for(const id of ['strength','sites','cell','stepNo'])el(id).onchange=drawTrace;
+drawTrace();
+</script><script src="recovery-data.js"></script>
+<script>
+const clockPen=Pyro.kit(el('delayMap').getContext('2d'));
+const labels={
+ shift:[['shift7','Delay by 140 ms'],['shiftnull','Remove contact'],['shift0','Original']],
+ arms:[['to5','7 then 5'],['to7','5 then 7'],['erase','Reset expectation'],['carry','Carry expectation only'],['probe0.4','Direct pulse 0.4'],['probe0.2','Direct pulse 0.2']],
+ routes:recoveryData.routes.map(([a,b],i)=>[i,'Channels '+a+' and '+b])
+};
+function timeOptions(){
+ const mode=el('viewTime').value;
+ el('timeArm').replaceChildren(...labels[mode].map(([v,n])=>new Option(n,v)));
+ const names=mode==='shift'?['Relative 10%','Fixed 10%']:mode==='arms'?['Cell 6 at 10%','Cell 6 at 5%','Cell 6 at 15%','One sample at 10%','Commands at 10%']:['Matched arrival'];
+ el('tolerance').replaceChildren(...names.map((n,i)=>new Option(n,i)));
+ drawTime();
+}
+function drawTime(){
+ const p=clockPen,mode=el('viewTime').value,id=el('timeArm').value,k=+el('tolerance').value;
+ const title=el('timeArm').selectedOptions[0].text;
+ const label=(s,x,y,size=26,bold=false)=>p.label(s,x,y,{size,bold});
+ p.ground(800,620);
+ if(mode==='routes'){
+  const [a,b,v]=recoveryData.routes[id],best=v.indexOf(Math.max(...v));
+  label('Where signals meet',42,65,41,true);label(title+'   /   mean interaction',42,116);
+  v.forEach((z,i)=>{
+   const y=182+i*74;
+   label((i-2)*20+' ms',45,y);p.seg(164,y-8,164+447*z/.09,y-8,{w:18,a:i===best?1:.45});label(z.toFixed(4),640,y);
+  });
+  label('Delay of the second signal relative to the first',42,571);
+  el('timingText').textContent='Peak at '+(best-2)*20+' ms. Both signals alone change cell 6 by 0.22 on arrival. The bars measure the departure from addition divided by 0.22. Negative delays send the second signal earlier.';
+  return;
+ }
+ const v=recoveryData[id][k],orig=recoveryData.shift0[k],compare=mode==='shift';
+ const top=Math.max(...v,...(compare?orig:[]))>15?28:15;
+ const X=i=>115+i*4,Y=n=>490-310*n/top;
+ label('Cell 6 recovery',40,62,43,true);
+ label(compare?'Arm 4 contact   /   '+title:title+'   /   '+el('tolerance').selectedOptions[0].text,40,107,28);
+ for(const n of top===15?[0,3,6,9,12,15]:[0,7,14,21,28]){
+  label(n===28?'>540':String(n*20),35,Y(n)+7,22);p.seg(112,Y(n),758,Y(n),{a:.18});
+ }
+ recoveryData.beats.forEach((b,i)=>{
+  if(i===0||recoveryData.beats[i-1]!==b){
+   p.seg(X(i),172,X(i),490,{a:.32});label(String(b+1),X(i)+43,526,26);
+  }
+ });
+ const line=(arr,a,w)=>p.line(arr.map((n,i)=>[X(i),Y(n)]),{a,w,seed:4});
+ if(compare)line(orig,.4,9);
+ line(v,.98,4);
+ label('ms',35,147,23);label('Beat of the original jet pulse',198,583,28);
+ if(compare){p.seg(275,143,330,143,{a:.4,w:9});label('Original',344,151,23);p.seg(516,143,571,143,{w:4});label('Selected',585,151,23);}
+ el('timingText').textContent=v.filter(n=>n<=3).length+' of 160 starts recovered within 60 ms. '+(compare?'The pale line keeps the original contact timing. Try a fixed tolerance to see how much the changing solo response matters.':'Each start uses the same recorded background for its paired comparisons.');
+}
+el('viewTime').onchange=timeOptions;el('timeArm').onchange=el('tolerance').onchange=drawTime;timeOptions();
+</script><script src="river-data.js"></script>
+<script>
+const riverPen=Pyro.kit(el('sourcePlot').getContext('2d'));
+function drawRiver(){
+ const p=riverPen,m=el('riverMode').value,s=+el('riverSite').value;
+ const label=(v,x,y,size=25,bold=false)=>p.label(v,x,y,{size,bold});
+ p.ground(800,600);
+ label(s<0?'Which touch predicts the next?':'Two sources, one crossing',39,57,38,true);
+ label(el('riverMode').selectedOptions[0].text+'   /   '+el('riverSite').selectedOptions[0].text,40,107,27);
+ if(s<0){
+   const X=i=>98+i*28,Y=v=>320-v*151;
+   for(const v of [-1,0,1]){label(String(v),42,Y(v)+7);p.seg(90,Y(v),752,Y(v),{a:.35});}
+   p.seg(420,151,420,479,{a:.6,w:3});
+   label('First cue',131,210,24,true);label('Other cue',524,438,24,true);
+   const v=riverData.kraken[m].curve;
+   p.line(v.map((a,i)=>[X(i),Y(a)]),{w:4});
+   v.forEach((a,i)=>p.knot(X(i),Y(a),5,.92));
+   label('12 rounds',159,519);label('12 rounds',514,519);
+   label('The reliable side switches at the centre.',56,569,27);
+   el('riverReply').textContent='The prediction difference reached '+v[11].toFixed(2)+' before the switch. It changed sign after '+(1+v.slice(12).findIndex(a=>a<0))+' more rounds. Pooling the two learned inputs erased the difference.';
+ }else{
+   const a=riverData.switch[m][s];
+   a.forEach((v,i)=>{
+     const y=188+110*i;
+     label(['Before the change','Old learning after the change','After more practice'][i],45,y,26,true);
+     if(v>.0001)p.seg(45,y+35,45+1030*v,y+35,{w:16,a:.85});
+     label(v<.0001?'<0.0001':v.toFixed(3),625,y+43);
+   });
+   label('Mean squared error   /   lower is better',45,540,28);
+   el('riverReply').textContent=s?'Both sources now cross here almost every time. More practice helps, but a constant half guess scores 0.250.':'Here the two sources remain distinct even when the downstream routes merge.';
+ }
+}
+el('riverMode').onchange=el('riverSite').onchange=drawRiver;drawRiver();
+</script><script src="watch-data.js"></script><script src="watch.js"></script></body></html>

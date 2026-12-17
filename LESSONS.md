@@ -90,6 +90,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
 - **L231** Test [sign][krs], [pull][kra], [phase][krh], [mass][krm]. Split [readout][kre] from field. Test [ticks][krt], [replies][krl] and [later cycles][krp]. Compare [both to baseline][krr]. Check [double pulses][krn]. Split [reset from replay][kro]. Test [paired taps](log/2026-12-17/0844-kraken-two-tips.md). [Match RMS per layout](log/2026-12-17/1139-kraken-match.md). · fires on: `kraken/*` `docs/kraken/*`
+- **L231** Test [sign][krs], [pull][kra], [phase][krh], [mass][krm], [readout][kre], [ticks][krt], [replies][krl], [cycles][krp], [baseline][krr], [double pulses][krn], [reset][kro], [tap pairs][krtp], [strength][krmt], [arrival][krarr]. [Pull][krfc]. [Swap glands][krgs]. [Sources][krsource], [maps][krmaps], [rocking][krrock]. [Polarity](log/2026-12-17/1234-cajal-kraken.md). · fires on: `kraken/*` `docs/kraken/*`
 
 ## Evidence and verification
 
@@ -209,5 +210,14 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krr]: log/2026-12-17/0629-kraken-return.md
 [kra]: log/2026-12-17/0057-kraken-moving-arms.md
 [krn]: log/2026-12-17/0807-kraken-nudge.md
+[krgs]: log/2026-12-17/1216-kraken-glands.md
+[krfc]: log/2026-12-17/1205-kraken-forecast.md
+[krarr]: log/2026-12-17/1140-kraken-recovery.md
+[krmt]: log/2026-12-17/1116-kraken-cell-trace.md
+[krtp]: log/2026-12-17/0844-kraken-two-tips.md
 [kro]: log/2026-12-17/0816-kraken-relative-phase.md
 [krs]: log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md
+
+[krsource]: log/2026-12-17/1224-kraken-river.md
+[krmaps]: log/2026-12-17/1244-cajal-swim.md
+[krrock]: log/2026-12-17/1415-kraken-reward.md
