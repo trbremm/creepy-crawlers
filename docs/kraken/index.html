@@ -38,6 +38,15 @@
 <label>Energy left <input id="energy" type="range" min="0" max="100" value="86"></label>
 <label>Curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
 </div>
+<div class="cc-row"><label for="brain">Brain at rebirth</label>
+<select id="brain" class="cc-btn"><option value="original">Original</option><option value="forecast">Learn a forecast</option></select></div>
+<div id="school" hidden>
+<p>Pull a tip, then let go. Every cell learns the next sensation from its own history and the nearby lobes. Compare the next 20 ms of joint movement across all 64 hinges.</p>
+<p id="accuracy"></p>
+<label><input type="checkbox" id="freeze"> Freeze learning</label>
+<label><input type="checkbox" id="mute"> Disconnect forecasts from motion</label>
+<p>Lower error wins. Hold repeats the last angle. Straight ahead repeats its last change. Scores cover the last second. Rebirth clears all practice.</p>
+</div>
 <p id="stats" aria-live="off"></p>
 <p>The small circles mark suckers. Dark ones are active. A meal counts when food reaches the mouth at the centre of the crown.</p>
 <div class="cc-note">The brain gets light, touch, joint motion and internal needs. It can feel strain and a passing shadow. Whether it learns to protect itself, save energy or find food is still open.</div>
@@ -45,7 +54,7 @@
 <p><b>What moves him forward?</b> In <a href="../journal/index.html#kraken-stroke">an empty-water replay</a>, keeping the jet commands and letting the arms go limp still carried the mouth over 99% as far. A <a href="../journal/index.html#kraken-effort">quiet jet</a> can hide a strong beat inside. In an isolated replay, <a href="../journal/index.html#kraken-touch">one extra touch</a> kept that beat going with <a href="../journal/index.html#kraken-lateral">help from neighbouring lobes</a>. The same timing <a href="../journal/index.html#kraken-window">did little on later beats</a>. After an interruption, <a href="../journal/index.html#kraken-return">one brief tap</a> restored the recorded pulse.</p>
 <p>The same <a href="../journal/index.html#kraken-nudge">sideways nudge</a> changed the jet more halfway through a beat than at its start.</p>
 <details><summary>What drives the arms?</summary>
-<p>Eight connected groups of 32 cells send torque, suction and jet signals. Each cell remembers a running estimate of its input. Curiosity changes how strongly a surprise affects the cell. The wiring comes from a colony grown for a different task. We supplied the senses, adaptation rule and motor connections.</p>
+<p>Eight connected groups of 32 cells send torque, suction and jet signals. Each cell remembers a running estimate of its input. The optional forecasting brain also learns a correction for the next change. Curiosity changes how strongly a surprise affects the cell. The wiring comes from a colony grown for a different task. We supplied the senses, local learning rule and motor connections.</p>
 <p>The arms move in a plane. They can cross each other. Food collides with the capsules and suction works through contact. Water drag is simplified. Food far outside the view returns around the swimmer.</p>
 <p><a href="https://github.com/trbremm/creepy-crawlers/blob/codex/kraken-moving-arms/kraken/results/space-time.mp4">Watch all 256 cells during a free swim</a>. At eight seconds, watch two signals meet in cell 25.</p>
 <p><a href="phase.html">Shift one lobe’s rhythm</a> in the recorded experiment.</p>

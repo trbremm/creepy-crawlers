@@ -1,3 +1,4 @@
+import {tissue,update} from './forecast.js';
 // The Ink motor arm, in its original x,z plane. Replace only its fixed base.
 // All nine bodies (mantle and eight chains) share one mass matrix.
 export const angles = Array.from({length:8}, (_,i) => (i-3.5)*.57);
@@ -20,16 +21,21 @@ export function model(xml) {
 
 const zeros = n => Array(n).fill(0);
 export class Cortex {
-  constructor(nodes) {
+  constructor(nodes,plasticity=null) {
+    this.plasticity=plasticity;
+    this.cut={};
     this.nodes = nodes;
     this.lobes = angles.map(()=>({history:[zeros(32),zeros(32),zeros(32)], expected:zeros(32)}));
+    if(plasticity)for(const l of this.lobes)l.learn=tissue(plasticity.depth);
   }
   // Continuous extension of volumes/genome_colonies.cjs signal(). Each cell
   // has an adapting receptor. Homologous cells share weak lateral input.
   step(s) {
+    const inputsByLobe=angles.map((_,i)=>[...s.touch[i], ...s.angle[i], ...s.speed[i],
+        s.eye[i], s.turn, s.hunger, s.effort, s.depletion, s.curiosity, s.pressure[i], s.shadow[i]]);
+    const prediction=this.plasticity?update(this.lobes,inputsByLobe,this.plasticity,this.cut):null;
     const next = this.lobes.map(({history,expected},i)=>{
-      const raw = [...s.touch[i], ...s.angle[i], ...s.speed[i],
-        s.eye[i], s.turn, s.hunger, s.effort, s.depletion, s.curiosity, s.pressure[i], s.shadow[i]];
+      const raw=inputsByLobe[i];
       const neighbour = j=>this.lobes[(i+j+8)%8].history[0];
       return this.nodes.map(({id,hold,sense,gain,inputs})=>{
         const error = raw[id]-expected[id];
@@ -38,7 +44,7 @@ export class Cortex {
         for (const e of inputs) sum += e.weight*history[e.delay-1][e.from];
         const lateral = .09*(neighbour(-1)[id]+neighbour(1)[id]);
         return Math.tanh(hold*history[0][id]+gain*sum+lateral+
-          sense*(.45*raw[id]+s.curiosity*error));
+          sense*(.45*raw[id]+s.curiosity*(prediction?error-prediction[i][id]:error)));
       });
     });
     next.forEach((v,i)=>{const h=this.lobes[i].history; h.pop(); h.unshift(v);});
@@ -54,7 +60,8 @@ export class Cortex {
 }
 
 export class Sea {
-  constructor(mj, xml, nodes) {
+  constructor(mj, xml, nodes, plasticity=null) {
+    this.plasticity=plasticity;
     this.mj=mj;
     this.m=mj.MjModel.from_xml_string(model(xml));
     this.d=new mj.MjData(this.m);
@@ -64,7 +71,7 @@ export class Sea {
   }
   reset() {
     this.mj.mj_resetData(this.m,this.d);
-    this.brain=new Cortex(this.nodes);
+    this.brain=new Cortex(this.nodes,this.plasticity);
     Object.assign(this,{t:0,power:1,energy:.86,gut:.55,curiosity:.55,effort:0,meals:0,hand:null,shadow:null,cmd:null});
     angles.forEach((a,i)=>this.place(i,[2.15*Math.cos(a),2.15*Math.sin(a)]));
     this.mj.mj_forward(this.m,this.d);
@@ -163,12 +170,13 @@ export class Sea {
   save(){
     const {t,energy,gut,curiosity,effort,meals,hand,shadow}=this;
     const d=this.d;
-    return structuredClone({version:1,t,energy,gut,curiosity,effort,meals,hand,shadow,
+    return structuredClone({...(this.plasticity?{version:2,plasticity:this.plasticity}:{version:1}),t,energy,gut,curiosity,effort,meals,hand,shadow,
       lobes:this.brain.lobes,q:[...d.qpos],v:[...d.qvel],warm:[...d.qacc_warmstart],ctrl:[...d.ctrl]});
   }
   restore(snapshot){
-    if(snapshot.version!==1) throw Error('Unknown birth');
-    const {lobes,q,v,warm,ctrl,version,...state}=structuredClone(snapshot);
+    if(snapshot.version!==(this.plasticity?2:1)||this.plasticity&&
+      JSON.stringify(snapshot.plasticity)!==JSON.stringify(this.plasticity))throw Error('Unknown birth');
+    const {lobes,q,v,warm,ctrl,version,plasticity,...state}=structuredClone(snapshot);
     this.reset();
     Object.assign(this,state);
     this.brain.lobes=lobes;

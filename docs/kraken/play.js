@@ -10,7 +10,38 @@ const hints={
 async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
+  const genes=await json('plasticity.json');
+  const selector=el('brain');
+  selector.value=new URLSearchParams(location.search).get('brain')==='forecast'?'forecast':'original';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
+  const recent=[];
+  function rebirth(){
+    sea.plasticity=selector.value==='forecast'?genes:null;
+    el('school').hidden=!sea.plasticity;
+    el('freeze').checked=false;el('mute').checked=false;
+    sea.reset();trail=[];cursor=0;pointer=null;recent.length=0;
+    el('accuracy').textContent='Waiting for the first two samples.';
+  }
+  function advance(){
+    if(!sea.plasticity){sea.step();return;}
+    sea.brain.cut.freeze=el('freeze').checked;
+    sea.brain.cut.mute=el('mute').checked;
+    const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
+    sea.step();
+    if(sea.t<2)return;
+    const squared=[0,0,0];
+    prior.forEach((row,i)=>row.forEach((values,j)=>values.forEach((v,k)=>{
+      squared[k]+=(v-sea.last.angle[i][j])**2;
+    })));
+    recent.push(squared);
+    if(recent.length>50)recent.shift();
+    if(sea.t%5===0){
+      el('accuracy').textContent='Angle error in degrees (RMS) '+['Learned','Hold','Straight ahead'].map((name,k)=>{
+        const error=Math.sqrt(recent.reduce((s,r)=>s+r[k],0)/(recent.length*64));
+        return name+' '+(error*180/Math.PI).toFixed(3);
+      }).join(' / ');
+    }
+  }
   let mode='pull', paused=false, slow=false, cursor=0, trail=[], pointer=null;
   el('hint').textContent=hints.pull;
   for(const btn of el('tools').children) btn.onclick=()=>{
@@ -20,7 +51,8 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  el('reset').onclick=()=>{sea.reset();trail=[];cursor=0;pointer=null;};
+  el('reset').onclick=selector.onchange=rebirth;
+  rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{
     const v=e.target.value/100;
     if(key==='hunger')sea.gut=1-v;else sea[key]=v;
@@ -93,7 +125,7 @@ async function play(){
     if(!paused)acc+=Math.min(.08,(now-last)/1000)*(slow ? .2 : 1);
     last=now;
     while(acc>=.02){
-      follow();sea.step();acc-=.02;
+      follow();advance();acc-=.02;
       if(sea.t%4===0){trail.push(sea.center);if(trail.length>70)trail.shift();}
     }
     draw();requestAnimationFrame(frame);
