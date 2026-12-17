@@ -13,7 +13,7 @@ export function develop(board,saved){
     const effort=roll && sample.ports?.velocity ? Math.hypot(...roll):0;
     const deficit=Math.max(0,effort-Math.hypot(...sample.velocity))/board.body.drive;
     let dose=0;
-    if(deficit>0 && board.effort && !cut.disconnected && !cut.freeze && !cut.memory){
+    if(deficit>0 && board.effort && !cut.noEffortWrite && !cut.disconnected && !cut.freeze && !cut.memory){
       const s=core.save();
       axes.forEach(([u,v],k)=>{
         const aligned=s.seams.sign[k]*(u*roll[0]+v*roll[1])/effort;

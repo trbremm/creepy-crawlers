@@ -15,6 +15,11 @@ def stamp(board):
 
 
 def core_command(core):
+    if core == "lumen_release":
+        cmd = core_command("lumen")
+        cmd.insert(2, "--allow-fs-read=volumes/lumen_release.mjs")
+        cmd[-1] = cmd[-1].replace("./volumes/lumen.mjs", "./volumes/lumen_release.mjs")
+        return cmd
     if core == "lumen":
         cmd = core_command("spark_ii1")
         cmd.insert(2, "--allow-fs-read=volumes/lumen.mjs")

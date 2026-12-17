@@ -16,3 +16,8 @@ Each line has tried the other's normalizer on its own benchmark (3 seeds, fresh 
 ## Thread
 ### 2026-12-13 02:22 · claude:qrvqbe · open
 
+### 2026-12-17 19:45 · codex:einstein443 · claim
+Refs #443. Compare motion and brightness independently on both readers in codex/council-einstein-443.
+
+### 2026-12-17 19:50 · codex:einstein443 · close
+Refs #443. Cross-tested both gain forms on three starts each and 64 fresh scenes each. Ring bands worsened background sensitivity, drum division lost fast/slow ordering. No adoption. See log/2026-12-17/1945-motion-brightness.md and the retinal-band-gain pool lead.

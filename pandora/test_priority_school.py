@@ -4,7 +4,7 @@ import subprocess
 import sys
 import unittest
 
-from mendel.branch_field import grow_priority, priority
+from mendel.branch_field import grow_priority, priority, contrast
 from pandora.priority_school import PATHS, assay, trials, walk, train
 from pandora.test_branch_field import ROOT, CHILD
 
@@ -74,6 +74,12 @@ class PrioritySchool(unittest.TestCase):
         self.fail('Lost the silent probe')
 
     def test_restart_before_payment(self):
+        self.check_restart(priority())
+
+    def test_contrast_restart(self):
+        self.check_restart(contrast())
+
+    def check_restart(self, card):
         row = self.rows[237]
         case = next(c for c in trials(row, 0) if c[3][c[0]] != c[4][c[0]])
         i,j,bg,old,new,gap,a,b,_ = case
@@ -85,7 +91,7 @@ class PrioritySchool(unittest.TestCase):
                   for n in range(512)]
 
         def run(state=None, pulse=None, cue=bg):
-            args = dict(state=state, pulse=pulse, bg=cue, frames=frames, card=priority(),
+            args = dict(state=state, pulse=pulse, bg=cue, frames=frames, card=card,
                         growth=[] if state else growth, ports=row['ports'])
             output = subprocess.check_output([sys.executable,'-I','-B','-S','-c',PROGRAM],
                                              cwd=ROOT, input=json.dumps(args), text=True)

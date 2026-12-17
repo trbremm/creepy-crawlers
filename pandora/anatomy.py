@@ -78,6 +78,21 @@ def inventory():
         "pandora/" + name + ".py" for name in (
             "lumen_probe", "lumen_report", "kraken_curiosity", "priority_school", "valve_continuous",
             "valve_council", "mozart_access", "mozart_return", "mozart_sight"))
+    # Offline probes and the shared Dreamscape simulator have no grow route.
+    rows["field_studies"]["files"].extend(
+        "pandora/" + name + ".py" for name in (
+            "angle_runs", "mozart_angles", "mozart_neighbors", "neighbor_starts",
+            "association_pairs", "association_school", "contrast_school", "resonance_school",
+            "lumen_release_report", "lumen_dreamscape_report"))
+    for name in ("dreamscape", "dreamscape_audit", "dreamscape_compare", "dreamscape_corner",
+                 "dreamscape_dusk", "dreamscape_effort", "dreamscape_health", "dreamscape_link",
+                 "dreamscape_reads", "dreamscape_replay", "dreamscape_siblings", "dreamscape_sleep",
+                 "dreamscape_sleep_cut", "dreamscape_telemetry", "dreamscape_terrain", "dreamscape_together",
+                 "lumen_dreamscape", "seam_swap", "seam_triad"):
+        for suffix in (".mjs", ".py"):
+            path = Path(__file__).with_name(name + suffix)
+            if path.is_file():
+                rows["field_studies"]["files"].append("pandora/" + path.name)
     # Offline Chorus comparisons accompany the grow routes, without a new route.
     rows["field_studies"]["files"].extend(
         "pandora/chorus_" + name + ".py" for name in (

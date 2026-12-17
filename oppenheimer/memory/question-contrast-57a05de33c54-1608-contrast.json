@@ -1,0 +1,13 @@
+{
+  "topic": "question-contrast",
+  "intent": "Which information preserves local priority decisions and updates?",
+  "intervention": "Subtract paired scores and paired pending contributions at each address. Preserve timing and the presence of a touched zero.",
+  "observation": "Four boards, 157056 ticks, no reply discrepancies. A context swap in the prior 72 boards preserves marginal entropy but changes exact conflict successes from 5678 to 820.",
+  "interpretation": "Signed relative support suffices for shared linear updates and comparison. Address and update presence matter.",
+  "uncertainty": "No guarantee near floating point ties or with separately clipped components. No new behavior claimed.",
+  "next_test": "Check which observations require absolute scores before generalizing the reduction.",
+  "source": "log/2026-12-17/1608-contrast.md",
+  "revision": "57a05de33c54ad076cf3e5d092a85f8989ee38ed",
+  "outcome": "supports",
+  "audience": "Chomsky, Mendel, Pandora"
+}

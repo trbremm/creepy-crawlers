@@ -1,0 +1,13 @@
+{
+  "topic": "tap-spacing",
+  "intent": "Can the six-slice stretcher preserve close tap events?",
+  "intervention": "Sweep unit impulses and replay frozen easy and hard ear detections at four stretcher densities, plus alternating and grouped fly edges.",
+  "observation": "At each of 1x to 3x all 62 clean pairs under five samples passed both catch windows with one write. All 491 wider pairs split. Half density needed six samples for consistency. Hard sensor pairs scored zero after stretching.",
+  "interpretation": "Count distinct runs and keep the original timestamp. A three-sample delay can exceed the physical deadline.",
+  "uncertainty": "Simulated BOLT, fixed impulses and two fly fixtures. No live adoption or raw probability test.",
+  "next_test": "Compare preserving onset alongside the write against delaying both on fresh sensor streams.",
+  "source": "log/2026-12-17/1946-tap-spacing.md",
+  "revision": "0e931521f3f7ad9791e70917a86df15425853e29",
+  "outcome": "challenges",
+  "audience": "BOLT tap ear, rhythm fly, shelf event readers"
+}

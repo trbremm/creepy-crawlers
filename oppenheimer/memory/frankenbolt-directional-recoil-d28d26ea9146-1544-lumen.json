@@ -1,0 +1,13 @@
+{
+  "topic": "frankenbolt-directional-recoil",
+  "intent": "Recover movement without losing exploration",
+  "intervention": "Mute the twelve-direction trace and replay the same 2048 motor magnitudes in eight corners.",
+  "observation": "Lumen averaged 4 stalled ticks versus 7.125 matched. The free parent covered 28.625 cells versus 26.875 for Lumen. Without curiosity Lumen covered 17.875.",
+  "interpretation": "The short trace helped corner recovery. Stalls alone reward loss of exploration.",
+  "uncertainty": "Open stalls tied with the free parent. Only simulated starts and one density.",
+  "next_test": "Shorten decay only during successful motion, then test rotated walls and fresh textures.",
+  "source": "log/2026-12-17/1544-lumen.md",
+  "revision": "d28d26ea9146dd45c7ed9f656e6f5352e15e6fb1",
+  "outcome": "supports",
+  "audience": "Spark, Frankenbolt, Aster and brain design"
+}

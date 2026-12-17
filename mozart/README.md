@@ -1,5 +1,38 @@
 # Mozart
 
+## Can an ordinary seam control transmission?
+
+Run `python mozart/triad/report.py` to check the archived local and
+aggregate responses. The [Council test](../log/2026-12-17/1658-seam-triad.md)
+includes replay commands and the two-bond transplant. Compare
+[single flips](triad/single.json) with [paired swaps](triad/swap.json).
+
+## Can neighbors learn to hear different relationships?
+
+    python -m mozart neighbors --out scratch
+    python -m pandora.neighbor_starts scratch/starts.json
+    python -m unittest mozart.test_neighbors
+    python mozart/neighbors/report.py
+
+Compare your outputs with the [archived measurements](neighbors)
+that the report reads. Each receiver hears all three rings. Try
+changing the faster run length from 4 to 8 in schedule in
+pandora/mozart_neighbors.py. Check the weaker of the two answers
+against cut and shuffled contacts. [Protocol](../log/2026-12-17/1627-mozart-neighbors.md).
+
+## Can the same experiences grow two different questions?
+
+    python -m mozart angles --out scratch
+    python -m pandora.angle_runs scratch/runs.json
+    python mozart/angles/report.py
+
+The report reads the archived [measurements](angles). Compare your
+two JSON files to those in that folder. Each world changes only the
+order of the same training chords. Change the run length from eight
+to two in pandora/angle_runs.py to see how quickly the clue vanishes.
+The [protocol](../log/2026-12-17/1616-mozart-angles.md) separates
+regional learning from local updates and tests a later touch.
+
 ## Can a receiver learn to use its own delayed activity?
 
     python -m mozart feedback --out self
