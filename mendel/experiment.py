@@ -14,7 +14,7 @@ PORTS = {
 TEXT = ("title", "question", "mechanism", "try", "observe", "prediction",
         "control", "procedure", "limits", "status")
 KEYS = {"version", "id", "phase", "instrument", "initial", "sources", "related",
-        "parts", "claims", *TEXT}
+        "parts", "claims", "source_revision", *TEXT}
 
 
 def require(ok, message):
@@ -40,7 +40,7 @@ def load(path):
 
 def draft(key, title, source):
     return dict.fromkeys(TEXT, "") | dict(version=1, id=key, phase="draft", title=title,
-        instrument="record", initial={}, sources=[source], related=[], parts=[], claims=[])
+        instrument="record", initial={}, source_revision="main", sources=[source], related=[], parts=[], claims=[])
 
 
 def validate(g, key, root=ROOT):
@@ -51,6 +51,8 @@ def validate(g, key, root=ROOT):
     require(string(g["title"]), "missing title")
     for field in ("sources", "parts", "related", "claims"):
         require(isinstance(g[field], list), f"{field} must be a list")
+    require(string(g["source_revision"]) and re.fullmatch(r"main|[a-f0-9]{40}", g["source_revision"]),
+            "source_revision must be main or a full commit")
     require(g["sources"], "missing sources")
     for s in g["sources"]:
         require(string(s) and re.fullmatch(r"[\w./-]+\.(md|json|py|js|mjs|cjs|txt)", s)

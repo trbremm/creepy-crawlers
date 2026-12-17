@@ -34,7 +34,7 @@ Use version 1. The notebook and measurements remain the scientific record.
 | prediction, control, procedure | What could fail, the distinguishing comparison and a recipe including seeds or a replay command. |
 | claims | Rows of three strings giving observation, result and scope. Include counts and failed predictions. |
 | limits | What was supplied, what remains untested and missing capabilities. |
-| sources | Existing public repository paths to notebooks, code or data. SHA-256 fingerprints use LF line endings. Links point to main after integration. |
+| sources | Existing public repository paths to notebooks, code or data. SHA-256 fingerprints use LF line endings. Set source_revision to a full commit for durable links or use main for current work. |
 | related | Other shipped ids. Evidence links can run both ways. |
 
 The default **record** takes `{}` and produces a lab and library entry.

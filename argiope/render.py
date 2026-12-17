@@ -75,7 +75,7 @@ def playground(g, style):
 def report(g, style, all_genes, receipt):
     rows = "".join("<tr>" + "".join(f"<td>{h(cell)}</td>" for cell in row) + "</tr>"
                    for row in g["claims"])
-    evidence = "".join(f'<li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/{quote(s)}">'
+    evidence = "".join(f'<li><a href="https://github.com/trbremm/creepy-crawlers/blob/{g["source_revision"]}/{quote(s)}">'
                        f'{h(s)}</a></li>' for s in g["sources"])
     related = " · ".join(link(paths(all_genes[k])[0], all_genes[k]["title"]) for k in g["related"])
     mechanism = "".join(f"<p>{h(p)}</p>" for p in g["mechanism"].split("\n\n"))
