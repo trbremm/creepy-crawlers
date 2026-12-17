@@ -1,0 +1,13 @@
+{
+  "intent": "Check when an inferred exchange can supply an unseen label",
+  "intervention": "Hide each lone outer neighbour in turn, flip its teacher label, then reveal it. Also hide the empty patch.",
+  "observation": "511 identical answers admit 28 swaps. In all eight cases revealing the changed answer leaves 21. The empty patch stays unknown.",
+  "interpretation": "Closure can supply an answer even if the observations cannot rule out a different teacher.",
+  "audience": "HighLife, Gauss and Turing",
+  "topic": "highlife-sensor-swaps",
+  "next_test": "Withhold a whole exchange orbit and compare coverage before adding one witness.",
+  "outcome": "challenges",
+  "uncertainty": "Supplied asymmetric teacher on a finite truth table. No change to ordinary HighLife or live performance.",
+  "source": "log/2026-12-17/2157-swap-witness.md",
+  "revision": "e986e718cbe94873b8361ef02fcb14307b2db17b"
+}

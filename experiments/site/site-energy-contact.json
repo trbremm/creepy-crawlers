@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "site-energy-contact",
+  "routes": [
+    {
+      "path": "energy/contact.html",
+      "rank": "sub",
+      "parent": "energy/",
+      "title": "A bend that remembers · Creepy Crawlers"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "contact.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "gain": "65"
+  },
+  "fields": {
+    "title": "A bend that remembers · Creepy Crawlers",
+    "h1": "A bend that remembers",
+    "h2": "Turn a single contact",
+    "p": "Draw a loop on the left. Release to return the joint to rest. The fibre on the right can stay turned even after the joint is back where it started.",
+    "button": "Make a loop",
+    "button-2": "Retrace",
+    "button-3": "Repeat",
+    "button-4": "Clear",
+    "p-2": "Try two loops. Then retrace the last one. The path you draw runs through 16 pressure points around the socket. Their bends shift the path the fibre follows, so retracing can leave a small turn behind.",
+    "p-3": "Clear dents keeps the fibre angle. Clear starts the whole joint over. Each movement sample advances the lining by 20 ms.",
+    "label": "Scale of the next bend",
+    "h2-2": "Two senses of memory",
+    "p-4": "The fibre follows the shortest rotation between successive socket normals. The horizontal axis on the left changes extension. The vertical axis changes hinge angle. The direction of the turn carries information even when the opening is identical.",
+    "p-5": "This is one live contact from the material rule. Its opening is the squared projection along the original fibre. The sideways component keeps the sign. A repeated loop can reopen a contact without a separate erasing rule.",
+    "h2-3": "What happened in the lab",
+    "p-6": "A second volume read 96 of 96 synthetic rotation directions from turned contacts, even at one decimal place. Reading two completed trips in order needed a different joint. Opposed paths gave 192 of 192 synthetic answers. At two decimals they fell to 65.",
+    "p-7": "Keeping just the sign produced a stranger result. One cloud got every answer right, two got every answer wrong. One orientation check on a teaching example restored all 192 answers on a new set. On reordered T1 recordings it worked only 12 times out of 18, using the same trips several times."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "site-volume-universe",
+  "routes": [
+    {
+      "path": "volume/universe.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "What does a tiny universe remember?",
+      "blurb": "Events born where neighbours meet. A ring of 8 forgets everything; a ring of 7 keeps all but one bit for ever. Change the law of existence and watch.",
+      "card": "style/cards/volume-universe.svg",
+      "question": "If existence needs a distinction, what persists?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "universe-core.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "n": "8",
+    "h": "40"
+  },
+  "fields": {
+    "title": "What does a tiny universe remember? · Creepy crawlers",
+    "p": "Inside a volume · causal universe",
+    "h1": "What does a tiny universe remember?",
+    "p-2": "A ring of events. Each new event is born where two neighbours meet, and it carries only whether they differed.\n    Change the size of the ring and watch how much of its first row the universe can still tell apart.",
+    "label": "Ring size",
+    "label-2": "Law of existence",
+    "button": "every meeting",
+    "button-2": "must make a difference",
+    "button-3": "must be new",
+    "label-3": "Memory of a new event",
+    "button-4": "Pause",
+    "button-5": "New first row",
+    "p-3": "Click a dot in the top row to flip it. Try 8, then 7, then 6. Then switch the law to",
+    "summary": "What we found",
+    "p-4": "Codex built the first version of this universe (eight events) and saw the remembered history halve at every generation,\n          down to one bit (odd or even), then nothing. That is not what exchange does in general. One generation multiplies the row by\n          (1 + x) around the ring, over the numbers 0 and 1. A ring of N = odd × 2",
+    "p-5": "Notebook:"
+  }
+}

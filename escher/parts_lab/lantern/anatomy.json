@@ -1,0 +1,426 @@
+{
+  "description": "A long sage body with five segments, two legs per segment, two wings on segment 2, a rust head, two eyes and two antennae.",
+  "items": [
+    {
+      "count": 1,
+      "traits": [
+        "long",
+        "sage"
+      ],
+      "part": "body",
+      "mount": null
+    },
+    {
+      "count": 5,
+      "traits": [],
+      "part": "segment",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "leg",
+      "mount": "each"
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "wing",
+      "mount": 2
+    },
+    {
+      "count": 1,
+      "traits": [
+        "rust"
+      ],
+      "part": "head",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "eye",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "antenna",
+      "mount": null
+    }
+  ],
+  "spec": {
+    "body": {
+      "count": 1,
+      "traits": [
+        "long",
+        "sage"
+      ],
+      "mount": null
+    },
+    "segment": {
+      "count": 5,
+      "traits": [],
+      "mount": null
+    },
+    "leg": {
+      "count": 10,
+      "traits": [],
+      "mount": "each"
+    },
+    "wing": {
+      "count": 2,
+      "traits": [],
+      "mount": 2
+    },
+    "head": {
+      "count": 1,
+      "traits": [
+        "rust"
+      ],
+      "mount": null
+    },
+    "eye": {
+      "count": 2,
+      "traits": [],
+      "mount": null
+    },
+    "antenna": {
+      "count": 2,
+      "traits": [],
+      "mount": null
+    }
+  },
+  "mounts": [
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        45.6,
+        0
+      ],
+      "segment": 1,
+      "layer": 2,
+      "strokes": [
+        82,
+        96
+      ],
+      "visible_delta": 67
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        22.799999999999997,
+        0
+      ],
+      "segment": 2,
+      "layer": 2,
+      "strokes": [
+        96,
+        110
+      ],
+      "visible_delta": 102
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        0.0,
+        0
+      ],
+      "segment": 3,
+      "layer": 2,
+      "strokes": [
+        110,
+        124
+      ],
+      "visible_delta": 122
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        -22.799999999999997,
+        0
+      ],
+      "segment": 4,
+      "layer": 2,
+      "strokes": [
+        124,
+        138
+      ],
+      "visible_delta": 117
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        -45.60000000000001,
+        0
+      ],
+      "segment": 5,
+      "layer": 2,
+      "strokes": [
+        138,
+        152
+      ],
+      "visible_delta": 109
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        45.6,
+        -9.69
+      ],
+      "segment": 1,
+      "layer": 1,
+      "strokes": [
+        42,
+        46
+      ],
+      "visible_delta": 21
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        45.6,
+        9.69
+      ],
+      "segment": 1,
+      "layer": 1,
+      "strokes": [
+        46,
+        50
+      ],
+      "visible_delta": 21
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        22.799999999999997,
+        -9.69
+      ],
+      "segment": 2,
+      "layer": 1,
+      "strokes": [
+        50,
+        54
+      ],
+      "visible_delta": 19
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        22.799999999999997,
+        9.69
+      ],
+      "segment": 2,
+      "layer": 1,
+      "strokes": [
+        54,
+        58
+      ],
+      "visible_delta": 19
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        0.0,
+        -9.69
+      ],
+      "segment": 3,
+      "layer": 1,
+      "strokes": [
+        58,
+        62
+      ],
+      "visible_delta": 7
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        0.0,
+        9.69
+      ],
+      "segment": 3,
+      "layer": 1,
+      "strokes": [
+        62,
+        66
+      ],
+      "visible_delta": 7
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -22.799999999999997,
+        -9.69
+      ],
+      "segment": 4,
+      "layer": 1,
+      "strokes": [
+        66,
+        70
+      ],
+      "visible_delta": 11
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -22.799999999999997,
+        9.69
+      ],
+      "segment": 4,
+      "layer": 1,
+      "strokes": [
+        70,
+        74
+      ],
+      "visible_delta": 11
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -45.60000000000001,
+        -9.69
+      ],
+      "segment": 5,
+      "layer": 1,
+      "strokes": [
+        74,
+        78
+      ],
+      "visible_delta": 20
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -45.60000000000001,
+        9.69
+      ],
+      "segment": 5,
+      "layer": 1,
+      "strokes": [
+        78,
+        82
+      ],
+      "visible_delta": 20
+    },
+    {
+      "part": "wing",
+      "form": "wing",
+      "anchor": [
+        22.799999999999997,
+        -7.48
+      ],
+      "segment": 2,
+      "layer": 0,
+      "strokes": [
+        0,
+        19
+      ],
+      "visible_delta": 207
+    },
+    {
+      "part": "wing",
+      "form": "wing",
+      "anchor": [
+        22.799999999999997,
+        7.48
+      ],
+      "segment": 2,
+      "layer": 0,
+      "strokes": [
+        19,
+        38
+      ],
+      "visible_delta": 207
+    },
+    {
+      "part": "head",
+      "form": "skull",
+      "anchor": [
+        67.0,
+        0
+      ],
+      "segment": null,
+      "layer": 3,
+      "strokes": [
+        152,
+        153
+      ],
+      "visible_delta": 139
+    },
+    {
+      "part": "antenna",
+      "form": "antenna",
+      "anchor": [
+        73.0,
+        -6.5
+      ],
+      "segment": null,
+      "layer": 0,
+      "strokes": [
+        38,
+        40
+      ],
+      "visible_delta": 15
+    },
+    {
+      "part": "antenna",
+      "form": "antenna",
+      "anchor": [
+        73.0,
+        6.5
+      ],
+      "segment": null,
+      "layer": 0,
+      "strokes": [
+        40,
+        42
+      ],
+      "visible_delta": 15
+    },
+    {
+      "part": "eye",
+      "form": "eye",
+      "anchor": [
+        71.0,
+        -7.0
+      ],
+      "segment": null,
+      "layer": 4,
+      "strokes": [
+        153,
+        155
+      ],
+      "visible_delta": 26
+    },
+    {
+      "part": "eye",
+      "form": "eye",
+      "anchor": [
+        71.0,
+        7.0
+      ],
+      "segment": null,
+      "layer": 4,
+      "strokes": [
+        155,
+        157
+      ],
+      "visible_delta": 26
+    }
+  ]
+}

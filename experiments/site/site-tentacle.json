@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "site-tentacle",
+  "routes": [
+    {
+      "path": "tentacle/",
+      "level": "creatures",
+      "rank": "feature",
+      "title": "Ink tentacle",
+      "blurb": "One tiny rule in every segment. Real physics in the page; start with one arm, add more, and it curls round whatever drifts by.",
+      "card": "style/cards/tentacle.svg",
+      "question": "Can one tiny rule per segment catch and carry food?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "fishkit.js",
+    "../style/pyro.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Ink tentacle",
+    "h1": "Ink tentacle",
+    "p": "Loading the physics engine (MuJoCo, about 6 MB)…",
+    "button": "Send a fish",
+    "button-2": "−",
+    "button-3": "+",
+    "button-4": "Turn the tank",
+    "button-5": "Long reach",
+    "button-6": "Nudge arms",
+    "button-7": "Pause",
+    "button-8": "Slow motion",
+    "button-9": "Restart"
+  }
+}

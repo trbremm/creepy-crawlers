@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "site-volume-poles",
+  "routes": [
+    {
+      "path": "volume/poles.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "Between two pulls",
+      "blurb": "Scatter the readings of a tangled web. Watch a line form and test it with a random walk.",
+      "card": "style/cards/volume-poles.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "poles.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Between two pulls · Creepy Crawlers",
+    "h1": "Between two pulls",
+    "p": "Give a tangled web two steady signals. Can it find a line?",
+    "h2": "Watch a line form",
+    "p-2": "Each knot has two dials. Each tick, both move halfway toward their neighbours",
+    "p-3": "averages. A and B hold steady.",
+    "button": "Scatter readings",
+    "button-2": "Pause",
+    "button-3": "Settle",
+    "p-4": "The web shows who can talk. The other drawing plots both dials of every knot. Only you can see these drawings.",
+    "h2-2": "Ask one question",
+    "label": "Start at knot",
+    "p-5": "Follow a random wire at every step. Which letter will you reach first?",
+    "button-4": "Walk once",
+    "button-5": "Walk 1,000 times",
+    "p-6": "One walk ends at one letter. Try a thousand. How close is the share reaching B to the knot",
+    "p-7": "s position along the line?",
+    "h2-3": "Open the line",
+    "button-6": "Add C",
+    "button-7": "Rewire",
+    "p-8": "C holds a different pair of readings. Watch the line spread out. Now a single walk can end at A, B or C. Ask only",
+    "p-9": "Was it B?",
+    "p-10": "and two different endings give the same answer. Remove C and see what survives."
+  }
+}

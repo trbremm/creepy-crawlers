@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "site-basis",
+  "routes": [
+    {
+      "path": "basis/",
+      "level": "parts",
+      "rank": "card",
+      "title": "Which thread remembers?",
+      "blurb": "Wire a bit back into its own rule. Fold the tree into one part and see which threads you can cut.",
+      "card": "style/cards/basis.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "shelf.js",
+    "digit.js",
+    "play.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Which thread remembers? · Creepy crawlers",
+    "p": "Parts · a table of tiny rules",
+    "h1": "Which thread remembers?",
+    "p-2": "Take one step with A on. Switch A off. Why is the answer still one? Tap B to clear it on the next step.",
+    "p-3": "Amber threads carry a one. Each step saves the answer as",
+    "h2": "Start with a circuit",
+    "h2-2": "Pick a rule",
+    "button": "Connect",
+    "button-2": "Remove rule",
+    "p-4": "Choose “tree” to feed the entire drawing into a socket. Removing a rule cuts its live threads.",
+    "h2-3": "Genome",
+    "button-3": "Compile",
+    "button-4": "Fold into a part",
+    "button-5": "Expand",
+    "p-5": "Fold saves the current rule as a table for all 16 settings of A, B, Q and old. Use it again from the shelf. Expand to see the threads inside.",
+    "summary": "Inside the workbench",
+    "p-6": "Each bracket starts with a rule. The rest are bits, input names or smaller brackets. The board fits eight leaves and five layers. The table reads from all zeros to all ones, with the last input changing fastest.",
+    "p-7": "This browser runs the"
+  }
+}

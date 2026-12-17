@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "site-volume-development-lab",
+  "routes": [
+    {
+      "path": "volume/development-lab.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "A second nose",
+      "blurb": "Grow two feelers as you drift. Can a new organ remember the taste of the first berry?",
+      "card": "style/cards/volume-development-lab.svg",
+      "question": "Can a new organ inherit a taste?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "development-host.js",
+    "development-lab.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "A second nose · DrFrankenstein",
+    "h1": "A second nose",
+    "label": "Lineage",
+    "option": "47",
+    "option-2": "29",
+    "option-3": "11",
+    "button": "Play",
+    "button-2": "Step",
+    "button-3": "From birth",
+    "button-4": "Flip far food",
+    "label-2": "At maturity",
+    "option-4": "Pass on memory",
+    "option-5": "Start empty",
+    "option-6": "Keep old memory",
+    "option-7": "Ignore new nose",
+    "option-8": "Mute new sensors",
+    "option-9": "Invert memory",
+    "h2": "One taste for life",
+    "p": "At birth the little swimmer tasted a blue berry. It has already eaten one. While the current carries it forward, a second nose is growing. Can it reach another blue berry?",
+    "p-2": "Press",
+    "h2-2": "Who keeps the memory?",
+    "p-3": "Choose",
+    "p-4": "Flip the distant food during a swim. Both berries give off scent, including the one it should leave alone.",
+    "label-3": "Nutrient supply",
+    "option-10": "Original",
+    "option-11": "Sparse",
+    "option-12": "Rich",
+    "p-5": "Changing nutrients or lineage starts a new life. Sparse nutrients can delay the handoff until the swimmer has nearly passed the food.",
+    "summary": "What evolved?",
+    "p-6": "The three lines started with juvenile-only founders. Mutations could enable growth, takeover and memory transfer, or change division cost, sensor placement, wiring and gain. Meals alone determined selection. Growth rules, the available organs and the one-bit transfer were supplied.",
+    "p-7": "This is a live simulation using a frozen genome. The lower drawing magnifies the memory cell and the new sensory cells. Their labels show the same taste stored in different codes. The current always moves right."
+  }
+}

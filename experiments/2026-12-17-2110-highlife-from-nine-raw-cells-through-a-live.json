@@ -1,0 +1,71 @@
+{
+  "title": "HighLife from nine cells",
+  "question": "Can a brain play HighLife without being told the count?",
+  "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nThe school supplied examples and the idea of trying sensor swaps. The playground uses colony 11 with the reader trained on 384 labels and 126 inferred labels. The other lab choices used all 512 labels. On the board each decision runs the frozen brain again.",
+  "try": "Press Step, then Reset. Tap a living cell to remove it and step again. For two copies, choose the replicator and step twelve times. Use arrow keys on the board to move the ring and Space to flip a cell.",
+  "observe": "Watch a ring of six wake the empty centre. Then try the replicator and see one shape become two.",
+  "prediction": "Six neighbours should bring the empty centre to life. Five should leave it empty.",
+  "control": "Run the lab with the links between groups cut. The same reader now sees different pulses.",
+  "procedure": "Run python -m playground.highlife.train, python -m playground.highlife.swaps and python -m playground.highlife.check --swaps. Omit --swaps for the fully labelled comparison.",
+  "limits": "Training happens offline. The board keeps its cells between turns. Each brain starts fresh for each decision.",
+  "status": "demonstration",
+  "version": 1,
+  "id": "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live",
+  "phase": "ship",
+  "instrument": "highlife",
+  "initial": {
+    "seed": 11,
+    "speed": 3,
+    "instant": 6
+  },
+  "source_revision": "7169d72ca5fabad8332baedae3981362202872dc",
+  "sources": [
+    "log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md",
+    "playground/highlife/brain.js",
+    "playground/highlife/bench.cjs",
+    "playground/highlife/train.py",
+    "playground/highlife/check.py",
+    "playground/highlife/evidence.json",
+    "playground/highlife/training.json",
+    "playground/highlife/swaps.py",
+    "playground/highlife/swap-evidence.json",
+    "playground/highlife/reader.js",
+    "playground/highlife/frozen.js"
+  ],
+  "related": [
+    "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade"
+  ],
+  "parts": [
+    "Nine sensors",
+    "Colony",
+    "Delayed links",
+    "Linear reader"
+  ],
+  "claims": [
+    [
+      "Three fully labelled colonies",
+      "512 of 512 each",
+      "All local arrangements"
+    ],
+    [
+      "Playground brain",
+      "512 of 512",
+      "Selected after fitting"
+    ],
+    [
+      "Between groups cut",
+      "342 of 512",
+      "Same playground reader"
+    ],
+    [
+      "Board with feedback",
+      "200 exact generations",
+      "One 16 by 16 starting board"
+    ],
+    [
+      "Fresh process",
+      "Identical replay",
+      "Same start"
+    ]
+  ]
+}

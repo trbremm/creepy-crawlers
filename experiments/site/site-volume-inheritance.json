@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "site-volume-inheritance",
+  "routes": [
+    {
+      "path": "volume/inheritance.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "Two speeds of forgetting",
+      "blurb": "Give a rolling larva a dim light. Switch to darkness and watch which cells hold on to the change.",
+      "card": "style/cards/volume-inheritance.svg",
+      "question": "Which cells benefit from forgetting?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "body-kernel.js",
+    "habitats.js",
+    "habitat_genes.js",
+    "seasons.js",
+    "learning_genes.js",
+    "habitat_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Two speeds of forgetting · Creepy Crawlers",
+    "h1": "Two speeds of forgetting",
+    "button": "Pond · Hydra",
+    "button-2": "Open sea · worm larva",
+    "button-3": "Run a life",
+    "button-4": "Pause",
+    "button-5": "Step",
+    "button-6": "Newborn",
+    "button-7": "Forget",
+    "h2": "Born with a rule",
+    "summary": "Reading the twelve cells",
+    "p": "R cells sense, I cells relay, M cells drive movement. Each dot grows as the cell fires. The bar below it shows the adjustment it remembers. A dash means it cannot learn.",
+    "p-2": "Learn counts cells allowed to change. Step is the fraction of a new target written when a burst ends. Half-life is how many quiet ticks halve the change. A pool mixes secretions from all twelve cells. It can affect the next update.",
+    "p-3": "Forget clears the adjustments and pool. Newborn also resets the body. Run a life starts a newborn in a changing habitat. Tap the scene or change the slider to take over.",
+    "h2-2": "Why these two?",
+    "p-4": "We picked two unusually clear examples from three populations per body. The polyp did best overall with fixed settings. The larva benefited from learning in these trials. Muting the shared pool made little difference on average.",
+    "summary-2": "Models and sources",
+    "p-5": "We supplied twelve cells, the possible learning operations, body mechanics and energy costs. These experiments test simulated survival. They cannot establish how real animals learn."
+  }
+}

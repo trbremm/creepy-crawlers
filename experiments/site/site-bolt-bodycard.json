@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "site-bolt-bodycard",
+  "routes": [
+    {
+      "path": "bolt/bodycard.html",
+      "level": "creatures",
+      "rank": "feature",
+      "title": "Meet a new ball",
+      "blurb": "A ball you have never met writes its own body card from a few pushes. One number it cannot find alone.",
+      "card": "style/cards/bolt-bodycard.svg",
+      "question": "What can a body learn about itself by pushing?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "bodycard.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "units": "20",
+    "mark": "30"
+  },
+  "fields": {
+    "title": "Meet a new ball · Creepy crawlers",
+    "p": "Creature · simulated",
+    "h1": "Meet a new ball",
+    "p-2": "A ball you have never met lies on the floor. Nobody knows how hard a push moves it, how late its readings are, or whether its metre is a metre. Let it push itself a few times and it writes its own body card. Then ask it to stop on a mark.",
+    "label": "Push",
+    "button": "Push",
+    "label-2": "Tape",
+    "button-2": "It measures alone",
+    "button-3": "You read the tape",
+    "label-3": "Mark",
+    "label-4": "Rule",
+    "button-4": "Cruise, then let go",
+    "button-5": "Slow down as it nears",
+    "label-5": "Roll with",
+    "button-6": "The guess",
+    "button-7": "Its own card",
+    "button-8": "A new ball",
+    "button-9": "Show the hidden body",
+    "p-3": "First roll to the mark with",
+    "summary": "What a ball can and cannot learn about itself",
+    "p-4": "A push is a question the ball asks its own body. From the answers it can learn anything that lives in its own senses and its own clock: how many motor units make a speed, the weakest push that moves it at all, how long a command takes to show up in a reading, how long it needs to stop.",
+    "p-5": "It cannot learn what its senses are measured against. Its odometry is its only ruler, so a ruler that is 10% long looks perfect from inside. The same holds for where \"straight ahead\" points. Those two come from outside: a tape measure and aiming the ball by hand.",
+    "p-6": "80 hidden bodies in two batches of 40, three marks each (15, 25, 35 cm), one run per cell. The second rule overshoots even with the true numbers: it ignores how long the ball takes to stop, and no measurement repairs a missing term. Script for the real balls:"
+  }
+}

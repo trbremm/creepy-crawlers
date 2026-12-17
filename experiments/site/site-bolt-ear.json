@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-bolt-ear",
+  "routes": [
+    {
+      "path": "bolt/ear.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "The toddler ear",
+      "blurb": "A still BOLT listens for pairs of knocks, with an ear schooled on its worst sensor first.",
+      "card": "style/cards/bolt-ear.svg",
+      "question": "Does schooling on the worst sensor first help?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "taps.js",
+    "tapear.js",
+    "tapear-weights.js",
+    "ear-results.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "d": "1"
+  },
+  "fields": {
+    "title": "BOLT · The toddler ear",
+    "h1": "The toddler ear",
+    "p": "BOLT will first meet the world sitting still, listening for knocks through its accelerometer. Two quick knocks mean",
+    "p-2": "A simulated twin. The ladder from clean to hard is made of guesses; no result here has been checked on a real BOLT or SPRK+ yet.",
+    "label": "Sensor",
+    "label-2": "Knocks",
+    "option": "quick pair",
+    "option-2": "spaced pair",
+    "option-3": "single knock",
+    "option-4": "quiet",
+    "option-5": "ball nudged",
+    "option-6": "humming table",
+    "label-3": "Points",
+    "option-7": "8",
+    "option-8": "16",
+    "option-9": "32",
+    "option-10": "48",
+    "button": "New recording",
+    "label-4": "Or open a real BOLT listen recording (.jsonl)",
+    "h2": "What is hard for a still ball",
+    "p-3": "The twin's ladder runs from a",
+    "p-4": "The ear is a",
+    "h2-2": "Result",
+    "h2-3": "Bring the real balls",
+    "p-5": "The floor trials measure each guess on the ladder (interval, jitter, noise, drift, tilt, how strong and how long a knock is) and say where each real ball sits between clean and toddler:"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "site-vision",
+  "routes": [
+    {
+      "path": "vision/",
+      "level": "parts",
+      "rank": "card",
+      "title": "Eyes",
+      "blurb": "An insect eye as a ring of units sharing one rule: where the light is and which way the world slides.",
+      "card": "style/cards/vision.svg",
+      "question": "Can one shared rule make an eye?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Vision schools · creepy crawlers",
+    "p": "Volumetric networks · vision schools",
+    "h1": "An eye made of one small rule",
+    "p-2": "An insect eye is a ring of identical units. Here each unit is one slice of a volume, every slice runs the same learned rule on its neighbours, and the ring is closed. Each basic skill of seeing is its own school; skills combine through the standard port.",
+    "button": "Bearing · 12 units",
+    "button-2": "Bearing · 24 units",
+    "button-3": "Motion · 12 units",
+    "button-4": "Pause",
+    "h2": "How the eye works",
+    "h2-2": "1 · Bearing: where is the bright thing?",
+    "p-3": "Scenes of 0 to 3 drifting blobs. The teacher points at the brightest one with an arrow of standard length. Raw brightness already points at a lone blob, so the school earns its keep by",
+    "h2-3": "2 · Motion: which way does the world slide?",
+    "p-4": "A textured surround turns round the eye at a changing speed. Every slice should report the speed; the eye's number is their mean.",
+    "h2-4": "3 · The seeing bug",
+    "p-5": "The trained volume bug (clock, wave, cord, legs) normally steers from two hand-computed eyes that look 45° left and right. Here they are replaced by a",
+    "h2-5": "4 · A lens made of point density",
+    "p-6": "A sphere refocuses a dot at its opposite point. A",
+    "h2-6": "5 · A cone that concentrates",
+    "p-7": "A tapering volume, wide at its base and narrow at its tip, like the crystalline cone in front of each unit of an insect eye. Same hand rule, no training: a pulse enters the base, and we measure what arrives at the tip.",
+    "h2-7": "6 · A stack of layers, like an insect's optic lobe",
+    "p-8": "Real eyes keep the whole map and pass it through stacked layers, each doing one simple job in every column: the",
+    "h3": "Under the averaging rule",
+    "p-9": "Every new part now averages over its neighbours and is schooled at several point densities. We retrained the lamina, the medulla (with the column relay) and, for a fair comparison, the single ring with the hand-made change signal, all at 1",
+    "p-10": "to 3",
+    "p-11": "density. Direction of motion right, 12-unit eye, mixed textures:",
+    "h3-2": "Does a crossing remove the handedness?",
+    "p-12": "In insects the map crosses over between layers (the chiasm). We asked whether one crossing would cure the bearing eye's handedness (right at its trained size of 12 units, wrong at other sizes) without running the eye twice. Five eyes, trained at 12 units under the averaging rule, 3 seeds each; median bearing error with one blob:",
+    "h2-8": "Next skills (planned)",
+    "p-13": "Plan:"
+  }
+}

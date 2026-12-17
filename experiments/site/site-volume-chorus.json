@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "site-volume-chorus",
+  "routes": [
+    {
+      "path": "volume/chorus.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "Can overlapping harmonics hold a volume at the edge?",
+      "blurb": "Can moving waves of gain beat one steady setting? The notes explore what a reader misses when pulses speed up.",
+      "card": "style/cards/volume-chorus.svg",
+      "question": "Can many overlapping harmonics keep a volume productively critical?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "centre": "1.5",
+    "spread": "0.3"
+  },
+  "fields": {
+    "title": "Can overlapping harmonics hold a volume at the edge? · Creepy crawlers",
+    "p": "Inside a volume · 1,000 points, each listening to its 12 nearest neighbours",
+    "h1": "Can overlapping harmonics hold a volume at the edge?",
+    "p-2": "A volume works best near the edge between dying out and running wild. When the world gets loud, the edge moves. A volume that adapts to find it again always lags. What if several waves of gain overlap like a moiré, so that the edge sweeps through the volume and part of it is always critical?",
+    "label": "Gain",
+    "button": "fixed",
+    "button-2": "adapts slowly",
+    "button-3": "breathes",
+    "button-4": "still moiré",
+    "button-5": "moving moiré",
+    "button-6": "shuffled moiré",
+    "button-7": "parity of the input",
+    "label-2": "Centre gain",
+    "label-3": "Spread",
+    "label-4": "World",
+    "button-8": "switches",
+    "button-9": "quiet",
+    "button-10": "loud",
+    "label-5": "Time",
+    "button-11": "slow",
+    "button-12": "fast",
+    "button-13": "very fast",
+    "button-14": "Pause",
+    "p-3": "You look down on the middle slice of a cube of points. The wash is the gain the harmonics give each place right now: ember is high gain, ash is low. Darker dots are more excited. A",
+    "p-4": "Start on",
+    "summary": "What we found",
+    "p-5": "When pulses sped up in a separate experiment, a reader missed signs that a second reader could recover from the same cloud.",
+    "p-6": "Harmonic arms at spread 0.3. When the spread could be chosen, every harmonic arm picked its smallest spread.",
+    "p-7": "Write-ups:"
+  }
+}

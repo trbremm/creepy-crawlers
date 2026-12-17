@@ -38,7 +38,9 @@ jobs:
           python -m joint.build_page --check
           node joint/check.cjs
       - name: Site health (registry, landing cards, shared shell, links, text; docs/style/SITE.md)
-        run: python docs/tools/site.py check
+        run: |
+          python docs/tools/site.py check
+          python -m unittest argiope.test_ship
       - name: Grown bodies equal the hand bodies; the toy's runtime is current (bodygen/)
         run: |
           node bodygen/check.cjs

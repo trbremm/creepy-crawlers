@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "site-volume-branch",
+  "routes": [
+    {
+      "path": "volume/branch.html",
+      "rank": "sub",
+      "parent": "volume/",
+      "title": "Which question next?"
+    }
+  ],
+  "scripts": [
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/site.js",
+    "../style/pyro.js",
+    "branch.js",
+    "reader.js",
+    "raw.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Which question next? · Creepy Crawlers",
+    "h1": "Which question next?",
+    "p": "The first word chooses a report. A zero sends the hive left and a one sends it right.",
+    "h2": "Change the message",
+    "p-2": "Flip bell from 0 to 1. Watch the second question move from horn to drum. A reply of 1 opens the gate.",
+    "button": "Move top line to bottom",
+    "p-3": "Try three names that start alike. Move the lines around. Can the reader still find the right one?",
+    "h2-2": "Try a single question",
+    "p-4": "Change",
+    "label": "Raw text",
+    "button-2": "Restore example"
+  }
+}

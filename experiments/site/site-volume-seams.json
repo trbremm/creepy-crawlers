@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "site-volume-seams",
+  "routes": [
+    {
+      "path": "volume/seams.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "How seams work",
+      "blurb": "Twist one join of a trained loop and it computes something else. No retraining.",
+      "card": "style/cards/volume-seams.svg",
+      "question": "Can a twist change what a loop computes?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "How seams work",
+    "h1": "How a seam works in a looping volume",
+    "p": "Nine short steps, drawn from the real trained volumes in",
+    "button": "Back",
+    "button-2": "Play all",
+    "button-3": "Next",
+    "h2": "Try it: place seams on a trained volume",
+    "p-2": "Click a diamond (a join between two slices) to add or remove a seam. Nothing is retrained: the same weights run on the new shape, and the page checks the answer against one rule, \"the carry is turned over at every seam and nowhere else\".",
+    "p-3": "The live loop keeps its material between sums. Changing length or volume starts fresh. The 100-sum check uses frozen parts.",
+    "label": "Volume",
+    "label-2": "Bits",
+    "option": "8 (as trained)",
+    "option-2": "16",
+    "button-4": "New numbers",
+    "button-5": "Test 100 sums",
+    "button-6": "No seams",
+    "button-7": "Seam at the bottom",
+    "h2-2": "What each claim rests on",
+    "p-4": "Not yet tested: whether any marked place would do (for example one slice with a different spacing), or whether it has to be a twist. Seeds are 3 per geometry throughout. The browser runs the stored weights without the read-out's constant offset, which the exported data does not carry; a port of the same code reproduced the logged results (8 bits, 200 sums: 100% as designed for one, two and moved seams)."
+  }
+}

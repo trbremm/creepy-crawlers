@@ -1,0 +1,41 @@
+{
+  "title": "The missing call",
+  "question": "Can changing one word change what Escher draws?",
+  "mechanism": "Escher chooses a subject, an object and an action from words it recognises. The reader knows tell and skips share.",
+  "try": "Look for tell in the old description. Replace it with share, then reverse the change in the new description.",
+  "observe": "The two balls remain. Their call disappears.",
+  "prediction": "If the verb carries the action, the action should follow that word in either sentence.",
+  "control": "Change just the verb in each direction and keep the trained pupils fixed.",
+  "procedure": "Run python -B -m unittest pandora.test_escher_scenes. Compare the current site with python -m pandora.escher_scenes --registry docs/pages.json --out ../fresh-scenes.",
+  "limits": "Three pupils read the same two descriptions. This shows a vocabulary limit on these inputs.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-17-2222-escher-wording",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-17/2222-escher-wording.md",
+    "escher/scene_inputs.json",
+    "pandora/test_escher_scenes.py",
+    "pandora/escher_scenes.py"
+  ],
+  "related": [],
+  "parts": [
+    "Escher",
+    "Chatter"
+  ],
+  "claims": [
+    [
+      "Original descriptions",
+      "17 of 20 plans",
+      "Seeds 11, 29 and 47"
+    ],
+    [
+      "Updated Chatter description",
+      "16 of 20 plans",
+      "Same pupils and rubric"
+    ]
+  ]
+}

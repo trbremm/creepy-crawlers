@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "site-volume-products",
+  "routes": [
+    {
+      "path": "volume/products.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "Paying for a product",
+      "blurb": "Signals move one neighbour per tick, so a·b must be paid for: count b out in time, flip a's sign like a radio mixer, or carry both as angles and turn.",
+      "card": "style/cards/volume-products.svg",
+      "question": "Can a local network multiply without a jump in time?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "products_data.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "a": "0.7",
+    "b": "-0.5"
+  },
+  "fields": {
+    "title": "Paying for a product · Creepy crawlers",
+    "p": "Inside a volume · question",
+    "h1": "Paying for a product",
+    "p-2": "A network whose signals move one neighbour per tick cannot jump to a·b. It can pay in time: count b out as ticks, or flip a's sign with a duty cycle like a radio mixer. Or it can carry a and b as angles, where multiplying becomes turning, which takes a single tick. Set a and b and watch all three answer.",
+    "label": "a",
+    "label-2": "b",
+    "label-3": "Ticks K",
+    "button": "4",
+    "button-2": "8",
+    "button-3": "16",
+    "button-4": "Pause",
+    "button-5": "Step",
+    "button-6": "Restart",
+    "p-3": "Then drag b while it runs. The count is stuck with the b it started on, until you restart it. The mixer follows the new b after a while. The plane follows at once.",
+    "summary": "Why the plane multiplies",
+    "p-4": "Write a = cos α and b = cos β, so each number is the shadow of an arrow on the circle. Turning arrow A by B's angle gives the angle α+β, and turning it the other way gives α−β. Half their sum has the shadow ½[cos(α+β) + cos(α−β)] = cos α cos β = a·b. Turning is local and exact, so the product costs one step. This is the same twist that lets a ring carry a seam (a turn by π is a NOT). It is also how transformers mark positions (RoPE).",
+    "p-5": "The count and the mixer are the two ways electronics does it. A gate lets a through for b's share of the time, then an average reads the result. Precision costs time: 1/K precision costs K ticks. The radio mixer's diode ring flips a's sign at the carrier's rhythm. It never resets, so it can follow a b that changes, but its running mean carries ripple and lag.",
+    "p-6": "Each row rests on 200 random pairs with a and b in [−0.95, 0.95]. Code is in"
+  }
+}

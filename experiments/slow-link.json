@@ -1,0 +1,64 @@
+{
+  "title": "A clock on a checkerboard",
+  "question": "Can eight cells keep a nine-tick beat?",
+  "mechanism": "Colour the grid like a checkerboard. Neighbours always have different colours, so a spark that moves one cell per tick is on a dark square at even ticks and a light one at odd ticks. A cell can only be busy on one kind of tick, and every gap it can time is even. That costs a clock one bit: of the beats up to 16 it can make 7 of 13 (4, 6, 8 … 16).\n\nFor the two-ring clock (a clock that learns your beat) it costs everything. Its two rings must share no factor, but two even rings share 2. And a ring's spark can only re-enter at a cell of the other colour, so half the re-entries are missing. Counted over the 34 ring pairs up to 12 cells: 0 beats with plain links; 608 of 1,647 with a slow link inside a ring; 1,442 with slow links on the ring and its contact, which is every beat for all 23 pairs whose rings have at least 4 cells.\n\nThree things break the rule: a link that takes two ticks, a cell that hears its own last value (every memory latch does), and a cell that fires on silence (a pacemaker). In a body, a slow link is a slower nerve. The genome needs it as a gene: where the slow link sits is part of the beat.",
+  "try": "Keep eight cells. Give one link an extra tick, then try another ring size.",
+  "observe": "Watch the spark change squares. Count the ticks between flashes at the top left.",
+  "prediction": "If each step changes square colour, a spark must take an even number of steps to come home.",
+  "control": "Keep eight cells and remove the extra delay. The interval should return to eight ticks.",
+  "procedure": "Start with eight cells. Let the lamp flash twice. Switch on the slow link and compare the next two flashes. For the original grid study run python autobrain/dna/parity.py.",
+  "limits": "This is one ring with a single spark. The two-ring coverage count is a calculation. The whole two-ring grid was not grown in that test.",
+  "status": "comparison",
+  "version": 1,
+  "id": "slow-link",
+  "phase": "ship",
+  "instrument": "clock",
+  "initial": {
+    "cells": 8,
+    "slow": false,
+    "speed": 4
+  },
+  "sources": [
+    "log/2026-12-13/2202-genome-the-checkerboard-costs-a-clock-one-bit.md",
+    "autobrain/dna/parity.py",
+    "autobrain/out/parity.json"
+  ],
+  "related": [
+    "first-heading"
+  ],
+  "parts": [
+    "Square grid",
+    "Ring of cells",
+    "Delayed link",
+    "Flash detector",
+    "Spark"
+  ],
+  "claims": [
+    [
+      "Grown clocks with an odd beat",
+      "0 of 42",
+      "every fold of 4 to 16 cells, 0 to 3 hinges, every sign"
+    ],
+    [
+      "Random grid circuits with an odd gap",
+      "0 of 6,000",
+      "3 seeds × 2,000, 64 ticks"
+    ],
+    [
+      "The same, with one slow link",
+      "1,450 of 6,000",
+      "same draws"
+    ],
+    [
+      "Odd beats 5 to 15 with one slow link",
+      "6 of 6, exact replay",
+      "compiled artifacts"
+    ],
+    [
+      "Two-ring clocks with every beat",
+      "0 → 23 of 34 pairs",
+      "plain links → slow links on ring and contact"
+    ]
+  ],
+  "source_revision": "c1da37ff5e92fb0e43663fd47522d0f878086cde"
+}

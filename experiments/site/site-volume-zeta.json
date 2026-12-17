@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-volume-zeta",
+  "routes": [
+    {
+      "path": "volume/zeta.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "Zeta loops and hold arms",
+      "blurb": "Compare read sockets, leakage, and recall on three loops traced by the zeta function.",
+      "card": "style/cards/zeta-loops.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "zeta_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Zeta loops and hold arms · creepy crawlers",
+    "h1": "Zeta loops and hold arms",
+    "label": "Arc",
+    "label-2": "Placement",
+    "label-3": "Socket",
+    "option": "25° cone",
+    "option-2": "Radial",
+    "option-3": "Ideal",
+    "label-4": "Wait",
+    "option-4": "20",
+    "option-5": "320",
+    "label-5": "Seed",
+    "option-6": "1",
+    "option-7": "2",
+    "option-8": "3",
+    "p": "Loading recorded trials…",
+    "p-2": "Each ring follows the zeta trace between two consecutive critical-line zeros. The two branches read from separate slices near a close approach. Shifting both sockets around the same ring preserves their spacing along the ring. Lines to a socket show how much each slice contributes. Ember and sea tints distinguish the two arms.",
+    "p-3": "Each socket reads the frozen travel volume after one lap, then a fixed encoder writes a pattern into an open hold volume. The last two dots show the recalled field at the arm tip for one stored pattern. They show activity at the tip after the selected wait. The write covers the whole arm and the reader takes its sample from a copy of the ring state.",
+    "p-4": "Scores average both arms over 24 patterns for the selected seed. Tap error measures deviation from a clean read of the intended slice. The tip score is one minus squared error divided by target power. A score of one is exact.",
+    "h2": "What changed",
+    "p-5": "The 25° cone read the intended slice at all 42 sockets across three arcs, including the shifted controls. At 320 ticks, the mean tip score across the three frozen seeds was .802–.821 with these cones at the close approaches and .718–.748 with radial sockets. One of the three travel seeds carried almost no usable one-lap signal.",
+    "p-6": "In a second check, two or three sources shared one point. With position and heading jitter, the 25° cone isolated 594 of 768 two-source reads and 453 of 1,152 three-source reads at the zeta angles. Even angular spacing isolated all reads at both sizes."
+  }
+}

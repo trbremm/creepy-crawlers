@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "site-catalog",
+  "routes": [
+    {
+      "path": "catalog/",
+      "level": "parts",
+      "rank": "feature",
+      "title": "The parts shelves",
+      "blurb": "Every trained part, drawn from its learned points, with a card: what it does, how well, on how many seeds.",
+      "card": "style/cards/catalog.svg",
+      "question": "What does each part do, and how sure are we?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "shelf_points.js",
+    "../style/pyro.js",
+    "twist_parts.js",
+    "twist.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "twa": "0.8",
+    "twb": "0.6",
+    "twcc": "-0.5"
+  },
+  "fields": {
+    "title": "The parts shelves · creepy crawlers",
+    "h1": "The parts shelves",
+    "p": "Each drawing shows the points left by a part's school. The spatial parts below use distance-weighted links. Every seed stands on the shelf, and faded seeds missed their part's bar.",
+    "p-2": "Reusable scalar references have their own benches. Replay the",
+    "h3": "Paired actuator response calibration",
+    "p-3": "Two drives share one body sensor. Each drive keeps a trace of its own contribution and learns how effectively it moves the body. The estimates can be carried into the next run. Tested with steering on BOLT and with two parallel drives on a simulated carriage. The drives must sometimes move independently to tell their effects apart.",
+    "p-4": "The",
+    "p-5": "The price card says what the part does and gives its key numbers, with how many seeds they rest on. The price is the count of learned numbers in one copy of the part. A part that runs in every slice of a body still costs that price once.",
+    "p-6": "A single neuron compares the average brightness of two eye rings a millisecond apart. All three trained copies caught all 840 flashes on time in flight. They missed two or three faint rises in a wider test of 10,000 pairs. Disconnect the pulses and the hungry fly misses every meal.",
+    "p-7": "Two copies of one small network read overlapping pairs of gaps. The lower score gates steering. In a replay with 48 and 113 ms gaps, seed 1 gave 0.988 evidence at 371 ms. A second short gap at 419 ms dropped it below 0.001. Alternation brought it back to 0.988 at 806 ms without a reset.",
+    "p-8": "All three trained readers each caught 12 of 12 food lights and ignored 12 of 12 grouped lights on the same board. With the gate held open, the fly chased every decoy. The retinal pulse detector remains handwritten.",
+    "p-9": "Two",
+    "p-10": "In the two-fly board, the same operation combines excess separation with social need to supply the urge to rejoin.",
+    "label": "a",
+    "label-2": "b",
+    "label-3": "c",
+    "label-4": "first part",
+    "label-5": "second part",
+    "p-11": "Each part answers one tick late, so the product follows a change two ticks behind; the trace compares it with the exact a·b·c of those ticks. The error is only each part's map from a number to an angle: over 400-tick tests, a·b·c stays within RMSE 0.016–0.022 for all 25 pairs of the 5 ready seeds (LOG 14:39), and this page's code gives the same arrows as the Python to 1e-6 ("
+  }
+}

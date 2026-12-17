@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "site-genome",
+  "routes": [
+    {
+      "path": "genome/",
+      "level": "method",
+      "rank": "card",
+      "title": "The genome language",
+      "blurb": "Every word a creature's genome may use, and a judge that flips each word and reads back what the brain became.",
+      "card": "style/cards/genome.svg",
+      "question": "When does a word belong in the genome?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js",
+    "data.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "The genome language · Creepy crawlers",
+    "p": "Method · a language and its judge, nothing trained",
+    "h1": "The genome language",
+    "p-2": "A creature's genome is a short text: its body, its senses, what it needs, its beat. This page is the list of every word that text may use, and a judge that checks each word by flipping it and reading back what the brain became. Pick an animal, pick a word, and flip it.",
+    "label": "Animal",
+    "label-2": "Flip",
+    "summary": "Can a fish use every bit we save?",
+    "p-3": "Imagine two switches for turning toward or away from food and danger. Four more switches describe the tissue. We could recover all six switches from every one of 64 cards.",
+    "p-4": "Hold the first two still. Flipping the other four left the same wiring and exactly the same bends on recorded inputs. When we supplied a temporary connection from one switch to eye sensitivity, the bends changed. The missing step is where the builder reads the card.",
+    "summary-2": "What came out",
+    "p-5": "Run it:"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "site-volume-passes",
+  "routes": [
+    {
+      "path": "volume/passes.html",
+      "rank": "sub",
+      "parent": "volume/",
+      "title": "Clustering passes"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "passes_data.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "time": "0"
+  },
+  "fields": {
+    "title": "Clustering passes (history) · creepy crawlers",
+    "h1": "Clustering passes: neurons that move",
+    "p": "Sixteen neurons sit above every cell of a Game of Life board; the same sixteen are repeated at every cell. Every link follows from where the neurons are, so moving a neuron changes its links. Four times during training a pass groups the neurons by where they are and what they do, and moves each one part of the way towards its group. Drag to turn.",
+    "label": "Run",
+    "label-2": "Colour shows",
+    "option": "group (A to D)",
+    "option-2": "speaking strength",
+    "button": "Play",
+    "p-2": "Lower line: share of active cells the tissue gets wrong on random Life boards, over training (0 to 30%). Vertical marks: the passes. Squares on the floor are board cells; the strongly drawn neurons belong to the middle cell, the faint ones are the same neurons above the neighbouring cells. Each entry shows one recorded run. The separate receiver samples the selected snapshot live."
+  }
+}

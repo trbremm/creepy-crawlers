@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-motion",
+  "routes": [
+    {
+      "path": "frankenbolt/motion.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "After the knock",
+      "blurb": "Teach your phone how the table rings. See what it can predict on the next tap.",
+      "card": "style/cards/frankenbolt-motion.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "vibration.js",
+    "motion.js",
+    "capture.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "freq": "8"
+  },
+  "fields": {
+    "title": "After the knock · Frankenbolt",
+    "h1": "After the knock",
+    "button": "Use phone motion",
+    "button-2": "Cancel",
+    "h2": "Try your table",
+    "p": "Lay the phone flat. Start motion, allow access, then leave it still. When prompted, tap the",
+    "p-2": "The first second measures stillness. Seconds 1–5 teach four delays. After a pause, seconds 6–10 test the frozen rule. Try a different tapping spot during the test.",
+    "p-3": "Motion only, no microphone or uploads. Requires a secure page and a browser with motion access.",
+    "button-3": "Save CSV",
+    "button-4": "Forget trace",
+    "label": "Open a recording",
+    "summary": "CSV from another sensor app",
+    "p-4": "Use at least ten seconds of time in seconds and three acceleration axes in m/s², in that order. A header and extra columns are fine. Use decimal points and commas, tabs or semicolons between columns. Include gravity and follow the timing above.",
+    "h2-2": "Change the ringing",
+    "p-5": "The model learns an 8 Hz table. Change the vibration frequency during the test, or add an extra knock.",
+    "label-2": "Test frequency",
+    "button-5": "Run simulation",
+    "button-6": "Extra knock",
+    "summary-2": "How to read the score",
+    "p-6": "All three traces show vector lengths. The bottom trace measures the difference between vectors. The score compares squared error with predicting no motion relative to the quiet position. A tilt or drift can also be predictable. This test measures motion prediction only."
+  }
+}

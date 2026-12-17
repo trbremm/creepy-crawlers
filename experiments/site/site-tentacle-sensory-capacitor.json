@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "site-tentacle-sensory-capacitor",
+  "routes": [
+    {
+      "path": "tentacle/sensory-capacitor.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Touch and joint load",
+      "blurb": "Replay glancing taps, intermittent obstacles, and touch dropout through the tentacle reflex.",
+      "card": "style/cards/sensory-capacitor.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "sensory_capacitor_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Touch, joint load and the capacitor · creepy crawlers",
+    "h1": "Touch, joint load and the capacitor",
+    "label": "Contact",
+    "label-2": "Indentation",
+    "option": "5 mm",
+    "option-2": "9 mm",
+    "option-3": "14 mm",
+    "label-3": "Sensors",
+    "option-4": "Touch",
+    "option-5": "Joint load",
+    "option-6": "Average",
+    "option-7": "Touch-confirmed load",
+    "label-4": "Filter",
+    "option-8": "Raw",
+    "option-9": "Capacitor",
+    "option-10": "Reset",
+    "p": "Loading recorded trials…",
+    "p-2": "A sphere presses against a capsule on a hinge. The first row shows normal touch force in ember and estimated joint load in sea. The second row shows the selected filter's state and the last row shows commands from the frozen tentacle reflex. The status summarizes all 18 fixtures for the selected contact.",
+    "p-3": "The plain capacitor cut glancing responses from 18 to 8. All 18 intermittent obstacles still elicited an away response. The median rose from four to six ticks. The reset needed eight ticks with the two signals averaged.",
+    "p-4": "During touch dropout, the capacitor took a median of 13 ticks with touch alone, six with the unguarded average and ten with touch-confirmed load. The unguarded average also reacted to all 18 joint disturbances with the sphere clear. Touch-confirmed load ignored every one.",
+    "p-5": "The fixture replay compares requested reflex commands with the same physical sensor traces. It leaves motion and task performance to a closed-loop test."
+  }
+}

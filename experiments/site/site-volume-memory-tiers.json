@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "site-volume-memory-tiers",
+  "routes": [
+    {
+      "path": "volume/memory-tiers.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "Fast, delay and hold memory",
+      "blurb": "Follow one cue change through a fast bit, three delay rings and a gated bit.",
+      "card": "style/cards/memory-tiers.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "memory_tiers_view.js",
+    "capacitor_gate_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Fast, delay and hold memory · creepy crawlers",
+    "h1": "Fast, delay and hold memory",
+    "label": "Density",
+    "option": "1×",
+    "option-2": "2×",
+    "label-2": "Delay lengths",
+    "option-3": "8, 24, 24",
+    "option-4": "8, 16, 32",
+    "label-3": "Relay",
+    "option-5": "Average seed 2",
+    "option-6": "Average seed 3",
+    "option-7": "Density seed 2",
+    "p": "Loading recorded trials…",
+    "p-2": "Two six-tick cues arrive 12 ticks apart. The fast bit accepts both. Each delay ring returns the earlier cue after traversing its slices. The gated bit keeps the first cue and accepts the second only at the explicit write at tick 342. The chart shows one recorded input pair.",
+    "p-3": "Every relay checkpoint returned A on schedule at its configured delay. For four equally weighted query ages, both layouts answered 592 of 768 reads across the two densities. The layouts trade a reliable 24-tick read against a reliable 32-tick read.",
+    "p-4": "The gated bit held A and overwrote it with B in all 64 matched runs per checkpoint across the two densities. The open analog arm was sensitive to its initial state and its far tip did not reliably recall a root-only write.",
+    "h2": "Capacitor write gate",
+    "label-4": "Cue",
+    "label-5": "Density",
+    "option-8": "1×",
+    "option-9": "2×",
+    "p-5": "Loading recorded trials…",
+    "p-6": "The hold bit starts with A. The gate accumulates 25% of each incoming cue and carries over 75% of the previous charge. Crossing either threshold opens a six-tick write. The raw gate uses the same write pulse but takes its threshold directly from the incoming cue. The native bit receives the cue unchanged.",
+    "p-7": "The reset variant clears the charge after two silent ticks. Its charge is drawn in sea ink on the capacitor row.",
+    "p-8": "Across both densities, both capacitors blocked all isolated one- and two-tick pulses and accepted all 192 sustained six-tick cues. Rapid two-on/two-off pulses changed 162 of 192 bits through the plain capacitor. The reset blocked all 192.",
+    "p-9": "The drawing shows one matched trial. The score below it pools all three point placements at the selected density. It counts which bits recall B at 320 ticks."
+  }
+}

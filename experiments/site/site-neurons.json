@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "site-neurons",
+  "routes": [
+    {
+      "path": "neurons/",
+      "level": "parts",
+      "rank": "card",
+      "title": "A chooser",
+      "blurb": "Some points calm their neighbours. A ring of them picks one option among several.",
+      "card": "style/cards/neurons.svg",
+      "question": "Can calming neighbours pick one option?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "engine.js",
+    "ring.js",
+    "chooser.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Neuron types: inhibition and a chooser ring",
+    "h1": "Neuron types: inhibition and a chooser ring",
+    "p": "Until now every point in a volume was the same kind of unit. Brains use a few kinds, each with a fixed role. Here a part may",
+    "h3": "Give it options",
+    "button": "two equal",
+    "button-2": "three equal",
+    "button-3": "random",
+    "button-4": "release",
+    "button-5": "flicker",
+    "button-6": "noise",
+    "button-7": "new options after release",
+    "button-8": "1×",
+    "button-9": "2×",
+    "button-10": "real",
+    "button-11": "slow",
+    "button-12": "4×",
+    "button-13": "pause",
+    "p-2": "The wavy thread outside the ring is the field the ring hears: one bump per option (A, B, …). With",
+    "h2": "The types",
+    "h2-2": "Results",
+    "p-3": "The school (",
+    "p-4": "\"Picks one\": the ring's arrow, averaged over the last 10 ticks, within half a column of one of the best options. \"Holds\": every tick from 8 to 30 within half a column of the same one. The best part picks at 0.80–0.82 from ½× to 3× density and 0.87 at 24 and 32 columns (trained on 12–20); the second lineage 0.80–0.83 and 0.82–0.89. Release works in every run (0.98–1.00).",
+    "h2-3": "Does it hold its choice? Yes, mostly; the dial does not help",
+    "p-5": "The decision thread's choice dial holds a head on a ring but cannot break ties; the chooser breaks ties. Joined (the chooser's arrow pulls the dial's head), the pair was scored by",
+    "h2-4": "First use: the spider's radii",
+    "p-6": "The spider decides where its next radius goes. The shelf's gap ring lights every gap that is nearly the widest, so alone it points between them and webs bundle. Here the chooser hears the gap ring's columns and picks one; the spider's stop rule stays the hand one, so only \"where\" is tested (10 webs per row, frames 500–509).",
+    "h2-5": "Why a chooser needs inhibition",
+    "p-7": "A ring of the old points learns smooth maps of what it hears. With two equal options, the smooth answer is to light both a little, and the arrow then points between them, at nothing: the spider's bundled webs. To choose, the ring must be unstable at the tie and fall to one side, then stay. The classic shape is local self-excitation plus broad inhibition: each lit column feeds itself and, through the pool, quietens every other. The first lit column wins.",
+    "p-8": "One detail mattered more than the rest: in round 1 the inhibitory points heard the old points' values, and a quiet old point sits at −1, so the losers made the inhibition",
+    "h2-6": "What is next"
+  }
+}

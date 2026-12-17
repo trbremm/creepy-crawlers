@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "site-bodygen",
+  "routes": [
+    {
+      "path": "bodygen/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Grow a body",
+      "blurb": "A fish whose body and brain grow from one description. Stretch it, mirror its joints, and let it try its own tail before it hunts.",
+      "card": "style/cards/bodygen.svg",
+      "question": "What must a brain be told about the body it wakes up in?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "runtime.js",
+    "grow.js",
+    "brain.js",
+    "draw.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "pieces": "12",
+    "plen": "0.25",
+    "fin": "3",
+    "head": "0.5"
+  },
+  "fields": {
+    "title": "Grow a body · Creepy crawlers",
+    "p": "Creature · simulated · grown from a description",
+    "h1": "Grow a body",
+    "p-2": "The fish below was never drawn or coded by hand. Its body and its brain both grow from one description: how many pieces, how long, where the eyes sit. Change the description and both change together. Then decide how the brain learns what its own tail does.",
+    "label": "Body",
+    "button": "fish, alive",
+    "button-2": "pillbug, plan only",
+    "label-2": "Pieces",
+    "label-3": "Piece length",
+    "label-4": "Tail fin",
+    "label-5": "Head",
+    "label-6": "Joints",
+    "button-3": "as described",
+    "button-4": "built mirrored",
+    "label-7": "The brain's steering strength",
+    "button-5": "typed on the card",
+    "button-6": "rule from the shape",
+    "button-7": "tried at birth",
+    "label-8": "Speed",
+    "button-8": "slow",
+    "button-9": "real time",
+    "button-10": "fast",
+    "button-11": "Pause",
+    "p-3": "Try this first: build the joints",
+    "summary": "What the comparison found",
+    "p-4": "Results are being computed.",
+    "summary-2": "How it works",
+    "p-5": "A",
+    "p-6": "The dots mark the ports: blue where a sense sits, red where a muscle pulls. A port is typed by what it carries (a ring, a pair, an arrow), how many elements, and their range. A brain built for another count is refused before it runs.",
+    "p-7": "Code:"
+  }
+}

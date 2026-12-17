@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt",
+  "routes": [
+    {
+      "path": "frankenbolt/",
+      "level": "creatures",
+      "rank": "feature",
+      "title": "Frankenbolt",
+      "blurb": "Change the beacon’s rhythm. Watch a rolling ball grow two cells and tuck them away again.",
+      "card": "style/cards/frankenbolt.svg",
+      "question": "Can a ball refold its clock without missing a step?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "parts.js",
+    "live.js",
+    "view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Frankenbolt · A growing clock",
+    "h1": "Frankenbolt",
+    "button": "Pause",
+    "button-2": "Step",
+    "button-3": "Replay 8 → 12 → 8",
+    "option": "Slow",
+    "option-2": "Normal",
+    "option-3": "Fast",
+    "h2": "Set the next interval",
+    "button-4": "Auto",
+    "button-5": "8",
+    "button-6": "12",
+    "button-7": "16",
+    "button-8": "Skip one",
+    "button-9": "Restart one tick late",
+    "summary": "How to follow the pulse",
+    "p": "Frankenbolt pushes when a positive pulse reaches the detector at the top left. It starts on A. The beacon flashes independently. A cross marks a disagreement. A single skipped beat usually leaves the ring alone.",
+    "p-2": "Three slashes mark the seam that changes + to − and back. Two matching gaps after a surprise can reshape the loop. Watch at tick 101. The pulse stays on D while the arrows reverse and the seam moves above it. Step to 108 to see the next push.",
+    "p-3": "Auto starts with eight ticks, slows after tick 24 and speeds up after 84. Manual intervals take effect from the last scheduled flash, or next tick if overdue. Replay starts a new animal.",
+    "p-4": "Restart one tick late shifts the first three flashes to 1, 9 and 17. The normal schedule resumes at 24. At tick 49 the pulse is on A, so the handwritten fold rule gives D the detector and keeps the pulse on A. Watch them meet the next flash at 60. The ball chooses its push before it reads the flash.",
+    "summary-2": "Did Lumen remember the light?",
+    "p-5": "Lumen's map needs light and vertical acceleration together. The original flat simulation left out that second reading. The map stayed empty through six rooms. With a level floor and a reading for up, Lumen stored 1,080 pairs. Uneven ground gave the same count.",
+    "p-6": "On recorded terrain inputs, clearing the map changed 536 of 540 motor commands. Did that help Lumen escape? In four corner starts the powered ball got out twice. A ball with its motor off also got out twice. Gravity could do the job.",
+    "p-7": "In another eight corners, forgetting resistance faster left coverage unchanged and increased time stuck.",
+    "summary-3": "Lumen and the corner",
+    "p-8": "In a separate rolling simulation, twelve directions remember a push that barely moved the ball. That memory briefly bends the next roll away from the obstruction.",
+    "p-9": "Across eight corner starts, Lumen spent about 0.4 seconds stalled per run. Its parent spent about 0.8 seconds stalled but visited more places. In open space they tied on stalls. This is an early result. The clock above runs a different experiment."
+  }
+}

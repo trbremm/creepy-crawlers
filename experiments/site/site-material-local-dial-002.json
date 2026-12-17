@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-material-local-dial-002",
+  "routes": [
+    {
+      "path": "material-local/dial-002.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "When can a question be skipped?"
+    }
+  ],
+  "scripts": [
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "cap": "800"
+  },
+  "fields": {
+    "title": "When can a question be skipped?",
+    "p": "Ouroboros III · Local experiment",
+    "h1": "When can a question be skipped?",
+    "p-2": "One of two familiar patterns returns. Turn up the cost of a mistake and watch the creature decide how much of its memory to consult.",
+    "button": "Run",
+    "button-2": "Step",
+    "button-3": "Retry round",
+    "button-4": "Reset",
+    "h2": "Energy profile",
+    "label": "Next round limit",
+    "h2-2": "Change the world",
+    "label-2": "Price of a reading",
+    "option": "200",
+    "option-2": "450",
+    "option-3": "700",
+    "option-4": "950",
+    "option-5": "1200",
+    "label-3": "Cost of a mistake",
+    "option-6": "500",
+    "option-7": "1000",
+    "option-8": "2000",
+    "label-4": "Free corrections",
+    "option-9": "After three jobs",
+    "option-10": "After each job",
+    "p-3": "Press",
+    "h2-3": "Last round",
+    "summary": "How the meter works",
+    "p-4": "The dial caps simulated work, including a paid reading. Each job earns 500 and mistake penalties come out of the return. Rest skips all three jobs. Unused allowance expires.",
+    "p-5": "The host sets aside enough for the worst case. The host keeps the original allowance of 16 for a decision. Reading the prepared rule costs one unit. Each column it checks costs four more. A rule can stop early when every remaining possibility gives the same choice. The creature compares two old patterns at places 1, 2 and 3. It can ask at any place, including 0. Dark beads mean one. With immediate corrections, the first disagreement can settle the rest. The rule pools those past encounters. With delayed corrections it keeps separate estimates for one, two or three disagreements.",
+    "p-6": "Totals include the rounds on this trail. Retry replaces its last round. Reset clears the trail and keeps your controls. The price, penalty and timing controls change the next round."
+  }
+}

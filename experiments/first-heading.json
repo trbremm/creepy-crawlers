@@ -1,0 +1,67 @@
+{
+  "title": "Where does a newborn want to go?",
+  "question": "Can the same body start in a different direction?",
+  "mechanism": "The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain's readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).\n\nS can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.\n\nHow strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn's heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.",
+  "try": "Click a spring to reverse its arrow, or turn the dial. Balance the springs and see whether the body still wants to move.",
+  "observe": "The long arrow shows the direction a newborn would take. Its springs stay in place.",
+  "prediction": "Reversing the direction in which springs are read should turn the arrow without moving the points.",
+  "control": "Balance the arrows on cloud 1. The original prediction was scattered departures. Instead the command fell below the movement threshold.",
+  "procedure": "Choose cloud 1 and read by number. Record its heading, then balance the arrows. Restore the original reading. Run node docs/frankenbolt/heading-check.cjs to compare the browser law with the Python reference.",
+  "limits": "This is a calculation for a still body. The roll control uses a simplified history with ring memory disconnected. It does not drive hardware.",
+  "status": "comparison",
+  "version": 1,
+  "id": "first-heading",
+  "phase": "ship",
+  "instrument": "heading",
+  "initial": {
+    "dial": 90,
+    "move": 0,
+    "secs": 4,
+    "after": 0
+  },
+  "sources": [
+    "log/2026-12-16/2128-a-newborn-s-heading-is-the-sum-of-its-numbered.md",
+    "mendel/heading.py",
+    "frankenbolt-heading/fresh.json",
+    "frankenbolt-heading/README.md",
+    "frankenbolt-births/README.md",
+    "docs/frankenbolt/heading-check.cjs"
+  ],
+  "related": [
+    "slow-link"
+  ],
+  "parts": [
+    "Spring cloud",
+    "Directed readout",
+    "Arrow network",
+    "Fading trace"
+  ],
+  "claims": [
+    [
+      "Input heading = direction of Σ a (with the ring contact)",
+      "within 0.00004°",
+      "20 bodies × 20 births"
+    ],
+    [
+      "Command heading, part included",
+      "within 0.00001°",
+      "same"
+    ],
+    [
+      "Heading while rolling and fading back (exact form)",
+      "within 0.00001°",
+      "3 clouds × 8 directions"
+    ],
+    [
+      "Written heading, decided before birth",
+      "12 of 12 within 0.00003°",
+      "12 bodies × 50 fresh births"
+    ],
+    [
+      "Balanced bodies scatter (predicted)",
+      "no: 2 of 3 never moved",
+      "3 bodies × 50 births"
+    ]
+  ],
+  "source_revision": "c1da37ff5e92fb0e43663fd47522d0f878086cde"
+}

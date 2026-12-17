@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "site-tentacle-capsule-shear",
+  "routes": [
+    {
+      "path": "tentacle/capsule-shear.html",
+      "rank": "sub",
+      "parent": "tentacle/",
+      "title": "Capsule shear"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "./capsule-shear-view.mjs",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "platen-x": "8",
+    "platen-y": "5"
+  },
+  "fields": {
+    "title": "Volume-preserving capsule shear",
+    "h1": "Volume-preserving capsule shear",
+    "p": "Move the paddles to push the distal end sideways. The bands are material cross-sections of the same capsule. The band at the clamp stays fixed.",
+    "label": "X paddle (mm)",
+    "label-2": "Y paddle (mm)",
+    "button": "Hold for 24 ticks",
+    "button-2": "Wait 40 ticks",
+    "button-3": "Release both paddles",
+    "p-2": "Each cross-section slides within its plane. Its area and axial position stay fixed, so the entire capsule keeps its volume. Each step solves paddle contact at equilibrium around the displaced rest shape. Wait keeps the paddles where they are. Release both before waiting to see what persists."
+  }
+}

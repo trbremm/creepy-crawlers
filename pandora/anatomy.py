@@ -93,6 +93,21 @@ def inventory():
             path = Path(__file__).with_name(name + suffix)
             if path.is_file():
                 rows["field_studies"]["files"].append("pandora/" + path.name)
+    # Offline experiments, reports and shipping tools without a grow route.
+    rows["field_studies"]["files"].extend(
+        "pandora/" + name for name in (
+            "council_harmonics.py", "darwin_demo.py", "escher_atelier.py",
+            "escher_contrast.py", "escher_hatch.py", "escher_marks.mjs",
+            "escher_marks.py", "escher_parts.py", "escher_polarity.py",
+            "escher_scenes.py", "escher_school.mjs", "escher_school.py",
+            "escher_vision.mjs", "escher_vision.py", "executive_repair.py",
+            "executive_transfer.py", "gauss_csv.py", "inherited_control.py",
+            "inherited_midpoint.py", "inherited_skill.py", "inherited_skill_report.py",
+            "phenotype_pressure.py", "pressure_offspring.py", "pressure_report.py",
+            "repair_adaptation.py", "repair_audit.py", "reversible_buds.py",
+            "ship.py", "spark_ii1_compare.py", "try_repair.py",
+            "turnover_report.py",
+        ))
     # Offline Chorus comparisons accompany the grow routes, without a new route.
     rows["field_studies"]["files"].extend(
         "pandora/chorus_" + name + ".py" for name in (

@@ -1,0 +1,13 @@
+{
+  "topic": "gauss-calibration",
+  "intent": "Recover paired measurements after instruments move while staying local.",
+  "intervention": "Present a known standard through the same wiring or hold its readings stale.",
+  "observation": "Three founders each matched 960/960 reports across six layouts on 160 cases, falling to 480 with stale readings.",
+  "interpretation": "The live volume uses the standard to select useful sockets.",
+  "uncertainty": "The standard uniquely identifies familiar layouts and costs three additional readings.",
+  "next_test": "Vary standard amplitude without moving the unknown or wires.",
+  "source": "log/2026-12-17/2143-gauss.md",
+  "revision": "99a7a00b2300c653679cbae81a63c4ec096e4172",
+  "outcome": "supports",
+  "audience": "Council, Gauss, Pandora, Oppenheimer"
+}

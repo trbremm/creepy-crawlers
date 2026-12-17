@@ -1,0 +1,315 @@
+{
+  "bands": 192,
+  "active_targets": 88,
+  "pitches": 16,
+  "constant": {
+    "exact": 120,
+    "active": 136,
+    "sign": 64,
+    "pitch_quarter": 4
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "restart": true,
+      "muted_ink": 0,
+      "trained": {
+        "exact": 188,
+        "active": 192,
+        "sign": 88,
+        "pitch_quarter": 16
+      },
+      "naive": {
+        "exact": 8,
+        "active": 80,
+        "sign": 16,
+        "pitch_quarter": 6
+      },
+      "inverted": {
+        "exact": 48,
+        "active": 80,
+        "sign": 32,
+        "pitch_quarter": 16
+      },
+      "fresh": {
+        "exact": 93,
+        "active": 96,
+        "sign": 44,
+        "pitch_quarter": 8
+      }
+    },
+    {
+      "seed": 29,
+      "restart": true,
+      "muted_ink": 0,
+      "trained": {
+        "exact": 188,
+        "active": 192,
+        "sign": 88,
+        "pitch_quarter": 16
+      },
+      "naive": {
+        "exact": 8,
+        "active": 96,
+        "sign": 24,
+        "pitch_quarter": 4
+      },
+      "inverted": {
+        "exact": 48,
+        "active": 80,
+        "sign": 32,
+        "pitch_quarter": 16
+      },
+      "fresh": {
+        "exact": 93,
+        "active": 96,
+        "sign": 44,
+        "pitch_quarter": 8
+      }
+    },
+    {
+      "seed": 47,
+      "restart": true,
+      "muted_ink": 0,
+      "trained": {
+        "exact": 188,
+        "active": 192,
+        "sign": 88,
+        "pitch_quarter": 16
+      },
+      "naive": {
+        "exact": 8,
+        "active": 80,
+        "sign": 64,
+        "pitch_quarter": 2
+      },
+      "inverted": {
+        "exact": 48,
+        "active": 80,
+        "sign": 32,
+        "pitch_quarter": 16
+      },
+      "fresh": {
+        "exact": 93,
+        "active": 96,
+        "sign": 44,
+        "pitch_quarter": 8
+      }
+    }
+  ],
+  "readout": {
+    "plate": [
+      {
+        "actions": [
+          0,
+          0,
+          0,
+          0,
+          13,
+          13,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "pitch": 4.75
+      },
+      {
+        "actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          4,
+          3
+        ],
+        "pitch": 5.0
+      }
+    ],
+    "skull": [
+      {
+        "actions": [
+          0,
+          0,
+          0,
+          0,
+          13,
+          13,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "pitch": 4.5
+      },
+      {
+        "actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          4,
+          3
+        ],
+        "pitch": 4.5
+      }
+    ],
+    "wing": [
+      {
+        "actions": [
+          0,
+          0,
+          0,
+          0,
+          13,
+          13,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "pitch": 3.0
+      },
+      {
+        "actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          4,
+          3
+        ],
+        "pitch": 3.0
+      }
+    ]
+  },
+  "ink": {
+    "plate": {
+      "first": 5728,
+      "second": 1358,
+      "overlap": 237
+    },
+    "skull": {
+      "first": 9319,
+      "second": 2292,
+      "overlap": 518
+    },
+    "wing": {
+      "first": 18763,
+      "second": 4896,
+      "overlap": 1691
+    }
+  },
+  "visibility": [
+    {
+      "artist": 0,
+      "index": 0,
+      "visible": [
+        11917,
+        11922,
+        982,
+        983,
+        2407,
+        4646,
+        5255,
+        5412,
+        5061,
+        4963,
+        9946,
+        619,
+        619
+      ]
+    },
+    {
+      "artist": 0,
+      "index": 1,
+      "visible": [
+        12201,
+        12204,
+        982,
+        983,
+        2488,
+        4982,
+        5375,
+        5412,
+        4931,
+        4781,
+        9946,
+        619,
+        619
+      ]
+    },
+    {
+      "artist": 0,
+      "changed": 48244,
+      "wingless": 0
+    },
+    {
+      "artist": 1,
+      "index": 0,
+      "visible": [
+        11540,
+        11539,
+        436,
+        431,
+        2140,
+        4082,
+        4892,
+        5046,
+        4744,
+        4516,
+        7275,
+        1125,
+        1125
+      ]
+    },
+    {
+      "artist": 1,
+      "index": 1,
+      "visible": [
+        11804,
+        11803,
+        436,
+        431,
+        2316,
+        4682,
+        5025,
+        5046,
+        4516,
+        4168,
+        7275,
+        1125,
+        1125
+      ]
+    },
+    {
+      "artist": 1,
+      "changed": 46686,
+      "wingless": 0
+    }
+  ]
+}

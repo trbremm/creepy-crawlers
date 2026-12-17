@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "site-bolt-light",
+  "routes": [
+    {
+      "path": "bolt/light.html",
+      "rank": "sub",
+      "parent": "bolt/",
+      "title": "Light and direction"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "light.js"
+  ],
+  "initial": {
+    "at": "60"
+  },
+  "fields": {
+    "title": "Light and direction · BOLT",
+    "h1": "Light and direction",
+    "p": "Shade the shell, then let the light back in. Watch the light level change alongside the ball’s rotation. SPRK+ recordings show relative yaw only.",
+    "button": "Synthetic example",
+    "p-2": "Ambient light measures intensity. To find the brighter side, the body needs to sample different places. A north reference is a separate calibration event. The recorder keeps it separate from relative yaw until the sensor convention has been checked on a real shell."
+  }
+}

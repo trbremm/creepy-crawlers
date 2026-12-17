@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-compiled",
+  "routes": [
+    {
+      "path": "frankenbolt/compiled.html",
+      "rank": "sub",
+      "parent": "frankenbolt/",
+      "title": "Listening Frankenbolt"
+    }
+  ],
+  "scripts": [
+    "../style/site.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Frankenbolt · The listening clock",
+    "h1": "Frankenbolt",
+    "button": "Pause",
+    "button-2": "Step",
+    "button-3": "Replay 8 → 12 → 8",
+    "option": "Slow",
+    "option-2": "Normal",
+    "option-3": "Fast",
+    "h2": "Talk to Frankenbolt",
+    "button-4": "Stop",
+    "button-5": "Here",
+    "button-6": "Again",
+    "button-7": "Me",
+    "p": "Send",
+    "h2-2": "Set the next interval",
+    "button-8": "Auto",
+    "button-9": "8",
+    "button-10": "12",
+    "button-11": "16",
+    "button-12": "Skip one",
+    "button-13": "Restart one tick late",
+    "summary": "How to follow the pulse",
+    "p-2": "With the brake off, Frankenbolt pushes when a positive pulse reaches the detector at the top left. It starts on A. The beacon flashes independently. A cross marks a disagreement. A single skipped beat usually leaves the ring alone.",
+    "p-3": "Three slashes mark the seam that changes + to − and back. Two matching gaps after a surprise can reshape the loop. Watch at tick 101. The pulse stays on D while the arrows reverse and the seam moves above it. Step to 108 to see the next push.",
+    "p-4": "Auto starts with eight ticks, slows after tick 24 and speeds up after 84. Manual intervals take effect from the last scheduled flash, or next tick if overdue. Replay starts a new animal.",
+    "p-5": "Restart one tick late shifts the first three flashes to 1, 9 and 17. The normal schedule resumes at 24. At tick 49 the pulse is on A, so the handwritten fold rule gives D the detector and keeps the pulse on A. Watch them meet the next flash at 60. The ball chooses its push before it reads the flash.",
+    "p-6": "A hollow circle marks a blocked push. The score counts predictions even while parked. Each button sends the first four knocks of a five-knock phrase. The ear grew from incomplete examples. A paused command advances one tick. Replay clears the two memory bits.",
+    "p-7": "DrFrankenstein v3 · listening genome · af1f61b67bb2"
+  }
+}

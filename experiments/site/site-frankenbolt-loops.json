@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-loops",
+  "routes": [
+    {
+      "path": "frankenbolt/loops.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Who gets trusted?",
+      "blurb": "Change how a table rings. Watch the ear grow a second loop and switch back when the old rhythm returns.",
+      "card": "style/cards/frankenbolt-loops.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "vibration.js",
+    "trust.js",
+    "loops.js",
+    "capture.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "freq": "15"
+  },
+  "fields": {
+    "title": "Who gets trusted? · Frankenbolt",
+    "h1": "Who gets trusted?",
+    "button": "Use phone motion",
+    "button-2": "Cancel",
+    "button-3": "Earlier",
+    "button-4": "Next knock",
+    "h2": "Change the table",
+    "p": "Four knocks teach the ear an 8 Hz table. Change the next two, then watch it return to the original table.",
+    "label": "Middle frequency",
+    "button-5": "Replay",
+    "button-6": "Double taps off",
+    "p-2": "Try 8 Hz and double just the fifth tap. Then double both. Can the ear tell what changed?",
+    "h2-2": "Try your table",
+    "p-3": "Lay the phone flat. Start motion, allow access, then leave it still. When prompted, tap the",
+    "p-4": "The first second measures stillness. Tap four times while teaching. Try changing where you tap for the next four. The loops keep learning throughout. Try a different tapping spot during the test.",
+    "p-5": "Motion only, no microphone or uploads. Requires a secure page and a browser with motion access.",
+    "button-7": "Save CSV",
+    "button-8": "Forget trace",
+    "label-2": "Open a recording",
+    "summary": "CSV from another sensor app",
+    "p-6": "Use at least ten seconds of time in seconds and three acceleration axes in m/s², in that order. A header and extra columns are fine. Use decimal points and commas, tabs or semicolons between columns. Include gravity and follow the timing above.",
+    "summary-2": "What does a ring mean?",
+    "p-7": "Each bead delays the measured motion by one sample. A minus sign reverses it. Some of the signal goes around again. The percentages show how much say each loop has in the next prediction.",
+    "p-8": "The traces show the impact and the next 35 samples. The score excludes the first sample. One tap can give a loop 100% of the vote even if its predictions are poor.",
+    "p-9": "The simulation also keeps the old ear for two knocks. It checks whether both tails surprised that ear. This alarm is calibrated on simulations alone."
+  }
+}

@@ -3,7 +3,7 @@
 Served from this `docs/` folder: Settings → Pages → Deploy from a branch → `main` / `/docs`.
 
 - **Start with [style/SITE.md](style/SITE.md)**: the one guide for how a page looks, reads and stays healthy (levels, voice, shared shell, templates, registry, CI check).
-- `index.html`: the landing page. A living drawing of the idea (`style/hero.js`), then one button per page in five levels (creatures, parts, inside a volume, method, side paths). The buttons are generated from `pages.json` by `python tools/site.py build`; edit the registry, not the cards.
+- `index.html`: the landing page. A living drawing of the idea (`style/hero.js`), then one button per page in five levels (creatures, parts, inside a volume, method, side paths). The buttons are generated from `pages.json` by `python tools/site.py build`; edit the [page genomes](../argiope/README.md) and run `python -m pandora ship build` from the repository root.
 - `pages.json`: the registry of every page (level, rank, blurb, schematic in `style/cards/`). `style/pages.js` is generated from it for the top bar.
 - `method/index.html`: the method, briefly (moved off the landing page 2026-12-08).
 - `timeline/index.html` shows seven interactive Journal illustrations. Edit stops in `timeline/cave.js` and drawings in `timeline/paint.js`.
@@ -16,6 +16,14 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 - `pillbug/`: the pillbug toy (code and plan in `pillbug/`).
 - `godot-fly/`: the planar Godot demo and its Web release bundle. See [the export instructions](../volumes/GODOT.md#export-to-web).
 - Other pages: `tentacle/`, `tm/` (the Turing machines), `catalog/` (the parts shelves: `index.html` draws every trained part from its learned points, read from the runs by `python docs/catalog/build.py` into `shelf_points.js`; `table.html` is the older periodic table, kept as history with the reactions), `lab/`, `bestiary/` (one schematic per working composition of parts), and `volume/`: `index.html` the volume viewer (point-cloud loops: points and one distance curve, no wires), `seams.html`, and two history pages, `lattice.html` (early wired-lattice memory volumes) and `passes.html` (clustering passes). `ribbon.html` only redirects to the viewer.
+
+## Research through Argiope
+
+Start with the [experiment genome](../argiope/README.md). Run
+`python -m pandora ship build` to validate and render the library, play areas,
+labs and existing site navigation together. Edit the source genomes in
+`experiments/`. Generated HTML carries a notice. The rest of the site keeps
+its existing build paths.
 
 ## Rules for every page (owner, 2026-12-08)
 

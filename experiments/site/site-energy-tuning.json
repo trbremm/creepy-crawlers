@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "site-energy-tuning",
+  "routes": [
+    {
+      "path": "energy/tuning.html",
+      "rank": "sub",
+      "parent": "energy/",
+      "title": "How a volume bends · Creepy Crawlers"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "tuning-data.js",
+    "tuning.js",
+    "receiver-data.js",
+    "receiver.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "drive": "15",
+    "leak": "0",
+    "yield": "0"
+  },
+  "fields": {
+    "title": "How a volume bends · Creepy Crawlers",
+    "h1": "How a volume bends",
+    "h2": "Drive a patch of tissue",
+    "p": "Turn up the frequency. Watch the moving points fall behind the force, then follow the dot on the curve below. Click an interior point to move the force there.",
+    "label": "Drive",
+    "button": "Pause",
+    "button-2": "Original patch",
+    "p-2": "The graph shows in-phase response to the right and lag downward. Each point on the curve is a different frequency. The 48 modes come from the spring network of the first trained cloud. Motion is magnified and playback slowed at high frequencies.",
+    "p-3": "The live calculation uses small displacements near rest. It shows the elastic part of the experiment. No plastic changes are written here.",
+    "h2-2": "Lab · two memories and a question",
+    "p-4": "Write a horizontal cue, wait several seconds, then add a vertical cue. Ask whether a new horizontal arrow matches the first. Can one reader recover all three answers?",
+    "p-5": "Means over three clouds, each with 96 balanced cases. Chance is 50% per column. The fading links were better at naming the older cue. Bending kept a useful comparison inside the cells. Much of it disappeared at the output.",
+    "h2-3": "Which reader can see it?",
+    "p-6": "After 100 ms the reader trained on both cues got 93% of comparisons right. A reader trained on resting shape got 51%. After 1.5 seconds their scores were 64% and 93%. The same cells supplied both readers at each instant.",
+    "h2-4": "Can a second volume feel the first?",
+    "p-7": "Try mixing the signals from neighbouring points. Each adjustment runs a second spring volume on 32 saved shapes and questions from the first cloud. The frequency control above belongs to the separate elastic experiment.",
+    "label-2": "Neighbour mixing",
+    "label-3": "Contact saturation",
+    "option": "Off",
+    "option-2": "Moderate",
+    "option-3": "Strong",
+    "label-4": "Plastic response",
+    "p-8": "Each delay has eight cases, from 100 to 1,500 ms. The receiver never sees these times. Plastic response varies the fraction of the allowed rest shift written within each trial. Every question starts fresh."
+  }
+}

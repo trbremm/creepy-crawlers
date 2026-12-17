@@ -1,0 +1,13 @@
+{
+  "topic": "highlife-sensor-swaps",
+  "intent": "Revisit HighLife without supplying neighbour totals.",
+  "intervention": "Grow 32-site colonies from existing genomes. Feed nine binary ports separately. Infer interchangeable sensors from labelled pairs during offline training.",
+  "observation": "Five fresh splits and three colonies gave 835 errors in 1920 held-out decisions without swaps and one with them. Swaps supplied 638 of 640 withheld labels. Selected colony 11 on the development split replayed all 512 patterns and 200 exact ticks. Removing cross-group links cost 170 patterns.",
+  "interpretation": "The training procedure discovers which swaps preserve the label. The frozen colony runs without a count, teacher or answer table.",
+  "uncertainty": "HighLife only. Two unseen labels outside swap coverage across five fresh splits. The runtime resets per patch.",
+  "next_test": "Try a rare directional exception and check whether inferred swaps silently label it incorrectly.",
+  "source": "log/2026-12-17/2113-can-highlife-infer-which-sensors-can-trade.md",
+  "revision": "7169d72ca5fabad8332baedae3981362202872dc",
+  "outcome": "supports",
+  "audience": "Playground, cellular automata and sensor schools"
+}

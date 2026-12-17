@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "site-biped-third-lift",
+  "routes": [
+    {
+      "path": "biped/third-lift.html",
+      "rank": "sub",
+      "parent": "biped/",
+      "title": "The third lift"
+    }
+  ],
+  "scripts": [
+    "../style/pyro.js",
+    "../style/site.js",
+    "third-lift-data.js",
+    "palm-replay.js"
+  ],
+  "initial": {
+    "range": "440"
+  },
+  "fields": {
+    "title": "The third lift",
+    "h1": "The third lift",
+    "p": "Same simulated body, no reset. Watch the right knee as the left hand prepares to rise again. The moving arm is rust red.",
+    "option": "6741 · 3° · Recovery",
+    "option-2": "6741 · 4° · Fall",
+    "option-3": "6743 · 3° · Hand stays down",
+    "option-4": "6747 · 3° · High lift, fall",
+    "button": "Play at half speed",
+    "button-2": "Second lift",
+    "button-3": "First support loss",
+    "button-4": "Third lift",
+    "p-2": "In 6747 the palm rose 124 mm during a fall. The successful lift in 6741 reached only 62 mm. Height alone would pick the wrong movement.",
+    "p-3": "The two-lift control passed all six starts. Adding the third lift passed two of six at 3° and none at 4°. The timer and joint servo supplied the movements. These trials test support, not forward travel."
+  }
+}

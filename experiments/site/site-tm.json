@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "site-tm",
+  "routes": [
+    {
+      "path": "tm/",
+      "level": "parts",
+      "rank": "card",
+      "title": "An imprecise Turing machine",
+      "blurb": "A binary counter run by trained volumes along a tape, checked step by step.",
+      "card": "style/cards/tm.svg",
+      "question": "Can trained volumes run a Turing machine?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "weights.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "speed": "12",
+    "noise": "0"
+  },
+  "fields": {
+    "title": "An imprecise Turing machine",
+    "h1": "An imprecise Turing machine",
+    "p": "A binary counter, run by trained volumes of points laid out along the tape: each cell has 16 points per volume above it, and the same small rule runs at every cell. Nothing is rounded: each cell carries probabilities, not bits. The page runs the real trained weights in your browser and checks every step against the exact machine. There are two machines to pick from:",
+    "p-2": "Each channel keeps its own material between machine steps. Start again clears the whole machine. The exact counter below still checks each step independently.",
+    "label": "Machine",
+    "button": "Pause",
+    "button-2": "One step",
+    "button-3": "Start again",
+    "label-2": "Bits",
+    "option": "4",
+    "option-2": "6",
+    "option-3": "8",
+    "option-4": "12",
+    "label-3": "Speed",
+    "label-4": "Noise in the neurons",
+    "h2": "The machine",
+    "p-3": "Symbols 0, 1 and blank; the head is in state C (carry), R (return) or H (halted). The tape starts as blank, zeros, blank, with the head on the lowest bit. It counts 1, 2, 3, ... and halts when the carry runs off the top: after 57 steps at 4 bits, 247 at 6, 1,013 at 8 and 16,369 at 12.",
+    "h2-2": "A counter that searches",
+    "p-4": "The carry head crosses ones and turns at the first zero. Give it a scratch tape where zero means “worth visiting”. In scan order, hall, alcove, dock and window become",
+    "p-5": "In a separate noiseless probe, the trained ribbon pair found the first zero or reported no match on 42 of 42 test strips. With writes blocked it succeeded on only 4. We supplied the order and the tags. The head learned its moves in the counter school.",
+    "h2-3": "What the claims rest on",
+    "p-6": "The lamp on this page shows the largest \"halted\" probability on the tape; the OR tree part is not run here. Code:"
+  }
+}

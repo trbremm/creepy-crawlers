@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "site-material-local-dial-001",
+  "routes": [
+    {
+      "path": "material-local/dial-001.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "How much thought can one round afford?"
+    }
+  ],
+  "scripts": [
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "cap": "800"
+  },
+  "fields": {
+    "title": "How much thought can one round afford?",
+    "p": "Ouroboros III · Local experiment",
+    "h1": "How much thought can one round afford?",
+    "p-2": "Two patterns have appeared before. One returns. Give the creature enough energy to ask a question, or see how far it gets on memory alone.",
+    "button": "Run",
+    "button-2": "Step",
+    "button-3": "Retry round",
+    "button-4": "Reset",
+    "h2": "Energy profile",
+    "label": "Next round limit",
+    "h2-2": "Change the world",
+    "label-2": "Price of a reading",
+    "option": "200",
+    "option-2": "450",
+    "option-3": "700",
+    "option-4": "950",
+    "option-5": "1200",
+    "label-3": "Free corrections",
+    "option-6": "After three jobs",
+    "option-7": "After each job",
+    "p-3": "Try",
+    "h2-3": "Last round",
+    "summary": "How the meter works",
+    "p-4": "The dial caps simulated work, including a paid reading. Each job earns 500 and each mistake costs 1,000 outside the cap. Rest skips all three jobs. Unused allowance expires.",
+    "p-5": "The host sets aside enough for the worst case. The inherited rule costs 16 to consult and may decline a reading. The creature compares two old patterns at places 1, 2 and 3. It can ask at any place, including 0. Dark beads mean one.",
+    "p-6": "Totals include the rounds on this trail. Retry replaces its last round. Reset clears the trail and keeps your controls. The price and timing controls change the next round."
+  }
+}

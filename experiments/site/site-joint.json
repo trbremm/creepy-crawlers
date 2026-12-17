@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "site-joint",
+  "routes": [
+    {
+      "path": "joint/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "A sentence becomes a fish",
+      "blurb": "Two sentences, six genes, one card, one fish. See which of your words reach the animal and which fall out on the way.",
+      "card": "style/cards/joint.svg",
+      "question": "What survives when a description is handed from one reader to another?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../bodygen/runtime.js",
+    "../bodygen/grow.js",
+    "../bodygen/brain.js",
+    "../bodygen/draw.js",
+    "data.js",
+    "joint.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "A sentence becomes a fish · Creepy crawlers",
+    "p": "Creature · simulated · from a sentence",
+    "h1": "A sentence becomes a fish",
+    "p-2": "Pick two sentences. A small reader inside a language model turns them into six yes-or-no genes. A translator hands the genes to the compiler as a body card, and the card becomes this fish's brain. Watch what the fish does with what you asked, and what got lost on the way.",
+    "label": "What it wants",
+    "label-2": "Its nerves",
+    "label-3": "\"Away\" is built as",
+    "button": "a half turn",
+    "button-2": "nothing (wired straight)",
+    "button-3": "hunter eye cut",
+    "label-4": "Speed",
+    "button-4": "slow",
+    "button-5": "real time",
+    "button-6": "fast",
+    "button-7": "Pause",
+    "button-8": "New pond",
+    "p-3": "Try this first: ask for a fish that",
+    "p-4": "Then change only the nerves. The fish never changes, because the card has no place to write nerve spacing or signal strength. In the reader's own world those same genes decide whether the animal lives.",
+    "summary": "What the comparison found",
+    "summary-2": "How it works",
+    "p-5": "Two halves of the project each go from a description to a living animal. In one, small readers inside a frozen language model write a six-gene recipe that grows nerve tissue in a forager (",
+    "p-6": "Each gene pair \"toward or away\" becomes one need on the card. Each need gets its own copy of the fish's seeing head. \"Away\" is the same head with its steering reversed, a half turn, which is also how the forager's recipe does it. The two steerings are added. The bars on the right of the pond show each wish pulling.",
+    "p-7": "Code:"
+  }
+}

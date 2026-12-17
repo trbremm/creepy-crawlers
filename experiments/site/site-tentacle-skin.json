@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "site-tentacle-skin",
+  "routes": [
+    {
+      "path": "tentacle-skin/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "A skin for the tentacle",
+      "blurb": "Touch cells with their own spacing: one skin fits every arm size.",
+      "card": "style/cards/tentacle-skin.svg",
+      "question": "Can one skin fit every arm size?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "zt": "18"
+  },
+  "fields": {
+    "title": "A touch skin for the tentacle",
+    "h1": "A touch skin for the tentacle",
+    "p": "Until now the tentacle had one touch cell per muscle segment, so every arm size needed its own touch part. Here the skin is its own ribbon: touch cells every 2.5 cm, whatever the number of segments. Each skin cell writes an arrow (the field port) that says how close the touch is and on which side. Each muscle segment reads the skin's arrow at its own centre. The picture shows the real arrows of a trained skin for a round object pressed in where you choose.",
+    "label": "Touch place",
+    "button": "1.25 cm",
+    "button-2": "2.5 cm (trained)",
+    "button-3": "5 cm",
+    "button-4": "8",
+    "button-5": "12",
+    "button-6": "16",
+    "button-7": "24",
+    "p-2": "Spacing 2.5 cm sits among the trained spacings (2, 2.5 and 3.33 cm). At 1.25 and 5 cm the skin has never been trained: watch for small false arrows away from the touch. The picture shows skin 1, the one least hurt by a new spacing; skin 2 makes larger false arrows.",
+    "h2": "What it does on the arm",
+    "p-3": "The skin was joined, untouched, to the three fine-tuned bend cells of the field-port tentacle. Held, out of 300 test touches, for receivers 1 / 2 / 3. \"Skin\" is the mean of 3 trained skins; \"old senders\" is the mean of the 3 touch parts with one cell per segment.",
+    "h2-2": "What fails: a different spacing",
+    "p-4": "The skin was trained at three spacings, with its spacing as an input. Laid at 1.25 cm or 5 cm, it still puts the arrow's peak in the right place (within 10 cm on 92–95% of touches, the side right on 100%, as at 2.5 cm). But on the arm it does worse:",
+    "p-5": "Skins 1 / 2 / 3, each the mean over the 3 bend cells, port at once.",
+    "p-6": "At those spacings the skin writes small false touches along the rest of the arm, and the bend cells curl at them. Skin 1 is nearly unaffected at 1.25 cm; skin 2 loses half its holds. The seed picks the solution again. The fix is below.",
+    "h2-3": "Fixed: let the shape do the spreading",
+    "p-7": "The learned skin spread each touch with learned messages between neighbours. A message hop is 1.25 cm in one skin and 5 cm in another, so its trained \"10 cm\" came out wrong at new spacings. The",
+    "p-8": "Held, port at once, for bend cells 1 / 2 / 3, each the mean of 3 drum skins, 300 touches. Every skin stays within 4 points of its own 2.5 cm score at every spacing. With the port 0.4 s late the 24-segment arm holds 95 / 92 / 90%.",
+    "p-9": "The cost is more hand-written geometry: the spread is a fixed kernel, like the port slice. The learned skin had learned the same spread, but only for the spacings it saw.",
+    "h2-4": "Can a learned volume do the spreading?",
+    "p-10": "Partly. A learned spreading ribbon was trained to replace the hand-written kernel: 4 numbers per skin cell, links set by distance in metres, what each cell hears",
+    "p-11": "Inside its trained band, 2 of 3 learned skins do what the hand kernel does, and averaging is what makes that possible. The same ribbon with summed links fails. Outside the band it runs away, and one seed fails everywhere. The hand kernel works at every spacing and every seed, so it stays.",
+    "h2-5": "Tried and failed: turning the arrow by where along the segment",
+    "p-12": "To let each segment feel",
+    "h2-6": "How it is built",
+    "p-13": "3 skins × 3 bend cells, 300 touches per pair and setting. Code:"
+  }
+}

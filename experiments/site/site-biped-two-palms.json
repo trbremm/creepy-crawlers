@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "site-biped-two-palms",
+  "routes": [
+    {
+      "path": "biped/two-palms.html",
+      "rank": "sub",
+      "parent": "biped/",
+      "title": "Two hands in turn"
+    }
+  ],
+  "scripts": [
+    "../style/pyro.js",
+    "../style/site.js",
+    "two-palms-data.js",
+    "palm-replay.js"
+  ],
+  "initial": {
+    "range": "240"
+  },
+  "fields": {
+    "title": "Two hands in turn",
+    "h1": "Two hands in turn",
+    "p": "Simulated toddler · Moving arm in rust red · Joint landmarks viewed from the front",
+    "option": "Left first · 3°",
+    "option-2": "Right first · 3°",
+    "option-3": "Left first · 4° control",
+    "button": "Play at half speed",
+    "button-2": "First lift",
+    "button-3": "Knee check",
+    "button-4": "Second lift",
+    "p-2": "Seed 6711. The slider samples every 20 ms. The knee check shows an extra physics sample between frames. Across three starts and their mirror images, the 3° setting passed both supported lifts in 6 of 6 runs, the 4° setting in 2 of 6.",
+    "p-3": "A timed servo drives the two lifts without resetting the body. It reads joint angles and rates. It never sees the load bars."
+  }
+}

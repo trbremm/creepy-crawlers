@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "site-volume-tide",
+  "routes": [
+    {
+      "path": "volume/tide.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "The quiet tide pool",
+      "blurb": "Press a soft ring, alter the current and let the longest survivors breed.",
+      "card": "style/cards/volume-tide.svg",
+      "question": "What survives when movement costs energy?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "tide.js",
+    "tide_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "flow": "100"
+  },
+  "fields": {
+    "title": "The quiet tide pool · Creepy Crawlers",
+    "h1": "The quiet tide pool",
+    "button": "Pause",
+    "button-2": "Next generation",
+    "button-3": "Start over",
+    "h2": "Press the skin",
+    "p": "Tap a side of the drifting ring. Watch for a cell swelling with activity. A dark knot on the rim marks a muscle pulling inward.",
+    "label": "Current",
+    "h2-2": "Who gets to breed?",
+    "p-2": "Twenty rings each live twice, in rough and gentle water. You follow one living ring at a time, starting in rough water. The current slider affects everyone. A tap affects only the ring in view.",
+    "p-3": "The five with the longest average lives have offspring with small mutations. Use",
+    "h2-3": "Watch the threads",
+    "p-4": "Each cell starts with six neighbours. At ticks 24 and 48 it drops two, favouring neighbours active just before or alongside it. Ties go by lottery. The little strip below the ring shows all 24 cells in order around the skin.",
+    "p-5": "Activity, contractions and keeping connections all cost energy. Stretching or crushing the skin causes damage. The water carries the ring downstream even if it stays completely still.",
+    "p-6": "Leave the current at 100% and skip ahead sixteen generations. Can you still wake a cell with a tap?"
+  }
+}

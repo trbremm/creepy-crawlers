@@ -39,16 +39,11 @@ def rd(path):
         return f.read()
 
 
-def wr(path, text):
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(text)
-
-
 # ---------------------------------------------------------------- build
-def card(p, root=''):
+def card(p, root='', docs=DOCS):
     pic = ''
     if p.get('card'):
-        svg = rd(os.path.join(DOCS, p['card'])).strip()
+        svg = rd(os.path.join(docs, p['card'])).strip()
         svg = svg.replace(' xmlns="http://www.w3.org/2000/svg"', '', 1)
         pic = svg
     elif p.get('image'):
@@ -57,22 +52,23 @@ def card(p, root=''):
             % (html.escape(root + p['path']), pic, html.escape(p['title']), html.escape(p.get('blurb', ''))))
 
 
-def level_html(reg, lv):
+def level_html(reg, lv, docs=DOCS):
     items = [p for p in reg['pages'] if p.get('level') == lv['id'] and p['rank'] in ('feature', 'card', 'archive')]
     feats = [p for p in items if p['rank'] == 'feature']
     rest = [p for p in items if p['rank'] != 'feature']
     out = []
     if feats:
-        out.append('<div class="cc-cards feature">\n' + '\n'.join(card(p) for p in feats) + '\n</div>')
+        out.append('<div class="cc-cards feature">\n' + '\n'.join(card(p, docs=docs) for p in feats) + '\n</div>')
     if rest:
         cls = 'cc-cards small' if lv['id'] == 'archive' else 'cc-cards'
         out.append('<div class="%s"%s>\n' % (cls, ' style="margin-top:16px"' if feats else '')
-                   + '\n'.join(card(p) for p in rest) + '\n</div>')
+                   + '\n'.join(card(p, docs=docs) for p in rest) + '\n</div>')
     return '\n'.join(out)
 
 
-def built_landing(reg):
-    text = rd(LANDING)
+def built_landing(reg, text=None, docs=DOCS):
+    if text is None:
+        text = rd(LANDING)
     for lv in reg['levels']:
         if lv.get('landing') is False:
             continue
@@ -80,7 +76,7 @@ def built_landing(reg):
         i, j = text.find(a), text.find(b)
         if i < 0 or j < 0:
             raise SystemExit('index.html lacks the markers %s ... %s' % (a, b))
-        text = text[:i + len(a)] + '\n' + level_html(reg, lv) + '\n' + text[j:]
+        text = text[:i + len(a)] + '\n' + level_html(reg, lv, docs) + '\n' + text[j:]
     return text
 
 
@@ -92,10 +88,18 @@ def built_pages_js(reg):
             'window.CC_PAGES = ' + json.dumps(slim, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
+def delivery(check):
+    sys.path.insert(0, os.path.dirname(DOCS))
+    from pandora.ship import ship
+    try:
+        ship(check=check)
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f'Argiope: {exc}') from exc
+
+
 def build():
+    delivery(False)
     reg = load()
-    wr(LANDING, built_landing(reg))
-    wr(PAGES_JS, built_pages_js(reg))
     print('built index.html and style/pages.js from pages.json (%d pages)' % len(reg['pages']))
 
 
@@ -128,6 +132,7 @@ def target(rel_from, link):
 
 
 def check():
+    delivery(True)
     errs, warns = [], []
     reg = load()
     seen = {}

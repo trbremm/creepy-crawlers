@@ -20,6 +20,11 @@ questions asked of evidence. No agents, models or network calls are started.
 
 Try the [hidden fault experiment](https://github.com/trbremm/creepy-crawlers/blob/8e4b43ed/oppenheimer/faults/README.md) to check when an earlier diagnosis fails.
 
+## Track Council dependence
+
+Run `python -m oppenheimer dependence` for the latest [Council GPT ledger](DEPENDENCE.md).
+It reports explicit research assistance separately from runtime model use.
+
 ## Leave a finding for someone else
 
 1. Commit the source log. Copy a [sample](memory/handoff-recovery-a822c0ab559b-1214-hive-handoff.json)

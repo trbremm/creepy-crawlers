@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "site-volume-rhythm",
+  "routes": [
+    {
+      "path": "volume/rhythm.html",
+      "rank": "sub",
+      "parent": "volume/",
+      "title": "Three gaps in memory"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "seam.js",
+    "../style/pyro.js",
+    "rhythm.js"
+  ],
+  "initial": {
+    "gap": "800",
+    "width": "101"
+  },
+  "fields": {
+    "title": "Three gaps in memory · Creepy Crawlers",
+    "h1": "Three gaps in memory",
+    "p": "Try",
+    "button": "Alternating",
+    "button-2": "Grouped",
+    "button-3": "Scrambled",
+    "button-4": "Pause",
+    "button-5": "Next flash",
+    "button-6": "Silence",
+    "label": "Clock",
+    "option": "Fly",
+    "option-2": "BOLT ÷ 5",
+    "option-3": "BOLT raw",
+    "label-2": "Long gap",
+    "p-2": "Each flash moves the dark bead. The two large knots mark the places seed 1 learned to open the gate. The bars show its response at each arrival. Playback slows the fly clock fivefold. Silence advances the reader by 320 ms of fly time.",
+    "p-3": "In BOLT mode the short gap is 320 ms. Try a 550 ms second gap. The bench leaves that pair unassigned, yet the fly ear can call it long. These are ideal pulse times. The",
+    "h2": "Put the decay in the join",
+    "p-4": "Each terminal listens most strongly to its nearest neighbour. Cross the join to reverse the difference. Widen the reach to let the two signals mix. The mean stays put as the difference fades.",
+    "label-3": "Reach",
+    "button-7": "Tested join",
+    "p-5": "Match gain adjusts the incoming flash to keep the response to sustained alternation comparable. Changing the join clears its memory above. The flash reader keeps listening. The impulse drawing shows the difference after each crossing without another flash. The join advances on events, so the mode can survive silence even while the fly gate closes.",
+    "h2-2": "Feed the transform back",
+    "p-6": "Start with six signed gaps from the scramble. Each spoke is one complex number. Press the button twice to reverse the circular order, then twice more to get home.",
+    "button-8": "Transform again",
+    "p-7": "The mode reading above keeps just one frequency. Each flash turns its previous value halfway around and keeps 75% of it. Watch the mode reading below the board as you change the rhythm. At 80% it lets the fly act on the three-gap signal. The extra gate is experimental.",
+    "h2-3": "Independent check (13 December)",
+    "p-8": "A second agent reran everything and tested the seam on 36 fresh worlds with 12 training seeds."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "site-zeta",
+  "routes": [
+    {
+      "path": "zeta/",
+      "level": "archive",
+      "rank": "card",
+      "title": "Zeta functions",
+      "blurb": "An idea tested honestly: counting the shelf like primes. Mostly negative.",
+      "card": "style/cards/zeta.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Zeta functions for the compiler: an honest test",
+    "h1": "Zeta functions for the compiler: an honest test",
+    "p": "The owner's stubborn idea: a zeta function as a guide for the compiler, so it can design complexity on its own. Two earlier tries used the Riemann zeta as a curve (how a pulse fades down a relay chain) and as a shape (where to put sockets on a loop); both failed. This test uses what a zeta function actually is: a way of counting everything you can build from a set of indivisible pieces. The pieces were either the parts on the shelf, or the loops in a board's wiring. Result: the shelf zeta adds nothing that plain counting doesn't give. The loop zeta gives one weak lead. 12 December 2026, 72 rings, nothing trained.",
+    "p-2": "Each knot is one choice-dial ring at half density (36 rings: 3 trained parts × 12 point clouds). Up = more of its 32 heads still alive after 1000 random ticks. Filled knots are the 18 rings an earlier study had measured; hollow knots are 18 fresh clouds used as the test. Ember, sea and moss washes mark the three trained parts (twoway_s1, s2, s3). A measure is worth something if the knots climb (or fall) steadily from left to right on both sets.",
+    "h2": "1. The loops of a board",
+    "p-3": "A board's wiring is full of loops: a signal leaves a point and comes back to it after some steps. A zeta function of a graph adds up all those loops, each weighted by how much signal it carries back. Its poles (where it blows up) say when feedback grows instead of dying. The question was whether that one number, computed from the wiring before any run, predicts when a loop board fails, better than the number we already use, the spectral radius (how much the strongest pattern grows each step; above 1 it runs away, below 1 it fades).",
+    "p-4": "The test board is the choice dial: a ring of 12 slices carrying a half-ring \"head\" that ticks round to point at forage, flee or rest. At half point density many heads die. Spectral radius did not see why. Three zetas were computed from the ring's one-step response at the head:",
+    "p-5": "Where the useful signal sits: in the many fast, flickering patterns of the ring, not in its strongest one. Rings whose fast patterns flip sign each step lose heads. That is why the all-loops zeta and the spectral radius are different numbers at all.",
+    "p-6": "An unplanned result: the earlier reading of these deaths (\"the half-density clouds are lopsided\") did not hold on the fresh clouds. Slice tilt ranked survival +.65 on the old 18 rings and −.13 on the new 18. That reading rests on luck of the draw.",
+    "h2-2": "2. The shelf as primes",
+    "p-7": "Treat each ready capability on the shelf as a prime and a board as a product of parts. The shelf then has its own zeta (an Euler product over the 27 ready jobs, each priced by its learned numbers). Its saddle point estimates how many boards fit a budget, within 11% of the exact count everywhere from 100 to 2,000 learned numbers. At the fruit fly's budget (155) the number of possible boards doubles every 18 extra learned numbers.",
+    "h2-3": "3. The mode map: every pattern a board can hold, as a point",
+    "p-8": "The owner's next thought: harmonics at different scales, and the complex plane. A board's one-tick update can be split into modes, patterns that keep their shape and only grow, shrink or turn. Each mode is one point in the plane: its distance from the centre says how much it keeps per tick (outside the circle it grows, inside it fades), its angle says how fast it flickers (right: steady, left: flips sign every tick). Spectral radius is just the farthest point.",
+    "p-9": "Knots are modes. The circle is \"keeps exactly what it had\". The dial rings are shown at a typical head position; the relay chains at rest. The rods under the map are the directions of 16 modes picked at random: spread apart when the modes are perpendicular, bunched when they lean on each other.",
+    "p-10": "So divergence and alignment are real here, but they live in the leaning of modes along the moving front, which neither a zeta nor a map at rest can see. The next tool would follow the actual trajectory (how a small nudge grows or shrinks as the front moves), not count loops. The ring's perpendicular modes also say there is room for its harmonics to carry separate signals; that is untested.",
+    "h2-4": "What this leaves",
+    "p-11": "No compiler tool. One lead (the mode map added none): the all-loops zeta of a ring's step as a pre-run warning for loop boards, which someone other than the author must now check on a different loop board (a relay ring, the ring bit, the chooser). If it holds there it earns a place in the compiler's checks; if not, the line closes. The scripts are"
+  }
+}

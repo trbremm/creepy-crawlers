@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "site-bestiary",
+  "routes": [
+    {
+      "path": "bestiary/",
+      "level": "parts",
+      "rank": "feature",
+      "title": "Bestiary",
+      "blurb": "Every working creature as a little diagram of the parts it is made of and the ports that join them.",
+      "card": "style/cards/bestiary.svg",
+      "question": "Which parts make which animals?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Bestiary: what the parts have been built into · creepy crawlers",
+    "p": "Volumetric networks · bestiary",
+    "h1": "The bestiary",
+    "p-2": "What the trained parts have been built into. Each entry is a working composition: parts that were trained apart, by different seeds and often for different jobs, joined at a standard port and measured as a whole.",
+    "p-3": "Each schematic shows which parts it is made of and where they meet. Under it: what it does, its parts, how they are joined, its key number with the number of seeds behind it, and its limits. Single parts are on",
+    "p-4": "1 · Creature",
+    "h2": "The forager bug",
+    "p-5": "2 · Creature",
+    "h2-2": "The bug from the part library",
+    "p-6": "3 · Creature",
+    "h2-3": "The touch-and-bend tentacle",
+    "p-7": "4 · Chain",
+    "h2-4": "The gait-wave chain",
+    "p-8": "5 · Machine",
+    "h2-5": "The adder–subtractor board",
+    "p-9": "6 · Machine",
+    "h2-6": "The seamed loop",
+    "p-10": "7 · Machine",
+    "h2-7": "The imprecise Turing machine",
+    "p-11": "8 · Creature",
+    "h2-8": "The peering grasshopper",
+    "p-12": "9 · Creature",
+    "h2-9": "The fruit fly",
+    "p-13": "Numbers come from the dated lab notebook (",
+    "p-14": "Last updated 2026-12-14."
+  }
+}

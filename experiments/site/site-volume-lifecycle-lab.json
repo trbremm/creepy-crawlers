@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "site-volume-lifecycle-lab",
+  "routes": [
+    {
+      "path": "volume/lifecycle-lab.html",
+      "rank": "sub",
+      "parent": "volume/",
+      "title": "A nose for life · DrFrankenstein"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "lifecycle-host.js",
+    "lifecycle-lab.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "A nose for life · DrFrankenstein",
+    "h1": "A nose for life",
+    "label": "Lineage",
+    "option": "47",
+    "option-2": "29",
+    "option-3": "11",
+    "button": "Take this tide",
+    "button-2": "Injure nose",
+    "button-3": "Restart",
+    "button-4": "Finish life",
+    "h2": "Follow the blue berry",
+    "p": "Two tides have passed. Injure this nose and watch line 47 change its plan. Restart and try the same blow on the first tide.",
+    "label-2": "This tide",
+    "option-4": "Let it choose",
+    "option-5": "Wait · 0",
+    "option-6": "Repair · 0.10",
+    "option-7": "Extend · 0.22",
+    "option-8": "Replace · 0.85",
+    "p-2": "Repair clears injury. Extension adds a fresh pair of feelers alongside worn ones. Replacement renews the whole nose. Older noses and extra feelers cost more each tide.",
+    "summary": "What happened over 384 lives?",
+    "p-3": "Three evolved lines kept their taste and used repair and replacement. None extended. A calendar that also repaired injuries beat two of the three. The prices and wear rules were supplied.",
+    "p-4": "The drawing previews the next trip on one test schedule. Finish life applies any override once, then lets the swimmer choose. The taste setting persists. Restart goes back to birth."
+  }
+}

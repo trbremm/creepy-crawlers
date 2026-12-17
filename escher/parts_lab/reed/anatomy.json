@@ -1,0 +1,550 @@
+{
+  "description": "A long honey body with eight segments, two short legs per segment, a sage head, two eyes, two horns and a tail.",
+  "items": [
+    {
+      "count": 1,
+      "traits": [
+        "long",
+        "honey"
+      ],
+      "part": "body",
+      "mount": null
+    },
+    {
+      "count": 8,
+      "traits": [],
+      "part": "segment",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [
+        "short"
+      ],
+      "part": "leg",
+      "mount": "each"
+    },
+    {
+      "count": 1,
+      "traits": [
+        "sage"
+      ],
+      "part": "head",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "eye",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "horn",
+      "mount": null
+    },
+    {
+      "count": 1,
+      "traits": [],
+      "part": "tail",
+      "mount": null
+    }
+  ],
+  "spec": {
+    "body": {
+      "count": 1,
+      "traits": [
+        "long",
+        "honey"
+      ],
+      "mount": null
+    },
+    "segment": {
+      "count": 8,
+      "traits": [],
+      "mount": null
+    },
+    "leg": {
+      "count": 16,
+      "traits": [
+        "short"
+      ],
+      "mount": "each"
+    },
+    "head": {
+      "count": 1,
+      "traits": [
+        "sage"
+      ],
+      "mount": null
+    },
+    "eye": {
+      "count": 2,
+      "traits": [],
+      "mount": null
+    },
+    "horn": {
+      "count": 2,
+      "traits": [],
+      "mount": null
+    },
+    "tail": {
+      "count": 1,
+      "traits": [],
+      "mount": null
+    }
+  },
+  "mounts": [
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        49.875,
+        0
+      ],
+      "segment": 1,
+      "layer": 2,
+      "strokes": [
+        72,
+        86
+      ],
+      "visible_delta": 49
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        35.625,
+        0
+      ],
+      "segment": 2,
+      "layer": 2,
+      "strokes": [
+        86,
+        100
+      ],
+      "visible_delta": 111
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        21.375,
+        0
+      ],
+      "segment": 3,
+      "layer": 2,
+      "strokes": [
+        100,
+        114
+      ],
+      "visible_delta": 119
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        7.125,
+        0
+      ],
+      "segment": 4,
+      "layer": 2,
+      "strokes": [
+        114,
+        128
+      ],
+      "visible_delta": 127
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        -7.125,
+        0
+      ],
+      "segment": 5,
+      "layer": 2,
+      "strokes": [
+        128,
+        142
+      ],
+      "visible_delta": 128
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        -21.375,
+        0
+      ],
+      "segment": 6,
+      "layer": 2,
+      "strokes": [
+        142,
+        156
+      ],
+      "visible_delta": 123
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        -35.625,
+        0
+      ],
+      "segment": 7,
+      "layer": 2,
+      "strokes": [
+        156,
+        170
+      ],
+      "visible_delta": 114
+    },
+    {
+      "part": "segment",
+      "form": "plate",
+      "anchor": [
+        -49.875,
+        0
+      ],
+      "segment": 8,
+      "layer": 2,
+      "strokes": [
+        170,
+        184
+      ],
+      "visible_delta": 111
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        49.875,
+        -9.69
+      ],
+      "segment": 1,
+      "layer": 1,
+      "strokes": [
+        8,
+        12
+      ],
+      "visible_delta": 18
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        49.875,
+        9.69
+      ],
+      "segment": 1,
+      "layer": 1,
+      "strokes": [
+        12,
+        16
+      ],
+      "visible_delta": 18
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        35.625,
+        -9.69
+      ],
+      "segment": 2,
+      "layer": 1,
+      "strokes": [
+        16,
+        20
+      ],
+      "visible_delta": 16
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        35.625,
+        9.69
+      ],
+      "segment": 2,
+      "layer": 1,
+      "strokes": [
+        20,
+        24
+      ],
+      "visible_delta": 16
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        21.375,
+        -9.69
+      ],
+      "segment": 3,
+      "layer": 1,
+      "strokes": [
+        24,
+        28
+      ],
+      "visible_delta": 16
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        21.375,
+        9.69
+      ],
+      "segment": 3,
+      "layer": 1,
+      "strokes": [
+        28,
+        32
+      ],
+      "visible_delta": 16
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        7.125,
+        -9.69
+      ],
+      "segment": 4,
+      "layer": 1,
+      "strokes": [
+        32,
+        36
+      ],
+      "visible_delta": 15
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        7.125,
+        9.69
+      ],
+      "segment": 4,
+      "layer": 1,
+      "strokes": [
+        36,
+        40
+      ],
+      "visible_delta": 15
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -7.125,
+        -9.69
+      ],
+      "segment": 5,
+      "layer": 1,
+      "strokes": [
+        40,
+        44
+      ],
+      "visible_delta": 15
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -7.125,
+        9.69
+      ],
+      "segment": 5,
+      "layer": 1,
+      "strokes": [
+        44,
+        48
+      ],
+      "visible_delta": 15
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -21.375,
+        -9.69
+      ],
+      "segment": 6,
+      "layer": 1,
+      "strokes": [
+        48,
+        52
+      ],
+      "visible_delta": 16
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -21.375,
+        9.69
+      ],
+      "segment": 6,
+      "layer": 1,
+      "strokes": [
+        52,
+        56
+      ],
+      "visible_delta": 16
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -35.625,
+        -9.69
+      ],
+      "segment": 7,
+      "layer": 1,
+      "strokes": [
+        56,
+        60
+      ],
+      "visible_delta": 16
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -35.625,
+        9.69
+      ],
+      "segment": 7,
+      "layer": 1,
+      "strokes": [
+        60,
+        64
+      ],
+      "visible_delta": 16
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -49.875,
+        -9.69
+      ],
+      "segment": 8,
+      "layer": 1,
+      "strokes": [
+        64,
+        68
+      ],
+      "visible_delta": 17
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -49.875,
+        9.69
+      ],
+      "segment": 8,
+      "layer": 1,
+      "strokes": [
+        68,
+        72
+      ],
+      "visible_delta": 17
+    },
+    {
+      "part": "tail",
+      "form": "fluke",
+      "anchor": [
+        -53.0,
+        0
+      ],
+      "segment": null,
+      "layer": 0,
+      "strokes": [
+        0,
+        2
+      ],
+      "visible_delta": 70
+    },
+    {
+      "part": "head",
+      "form": "skull",
+      "anchor": [
+        67.0,
+        0
+      ],
+      "segment": null,
+      "layer": 3,
+      "strokes": [
+        184,
+        185
+      ],
+      "visible_delta": 228
+    },
+    {
+      "part": "horn",
+      "form": "fin",
+      "anchor": [
+        73.0,
+        -6.5
+      ],
+      "segment": null,
+      "layer": 0,
+      "strokes": [
+        2,
+        5
+      ],
+      "visible_delta": 63
+    },
+    {
+      "part": "horn",
+      "form": "fin",
+      "anchor": [
+        73.0,
+        6.5
+      ],
+      "segment": null,
+      "layer": 0,
+      "strokes": [
+        5,
+        8
+      ],
+      "visible_delta": 63
+    },
+    {
+      "part": "eye",
+      "form": "eye",
+      "anchor": [
+        71.0,
+        -7.0
+      ],
+      "segment": null,
+      "layer": 4,
+      "strokes": [
+        185,
+        187
+      ],
+      "visible_delta": 44
+    },
+    {
+      "part": "eye",
+      "form": "eye",
+      "anchor": [
+        71.0,
+        7.0
+      ],
+      "segment": null,
+      "layer": 4,
+      "strokes": [
+        187,
+        189
+      ],
+      "visible_delta": 44
+    }
+  ]
+}

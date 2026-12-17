@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-bend",
+  "routes": [
+    {
+      "path": "bend/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Turning by bending",
+      "blurb": "A bend starts at the head and travels down the body as the bug walks.",
+      "card": "style/cards/bend.svg",
+      "question": "Can a bend travel down a body to turn it?"
+    }
+  ],
+  "scripts": [
+    "../style/pyro.js",
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "ns": "12",
+    "sp": "3"
+  },
+  "fields": {
+    "title": "Turning by bending",
+    "h1": "Turning by bending",
+    "p": "Long library bugs used to turn like a tank: a stiff body, the legs on one side striding harder, the tail sliding sideways.",
+    "summary": "More",
+    "p-2": "Now the steer bends the leading joint, and the bend travels down the body as the body walks, so every segment turns where the head turned.\nWalking backwards, the tail leads and the bend travels forwards. Since 9 December the bend is passed on by a small trained cell, a",
+    "h3": "Legs steer, stiff body",
+    "h3-2": "Body bends",
+    "button": "head first",
+    "button-2": "tail first",
+    "button-3": "A",
+    "button-4": "B",
+    "button-5": "C",
+    "button-6": "new world",
+    "p-3": "Both bugs run the same library parts in the same world, from the same start: clock ring, wave chain, seek cell (two eyes at the leading end), cord, a leg cell per leg with its twist join. On the right the legs hear no steer; only the body turns. Replayed against Python (",
+    "h2": "How it works",
+    "p-4": "Hand-written: the odometer, the head gain and the joint servo (bend speed = gap to the target, clipped), like the other port conventions. Trained: the FOLLOW cell (shelf part",
+    "h2-2": "Results",
+    "p-5": "Each row: bugs A, B, C (toy part mixes). Turn: steer 0.5 held 8 s after 4 s straight; slalom: steer +-0.5 switched every 3 s; one start per bug and sign (6 runs per cell). Sideways = share of segment-centre motion across the segment's own axis (0.5 s windows). Food: bug.py arena (20 m disc, 10 food, 60 s), 6 worlds per bug and direction; tail first the eyes sit at the tail. FOLLOW rows: the shelved cell follow_chain_avg_s3 (1 of 3 seeds holds at 16 segments; all 3 at 12; LOG 2026-12-09 09:08).",
+    "h2-3": "What failed",
+    "p-6": "Code:"
+  }
+}

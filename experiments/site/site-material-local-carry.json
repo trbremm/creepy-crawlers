@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "site-material-local-carry",
+  "routes": [
+    {
+      "path": "material-local/carry.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Passing the carry"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "bits": "8",
+    "start": "127"
+  },
+  "fields": {
+    "title": "Passing the carry",
+    "h1": "Passing the carry",
+    "p": "Try 127 + 1. Run the travelling head, then change to one copy per cell. Both use the same learned weights. Only the travelling head takes its activity across the seam.",
+    "button": "Run",
+    "button-2": "Step",
+    "button-3": "Reset",
+    "p-2": "Below the line, another motor wins over “report”. Above it, the head announces the current value. The arrow shows the next position. A halt can write to the blank outside the data bits.",
+    "label": "At a seam",
+    "option": "Travelling head",
+    "option-2": "One copy per cell",
+    "option-3": "Clear field only",
+    "option-4": "Clear elasticity only",
+    "label-2": "Seed 10 · training attempts",
+    "option-5": "Birth",
+    "option-6": "2900",
+    "option-7": "5000",
+    "option-8": "10000",
+    "option-9": "20000",
+    "label-3": "Data bits",
+    "label-4": "Starting number",
+    "button-4": "All ones",
+    "p-3": "The original ribbon holds the tape. Every run starts with fresh activity. No reward or noise is applied. The apparatus ends the trial at the first announcement, halt, escape or 128 operations."
+  }
+}

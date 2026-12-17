@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "site-antennae",
+  "routes": [
+    {
+      "path": "antennae/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Antennae that scan",
+      "blurb": "Feelers swept by the bug’s own clock help it out of a jam in the wood pile.",
+      "card": "style/cards/antennae.svg",
+      "question": "Can sweeping feelers get a bug out of a jam?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "spd": "2",
+    "tt": "0"
+  },
+  "fields": {
+    "title": "Antennae that pivot and scan",
+    "h1": "Antennae that pivot and scan",
+    "p": "The bug's first antennae were two fixed feelers. Head-on into a wide pile of fallen wood both touched alike, the antenna part asked for a weak turn, and the bug jammed.",
+    "summary": "More",
+    "p-2": "Now each feeler pivots at the head and sweeps, driven by the bug's own walking clock. A small stack of parts turns the touches into one decision: pick a side at the first touch, keep turning that way while the touch lasts, then hand the steering back to the eyes. Below, the same bug walks the same wood-pile world three ways. These are recorded Python days (60 s each), not a new simulation.",
+    "button": "Pause",
+    "button-2": "Whole arena",
+    "label": "Speed",
+    "p-3": "The world is the toy's fallen wood laid in the Python food arena (20 m disc): 2 fallen trees with side branches and 5 branches with stubs. The bug is a library bug (clock, wave, cord and seek parts from the shelf, older legs). Its trail fades over a few seconds.",
+    "h2": "How the antenna is built: small schools stacked",
+    "p-4": "Solid boxes are trained parts, dashed boxes are geometry (no numbers learned), and the dotted box is still a hand rule. Every join is the standard field port.",
+    "h2-2": "What it does",
+    "p-5": "Final scores on",
+    "p-6": "Each row of the table is one run of 64 days. The interval is a bootstrap over days. During design, 2 mixes",
+    "p-7": "16 other worlds per arm picked the sweep (",
+    "p-8": "0.8 rad) and the hold time (0.97 per tick). The final worlds above were never used for that. Datasheets:",
+    "h2-3": "What failed, and what it taught",
+    "h2-4": "Reading beside the ring’s write port",
+    "p-9": "In a fixed-input replay, the ring took two ticks too long to replace an old turn. Reading its two nearest slices at ticks 5 and 6 cut the raw stale-sign ticks from 1,149 to 576 at 1×–3×. Both reads still went silent at ticks 5 and 6 on every opposite recontact. The full ring was correct from tick 7, 40 ms past the deadline. The exact latch met the same deadline on all 288 recontact replays.",
+    "p-10": "At half density the close read let 22 stale turns through. All arms released on withdrawal and passed the seam and physical side-swap checks. The experiment used one frozen ring checkpoint, 32 fresh contact pairs, three placement IDs per density, and four transformations of each pair. The missed deadline kept this trial at the replay stage.",
+    "h2-5": "Run it",
+    "p-11": "The scanning antennae are also in the",
+    "h2-6": "Ring memory for turn commitment",
+    "p-12": "A frozen shelf ring kept a turn through contact and released its steering when the hold signal fell. In fixed-input trials, replacing the stored direction took seven elapsed ticks at 1×–3×. The board needed the new turn two ticks earlier.",
+    "p-13": "The deployed board keeps the handwritten latch. The onset pause cost food even with exact memory, and the ring lost more."
+  }
+}

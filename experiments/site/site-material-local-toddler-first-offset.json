@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "site-material-local-toddler-first-offset",
+  "routes": [
+    {
+      "path": "material-local/toddler_first_offset.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Two hands in turn"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js"
+  ],
+  "initial": {
+    "range": "240"
+  },
+  "fields": {
+    "title": "Two hands in turn",
+    "h1": "Two hands in turn",
+    "p": "Simulated toddler · Moving arm in amber · Joint landmarks viewed from the front",
+    "option": "Left first · 3°",
+    "option-2": "Right first · 3°",
+    "option-3": "Left first · 4° control",
+    "button": "Play at half speed",
+    "button-2": "Second lift",
+    "p-2": "Seed 6711. Watch the first lift at 0.80 s and the opposite hand at 4.80 s. Both commands use the same second movement. The 4° control briefly loses knee load at 4.348 s between replay samples. Both end on four supports."
+  }
+}

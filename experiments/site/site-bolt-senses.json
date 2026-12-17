@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "site-bolt-senses",
+  "routes": [
+    {
+      "path": "bolt/senses.html",
+      "rank": "sub",
+      "parent": "bolt/",
+      "title": "Senses"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../arena/parts.js",
+    "../style/effortcell_parts.js",
+    "../style/effortcell.js",
+    "twin.js",
+    "sensors.js",
+    "senses-view.js",
+    "effort-view.js",
+    "withdrawal-view.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "time": "85",
+    "range": "0",
+    "range-2": "0"
+  },
+  "fields": {
+    "title": "BOLT · Senses",
+    "h1": "BOLT senses",
+    "p": "Run the same push on normal and slippery floors. Watch what the motor encoders report and compare it with the movement inferred from the accelerometer and gyro.",
+    "label": "Trial",
+    "option": "Normal floor",
+    "option-2": "Slippery floor",
+    "option-3": "Turn in place",
+    "option-4": "Magnetic disturbance",
+    "option-5": "Stationary tilt",
+    "button": "Play",
+    "label-2": "Received through",
+    "p-2": "Rolling uses a planar body. Stationary tilt supplies scripted pitch and roll so you can see how gravity changes the accelerometer reading. Rates, delays and sensor errors are simulated.",
+    "h2": "How evidence accumulates",
+    "p-3": "These are fixed-input replays, not a live BOLT controller. The archived twin compares encoder and inertial movement using a handwritten threshold. Its exact counter and a frozen trained effort field receive the same evidence; a repeated packet advances neither.",
+    "p-4": "The field is a leaky memory, not a replacement for the exact three-consecutive-sample latch. In the separated burst it carries evidence across a quiet sample; on reset the exact event clears but the field has no reset input. The field’s 0.08 comparison level is a diagnostic, not an action trigger.",
+    "label-3": "Recording",
+    "option-6": "Twin: normal floor, noise",
+    "option-7": "Twin: slippery floor, noise",
+    "option-8": "Synthetic: brief burst",
+    "option-9": "Synthetic: separated bursts",
+    "option-10": "Synthetic: explicit reset",
+    "label-4": "Recorded tick",
+    "p-5": "Across 30 archived streams, all six slippery streams crossed the diagnostic level in all nine checkpoint and placement combinations at each tested density; the 24 quiet streams did not. These combinations reuse the same streams. Comparator, timing and exact latch are reference scaffolds; no learned prediction or action was tested.",
+    "h2-2": "Does effort tell BOLT when to distrust a motion forecast?",
+    "p-6": "Six matched simulator worlds each replayed free motion, a brief shove, sustained forward opposition and release. The learned effort field and exact counter both fired late on nominal-floor stalls and stayed high through useful motion on slick floors. None of the three checkpoints at three placements met the full replay criterion in any world.",
+    "p-7": "At the same 120 mm observed range, the velocity sockets improved the motion forecast after every brief shove. They also reduced displacement error by 25–28 mm during slick-floor opposition because they still tracked sideways drift. The two parts stayed separate after the replay.",
+    "h2-3": "When would BOLT want to try a different movement?",
+    "p-8": "When BOLT needs to roam, sustained shortfall along its intended roll could make a change of movement worth trying. Sideways drift remains available to steer by.",
+    "p-9": "In 24 fixed simulator histories, the directional cue detected all six sustained stalls in 180–220 ms and stayed quiet on all six free rolls. It met the full test only in the three nominal-floor worlds. Every slick-floor world failed the brief-shove and release criteria. The slick body was already moving forward after release while its inertial estimate still read too low.",
+    "p-10": "A short forward-acceleration check cleared the slick-release misses on that archive. It then cleared the full test on six fresh level worlds. A matched two-degree pitch disturbance in the sensor feed suppressed all six sustained detections with the same plant trajectories. Compensating for gravity restored sustained detection in all 18 level and pitched cases with continuous packets. One missing acceleration packet still froze the observer.",
+    "p-11": "Bridging one missing packet from two delivered neighbors restored subsequent acquired updates in all 24 test histories. Keeping that estimate in the displacement history improved sustained detection. The full motion cue still missed the bar with loss at both the original and shifted phases.",
+    "p-12": "With the same supplied cue in an isolated test, raising the supplied need from .12 to .90 raised the reference urge from .108 to .810. A fresh zero released the urge immediately. The frozen shelf trial met its timing bar in all 18 placements at 20 and 40 ms cadence, and 4 of 18 at 60 ms with a missed update. A second reference held the entire reaction when telemetry went stale. That difference matters if need changes during a gap.",
+    "p-13": "In a live twin, the need-gated reference used an ideal blocked/unblocked cue to trigger one reverse pulse. All 12 active runs withdrew. Five of six floor-and-drive combinations met the clearance and speed bars on both sides, and none of the 48 controls pulsed. The cue, need and reverse pulse were supplied.",
+    "label-5": "Recorded floor and drive",
+    "label-6": "Recorded frame"
+  }
+}

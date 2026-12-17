@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-bolt-moving-eye",
+  "routes": [
+    {
+      "path": "bolt/moving-eye.html",
+      "rank": "sub",
+      "parent": "bolt/",
+      "title": "The moving eye"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../arena/parts.js",
+    "../style/effortcell_parts.js",
+    "../style/effortcell.js",
+    "twin.js",
+    "sensors.js?v=lamp1",
+    "moving-eye-view.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "BOLT · The moving eye",
+    "h1": "The moving eye",
+    "p": "One light receptor, two sweeps. BOLT rolls forward and back, turns a quarter circle and tries again. Can it point to a lamp it has never seen?",
+    "button": "Pause",
+    "button-2": "Restart",
+    "button-3": "New lamp",
+    "option": "1×",
+    "option-2": "4×",
+    "option-3": "8×",
+    "option-4": "16×",
+    "h2": "Inside the ball",
+    "label": "Reading the change",
+    "option-5": "Folded visual circuit",
+    "option-6": "Direct subtraction",
+    "option-7": "Turn without sweeping",
+    "option-8": "Scramble stored angles",
+    "label-2": "Heading reference",
+    "option-9": "Local compass",
+    "option-10": "Rotate frame by 90°",
+    "option-11": "Magnetic disturbance",
+    "summary": "Try a different north",
+    "p-2": "Rotate the heading frame by 90°. The arrow on the dial rotates but the route stays the same. Both memory and steering share a reference. Now scramble only the stored directions.",
+    "p-3": "The floor models one steady lamp above a uniform surface. Each end of a sweep averages six light packets. The folded eye reads the two brightnesses in opposite orders and compares its responses. Direction comes from joining those responses to the measured headings. Pulse lengths and light thresholds are handwritten. This simulation uses continuous heading. Real BOLT calibration supplies a separate north reference. No commands go to hardware."
+  }
+}

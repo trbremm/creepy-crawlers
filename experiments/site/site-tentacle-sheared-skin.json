@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "site-tentacle-sheared-skin",
+  "routes": [
+    {
+      "path": "tentacle/sheared-skin.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Sensory volumes on shearing capsules",
+      "blurb": "Compare patch positions, touch direction and handoffs as capsules deform.",
+      "card": "style/cards/sheared-skin.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "sheared_skin_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "tick": "15"
+  },
+  "fields": {
+    "title": "Sensory volumes on shearing capsules · creepy crawlers",
+    "h1": "Sensory volumes on shearing capsules",
+    "label": "Contact",
+    "option": "Sliding sphere",
+    "option-2": "Adjacent taps",
+    "option-3": "Opposite-side taps",
+    "option-4": "Folded independent taps",
+    "label-2": "Shear",
+    "option-5": "Zero",
+    "option-6": "Positive",
+    "option-7": "Negative",
+    "label-3": "Skin",
+    "option-8": "Rigid patches",
+    "option-9": "Positions follow shear",
+    "option-10": "Positions and normals follow shear",
+    "option-11": "Spatial neighbours",
+    "label-4": "Tick",
+    "button": "Play",
+    "p": "Loading recorded trials…",
+    "p-2": "A sphere presses against sheared capsules. Each mode receives the same MuJoCo collision trace and uses the same frozen reflex. Pale dots show sensor positions, larger marks show the strongest patch on each section, and the short arrow shows that patch’s normal. A line between sections marks a charge handoff.",
+    "p-3": "On eight sheared slides, rigid patches missed 38 of 187 contact ticks. Moving their positions with the surface reduced misses to one. Carrying the normals as well reduced mean angular error from 16.1° for rigid patches to 5.9°.",
+    "p-4": "Spatial neighbours added no benefit on the slides. They linked separate touches in 11 of 12 folded trials, and fixed tissue neighbours linked none. The experiment replays requested commands on shared physical traces."
+  }
+}

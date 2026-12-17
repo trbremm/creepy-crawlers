@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "site-volume-couriers",
+  "routes": [
+    {
+      "path": "volume/couriers.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "Two couriers",
+      "blurb": "Move the food. Watch two cells spend their last messages on a swimming stroke.",
+      "card": "style/cards/volume-couriers.svg",
+      "question": "Can cells choose which instructions to send?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Two couriers · DrFrankenstein",
+    "h1": "Two couriers",
+    "button": "Start again",
+    "button-2": "Swim",
+    "button-3": "Step",
+    "button-4": "New trail",
+    "h2": "Move the food",
+    "p": "Step through the first five beats. Watch the sign after “Scent”. The writer keeps sending the same message. Why does the muscle reverse?",
+    "p-2": "Start again and tap the upper left of the wood to put the red seed there. Who sends first now?",
+    "p-3": "The swimmer coasts between strokes. Each writer has twelve messages to spend over 48 beats. When the seed is eaten, another appears.",
+    "h2-2": "Read a message",
+    "p-4": "The two dark beads push across or down the board. A thread shows which bead a writer just contacted.",
+    "p-5": "Each instruction lasts one beat. Two opposing instructions cancel. A resting muscle starts with a positive motion sign.",
+    "summary": "What grew here?",
+    "p-6": "We gave this swimmer its shape, two writers and two muscles. Each muscle reads its own signals through a copy of the"
+  },
+  "measurements": {
+    "table": "[[-1, -1, 1, 1], [1, 1, -1, -1], [-1, 1, -1, 1], [1, -1, 1, -1], [1, -1, -1, 1], [-1, 1, 1, -1]]",
+    "genes": "[[0, 2, 0, 5, 0, 9, 6, 7, 2, 0, 10, 0, 2, 2, 5, 0, 3, 9, 4, 7, 0, 1, 9, 0, 7, 7, 5, 0, 6, 3, 0, 0, 3, 0, 11, 0], [5, 0, 7, 0, 1, 0, 10, 10, 8, 8, 0, 12, 0, 9, 5, 7, 0, 1, 10, 7, 0, 0, 3, 1, 11, 0, 8, 10, 10, 0, 2, 3, 0, 6, 0, 3]]"
+  }
+}

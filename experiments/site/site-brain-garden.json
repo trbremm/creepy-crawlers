@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "site-brain-garden",
+  "routes": [
+    {
+      "path": "brain-garden/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Tidepool",
+      "blurb": "Four stem cells race for fruit. Reverse the tide and watch their private maps change.",
+      "card": "style/cards/tidepool.svg",
+      "question": "Which cell finds the fruit after the tide turns?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "dish.js",
+    "view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Tidepool · Creepy Crawlers",
+    "h1": "Tidepool",
+    "button": "Pause",
+    "button-2": "1× speed",
+    "button-3": "Start over",
+    "p": "The odd signal marks the fruit to chase. Flip one and give the cells two seconds to catch on.",
+    "button-4": "A",
+    "button-5": "B",
+    "button-6": "C",
+    "button-7": "Cycle",
+    "button-8": "Reverse tide ↻",
+    "h2": "Pip",
+    "button-9": "Pip",
+    "button-10": "Rue",
+    "button-11": "Fen",
+    "button-12": "Mica",
+    "p-2": "Eight regulators compare A with B, A with C and B with C. Their answers pick a fruit. When all three signals agree, the swimmers drift and explore.",
+    "p-3": "Each trip grows a private map. Every dot remembers a push of water at that spot. Dark dots are helping steer right now. Reverse the tide once the map fills up and watch the drift error jump as the old predictions fail.",
+    "p-4": "Four simulated cells, no division. Each keeps up to 384 memories. This CPU toy borrows the Moiré Cells signal rules and adds a steering reflex and a growing map."
+  }
+}
