@@ -1,5 +1,14 @@
 # Working on Creepy Crawlers
 
+## Council research metric
+
+For Council work, register the assignment and quality check before testing. At handoff
+report GPT assistance across the whole investigation, other help, runtime supplier,
+outcome and evidence to Oppenheimer. Preserve failures, retries and unknowns.
+Oppenheimer owns the [Council ledger](oppenheimer/DEPENDENCE.md), including
+coordination itself. Run `python -m oppenheimer dependence` at each Council review.
+Compare matched assignments at unchanged quality. This adds no dispatch permissions.
+
 ## What every Astra thread should preserve
 
 We build artificial organisms to understand how intelligence can arise.

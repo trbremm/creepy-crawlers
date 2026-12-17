@@ -28,7 +28,14 @@ def main():
     trial.add_argument("--export", type=Path, help="new directory for isolated reader packets")
     compare = commands.add_parser("compare", help="compare a proposed genome without installing it")
     compare.add_argument("candidate", type=Path)
+    metric = commands.add_parser("dependence", help="report Council GPT dependence")
+    metric.add_argument("--current", type=Path)
+    metric.add_argument("--baseline", type=Path)
     args = parser.parse_args()
+    if args.action == "dependence":
+        from .dependence import run
+        print(json.dumps(run(args.current, args.baseline), indent=2))
+        return
     spec, boards = genome(args.genome)
     if args.action == "remember":
         print(remember(json.loads(read(args.file))))
