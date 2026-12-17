@@ -30,7 +30,7 @@ _ORDER = (
     "recursive_cross", "simmer_grids", "simmer_spread", "aster", "aster_glands",
     "aster_timing", "aster_resonance", "aster_survival", "aster_turtles",
     "aster_turtles_port", "aster_planes", "aster_receptors", "aster_chart", "aster_atlas",
-    "prism", "prism_ir", "prism_arena", "partner_link", "voice", "voice_port", "talk_air", "spark_adaptive", "spark_ii",
+    "prism", "prism_ir", "prism_arena", "partner_link", "voice", "voice_port", "talk_air", "spark_adaptive", "spark_ii", "lumen",
     "chorus", "chorus_ladder", "chorus_zeta", "chorus_grow", "chorus_valve", "chorus_pack", "chorus_levels", "chorus_slow", "chorus_arrow", "chorus_moire",
 )
 

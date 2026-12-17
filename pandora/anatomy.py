@@ -72,6 +72,12 @@ def inventory():
             "chord_transport", "kraken_forecast", "kraken_reward", "kraken_satisfaction", "mozart",
             "mozart_chord", "ring_fixture", "valve_cajal", "valve_chomsky",
             "valve_chorus", "valve_mendel", "valve_mozart", "valve_rivers"))
+    rows["chomsky"]["files"].extend(
+        ["pandora/einstein_time.py", "pandora/einstein_time.mjs", "pandora/einstein_school.py"])
+    rows["field_studies"]["files"].extend(
+        "pandora/" + name + ".py" for name in (
+            "lumen_probe", "lumen_report", "flow_school", "kraken_curiosity", "medium_school", "priority_school", "valve_continuous",
+            "valve_council", "mozart_access", "mozart_return", "mozart_sight"))
     # Offline Chorus comparisons accompany the grow routes, without a new route.
     rows["field_studies"]["files"].extend(
         "pandora/chorus_" + name + ".py" for name in (
