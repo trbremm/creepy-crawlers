@@ -126,6 +126,23 @@ class Relay:
         self.route = route
         self.pending = [set() for _ in range(lag)]
 
+    def permits(self, site, k, target):
+        if self.route == 'all':
+            return True
+        here = self.field.tissue.get(site)
+        forward = here[4+k] if here else 0
+        if self.route == 'forward':
+            return forward > 0
+        there = self.field.tissue.get(target)
+        reverse = there[4+(k ^ 1)] if there else 0
+        if self.route == 'reverse':
+            return reverse > 0
+        if self.route == 'flip':
+            return reverse > forward
+        if self.route == 'open' and not (forward or reverse):
+            return True
+        return forward > reverse
+
     def tick(self, active):
         incoming = self.pending.pop(0)
         outgoing = set()
@@ -136,16 +153,10 @@ class Relay:
                 if not drive:
                     continue
                 events[site] = drive
-            cell = self.field.tissue.get(site)
             for k in range(6):
-                if self.route == 'forward' and (not cell or not cell[4+k]):
-                    continue
                 target = neighbour(site, k)
-                if self.route == 'reverse':
-                    other = self.field.tissue.get(target)
-                    if not other or not other[4+(k ^ 1)]:
-                        continue
-                outgoing.add(target)
+                if self.permits(site, k, target):
+                    outgoing.add(target)
         self.pending.append(outgoing)
         return events
 

@@ -44,19 +44,20 @@ print(json.dumps([net.checkpoint(), events, attempts]))
                   for j,k in enumerate(row['order'][:512])]
 
         def run(frames, saved=None):
-            data = dict(saved=saved, card=relay(), ports=row['ports'], growth=[] if saved else growth,
+            data = dict(saved=saved, card=relay(route), ports=row['ports'], growth=[] if saved else growth,
                         question=QUESTIONS['AC'], ticks=frames)
             out = subprocess.check_output([sys.executable, '-I', '-B', '-S', '-c', child],
                                           cwd=ROOT, input=json.dumps(data).encode())
             state, events, attempts = json.loads(out)
             self.assertEqual(attempts, [])
             return state, events
-        end, full = run(ticks)
-        split = next(i+1 for i, replies in enumerate(full) if replies)
-        saved, head = run(ticks[:split])
-        self.assertTrue(saved['pending'][0])
-        resumed, tail = run(ticks[split:], saved)
-        self.assertEqual((end, full), (resumed, head+tail))
+        for route in ('forward', 'valve', 'open'):
+            end, full = run(ticks)
+            split = next(i+1 for i, replies in enumerate(full) if replies)
+            saved, head = run(ticks[:split])
+            self.assertTrue(saved['pending'][0])
+            resumed, tail = run(ticks[split:], saved)
+            self.assertEqual((end, full), (resumed, head+tail))
 
     def test_fixture(self):
         expected = json.loads((ROOT/'log/2026-12-17/branch-relay.json').read_bytes())

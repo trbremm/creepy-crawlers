@@ -25,8 +25,9 @@ def relay(route='forward', lag=1):
 
 def grow_relay(card, ports):
     from volumes.branch_field import Relay
+    routes = ('forward', 'all', 'reverse', 'valve', 'flip', 'open')
     if (type(card) is not dict or set(card) != set(relay()) or
-            card['format'] != 'branch-relay-v1' or card['route'] not in ('forward', 'all', 'reverse')
+            card['format'] != 'branch-relay-v1' or card['route'] not in routes
             or type(card['lag']) is not int or card['lag'] not in (1, 2)):
         raise ValueError('Invalid relay genome')
     return Relay(grow(card['field'], ports), card['route'], card['lag'])
