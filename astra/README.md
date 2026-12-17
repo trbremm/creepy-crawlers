@@ -69,6 +69,8 @@ no repository access. Ask for the source, one intervention and its failing
 control. Record abstentions. Compare decisions against the original question,
 including valid alternatives. Measure reading cost separately as lengths differ.
 Repeat on fresh questions chosen before seeing answers. Follow delegation
-permissions. No reader trial has been scored here.
+permissions. The [separate decision pilot](../log/2026-12-17/1229-does-astra-improve-a-fresh-investigator-s-next.md)
+used six new questions, two excerpts per aided case and three readers.
+Run `python -m astra.score_decisions` to audit the recorded scores.
 
 Run `python -m unittest astra.test_astra agent_shelf.test_compose`.
