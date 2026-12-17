@@ -17,3 +17,16 @@ def validate(card):
 def grow(card, ports):
     from volumes.branch_field import Field
     return Field(validate(card), ports)
+
+
+def relay(route='forward', lag=1):
+    return dict(format='branch-relay-v1', field=write(), route=route, lag=lag)
+
+
+def grow_relay(card, ports):
+    from volumes.branch_field import Relay
+    if (type(card) is not dict or set(card) != set(relay()) or
+            card['format'] != 'branch-relay-v1' or card['route'] not in ('forward', 'all', 'reverse')
+            or type(card['lag']) is not int or card['lag'] not in (1, 2)):
+        raise ValueError('Invalid relay genome')
+    return Relay(grow(card['field'], ports), card['route'], card['lag'])

@@ -117,3 +117,50 @@ class Field:
                 raise ValueError('Invalid cell')
             tissue.tissue[tuple(p)] = v.copy()
         return tissue
+
+
+class Relay:
+    """One inhibition wave per tick. No path, origin or end marker."""
+    def __init__(self, field, route, lag):
+        self.field = field
+        self.route = route
+        self.pending = [set() for _ in range(lag)]
+
+    def tick(self, active):
+        incoming = self.pending.pop(0)
+        outgoing = set()
+        events = {}
+        for site in active:
+            if site not in incoming:
+                drive = self.field.current(site)
+                if not drive:
+                    continue
+                events[site] = drive
+            cell = self.field.tissue.get(site)
+            for k in range(6):
+                if self.route == 'forward' and (not cell or not cell[4+k]):
+                    continue
+                target = neighbour(site, k)
+                if self.route == 'reverse':
+                    other = self.field.tissue.get(target)
+                    if not other or not other[4+(k ^ 1)]:
+                        continue
+                outgoing.add(target)
+        self.pending.append(outgoing)
+        return events
+
+    def checkpoint(self):
+        return dict(version=1, field=self.field.checkpoint(), route=self.route,
+                    pending=[sorted(s) for s in self.pending])
+
+    @classmethod
+    def restore(cls, state):
+        from mendel.branch_field import grow_relay
+        if state['version'] != 1:
+            raise ValueError('Unknown relay checkpoint')
+        field = Field.restore(state['field'])
+        result = grow_relay(dict(format='branch-relay-v1', field=field.card,
+                                 route=state['route'], lag=len(state['pending'])), field.ports)
+        result.field = field
+        result.pending = [set(map(tuple, values)) for values in state['pending']]
+        return result
