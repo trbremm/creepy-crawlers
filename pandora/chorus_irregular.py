@@ -40,15 +40,15 @@ def noise(board, draw, n):
     return board["card"]["noise"] * rng.standard_normal((n, len(board["idx"])))
 
 
-def train(recipe, port):
+def train(recipe, port, periods=(16, 8, 32)):
     b = recipe[0]
     blocks = []
-    for period, draw, count in [(16, 1, 2390), (8, 4, 2389), (32, 5, 2389)]:
+    for period, draw, count in zip(periods, (1, 4, 5), (2390, 2389, 2389), strict=True):
         sig = signals(b, draw, H, (1, period))
         sig[1] = 4 * np.sign(sig[1])
         x = evolve(recipe, port, None, sig, noise(b, draw, H), "live")[0]
         y = targets(sig)
-        if period == 16:
+        if not blocks:
             original = fit(x, y)
         # Keep one discarded warmup for the original fit() interface.
         window = slice(-count, None) if blocks else slice(1024 + count)

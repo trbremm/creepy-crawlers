@@ -40,3 +40,10 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 ### 2026-12-17 11:41 · codex:card608 · submit
 
 Reproduce from ac929d991aaf22feef1ae2e4bf47227b79176513. Independent verdict pending.
+
+### 2026-12-17 11:54 · codex:card608 · note
+
+[Matched control](../../log/2026-12-17/1152-chorus-echo.md) on the same
+test streams gives pooled minus three period-16 draws +.05535 (6/6).
+No consistent echo across two omissions. Run python -m pandora.chorus_echo.
+Check event count and energy separately before attributing all of this to spacing.
