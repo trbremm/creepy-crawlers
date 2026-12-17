@@ -23,6 +23,6 @@ with tempfile.TemporaryDirectory() as work:
         assert src.count(before)==1
         src = src.replace(before,after)
     (packet/"offset.cjs").write_text(src,encoding="utf8")
-    arms = sys.argv[1:] or ["fixed","live","prior","steer","vertical","restart"]
+    arms = sys.argv[1:] or ["fixed","live","prior","steer","vertical","edges","restart"]
     for arm in arms:
         subprocess.run(["node", HERE/"check.cjs", packet, arm], check=True, cwd=HERE)

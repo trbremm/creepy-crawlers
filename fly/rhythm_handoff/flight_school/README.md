@@ -36,7 +36,8 @@ records the final height after 2.8 s of quiet sated flight. It leaves the
 target, board, horizontal kick and physics unchanged. Its cut zeros only climb.
 Fixed probes compare signed inputs at three heights and observe stored response
 after 20 velocity samples. Their cut severs inter-group edges in the motor
-colony, keeping pursuit connected.
+colony, keeping pursuit connected. The edges arm tests this same cut
+in the first triplet of visual flights.
 
 To refit, run `python fly/rhythm_handoff/flight_school/train.py`. This rewrites
 pilot.cjs from the frozen pursuit source, template and 2,048 synthetic

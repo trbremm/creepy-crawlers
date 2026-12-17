@@ -40,4 +40,7 @@ for name in ("live","prior"):
     assert data["qualified"]
 steer = read("steer")
 assert len(steer) == 12 and not any(r["pass"] for r in steer)
+edges = read("edges")
+assert not edges["food"]["safe"] and not edges["sated"]["pass"]
+assert edges["reject"]["pass"]
 print("Matched motor, cut, altitude, and API expectations.")
