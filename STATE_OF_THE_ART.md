@@ -42,7 +42,7 @@ The [Windows replay](debt/research/2026-12-17-chorus-criticality-select-replay-d
 
 **Check the path before counting combinations.** In [two delay ladders](chorus-moire/README.md), preferred delay tracked the sum of positions. At 3×4 the grid scored 15.02 versus 17.87 for a single seven-slice axis. Closing the grid into rings scored 15.35. Try the [time-axis toy](docs/volume/arrow.html) and check what survives a full circuit.
 
-**Check which fields move together.** [Genome dimensions](genome/dims.py) found 38 distinct change sets with binary rank 37. Of 703 word pairs, 544 touched disjoint fields. In 134 of the 159 overlapping pairs, neither set contained the other. Inspect `python genome/dims.py --word NAME` before assuming edits are independent. This measures changed sheet fields, not independent behaviours.
+**Check which fields move together.** [Genome dimensions](genome/dims.py) found 38 distinct change sets with binary rank 37. Of 703 word pairs, 544 touched disjoint fields. In 134 of the 159 overlapping pairs, neither set contained the other. The [pointer analysis](log/2026-12-17/0134-the-genome-is-high-dimensional-but-its.md) separates 48 within-region crossings from 86 across regions. A name can select a branch that writes many fields. Hold the selected values fixed and change the reference, then keep the reference and vary its target. Inspect `python genome/dims.py --word NAME` before assuming edits are independent. This measures changed sheet fields, not independent behaviours.
 
 ## What should I reuse?
 

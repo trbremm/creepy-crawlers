@@ -99,3 +99,59 @@ card, where it can be said back.
 2. Check whether the 183 leaves the fish cannot reach are hand numbers the card never admitted
    (likely the ladder's) - the real `cannot_say`, measured.
 3. The one rank deficiency: 38 change sets, rank 37, so one word is the XOR of others. Find it.
+
+## Addendum, 01:40: why the influences cross
+
+Option A's diagnostic, run before building anything: for each crossing pair, is the shared
+part inside one coarse region of the sheet (a shared slot) or spread across several (two jobs)?
+
+**Of the 134 crossing pairs, 48 overlap inside one region and 86 across several.** The words in
+the most across-region crossings:
+
+| crossings | regions written | word |
+| --- | --- | --- |
+| 21 | 101 | `actions.*.at` |
+| 16 | 28 | `body.locomotion` |
+| 13 | 27 | `needs[].approach` |
+| 13 | 20 | `needs[].sensed_by` |
+| 12 | 37 | `body.gaits` |
+| 12 | 16 | `senses.*.layout` |
+| 9 | 53 | `tick_ms` |
+
+Sorting every word by its registered **type** finds the law:
+
+| type | words | median leaves moved |
+| --- | --- | --- |
+| `sense` (a name pointing at a port) | 2 | 693 |
+| `list of names` | 1 | 362 |
+| `one of undulate \| walk` | 1 | 269 |
+| `bool` | 4 | 140 |
+| `one of ring \| pair \| dip \| arrow` | 2 | 111 |
+| `prose` | 8 | 29 (max **988**) |
+| `int >= 1` | 4 | 36 |
+| `number > 0` | 7 | 27 |
+| `number` | 3 | 3 |
+
+**Width follows the kind of distinction, not the kind of word.** A word that *names* something -
+a port, a gait, an enum case, a place written as prose - selects which code path the designer
+runs, so it writes everywhere that path writes. A word that gives a *quantity* lands in one
+slot. Numbers have a median of 3 to 27 leaves; pointers and enums 111 to 693; and the single
+widest word in the language, at 988 leaves, is `actions.*.at`, one of the two words SPEC.md
+rule 4 already calls out for being branched on as prose. The other, `senses.*.layout`, is
+fourth widest at 638.
+
+This changes what option A can promise. Declaring an `owns` region cannot fix a pointer: a
+pointer's region *is* the union of every path it can select, so it will keep crossing whatever
+is written down. What a pointer needs is to be a **reference with a declared target**, so the
+branch lives in the language and not in `design.py`. Regions would discipline the 48
+same-region crossings (shared slots, honest bookkeeping); the 86 across-region crossings are
+the pointers, and they need the other fix.
+
+So the ranking for the next step is now:
+
+1. **A 2D word** (a value over an axis) - a behavioural prediction that can fail, and it closes
+   `patience_ticks`' say-back hole.
+2. **References with declared targets** for the seven pointer and enum words above - this is
+   what "align influences" actually requires, and rule 4 already wants it for two of them.
+3. **`owns` regions** - worth having, but it now only addresses 48 of 134 crossings, and it is
+   bookkeeping with no prediction attached.
