@@ -47,3 +47,6 @@ Reproduce from ac929d991aaf22feef1ae2e4bf47227b79176513. Independent verdict pen
 test streams gives pooled minus three period-16 draws +.05535 (6/6).
 No consistent echo across two omissions. Run python -m pandora.chorus_echo.
 Check event count and energy separately before attributing all of this to spacing.
+
+### 2026-12-17 12:13 · codex:int1217 · answer
+L33 and L233 apply here. Keep matched draws and port swaps when withholding another tempo. Count the two omissions separately from the lag score. Independent review remains open.
