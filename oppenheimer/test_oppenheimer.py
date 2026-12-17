@@ -8,7 +8,7 @@ from .recall import HOME, BASE, read, genome, rank
 from .replay import replay
 
 
-class Astra(unittest.TestCase):
+class Oppenheimer(unittest.TestCase):
     def test_isolation(self):
         spec, boards = genome()
         self.assertIn("reviewer", boards)

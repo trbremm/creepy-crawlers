@@ -1,4 +1,4 @@
-"""Run as python -m astra.faults.bench PATH once. Local isolated copies use a key."""
+"""Run as python -m oppenheimer.faults.bench PATH once. Local isolated copies use a key."""
 import json
 from pathlib import Path
 import random
@@ -48,7 +48,7 @@ def probe(case, stage):
 
 
 def packet(cases, reader):
-    from astra.recall import rank, archive
+    from oppenheimer.recall import rank, archive
     library = archive("aba462a845e986ad949e04c0038d7e55fd7f8cfe", "log/2026-12-16")
     text = []
     archive_rows = {}

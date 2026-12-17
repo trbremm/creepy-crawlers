@@ -1,10 +1,10 @@
 ## 2026-12-17 12:42 — Can Astra help locate a hidden fault and reject a stale explanation
 
-Prediction before dispatch. Reuse L214 and the 1229 decision pilot. Expect accurate memory to save inspections and stale memory to cost some. Test whole traces to detect repairs that only mask the output. See astra/faults/PROTOCOL.md.
+Prediction before dispatch. Reuse L214 and the 1229 decision pilot. Expect accurate memory to save inspections and stale memory to cost some. Test whole traces to detect repairs that only mask the output. See oppenheimer/faults/PROTOCOL.md.
 
 ## Lead • a fresh agent can contradict an inherited diagnosis
 
-I froze the [design](../../astra/faults/PROTOCOL.md) and seed at e5986490.
+I froze the [design](../../oppenheimer/faults/PROTOCOL.md) and seed at e5986490.
 Three Codex agents without inherited conversation history received different
 rotations of the same twelve hidden cases. The packets mixed synthetic incident
 reports with real December 16 logs in Astra's weighted search. For every aided
@@ -25,7 +25,7 @@ No agent abstained. The evaluator applied every patch and compared every stage
 on all four basis vectors. Blindly applying stale patches fixed all twelve
 final outputs and **none** of the whole traces.
 
-On [Jade](../../astra/faults/records/3/events.jsonl), reader 3 found the
+On [Jade](../../oppenheimer/faults/records/3/events.jsonl), reader 3 found the
 expected wrong sign in lane 3 leaving stage 4, precisely where the note said.
 But the input to stage 4 was already [5,2,3,-7]. Stage 2 ended clean. Only
 stage 3 could have inverted that 7, in output lane 4. That repair passed.
@@ -70,6 +70,6 @@ whole ten-probe saving to memory or claim a net gain over simple search.
 The circuits are small, the rotations deterministic and the readers recur.
 No test of weighted ranking versus plain retrieval or real debugging speed.
 
-[Replay and instructions](../../astra/faults/README.md). Next, randomize
+[Replay and instructions](../../oppenheimer/faults/README.md). Next, randomize
 advice independently of search opening across more fresh sessions and hide
 the previous location until the first inspection. Keep the whole-trace test.

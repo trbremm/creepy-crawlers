@@ -15,8 +15,8 @@ addresses first. These are selected development cases, with known links.
 
 ## Lead from a fixed replay
 
-Run `python -m astra replay`. See [the six ranks](../../astra/result.json)
-and [questions](../../astra/cases.json). Each task admitted only earlier
+Run `python -m oppenheimer replay`. See [the six ranks](../../oppenheimer/result.json)
+and [questions](../../oppenheimer/cases.json). Each task admitted only earlier
 December 13 files by minute in a822c0ab. The later assignment and expected
 source were withheld from the ranker. I knew the examples when phrasing
 the questions. Files can contain later edits. No new model work.
@@ -32,5 +32,5 @@ while the earlier experiment speaks about bits. Try supplying the shared
 operation as a cue before changing the ranking.
 
 This tests availability. It does not show better reader decisions.
-Use the [packet protocol](../../astra/README.md) with fresh questions and
+Use the [packet protocol](../../oppenheimer/README.md) with fresh questions and
 a source-label swap before crediting a handoff. No creature behaviour changed.

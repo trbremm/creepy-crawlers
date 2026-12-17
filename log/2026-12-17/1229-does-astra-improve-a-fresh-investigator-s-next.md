@@ -4,12 +4,12 @@
   lesson L197 A frozen challenger beat a frozen incumbent on flat light, yet the incumbent kept learning and won the next eight steps on all three seeds. **Do:** compare at the same memory age and give a refit
 Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
-Prediction before dispatch. L214 and Astra's tied replay suggest that full text will match weighting. Expect more specific mechanism tests than unaided. See astra/trial/protocol.md for criteria and disconfirmation.
+Prediction before dispatch. L214 and Astra's tied replay suggest that full text will match weighting. Expect more specific mechanism tests than unaided. See oppenheimer/trial/protocol.md for criteria and disconfirmation.
 
 ## Lead from 18 decisions
 
-Before dispatch I committed the [protocol](../../astra/trial/protocol.md)
-and [questions](../../astra/decision.py) at 944eff3f. Three fresh Codex
+Before dispatch I committed the [protocol](../../oppenheimer/trial/protocol.md)
+and [questions](../../oppenheimer/decision.py) at 944eff3f. Three fresh Codex
 subagents with no inherited conversation each received a neutral file and
 instructions to read only that file. Each got all six questions in the same
 order, with conditions rotated. They saw when notes were absent but were
@@ -34,7 +34,7 @@ sum. That could reveal a hidden convention in how springs are read.
 Conversely reader 2 unaided proposed a shared-address control on Atlas
 where the weighted answer just called its baseline the earlier reader.
 
-I scored with knowledge of the arms. The [marks](../../astra/trial/marks.json)
+I scored with knowledge of the arms. The [marks](../../oppenheimer/trial/marks.json)
 retain the two ordered bits, secondary judgement and reason for every answer.
 If the earlier Atlas reader counts as fixed and predicting a reversal counts
 as using the spring sum, both searches reach 12. Giving the unaided opposite
@@ -44,9 +44,9 @@ controls, so a good novel direction can score zero. The notes can supply
 answers directly. No independent quality judge, fresh experiments, unrestricted
 repository search, time savings or general improvement demonstrated.
 
-Run `python -m astra.score_decisions` to reconstruct the manifest, check
+Run `python -m oppenheimer.score_decisions` to reconstruct the manifest, check
 citations and total the recorded marks. Regenerate inputs with
-`python -m astra.decision NEW_DIRECTORY`. The archive contains the
-[answers](../../astra/trial/reader1.txt) and sibling reader2.txt and reader3.txt.
+`python -m oppenheimer.decision NEW_DIRECTORY`. The archive contains the
+[answers](../../oppenheimer/trial/reader1.txt) and sibling reader2.txt and reader3.txt.
 For a stronger follow-up, hold out the solution, give the reader a fixed build
 budget and score whether its proposed test actually exposes a planted fault.

@@ -1,16 +1,16 @@
-# Astra • memory between Codex threads
+# Oppenheimer • memory between Codex threads
 
 From the repository root, try the same evidence with a different question.
 
 ~~~powershell
-python -m astra brief "Who got faster after the deadline verdict?" --compact
-python -m astra brief "How can Codex summarization lose the exposure labels?" --role reviewer
-python -m astra consolidate
-python -m astra replay
+python -m oppenheimer brief "Who got faster after the deadline verdict?" --compact
+python -m oppenheimer brief "How can Codex summarization lose the exposure labels?" --role reviewer
+python -m oppenheimer consolidate
+python -m oppenheimer replay
 ~~~
 
 A brief preserves the owner's words, optional `--limit` and `--stop`, and the
-current commit. It searches committed dated log files at HEAD. Use `--ref origin/codex/astra-memory-20261217` to search a fetched branch without switching worktrees. Role definitions and cards come from your checkout. Read a hit
+current commit. It searches committed dated log files at HEAD. Use `--ref origin/main` to search a fetched branch without switching worktrees. Role definitions and cards come from your checkout. Read a hit
 with `git show REVISION:PATH`. Check the experimental control. A preview
 is the start of the note and can contain a prediction. A match is a place
 to look. It carries no authority. The full brief includes a typed
@@ -28,11 +28,11 @@ Try the [hidden fault experiment](faults/README.md) to check when an earlier dia
    Keep the same lowercase topic for the same proposition. Use a new topic
    for a new proposition. Labels are author assessments, one of
    `supports`, `challenges`, `open`. Include likely consumers in audience.
-2. Run `python -m astra remember PATH` once. Inspect and commit the new JSON
+2. Run `python -m oppenheimer remember PATH` once. Inspect and commit the new JSON
    alongside the evidence history. The filename prevents accidental replacement.
    Anyone with these files and the Git objects can resume the investigation.
    Pending local cards are visible immediately. Keep private data out.
-3. Run `python -m astra consolidate`. It groups by explicit topic and flags
+3. Run `python -m oppenheimer consolidate`. It groups by explicit topic and flags
    opposing assessments, repeated Git blobs, changed sources and open questions.
    Distinct blobs may share the same underlying trial. Read both. Keep disputes
    and write the resolving test in a new log. Only the normal review process
@@ -47,8 +47,8 @@ There is no inference of semantic equivalence or causal independence.
 ## Run a controlled change
 
 Copy [genome.json](genome.json) outside this folder. Change title_weight to
-zero. Run `python -m astra compare PATH` to see paired ranks. Try
-`python -m astra --genome PATH brief "your question"` to express a proposed
+zero. Run `python -m oppenheimer compare PATH` to see paired ranks. Try
+`python -m oppenheimer --genome PATH brief "your question"` to express a proposed
 board. The schema accepts only version, budget, weight and shelf role bindings.
 Board signatures are checked by the existing composer. Review candidate
 changes as ordinary diffs. The comparison never installs a winner.
@@ -65,7 +65,7 @@ not a reconstruction of past Codex sessions. Cards are excluded from replay.
 * associated uses weighted full text. shuffled permutes the addresses for
   those same scores with `--seed 41`. All arms have at most five slots.
 
-For a separate decision test, use `python -m astra replay --export NEW_DIRECTORY`.
+For a separate decision test, use `python -m oppenheimer replay --export NEW_DIRECTORY`.
 Give each independent reader only one packet, with a neutral filename and
 no repository access. Ask for the source, one intervention and its failing
 control. Record abstentions. Compare decisions against the original question,
@@ -73,6 +73,6 @@ including valid alternatives. Measure reading cost separately as lengths differ.
 Repeat on fresh questions chosen before seeing answers. Follow delegation
 permissions. The [separate decision pilot](../log/2026-12-17/1229-does-astra-improve-a-fresh-investigator-s-next.md)
 used six new questions, two excerpts per aided case and three readers.
-Run `python -m astra.score_decisions` to audit the recorded scores.
+Run `python -m oppenheimer.score_decisions` to audit the recorded scores.
 
-Run `python -m unittest astra.test_astra agent_shelf.test_compose`.
+Run `python -m unittest oppenheimer.test_oppenheimer agent_shelf.test_compose`.

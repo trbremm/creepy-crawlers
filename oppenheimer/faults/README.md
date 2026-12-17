@@ -8,9 +8,9 @@ The evaluator applied the corrections. See the [precommitted design](PROTOCOL.md
 From the repository root with Git history through aba462a8, run
 
 ~~~powershell
-python -m astra.faults.score
-python -m astra.faults.control
-python -m unittest astra.faults.test_bench
+python -m oppenheimer.faults.score
+python -m oppenheimer.faults.control
+python -m unittest oppenheimer.faults.test_bench
 ~~~
 
 The score command regenerates each packet, checks the observations, enumerates
@@ -20,7 +20,7 @@ fixed search. These commands replay recorded choices without model calls.
 
 ## Try one yourself
 
-Run `python -m astra.faults.bench NEW_DIRECTORY`. Enter its folder 3.
+Run `python -m oppenheimer.faults.bench NEW_DIRECTORY`. Enter its folder 3.
 Read only packet.json. For Jade try `python bench.py inspect jade:4`.
 Compare both ends with their expected values. Where was the first wrong sign?
 Try two other stages. This example reveals a probe and is for exploration only.

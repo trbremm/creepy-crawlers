@@ -30,7 +30,7 @@ def genome(path=HOME / "genome.json"):
             or type(spec["budget"]) is not int or not 1 <= spec["budget"] <= 10
             or type(spec["title_weight"]) is not int or not 0 <= spec["title_weight"] <= 10
             or not isinstance(spec["roles"], dict) or not spec["roles"]):
-        raise ValueError("Invalid Astra genome")
+        raise ValueError("Invalid Oppenheimer genome")
     boards = {}
     for role, name in spec["roles"].items():
         if not role.isidentifier() or not isinstance(name, str) or not name.isidentifier():

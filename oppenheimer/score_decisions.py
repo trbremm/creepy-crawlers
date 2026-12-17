@@ -36,7 +36,7 @@ def score():
     for mode, r in results.items():
         r["total"] = sum(r["checks"])
         diffs = [a-b for a, b in zip(results["associated"]["checks"], r["checks"])]
-        r["astra_wins_ties_losses"] = [sum(d > 0 for d in diffs), diffs.count(0), sum(d < 0 for d in diffs)]
+        r["oppenheimer_wins_ties_losses"] = [sum(d > 0 for d in diffs), diffs.count(0), sum(d < 0 for d in diffs)]
     return results
 
 

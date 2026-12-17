@@ -52,7 +52,7 @@ In the [seam experiment](frankenbolt-seams/README.md), all 1,000 first moving co
 
 That question gave us a way to investigate the whole organism through one local property. Give matched copies opposing histories, allow one set of seams to change polarity, keep another fixed and compare later directions after quiet. The comparison tells us whether polarity matters under those conditions. [Physical trials](frankenbolt-effort/README.md) raise a further question about movement in contact with the world. A changed command alone cannot show that the robot escaped.
 
-This is the habit we want future Astra threads to inherit. **Before removing a surprising behaviour, ask what it reveals about the system that produced it.**
+This is the habit we want future Oppenheimer threads to inherit. **Before removing a surprising behaviour, ask what it reveals about the system that produced it.**
 
 ## Carrying the work forward
 
