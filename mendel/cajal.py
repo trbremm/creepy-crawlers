@@ -24,11 +24,28 @@ def investigator(seed=11):
                 output_gain=14, probe_rate=.13, report_rate=.22, slots=2)
 
 
+def branching(seed=11):
+    return dict(write(seed), format="cajal-v4", clock=5, width=.33,
+                probe_rate=.18, verdict_rate=.16, exploration=.32,
+                initial_probe=.82, initial_report=.50)
+
+
 def canonical(obj):
     return json.dumps(obj, sort_keys=True, allow_nan=False)
 
 
 def grow(card):
+    if card.get("format") == "cajal-v4":
+        gene = branching(card["seed"])
+        if canonical(gene) != canonical(card):
+            raise ValueError("Invalid branching genome")
+        mesh = voice.grow(gene["lattice"])["voice"]
+        # Four tactile positions. Receptor zero is rest, then increasing amplitudes.
+        receptors = [0, 4, 20, 24]
+        from itertools import product
+        return dict(gene=gene, tissue=mesh, receptors=receptors,
+                    sites=[i+100 for i in receptors], motors=list(range(0, 24, 2)),
+                    centres=list(map(list, product(range(3), range(3), range(3), range(5)))))
     if card.get("format") == "cajal-v3":
         gene = investigator(card["seed"])
         if canonical(gene) != canonical(card):

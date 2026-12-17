@@ -1,5 +1,37 @@
 # Cajal studies connections
 
+## When should Cajal stop?
+
+A pulse travels down a trunk, splits into three branches and meets again at a junction. Any combination of A, B and C can be broken. Cajal can read each branch and the junction once each. At every turn he can spend another probe or name the whole fault set. He earns one point for an exact report and pays for every measurement, even on a miss.
+
+~~~powershell
+python -m pandora cajal-stop --seed 29 --network 73
+python -m pandora cajal-stop --seed 29 --network 73 --force-count 3
+python -m pandora cajal-stop --seed 29 --network 73 --price 0.40
+python -m pandora cajal-stop --seed 29 --network 73 --uneven 2
+~~~
+
+Watch the BC row in the first run. The junction reads about one. A is carrying the pulse, so Cajal reports B and C broken after two measurements. When all three are broken he stops after one. In the last run, look at A alone. Making C stronger fools him into declaring the network healthy.
+
+| Price during school | Exact reports | Mean measurements |
+| --- | ---: | ---: |
+| 0 | 480/480 | 4.00 rounded |
+| 0.12 | 480/480 | 2.33 |
+| 0.40 | 60/480 | 0 |
+
+`--price` selects a separately trained pupil. A changed bill alone cannot change a frozen pupil's choices. At 0.12 the best fixed count was three probes at 0.64 net points per case. Learned stopping earned 0.72. When we moved two paths from A to C without recalibrating, accuracy fell to 378/480. The familiar fork and its calibration matter.
+
+[The new genome](stopping/genome.json) develops a 175-site brain. [Twelve motor outputs](../volumes/cajal_stop.mjs) compete to request one of four measurements or submit one of eight diagnoses. The school supplies the instruments, their prices and the final correctness reward. No rule tells Cajal when he has enough evidence.
+
+~~~powershell
+python -m pandora grow "Let's give Cajal branching networks, multiple simultaneous faults and a cost for every measurement. Let him learn when he knows enough to stop investigating." --body Lab --test cajal_stop --out spawn/local/my-fork
+python -m pandora verify cajal/stopping
+python -m pandora.cajal_stop
+python -m unittest pandora.test_cajal_stop
+~~~
+
+[Bench and prediction](../log/2026-12-17/0900-cajal-stop.md) · [Balanced scores](stopping/scores.json) · [Unequal branches](uneven.json). The numbered checkpoints include branch masks (A=1, B=2, C=4), ordered tap and voltage pairs (A=0, B=1, C=2, junction=3), reported mask and net score. Count histograms start at zero measurements.
+
 ## Give Cajal two probes
 
 Move one break among four seams. Each run gives four copies of the same pupil identical starting randomness, wiring and noise. The only difference is the location of the break. Try another network number to change the specimen.

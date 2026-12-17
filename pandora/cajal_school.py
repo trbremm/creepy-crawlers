@@ -29,10 +29,12 @@ def digest(obj):
     return hashlib.sha256(cajal.canonical(obj).encode()).hexdigest()
 
 
-def offline(board, jobs, inquiry=False):
+def offline(board, jobs, inquiry=False, branching=False):
     cajal.say_back(board)
     data = dict(board=board, specimenMesh=voice.grow(voice.write("spark"))["voice"], jobs=jobs)
     files = ["pandora/cajal_inquiry.mjs", "volumes/cajal_inquiry.mjs", "volumes/voice.mjs"] if inquiry else FILES
+    if branching:
+        files = ["pandora/cajal_stop.mjs", "volumes/cajal_stop.mjs", "volumes/voice.mjs"]
     script = WORKER.replace(FILES[0], files[0])
     cmd = ["node", "--permission", *["--allow-fs-read="+f for f in files],
            "--input-type=module", "-e", script]

@@ -21,6 +21,14 @@ def parser(commands=None):
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
+    stopping = sub.add_parser("cajal-stop", help="diagnose simultaneous branch failures at a price")
+    stopping.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    stopping.add_argument("--network", type=int, default=73)
+    stopping.add_argument("--price", type=float, choices=(0, .12, .40), default=.12,
+                          help="select the pupil trained at this price")
+    stopping.add_argument("--uneven", type=int, choices=(1, 2), default=0,
+                          help="move paths from A to C")
+    stopping.add_argument("--force-count", type=int, choices=range(5), help="control only")
     investigate = sub.add_parser("cajal-investigate", help="move a break and watch two live probes")
     investigate.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
     investigate.add_argument("--network", type=int, default=73)
@@ -173,6 +181,10 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "cajal-stop":
+        from .cajal_stop import bench
+        print(bench(opts.seed, opts.network, opts.price, opts.force_count, opts.uneven))
+        return
     if opts.action == "cajal-investigate":
         from .cajal_inquiry import investigate
         print(investigate(opts.seed, opts.network, opts.blind_choice))
