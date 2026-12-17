@@ -36,6 +36,10 @@ def parser(commands=None):
     verify = sub.add_parser("verify", help="replay a creature audit without new model calls")
     verify.add_argument("folder")
     verify.add_argument("--goal", help="require an exact match to the original owner goal")
+    compiler = sub.add_parser("compiler", help="grow a missing numeric operation or replay the compiler shelf")
+    compiler.add_argument("source", nargs="?", help="Python file with a numeric step")
+    compiler.add_argument("--entry", help="name of the step to compile")
+    compiler.add_argument("--grow", action="store_true", help="ask the hive on a missing operation and save tested rules")
     toy = sub.add_parser("toy", help="turn a research folder into a site toy or lab")
     toy.add_argument("folder", help="Python simulation file, research directory or existing toy folder")
     mode = toy.add_mutually_exclusive_group()
@@ -169,6 +173,12 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "compiler":
+        from .research_toy import compile_only
+        try:
+            return compile_only(opts.source, opts.entry, opts.grow)
+        except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+            p.error(str(error))
     if opts.action == "toy":
         from . import toy
         try:

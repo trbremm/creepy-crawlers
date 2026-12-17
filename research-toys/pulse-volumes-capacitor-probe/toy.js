@@ -76,17 +76,18 @@ window.mountToy = ({canvas, pen, data, result}) => {
     label('Tap to pulse',44,516,23);
     label(remaining ? remaining + ' ticks left' : 'Ready',852,516,23,'right');
     button('pause').textContent = paused ? 'Resume' : 'Pause';
-    result.value = error || ('Tick ' + tick + ' · ' + drive + ' ' + Number(!!last?.on) + ' · ' + name + ' ' + value);
+    result.value = error || ('Tick ' + tick + ' · ' + drive + ' ' + (last ? fmt(last.drive) : "…") + ' · ' + name + ' ' + value);
   }
   function step() {
     if (error) return;
     const u = data.defaults.slice();
-    u[genes.input] = Number(remaining > 0);
+    const route = data.routes[routes.value];
+    u[genes.input] = remaining > 0 ? (route.pulseValue ?? 1) : (route.idleValue ?? 0);
     try {
       const out = advance(state,u);
       if (!out.every(x => Number.isFinite(x) && Math.abs(x) < 1e12)) throw Error('Outside the numeric range');
       state = data.feedback.map(i => out[i]);
-      trace.push({on: remaining>0, y:out[genes.output]});
+      trace.push({on: remaining>0, drive:u[genes.input], y:out[genes.output]});
       if (trace.length > 121) trace.shift();
       tick++;
       if (remaining) remaining--;

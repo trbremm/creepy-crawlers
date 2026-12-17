@@ -1,0 +1,42 @@
+{
+  "version": "research-step-v1",
+  "digest": "e017c94d5aec611010b17c1caba9c7fb834e2f5fcb51a13ed7872f3506bb2857",
+  "function": "lead_trace",
+  "line": 30,
+  "state": [
+    "state"
+  ],
+  "inputs": [
+    "majority",
+    "pole"
+  ],
+  "outputs": [
+    "state"
+  ],
+  "initial": [
+    0
+  ],
+  "feedback": [
+    0
+  ],
+  "defaults": [
+    1,
+    1
+  ],
+  "equations": [
+    "return [((u[0]) ? ((((u[1] * s[0]) + (1)) - u[1])) : ((0)))];"
+  ],
+  "compiler": {
+    "np.where-3": "347aef2dfadd6eda676b7ba8b952c4d84732c19e46b47307d4b0dc9a0f635172"
+  },
+  "source": "volumes/leaky_funnel_probe.py",
+  "routes": [
+    {
+      "input": 1,
+      "output": 0,
+      "delta": 0.849905,
+      "idleValue": 1,
+      "pulseValue": 0.9
+    }
+  ]
+}

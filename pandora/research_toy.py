@@ -1,10 +1,12 @@
 """Research file -> checked transition -> toy genome -> ordinary site products."""
 from datetime import date
 import ast
+from pathlib import Path
 import json
 import re
 
 from mendel import research
+from mendel.compiler import Compiler
 from .toy import ROOT, read
 
 
@@ -42,7 +44,8 @@ def develop(path, grow, entry):
     if not grow and not previous:
         raise ValueError("First run with --grow --live to ask the hive")
     text = read(path)
-    gene = research.extract(text, entry or previous.get("function"))
+    compiler = Compiler(consult if grow else None)
+    gene = research.extract(text, entry or previous.get("function"), compiler=compiler)
     saved = folder / keys[0]
     if not grow and saved.exists():
         research.configure(gene, json.loads(read(saved)))
@@ -63,4 +66,34 @@ def develop(path, grow, entry):
     def dump(obj):
         return json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     products = dict(zip((folder / k for k in keys), (dump(gene), dump(toy), dump(spec), renderer)))
+    products.update(compiler.pending)
     return folder, spec, renderer, data, products
+
+
+def compile_only(source, entry, grow):
+    """Test a numeric operation independently of the player's feedback assumptions."""
+    from .hive import consult
+    compiler = Compiler(consult if grow else None)
+    if source:
+        path = Path(source).resolve()
+        path.relative_to(ROOT)
+        if path.suffix != ".py":
+            raise ValueError("Supply a Python source file")
+        gene = research.extract(read(path), entry, compiler=compiler)
+        print("Compiled", gene["function"], "at line", gene["line"])
+        for dest, content in compiler.pending.items():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("x", encoding="utf8", newline="\n") as out:
+                out.write(content)
+            print("Added", dest.name)
+    else:
+        if grow or entry:
+            raise ValueError("Supply a source file with --grow or --entry")
+        for path in sorted(compiler.shelf.glob("*.json")):
+            symbol, n = path.stem.rsplit("-", 1)
+            if n not in ("1", "2", "3"):
+                raise ValueError(f"Unknown compiler rule arity in {path.name}")
+            compiler.lower(symbol, ["0"] * int(n))
+    for name, rule in compiler.rules.items():
+        print(name, "passed", rule["counts"], "search and independent replay cases")
+    return 0

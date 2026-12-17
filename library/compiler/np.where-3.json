@@ -1,0 +1,17 @@
+{
+  "version": "scalar-rule-v1",
+  "symbol": "np.where",
+  "arity": 3,
+  "hive_first": "correct",
+  "family": "select",
+  "expression": [
+    "choose",
+    0,
+    1,
+    2
+  ],
+  "counts": [
+    27,
+    576
+  ]
+}

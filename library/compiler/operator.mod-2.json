@@ -1,0 +1,37 @@
+{
+  "version": "scalar-rule-v1",
+  "symbol": "operator.mod",
+  "arity": 2,
+  "hive_first": "direct",
+  "family": "correct",
+  "expression": [
+    "choose",
+    [
+      "opposite",
+      [
+        "rem",
+        0,
+        1
+      ],
+      1
+    ],
+    [
+      "add",
+      [
+        "rem",
+        0,
+        1
+      ],
+      1
+    ],
+    [
+      "rem",
+      0,
+      1
+    ]
+  ],
+  "counts": [
+    6,
+    120
+  ]
+}

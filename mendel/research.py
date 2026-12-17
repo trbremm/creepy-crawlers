@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 
 from .toy import digest
+from .compiler import Compiler
 
 VERSION = "research-step-v1"
 HERE = Path(__file__).parent
@@ -40,6 +41,8 @@ def lower(node, env):
             return env[key]
     if isinstance(node, ast.Attribute) and ast.unparse(node) in ("np.pi", "math.pi"):
         return "Math.PI"
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mod) and Compiler in env:
+        return env[Compiler].lower("operator.mod", [emit(node.left), emit(node.right)])
     if isinstance(node, ast.BinOp) and type(node.op) in OPS:
         return f"({emit(node.left)} {OPS[type(node.op)]} {emit(node.right)})"
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
@@ -62,19 +65,32 @@ def lower(node, env):
             if name == "Fraction":
                 return f"({args[0]} / {args[1]})"
             return "Math." + name + "(" + ", ".join(args) + ")"
+        if Compiler in env:
+            return env[Compiler].lower(ast.unparse(node.func), [emit(a) for a in node.args])
     fail(node)
 
 
-def constants(tree):
-    env = {}
-    for stmt in tree.body:
+def constants(tree, fn, compiler):
+    # Only pull in module constants reachable from this transition. A different
+    # experiment in the same file must not trigger a hive request or shelf edit.
+    needed = {node.id for node in ast.walk(fn) if isinstance(node, ast.Name)
+              and isinstance(node.ctx, ast.Load) and node.id.isupper()}
+    needed.difference_update(arg.arg for arg in fn.args.posonlyargs + fn.args.args)
+    definitions = []
+    for stmt in reversed(tree.body):
         if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1:
-            for dest, value in zip(items(stmt.targets[0]), items(stmt.value)):
-                if isinstance(dest, ast.Name) and dest.id.isupper():
-                    try:
-                        env[dest.id] = lower(value, env)
-                    except ValueError:
-                        env.pop(dest.id, None)
+            targets, values = items(stmt.targets[0]), items(stmt.value)
+            wanted = [(dest.id, value) for dest, value in zip(targets, values)
+                      if isinstance(dest, ast.Name) and dest.id in needed]
+            if wanted and len(targets) != len(values):
+                fail(stmt)
+            needed.difference_update(name for name, _ in wanted)
+            for name, value in wanted:
+                definitions.append((name, value))
+                needed.update(n.id for n in ast.walk(value) if isinstance(n, ast.Name) and n.id.isupper())
+    env = {Compiler: compiler}
+    for name, value in reversed(definitions):
+        env[name] = lower(value, env)
     return env
 
 
@@ -117,7 +133,7 @@ def candidates(tree, entry=None):
                     yield full, owner, fn
 
 
-def object_step(tree, cls, fn):
+def object_step(tree, cls, fn, compiler):
     """Project literal fields to a packed state without constructing an object."""
     init = next((f for f in cls.body if isinstance(f, ast.FunctionDef) and f.name == "__init__"), None)
     if (not init or cls.bases or cls.decorator_list or init.decorator_list or fn.decorator_list
@@ -162,7 +178,7 @@ def object_step(tree, cls, fn):
     inputs = [a.arg for a in fn.args.args[1:]]
     if not 1 <= len(inputs) <= 12:
         raise ValueError("Expected one to twelve numeric inputs")
-    env = constants(tree)
+    env = constants(tree, fn, compiler)
     env.update({"self."+k: f"s[{i}]" for i,k in enumerate(fields)})
     env.update({k: f"u[{i}]" for i,k in enumerate(inputs)})
     outputs = [ast.Name("self."+k, ast.Load()) for k in fields] + extra
@@ -172,7 +188,15 @@ def object_step(tree, cls, fn):
                 equations=equations(body, env, outputs))
 
 
-def extract(text, entry=None):
+def extract(text, entry=None, *, compiler=None):
+    compiler = compiler or Compiler()
+    gene = _extract(text, entry, compiler)
+    if compiler.used:
+        gene["compiler"] = dict(compiler.used)
+    return gene
+
+
+def _extract(text, entry, compiler):
     try:
         tree = ast.parse(text)
     except SyntaxError as exc:
@@ -183,7 +207,7 @@ def extract(text, entry=None):
     name, owner, fn = found[0]
     info = dict(version=VERSION, digest=digest(text), function=name, line=fn.lineno)
     if owner:
-        return dict(info, **object_step(tree, owner, fn))
+        return dict(info, **object_step(tree, owner, fn, compiler))
     args = fn.args
     names = [a.arg for a in args.posonlyargs + args.args]
     if (fn.decorator_list or args.vararg or args.kwarg or args.kwonlyargs or len(names) < 2
@@ -192,7 +216,7 @@ def extract(text, entry=None):
     body = fn.body[1:-1] if ast.get_docstring(fn) is not None else fn.body[:-1]
     outputs = items(fn.body[-1].value)
     state, inputs = names[:1], names[1:]
-    env = constants(tree)
+    env = constants(tree, fn, compiler)
     if (body and isinstance(body[0], ast.Assign) and isinstance(body[0].value, ast.Name)
             and body[0].value.id == names[0] and isinstance(body[0].targets[0], (ast.Tuple, ast.List))):
         state = [n.id if isinstance(n, ast.Name) else fail(n) for n in items(body[0].targets[0])]
@@ -292,6 +316,8 @@ def express(gene, paths, toy, filename):
     method = (f"Each tick runs {gene['function']} from {Path(filename).name}. "
               f"Feedback after each tick is {wiring}. Initial state {gene['initial']}. "
               "The upper curve shows the selected reading. The lower strip marks the input, 1 during a pulse and 0 otherwise. The vertical scale follows the recent range.")
+    if "idleValue" in paths[0]:
+        method = method.replace("1 during a pulse and 0 otherwise", "a 10% dip from the usual value during a pulse")
     if defaults:
         method += " The other inputs stay fixed at " + defaults + "."
     title = name[:48] + " · What follows a pulse?"

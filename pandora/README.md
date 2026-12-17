@@ -741,6 +741,23 @@ writes physical commands or changes the CLI evidence.
 
 ## From research files to a toy or recorded lab
 
+### Grow missing compiler rules
+
+The live Python route can now grow a [compiler genome](../library/compiler/README.md)
+when it reaches an unfamiliar scalar operation. Try the [funnel toy](../docs/pulse-volumes-leaky-funnel-probe/index.html).
+A pulse lowers the pole from 1 to 0.9. Its effect lasts after the input
+returns to 1. Run these commands to rebuild the toy and replay the shelf.
+
+    python -m pandora toy volumes/leaky_funnel_probe.py --entry lead_trace --grow --live
+    python -m pandora compiler
+
+The hive prioritizes an expression family. A checked search compares
+candidate JavaScript with Python or NumPy before saving a rule. Existing
+rules replay offline with Node and the corresponding numeric references.
+Growth needs a supported numeric oracle. Unsupported structures and
+unknown calls stop with a diagnostic. Saved rebuilds never ask the hive
+to invent a missing rule.
+
 ### Grow the adapter from Python research
 
 Give Pandora the source file itself. No recipe, renderer, adapter,
@@ -772,7 +789,8 @@ update, evolve and transition. For other names or multiple steps use
    The original file stays untouched.
 2. Node tries each input at zero and with a unit pulse for 18 of 72 ticks.
    A route needs finite values, exact restart, a first-state change and
-   an output difference after release. These checks cover one schedule.
+   an output difference after release. If no pair passes, a second trial
+   dips each input 10% below its supplied default for the same duration.
    A missing route does not establish that the experiment has no effect.
 3. The local hive selects a tested pair and drawing style from a bounded
    menu (first 24 pairs). Pandora saves the [toy genome](../research-toys/pulse-sphero-rocking/toy.genome.json)

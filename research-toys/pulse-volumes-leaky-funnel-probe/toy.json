@@ -1,0 +1,23 @@
+{
+  "slug": "pulse-volumes-leaky-funnel-probe",
+  "date": "2026-12-17",
+  "kind": "toy",
+  "level": "method",
+  "title": "Leaky funnel probe · What follows a pulse?",
+  "card": "volume-tide",
+  "source": "volumes/leaky_funnel_probe.py",
+  "blurb": "Tap to pulse the pole input. Watch the curve for state after the pulse ends.",
+  "journal": "Tap to pulse the pole input. Watch the curve for state after the pulse ends.",
+  "method": "Each tick runs lead_trace from leaky_funnel_probe.py. Feedback after each tick is state → state. Initial state [0]. The upper curve shows the selected reading. The lower strip marks the input, a 10% dip from the usual value during a pulse. The vertical scale follows the recent range. The other inputs stay fixed at majority = 1.",
+  "limit": "A live translation of one numeric step. The initial state, pulse and display scale are supplied by the toy. The original experiment may use different inputs or units.",
+  "controls": [
+    {
+      "id": "length",
+      "label": "Pulse length",
+      "min": 1,
+      "initial": 18,
+      "max": 36
+    }
+  ],
+  "try": "Try two short pulses close together. Restart and try one long pulse. How long does the change last?"
+}
