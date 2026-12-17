@@ -22,20 +22,20 @@ function gauss(r) { let u = 0; while (u === 0) u = r.next(); return Math.sqrt(-2
 export function pitch(g, sym) { return sym === g.pitches ? [0, 0] : [Math.cos(sym * 2 * Math.PI / g.pitches), Math.sin(sym * 2 * Math.PI / g.pitches)]; }
 
 export function organ(g, saved) {
-  const V = g.pitches + 1, SIL = g.pitches, K = g.sectors, T = g.ticks, G = g.ear_grid, EAR = G * G;
+  const V = g.pitches + 1, SIL = g.pitches, K = g.sectors, M = g.want_points, T = g.ticks, G = g.ear_grid, EAR = G * G;
   const sheets = g.own_copy ? V : 1, gap = 2 * g.ear_span / (G - 1);
   let s;
   if (saved === undefined) {
     const r = rngFrom(g.seed * 7919 + 17);
     s = {
       wv: Array.from({ length: K * T * V }, () => g.initial * gauss(r)),
-      wa: Array.from({ length: T * sheets * EAR * K }, () => g.initial * gauss(r)),
-      we: Array.from({ length: K * K }, () => g.initial * gauss(r)),
+      wa: Array.from({ length: T * sheets * EAR * M }, () => g.initial * gauss(r)),
+      we: Array.from({ length: K * M }, () => g.initial * gauss(r)),
       rbar: 1 / K, rng: r.state, round: null, rounds: 0,
     };
   } else {
     s = structuredClone(saved);
-    for (const [k, n] of [['wv', K * T * V], ['wa', T * sheets * EAR * K], ['we', K * K]])
+    for (const [k, n] of [['wv', K * T * V], ['wa', T * sheets * EAR * M], ['we', K * M]])
       if (!Array.isArray(s[k]) || s[k].length !== n || !s[k].every(Number.isFinite)) throw Error('bad talk checkpoint');
   }
   const rng = rngFrom(s.rng);
@@ -78,18 +78,18 @@ export function organ(g, saved) {
       ir = sym === SIL ? [0, 0, 0, 0, 0] : [sym << 5, 1, 1, 1, 1];
     }
     if (bell === T) {
-      const logits = Array.from({ length: K }, (_, j) => s.we[R.eye * K + j]);
-      R.heard.forEach((h, t) => { const off = (t * sheets + h.sheet) * EAR; h.idx.forEach((k, i) => { for (let j = 0; j < K; j++) logits[j] += h.act[i] * s.wa[(off + k) * K + j]; }); });
+      const logits = Array.from({ length: M }, (_, j) => s.we[R.eye * M + j]);
+      R.heard.forEach((h, t) => { const off = (t * sheets + h.sheet) * EAR; h.idx.forEach((k, i) => { for (let j = 0; j < M; j++) logits[j] += h.act[i] * s.wa[(off + k) * M + j]; }); });
       const [choice, p] = pick(logits); R.decision = { choice, p };
     }
     if (bell >= T && R.decision) want = R.decision.choice;
     if (ports.learn_now && R.decision && !cut.talkFreeze) { // the store has had time to change
       const gain = ports.energy[0] - R.energy, d = gain - s.rbar; s.rbar += g.expectation * (gain - s.rbar);
       for (const sy of R.says) for (let j = 0; j < V; j++) s.wv[sy.base + j] += g.eta_voice * d * ((j === sy.sym ? 1 : 0) - sy.p[j]);
-      for (let j = 0; j < K; j++) {
+      for (let j = 0; j < M; j++) {
         const u = g.eta_act * d * ((j === R.decision.choice ? 1 : 0) - R.decision.p[j]);
-        s.we[R.eye * K + j] += u;
-        R.heard.forEach((h, t) => { const off = (t * sheets + h.sheet) * EAR; h.idx.forEach((k, i) => { s.wa[(off + k) * K + j] += u * h.act[i]; }); });
+        s.we[R.eye * M + j] += u;
+        R.heard.forEach((h, t) => { const off = (t * sheets + h.sheet) * EAR; h.idx.forEach((k, i) => { s.wa[(off + k) * M + j] += u * h.act[i]; }); });
       }
       learned = true; s.rounds++;
     }
@@ -112,12 +112,19 @@ export function develop(board, saved, parent) {
     sense(packet, cut = {}) {
       const ports = { ...packet.ports };
       const said = o.step(ports, cut);
-      const { talkFreeze, noCopy, ...parentCut } = cut;
+      const { talkFreeze, noCopy, noWant, ...parentCut } = cut;
       for (const k of ['message', 'bell', 'compass', 'air', 'learn_now']) delete ports[k];
       const result = core.sense({ ...packet, ports }, parentCut);
       const actions = { ...result.actions };
       if (said.ir) actions.ir = said.ir; else if (Number.isInteger(packet.ports.bell)) actions.ir = [0, 0, 0, 0, 0];
-      return { ...result, actions, want: said.want, talk: said };
+      let { speed, heading } = result;
+      if (said.want !== null && !cut.noWant) { // the chosen want point pushes along its place on the body
+        const a = 2 * Math.PI * said.want / board.talk.want_points, g = board.talk.motor_gain;
+        const x = speed * Math.cos(heading) + g * Math.cos(a), y = speed * Math.sin(heading) + g * Math.sin(a);
+        speed = Math.hypot(x, y); heading = Math.atan2(y, x);
+        if (actions.roll) actions.roll = [speed, heading];
+      }
+      return { ...result, speed, heading, actions, want: said.want, talk: said };
     },
   };
 }

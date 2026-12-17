@@ -2,8 +2,9 @@
 // Thread "See if interference makes the Spheros invent language" (claude:n0rrc6, 2026-12-16).
 // The world supplies: which sector is lit (Yin's compass, Yang's food) and which is warm (Yang's
 // compass, Yin's food); a bell that marks each round; the air between them; a shared energy store.
-// It never supplies a code meaning, a choice or a reward to a weight. Named scaffold: during the
-// roll the host drives each ball at fixed speed along the heading its organ wants ("steer").
+// It never supplies a code meaning, a choice or a reward to a weight, and it never steers: the
+// host sends each creature's own roll intent (founder arrow + its want ring's arrow) under the
+// hardware cap of 20 units. Feeding is judged from where each body actually rolled.
 import {DEFAULT,freeRollVelocity} from '../docs/sphero/twin.mjs';
 import {develop as effort} from '../volumes/effort.mjs';
 import {develop as yang} from '../volumes/yang.mjs';
@@ -13,7 +14,7 @@ import {createHash} from 'node:crypto';
 
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const {cos,sin,atan2,hypot,PI,floor,min,round}=Math;
-const WANDER=3, ROLL=5, STEER=80;          // ticks, ticks, speed units (sim only; the hardware cap is 20)
+const WANDER=3, ROLL=10;                   // ticks
 const command=o=>[min(20,round(o.speed*936)),round(o.heading*180/PI)];
 
 // the shipped ring-memory wrapper (pandora/rings.mjs), around each founder's own volume
@@ -47,8 +48,8 @@ function rng(state){return {next(){state=(state+0x6D2B79F5)|0;let t=Math.imul(st
 function gauss(r){let u=0;while(u===0)u=r.next();return Math.sqrt(-2*Math.log(u))*cos(2*PI*r.next());}
 
 // channel: relay (each hears only the other) or air (each hears the sum). cut: deaf air, shuffle.
-export function run(boards,{seed,channel,rounds,restartAt=null,eval:evalRounds=0,cut=null,noise=.15,saved=null,freeze=false,noCopy=false,block=2000}){
-  const organCut={...(freeze?{talkFreeze:true}:{}),...(noCopy?{noCopy:true}:{})};
+export function run(boards,{seed,channel,rounds,restartAt=null,eval:evalRounds=0,cut=null,noise=.15,saved=null,freeze=false,noCopy=false,noWant=false,block=2000}){
+  const organCut={...(freeze?{talkFreeze:true}:{}),...(noCopy?{noCopy:true}:{}),...(noWant?{noWant:true}:{})};
   if(!['relay','air'].includes(channel))throw Error('channel');
   const g=boards[0].talk, K=g.sectors, T=g.ticks, LEARN=T+ROLL, LEN=WANDER+LEARN+1;
   let world=saved?.world??{rng:seed*104729+7,t:0,energy:0,balls:[0,1].map(i=>({p:[i?.3:-.3,0],v:[0,0],prev:[0,0],roll:[0,0],tx:null}))};
@@ -65,7 +66,7 @@ export function run(boards,{seed,channel,rounds,restartAt=null,eval:evalRounds=0
       brains=boards.map((b,i)=>grow(b,snap.brains[i]));
     }
     const light=floor(r.next()*K), warm=floor(r.next()*K); // light feeds Yang, warmth feeds Yin
-    const start=world.balls.map(b=>b.p.slice());
+    let start=world.balls.map(b=>b.p.slice());
     let spoken=[null,null], heard=[[0,0],[0,0]], wants=[null,null];
     const cur=[[],[]];
     for(let k=0;k<LEN;k++){
@@ -82,11 +83,8 @@ export function run(boards,{seed,channel,rounds,restartAt=null,eval:evalRounds=0
           if(bell===LEARN)ports.learn_now=true;
         }
         const intent=brains[i].sense({t:world.t,velocity,light:35,ports},organCut);
-        let cmd=command(intent);
-        if(bell!==null&&bell<T)cmd=[0,cmd[1]];                       // hold still while talking
-        if(intent.want!==null&&intent.want!==undefined&&bell>=T&&bell<LEARN){ // steer scaffold
-          wants[i]=intent.want; cmd=[STEER,round(intent.want*360/K)];
-        }
+        const cmd=command(intent);
+        if(intent.want!==null&&intent.want!==undefined)wants[i]=intent.want;
         b.drive={speed:cmd[0]/936,heading:cmd[1]*PI/180};
         b.roll=[cos(b.drive.heading)*b.drive.speed,sin(b.drive.heading)*b.drive.speed];
         b.prev=velocity;
@@ -96,6 +94,7 @@ export function run(boards,{seed,channel,rounds,restartAt=null,eval:evalRounds=0
       });
       // the air: what was sent this tick reaches the ears on the next tick
       world.balls.forEach((b,i)=>b.tx=rowTx[i]);
+      if(bell===T)start=world.balls.map(b=>b.p.slice()); // the want starts pushing now
       if(bell!==null&&bell<T){
         let w=rowTx.map(tx=>tx?pitch(g,tx[0]):[0,0]);
         if(cut==='shuffle')w=rowTx.map(tx=>tx?pitch(g,floor(r.next()*g.pitches)):[0,0]); // timing kept, pitch scrambled
@@ -113,7 +112,7 @@ export function run(boards,{seed,channel,rounds,restartAt=null,eval:evalRounds=0
       if(bell===LEARN-1){ // feeding is judged from where each body actually went during the roll
         const fed=[0,1].map(i=>{
           const d=[world.balls[i].p[0]-start[i][0],world.balls[i].p[1]-start[i][1]];
-          if(hypot(...d)<.005)return 0;
+          if(hypot(...d)<.002)return 0;
           const ang=(atan2(d[1],d[0])+2*PI)%(2*PI),sector=round(ang/(2*PI/K))%K;
           return +(sector===(i===0?warm:light));
         });

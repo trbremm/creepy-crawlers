@@ -2,9 +2,11 @@
 
 Thread "See if interference makes the Spheros invent language" (claude:n0rrc6, 2026-12-16).
 Mendel grows the organ (mendel/talk.py) onto each founder (mendel/partners.py). The living
-volumes choose every sound and every heading want; the host only transports, steers along the
-wanted heading during the roll (named scaffold) and judges feeding from where the bodies went.
+volumes choose every sound and every roll; the host only transports and judges feeding from where
+the bodies went.
 Every run happens in a node process with no network and counts attempted connections.
+No steer: the host sends each creature's own roll intent; the organ's want ring is a motor field
+inside the creature whose arrow adds to the founder's own (cut it with noWant).
 """
 import json
 import math
@@ -22,7 +24,7 @@ FILES = ["pandora/talk_air.mjs", "volumes/talk.mjs", "volumes/effort.mjs", "volu
          "volumes/critical_stream.mjs", "docs/sphero/twin.mjs", "docs/memory/engine.js", "docs/frankenbolt/tissue.mjs"]
 ARMS = {"relay": ("relay", False), "air": ("air", False), "air_own_voice": ("air", True)}
 SEEDS = [1, 2, 3]
-ROUNDS, EVAL, SHORT = 40000, 2000, 1500
+ROUNDS, EVAL, SHORT = 80000, 2000, 1500
 
 WORKER = """
 import net from 'node:net';
@@ -77,7 +79,7 @@ def trial(arm, seed):
     out = dict(arm=arm, seed=seed, genomes=cards, curve=life["curve"], learned=life["learned"],
                restart=dict(rounds=SHORT, at=SHORT // 2, final=whole["final"], checkpoint=split["checkpoint"]),
                trained=life["final"])
-    for name, extra in [("live", {}), ("cut", dict(cut="deaf")), ("shuffle", dict(cut="shuffle"))] + (
+    for name, extra in [("live", {}), ("cut", dict(cut="deaf")), ("shuffle", dict(cut="shuffle")), ("no_want", dict(noWant=True))] + (
             [("no_own_copy", dict(noCopy=True))] if own else []):
         ev = node(b, seed=seed + 1000, channel=channel, rounds=EVAL, eval=EVAL, saved=state, freeze=True, **extra)
         out[name] = score(ev["tally"])
@@ -117,6 +119,7 @@ def study(request, folder, verify=False):
             fed=[t["live"]["fed"] for t in rows], worse_median=median(min(t["live"]["fed"]) for t in rows),
             speaks=[t["live"]["speaks"] for t in rows], hears=[t["live"]["hears"] for t in rows],
             cut=[t["cut"]["fed"] for t in rows], shuffle=[t["shuffle"]["fed"] for t in rows],
+            no_want=[t["no_want"]["fed"] for t in rows],
             **({"no_own_copy": [t["no_own_copy"]["fed"] for t in rows]} if arm == "air_own_voice" else {}))
     record("results", result)
     return result
