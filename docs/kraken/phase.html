@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between beats · Kraken lab</title>
+<style>
+#stage{width:100%;height:auto;display:block;border-radius:8px}
+#reply{font-variant-numeric:tabular-nums}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+<p class="cc-kicker">Kraken lab · recorded experiment</p>
+<h1 class="cc-title">Between beats</h1>
+<p class="cc-lede">Shift the fifth lobe in time. How much does a small signal change the sixth lobe’s next move?</p>
+<div class="cc-toy">
+<div class="cc-stage"><canvas id="stage" width="800" height="600" aria-label="Response by timing of a small test signal, compared with the original rhythm"></canvas></div>
+<div class="cc-side">
+<div class="cc-controls">
+<div class="cc-row"><label for="phase">Sender starts</label><select id="phase" class="cc-btn">
+<option value="0">On time</option><option value="1" selected>¼ beat ahead</option><option value="2">½ beat ahead</option><option value="3">¼ beat behind</option></select></div>
+<div class="cc-row"><label for="mode">Experiment</label><select id="mode" class="cc-btn">
+<option value="swim">Swimming</option><option value="reset">Fixed senses</option><option value="replay">Recorded sender</option></select></div>
+<div class="cc-row"><label for="part">Measure</label><select id="part" class="cc-btn">
+<option value="3">Receiving cell</option><option value="4">Arm commands</option></select></div>
+<div class="cc-row"><label for="beat">Show</label><select id="beat" class="cc-btn"><option value="-1">Six beats</option></select></div>
+</div>
+<p id="reply" aria-live="polite"></p>
+<p>The taller the line, the more the receiver changed in the next 200 milliseconds. Each point comes from a pair of trials with equal and opposite test signals. Move the sender half a beat ahead, then switch to the recorded sender.</p>
+<details><summary>What changed?</summary>
+<p>In the swimming trials the body and all eight lobes keep responding after a one-time shift. With fixed senses the brain gets the same sensory recording each time. With the recorded sender, we also play back its outgoing signals at the chosen offset. All three use the same connections.</p>
+<p>The graph groups starting times into 24 slices of a beat. The mean and count use every trial. This is one simulated birth and one food layout. The strongest response depends on the timing, the experiment and the measurement.</p></details>
+<p><a href="./">Back to the free swimmer</a></p>
+</div></div></main>
+<script src="../style/pyro.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+<script src="phase-data.js"></script>
+<script>
+const el=id=>document.getElementById(id),P=Pyro.kit(el('stage').getContext('2d'));
+const mean=x=>x.reduce((s,v)=>s+v,0)/x.length;
+for(let n=0;n<6;n++)el('beat').add(new Option('Beat '+(n+1),n));
+function draw(){
+ const q=+el('phase').value,k=+el('part').value,b=+el('beat').value;
+ const all=phaseData[el('mode').value].map(a=>a.filter(r=>b<0||r[0]===b));
+ const response=a=>mean(a.map(r=>r[k])),ratio=response(all[q])/response(all[0]);
+ const wins=all[q].filter((r,i)=>r[k]>all[0][i][k]).length;
+ const curves=all.map(a=>Array.from({length:24},(_,j)=>response(a.filter(r=>Math.floor(24*r[1]/r[2])===j))));
+ const max=Math.max(...curves.flat()),X=j=>68+680*j/24,Y=v=>490-310*v/max;
+ P.ground(800,600);
+ P.label(ratio.toFixed(2)+'× the original mean',48,65,{size:36,bold:true});
+ for(const [x,title,style] of [[56,'Original',{a:.52,w:3}],[345,'Selected timing',{w:6}]]){
+   P.seg(x,115,x+54,115,style);P.label(title,x+68,123,{size:26});
+ }
+ for(let j=0;j<=24;j+=6){
+   P.thread([X(j),165],[X(j),490],{a:.28,sag:0});
+   P.label(['Start','¼','½','¾','End'][j/6],X(j),527,{size:24,align:'center'});
+ }
+ P.seg(68,490,748,490,{a:.6});
+ for(const [i,w,a] of [[0,3,.52],[q,5,.95]]){
+   const pts=curves[i].map((v,j)=>[X(j+.5),Y(v)]);
+   P.line(pts,{w,a,seed:3});for(const [x,y] of pts)P.knot(x,y,w,a);
+ }
+ P.label('When the test signal arrived',400,574,{size:25,align:'center'});
+ el('reply').textContent=q===0?'Original timing. Choose an offset to compare.':
+   'The response grew at '+wins+' of '+all[q].length+' starting moments. The mean went from '+response(all[0]).toFixed(5)+' to '+response(all[q]).toFixed(5)+' per unit of test signal.';
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw();
+</script></body></html>
