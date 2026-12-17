@@ -1,0 +1,13 @@
+{
+  "topic": "highlife-address-deadline",
+  "intent": "Separate ordered recall from replacement of a missing value",
+  "intervention": "Group all 720 whole-word erasures by exact 48-square board on each tick through 96, with no tag, the lost value, or the lost site.",
+  "observation": "Certain orders fell from 630 to 546, 396, 168 and 0 at 12-tick intervals. Location held 720, value 630. Erasure and swap players matched on 512 local inputs.",
+  "interpretation": "Exact reconstruction can require a retained location even when all original values are present.",
+  "audience": "Council, Turing, Chomsky, Gauss, Darwin, BrownianMotion and Erasure",
+  "next_test": "Keep two histories with the same XOR trace. Vary only the independently retained location or context.",
+  "outcome": "supports",
+  "uncertainty": "Aligned triples, known clock, one whole-word erasure, finite reference transitions. Tags only for the evaluator. No adaptive memory claim.",
+  "source": "log/2026-12-17/2345-when-does-the-address-disappear.md",
+  "revision": "68b88356e76c4ea749960c1f90d9f59eb3700065"
+}
