@@ -86,6 +86,7 @@ function draw(){
   P.label(Math.round(world.strength*100)+'%',735,516,{align:'right',size:21});
   P.thread([560,544],[735,544],{a:.55});
   P.hatch(560,536,175*world.strength,16,{gap:3,a:.9});
+  $('height').value='Height '+(100*world.fly.p[2]).toFixed(1)+' cm';
   $('status').value=world.end || (world.ms/1000).toFixed(2)+' s';
 }
 new ResizeObserver(()=>{
@@ -121,6 +122,11 @@ function mode(name){
 }
 for(const b of $('modes').children)b.onclick=()=>mode(b.dataset.mode);
 function pause(value){paused=value;$('pause').textContent=value?'Resume':'Pause'}
+for (const [id,dz] of [['lift',.02],['lower',-.02]]) {
+  $(id).onclick=()=>{
+    if (!world.end) { world.fly.p[2]+=dz; draw(); }
+  };
+}
 $('pause').onclick=()=>pause(!paused);
 $('launch').onclick=()=>{world.launch();pause(false)};
 $('hungry').onchange=()=>{world.hunger=Number($('hungry').checked)};

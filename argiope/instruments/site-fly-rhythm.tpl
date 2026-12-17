@@ -44,6 +44,8 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 <div class="view">
 <div id="plate"><canvas aria-label="Live flight seen from above. Drag a lamp or tap the wood to move the nearest lamp. Use the lamp buttons to pass the beat."></canvas></div>
 <div class="row"><button id="pause">@@AG:fields:button@@</button><button id="launch">@@AG:fields:button-2@@</button><button id="reset">@@AG:fields:button-3@@</button><output id="status"></output></div>
+<div class="row"><button id="lift">@@AG:fields:lift@@</button><button id="lower">@@AG:fields:lower@@</button><output id="height"></output></div>
+<small>@@AG:fields:disturb@@</small>
 </div>
 <aside>
       <div data-material="Flight adders">Pass the flash from one lamp to the other.</div>
@@ -67,7 +69,7 @@ aside>p{margin-top:0}hr{border:none;border-top:1px solid var(--line);margin:20px
 <p>@@AG:fields:p-3@@</p>
 <p>@@AG:fields:p-4@@ <b>Forget the rhythm</b> and switch lamps mid-chase. The fly now stalls for about a third of a second while its memory hears three new gaps, then turns. In the earlier flight with the original pilot, on 12 new lamp layouts and timings with three readers and three bodies, the second lamp took over in 108 of 108 flights. Forgetting at the switch made every one of them later, by 0.30 to 0.43 s. When the second lamp kept the beat in the wrong order (short, short, long, long) the fly reached it in 0 of 108. <a href="../journal/#two-lamp">Journal</a>.</p>
 <h2>@@AG:fields:h2-2@@</h2>
-<p>@@AG:fields:p-5@@ <a href="index.html#rhythm-handoff">rhythm fly</a>. Its twelve eye columns see the lamps from its moving body. Frozen parts detect flashes, read the rhythm and estimate direction. A colony of 32 sites weighs hunger and the strength of the signal. Its output blends pursuit with hovering. Steering gains and altitude control are still supplied. Five trained adders control the wings.</p>
+<p>@@AG:fields:p-5@@ <a href="index.html#rhythm-handoff">rhythm fly</a>. Its twelve eye columns see the lamps from its moving body. Frozen parts detect flashes, read the rhythm and estimate direction. A colony of 32 sites weighs hunger and the strength of the signal. Its output blends pursuit with hovering. A second colony learned how to steer and climb from the earlier pilot. Two memory channels keep track of drift. Five trained adders control the wings.</p>
 <p>@@AG:fields:p-6@@</p>
 <p><a href="rhythm-lab.html">Visit the lab and read the committee’s notebook</a> to try a single flash on a still head and see what the fly remembers in the dark.</p>
 </aside>

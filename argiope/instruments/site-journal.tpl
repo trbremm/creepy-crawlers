@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <article class="day" id="d2026-12-17-zeta">
   <h2>@@AG:fields:h2@@</h2>
+  <p>Can a fly catch a lamp with its climb control unplugged? It can. In the <a href="../fly/rhythm.html">flight</a>, choose Dark and lift the fly to see the correction that a catch could hide. In the <a href="../decide/index.html">meadow</a>, the bug now learns its two resting limits from examples. <a href="../argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html">Try the checks.</a></p>
   <p><a href="../decide/index.html">Rest on the meadow</a> and <a href="../fly/rhythm.html">follow a flashing lamp</a>. Two Erasure experiments move a decision into a trained part. Clear the hunger box, then turn hunger back on while the lamp is flashing. <a href="../argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html">See what we checked.</a></p>
   <p><a href="../argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html">Project Erasure</a> removed the instruction to try exchanging cells during training. The new teacher learned to weigh the outer eight together. Can you spot where that shortcut fails?</p>
   <p><a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">HighLife from nine cells</a> gives the brain nine separate signals. Remove one of the six neighbours, then step. Can you keep the centre empty? Try the replicator for twelve steps.</p>

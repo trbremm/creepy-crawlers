@@ -10,8 +10,10 @@ disconnected. Keep reference implementations available for comparison.
 | Local queue | Decision and evidence | Next test |
 |---|---|---|
 | 247 · HighLife school · replaced in the default path | [The old school](../playground/highlife/swaps.py) tried input exchanges and accepted them after 16 agreements without a contradiction. [The replacement](projection.py) learns weights directly. | [Isolated rebuild](test_erasure.py), [replay](evidence.json), [split results](results.json) and [limits](../log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md). |
-| 248 · fatigue · replaced in both defaults | [FeedbackLatch](../decide/choose.py) uses a frozen comparison in opposite input orders. [The browser](../docs/decide/index.html) uses the same part and feedback. The thresholds, zero start and gain are supplied. | [Confirmation](fatigue/confirm.py) matched 76,800 samples on two boards. Keep the float32 counterexample in [the regression test](fatigue/test_default.py). |
+| 248 · fatigue · replaced in both defaults | [FeedbackLatch](../decide/choose.py) uses a frozen comparison in opposite input orders. [The browser](../docs/decide/index.html) uses the same part and feedback. The original comparison supplied thresholds, zero start and gain. | [Confirmation](fatigue/confirm.py) matched 76,800 samples on two boards. Keep the float32 counterexample in [the regression test](fatigue/test_default.py). |
 | 21 · fly pursuit · replaced in the rhythm flight | [The colony](../fly/rhythm_handoff/pursuit/pilot.cjs) blends chase and hover from hunger and cue strength. The [old pilot](../fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) remains the reference. | [Live check](../fly/rhythm_handoff/pursuit/live.json) passed 36 visual flights. Probe the seven near-threshold differences in [fixed.json](../fly/rhythm_handoff/pursuit/fixed.json). |
+| 264 - rest calibration | [The school](rest/school.py) fits both levels from transitions and gain from measured differences. The comparator and zero start stay fixed. | [Refit and change the teacher](rest/test_school.py). Test smaller differences before claiming exact recovery. |
+| 263 - steering and altitude | [Five learned outputs](../fly/rhythm_handoff/flight_school/train.py) drive the pilot and update two memory channels. | Disconnect climb and displace the body. A lamp catch alone misses lost height control. |
 
 ## How to work a case
 
@@ -73,14 +75,15 @@ options remain available for comparison.
 
 In [the flight](../docs/fly/rhythm.html), clear the hunger box, launch
 and let the light flash for a second. Restore hunger and watch the chase.
-The pilot still receives cue magnitude and uses supplied steering gains,
-hover bias and altitude correction. The saved [morning](../rationality/morning.html)
+Choose Dark and lift the fly. The trained pilot sees height, flow, the visual
+cue and pursuit drive. Its memory still uses supplied integration and bounds. The saved [morning](../rationality/morning.html)
 uses the same pilot. The historical lab's fixed-input measurements retain
 their original pilot.
 
 Run `python -m erasure.fatigue.test_default` and
 `python fly/rhythm_handoff/pursuit/run.py restart` from the repository root.
 Run `python erasure/consumers.py` with Playwright for both browser consumers.
+Embed the fitted readout with `python erasure/export_rest.py`.
 Rebuild the site with `python -m pandora ship build`, refresh the flight
 bundle with `python rationality/build_flight.py` and ship again if the
 bundle changed. The [audit](../log/2026-12-17/2258-erasure-audit-of-the-meadow-and-flight-consumers.md)

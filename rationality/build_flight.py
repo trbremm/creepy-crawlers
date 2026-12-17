@@ -18,7 +18,7 @@ const tied = {module('vision_check/tied.cjs')};
 const bearing = {module('bearing/sensor.cjs')};
 const makeSensor = bearing.sensor({read(source/'bearing/b1.json')}, tied(1));
 const makeCadence = {module('school/s1.cjs')};
-const makePilot = {module('pursuit/pilot.cjs')};
+const makePilot = {module('flight_school/pilot.cjs')};
 return {{Fly,Brain,DT,heading,mv,ommatidia,makeSensor,makeCadence,makePilot}};
 }})();
 """

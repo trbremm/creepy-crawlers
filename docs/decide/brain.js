@@ -1,9 +1,10 @@
 /* The meadow bug's brain in the browser (decide/choose.py Brain at density 1), stepped from the exported trained numbers (decide_parts.js).
    Shelf parts: the mirror-paired bearing eye (food ring and spider ring), the hold cell (fear), the two gate cells (flee, rest), and the
-   memory thread's ring bit. Feedback uses the trained comparator twice, with supplied reference levels, gain and zero birth state.
+   memory thread's ring bit. Feedback uses the trained comparator twice, with fitted levels and gain, starting at zero.
    Or (drives 'chain'): hunger and fatigue counted by two up/down integrators made of the two-way chain part (library/twoway.py).
    Works in the page and in node (decide/toy_test.js checks it against Python). */
 (function (root) {
+  const rest = {"part": "compare_g4_avg_s2", "on": 0.75, "off": 0.15000000596046448, "gain": 4473925.0, "labels": 64, "write_probes": 180, "unresolved": 44}; // erasure/export_rest.py
   class Sparse { constructor(W) { this.i = Int32Array.from(W.i); this.j = Int32Array.from(W.j); this.w = Float64Array.from(W.w); }
     mul(h, out) { out.fill(0); const I = this.i, J = this.j, w = this.w; for (let k = 0; k < w.length; k++) out[I[k]] += w[k] * h[J[k]]; return out; } }
 
@@ -135,7 +136,7 @@
       if (this.latchKind === 'feedback') {
         const cell = this.feedback, gain = cell.s.gain;
         const level = Math.fround(f);
-        const ref = Math.fround(C.LATCH_ON + (C.LATCH_OFF - C.LATCH_ON) * this.held);
+        const ref = Math.fround(rest.on + (rest.off - rest.on) * this.held);
         const compare = (a,b) => {
           const fields = [[gain*a,0], [gain*b,0]];
           cell.h[0].fill(0);
@@ -143,7 +144,7 @@
           return cell.step(fields)[0][0];
         };
         this.bt++;
-        this.held = clip(this.held + 2**20 * (compare(level,ref)-compare(ref,level)), 0, 1);
+        this.held = clip(this.held + rest.gain * (compare(level,ref)-compare(ref,level)), 0, 1);
         return this.held;
       }
       if (this.latchKind === 'hand') { this.held = f > C.LATCH_ON ? 1 : f < C.LATCH_OFF ? 0 : this.held; return this.held; }
