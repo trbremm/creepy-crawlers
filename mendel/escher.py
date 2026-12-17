@@ -6,6 +6,10 @@ def write(seed=11):
     return dict(chomsky.write(seed), format="escher-v1", capacity=4, alphabet=4, actions=16)
 
 
+def pigment(seed=11):
+    return dict(write(seed),format="escher-pigment-v1",actions=4)
+
+
 def scenes(seed=11):
     return dict(chomsky.write(seed), format="escher-scenes-v1", capacity=16, alphabet=12, actions=16)
 
@@ -29,7 +33,7 @@ def grow(card):
         return dict(gene=gene, tissue=voice.grow(gene["lattice"])["voice"],
                     receptors=list(range(25)), sites=list(range(100,125)),
                     motors=list(range(gene["actions"])))
-    writer = scenes if card.get("format") == "escher-scenes-v1" else write
+    writer = {"escher-scenes-v1": scenes, "escher-pigment-v1": pigment}.get(card.get("format"),write)
     gene = writer(card["seed"])
     if cajal.canonical(card) != cajal.canonical(gene):
         raise ValueError("Invalid Escher genome")

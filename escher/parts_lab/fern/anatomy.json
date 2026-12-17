@@ -1,0 +1,269 @@
+{
+  "description": "A round sage body with four wings, four long legs, two eyes and two antennae.",
+  "items": [
+    {
+      "count": 1,
+      "traits": [
+        "round",
+        "sage"
+      ],
+      "part": "body",
+      "mount": null
+    },
+    {
+      "count": 4,
+      "traits": [],
+      "part": "wing",
+      "mount": null
+    },
+    {
+      "count": 4,
+      "traits": [
+        "long"
+      ],
+      "part": "leg",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "eye",
+      "mount": null
+    },
+    {
+      "count": 2,
+      "traits": [],
+      "part": "antenna",
+      "mount": null
+    }
+  ],
+  "spec": {
+    "body": {
+      "count": 1,
+      "traits": [
+        "round",
+        "sage"
+      ],
+      "mount": null
+    },
+    "wing": {
+      "count": 4,
+      "traits": [],
+      "mount": null
+    },
+    "leg": {
+      "count": 4,
+      "traits": [
+        "long"
+      ],
+      "mount": null
+    },
+    "eye": {
+      "count": 2,
+      "traits": [],
+      "mount": null
+    },
+    "antenna": {
+      "count": 2,
+      "traits": [],
+      "mount": null
+    }
+  },
+  "mounts": [
+    {
+      "part": "body",
+      "form": "trunk",
+      "anchor": [
+        0,
+        0
+      ],
+      "segment": 1,
+      "layer": 2,
+      "strokes": [
+        96,
+        109
+      ],
+      "visible_delta": 202
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        10.8,
+        -15.389999999999999
+      ],
+      "segment": 1,
+      "layer": 1,
+      "strokes": [
+        80,
+        84
+      ],
+      "visible_delta": 23
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        10.8,
+        15.389999999999999
+      ],
+      "segment": 1,
+      "layer": 1,
+      "strokes": [
+        84,
+        88
+      ],
+      "visible_delta": 23
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -10.8,
+        -15.389999999999999
+      ],
+      "segment": 1,
+      "layer": 1,
+      "strokes": [
+        88,
+        92
+      ],
+      "visible_delta": 12
+    },
+    {
+      "part": "leg",
+      "form": "limb",
+      "anchor": [
+        -10.8,
+        15.389999999999999
+      ],
+      "segment": 1,
+      "layer": 1,
+      "strokes": [
+        92,
+        96
+      ],
+      "visible_delta": 12
+    },
+    {
+      "part": "wing",
+      "form": "wing",
+      "anchor": [
+        13.770000000000001,
+        -11.88
+      ],
+      "segment": 1,
+      "layer": 0,
+      "strokes": [
+        0,
+        19
+      ],
+      "visible_delta": 117
+    },
+    {
+      "part": "wing",
+      "form": "wing",
+      "anchor": [
+        13.770000000000001,
+        11.88
+      ],
+      "segment": 1,
+      "layer": 0,
+      "strokes": [
+        19,
+        38
+      ],
+      "visible_delta": 117
+    },
+    {
+      "part": "wing",
+      "form": "wing",
+      "anchor": [
+        0.8100000000000005,
+        -11.88
+      ],
+      "segment": 1,
+      "layer": 0,
+      "strokes": [
+        38,
+        57
+      ],
+      "visible_delta": 132
+    },
+    {
+      "part": "wing",
+      "form": "wing",
+      "anchor": [
+        0.8100000000000005,
+        11.88
+      ],
+      "segment": 1,
+      "layer": 0,
+      "strokes": [
+        57,
+        76
+      ],
+      "visible_delta": 132
+    },
+    {
+      "part": "antenna",
+      "form": "antenna",
+      "anchor": [
+        20.04,
+        -6.5
+      ],
+      "segment": null,
+      "layer": 0,
+      "strokes": [
+        76,
+        78
+      ],
+      "visible_delta": 14
+    },
+    {
+      "part": "antenna",
+      "form": "antenna",
+      "anchor": [
+        20.04,
+        6.5
+      ],
+      "segment": null,
+      "layer": 0,
+      "strokes": [
+        78,
+        80
+      ],
+      "visible_delta": 14
+    },
+    {
+      "part": "eye",
+      "form": "eye",
+      "anchor": [
+        18.04,
+        -7.0
+      ],
+      "segment": null,
+      "layer": 4,
+      "strokes": [
+        109,
+        111
+      ],
+      "visible_delta": 17
+    },
+    {
+      "part": "eye",
+      "form": "eye",
+      "anchor": [
+        18.04,
+        7.0
+      ],
+      "segment": null,
+      "layer": 4,
+      "strokes": [
+        111,
+        113
+      ],
+      "visible_delta": 17
+    }
+  ]
+}

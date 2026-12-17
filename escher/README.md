@@ -1,4 +1,51 @@
-# Drawing DNA
+# A creature from parts
+
+[Six pixel creatures](parts_lab/gallery.png) · [Move the wings](parts_lab/move.png) · [Watch the pigment spread](parts_lab/comet/growth.png) · [Results](../log/2026-12-17/2107-escher-parts.md)
+
+From the repository root with Python 3.13 and Node 22.17, run offline.
+
+```powershell
+python -m pandora.escher_parts "A long sage body with five segments, two legs per segment, two wings on segment 2, a rust head, two eyes and two antennae." --out my-bug
+```
+
+Open `my-bug/creature/preview.png`. Try changing **segment 2** to **segment 4** and use another output folder. Segment 1 is nearest the head. You can also try `A round honey body, six arms, two small wings, three eyes and a forked tail`.
+
+Each run saves the parsed description, mounts and per-part visible pixel counts in `anatomy.json`, fitted drawing DNA in `drawing.json`, and hashes in `receipt.json`. The transparent `sprite.png` is 120 × 60. The card is a 240 × 120 SVG. The animated PNG shows recorded pigment generations on a fixed outline. To replay a fitted drawing after editing, run
+
+```powershell
+python -m pandora.escher_parts --dna my-bug/creature/drawing.json --out my-replay
+```
+
+### What you can describe
+
+Use a list separated by commas, “with” or “and”. Write digits or number words up to sixteen. Use “a pair of” or “three pairs of” for paired parts. Each kind appears once. Use a single body. Omit parts you do not want.
+
+| Part | Options |
+|---|---|
+| body | round, oval or long. Optional colour |
+| segments | 1–10, evenly spaced from the head end |
+| head | optional small or large, optional colour |
+| legs, fins, wings | even counts up to 20, 8, 6 respectively. Attach “on segment 2” or “per segment” |
+| eyes, antennae, horns | up to 6, 4, 4 respectively |
+| tail | one, optionally forked |
+| arms or tentacles | up to 16, arranged around the body |
+| spots | up to 12, optional colour |
+
+Colours are honey, rust, sage, ash and paper. Other than body, head, segments and spots, parts accept short, long, small or large. Some combinations crowd each other. A completely obscured part fails the visibility check. A few surviving pixels can still be hard to recognize. Unsupported language is rejected.
+
+### What supplied the picture
+
+Pandora runs a [Chomsky parser](parts.py) trained on a small grammar. The vocabulary and meanings are supplied. [Mendel's layout](../mendel/illustration.py) places reusable forms according to explicit anatomical conventions. The [pen](../volumes/escher_marks.mjs) performs the strokes from rest. A [pigment pupil](../pandora/escher_school.mjs) learns the 16 local wet-neighbour patterns, then updates the interior of each closed loop synchronously. The graphics code sets the seed, ink walls, palette, rim shading and layer order. This is a static illustration pipeline with no language model in the loop. It does not simulate locomotion.
+
+To reproduce the six examples, paired checks and tests, run
+
+```powershell
+python -m pandora.escher_parts --school --out escher/parts_lab
+python -m pandora.check_escher_parts
+python -m unittest pandora.test_escher_parts
+```
+
+## Drawing DNA
 
 [Four creatures](dna/panel.svg) · [One change, eight arms](dna/variation.svg) · [Practice with and without feedback](dna/practice.svg) · [Notebook](../log/2026-12-17/2045-escher-dna.md)
 
