@@ -41,6 +41,7 @@ def parser(commands=None):
     choice.add_argument("--ask", help="goal for the local hive")
     choice.add_argument("--method", help="run a named method offline")
     choice.add_argument("--verify", action="store_true", help="replay saved methods and their verification checks")
+    choice.add_argument("--instructions", action="store_true", help="check the smallest trace instruction set")
     choice.add_argument("--primitives", action="store_true", help="replay the trace primitive shelf")
     choice.add_argument("--adversaries", action="store_true", help="replay grown trace faults and counterexamples")
     choice.add_argument("--laws", action="store_true", help="show tested relations and hive predictions")
@@ -187,7 +188,12 @@ def main():
         from library.methods import menu, measure, genome
         from .hive import consult
         try:
-            if opts.primitives:
+            if opts.instructions:
+                from library.methods import instructions
+                if opts.rows is not None:
+                    p.error("instruction replay takes no rows")
+                result, _ = instructions.develop(consult if opts.grow else None)
+            elif opts.primitives:
                 from library.methods import primitive
                 if opts.rows is not None:
                     p.error("primitive replay takes no rows")

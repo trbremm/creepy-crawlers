@@ -4,7 +4,7 @@ import json
 import math
 import random
 
-from . import genome, primitive, verification
+from . import genome, instructions, primitive, verification
 
 VERSION = "paired-adversary-v1"
 FAULTS = primitive.FAULTS
@@ -103,7 +103,7 @@ def check(name, reference, candidate, laws, ask=None):
         proposal = saved.get("proposal") if isinstance(saved, dict) else None
         if not isinstance(proposal, list) or proposal not in map(list, product(FAULTS, PROBES)):
             raise ValueError("Invalid adversary proposal")
-    programs = primitive.replay(ask)
+    _, programs = instructions.develop(ask)
     suite = find(reference, laws, proposal, programs)
     gene = dict(name=name, version=VERSION, proposal=proposal, challenges=suite)
     if not cold and saved != gene:

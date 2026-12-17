@@ -900,6 +900,36 @@ Parameter choices stay within the original grids. Input traces contain
 numeric pairs. The small instruction set and trusted original behavior
 are supplied code. See the [experiment](../log/2026-12-17/0914-primitive-genome.md).
 
+### Grow the trace instruction set
+
+    python -m pandora methods --instructions --grow
+    python -m pandora methods --instructions
+
+The first command grows a missing instruction set after checking the
+primitive shelf. The second audits it offline. Read proposal_loses to
+see which operations the hive's proposed deletion would break. Each
+entry under ablations lists what breaks when that instruction is
+removed from the selected language. Here, removing append loses loop.
+Removing prepend loses echo.
+
+The [search](../library/methods/instructions.py) enumerates 918 programs
+per operation. It combines the sets of names used by successful programs,
+minimizing distinct names first and total program length second. Search
+includes an input of length k+1 at every strength to expose false prefixes.
+A separate replay compares selected programs with the original references.
+
+The [saved instruction set](../library/methods/primitives/instructions/trace.json)
+uses 15 of 16 names. The three programs that used all now drop any row
+that is both first and previously seen. No such row exists. This costs
+six extra tokens overall and requires tracking seen rows. The minimum
+applies to the supplied grammar and eight tasks. The interpreter and
+meaning of each instruction remain fixed.
+
+The adversary validates the source shelf and runs the reduced programs.
+New primitive searches respect the saved vocabulary. The original source
+programs stay available via --primitives. See the [experiment and cold
+replay](../log/2026-12-17/1022-instruction-genome.md).
+
 ### Grow missing compiler rules
 
 The live Python route can now grow a [compiler genome](../library/compiler/README.md)

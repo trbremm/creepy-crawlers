@@ -92,7 +92,19 @@ def examples(name, held):
                 yield [(i, -i) for i in range(k+2)], k
 
 
+def synthesis_cases(name):
+    # A short trace alone cannot distinguish an unrestricted pass from a prefix.
+    yield from examples(name, False)
+    for k in GRIDS[name]:
+        yield [(i, 1-i) for i in range(k+1)], k
+
+
 def grow(name, ask):
+    from . import instructions
+
+    language = instructions.read()
+    enabled = language["enabled"] if language else instructions.TOKENS
+
     def choices(stage):
         return "(" + " | ".join(map(json.dumps, stage)) + ")"
 
@@ -106,10 +118,12 @@ def grow(name, ask):
                    20, grammar='root ::= ' + ' " " '.join(map(choices, STAGES))).strip().split()
     if tuple(proposal) not in product(*STAGES):
         raise ValueError("Invalid hive primitive proposal")
-    cases = [(r, k, reference(r, name, k)) for r, k in examples(name, False)]
+    cases = [(r, k, reference(r, name, k)) for r, k in synthesis_cases(name)]
     for stages in [proposal, *map(list, product(*STAGES))]:
         for selector in selectors():
             gene = dict(name=name, version=VERSION, proposal=proposal, stages=stages, selector=selector)
+            if not set(instructions.words(gene)).issubset(enabled):
+                continue
             if all(run(gene, r, k) == expected for r, k, expected in cases):
                 return gene
     raise ValueError(f"No primitive reproduced {name}")

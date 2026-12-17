@@ -1,0 +1,200 @@
+{
+  "version": "trace-language-v1",
+  "proposal": "replace",
+  "proposal_loses": [
+    "truncate",
+    "clip",
+    "unique",
+    "trim",
+    "stretch",
+    "shift"
+  ],
+  "enabled": [
+    "replace",
+    "prepend",
+    "append",
+    "once",
+    "times",
+    "copy",
+    "add",
+    "cap",
+    "keep",
+    "first",
+    "drop",
+    "last",
+    "prefix",
+    "seen",
+    "matches_first"
+  ],
+  "programs": {
+    "truncate": {
+      "selector": [
+        "keep",
+        "prefix"
+      ],
+      "stages": [
+        "replace",
+        "once",
+        "copy"
+      ]
+    },
+    "clip": {
+      "selector": [
+        "drop",
+        "first",
+        "seen"
+      ],
+      "stages": [
+        "replace",
+        "once",
+        "cap"
+      ]
+    },
+    "unique": {
+      "selector": [
+        "drop",
+        "seen"
+      ],
+      "stages": [
+        "replace",
+        "once",
+        "copy"
+      ]
+    },
+    "trim": {
+      "selector": [
+        "drop",
+        "last",
+        "seen",
+        "matches_first"
+      ],
+      "stages": [
+        "replace",
+        "once",
+        "copy"
+      ]
+    },
+    "stretch": {
+      "selector": [
+        "drop",
+        "first",
+        "seen"
+      ],
+      "stages": [
+        "replace",
+        "times",
+        "copy"
+      ]
+    },
+    "shift": {
+      "selector": [
+        "drop",
+        "first",
+        "seen"
+      ],
+      "stages": [
+        "replace",
+        "once",
+        "add"
+      ]
+    },
+    "echo": {
+      "selector": [
+        "keep",
+        "first"
+      ],
+      "stages": [
+        "prepend",
+        "times",
+        "copy"
+      ]
+    },
+    "loop": {
+      "selector": [
+        "keep",
+        "prefix"
+      ],
+      "stages": [
+        "append",
+        "once",
+        "copy"
+      ]
+    }
+  },
+  "ablations": {
+    "replace": [
+      "truncate",
+      "clip",
+      "unique",
+      "trim",
+      "stretch",
+      "shift"
+    ],
+    "prepend": [
+      "echo"
+    ],
+    "append": [
+      "loop"
+    ],
+    "once": [
+      "truncate",
+      "clip",
+      "unique",
+      "shift",
+      "loop"
+    ],
+    "times": [
+      "stretch",
+      "echo"
+    ],
+    "copy": [
+      "truncate",
+      "unique",
+      "trim",
+      "stretch",
+      "echo",
+      "loop"
+    ],
+    "add": [
+      "shift"
+    ],
+    "cap": [
+      "clip"
+    ],
+    "keep": [
+      "truncate",
+      "echo",
+      "loop"
+    ],
+    "first": [
+      "clip",
+      "stretch",
+      "shift",
+      "echo"
+    ],
+    "drop": [
+      "clip",
+      "unique",
+      "trim",
+      "stretch",
+      "shift"
+    ],
+    "last": [
+      "trim"
+    ],
+    "prefix": [
+      "truncate",
+      "loop"
+    ],
+    "seen": [
+      "clip",
+      "unique",
+      "trim",
+      "stretch",
+      "shift"
+    ],
+    "matches_first": [
+      "trim"
+    ]
+  }
+}

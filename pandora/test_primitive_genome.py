@@ -27,11 +27,11 @@ class Primitive(unittest.TestCase):
             root = Path(folder)
             with patch.object(genome, "SHELF", root), patch.object(primitive, "SHELF", root/"ops"):
                 ask = Mock(side_effect=["raw signed mean identity", "swap negate", "trim loop",
-                                        *(["append times cap"] * len(primitive.GRIDS))])
+                                        *(["append times cap"] * len(primitive.GRIDS)), "replace"])
                 result = measure([[0, -3]], method="bias", grow=True, ask=ask)
                 self.assertEqual(result["result"]["value"], -3)
                 self.assertEqual(len(list((root/"ops").glob("*.json"))), 8)
-                self.assertEqual(ask.call_count, 11)
+                self.assertEqual(ask.call_count, 12)
                 ask.side_effect = AssertionError("Unexpected call on replay")
                 self.assertEqual(result, measure([[0, -3]], method="bias", grow=True, ask=ask))
                 path = root/"ops/echo.json"
