@@ -68,7 +68,7 @@ def matches(name, recipe, cases):
         return False
 
 
-def verify(name, gene):
+def verify(name, gene, ask=None, *, report=False):
     if (name not in TARGETS or not isinstance(gene, dict)
             or set(gene) != {"version", "name", "proposal", "recipe"}
             or gene["version"] != VERSION or gene["name"] != name):
@@ -80,7 +80,9 @@ def verify(name, gene):
             raise ValueError("Invalid method instruction")
     if not matches(name, gene["recipe"], TRAIN) or not matches(name, gene["recipe"], holdout()):
         raise ValueError("Method failed replay")
-    return gene
+    from . import verification
+    verifier = verification.check(name, gene["recipe"], ask)
+    return verifier if report else gene
 
 
 def grow(name, ask):
@@ -94,7 +96,7 @@ def grow(name, ask):
         raise ValueError("Invalid hive recipe")
     for recipe in [proposal, *map(list, product(*STAGES))]:
         if matches(name, recipe, TRAIN):
-            return verify(name, dict(name=name, version=VERSION, proposal=proposal, recipe=recipe))
+            return verify(name, dict(name=name, version=VERSION, proposal=proposal, recipe=recipe), ask)
     raise ValueError("No matching method")
 
 
@@ -107,12 +109,16 @@ def path_for(name):
     return path
 
 
-def load(name):
-    return verify(name, json.loads(path_for(name).read_text(encoding="utf8")))
+def load(name, ask=None, *, report=False):
+    return verify(name, json.loads(path_for(name).read_text(encoding="utf8")), ask, report=report)
 
 
-def replay():
-    return {path.stem: load(path.stem)["recipe"] for path in sorted(SHELF.glob("*.json"))}
+def replay(ask=None, *, report=False):
+    results = {}
+    for path in sorted(SHELF.glob("*.json")):
+        checked = load(path.stem, ask, report=report)
+        results[path.stem] = checked if report else checked["recipe"]
+    return results
 
 
 def evaluate(name, rows, ask):
@@ -120,7 +126,7 @@ def evaluate(name, rows, ask):
     cold = not path.exists()
     if cold and not ask:
         raise ValueError("Missing method. Repeat with --grow")
-    gene = grow(name, ask) if cold else load(name)
+    gene = grow(name, ask) if cold else load(name, ask)
     value = run(gene["recipe"], rows)
     if not math.isclose(value, reference(name, rows), rel_tol=1e-12, abs_tol=1e-20):
         raise ValueError("Method disagrees with reference on supplied rows")

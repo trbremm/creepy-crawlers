@@ -40,7 +40,8 @@ def parser(commands=None):
     choice = methods.add_mutually_exclusive_group()
     choice.add_argument("--ask", help="goal for the local hive")
     choice.add_argument("--method", help="run a named method offline")
-    choice.add_argument("--verify", action="store_true", help="replay all saved method genomes offline")
+    choice.add_argument("--verify", action="store_true", help="replay saved methods and their verification checks")
+    choice.add_argument("--laws", action="store_true", help="show tested relations and hive predictions")
     methods.add_argument("--grow", action="store_true", help="offer missing methods with trusted tests")
     methods.add_argument("--rows", type=json.loads, help="JSON rows ending with the measured output")
     compiler = sub.add_parser("compiler", help="grow a missing numeric operation or replay the compiler shelf")
@@ -184,10 +185,10 @@ def main():
         from library.methods import menu, measure, genome
         from .hive import consult
         try:
-            if opts.verify:
-                if opts.rows is not None or opts.grow:
-                    p.error("--verify takes no rows or growth flag")
-                result = genome.replay()
+            if opts.verify or opts.laws:
+                if opts.rows is not None:
+                    p.error("--verify and --laws take no rows")
+                result = genome.replay(consult if opts.grow else None, report=opts.laws)
             elif opts.rows is None and opts.ask is None and opts.method is None:
                 result = menu(grow=opts.grow)
             else:

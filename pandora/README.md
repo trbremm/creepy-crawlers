@@ -795,7 +795,7 @@ Pandora starts with signed errors, optionally centers them, transforms
 each value, reduces the sequence and optionally takes a square root.
 The proposed recipe goes first. On a miss Pandora searches the 36
 combinations. Three examples identify one recipe per current target.
-It must pass 27 separate checks plus the supplied rows before writing
+It must pass 27 replay cases, the grown laws and the supplied rows before writing
 a [method genome](../library/methods/genomes). No trace data is saved.
 
 The checkout includes three grown recipes. Calling by name replays
@@ -809,6 +809,36 @@ RMSE is about 3.536, bias is 0.5 and spread is 3.5. Inputs outside
 the supported metrics need an independent reference, description
 and checks in the [interpreter](../library/methods/genome.py).
 A goal alone cannot establish what an unknown metric should compute.
+
+### Grow a verification genome
+
+    python -m pandora methods --laws
+    python -m pandora methods --verify --grow
+
+The first command replays the shelf offline and shows predictions and
+accepted laws. The second grows missing verifiers for existing recipes.
+The same step runs inside method growth, including a request from the
+compiler. A damaged verifier stops replay. A missing verifier needs
+--grow. A successful verifier can be reused across recipes for the
+same metric. The five fixed tools have their own unit tests.
+
+A law connects a change in the input to a prediction about the answer.
+For example, exchange the two columns in every row. Bias must change
+sign. Spread and RMSE must stay the same. Add 3 to observed values
+alone and bias increases by 3. Spread stays fixed. No available rule
+predicts RMSE under that change.
+
+The hive proposes a law and sees three before-and-after measurements
+if it misses. Pandora searches six changes and four possible effects
+against trusted math, then checks the surviving laws on separate
+traces. The [auditor](../library/methods/verification.py) requires
+complete coverage of the discovered relations and rejection of four
+faulty calculators. The method under test must satisfy the laws too.
+The references, input transformations, fault controls and tolerance
+are supplied code. These checks cover finite paired scalar examples.
+
+See the [saved verifiers](../library/methods/genomes/verification)
+and [cold run and controls](../log/2026-12-17/0900-verification-genome.md).
 
 ### Grow missing compiler rules
 
