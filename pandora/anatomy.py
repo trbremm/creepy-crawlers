@@ -69,7 +69,7 @@ def inventory():
     rows["field_studies"]["files"].extend(
         "pandora/" + name + ".py" for name in (
             "branch_relay", "branch_school", "branch_valves", "chord_receiver",
-            "chord_transport", "kraken_forecast", "kraken_reward", "mozart",
+            "chord_transport", "kraken_forecast", "kraken_reward", "kraken_satisfaction", "mozart",
             "mozart_chord", "ring_fixture", "valve_cajal", "valve_chomsky",
             "valve_chorus", "valve_mendel", "valve_mozart", "valve_rivers"))
     # Offline Chorus comparisons accompany the grow routes, without a new route.

@@ -101,8 +101,14 @@ def assay(row, *, spacing=None):
 
 
 if __name__ == '__main__':
-    rows = [assay(r) for r in json.loads(PATHS.read_bytes()) if 237 <= r['seed'] <= 260]
-    Path('log/2026-12-17/valve_chorus.json').write_text(json.dumps(rows, indent=1)+'\n', encoding='utf8')
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--spaced', action='store_true', help='start each pair 48 ticks apart')
+    args = parser.parse_args()
+    rows = [assay(r, spacing=48 if args.spaced else None)
+            for r in json.loads(PATHS.read_bytes()) if 237 <= r['seed'] <= 260]
+    target = 'valve_spaced.json' if args.spaced else 'valve_chorus.json'
+    (Path('log/2026-12-17') / target).write_text(json.dumps(rows, indent=1)+'\n', encoding='utf8')
     for k in rows[0]['results']:
         c = sum((r['results'][k] for r in rows), Counter())
         print(k, round(2*c['hit']/(2*c['hit']+c['missed']+c['extra']), 4), dict(c))

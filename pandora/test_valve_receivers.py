@@ -49,7 +49,22 @@ class ReceiverComparison(TestCase):
                                f1(reports["open_site"]) - f1(reports["valve_site"])))
         self.assertEqual(sum(a > 0 for a, _ in opened), 19)
         self.assertTrue(all(b < 0 for _, b in opened))
-        print("Opening unused contacts, better/tied/worse on pairs then continuous F1")
-        for column in zip(*opened):
-            print(sum(x > 0 for x in column), sum(x == 0 for x in column), sum(x < 0 for x in column))
-        print("More exact pairs but lower stream F1", sum(a > 0 and b < 0 for a, b in opened))
+
+    def test_spacing_keeps_the_same_pairs(self):
+        from .valve_chorus import PATHS, traffic
+
+        def relative(requests):
+            return [[(port, t - pair[0][1], key) for port, t, key in pair]
+                    for pair, gap in requests]
+
+        for row in json.loads(PATHS.read_bytes()):
+            if 237 <= row["seed"] <= 260:
+                regular = traffic(row, True)[1]
+                spaced = traffic(row, True, spacing=48)[1]
+                self.assertEqual(relative(regular), relative(spaced))
+                self.assertEqual([pair[0][1] for pair, gap in spaced], list(range(0, 256*48, 48)))
+
+        rows = read("valve_spaced")
+        self.assertEqual(set(keyed(rows)), set(range(237, 261)))
+        diff = [f1(r["results"]["open_site"]) - f1(r["results"]["valve_site"]) for r in rows]
+        self.assertEqual((sum(d > 0 for d in diff), diff.count(0), sum(d < 0 for d in diff)), (3, 18, 3))
