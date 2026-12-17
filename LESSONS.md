@@ -28,7 +28,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L08** One shelf part per board join adds a tick of lag; a chain at 1 tick per join was too slow for a steering loop. **Do:** count the loop's lag budget and run fast chains in sub-ticks. ([SCHOOLS failures](SCHOOLS.md#failures-that-teach-keep-them-in-mind)) · fires on: `decide/*` `volumes/assemblies/*`
 - **L09** Exact-rule controls inside the board show which skill is missing before any school is run (exact leak 17.2 vs exact delay 13.7 food). **Do:** put the ideal version of each candidate job in the board first. ([SCHOOLS 15](SCHOOLS.md#15-follow-a-control-told-us-which-skill-and-the-bar-had-to-be-the-chain)) · fires on: `*school*.py` `library/bendsteer.py`
 - **L10** When an experiment surprises you, the next job is often already on the shelf or is a smaller operation another creature needs. **Do:** run `python lookup.py` on the operation, not the creature, before another tuning pass. ([SCHOOLS](SCHOOLS.md#when-the-question-changes)) · fires on: `*school*.py`
-- **L50** A chooser only pays if cases need incompatible actions: per-start best choices gave the third palm lift no more than the best fixed clock (8/12); BOLT's brake forecast matched always braking early (38/46). **Do:** compare the per-case best with the best fixed rule before schooling a selector. ([easing](log/2026-12-13/0951-does-graded-easing-help-with-the-stronger.md)) · fires on: `biped/toddler_*` `volumes/bolt_pascal/*` `~select|chooser|policy`
+- **L50** Per-case choices tied fixed timing on palm lift (8/12) and BOLT braking (38/46). [Wing mounts][art246] tied on gap error. **Do:** compare the per-case best with the best fixed rule before schooling a selector. ([easing](log/2026-12-13/0951-does-graded-easing-help-with-the-stronger.md)) · fires on: `biped/toddler_*` `volumes/bolt_pascal/*` `~select|chooser|policy` `oppenheimer/studio_*`
 
 ## Schools and curricula
 
@@ -223,3 +223,4 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krdose]: log/2026-12-17/1425-kraken-satisfaction.md
 [krlags]: log/2026-12-17/1435-kraken-curiosity.md
 [audit241]: log/2026-12-17/2150-council-local.md
+[art246]: log/2026-12-17/2228-local-investigator.md

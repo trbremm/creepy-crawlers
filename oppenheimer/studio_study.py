@@ -26,22 +26,28 @@ def metrics(gaps):
                 recovery=next((i+1 for i in range(11) if max(errors[i:i+2]) <= 5), None))
 
 
-def choose(pilot):
+MOUNTS = (MENU, PILOT, FRESH)
+CLOCK = (((.16,.08),(.16,.32),(.16,.04)), (.35,2.8), (1.05,2.15,3.75,5.2))
+
+
+def choose(pilot, plan=MOUNTS):
+    menu, phases, _ = plan
     scores = []
-    for move in MENU:
+    for move in menu:
         cases = [r for r in pilot if tuple(r['move']) == move]
-        require([r['phase'] for r in cases] == list(PILOT), 'pilot phases')
+        require([r['phase'] for r in cases] == list(phases), 'pilot phases')
         scores.append(sum(metrics(r['off'])['mae'] for r in cases)/len(cases))
-    return MENU[scores.index(max(scores))], scores
+    return menu[scores.index(max(scores))], scores
 
 
-def verdict(pilot, confirmations):
-    expected = [(m, t) for m in MENU for t in PILOT]
+def verdict(pilot, confirmations, plan=MOUNTS):
+    menu, phases, fresh = plan
+    expected = [(m, t) for m in menu for t in phases]
     require([(tuple(r['move']),r['phase']) for r in pilot] == expected, 'pilot panel')
-    move, scores = choose(pilot)
+    move, scores = choose(pilot, plan)
     sham = (move[0],move[0])
     require([(tuple(r['move']),r['phase']) for r in confirmations] ==
-            [(m,t) for t in FRESH for m in (move,sham)], 'held-out panel')
+            [(m,t) for t in fresh for m in (move,sham)], 'held-out panel')
     gains = []
     for r in pilot + confirmations:
         require(r['on'][0] == r['off'][0], 'unequal start')
@@ -64,45 +70,89 @@ def verdict(pilot, confirmations):
                 beyond_sham=decide([a-b for a,b in gains]))
 
 
-def review(record):
+def review(record, plan=MOUNTS):
     require(record['revision'] == REV, 'renderer changed')
-    require(record['result'] == verdict(record['pilot'],record['confirmation']),
+    require(record['result'] == verdict(record['pilot'],record['confirmation'], plan),
             'decision mismatch')
 
 
-def investigate(measure):
-    pilot = [measure(m,t) for m in MENU for t in PILOT]
-    move, _ = choose(pilot)
-    confirmation = [measure(m,t) for t in FRESH for m in (move,(move[0],move[0]))]
+def investigate(measure, plan=MOUNTS):
+    menu, phases, fresh = plan
+    pilot = [measure(m,t) for m in menu for t in phases]
+    move, _ = choose(pilot, plan)
+    confirmation = [measure(m,t) for t in fresh for m in (move,(move[0],move[0]))]
     record = dict(revision=REV, pilot=pilot, confirmation=confirmation,
-                  result=verdict(pilot,confirmation),
+                  result=verdict(pilot,confirmation,plan),
                   limits='Horizontal ink envelopes on one supplied motion. No part visibility or aesthetic verdict.')
-    review(record)
+    review(record, plan)
     return record
 
 
-def run():
+def next_plan(record):
+    review(record)
+    return CLOCK if len(set(record['result']['pilot_mae'])) == 1 else None
+
+
+def fingerprint(record):
+    text = json.dumps(record, indent=2, allow_nan=False) + chr(10)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def chain(execute):
+    first = execute()
+    result = {'mounts': first}
+    if next_plan(first) is not None:
+        result['clock'] = execute(True, first)
+    return result
+
+
+def run(follow=False, prior=None):
+    plan = MOUNTS
+    if follow:
+        source = ROOT/'log/2026-12-17/studio-study.json'
+        if prior is None:
+            prior = json.loads(source.read_text())
+        plan = next_plan(prior)
+        require(plan is not None, 'no tie requiring further investigation')
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='msedge', args=['--disable-gpu'])
         page = browser.new_page()
         page.context.set_offline(True)
         for path in ('style/pyro.js','escher/pupil.js','escher/engine.js'):
-            source = subprocess.check_output(
+            script = subprocess.check_output(
                 ['git','--no-lazy-fetch','cat-file','blob',REV+':docs/'+path],cwd=ROOT)
-            page.add_script_tag(content=source.decode('utf-8-sig'))
+            page.add_script_tag(content=script.decode('utf-8-sig'))
         js = Path(__file__).with_name('studio_probe.js').read_text(encoding='utf8')
 
         def measure(move, phase):
-            r = page.evaluate(js,[*move,phase])
+            args = [1,1,phase,move[1]] if follow else [*move,phase]
+            r = page.evaluate(js,args)
             r['pose_sha256'] = hashlib.sha256(r.pop('poses').encode()).hexdigest()
             return dict(r, move=list(move), phase=phase, on_stats=metrics(r['on']),
                         off_stats=metrics(r['off']))
 
-        result = investigate(measure)
+        result = investigate(measure, plan)
+        if follow:
+            result.update(question="clock", trigger=fingerprint(prior))
         result['edge'] = browser.version
         browser.close()
         return result
 
 
 if __name__ == '__main__':
-    print(json.dumps(run(), indent=2, allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser()
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--follow', action='store_true')
+    modes.add_argument('--chain', action='store_true',
+                       help='Start with fresh mount pilots. Investigate clock only on a tie.')
+    parser.add_argument('--verify', action='store_true',
+                        help='Repeat in a new browser and require a matching record')
+    args = parser.parse_args()
+    def execute():
+        return chain(run) if args.chain else run(args.follow)
+
+    record = execute()
+    if args.verify:
+        require(record == execute(), 'replay mismatch')
+    print(json.dumps(record, indent=2, allow_nan=False))

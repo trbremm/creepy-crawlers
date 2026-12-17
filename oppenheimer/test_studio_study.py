@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import unittest
-from .studio_study import choose, metrics, review, MENU, PILOT
+from .studio_study import choose, metrics, review, MENU, PILOT, CLOCK, next_plan, verdict, chain
 
 
 class Study(unittest.TestCase):
@@ -37,3 +37,33 @@ class Study(unittest.TestCase):
         self.record['confirmation'].pop()
         with self.assertRaises(ValueError):
             review(self.record)
+
+    def test_follow_up_depends_on_tie(self):
+        def execute(follow=False, prior=None):
+            if follow:
+                self.assertIs(prior, self.record)
+                return 'next study'
+            return self.record
+
+        self.assertIn('clock', chain(execute))
+        self.assertEqual(next_plan(self.record), CLOCK)
+        # Lower the error of a non-selected arm. The original winner
+        # stays put, but a three-way tie no longer warrants a follow-up.
+        case = self.record['pilot'][-1]
+        case['off'] = [case['off'][0]] + [24]*11
+        case['off_stats'] = metrics(case['off'])
+        self.record['result'] = verdict(self.record['pilot'], self.record['confirmation'])
+        self.assertIsNone(next_plan(self.record))
+        self.assertNotIn("clock", chain(execute))
+
+    def test_clock_winner_survives_menu_reversal(self):
+        folder = Path(__file__).resolve().parents[1]/'log/2026-12-17'
+        clock = json.loads((folder/'studio-clock.json').read_text())
+        review(clock, CLOCK)
+        menu, phases, fresh = CLOCK
+        winner, scores = choose(clock['pilot'], (menu[::-1],phases,fresh))
+        self.assertEqual(list(winner), clock['result']['selected'])
+        self.assertEqual(scores.count(max(scores)), 1)
+        clock['confirmation'][0]['fault'] = False
+        with self.assertRaises(ValueError):
+            review(clock, CLOCK)
