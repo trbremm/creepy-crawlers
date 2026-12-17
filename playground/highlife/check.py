@@ -1,6 +1,7 @@
 """Independent torus reference. Run python -m playground.highlife.check."""
 import json
 import subprocess
+import sys
 from pathlib import Path
 import numpy as np
 from ca.ca import ca_step
@@ -16,8 +17,11 @@ for _ in range(200):
     truth.append(grid[0])
 
 
+SWAPS = "--swaps" in sys.argv
+
+
 def run():
-    return subprocess.check_output(["node", HERE/"bench.cjs"], input=request)
+    return subprocess.check_output(["node", HERE/"bench.cjs", "swaps" if SWAPS else "full"], input=request)
 
 
 if __name__ == "__main__":
@@ -33,4 +37,4 @@ if __name__ == "__main__":
         results["models"][row["seed"]] = dict(errors=errors, exact_live_ticks=len(truth))
     out = json.dumps(results, indent=2)
     print(out)
-    (HERE/"evidence.json").write_text(out+"\n", encoding="utf8")
+    (HERE/("swap-evidence.json" if SWAPS else "evidence.json")).write_text(out+"\n", encoding="utf8")

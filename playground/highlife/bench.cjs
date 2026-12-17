@@ -26,9 +26,14 @@ if(process.argv[2]==='grow'){
   const assert=require('node:assert/strict');
   const {signal}=require('../../volumes/genome_colonies.cjs');
   require('./frozen.js');
+  const swaps=process.argv[2]==='swaps';
+  if(swaps) {
+    require('./reader.js');
+    HighFreeze[11].weights=SwapReader;
+  }
   const rows=[];
   const raw=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-  for(const seed of [11,29,47]){
+  for(const seed of (swaps?[11]:[11,29,47])){
     const model=grow(seed), brain=HighBrain.create(seed);
     assert.deepEqual(model.nodes,brain.nodes);
     assert.deepEqual(model.owners,brain.owners);
