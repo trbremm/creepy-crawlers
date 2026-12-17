@@ -59,6 +59,15 @@ navigation test. Side-corner error rose from .17032 without curiosity to
 .17635 with it. Open-floor mean absolute speed error under drag was .00729
 m/s versus .00770 for Spark. Motor budgets were measured, not matched.
 
+## Crossing a place boundary · simulation lead
+
+Spark II wrote resistance in one cell and read another on 344 of 2,291
+powered returns. All 344 ended with forward velocity along the roll.
+Reading the old cell changed 218 rounded headings. Across 36 fresh corner
+pairs at matched effort it reduced total stalls but increased repeat visits.
+Keep the arrival read. See the [experiment and controls](../log/2026-12-17/1140-spark-boundary.md)
+and [saved observations](boundary.json). Run python -m pandora.spark_boundary_report.
+
 ## Private Yin lineage
 
 With the existing episodic fork and its exact adaptive parent, the local
