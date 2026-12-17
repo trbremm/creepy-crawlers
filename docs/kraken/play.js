@@ -16,6 +16,10 @@ async function play(){
   const requested=new URLSearchParams(location.search).get('brain');
   selector.value=['forecast','glands'].includes(requested)?requested:'original';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
+  const drive=el('drive');
+  const requestedDrive=new URLSearchParams(location.search).get('drive');
+  drive.value=['jet','off'].includes(requestedDrive)?requestedDrive:'arms';
+  let origin;
   const recent=[];
   function rebirth(){
     sea.plasticity=selector.value==='glands'?{...genes,glands}:selector.value==='forecast'?genes:null;
@@ -23,7 +27,7 @@ async function play(){
     el('clamp').checked=false;
     el('school').hidden=!sea.plasticity;
     el('freeze').checked=false;el('mute').checked=false;
-    sea.reset();trail=[];cursor=0;pointer=null;recent.length=0;
+    sea.drive=drive.value;sea.reset();origin=sea.massCenter;trail=[];cursor=0;pointer=null;recent.length=0;
     el('accuracy').textContent='Waiting for the first two samples.';
   }
   function advance(){
@@ -56,7 +60,7 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  el('reset').onclick=selector.onchange=rebirth;
+  el('reset').onclick=selector.onchange=drive.onchange=rebirth;
   rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{
     const v=e.target.value/100;
@@ -118,7 +122,7 @@ async function play(){
     if(trail.length>1)P.trail(trail.map(screen),{a:.32,w:2});
     if(sea.shadow)P.smudge(...screen(sea.shadow),94,68,{a:.6});
     const jet=sea.cmd?.jet||0;
-    P.smudge(...local(-.94,0),14+jet*54,12+jet*20,{rot:-a,a:.5*jet*sea.power,tint:'sea'});
+    if(jet)P.smudge(...local(-.94,0),14+jet*54,12+jet*20,{rot:-a,a:.5*jet*sea.power,tint:'sea'});
     P.ball(...local(-.32,0),80,{ry:48,rot:-a,wash:Pyro.tint('plum',.32),seed:5});
     P.ball(450,370,36,{ry:36,wash:Pyro.tint('ochre',.26),seed:4});
     arms.forEach((arm,i)=>{
@@ -137,11 +141,15 @@ async function play(){
     P.circle(450,370,10,{w:2});P.knot(450,370,6);
     sea.food.forEach((p,i)=>P.ball(...screen(p),8,{ry:7,wash:Pyro.tint('ember',.64),seed:i+3}));
     if(sea.hand)P.thread(screen(arms[sea.hand.i][sea.hand.k]),screen(sea.hand.p),{a:.8,sag:2});
-    P.label('8 arms   /   64 joints',24,34,{size:16});
+    const [u,v]=screen(sea.massCenter);
+    P.circle(u,v,6,{w:2});P.knot(u,v,2.4);
+    P.label(drive.selectedOptions[0].text,24,34,{size:22});
+    const distance=Math.hypot(...sea.massCenter.map((n,i)=>n-origin[i]));
+    el('travel').textContent=(distance*100).toFixed(1)+' cm from birth / whole body';
     P.label((sea.t*.02).toFixed(1)+' s',790,34,{size:16});
     for(const [key,value] of Object.entries({hunger:1-sea.gut,energy:sea.energy,curiosity:sea.curiosity}))
       if(!el(key).matches(':active')) el(key).value=Math.round(100*value);
-    el('stats').textContent=sea.meals+(sea.meals===1?' meal':' meals')+' · '+Math.hypot(...sea.d.qvel.slice(0,2)).toFixed(2)+' m/s · '+Math.round(100*sea.energy)+'% energy';
+    el('stats').textContent=sea.meals+(sea.meals===1?' meal':' meals')+' · '+Math.hypot(...sea.d.qvel.slice(0,2)).toFixed(2)+' m/s at mouth · '+Math.round(100*sea.energy)+'% energy';
   }
   let last=performance.now(),acc=0;
   function frame(now){
@@ -149,7 +157,7 @@ async function play(){
     last=now;
     while(acc>=.02){
       follow();advance();acc-=.02;
-      if(sea.t%4===0){trail.push(sea.center);if(trail.length>70)trail.shift();}
+      if(sea.t%4===0){trail.push(sea.massCenter);if(trail.length>70)trail.shift();}
     }
     draw();requestAnimationFrame(frame);
   }

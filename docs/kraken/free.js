@@ -62,15 +62,48 @@ export class Cortex {
   }
 }
 
+// Quadratic cross-flow resistance at each capsule midpoint. Compute velocities
+// from current joint coordinates before each physics step (no stale poses).
+// Water removes power drag * |normal speed|^3 plus optional linear * speed^2.
+export function crossflow(d,ids,drag,linear=0) {
+  const q=d.qpos,v=d.qvel,f=d.xfrc_applied;
+  let loss=0;
+  for(let i=0;i<8;i++){
+    let a=q[2]+angles[i],w=v[2];
+    let vx=v[0]-.22*w*Math.sin(a),vz=v[1]+.22*w*Math.cos(a);
+    for(let k=0;k<8;k++){
+      const j=3+8*i+k,b=6*ids[i][k];
+      a-=q[j]; w-=v[j]; // local +y hinges, mantle yaw about -y
+      const nx=-Math.sin(a),nz=Math.cos(a);
+      const u=vx*nx+vz*nz+.1*w;
+      const force=-(linear+drag*Math.abs(u))*u;
+      f[b]+=force*nx; f[b+2]+=force*nz;
+      loss-=force*u;
+      vx+=.2*w*nx; vz+=.2*w*nz;
+    }
+  }
+  return loss;
+}
+
 export class Sea {
   constructor(mj, xml, nodes, plasticity=null) {
     this.plasticity=plasticity;
+    // Historical research scripts keep their original tank. The toy selects arms.
     this.mj=mj;
     this.m=mj.MjModel.from_xml_string(model(xml));
+    this.originalDamping=this.m.dof_damping.slice(3,67);
+    this.drive='jet';
     this.d=new mj.MjData(this.m);
     this.nodes=nodes;
     this.ids=angles.map((_,i)=>angles.map((_,k)=>mj.mj_name2id(this.m,1,'arm'+i+'_s'+k)));
     this.reset();
+  }
+  get drive(){return this._drive;}
+  set drive(mode){
+    if(!['arms','off','jet'].includes(mode))throw Error('Unknown swim mode');
+    this._drive=mode;
+    for(let i=0;i<64;i++)
+      this.m.dof_damping[3+i]=this.originalDamping[i]*(mode==='jet'?1:.25);
   }
   reset() {
     this.mj.mj_resetData(this.m,this.d);
@@ -84,6 +117,7 @@ export class Sea {
     this.d.qvel.fill(0,67+2*i,69+2*i);
   }
   point(b) {return [this.d.xpos[3*b],this.d.xpos[3*b+2]];}
+  get massCenter(){return [this.d.subtree_com[3],this.d.subtree_com[5]];}
   get center() {return this.point(1);}
   get food() {return angles.map((_,i)=>Array.from(this.d.qpos.slice(67+i*2,69+i*2)));}
   get arms() {
@@ -121,7 +155,8 @@ export class Sea {
   step(silent=false) {
     const d=this.d, s=this.sense();
     this.last=s;
-    const cmd=this.cmd=silent?null:this.brain.step(s);
+    const request=silent?null:this.brain.step(s);
+    const cmd=this.cmd=request&&this.drive!=='jet'?{...request,jet:0,steer:0}:request;
     const power = this.power = Math.min(1,this.energy/.08);
     d.ctrl.fill(0);
     if(cmd) for(let i=0;i<8;i++){
@@ -130,9 +165,11 @@ export class Sea {
     }
     for(let i=0;i<d.ctrl.length;i++) d.ctrl[i]*=power;
     let work=0;
+    this.waterLoss=0;
     for(let j=0;j<10;j++){
       d.xfrc_applied.fill(0);
-      if(cmd){
+      if(this.drive==='arms')this.waterLoss+=.002*crossflow(d,this.ids,12,this.extraResistance??0);
+      if(cmd&&this.drive==='jet'){
         const f=45*power*cmd.jet, a=d.qpos[2]+cmd.steer;
         d.xfrc_applied[6]=f*Math.cos(a);
         d.xfrc_applied[8]=f*Math.sin(a);
@@ -142,8 +179,8 @@ export class Sea {
         const h=this.hand, b=this.ids[h.i][h.k], p=this.point(b);
         const force=h.p.map((v,k)=>65*(v-p[k]));
         h.load=Math.hypot(...force)/30;
-        d.xfrc_applied[6*b]=force[0]/Math.max(1,h.load);
-        d.xfrc_applied[6*b+2]=force[1]/Math.max(1,h.load);
+        d.xfrc_applied[6*b]+=force[0]/Math.max(1,h.load);
+        d.xfrc_applied[6*b+2]+=force[1]/Math.max(1,h.load);
       }
       this.mj.mj_step(this.m,d);
       for(let k=3;k<67;k++) work+=Math.abs(d.qfrc_actuator[k]*d.qvel[k])*.002;
@@ -173,7 +210,7 @@ export class Sea {
   save(){
     const {t,energy,gut,curiosity,effort,meals,hand,shadow}=this;
     const d=this.d;
-    return structuredClone({...(this.plasticity?{version:2,plasticity:this.plasticity}:{version:1}),t,energy,gut,curiosity,effort,meals,hand,shadow,
+    return structuredClone({...(this.drive==='jet'?{}:{drive:this.drive}),...(this.plasticity?{version:2,plasticity:this.plasticity}:{version:1}),t,energy,gut,curiosity,effort,meals,hand,shadow,
       lobes:this.brain.lobes,q:[...d.qpos],v:[...d.qvel],warm:[...d.qacc_warmstart],ctrl:[...d.ctrl]});
   }
   restore(snapshot){
@@ -181,6 +218,7 @@ export class Sea {
       JSON.stringify(snapshot.plasticity)!==JSON.stringify(this.plasticity))throw Error('Unknown birth');
     const {lobes,q,v,warm,ctrl,version,plasticity,...state}=structuredClone(snapshot);
     this.reset();
+    this.drive=snapshot.drive??'jet';
     Object.assign(this,state);
     this.brain.lobes=lobes;
     const d=this.d;
