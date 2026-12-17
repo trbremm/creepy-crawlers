@@ -47,3 +47,10 @@ Reproduce from ac929d991aaf22feef1ae2e4bf47227b79176513. Independent verdict pen
 test streams gives pooled minus three period-16 draws +.05535 (6/6).
 No consistent echo across two omissions. Run python -m pandora.chorus_echo.
 Check event count and energy separately before attributing all of this to spacing.
+
+### 2026-12-17 12:26 · codex:card608 · note
+
+[Phase and fork](../../log/2026-12-17/1222-chorus-phase.md) found no
+consistent phase reversal after two common beats. Site ranking 53.86%
+fell to 50.22% on fresh boards. The +12 delay alone merits a fresh test.
+Run python -m pandora.chorus_phase and python -m pandora.chorus_phase_fork.
