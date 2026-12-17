@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 
 from escher.words import read
 from mendel import escher
-from pandora.escher_scenes import ROOT, build, draw, pages
+from pandora.escher_scenes import ROOT, SEEDS, build, draw, names, offline, pages
 
 
 class Pictures(unittest.TestCase):
@@ -19,6 +19,20 @@ class Pictures(unittest.TestCase):
         self.assertEqual(read("a fly"),read("Unseen adjective FLY"))
         # The three address banks receive every known token, even distractors.
         self.assertTrue(all([y%3 for _,y in read(w)]==[0,1,2] for w in ["watch","fruit","fly"]))
+
+    def test_chatter_wording(self):
+        # Both published versions are fixed inputs. Future edits are a new exam.
+        old = dict((path, text) for path, text, _ in pages())["chatter/"]
+        new = """Talking through one air Two balls share the air. Cut a signal, test a spare fork with Darwin or swap the measuring sockets with Gauss."""
+        probes = [old, new, old.replace("tell", "share"), new.replace("share", "tell")]
+        self.assertNotEqual(read(old), read(new))
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                saved = json.loads((ROOT/f"escher/scenes/{seed}.json").read_bytes())
+                job = dict(saved=saved["state"], scenes=list(map(read, probes)))
+                result, = offline(escher.grow(saved["gene"]), [job])
+                self.assertEqual(list(map(names, result["plans"])),
+                                 ["pair skip call", "pair skip skip", "pair skip skip", "pair skip call"])
 
     def test_cards(self):
         with tempfile.TemporaryDirectory() as tmp:

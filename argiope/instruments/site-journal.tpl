@@ -97,6 +97,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <p>@@AG:fields:p-4@@ <a href="../volume/smooth.html">When a line remembers</a> in the <a href="../argiope/index.html">expanded library</a>. Turn the feedback below one and watch the fan of readings narrow. The starting gain now lives in the page genome.</p>
   <p><a href="../argiope/index.html">Argiope</a> grows a playground and a lab from one experiment genome. Try the clock and the newborn. One extra tick changes when the spark comes home. Reversing a spring changes which way the newborn points.</p>
   <h3 id="school-transfer">@@AG:fields:h3@@</h3>
+  <p><a href="../argiope/2026-12-17-2222-escher-wording.html">Escher lost a call</a> when the two balls went from telling each other about food to sharing the air.</p>
   <p>@@AG:fields:p-5@@ <a href="../argiope/reading-the-swap.html">Try the same case with fresh and stale readings.</a> A second pupil faces a different problem. Two faults leave exactly the same clue.</p>
   <h3 id="gauss-calibration">@@AG:fields:h3-2@@</h3>
   <p>@@AG:fields:p-6@@ <a href="../chatter/#gauss-school">Try changing the calibration</a>. Independent review is pending.</p>

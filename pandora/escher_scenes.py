@@ -40,9 +40,13 @@ FLIPS = [
 ]
 
 
-def pages():
-    data = json.loads((ROOT/"docs/pages.json").read_bytes())
-    texts = {r["path"]:r.get("title","")+" "+r.get("blurb","") for r in data["pages"]}
+def pages(registry=None):
+    """Keep the original dd2dbc67 exam separate from evolving site copy."""
+    if registry is None:
+        texts = json.loads((ROOT/"escher/scene_inputs.json").read_bytes())
+    else:
+        data = json.loads(Path(registry).read_bytes())
+        texts = {r["path"]:r.get("title","")+" "+r.get("blurb","") for r in data["pages"]}
     return [(path,texts[path],goal) for path,goal in
             (line.split(" ",1) for line in RUBRIC.strip().splitlines())]
 
@@ -58,9 +62,9 @@ def dictionary(text):
                     for pens in PENS)
 
 
-def build(out):
+def build(out, registry=None):
     out.mkdir(exist_ok=True,parents=True)
-    records = pages()
+    records = pages(registry)
     texts = [t for _,t,_ in records]+[text for f in FLIPS for text in f[:2]]
     goals = [g for _,_,g in records]+[g for f in FLIPS for g in f[2:]]
     inputs = list(map(read,texts))
@@ -112,9 +116,12 @@ if __name__ == "__main__":
     parser.add_argument("--out",type=Path,default=Path("escher/scenes"))
     parser.add_argument("--text",help="Draw one new description with the saved pupil")
     parser.add_argument("--file",type=Path,default=Path("escher-sketch.svg"))
+    parser.add_argument("--registry", type=Path, help="Try a different pages.json in a separate output directory")
     args = parser.parse_args()
+    if args.registry and args.out.resolve() == (ROOT/"escher/scenes").resolve():
+        parser.error("Use --out with a separate directory for an alternate registry")
     if args.text:
         draw(args.text,args.out,args.file)
     else:
-        for row in build(args.out)["runs"]:
+        for row in build(args.out, args.registry)["runs"]:
             print(row)

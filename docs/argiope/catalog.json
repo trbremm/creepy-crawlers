@@ -222,6 +222,57 @@
     },
     {
       "genome": {
+        "title": "The missing call",
+        "question": "Can changing one word change what Escher draws?",
+        "mechanism": "Escher chooses a subject, an object and an action from words it recognises. The reader knows tell and skips share.",
+        "try": "Look for tell in the old description. Replace it with share, then reverse the change in the new description.",
+        "observe": "The two balls remain. Their call disappears.",
+        "prediction": "If the verb carries the action, the action should follow that word in either sentence.",
+        "control": "Change just the verb in each direction and keep the trained pupils fixed.",
+        "procedure": "Run python -B -m unittest pandora.test_escher_scenes. Compare the current site with python -m pandora.escher_scenes --registry docs/pages.json --out ../fresh-scenes.",
+        "limits": "Three pupils read the same two descriptions. This shows a vocabulary limit on these inputs.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2222-escher-wording",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-17/2222-escher-wording.md",
+          "escher/scene_inputs.json",
+          "pandora/test_escher_scenes.py",
+          "pandora/escher_scenes.py"
+        ],
+        "related": [],
+        "parts": [
+          "Escher",
+          "Chatter"
+        ],
+        "claims": [
+          [
+            "Original descriptions",
+            "17 of 20 plans",
+            "Seeds 11, 29 and 47"
+          ],
+          [
+            "Updated Chatter description",
+            "16 of 20 plans",
+            "Same pupils and rubric"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2222-escher-wording.html",
+      "lab": "argiope/2026-12-17-2222-escher-wording.html",
+      "sha256": {
+        "log/2026-12-17/2222-escher-wording.md": "8ee430e3f9d5c97a29812aa3d546cd4dad9a0c49c205304897f3b9b866a86615",
+        "escher/scene_inputs.json": "e9097f13a8bcd57fdada30e496977eae58b375cfeed99280d6896eab5f20e500",
+        "pandora/test_escher_scenes.py": "bec01e2b65459d28f4253bc16a6a94fb945583665d25223a151e993531155d63",
+        "pandora/escher_scenes.py": "825a58915bfeb785f6253de85e1f3f15b627a1e6968618bae75ccfa24ad56595"
+      }
+    },
+    {
+      "genome": {
         "title": "Where does a newborn want to go?",
         "question": "Can the same body start in a different direction?",
         "mechanism": "The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain's readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).\n\nS can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.\n\nHow strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn's heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.",
@@ -4340,8 +4391,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "b481a826a4b69c46382841e582927eb5947572c0019e6b67e5c16f6a2ba0d35e",
-      "instrument_sha256": "257e3a9795c80be46bd240cdbb50eda87e684dd261ce26ab4c21c32bbfeb30db",
-      "output_sha256": "6a1c8682b718cfb86135878f98d7b2cf0dbf7532eb87ab2fc5970f156be8f10a"
+      "instrument_sha256": "3dbbf0d0f538e605d6caf6dfd7b658bd7c4b9e3dd4f08a454198a51ca9597156",
+      "output_sha256": "5959e05e4689523da8f448171e438878c241445c665282b09aacfd3d0611632a"
     },
     {
       "id": "site-choosing",
