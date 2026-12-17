@@ -1,0 +1,368 @@
+{
+  "archive": {
+    "n": 768,
+    "routes": {
+      "broadcast": {
+        "correct": 588,
+        "reads": 2304,
+        "rounds": 768,
+        "changed": 0,
+        "recipients": {
+          "index": 768,
+          "left": 768,
+          "right": 768
+        }
+      },
+      "single": {
+        "correct": 588,
+        "reads": 1848,
+        "rounds": 1848,
+        "changed": 0,
+        "recipients": {
+          "index": 768,
+          "left": 768,
+          "right": 312
+        }
+      },
+      "interaction": {
+        "correct": 588,
+        "reads": 1536,
+        "rounds": 1536,
+        "changed": 0,
+        "recipients": {
+          "index": 768,
+          "left": 456,
+          "right": 312
+        }
+      },
+      "lookahead": {
+        "correct": 588,
+        "reads": 1536,
+        "rounds": 1536,
+        "changed": 0,
+        "recipients": {
+          "index": 768,
+          "left": 456,
+          "right": 312
+        }
+      },
+      "swapped": {
+        "correct": 406,
+        "reads": 1536,
+        "rounds": 1536,
+        "changed": 288,
+        "recipients": {
+          "index": 768,
+          "left": 312,
+          "right": 456
+        }
+      },
+      "original": {
+        "correct": 588,
+        "reads": 1536,
+        "rounds": 1536,
+        "changed": 0,
+        "recipients": null
+      }
+    }
+  },
+  "scaled": {
+    "2": {
+      "broadcast": 3,
+      "assignments": 8,
+      "single": 2.5,
+      "interaction": 2.0,
+      "direct": 2.0,
+      "lookahead": 2.0,
+      "batches": [
+        {
+          "width": 1,
+          "reads": 2.0,
+          "rounds": 2.0
+        },
+        {
+          "width": 3,
+          "reads": 3.0,
+          "rounds": 1.0
+        }
+      ]
+    },
+    "4": {
+      "broadcast": 6,
+      "assignments": 64,
+      "single": 4.0,
+      "interaction": 3.0,
+      "direct": 3.0,
+      "lookahead": 3.0,
+      "batches": [
+        {
+          "width": 1,
+          "reads": 3.0,
+          "rounds": 3.0
+        },
+        {
+          "width": 2,
+          "reads": 3.0,
+          "rounds": 2.0
+        },
+        {
+          "width": 6,
+          "reads": 6.0,
+          "rounds": 1.0
+        }
+      ]
+    },
+    "8": {
+      "broadcast": 11,
+      "assignments": 2048,
+      "single": 5.5,
+      "interaction": 4.0,
+      "direct": 4.0,
+      "lookahead": 4.0,
+      "batches": [
+        {
+          "width": 1,
+          "reads": 4.0,
+          "rounds": 4.0
+        },
+        {
+          "width": 3,
+          "reads": 4.0,
+          "rounds": 2.0
+        },
+        {
+          "width": 11,
+          "reads": 11.0,
+          "rounds": 1.0
+        }
+      ]
+    }
+  },
+  "cube": {
+    "mean": {
+      "single": 2.1171875,
+      "interaction": 2.09375,
+      "direct": 2.09375,
+      "lookahead": 2.03125,
+      "optimal": 2.03125
+    },
+    "suboptimal_masks": {
+      "interaction": [
+        6,
+        9,
+        18,
+        29,
+        33,
+        46,
+        53,
+        58,
+        71,
+        72,
+        83,
+        92,
+        96,
+        111,
+        116,
+        123,
+        132,
+        139,
+        144,
+        159,
+        163,
+        172,
+        183,
+        184,
+        197,
+        202,
+        209,
+        222,
+        226,
+        237,
+        246,
+        249
+      ],
+      "direct": [
+        6,
+        9,
+        18,
+        29,
+        33,
+        46,
+        53,
+        58,
+        71,
+        72,
+        83,
+        92,
+        96,
+        111,
+        116,
+        123,
+        132,
+        139,
+        144,
+        159,
+        163,
+        172,
+        183,
+        184,
+        197,
+        202,
+        209,
+        222,
+        226,
+        237,
+        246,
+        249
+      ],
+      "single": [
+        27,
+        28,
+        29,
+        39,
+        44,
+        46,
+        52,
+        53,
+        56,
+        58,
+        60,
+        61,
+        62,
+        67,
+        71,
+        78,
+        83,
+        92,
+        114,
+        116,
+        124,
+        131,
+        139,
+        141,
+        163,
+        172,
+        177,
+        184,
+        188,
+        193,
+        194,
+        195,
+        197,
+        199,
+        202,
+        203,
+        209,
+        211,
+        216,
+        226,
+        227,
+        228
+      ]
+    }
+  },
+  "relabel": {
+    "abc": {
+      "interaction": 2.0,
+      "lookahead": 2.0
+    },
+    "acb": {
+      "interaction": 2.0,
+      "lookahead": 2.0
+    },
+    "bac": {
+      "interaction": 2.5,
+      "lookahead": 2.0
+    },
+    "bca": {
+      "interaction": 2.5,
+      "lookahead": 2.0
+    },
+    "cab": {
+      "interaction": 2.5,
+      "lookahead": 2.0
+    },
+    "cba": {
+      "interaction": 2.5,
+      "lookahead": 2.0
+    }
+  },
+  "four_bit_mask_322": {
+    "lookahead": [
+      3.125,
+      [
+        "a",
+        [
+          "b",
+          [
+            "c",
+            [
+              "d",
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            "c",
+            0,
+            [
+              "d",
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          "b",
+          [
+            "c",
+            [
+              "d",
+              1,
+              0
+            ],
+            0
+          ],
+          0
+        ]
+      ]
+    ],
+    "optimal": [
+      2.875,
+      [
+        "b",
+        [
+          "c",
+          [
+            "a",
+            [
+              "d",
+              0,
+              1
+            ],
+            [
+              "d",
+              1,
+              0
+            ]
+          ],
+          0
+        ],
+        [
+          "a",
+          [
+            "c",
+            0,
+            [
+              "d",
+              1,
+              0
+            ]
+          ],
+          0
+        ]
+      ]
+    ]
+  }
+}
