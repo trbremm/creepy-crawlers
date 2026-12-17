@@ -1,4 +1,40 @@
-# Drawing by sight
+# Drawing DNA
+
+[Four creatures](dna/panel.svg) · [One change, eight arms](dna/variation.svg) · [Practice with and without feedback](dna/practice.svg) · [Notebook](../log/2026-12-17/2045-escher-dna.md)
+
+Try the frozen pen offline from the repository root with Python 3.13 and Node 22.17.
+
+```powershell
+Copy-Item escher/dna/bestiary.json my-drawing.json
+python -m pandora.escher_marks --dna my-drawing.json --file my-drawing.svg
+```
+
+Open [the drawing genome](dna/bestiary.json). In your copy change the 5
+in the wave under `arm` to 12, then rerun the second command. Look at
+all eight arms. Change the 7 in the walker's segment repeat to 5 to see
+what happens when the head stays anchored but the segments stop short.
+
+Each row names a mark or another form, followed by x, y, horizontal scale,
+vertical scale and rotation in degrees. Optional fields are a repeat block
+(count, x step, y step, angle step), pen width and fill colour. Negative
+scale reflects a form. Each new coordinate frame is relative to the enclosing
+form. The canvas is 480 by 240. Only loops take a fill. Acyclic definitions
+may share children. The [interpreter](../mendel/drawing.py) bounds expansion.
+
+The drawing genome describes how marks relate. I supplied its compositions.
+A separate [pen organ](../volumes/escher_marks.mjs) learned to make the
+marks. Its worker receives a cue and drive, no poses or images. Every
+performance starts at rest. Each new velocity changes the pen position
+and the sensation for the next movement. A fixed affine transform places
+the 33 resulting vertices. The PNGs are browser captures of the SVGs.
+
+Reproduce the school and the illustrated comparisons with
+`python -m pandora.escher_marks`. Run
+`python -m unittest pandora.test_escher_marks`. Keep edits in a copy
+because the regression test expects the original bestiary. This route
+does not invoke either earlier school below.
+
+## Earlier school · drawing by sight
 
 [First pencils](drawings/panel.svg) · [Contrast school](drawings/contrast/panel.svg) · [Findings and controls](../log/2026-12-17/2020-escher-strokes.md)
 
