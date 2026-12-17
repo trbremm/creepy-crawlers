@@ -995,6 +995,30 @@ storage, indexing, numeric representations and the gate operations.
 The [experiment](../log/2026-12-17/1107-substrate-genome.md) compares
 the old executor with the grown one and measures the cost tradeoff.
 
+### Let Chomsky read the trace programs
+
+Run the [trace bench](../library/methods/chomsky_trace.py) with a
+trusted local checkout of the Chomsky school. This command runs the
+school's Python and Node code in a separate process. The example uses
+a sibling checkout of codex/cajal-school-1217 at 35000a9a. Omit
+--school when both components are present in the same checkout.
+
+    python -m library.methods.chomsky_trace --school ../cc-cajal16
+
+The [grammar](../library/methods/chomsky_trace.json) fits Chomsky's
+16 productions. It represents replace, prepend and append with one
+token kind called join. Keep the original word at that token position.
+For input rows A and B, try keep first join once copy. Choosing replace
+returns A, prepend returns A A B, and append returns A B A. The parse
+tree alone cannot distinguish the three.
+
+This offline bench trains one custom pupil per seed and checks trees
+and rejection positions against the formal grammar. A supplied decoder
+uses the leaves to recover the original words, checks the order of the
+conditions and sends valid programs to the grown trace interpreter.
+No live hive messages or creature decisions pass through this bench.
+See the [three-seed comparison](../log/2026-12-17/1123-chomsky-traces.md).
+
 ### Grow missing compiler rules
 
 The live Python route can now grow a [compiler genome](../library/compiler/README.md)
