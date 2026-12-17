@@ -1,6 +1,6 @@
 import unittest
 
-from .dependence import report, run, MEMBERS
+from .dependence import report, run, MEMBERS, FOUNDING_MEMBERS, DIRECTORY
 
 
 def task(**changes):
@@ -11,21 +11,30 @@ def task(**changes):
 
 class Dependence(unittest.TestCase):
     def test_intake(self):
-        from .dependence import DIRECTORY
         r = run(DIRECTORY / "2026-12-17-2130.json")
-        self.assertEqual(set(r["members"]), set(MEMBERS))
+        self.assertEqual(set(r["members"]), set(FOUNDING_MEMBERS))
         self.assertFalse(r["missing_members"])
         self.assertEqual(r["council"]["gpt_assisted"], 9)
         self.assertEqual(r["council"]["local_runtime"], 2)
         self.assertIsNone(r["council"]["total_gpt_turns"])
         self.assertIsNone(r["comparison"])
 
+    def test_roster_change(self):
+        old = DIRECTORY / "2026-12-17-2150.json"
+        self.assertEqual(len(run(old)["members"]), 9)
+        self.assertEqual(len(MEMBERS), 10)
+        r = run(DIRECTORY / "2026-12-17-2154.json", old)
+        self.assertIn("BrownianMotion", r["members"])
+        self.assertEqual(r["comparison"]["status"], "different slate or quality gate")
+        with self.assertRaises(ValueError):
+            report([task(member="BrownianMotion")], roster=FOUNDING_MEMBERS)
+
     def test_denominator(self):
         r = report([task(), task(task="failed", result="fail"),
                     task(task="open", result="pending", gpt="unknown", gpt_turns=None),
                     task(task="other", other_help="used", runtime="other_remote"),
                     task(task="codex", gpt="used", gpt_turns=2)])
-        self.assertEqual(len(r["missing_members"]), 8)
+        self.assertEqual(len(r["missing_members"]), 9)
         self.assertEqual(r["council"]["gpt_free_pass_pct"], 40)
         self.assertEqual(r["council"]["local_unassisted_passes"], 1)
         self.assertEqual(r["council"]["unknown_gpt"], 1)

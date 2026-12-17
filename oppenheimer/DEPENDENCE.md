@@ -91,3 +91,12 @@ The first prospective [Council audit](../log/2026-12-17/2150-council-local.md)
 checks nine frozen evidence sources with one local command. Use its
 [protocol](council-audit-v1.md) for a matched repeat. A receipt can document
 execution and failures. It does not establish a GPT-free research history.
+
+## Roster change, 17 December 2026
+
+BrownianMotion joins at the 21:54 intake. Only its bounded simulated brain
+search is registered in the open round at intake. The nine other members
+have no assignment recorded in this new round yet. Do not copy previous
+passes or invent pending work. The 21:30 and 21:50 reports and audit v1
+keep their nine original members. Freeze closed rosters before adding
+future members. A round with a different slate cannot show a trend.

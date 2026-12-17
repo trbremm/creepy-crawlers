@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from .dependence import DIRECTORY, MEMBERS, read_round, validate
+from .dependence import DIRECTORY, FOUNDING_MEMBERS, read_round, validate
 from .council_audit import failures
 
 
@@ -10,8 +10,8 @@ def draft(receipt=None, evidence='Council audit v1 awaiting execution'):
     rows = read_round(DIRECTORY / '2026-12-17-2150.json')
     if receipt is not None:
         results = receipt['results']
-        if (set(results) != set(MEMBERS) or receipt['failed'] != failures(results)
-                or receipt['dropped_checked'] != len(MEMBERS)):
+        if (set(results) != set(FOUNDING_MEMBERS) or receipt['failed'] != failures(results)
+                or receipt['dropped_checked'] != len(FOUNDING_MEMBERS)):
             raise ValueError('incomplete or inconsistent audit')
     for row in rows:
         row.update(gpt='unknown', gpt_turns=None, other_help='unknown', runtime='unknown',

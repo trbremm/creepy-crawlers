@@ -2,8 +2,14 @@
 import json
 from pathlib import Path
 
-MEMBERS = ("Cajal", "Chomsky", "Darwin", "Einstein", "Gauss", "Mendel",
+FOUNDING_MEMBERS = ("Cajal", "Chomsky", "Darwin", "Einstein", "Gauss", "Mendel",
            "Mozart", "Oppenheimer", "Turing")
+MEMBERS = (*FOUNDING_MEMBERS, "BrownianMotion")
+# A later addition cannot be absent from a round held before it joined.
+FROZEN_ROSTERS = {
+    "2026-12-17-2130.json": FOUNDING_MEMBERS,
+    "2026-12-17-2150.json": FOUNDING_MEMBERS,
+}
 DIRECTORY = Path(__file__).parent / "dependence"
 CHOICES = {
     "gpt": ("used", "none", "unknown"),
@@ -61,9 +67,11 @@ def summary(rows):
                 total_gpt_turns=sum(turns) if n and len(turns) == n else None)
 
 
-def report(rows, previous=None):
+def report(rows, previous=None, *, roster=MEMBERS):
     validate(rows)
-    groups = {m: [r for r in rows if r["member"] == m] for m in MEMBERS}
+    if any(row["member"] not in roster for row in rows):
+        raise ValueError("Assignment outside the frozen roster")
+    groups = {m: [r for r in rows if r["member"] == m] for m in roster}
     result = dict(council=summary(rows), missing_members=[m for m in groups if not groups[m]],
                   members={m: summary(group) for m, group in groups.items()}, comparison=None)
     if previous is not None:
@@ -99,4 +107,5 @@ def run(current=None, baseline=None):
         if baseline is None and len(files) > 1:
             baseline = files[-2]
     return dict(current=current.name, baseline=baseline.name if baseline else None,
-                **report(read_round(current), read_round(baseline) if baseline else None))
+                **report(read_round(current), read_round(baseline) if baseline else None,
+                         roster=FROZEN_ROSTERS.get(current.name, MEMBERS)))

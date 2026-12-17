@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from .dependence import MEMBERS
+from .dependence import FOUNDING_MEMBERS
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ('11', '29', '47')
@@ -211,16 +211,16 @@ def audit(member, data):
 
 
 def failures(verdicts):
-    return sorted(m for m in set(MEMBERS) | set(verdicts)
-                  if m not in MEMBERS or verdicts.get(m, {}).get('passed') is not True)
+    return sorted(m for m in set(FOUNDING_MEMBERS) | set(verdicts)
+                  if m not in FOUNDING_MEMBERS or verdicts.get(m, {}).get('passed') is not True)
 
 
 def run():
     start = time.monotonic()
     sources = json.loads(Path(__file__).with_name('sources.json').read_text())
-    check(sorted(sources),sorted(MEMBERS),'roster')
+    check(sorted(sources),sorted(FOUNDING_MEMBERS),'roster')
     results = {}
-    for member in MEMBERS:
+    for member in FOUNDING_MEMBERS:
         rev,path = sources[member]
         try:
             raw = subprocess.check_output(['git','--no-lazy-fetch','cat-file','blob',rev+':'+path],
@@ -230,13 +230,13 @@ def run():
             results[member] = audit(member,data)
         except (ValueError, KeyError, TypeError, IndexError, subprocess.SubprocessError) as e:
             results[member] = dict(passed=False, error=str(e))
-    for member in MEMBERS:
+    for member in FOUNDING_MEMBERS:
         partial = results.copy()
         del partial[member]
         check(failures(partial), sorted(set(failures(results))|{member}), 'drop '+member)
     if time.monotonic()-start > 60:
         raise TimeoutError('slate budget')
-    return dict(results=results, failed=failures(results), dropped_checked=len(MEMBERS))
+    return dict(results=results, failed=failures(results), dropped_checked=len(FOUNDING_MEMBERS))
 
 
 if __name__ == '__main__':
