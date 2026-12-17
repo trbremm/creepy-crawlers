@@ -54,3 +54,18 @@ All eight Lumen lives reached 4.5 cm from the start. Removing curiosity reduced 
 In the open room Lumen and the parent tied on stalled ticks in every pair, averaging 0.5. Lumen visited 42.75 cells versus 44.25. Travel was .572 m in both after rounding. Under drag in the box, mean absolute speed error rose from .00898 to .00967 m/s. Keeping adaptive effort helped relative to fixed effort at higher motor output. No power measurement was made.
 
 Use Lumen for this simulated corner problem. Keep the parent as the coverage reference. The predicted joint improvement failed. Try shortening only the trace after velocity returns, holding its initial peak fixed. Repeat on new rooms, including rotated walls and more sensor noise. These results establish neither physical transfer nor superiority across Frankenbolt tasks. Independent replication is pending.
+## Dreamscape
+
+Start from original Lumen. Fetch origin/codex/dreamscape-1217 if the Dreamscape commit is absent. The runner checks the source blob at 4136911f and loads only its unchanged rolling lane, without the other guests. Use a fresh directory per visit.
+
+~~~powershell
+python -m pandora.lumen_dreamscape spawn/local/level --level
+python -m pandora.lumen_dreamscape spawn/local/planar
+python -m pandora.lumen_dreamscape_report spawn/local/planar spawn/local/level
+python -m unittest pandora.test_lumen_dreamscape
+python -m pandora.lumen_dreamscape spawn/local/next --level --resume spawn/local/level/sleep-6.json
+~~~
+
+One visit covers six rooms, 18 simulated seconds each. Every room ends with externally scheduled lifetime replay. The next room starts in a fresh offline worker with the same animal's pose, velocity, last roll, clock and brain. The final sleep checkpoint stays untouched while copies try the next room. Local snapshots stay outside Git.
+
+The [saved report](dreamscape.json) compares Dreamscape's usual planar packet with a model of an upright accelerometer. The latter converts the two planar readings to g and supplies a constant vertical 1 g. It cannot represent vertical shocks, spin or tilt. Both runs replayed 48 distinct episodes. The planar light map stayed blank. The modelled sensor enabled 1,080 light samples and six map rests. See the [limitations and controls](../log/2026-12-17/1614-lumen-dreamscape.md).
