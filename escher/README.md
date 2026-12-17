@@ -216,3 +216,30 @@ and [the shaded creature](hatch/study.png). [Controls and replay](../log/2026-12
 Open [Escher](../docs/escher/index.html) directly in a browser. Drag the
 lamp, show the joints and change the wing mount. Add a second figure and
 nudge them together. [School, measurements and replay](../log/2026-12-17/2156-escher-elements.md).
+
+### Drawing DNA v2
+
+Open [fish](../docs/escher/index.html#fish) or [barbell](../docs/escher/index.html#barbell)
+directly in a browser. Use **Show the joints** and **Edit the drawing DNA**.
+Try reversing the parts list, changing a material from `solid` to `thin`,
+or modifying one hinge amplitude. **Apply DNA** validates a complete card.
+Edits last until reload. Copy the JSON out to keep them.
+
+[Example cards](rig/dna.json) contain one tree each. Each part carries a
+stable ID, descriptive role, visual form, material, unique paint layer,
+rest pose in world units [x, y, radians], two positive visual scales and
+named local sockets. A joint connects a parent socket to a child socket.
+They must meet at rest. A lock keeps the relative pose. A hinge adds
+amplitude times sin(speed times time plus phase), plus the bend input.
+A drive supplies root displacement and rotation per unit of travel.
+Release replays a direct child of the root from zero travel with its
+initial tangential velocity. The slider scrubs this path in either direction.
+The five form keys oval, rib, dot, feather and filament refer to existing
+Escher stroke programs. Choose shapes explicitly. A role is descriptive.
+
+The [Mendel interpreter](../mendel/drawing_rig.js) validates and grows
+these drawing cards independently of the neural genomes. The [DaVinci
+adapter](davinci_rig.js) translates the fish plan. The browser uses
+`studio(...).useRig(DrawingRig.grow(card,drawingForms))`.
+Run `python -m pandora.escher_rig` to regenerate the bundled cards,
+test both paths and export the studies. See [measurements and dependencies](../log/2026-12-17/2249-escher-general.md).

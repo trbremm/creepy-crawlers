@@ -2,6 +2,63 @@ const byId=id=>document.getElementById(id);
 const paper=byId('paper'), art=studio(paper,apprentice), state=art.settings;
 const ctx=paper.getContext('2d');
 let running=!matchMedia('(prefers-reduced-motion: reduce)').matches, last=0;
+const subject=byId('subject');
+const initialHint=byId('hint').textContent;
+const rigs=Object.fromEntries(Object.entries(drawingCards).map(([key,dna])=>
+  [key,DrawingRig.grow(dna,drawingForms)]));
+function changeSubject() {
+  const insect=subject.value==='insect',rig=rigs[subject.value], dna=rig?.save();
+  const rod=subject.value==='barbell', custom=subject.value==='custom';
+  const driven=dna?.drive.some(v=>v!==0);
+  const locks=dna?.joints.filter(j=>j.kind==='lock' && j.between[0]===dna.root) || [];
+  byId('releaseRow').hidden=!driven || !locks.length;
+  byId('travelRow').hidden=!driven;
+  byId('travelRow').querySelector('label').textContent=rod?'Turn the rod':'Motion';
+  byId('release').replaceChildren(new Option(rod?'Neither weight':'None',''));
+  for(const j of locks) {
+    const id=j.between[1];
+    byId('release').add(new Option(rod?(id==='left'?'Left weight':'Right weight'):id,id));
+  }
+  byId('editor').hidden=insect;
+  byId('message').textContent='';
+  byId('gene').value=insect?'':JSON.stringify(dna,null,2);
+  byId('mount').parentElement.hidden=!insect;
+  byId('bend').parentElement.hidden=!insect && !dna.joints.some(j=>j.kind==='hinge');
+  byId('release').value='';
+  byId('travel').value=0;
+  state.time=0;
+  art.useRig(insect?null:rigs[subject.value]);
+  byId('hint').textContent=insect?initialHint:custom?'Show the joints to check your drawing. Each orange dot marks a hinge or a released joint.':rod?
+    'Choose a weight to release. Drag the turn slider to scrub the motion. Show the joints to see the gap open.':
+    'Show the joints and bend the spine. The tail fin turns around the last orange joint. Pale joints hold the eyes in place.';
+  redraw();
+}
+subject.onchange=changeSubject;
+byId('apply').onclick=()=>{
+  let next;
+  try {
+    next=DrawingRig.grow(JSON.parse(byId('gene').value),drawingForms);
+  } catch {
+    byId('message').textContent='Check the JSON, forms and joint anchors. The current drawing is unchanged.';
+    return;
+  }
+  if(!rigs.custom) subject.add(new Option('My drawing','custom'));
+  rigs.custom=next;
+  subject.value='custom';
+  changeSubject();
+  byId('message').textContent='Drawing updated.';
+};
+byId('release').onchange=e=>{
+  state.release=e.target.value||null;
+  state.time=0;state.travel=0;byId('travel').value=0;
+  redraw();
+};
+byId('travel').oninput=e=>{
+  running=false;
+  state.travel=+e.target.value;
+  state.time=Math.acos(1-state.travel/.75)/1.4;
+  redraw();
+};
 function redraw() {
   const view=art.draw(), a=state.sun*Math.PI/180;
   const x=600+545*Math.cos(a), y=390+335*Math.sin(a);
@@ -15,7 +72,7 @@ function redraw() {
     ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(21,0);ctx.lineTo(30,0);ctx.stroke();
   }
   ctx.restore();
-  byId('reading').textContent='Light '+state.sun+'°'+(state.pair?' · Ink gap '+view.gap+' px':' · One creature');
+  byId('reading').textContent='Light '+state.sun+'°'+(state.pair?' · Ink gap '+view.gap+' px':' · One drawing');
   byId('joint').value=state.mount;
   byId('pause').textContent=running?'Pause':'Play';
   return view;
@@ -23,6 +80,10 @@ function redraw() {
 function tick(now) {
   if(running && now-last>32) {
     state.time+=Math.min(.08,(now-last)/1000);
+    if(!byId('travelRow').hidden) {
+      state.travel=.75*(1-Math.cos(state.time*1.4));
+      byId('travel').value=state.travel;
+    }
     last=now;
     redraw();
   }
@@ -52,5 +113,6 @@ byId('pair').onclick=()=>{
   redraw();
 };
 byId('crowd').onclick=()=>{art.reset(180,42);redraw();};
-redraw();
+if(location.hash==='#fish'||location.hash==='#barbell') subject.value=location.hash.slice(1);
+changeSubject();
 requestAnimationFrame(tick);

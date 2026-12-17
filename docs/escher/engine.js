@@ -9,7 +9,14 @@ function studio(canvas,assets) {
   const sheet=canvas.getContext('2d');
   const layers=[surface(900,760),surface(900,760)];
   const settings={sun:225,depth:8,bend:0,mount:1,pair:false,time:0,feedback:true,cut:''};
-  let centres=[600,600];
+  let centres=[600,600],rig=null;
+  function useRig(next) {
+    rig=next;
+    settings.travel=0;
+    settings.release=null;
+    settings.still=false;
+    reset();
+  }
   function reset(separation=230,offset=0) {
     centres=[600+offset-separation/2,600+offset+separation/2];
   }
@@ -64,7 +71,7 @@ function studio(canvas,assets) {
       const f=Math.floor(n), r=n-f;
       return arr[f%arr.length]*(1-r)+arr[(f+1)%arr.length]*r;
     };
-    function shade(g,name,angle,sx,sy) {
+    function shade(g,name,angle,sx,sy,material) {
       const [loop,...details]=strokes[name], pts=loop.points;
       const path=new Path2D();
       pts.forEach(([x,y],i)=>i?path.lineTo(x,y):path.moveTo(x,y));
@@ -75,7 +82,7 @@ function studio(canvas,assets) {
       const ys=local.map(p=>p[1]),xs=local.map(p=>p[0]);
       const top=Math.min(...ys),bottom=Math.max(...ys);
       const left=Math.min(...xs),right=Math.max(...xs);
-      const wing=name==='wing';
+      const wing=material===undefined?name==='wing':material==='thin';
       g.save();
       g.clip(path);
       g.rotate(rot);
@@ -123,7 +130,10 @@ function studio(canvas,assets) {
       const g=layers[index],side=index?-1:1;
       const scale=pair?(index?2.85/(1+settings.depth/38):2.85):3.85;
       g.clearRect(0,0,900,760);
-      const skeleton=pose(time+index*.8,side);
+      const clock=time+index*.8;
+      const rigPose=rig?.project({time:clock,bend:settings.bend,travel:settings.travel,
+        release:settings.release,still:settings.still},side);
+      const skeleton=rigPose?.skeleton ?? pose(clock,side);
       // Frame by the projected pen, independently of colour and pressure.
       const bounds=[];
       for(const [name,x,y,sx,sy,a] of skeleton)
@@ -134,12 +144,13 @@ function studio(canvas,assets) {
         return (Math.min(...values)+Math.max(...values))/2;
       };
       const ox=450-(pair?0:scale*mid(0)),oy=380-scale*mid(1);
-      for(const [name,x,y,sx,sy,a] of skeleton) {
+      for(const [name,x,y,sx,sy,a,material,id] of skeleton) {
+        if(rigPose && id===settings.omit) continue; // keep the camera fixed for visibility checks
         g.save();
         g.translate(ox+scale*x,oy+scale*y);
         g.rotate(a);
         g.scale(scale*sx,scale*sy);
-        if(paints[name]) shade(g,name,a,sx,sy);
+        if(paints[name]) shade(g,name,a,sx,sy,material);
         else {
           if(name==='eye' && cut!=='accent') {
             g.fillStyle=Pyro.tint('ember',focus/18);
@@ -160,7 +171,21 @@ function studio(canvas,assets) {
       sheet.save();
       if(index && cut!=='distance') sheet.globalAlpha=distance/15;
       sheet.drawImage(g.canvas,centre-450,10);
-      if(settings.bones) {
+      if(settings.bones && rigPose) {
+        const xy=([x,y])=>[centre+ox-450+side*x*scale,10+oy+y*scale];
+        sheet.lineWidth=3;
+        for(const link of rigPose.anchors) {
+          sheet.strokeStyle=link.kind==='free'?'#ad3518':'#75421b';
+          sheet.setLineDash(link.kind==='free'?[6,6]:[]);
+          sheet.beginPath();
+          for(const pt of [rigPose.frames[link.parent],link.anchor,link.tip,rigPose.frames[link.child]])
+            sheet.lineTo(...xy(pt));
+          sheet.stroke();
+          sheet.setLineDash([]);
+          sheet.fillStyle=link.kind==='lock'?'#fff5ce':'#c66425';
+          sheet.beginPath();sheet.arc(...xy(link.anchor),7,0,tau);sheet.fill();sheet.stroke();
+        }
+      } else if(settings.bones) {
         sheet.strokeStyle='#93351a';
         sheet.lineWidth=3;
         const joints=skeleton.filter(p=>p[0]==='plate');
@@ -184,8 +209,8 @@ function studio(canvas,assets) {
         });
       }
       sheet.restore();
-      const head=skeleton.find(p=>p[0]==='skull');
-      return {left:centre+l-450,right:centre+r-450,top:h+10,bottom:b+10,skeleton,
+      const head=rigPose?skeleton.find(p=>p[7]===rigPose.root):skeleton.find(p=>p[0]==='skull');
+      return {left:centre+l-450,right:centre+r-450,top:h+10,bottom:b+10,skeleton,...(rigPose?{rigPose}:{}),
         head:[centre+ox-450+head[1]*scale,10+oy+head[2]*scale],scale};
     }
     ground.ground(1200,780);
@@ -203,5 +228,5 @@ function studio(canvas,assets) {
     }
     return {gap,offset,ring,dark,subjects};
   }
-  return {settings,draw,reset};
+  return {settings,draw,reset,useRig};
 }

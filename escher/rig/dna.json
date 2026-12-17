@@ -1,0 +1,1140 @@
+{
+  "fish": {
+    "format": "drawing-rig-v2",
+    "root": "head",
+    "parts": [
+      {
+        "id": "s0",
+        "role": "spine",
+        "form": "rib",
+        "layer": 0,
+        "rest": [
+          36.05,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          1.118803418803419
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j0": [
+            7.349999999999994,
+            0
+          ],
+          "out_j1": [
+            -7.3500000000000085,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s1",
+        "role": "spine",
+        "form": "rib",
+        "layer": 1,
+        "rest": [
+          21.349999999999987,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          1.0170940170940173
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j1": [
+            7.350000000000001,
+            0
+          ],
+          "out_j2": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "role": "spine",
+        "form": "rib",
+        "layer": 2,
+        "rest": [
+          6.649999999999984,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.9153846153846155
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j2": [
+            7.3500000000000085,
+            0
+          ],
+          "out_j3": [
+            -7.350000000000001,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "role": "spine",
+        "form": "rib",
+        "layer": 3,
+        "rest": [
+          -8.050000000000011,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.8136752136752138
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j3": [
+            7.349999999999994,
+            0
+          ],
+          "out_j4": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s4",
+        "role": "spine",
+        "form": "rib",
+        "layer": 4,
+        "rest": [
+          -22.750000000000014,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.711965811965812
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j4": [
+            7.3500000000000085,
+            0
+          ],
+          "out_j5": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "role": "spine",
+        "form": "rib",
+        "layer": 5,
+        "rest": [
+          -37.45,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.6102564102564103
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j5": [
+            7.349999999999994,
+            0
+          ],
+          "out_j6": [
+            -7.3500000000000085,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "role": "spine",
+        "form": "rib",
+        "layer": 6,
+        "rest": [
+          -52.150000000000006,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.5085470085470085
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j6": [
+            7.349999999999994,
+            0
+          ],
+          "out_j7": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "role": "spine",
+        "form": "rib",
+        "layer": 7,
+        "rest": [
+          -66.85000000000001,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.4068376068376069
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j7": [
+            7.3500000000000085,
+            0
+          ],
+          "out_j8": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "role": "spine",
+        "form": "rib",
+        "layer": 8,
+        "rest": [
+          -81.55,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.30512820512820515
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j8": [
+            7.349999999999994,
+            0
+          ],
+          "out_tail": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "head",
+        "role": "head",
+        "form": "oval",
+        "layer": 20,
+        "rest": [
+          66.14999999999999,
+          0,
+          0
+        ],
+        "scale": [
+          1.338235294117647,
+          1.3222222222222222
+        ],
+        "material": "solid",
+        "sockets": {
+          "out_j0": [
+            -22.75,
+            0
+          ],
+          "out_eye_near": [
+            12.739999999999995,
+            -19.040000000000003
+          ],
+          "out_eye_far": [
+            12.739999999999995,
+            19.040000000000003
+          ]
+        }
+      },
+      {
+        "id": "near",
+        "role": "eye",
+        "form": "dot",
+        "layer": 21,
+        "rest": [
+          78.88999999999999,
+          -19.040000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_eye_near": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "far",
+        "role": "eye",
+        "form": "dot",
+        "layer": 23,
+        "rest": [
+          78.88999999999999,
+          19.040000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_eye_far": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "fan",
+        "role": "fin",
+        "form": "rib",
+        "layer": -1,
+        "rest": [
+          -94.89999999999999,
+          0,
+          0
+        ],
+        "scale": [
+          0.8,
+          1.6283076923076922
+        ],
+        "material": "thin",
+        "sockets": {
+          "in_tail": [
+            6,
+            0
+          ]
+        }
+      }
+    ],
+    "drive": [
+      0,
+      0,
+      0
+    ],
+    "joints": [
+      {
+        "id": "j0",
+        "between": [
+          "head",
+          "s0"
+        ],
+        "ports": [
+          "out_j0",
+          "in_j0"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -0.0
+        ]
+      },
+      {
+        "id": "j1",
+        "between": [
+          "s0",
+          "s1"
+        ],
+        "ports": [
+          "out_j1",
+          "in_j1"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -0.58
+        ]
+      },
+      {
+        "id": "j2",
+        "between": [
+          "s1",
+          "s2"
+        ],
+        "ports": [
+          "out_j2",
+          "in_j2"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -1.16
+        ]
+      },
+      {
+        "id": "j3",
+        "between": [
+          "s2",
+          "s3"
+        ],
+        "ports": [
+          "out_j3",
+          "in_j3"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -1.7399999999999998
+        ]
+      },
+      {
+        "id": "j4",
+        "between": [
+          "s3",
+          "s4"
+        ],
+        "ports": [
+          "out_j4",
+          "in_j4"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -2.32
+        ]
+      },
+      {
+        "id": "j5",
+        "between": [
+          "s4",
+          "s5"
+        ],
+        "ports": [
+          "out_j5",
+          "in_j5"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -2.9
+        ]
+      },
+      {
+        "id": "j6",
+        "between": [
+          "s5",
+          "s6"
+        ],
+        "ports": [
+          "out_j6",
+          "in_j6"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -3.4799999999999995
+        ]
+      },
+      {
+        "id": "j7",
+        "between": [
+          "s6",
+          "s7"
+        ],
+        "ports": [
+          "out_j7",
+          "in_j7"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -4.06
+        ]
+      },
+      {
+        "id": "j8",
+        "between": [
+          "s7",
+          "s8"
+        ],
+        "ports": [
+          "out_j8",
+          "in_j8"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -4.64
+        ]
+      },
+      {
+        "id": "eye_near",
+        "between": [
+          "head",
+          "near"
+        ],
+        "ports": [
+          "out_eye_near",
+          "in_eye_near"
+        ],
+        "kind": "lock"
+      },
+      {
+        "id": "eye_far",
+        "between": [
+          "head",
+          "far"
+        ],
+        "ports": [
+          "out_eye_far",
+          "in_eye_far"
+        ],
+        "kind": "lock"
+      },
+      {
+        "id": "tail",
+        "between": [
+          "s8",
+          "fan"
+        ],
+        "ports": [
+          "out_tail",
+          "in_tail"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.28,
+          1.65,
+          -5.22
+        ]
+      }
+    ]
+  },
+  "matched": {
+    "format": "drawing-rig-v2",
+    "root": "head",
+    "parts": [
+      {
+        "id": "s0",
+        "role": "spine",
+        "form": "rib",
+        "layer": 0,
+        "rest": [
+          36.05,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          1.118803418803419
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j0": [
+            7.349999999999994,
+            0
+          ],
+          "out_j1": [
+            -7.3500000000000085,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s1",
+        "role": "spine",
+        "form": "rib",
+        "layer": 1,
+        "rest": [
+          21.349999999999987,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          1.0170940170940173
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j1": [
+            7.350000000000001,
+            0
+          ],
+          "out_j2": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "role": "spine",
+        "form": "rib",
+        "layer": 2,
+        "rest": [
+          6.649999999999984,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.9153846153846155
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j2": [
+            7.3500000000000085,
+            0
+          ],
+          "out_j3": [
+            -7.350000000000001,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "role": "spine",
+        "form": "rib",
+        "layer": 3,
+        "rest": [
+          -8.050000000000011,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.8136752136752138
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j3": [
+            7.349999999999994,
+            0
+          ],
+          "out_j4": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s4",
+        "role": "spine",
+        "form": "rib",
+        "layer": 4,
+        "rest": [
+          -22.750000000000014,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.711965811965812
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j4": [
+            7.3500000000000085,
+            0
+          ],
+          "out_j5": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "role": "spine",
+        "form": "rib",
+        "layer": 5,
+        "rest": [
+          -37.45,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.6102564102564103
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j5": [
+            7.349999999999994,
+            0
+          ],
+          "out_j6": [
+            -7.3500000000000085,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "role": "spine",
+        "form": "rib",
+        "layer": 6,
+        "rest": [
+          -52.150000000000006,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.5085470085470085
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j6": [
+            7.349999999999994,
+            0
+          ],
+          "out_j7": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "role": "spine",
+        "form": "rib",
+        "layer": 7,
+        "rest": [
+          -66.85000000000001,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          0.4068376068376069
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j7": [
+            7.3500000000000085,
+            0
+          ],
+          "out_j8": [
+            -7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "role": "spine",
+        "form": "rib",
+        "layer": 8,
+        "rest": [
+          -81.55,
+          0,
+          0
+        ],
+        "scale": [
+          0.735,
+          1.6283076923076922
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_j8": [
+            7.349999999999994,
+            0
+          ]
+        }
+      },
+      {
+        "id": "head",
+        "role": "head",
+        "form": "oval",
+        "layer": 20,
+        "rest": [
+          66.14999999999999,
+          0,
+          0
+        ],
+        "scale": [
+          1.338235294117647,
+          1.3222222222222222
+        ],
+        "material": "solid",
+        "sockets": {
+          "out_j0": [
+            -22.75,
+            0
+          ],
+          "out_eye_near": [
+            12.739999999999995,
+            -19.040000000000003
+          ],
+          "out_eye_far": [
+            12.739999999999995,
+            19.040000000000003
+          ]
+        }
+      },
+      {
+        "id": "near",
+        "role": "eye",
+        "form": "dot",
+        "layer": 21,
+        "rest": [
+          78.88999999999999,
+          -19.040000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_eye_near": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "far",
+        "role": "eye",
+        "form": "dot",
+        "layer": 23,
+        "rest": [
+          78.88999999999999,
+          19.040000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_eye_far": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "drive": [
+      0,
+      0,
+      0
+    ],
+    "joints": [
+      {
+        "id": "j0",
+        "between": [
+          "head",
+          "s0"
+        ],
+        "ports": [
+          "out_j0",
+          "in_j0"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -0.0
+        ]
+      },
+      {
+        "id": "j1",
+        "between": [
+          "s0",
+          "s1"
+        ],
+        "ports": [
+          "out_j1",
+          "in_j1"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -0.58
+        ]
+      },
+      {
+        "id": "j2",
+        "between": [
+          "s1",
+          "s2"
+        ],
+        "ports": [
+          "out_j2",
+          "in_j2"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -1.16
+        ]
+      },
+      {
+        "id": "j3",
+        "between": [
+          "s2",
+          "s3"
+        ],
+        "ports": [
+          "out_j3",
+          "in_j3"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -1.7399999999999998
+        ]
+      },
+      {
+        "id": "j4",
+        "between": [
+          "s3",
+          "s4"
+        ],
+        "ports": [
+          "out_j4",
+          "in_j4"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -2.32
+        ]
+      },
+      {
+        "id": "j5",
+        "between": [
+          "s4",
+          "s5"
+        ],
+        "ports": [
+          "out_j5",
+          "in_j5"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -2.9
+        ]
+      },
+      {
+        "id": "j6",
+        "between": [
+          "s5",
+          "s6"
+        ],
+        "ports": [
+          "out_j6",
+          "in_j6"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -3.4799999999999995
+        ]
+      },
+      {
+        "id": "j7",
+        "between": [
+          "s6",
+          "s7"
+        ],
+        "ports": [
+          "out_j7",
+          "in_j7"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -4.06
+        ]
+      },
+      {
+        "id": "j8",
+        "between": [
+          "s7",
+          "s8"
+        ],
+        "ports": [
+          "out_j8",
+          "in_j8"
+        ],
+        "kind": "hinge",
+        "wave": [
+          0.083,
+          1.65,
+          -4.64
+        ]
+      },
+      {
+        "id": "eye_near",
+        "between": [
+          "head",
+          "near"
+        ],
+        "ports": [
+          "out_eye_near",
+          "in_eye_near"
+        ],
+        "kind": "lock"
+      },
+      {
+        "id": "eye_far",
+        "between": [
+          "head",
+          "far"
+        ],
+        "ports": [
+          "out_eye_far",
+          "in_eye_far"
+        ],
+        "kind": "lock"
+      }
+    ]
+  },
+  "barbell": {
+    "format": "drawing-rig-v2",
+    "root": "rod",
+    "parts": [
+      {
+        "id": "rod",
+        "role": "shaft",
+        "form": "oval",
+        "layer": 0,
+        "rest": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.823529411764706,
+          0.2777777777777778
+        ],
+        "material": "solid",
+        "sockets": {
+          "out_r": [
+            43,
+            0
+          ],
+          "out_l": [
+            -43,
+            0
+          ]
+        }
+      },
+      {
+        "id": "right",
+        "role": "weight",
+        "form": "rib",
+        "layer": 1,
+        "rest": [
+          55,
+          0,
+          0
+        ],
+        "scale": [
+          1.2,
+          2.1025641025641026
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_r": [
+            -12,
+            0
+          ]
+        }
+      },
+      {
+        "id": "left",
+        "role": "weight",
+        "form": "rib",
+        "layer": 2,
+        "rest": [
+          -55,
+          0,
+          0
+        ],
+        "scale": [
+          1.2,
+          2.1025641025641026
+        ],
+        "material": "solid",
+        "sockets": {
+          "in_l": [
+            12,
+            0
+          ]
+        }
+      }
+    ],
+    "drive": [
+      20,
+      -8,
+      0.6
+    ],
+    "joints": [
+      {
+        "id": "r",
+        "between": [
+          "rod",
+          "right"
+        ],
+        "ports": [
+          "out_r",
+          "in_r"
+        ],
+        "kind": "lock"
+      },
+      {
+        "id": "l",
+        "between": [
+          "rod",
+          "left"
+        ],
+        "ports": [
+          "out_l",
+          "in_l"
+        ],
+        "kind": "lock"
+      }
+    ]
+  }
+}
