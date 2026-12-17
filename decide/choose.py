@@ -11,7 +11,7 @@ and the same skills (arrows in the body frame):
 SCAFFOLDS (hand-written stand-ins for parts that do not exist yet; each enters through the selector's port and can be swapped for a part):
   hunger  1 - energy                          (later: a drive part, e.g. a slow integrator of time since food)
   fatigue the body's fatigue                  (later: a drive part integrating effort)
-  held    rest latch: on when fatigue > LATCH_ON, off when fatigue < LATCH_OFF  (later: the memory thread's ring memory bit)
+  held    frozen comparator with feedback by default. Thresholds, gain and zero birth state are supplied.
   DRIVES=chain swaps hunger and fatigue for two up/down chain integrators (decide/integrator.py, library/twoway.py) fed by senses
 Boards (ARM):
   blend   the board as bugs have it today: arrows summed (v_F + v_X), full speed, no choice
@@ -89,6 +89,31 @@ class CompareLatch(BitLatch):
     def comparators(self, fatigue): return 0.5 * (self.on.step(fatigue, self.ton) + self.off.step(fatigue, self.toff))
 
 
+class FeedbackLatch:
+    """One frozen comparator mirrored across input order. Feedback supplies hysteresis.
+
+    The native arrow answers one substep late. Hold both fields for two
+    substeps. Opposite orders cancel the cell's bias at equal levels.
+    Positive feedback moves the reference from .75 at birth to .15 at rest.
+    Residual gain 2**20 resolves tiny contrasts near a threshold. A zero
+    arrow difference keeps the old activity. This is a declared, supplied
+    high-gain recurrent readout. It is not exact for sub-float32 inputs.
+    """
+    def __init__(self, W, m, rng, name):
+        import compare_school as CS
+        self.v = np.zeros(W)
+        self.cell = CS.Comparator(lib.load(name), 2 * W, m, rng, lib.meta(name)['port']['gain'])
+
+    def step(self, fatigue):
+        ref = LATCH_ON + (LATCH_OFF - LATCH_ON) * self.v
+        a, b = np.concatenate((fatigue, ref)), np.concatenate((ref, fatigue))
+        self.cell.h.zero_()  # Fresh stateless comparisons. Only the returned arrow recirculates.
+        self.cell.step(a, b)
+        left, right = np.split(self.cell.step(a, b), 2)
+        self.v = np.clip(self.v + 2**20 * (left - right), 0, 1)
+        return self.v
+
+
 class NoLatch:
     """control: held = 0 always (does the latch do any work in this world?)"""
     def __init__(self, W): self.v = np.zeros(W)
@@ -149,13 +174,18 @@ def rot(v, u):
 
 
 def make_latch(kind, W, m, rng):
-    """LATCH=hand (scaffold) | bit (ring bit, hand comparators) | cell:<part> (ring bit, trained window cell) | cmp:<part> (ring bit, two
+    """LATCH=feedback:<part> (default: compare_g4_avg_s2) | hand (scaffold) | bit (ring bit, hand comparators) | cell:<part> (ring bit, trained window cell) | cmp:<part> (ring bit, two
     copies of a trained compare part) | none (control)"""
+    if kind.startswith('feedback:'): return FeedbackLatch(W, m, rng, kind.split(':', 1)[1])
     if kind == 'bit': return BitLatch(W, m, rng)
     if kind.startswith('cell:'): return WindowLatch(W, m, rng, kind.split(':', 1)[1])
     if kind.startswith('cmp:'): return CompareLatch(W, m, rng, kind.split(':', 1)[1])
     if kind == 'none': return NoLatch(W)
-    return Latch(W)
+    if kind == 'hand': return Latch(W)
+    raise ValueError(f'unknown fatigue latch: {kind}')
+
+
+DEFAULT_LATCH = 'feedback:compare_g4_avg_s2'
 
 
 class Brain:
@@ -164,7 +194,11 @@ class Brain:
 
     def reset(self, W):
         rng = np.random.default_rng(1000 + self.seed + int(10 * self.m)); self.W = W; self.rng = rng
-        self.eyes = Eyes(W, self.seed, self.m, rng, self.exact_eyes, cal=int(os.environ.get('CAL', '1'))); self.latch = make_latch(os.environ.get('LATCH', 'hand'), W, self.m, rng)
+        self.eyes = Eyes(W, self.seed, self.m, rng, self.exact_eyes, cal=int(os.environ.get('CAL', '1')))
+        kind = os.environ.get('LATCH', DEFAULT_LATCH)
+        # Keep the original hold cell and downstream jitter fixed when swapping this port.
+        latch_rng = np.random.default_rng(451 + int(10 * self.m)) if kind.startswith('feedback:') else rng
+        self.latch = make_latch(kind, W, self.m, latch_rng)
         self.hold = Cell(self.hold_name, W, self.m, rng, pair=True) if self.hold_name != 'hand' else None; self.fear = np.zeros(W); self.hm = np.zeros(W)
         self.vf, self.vd = np.zeros((W, 2)), np.zeros((W, 2)); self.g = np.zeros((W, 2)); self.last = {}
         self.drives = None
