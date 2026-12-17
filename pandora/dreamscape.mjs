@@ -10,7 +10,7 @@ const floors = ['smooth','mixed','gravel','hills','ramp','stones'];
 const rooms = ['still','sand','crosswind','checker','gusts','dusk'];
 const {cos,sin,hypot,PI} = Math;
 
-export function roll(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180) {
+function* life(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180, telemetry=false) {
   const before=board?brain.save():null;
   if(board&&prior)assert.deepEqual(before,prior.memory,'rolling memory not restored');
   let tx=prior?.tx??null,effortWrites=0,returns=0,emissions=0;
@@ -23,7 +23,9 @@ export function roll(brain, prior, seed, index, board=null, terrain=false, obser
     motorTau:.14+.035*(seed%5),rollingDrag:.15+.1*(seed%4),restitution:.15+.1*(seed%6)},
     start:prior?.sample.position ?? [.15+.09*cos(phase),.115+.063*sin(phase)],
     velocity:prior?.sample.velocity};
-  const world=terrain?terrainTwin(options,prior?.sample):createTwin(options);
+  const received={messages:0,impacts:0};
+  if(prior&&Boolean(prior.sample.telemetry)!==telemetry)throw Error('telemetry profile changed');
+  const world=terrain?terrainTwin(options,prior?.sample,{telemetry}):createTwin(options);
   let sample = prior?.sample ?? world.observe(), applied = prior?.applied ?? [0,0];
   let tick = prior?.tick ?? 0, distance=0, stalled=0, error=0, baseline=0, scores=0;
   const cells=new Set();
@@ -33,6 +35,15 @@ export function roll(brain, prior, seed, index, board=null, terrain=false, obser
     const light=room==='dusk'? 5+500*Math.exp(-300*((x-.15-.1*cos(a))**2+(y-.115)**2)):35;
     const input=board?packet(sample,tick/10,light,applied,world.config.radius,tx):
       {t:tick/10,velocity,light,ports:{velocity,acceleration,speed:[hypot(...velocity)],applied_roll:applied}};
+    if(telemetry){
+      const peer=yield tx;
+      if(peer){
+        input.ports.message=[peer[0]];
+        input.ports.ir=peer.slice(1);
+        received.messages++;
+      }
+      if(input.ports.collision)received.impacts++;
+    }
     if(board)rollInput(input,board);
     const intent=brain.sense(input);
     if(board){
@@ -72,6 +83,7 @@ export function roll(brain, prior, seed, index, board=null, terrain=false, obser
   if(board&&steps===180){
     audit={samples:180,effortWrites,returns,emissions,
       ...rollingMemory(board,before,memory,tick)};
+    if(telemetry)audit.telemetry={...received,volts:sample.telemetry.voltage[0]};
     if(terrain)audit.terrain=world.metrics;
     if(board.delay){
       const slept=rest(brain,memory);
@@ -83,6 +95,12 @@ export function roll(brain, prior, seed, index, board=null, terrain=false, obser
   return {state:{memory,sample,applied,tick,...(board?.voice?{tx}:{})}, stats:{...(audit?{audit}:{}),room,distance,stalled,cells:cells.size,
     writes:memory.aster?.writes,forecast:scores?Math.sqrt(error/scores):null,
     baseline:scores?Math.sqrt(baseline/scores):null}};
+}
+
+export function roll(...args){
+  const result=life(...args).next();
+  assert(result.done,'telemetry requires synchronized rounds');
+  return result.value;
 }
 
 function land(memory,seed,index,density,monitor){
@@ -108,16 +126,33 @@ function land(memory,seed,index,density,monitor){
   return {state,stats:{room,arrival:s.arrivedAt,energy:s.energy,...(monitor?{audit}:{})}};
 }
 
-export function round(grow,{boards,states,index,seed,legacy=false,terrain=false}){
+export function round(grow,{boards,states,index,seed,legacy=false,terrain=false,telemetry=false}){
   const next={},stats={};
   function keep(id,{state,stats:row}){
     if(!state)throw Error('missing checkpoint '+id);
     next[id]=state;
     stats[id]=row;
   }
+  const lives={};
+  if(telemetry)assert(terrain&&!legacy&&boards.lumen?.voice&&boards.lumen_peer?.voice);
   for(const [id,board] of Object.entries(boards)){
     if(index>0&&!states[id]?.memory)throw Error('missing rolling memory '+id);
-    keep(id,roll(grow(id,board,states[id]?.memory),states[id],seed,index,legacy?null:board,terrain));
+    const brain=grow(id,board,states[id]?.memory);
+    if(!telemetry)keep(id,roll(brain,states[id],seed,index,legacy?null:board,terrain));
+    else lives[id]=life(brain,states[id],id==='lumen_peer'?seed+17:seed,index,board,true,null,180,true);
+  }
+  if(telemetry){
+    // Snapshot the previous sends before advancing any guest. Lumen broadcasts
+    // to the other boxes. Its own receiver is linked only to the second Lumen.
+    let rows=Object.entries(lives).map(([id,it])=>[id,it.next()]);
+    for(let i=0;i<180;i++){
+      const tx=Object.fromEntries(rows.map(([id,r])=>[id,r.value]));
+      rows=rows.map(([id])=>[id,lives[id].next(id==='lumen'?tx.lumen_peer:tx.lumen)]);
+    }
+    for(const [id,r] of rows){
+      assert(r.done);
+      keep(id,r.value);
+    }
   }
   if(!boards.aster){
     return {states:next,stats};

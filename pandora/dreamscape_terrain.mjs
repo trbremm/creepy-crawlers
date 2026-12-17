@@ -1,6 +1,7 @@
 /** Thin relief under a ball. Horizontal swept contacts come from the planar
  * twin. Spin and tangential contact impulses are integrated here in SI. */
 import {createTwin,DEFAULT} from '../docs/sphero/twin.mjs';
+import {instruments} from './dreamscape_telemetry.mjs';
 import {slopeAt} from '../docs/sphero/spatial.mjs';
 
 const G=9.80665, inertia=.4;
@@ -13,10 +14,11 @@ const lift=([x,y],[a,b])=>[x,y,x*a+y*b];
 export const relief=([x,y])=>.00023*Math.sin(62*x)*Math.cos(49*y)+.00011*Math.sin(96*y+30*x);
 export const grip=([x,y])=>Math.sin(54*x+12*y)*Math.cos(51*y) > .28 ? .003 : .32;
 
-export function terrainTwin(options,prior,{height=relief,friction=grip}={}){
+export function terrainTwin(options,prior,{height=relief,friction=grip,telemetry=false}={}){
   // Disable the planar motor. Pass the actual traction force only once.
   const twin=createTwin({...options,parameters:{...options.parameters,traction:0}});
   const {dt,radius:r,motorTau,rollingDrag}=twin.config;
+  const sensors=telemetry?instruments(twin.config,prior):null;
   const grade=p=>slopeAt(height,p);
   let body=twin.snapshot().robot;
   if(prior&&(!Array.isArray(prior.omega)||prior.omega.length!==3||!prior.omega.every(Number.isFinite)))
@@ -28,6 +30,10 @@ export function terrainTwin(options,prior,{height=relief,friction=grip}={}){
     sample.omega=omega.slice();
     sample.imu={accelerometer:[...scale(sample.acceleration,1/G),1+accelZ/G],
       gyroscope:scale(omega,180/Math.PI)};
+    if(sensors){
+      const event=twin.contactCount('wall')>metrics.contacts?twin.events().at(-1):null;
+      sensors.read(sample,event);
+    }
     return sample;
   }
   function interval(command,{surfaceDrag,surfaceAcceleration},ticks){
@@ -49,6 +55,7 @@ export function terrainTwin(options,prior,{height=relief,friction=grip}={}){
       const impulse=cap(needed,friction(p)*G*dt/Math.sqrt(d));
       const slip=norm(add(needed,scale(impulse,-1)))*(1+1/inertia);
       omega=add(omega,scale(cross(n,add(scale(drive,dt),scale(impulse,-1))),1/(inertia*r)));
+      sensors?.advance(omega,drive);
       twin.step(command,{surfaceAcceleration:add(external,scale(impulse,1/dt)).slice(0,2)},false);
       body=twin.snapshot().robot;
       metrics.steps++;

@@ -28,7 +28,7 @@ The report names quiet stores and separates replay from changed values.
 * The twin supplies velocity and planar acceleration. Light comes from the
   room and delivered roll from the rounded command. The adapter computes
   speed, acceleration in g with a level 1 g vertical axis, and no-slip
-  shell rotation in degrees per second with zero yaw. Infrared is dark in
+  shell rotation in degrees per second with zero yaw. Without --telemetry, infrared is dark in
   each separate box. Lumen gets his own emission feedback. No peer messages,
   power, pose, physical impacts or hidden coordinates are supplied.
 * Pillbugs get scent, cover, contact, gradient, tips, whiskers, energy,
@@ -193,7 +193,7 @@ Contact counts are solver events, including repeated wall pressure.
 
 The brain receives velocity, speed, planar acceleration, accelerometer,
 gyroscope, local light, dark IR, applied roll, ring reads and, when
-enabled, its own IR transmission feedback. No peer messages, position,
+enabled, its own IR transmission feedback. The terrain control excludes peer messages, position,
 attitude, quaternion, compass, collision notification, accel_one, gyro_max,
 voltage, battery, charger, wheel, LED or matrix telemetry. There are no
 grade, friction, contact label, cell count or evaluation ports. The old
@@ -225,3 +225,38 @@ python -m pandora.dreamscape_compare spawn/local/level spawn/local/terrain
 
 [Aggregate](dreamscape_terrain.json) and [findings](../log/2026-12-17/1655-dreamscape-terrain.md).
 Only the aggregate leaves the local run folder.
+
+## Telemetry and a second Lumen
+
+Use a fresh folder and keep --telemetry on resume. This selects the regular
+roster, terrain and two independently grown Lumens. The growing reader
+comparison stays separate. Omit --rounds for the normal timed run.
+The link check expects exactly two completed rounds.
+
+~~~powershell
+python -m pandora.dreamscape spawn/local/linked --telemetry --rounds 2
+python -m pandora.dreamscape_link spawn/local/linked
+~~~
+
+Ten rolling guests receive simulated instruments. Pillbugs and krakens
+keep their native worlds. Lumen broadcasts to the other nine. Only the
+second Lumen (seed offset 17) sends back to the first. Each still lives in
+its own box. The ideal relay maps the four active emitter bits directly to
+receiver bits and delivers the encoded channel one tick later. No ranging,
+occlusion or shared collisions. Silence has no message. Own feedback stays
+separate. Position and scoring never enter the packet.
+
+Shell spin integrates every 5 ms into xyzw orientation, pitch/roll/yaw in
+degrees and clockwise heading from +Y north (ill-conditioned near vertical
+forward axes). IMU vectors retain world axes. accel_one is magnitude in g.
+Only the latest wall event per 100 ms reaches the next packet. Its nine
+fields use step acceleration in g, axis flags, absolute impulse components
+in mN s and approach speed in cm/s. A virtual unplugged 1 Wh pack reports
+3 to 4.2 V linearly with remaining charge. Load is 0.2 W plus 2 W per
+squared newton of drive. Low and critical start at 20% and 5%. This gauge
+does not throttle the motor. These are simulated proxies with no hardware
+calibration. Gyro saturation, wheel, LED and matrix feedback remain absent.
+
+The [two-room experiment](../log/2026-12-17/1930-dreamscape-telemetry.md)
+compares a muted copy on matched packets with the live run. Keep the
+original --terrain --lumen as a separate control.

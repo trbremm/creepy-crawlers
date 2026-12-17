@@ -28,7 +28,7 @@ export function waterInput(s,arms,eyes){
   });
 }
 
-// Independent rolling boxes. No peer transmitter, no invented incoming message.
+// Peer reception is supplied separately by the synchronized relay.
 // Level fallback uses no-slip rotation. Terrain supplies both instruments in world axes.
 export function packet(sample,t,light,applied,radius,tx){
   const {velocity,acceleration}=sample;
@@ -43,6 +43,14 @@ export function packet(sample,t,light,applied,radius,tx){
     vector(sample.imu.gyroscope,3,'terrain gyroscope');
     ports.accelerometer=sample.imu.accelerometer.slice();
     ports.gyroscope=sample.imu.gyroscope.slice();
+  }
+  if(sample.telemetry){
+    for(const [key,n] of Object.entries({attitude:3,quaternion:4,north:1,voltage:1,
+        battery:3,charger:3,accel_one:1,collision:9})){
+      if(key==='collision'&&!sample.telemetry[key])continue;
+      vector(sample.telemetry[key],n,key);
+      ports[key]=sample.telemetry[key].slice();
+    }
   }
   if(tx)ports.applied_ir=tx;
   return {t,light,velocity,ports};
@@ -59,6 +67,7 @@ export function rollInput(p,board){
   for(const [name,scale] of board.delay?.ports??[]){
     vector(name==='light'?[p.light]:p.ports[name],scale.length,name);
   }
+  for(const [key,value] of Object.entries(p.ports))vector(value,board.body.ports[key].scale.length,key);
   if(p.ports.applied_ir)vector(p.ports.applied_ir,5,'applied_ir');
 }
 

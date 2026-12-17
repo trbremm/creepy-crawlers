@@ -45,3 +45,38 @@ test('relief survives restart and only the sensor contract crosses',()=>{
   assert.deepEqual(p.ports.gyroscope,a.imu.gyroscope);
   assert.throws(()=>packet({...a,imu:{}},.1,35,[.021,0],.036,null));
 });
+
+test('virtual instruments follow spin, motor load and checkpoint',()=>{
+  const flags={...dry,telemetry:true};
+  const t=terrainTwin(options,null,flags),start=t.observe();
+  assert.deepEqual(start.telemetry.quaternion,[0,0,0,1]);
+  assert.deepEqual(start.telemetry.north,[90]);
+  assert.equal(start.charge,1);
+  const a=next(t);
+  assert(a.telemetry.attitude[0]>0);
+  assert(Math.abs(Math.hypot(...a.telemetry.quaternion)-1)<1e-12);
+  assert(a.charge<next(terrainTwin(options,null,flags),idle).charge);
+  const resumed=terrainTwin({...options,start:a.position,velocity:a.velocity},
+    JSON.parse(JSON.stringify(a)),flags);
+  assert.deepEqual(next(resumed).telemetry,next(t).telemetry);
+  const spinning=terrainTwin(options,{...start,omega:[0,0,Math.PI/2]},flags);
+  const p=next(spinning,idle).telemetry;
+  assert(Math.abs(p.north[0]-81)<1e-9);
+  assert(Math.abs(p.attitude[2]-9)<1e-9);
+  for(const [charge,state] of [[.1,[0,1,0]],[.01,[0,0,1]]]){
+    assert.deepEqual(terrainTwin(options,{...start,charge},flags).observe().telemetry.battery,state);
+  }
+});
+
+test('one impact is transient, packet whitelist excludes external state',()=>{
+  const t=terrainTwin({...options,start:[.2639,.11],velocity:[.04,0]},null,
+    {...dry,telemetry:true});
+  const s=next(t,idle);
+  s.telemetry.truth=[1];
+  const p=packet(s,0,35,[0,0],.036,null);
+  assert.equal(p.ports.collision.length,9);
+  assert(p.ports.collision[0]<0&&p.ports.collision[5]>0);
+  for(const k of ['position','truth','charge','omega','telemetry'])assert(!(k in p.ports));
+  assert.equal(next(t,idle).telemetry.collision,undefined);
+  assert.equal(next(terrainTwin(options)).telemetry,undefined);
+});
