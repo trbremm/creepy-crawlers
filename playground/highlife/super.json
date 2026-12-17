@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "errors": 0,
+    "cutErrors": 170
+  },
+  "closure": {
+    "wrong": 0,
+    "first": null
+  },
+  "controls": {
+    "displacedPopulation": 40,
+    "aligned": 0,
+    "displaced": 42,
+    "cutFirstTick": 49,
+    "cutBlank": 0
+  },
+  "word": "1101",
+  "frames": [
+    {
+      "tick": 0,
+      "cells": 36,
+      "slots": "........##.#........",
+      "groups": [
+        0
+      ]
+    },
+    {
+      "tick": 48,
+      "cells": 72,
+      "slots": "......##.###.#......",
+      "groups": [
+        -8,
+        8
+      ]
+    },
+    {
+      "tick": 96,
+      "cells": 72,
+      "slots": "....##.#....##.#....",
+      "groups": [
+        -16,
+        16
+      ]
+    },
+    {
+      "tick": 144,
+      "cells": 144,
+      "slots": "..##.###.###.###.#..",
+      "groups": [
+        -24,
+        -8,
+        8,
+        24
+      ]
+    },
+    {
+      "tick": 192,
+      "cells": 72,
+      "slots": "##.#............##.#",
+      "groups": [
+        -32,
+        32
+      ]
+    }
+  ],
+  "nested": [
+    {
+      "tick": 0,
+      "cells": 108,
+      "slots": "........##.###.#....##.#........"
+    },
+    {
+      "tick": 192,
+      "cells": 216,
+      "slots": "##.###.#....##.###.###.#....##.#"
+    }
+  ]
+}
