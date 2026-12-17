@@ -104,6 +104,17 @@
 <div class="cc-row"><label for="watchEye">Observer</label><select class="cc-btn" id="watchEye"><option value="0">11</option><option value="1">29</option><option value="2">47</option></select></div>
 </div><p id="watchReply" aria-live="polite"></p>
 <p>The dots show choices once feedback stopped. The trace is an independent recording after the last choice. Cajal never sends a signal back to the swimmer.</p>
+</div></div></section>
+<section id="lag"><h2>Two familiar signals</h2>
+<p>Slide one trace around a loop. The samples stay the same. Only their partners change.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="lagPlot" width="800" height="710" style="width:100%;height:auto;display:block" aria-label="Two arm signals and Cajal's average response to shifting arm five"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<label for="lagShift">Shift arm 5</label>
+<input id="lagShift" type="range" min="0" max="23" value="6" style="width:100%">
+</div><p id="lagReply" aria-live="polite"></p>
+<p>Try 0, 120 and 240 ms. The faint line shows the original timing. These are recorded responses on one unseen swim with the curiosity gland. A high score means Cajal often calls a sample shifted.</p>
+<p>We chose the pair using practice swims and trained on 0 and 120 ms. Each reader gets two numbers at a time. The waves are here for you to see. <a href="./?brain=curious">Try the live gland</a>.</p>
 </div></div></section></main>
 <script src="../style/pyro.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>
@@ -282,4 +293,4 @@ function drawRiver(){
  }
 }
 el('riverMode').onchange=el('riverSite').onchange=drawRiver;drawRiver();
-</script><script src="watch-data.js"></script><script src="watch.js"></script></body></html>
+</script><script src="watch-data.js"></script><script src="watch.js"></script><script src="lag-data.js"></script><script src="lag.js"></script></body></html>

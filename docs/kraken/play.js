@@ -1,3 +1,4 @@
+import {sensitivity} from './curiosity.js';
 import {effective} from './reward.js';
 import load from '../tentacle/mujoco.js';
 import {rates} from './forecast.js';
@@ -12,10 +13,10 @@ const hints={
 async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
-  const [genes,glands,reward,satisfaction]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json')]);
+  const [genes,glands,reward,satisfaction,curiosity]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json'),json('curiosity.json')]);
   const selector=el('brain');
   const requested=new URLSearchParams(location.search).get('brain');
-  selector.value=['original','forecast','glands','reward','satisfaction'].includes(requested)?requested:'satisfaction';
+  selector.value=['original','forecast','glands','reward','satisfaction','curious'].includes(requested)?requested:'curious';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const drive=el('drive');
   const requestedDrive=new URLSearchParams(location.search).get('drive');
@@ -24,7 +25,10 @@ async function play(){
   const recent=[];
   function rebirth(){
     sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
-      reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction}})[selector.value];
+      reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction},
+      curious:{...genes,glands,reward,satisfaction,curiosity}})[selector.value];
+    el('interest').hidden=!sea.plasticity?.curiosity;
+    el('noInterest').checked=false;
     el('adaptation').hidden=!sea.plasticity?.satisfaction;
     el('bypass').checked=false;
     el('regulation').hidden=!sea.plasticity?.glands;
@@ -39,6 +43,7 @@ async function play(){
   function advance(){
     if(!sea.plasticity){sea.step();return;}
     sea.brain.cut.rates=el('clamp').checked?Array(8).fill(genes.rate):null;
+    sea.brain.cut.noInterest=el('noInterest').checked;
     sea.brain.cut.bypass=el('bypass').checked;
     sea.brain.cut.blockReward=el('blockReward').checked;
     sea.brain.cut.freeze=el('freeze').checked;
@@ -102,8 +107,23 @@ async function play(){
   cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))move(e);};
   cv.onlostpointercapture=()=>{pointer=null;sea.hand=null;sea.shadow=null;};
   const chart=Pyro.kit(el('fluids').getContext('2d'));
+  const curiosityPen=Pyro.kit(el('curves').getContext('2d'));
   function drawGlands(){
     const lobes=sea.brain.lobes;
+    if(sea.plasticity.curiosity){
+      const p=curiosityPen,levels=lobes.map(l=>l.interest.level);
+      p.ground(600,196);
+      levels.forEach((v,i)=>{
+        const x=55+i*70;
+        p.seg(x,141,x,38,{w:13,a:.13});
+        if(v>0)p.seg(x,141,x,141-103*v,{w:13,a:.85});
+        p.label(v.toFixed(2),x,26,{size:21,align:'center'});
+        p.label(String(i+1),x,176,{size:24,align:'center',bold:true});
+      });
+      const peak=Math.max(...levels);
+      const next=sensitivity(sea.curiosity,el('noInterest').checked?0:peak,curiosity);
+      el('focus').textContent='Peak sensitivity '+next.toFixed(3)+' / base '+sea.curiosity.toFixed(3);
+    }
     if(sea.brain.reward){
       const o=sea.brain.reward;
       el('rewardLevel').value=o.level;
