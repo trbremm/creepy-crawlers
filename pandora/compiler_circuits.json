@@ -1,0 +1,728 @@
+{
+ "language": "cb4ea024cdff4f97bd8fa44d40340f05938a1968",
+ "substrate": "cff656855eb0db14c5ec493bb8b94429e1bee628",
+ "enabled": [
+  "add",
+  "less",
+  "select"
+ ],
+ "rows": [
+  {
+   "source": "(a & b) & c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a & (b & c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a & b) | c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a & (b | c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a & b) == c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a & (b == c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a & b) -> c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "a & (b -> c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 2
+  },
+  {
+   "source": "(a | b) & c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a | (b & c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a | b) | c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a | (b | c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a | b) == c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a | (b == c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a | b) -> c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "a | (b -> c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 2
+  },
+  {
+   "source": "(a == b) & c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a == (b & c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a == b) | c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a == (b | c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a == b) == c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a == (b == c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "(a == b) -> c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "a == (b -> c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "(a -> b) & c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 2
+  },
+  {
+   "source": "a -> (b & c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "(a -> b) | c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 2
+  },
+  {
+   "source": "a -> (b | c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "(a -> b) == c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "a -> (b == c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "(a -> b) -> c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "a -> (b -> c)",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "a | b & c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a -> b -> c",
+   "inputs": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "mutant_errors": 4
+  },
+  {
+   "source": "let x = !a in x -> b",
+   "inputs": [
+    "a",
+    "b"
+   ],
+   "truth": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "mutant_errors": 2
+  },
+  {
+   "source": "let x = a in let x = !x in x == b",
+   "inputs": [
+    "a",
+    "b"
+   ],
+   "truth": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "a == true",
+   "inputs": [
+    "a"
+   ],
+   "truth": [
+    false,
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "0 == 0",
+   "inputs": [],
+   "truth": [
+    true
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "1 == 2",
+   "inputs": [],
+   "truth": [
+    false
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "2 == 1",
+   "inputs": [],
+   "truth": [
+    false
+   ],
+   "mutant_errors": 0
+  },
+  {
+   "source": "let x = 17 in x == 17",
+   "inputs": [],
+   "truth": [
+    true
+   ],
+   "mutant_errors": 0
+  }
+ ]
+}

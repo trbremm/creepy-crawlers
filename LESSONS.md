@@ -65,7 +65,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Senses
 
-- **L214** Aster chose different addresses for sign and magnitude on 829/856 paired sites, yet the mean beat both on average. **Do:** compare to abstention and swap addresses before crediting specialization. ([atlas](frankenbolt-aster-atlas/README.md)) · fires on: `volumes/aster_atlas.mjs` `pandora/aster_atlas.mjs`
+- **L214** Aster chose different addresses for sign and magnitude on 829/856 paired sites, yet the mean beat both on average. **Do:** compare to abstention and swap addresses. [Spark II](log/2026-12-17/1116-directional-effort.md) writes at departure and reads at arrival. Test crossings. ([atlas](frankenbolt-aster-atlas/README.md)) · fires on: `volumes/aster_atlas.mjs` `pandora/aster_atlas.mjs` `volumes/spark_ii.mjs`
 - **L213** An eight-channel message on a 255-scale receptor changed zero outgoing symbols under substitution. Scale 7 alone yielded 255 differences across the same 2,160 packets. **Do:** test receptor range before crediting new geometry. ([ear to voice](frankenbolt-voice/README.md)) · fires on: `mendel/whole.py` `mendel/voice.py` `volumes/voice.mjs` `sphero/partner_link.py`
 
 - **L212** Changing every incoming channel altered 37 rolling commands. Changing only the current code at those moments preserved all 37 original commands. **Do:** cross the current signal with its history before crediting a single message. ([Prism arena](frankenbolt-prism-arena/README.md)) · fires on: `pandora/prism_arena.mjs` `pandora/prism_ir.py`
