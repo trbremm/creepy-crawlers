@@ -38,12 +38,12 @@ const Rings = (() => {
     }
     return a;
   }
-  function write(a,b) {
+  function write(a,b,delay=192) {
     let g=blank();
     put(g,0,a); put(g,1,b);
     g=advance(g,96);
     put(g,0,0); put(g,1,0);
-    return advance(g,192);
+    return advance(g,delay);
   }
   function ask(memory,q,ticks=96,frames) {
     const g=memory.slice();
@@ -51,6 +51,9 @@ const Rings = (() => {
     if(frames) frames.push(g.slice());
     return advance(g,ticks,frames);
   }
-  return {blank,read,write,ask,advance};
+  function display(answer,signal,present) {
+    return "Reply "+answer+"  ·  "+(!present || signal===null?"First number unknown":signal===0?"Cue matches the first trace":"Cue differs from the first trace");
+  }
+  return {blank,read,write,ask,advance,display};
 })();
 if(typeof module!=="undefined") module.exports=Rings;

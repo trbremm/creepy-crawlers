@@ -30,8 +30,9 @@
     });
     const [answer,signal]=outputs;
     el("reply").textContent=![96,192].includes(t) ? "Tick "+t+" of 192. Read at 96 or 192." :
-      "Reply "+answer+"  ?  "+(!right?"First number unknown":signal===0?"Cue matches the first trace":"Cue differs from the first trace");
+      Rings.display(answer,signal,!!right && !el("mute").checked);
   }
+  el("mute").onchange=draw;
   function probe(){
     cancelAnimationFrame(animation);
     frames=[left,right].map(g=>{

@@ -60,3 +60,17 @@ The default Playwright browser binary was absent. Site check passed 181 pages.
 Codex assisted design and coordination, local runtime. Separate review requests
 for Chomsky (familiarity), Cajal (wiring) and Einstein (timing) remain pending
 at this checkpoint. No reviewer endorsement assumed.
+
+## Council review completed
+
+All three scoped reviews returned after the first checkpoint. Their controls
+are now in the same runner. Chomsky proposed reversing the pair. In 210/210
+orders the primary state stayed fixed, and the zero moved with the designated
+first word. The other previously seen word and a novel word both failed.
+Call this first-word equality. Cajal isolated the display wire. All 210 cuts
+reported unknown and all 210 substitutes signalled a match on the wrong cue
+with primary reply fixed. Try the disconnect checkbox. Einstein varied the
+wait before probing. Relative to two cycles all 225 full grids (210 primary
+plus 15 first-word traces) agreed after 1, 2, 4 and 8 cycles, so the same
+95/96/97 post-cue checks apply at each wait. Rechecked site and browser.
+These reviews were Codex assisted. No independent replication claimed.
