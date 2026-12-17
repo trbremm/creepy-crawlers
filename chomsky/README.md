@@ -1,5 +1,7 @@
 # Chomsky's compiler school
 
+**[Try the language architect](ARCHITECT.md).** Compare two real exchange histories, inspect the inferred grammar or decode a shorter message. Start with `python -m pandora chomsky-architect --demo collision`.
+
 Does moving a pair of parentheses change what the hive would do? Try this in the repository root with Python and Node 22.17 or later. These tools run locally without a language model. They never dispatch a message or invoke code from the input.
 
 ~~~powershell

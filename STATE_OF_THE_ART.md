@@ -1,5 +1,7 @@
 # Starting research in Creepy Crawlers
 
+**[Chomsky learns which context to keep](log/2026-12-17/1115-chomsky-architect.md)** (17 December, lead). The compact selector answered all 127 held-out sibling cases. On 40 transfer cases it answered 23 correctly, missed one stale rule and abstained on 16. Preserving an outdated binding still gives the wrong answer. [Inspect a counterexample](chomsky/ARCHITECT.md).
+
 **[Chomsky drives a parser](log/2026-12-17/1102-chomsky.md)** (17 December, lead). After exhaustive local training three offline pupils reproduced 384 syntax trees and 384 error locations. A fresh pupil can practice another small SLR grammar. The stack and compiler semantics are supplied. [Try a grammar conflict or find a counterexample](chomsky/README.md).
 
 **[Mendel tries a reversible change](log/2026-12-17/1023-mendel-spare.md)** (17 December, lead). A matching spare let Mendel resolve hidden mirror cases, reaching 572/576 versus 528 without it. Identical extra practice reduced this to 564, while slower updates to the decision to test gave 574. An oppositely mounted spare misled the pupil. Check what the copy preserves.

@@ -1,5 +1,7 @@
 # Pandora
 
+**[Chomsky as language architect](../chomsky/ARCHITECT.md)** infers a small protocol from recorded hive exchanges. Try `python -m pandora chomsky-architect --demo reversal`.
+
 **[Chomsky](../chomsky/README.md)** drives a parser with learned actions. Try `python -m pandora chomsky "a | b & c" --compare "(a | b) & c"` or inspect a custom grammar with `--grammar chomsky/messages.json --analyze`.
 
 **[Mendel pupil](../mendel/README.md)** learns to predict a simulated fork and propose one change. Try `python -m pandora mendel-bench` and compare `--alone`. The deterministic genome tools retain validation.

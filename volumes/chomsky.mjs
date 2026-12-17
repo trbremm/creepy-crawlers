@@ -41,6 +41,9 @@ export function develop(board,saved) {
     return {action,loads,contacts,total};
   }
   return {
+    select(state,token,cut={}) {
+      return decide(encode(state,cut),token,cut).action;
+    },
     practice(state,token,judge,freeze) {
       const d=decide(encode(state,{}),token);
       const reward=judge(d.action);
