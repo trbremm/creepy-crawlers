@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "site-material-local-mothlight",
+  "routes": [
+    {
+      "path": "material-local/mothlight.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Mothlight · Creepy Crawlers"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "valve": "90"
+  },
+  "fields": {
+    "title": "Mothlight · Creepy Crawlers",
+    "h1": "Mothlight",
+    "button": "Serve",
+    "button-2": "New match",
+    "button-3": "Watch both",
+    "p": "Drag anywhere on the court or use ↑ ↓ or W / S. Space serves and pauses. Catch the moth near the end of the silk to send it back at an angle.",
+    "h2": "Inside the right paddle",
+    "p-2": "Waiting for the first flight.",
+    "label": "Volume",
+    "option": "After 6,000 flights",
+    "option-2": "At birth",
+    "label-2": "Branch outlet",
+    "button-4": "Restore starting weights",
+    "summary": "What does it see?",
+    "p-3": "Three overlapping light sensors respond to the moth’s height relative to the paddle. The volume gets no landing point or velocity. Its motor face chooses up, stay or down. Each incoming flight starts with resting activity.",
+    "p-4": "Learning adds small motor perturbations. After each incoming flight, the right volume receives one pulse for the result. Changes last for this session until you restore or switch bodies. Watch mode gives the left paddle an independent frozen copy."
+  }
+}

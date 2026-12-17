@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-channels",
+  "routes": [
+    {
+      "path": "channels/",
+      "level": "parts",
+      "rank": "card",
+      "title": "Two messages, one path",
+      "blurb": "Two wants travel down one cord without mixing, when their carriers are at right angles.",
+      "card": "style/cards/channels.svg",
+      "question": "Can two messages share one path?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "ang": "90",
+    "wa": "0.7",
+    "wb": "-0.4"
+  },
+  "fields": {
+    "title": "Two messages on one path",
+    "h1": "Two messages on one path",
+    "p": "The owner's wish: design perpendicular channels, so one shared structure carries two messages. Codex's lead sent two wants through one Pascal ring tree on carriers a quarter turn apart and read both back.",
+    "summary": "More",
+    "p-2": "This page is the independent check (13 December 2026, verdict",
+    "button": "Offset in space",
+    "button-2": "Offset in space and time",
+    "label": "Angle between carriers",
+    "label-2": "Want A (ember)",
+    "label-3": "Want B (sea)",
+    "p-3": "The ring is one cross-section of the shared path: 24 points, each pushed out or in by the single mixed signal it carries at this tick. The thin ember and sea curves are what each want alone would put there. The read-back runs the same tree as Codex's",
+    "h2": "What holds",
+    "h2-2": "What explains it",
+    "p-4": "The Pascal tree turns out to be tanh, then a fixed spread over neighbours, then tanh. It does each tick on its own, with no memory. For a carrier that is a single wave round the ring, the spread is just one gain (.933). Replacing the fan with two plain tanh steps changes the leak by less than .002. So the geometry is not the cause. The cause is that the two carriers are",
+    "p-5": "The tanh is the only thing that leaks. Its first bend is −z³/3, and with z = a c₁ + b c₂ the part that lands on A's carrier is a b² ⟨c₁²c₂²⟩/⟨c₁²⟩. That is 3/16 for a quarter offset in space or in time and 1/16 for both. So at small amplitude the double offset should leak a third as much. Measured: .336 at ⅛ amplitude, .414 at Codex's amplitude, where higher bends count too. Space and time leak equally because the carrier cos x · cos t is the same in both. \"Both\" wins because the squared carriers overlap less, not because the sum becomes a travelling wave. It is also more forgiving of a carrier short of a quarter turn. The linear leak goes as |cos θ| for one offset and as cos²θ for two. The tentacle's grip field uses the same quarter turn live, and its 25° false-handoff control fits this law.",
+    "h2-3": "A learned path instead of the hand tree",
+    "p-6": "One scalar mixture of two quadrature carriers goes into the head of a frozen shelf relay chain. The tail is read without resetting between messages. Nothing is trained. The receiver fits one 2×2 map per built copy on a separate calibration stream. Each cell below counts 4 densities (½× to 3×) × 3 placements and gives runs passing, shared path / two separate chains. Pass means error under .15 and leak under .08.",
+    "h2-4": "A relay schooled on waves, and a fish with two wants (lead)",
+    "p-7": "The shelf relays were schooled on held steps, so I schooled a relay on waves instead (",
+    "p-8": "Then a live body: a 12-joint fish whose head sends two wants down one cord, steer and vigour (how hard to swim). The carriers come from the fish's own clock ring, and the swimming wave gives every joint its phase reference for free. 8 fresh ponds × 3 brains per density:",
+    "p-9": "Food per minute. On the shared wave cord the fish eats as well as with two cords, at every density and for all 3 brains. The shelf cord loses a third of the food for one brain. The same-carrier control starves. The honest catch: the vigour want itself is a poor scaffold. A fish that always swims hard eats more (36 to 39), so this shows two wants sharing a cord without loss, not a second want worth having. The receiver is a hand demodulator. A lead in the verification pool, waiting for an independent check.",
+    "h2-5": "When is a shared cord worth it?",
+    "p-10": "The owner asked whether this is a tool for brain design, and suggested a compiler pass should decide it. So the useful result is the pass's rule. How many wants fit on one 12-slice cord? Carriers spaced over a 32-tick window, a fixed power budget, 3 seeds × 4 densities × 2 placements per cell, 288 runs, nothing trained:",
+    "p-11": "Sharing saves wiring, not learning: one 12-slice cord is 208 points and about 5,000 links at 1× (47,000 at 3×), and every cord holds the same 73 learned numbers. It costs speed: a want can change only once per window. It also costs a clock beside the cord and a decoder (product, mean, divide) at every reader.",
+    "h2-6": "What this leaves",
+    "p-12": "Designed perpendicular channels work at the port: two wants, one carrier pair, and a receiver that knows the phase. The price is set by how much the path saturates and how well it carries a wave. Pascal geometry does not set it. A short shelf cord is enough today, and a relay schooled on waves carries the pair over a long one (lead). Still open: a body whose second want pays off, a trained receiver in place of the hand demodulator, and a receiver that keeps its phase without being told (Codex's three-ring tracker, a separate lead).",
+    "p-13": "Runs:"
+  }
+}

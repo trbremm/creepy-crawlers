@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "site-vivarium",
+  "routes": [
+    {
+      "path": "vivarium/",
+      "level": "archive",
+      "rank": "card",
+      "title": "Vivarium",
+      "blurb": "A floating island grown from a seed. Dropped direction, kept as a sketch.",
+      "card": "style/cards/vivarium.svg"
+    }
+  ],
+  "scripts": [
+    "../style/pyro.js",
+    "../style/vivarium.js",
+    "../style/inkbug.js",
+    "../arena/parts.js",
+    "../arena/arena.js",
+    "../terrain/adders.js",
+    "../terrain/terrain.js",
+    "world.js",
+    "floors.js",
+    "smell.js",
+    "vivland.js",
+    "draw.js",
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Vivarium: layered floating islands, grown from a seed"
+  }
+}

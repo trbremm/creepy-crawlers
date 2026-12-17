@@ -219,7 +219,7 @@ Never give a website control a vote inside a creature's brain.
 
 Every page follows [docs/style/SITE.md](docs/style/SITE.md): one registry (`docs/pages.json`), one stylesheet and shell (`docs/style/site.css`, `site.js`), the owner's pyrography drawing kit, and plain words for a general reader at the page's level. Only method, schools, journal, notes and labs are elaborate.
 
-- Start a page from `docs/style/templates/` (toy or reading page). Register it in `docs/pages.json`, then run `python docs/tools/site.py build` to regenerate the landing buttons and the top bar's registry.
+- Start with a nearby instrument or `docs/style/templates/`. Follow [Argiope](argiope/README.md) to write the page genome in `experiments/site/` and its layout in `argiope/instruments/`. Add journal lines to `argiope/instruments/site-journal.tpl`. Run `python -m pandora ship build`. Treat HTML and `docs/pages.json` as generated outputs.
 - `python docs/tools/site.py check` runs in `repo-checks` and fails on an unregistered page, a stale landing page, a page without the shell, a broken relative link or mojibake.
 - With every result: a journal line, the page it belongs to, and a current landing card (rank `feature` for the most alive toys; `archive` for dropped lines). Visual leftovers go in `debt/tech/2026-12-13-site-health-pages-still-carry-their-own-css.md`.
 

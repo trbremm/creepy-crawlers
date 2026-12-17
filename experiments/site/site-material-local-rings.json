@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "site-material-local-rings",
+  "routes": [
+    {
+      "path": "material-local/rings.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "Living rings"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "wIn": "1440",
+    "hgIn": "1080"
+  },
+  "fields": {
+    "title": "Living rings",
+    "h1": "Two living rings keep a stage homography honest",
+    "p": "Synthetic camera view. The dish rides a precise XY stage mapped to the image by a stored homography; the objective pupil is fixed to the optics. Door bumps shift and twist the camera a little. Each ring is 32 cells running one shared rule of 114 numbers that only looks along its own short line across the edge.",
+    "h3": "Centre error now (px)",
+    "h3-2": "Correction on top of the homography",
+    "p-2": "A small shift, rotation and scale about the image centre, fitted to the dish ring's answers as the stage moves. The shift is learned within a few seconds. Rotation and scale are learned only loosely: within this field a 0.2° twist moves a point 14 px from the centre by just 0.05 px, about the ring's own precision, so they barely change any prediction.",
+    "button": "Open and close the door",
+    "button-2": "Move stage",
+    "button-3": "Auto-move",
+    "button-4": "Refocus (Z within 200 µm)",
+    "button-5": "Rings start from: corrected",
+    "button-6": "Neighbours",
+    "button-7": "Confidence",
+    "button-8": "Slow settling",
+    "button-9": "Show truth",
+    "p-3": "Tap the camera view to send the stage there.",
+    "p-4": "Dish centre error over the last 20 s, px (log scale):",
+    "h2": "Use your own homography",
+    "label": "3×3 matrix from OpenCV (rows; commas, spaces or brackets are fine)",
+    "button-10": "Maps stage → image",
+    "button-11": "Maps image → stage",
+    "label-2": "Camera image width (px)",
+    "label-3": "Camera image height (px)",
+    "button-12": "Use this matrix",
+    "button-13": "Back to the example",
+    "p-5": "Your matrix is rescaled to this 160 × 120 synthetic frame; the dish is drawn 44 px in radius at the image centre and the stage roams the region your matrix maps into the middle of the frame. Nothing leaves the page.",
+    "h2-2": "How it works"
+  }
+}

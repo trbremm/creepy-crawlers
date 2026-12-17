@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "site-dreamwalker-wheels",
+  "routes": [
+    {
+      "path": "dreamwalker/wheels.html",
+      "rank": "sub",
+      "parent": "dreamwalker/",
+      "title": "Which wheel slipped?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "wheels.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "inner": "0",
+    "outer": "0",
+    "fourth": "0"
+  },
+  "fields": {
+    "title": "Which wheel slipped? · Dreamwalker",
+    "p": "Dreamwalker · The word workshop",
+    "h1": "Which wheel slipped?",
+    "p-2": "Two wheels pass names between little word machines. Turn a wheel. Can the listener tell which one moved from just three replies?",
+    "button": "Fool the listener",
+    "button-2": "Hear the sound-alike",
+    "button-3": "Straighten both",
+    "h2": "Move a name",
+    "p-3": "Each notch sends a name to the next slot. Try one notch on either wheel, then on both.",
+    "label": "Inner wheel ·",
+    "label-2": "Outer wheel ·",
+    "label-3": "Word machines",
+    "option": "First family",
+    "option-2": "Second family",
+    "option-3": "Third family",
+    "h2-2": "Ask your own question",
+    "p-4": "Try Fool the listener, then Hear the sound-alike. The listener hears the same three replies. Can your fourth question tell the two families apart?",
+    "label-4": "Question",
+    "button-4": "Find a different reply",
+    "summary": "What can the listener hear?",
+    "p-5": "Only the three replies on the board. It never sees the wheels or which family you chose. The 512 questions each start with a name and give three instructions in colour words. The fourth reply is yours alone.",
+    "p-6": "The browser runs the learned word substitutions from their complete tables. The listener runs three inherited decision trees. It knows four settings, with each wheel at zero or one. Other settings can sound exactly like them."
+  }
+}

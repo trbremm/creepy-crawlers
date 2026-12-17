@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-volume-organ-lab",
+  "routes": [
+    {
+      "path": "volume/organ-lab.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "Change an organ mid-stride",
+      "blurb": "Swap a forager’s pulse organ. Does it still reach the fruit if you leave its memory behind?",
+      "card": "style/cards/volume-organ-lab.svg",
+      "question": "Can a pulse survive a change of organ?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "organ-host.js",
+    "organ-lab.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Change an organ · DrFrankenstein",
+    "h1": "Change an organ mid-stride",
+    "label": "Food patch",
+    "option": "1 · spiral",
+    "option-2": "12 · detour",
+    "option-3": "60 · second chance",
+    "button": "Play",
+    "button-2": "Step",
+    "button-3": "Back to pulse",
+    "button-4": "From birth",
+    "button-5": "Swap with memory",
+    "button-6": "Swap empty",
+    "h2": "Two ticks left",
+    "p": "The hungry forager just fired. Its timing organ keeps the signal high for four ticks. You arrive halfway through.",
+    "p-2": "Choose",
+    "h2-2": "Try a later switch",
+    "p-3": "Step once before changing organs. Or let the whole pulse finish. The creature keeps its position, stored energy and growing steering cells through every switch.",
+    "p-4": "Try patch 12. Can forgetting help it reach the fruit?",
+    "summary": "What is running?",
+    "p-5": "The same frozen hunger and movement genomes, both from line 47, run here with a JavaScript port of two compiled pulse schedules. One reads three past inputs. The other counts down. The compiler found four ways their memory can affect the future.",
+    "p-6": "The map shows the moving body and first fruit. The inset magnifies motor cells in body coordinates. The pulse strip records your run. The chooser stops after firing. The motor cells keep sensing. One trial lasts 40 ticks."
+  }
+}

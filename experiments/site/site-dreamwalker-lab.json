@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "site-dreamwalker-lab",
+  "routes": [
+    {
+      "path": "dreamwalker/lab.html",
+      "rank": "sub",
+      "parent": "dreamwalker/",
+      "title": "What changes when it forgets?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "view.js",
+    "../style/pin.js",
+    "nursery.js"
+  ],
+  "initial": {
+    "time": "2"
+  },
+  "fields": {
+    "title": "Dreamwalker · What changes when it forgets?",
+    "p": "Dreamwalker · Intervention lab",
+    "h1": "What changes when it forgets?",
+    "p-2": "Hold the stored lamp dark. Watch the two rows of flags, then restore the memory.",
+    "button": "Play",
+    "button-2": "Back",
+    "button-3": "Step",
+    "button-4": "Rewind",
+    "h2": "Send the next lamp",
+    "p-3": "Choose a guess, then add a light or a dark beat. The trail follows your new path from the selected step.",
+    "label": "My guess",
+    "option": "Just watch",
+    "option-2": "Ring",
+    "option-3": "Quiet",
+    "button-5": "Light",
+    "button-6": "Dark",
+    "h2-2": "One change",
+    "label-2": "Watch",
+    "option-4": "Q · Ouroboros",
+    "option-5": "P · level alarm",
+    "h2-3": "Follow a thread",
+    "label-3": "Ask",
+    "option-6": "Why here?",
+    "option-7": "Where is the memory?",
+    "option-8": "What did the host do?",
+    "option-9": "What could disprove it?",
+    "label-4": "Depth",
+    "option-10": "Simply",
+    "option-11": "Mechanism",
+    "option-12": "Evidence",
+    "option-13": "Mathematics",
+    "option-14": "Implementation",
+    "p-4": "Click a trail column to visit it. Rings around beads mark a one. Threads above show the wiring. The lower trail shows executed values.",
+    "h2-4": "Which turn lit the nursery?",
+    "p-5": "Two simulated rooms, the same turns. A 0 means left and a 1 means right. In each room, try 00 and 11. Then reverse direction. Which turn predicts a brighter lamp?",
+    "label-5": "Room",
+    "option-15": "Amber",
+    "option-16": "Birch",
+    "p-6": "Each button reveals a recorded pair from a cold start. Dreamwalker tests all 16 rules for the two turns. A rise above five lux counts as brightening. Repeating a pair reveals the same reading.",
+    "summary": "What happened when the forecast changed?",
+    "p-7": "In a separate run on continuous trails, the delayed room rewarded using the previous turn. Over eight more steps per seed the average error fell from 15.05 to 4.66 lux. Always offering the delay tied that score. It also offered a change in flat light, where error rose slightly. The experimenter supplied the two forecast options and the switch test.",
+    "h2-5": "Other minds · recorded evidence",
+    "option-17": "FrankenBOLT",
+    "option-18": "Smol graft",
+    "option-19": "Dreamwalker",
+    "summary-2": "Inspect the record"
+  }
+}

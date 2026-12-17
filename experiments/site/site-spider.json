@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-spider",
+  "routes": [
+    {
+      "path": "spider/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "The web spinner",
+      "blurb": "A spider lays an orb web by feel, from a few small parts.",
+      "card": "style/cards/spider.svg",
+      "question": "Can a few small parts spin a web by feel?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "engine.js",
+    "spider.js",
+    "parts.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "d0": "0.45"
+  },
+  "fields": {
+    "title": "The web spinner · creepy crawlers",
+    "p": "Volumetric networks · composed creatures",
+    "h1": "The web spinner",
+    "p-2": "A spider that spins an orb web, built from small parts. An eye it already had walks it out along each radius and home again. A new small part,",
+    "button": "New frame",
+    "button-2": "Pause",
+    "button-3": "1×",
+    "button-4": "4×",
+    "button-5": "20×",
+    "button-6": "done",
+    "button-7": "hand rule",
+    "label": "Spacing (hand rule)",
+    "h2": "Three skills, one after another",
+    "p-3": "Drawn in the style of the owner's pyrography of a spider and its web (",
+    "h2-2": "Which parts are learned",
+    "h2-3": "What the numbers say",
+    "p-4": "So the job is easy for this small cell (the summed control matches the hand rule in both seeds), and what costs it is learning at many densities at once: the averaged parts steer a little less precisely (error 0.10–0.19 against 0.03–0.09), and a spiral copies each lap's error into the next, so a small wobble becomes a crossing. Starting at one density and then mixing only 1×–3× rescued it in 2 of 3 seeds;",
+    "h2-4": "Mini schools that compound"
+  }
+}

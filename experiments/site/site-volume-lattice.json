@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "site-volume-lattice",
+  "routes": [
+    {
+      "path": "volume/lattice.html",
+      "rank": "sub",
+      "parent": "volume/",
+      "title": "Early lattice volumes"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "scene_pat_near_1.js",
+    "scene_pat_solo_1.js",
+    "scene_pat_axes_1.js",
+    "scene_bits_two_1.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "time": "0"
+  },
+  "fields": {
+    "title": "Early lattice volumes (history) · creepy crawlers",
+    "h1": "Early lattice volumes",
+    "p": "Each dot is one neuron at its place in space. Lines are its lattice links: the nearer two neurons, the stronger the line. Drag to turn the volume. Move the slider to step through one memory episode.",
+    "label": "Volume",
+    "label-2": "Colour shows",
+    "h2": "Pattern to remember",
+    "h2-2": "Answer if asked now",
+    "button": "Play",
+    "p-2": "What is drawn is one episode of a trained network, recorded step by step. The separate receiver loads the current values into a live copy of the site layout. \"Answer if asked now\" is what the neurons would give back if the recall signal came at this step. One seed per volume; other seeds may look different."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-volume-feeding",
+  "routes": [
+    {
+      "path": "volume/feeding.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "A meal on the current",
+      "blurb": "Send a bead of food downstream. How long can a soft ring keep it against its skin?",
+      "card": "style/cards/volume-feeding.svg",
+      "question": "Does a meal require movement?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "tide.js",
+    "plankton.js",
+    "tide_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "flow": "100"
+  },
+  "fields": {
+    "title": "A meal on the current · Creepy Crawlers",
+    "h1": "A meal on the current",
+    "button": "Pause",
+    "button-2": "Step",
+    "button-3": "Next generation",
+    "button-4": "Start over",
+    "h2": "Feed through the skin",
+    "p": "A green bead feeds the ring while they touch. Watch its dark centre shrink. A halo marks contact. Each tick transfers 0.12 units of energy, up to 1.80 per bead.",
+    "button-5": "Send a bead",
+    "p-2": "Use Step to slow down an encounter. Tap the ring to press its skin. Cells swell with activity.",
+    "label": "Current",
+    "h2-2": "Who gets to breed?",
+    "p-3": "Twenty rings each live twice, in rough and gentle water. You follow one living ring at a time, starting in rough water. The current slider affects everyone. Taps and extra beads affect only the ring in view. Each ring gets ten beads, one every 24 ticks.",
+    "p-4": "The five with the longest average lives have offspring with small mutations. Use",
+    "h2-3": "Watch the threads",
+    "p-5": "Each cell starts with six neighbours. At ticks 24 and 48 it drops two, favouring neighbours active just before or alongside it. Ties go by lottery. The little strip below the ring shows all 24 cells in order around the skin.",
+    "p-6": "Activity, contractions and keeping connections all cost energy. Stretching or crushing the skin causes damage. The water carries the ring downstream even if it stays completely still.",
+    "p-7": "Leave the current at 100% and skip ahead sixteen generations. Does the ring still feed when the cells go quiet?"
+  }
+}

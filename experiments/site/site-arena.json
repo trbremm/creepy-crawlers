@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-arena",
+  "routes": [
+    {
+      "path": "arena/",
+      "level": "archive",
+      "rank": "card",
+      "title": "Evolution arena",
+      "blurb": "Bugs compete for food and evolution picks which trained parts fill each slot.",
+      "card": "style/cards/arena.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "parts.js",
+    "arena.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Evolution arena",
+    "h1": "Evolution arena",
+    "p": "Volume bugs compete for food, season after season, in your browser. Every bug is built from frozen, trained parts off the part library's shelf, the same parts as the",
+    "button": "Pause",
+    "button-2": "1×",
+    "button-3": "4×",
+    "button-4": "16×",
+    "button-5": "Max",
+    "button-6": "Finish season",
+    "label": "Bugs",
+    "option": "12",
+    "option-2": "24",
+    "option-3": "36",
+    "label-2": "Food",
+    "option-4": "18",
+    "option-5": "36",
+    "option-6": "72",
+    "label-3": "Spiders",
+    "option-7": "0",
+    "option-8": "2",
+    "option-9": "4",
+    "button-7": "New run",
+    "h3": "Food eaten per season",
+    "h2": "Bug glossary",
+    "p-2": "Each living species, drawn in ink from its best member right now. A species is one choice of shelf parts for the six slots (clock, wave, sense, cord, legs, twist); its name is made from the sense, the legs and the twist, and ends with the clock, wave and cord seeds. Click a card, or a bug in the arena, to watch it.",
+    "h2-2": "Champions",
+    "h2-3": "How it works",
+    "p-3": "Later: several browsers as islands, sending their best genomes to a shared store and taking in migrants. The engine is ready for it ("
+  }
+}

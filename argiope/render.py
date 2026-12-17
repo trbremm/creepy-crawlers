@@ -100,7 +100,7 @@ def report(g, style, all_genes, receipt):
 </article>''')
 
 
-def library(genes, style, docs):
+def library(genes, style, docs, directory=""):
     entries = []
     for g in genes.values():
         toy, lab = paths(g)
@@ -117,6 +117,7 @@ def library(genes, style, docs):
 <input id="find" type="search" placeholder="Try spring or spark">
 <output id="count" aria-live="polite"></output></div></div>
 <figure><canvas id="weaver" width="840" height="380" aria-label="An orb weaver on its web"></canvas>
-<figcaption>Focus a study to light one knot for each of its parts.</figcaption></figure></header>
+<figcaption>Focus a card to light its parts or numeric settings.</figcaption></figure></header>
 <section class="cc-cards feature" aria-label="Experiments">{"".join(entries)}</section>
+<section class="cc-cards" aria-label="Site collection">{directory}</section>
 <p>{link("argiope/catalog.json","Download the experiment catalogue")}</p></main>''', ["style/pyro.js", "argiope/library.js", "argiope/weaver.js"])

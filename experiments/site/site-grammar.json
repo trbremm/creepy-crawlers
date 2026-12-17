@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "site-grammar",
+  "routes": [
+    {
+      "path": "grammar/",
+      "level": "parts",
+      "rank": "card",
+      "title": "What can grow here?",
+      "blurb": "Change a shelf and watch its genome language grow. See how Chomsky groups a message into a tree.",
+      "card": "style/cards/grammar.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "core.js",
+    "fold.js",
+    "samples.js",
+    "silence.js",
+    "memory.js",
+    "play.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "depth": "2"
+  },
+  "fields": {
+    "title": "What can grow here? · Creepy Crawlers",
+    "h1": "What can grow here?",
+    "button": "Signs",
+    "button-2": "Follow links",
+    "button-3": "Registers",
+    "button-4": "Crossings",
+    "button-5": "Silence",
+    "label": "Grow copies",
+    "button-6": "Next tick",
+    "button-7": "Clear memory",
+    "button-8": "Discover memory",
+    "button-9": "fold",
+    "button-10": "Add one tick of delay",
+    "summary": "Which futures separated the histories?",
+    "summary-2": "Inspect each gene and its last transition",
+    "h2": "Which parts exist?",
+    "p": "Untick a part to remove it. Edit a rule or add your own. Each change grows the genome again from tick one.",
+    "button-11": "+ Add part",
+    "button-12": "Restore shelf",
+    "summary-3": "Part definition",
+    "p-2": "Give the part a unique id. The table follows the domain order below, last port changing fastest. For memory use one block per state with [value, next state] rows.",
+    "button-13": "Apply part",
+    "h2-2": "What can you say?",
+    "p-3": "Typed trees up to two calls deep, counting different spellings even when they agree.",
+    "label-2": "Try a tree",
+    "summary-4": "Generated writing guide",
+    "button-14": "Save language",
+    "button-15": "rules",
+    "p-4": "Does grouping change the answer? In a separate lab, Chomsky learns to build a tree from a message. Compare",
+    "h2-3": "Grow a different answer",
+    "button-16": "Grow",
+    "button-17": "Swap first two branches",
+    "button-18": "Find any tree",
+    "label-3": "Local edits",
+    "button-19": "Fold into a part",
+    "button-20": "Unfold root",
+    "p-5": "Simple folding saves a snapshot of a memoryless tree. Discover memory tests a stateful tree and checks every reachable transition before saving. Unfold it to edit its branches.",
+    "summary-5": "Replace the whole shelf with JSON",
+    "button-21": "Load shelf"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "site-hybrid",
+  "routes": [
+    {
+      "path": "hybrid/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Where was the food last time?",
+      "blurb": "A volume body and memory strip with one attention step. Swap where the food is and see which kind of recall changes its mind.",
+      "card": "style/cards/hybrid.svg",
+      "question": "What does a hybrid of volume and transformer explain?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "match_data.js"
+  ],
+  "initial": {
+    "dens": "1"
+  },
+  "fields": {
+    "title": "Where was the food last time? · Creepy crawlers",
+    "p": "Creature · simulated · a hybrid brain",
+    "h1": "Where was the food last time?",
+    "p-2": "Each time a scent cue blows across the nest, food waits at one of four places. Which place belongs to which cue changes with every new day. The creature's body and memory are volumes. One borrowed transformer step lets it look back along its memory for the same cue. Then, halfway through the day, two cues swap places.",
+    "label": "Recall by",
+    "button": "matching mean",
+    "button-2": "mean + fading",
+    "button-3": "newest match wins",
+    "button-4": "last slice only",
+    "button-5": "no memory",
+    "label-2": "Day",
+    "button-6": "steady",
+    "button-7": "two cues swap",
+    "label-3": "Density",
+    "label-4": "Points",
+    "button-8": "even",
+    "button-9": "shaken",
+    "button-10": "Live a day",
+    "button-11": "Run 100 days quietly",
+    "summary": "What this says about a hybrid brain",
+    "p-3": "A mean remembers everything equally, so it cannot change its mind. Forgetting buys flexibility and costs memory. Searching outward from now buys both, at the price of one tick per slice searched (3.5 on average here). A volume gets that order from geometry; a transformer has to be given it.",
+    "p-4": "Write-up:"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "site-volume-colonies",
+  "routes": [
+    {
+      "path": "volume/colonies.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "The dividing ear",
+      "blurb": "Grow copies of a cluster. Send the same two flashes and change the question one cell answers.",
+      "card": "style/cards/volume-colonies.svg",
+      "question": "Can a message change how a cell listens?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "height": "1.15",
+    "reach": "1.65"
+  },
+  "fields": {
+    "title": "The dividing ear · DrFrankenstein",
+    "h1": "The dividing ear",
+    "button": "Grow again",
+    "button-2": "Send both",
+    "button-3": "Pause",
+    "button-4": "Step",
+    "h2": "Change a sign",
+    "p": "Choose a sign for each source and send them together. Can the ringed cell tell you both signs?",
+    "button-5": "A +",
+    "button-6": "B −",
+    "button-7": "Reset",
+    "h2-2": "Splice a message",
+    "p-2": "Keep tick 11 and send. Add tick 10 and send again. The cell now multiplies both readings. What changed in the strip?",
+    "button-8": "Send with message",
+    "p-3": "A copy sends instructions to the ringed cell over a separate channel before the flashes. They last one response. Try",
+    "label": "Height of A",
+    "p-4": "Send two plus signs. Lower A to zero. Did the receiver still hear two plus signs? A dot in the strip means the signal was too small to call.",
+    "label-2": "Copy spacing",
+    "p-5": "Changing the spacing regrows the ear. Drag the drawing to turn it. Each colour follows one population. Darker threads join relatives within a population.",
+    "summary": "How to read the strip",
+    "p-6": "The first cell grows four neighbours. The five copy themselves together. The original and the copy each do it again, sharing 32 cells between four populations. The ear grows before it listens.",
+    "p-7": "The boxes run from tick 0 to tick 11. The two outlined boxes are the trained reading times, first B, then A. Each flash starts a fresh response. The ear received no instructions about which copy should carry which sign."
+  },
+  "measurements": {
+    "locus": "[11, 10, 34, 35, 36]"
+  }
+}

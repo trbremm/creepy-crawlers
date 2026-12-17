@@ -67,7 +67,10 @@ the page you are on, in its colour wash.
 
 Copy one into its folder, keep the relative paths (`../style/…`), then register it.
 
-## Register it: `docs/pages.json`
+## Register a page through Pandora
+
+Write the route in the [page genome](../../argiope/README.md) under
+`experiments/site/`. Argiope generates `docs/pages.json` from these routes.
 
 Every `.html` file under `docs/` has one entry:
 
@@ -79,8 +82,8 @@ Every `.html` file under `docs/` has one entry:
 - `"rank": "sub"` with `"parent"`: a page that belongs to another (BOLT's rooms, a toy's lab).
 - `"rank": "skip"` with `"why"`: redirects, frames inside another page, fragments. Not checked for the shell.
 
-Then run `python docs/tools/site.py build`: it rewrites the landing page's cards and `style/pages.js`
-(which the top bar reads). Never edit the cards inside `index.html` by hand; edit the registry.
+Then run `python -m pandora ship build`: it rewrites the landing page's cards and `style/pages.js`
+(which the top bar reads). Never edit the cards inside `index.html` by hand; edit the page genome.
 
 **Featured** creatures and parts are the most alive and most complete. When a new toy outgrows a
 featured one, swap the ranks in the same PR as the result. Move pages whose line is dropped to `archive`.

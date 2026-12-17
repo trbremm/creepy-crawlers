@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-rooms",
+  "routes": [
+    {
+      "path": "frankenbolt/rooms.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "The light rooms",
+      "blurb": "Drag a lamp, paint shade and ice, then move FrankenBOLT into another room. Watch what its memory gets wrong.",
+      "card": "style/cards/light-rooms.svg",
+      "question": "Can the ball remember which way gets brighter?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "rooms-model.js",
+    "rooms.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "scrub": "0"
+  },
+  "fields": {
+    "title": "FrankenBOLT · The light rooms",
+    "h1": "The light rooms",
+    "button": "Pause",
+    "button-2": "Step",
+    "h2": "Build a room",
+    "label": "Lamp brightness",
+    "button-3": "Mirror room",
+    "button-4": "Clear floor",
+    "button-5": "Undo",
+    "button-6": "Save room",
+    "p": "Rooms keep their layout. The same ball brings its memory into every room.",
+    "h2-2": "What changed?",
+    "summary": "Development lab",
+    "p-2": "Try a second predictor on the same movements. It must win on four earlier moves and at least eight fresh moves, including two each way.",
+    "button-7": "Start shadow",
+    "button-8": "Adopt",
+    "button-9": "Retire",
+    "button-10": "Restore previous",
+    "label-2": "Replay recent steps",
+    "button-11": "Return to now",
+    "summary-2": "How the ball learns",
+    "p-3": "A four-step clock reverses the drive. The ball first averages all changes in light. Then it can keep separate averages for left and right. A third predictor uses the previous command instead.",
+    "p-4": "The room supplies light readings. The predictor never sees the map. Moving the lamp can fool a useful memory. Try mirroring the room after the first memory grows.",
+    "p-5": "The editor changes the next reading. A stop blocks entry to a tile. An icy tile lets the shell slip. The drawing enlarges the ball. The strip below it shows where light reaches the floor.",
+    "p-6": "Automatic trials are a teaching rule. Learning changes forecasts, while the clock keeps driving. This one-axis simulation has no Bluetooth access. The latest 160 observations and 40 events stay in this browser."
+  }
+}

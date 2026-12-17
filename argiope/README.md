@@ -67,6 +67,49 @@ explicit gap. Never use a presentation script to stand in for a live brain.
   `node docs/frankenbolt/heading-check.cjs` compares the original numerical
   engine against the saved Python predictions.
 
-Legacy pages outside the two migrated instruments still use their own
-builds. The site registry remains shared. Historical notebooks are not
-automatically interpreted as public scientific claims.
+## Existing instruments and other site pages
+
+Each established page has a version 1 page genome under `experiments/site/`.
+Find its id by URL in [site.json](site.json). For example, edit
+[the feedback loop](../experiments/site/site-volume-smooth.json) to change
+its words, numeric starting values or landing card. Each `routes` entry
+describes one address. Aliases share an instrument. The trusted
+[layout](instruments/site-volume-smooth.tpl) contains markup, runtime code,
+links and slots. Numeric values are strings to preserve the original spelling.
+The script list must match the layout. Keep executable changes in code review.
+
+- Edit the genome directly for a text or setting change. For structural
+  changes edit the matching template as well. Add journal lines to
+  `argiope/instruments/site-journal.tpl`.
+- Python builders can call `pandora.ship.write_pages({"volume/smooth.html": html})`
+  with one or several registered outputs. This captures the reviewed layouts
+  and genomes and ships the site once. Check the diff before committing.
+- For a separate HTML-producing experiment, run its writer first. Review its output
+  and run `python -m pandora ship capture site-volume-smooth` with that
+  instrument's id. This replaces its genome fields and trusted layout from
+  the reviewed HTML, preserving route metadata. Start from a current build
+  so you keep any pending genome edits. Never capture untrusted HTML.
+- To register another custom instrument, add its unique id and output in
+  `argiope/site.json`, append its routes to the order and call
+  `argiope.capture.capture(key, html, routes)` from the experiment writer.
+  Supply the route metadata described in [SITE.md](../docs/style/SITE.md).
+  Pair new research with a notebook genome as above.
+- Run `python -m pandora ship build`. Pandora rebuilds all HTML, the registry,
+  navigation, library and catalogue from source. Check in both sources and
+  outputs. A manual change to a shipped instrument stops the build until
+  reviewed. The catalogue records digests of the layout, genome, output and
+  direct local script dependencies. It does not track transitive imports.
+
+The historical pages preserve the claims and comparisons their authors wrote.
+A page genome supplies presentation and settings. It cannot supply missing
+research evidence. Redirects, fragments and the home page also have genomes
+and stay out of library search.
+
+For scripts with measured JSON, use **pandora.ship.refresh_data** with the
+site path and named serialized values. See the [courier writer](../volumes/build_courier_toy.py).
+The lab, water, BOLT, hive, couriers and colonies have explicit data slots
+in [Mendel](../mendel/page.py). Their writers update the measurements while
+preserving the shipped runtime. Change instrument code in the reviewed layout
+when the runtime itself changes. Review data destined for rich HTML as code.
+The material collection rebuilds from the saved genomes by default. Its
+optional --recapture-archives mode needs the original local project folders.

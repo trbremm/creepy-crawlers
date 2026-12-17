@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "site-volume-windows",
+  "routes": [
+    {
+      "path": "volume/windows.html",
+      "rank": "sub",
+      "parent": "volume/",
+      "title": "The light trap · Creepy Crawlers"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "windows.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "slip": "48"
+  },
+  "fields": {
+    "title": "The light trap · Creepy Crawlers",
+    "h1": "The light trap",
+    "figcaption": "Hatched shutters block the light. The dot shows how much gets through. It must pass the vertical line for a yes.",
+    "h2": "Can you make them tie?",
+    "p": "Start with window 0 alone. Move the slider one notch right, then one more. Which signal gets through?",
+    "label": "Slip by",
+    "button": "Hold for 12 ticks",
+    "button-2": "Window 0",
+    "button-3": "Window 14",
+    "button-4": "Reset",
+    "p-2": "Reset, then open window 14. Which signal gets a new way through? Close window 0 to see what the copy can do alone.",
+    "h2-2": "One number to decide",
+    "p-3": "Imagine two striped screens wrapped around a lamp. One has 64 slits and the other has 65. Light shines where the slits overlap. A ring of 16 shutters surrounds them, shown here unrolled. Each window opens two adjacent shutters.",
+    "p-4": "A signal should pass if its offset is within one step of an open window on the dial. The upper signal sits at +1, next to 0. The lower sits at −2, the same place as 14. Slip moves the light while the intended answers stay put.",
+    "p-5": "The meter says yes above 4208/129 units of light. At exactly that much it says no. When a match and a miss tie, changing the cutoff can only change both answers together.",
+    "summary": "Recreate these two signals",
+    "p-6": "This simulation uses slits one sixteenth of a period wide. In sixteenths of a turn of the phase dial, start screen A at 80/129 for the upper row and 1 for the lower. Set B to A plus the row’s offset plus the slip. The drawing groups the 260 units of light by shutter. The calculation uses exact stripe overlaps."
+  }
+}

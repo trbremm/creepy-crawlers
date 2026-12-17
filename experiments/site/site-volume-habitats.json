@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "site-volume-habitats",
+  "routes": [
+    {
+      "path": "volume/habitats.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "The reach of a sense",
+      "blurb": "Touch a freshwater polyp or turn the light around a rolling marine larva. Follow the signal through twelve cells.",
+      "card": "style/cards/volume-habitats.svg",
+      "question": "How far does a signal need to travel?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "body-kernel.js",
+    "habitats.js",
+    "habitat_genes.js",
+    "habitat_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "power": "87"
+  },
+  "fields": {
+    "title": "The reach of a sense · Creepy Crawlers",
+    "h1": "The reach of a sense",
+    "button": "Pond · Hydra",
+    "button-2": "Open sea · worm larva",
+    "button-3": "Pause",
+    "button-4": "Step",
+    "button-5": "Regrow",
+    "button-6": "Forget",
+    "summary": "What does it learn?",
+    "p": "After a touch ends or an eye enters shadow, each receptor adjusts to its own strongest reading. Weak signals turn sensitivity up. Strong ones bring it back down. A sensitive eye can overshoot when the light returns.",
+    "p-2": "Forget clears that calibration while keeping the same pose and recent activity. Regrow or switch animals to start a new individual. We supplied this learning rule. The inherited circuit stays fixed.",
+    "h2": "Follow the signal",
+    "p-3": "One founder grows a strip of twelve cells. An inherited phase changes at each birth and sets the cell's job. The threads below the animal show possible routes between cells. A swelling knot means more activity.",
+    "h2-2": "Where it comes from",
+    "p-4": "These are simplified models. We supplied the bodies, receptor physics and possible jobs. We selected developmental parameters for the observed responses. The twelve cells illustrate a circuit at a small scale."
+  }
+}

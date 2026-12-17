@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-onestream",
+  "routes": [
+    {
+      "path": "frankenbolt/onestream.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "One floor, two listeners",
+      "blurb": "Knock words on a floor that already carries a beat. See how the ball tells yours from the beat with nobody cutting them out.",
+      "card": "style/cards/frankenbolt-onestream.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "parts.js",
+    "live.js",
+    "listening.js",
+    "onestream.js",
+    "floor.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "One floor, two listeners · Frankenbolt",
+    "p": "Frankenbolt · simulated",
+    "h1": "One floor, two listeners",
+    "p-2": "Somebody knocks a steady beat on the floor. You knock words on the same floor. The ball has one ear. Nobody tells it which knocks are yours.",
+    "label": "Say",
+    "button": "stop",
+    "button-2": "here",
+    "button-3": "again",
+    "button-4": "me",
+    "label-2": "Beat",
+    "button-5": "1.6 s",
+    "button-6": "2.4 s",
+    "button-7": "none",
+    "label-3": "Ear",
+    "option": "Forecast the beat, then wait for silence",
+    "option-2": "The same, with a graded gain for the word's knocks",
+    "option-3": "A graded gain for everything",
+    "option-4": "Forecast the beat, short silence",
+    "option-5": "Any four of five knocks",
+    "option-6": "Wait for silence, no forecast",
+    "option-7": "Somebody cuts the words out",
+    "label-4": "Speed",
+    "button-8": "real time",
+    "button-9": "fast",
+    "button-10": "Pause",
+    "p-3": "Say stop, then here.",
+    "p-4": "Start with the first ear. Say",
+    "summary": "How to read the board",
+    "p-5": "Time runs left to right and the right edge is now. The top row is the floor. Plain knots are the beat, warm ones are your words. The colour is for you: the ball hears only knocks. Green bands are the moments where the ring expects a beat knock. The second row is what the word ear is left with after it ignores those moments.",
+    "p-6": "A word counts when at least four of its five knocks are there and nothing else is heard for 1.3 s before and after. That silence is the frame. On the raw floor it never comes, because the beat knocks inside every word. With the beat forecast away it does.",
+    "p-7": "Below are the ring that keeps the beat and the ball. Stop cuts the pushes, here restores them. Again and me only show their names.",
+    "summary-2": "What it costs",
+    "p-8": "The ball pays for sharing the floor with silence, not with wrong commands. It goes deaf for about six seconds after the beat changes, while the ring still expects the old beat. If the forecast were perfect it would obey 75.7%.",
+    "p-9": "Turning the beat knocks down instead of off fails: each keeps a little weight, and two or three of them inside the silence break it. Weighing only the word's own knocks, and keeping the silence by a plain on-off rule, helps by five points.",
+    "p-10": "Two earlier designs failed first. Letting an ignored moment stand in for a knock gave 27% wrong commands. A short silence let \"stop, pause, stop\" be heard as \"again\"."
+  }
+}

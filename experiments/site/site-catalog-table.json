@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "site-catalog-table",
+  "routes": [
+    {
+      "path": "catalog/table.html",
+      "rank": "sub",
+      "parent": "catalog/",
+      "title": "The periodic table (history)"
+    }
+  ],
+  "scripts": [
+    "../style/site.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "A periodic table of volumes (history) · creepy crawlers",
+    "h1": "A periodic table of volumes",
+    "p": "Every unit this project has trained, as a tile: what it does, how many numbers it has, how it was taught and how sure we are. Below the table, the known",
+    "p-2": "Status is honest: some tiles are hatched or struck through, because they half-worked or failed. Dashed tiles are gaps, units we know are missing, with the properties we expect them to have.",
+    "p-3": "The small number top right is the unit's size (how many learned numbers); top left is its place in the table. Pick an axis to see which units share one rule along it. That's the table's real \"period\": a unit transfers along the axis it's shared along.",
+    "p-4": "Click a tile to see its job, its interface, how it was taught, and the evidence.",
+    "h2": "What happens when units meet",
+    "p-5": "Read each diagram left to right. Units come in, meet at an operation (the circle), and something comes out.",
+    "h2-2": "Rules every reaction has respected so far"
+  }
+}

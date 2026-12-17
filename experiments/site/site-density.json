@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "site-density",
+  "routes": [
+    {
+      "path": "density/",
+      "level": "volume",
+      "rank": "card",
+      "title": "Parts as fields",
+      "blurb": "Why parts broke when thinned out, and how smooth fields of points fixed it.",
+      "card": "style/cards/density.svg",
+      "question": "Why did parts fail when thinned, and what fixed it?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "density_parts.js",
+    "../style/hyper-slice.js",
+    "engine.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "aim": "0",
+    "dens": "1"
+  },
+  "fields": {
+    "title": "Density: parts as fields · creepy crawlers",
+    "h1": "Density · steer two arrow adders",
+    "p": "A trained part should keep working when its volume holds fewer or more points. Ours worked at 2× and 3× but failed at ½×.\n  Controls found two geometric reasons, and both have geometric fixes. Below, the same trained arrow adder runs live at any density:\n  the shelf part (16 fixed neurons, thinned by deleting some) against the new field part (a smooth field, sampled afresh).",
+    "p-2": "Drag either dial on the right, or turn the slider. Both inputs point where you aim. Hold still, then reverse. Watch the rings around the middle points grow and fade.",
+    "button": "Reverse",
+    "button-2": "Free arrows",
+    "label": "Trained seed",
+    "option": "1",
+    "option-2": "2",
+    "option-3": "3",
+    "button-3": "New cloud",
+    "button-4": "Pause",
+    "p-3": "Dent shows the mean absolute shift in resting shape as a fraction of its limit. Each sampled point in the middle ring has its own elastic bend and lasting dent. New cloud clears both.",
+    "p-4": "Error = RMS distance between the part's arrow and the true a + b (one tick late), over the last 300 ticks. The\n        adders are the fly's: shelf",
+    "p-5": "Each tick advances the material by 20 ms. The school measurements below use the original frozen parts. Try a nap in the",
+    "h2": "Two causes, found with controls",
+    "p-6": "2× and 3× copy each of a part's 16 points; ½× kept a random 8 of them. That asymmetry is the whole story. Thirteen ways of sampling a\ncloud (",
+    "p-7": "That's why no single gain could fix ½× (the sleep-probe thread): you can't scale back a neuron that isn't there.",
+    "h2-2": "The fix: even rings and field parts",
+    "p-8": "Fresh tests, 3 new clouds per density, all jittered; old parts get the even port rings too, so the comparison is only about the part:",
+    "h3": "What works and what doesn't",
+    "h3-2": "In a creature: the fruit fly",
+    "p-9": "The fruit fly flies on five copies of the arrow adder. With perfect eyes (so only the adders change density), fruit eaten per 20 s,\n3 seeds",
+    "p-10": "4 worlds each:",
+    "p-11": "At half density the field fly eats about as much as at full density. At 1",
+    "p-12": "it is level with the shelf (a little lower in 2 of 3 seeds).\nThe eye is a different kind of volume and still has its own",
+    "p-13": "problem; that's next.",
+    "h3-3": "In a creature: the critters bug, module by module (12 December)",
+    "p-14": "The critters toy's three library bugs (A, C with 4 segments, B with 8), with one module at a time moved off 1",
+    "p-15": "and the rest exact.\nFood per 60 s day, mean of 10 fresh worlds, one fresh cloud per world (",
+    "p-16": "Every module off 1",
+    "p-17": "at once: 0.0",
+    "p-18": "0.1 food at every density. Even a 1",
+    "p-19": "cloud (jitter 0.05, no density change) kills the bugs\n(0.1 / 1.5 / 0.0): the toy bugs were exact-1",
+    "p-20": "boards.",
+    "h2-3": "The whole shelf, 12 December",
+    "p-21": "Between 9 and 12 December many parts were added and density results stopped reaching the datasheets. This audit gives every shelf part and every reference part a verdict. I reran every 16-point shelf part on three fresh clouds with the even port rings.",
+    "p-22": "Generated from",
+    "h2-4": "Run it"
+  }
+}

@@ -3,10 +3,44 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from shutil import copytree, copy2
+from shutil import copytree, copy2, ignore_patterns
 
 from mendel.experiment import ROOT, validate, load
-from pandora.ship import deliver, seed, ship
+from pandora.ship import deliver, seed, ship, write_pages
+
+
+class Site(unittest.TestCase):
+    def test_embedded_data(self):
+        from argiope.site import express
+        key = "site-volume-colonies"
+        g = load(ROOT/f"experiments/site/{key}.json")
+        layout = (ROOT/f"argiope/instruments/{key}.tpl").read_text(encoding="utf8")
+        g["measurements"]["locus"] = "[1,2,3]"
+        self.assertIn("const locus=[1,2,3]", express(g, "volume/colonies.html", layout))
+        for value in ('"</ScRiPt><script>"', '[1];alert(1)'):
+            g["measurements"]["locus"] = value
+            with self.assertRaises(ValueError):
+                express(g, "volume/colonies.html", layout)
+
+    def test_entire_site_from_sources(self):
+        from unittest.mock import patch
+        from mendel.page import target
+        read = Path.read_text
+
+        def source_only(path, *args, **kwargs):
+            if path.is_relative_to(ROOT/"docs"):
+                self.assertNotEqual(path.suffix, ".html")
+                self.assertNotIn(path.name, {"pages.json", "pages.js", "catalog.json"})
+            return read(path, *args, **kwargs)
+
+        with patch.object(Path, "read_text", source_only):
+            files = deliver()
+        routes = [p["path"] for p in json.loads(files["pages.json"])["pages"]]
+        self.assertEqual(len(routes), len(set(routes)))
+        self.assertEqual({target(p) for p in routes}, {p for p in files if p.endswith(".html")})
+        for alias in ("catalog/frankenstein/", "sphero/"):
+            self.assertIn(alias, routes)
+            self.assertIn(alias+"index.html", routes)
 
 
 class Delivery(unittest.TestCase):
@@ -15,10 +49,22 @@ class Delivery(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
         for folder in ("experiments", "argiope"):
-            copytree(ROOT/folder, self.root/folder)
+            copytree(ROOT/folder, self.root/folder, ignore=ignore_patterns("instruments","site","__pycache__"))
+        config = load(ROOT/"argiope/site.json")
+        config["instruments"] = {"site-index":"index.html", "site-volume-smooth":"volume/smooth.html"}
+        config["order"] = ["", "volume/smooth.html", *[row["path"] for row in config["native"]]]
+        (self.root/"argiope/site.json").write_text(json.dumps(config))
         for folder in ("docs/style/cards","docs/argiope"):
-            copytree(ROOT/folder, self.root/folder)
+            copytree(ROOT/folder, self.root/folder, ignore=ignore_patterns("instruments","site","__pycache__"))
+        config = load(ROOT/"argiope/site.json")
+        config["instruments"] = {"site-index":"index.html", "site-volume-smooth":"volume/smooth.html"}
+        config["order"] = ["", "volume/smooth.html", *[row["path"] for row in config["native"]]]
+        (self.root/"argiope/site.json").write_text(json.dumps(config))
         sources = {"docs/pages.json","docs/frankenbolt/heading-data.js","docs/frankenbolt/heading-law.js"}
+        sources.update(["docs/style/hero.js","docs/style/site.js","docs/style/pyro.js",
+                        "docs/style/pin.js","docs/volume/smooth-program.js"])
+        for key in config["instruments"]:
+            sources.update([f"experiments/site/{key}.json",f"argiope/instruments/{key}.tpl"])
         for path in (self.root/"experiments").glob("*.json"):
             sources.update(load(path)["sources"])
         for src in sources:
@@ -27,6 +73,44 @@ class Delivery(unittest.TestCase):
             copy2(ROOT/src, target)
         self.genome = self.root/"experiments/slow-link.json"
         self.g = load(self.genome)
+
+    def test_clean_build_and_intervention(self):
+        (self.root/"docs/pages.json").unlink()
+        genome = self.root/"experiments/site/site-volume-smooth.json"
+        g = load(genome)
+        g["initial"]["gain"] = "94"
+        g["fields"]["h1"] = "<script>unsafe()</script>"
+        genome.write_text(json.dumps(g))
+        ship(root=self.root)
+        page = self.root/"docs/volume/smooth.html"
+        html = page.read_text(encoding="utf8")
+        self.assertIn('value="94" id="gain"', html)
+        self.assertIn('&lt;script&gt;unsafe()', html)
+        self.assertTrue((self.root/"docs/index.html").exists())
+        page.write_text("uncommitted author edits")
+        with self.assertRaisesRegex(ValueError,"unshipped edits"):
+            ship(root=self.root)
+
+    def test_reject_invalid_instrument(self):
+        path = self.root/"experiments/site/site-volume-smooth.json"
+        for field in ("routes", "initial", "scripts", "fields"):
+            g = load(path)
+            g[field] = {"routes":[{"path":"../escape.html"}], "initial":{"gain":"0 onclick=x"},
+                        "scripts":[], "fields":{}}[field]
+            path.write_text(json.dumps(g))
+            with self.assertRaises(ValueError):
+                deliver(self.root)
+            copy2(ROOT/path.relative_to(self.root), path)
+
+    def test_experiment_writer(self):
+        path = "volume/smooth.html"
+        html = (ROOT/"docs"/path).read_text(encoding="utf8").replace("When a line remembers", "A new run")
+        write_pages({path: html}, root=self.root)
+        g = load(self.root/"experiments/site/site-volume-smooth.json")
+        self.assertEqual(g["fields"]["h1"], "A new run")
+        self.assertEqual(html, (self.root/"docs"/path).read_text(encoding="utf8"))
+        with self.assertRaises(ValueError):
+            write_pages({"../escape.html": html}, root=self.root)
 
     def test_bad_inputs(self):
         for bad in (dict(version=2),dict(id="../test"),dict(instrument="script"),

@@ -3,7 +3,7 @@
 Served from this `docs/` folder: Settings → Pages → Deploy from a branch → `main` / `/docs`.
 
 - **Start with [style/SITE.md](style/SITE.md)**: the one guide for how a page looks, reads and stays healthy (levels, voice, shared shell, templates, registry, CI check).
-- `index.html`: the landing page. A living drawing of the idea (`style/hero.js`), then one button per page in five levels (creatures, parts, inside a volume, method, side paths). The buttons are generated from `pages.json` by `python tools/site.py build`; edit the registry, not the cards.
+- `index.html`: the landing page. A living drawing of the idea (`style/hero.js`), then one button per page in five levels (creatures, parts, inside a volume, method, side paths). The buttons are generated from `pages.json` by `python tools/site.py build`; edit the [page genomes](../argiope/README.md) and run `python -m pandora ship build` from the repository root.
 - `pages.json`: the registry of every page (level, rank, blurb, schematic in `style/cards/`). `style/pages.js` is generated from it for the top bar.
 - `method/index.html`: the method, briefly (moved off the landing page 2026-12-08).
 - `timeline/index.html` shows seven interactive Journal illustrations. Edit stops in `timeline/cave.js` and drawings in `timeline/paint.js`.

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "site-frankenbolt-whole",
+  "routes": [
+    {
+      "path": "frankenbolt/whole.html",
+      "level": "creatures",
+      "rank": "feature",
+      "title": "Can it hear over itself?",
+      "blurb": "Its own push is seven times louder than a knock. Change how Frankenbolt listens, change the beat, then knock Stop and Here.",
+      "card": "style/cards/frankenbolt-whole.svg",
+      "question": "Can a ball hear the floor over its own pushes?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../bolt/tapear.js",
+    "../bolt/tapear-weights.js",
+    "rollear-weights.js",
+    "listening.js",
+    "parts.js",
+    "live.js",
+    "onestream.js",
+    "whole.js",
+    "wholeview.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "self": "2"
+  },
+  "fields": {
+    "title": "Can it hear over itself? · Frankenbolt",
+    "p": "Creature · simulated",
+    "h1": "Can it hear over itself?",
+    "p-2": "Someone knocks on the floor in a steady beat. Frankenbolt feels the knocks through its body and pushes itself along in time. But every push shakes the same body, about seven times harder than a knock. Change how it listens and see whether it can still notice when the beat changes.",
+    "label": "Listening",
+    "button": "Plain",
+    "button-2": "Shut the ear",
+    "button-3": "Remember the push",
+    "button-4": "Listen, then push",
+    "button-5": "Across the push",
+    "button-6": "Numb body",
+    "label-2": "Beat",
+    "button-7": "8 → 12 → 8",
+    "button-8": "8",
+    "button-9": "12",
+    "button-10": "16",
+    "label-3": "Say",
+    "button-11": "Stop",
+    "button-12": "Here",
+    "label-4": "Sensor",
+    "button-13": "Sharp",
+    "button-14": "Middling",
+    "button-15": "Slow",
+    "label-5": "Own shake",
+    "button-16": "Pause",
+    "button-17": "Step",
+    "button-18": "New floor",
+    "button-19": "slow",
+    "button-20": "normal",
+    "button-21": "fast",
+    "p-3": "Start with",
+    "summary": "How it works, and what failed",
+    "p-4": "The ring is the growing clock of",
+    "p-5": "Rows on the board, top to bottom: knocks on the floor; what the body felt (pale) and what the ear was given (dark); what the ear said, with hatching where the ear was shut; the pushes.",
+    "p-6": "Why each piece alone fails. Shutting the ear also shuts out the knock that lands with the push, the one that says \"you are right\". Subtracting a remembered push cancels the long tail but not the two sharp edges, because the push is so much louder than a knock that the memory would have to be right to one part in a hundred. Pushing softly is still far louder than a knock. And after a push the ear stays dull for about three ticks.",
+    "p-7": "Across the push came from a second study (",
+    "p-8": "With the slow sensor nothing follows the change, numb or not: the ear hears only about half the knocks. Numbers and replay:"
+  }
+}

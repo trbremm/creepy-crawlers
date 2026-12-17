@@ -16,9 +16,11 @@ def build():
     template = (HOME/"viewer.html.in").read_text(encoding="utf-8")
     page = template.replace("/*DATA*/", json.dumps(d).replace("</", "<\\/"))
     docs = HOME.parents[1] / "docs"
-    target = docs / "hive"
-    target.mkdir(exist_ok=True)
-    (target/"index.html").write_text(page, encoding="utf-8")
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from pandora.ship import refresh_data
+    refresh_data("hive/index.html", {"messages": json.dumps(d)})
     pin = (docs/"style/pin.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
     local = page.replace('href="../"', 'href="../../docs/index.html"').replace(
         '<script src="../style/pin.js" data-pin="#answer"></script>',

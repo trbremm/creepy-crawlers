@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "site-energy-rings",
+  "routes": [
+    {
+      "path": "energy/rings.html",
+      "rank": "sub",
+      "parent": "energy/",
+      "title": "Rings within grids · Creepy Crawlers"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "rings.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "a": "8",
+    "b": "14",
+    "d": ".65",
+    "f": "24"
+  },
+  "fields": {
+    "title": "Rings within grids · Creepy Crawlers",
+    "h1": "Rings within grids",
+    "h2": "Which pattern bends the other?",
+    "p": "Drag the centre. Two concentric gratings have slightly different pitches. Two square grids have slightly different angles.",
+    "button": "Overlay",
+    "button-2": "Rings bend grid",
+    "button-3": "Grid bends rings",
+    "label": "Grid twist",
+    "label-2": "Ring spacing mismatch",
+    "label-3": "Bend",
+    "label-4": "Fine lines",
+    "button-4": "Hold for 12 ticks",
+    "button-5": "Centre and reset",
+    "h2-2": "Try a tiny shift",
+    "p-2": "Set bend to zero. Swap the patterns. Now raise bend slowly. One beat pattern shifts the sampling position of the other along the horizontal axis. The first pair stays fixed.",
+    "p-3": "The broad bands come from the phase differences of each pair. Fine lines reveal the underlying gratings. The meter compares the two nested fields before shading, on a scale from zero to one. This is a geometric experiment in two dimensions."
+  }
+}

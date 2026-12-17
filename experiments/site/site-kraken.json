@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "site-kraken",
+  "routes": [
+    {
+      "path": "kraken/",
+      "level": "creatures",
+      "rank": "card",
+      "title": "The kraken",
+      "blurb": "Pull a tentacle and watch how quickly each lobe learns from surprise.",
+      "card": "style/cards/kraken.svg",
+      "question": "What happens when all eight tentacles share a moving body?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js",
+    "play.js"
+  ],
+  "initial": {
+    "hunger": "45",
+    "energy": "86",
+    "curiosity": "55"
+  },
+  "fields": {
+    "title": "The kraken · Creepy crawlers",
+    "p": "Creature · simulated water · experimental brain",
+    "h1": "The kraken",
+    "p-2": "At birth the jet is off. Each arm pushes against the water as it sweeps sideways. Watch the small ring marking the centre of mass. Eight",
+    "button": "Pull",
+    "button-2": "Drop food",
+    "button-3": "Cast shadow",
+    "label": "Swimming",
+    "option": "Arms only",
+    "option-2": "Arms without paddles",
+    "option-3": "Original jet",
+    "p-3": "Loading the arms…",
+    "button-4": "Pause",
+    "button-5": "Slow motion",
+    "button-6": "Rebirth",
+    "label-2": "Hunger",
+    "label-3": "Energy left",
+    "label-4": "Base curiosity",
+    "label-5": "Brain at rebirth",
+    "option-4": "Curiosity gland",
+    "option-5": "Reward with satisfaction",
+    "option-6": "Swim reward",
+    "option-7": "Original",
+    "option-8": "Learn a forecast",
+    "option-9": "Forecast with glands",
+    "p-4": "In",
+    "label-6": "Swim reward",
+    "label-7": "Satisfaction",
+    "label-8": "Next dose",
+    "p-5": "As rewards accumulate, less of each signal reaches the connections. Bypass the gland during a strong stroke to see the dose rise. Sensitivity recovers as reward fades. In",
+    "p-6": "The gland compares two half-second moves of the whole body. Continued travel in a similar direction releases a signal that changes recently active connections. Returning to water visited in the last five seconds reduces the reward. Dragging or using the jet clears it. Blocking stops new reward updates and keeps earlier changes.",
+    "p-7": "Pull a tip, then let go. Every cell learns the next sensation from its own history and the nearby lobes. Compare the next 20 ms of joint movement across all 64 hinges.",
+    "p-8": "Pull a tip and watch its lobe. Each bar shows the learning rate for the next update. A fast signal tracks recent surprise. A slower one tracks what has become usual. Both spread to adjacent lobes.",
+    "p-9": "Lower error wins. Hold repeats the last angle. Straight ahead repeats its last change. Scores cover the last second. Rebirth clears all practice.",
+    "p-10": "The small circles mark suckers. Dark ones are active. A meal counts when food reaches the mouth at the centre of the crown.",
+    "p-11": "Changing the swimming mode starts a fresh body. Both arm modes have more flexible joints. Switch off the paddles to remove the extra sideways water resistance. The original jet restores the old joints and funnel. Select Original under Brain to reproduce the earlier swimmer. The trail follows the whole animal, including the arms.",
+    "p-12": "In",
+    "summary": "Earlier swims with the jet",
+    "p-13": "The same",
+    "summary-2": "What drives the arms?",
+    "p-14": "Eight connected groups of 32 cells send torque, suction and jet signals. Only the original jet setting connects the funnel to the body. Each cell remembers a running estimate of its input. The optional forecasting brain also learns a correction for the next change. Curiosity changes how strongly a surprise affects the cell. The wiring comes from a colony grown for a different task. We supplied the senses, local learning rule and motor connections.",
+    "p-15": "The arms move in a plane. They can cross each other. Food collides with the capsules and suction works through contact. Water drag is simplified. Food far outside the view returns around the swimmer."
+  }
+}

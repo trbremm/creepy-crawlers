@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "site-autobrain",
+  "routes": [
+    {
+      "path": "autobrain/",
+      "level": "method",
+      "rank": "card",
+      "title": "A brain from a body",
+      "blurb": "Give a program a body's senses, actions and needs; it wires a brain from the project's lessons. The fish's matches the hand design line for line.",
+      "card": "style/cards/autobrain.svg",
+      "question": "Can the compiler design a brain from senses and actions?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "A brain from a body · Creepy crawlers",
+    "p": "Method · research",
+    "h1": "A brain from a body",
+    "p-2": "Tell a program what a fish can sense, what it can move and what it needs. It writes the wiring by itself, using only rules the project has learned. Its brain for the fish matches the hand-made one line for line. Switch a rule off to see what goes wrong without it.",
+    "label": "Parts must fit",
+    "button": "on",
+    "button-2": "off",
+    "label-2": "Range adapters",
+    "button-3": "on",
+    "button-4": "off",
+    "label-3": "Fewest hand parts",
+    "button-5": "on",
+    "button-6": "off",
+    "label-4": "Parts from",
+    "button-7": "what compiles today",
+    "button-8": "best on the shelf",
+    "p-3": "Each switch is one lesson turned into a rule.",
+    "summary": "How it works, and the numbers",
+    "p-4": "The program (",
+    "p-5": "Rules and their evidence:"
+  }
+}

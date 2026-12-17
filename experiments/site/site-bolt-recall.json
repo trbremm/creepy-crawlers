@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "site-bolt-recall",
+  "routes": [
+    {
+      "path": "bolt/recall.html",
+      "rank": "sub",
+      "parent": "bolt/",
+      "title": "Memory arena"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "recall/atlas-data.js",
+    "motor-volume.js",
+    "motor-volume-weights.js",
+    "recall/view.js"
+  ],
+  "initial": {
+    "time": "0"
+  },
+  "fields": {
+    "title": "BOLT · Memory arena",
+    "h1": "Memory arena",
+    "p": "Watch a curved tree recall two experiences of grip. Swap what the branches remember and see how the same cue changes BOLT’s motor command.",
+    "h2": "Curved fork",
+    "label": "Trial",
+    "option": "Cue switch",
+    "option-2": "silence",
+    "option-3": "Rolling · lose grip",
+    "option-4": "Rolling · regain grip",
+    "option-5": "Build a cue sequence",
+    "button": "Firm cue",
+    "button-2": "Slick cue",
+    "button-3": "Silence",
+    "button-4": "Clear sequence",
+    "button-5": "Play",
+    "button-6": "Step",
+    "label-2": "Recall",
+    "option-6": "Learned · with memory",
+    "option-7": "Learned · current cue only",
+    "label-3": "Seed",
+    "option-8": "11",
+    "option-9": "29",
+    "option-10": "47",
+    "button-7": "Swap outcomes here",
+    "summary": "How to read this toy",
+    "p-2": "The percentages are each branch’s share of the received activity. The two stored outcomes say how much continued drive helped compared with coasting. Their signed contributions and a fixed forward beacon form the arena goal. The motor receives only that goal and a fixed pose.",
+    "p-3": "The cue-switch trial uses held-out school inputs. Rolling trials replay accelerometer packets from the twin; their floor labels are shown for scoring. The motor display is a replay at a fixed forward speed of 0.18 m/s. Moving the robot would change its next cue in a closed-loop trial.",
+    "p-4": "Swapping exchanges the outcomes from the selected tick onward. The cue, recall activity, and earlier motor state stay paired. Build a cue sequence to send the same missing input after different histories.",
+    "summary-2": "Aster’s lab · Which shape fits a question?",
+    "p-5": "Separate twin experiment. At nine seconds we froze 107 seams in each of eight worlds. Try changing what a seam predicts, then change which route it reads. Each comparison uses the same later sensations.",
+    "label-4": "Question",
+    "option-11": "How will motion change?",
+    "option-12": "Will a returning memory help?",
+    "option-13": "How large is its effect?",
+    "label-5": "Route",
+    "option-14": "Local choice",
+    "option-15": "One step only",
+    "option-16": "12 independent maps",
+    "option-17": "Another question’s choice",
+    "option-18": "Another seam’s choice",
+    "option-19": "Running mean",
+    "option-20": "Earlier mixed reader"
+  }
+}

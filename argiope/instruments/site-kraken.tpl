@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@AG:fields:title@@</title>
+<style>
+#stage{width:100%;display:block;touch-action:none;cursor:grab;border-radius:8px}
+#stage:active{cursor:grabbing}
+#stats{font-variant-numeric:tabular-nums;line-height:1.75}
+#play label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#play input{min-width:0;width:52%;accent-color:#87502f}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+<p class="cc-kicker">@@AG:fields:p@@</p>
+<h1 class="cc-title">@@AG:fields:h1@@</h1>
+<p class="cc-lede">@@AG:fields:p-2@@ <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
+<div class="cc-toy">
+<div class="cc-stage"><canvas id="stage" width="900" height="740" aria-label="Eight jointed tentacles on a floating mantle. Drag an arm to pull it."></canvas></div>
+<div class="cc-side" id="play">
+<div class="cc-controls">
+<div class="cc-row" id="tools">
+<button type="button" class="cc-btn on" data-tool="pull">@@AG:fields:button@@</button>
+<button type="button" class="cc-btn" data-tool="food">@@AG:fields:button-2@@</button>
+<button type="button" class="cc-btn" data-tool="shadow">@@AG:fields:button-3@@</button>
+</div>
+<label>@@AG:fields:label@@ <select class="cc-btn" id="drive">
+<option value="arms">@@AG:fields:option@@</option>
+<option value="off">@@AG:fields:option-2@@</option>
+<option value="jet">@@AG:fields:option-3@@</option>
+</select></label>
+<p id="travel"></p>
+<p id="hint">@@AG:fields:p-3@@</p>
+<div class="cc-row">
+<button type="button" class="cc-btn" id="pause">@@AG:fields:button-4@@</button>
+<button type="button" class="cc-btn" id="slow">@@AG:fields:button-5@@</button>
+<button type="button" class="cc-btn" id="reset">@@AG:fields:button-6@@</button>
+</div>
+<label>@@AG:fields:label-2@@ <input id="hunger" type="range" min="0" max="100" value="@@AG:initial:hunger@@"></label>
+<label>@@AG:fields:label-3@@ <input id="energy" type="range" min="0" max="100" value="@@AG:initial:energy@@"></label>
+<label>@@AG:fields:label-4@@ <input id="curiosity" type="range" min="0" max="100" value="@@AG:initial:curiosity@@"></label>
+</div>
+<div class="cc-row"><label for="brain">@@AG:fields:label-5@@</label>
+<select id="brain" class="cc-btn"><option value="curious">@@AG:fields:option-4@@</option><option value="satisfaction">@@AG:fields:option-5@@</option><option value="reward">@@AG:fields:option-6@@</option><option value="original">@@AG:fields:option-7@@</option><option value="forecast">@@AG:fields:option-8@@</option><option value="glands">@@AG:fields:option-9@@</option></select></div>
+<div id="interest" hidden>
+<p><b>What is getting easier to predict?</b> Each arm compares its forecast with repeating the last sensation. When that advantage grows, the lobe becomes more sensitive to surprise.</p>
+<canvas id="curves" width="600" height="196" style="width:100%;height:auto" aria-label="Curiosity levels in the eight arm lobes"></canvas>
+<label><input type="checkbox" id="noInterest"> Disconnect curiosity gland</label>
+<p id="focus"></p>
+<p>@@AG:fields:p-4@@ <a href="../journal/index.html#kraken-curiosity">nine trials</a> the gland changed motion but did not increase average travel. <a href="phase.html#lag">Test Cajal with two signals</a>.</p>
+</div>
+<div id="swimOrgan" hidden>
+<label>@@AG:fields:label-6@@ <meter id="rewardLevel" min="0" max="1" value="0"></meter></label>
+<div id="adaptation" hidden>
+<label>@@AG:fields:label-7@@ <meter id="slowLevel" min="0" max="1" value="0"></meter></label>
+<label>@@AG:fields:label-8@@ <meter id="doseLevel" min="0" max="1" value="0"></meter></label>
+<p id="doseReadout"></p>
+<label><input type="checkbox" id="bypass"> Bypass satisfaction</label>
+<p>@@AG:fields:p-5@@ <a href="../journal/index.html#kraken-satisfaction">nine swims</a> this left more connections below their limits without improving average travel.</p>
+</div>
+<p id="rewardReadout"></p>
+<label><input type="checkbox" id="blockReward"> Block reward receptors</label>
+<p>@@AG:fields:p-6@@</p>
+</div>
+<div id="school" hidden>
+<p>@@AG:fields:p-7@@</p>
+<div id="regulation" hidden>
+<p>@@AG:fields:p-8@@</p>
+<canvas id="fluids" width="600" height="232" style="width:100%;height:auto" aria-label="Learning rate relative to the original rate for lobes one to eight"></canvas>
+<p id="chemistry"></p>
+<label><input type="checkbox" id="clamp"> Hold forecast learning at 1x</label>
+</div>
+<p id="accuracy"></p>
+<label><input type="checkbox" id="freeze"> Freeze learning</label>
+<label><input type="checkbox" id="mute"> Disconnect forecasts from motion</label>
+<p>@@AG:fields:p-9@@</p>
+</div>
+<p id="stats" aria-live="off"></p>
+<p>@@AG:fields:p-10@@</p>
+<div class="cc-note">The brain gets light, touch, joint motion and internal needs. It can feel strain and a passing shadow. Whether it learns to protect itself, save energy or find food is still open.</div>
+<p>@@AG:fields:p-11@@</p>
+<p><a href="../journal/index.html#kraken-reward">The first reward trials</a> mostly changed the first few strokes. Try blocking the receptors before the first second, then compare with a fresh swim.</p>
+<p>@@AG:fields:p-12@@ <a href="../journal/index.html#kraken-paddles">our empty-water test</a>, the body could swim with a travelling wave. His own strokes still mostly rock him in place.</p>
+<details><summary>@@AG:fields:summary@@</summary>
+<p><b>Watch the pulse.</b> Leave the arms alone after rebirth. Around the third second, the suckers darken and the jet flashes about twice a second. In <a href="../journal/index.html#kraken-pulse">one swim</a>, changing how strongly the brain felt a turn changed the tempo.</p>
+<p><b>What moves him forward?</b> In <a href="../journal/index.html#kraken-stroke">an empty-water replay</a>, keeping the jet commands and letting the arms go limp still carried the mouth over 99% as far. A <a href="../journal/index.html#kraken-effort">quiet jet</a> can hide a strong beat inside. In an isolated replay, <a href="../journal/index.html#kraken-touch">one extra touch</a> kept that beat going with <a href="../journal/index.html#kraken-lateral">help from neighbouring lobes</a>. The same timing <a href="../journal/index.html#kraken-window">did little on later beats</a>. After an interruption, <a href="../journal/index.html#kraken-return">one brief tap</a> restored the recorded pulse.</p>
+<p>@@AG:fields:p-13@@ <a href="../journal/index.html#kraken-nudge">sideways nudge</a> changed the jet more halfway through a beat than at its start.</p>
+</details>
+<details><summary>@@AG:fields:summary-2@@</summary>
+<p>@@AG:fields:p-14@@</p>
+<p>@@AG:fields:p-15@@</p>
+<p><a href="https://github.com/trbremm/creepy-crawlers/blob/codex/kraken-moving-arms/kraken/results/space-time.mp4">Watch all 256 cells during a free swim</a>. At eight seconds, watch two signals meet in cell 25.</p>
+<p><a href="phase.html#watch">Watch Cajal choose among 256 cells</a> during a free swim.</p>
+<p><a href="phase.html#river">Which arm started the ripple?</a> Watch two information rivers meet, then <a href="phase.html#cajal">see Cajal trace their source</a>.</p>
+<p><a href="phase.html">Shift one lobe’s rhythm</a> in the recorded experiment.</p>
+<p><a href="lab.html">Try the earlier kraken</a> with its scripted hunt and elbow.</p>
+</details>
+</div></div></main>
+<script src="../style/pyro.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+<script type="module" src="play.js"></script>
+</body></html>

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "site-tentacle-contact-integration",
+  "routes": [
+    {
+      "path": "tentacle/contact-integration.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Live contact integration",
+      "blurb": "Compare buffered reflexes in feeding and replay contact moving between hinges.",
+      "card": "style/cards/contact-integration.svg"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "contact_integration_view.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Live contact integration · creepy crawlers",
+    "h1": "Live contact integration",
+    "label": "Trial",
+    "option": "Feeding game",
+    "option-2": "Contact fixture",
+    "label-2": "World",
+    "option-3": "11",
+    "option-4": "29",
+    "option-5": "47",
+    "label-3": "Touch",
+    "option-6": "Native",
+    "option-7": "With gaps",
+    "label-4": "Contact",
+    "option-8": "Gap and release",
+    "option-9": "Sliding sphere",
+    "option-10": "Separated taps",
+    "option-11": "Adjacent taps",
+    "option-12": "Opposite taps",
+    "p": "Loading recorded trials…",
+    "p-2": "Four versions of the same frozen reflex drove the feeding arms. The game used matched prey and perturbations. The second condition masked short spans of touch input. The reflex only saw the remaining touch signal and the estimated joint load.",
+    "p-3": "Raw touch delivered 13 objects with normal touch and 10 with masked gaps, out of 24 offered per condition. Touch-confirmed load cut arm contact from 6.22 to 4.72 seconds with normal touch and from 9.44 to 5.66 seconds with gaps. It delivered four and seven objects, respectively. All figures pool three matched worlds.",
+    "p-4": "The bench replay uses matched MuJoCo traces and leaves fixture motion unchanged. The gap-and-release trial plots the sensory charge for each rule. The other fixtures plot the middle hinge's charge and mark its first command.",
+    "p-5": "The falling-load rule bridged both masked ticks and cleared the sensory charge at release in all six fixtures. The motor reflex still emitted four post-release pulses in the replay. Requiring overlapping contact avoided handoff between adjacent same-direction taps and preserved the one-tick gain on four of six slides."
+  }
+}

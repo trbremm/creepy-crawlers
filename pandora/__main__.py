@@ -19,7 +19,7 @@ def parser(commands=None):
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
     ship = sub.add_parser("ship", help="Deliver experiment genomes to Argiope locally")
-    ship.add_argument("mode", choices=["new", "build", "check"], default="build", nargs="?")
+    ship.add_argument("mode", choices=["new", "capture", "build", "check"], default="build", nargs="?")
     ship.add_argument("source", nargs="?")
     ship.add_argument("--title")
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")

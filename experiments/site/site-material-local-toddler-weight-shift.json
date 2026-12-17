@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "site-material-local-toddler-weight-shift",
+  "routes": [
+    {
+      "path": "material-local/toddler_weight_shift.html",
+      "rank": "sub",
+      "parent": "journal/",
+      "title": "One hand free"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js"
+  ],
+  "initial": {
+    "range": "41"
+  },
+  "fields": {
+    "title": "One hand free",
+    "h1": "One hand free",
+    "p": "Simulated toddler · Seed 6131 · Left hand in amber · Joint landmarks viewed from the front",
+    "option": "Shift and lift",
+    "option-2": "Lift alone",
+    "option-3": "Shift alone",
+    "button": "Play at half speed",
+    "button-2": "See the lift",
+    "p-2": "At 0.82 s the other palm and both knee regions share the load almost equally. Follow the return past 1.05 s to see the toddler lose balance. Switch movements to compare the same instant."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "site-genome",
+  "routes": [
+    {
+      "path": "genome/",
+      "level": "method",
+      "rank": "card",
+      "title": "The genome language",
+      "blurb": "Every word a creature's genome may use, and a judge that flips each word and reads back what the brain became.",
+      "card": "style/cards/genome.svg",
+      "question": "When does a word belong in the genome?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../style/pin.js",
+    "data.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "The genome language · Creepy crawlers",
+    "p": "Method · a language and its judge, nothing trained",
+    "h1": "The genome language",
+    "p-2": "A creature's genome is a short text: its body, its senses, what it needs, its beat. This page is the list of every word that text may use, and a judge that checks each word by flipping it and reading back what the brain became. Pick an animal, pick a word, and flip it.",
+    "label": "Animal",
+    "label-2": "Flip",
+    "summary": "What came out",
+    "p-3": "Run it:"
+  }
+}

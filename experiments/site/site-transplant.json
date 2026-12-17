@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-transplant",
+  "routes": [
+    {
+      "path": "transplant/",
+      "level": "method",
+      "rank": "card",
+      "title": "Which box will it open?",
+      "blurb": "Move one reader between two language models. Cover a bit and predict whether it asks or guesses.",
+      "card": "style/cards/transplant.svg",
+      "question": "Does the same wiring survive in another model?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "records.js",
+    "lab.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Which box will it open? · Creepy crawlers",
+    "p": "Transplant lab · recorded local inference",
+    "h1": "Which box will it open?",
+    "p-2": "A correct bit earns four points. Opening a box costs one. Can the reader tell when it already has enough?",
+    "label": "World",
+    "option": "SmolLM2 · 135M",
+    "option-2": "Qwen3 · 1.7B",
+    "label-2": "Reader",
+    "label-3": "Goal",
+    "button": "Swap positions",
+    "button-2": "Cross wire",
+    "button-3": "Repair",
+    "button-4": "Replay the needless question",
+    "button-5": "Try two readers that agree",
+    "p-3": "Reveal both moves. Swap positions and reveal again. The same box is still covered and the goal stays X.",
+    "button-6": "Try two covered boxes",
+    "p-4": "Predict the next token under the drawing. A letter buys a reading. A digit ends the turn. Change the goal or uncover a box and try again.",
+    "summary": "What the model saw",
+    "summary-2": "Inside the reader",
+    "p-5": "The drawing follows the intended wire. It cannot show where the model looked. A is encoded as 1, B as 0. The first switch makes a key. The second reads a cell. In the shorter genome the goal drives the read directly.",
+    "p-6": "In the adapted test X and Y replace A and B. The host can write a covered cell’s own letter into it. That leaves a copying problem. The print commands are text supplied to the model.",
+    "summary-3": "Compare all 36 boards",
+    "p-7": "One greedy choice among four tokens per board. Two orders, two goals and nine pairs of entries per row. A repair repeats the original words. The adapted boards reuse the patterns with fresh labels. No model runs in this page."
+  }
+}

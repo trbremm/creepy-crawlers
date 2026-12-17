@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "site-volume-fringe-life",
+  "routes": [
+    {
+      "path": "volume/fringe-life.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "Life in the fringes",
+      "blurb": "Plant a patch of cells. Their births and deaths bend the moiré bands that choose their neighbours.",
+      "card": "style/cards/volume-fringe-life.svg",
+      "question": "Can cells change their own neighbourhood?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "fringe-life.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "shift": "0",
+    "speed": "5"
+  },
+  "fields": {
+    "title": "Life in the fringes · Creepy Crawlers",
+    "h1": "Life in the fringes",
+    "button": "Pause",
+    "button-2": "Step",
+    "button-3": "Reset",
+    "button-4": "New seed",
+    "p": "Drag through a pale patch to plant cells. Start on a dark dot to erase. Watch the fringe bend where cells appear or disappear.",
+    "label": "Slide the second grating",
+    "label-2": "Generations per second",
+    "h2": "Whose neighbours?",
+    "p-2": "Pause and point to a cell. The rings mark the eight places it reads. In amber the diagonals are close. In blue they reach twice as far. The four straight neighbours stay put.",
+    "p-3": "Three neighbours start a life. Where the first pair of waves agrees more closely than the second, six can too. Two or three keep a cell alive.",
+    "h2-2": "A trace of the past",
+    "p-4": "Two fine square grids almost line up. The broad bands show how well they match. Every birth or death shifts one grid locally. Each trace spreads to the four nearest cells and fades a little each turn.",
+    "p-5": "Try sliding the grating while paused. The dots stay still. Step once to see what the new neighbourhoods do."
+  }
+}

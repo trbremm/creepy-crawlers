@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "site-fly-rhythm",
+  "routes": [
+    {
+      "path": "fly/rhythm.html",
+      "level": "creatures",
+      "rank": "card",
+      "title": "Who gets the next flash?",
+      "blurb": "Two lamps pass a rhythm between them. Can a stranger steal the fly’s attention?",
+      "card": "style/cards/fly-rhythm.svg",
+      "question": "Can a stranger steal the fly’s attention?"
+    }
+  ],
+  "scripts": [
+    "../style/hyper-slice.js",
+    "../style/hyper-places.js",
+    "../style/hyper-bench.js",
+    "../style/site.js",
+    "../style/pyro.js",
+    "fly_parts.js",
+    "fly_calib.js",
+    "adder.js",
+    "rhythm-board.js",
+    "rhythm-world.js",
+    "rhythm-view.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "gap": "65"
+  },
+  "fields": {
+    "title": "Who gets the next flash? · Creepy Crawlers",
+    "h1": "Who gets the next flash?",
+    "p": "A fruit fly follows a short beat and a long one. Let one lamp start the rhythm, then let the other steal it.",
+    "button": "Pause",
+    "button-2": "Fly again",
+    "button-3": "Reset",
+    "button-4": "Lamp A",
+    "button-5": "Lamp B",
+    "button-6": "Take turns",
+    "button-7": "Dark",
+    "label": "Flight speed",
+    "option": "Slow",
+    "option-2": "Gentle",
+    "option-3": "Real time",
+    "h2": "Two lamps, one memory",
+    "p-2": "Choose",
+    "p-3": "The fly keeps one history of flashes. A separate reader points to the latest change in brightness. When the second lamp takes over, it can use the rhythm the first one earned.",
+    "p-4": "Tick",
+    "h2-2": "What is flying?",
+    "p-5": "This is a top view of the",
+    "p-6": "We draw the insect larger than life. The two lights sit at the same height. A pass within 3.5 cm of either one ends the flight, even if the light is out."
+  }
+}

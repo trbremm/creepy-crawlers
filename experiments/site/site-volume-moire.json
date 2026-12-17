@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-volume-moire",
+  "routes": [
+    {
+      "path": "volume/moire.html",
+      "level": "volume",
+      "rank": "card",
+      "title": "The listening tree",
+      "blurb": "Move a firefly among 128 leaves. Two rhythms scan the rim and find it.",
+      "card": "style/cards/volume-moire.svg",
+      "question": "Can two rhythms find a firefly?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/pyro.js",
+    "moire_data.js",
+    "moire.js"
+  ],
+  "initial": {
+    "phase": "0",
+    "drift": "0"
+  },
+  "fields": {
+    "title": "The listening tree · Creepy Crawlers",
+    "h1": "The listening tree",
+    "button": "Play",
+    "button-2": "One tick",
+    "button-3": "Reset",
+    "label": "Cycles per 128 ticks",
+    "option": "16",
+    "option-2": "17 · forward",
+    "option-3": "16",
+    "option-4": "16 · hold",
+    "option-5": "16",
+    "option-6": "15 · reverse",
+    "label-2": "Shift both waves",
+    "label-3": "Shift only the second",
+    "p": "Press Play. Match the frequencies and watch the old signals finish their journey. Now slide both phases together. Try moving just the second one.",
+    "p-2": "Each tick launches a new pair. Dark knots show activity at different depths from different launches. The amber rim remembers recent arrivals.",
+    "summary": "Inside a fork",
+    "p-3": "Two angular waves overlap at two sockets. Power above half opens a socket through a frozen gate. Each hop doubles both phases so a finer part of the same relative phase decides the next fork.",
+    "p-4": "The gate and distance filter come from checkpoint 1. The 25° cone, phase rule, threshold, common clock and frequency controls are designed. The radial drawing spreads out the original hyperbolic tree for legibility. The waves are imposed signals."
+  }
+}

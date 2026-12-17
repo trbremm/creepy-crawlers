@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "site-volume-relations",
+  "routes": [
+    {
+      "path": "volume/relations.html",
+      "level": "volume",
+      "rank": "feature",
+      "title": "The hidden crossing",
+      "blurb": "Two twists bring you home. Can you tell them from a straight path by flipping the signal halfway?",
+      "card": "style/cards/volume-relations.svg",
+      "question": "Can an edit uncover two hidden crossings?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/hyper-slice.js",
+    "../style/hyper-bench.js",
+    "../style/hyper-receiver.js",
+    "../style/pyro.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "The hidden crossing · Creepy Crawlers",
+    "h1": "The hidden crossing",
+    "p": "Two twists bring you home. Can you spot them by changing the signal halfway?",
+    "h2": "Find the twists",
+    "p-2": "Choose",
+    "label": "After",
+    "option": "Leave alone",
+    "option-2": "Flip",
+    "option-3": "Force 0",
+    "option-4": "Force 1",
+    "button": "Two twists",
+    "button-2": "Straight",
+    "p-3": "Now a join sends both tracks to zero. Can a flip survive if you move that join from before the flip to after it?",
+    "button-3": "Zero first",
+    "button-4": "Zero last",
+    "h2-2": "Send a signal",
+    "option-5": "Bit arithmetic",
+    "option-6": "Beetle heading",
+    "option-7": "Truth of a sentence",
+    "button-5": "Send again ↗",
+    "h2-3": "Change a join",
+    "button-6": "Double the path",
+    "button-7": "Undo",
+    "button-8": "Reset",
+    "h2-4": "Grow a family",
+    "p-4": "Doubling copies the letters and puts a fresh cut between the twins. Change just one grandchild. The lower thread shows what the ends can tell you. Its two destinations are enough to join it to another path.",
+    "p-5": "The saved tree includes the intervention. It keeps both children even when their effects cancel.",
+    "button-9": "Save tree ↓"
+  }
+}
