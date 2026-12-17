@@ -294,6 +294,18 @@ pre{font-size:13px;overflow:auto}summary{cursor:pointer}aside{min-width:0}label{
       for (let k = 0; k < n; k++) { const a = hn(seed + k * 3.1) * 6.283, d = r * Math.sqrt(hn(seed + k * 5.3)), x = cx + d * Math.cos(a), y = cy + d * Math.sin(a) * (o.flat ?? 1), rr = r * (0.12 + 0.2 * hn(seed + k * 7.7)), a0 = hn(seed + k) * 6.283;
         g.moveTo(x + rr * Math.cos(a0), y + rr * Math.sin(a0)); g.ellipse(x, y, rr, rr * (0.6 + 0.4 * hn(seed + k * 9)), a0, a0, a0 + 5 + hn(seed + k * 2)); }
       g.stroke(); };
+    // Some toys keep their first kit for life. Resolve style at draw time so
+    // changing it never needs a reset or a new simulation.
+    if (typeof window !== 'undefined') {
+      const original = { ...K };
+      for (const name of ['ball', 'leg', 'tube', 'line', 'curve', 'knot', 'ground']) {
+        K[name] = function (...args) {
+          const view = window.DaVinciView;
+          if (view && view.active) return view.paint(original, name, args);
+          return original[name](...args);
+        };
+      }
+    }
     return K;
   }
 
@@ -1087,6 +1099,7 @@ function batch(n){
   }
   paint();
 }
+globalThis.addEventListener?.('davinci-redraw', () => paint());
 function paint(){
   const s=animal.brain,e=animal.event,b=animal.board;
   const k=e?.trigger??s.rest.indexOf(Math.max(...s.rest));

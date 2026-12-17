@@ -456,6 +456,7 @@ function step(){
  if(a.last.event===1&&!a.done)a.done='report'
  if(a.done)play=false
 }
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
  P.ground(780,460)
  const text=(s,x,y)=>P.label(s,x,y,{size:20,bold:true})

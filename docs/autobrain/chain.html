@@ -78,6 +78,7 @@ function layout(c) {                                       // muscles at the bot
   return pos;
 }
 
+window.addEventListener('davinci-redraw', () => draw());
 function draw() {
   const c = DATA[cur], pos = layout(c), acts = c.card.actions;
   const grown = Chain.grow(c.card, overlayNow(c), flat, served(c)).lines;

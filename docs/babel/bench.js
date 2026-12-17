@@ -115,6 +115,7 @@ function bug(cx,cy,dir,scale,active){
   for(const k of [-1,1])P.knot(44,k*8,3);
   ctx.restore();
 }
+globalThis.addEventListener?.('davinci-redraw', () => render());
 function render(){
   const f=action(pair,x,prev), hidden=$("hide").checked;
   const multi=$("scale").selectedIndex, n=+$("hurt").value;

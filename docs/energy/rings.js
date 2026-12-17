@@ -19,6 +19,8 @@ function deform(fn,key,ticks){
     return (1-v)*((1-u)*drive[k]+u*drive[k+1])+v*((1-u)*drive[k+side]+u*drive[k+side+1]);
   };
 }
+let repaintField;
+globalThis.addEventListener?.('davinci-redraw', () => repaintField?.());
 function draw(ticks=1){
   scheduled=false;
   const a=+$("#a").value*Math.PI/180,b=+$("#b").value/100,d=+$("#d").value,f=+$("#f").value/100;
@@ -40,7 +42,10 @@ function draw(ticks=1){
     for(let n=0;n<3;n++)image.data[p+n]=wood.data[p+n]*(1-ink)+[57,26,10][n]*ink;
     image.data[p+3]=255;
   }
-  c.putImageData(image,0,0);P.ball(x0+N/2,y0+N/2,6);P.knot(x0+N/2,y0+N/2,2);
+  repaintField = () => {
+    c.putImageData(image,0,0);P.ball(x0+N/2,y0+N/2,6);P.knot(x0+N/2,y0+N/2,2);
+  };
+  repaintField();
   $("#meter").textContent="Difference between nesting orders · "+Math.sqrt(delta/(N*N)).toFixed(4)+" RMS";
   for(const [name,value] of Object.entries({angle:$("#a").value+"°",pitch:100*b,fine:100*f,bend:d}))
     $("#"+name).textContent=typeof value==="string"?value: name==="bend"?value.toFixed(2):+value.toFixed(1)+"%";

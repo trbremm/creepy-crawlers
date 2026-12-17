@@ -36,33 +36,45 @@
 const $=id=>document.getElementById(id);
 const ctx=$('grid').getContext('2d'), pen=Pyro.kit(ctx);ctx.scale(2,2);
 let keep=false, reverse=false;
+let paintRows;
+globalThis.addEventListener?.('davinci-redraw', () => paintRows?.());
 function test(){
   const price=+$('price').value;
   $('rate').textContent=price;
-  $('counts').replaceChildren();pen.ground(680,390);
+  $('counts').replaceChildren();
+  const marks=[];
   const label=(s,x,y)=>pen.label(s,x,y,{align:'center',size:22,bold:true});
-  label('x y z',92,49);
+
   const make=(id,gene)=>({id,gene,offer:true,online:true});
   const pair=[make('false','11'),make('good','10')];
   if(reverse)pair.reverse();
   const rows=[['Assisted','probe',[make('helper','10')]],['Search','probe',pair],['Offer','advert',pair],['No messages','off',pair]];
   rows.forEach(([name,mode,providers],i)=>{
     let right=0,silent=0,spent=0,link=null;
-    const y=100+i*66;label(name,92,y+7);
+    const y=100+i*66;
     for(let n=0;n<8;n++){
       const bits=[n>>2,(n>>1)&1,n&1], x=204+n*62;
       const r=Colony.run({bits,providers,price,budget:32,link:keep?link:null,mode,scale:1});
       link=r.link;spent+=r.cost;
       const ok=r.value===r.goal;
       right+=ok;silent+=r.value==null;
-      if(!i)label(bits.join(''),x,49);
-      pen.ball(x,y,21,{wash:Pyro.tint(ok?'moss':'ember',.34)});
-      label(r.value==null?'–':ok?'✓':'×',x,y+8);
+      marks.push({x,y,ok,silent:r.value==null,bits,i});
     }
     const tr=$('counts').insertRow();
     for(const text of [name,right+'/8',silent,spent])tr.insertCell().textContent=text;
   });
-  label('✓  right               ×  wrong               –  silent',340,363);
+  paintRows=()=>{
+    pen.ground(680,390);
+    label('x y z',92,49);
+    rows.forEach(([name],i)=>label(name,92,107+i*66));
+    for (const {x,y,ok,silent,bits,i} of marks) {
+      if(!i)label(bits.join(''),x,49);
+      pen.ball(x,y,21,{wash:Pyro.tint(ok?'moss':'ember',.34)});
+      label(silent?'–':ok?'✓':'×',x,y+8);
+    }
+    label('✓  right               ×  wrong               –  silent',340,363);
+  };
+  paintRows();
 }
 $('price').oninput=test;
 $('order').onclick=()=>{reverse=!reverse;$('order').textContent=reverse?'Flipper first':'False offer first';test()};

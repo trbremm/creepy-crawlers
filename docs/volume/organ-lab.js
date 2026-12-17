@@ -44,6 +44,7 @@ function hatch(id,material=globalThis.HyperBench) {
 }
 
 let animal,timer=null;
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
   const {trace,pulses,path,target,pose,side}=animal, n=trace.length;
   const label=(s,x,y,size=21,align='left')=>pen.label(s,x,y,{size,align,bold:true});

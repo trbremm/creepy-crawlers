@@ -86,6 +86,7 @@ td.good{color:var(--acc);font-weight:600}
     current = {rows, taps, out, js, want};
     draw();
   }
+  window.addEventListener('davinci-redraw', () => draw());
   function draw() {
     const {rows, taps, out, js} = current;
     P.ground(W, H);

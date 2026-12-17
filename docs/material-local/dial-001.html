@@ -229,7 +229,7 @@ details.cc-fold > p { margin-top: .4em }
   body:not([data-cc-more="off"]):not([data-cc="float"]) select{max-width:100%}
 }
 </style>
-</head><body data-cc="bare"><style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<script src="../style/site.js" defer></script></head><body data-cc="bare"><style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
 <a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a><a href="../journal/index.html#material-4" style="display:inline-block;margin:10px;color:inherit">Material toys</a>
 <main id="bench">
 <p class="cc-kicker">Ouroboros III · Local experiment</p>
@@ -631,9 +631,10 @@ function scene(i){
 
   return scenarios[(i*73+100)%240]
 }
-function draw(){
+window.addEventListener('davinci-redraw', () => draw(true))
+function draw(displayOnly){
   const last=trail.at(-1), [a,b]=last?.pair??scene(0)
-  HyperReceiver.sample(()=>[...a,...b].map(x=>2*Number(x)-1),
+  if (displayOnly !== true) HyperReceiver.sample(()=>[...a,...b].map(x=>2*Number(x)-1),
     ()=>Array.from({length:8},(_,i)=>({x:.4*(i%4),y:i<4?0:1,z:0})))
   P.ground(720,458)
   const point=(v,r)=>[181-r*Math.cos(v*Math.PI/1300),210-r*Math.sin(v*Math.PI/1300)]

@@ -150,6 +150,7 @@ function mountThumper() {
     ink.ball(x,y+side*(13+lift),8,{ry:6,wash:'#bf5113bb'});
     ink.seg(x-7,y+side*(23+lift),x+7,y+side*(23+lift),{w:3});
   }
+  globalThis.addEventListener?.('davinci-redraw', () => paint());
   function paint() {
     drawEar(frames[Math.floor(cursor)]);
     spectrum();

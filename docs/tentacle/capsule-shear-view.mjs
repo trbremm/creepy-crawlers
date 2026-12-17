@@ -9,6 +9,7 @@ const rest = meshVolume(mesh.rings.flat(), mesh.faces);
 
 const specimen = {};
 let restShear = [0,0];
+globalThis.addEventListener?.('davinci-redraw', () => draw(0));
 function draw(ticks=0) {
   const indentation = controls.map(input => Number(input.value) / 1000);
   // Two independent shear modes. A full bend shifts the free tip 2 mm.

@@ -61,6 +61,7 @@ function draw1() {
   return { t, d, pick, best, tau, s };
 }
 function law(tau, s) { return tau / Math.sqrt(tau * tau + s * s); }
+globalThis.addEventListener?.('davinci-redraw', () => render());
 function render() {
   P.ground(W, H);
   if (!set) return;

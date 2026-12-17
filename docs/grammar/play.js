@@ -12,7 +12,10 @@ const tips=[
   'X crosses the rails. Grow one more copy at a time. When does the answer return to the input? Edit X to send both inputs to zero and try again.',
   'Unless means the beetle follows the light unless hungry. Stop means it no longer follows. Both arrive while hungry. Discover memory, then try feedBeetle after each. A 1 means pursuit. Every cue advances one tick.'
 ]
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(result) {
+  repaintDraw = () => draw(result);
   P.ground(720,460,8)
   const label=(s,x,y,size=17,align='center')=>P.label(String(s),x,y,{size,align,bold:true})
   label('Input',32,36,19,'left')
@@ -20,7 +23,7 @@ function draw(result) {
   label('Answer',688,36,19,'right')
   P.thread([30,51],[690,51],{sag:2})
   if(!result) {
-    HyperReceiver.sample(null)
+    if (!window.DaVinciView?.redrawing) HyperReceiver.sample(null)
     label('A branch is missing',360,215,30)
     label('Restore its part or grow another tree.',360,250,19)
     return

@@ -3,6 +3,7 @@ const third = document.body.hasAttribute('data-third')
 const liftFrame = third ? 440 : 240
 const checkTime = () => third ? times[choice.selectedIndex] : 4.348
 let timer, checking=false
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
  const [p,gap,loads,extra]=checking ? detail[choice.selectedIndex] : runs[choice.selectedIndex][+t.value]
  el('output').textContent=checking ? checkTime().toFixed(3)+' s' : (t.value/50).toFixed(2)+' s'
@@ -12,6 +13,10 @@ function draw(){
  const xy=([x,y,z])=>[300+660*y,412-660*z]
  const right=third ? (+t.value>=200 && +t.value<400) : (+t.value>=200)!==(choice.selectedIndex===1);const gold='#b4461a', blue='#346e78', pale='#ecd9b3', ink='#3a2210'   // the pyrography board: ember and sea washes, burnt ink
  function line(ids,color,width){
+  if (window.DaVinciView?.active) {
+   Pyro.kit(c).tube(ids.map(i=>xy(p[i])),width/2,{wash:color})
+   return
+  }
   c.beginPath()
   ids.forEach(i=>c.lineTo(...xy(p[i])))
   c.lineCap=c.lineJoin='round';c.strokeStyle=ink;c.lineWidth=width+3;c.stroke()
@@ -23,7 +28,8 @@ function draw(){
  line([10,3,19],pale,19)
  line([10,11,12,13],right?gold:blue,15)
  line([19,20,21,22],right?blue:gold,15)
- c.beginPath();c.arc(...xy(p[4]),40,0,2*Math.PI);c.fillStyle=pale;c.fill();c.strokeStyle=ink;c.lineWidth=2.5;c.stroke()
+ if (window.DaVinciView?.active) Pyro.kit(c).ball(...xy(p[4]),40)
+ else { c.beginPath();c.arc(...xy(p[4]),40,0,2*Math.PI);c.fillStyle=pale;c.fill();c.strokeStyle=ink;c.lineWidth=2.5;c.stroke() }
  function label(str,x,y,color=ink,size=21){
   c.fillStyle=color;c.font='italic '+size+'px Alegreya, Georgia, serif';c.fillText(str,x,y)
  }

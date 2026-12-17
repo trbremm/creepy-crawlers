@@ -123,6 +123,7 @@ let cur = 'z1_med';
 const cv = document.getElementById('cv'), g = cv.getContext('2d'), P = Pyro.kit(g);
 const pick = document.getElementById('pick');
 for (const k in MEAS) { const b = document.createElement('button'); b.textContent = MEAS[k].name; b.dataset.k = k; b.onclick = () => { cur = k; draw(); }; pick.appendChild(b); }
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw() {
   const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, w = r.width, h = r.height;
   cv.width = w * dpr; cv.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -153,6 +154,7 @@ addEventListener('resize', draw); new ResizeObserver(draw).observe(cv); draw();
   let M = null, cur = 0, list = [];
   const label = r => r.part.startsWith('relay') ? `relay chain ${r.m}×` : `dial ${r.m}×, ${Math.round(r.alive * 100)}% alive`;
   function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  globalThis.addEventListener?.('davinci-redraw', () => draw());
   function draw() {
     if (!M) return; const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, w = r.width, h = r.height;
     cv.width = w * dpr; cv.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); P.ground(w, h, 5);

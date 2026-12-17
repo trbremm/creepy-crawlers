@@ -40,6 +40,7 @@ function swimmer(f){
   for(const s of [-1,1])p.knot(16,3*s,1.8);
   ctx.restore();
 }
+globalThis.addEventListener?.('davinci-redraw', () => paint());
 function paint(){
   const f=frames.at(-1), done=frames.length===40;
   const stage=animal.attached?'Feelers attached':f.stage?'Adult':f.count?'Growing':'Juvenile';

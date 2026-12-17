@@ -260,6 +260,18 @@ footer{font-weight:400;letter-spacing:0;border-top:1px solid #986d46;padding-top
       for (let k = 0; k < n; k++) { const a = hn(seed + k * 3.1) * 6.283, d = r * Math.sqrt(hn(seed + k * 5.3)), x = cx + d * Math.cos(a), y = cy + d * Math.sin(a) * (o.flat ?? 1), rr = r * (0.12 + 0.2 * hn(seed + k * 7.7)), a0 = hn(seed + k) * 6.283;
         g.moveTo(x + rr * Math.cos(a0), y + rr * Math.sin(a0)); g.ellipse(x, y, rr, rr * (0.6 + 0.4 * hn(seed + k * 9)), a0, a0, a0 + 5 + hn(seed + k * 2)); }
       g.stroke(); };
+    // Some toys keep their first kit for life. Resolve style at draw time so
+    // changing it never needs a reset or a new simulation.
+    if (typeof window !== 'undefined') {
+      const original = { ...K };
+      for (const name of ['ball', 'leg', 'tube', 'line', 'curve', 'knot', 'ground']) {
+        K[name] = function (...args) {
+          const view = window.DaVinciView;
+          if (view && view.active) return view.paint(original, name, args);
+          return original[name](...args);
+        };
+      }
+    }
     return K;
   }
 
@@ -294,6 +306,7 @@ const g=$('canvas').getContext('2d'), pen=Pyro.kit(g);
 g.scale(2,2);
 const scale=38/Math.max(...Object.values(rows).flatMap(d=>[...d.h,...d.aligned]).map(Math.abs));
 let wire='direct';
+globalThis.addEventListener?.('davinci-redraw', () => render());
 function render(){
  const [u,v,q,s]=controls.map(el=>el.selectedIndex), row=rows[[s+1,u,v,q].join('-')];
  pen.ground(720,210);
@@ -304,7 +317,7 @@ function render(){
   values.forEach((v,i)=>{const x=139+36*i;pen.seg(x,y,x,y-scale*v,{w:3});pen.knot(x,y-scale*v,4)});
  }
  plot('Sender',row.h,53);plot('Receiver',recv,156);
- HyperReceiver.sample(()=>recv.map(v=>v*scale/38));
+ if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>recv.map(v=>v*scale/38));
  for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.wire===wire));
  $('output').innerHTML='Sender reads <strong>'+row.words.own+'</strong> &nbsp; · &nbsp; Receiver reads <strong>'+row.words[wire]+'</strong>';
  $('#note').textContent=({direct:'Try aligning the axes. Watch which row changes.',aligned:'The sender is untouched. The join expresses the signal in the receiver’s coordinates.',zero:'All sixteen inputs are zero. The decoder still picks a word from its learned bias.'})[wire];

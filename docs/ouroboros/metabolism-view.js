@@ -10,6 +10,7 @@ const signed = n => n>0 ? '+'+n : String(n)
 const places = [0,1,2,3]
 const lamp = i => [105+i*170,275]
 
+window.addEventListener('davinci-redraw', () => draw());
 function draw() {
   P.ground(720,514)
   const last = s.history.at(-1), active = $('shelf').value

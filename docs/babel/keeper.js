@@ -29,7 +29,10 @@ function view() {
   const P=Pyro.kit(ctx);
   const label=(s,x,y,size=23,bold=false)=>P.label(String(s),x,y,{size,align:"center",bold});
   let turn, n, fees, misses;
+  let repaintPaint;
+  globalThis.addEventListener?.('davinci-redraw', () => repaintPaint?.());
   function paint(row) {
+    repaintPaint = () => paint(row);
     P.ground(660,420);
     label(row ? "Memory used this turn" : "Practice doors",330,42,26,true);
     const word=row?.history ?? el("start").value;

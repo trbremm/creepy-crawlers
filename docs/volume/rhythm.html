@@ -49,6 +49,7 @@ const $=id=>document.getElementById(id), ctx=document.querySelector('canvas').ge
 const tick=rhythmReader(weights);
 let injection=1, mode=0, cross=makeSeam();
 let word='SSLSLL', i=0, timer, running=true, trail=[], out=tick({pulse:true,dt:0});
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw(){
   pen.ground(840,350,13);
   function label(text,x,y,size=19){

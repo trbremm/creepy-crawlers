@@ -68,6 +68,7 @@ function wrap(text, x, y, width, size, a) {           // plain word wrap for a s
   return y + (n + 1) * (size + 6);
 }
 
+window.addEventListener('davinci-redraw', () => draw());
 function draw() {
   const A = D.animals[cur], F = A.flips[pickFlip];
   P.ground(W, H, 3);

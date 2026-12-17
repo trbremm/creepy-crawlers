@@ -179,6 +179,7 @@ board.onclick=e=>{
   const i=triples.findIndex((_,i)=>Math.hypot(x-pos(i)[0],y-pos(i)[1])<42);
   if(i>=0&&allowed(i)){select(i);render()}
 };
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw(){
   const animal=$('lens').value==='animal';
   pen.ground(720,440,13);

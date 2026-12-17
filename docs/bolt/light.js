@@ -29,6 +29,7 @@ function load(rows){
   $('error').textContent='';
   draw();
 }
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw(){
   const p=samples[Number($('at').value)];
   const x=r=>40+820*r.t/samples.at(-1).t;

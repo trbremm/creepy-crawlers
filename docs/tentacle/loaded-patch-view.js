@@ -24,7 +24,10 @@ function delta(a, b) {
   return Math.max(...a.map((value, i) => Math.abs(value - b[i])));
 }
 
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(history, loaded, quiet, scales) {
+  repaintDraw = () => draw(history, loaded, quiet, scales);
   const left = 64;
   const right = 612;
   pyro.ground(canvas.width, canvas.height);

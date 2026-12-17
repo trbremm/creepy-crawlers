@@ -197,3 +197,8 @@ details.cc-fold > p { margin-top: .4em }
   body:not([data-cc-more="off"]):not([data-cc="float"]) pre{max-width:100%;overflow-x:auto}
   body:not([data-cc-more="off"]):not([data-cc="float"]) select{max-width:100%}
 }
+
+/* Keep drawing choices reachable in the navigation and full-screen toy headers. */
+.cc-davinci{display:inline-flex;align-items:center;vertical-align:middle;max-width:100%}
+h1 .cc-davinci{margin-inline:12px}
+.cc-bar .cc-davinci{order:1}

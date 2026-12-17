@@ -11,6 +11,7 @@ function bead(x,y,v,r=13){
 }
 let word='111100',t=2,timer,left
 const lab=!!$('cut')
+globalThis.addEventListener?.('davinci-redraw', () => render());
 function render(){
   const i=lab?+$('brain').value:1, op=$('cut')?.checked?'zero':'watch'
   const rows=probes[i](word,op), other=probes[1-i](word,op)

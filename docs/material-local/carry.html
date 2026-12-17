@@ -274,6 +274,7 @@ function step(){
  if(a.done)playing=false
  draw()
 }
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
  P.ground(760,420)
  const text=(s,x,y)=>P.label(s,x,y,{size:21,bold:true})

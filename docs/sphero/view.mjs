@@ -279,3 +279,5 @@ function animate(now) {
 }
 prepare();
 requestAnimationFrame(animate);
+
+window.addEventListener('davinci-redraw', redraw);

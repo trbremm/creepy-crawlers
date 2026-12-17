@@ -298,6 +298,7 @@ function step(){
   if(trial.judge&&$('learn').checked)pulse=head.pulse(trial.score().reward)
  }
 }
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
  pen.ground(800,510)
  const tag=(str,x,y,size=19)=>pen.label(str,x,y,{size,bold:true})

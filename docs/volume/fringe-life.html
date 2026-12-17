@@ -52,6 +52,7 @@ const $=id=>document.getElementById(id);
 const {N,at,field,start,step}=FringeLife;
 const board=$('board'),g=board.getContext('2d'),P=Pyro.kit(g);
 let seed=11,s=start(seed),running=true,hover=at(48,48),brush=null,previous=0;
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw(){
   const shift=+$('shift').value,f=field(s.phase,shift);
   P.ground(960,960,8);

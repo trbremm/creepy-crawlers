@@ -50,7 +50,10 @@ function beetle(x,y,dir,seed){
   for(const sign of [-1,1]) kit.knot(x+dir*85,y+sign*14,6);
 }
 
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(s,r){
+  repaintDraw = () => draw(s, r);
   const m=r.state;
   kit.ground(900,570,11);
   label("Host "+s.host,166,63,36,true);

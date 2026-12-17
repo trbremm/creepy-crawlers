@@ -25,7 +25,7 @@
         P.leg([T(L.hip), T(knee), T(foot)], Math.max(1.2, 0.05 * k), { seed: seed + i });
       });
       for (let i = sp.length - 1; i >= 0; i--) { const q = sp[i], taper = 1 - 0.35 * Math.abs(i - (sp.length - 1) / 2) / sp.length * 2;
-        P.ball(...T(q.at), q.length * 0.62 * k, { ry: q.width * 0.56 * k * taper, rot: -(pose.th || 0), seed: seed + i, wash: tint(o.wash || 'clay', 0.3) }); }
+        P.ball(...T(q.at), q.length * 0.62 * k, { ry: q.width * k * Math.max(P.hipCover || 0, 0.56 * taper), rot: -(pose.th || 0), seed: seed + i, wash: tint(o.wash || 'clay', 0.3) }); }
     }
     if (!ports) return;
     for (const m of plan.mounts) {

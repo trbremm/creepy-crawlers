@@ -17,7 +17,10 @@ const arm = () => $('arm')?.value || 'child'
 let events, cursor, timer, word
 const sample = '1001010'
 const label = (s,x,y,size=24) => P.label(String(s),x,y,{size,align:'center',base:'middle'})
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(event, replies) {
+  repaintDraw = () => draw(event, replies);
   P.ground(720,510)
   const pt = (i,r=1) => [360+264*r*Math.sin(i*Math.PI/12),166-116*r*Math.cos(i*Math.PI/12)]
   const head = Math.round(cursor*23/Math.max(1,events.length-1))

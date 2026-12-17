@@ -26,6 +26,7 @@
     <div class="cc-stage"><canvas id="stage" width="900" height="680" aria-label="A fish in open water with food crumbs and one dark pursuer; two bars show how hard each wish pulls on its steering"></canvas></div>
     <div class="cc-side">
       <div class="cc-controls">
+        <div class="cc-row"><label for="drawing">Drawing</label><select id="drawing"><option value="wood">Pyrography</option><option value="pen">Leonardo · pen study</option><option value="facets">Faceted</option></select></div>
         <div class="cc-row"><label>What it wants</label><span class="jn-seg" id="intent"></span></div>
         <div class="cc-row"><label>Its nerves</label><span class="jn-seg" id="tissue"></span></div>
         <div class="cc-row"><label>"Away" is built as</label>
@@ -52,7 +53,11 @@
 </main>
 <script src="../style/pyro.js"></script>
 <script src="../bodygen/runtime.js"></script>
+<script src="../bodygen/cards.js"></script>
 <script src="../bodygen/grow.js"></script>
+<script src="../bodygen/davinci.js"></script>
+<script src="../bodygen/leonardo.js"></script>
+<script src="../bodygen/facets.js"></script>
 <script src="../bodygen/brain.js"></script>
 <script src="../bodygen/draw.js"></script>
 <script src="data.js"></script>
@@ -61,7 +66,7 @@
 (function () {
 'use strict';
 const cv = document.getElementById('stage'), ctx = cv.getContext('2d'), P = Pyro.kit(ctx), W = cv.width, H = cv.height;
-const D = JOINT_DATA, G = GENOMES, WC = WATER.WC, stock = G.fish.card;
+const D = JOINT_DATA, G = DaVinciCards, WC = WATER.WC, stock = G.fish.card;
 const NUM = { amp: stock.numbers.wave_amp, gain: stock.numbers.steer_gain, vigour: stock.numbers.vigour };
 const INTENTS = [...new Set(D.reads.map(r => r.intent))], TISSUES = [...new Set(D.reads.map(r => r.tissue))];
 const S = { intent: 0, tissue: 3, seam: 'seam', speed: 1, paused: false, seed: 5000 };
@@ -73,7 +78,7 @@ const words = b => [b[0] === '0' ? 'toward food' : 'away from food', b[1] === '0
 
 function build() {
   read = D.reads.find(r => r.intent === INTENTS[S.intent] && r.tissue === TISSUES[S.tissue]);
-  tr = Joint.card(read.read, stock); plan = BodyGen.grow(stock, G.fish.shape);
+  tr = Joint.card(read.read, stock); plan = DaVinci.build(G.fish);
   const seam = tr.card.needs.map(n => n.approach ? 1 : -1);
   if (S.seam === 'straight') seam[1] = 1; if (S.seam === 'muted') seam[1] = 0;
   const brain = new Joint.OrganBrain(tr.card, NUM, seam);
@@ -103,8 +108,7 @@ function draw() {
   if (trail.length > 2) P.trail(trail.map(sc), { a: 0.4, w: 2.4 });
   if (htrail.length > 2) P.trail(htrail.map(sc), { a: 0.3, w: 3.2 });
   const hp = sc(pond.hunter); P.smudge(hp[0], hp[1], 26, 26, { a: 0.35 }); P.ball(hp[0], hp[1], 15, { wash: Pyro.tint('plum', 0.75), seed: 9 }); P.label('hunter', hp[0], hp[1] - 24, { size: 13, align: 'center' });
-  const fp = sc([b.x, b.y]);
-  BodyDraw.drawPlan(P, plan, { x: fp[0], y: fp[1], th: b.th, bends: b.bends[0].map((v, k) => v * plan.joints[k].axis) }, { scale: K, seed: 3 });
+  DaVinci.drawFish(DaVinci.style(P, document.getElementById('drawing').value), b, sc, { scale: K, seed: 3, eyes: true });
   // the two wishes pulling on the steering
   const bx = W - 120, by = 70, br = pond.brain; P.plate(W - 250, 14, 236, 118, {});
   P.label('each wish pulls the steering', W - 240, 34, { size: 13 });

@@ -8,7 +8,10 @@ const events = document.getElementById('cascade-events')
 const canvas = document.getElementById('cascade-plot')
 const ctx = canvas.getContext('2d')
 
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(frames, limit, peak, age) {
+  repaintDraw = () => draw(frames, limit, peak, age);
   const box = {left: 52, right: 690, top: 43, bottom: 161}
   const x = t => box.left + t * (box.right - box.left) / (frames.length - 1)
   const y = force => box.bottom - force * (box.bottom - box.top) / peak

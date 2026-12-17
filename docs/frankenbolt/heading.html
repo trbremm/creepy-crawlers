@@ -89,6 +89,7 @@
   }
   const dir = (angle, r) => [CX + r * Math.cos(angle * Math.PI / 180), CY + r * Math.sin(angle * Math.PI / 180)];
 
+  window.addEventListener('davinci-redraw', () => draw());
   function draw() {
     const c = D.clouds[state.cloud], s = state.signs;
     const b = L.birth(c, s), cmd = L.command(c, s), moves = cmd.speed.some(v => v > .005);

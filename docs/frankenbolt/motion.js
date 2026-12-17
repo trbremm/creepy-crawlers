@@ -9,6 +9,8 @@ function board(title){
   P.ground(720,460,12);
   label(title,24,34,26);
 }
+let repaintMotion;
+globalThis.addEventListener?.('davinci-redraw', () => repaintMotion?.());
 function report(rows,title){
   if(rows.length<2||rows.some((r,i)=>!Object.values(r).every(Number.isFinite)||(i&&r.t<=rows[i-1].t)))
     throw Error('Use increasing sample times with three numeric axes.');
@@ -30,20 +32,23 @@ function report(rows,title){
     Math.abs(change).toFixed(1)+'% '+(change>=0?'less':'more')+' squared error';
   $('info').textContent=title+' · '+(series.length/10).toFixed(1)+' samples/s. Test RMS motion '+
     Math.sqrt(raw/test.length).toFixed(4)+' m/s². Residual '+Math.sqrt(error/test.length).toFixed(4)+' m/s².';
-  board(title+'   /   test only');
-  const scale=76/Math.max(.00001,...test.map(r=>Math.max(...r.slice(1))));
-  ['Measured','Predicted','Remaining'].forEach((name,j)=>{
-    const y=151+j*124;
-    label(name,24,y-49,22);
-    P.seg(163,y,690,y,{a:.6});
-    let last=null;
-    for(const r of test){
-      const a=163+131*(r[0]-6),b=y-scale*r[j+1];
-      if(last)P.seg(...last,a,b,{w:1.6});
-      last=[a,b];
-    }
-  });
-  for(let i=0;i<5;i++)label((i+6)+' s',153+i*131,432,18);
+  repaintMotion = () => {
+    board(title+'   /   test only');
+    const scale=76/Math.max(.00001,...test.map(r=>Math.max(...r.slice(1))));
+    ['Measured','Predicted','Remaining'].forEach((name,j)=>{
+      const y=151+j*124;
+      label(name,24,y-49,22);
+      P.seg(163,y,690,y,{a:.6});
+      let last=null;
+      for(const r of test){
+        const a=163+131*(r[0]-6),b=y-scale*r[j+1];
+        if(last)P.seg(...last,a,b,{w:1.6});
+        last=[a,b];
+      }
+    });
+    for(let i=0;i<5;i++)label((i+6)+' s',153+i*131,432,18);
+  };
+  repaintMotion();
   saved=series;
   $('save').disabled=$('clear').disabled=false;
   $('cue').textContent='Ready';

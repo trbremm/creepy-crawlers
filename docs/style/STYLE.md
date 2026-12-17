@@ -70,3 +70,14 @@ What follows is what was read from them, written down so that it can be drawn by
 The owner's painting of a floating island (a chunk of land with a wind-blown yellow tree, dark soil underneath, roots and crumbs falling into a brushed blue sky) sets the look of the toys' worlds, but seen from an **isometric angle** that the reader can **turn**:
 the land toys are a vivarium, the water toy an aquarium, each a small floating universe. `vivarium.js` draws it with the kit: the brushed sky, the chunk's underside hatched in layers (darker with depth and away from the light),
 the rings' front halves as broken strata lines, hanging roots, falling crumbs, a waterfall that frays into spray before it lands, islets drifting round (one upside down), and the tree on its own rock tied to the island by roots. The painting itself is not in the repo either.
+
+## DaVinci drawing choices
+
+Keep pyrography as the starting style. Leonardo adds fine contours and pen hatching.
+Faceted uses flat, angular segments, a dark underside and a narrow highlight.
+Two adjacent pieces share a cross section computed from the neighbouring joint centres.
+The lab adds an illustrated setting and a body-centred camera. Eyes and decorative
+feelers in that portrait are illustrative. The pen study shows the measured mounts.
+
+The [view guide](../../bodygen/README.md) explains how Pandora connects a page to
+DaVinci. See the [three views of a pose](../../bodygen/results/facets/three.png).

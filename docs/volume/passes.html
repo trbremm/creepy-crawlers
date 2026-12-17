@@ -69,6 +69,7 @@
     var near = f < 0.5 ? A : B;
     return { pos: pos, speak: near.speak, clusters: B.clusters || A.clusters, A: A, B: B, f: f, near: near };
   }
+  globalThis.addEventListener?.('davinci-redraw', () => draw());
   function draw() {
     if (!cur) return; var W = view.width, H = view.height, st = state(), ink = css("--ink"), what = $("what").value, i, dx, dy;
     ctx.clearRect(0, 0, W, H); ctx.drawImage(Pyro.board(W, H), 0, 0);
@@ -85,7 +86,7 @@
     }
     list.sort(function (a, b) { return a.z - b.z; });
     var smax = Math.max.apply(null, st.speak.map(Math.abs)) || 1, r = W / 4.6 * 0.085;
-  HyperReceiver.sample(()=>HyperReceiver.normalize(st.speak),()=>st.pos.map(([x,y,z])=>({x,y,z})));
+  if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>HyperReceiver.normalize(st.speak),()=>st.pos.map(([x,y,z])=>({x,y,z})));
     list.forEach(function (d) {
       var col = what === "speak" ? mix(st.speak[d.k] / smax) : (st.clusters ? GROUP[st.clusters[d.k]] : "#8f959c");
       ctx.globalAlpha = d.main ? 1 : 0.22;

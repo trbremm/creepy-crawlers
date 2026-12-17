@@ -115,9 +115,15 @@
     try {
       var mode = document.body.getAttribute('data-cc') || '';
       wobble();
-      if (mode === 'bare') return;
       if (document.querySelector('.cc-bar')) return;
       var page = reg ? here(reg) : null;
+      var route = page && reg.views && reg.views.routes[page.path];
+      if (route) {
+        var entry = el('script', {src: root + 'style/toy-view.js'});
+        entry.onload = function () { window.DaVinciView.mount(route, root, reg.views.engine); };
+        document.head.appendChild(entry);
+      }
+      if (mode === 'bare') return;
       if (page && page.level) document.body.classList.add('lv-' + page.level);
       if (mode === 'float') {
         if (document.querySelector('.cc-home')) return;   // the toy keeps its own way home

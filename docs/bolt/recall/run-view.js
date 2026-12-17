@@ -382,3 +382,4 @@ $('arena').onclick=e=>{
 window.addEventListener('blur',()=>{if(running)toggle();});
 $('live-arena').addEventListener('bolt:tabhide',()=>{if(running)toggle();});
 reset();
+window.addEventListener('davinci-redraw', draw);

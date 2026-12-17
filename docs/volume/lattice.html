@@ -115,10 +115,11 @@
     var x1 = x * cy - y * sy, y1 = x * sy + y * cy, y2 = y1 * cp - z * sp, z2 = y1 * sp + z * cp, s = view.width / (cur.span * 1.25);
     return [view.width / 2 + x1 * s, view.height / 2 - y2 * s, z2, s];
   }
+  globalThis.addEventListener?.('davinci-redraw', () => draw());
   function draw() {
     if (!cur) return;
     var W = view.width, H = view.height, ink = css("--ink"), v = values(), pts = cur.pos.map(project);
-  HyperReceiver.sample(()=>HyperReceiver.normalize(v),
+  if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>HyperReceiver.normalize(v),
     ()=>cur.pos.map(([x,y,z])=>({x:2*x/cur.span,y:2*y/cur.span,z:2*z/cur.span})));
     ctx.clearRect(0, 0, W, H); ctx.drawImage(Pyro.board(W, H), 0, 0);
     if ($("links").checked && cur.hmax) {

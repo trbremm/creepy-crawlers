@@ -2,6 +2,7 @@ import { toyBoard } from './board.mjs';
 import { spatialView } from './spatial-view.mjs';
 import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT, shellPlan } from './sim.mjs?v=grown1';
 import '../bodygen/leonardo.js';
+import '../bodygen/facets.js';
 import { checkEye } from './lamina.mjs';
 import { reference } from './lamina-weights.mjs';
 import { implant } from './implant.mjs';
@@ -166,7 +167,7 @@ function drawShelter(state) {
 }
 
 function drawBug(state) {
-  const B = $('drawing').value === 'pen' ? globalThis.DaVinci.pen(P) : P;
+  const B = globalThis.DaVinci.style(P, $('drawing').value);
   const [x, y] = map(state.position), tuck = state.curl;
   const rx = 34 - 16 * tuck, ry = 13 + 5 * tuck;
   B.smudge(x + 4, y + 5, rx + 11, ry + 9, { rot: state.heading, a: 0.44 });
@@ -428,4 +429,5 @@ function setCamera() {
   relief.setWorld(world, $('azimuth').valueAsNumber * Math.PI / 180);
 }
 $('camera').addEventListener('change', setCamera);
+$('drawing').addEventListener('change', () => draw(bug.snapshot()));
 $('azimuth').addEventListener('input', setCamera);

@@ -58,6 +58,12 @@
         else ctx.lineTo(plotX(tick), y(length));
       });
       ctx.stroke();
+      if (points.length) {
+        const [tick, length] = points.at(-1);
+        ctx.beginPath();
+        ctx.arc(plotX(tick), y(length), 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     const received = run.frames.slice(0, age + 1).map(frame => frame.aligned).filter(Boolean);
@@ -71,6 +77,7 @@
     }
   }
 
+  window.addEventListener('davinci-redraw', () => draw());
   function draw() {
     const age = Number(slider.value);
     const frame = run.frames[age];

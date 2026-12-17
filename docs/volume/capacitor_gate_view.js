@@ -10,7 +10,10 @@ const labels = {
 };
 const modes = ["native", "raw_gate", "capacitor", "capacitor_reset"];
 
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(data, names) {
+  repaintDraw = () => draw(data, names);
   const index = Number(scenario.value);
   const runs = data.runs.filter(run => run.density === Number(density.value));
   const trial = runs[0].example;

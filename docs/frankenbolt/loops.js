@@ -31,6 +31,7 @@ function errorRatio(x,p,start,n){
   }
   return b/(a+1e-12);
 }
+window.addEventListener('davinci-redraw', () => { if (scene) show(index); });
 function show(k){
   const {x,run,old,title}=scene;
   index=k;

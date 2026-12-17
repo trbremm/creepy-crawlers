@@ -134,11 +134,12 @@ let D=null,S='0.025',N=24;
 const probe=document.createElement('i');probe.hidden=true;document.body.appendChild(probe);const css=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color;};
 fetch('skin.json').then(r=>r.json()).then(j=>{D=j;draw();});
 function interp(x,xs,ys){if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i]){const t=(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[i-1]+t*(ys[i]-ys[i-1]);}return ys[ys.length-1];}
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw(){
   if(!D)return;const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;ctx.setTransform(dp,0,0,dp,0,0);
   const w=r.width,h=r.height,L=D.L,m=28,X=z=>m+(w-2*m)*z/L,ink=css('--ink'),dim=css('--dim'),em=css('--ember'),line=css('--line');
   ctx.clearRect(0,0,w,h);PK.ground(w,h,7);const i=+document.getElementById('zt').value,zt=D.zt[i],sp=D.spacings[S],fx=sp.fx[i].map(v=>v/100),pr=sp.press[i];
-  HyperReceiver.sample(()=>HyperReceiver.normalize(pr),()=>sp.zc.map(z=>({x:0,y:0,z})));
+  if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>HyperReceiver.normalize(pr),()=>sp.zc.map(z=>({x:0,y:0,z})));
   document.getElementById('ztv').textContent=(zt*100).toFixed(0)+' cm from the top';
   const yA=h*0.42,R0=0.05,R1=0.018,sc=(h*0.09)/R0,rad=z=>(R0+(R1-R0)*z/L)*sc;
   // arm

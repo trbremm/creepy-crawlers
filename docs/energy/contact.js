@@ -21,6 +21,7 @@ function advance(v){
   n=next;
   trace.push(v);
 }
+globalThis.addEventListener?.('davinci-redraw', () => display());
 function display(){
   p.ground(820,610,23);
   const text=(s,x,y,style="20px Georgia")=>{c.font=style;c.fillStyle=Pyro.ink(.95);c.fillText(s,x,y)};

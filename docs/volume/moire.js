@@ -53,6 +53,7 @@ function verify(){
   return 'Browser output matches all 402 reference ticks from Python.';
 }
 let state, timer;
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
   pen.ground(640,640);
   pen.circle(320,320,297,{a:.42});pen.circle(320,320,300,{a:.2});

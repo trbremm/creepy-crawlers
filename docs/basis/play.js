@@ -76,6 +76,7 @@ function evaluate(list,input,removed) {
   }
   return list.at(-1).value;
 }
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw() {
   current = evaluate(nodes,bits,cuts);
   P.ground(800,600);

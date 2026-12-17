@@ -140,6 +140,7 @@ summary{cursor:pointer}
   const ctx = $('trace').getContext('2d'), pen = Pyro.kit(ctx);
   ctx.scale(2,2);
   let rows = [], active = false, timeout, renderTimer, captureId = 0, lastEvent = -1;
+  globalThis.addEventListener?.('davinci-redraw', () => show());
   function show() {
     pen.ground(520,185);
     $('save').disabled = rows.length<2;

@@ -204,7 +204,10 @@ function beetle(x,y) {
   pen.nervous([[x-17,y],[x-10,y+1],[x+4,y]]);
   pen.knot(x+10,y,3);
 }
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(next) {
+  repaintDraw = () => draw(next);
   pen.ground(640,480,12);
   const title=(s,x,y,size=23)=>pen.label(s,x,y,{align:'center',size,bold:true});
   title('Try',94,41);

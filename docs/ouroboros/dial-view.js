@@ -10,6 +10,7 @@ let trail=[],timer
 function scene(i){
   return scenarios[(i*73+101)%240]
 }
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
   const last=trail.at(-1), [a,b]=last?.pair??scene(0)
   P.ground(720,458)

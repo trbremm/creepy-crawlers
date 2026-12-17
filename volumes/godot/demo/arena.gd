@@ -6,6 +6,7 @@ const START := Vector2(320, 200)
 const INK := Color("#593923")
 const WOOD := Color("#ebd1a5")
 
+var drawing
 var board := FlightBoard.new()
 var location := START
 var velocity := Vector2.ZERO
@@ -16,6 +17,7 @@ var trace := PackedVector2Array()
 
 func _ready() -> void:
 	if OS.has_feature("web"):
+		drawing = JavaScriptBridge.get_interface("davinciFly")
 		# Let wall-clock playback slow down when the browser falls behind.
 		Engine.max_physics_steps_per_frame = 1
 
@@ -77,6 +79,9 @@ func _draw() -> void:
 		draw_polyline(trace, Color("#a87f57"), 1.0, true)
 	draw_circle(target, 8, Color("#a45f3d"), true, -1, true)
 	draw_line(target + Vector2(0, -7), target + Vector2(3, -13), INK, 2, true)
+	# Send only the completed pose to the display. Without a display the native fly remains.
+	if drawing != null and drawing.paint(location.x, location.y):
+		return
 	for side in [-1, 1]:
 		var wing := location + Vector2(-5, side * 11)
 		draw_circle(wing, 7, Color("#f0dec0"), true, -1, true)

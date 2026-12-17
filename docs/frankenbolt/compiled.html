@@ -311,6 +311,18 @@ document.querySelector('.cc-home')?.setAttribute('href','#stage');</script><scri
       for (let k = 0; k < n; k++) { const a = hn(seed + k * 3.1) * 6.283, d = r * Math.sqrt(hn(seed + k * 5.3)), x = cx + d * Math.cos(a), y = cy + d * Math.sin(a) * (o.flat ?? 1), rr = r * (0.12 + 0.2 * hn(seed + k * 7.7)), a0 = hn(seed + k) * 6.283;
         g.moveTo(x + rr * Math.cos(a0), y + rr * Math.sin(a0)); g.ellipse(x, y, rr, rr * (0.6 + 0.4 * hn(seed + k * 9)), a0, a0, a0 + 5 + hn(seed + k * 2)); }
       g.stroke(); };
+    // Some toys keep their first kit for life. Resolve style at draw time so
+    // changing it never needs a reset or a new simulation.
+    if (typeof window !== 'undefined') {
+      const original = { ...K };
+      for (const name of ['ball', 'leg', 'tube', 'line', 'curve', 'knot', 'ground']) {
+        K[name] = function (...args) {
+          const view = window.DaVinciView;
+          if (view && view.active) return view.paint(original, name, args);
+          return original[name](...args);
+        };
+      }
+    }
     return K;
   }
 
@@ -1444,7 +1456,10 @@ function bolt(x,y,rotation){
   for(const i of [-1,1])P.knot(x+10*i+2*world.dir,y+4,3);
   if(r.drive)P.arrow(x+world.dir*37,y,x+world.dir*68,y,{w:2.5});
 }
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(f){
+  repaintDraw = () => draw(f);
   P.ground(820,560,12);lens(f);
   label('Tick '+r.t,608,48,29,'center');
   light(512,121,r.beat,'Beacon','ash');light(704,121,!!r.drive,'Push','ember');

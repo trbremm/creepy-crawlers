@@ -14,6 +14,7 @@ try {
   });
   const selected = () => models.find(model => model.seed === Number($('seed').value));
 
+  globalThis.addEventListener?.('davinci-redraw', () => showPair());
   function showPair() {
     const a = $('a').valueAsNumber, b = $('b').valueAsNumber;
     if (!Number.isFinite(a) || !Number.isFinite(b)) {
@@ -34,6 +35,7 @@ try {
     }));
   }
 
+  globalThis.addEventListener?.('davinci-redraw', () => showChain());
   function showChain() {
     const x = i => 50 + 94 * i;
     P.ground(canvas.width, canvas.height);

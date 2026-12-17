@@ -4,7 +4,10 @@ let values=['0','1'],target=0,flip=false;
 function button(text,fn){
  const b=document.createElement('button');b.className='cc-btn';b.textContent=text;b.onclick=fn;return b
 }
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(labels,goal,arm,answer){
+  repaintDraw = () => draw(labels, goal, arm, answer);
  P.ground(840,460,6);
  const text=(s,x,y,size=26)=>P.label(s,x,y,{align:'center',size,bold:true});
  const crossed=['crossed','wrong'].includes(arm),cut=arm==='cut',key=cut?'–':labels[target ^ +crossed];

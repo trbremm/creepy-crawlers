@@ -115,6 +115,7 @@ function newStrip() { const r = rng(900 + st.strip), n = Math.max(2, Math.round(
 function play() { st.cur = trial(st.A, rng(31 + st.seq++)); st.tick = 0; }
 function many() { const r = rng(5000 + st.seq++); let ok = 0; for (let k = 0; k < 200; k++) { const t = trial(st.A, r); if (recall(st.Ms, t.toks, st.A).answer === t.target) ok++; } st.tally = [ok, 200]; draw(); }
 
+window.addEventListener('davinci-redraw', () => draw());
 function draw() {
   P.ground(W, H, 11);
   P.label('the strip: newest top left, older to the right and down', 24, 30, { size: 15, bold: true });

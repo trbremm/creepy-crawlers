@@ -147,6 +147,7 @@ $('#prompt').oninput=single
 $('#reset').onclick=()=>{$('#prompt').value=$('#prompt').defaultValue;single()}
 single()
 const actions=['close','open']
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
   rows.forEach(({button},i)=>{
     button.textContent='= '+bits[i]

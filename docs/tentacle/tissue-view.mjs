@@ -5,7 +5,10 @@ const tick = document.getElementById('tissue-time')
 const reading = document.getElementById('tissue-reading')
 const names = {continuous: 'Continuous', seams: 'Insulated seams', rewired: 'Rewired seams'}
 
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(fixture, time) {
+  repaintDraw = () => draw(fixture, time);
   const layouts = Object.entries(fixture.layouts)
   const peak = Math.max(...layouts.flatMap(([, {a, b}]) => [...a.flat(2), ...b.flat(2)].map(Math.abs)))
   ctx.fillStyle = '#f5ead6'

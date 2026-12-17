@@ -8,6 +8,7 @@
   const reading = document.getElementById('bend-reading');
   const P = Pyro.kit(canvas.getContext('2d'));
   let data, timer;
+  globalThis.addEventListener?.('davinci-redraw', () => paint());
   function paint() {
     if (!data) return;
     const runs = data[fixture.value];

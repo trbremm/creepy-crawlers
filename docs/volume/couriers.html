@@ -138,6 +138,7 @@ const el=id=>document.getElementById(id),canvas=document.querySelector('canvas')
 ctx.scale(2,2);
 const pen=Pyro.kit(ctx),courses=scenes(810081,192),colors=['plum','moss'];
 let index=0,s,playing=false,history=[],scale,cx,cy;
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
   const last=history.at(-1),packets=last?.packets||[0,0];
   const [fx,fy]=s.target;

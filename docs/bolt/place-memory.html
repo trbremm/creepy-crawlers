@@ -73,6 +73,7 @@
   const x = value => value / arena.width * canvas.width;
   const y = value => value / arena.height * canvas.height;
 
+  window.addEventListener('davinci-redraw', () => draw());
   function draw() {
     const height = canvas.height / laneCount;
     for (let lane = 0; lane < laneCount; lane++) {

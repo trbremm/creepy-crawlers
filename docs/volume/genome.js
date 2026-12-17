@@ -94,6 +94,7 @@ function advance(render=true){
   }
   if(render)paint();
 }
+globalThis.addEventListener?.('davinci-redraw', () => paint());
 function paint(){
   const joined=moves===build.moves.length;
   el('contact').disabled=el('seed').disabled=!joined;

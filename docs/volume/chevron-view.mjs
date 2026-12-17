@@ -4,7 +4,10 @@ const canvas = document.getElementById('chevron-plot')
 const ctx = canvas.getContext('2d')
 const colors = ['#9b3b20', '#196c72']
 
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(trace, threshold, tick) {
+  repaintDraw = () => draw(trace, threshold, tick);
   const box = {left: 52, right: 616, top: 42, bottom: 224}
   const scale = value => Math.log1p(value / threshold)
   const max = Math.max(scale(threshold) * 2, ...trace.flat().map(scale))

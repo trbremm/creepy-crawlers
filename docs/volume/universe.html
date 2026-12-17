@@ -82,6 +82,7 @@
   const colX = (i, d) => LEFT + (((i + d / 2) % n) + 0.5) * (W - LEFT - RIGHT) / n;
   const rowY = d => TOP + d * (Hh - TOP - 20) / ROWS;
 
+  globalThis.addEventListener?.('davinci-redraw', () => draw());
   function draw() {
     P.ground(W, Hh);
     const cw = (W - LEFT - RIGHT) / n, r = Math.max(4, Math.min(11, cw * 0.28));

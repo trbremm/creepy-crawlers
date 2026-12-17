@@ -7,12 +7,15 @@ const labels = {
   sustained: "Sustained obstacle", joint_disturbance: "Joint disturbance, no contact", touch_dropout: "Intermittent touch dropout",
 };
 
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(data, names) {
+  repaintDraw = () => draw(data, names);
   const scene = data.scenes[names[Number(controls.scene.value)]];
   const sample = scene.examples[Number(controls.strength.value)];
   const include = row => row.source === controls.source.value && row.filter === controls.filter.value;
   const match = sample.reads.find(include);
-  HyperReceiver.sample(()=>HyperReceiver.normalize([HyperReceiver.peak(sample.trace.map(r=>r.touch)),HyperReceiver.peak(sample.trace.map(r=>r.effort)),HyperReceiver.peak(match.frames.map(r=>r.charge))]));
+  if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>HyperReceiver.normalize([HyperReceiver.peak(sample.trace.map(r=>r.touch)),HyperReceiver.peak(sample.trace.map(r=>r.effort)),HyperReceiver.peak(match.frames.map(r=>r.charge))]));
   const scores = scene.scores.map(reads => reads.find(include));
   const tickScale = 584 / (sample.trace.length - 1);
   const x = tick => 28 + tickScale * tick;

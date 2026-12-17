@@ -50,6 +50,7 @@ function preview(){
   const r=pond.tide(next,b,g,w,-1,{cold:!el('copy').checked},el('mode').value||null,track);
   return {next,r,w,track};
 }
+globalThis.addEventListener?.('davinci-redraw', () => paint());
 function paint(){
   const n=historyRows.length,done=n===24;
   const {r,w,track}=done?historyRows[23]:preview();

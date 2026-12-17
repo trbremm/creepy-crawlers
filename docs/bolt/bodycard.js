@@ -73,6 +73,7 @@ function roll(which) {
   });
 }
 
+window.addEventListener('davinci-redraw', () => draw());
 function draw() {
   P.ground(W, H, 3);
   const mark = Number($('mark').value), now = play ? play.run.path.findLast(p => p.t <= play.at) ?? play.run.path[0] : null;

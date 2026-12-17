@@ -35,6 +35,7 @@ function drawTree(replay, offset, title) {
   return lit.length ? lit.map(addressName).join(", ") : "none";
 }
 
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw() {
   pen.ground(board.width, board.height);
   const replay = modelChoice.value === "school" ? routerSchoolReplay : routerReplay;
@@ -45,7 +46,7 @@ function draw() {
   const rightTitle = directional ? "Radial" : "Flat";
   const leftLit = drawTree(left, 160, leftTitle);
   const rightLit = drawTree(right, 480, rightTitle);
-  HyperReceiver.sample(()=>[left,right].flatMap(tree=>tree.points.map((_,i)=>(tree.traces[+startAddress.value][+targetAddress.value][tickIndex]>>>i)&1)),
+  if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>[left,right].flatMap(tree=>tree.points.map((_,i)=>(tree.traces[+startAddress.value][+targetAddress.value][tickIndex]>>>i)&1)),
     ()=>[left,right].flatMap((tree,side)=>tree.points.map(([x,y])=>({x,y,z:2*side}))));
   status.textContent = `Tick ${tickIndex}. ${leftTitle} leaves lit: ${leftLit}. ${rightTitle} leaves lit: ${rightLit}.`;
   advance.disabled = tickIndex === left.traces[0][0].length - 1;

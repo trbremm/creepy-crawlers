@@ -50,3 +50,47 @@ In the body lab select Drawing → Leonardo · pen study. The ink follows the
 pose in a body-centred view. The pond fish and overhead garden also offer
 pen outlines. Pyrography remains the default. The plate studies are
 [fish](results/leonardo/fish.png) and [pillbug](results/leonardo/pillbug.png).
+
+## Routing a toy through Pandora and DaVinci
+
+Run `python -m pandora.toy_views` for the inventory. The site builder calls
+`pandora.toy_views.plan` and puts the result in `CC_PAGES.views`. Run
+`python docs/tools/site.py build` and `python docs/tools/site.py check`.
+This happens offline. No model or Pandora service connects to a living brain.
+
+- **Plan.** Fish and pillbug take the card and shape route. Body lab, pond,
+  garden and Joint carry local controls so the drawing stays with the toy.
+  Only the fish in the multi-animal pond and the overhead view in the garden
+  use these choices. See the [fish](results/facets/fish.png) and
+  [pillbug](results/facets/pillbug.png).
+- **Kit.** Existing toys keep their own geometry. Use `Pyro.kit(ctx)` and
+  draw with its ball, tube and leg methods. The shell switches drawing
+  techniques on the next frame. It keeps graph coordinates and original
+  data washes. Code drawing directly to a context can still retain its own style.
+- **Canvas.** A limited adapter changes full discs to polygonal or pen
+  contours on the visible page canvases. It restores native methods on
+  return to Original. Partial arcs retain their angle. The antenna and
+  tentacle views also pass their geometry to the selected kit.
+- **Godot.** The web export gives the embedded fly's centre to
+  `fly-view.js`. An input-transparent overlay draws the alternate fly.
+  The original remains available in standalone Godot and as the default.
+  Keep the bridge script alongside the export when following
+  [the export instructions](../volumes/GODOT.md).
+
+On pages that draw only after interaction, listen for `davinci-redraw`
+and redraw a snapshot. Avoid restarting, sampling a receiver, training or
+advancing the clock. A lab can retain drawing arguments. A live toy owns
+its loop. Recipe pages are routed before their HTML exists, so Pandora
+can preview a new slug. If adding a new body, test its adapter against
+the existing geometry before listing it in BODIES.
+
+### Checks
+
+Run `python -m unittest pandora.test_toy_views`, `node bodygen/davinci.cjs`,
+`node bodygen/check.cjs` and `python pandora/check_toy_views.py`.
+The last command needs Playwright and local Chrome. Pass paths such as
+`bodygen/ pillbug/ godot-fly/` to narrow the browser run.
+[Browser evidence](results/facets/browser.jsonl) records draw calls observed
+at 390 px. Counts vary with paint timing. A positive count establishes
+that code ran. It does not show how much of a scene changed. The default
+kit bypasses the alternate painter, so its counter normally stays zero.

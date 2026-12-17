@@ -12,14 +12,17 @@ function options(select, labels) {
   select.replaceChildren(...labels.map((label, index) => new Option(label, index)));
 }
 
+let repaintRedraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintRedraw?.());
 function redraw(data) {
+  repaintRedraw = () => redraw(data);
   const arc = data.arcs[Number(controls.arc.value)];
   const placeIndex = Number(controls.placement.value);
   const mode = Number(controls.mode.value);
   const wait = controls.wait.value;
   const trial = arc.trials[Number(controls.seed.value) - 1];
   const placement = arc.placements[placeIndex];
-  HyperReceiver.sample(()=>HyperReceiver.normalize(trial.example_tip[wait][placeIndex][mode].flat()));
+  if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>HyperReceiver.normalize(trial.example_tip[wait][placeIndex][mode].flat()));
   const extent = Math.max(...arc.points.flatMap(point => point.map(Math.abs))) + 3.2;
   const scale = 185 / extent;
   const project = ([x, y]) => [320 + x * scale, 205 - y * scale];

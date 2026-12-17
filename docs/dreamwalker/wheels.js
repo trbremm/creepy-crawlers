@@ -22,6 +22,7 @@ function wheel(x,n,title,wash){
   label('+'+n,x,153,32,true)
   label(title,x,295,29,true)
 }
+globalThis.addEventListener?.('davinci-redraw', () => paint());
 function paint(){
   const seed=+el('seed').value, a=+el('inner').value,b=+el('outer').value
   const ask=q=>answer(seed,a,b,q), straight=q=>answer(seed,0,0,q)

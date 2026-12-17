@@ -70,6 +70,7 @@ async function load() {
   const response = await fetch("contact_integration_replay.json");
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
+  window.addEventListener('davinci-redraw', () => draw());
   function draw() {
     const game = controls.view.value === "game";
     document.querySelector("#game-controls").hidden = !game;

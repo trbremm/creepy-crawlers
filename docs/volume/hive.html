@@ -66,7 +66,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}aside{min-width:0
 const $=id=>document.getElementById(id)
 const canvas=$('map'),ctx=canvas.getContext('2d'),P=Pyro.kit(ctx)
 let memory=''
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(a,b,left,right,trace){
+  repaintDraw = () => draw(a, b, left, right, trace);
  const scale=Math.max(1,canvas.clientWidth*devicePixelRatio/720)
  canvas.width=Math.round(720*scale);canvas.height=Math.round(370*scale)
  ctx.setTransform(scale,0,0,scale,0,0);P.ground(720,370)

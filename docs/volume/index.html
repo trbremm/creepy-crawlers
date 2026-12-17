@@ -137,10 +137,11 @@
     var x1 = x * cy - z * sy, z1 = x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, s = view.width / (n + 2.6);
     return [view.width / 2 + x1 * s, view.height / 2 - y2 * s, z2, s];
   }
+  globalThis.addEventListener?.('davinci-redraw', () => draw());
   function draw() {
     if (!cur) return; var v = cur, n = +$("nsl").value, what = $("what").value, W = view.width, H = view.height, ink = css("--ink");
     var pull = pulls(v), sc = scaleOf(v, what, pull), P = pts(v, n, false), Q = P.map(function (p) { return proj(p, n); });
-  HyperReceiver.sample(()=>Array.from({length:C.K},(_,i)=>value(v,i,what,pull)/sc),()=>pts(v,1,false));
+  if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>Array.from({length:C.K},(_,i)=>value(v,i,what,pull)/sc),()=>pts(v,1,false));
     ctx.clearRect(0, 0, W, H); ctx.drawImage(Pyro.board(W, H), 0, 0);
     for (var t = 0; t <= n; t++) {                    // slice boundaries as rings
       ctx.strokeStyle = css("--line"); ctx.lineWidth = 1.2; ctx.beginPath();

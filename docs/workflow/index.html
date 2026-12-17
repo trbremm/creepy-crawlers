@@ -89,6 +89,7 @@ const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), P = Pyro.ki
 const sl = document.getElementById('pr'), lo = document.getElementById('localOnly'), rd = document.getElementById('read');
 sl.max = LOAD.length - 1; sl.value = LOAD.length - 1;
 function rnd(i){ const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
+globalThis.addEventListener?.('davinci-redraw', () => draw());
 function draw(){
   const W = cv.width, H = cv.height, [n, open, loc] = LOAD[+sl.value];
   P.ground(W, H);

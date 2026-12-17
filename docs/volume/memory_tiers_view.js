@@ -5,12 +5,15 @@ const pen = Pyro.kit(canvas.getContext("2d"));
 const controls = Object.fromEntries([...canvas.closest(".stage").querySelectorAll("select")].map(el => [el.id, el]));
 const status = document.querySelector("#status");
 
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(data) {
+  repaintDraw = () => draw(data);
   const density = data.densities[Number(controls.density.value)];
   const relay = density.delays[Number(controls.relay.value)];
   const layout = controls.layout.value;
   const lengths = data.layouts[layout];
-  HyperReceiver.sample(()=>[density.fast.example,density.gated_bit.example,...lengths.map((n,i)=>lengths.indexOf(n)===i?relay.example[n]:relay.extra_24_example)].map(a=>HyperReceiver.peak(a)));
+  if (!window.DaVinciView?.redrawing) HyperReceiver.sample(()=>[density.fast.example,density.gated_bit.example,...lengths.map((n,i)=>lengths.indexOf(n)===i?relay.example[n]:relay.extra_24_example)].map(a=>HyperReceiver.peak(a)));
   const colours = ["ember", "sea", "plum"];
   pen.ground(canvas.width, canvas.height, 14);
 

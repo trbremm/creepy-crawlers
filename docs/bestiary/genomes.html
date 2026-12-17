@@ -79,6 +79,7 @@ function ring(cx, cy, r, n, seed, seam) {
   if (seam) { const t = -Math.PI / 2 + 3.1416 / n; P.seg(cx + (r - 9) * Math.cos(t), cy + (r - 9) * Math.sin(t), cx + (r + 9) * Math.cos(t), cy + (r + 9) * Math.sin(t), { w: 2.2 }); }
 }
 
+window.addEventListener('davinci-redraw', () => draw());
 function draw() {
   const c = DATA[cur], res = bent ? c.bent : c.as_written;
   P.ground(W, H, 3);

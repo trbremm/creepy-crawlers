@@ -66,15 +66,20 @@ function transmit(s,key,ticks){
   const light=s.bins.reduce((sum,n,i)=>sum+(s.open[i]?n*(1-drive[i]):0),0);
   return (light/scale).toFixed(2)+' → '+yes(light>cutoff);
 }
+let repaintWindows;
+globalThis.addEventListener?.('davinci-redraw', () => repaintWindows?.());
 function draw(ticks=1) {
   const slip = Number(slider.value);
   const centers = windows.filter(b => b.ariaPressed === 'true').map(b => Number(b.dataset.center));
   const top = signal(80, 1, slip, centers), bottom = signal(129, -2, slip, centers);
   document.querySelector('#flex').textContent='Flexible · upper '+transmit(top,shutters[0],ticks)+
     ' · lower '+transmit(bottom,shutters[1],ticks);
-  pen.ground(720, 460);
-  row(38, 'Upper  +1', top);
-  row(263, 'Lower  −2', bottom);
+  repaintWindows = () => {
+    pen.ground(720, 460);
+    row(38, 'Upper  +1', top);
+    row(263, 'Lower  −2', bottom);
+  };
+  repaintWindows();
   document.querySelector('#amount').textContent = slip + '/129';
   const describe = s => reading(s.light) + ' → ' + yes(s.answer) + ' (want ' + yes(s.wanted) + ')';
   document.querySelector('#result').textContent =

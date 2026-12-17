@@ -145,7 +145,10 @@ function insect(x,y) {
   for(const s of [-1,1]) pen.knot(6*s,-19,3.4);
   ctx.restore();
 }
+let repaintDraw;
+globalThis.addEventListener?.('davinci-redraw', () => repaintDraw?.());
 function draw(last,won) {
+  repaintDraw = () => draw(last, won);
   pen.ground(640,492,17);
   const rule = inherited && compile(shelf[picker].bits);
   const x = columns[last] ?? 348;

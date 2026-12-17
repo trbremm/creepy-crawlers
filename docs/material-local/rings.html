@@ -396,6 +396,7 @@ function readouts(e) {
   $('status').textContent = `Stage X ${world.stage.x.toFixed(3)}, Y ${world.stage.y.toFixed(3)} (stage units, as read out), Z ${(world.stage.z * 1000).toFixed(0)} µm. Leftover error after the correction: ${f2(rr)} px (last 3 s).`;
   const fl = $('flag'); fl.hidden = !(rr > 0.5 && frame > 120); fl.textContent = 'The pairs no longer fit a shift + rotation + scale (' + f2(rr) + ' px): the homography itself may need recalibrating.';
 }
+window.addEventListener('davinci-redraw', () => draw());
 function draw() {
   for (let i = 0; i < W * H; i++) { const v = Math.round(img[i] * 255); id.data[4 * i] = id.data[4 * i + 1] = id.data[4 * i + 2] = v; id.data[4 * i + 3] = 255; }
   og.putImageData(id, 0, 0); const s = cv.width / W; g.drawImage(off, 0, 0, cv.width, cv.height);

@@ -83,6 +83,7 @@ function follow(){
 }
 const X=t=>58+417*Math.sqrt(t/400), Y=v=>256-174*v, Z=x=>694+154*x;
 function text(v){return v===0?'0':Math.abs(v)<.0001?v.toExponential(2):v.toFixed(5);}
+window.addEventListener('davinci-redraw', () => draw());
 function draw(){
   P.ground(880,500,91);
   P.label('Traces through time',31,38,{size:25,bold:true});

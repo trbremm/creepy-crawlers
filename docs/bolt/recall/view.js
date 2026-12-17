@@ -36,6 +36,7 @@ function calculate() {
   return row;
 }
 
+window.addEventListener('davinci-redraw', () => draw());
 function draw() {
   if(!display)return;
   const {activity,ring}=display, w=canvas.clientWidth,h=canvas.clientHeight, ratio=devicePixelRatio||1;

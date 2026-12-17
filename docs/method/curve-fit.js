@@ -21,6 +21,7 @@
     if (!response.ok) throw new Error(response.statusText);
     const cases = await response.json();
 
+    globalThis.addEventListener?.('davinci-redraw', () => draw());
     function draw() {
       const fixtureData = cases[`${basis.value}:${fixture.value}`];
       const index = Number(checkpoint.value);

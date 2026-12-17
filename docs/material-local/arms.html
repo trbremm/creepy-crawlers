@@ -1209,6 +1209,13 @@ function inkObj(b, x, y, sc, ax2) {   // one object at screen x, y; ax2 = its lo
   circleW(x, y, r, seed, b.kind === 'big' ? 1.8 : 1.4);
 }
 function tube(P, rad, opt = {}) {   // the tentacle: an outlined tube drawn as a smooth curve through its joints (owner, 2026-12-06: "render with curves instead of lines"), knots at the joints, stippled shadow side, hatching where a muscle pulls
+  if (window.DaVinciView?.mode && DaVinciView.mode !== 'wood') {
+    DaVinci.style({ctx:g}, DaVinciView.mode).tube(P, rad);
+    for (let i=0; i<P.length; i++) if (opt.suck?.[i]) {
+      g.fillStyle=BURN; g.beginPath(); g.arc(...P[i],3,0,7); g.fill();
+    }
+    return;
+  }
   const N = P.length, SUB = 6, pt = i => i < 0 ? [2 * P[0][0] - P[1][0], 2 * P[0][1] - P[1][1]] : i >= N ? [2 * P[N - 1][0] - P[N - 2][0], 2 * P[N - 1][1] - P[N - 2][1]] : P[i];
   const at = (k, u) => {      // the point a share u along segment k of the curve: [x, y, normal x, normal y, radius, tangent x, tangent y]
     const p0 = pt(k - 1), p1 = pt(k), p2 = pt(k + 1), p3 = pt(k + 2), o = [0, 0, 0, 0, 0, 0, 0];
