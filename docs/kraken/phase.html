@@ -34,7 +34,22 @@
 <p>In the swimming trials the body and all eight lobes keep responding after a one-time shift. With fixed senses the brain gets the same sensory recording each time. With the recorded sender, we also play back its outgoing signals at the chosen offset. All three use the same connections.</p>
 <p>The graph groups starting times into 24 slices of a beat. The mean and count use every trial. This is one simulated birth and one food layout. The strongest response depends on the timing, the experiment and the measurement.</p></details>
 <p><a href="./">Back to the free swimmer</a></p>
-</div></div></main>
+</div></div>
+<section id="tips">
+<h2>Two tips, one listener</h2>
+<p>Give arms 5 and 7 a simultaneous touch signal. Which one changes arm 6 more? Swap their timing by moving one a quarter beat ahead and the other a quarter behind.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="pair" width="800" height="620" style="width:100%;height:auto;display:block" aria-label="Average contributions from arms five and seven at three timings"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<div class="cc-row"><label for="pairMode">Feedback</label><select class="cc-btn" id="pairMode">
+<option value="live">Swimming</option><option value="fixed">Fixed senses</option></select></div>
+<div class="cc-row"><label for="pairKey">Measure</label><select class="cc-btn" id="pairKey">
+<option value="motor">Arm 6 commands</option><option value="field">Lobe 6, cell 7</option><option value="tip">First tip response</option><option value="motorSolo">Each touch alone</option></select></div>
+<div class="cc-row"><label for="pairBeat">Show</label><select class="cc-btn" id="pairBeat"><option value="0">Six beats</option></select></div>
+</div><p id="pairText" aria-live="polite"></p>
+<p>Each bar measures how much the response changes when we leave out one touch. Choose each touch alone to compare with no touch. The scale adjusts to the largest mean in view.</p>
+<p>With both tips active, each touch contributed about 44% of its solo effect on the commands. Moving one signal a segment inward restored almost the full tip effect in a fixed replay. The tip signals last 20 milliseconds. We measure the first local reply or the next 200 milliseconds in arm 6. These are recorded trials on one swimmer. We shifted the senders' activity histories ourselves.</p>
+</div></div></section></main>
 <script src="../style/pyro.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>
 <script src="phase-data.js"></script>
@@ -68,4 +83,31 @@ function draw(){
    'The response grew at '+wins+' of '+all[q].length+' starting moments. The mean went from '+response(all[0]).toFixed(5)+' to '+response(all[q]).toFixed(5)+' per unit of test signal.';
 }
 document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw();
+</script><script src="tip-data.js"></script>
+<script>
+const pen=Pyro.kit(el('pair').getContext('2d'));
+for(let i=1;i<=6;i++)el('pairBeat').add(new Option('Beat '+i,i));
+el('pairBeat').add(new Option('11.46 seconds',7));
+el('pairBeat').value='7';
+function drawPair(){
+ const s=tipData[el('pairMode').value][el('pairKey').value][+el('pairBeat').value];
+ const max=Math.max(...s.means.flat());
+ pen.ground(800,620);
+ pen.label('Two tips, one listener',44,61,{size:40,bold:true});
+ pen.label(['Arm 6 commands','Lobe 6, cell 7','First tip response','Arm 6 commands, solo'][el('pairKey').selectedIndex],44,105,{size:28});
+ s.means.forEach((v,i)=>{
+   const y=157+i*137;
+   pen.label(['Original rhythm','5 ahead, 7 behind','7 ahead, 5 behind'][i],44,y,{size:29,bold:true});
+   v.forEach((z,k)=>{
+     const h=y+33+k*38;
+     pen.label('Arm '+(5+2*k),44,h+8,{size:25});
+     pen.seg(148,h,148+449*z/max,h,{a:k?.53:.95,w:14});
+     pen.label(z.toPrecision(3),625,h+8,{size:25});
+   });
+ });
+ pen.label(s.n===1?'One moment at 11.46 seconds':'Stronger side switched at '+s.flips+' of '+s.n+' starts',44,591,{size:29,bold:true});
+ el('pairText').textContent=s.n===1?'The larger response came from '+s.means.map(([a,b])=>a>b?'arm 5':'arm 7').join(', then ')+'. Choose six beats to see how often it switched.':'When we reversed the timing, the stronger side switched at '+s.flips+' of '+s.n+' starts. The advanced side won both ways at '+s.ahead+' starts and the delayed side at '+(s.flips-s.ahead)+'.';
+}
+for(const id of ['pairMode','pairKey','pairBeat'])el(id).onchange=drawPair;
+drawPair();
 </script></body></html>
