@@ -37,7 +37,7 @@ def run():
             page.fill("#request",text)
             page.click("#say button[type=submit]")
             assert page.evaluate(condition),text
-        page.click("#say summary")
+        page.get_by_text("Try a sentence", exact=True).click()
         page.locator("#phrases button").nth(1).click()
         assert page.input_value("#request")=="Show two ripples over the fish."
         page.click("#say button[type=submit]")

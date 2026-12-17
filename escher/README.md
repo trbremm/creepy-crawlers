@@ -277,3 +277,27 @@ to controls are supplied. Unknown requests leave the current setup intact.
 See [the measurements](../log/2026-12-17/2317-escher-material.md). Regenerate with
 `python -m pandora.escher_interference` and `python -m pandora.escher_language`.
 Run `python -m escher.material_test` to exercise the shipped page offline.
+
+## Ask Pandora
+
+Double-click Open Escher.cmd at the project root on Windows with the
+local dish installed, or run `python -m pandora.escher_hive`. Close
+the server with Ctrl+C. Use Try a hive description, Ask Pandora, answer
+7 and inspect the editable draft. Draw this draft applies it. Direct Draw
+never calls the model. The file-only page keeps its original controls.
+
+With Remember checked, applying an unchanged sketch draft saves the
+resolved wording locally. To keep an edit or teach a name directly, enter
+“Draw a green curved stem. Draw a gold flower at the tip.” Open My language
+shelf, name it “lantern reed” and save. Ask Pandora for “Draw a blue lantern
+reed with five leaves on the left”. Choose the saved meaning and inspect
+the changes. Forget deletes that row. The list shows the latest 100.
+Storage is local SQLite beside Pandora Needs, shared across worktrees.
+Use a trusted machine. The loopback server has no user authentication.
+
+Agents can submit a candidate with
+`python -m pandora.lexicon sketch "lantern reed" --propose "Draw a curved stem." --source agent:example`.
+Review it in the shelf. Proposals stay out of matching until approved.
+Use `python -m pandora.lexicon sketch "a lantern reed"` to read matches.
+Other tools must opt into this API and define their own scopes.
+See [tests and limits](../log/2026-12-17/2347-escher-hive-translation.md).

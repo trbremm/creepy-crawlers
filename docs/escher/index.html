@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style/pyro.css">
 <style>
 [hidden]{display:none!important}
-#request{width:100%;font:16px/1.35 Georgia;box-sizing:border-box;padding:.6em;border:1px solid #aa8557;border-radius:6px;background:#fff3d6;color:inherit}
+#draft,#answer,#request{width:100%;font:16px/1.35 Georgia;box-sizing:border-box;padding:.6em;border:1px solid #aa8557;border-radius:6px;background:#fff3d6;color:inherit}
 #response{display:block;overflow-wrap:anywhere;font-size:15px}
 #phrases{display:grid;gap:6px}
 #phrases .cc-btn{white-space:normal;text-align:left}
@@ -34,6 +34,25 @@
 <label for="request"><b>Tell Escher what to draw</b></label>
 <textarea id="request" rows="4" maxlength="1200" spellcheck="false">Draw a moon moth under glass with light from the upper left.</textarea>
 <button type="submit" class="cc-btn">Draw</button> <a class="cc-btn" id="saveInk" download="drawing.png">Save PNG</a>
+<section hidden id="pandoraSketch">
+<button type="button" class="cc-btn" id="consult">Ask Pandora</button>
+<small>Local hive · Translate a description, answer questions and review the draft before drawing.</small>
+<div id="dialogue" aria-live="polite"></div>
+<div hidden id="clarify"><label id="question" for="answer"></label>
+<select id="choose" aria-labelledby="question"></select><input id="answer" maxlength="100">
+<button type="button" class="cc-btn" id="reply">Answer</button></div>
+<label><input type="checkbox" id="remember" checked> Remember approved drafts locally</label>
+<div hidden id="review">
+<label for="draft">Editable sketch draft</label>
+<textarea id="draft" rows="4" maxlength="1200"></textarea>
+<button type="button" id="useDraft" class="cc-btn">Draw this draft</button>
+</div>
+<details id="memory"><summary>My language shelf</summary>
+<small>Pandora remembers the resolved wording when you draw an unchanged draft. Save edits under a name. Name a reusable part to use it in another sketch. Choose a saved meaning to review or change it.</small>
+<label>Name this part <input id="partName" placeholder="lantern reed" maxlength="80"></label>
+<button type="button" class="cc-btn" id="teach">Save current sketch words</button>
+<div id="terms"></div></details>
+</section>
 <output id="response" role="status"></output>
 <small>For detailed sketches, try a tentacle, stem, leaf, feather, ribbon or simple shape. Give it a colour, a curve and counted marks. Start another sentence to add a shape.</small>
 <details><summary>Try a sentence</summary>
@@ -90,5 +109,6 @@
 <script src="description.js"></script>
 <script src="play.js"></script>
 <script src="requests.js"></script>
+<script src="consult.js"></script>
 <script src="../style/pin.js" data-pin=".cc-stage"></script>
 </body></html>
