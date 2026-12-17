@@ -36,6 +36,8 @@ The [Windows replay](debt/research/2026-12-17-chorus-criticality-select-replay-d
 
 **Separate link count from placement.** [Echo-driven growth](chorus-growth/README.md) settled near 5,765 links from 3,600 and scored 16.11, above the sparse and fully connected controls. Random growth scored 16.06 with a different final count (6,092). Match realized counts before crediting the placement rule. In the [two-stream valve test](chorus-valve/README.md), recovery stayed between 8.95 and 9.13 across grown arms. Similar scores hid different turnover. At episode 20 the echo rule opened 30 links and closed 21, compared with 145 and 149 under random growth. Pruning loops did not increase the share of one-way links.
 
+**Measure duration and capacity separately.** In [the rate study](chorus-levels/README.md), independent streams retained about 7–9 volume ticks across input rates. Count both elapsed ticks and the number of input changes. In [the packing study](chorus-pack/README.md), total capacity rose from 12.0 with one stream to 35.5 with six superposed streams, versus 27.7 with separate regions. Each individual stream retained less. These figures describe a fitted reader under the tested drive and geometry.
+
 ## What should I reuse?
 
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.
