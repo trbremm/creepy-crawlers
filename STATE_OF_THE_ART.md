@@ -1,5 +1,7 @@
 # Starting research in Creepy Crawlers
 
+**[Two probes for four possible breaks](log/2026-12-17/0849-cajal-investigation.md)** (17 December, lead). Two pupils learned to start in the middle and choose the next tap from the reading. One usually started at the end and confused two breaks. Across fresh layered networks they scored 315/360, falling to 243 when the first reading could only inform the final report.
+
 **[Cajal's connectivity school](cajal/README.md)** (17 December, lead). Three offline pupils diagnosed 442/480 fresh specimens. Erasing the report contacts preserved their probe choices and left 263 correct. With six hidden swaps per life and feedback between exams, [the adaptive pupil](log/2026-12-17/0844-cajal-reversal.md) scored 265/288 against 206 for the original. Fixed cables still favour the original by six reports.
 
 Read [what we are trying to build](PRINCIPLES.md) first. The principles guide how to investigate. The recommendations below change with the evidence.

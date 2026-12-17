@@ -19,11 +19,25 @@ def adaptive(seed=11, rate=.09):
                 probe_rate=1.1, reward_baseline=.55, probe_limit=2.5)
 
 
+def investigator(seed=11):
+    return dict(write(seed), format="cajal-v3", clock=5, receptor_gain=240,
+                output_gain=14, probe_rate=.13, report_rate=.22, slots=2)
+
+
 def canonical(obj):
     return json.dumps(obj, sort_keys=True, allow_nan=False)
 
 
 def grow(card):
+    if card.get("format") == "cajal-v3":
+        gene = investigator(card["seed"])
+        if canonical(gene) != canonical(card):
+            raise ValueError("Invalid investigator")
+        mesh = voice.grow(gene["lattice"])["voice"]
+        # A tonic receptor and two rows of three tap receptors.
+        receptors = [2, 5, 7, 9, 15, 17, 19]
+        return dict(gene=gene, tissue=mesh, receptors=receptors,
+                    sites=[i+100 for i in receptors], motors=[0, 4, 20, 24])
     writer = adaptive if card.get("format") == "cajal-v2" else write
     gene = writer(card["seed"], card["rate"])
     if canonical(gene) != canonical(card):

@@ -1,5 +1,35 @@
 # Cajal studies connections
 
+## Give Cajal two probes
+
+Move one break among four seams. Each run gives four copies of the same pupil identical starting randomness, wiring and noise. The only difference is the location of the break. Try another network number to change the specimen.
+
+~~~powershell
+python -m pandora cajal-investigate --network 73
+python -m pandora cajal-investigate --network 73 --blind-choice
+python -m pandora cajal-investigate --network 73 --seed 29
+~~~
+
+`source --1-- A --2-- B --3-- C --4-- end`
+
+Watch the second probe. For pupil 11 on network 73 a quiet B sends him to A. A strong B sends him to C. Those four paths through the evidence let him find all four breaks. With the first reading hidden only during the second decision, he goes to C every time and misses break 1. Pupil 29 usually starts at A. For breaks 2 and 3 he hears the same strong A followed by the same quiet C. How could he tell them apart with those readings?
+
+| Pupil | Two free choices | First reading hidden from second choice | First memory erased before report |
+| --- | ---: | ---: | ---: |
+| 11 | 117/120 | 83/120 | 105/120 |
+| 29 | 82/120 | 71/120 | 79/120 |
+| 47 | 116/120 | 89/120 | 102/120 |
+
+Any two fixed taps divide the four possible breaks into at most three distinguishable groups. Even a perfect decoder can score only 75% in expectation on balanced cases. Two of three pupils beat that bound. The [school](../pandora/cajal_inquiry.mjs) supplies three accessible taps, calibrated first arrivals, exactly two choices and one final reward per lesson. The [brain](../volumes/cajal_inquiry.mjs) learns both choices and the four-way report. It gets no feedback during the exam. The exam changes the network wiring within the same layered family. One complete break is guaranteed, so the last seam can be inferred by elimination.
+
+~~~powershell
+python -m pandora grow "Let's give Cajal an unfamiliar network with several possible faults and a limited number of probes. Let him decide what to investigate next." --body Lab --test cajal_inquiry --out spawn/local/my-inquiry
+python -m pandora verify cajal/inquiry
+python -m unittest pandora.test_cajal_inquiry
+~~~
+
+[Genome](inquiry/genome.json) · [Scores](inquiry/scores.json) · [Design, controls and limits](../log/2026-12-17/0849-cajal-investigation.md). Numbered files contain the trained contacts, trace examples and exam rows. Each row gives the true break, first tap and reading, second tap and reading, report and reward. Tap and break indices in the files start at zero.
+
 ## Watch Cajal change his mind
 
 ~~~powershell

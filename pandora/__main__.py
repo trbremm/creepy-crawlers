@@ -21,6 +21,10 @@ def parser(commands=None):
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
+    investigate = sub.add_parser("cajal-investigate", help="move a break and watch two live probes")
+    investigate.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    investigate.add_argument("--network", type=int, default=73)
+    investigate.add_argument("--blind-choice", action="store_true")
     swaps = sub.add_parser("cajal-switch", help="watch Cajal adapt to hidden cable swaps")
     swaps.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
     swaps.add_argument("--freeze-probe", action="store_true")
@@ -169,6 +173,10 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "cajal-investigate":
+        from .cajal_inquiry import investigate
+        print(investigate(opts.seed, opts.network, opts.blind_choice))
+        return
     if opts.action == "cajal-switch":
         from .cajal_reversal import demonstrate
         print(demonstrate(opts.seed, opts.freeze_probe, opts.fixed))

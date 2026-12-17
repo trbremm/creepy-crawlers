@@ -29,15 +29,22 @@ def digest(obj):
     return hashlib.sha256(cajal.canonical(obj).encode()).hexdigest()
 
 
-def worker(board, jobs):
+def offline(board, jobs, inquiry=False):
     cajal.say_back(board)
     data = dict(board=board, specimenMesh=voice.grow(voice.write("spark"))["voice"], jobs=jobs)
-    cmd = ["node", "--permission", *["--allow-fs-read="+f for f in FILES],
-           "--input-type=module", "-e", WORKER]
+    files = ["pandora/cajal_inquiry.mjs", "volumes/cajal_inquiry.mjs", "volumes/voice.mjs"] if inquiry else FILES
+    script = WORKER.replace(FILES[0], files[0])
+    cmd = ["node", "--permission", *["--allow-fs-read="+f for f in files],
+           "--input-type=module", "-e", script]
     result = json.loads(subprocess.check_output(cmd, cwd=ROOT, input=cajal.canonical(data).encode()))
     if result["attempts"] != 0:
         raise ValueError("Network attempt")
-    for job, result_row in zip(jobs, result["results"], strict=True):
+    return result["results"]
+
+
+def worker(board, jobs):
+    results = offline(board, jobs)
+    for job, result_row in zip(jobs, results, strict=True):
         # Independent scoring from the original specimens and the emitted commands.
         correct = right = 0
         for t, row in zip(job["trials"], result_row["rows"], strict=True):
@@ -51,7 +58,7 @@ def worker(board, jobs):
             right += chosen
         if (correct, right) != (result_row["correct"], result_row["right"]):
             raise ValueError("Independent score disagrees")
-    return result["results"]
+    return results
 
 
 def panel(seed, count, fresh=False, swap=False, reverse=False):
