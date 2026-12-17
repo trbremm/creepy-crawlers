@@ -48,6 +48,7 @@ SELF = {
     "run": "Trusted target and arguments -> child exit status",
     "show": "Name -> source preview and argument vector",
     "brief": "Workflow and request -> draft or explicit agent handoff",
+    "maintenance": "Checkout -> verified NTFS result compression report",
     "doctor": "Checkout -> dependency and release report",
 }
 IMPLEMENTATION = {

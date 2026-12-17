@@ -16,7 +16,7 @@ freud|Freud|shelf|Supplied observer|Understand how a decision arose|Binary revie
 ego|Ego|shelf|Supplied cost rule|Spend effort selectively|Risk and cost of a missed error → decide whether to pay for a reference review|Small binary replay or user estimate|Diagnostic replay and Mirror transfer|ego check 011 3|Calibrated on eight scenes|ego.py
 mirror|Mirror|shelf|Supplied prompts|Question the organisation of an operation|Operation and ports → draft review questions and missing links|Registry, local text|Levels and Ego|mirror notice|Drafts require interpretation|reflection.py
 levels|Levels|shelf|Supplied joins and replay|Inspect the same operation across levels|Registered operation → six views, optional replay and volume comparison|Registry, optional volume CPU|Gestalt, Mirror, Spawn, Freud|levels check 010|Binary replay covers one check|levels.py difference.json
-it|Project IT|shelf|Supplied inspection|Discover available resources|Local runtime → visible dependencies and optional compute checks|Local metadata, optional probe processes|Doctor and explicit runtime queries|it|Package presence does not establish performance|it.py
+it|Project IT|shelf|Supplied inspection|Discover available resources|Local runtime → visible dependencies and optional compute checks|Local metadata, optional probe processes|Doctor, explicit runtime queries and local result compression|it|Package presence does not establish performance|it.py maintenance.py
 synthesis|Synthesis|shelf|Bounded program search|Construct a reusable operation|Input and output examples → executable Python expression from known operators|CPU search with a fixed budget|Project Monkeys|show pandora/synthesis.py|Examples can underdetermine the solution|synthesis.py
 creature|Creature|shelf|Local model, genome and trained relay|Connect a nervous system to a body|Creature goal → physical interventions and motor path evidence|Qwen, Node, MuJoCo, NumPy|Grow and verify|grow --help|The supported body is the toddler. Motion alone cannot prove walking|creature.py colony.cjs
 frankenbolt|Frankenbolt|shelf|Designed controller|Explore a rolling robot|Goal and position → preview or downloadable BOLT controller|Browser and volume compiler|BOLT lab|show pandora/bolt.py|Preview is illustrative. Hardware stays offline|bolt.py bolt.html bolt.js bolt-controller.mjs brain.mjs
@@ -150,6 +150,7 @@ COMMANDS = {
     "show": "catalog",
     "brief": "catalog",
     "doctor": "it",
+    "maintenance": "it",
     "port": "registry",
     "coverage": "registry",
     "audit": "inventory",

@@ -166,6 +166,7 @@ def dependencies():
 def doctor(entries, release=False):
     report = {
         "python": sys.version.split()[0],
+        "storage_check": "python -m pandora maintenance --dry-run",
         "counts": dict(sorted(Counter(e.kind for e in entries.values()).items())),
         "missing_workflows": sorted(FLOWS.keys() - entries.keys()),
         **dependencies(),

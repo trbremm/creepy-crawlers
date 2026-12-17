@@ -1,0 +1,35 @@
+{
+  "title": "Pandora storage maintenance",
+  "question": "Can local compression keep existing readers working?",
+  "mechanism": "Pandora requests NTFS compression and checks each result file by SHA-256.",
+  "try": "Preview with python -m pandora maintenance --dry-run.",
+  "observe": "Compare the bytes saved on the first and second passes.",
+  "prediction": "Readers keep their paths and the next pass finds nothing left to compress.",
+  "control": "A simulated changed file must fail verification.",
+  "procedure": "Run python -m pandora maintenance twice on an uncompressed NTFS checkout. Run python -m volumes.check_pascal_widths.",
+  "limits": "Windows NTFS only. Savings depend on local files.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-17-2250-pandora-storage-maintenance",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-17/2250-pandora-storage-maintenance.md",
+    "pandora/maintenance.py",
+    "pandora/test_maintenance.py"
+  ],
+  "related": [],
+  "parts": [
+    "Pandora",
+    "Project IT"
+  ],
+  "claims": [
+    [
+      "Full checkout",
+      "145 files verified",
+      "d5b5af4d on NTFS"
+    ]
+  ]
+}
