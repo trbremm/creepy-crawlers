@@ -186,7 +186,7 @@ class QuestionRelay:
         self.bias_route = Relay(self.field, bias_route, 1)
         self.previous = {}
 
-    def tick(self, active):
+    def propagate(self, active):
         bias = {}
         for site in active:
             incoming = set()
@@ -196,6 +196,10 @@ class QuestionRelay:
                     incoming.add(self.previous[origin])
             bias[site] = incoming.pop() if len(incoming) == 1 else self.field.question
         self.previous = bias
+        return bias
+
+    def tick(self, active):
+        bias = self.propagate(active)
         return self.base.tick(bias.keys(), local_bias=bias)
 
     def checkpoint(self):
@@ -216,4 +220,84 @@ class QuestionRelay:
                     or len(q) != 4 or any(x not in (-1, 1) for x in q)):
                 raise ValueError('Invalid local bias')
             net.previous[tuple(site)] = tuple(q)
+        return net
+
+
+class PriorityField:
+    """Two competing input synapses per background at each excitable site."""
+    def __init__(self, card, trace):
+        self.card = card
+        self.trace = trace
+        self.field = trace.field
+        self.weights = {}
+        self.tags = {}
+        self.background = 0
+
+    def sense(self, background):
+        if type(background) is not int or background not in (0, 1):
+            raise ValueError('Expected a binary background')
+        self.background = background
+
+    def tick(self, active):
+        for key, tag in self.tags.items():
+            tag[0] *= self.card['decay']
+            tag[1] *= self.card['decay']
+        inherited = self.trace.propagate(active)
+        local = {}
+        competing = {}
+        now = self.field.question
+        for site, old in inherited.items():
+            local[site] = now
+            if old == now:
+                continue
+            key = (site, self.background)
+            w = self.weights.get(key, (0., 0.))
+            # The stronger synapse gates expression only. The original trace
+            # continues downstream even when this site prefers the broadcast.
+            local[site] = old if w[0] > w[1] else now
+            competing[site] = (self.field.current(site, old), self.field.current(site, now))
+        events = self.trace.base.tick(local, local_bias=local)
+        for site, output in events.items():
+            if site in competing:
+                key = (site, self.background)
+                tag = self.tags.setdefault(key, [0., 0.])
+                for i, current in enumerate(competing[site]):
+                    tag[i] += current * output
+        return events
+
+    def consequence(self, pulse):
+        """One ambient modulator. No access to the question, target or inlet."""
+        if pulse not in (-1, 0, 1):
+            raise ValueError('Invalid consequence')
+        if pulse:
+            for key, tag in self.tags.items():
+                w = self.weights.setdefault(key, [0., 0.])
+                for i in range(2):
+                    w[i] = self.card['retention'] * w[i] + pulse * tag[i]
+        self.tags.clear()
+
+    def checkpoint(self):
+        def dump(values):
+            return [[p, b, v.copy()] for (p, b), v in sorted(values.items())]
+        return dict(version=1, card=self.card.copy(), trace=self.trace.checkpoint(),
+                    background=self.background, weights=dump(self.weights), tags=dump(self.tags))
+
+    @classmethod
+    def restore(cls, state):
+        from math import isfinite
+        from mendel.branch_field import grow_priority
+        trace = QuestionRelay.restore(state['trace'])
+        if state['version'] != 1 or trace.bias_route.route != 'valve':
+            raise ValueError('Invalid priority checkpoint')
+        net = grow_priority(state['card'], trace.field.ports)
+        net.trace, net.field = trace, trace.field
+        net.sense(state['background'])
+        for name in ('weights', 'tags'):
+            values = getattr(net, name)
+            for p, b, w in state[name]:
+                key = (tuple(p), b)
+                if (tuple(p) not in net.field.tissue or b not in (0, 1) or key in values
+                        or len(w) != 2 or any(type(v) is not float or not isfinite(v) for v in w)):
+                    raise ValueError('Invalid local trace')
+                values[key] = w.copy()
         return net

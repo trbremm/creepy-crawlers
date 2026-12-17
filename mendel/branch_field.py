@@ -44,3 +44,17 @@ def grow_question(card, ports):
             card['bias'] not in ('valve', 'all', 'flip', 'forward')):
         raise ValueError('Invalid question genome')
     return QuestionRelay(grow_relay(relay('valve'), ports), card['bias'])
+
+
+def priority():
+    return dict(format='branch-priority-v1', retention=0.75, decay=0.99)
+
+
+def grow_priority(card, ports):
+    from volumes.branch_field import PriorityField
+    if (type(card) is not dict or set(card) != set(priority()) or
+            card['format'] != 'branch-priority-v1' or
+            any(type(card[k]) is not float or not 0 < card[k] < 1
+                for k in ('retention', 'decay'))):
+        raise ValueError('Invalid priority genome')
+    return PriorityField(card.copy(), grow_question(question(), ports))
