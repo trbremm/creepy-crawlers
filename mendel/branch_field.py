@@ -77,3 +77,19 @@ def grow_association(card, ports):
         raise ValueError('Invalid association genome')
     field = grow(card['field'],ports)
     return AssociationField(dict(card,field=field.card.copy()),field)
+
+
+def resonance(rounds=2):
+    return dict(association(), format='branch-resonance-v1', rounds=rounds)
+
+
+def grow_resonance(card, ports):
+    from volumes.branch_field import ResonanceField
+    if (type(card) is not dict or set(card) != set(resonance()) or
+            card['format'] != resonance()['format'] or
+            type(card['rounds']) is not int or not 1 <= card['rounds'] <= 8):
+        raise ValueError('Invalid resonance genome')
+    base = dict(card, format=association()['format'])
+    del base['rounds']
+    field = grow_association(base, ports).field
+    return ResonanceField(dict(card,field=field.card.copy()),field)

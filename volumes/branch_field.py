@@ -401,3 +401,66 @@ class AssociationField:
                 raise ValueError('Invalid association')
             net.memory[key] = s,n
         return net
+
+
+class ResonanceField(AssociationField):
+    """Single-contact probes. Infer missing answers from signed common evidence."""
+    def _key(self, site, question):
+        if site not in self.contacts or type(question) is not int or question < 0:
+            raise ValueError('Unknown site or question')
+        return site, question
+
+    def infer(self, question):
+        profiles = {}
+        direct = {}
+        for (site,q),(s,n) in sorted(self.memory.items()):
+            value = s/(n+self.card['prior'])
+            if q == question:
+                direct[site] = value
+            else:
+                profiles.setdefault(site,{})[q] = value
+        # Each pair compares only shared indices. Neither distances nor
+        # an experimenter's partner assignments enter the comparison.
+        links = {}
+        for p,a in profiles.items():
+            links[p] = {}
+            for r,b in profiles.items():
+                if p == r:
+                    continue
+                common = sorted(a.keys() & b.keys())
+                if common:
+                    links[p][r] = sum(a[k]*b[k] for k in common)/len(common)
+        signal = direct.copy()
+        for _ in range(self.card['rounds']):
+            next_signal = direct.copy()
+            for p,edges in links.items():
+                if p not in direct and edges:
+                    next_signal[p] = sum(w*signal.get(r,0.) for r,w in edges.items())/len(edges)
+            signal = next_signal
+        return signal
+
+    def respond(self, site, question):
+        if self.pending is not None:
+            raise RuntimeError('Unsettled reply')
+        key = self._key(site,question)
+        value = self.infer(question).get(site,0.)
+        answer = 1 if value >= 0 else -1
+        self.pending = [key],answer
+        return answer,value
+
+    @classmethod
+    def restore(cls, state):
+        from mendel.branch_field import grow_resonance
+        field = Field.restore(state['field'])
+        net = grow_resonance(state['card'],field.ports)
+        if net.field.card != field.card:
+            raise ValueError('Different tissue')
+        net.field = field
+        net.mature()
+        for p,q,s,n in state['memory']:
+            key = net._key(tuple(p),q)
+            if (key in net.memory or type(s) is not float or type(n) is not float
+                    or not 0 < n < float('inf') or not abs(s) <= n):
+                raise ValueError('Invalid response profile')
+            net.memory[key] = s,n
+        return net
