@@ -94,6 +94,16 @@
 <p>On frozen copies we touched arm 5, then compared that with touching arm 7. Cajal could pick one reading per pair. We exchanged the cables between lessons in blocks. With the probe leads the right way around and the signal amplified 50 times, he identified the predictive arm in 280 of 288 ungraded trials. Locking his choice preferences gave 216.</p>
 <p>We held the ordinary lateral input constant. He still got 281 right. Averaging the two learned prediction weights left him near chance at 145. Swapping them left just 5 right against the original labels. His answers followed the memory we moved.</p>
 <p>These are later test windows from the same six recordings. We supplied paired touches and feedback during lessons. Cajal never steered the animal.</p></details>
+</div></div></section>
+<section id="watch"><h2>Where does Cajal look?</h2>
+<p>Eight binary choices open one of 256 scrambled sockets. Cajal gets a point if the signal moves more than .25 from low to high within a fifth of a second. He gets no arm names, cell numbers or target rhythm.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="watchPlot" width="800" height="940" style="width:100%;height:auto;display:block" aria-label="Arm chosen in each window and the later signal of the most visited cell"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<div class="cc-row"><label for="watchRun">Recorded swim</label><select class="cc-btn" id="watchRun"><option value="first">Original</option><option value="rotate">Rotated food</option></select></div>
+<div class="cc-row"><label for="watchEye">Observer</label><select class="cc-btn" id="watchEye"><option value="0">11</option><option value="1">29</option><option value="2">47</option></select></div>
+</div><p id="watchReply" aria-live="polite"></p>
+<p>The dots show choices once feedback stopped. The trace is an independent recording after the last choice. Cajal never sends a signal back to the swimmer.</p>
 </div></div></section></main>
 <script src="../style/pyro.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>
@@ -272,4 +282,4 @@ function drawRiver(){
  }
 }
 el('riverMode').onchange=el('riverSite').onchange=drawRiver;drawRiver();
-</script></body></html>
+</script><script src="watch-data.js"></script><script src="watch.js"></script></body></html>
