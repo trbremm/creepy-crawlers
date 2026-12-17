@@ -1,5 +1,7 @@
 # Starting research in Creepy Crawlers
 
+**[Mendel learns when to ask Cajal](mendel/README.md)** (17 December, lead). Three offline pupils made the requested one-switch change on 528/576 simulated forks, compared with 480 without Cajal. All 48 misses involved a hidden mirror and symmetric original. Test an intervention before inferring orientation from a symmetric specimen.
+
 **[Paying for probes on a fork](log/2026-12-17/0900-cajal-stop.md)** (17 December, lead). At 0.12 per measurement, three pupils named 480/480 fault sets using 2.33 probes on average, earning 0.72 against 0.64 for three fixed probes. Move two paths from A to C and they get 378 right. Test calibration before trusting an early report.
 
 **[Two probes for four possible breaks](log/2026-12-17/0849-cajal-investigation.md)** (17 December, lead). Two pupils learned to start in the middle and choose the next tap from the reading. One usually started at the end and confused two breaks. Across fresh layered networks they scored 315/360, falling to 243 when the first reading could only inform the final report.

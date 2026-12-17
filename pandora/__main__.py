@@ -21,6 +21,11 @@ def parser(commands=None):
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
+    pupil = sub.add_parser("mendel-bench", help="ask a grown Mendel to toggle one simulated fork branch")
+    pupil.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    pupil.add_argument("--switches", default="010")
+    pupil.add_argument("--target", choices=("A", "B", "C"), default="A")
+    pupil.add_argument("--alone", action="store_true")
     stopping = sub.add_parser("cajal-stop", help="diagnose simultaneous branch failures at a price")
     stopping.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
     stopping.add_argument("--network", type=int, default=73)
@@ -181,6 +186,10 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "mendel-bench":
+        from .mendel_school import bench
+        print(bench(opts.seed, opts.switches, opts.target, opts.alone))
+        return
     if opts.action == "cajal-stop":
         from .cajal_stop import bench
         print(bench(opts.seed, opts.network, opts.price, opts.force_count, opts.uneven))

@@ -3,7 +3,7 @@ import {develop} from '../volumes/cajal_stop.mjs';
 
 // One trunk splits into A, B and C. Parallel paths carry a pulse to
 // each local electrode. A downstream junction adds their displacements.
-function measure(mesh,w,tap) {
+export function measure(mesh,w,tap) {
   const edges=[[0,1,1]];
   for (let j=0;j<3;j++) {
     if (!(w.mask & (1<<j))) edges.push([1,2+j,1]);

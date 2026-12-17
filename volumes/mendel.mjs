@@ -1,0 +1,34 @@
+// Three sets of plastic contacts reuse the same volume geometry and clock.
+// Only a paid response can carry specimen information into the pupil.
+import {develop as organ} from './cajal_stop.mjs';
+
+export function develop(board,saved) {
+  const banks=board.banks.map((b,i)=>organ(b,saved?.[i]));
+  const [inspect,edit,forecast]=banks;
+  return {
+    trial(bits,variable,target,consult,teach,price,cut) {
+      const cues=[...bits,Number(variable)];
+      inspect.inspect([0,...cues],cut);
+      const reports=[1,2,3,4,5,6,7,8];
+      const first=inspect.choose(cut.alone ? reports : [0,...reports],teach);
+      const unaided=reports.reduce((a,b)=>first.loads[a]>=first.loads[b]?a:b)-1;
+      const ask=first.action===0;
+      let reply=0, prediction=first.action-1;
+      if (ask) {
+        reply=1+consult();
+        inspect.sense(reply-1,price,cut);
+        prediction=inspect.choose(reports,teach).action-1;
+      }
+      edit.inspect([reply,...cues,target],cut);
+      const change=edit.choose([0,1,2],teach);
+      forecast.inspect([reply,...cues,change.action],cut);
+      const after=forecast.choose([0,1,2,3,4,5,6,7],teach);
+      return {unaided,ask,prediction,flip:change.action,expected:after.action,
+              trace:[first,change,after]};
+    },
+    finish(rewards,teach) {
+      banks.forEach((b,i)=>b.finish(rewards[i],teach));
+    },
+    save:()=>banks.map(b=>b.save())
+  };
+}
