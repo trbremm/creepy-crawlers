@@ -123,11 +123,25 @@ def develop(folder, grow, source, live):
     return spec, renderer, data, outputs
 
 
-def generate(folder, *, grow=False, source=None, live=False):
+def generate(folder, *, grow=False, source=None, live=False, entry=None):
     folder = Path(folder).resolve()
     relative = folder.relative_to(ROOT).as_posix()
     outputs = {}
-    if grow or (folder / "toy.genome.json").exists():
+    research_path = folder if folder.suffix == ".py" else None
+    if (folder.is_dir() and not (folder / "toy.genome.json").exists()
+            and not (folder / "toy.json").exists() and not (folder / "best.json").exists()
+            and (live or not grow)):
+        from .research_toy import discover
+        research_path = discover(folder, entry)
+    if research_path:
+        from .research_toy import develop as compile_source
+        if source or (grow and not live) or (entry and not grow):
+            raise ValueError("Use toy path/to/file.py --grow --live [--entry name]")
+        folder, spec, renderer, data, outputs = compile_source(research_path, grow, entry)
+        relative = folder.relative_to(ROOT).as_posix()
+    elif entry:
+        raise ValueError("--entry requires a Python simulation file")
+    elif grow or (folder / "toy.genome.json").exists():
         spec, renderer, data, outputs = develop(folder, grow, source, live)
     else:
         spec = json.loads(read(public_file(folder, "toy.json", ".json")))
@@ -140,8 +154,8 @@ def generate(folder, *, grow=False, source=None, live=False):
     if len(spec["blurb"]) > 170:
         raise ValueError("Shorten the landing card to 170 characters")
     day = date.fromisoformat(spec["date"])
-    source = public_file(folder, spec["source"], ".json")
-    notes = public_file(folder, spec["notes"], ".md")
+    source = research_path or public_file(folder, spec["source"], ".json")
+    notes = folder / "research.genome.json" if research_path else public_file(folder, spec["notes"], ".md")
     fields = {}
     for name in ("title", "blurb", "try", "method", "limit", "journal"):
         if not spec[name].strip():
@@ -157,11 +171,13 @@ def generate(folder, *, grow=False, source=None, live=False):
         for engine in ("davinci", "leonardo", "facets"):
             public_file(DOCS, f"bodygen/{engine}.js", ".js")
             fields["drawing"] += f'<script src="../bodygen/{engine}.js"></script>\n'
-        fields["kind"] = "Live simulation · Chorus"
+        fields["kind"] = "Live simulation · Research genome" if research_path else "Live simulation · Chorus"
     fields["genome"] = ""
     if outputs:
         url = link(folder / "toy.genome.json")
         fields["genome"] = f' · <a href="{url}">Toy genome</a>'
+    fields["notes_label"] = "Research genome" if research_path else "Research notes"
+    fields["source_label"] = "Python source" if research_path else "Source data"
     fields["notes"] = link(notes)
     fields["source"] = link(source)
     fields["digest"] = sha256(read(source).encode()).hexdigest()
@@ -189,7 +205,7 @@ def generate(folder, *, grow=False, source=None, live=False):
     block = (f'{start}\n<article class="day" id="d{day}-{key}">\n'
              f'  <h2>{day.day} {month_name[day.month]}</h2>\n'
              f'  <p><a href="../{key}/">{fields["title"]}</a> {fields["journal"]} '
-             f'<a href="{fields["notes"]}">Research notes</a></p>\n</article>\n{end}')
+             f'<a href="{fields["notes"]}">{fields["notes_label"]}</a></p>\n</article>\n{end}')
     if start in text or end in text:
         if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
             raise ValueError("Damaged journal markers")
@@ -219,7 +235,7 @@ def advise(folder):
                    "Do not invent results or write code.", json.dumps(prompt, ensure_ascii=False), limit=100)
 
 
-def run(folder, *, check=False, hive=False, grow=False, source=None, live=False):
+def run(folder, *, check=False, hive=False, grow=False, source=None, live=False, entry=None):
     if live and not grow:
         raise ValueError("Use --grow --live to grow a simulation")
     if source and not grow:
@@ -227,11 +243,11 @@ def run(folder, *, check=False, hive=False, grow=False, source=None, live=False)
     if hive:
         print(advise(Path(folder).resolve()))
         return 0
-    files = generate(folder, grow=grow, source=source, live=live)
+    files = generate(folder, grow=grow, source=source, live=live, entry=entry)
     changed = [p for p in files if not p.exists() or read(p) != files[p]]
     for path in changed:
         print("stale" if check else "building", path.relative_to(ROOT))
         if not check:
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             site.wr(path, files[path])
     return int(bool(check and changed) or site.check())

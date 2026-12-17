@@ -1,0 +1,23 @@
+{
+  "slug": "pulse-volumes-capacitor-probe",
+  "date": "2026-12-17",
+  "kind": "toy",
+  "level": "method",
+  "title": "Capacitor probe · What follows a pulse?",
+  "card": "volume-tide",
+  "source": "volumes/capacitor_probe.py",
+  "blurb": "Tap to pulse the drain input. Watch the curve for spill after the pulse ends.",
+  "journal": "Tap to pulse the drain input. Watch the curve for spill after the pulse ends.",
+  "method": "Each tick runs step from capacitor_probe.py. Feedback after each tick is charge → old. Initial state [0]. The upper curve shows the selected reading. The lower strip marks the input, 1 during a pulse and 0 otherwise. The vertical scale follows the recent range. The other inputs stay fixed at current = 1, capacity = 1, retain = 1.",
+  "limit": "A live translation of one numeric step. The initial state, pulse and display scale are supplied by the toy. The original experiment may use different inputs or units.",
+  "controls": [
+    {
+      "id": "length",
+      "label": "Pulse length",
+      "min": 1,
+      "initial": 18,
+      "max": 36
+    }
+  ],
+  "try": "Try two short pulses close together. Restart and try one long pulse. How long does the change last?"
+}

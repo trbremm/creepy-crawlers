@@ -1,0 +1,23 @@
+{
+  "slug": "pulse-sphero-rocking",
+  "date": "2026-12-17",
+  "kind": "toy",
+  "level": "method",
+  "title": "Rocking · What follows a pulse?",
+  "card": "volume-tide",
+  "source": "sphero/rocking.py",
+  "blurb": "Tap to pulse the motor input. Watch the curve for w after the pulse ends.",
+  "journal": "Tap to pulse the motor input. Watch the curve for w after the pulse ends.",
+  "method": "Each tick runs advance from rocking.py. Feedback after each tick is x → x, v → v, rim → rim, q → q, w → w, m → m. Initial state [0, 0, 0, 0, 0, 0]. The upper curve shows the selected reading. The lower strip marks the input, 1 during a pulse and 0 otherwise. The vertical scale follows the recent range. The other inputs stay fixed at hz = 1, grip = 1.",
+  "limit": "A live translation of one numeric step. The initial state, pulse and display scale are supplied by the toy. The original experiment may use different inputs or units.",
+  "controls": [
+    {
+      "id": "length",
+      "label": "Pulse length",
+      "min": 1,
+      "initial": 18,
+      "max": 36
+    }
+  ],
+  "try": "Try two short pulses close together. Restart and try one long pulse. How long does the change last?"
+}

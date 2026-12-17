@@ -741,6 +741,72 @@ writes physical commands or changes the CLI evidence.
 
 ## From research files to a toy or recorded lab
 
+### Grow the adapter from Python research
+
+Give Pandora the source file itself. No recipe, renderer, adapter,
+manifest or README is needed for these steps.
+
+```sh
+python -m pandora toy sphero/rocking.py --grow --live
+python -m pandora toy volumes/capacitor_probe.py --grow --live
+python -m pandora toy sphero/rocking.py --check
+```
+
+Open [the rolling shell](../docs/pulse-sphero-rocking/index.html) or
+[the capacitor](../docs/pulse-volumes-capacitor-probe/index.html). Tap to
+apply a unit pulse. Change the length, step or restart. Under **Try another
+connection**, pick another tested input and output or switch DaVinci styles.
+Saving downloads the current toy genome. Put it beside the research genome
+in the matching research-toys folder and run the original command without
+--grow --live to rebuild offline. No hardware connects to these pages.
+
+A folder with one discoverable Python step works too. Choose the file for
+a folder with several candidates. The usual names are advance, step, tick,
+update, evolve and transition. For other names or multiple steps use
+`--entry name` or `--entry Class.method` with the growth command.
+
+1. Pandora reads the syntax without importing the module. Mendel lowers
+   numeric assignments and returns into a browser step. The [research
+   genome](../research-toys/pulse-sphero-rocking/research.genome.json)
+   records the source digest, function, fields, equations and feedback.
+   The original file stays untouched.
+2. Node tries each input at zero and with a unit pulse for 18 of 72 ticks.
+   A route needs finite values, exact restart, a first-state change and
+   an output difference after release. These checks cover one schedule.
+   A missing route does not establish that the experiment has no effect.
+3. The local hive selects a tested pair and drawing style from a bounded
+   menu (first 24 pairs). Pandora saves the [toy genome](../research-toys/pulse-sphero-rocking/toy.genome.json)
+   and builds the recipe, generated adapter, player, journal and page.
+   The same numeric player draws a trace for each simulation. No model
+   runs during play or a saved rebuild.
+
+To test a different hypothesis edit **initial**, **defaults** or
+**feedback** in research.genome.json. Feedback contains zero-based output
+indices, one for each state slot. Rebuild without flags to retest the ports.
+The selected input is driven by the toy. Other inputs take their literal
+Python defaults or 1. The source supplies the equations on every build.
+Editing generated JavaScript in the genome cannot change the computation.
+--check makes no writes. Changing the source requires fresh growth, which
+resets manual edits. Review the exposed names, constants and measurements
+before sharing a page.
+
+The compiler supports a subset of Python. It assumes the first argument
+holds state, unpacked or indexed for vectors, and that the first returned
+values feed back. Separate state arguments work when the corresponding
+return names match. Plain classes may keep numeric fields initialized
+by literals in __init__ and change them in a step. Supported expressions
+include arithmetic, simple comparisons, conditional expressions and a
+small set of scalar math and NumPy operations. Browser numbers are doubles.
+Assertions of equality allow an absolute error of 1e-9. Inferred state
+and units need review. An imported helper, training loop, tensor operation,
+external engine or a results table alone cannot supply a transition in this
+grammar. Add reusable operations to [the compiler](../mendel/research.py)
+as needed. Unsupported constructs stop the build.
+
+Run `python -m unittest pandora.test_research_toy` for source comparisons
+and `python research-toys/check_pages.py` for Chrome and Playwright checks.
+Growth needs Node and the installed local hive. Rebuild needs Node.
+
 ### Grow a live simulation with DaVinci
 
 ```sh
@@ -774,7 +840,7 @@ DaVinci draws both views. The browser runs offline with no model or hardware.
 research folder as toy.genome.json and run `python -m pandora toy chorus-criticality`
 to rebuild without the hive. Edit threshold (0.001 to 1) or window (2 to
 200 ticks) to change the challenge. Source changes require fresh growth.
-Other simulation types need their own validated adapter and stepping test.
+The Python route above can grow adapters for other numeric simulations.
 
 ```sh
 python -m unittest pandora.test_toy

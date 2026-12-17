@@ -1,0 +1,105 @@
+{
+  "version": "research-step-v1",
+  "digest": "1a40b520facc8f67d851a38e88cb202a10db95d696705814e20a850648b2e3ac",
+  "function": "advance",
+  "line": 18,
+  "state": [
+    "x",
+    "v",
+    "rim",
+    "q",
+    "w",
+    "m"
+  ],
+  "inputs": [
+    "motor",
+    "hz",
+    "grip"
+  ],
+  "outputs": [
+    "x",
+    "v",
+    "rim",
+    "q",
+    "w",
+    "m"
+  ],
+  "initial": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "feedback": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "defaults": [
+    1,
+    1,
+    1
+  ],
+  "equations": [
+    "const v0 = (s[5] + (((u[0] / (255)) - s[5]) * (-Math.expm1(((-(0.005)) / (0.09))))));",
+    "const v1 = ((0.024) * v0);",
+    "const v2 = (((2) * Math.PI) * u[1]);",
+    "const v3 = (s[4] + ((0.005) * ((((-(v2 ** (2))) * Math.sin(s[3])) - (((0.2) * v2) * s[4])) - (v1 / (0.00012)))));",
+    "const v4 = (s[3] + ((0.005) * v3));",
+    "const v5 = (s[2] + (((0.005) * ((v1 / (0.0365)) - (((0.017) * s[2]) / (0.0365)))) / ((0.55) * (0.18))));",
+    "const v6 = (Math.sign(s[1]) * Math.max((0), (Math.abs(s[1]) - (((0.012) * (9.81)) * (0.005)))));",
+    "const v7 = (((u[2] * (0.18)) * (9.81)) * (0.005));",
+    "const v8 = Math.min(v7, Math.max((-v7), ((v5 - v6) / (((1) / (0.18)) + ((1) / ((0.55) * (0.18)))))));",
+    "const v9 = (v6 + (v8 / (0.18)));",
+    "const v10 = (v5 - (v8 / ((0.55) * (0.18))));",
+    "return [(s[0] + ((0.005) * v9)), v9, v10, v4, v3, v0];"
+  ],
+  "source": "sphero/rocking.py",
+  "routes": [
+    {
+      "input": 0,
+      "output": 0,
+      "delta": 6.16322e-06
+    },
+    {
+      "input": 0,
+      "output": 1,
+      "delta": 4.28384e-05
+    },
+    {
+      "input": 0,
+      "output": 2,
+      "delta": 4.28384e-05
+    },
+    {
+      "input": 0,
+      "output": 3,
+      "delta": 0.0084155
+    },
+    {
+      "input": 0,
+      "output": 4,
+      "delta": 0.0404509
+    },
+    {
+      "input": 0,
+      "output": 5,
+      "delta": 0.00234494
+    },
+    {
+      "input": 2,
+      "output": 0,
+      "delta": 2.33558e-06
+    },
+    {
+      "input": 2,
+      "output": 2,
+      "delta": 0.000723154
+    }
+  ]
+}
