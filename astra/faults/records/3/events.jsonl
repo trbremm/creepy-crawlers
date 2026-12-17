@@ -1,0 +1,41 @@
+{"case": "amber", "stage": 6, "expected": [[5, 3, 7, 2], [2, 5, 3, 7]], "observed": [[5, 3, 7, 2], [2, 5, 3, 7]]}
+{"case": "birch", "stage": 6, "expected": [[7, 3, 2, 5], [3, 2, 7, 5]], "observed": [[7, 3, 2, 5], [3, 2, 7, 5]]}
+{"case": "coral", "stage": 6, "expected": [[5, 7, 3, 2], [3, 2, 7, 5]], "observed": [[5, 7, 3, 2], [3, 2, 7, -5]]}
+{"case": "drift", "stage": 6, "expected": [[2, 5, 7, 3], [5, 3, 7, 2]], "observed": [[-2, 5, 7, 3], [5, 3, 7, -2]]}
+{"case": "ember", "stage": 6, "expected": [[2, 3, 5, 7], [3, 7, 2, 5]], "observed": [[2, 3, 5, 7], [3, 7, 2, 5]]}
+{"case": "fern", "stage": 6, "expected": [[2, 3, 7, 5], [7, 2, 3, 5]], "observed": [[2, 3, 7, 5], [7, 2, 3, 5]]}
+{"case": "grove", "stage": 6, "expected": [[7, 5, 3, 2], [2, 3, 7, 5]], "observed": [[-7, 5, 3, 2], [2, 3, -7, 5]]}
+{"case": "hazel", "stage": 6, "expected": [[7, 3, 2, 5], [5, 2, 7, 3]], "observed": [[7, 3, -2, 5], [5, -2, 7, 3]]}
+{"case": "iris", "stage": 6, "expected": [[3, 2, 5, 7], [2, 3, 7, 5]], "observed": [[3, 2, 5, 7], [2, 3, 7, 5]]}
+{"case": "jade", "stage": 6, "expected": [[7, 5, 3, 2], [5, 7, 2, 3]], "observed": [[-7, 5, 3, 2], [5, -7, 2, 3]]}
+{"case": "kelp", "stage": 6, "expected": [[3, 5, 7, 2], [3, 2, 5, 7]], "observed": [[-3, 5, 7, 2], [-3, 2, 5, 7]]}
+{"case": "linen", "stage": 6, "expected": [[3, 2, 7, 5], [2, 7, 3, 5]], "observed": [[3, 2, 7, 5], [2, 7, 3, 5]]}
+{"case": "amber", "stage": 9, "expected": [[5, 2, 7, 3], [2, 5, 7, 3]], "observed": [[5, 2, 7, 3], [2, 5, 7, -3]]}
+{"case": "birch", "stage": 9, "expected": [[2, 3, 7, 5], [3, 5, 2, 7]], "observed": [[2, 3, 7, 5], [3, 5, 2, 7]]}
+{"case": "drift", "stage": 3, "expected": [[2, 3, 5, 7], [2, 3, 7, 5]], "observed": [[2, 3, 5, 7], [2, 3, 7, 5]]}
+{"case": "ember", "stage": 9, "expected": [[3, 5, 7, 2], [3, 2, 7, 5]], "observed": [[3, -5, 7, 2], [3, 2, 7, -5]]}
+{"case": "fern", "stage": 8, "expected": [[7, 5, 3, 2], [2, 7, 3, 5]], "observed": [[7, 5, 3, 2], [2, 7, 3, -5]]}
+{"case": "grove", "stage": 3, "expected": [[5, 2, 3, 7], [3, 7, 2, 5]], "observed": [[5, 2, 3, 7], [3, 7, 2, 5]]}
+{"case": "hazel", "stage": 3, "expected": [[5, 7, 2, 3], [5, 7, 2, 3]], "observed": [[5, 7, 2, 3], [5, 7, 2, 3]]}
+{"case": "iris", "stage": 9, "expected": [[2, 5, 7, 3], [3, 2, 7, 5]], "observed": [[2, 5, 7, 3], [3, -2, 7, 5]]}
+{"case": "jade", "stage": 4, "expected": [[5, 2, 3, 7], [3, 5, 7, 2]], "observed": [[5, 2, 3, -7], [3, 5, -7, 2]]}
+{"case": "kelp", "stage": 3, "expected": [[3, 2, 5, 7], [7, 3, 5, 2]], "observed": [[3, 2, 5, 7], [7, 3, 5, 2]]}
+{"case": "linen", "stage": 8, "expected": [[3, 5, 7, 2], [3, 2, 5, 7]], "observed": [[3, 5, 7, -2], [3, -2, 5, 7]]}
+{"case": "drift", "stage": 5, "expected": [[7, 2, 3, 5], [2, 5, 7, 3]], "observed": [[7, 2, 3, 5], [-2, 5, 7, 3]]}
+{"case": "ember", "stage": 8, "expected": [[3, 5, 7, 2], [3, 5, 7, 2]], "observed": [[3, 5, 7, 2], [3, -5, 7, 2]]}
+{"case": "grove", "stage": 5, "expected": [[2, 7, 5, 3], [7, 5, 3, 2]], "observed": [[2, -7, 5, 3], [-7, 5, 3, 2]]}
+{"case": "hazel", "stage": 5, "expected": [[5, 2, 3, 7], [7, 3, 2, 5]], "observed": [[5, 2, 3, 7], [7, 3, -2, 5]]}
+{"case": "jade", "stage": 2, "expected": [[5, 2, 3, 7], [5, 3, 2, 7]], "observed": [[5, 2, 3, 7], [5, 3, 2, 7]]}
+{"case": "kelp", "stage": 5, "expected": [[2, 3, 7, 5], [3, 5, 7, 2]], "observed": [[2, -3, 7, 5], [-3, 5, 7, 2]]}
+{"case": "amber", "answer": [9, 4]}
+{"case": "birch", "answer": [10, 1]}
+{"case": "coral", "answer": [6, 4]}
+{"case": "drift", "answer": [5, 1]}
+{"case": "ember", "answer": [8, 2]}
+{"case": "fern", "answer": [8, 4]}
+{"case": "grove", "answer": [4, 2]}
+{"case": "hazel", "answer": [5, 3]}
+{"case": "iris", "answer": [9, 2]}
+{"case": "jade", "answer": [3, 4]}
+{"case": "kelp", "answer": [4, 2]}
+{"case": "linen", "answer": [7, 4]}

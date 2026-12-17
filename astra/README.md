@@ -18,6 +18,8 @@ to look. It carries no authority. The full brief includes a typed
 researcher, observer, reviewer and integrator. Changing roles changes the
 questions asked of evidence. No agents, models or network calls are started.
 
+Try the [hidden fault experiment](faults/README.md) to check when an earlier diagnosis fails.
+
 ## Leave a finding for someone else
 
 1. Commit the source log. Copy a [sample](memory/handoff-recovery-a822c0ab559b-1214-hive-handoff.json)
