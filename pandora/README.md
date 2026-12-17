@@ -741,6 +741,41 @@ writes physical commands or changes the CLI evidence.
 
 ## From research files to a toy or recorded lab
 
+### Give the hive numerical methods
+
+Run these commands from the repository root to list the shelf, let
+local Qwen choose a method, or repeat the calculation offline.
+
+    python -m pandora methods
+    python -m pandora methods --ask "Fit a straight line" --rows '[[0,1],[1,3],[2,5]]'
+    python -m pandora methods --method line --rows '[[0,1],[1,3],[2,5]]'
+
+Each row ends in the measured output. The example gives slope 2,
+intercept 1 and zero maximum residual. Use up to 4096 equal-width
+rows of finite numbers with magnitude at most 1e50. Measurements
+use double precision. Column and row indices start at zero.
+
+| Method | Row | Measurement |
+| --- | --- | --- |
+| difference | expected, observed | First exact mismatch, mean and maximum absolute error |
+| line | x, y | Least squares fit, unidentified if x never changes |
+| sensitivity | one to three inputs, output | Largest output span per input at fixed other inputs, null without a pair |
+| remainder | dividend, nonzero divisor, output | Error counts before and after sign correction |
+| branches | three inputs, output | All matching orders of condition, true value and false value |
+
+To add a method, write a pure function in the [shelf](../library/methods/__init__.py),
+register its accepted input counts in METHODS and add positive and
+negative examples to [the tests](test_methods.py). Its docstring is
+the description the hive sees. Only registered names with compatible
+widths are offered. The model sees up to five sample rows for selection.
+Python runs the chosen method on all rows.
+
+During live or standalone compiler growth, each missing supported rule
+gets one measurement on training examples. Pandora prints the result
+and sends it to the hive before asking which family to search first.
+The independent checks still decide admission. Cached compiler rules
+skip both model calls. No method is called by the running creature.
+
 ### Grow missing compiler rules
 
 The live Python route can now grow a [compiler genome](../library/compiler/README.md)

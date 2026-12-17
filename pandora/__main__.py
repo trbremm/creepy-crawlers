@@ -36,6 +36,11 @@ def parser(commands=None):
     verify = sub.add_parser("verify", help="replay a creature audit without new model calls")
     verify.add_argument("folder")
     verify.add_argument("--goal", help="require an exact match to the original owner goal")
+    methods = sub.add_parser("methods", help="list or run numerical methods on JSON rows")
+    choice = methods.add_mutually_exclusive_group()
+    choice.add_argument("--ask", help="goal for the local hive")
+    choice.add_argument("--method", help="run a named method offline")
+    methods.add_argument("--rows", type=json.loads, help="JSON rows ending with the measured output")
     compiler = sub.add_parser("compiler", help="grow a missing numeric operation or replay the compiler shelf")
     compiler.add_argument("source", nargs="?", help="Python file with a numeric step")
     compiler.add_argument("--entry", help="name of the step to compile")
@@ -173,6 +178,16 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "methods":
+        from library.methods import menu, measure
+        from .hive import consult
+        try:
+            result = menu() if opts.rows is None and opts.ask is None and opts.method is None else measure(
+                opts.rows, method=opts.method, goal=opts.ask, ask=consult)
+            print(json.dumps(result, indent=2))
+            return 0
+        except (ValueError, ArithmeticError, OSError, RuntimeError) as error:
+            p.error(str(error))
     if opts.action == "compiler":
         from .research_toy import compile_only
         try:

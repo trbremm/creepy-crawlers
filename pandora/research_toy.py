@@ -10,6 +10,20 @@ from mendel.compiler import Compiler
 from .toy import ROOT, read
 
 
+def research_compiler(grow):
+    if not grow:
+        return Compiler()
+    from library.methods import measure
+    from .hive import consult
+
+    def probe(symbol, rows):
+        evidence = measure(rows, goal=f"Explain the operation {symbol}", ask=consult)
+        print("Compiler measurement", symbol, json.dumps(evidence))
+        return evidence
+
+    return Compiler(consult, probe=probe)
+
+
 def discover(folder, entry):
     candidates = []
     for path in sorted(folder.glob("*.py")):
@@ -44,7 +58,7 @@ def develop(path, grow, entry):
     if not grow and not previous:
         raise ValueError("First run with --grow --live to ask the hive")
     text = read(path)
-    compiler = Compiler(consult if grow else None)
+    compiler = research_compiler(grow)
     gene = research.extract(text, entry or previous.get("function"), compiler=compiler)
     saved = folder / keys[0]
     if not grow and saved.exists():
@@ -72,8 +86,7 @@ def develop(path, grow, entry):
 
 def compile_only(source, entry, grow):
     """Test a numeric operation independently of the player's feedback assumptions."""
-    from .hive import consult
-    compiler = Compiler(consult if grow else None)
+    compiler = research_compiler(grow)
     if source:
         path = Path(source).resolve()
         path.relative_to(ROOT)

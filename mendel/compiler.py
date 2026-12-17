@@ -149,11 +149,14 @@ def verify(rule, symbol, arity):
             raise ValueError("Stale compiler evidence")
 
 
-def grow(symbol, arity, ask):
+def grow(symbol, arity, ask, probe=None):
     train = examples(symbol, arity, False)
+    context = dict(operation=symbol, samples=train[:9])
+    if probe:
+        context["measurement"] = probe(symbol, [list(x)+[y] for x, y in train])
     first = ask("Choose which expression family to search first. direct uses one operation, "
                 "combine composes operations, select chooses a branch, correct repairs a sign. "
-                "Respond with the family only.", json.dumps(dict(operation=symbol, samples=train[:9])),
+                "Respond with the family only.", json.dumps(context),
                 10, grammar="root ::= " + " | ".join(map(json.dumps, FAMILIES))).strip()
     if first not in FAMILIES:
         raise ValueError("Invalid compiler search plan from hive")
@@ -174,7 +177,8 @@ def grow(symbol, arity, ask):
 
 class Compiler:
     """Stage successful discoveries until the surrounding compilation succeeds."""
-    def __init__(self, ask=None, shelf=None):
+    def __init__(self, ask=None, shelf=None, probe=None):
+        self.probe = probe
         self.ask = ask
         self.shelf = SHELF if shelf is None else Path(shelf)
         self.rules = {}
@@ -193,7 +197,7 @@ class Compiler:
                 rule = json.loads(path.read_text(encoding="utf8"))
                 verify(rule, symbol, n)
             elif self.ask:
-                rule = grow(symbol, n, self.ask)
+                rule = grow(symbol, n, self.ask, self.probe)
                 self.pending[path] = json.dumps(rule, indent=2) + "\n"
             else:
                 raise ValueError(f"Missing compiler rule {key}. Repeat with --grow")

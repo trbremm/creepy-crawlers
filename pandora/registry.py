@@ -25,6 +25,7 @@ PLANNED = {
     "pandora.neural": "Request representation -> operation choice with abstention",
 }
 SELF = {
+    "methods": "Numeric rows and a goal or method name -> measured evidence",
     "organs": "Living capabilities and their supplied infrastructure",
     "shelf": "Specialists available on demand",
     "laboratory": "Research library and recorded comparisons",
