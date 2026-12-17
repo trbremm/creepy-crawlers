@@ -39,3 +39,4 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 ## Thread
 ### 2026-12-17 11:41 · codex:card608 · submit
 
+Reproduce from ac929d991aaf22feef1ae2e4bf47227b79176513. Independent verdict pending.
