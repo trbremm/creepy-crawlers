@@ -65,10 +65,17 @@ def inventory():
     from pathlib import Path
     from .routes import FRANKENBOLT, LAB, files
     owned = {path for row in rows.values() for path in row["files"]}
+    rows["cajal"]["files"].extend(["pandora/cajal_river.py", "pandora/cajal_swim.py"])
+    rows["field_studies"]["files"].extend(
+        "pandora/" + name + ".py" for name in (
+            "branch_relay", "branch_school", "branch_valves", "chord_receiver",
+            "chord_transport", "kraken_forecast", "kraken_reward", "kraken_satisfaction", "mozart",
+            "mozart_chord", "ring_fixture", "valve_cajal", "valve_chomsky",
+            "valve_chorus", "valve_mendel", "valve_mozart", "valve_rivers"))
     # Offline Chorus comparisons accompany the grow routes, without a new route.
     rows["field_studies"]["files"].extend(
         "pandora/chorus_" + name + ".py" for name in (
-            "echo", "irregular", "irregular_report", "outer", "pulse_axis",
+            "local", "phase", "phase_fork", "echo", "irregular", "irregular_report", "outer", "pulse_axis",
             "return", "rhythm", "rhythm_report"))
     for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon")):
         rows[card]["files"] += [path for path in files(Path(__file__).resolve().parents[1]).get(kind, [])

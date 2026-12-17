@@ -89,7 +89,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L147** A cost moves a choice only through a sense of its cause, and is learned right only if that cause is sensed: a pillbug learning costs from its tiredness blamed start-up and slope on the floor (hills 0/18) until it felt tilt. **Do:** measure a card's costs; put lethal ones in the genome. ([log](log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md)) · fires on: `pillbug/*` `energy/*` `autobrain/gaits.py`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
-- **L231** Test [sign][krs], [pull][kra], [phase][krh], [mass][krm]. Split [readout][kre] from field. Test [ticks][krt], [replies][krl] and [later cycles][krp]. Compare [both to baseline][krr]. Check [double pulses][krn]. Split [reset from replay][kro]. Test [paired taps](log/2026-12-17/0844-kraken-two-tips.md). [Match RMS per layout](log/2026-12-17/1139-kraken-match.md). · fires on: `kraken/*` `docs/kraken/*`
+- **L231** Test [sign][krs], [pull][kra], [phase][krh], [mass][krm], [readout][kre], [ticks][krt], [replies][krl], [cycles][krp], [baseline][krr], [double pulses][krn], [reset][kro], [tap pairs][krtp], [RMS per layout][krmt], [arrival][krarr]. [Pull][krfc]. [Swap glands][krgs]. [Sources][krsource], [maps][krmaps], [rocking][krrock], [dose][krdose]. [Polarity](log/2026-12-17/1234-cajal-kraken.md). · fires on: `kraken/*` `docs/kraken/*`
 
 ## Evidence and verification
 
@@ -112,7 +112,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L227** A judge with noise σ keeps τ/√(τ²+σ²) of its contenders' spread τ, so good search makes choice a coin, in memory too (own-life judge split in time lost 1.91 vs 1.01 mm/s²). **Do:** report found vs chosen; re-judge finalists on more evidence; split judge and exam in time. ([hive 3.0](log/2026-12-16/2206-hive-3-0-menu-test-results-and-a-correction.md)) · fires on: `frankenbolt-horizon/*` `pandora/*design*` `choosing/*`
 - **L228** A lamp-blind rhythm memory hands its evidence to any new emitter: a second lamp continuing the beat took over 108/108, a blank memory at the switch cost 371 ms, the wrong order got 0/108. **Do:** reset the memory at the switch and try a rejected rhythm before crediting the new source. ([log](log/2026-12-16/2224-two-lamp-rhythm-fly-handoff-verified-on-fresh.md)) · fires on: `fly/rhythm_handoff/*` `docs/fly/rhythm-*.js`
 - **L233** [4 slices](chorus-arrow/README.md) 26 vs 17. **Do:** [pulses](log/2026-12-17/0824-pulse-axis.md) halve fast, check leak at 32. Leads: [swap](log/2026-12-17/0849-outer-seams.md) helps fast, hurts pulse 6/6. [Return](log/2026-12-17/0910-seam-return.md) try .5 too. [Tempo](log/2026-12-17/1108-seam-rhythm.md) refit. [Irregular](log/2026-12-17/1152-chorus-echo.md) vary spacing. · fires on: `volumes/chorus*` `mendel/chorus.py` `pandora/chorus*` `~criticalit|lyapunov|harmonic|level|horizon|timescale`
-- **L237** Zeta sees only loops: cutting the B→A crossings made det(I−J) exactly the halves' product while B still read A's bits. And a leak is an integrator: slower points held a pulsed 16-tick level only 0.54 of 20, costing half the fast level. **Do:** for a long memory use a ring re-entry, not a decay. ([valves](chorus-valve/README.md), [slow](chorus-slow/README.md)) · fires on: `volumes/chorus_*.py` `autobrain/design.py` `~zeta|valve|slow.tissue|patience`
+- **L237** Zeta sees loops. One-way cuts factor while B reads A. **Do:** try [re-entry](chorus-slow/README.md), [delay one path](log/2026-12-17/1413-mozart-receiver.md), then [test pairs and streams](log/2026-12-17/1430-river-receivers.md) before opening unused contacts. · fires on: `volumes/chorus_*.py` `autobrain/design.py` `~zeta|valve|slow.tissue|patience` `volumes/branch_field.py` `pandora/valve_*.py`
 
 ## Compiler, CI and tooling
 
@@ -209,5 +209,15 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krr]: log/2026-12-17/0629-kraken-return.md
 [kra]: log/2026-12-17/0057-kraken-moving-arms.md
 [krn]: log/2026-12-17/0807-kraken-nudge.md
+[krgs]: log/2026-12-17/1216-kraken-glands.md
+[krfc]: log/2026-12-17/1205-kraken-forecast.md
+[krarr]: log/2026-12-17/1140-kraken-recovery.md
+[krmt]: log/2026-12-17/1116-kraken-cell-trace.md
+[krtp]: log/2026-12-17/0844-kraken-two-tips.md
 [kro]: log/2026-12-17/0816-kraken-relative-phase.md
 [krs]: log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md
+
+[krsource]: log/2026-12-17/1224-kraken-river.md
+[krmaps]: log/2026-12-17/1244-cajal-swim.md
+[krrock]: log/2026-12-17/1415-kraken-reward.md
+[krdose]: log/2026-12-17/1425-kraken-satisfaction.md

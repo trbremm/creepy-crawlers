@@ -1,4 +1,6 @@
+import {effective} from './reward.js';
 import load from '../tentacle/mujoco.js';
+import {rates} from './forecast.js';
 import {Sea} from './free.js';
 const el=id=>document.getElementById(id);
 const cv=el('stage'), P=Pyro.kit(cv.getContext('2d')), scale=149;
@@ -10,7 +12,53 @@ const hints={
 async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
+  const [genes,glands,reward,satisfaction]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json')]);
+  const selector=el('brain');
+  const requested=new URLSearchParams(location.search).get('brain');
+  selector.value=['original','forecast','glands','reward','satisfaction'].includes(requested)?requested:'satisfaction';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
+  const drive=el('drive');
+  const requestedDrive=new URLSearchParams(location.search).get('drive');
+  drive.value=['jet','off'].includes(requestedDrive)?requestedDrive:'arms';
+  let origin;
+  const recent=[];
+  function rebirth(){
+    sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
+      reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction}})[selector.value];
+    el('adaptation').hidden=!sea.plasticity?.satisfaction;
+    el('bypass').checked=false;
+    el('regulation').hidden=!sea.plasticity?.glands;
+    el('swimOrgan').hidden=!sea.plasticity?.reward;
+    el('blockReward').checked=false;
+    el('clamp').checked=false;
+    el('school').hidden=!sea.plasticity;
+    el('freeze').checked=false;el('mute').checked=false;
+    sea.drive=drive.value;sea.reset();origin=sea.massCenter;trail=[];cursor=0;pointer=null;recent.length=0;
+    el('accuracy').textContent='Waiting for the first two samples.';
+  }
+  function advance(){
+    if(!sea.plasticity){sea.step();return;}
+    sea.brain.cut.rates=el('clamp').checked?Array(8).fill(genes.rate):null;
+    sea.brain.cut.bypass=el('bypass').checked;
+    sea.brain.cut.blockReward=el('blockReward').checked;
+    sea.brain.cut.freeze=el('freeze').checked;
+    sea.brain.cut.mute=el('mute').checked;
+    const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
+    sea.step();
+    if(sea.t<2)return;
+    const squared=[0,0,0];
+    prior.forEach((row,i)=>row.forEach((values,j)=>values.forEach((v,k)=>{
+      squared[k]+=(v-sea.last.angle[i][j])**2;
+    })));
+    recent.push(squared);
+    if(recent.length>50)recent.shift();
+    if(sea.t%5===0){
+      el('accuracy').textContent='Angle error in degrees (RMS) '+['Learned','Hold','Straight ahead'].map((name,k)=>{
+        const error=Math.sqrt(recent.reduce((s,r)=>s+r[k],0)/(recent.length*64));
+        return name+' '+(error*180/Math.PI).toFixed(3);
+      }).join(' / ');
+    }
+  }
   let mode='pull', paused=false, slow=false, cursor=0, trail=[], pointer=null;
   el('hint').textContent=hints.pull;
   for(const btn of el('tools').children) btn.onclick=()=>{
@@ -20,7 +68,8 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  el('reset').onclick=()=>{sea.reset();trail=[];cursor=0;pointer=null;};
+  el('reset').onclick=selector.onchange=drive.onchange=rebirth;
+  rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{
     const v=e.target.value/100;
     if(key==='hunger')sea.gut=1-v;else sea[key]=v;
@@ -52,7 +101,40 @@ async function play(){
   };
   cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))move(e);};
   cv.onlostpointercapture=()=>{pointer=null;sea.hand=null;sea.shadow=null;};
+  const chart=Pyro.kit(el('fluids').getContext('2d'));
+  function drawGlands(){
+    const lobes=sea.brain.lobes;
+    if(sea.brain.reward){
+      const o=sea.brain.reward;
+      el('rewardLevel').value=o.level;
+      if(sea.plasticity.satisfaction){
+        const dose=el('freeze').checked||el('blockReward').checked?0:
+          effective(o,satisfaction,el('bypass').checked);
+        el('slowLevel').value=o.satisfaction;
+        el('doseLevel').value=dose;
+        el('doseReadout').textContent='Satisfaction '+o.satisfaction.toFixed(3)+' / next dose '+dose.toFixed(3);
+      }
+      const status=sea.drive==='jet'?'Jet on':sea.hand?'Held':el('freeze').checked?'Learning frozen':
+        el('blockReward').checked?'Receptors blocked':o.points.length<=2*reward.half?'Sampling':'Receptors open';
+      const max=Math.max(...lobes.flatMap(l=>l.contacts.flat().map(c=>Math.abs(c.change))));
+      el('rewardReadout').textContent=status+' / level '+o.level.toFixed(3)+' / largest weight change '+max.toFixed(4);
+    }
+    const gain=rates(lobes,sea.plasticity).map(v=>el('freeze').checked?0:el('clamp').checked?1:v/genes.rate);
+    chart.ground(600,232);
+    const y=v=>172-42*v;
+    chart.seg(45,y(1),573,y(1),{a:.55,w:2});
+    chart.label('1x',10,y(1)+6,{size:20});
+    gain.forEach((v,i)=>{
+      const x=80+65*i;
+      if(v>0)chart.seg(x,172,x,y(Math.min(v,3)),{w:14,a:.8});
+      chart.label(v.toFixed(2),x,y(Math.min(v,3))-12,{size:20,align:'center'});
+      chart.label(String(i+1),x,209,{size:24,align:'center',bold:true});
+    });
+    const level=k=>(lobes.reduce((s,l)=>s+l.fluid[k],0)/8).toFixed(3);
+    el('chemistry').textContent='Mean levels    Fast '+level('fast')+' / Slow '+level('slow');
+  }
   function draw(){
+    if(sea.plasticity?.glands)drawGlands();
     const [x,z]=sea.center, a=sea.d.qpos[2], arms=sea.arms;
     const local=(u,v)=>screen([x+u*Math.cos(a)-v*Math.sin(a),z+u*Math.sin(a)+v*Math.cos(a)]);
     P.ground(900,740);
@@ -63,7 +145,7 @@ async function play(){
     if(trail.length>1)P.trail(trail.map(screen),{a:.32,w:2});
     if(sea.shadow)P.smudge(...screen(sea.shadow),94,68,{a:.6});
     const jet=sea.cmd?.jet||0;
-    P.smudge(...local(-.94,0),14+jet*54,12+jet*20,{rot:-a,a:.5*jet*sea.power,tint:'sea'});
+    if(jet)P.smudge(...local(-.94,0),14+jet*54,12+jet*20,{rot:-a,a:.5*jet*sea.power,tint:'sea'});
     P.ball(...local(-.32,0),80,{ry:48,rot:-a,wash:Pyro.tint('plum',.32),seed:5});
     P.ball(450,370,36,{ry:36,wash:Pyro.tint('ochre',.26),seed:4});
     arms.forEach((arm,i)=>{
@@ -82,19 +164,23 @@ async function play(){
     P.circle(450,370,10,{w:2});P.knot(450,370,6);
     sea.food.forEach((p,i)=>P.ball(...screen(p),8,{ry:7,wash:Pyro.tint('ember',.64),seed:i+3}));
     if(sea.hand)P.thread(screen(arms[sea.hand.i][sea.hand.k]),screen(sea.hand.p),{a:.8,sag:2});
-    P.label('8 arms   /   64 joints',24,34,{size:16});
+    const [u,v]=screen(sea.massCenter);
+    P.circle(u,v,6,{w:2});P.knot(u,v,2.4);
+    P.label(drive.selectedOptions[0].text,24,34,{size:22});
+    const distance=Math.hypot(...sea.massCenter.map((n,i)=>n-origin[i]));
+    el('travel').textContent=(distance*100).toFixed(1)+' cm from birth / whole body';
     P.label((sea.t*.02).toFixed(1)+' s',790,34,{size:16});
     for(const [key,value] of Object.entries({hunger:1-sea.gut,energy:sea.energy,curiosity:sea.curiosity}))
       if(!el(key).matches(':active')) el(key).value=Math.round(100*value);
-    el('stats').textContent=sea.meals+(sea.meals===1?' meal':' meals')+' · '+Math.hypot(...sea.d.qvel.slice(0,2)).toFixed(2)+' m/s · '+Math.round(100*sea.energy)+'% energy';
+    el('stats').textContent=sea.meals+(sea.meals===1?' meal':' meals')+' · '+Math.hypot(...sea.d.qvel.slice(0,2)).toFixed(2)+' m/s at mouth · '+Math.round(100*sea.energy)+'% energy';
   }
   let last=performance.now(),acc=0;
   function frame(now){
     if(!paused)acc+=Math.min(.08,(now-last)/1000)*(slow ? .2 : 1);
     last=now;
     while(acc>=.02){
-      follow();sea.step();acc-=.02;
-      if(sea.t%4===0){trail.push(sea.center);if(trail.length>70)trail.shift();}
+      follow();advance();acc-=.02;
+      if(sea.t%4===0){trail.push(sea.massCenter);if(trail.length>70)trail.shift();}
     }
     draw();requestAnimationFrame(frame);
   }
