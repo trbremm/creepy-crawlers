@@ -1,0 +1,67 @@
+/** Thin relief under a ball. Horizontal swept contacts come from the planar
+ * twin. Spin and tangential contact impulses are integrated here in SI. */
+import {createTwin,DEFAULT} from '../docs/sphero/twin.mjs';
+import {slopeAt} from '../docs/sphero/spatial.mjs';
+
+const G=9.80665, inertia=.4;
+const cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u];
+const scale=(a,k)=>a.map(v=>v*k);
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+const norm=a=>Math.hypot(...a);
+const cap=(a,k)=>norm(a)>k?scale(a,k/norm(a)):a;
+const lift=([x,y],[a,b])=>[x,y,x*a+y*b];
+export const relief=([x,y])=>.00023*Math.sin(62*x)*Math.cos(49*y)+.00011*Math.sin(96*y+30*x);
+export const grip=([x,y])=>Math.sin(54*x+12*y)*Math.cos(51*y) > .28 ? .003 : .32;
+
+export function terrainTwin(options,prior,{height=relief,friction=grip}={}){
+  // Disable the planar motor. Pass the actual traction force only once.
+  const twin=createTwin({...options,parameters:{...options.parameters,traction:0}});
+  const {dt,radius:r,motorTau,rollingDrag}=twin.config;
+  const grade=p=>slopeAt(height,p);
+  let body=twin.snapshot().robot;
+  if(prior&&(!Array.isArray(prior.omega)||prior.omega.length!==3||!prior.omega.every(Number.isFinite)))
+    throw Error('missing terrain spin');
+  let omega=prior?.omega?.slice()??[0,0,0];
+  const metrics={steps:0,slipping:0,maxSlip:0,contacts:0,peakGrade:0,peakVerticalG:0,peakYaw:0};
+  function observe(accelZ=0){
+    const sample=twin.observe();
+    sample.omega=omega.slice();
+    sample.imu={accelerometer:[...scale(sample.acceleration,1/G),1+accelZ/G],
+      gyroscope:scale(omega,180/Math.PI)};
+    return sample;
+  }
+  function interval(command,{surfaceDrag,surfaceAcceleration},ticks){
+    const startZ=lift(body.velocity,grade(body.position))[2];
+    for(let i=0;i<ticks;i++){
+      const p=body.position,s=grade(p),d=1+norm(s)**2;
+      const n=scale([-s[0],-s[1],1],1/Math.sqrt(d));
+      const v=lift(body.velocity,s), rim=scale(cross(omega,n),r);
+      const target=lift([command.speed*Math.cos(command.heading),command.speed*Math.sin(command.heading)],s);
+      // Torque is set so full grip on a level floor has the old motor time constant.
+      const drive=scale(cap(scale(add(target,scale(rim,-1)),1/motorTau),DEFAULT.traction),1+inertia);
+      const gravity=lift(scale(s,-G/d),s);
+      const external=add(gravity,add(lift(surfaceAcceleration,s),scale(v,-(rollingDrag+surfaceDrag))));
+      const freeRim=add(rim,scale(drive,dt/inertia));
+      const freeBody=add(v,scale(external,dt));
+      // Equal and opposite impulses change translation by J/m and rim speed
+      // by -J/(m*k). Coulomb saturation leaves real relative slip.
+      const needed=scale(add(freeRim,scale(freeBody,-1)),inertia/(1+inertia));
+      const impulse=cap(needed,friction(p)*G*dt/Math.sqrt(d));
+      const slip=norm(add(needed,scale(impulse,-1)))*(1+1/inertia);
+      omega=add(omega,scale(cross(n,add(scale(drive,dt),scale(impulse,-1))),1/(inertia*r)));
+      twin.step(command,{surfaceAcceleration:add(external,scale(impulse,1/dt)).slice(0,2)},false);
+      body=twin.snapshot().robot;
+      metrics.steps++;
+      if(slip>1e-8)metrics.slipping++;
+      metrics.maxSlip=Math.max(metrics.maxSlip,slip);
+      metrics.peakGrade=Math.max(metrics.peakGrade,norm(s));
+    }
+    const az=(lift(body.velocity,grade(body.position))[2]-startZ)/(ticks*dt);
+    const sample=observe(az);
+    metrics.contacts=twin.contactCount('wall');
+    metrics.peakVerticalG=Math.max(metrics.peakVerticalG,Math.abs(az/G));
+    metrics.peakYaw=Math.max(metrics.peakYaw,Math.abs(sample.imu.gyroscope[2]));
+    return sample;
+  }
+  return {config:twin.config,observe,interval,metrics};
+}

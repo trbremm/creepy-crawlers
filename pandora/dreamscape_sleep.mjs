@@ -22,7 +22,7 @@ function sleep(grow,id,board,prior){
     history:s.summary.count,pending:s.sleep.length}};
 }
 
-function live(grow,id,board,prior,seed,index){
+function live(grow,id,board,prior,seed,index,terrain=Boolean(prior.sample.imu)){
   const brain=grow(id,board,prior.memory),packets=[],commands=[];
   const result=roll({
     sense(p){
@@ -31,7 +31,7 @@ function live(grow,id,board,prior,seed,index){
       commands.push(cmd(r));
       return r;
     },save:()=>brain.save()
-  },prior,seed,index,board);
+  },prior,seed,index,board,terrain);
   return {...result,packets,commands};
 }
 
@@ -48,7 +48,7 @@ export function round(grow,q){
       out.stats[id]=r.stats;
       continue;
     }
-    const r=live(grow,id,board,prior,seed,index);
+    const r=live(grow,id,board,prior,seed,index,q.terrain);
     out.states[id]=r.state;
     const row=out.stats[id]={...r.stats,commands:r.commands,digest:hash(r.state)};
     if(q.sleepers){
@@ -84,7 +84,7 @@ function yin(grow,{boards,prior,seed,index}){
           commands.push(cmd(intent));
           return intent;
         },save:()=>brain.save()
-      },start,seed,index,board);
+      },start,seed,index,board,Boolean(start.sample.imu));
       const intoCorner=commands.filter(([v,h])=>v>0&&Math.cos(h*Math.PI/180)<-1e-10&&
         Math.sin(h*Math.PI/180)<-1e-10).length;
       arms[noEffortWrite?'cut':'intact']={commands,intoCorner,distance:r.stats.distance,

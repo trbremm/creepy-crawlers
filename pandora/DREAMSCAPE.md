@@ -165,3 +165,63 @@ log strength in intervals of width 1/64 and approximate their Gaussian
 reader using moments through order four. A change to the clock or kernel
 requires testing again. Sleep is externally scheduled. No claim that a
 creature decides to sleep or that behaviour stays identical indefinitely.
+
+## Terrain and the level control
+
+Use a fresh folder. Keep --terrain on resume. Omitting it retains the
+original level physics. The rolling guests use relief throughout all six
+rooms. Pillbugs and krakens keep their own land and water environments.
+
+~~~powershell
+python -m pandora.dreamscape spawn/local/ridges --terrain --lumen --rounds 6
+python -m pandora.check_dreamscape spawn/local/ridges 1
+~~~
+
+[Physics](dreamscape_terrain.mjs) uses the spatial twin's local slope
+and the planar twin's swept walls. Two shallow waves set the height of
+the centre path. At 5 ms intervals a motor torque drives the shell.
+Contact impulses act oppositely on shell and body, with solid-sphere
+inertia and friction coefficients .32 and .003 on the slippery patches.
+Gravity acts downhill. The normal load uses local slope and neglects
+curvature. The shell can slip. A frictionless wall changes translation,
+and the next ground impulse couples spin to the changed velocity.
+At 10 Hz the adapter reports the change in tangent velocity including
+vertical motion, plus gravity, in g and shell angular velocity in degrees
+per second. Both use world-aligned axes. No shell orientation sensor,
+airborne dynamics, deformable ground or calibrated hardware shocks.
+Contact counts are solver events, including repeated wall pressure.
+
+The brain receives velocity, speed, planar acceleration, accelerometer,
+gyroscope, local light, dark IR, applied roll, ring reads and, when
+enabled, its own IR transmission feedback. No peer messages, position,
+attitude, quaternion, compass, collision notification, accel_one, gyro_max,
+voltage, battery, charger, wheel, LED or matrix telemetry. There are no
+grade, friction, contact label, cell count or evaluation ports. The old
+oscillating platform is still confined to the synthetic read test.
+
+### Reproduce the comparison
+
+Use fresh output roots. Set the same seed through the bounded audit.
+Level is checked against the committed sensor audit. Each compact reader
+rests after every room, replaying the second room in a new worker. The
+raw history is empty immediately after sleep. Probe its summary separately.
+
+~~~powershell
+node --test pandora/test_dreamscape_health.mjs volumes/test_dreamscape_sleep.mjs pandora/test_dreamscape_terrain.mjs
+foreach ($world in "level","terrain") {
+    $out = "spawn/local/$world"
+    $flags = @()
+    if ($world -eq "terrain") { $flags = @("--terrain") }
+    python -m pandora.dreamscape_audit "$out/standard-1" @flags
+    python -m pandora.dreamscape_audit "$out/growing-1" --growing @flags
+    python -m pandora.dreamscape_audit "$out/standard-1" --reads
+    python -m pandora.dreamscape_audit "$out/growing-1" --growing --reads
+    python -m pandora.dreamscape_audit $out --compact
+    python -m pandora.dreamscape_dusk "$out/standard-1"
+    python -m pandora.dreamscape_dusk "$out/standard-1" --corners
+}
+python -m pandora.dreamscape_compare spawn/local/level spawn/local/terrain
+~~~
+
+[Aggregate](dreamscape_terrain.json) and [findings](../log/2026-12-17/1655-dreamscape-terrain.md).
+Only the aggregate leaves the local run folder.

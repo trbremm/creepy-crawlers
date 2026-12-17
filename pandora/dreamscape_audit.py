@@ -15,20 +15,22 @@ def reads(folder, growing=False):
     put(folder/"reads.json", json.dumps(json.loads(data), indent=2))
 
 
-def audit(folder, growing=False):
+def audit(folder, growing=False, terrain=False):
     folder.mkdir(parents=True, exist_ok=False)
     boards = roster(growing, include_lumen=not growing)
     states = {}
     seed = 171217
     for i in range(6):
-        result = play(boards, states, i, seed)
-        if i == 1 and result != play(boards, states, i, seed):
+        if i == 5 and not growing:
+            put(folder/"pre-dusk.json", json.dumps(states["lumen"], allow_nan=False))
+        result = play(boards, states, i, seed, terrain=terrain)
+        if i == 1 and result != play(boards, states, i, seed, terrain=terrain):
             raise ValueError("Fresh worker restart mismatch")
         if growing and i == 1:
             compact = sleeper_boards()
             slept = run(compact, states=states, sleep=True)
-            after = run(compact, states=slept["states"], index=i, seed=seed+i)
-            reference = run(boards, states=states, index=i, seed=seed+i)
+            after = run(compact, states=slept["states"], index=i, seed=seed+i, terrain=terrain)
+            reference = run(boards, states=states, index=i, seed=seed+i, terrain=terrain)
             comparison = {}
             for name in boards:
                 x, y = after["stats"][name], reference["stats"][name]
@@ -40,6 +42,41 @@ def audit(folder, growing=False):
         put(folder/f"round-{i+1}.json", json.dumps(result["stats"], indent=2))
         put(folder/"latest.json", json.dumps(states, allow_nan=False))
         print(i+1, list(result["stats"]), flush=True)
+
+
+def compact_audit(root):
+    """Continue all three readers together through all six rooms, sleeping between them."""
+    boards = sleeper_boards()
+    terrain = "terrain" in json.loads((root/"growing-1/round-1.json").read_bytes())["aster_resonance"]["audit"]
+    seed = 171217
+    first = play(boards, {}, 0, seed, terrain=terrain)
+    rows = [first["stats"]]
+    state = first["states"]
+    rests = []
+    for i in range(1, 7):
+        packed = run(boards, states=state, sleep=True)
+        rests.append(packed["stats"])
+        state = packed["states"]
+        if i == 6:
+            break
+        query = dict(states=state, index=i, seed=seed+i, terrain=terrain)
+        woke = run(boards, **query)
+        if i == 1 and run(boards, **query) != woke:
+            raise ValueError("Compact restart mismatch")
+        rows.append(woke["stats"])
+        state = woke["states"]
+    query = dict(boards=boards, states=state)
+    probes = json.loads(subprocess.check_output(worker_command(boards, "reads"), cwd=ROOT, timeout=600,
+                        input=json.dumps(query, allow_nan=False).encode()))
+    report = {}
+    for name in boards:
+        data = [r[name]["audit"] for r in rows]
+        report[name] = dict(probes=probes[name], rests=[r[name] for r in rests],
+                            samples=sum(a["samples"] for a in data),
+                            changedRooms={k: sum(a["changed"][k] for a in data)
+                                          for k in data[0]["changed"]},
+                            forecast=[r[name]["forecast"] for r in rows])
+    put(root/"compact.json", json.dumps(report, indent=2))
 
 
 def summarize(root):
@@ -65,17 +102,25 @@ def summarize(root):
                 **{key: [a[key] for a in data] for key in data[0] if key != "changed"})
         if group == "growing":
             report["sleep"] = json.loads((folder/"sleep.json").read_bytes())
-    print(json.dumps(report, indent=2))
+    return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--terrain", action="store_true")
+    parser.add_argument("--compact", action="store_true")
     parser.add_argument("--reads", action="store_true")
     parser.add_argument("--growing", action="store_true")
     parser.add_argument("--summary", action="store_true")
     args = parser.parse_args()
-    if args.summary:
-        summarize(args.folder)
+    if args.compact:
+        compact_audit(args.folder)
         raise SystemExit
-    (reads if args.reads else audit)(args.folder, args.growing)
+    if args.summary:
+        print(json.dumps(summarize(args.folder), indent=2))
+        raise SystemExit
+    if args.reads:
+        reads(args.folder, args.growing)
+    else:
+        audit(args.folder, args.growing, args.terrain)

@@ -20,6 +20,7 @@ function probe(grow,id,board,prior){
   if(board.caps)paths.push('glands');
   if(board.timing)paths.push('timing.weights');
   if(board.resonance)paths.push((saved.survival?'survival':'resonance')+'.history');
+  if(board.resonance?.summary)paths.push((saved.survival?'survival':'resonance')+'.summary');
   if(board.reader)paths.push('trees');
   if(board.delay)paths.push('adaptive.sheet.mass','adaptive.sheet.joint','adaptive.sheet.loss',
     'adaptive.strain','motionAtlas.sites','voice','recoil.trace','inquiry.sites','inquiry.load',

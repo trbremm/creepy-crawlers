@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {packet,rollInput,landInput,waterInput,changes,rollingMemory,rest} from './dreamscape_health.mjs';
+import {terrainTwin} from './dreamscape_terrain.mjs';
 import {createTwin} from '../docs/sphero/twin.mjs';
 import {course, createPillbug} from '../docs/pillbug/sim.mjs';
 import {grownHead} from '../docs/pillbug/grown.mjs';
@@ -9,21 +10,24 @@ const floors = ['smooth','mixed','gravel','hills','ramp','stones'];
 const rooms = ['still','sand','crosswind','checker','gusts','dusk'];
 const {cos,sin,hypot,PI} = Math;
 
-export function roll(brain, prior, seed, index, board=null) {
+export function roll(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180) {
   const before=board?brain.save():null;
   if(board&&prior)assert.deepEqual(before,prior.memory,'rolling memory not restored');
   let tx=prior?.tx??null,effortWrites=0,returns=0,emissions=0;
 
   const phase = seed * 2.39996323;
   const room = rooms[index % rooms.length];
-  const world = createTwin({seed, parameters:{width:.30,height:.23,observeEvery:20,
+  if(terrain && !board)throw Error('terrain requires audited packets');
+  if(prior && Boolean(prior.sample.imu)!==terrain)throw Error('sensor profile changed');
+  const options={seed, parameters:{width:.30,height:.23,observeEvery:20,
     motorTau:.14+.035*(seed%5),rollingDrag:.15+.1*(seed%4),restitution:.15+.1*(seed%6)},
     start:prior?.sample.position ?? [.15+.09*cos(phase),.115+.063*sin(phase)],
-    velocity:prior?.sample.velocity});
+    velocity:prior?.sample.velocity};
+  const world=terrain?terrainTwin(options,prior?.sample):createTwin(options);
   let sample = prior?.sample ?? world.observe(), applied = prior?.applied ?? [0,0];
   let tick = prior?.tick ?? 0, distance=0, stalled=0, error=0, baseline=0, scores=0;
   const cells=new Set();
-  for(let k=0;k<180;k++,tick++){
+  for(let k=0;k<steps;k++,tick++){
     const {position:[x,y],velocity,acceleration}=sample;
     const a=phase+k/10;
     const light=room==='dusk'? 5+500*Math.exp(-300*((x-.15-.1*cos(a))**2+(y-.115)**2)):35;
@@ -53,18 +57,22 @@ export function roll(brain, prior, seed, index, board=null) {
     const surfaceDrag=room==='sand'?4:room==='checker'&&sin(60*x)*cos(60*y)>0?6:0;
     const surfaceAcceleration=room==='crosswind'?[.08*cos(a),.08*sin(a)]:
       room==='gusts'&&sin(2*a)>.55?[.22*cos(phase),.22*sin(phase)]:[0,0];
+    const contacts=terrain?world.metrics.contacts:world.contactCount("wall");
     sample=world.interval({speed,heading},{surfaceDrag,surfaceAcceleration},20);
     const [u,v]=sample.position;
     const d=hypot(u-x,v-y);
+    if(observe)observe({input,intent,speed,heading,position:[u,v],d,
+      contact:(terrain?world.metrics.contacts:world.contactCount("wall"))>contacts});
     distance+=d;
     if(speed && d<.001)stalled++;
     cells.add(Math.floor(u/.04)+','+Math.floor(v/.04));
   }
   let memory=brain.save();
   let audit;
-  if(board){
+  if(board&&steps===180){
     audit={samples:180,effortWrites,returns,emissions,
       ...rollingMemory(board,before,memory,tick)};
+    if(terrain)audit.terrain=world.metrics;
     if(board.delay){
       const slept=rest(brain,memory);
       memory=slept.after;
@@ -100,7 +108,7 @@ function land(memory,seed,index,density,monitor){
   return {state,stats:{room,arrival:s.arrivedAt,energy:s.energy,...(monitor?{audit}:{})}};
 }
 
-export function round(grow,{boards,states,index,seed,legacy=false}){
+export function round(grow,{boards,states,index,seed,legacy=false,terrain=false}){
   const next={},stats={};
   function keep(id,{state,stats:row}){
     if(!state)throw Error('missing checkpoint '+id);
@@ -109,7 +117,7 @@ export function round(grow,{boards,states,index,seed,legacy=false}){
   }
   for(const [id,board] of Object.entries(boards)){
     if(index>0&&!states[id]?.memory)throw Error('missing rolling memory '+id);
-    keep(id,roll(grow(id,board,states[id]?.memory),states[id],seed,index,legacy?null:board));
+    keep(id,roll(grow(id,board,states[id]?.memory),states[id],seed,index,legacy?null:board,terrain));
   }
   if(!boards.aster){
     return {states:next,stats};

@@ -29,7 +29,7 @@ export function waterInput(s,arms,eyes){
 }
 
 // Independent rolling boxes. No peer transmitter, no invented incoming message.
-// No-slip shell angular rate in world axes. Upright gravity is a fixture.
+// Level fallback uses no-slip rotation. Terrain supplies both instruments in world axes.
 export function packet(sample,t,light,applied,radius,tx){
   const {velocity,acceleration}=sample;
   vector(velocity,2,'velocity');
@@ -38,6 +38,12 @@ export function packet(sample,t,light,applied,radius,tx){
   const ports={velocity,acceleration,speed:[Math.hypot(...velocity)],applied_roll:applied,
     accelerometer:[acceleration[0]/9.80665,acceleration[1]/9.80665,1],
     gyroscope:[-velocity[1]*rate,velocity[0]*rate,0],ir:[0,0,0,0]};
+  if(sample.imu){
+    vector(sample.imu.accelerometer,3,'terrain accelerometer');
+    vector(sample.imu.gyroscope,3,'terrain gyroscope');
+    ports.accelerometer=sample.imu.accelerometer.slice();
+    ports.gyroscope=sample.imu.gyroscope.slice();
+  }
   if(tx)ports.applied_ir=tx;
   return {t,light,velocity,ports};
 }
@@ -96,6 +102,7 @@ export function rollingMemory(board,before,m,tick){
     assert(m.motionAtlas.sites.every(c=>c.old.support===tick-1),'atlas writes missing');
     assert(m.thump.h&&m.archive.bins.length&&sheet.joint.length,'ear, archive or delay inactive');
     assert(m.inquiry.base,'place calibration missing');
+    assert(Object.values(m.inquiry.sites).every(c=>c.count[0]===c.count[1]),'unpaired map counts');
     details.placeSamples=Object.values(m.inquiry.sites).reduce((n,c)=>n+c.count[0],0);
     assert(details.placeSamples>0&&m.alignment.pending.length===180,'missing place writes');
     details.bins=m.archive.bins.length;
