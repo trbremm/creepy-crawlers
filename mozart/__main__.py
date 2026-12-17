@@ -15,6 +15,10 @@ def main():
     listen.add_argument("--columns", nargs="+", help="use only these signal columns")
     listen.add_argument("--start", type=int, default=0)
     listen.add_argument("--stop", type=int)
+    chord = sub.add_parser("chord", help="test memory across three independent regions")
+    chord.add_argument("--seeds", nargs="+", type=int, default=list(range(151, 157)))
+    chord.add_argument("--gain", type=float, default=.25)
+    chord.add_argument("--out", type=Path, required=True)
     rings = sub.add_parser("rings", help="open and close a one-way valve between shelf rings")
     rings.add_argument("--gain", type=float, default=.25)
     rings.add_argument("--density", type=float, default=1.)
@@ -29,6 +33,23 @@ def main():
         if not set(columns).issubset(data.dtype.names):
             parser.error(f"choose from {data.dtype.names}")
         print(json.dumps(inspect({k: data[k][args.start:args.stop] for k in columns}), indent=2))
+        return
+    if args.action == "chord":
+        from pandora.mozart_chord import trial, torch
+        if not 0 <= args.gain <= 1:
+            parser.error("gain must be between zero and one")
+        torch.set_num_threads(1)
+        args.out.mkdir(parents=True, exist_ok=True)
+        rows = []
+        print("seed   frozen first   ABC late   best pair late   common A B C late")
+        for seed in args.seeds:
+            r = trial(seed, args.gain)
+            rows.append(r)
+            pair = max(r["sweep"][k+"_all"][7] for k in ("AB","AC","BC"))
+            print(seed, r["sweep"]["frozen"][4], r["sweep"]["ABC"][7], pair,
+                  *(r["common"][k][7] for k in "ABC"), flush=True)
+        (args.out/"chord.json").write_text(json.dumps(dict(gain=args.gain, rows=rows),
+                                                      indent=2, allow_nan=False)+"\n", encoding="utf8")
         return
     if not (.5 <= args.density <= 3 and 0 <= args.gain <= 1 and
             all(3 <= n <= 31 and n % 2 for n in args.lengths)):

@@ -1,5 +1,20 @@
 # Mozart
 
+## Can three regions remember something that no pair can?
+
+    python -m mozart chord --out sweep
+    python -m mozart chord --gain 0 --out disconnected
+
+One signal reaches three receivers with different delays. Does the
+last delay continue the pattern or break it? Try seeds 161 and 162
+with --seeds 161 162. Compare sweep.frozen in chord.json at index 4
+(first 128 ticks without input) and index 7 (last 128). Check ABC
+at the same index to let the observer recalibrate at that delay.
+The [experiment](../log/2026-12-17/1406-mozart-chord.md) explains why
+no pair can solve it alone and why the frozen answer sometimes reverses.
+
+## Inspect rhythms
+
 Can one patch of tissue change the rhythm of another? Mozart measures
 uniformly sampled simulation traces and runs a pair of shelf rings.
 It has no input to a creature's actions. Try the [small example](example/three.csv)
