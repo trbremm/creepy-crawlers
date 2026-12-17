@@ -17,7 +17,7 @@ Two halves of the project go from a description to a living animal and did not m
 - **Two of six genes cross.** The two "toward or away" genes become two needs. The four tissue genes have no field on a card. Back the other way, a card's ports, body and numbers have no gene.
 - **Both sides build "away" as a half turn**, and that is enough: the fish that seeks food and flees lives 16 of 16 ponds; wired straight or with the hunter eye cut, 0 of 16.
 - **The four wishes order the same way in both worlds.**
-- **A lost gene matters or not depending on the body.** In the forager's world tissue moves survival from 1 to 32 of 32 inside the same wish. The fish does not notice a fainter or stronger eye (meals -2%, -8%).
+- **A lost gene matters or not depending on the body.** In the forager's world tissue moves survival from 1 to 32 of 32 inside the same wish. Both eye gains gave 16/16 pond survival (meals -2%, -8%). A [fixed replay](../log/2026-12-17/1945-tissue-receiver.md) found different bends at 126/288 joint samples with supplied scaling. The rider alone never changes the board.
 - **The joint hides the reader's tissue mistakes and passes its wish mistakes.** Of 32 fresh readings 10 are right as genomes and 22 as cards; the other 10 become well-formed cards for the wrong animal.
 - `autobrain/design.py` writes nothing for a need to avoid and one steer for any number of needs.
 

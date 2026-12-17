@@ -1,0 +1,13 @@
+{
+  "topic": "choice-dial-reversal",
+  "intent": "Identify whether the final reversal causes excess head losses on half-density choice rings.",
+  "intervention": "Fork each live state into reverse and continue. Compare eight-tick windows with identical suffixes and unit-density controls.",
+  "observation": "462 continuation-only versus 230 reversal-only immediate crossings in 264457 live forks, 143 both. Within eight ticks 298 versus 210. Unit density had zero losses.",
+  "interpretation": "Continuation lost more often on 16 of 18 half-density rings. The final reversal is a poor general explanation.",
+  "uncertainty": "Repeated states and reused commands. First crossing is not necessarily permanent. Gradual decay remains unproven.",
+  "next_test": "Match front position and direction while changing incoming history.",
+  "source": "log/2026-12-17/1946-cajal435.md",
+  "revision": "a6eb56594baae0a9c19ea31ba630bc1b92450bd4",
+  "outcome": "challenges",
+  "audience": "Council, decision and density researchers"
+}

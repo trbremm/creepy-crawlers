@@ -1,0 +1,1778 @@
+[
+  {
+    "seed": 251,
+    "n": 2048,
+    "degrees": 89.44265736015029,
+    "restart": true,
+    "rows": {
+      "B": {
+        "volume": {
+          "contrast": [
+            1392,
+            8
+          ],
+          "mean_abs": 0.8280669377263604,
+          "ties": 0,
+          "positive": 1030
+        },
+        "direct": {
+          "contrast": [
+            44,
+            20
+          ],
+          "mean_abs": 0.8331324423537771,
+          "ties": 0,
+          "positive": 1084
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              1392,
+              8
+            ],
+            "mean_abs": 0.0882025882601738,
+            "ties": 0,
+            "positive": 1030
+          },
+          "evoked16": {
+            "contrast": [
+              1392,
+              8
+            ],
+            "mean_abs": 0.011205222457647324,
+            "ties": 0,
+            "positive": 1030
+          },
+          "quiet48": {
+            "contrast": [
+              1392,
+              8
+            ],
+            "mean_abs": 0.002183459233492613,
+            "ties": 0,
+            "positive": 1030
+          },
+          "evoked48": {
+            "contrast": [
+              1392,
+              8
+            ],
+            "mean_abs": 0.00034905955544672906,
+            "ties": 0,
+            "positive": 1030
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              1390,
+              6
+            ],
+            "mean_abs": 3.1730494811199605e-05,
+            "ties": 0,
+            "positive": 1029
+          },
+          "evoked16": {
+            "contrast": [
+              1393,
+              7
+            ],
+            "mean_abs": 2.388347638770938e-06,
+            "ties": 5,
+            "positive": 1026
+          },
+          "quiet48": {
+            "contrast": [
+              6,
+              22
+            ],
+            "mean_abs": 4.307366907596588e-09,
+            "ties": 1766,
+            "positive": 145
+          },
+          "evoked48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          }
+        }
+      },
+      "C": {
+        "volume": {
+          "contrast": [
+            22,
+            1654
+          ],
+          "mean_abs": 0.8546280817563148,
+          "ties": 0,
+          "positive": 1019
+        },
+        "direct": {
+          "contrast": [
+            58,
+            26
+          ],
+          "mean_abs": 0.8197392187342982,
+          "ties": 0,
+          "positive": 1081
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              22,
+              1654
+            ],
+            "mean_abs": 0.09125211089849472,
+            "ties": 0,
+            "positive": 1019
+          },
+          "evoked16": {
+            "contrast": [
+              22,
+              1654
+            ],
+            "mean_abs": 0.01162619050592184,
+            "ties": 0,
+            "positive": 1019
+          },
+          "quiet48": {
+            "contrast": [
+              22,
+              1654
+            ],
+            "mean_abs": 0.0022587068378925323,
+            "ties": 0,
+            "positive": 1019
+          },
+          "evoked48": {
+            "contrast": [
+              22,
+              1654
+            ],
+            "mean_abs": 0.0003611168940551579,
+            "ties": 0,
+            "positive": 1019
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              22,
+              1654
+            ],
+            "mean_abs": 3.284592821728438e-05,
+            "ties": 0,
+            "positive": 1019
+          },
+          "evoked16": {
+            "contrast": [
+              20,
+              1654
+            ],
+            "mean_abs": 2.4720211513340473e-06,
+            "ties": 4,
+            "positive": 1016
+          },
+          "quiet48": {
+            "contrast": [
+              20,
+              10
+            ],
+            "mean_abs": 4.351022653281689e-09,
+            "ties": 1764,
+            "positive": 147
+          },
+          "evoked48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          }
+        }
+      },
+      "shuffle": {
+        "volume": {
+          "contrast": [
+            24,
+            48
+          ],
+          "mean_abs": 0.822133513120703,
+          "ties": 0,
+          "positive": 1056
+        },
+        "direct": {
+          "contrast": [
+            34,
+            6
+          ],
+          "mean_abs": 0.8411495179761371,
+          "ties": 0,
+          "positive": 961
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              24,
+              48
+            ],
+            "mean_abs": 0.08660641312599182,
+            "ties": 0,
+            "positive": 1056
+          },
+          "evoked16": {
+            "contrast": [
+              24,
+              48
+            ],
+            "mean_abs": 0.010855128057301044,
+            "ties": 0,
+            "positive": 1056
+          },
+          "quiet48": {
+            "contrast": [
+              24,
+              48
+            ],
+            "mean_abs": 0.0021450193598866463,
+            "ties": 0,
+            "positive": 1056
+          },
+          "evoked48": {
+            "contrast": [
+              24,
+              48
+            ],
+            "mean_abs": 0.0003427946357987821,
+            "ties": 0,
+            "positive": 1056
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              22,
+              44
+            ],
+            "mean_abs": 3.1073184800334275e-05,
+            "ties": 2,
+            "positive": 1053
+          },
+          "evoked16": {
+            "contrast": [
+              24,
+              46
+            ],
+            "mean_abs": 2.338216290809214e-06,
+            "ties": 12,
+            "positive": 1051
+          },
+          "quiet48": {
+            "contrast": [
+              4,
+              2
+            ],
+            "mean_abs": 5.8498699218034744e-09,
+            "ties": 1700,
+            "positive": 165
+          },
+          "evoked48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 252,
+    "n": 2048,
+    "degrees": 82.57761745864737,
+    "restart": true,
+    "rows": {
+      "B": {
+        "volume": {
+          "contrast": [
+            634,
+            2
+          ],
+          "mean_abs": 1.1538886118084752,
+          "ties": 0,
+          "positive": 1013
+        },
+        "direct": {
+          "contrast": [
+            30,
+            10
+          ],
+          "mean_abs": 0.9066862160023301,
+          "ties": 0,
+          "positive": 721
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              634,
+              2
+            ],
+            "mean_abs": 0.06948981434106827,
+            "ties": 0,
+            "positive": 1035
+          },
+          "evoked16": {
+            "contrast": [
+              634,
+              2
+            ],
+            "mean_abs": 0.007518772501498461,
+            "ties": 0,
+            "positive": 1013
+          },
+          "quiet48": {
+            "contrast": [
+              634,
+              2
+            ],
+            "mean_abs": 0.0013855269644409418,
+            "ties": 0,
+            "positive": 1035
+          },
+          "evoked48": {
+            "contrast": [
+              634,
+              2
+            ],
+            "mean_abs": 0.0001583595876581967,
+            "ties": 0,
+            "positive": 1013
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              633,
+              1
+            ],
+            "mean_abs": 5.458219675347209e-06,
+            "ties": 1,
+            "positive": 1013
+          },
+          "evoked16": {
+            "contrast": [
+              637,
+              11
+            ],
+            "mean_abs": 4.738103598356247e-07,
+            "ties": 39,
+            "positive": 1009
+          },
+          "quiet48": {
+            "contrast": [
+              16,
+              84
+            ],
+            "mean_abs": 1.2194504961371422e-08,
+            "ties": 718,
+            "positive": 684
+          },
+          "evoked48": {
+            "contrast": [
+              24,
+              96
+            ],
+            "mean_abs": 3.0384398996829987e-08,
+            "ties": 954,
+            "positive": 564
+          }
+        }
+      },
+      "C": {
+        "volume": {
+          "contrast": [
+            92,
+            736
+          ],
+          "mean_abs": 1.4135976948905424,
+          "ties": 0,
+          "positive": 954
+        },
+        "direct": {
+          "contrast": [
+            24,
+            12
+          ],
+          "mean_abs": 0.8927042857416718,
+          "ties": 0,
+          "positive": 696
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              92,
+              736
+            ],
+            "mean_abs": 0.07609524577856064,
+            "ties": 0,
+            "positive": 1094
+          },
+          "evoked16": {
+            "contrast": [
+              92,
+              736
+            ],
+            "mean_abs": 0.00816873088479042,
+            "ties": 0,
+            "positive": 954
+          },
+          "quiet48": {
+            "contrast": [
+              92,
+              736
+            ],
+            "mean_abs": 0.0015161341289058328,
+            "ties": 0,
+            "positive": 1094
+          },
+          "evoked48": {
+            "contrast": [
+              92,
+              736
+            ],
+            "mean_abs": 0.00017326917441096157,
+            "ties": 0,
+            "positive": 954
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              92,
+              736
+            ],
+            "mean_abs": 5.929250619374216e-06,
+            "ties": 0,
+            "positive": 954
+          },
+          "evoked16": {
+            "contrast": [
+              95,
+              729
+            ],
+            "mean_abs": 5.139590939506888e-07,
+            "ties": 51,
+            "positive": 1071
+          },
+          "quiet48": {
+            "contrast": [
+              56,
+              2
+            ],
+            "mean_abs": 1.2703821994364262e-08,
+            "ties": 686,
+            "positive": 673
+          },
+          "evoked48": {
+            "contrast": [
+              0,
+              20
+            ],
+            "mean_abs": 2.9889633879065514e-08,
+            "ties": 968,
+            "positive": 543
+          }
+        }
+      },
+      "shuffle": {
+        "volume": {
+          "contrast": [
+            4,
+            32
+          ],
+          "mean_abs": 1.8814181003677455,
+          "ties": 0,
+          "positive": 1308
+        },
+        "direct": {
+          "contrast": [
+            16,
+            16
+          ],
+          "mean_abs": 0.8524746978165949,
+          "ties": 0,
+          "positive": 1292
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              4,
+              32
+            ],
+            "mean_abs": 0.08512537181377411,
+            "ties": 0,
+            "positive": 740
+          },
+          "evoked16": {
+            "contrast": [
+              4,
+              32
+            ],
+            "mean_abs": 0.009006709791719913,
+            "ties": 0,
+            "positive": 1308
+          },
+          "quiet48": {
+            "contrast": [
+              4,
+              32
+            ],
+            "mean_abs": 0.001693820464424789,
+            "ties": 0,
+            "positive": 740
+          },
+          "evoked48": {
+            "contrast": [
+              4,
+              32
+            ],
+            "mean_abs": 0.00019353705283720046,
+            "ties": 0,
+            "positive": 1308
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              4,
+              32
+            ],
+            "mean_abs": 6.538313755299896e-06,
+            "ties": 0,
+            "positive": 1308
+          },
+          "evoked16": {
+            "contrast": [
+              23,
+              35
+            ],
+            "mean_abs": 5.654437700286508e-07,
+            "ties": 43,
+            "positive": 716
+          },
+          "quiet48": {
+            "contrast": [
+              5,
+              21
+            ],
+            "mean_abs": 1.2500095181167126e-08,
+            "ties": 697,
+            "positive": 706
+          },
+          "evoked48": {
+            "contrast": [
+              48,
+              8
+            ],
+            "mean_abs": 3.000604920089245e-08,
+            "ties": 960,
+            "positive": 549
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 253,
+    "n": 2048,
+    "degrees": 77.8599941292359,
+    "restart": true,
+    "rows": {
+      "B": {
+        "volume": {
+          "contrast": [
+            1838,
+            6
+          ],
+          "mean_abs": 0.8749515257321455,
+          "ties": 0,
+          "positive": 1029
+        },
+        "direct": {
+          "contrast": [
+            0,
+            0
+          ],
+          "mean_abs": 0.8239202734714713,
+          "ties": 0,
+          "positive": 1034
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              1838,
+              6
+            ],
+            "mean_abs": 0.10285308212041855,
+            "ties": 0,
+            "positive": 1029
+          },
+          "evoked16": {
+            "contrast": [
+              1838,
+              6
+            ],
+            "mean_abs": 0.05105498433113098,
+            "ties": 0,
+            "positive": 1019
+          },
+          "quiet48": {
+            "contrast": [
+              1838,
+              6
+            ],
+            "mean_abs": 0.0026573643554002047,
+            "ties": 0,
+            "positive": 1029
+          },
+          "evoked48": {
+            "contrast": [
+              1838,
+              6
+            ],
+            "mean_abs": 0.0013559346552938223,
+            "ties": 0,
+            "positive": 1019
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              1831,
+              5
+            ],
+            "mean_abs": 2.7110945666208863e-06,
+            "ties": 19,
+            "positive": 1017
+          },
+          "evoked16": {
+            "contrast": [
+              1828,
+              4
+            ],
+            "mean_abs": 1.2667005648836493e-06,
+            "ties": 22,
+            "positive": 1010
+          },
+          "quiet48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          },
+          "evoked48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          }
+        }
+      },
+      "C": {
+        "volume": {
+          "contrast": [
+            38,
+            1798
+          ],
+          "mean_abs": 0.87882706642321,
+          "ties": 0,
+          "positive": 1017
+        },
+        "direct": {
+          "contrast": [
+            2,
+            18
+          ],
+          "mean_abs": 0.817988042664128,
+          "ties": 0,
+          "positive": 1023
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              38,
+              1798
+            ],
+            "mean_abs": 0.10333068668842316,
+            "ties": 0,
+            "positive": 1017
+          },
+          "evoked16": {
+            "contrast": [
+              38,
+              1798
+            ],
+            "mean_abs": 0.051300354301929474,
+            "ties": 0,
+            "positive": 1031
+          },
+          "quiet48": {
+            "contrast": [
+              38,
+              1798
+            ],
+            "mean_abs": 0.002669521141797304,
+            "ties": 0,
+            "positive": 1017
+          },
+          "evoked48": {
+            "contrast": [
+              38,
+              1798
+            ],
+            "mean_abs": 0.0013621400576084852,
+            "ties": 0,
+            "positive": 1031
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              52,
+              1800
+            ],
+            "mean_abs": 2.723973011597991e-06,
+            "ties": 18,
+            "positive": 1011
+          },
+          "evoked16": {
+            "contrast": [
+              53,
+              1799
+            ],
+            "mean_abs": 1.274340320378542e-06,
+            "ties": 23,
+            "positive": 1016
+          },
+          "quiet48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          },
+          "evoked48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          }
+        }
+      },
+      "shuffle": {
+        "volume": {
+          "contrast": [
+            88,
+            80
+          ],
+          "mean_abs": 0.7951505880533483,
+          "ties": 0,
+          "positive": 1040
+        },
+        "direct": {
+          "contrast": [
+            12,
+            8
+          ],
+          "mean_abs": 0.8301121067326651,
+          "ties": 0,
+          "positive": 1030
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              88,
+              80
+            ],
+            "mean_abs": 0.09247827529907227,
+            "ties": 0,
+            "positive": 1040
+          },
+          "evoked16": {
+            "contrast": [
+              88,
+              80
+            ],
+            "mean_abs": 0.04575514420866966,
+            "ties": 0,
+            "positive": 1008
+          },
+          "quiet48": {
+            "contrast": [
+              88,
+              80
+            ],
+            "mean_abs": 0.002392489928752184,
+            "ties": 0,
+            "positive": 1040
+          },
+          "evoked48": {
+            "contrast": [
+              88,
+              80
+            ],
+            "mean_abs": 0.0012206847313791513,
+            "ties": 0,
+            "positive": 1008
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              88,
+              72
+            ],
+            "mean_abs": 2.4555338313803077e-06,
+            "ties": 22,
+            "positive": 1033
+          },
+          "evoked16": {
+            "contrast": [
+              88,
+              72
+            ],
+            "mean_abs": 1.1497031664475799e-06,
+            "ties": 24,
+            "positive": 992
+          },
+          "quiet48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          },
+          "evoked48": {
+            "contrast": [
+              0,
+              0
+            ],
+            "mean_abs": 0.0,
+            "ties": 2048,
+            "positive": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 254,
+    "n": 2048,
+    "degrees": 83.05319700623402,
+    "restart": true,
+    "rows": {
+      "B": {
+        "volume": {
+          "contrast": [
+            1896,
+            24
+          ],
+          "mean_abs": 0.8931944174036148,
+          "ties": 0,
+          "positive": 1022
+        },
+        "direct": {
+          "contrast": [
+            10,
+            2
+          ],
+          "mean_abs": 0.840297923738956,
+          "ties": 0,
+          "positive": 1027
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              1896,
+              24
+            ],
+            "mean_abs": 0.10777224600315094,
+            "ties": 0,
+            "positive": 1022
+          },
+          "evoked16": {
+            "contrast": [
+              1896,
+              24
+            ],
+            "mean_abs": 0.02832856774330139,
+            "ties": 0,
+            "positive": 1026
+          },
+          "quiet48": {
+            "contrast": [
+              1896,
+              24
+            ],
+            "mean_abs": 0.0039192084223032,
+            "ties": 0,
+            "positive": 1022
+          },
+          "evoked48": {
+            "contrast": [
+              1896,
+              24
+            ],
+            "mean_abs": 0.0010297502158209682,
+            "ties": 0,
+            "positive": 1026
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              1896,
+              24
+            ],
+            "mean_abs": 3.141829074593261e-05,
+            "ties": 0,
+            "positive": 1026
+          },
+          "evoked16": {
+            "contrast": [
+              1896,
+              24
+            ],
+            "mean_abs": 9.627881809137762e-06,
+            "ties": 0,
+            "positive": 1022
+          },
+          "quiet48": {
+            "contrast": [
+              133,
+              39
+            ],
+            "mean_abs": 8.556526154279709e-09,
+            "ties": 1483,
+            "positive": 275
+          },
+          "evoked48": {
+            "contrast": [
+              135,
+              41
+            ],
+            "mean_abs": 8.556526154279709e-09,
+            "ties": 1483,
+            "positive": 291
+          }
+        }
+      },
+      "C": {
+        "volume": {
+          "contrast": [
+            18,
+            1858
+          ],
+          "mean_abs": 0.8987312110625439,
+          "ties": 0,
+          "positive": 1061
+        },
+        "direct": {
+          "contrast": [
+            8,
+            4
+          ],
+          "mean_abs": 0.8139730353621804,
+          "ties": 0,
+          "positive": 1022
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              18,
+              1858
+            ],
+            "mean_abs": 0.1083352193236351,
+            "ties": 0,
+            "positive": 1061
+          },
+          "evoked16": {
+            "contrast": [
+              18,
+              1858
+            ],
+            "mean_abs": 0.02847025915980339,
+            "ties": 0,
+            "positive": 987
+          },
+          "quiet48": {
+            "contrast": [
+              18,
+              1858
+            ],
+            "mean_abs": 0.003939512651413679,
+            "ties": 0,
+            "positive": 1061
+          },
+          "evoked48": {
+            "contrast": [
+              18,
+              1858
+            ],
+            "mean_abs": 0.0010350777301937342,
+            "ties": 0,
+            "positive": 987
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              18,
+              1862
+            ],
+            "mean_abs": 3.1576884794048965e-05,
+            "ties": 0,
+            "positive": 987
+          },
+          "evoked16": {
+            "contrast": [
+              15,
+              1863
+            ],
+            "mean_abs": 9.676296031102538e-06,
+            "ties": 3,
+            "positive": 1060
+          },
+          "quiet48": {
+            "contrast": [
+              0,
+              164
+            ],
+            "mean_abs": 8.96397978067398e-09,
+            "ties": 1464,
+            "positive": 296
+          },
+          "evoked48": {
+            "contrast": [
+              0,
+              164
+            ],
+            "mean_abs": 8.96397978067398e-09,
+            "ties": 1464,
+            "positive": 288
+          }
+        }
+      },
+      "shuffle": {
+        "volume": {
+          "contrast": [
+            28,
+            16
+          ],
+          "mean_abs": 0.806026033931241,
+          "ties": 0,
+          "positive": 1070
+        },
+        "direct": {
+          "contrast": [
+            18,
+            2
+          ],
+          "mean_abs": 0.8368689784248617,
+          "ties": 0,
+          "positive": 1023
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              28,
+              16
+            ],
+            "mean_abs": 0.09560959041118622,
+            "ties": 0,
+            "positive": 1070
+          },
+          "evoked16": {
+            "contrast": [
+              28,
+              16
+            ],
+            "mean_abs": 0.02505357563495636,
+            "ties": 0,
+            "positive": 978
+          },
+          "quiet48": {
+            "contrast": [
+              28,
+              16
+            ],
+            "mean_abs": 0.0034751403145492077,
+            "ties": 0,
+            "positive": 1070
+          },
+          "evoked48": {
+            "contrast": [
+              28,
+              16
+            ],
+            "mean_abs": 0.0009130103862844408,
+            "ties": 0,
+            "positive": 978
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              29,
+              15
+            ],
+            "mean_abs": 2.77921135420911e-05,
+            "ties": 1,
+            "positive": 977
+          },
+          "evoked16": {
+            "contrast": [
+              30,
+              16
+            ],
+            "mean_abs": 8.516377420164645e-06,
+            "ties": 2,
+            "positive": 1069
+          },
+          "quiet48": {
+            "contrast": [
+              8,
+              30
+            ],
+            "mean_abs": 8.250935934484005e-09,
+            "ties": 1510,
+            "positive": 276
+          },
+          "evoked48": {
+            "contrast": [
+              8,
+              30
+            ],
+            "mean_abs": 8.250935934484005e-09,
+            "ties": 1510,
+            "positive": 262
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 255,
+    "n": 2048,
+    "degrees": 88.27891432331461,
+    "restart": true,
+    "rows": {
+      "B": {
+        "volume": {
+          "contrast": [
+            1938,
+            18
+          ],
+          "mean_abs": 0.8957641157158407,
+          "ties": 0,
+          "positive": 1023
+        },
+        "direct": {
+          "contrast": [
+            6,
+            2
+          ],
+          "mean_abs": 0.818053705674445,
+          "ties": 0,
+          "positive": 1029
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              1938,
+              18
+            ],
+            "mean_abs": 0.0033105036709457636,
+            "ties": 0,
+            "positive": 1023
+          },
+          "evoked16": {
+            "contrast": [
+              1938,
+              18
+            ],
+            "mean_abs": 0.0017476301873102784,
+            "ties": 0,
+            "positive": 1023
+          },
+          "quiet48": {
+            "contrast": [
+              1939,
+              17
+            ],
+            "mean_abs": 0.00039077436667867005,
+            "ties": 1,
+            "positive": 1025
+          },
+          "evoked48": {
+            "contrast": [
+              1939,
+              17
+            ],
+            "mean_abs": 0.00021786551224067807,
+            "ties": 1,
+            "positive": 1025
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              1938,
+              18
+            ],
+            "mean_abs": 5.423443508334458e-05,
+            "ties": 0,
+            "positive": 1023
+          },
+          "evoked16": {
+            "contrast": [
+              1938,
+              18
+            ],
+            "mean_abs": 1.8867969629354775e-05,
+            "ties": 2,
+            "positive": 1022
+          },
+          "quiet48": {
+            "contrast": [
+              55,
+              3
+            ],
+            "mean_abs": 6.2282197177410126e-09,
+            "ties": 1941,
+            "positive": 55
+          },
+          "evoked48": {
+            "contrast": [
+              42,
+              0
+            ],
+            "mean_abs": 5.762558430433273e-09,
+            "ties": 1756,
+            "positive": 147
+          }
+        }
+      },
+      "C": {
+        "volume": {
+          "contrast": [
+            32,
+            1908
+          ],
+          "mean_abs": 0.8940017425418906,
+          "ties": 0,
+          "positive": 1018
+        },
+        "direct": {
+          "contrast": [
+            10,
+            10
+          ],
+          "mean_abs": 0.8195677590103072,
+          "ties": 0,
+          "positive": 1021
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              32,
+              1908
+            ],
+            "mean_abs": 0.003306544153019786,
+            "ties": 0,
+            "positive": 1018
+          },
+          "evoked16": {
+            "contrast": [
+              32,
+              1908
+            ],
+            "mean_abs": 0.001745436224155128,
+            "ties": 0,
+            "positive": 1018
+          },
+          "quiet48": {
+            "contrast": [
+              32,
+              1908
+            ],
+            "mean_abs": 0.0003898145805578679,
+            "ties": 0,
+            "positive": 1030
+          },
+          "evoked48": {
+            "contrast": [
+              32,
+              1908
+            ],
+            "mean_abs": 0.00021733158791903406,
+            "ties": 0,
+            "positive": 1030
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              32,
+              1908
+            ],
+            "mean_abs": 5.414575571194291e-05,
+            "ties": 0,
+            "positive": 1018
+          },
+          "evoked16": {
+            "contrast": [
+              29,
+              1907
+            ],
+            "mean_abs": 1.8838560208678246e-05,
+            "ties": 5,
+            "positive": 1014
+          },
+          "quiet48": {
+            "contrast": [
+              1,
+              75
+            ],
+            "mean_abs": 7.043126970529556e-09,
+            "ties": 1927,
+            "positive": 56
+          },
+          "evoked48": {
+            "contrast": [
+              10,
+              20
+            ],
+            "mean_abs": 5.8498699218034744e-09,
+            "ties": 1758,
+            "positive": 159
+          }
+        }
+      },
+      "shuffle": {
+        "volume": {
+          "contrast": [
+            74,
+            34
+          ],
+          "mean_abs": 0.7883912328424039,
+          "ties": 0,
+          "positive": 1015
+        },
+        "direct": {
+          "contrast": [
+            14,
+            6
+          ],
+          "mean_abs": 0.8203976546573158,
+          "ties": 0,
+          "positive": 1023
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              74,
+              34
+            ],
+            "mean_abs": 0.0029603512957692146,
+            "ties": 0,
+            "positive": 1015
+          },
+          "evoked16": {
+            "contrast": [
+              74,
+              34
+            ],
+            "mean_abs": 0.0015604777727276087,
+            "ties": 0,
+            "positive": 1015
+          },
+          "quiet48": {
+            "contrast": [
+              74,
+              34
+            ],
+            "mean_abs": 0.00033896139939315617,
+            "ties": 0,
+            "positive": 1033
+          },
+          "evoked48": {
+            "contrast": [
+              74,
+              34
+            ],
+            "mean_abs": 0.00018898912821896374,
+            "ties": 0,
+            "positive": 1033
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              73,
+              35
+            ],
+            "mean_abs": 4.805525531992316e-05,
+            "ties": 1,
+            "positive": 1014
+          },
+          "evoked16": {
+            "contrast": [
+              74,
+              34
+            ],
+            "mean_abs": 1.671758946031332e-05,
+            "ties": 8,
+            "positive": 1014
+          },
+          "quiet48": {
+            "contrast": [
+              15,
+              1
+            ],
+            "mean_abs": 7.392372936010361e-09,
+            "ties": 1921,
+            "positive": 55
+          },
+          "evoked48": {
+            "contrast": [
+              15,
+              13
+            ],
+            "mean_abs": 5.820766091346741e-09,
+            "ties": 1769,
+            "positive": 157
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 256,
+    "n": 2048,
+    "degrees": 77.80748667208007,
+    "restart": true,
+    "rows": {
+      "B": {
+        "volume": {
+          "contrast": [
+            1358,
+            26
+          ],
+          "mean_abs": 0.9148143707999498,
+          "ties": 0,
+          "positive": 1037
+        },
+        "direct": {
+          "contrast": [
+            4,
+            4
+          ],
+          "mean_abs": 0.84776748605006,
+          "ties": 0,
+          "positive": 926
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              1358,
+              26
+            ],
+            "mean_abs": 0.08052320778369904,
+            "ties": 0,
+            "positive": 1011
+          },
+          "evoked16": {
+            "contrast": [
+              1120,
+              28
+            ],
+            "mean_abs": 0.0004080166982021183,
+            "ties": 0,
+            "positive": 1048
+          },
+          "quiet48": {
+            "contrast": [
+              1358,
+              26
+            ],
+            "mean_abs": 0.0013014451833441854,
+            "ties": 0,
+            "positive": 1011
+          },
+          "evoked48": {
+            "contrast": [
+              1360,
+              24
+            ],
+            "mean_abs": 1.4219447621144354e-05,
+            "ties": 0,
+            "positive": 1036
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              1354,
+              20
+            ],
+            "mean_abs": 9.622162906453013e-07,
+            "ties": 16,
+            "positive": 1003
+          },
+          "evoked16": {
+            "contrast": [
+              226,
+              22
+            ],
+            "mean_abs": 2.4519977159798145e-08,
+            "ties": 844,
+            "positive": 604
+          },
+          "quiet48": {
+            "contrast": [
+              72,
+              14
+            ],
+            "mean_abs": 1.1204974725842476e-08,
+            "ties": 1278,
+            "positive": 397
+          },
+          "evoked48": {
+            "contrast": [
+              49,
+              9
+            ],
+            "mean_abs": 2.435990609228611e-08,
+            "ties": 1211,
+            "positive": 406
+          }
+        }
+      },
+      "C": {
+        "volume": {
+          "contrast": [
+            16,
+            1680
+          ],
+          "mean_abs": 0.9002322103283443,
+          "ties": 0,
+          "positive": 1018
+        },
+        "direct": {
+          "contrast": [
+            30,
+            6
+          ],
+          "mean_abs": 0.8883027620076149,
+          "ties": 0,
+          "positive": 809
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              16,
+              1680
+            ],
+            "mean_abs": 0.07967846095561981,
+            "ties": 0,
+            "positive": 1030
+          },
+          "evoked16": {
+            "contrast": [
+              72,
+              1532
+            ],
+            "mean_abs": 0.00041603014688007534,
+            "ties": 0,
+            "positive": 1026
+          },
+          "quiet48": {
+            "contrast": [
+              16,
+              1680
+            ],
+            "mean_abs": 0.0012878978159278631,
+            "ties": 0,
+            "positive": 1030
+          },
+          "evoked48": {
+            "contrast": [
+              16,
+              1680
+            ],
+            "mean_abs": 1.4077973901294172e-05,
+            "ties": 0,
+            "positive": 1018
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              14,
+              1684
+            ],
+            "mean_abs": 9.523355402052402e-07,
+            "ties": 16,
+            "positive": 1021
+          },
+          "evoked16": {
+            "contrast": [
+              3,
+              161
+            ],
+            "mean_abs": 2.3355823941528797e-08,
+            "ties": 895,
+            "positive": 556
+          },
+          "quiet48": {
+            "contrast": [
+              13,
+              87
+            ],
+            "mean_abs": 1.1365045793354511e-08,
+            "ties": 1267,
+            "positive": 392
+          },
+          "evoked48": {
+            "contrast": [
+              27,
+              69
+            ],
+            "mean_abs": 2.4883775040507317e-08,
+            "ties": 1193,
+            "positive": 431
+          }
+        }
+      },
+      "shuffle": {
+        "volume": {
+          "contrast": [
+            284,
+            52
+          ],
+          "mean_abs": 0.8587414871545942,
+          "ties": 0,
+          "positive": 992
+        },
+        "direct": {
+          "contrast": [
+            42,
+            6
+          ],
+          "mean_abs": 0.8314548919147704,
+          "ties": 0,
+          "positive": 1165
+        },
+        "return": {
+          "quiet16": {
+            "contrast": [
+              284,
+              52
+            ],
+            "mean_abs": 0.07387493550777435,
+            "ties": 0,
+            "positive": 1056
+          },
+          "evoked16": {
+            "contrast": [
+              166,
+              74
+            ],
+            "mean_abs": 0.00042611861135810614,
+            "ties": 0,
+            "positive": 991
+          },
+          "quiet48": {
+            "contrast": [
+              284,
+              52
+            ],
+            "mean_abs": 0.001193696167320013,
+            "ties": 0,
+            "positive": 1056
+          },
+          "evoked48": {
+            "contrast": [
+              286,
+              54
+            ],
+            "mean_abs": 1.3025171938352287e-05,
+            "ties": 2,
+            "positive": 989
+          }
+        },
+        "cut": {
+          "quiet16": {
+            "contrast": [
+              286,
+              52
+            ],
+            "mean_abs": 8.80885636433959e-07,
+            "ties": 28,
+            "positive": 1044
+          },
+          "evoked16": {
+            "contrast": [
+              19,
+              17
+            ],
+            "mean_abs": 2.550950739532709e-08,
+            "ties": 785,
+            "positive": 632
+          },
+          "quiet48": {
+            "contrast": [
+              16,
+              20
+            ],
+            "mean_abs": 1.076841726899147e-08,
+            "ties": 1308,
+            "positive": 365
+          },
+          "evoked48": {
+            "contrast": [
+              5,
+              37
+            ],
+            "mean_abs": 2.3544998839497566e-08,
+            "ties": 1239,
+            "positive": 419
+          }
+        }
+      }
+    }
+  }
+]

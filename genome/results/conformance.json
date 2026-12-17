@@ -16,7 +16,9 @@
   "lived-genome:trial": 6,
   "lived-genome:margin": 4,
   "lived-genome:core": 2,
-  "symbiont:trial": 5
+  "symbiont:trial": 5,
+  "bud:trial": 2,
+  "bud:margin": 4
  },
  "cards": 11,
  "conform": [
@@ -3546,6 +3548,23 @@
   "libbug": "A body that walks, over 6 joints, on 12 legs, on a beat of 16 ticks, turns toward what it senses.",
   "pillbug": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires.",
   "pillbug_motor": "A body that walks, on 14 legs, on a beat of 16 ticks, turns toward what it senses, turns away from what presses on it, chooses a gait by cost, stops when its sense 'cover' fires."
+ },
+ "bud": {
+  "intent": 64,
+  "plain_full": 0,
+  "rider_full": 64,
+  "board_intent": 64,
+  "straight_intent": 16,
+  "general_turns": 64,
+  "general_away": 0,
+  "changed_of_32": {
+   "food.away": 32,
+   "hunter.away": 32,
+   "bud.stride": 0,
+   "copy.distance": 0,
+   "dock.reach": 0,
+   "fire.gain": 0
+  }
  },
  "golden": {
   "biped": {

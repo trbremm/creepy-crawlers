@@ -1,0 +1,13 @@
+{
+  "topic": "dreamscape-guest-sensors",
+  "intent": "Check simulated peer communication and instruments in Dreamscape",
+  "intervention": "Remove message only on matched Lumen packets for one step or a full room. Preserve IR flags and own feedback.",
+  "observation": "Single-step removal changed zero of 32 roll commands. Sustained removal changed 78 and 106 of 180 after voice diverged at steps 4 and 3. Forecast RMS rose in 12 of 14 free telemetry comparisons.",
+  "interpretation": "Test over multiple ticks for delayed sensitivity. Keep the terrain control.",
+  "uncertainty": "One seed, ideal relay, fixed packet cuts. No evidence of useful dialogue or navigation benefit.",
+  "next_test": "Vary message codes against constant codes with identical receiver bits over fresh seeds.",
+  "source": "log/2026-12-17/1930-dreamscape-telemetry.md",
+  "revision": "b1e70b23239ff206b04932bd79ca653c0e37ff7a",
+  "outcome": "supports",
+  "audience": "Dreamscape and guest adapters"
+}

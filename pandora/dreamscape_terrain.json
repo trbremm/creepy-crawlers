@@ -1,0 +1,5071 @@
+{
+  "seed": 171217,
+  "levelAuditMatches": true,
+  "terrainAudit": {
+    "seed": 171217,
+    "standard": {
+      "aster": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "bend": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 14
+          },
+          "seams.sign": {
+            "read": 0,
+            "raw": 16,
+            "roll": 15
+          },
+          "seams.load": {
+            "read": 0,
+            "raw": 15,
+            "roll": 12
+          },
+          "seams.resistance": {
+            "read": 0,
+            "raw": 15,
+            "roll": 14
+          },
+          "rings": {
+            "read": 0,
+            "raw": 16,
+            "roll": 10
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 14
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 7
+          },
+          "aster.fast": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "aster.slow": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.history": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.stretch": {
+            "read": 0,
+            "raw": 16,
+            "roll": 13
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          146,
+          180,
+          155,
+          147,
+          93,
+          152
+        ],
+        "returns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.01324964588963868,
+            "contacts": 0,
+            "peakGrade": 0.02056482034435788,
+            "peakVerticalG": 0.00027491260735498964,
+            "peakYaw": 0.520527793431002
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.009612984429210965,
+            "peakVerticalG": 0.00010142812899553744,
+            "peakYaw": 0.6473535545693628
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.016992198324435423,
+            "peakVerticalG": 0.00015911891715433214,
+            "peakYaw": 1.4097214680836418
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.01450785981218178,
+            "peakVerticalG": 0.0002583071033823793,
+            "peakYaw": 1.9353516333160268
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.018923312463889785,
+            "peakVerticalG": 0.0003983132914972215,
+            "peakYaw": 2.19593807763049
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.01384132311552341,
+            "peakVerticalG": 0.00021164305070565354,
+            "peakYaw": 2.2315522459652035
+          }
+        ]
+      },
+      "aster_glands": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6,
+          "glands.0.fluid": 6,
+          "glands.1.fluid": 6,
+          "glands.0.gain": 6,
+          "glands.1.gain": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 15,
+            "raw": 16,
+            "roll": 16
+          },
+          "bend": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.sign": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 14,
+            "raw": 15,
+            "roll": 15
+          },
+          "seams.resistance": {
+            "read": 14,
+            "raw": 15,
+            "roll": 15
+          },
+          "rings": {
+            "read": 14,
+            "raw": 16,
+            "roll": 13
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 15
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 4
+          },
+          "aster.fast": {
+            "read": 15,
+            "raw": 16,
+            "roll": 16
+          },
+          "aster.slow": {
+            "read": 14,
+            "raw": 16,
+            "roll": 15
+          },
+          "cloud.history": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.stretch": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "glands": {
+            "read": 16,
+            "raw": 16,
+            "roll": 14
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          140,
+          180,
+          137,
+          144,
+          92,
+          158
+        ],
+        "returns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.01324964588963868,
+            "contacts": 0,
+            "peakGrade": 0.02056482034435788,
+            "peakVerticalG": 0.00027491260735498964,
+            "peakYaw": 0.9363195866375753
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.010472831913813315,
+            "peakVerticalG": 9.105911807332077e-05,
+            "peakYaw": 1.0647927483878676
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.016868121466332014,
+            "peakVerticalG": 0.00018030914322843573,
+            "peakYaw": 1.9637058462232766
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.014071055981493306,
+            "peakVerticalG": 0.0002804345996700151,
+            "peakYaw": 2.7347645379623016
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.019017040028994067,
+            "peakVerticalG": 0.0003492114181484501,
+            "peakYaw": 3.197035696834211
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.013222297196131895,
+            "peakVerticalG": 0.00020884860119745288,
+            "peakYaw": 4.052762680635873
+          }
+        ]
+      },
+      "aster_timing": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6,
+          "glands.0.fluid": 6,
+          "glands.1.fluid": 6,
+          "glands.0.gain": 6,
+          "glands.1.gain": 6,
+          "timing.weights": 6,
+          "timing.shadow": 6,
+          "timing.tag": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 15,
+            "raw": 16,
+            "roll": 16
+          },
+          "bend": {
+            "read": 14,
+            "raw": 16,
+            "roll": 13
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 14
+          },
+          "seams.sign": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 13,
+            "raw": 15,
+            "roll": 11
+          },
+          "seams.resistance": {
+            "read": 11,
+            "raw": 13,
+            "roll": 10
+          },
+          "rings": {
+            "read": 13,
+            "raw": 16,
+            "roll": 8
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 4
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 0
+          },
+          "aster.fast": {
+            "read": 15,
+            "raw": 16,
+            "roll": 16
+          },
+          "aster.slow": {
+            "read": 14,
+            "raw": 16,
+            "roll": 14
+          },
+          "cloud.history": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.stretch": {
+            "read": 14,
+            "raw": 16,
+            "roll": 14
+          },
+          "glands": {
+            "read": 16,
+            "raw": 16,
+            "roll": 7
+          },
+          "timing.weights": {
+            "read": 16,
+            "raw": 15,
+            "roll": 13
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          148,
+          180,
+          149,
+          143,
+          94,
+          151
+        ],
+        "returns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.01324964588963868,
+            "contacts": 0,
+            "peakGrade": 0.020562987870715886,
+            "peakVerticalG": 0.00027491260735498964,
+            "peakYaw": 0.4472048716649064
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.009431063366081203,
+            "peakVerticalG": 0.00010607211795652269,
+            "peakYaw": 0.37683365579730965
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.017642068296046223,
+            "peakVerticalG": 0.0001704513962501046,
+            "peakYaw": 1.103729170374318
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.01402611193788491,
+            "peakVerticalG": 0.00023721462320805287,
+            "peakYaw": 1.8525962436030705
+          },
+          {
+            "steps": 3600,
+            "slipping": 64,
+            "maxSlip": 0.042799680251682834,
+            "contacts": 0,
+            "peakGrade": 0.01899798379164886,
+            "peakVerticalG": 0.0003174278924233353,
+            "peakYaw": 2.502653401788631
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.012837039051346706,
+            "peakVerticalG": 0.00018313528713122392,
+            "peakYaw": 2.3490148455019693
+          }
+        ]
+      },
+      "aster_resonance": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6,
+          "glands.0.fluid": 6,
+          "glands.1.fluid": 6,
+          "glands.0.gain": 6,
+          "glands.1.gain": 6,
+          "timing.weights": 6,
+          "timing.shadow": 6,
+          "timing.tag": 6,
+          "resonance.sleep": 6,
+          "resonance.history": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 15,
+            "raw": 16,
+            "roll": 14
+          },
+          "bend": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 14
+          },
+          "seams.sign": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 13,
+            "raw": 15,
+            "roll": 11
+          },
+          "seams.resistance": {
+            "read": 11,
+            "raw": 13,
+            "roll": 12
+          },
+          "rings": {
+            "read": 14,
+            "raw": 16,
+            "roll": 2
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 5
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 6
+          },
+          "aster.fast": {
+            "read": 15,
+            "raw": 16,
+            "roll": 2
+          },
+          "aster.slow": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.history": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.stretch": {
+            "read": 14,
+            "raw": 16,
+            "roll": 12
+          },
+          "glands": {
+            "read": 16,
+            "raw": 16,
+            "roll": 8
+          },
+          "timing.weights": {
+            "read": 16,
+            "raw": 15,
+            "roll": 7
+          },
+          "resonance.history": {
+            "read": 16,
+            "raw": 14,
+            "roll": 0
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          143,
+          180,
+          141,
+          140,
+          103,
+          135
+        ],
+        "returns": [
+          164,
+          187,
+          168,
+          191,
+          172,
+          181
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending": [
+          15,
+          8,
+          20,
+          9,
+          17,
+          16
+        ],
+        "returned": [
+          164,
+          351,
+          512,
+          512,
+          512,
+          512
+        ],
+        "evictions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expired": [
+          0,
+          0,
+          7,
+          198,
+          370,
+          551
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.01324964588963868,
+            "contacts": 0,
+            "peakGrade": 0.020562987870715886,
+            "peakVerticalG": 0.00027491260735498964,
+            "peakYaw": 0.5808537119534513
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.010051039007693574,
+            "peakVerticalG": 9.23655682001625e-05,
+            "peakYaw": 0.7139290648777212
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.017416539918278434,
+            "peakVerticalG": 0.00019306387237425694,
+            "peakYaw": 1.9145286854022394
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.016348296286706872,
+            "peakVerticalG": 0.0002935922075347416,
+            "peakYaw": 2.949030006009776
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.019003926648747095,
+            "peakVerticalG": 0.0004843940580446292,
+            "peakYaw": 3.689843546831737
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.013940930144015177,
+            "peakVerticalG": 0.0002211961464805808,
+            "peakYaw": 4.129096881153479
+          }
+        ]
+      },
+      "soft": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "bend": {
+            "read": 0,
+            "raw": 16,
+            "roll": 14
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.sign": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 0,
+            "raw": 15,
+            "roll": 14
+          },
+          "seams.resistance": {
+            "read": 0,
+            "raw": 15,
+            "roll": 14
+          },
+          "rings": {
+            "read": 0,
+            "raw": 16,
+            "roll": 13
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 10
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 0
+          },
+          "aster.fast": {
+            "read": 0,
+            "raw": 16,
+            "roll": 8
+          },
+          "aster.slow": {
+            "read": 0,
+            "raw": 16,
+            "roll": 11
+          },
+          "cloud.history": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.stretch": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          144,
+          180,
+          149,
+          173,
+          110,
+          161
+        ],
+        "returns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.014998793683222142,
+            "contacts": 0,
+            "peakGrade": 0.02048870098509971,
+            "peakVerticalG": 0.0002764942560511572,
+            "peakYaw": 0.6243692125415916
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.010263823973952292,
+            "peakVerticalG": 9.795482843862956e-05,
+            "peakYaw": 0.5860584867012678
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.01736674818824071,
+            "peakVerticalG": 0.0002192030303342709,
+            "peakYaw": 1.087461859086201
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.018093998832246015,
+            "peakVerticalG": 0.0002671985713713933,
+            "peakYaw": 1.3178507863668265
+          },
+          {
+            "steps": 3600,
+            "slipping": 64,
+            "maxSlip": 0.023343576815950565,
+            "contacts": 0,
+            "peakGrade": 0.01893729822617586,
+            "peakVerticalG": 0.00046983478233690227,
+            "peakYaw": 2.6247438279981083
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.015156967385233944,
+            "peakVerticalG": 0.00019700298651306112,
+            "peakYaw": 2.6902741748841605
+          }
+        ]
+      },
+      "firm": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 0,
+            "raw": 16,
+            "roll": 15
+          },
+          "bend": {
+            "read": 0,
+            "raw": 16,
+            "roll": 14
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 15
+          },
+          "seams.sign": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 0,
+            "raw": 15,
+            "roll": 14
+          },
+          "seams.resistance": {
+            "read": 0,
+            "raw": 15,
+            "roll": 14
+          },
+          "rings": {
+            "read": 0,
+            "raw": 16,
+            "roll": 3
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 14
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 12
+          },
+          "aster.fast": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "aster.slow": {
+            "read": 0,
+            "raw": 16,
+            "roll": 15
+          },
+          "cloud.history": {
+            "read": 0,
+            "raw": 16,
+            "roll": 15
+          },
+          "cloud.stretch": {
+            "read": 0,
+            "raw": 16,
+            "roll": 13
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          150,
+          179,
+          132,
+          148,
+          62,
+          139
+        ],
+        "returns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 51,
+            "maxSlip": 0.01063554189696976,
+            "contacts": 0,
+            "peakGrade": 0.020864009956082907,
+            "peakVerticalG": 0.00027335314273176054,
+            "peakYaw": 0.942784323537726
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.005476081644831093,
+            "peakVerticalG": 4.994554352179508e-05,
+            "peakYaw": 0.6059749191013831
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.015114469690317404,
+            "peakVerticalG": 0.00011015640328100932,
+            "peakYaw": 0.5643896699996174
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.013947410862163705,
+            "peakVerticalG": 0.0002337622508857887,
+            "peakYaw": 1.6938785370109948
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.019116019876776247,
+            "peakVerticalG": 0.0002876826935952343,
+            "peakYaw": 2.134357041080184
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.012793175168030784,
+            "peakVerticalG": 0.00021538438192826023,
+            "peakYaw": 2.1015785012429946
+          }
+        ]
+      },
+      "yang": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "bend": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 15
+          },
+          "seams.sign": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 0,
+            "raw": 15,
+            "roll": 15
+          },
+          "seams.resistance": {
+            "read": 0,
+            "raw": 15,
+            "roll": 15
+          },
+          "rings": {
+            "read": 0,
+            "raw": 16,
+            "roll": 5
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 14
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 1
+          },
+          "aster.fast": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "aster.slow": {
+            "read": 0,
+            "raw": 16,
+            "roll": 15
+          },
+          "cloud.history": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.stretch": {
+            "read": 0,
+            "raw": 16,
+            "roll": 13
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          143,
+          180,
+          149,
+          144,
+          104,
+          178
+        ],
+        "returns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.01324964588963868,
+            "contacts": 0,
+            "peakGrade": 0.02056482034435788,
+            "peakVerticalG": 0.00027491260735498964,
+            "peakYaw": 0.47609195544254956
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.010149771725679449,
+            "peakVerticalG": 0.00014885409631147322,
+            "peakYaw": 0.27115799503192106
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.01607350337205794,
+            "peakVerticalG": 0.00016919454311658006,
+            "peakYaw": 1.2092577920494059
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.016056346659520163,
+            "peakVerticalG": 0.00026887914675687653,
+            "peakYaw": 1.8488082133391432
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 1067,
+            "peakGrade": 0.020325759936004873,
+            "peakVerticalG": 0.00032574316992916696,
+            "peakYaw": 2.0169648508151212
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 2439,
+            "peakGrade": 0.010582025971819745,
+            "peakVerticalG": 0.00018582221851674632,
+            "peakYaw": 0.7312584424739117
+          }
+        ]
+      },
+      "yin": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "bend": {
+            "read": 0,
+            "raw": 16,
+            "roll": 14
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 15
+          },
+          "seams.sign": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 0,
+            "raw": 10,
+            "roll": 8
+          },
+          "seams.resistance": {
+            "read": 0,
+            "raw": 10,
+            "roll": 7
+          },
+          "rings": {
+            "read": 0,
+            "raw": 16,
+            "roll": 14
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          173,
+          180,
+          169,
+          168,
+          174,
+          180
+        ],
+        "returns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.017822369611605157,
+            "contacts": 0,
+            "peakGrade": 0.020341356006552985,
+            "peakVerticalG": 0.0002776270557889394,
+            "peakYaw": 0.41073208795459304
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.014449081589933055,
+            "peakVerticalG": 1.824555322549907e-05,
+            "peakYaw": 0.12747600704951265
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.018134736930259906,
+            "peakVerticalG": 0.0002670089116513611,
+            "peakYaw": 0.737174574477285
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 733,
+            "peakGrade": 0.020327171228175723,
+            "peakVerticalG": 0.00012689174378298568,
+            "peakYaw": 0.9443615034187383
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 5932,
+            "peakGrade": 0.016669000996885702,
+            "peakVerticalG": 5.147202736224146e-05,
+            "peakYaw": 1.405070700540777
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 4889,
+            "peakGrade": 0.01058203923663008,
+            "peakVerticalG": 3.347670939720371e-05,
+            "peakYaw": 1.4061174591744663
+          }
+        ]
+      },
+      "lumen": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "adaptive.sheet.mass": 6,
+          "adaptive.sheet.joint": 6,
+          "adaptive.sheet.loss": 6,
+          "adaptive.strain": 6,
+          "archive.bins": 6,
+          "archive.rare": 5,
+          "motionAtlas.sites": 6,
+          "thump.h": 6,
+          "voice.load": 6,
+          "alignment.centre": 2,
+          "alignment.anchors": 6,
+          "inquiry.sites": 6,
+          "inquiry.load": 6,
+          "recoil.trace": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 16,
+            "raw": 16,
+            "roll": 16,
+            "replayChanged": false
+          },
+          "bend": {
+            "read": 16,
+            "raw": 16,
+            "roll": 14,
+            "replayChanged": false
+          },
+          "activity": {
+            "read": 16,
+            "raw": 16,
+            "roll": 5,
+            "replayChanged": false
+          },
+          "seams.sign": {
+            "read": 16,
+            "raw": 16,
+            "roll": 16,
+            "replayChanged": false
+          },
+          "seams.load": {
+            "read": 16,
+            "raw": 15,
+            "roll": 7,
+            "replayChanged": false
+          },
+          "seams.resistance": {
+            "read": 16,
+            "raw": 15,
+            "roll": 8,
+            "replayChanged": false
+          },
+          "rings": {
+            "read": 16,
+            "raw": 16,
+            "roll": 7,
+            "replayChanged": false
+          },
+          "adaptive.sheet.mass": {
+            "read": 16,
+            "raw": 16,
+            "roll": 16,
+            "replayChanged": true
+          },
+          "adaptive.sheet.joint": {
+            "read": 16,
+            "raw": 16,
+            "roll": 10,
+            "replayChanged": false
+          },
+          "adaptive.sheet.loss": {
+            "read": 16,
+            "raw": 16,
+            "roll": 10,
+            "replayChanged": false
+          },
+          "adaptive.strain": {
+            "read": 16,
+            "raw": 16,
+            "roll": 0,
+            "replayChanged": false
+          },
+          "motionAtlas.sites": {
+            "read": 16,
+            "raw": 15,
+            "roll": 14,
+            "replayChanged": false
+          },
+          "voice": {
+            "read": 16,
+            "raw": 16,
+            "roll": 0,
+            "replayChanged": false
+          },
+          "recoil.trace": {
+            "read": 0,
+            "raw": 16,
+            "roll": 12,
+            "replayChanged": false
+          },
+          "inquiry.sites": {
+            "read": 16,
+            "raw": 16,
+            "roll": 12,
+            "replayChanged": false
+          },
+          "inquiry.load": {
+            "read": 16,
+            "raw": 0,
+            "roll": 0,
+            "replayChanged": false
+          },
+          "thump": {
+            "read": 16,
+            "raw": 0,
+            "roll": 0,
+            "replayChanged": false
+          },
+          "alignment.anchors": {
+            "read": 1,
+            "raw": 0,
+            "roll": 0,
+            "replayChanged": false
+          },
+          "alignment.centre": {
+            "read": 16,
+            "raw": 0,
+            "roll": 0,
+            "replayChanged": false
+          },
+          "archive": {
+            "read": 0,
+            "raw": 0,
+            "roll": 0,
+            "replayChanged": true
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          135,
+          179,
+          109,
+          175,
+          103,
+          151
+        ],
+        "returns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emissions": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "placeSamples": [
+          180,
+          360,
+          540,
+          720,
+          900,
+          1080
+        ],
+        "bins": [
+          2,
+          5,
+          8,
+          11,
+          14,
+          16
+        ],
+        "delaySamples": [
+          179,
+          359,
+          539,
+          719,
+          899,
+          1079
+        ],
+        "motionWrites": [
+          179,
+          359,
+          539,
+          719,
+          899,
+          1079
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.016258073498621826,
+            "contacts": 0,
+            "peakGrade": 0.02040483138764099,
+            "peakVerticalG": 0.00027709982954854774,
+            "peakYaw": 0.5277653420581265
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.01257388797804936,
+            "peakVerticalG": 5.153387012770137e-05,
+            "peakYaw": 0.4641156890616162
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 1,
+            "peakGrade": 0.02054733763503835,
+            "peakVerticalG": 0.0003117115580860062,
+            "peakYaw": 1.4492478419321877
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.018124188900584523,
+            "peakVerticalG": 0.00019562371413612344,
+            "peakYaw": 1.4342459573466662
+          },
+          {
+            "steps": 3600,
+            "slipping": 23,
+            "maxSlip": 0.004325456311291096,
+            "contacts": 0,
+            "peakGrade": 0.020371819055922363,
+            "peakVerticalG": 0.0003072477409620596,
+            "peakYaw": 1.45546021947141
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.014538022712343713,
+            "peakVerticalG": 0.00017973557693528304,
+            "peakYaw": 2.2510388883838344
+          }
+        ],
+        "rest": [
+          {
+            "replayed": [
+              11,
+              38,
+              111,
+              131,
+              137,
+              153,
+              159,
+              175
+            ],
+            "lossChanged": true,
+            "mapChanged": true
+          },
+          {
+            "replayed": [
+              89,
+              62,
+              262,
+              311,
+              321,
+              333,
+              347,
+              355
+            ],
+            "lossChanged": true,
+            "mapChanged": true
+          },
+          {
+            "replayed": [
+              102,
+              160,
+              427,
+              490,
+              504,
+              512,
+              528,
+              535
+            ],
+            "lossChanged": true,
+            "mapChanged": true
+          },
+          {
+            "replayed": [
+              37,
+              224,
+              548,
+              668,
+              684,
+              691,
+              698,
+              715
+            ],
+            "lossChanged": true,
+            "mapChanged": true
+          },
+          {
+            "replayed": [
+              804,
+              416,
+              727,
+              845,
+              863,
+              870,
+              879,
+              894
+            ],
+            "lossChanged": true,
+            "mapChanged": true
+          },
+          {
+            "replayed": [
+              731,
+              480,
+              955,
+              1022,
+              1030,
+              1048,
+              1063,
+              1074
+            ],
+            "lossChanged": true,
+            "mapChanged": true
+          }
+        ]
+      },
+      "pillbug8": {
+        "changedRooms": {
+          "cost.walk": 5,
+          "cost.roll": 6,
+          "cells": 1,
+          "switchCost": 5,
+          "entries": 5,
+          "usual": 4
+        },
+        "probes": {},
+        "samples": [
+          205,
+          656,
+          976,
+          459,
+          241,
+          1286
+        ],
+        "touches": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          418
+        ],
+        "lessons": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "grew": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "stalls": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        "rolls": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "pillbug32": {
+        "changedRooms": {
+          "cost.walk": 5,
+          "cost.roll": 6,
+          "cells": 1,
+          "switchCost": 5,
+          "entries": 5,
+          "usual": 4
+        },
+        "probes": {},
+        "samples": [
+          210,
+          632,
+          889,
+          465,
+          252,
+          1268
+        ],
+        "touches": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          425
+        ],
+        "lessons": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "grew": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "stalls": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "rolls": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "kraken-plain": {
+        "changedRooms": {},
+        "probes": {},
+        "samples": [
+          900,
+          900,
+          900,
+          900,
+          900,
+          900
+        ],
+        "contacts": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "held": [
+          7,
+          39,
+          0,
+          7,
+          0,
+          0
+        ],
+        "curls": [
+          900,
+          900,
+          900,
+          900,
+          900,
+          900
+        ],
+        "calibration": [
+          "learned",
+          "retained",
+          "retained",
+          "retained",
+          "retained",
+          "retained"
+        ],
+        "gain": [
+          -7.823343201043123,
+          -7.823343201043123,
+          -7.823343201043123,
+          -7.823343201043123,
+          -7.823343201043123,
+          -7.823343201043123
+        ]
+      },
+      "kraken-mirrored": {
+        "changedRooms": {},
+        "probes": {},
+        "samples": [
+          900,
+          900,
+          900,
+          900,
+          900,
+          900
+        ],
+        "contacts": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "held": [
+          0,
+          39,
+          0,
+          7,
+          0,
+          0
+        ],
+        "curls": [
+          900,
+          900,
+          900,
+          900,
+          900,
+          900
+        ],
+        "calibration": [
+          "learned",
+          "retained",
+          "retained",
+          "retained",
+          "retained",
+          "retained"
+        ],
+        "gain": [
+          7.823343201043123,
+          7.823343201043123,
+          7.823343201043123,
+          7.823343201043123,
+          7.823343201043123,
+          7.823343201043123
+        ]
+      }
+    },
+    "growing": {
+      "aster_resonance": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6,
+          "glands.0.fluid": 6,
+          "glands.1.fluid": 6,
+          "glands.0.gain": 6,
+          "glands.1.gain": 6,
+          "timing.weights": 6,
+          "timing.shadow": 6,
+          "timing.tag": 6,
+          "resonance.sleep": 6,
+          "resonance.history": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 15,
+            "raw": 16,
+            "roll": 15
+          },
+          "bend": {
+            "read": 14,
+            "raw": 16,
+            "roll": 15
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 13
+          },
+          "seams.sign": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 13,
+            "raw": 15,
+            "roll": 12
+          },
+          "seams.resistance": {
+            "read": 11,
+            "raw": 13,
+            "roll": 11
+          },
+          "rings": {
+            "read": 13,
+            "raw": 16,
+            "roll": 2
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 4
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 9
+          },
+          "aster.fast": {
+            "read": 15,
+            "raw": 16,
+            "roll": 14
+          },
+          "aster.slow": {
+            "read": 14,
+            "raw": 16,
+            "roll": 14
+          },
+          "cloud.history": {
+            "read": 14,
+            "raw": 16,
+            "roll": 15
+          },
+          "cloud.stretch": {
+            "read": 14,
+            "raw": 16,
+            "roll": 12
+          },
+          "glands": {
+            "read": 16,
+            "raw": 16,
+            "roll": 8
+          },
+          "timing.weights": {
+            "read": 16,
+            "raw": 15,
+            "roll": 7
+          },
+          "resonance.history": {
+            "read": 16,
+            "raw": 14,
+            "roll": 0
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          143,
+          180,
+          141,
+          140,
+          104,
+          148
+        ],
+        "returns": [
+          164,
+          187,
+          168,
+          191,
+          169,
+          189
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending": [
+          15,
+          8,
+          20,
+          9,
+          20,
+          11
+        ],
+        "returned": [
+          164,
+          351,
+          519,
+          710,
+          879,
+          1068
+        ],
+        "evictions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expired": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.01324964588963868,
+            "contacts": 0,
+            "peakGrade": 0.020562987870715886,
+            "peakVerticalG": 0.00027491260735498964,
+            "peakYaw": 0.5808537119534513
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.010051039007693574,
+            "peakVerticalG": 9.23655682001625e-05,
+            "peakYaw": 0.7139290648777212
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.017416539918278434,
+            "peakVerticalG": 0.00019306387237425694,
+            "peakYaw": 1.9145286854022394
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.016348296286706872,
+            "peakVerticalG": 0.0002935922075347416,
+            "peakYaw": 2.9495356706238507
+          },
+          {
+            "steps": 3600,
+            "slipping": 62,
+            "maxSlip": 0.028244370415978645,
+            "contacts": 0,
+            "peakGrade": 0.018963972998665746,
+            "peakVerticalG": 0.0004981382129468266,
+            "peakYaw": 3.690962628447031
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.017025954840800134,
+            "peakVerticalG": 0.00020191290099363804,
+            "peakYaw": 3.2651851133019028
+          }
+        ]
+      },
+      "aster_survival": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6,
+          "glands.0.fluid": 6,
+          "glands.1.fluid": 6,
+          "glands.0.gain": 6,
+          "glands.1.gain": 6,
+          "timing.weights": 6,
+          "timing.shadow": 6,
+          "timing.tag": 6,
+          "survival.sleep": 6,
+          "survival.history": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 15,
+            "raw": 16,
+            "roll": 16
+          },
+          "bend": {
+            "read": 14,
+            "raw": 16,
+            "roll": 15
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.sign": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 14,
+            "raw": 15,
+            "roll": 15
+          },
+          "seams.resistance": {
+            "read": 14,
+            "raw": 15,
+            "roll": 14
+          },
+          "rings": {
+            "read": 14,
+            "raw": 16,
+            "roll": 7
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 15
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 8
+          },
+          "aster.fast": {
+            "read": 15,
+            "raw": 16,
+            "roll": 16
+          },
+          "aster.slow": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.history": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "cloud.stretch": {
+            "read": 14,
+            "raw": 16,
+            "roll": 14
+          },
+          "glands": {
+            "read": 16,
+            "raw": 16,
+            "roll": 11
+          },
+          "timing.weights": {
+            "read": 16,
+            "raw": 15,
+            "roll": 9
+          },
+          "survival.history": {
+            "read": 15,
+            "raw": 13,
+            "roll": 0
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          142,
+          180,
+          147,
+          146,
+          89,
+          177
+        ],
+        "returns": [
+          160,
+          187,
+          172,
+          188,
+          181,
+          180
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending": [
+          19,
+          12,
+          20,
+          12,
+          11,
+          11
+        ],
+        "returned": [
+          160,
+          347,
+          519,
+          707,
+          888,
+          1068
+        ],
+        "evictions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expired": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.01324964588963868,
+            "contacts": 0,
+            "peakGrade": 0.020562987870715886,
+            "peakVerticalG": 0.00027491260735498964,
+            "peakYaw": 0.4711700586737455
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.009132247530508815,
+            "peakVerticalG": 0.0001051402744608899,
+            "peakYaw": 0.6198965193914013
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.016580962536788667,
+            "peakVerticalG": 0.00015051083975231726,
+            "peakYaw": 1.629408594930197
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.014217518006806776,
+            "peakVerticalG": 0.00022889459802629978,
+            "peakYaw": 2.365694550455766
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 510,
+            "peakGrade": 0.02085262140030665,
+            "peakVerticalG": 0.0003243196951582374,
+            "peakYaw": 2.879850994247423
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 2096,
+            "peakGrade": 0.010582001136466974,
+            "peakVerticalG": 0.00015207375288344056,
+            "peakYaw": 2.3148957570204676
+          }
+        ]
+      },
+      "aster_turtles": {
+        "changedRooms": {
+          "familiar": 6,
+          "bend": 6,
+          "activity": 6,
+          "seams.load": 6,
+          "seams.resistance": 6,
+          "seams.sign": 6,
+          "rings": 6,
+          "cloud.stretch": 6,
+          "cloud.history": 6,
+          "aster.even": 6,
+          "aster.odd": 6,
+          "aster.fast": 6,
+          "aster.slow": 6,
+          "glands.0.fluid": 6,
+          "glands.1.fluid": 6,
+          "glands.0.gain": 6,
+          "glands.1.gain": 6,
+          "timing.weights": 6,
+          "timing.shadow": 6,
+          "timing.tag": 6,
+          "trees": 6,
+          "survival.sleep": 6,
+          "survival.history": 6
+        },
+        "probes": {
+          "familiar": {
+            "read": 15,
+            "raw": 16,
+            "roll": 15
+          },
+          "bend": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "activity": {
+            "read": 0,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.sign": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "seams.load": {
+            "read": 14,
+            "raw": 15,
+            "roll": 15
+          },
+          "seams.resistance": {
+            "read": 14,
+            "raw": 15,
+            "roll": 14
+          },
+          "rings": {
+            "read": 14,
+            "raw": 16,
+            "roll": 9
+          },
+          "aster.even": {
+            "read": 16,
+            "raw": 16,
+            "roll": 8
+          },
+          "aster.odd": {
+            "read": 16,
+            "raw": 16,
+            "roll": 5
+          },
+          "aster.fast": {
+            "read": 15,
+            "raw": 16,
+            "roll": 14
+          },
+          "aster.slow": {
+            "read": 14,
+            "raw": 16,
+            "roll": 15
+          },
+          "cloud.history": {
+            "read": 14,
+            "raw": 16,
+            "roll": 15
+          },
+          "cloud.stretch": {
+            "read": 14,
+            "raw": 16,
+            "roll": 16
+          },
+          "glands": {
+            "read": 16,
+            "raw": 16,
+            "roll": 12
+          },
+          "timing.weights": {
+            "read": 16,
+            "raw": 15,
+            "roll": 11
+          },
+          "survival.history": {
+            "read": 16,
+            "raw": 14,
+            "roll": 0
+          },
+          "trees": {
+            "read": 16,
+            "raw": 15,
+            "roll": 1
+          }
+        },
+        "samples": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "effortWrites": [
+          144,
+          180,
+          125,
+          139,
+          103,
+          149
+        ],
+        "returns": [
+          166,
+          181,
+          166,
+          188,
+          187,
+          174
+        ],
+        "emissions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending": [
+          13,
+          12,
+          26,
+          18,
+          11,
+          17
+        ],
+        "returned": [
+          166,
+          347,
+          513,
+          701,
+          888,
+          1062
+        ],
+        "evictions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expired": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "terrain": [
+          {
+            "steps": 3600,
+            "slipping": 61,
+            "maxSlip": 0.01324964588963868,
+            "contacts": 0,
+            "peakGrade": 0.020562987870715886,
+            "peakVerticalG": 0.00027491260735498964,
+            "peakYaw": 0.5781819119843296
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.01016314647520654,
+            "peakVerticalG": 7.917077568062162e-05,
+            "peakYaw": 0.5924934183102392
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.015320229028242146,
+            "peakVerticalG": 0.0001651894226590305,
+            "peakYaw": 2.1193698975170308
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.015099794483845387,
+            "peakVerticalG": 0.000327782492719554,
+            "peakYaw": 2.878246935072909
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.020282166253363258,
+            "peakVerticalG": 0.0005623691442265014,
+            "peakYaw": 3.8570335076074627
+          },
+          {
+            "steps": 3600,
+            "slipping": 0,
+            "maxSlip": 0,
+            "contacts": 0,
+            "peakGrade": 0.013269522520592604,
+            "peakVerticalG": 0.000156603386674374,
+            "peakYaw": 4.495955768052781
+          }
+        ]
+      }
+    },
+    "sleep": {
+      "aster_resonance": {
+        "old": 47789,
+        "bytes": 42574,
+        "bins": 37,
+        "history": 164,
+        "pending": 15,
+        "changed": 0,
+        "error": 0.0
+      },
+      "aster_survival": {
+        "old": 58981,
+        "bytes": 79621,
+        "bins": 132,
+        "history": 160,
+        "pending": 19,
+        "changed": 0,
+        "error": 0.0
+      },
+      "aster_turtles": {
+        "old": 43186,
+        "bytes": 62936,
+        "bins": 129,
+        "history": 166,
+        "pending": 13,
+        "changed": 0,
+        "error": 1.457167719820518e-16
+      }
+    }
+  },
+  "profiles": {
+    "level": {
+      "dusk": [
+        {
+          "seed": 171222,
+          "terrain": false,
+          "sites": 50,
+          "packets": "d5ebd13867c202783d1ee8b87daf034535e45b278d75f92a3b0ad560e0181202",
+          "matched": {
+            "control": {
+              "interest": 1.8507629948778954,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            },
+            "cleared": {
+              "interest": 2.218953564873828,
+              "changed": 128,
+              "first": 0,
+              "sitesChanged": true
+            },
+            "levelZ": {
+              "interest": 1.8507629948778954,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            }
+          },
+          "free": {
+            "intact": {
+              "interest": 1.8507629948778954,
+              "newCells": 6,
+              "revisits": 1,
+              "contactTicks": 94,
+              "episodes": 1,
+              "escapes": 1,
+              "stalled": 30,
+              "distance": 0.24260889666047758,
+              "rest": true
+            },
+            "cleared": {
+              "interest": 2.126662419345578,
+              "newCells": 6,
+              "revisits": 6,
+              "contactTicks": 60,
+              "episodes": 3,
+              "escapes": 3,
+              "stalled": 26,
+              "distance": 0.28226143090876227,
+              "rest": true
+            }
+          }
+        },
+        {
+          "seed": 181222,
+          "terrain": false,
+          "sites": 50,
+          "packets": "ef6119f5fe59db30b25a633d7955152161fd053fe5acbf21872c7154e981f629",
+          "matched": {
+            "control": {
+              "interest": 1.681362476115548,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            },
+            "cleared": {
+              "interest": 2.178771665652459,
+              "changed": 152,
+              "first": 0,
+              "sitesChanged": true
+            },
+            "levelZ": {
+              "interest": 1.681362476115548,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            }
+          },
+          "free": {
+            "intact": {
+              "interest": 1.681362476115548,
+              "newCells": 4,
+              "revisits": 1,
+              "contactTicks": 52,
+              "episodes": 2,
+              "escapes": 2,
+              "stalled": 15,
+              "distance": 0.2787583652668741,
+              "rest": true
+            },
+            "cleared": {
+              "interest": 2.1428517177726594,
+              "newCells": 6,
+              "revisits": 7,
+              "contactTicks": 55,
+              "episodes": 2,
+              "escapes": 2,
+              "stalled": 23,
+              "distance": 0.29048964159256263,
+              "rest": true
+            }
+          }
+        },
+        {
+          "seed": 191222,
+          "terrain": false,
+          "sites": 50,
+          "packets": "053c8428f23424880502e3841434245b1e7762b7b96c9f10c4e7aaf58e9cc931",
+          "matched": {
+            "control": {
+              "interest": 1.4938185236728891,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            },
+            "cleared": {
+              "interest": 2.2626446346667075,
+              "changed": 178,
+              "first": 0,
+              "sitesChanged": true
+            },
+            "levelZ": {
+              "interest": 1.4938185236728891,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            }
+          },
+          "free": {
+            "intact": {
+              "interest": 1.4938185236728891,
+              "newCells": 7,
+              "revisits": 4,
+              "contactTicks": 45,
+              "episodes": 2,
+              "escapes": 2,
+              "stalled": 15,
+              "distance": 0.288898748940322,
+              "rest": true
+            },
+            "cleared": {
+              "interest": 1.8242408237794254,
+              "newCells": 3,
+              "revisits": 12,
+              "contactTicks": 59,
+              "episodes": 4,
+              "escapes": 3,
+              "stalled": 38,
+              "distance": 0.26896708243518075,
+              "rest": true
+            }
+          }
+        }
+      ],
+      "corners": [
+        {
+          "intact": {
+            "first": null,
+            "contacts": 34
+          },
+          "cleared": {
+            "first": 41,
+            "contacts": 30
+          },
+          "passive": {
+            "first": null,
+            "contacts": 0
+          }
+        },
+        {
+          "intact": {
+            "first": 9,
+            "contacts": 28
+          },
+          "cleared": {
+            "first": 29,
+            "contacts": 5
+          },
+          "passive": {
+            "first": null,
+            "contacts": 1
+          }
+        },
+        {
+          "intact": {
+            "first": 27,
+            "contacts": 19
+          },
+          "cleared": {
+            "first": 21,
+            "contacts": 18
+          },
+          "passive": {
+            "first": null,
+            "contacts": 1
+          }
+        },
+        {
+          "intact": {
+            "first": 13,
+            "contacts": 2
+          },
+          "cleared": {
+            "first": 27,
+            "contacts": 3
+          },
+          "passive": {
+            "first": null,
+            "contacts": 1
+          }
+        }
+      ],
+      "compact": {
+        "aster_resonance": {
+          "probes": {
+            "familiar": {
+              "read": 15,
+              "raw": 16,
+              "roll": 16
+            },
+            "bend": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "activity": {
+              "read": 0,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.sign": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.load": {
+              "read": 13,
+              "raw": 15,
+              "roll": 15
+            },
+            "seams.resistance": {
+              "read": 12,
+              "raw": 15,
+              "roll": 15
+            },
+            "rings": {
+              "read": 14,
+              "raw": 16,
+              "roll": 2
+            },
+            "aster.even": {
+              "read": 16,
+              "raw": 16,
+              "roll": 6
+            },
+            "aster.odd": {
+              "read": 16,
+              "raw": 16,
+              "roll": 0
+            },
+            "aster.fast": {
+              "read": 15,
+              "raw": 16,
+              "roll": 7
+            },
+            "aster.slow": {
+              "read": 14,
+              "raw": 16,
+              "roll": 14
+            },
+            "cloud.history": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "cloud.stretch": {
+              "read": 14,
+              "raw": 16,
+              "roll": 14
+            },
+            "glands": {
+              "read": 16,
+              "raw": 16,
+              "roll": 7
+            },
+            "timing.weights": {
+              "read": 16,
+              "raw": 15,
+              "roll": 6
+            },
+            "resonance.history": {
+              "read": 0,
+              "raw": 0,
+              "roll": 0
+            },
+            "resonance.summary": {
+              "read": 15,
+              "raw": 13,
+              "roll": 1
+            }
+          },
+          "rests": [
+            {
+              "old": 31348,
+              "bytes": 25975,
+              "bins": 41,
+              "history": 170,
+              "pending": 9
+            },
+            {
+              "old": 54597,
+              "bytes": 48207,
+              "bins": 48,
+              "history": 342,
+              "pending": 17
+            },
+            {
+              "old": 71667,
+              "bytes": 65273,
+              "bins": 58,
+              "history": 516,
+              "pending": 23
+            },
+            {
+              "old": 42501,
+              "bytes": 35302,
+              "bins": 63,
+              "history": 707,
+              "pending": 12
+            },
+            {
+              "old": 41334,
+              "bytes": 34359,
+              "bins": 64,
+              "history": 887,
+              "pending": 12
+            },
+            {
+              "old": 27720,
+              "bytes": 20625,
+              "bins": 64,
+              "history": 1072,
+              "pending": 7
+            }
+          ],
+          "samples": 1080,
+          "changedRooms": {
+            "familiar": 6,
+            "bend": 6,
+            "activity": 6,
+            "seams.load": 6,
+            "seams.resistance": 6,
+            "seams.sign": 6,
+            "rings": 6,
+            "cloud.stretch": 6,
+            "cloud.history": 6,
+            "aster.even": 6,
+            "aster.odd": 6,
+            "aster.fast": 6,
+            "aster.slow": 6,
+            "glands.0.fluid": 6,
+            "glands.1.fluid": 6,
+            "glands.0.gain": 6,
+            "glands.1.gain": 6,
+            "timing.weights": 6,
+            "timing.shadow": 6,
+            "timing.tag": 6,
+            "resonance.sleep": 6,
+            "resonance.history": 6
+          },
+          "forecast": [
+            0.02668790428442066,
+            0.07859606765169504,
+            0.16955231590058292,
+            0.15647838678102954,
+            0.1758281436892289,
+            0.10919950187895935
+          ]
+        },
+        "aster_survival": {
+          "probes": {
+            "familiar": {
+              "read": 15,
+              "raw": 16,
+              "roll": 14
+            },
+            "bend": {
+              "read": 14,
+              "raw": 16,
+              "roll": 14
+            },
+            "activity": {
+              "read": 0,
+              "raw": 16,
+              "roll": 15
+            },
+            "seams.sign": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.load": {
+              "read": 13,
+              "raw": 15,
+              "roll": 14
+            },
+            "seams.resistance": {
+              "read": 12,
+              "raw": 15,
+              "roll": 14
+            },
+            "rings": {
+              "read": 14,
+              "raw": 16,
+              "roll": 10
+            },
+            "aster.even": {
+              "read": 16,
+              "raw": 16,
+              "roll": 15
+            },
+            "aster.odd": {
+              "read": 16,
+              "raw": 16,
+              "roll": 7
+            },
+            "aster.fast": {
+              "read": 15,
+              "raw": 16,
+              "roll": 16
+            },
+            "aster.slow": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "cloud.history": {
+              "read": 14,
+              "raw": 16,
+              "roll": 15
+            },
+            "cloud.stretch": {
+              "read": 14,
+              "raw": 16,
+              "roll": 14
+            },
+            "glands": {
+              "read": 16,
+              "raw": 16,
+              "roll": 9
+            },
+            "timing.weights": {
+              "read": 16,
+              "raw": 15,
+              "roll": 4
+            },
+            "survival.history": {
+              "read": 0,
+              "raw": 0,
+              "roll": 0
+            },
+            "survival.summary": {
+              "read": 15,
+              "raw": 13,
+              "roll": 0
+            }
+          },
+          "rests": [
+            {
+              "old": 80300,
+              "bytes": 101283,
+              "bins": 133,
+              "history": 153,
+              "pending": 26
+            },
+            {
+              "old": 99130,
+              "bytes": 116538,
+              "bins": 255,
+              "history": 336,
+              "pending": 23
+            },
+            {
+              "old": 109170,
+              "bytes": 118548,
+              "bins": 339,
+              "history": 522,
+              "pending": 17
+            },
+            {
+              "old": 120346,
+              "bytes": 123734,
+              "bins": 393,
+              "history": 704,
+              "pending": 15
+            },
+            {
+              "old": 125350,
+              "bytes": 124906,
+              "bins": 429,
+              "history": 886,
+              "pending": 13
+            },
+            {
+              "old": 127228,
+              "bytes": 123653,
+              "bins": 450,
+              "history": 1068,
+              "pending": 11
+            }
+          ],
+          "samples": 1080,
+          "changedRooms": {
+            "familiar": 6,
+            "bend": 6,
+            "activity": 6,
+            "seams.load": 6,
+            "seams.resistance": 6,
+            "seams.sign": 6,
+            "rings": 6,
+            "cloud.stretch": 6,
+            "cloud.history": 6,
+            "aster.even": 6,
+            "aster.odd": 6,
+            "aster.fast": 6,
+            "aster.slow": 6,
+            "glands.0.fluid": 6,
+            "glands.1.fluid": 6,
+            "glands.0.gain": 6,
+            "glands.1.gain": 6,
+            "timing.weights": 6,
+            "timing.shadow": 6,
+            "timing.tag": 6,
+            "survival.sleep": 6,
+            "survival.history": 6
+          },
+          "forecast": [
+            0.031162109228609215,
+            0.07861149091569859,
+            0.18841925357233463,
+            0.14949728500828713,
+            0.20252385081146532,
+            0.10638627423824294
+          ]
+        },
+        "aster_turtles": {
+          "probes": {
+            "familiar": {
+              "read": 15,
+              "raw": 16,
+              "roll": 13
+            },
+            "bend": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "activity": {
+              "read": 0,
+              "raw": 16,
+              "roll": 14
+            },
+            "seams.sign": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.load": {
+              "read": 13,
+              "raw": 15,
+              "roll": 15
+            },
+            "seams.resistance": {
+              "read": 12,
+              "raw": 14,
+              "roll": 11
+            },
+            "rings": {
+              "read": 14,
+              "raw": 16,
+              "roll": 5
+            },
+            "aster.even": {
+              "read": 16,
+              "raw": 16,
+              "roll": 13
+            },
+            "aster.odd": {
+              "read": 16,
+              "raw": 16,
+              "roll": 5
+            },
+            "aster.fast": {
+              "read": 15,
+              "raw": 16,
+              "roll": 12
+            },
+            "aster.slow": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "cloud.history": {
+              "read": 14,
+              "raw": 16,
+              "roll": 15
+            },
+            "cloud.stretch": {
+              "read": 14,
+              "raw": 16,
+              "roll": 11
+            },
+            "glands": {
+              "read": 16,
+              "raw": 16,
+              "roll": 9
+            },
+            "timing.weights": {
+              "read": 16,
+              "raw": 15,
+              "roll": 9
+            },
+            "survival.history": {
+              "read": 0,
+              "raw": 0,
+              "roll": 0
+            },
+            "survival.summary": {
+              "read": 16,
+              "raw": 14,
+              "roll": 2
+            },
+            "trees": {
+              "read": 15,
+              "raw": 15,
+              "roll": 0
+            }
+          },
+          "rests": [
+            {
+              "old": 80253,
+              "bytes": 101221,
+              "bins": 133,
+              "history": 153,
+              "pending": 26
+            },
+            {
+              "old": 99177,
+              "bytes": 116577,
+              "bins": 255,
+              "history": 336,
+              "pending": 23
+            },
+            {
+              "old": 122579,
+              "bytes": 128844,
+              "bins": 323,
+              "history": 517,
+              "pending": 22
+            },
+            {
+              "old": 111407,
+              "bytes": 116979,
+              "bins": 389,
+              "history": 706,
+              "pending": 13
+            },
+            {
+              "old": 113616,
+              "bytes": 113272,
+              "bins": 426,
+              "history": 890,
+              "pending": 9
+            },
+            {
+              "old": 129404,
+              "bytes": 126825,
+              "bins": 451,
+              "history": 1067,
+              "pending": 12
+            }
+          ],
+          "samples": 1080,
+          "changedRooms": {
+            "familiar": 6,
+            "bend": 6,
+            "activity": 6,
+            "seams.load": 6,
+            "seams.resistance": 6,
+            "seams.sign": 6,
+            "rings": 6,
+            "cloud.stretch": 6,
+            "cloud.history": 6,
+            "aster.even": 6,
+            "aster.odd": 6,
+            "aster.fast": 6,
+            "aster.slow": 6,
+            "glands.0.fluid": 6,
+            "glands.1.fluid": 6,
+            "glands.0.gain": 6,
+            "glands.1.gain": 6,
+            "timing.weights": 6,
+            "timing.shadow": 6,
+            "timing.tag": 6,
+            "trees": 6,
+            "survival.sleep": 6,
+            "survival.history": 6
+          },
+          "forecast": [
+            0.031162108627520446,
+            0.07861148502034662,
+            0.18721605916519676,
+            0.14454970958312305,
+            0.185214365770167,
+            0.11787612164553092
+          ]
+        }
+      },
+      "standard": {
+        "aster": {
+          "stalled": [
+            34,
+            169,
+            64,
+            98,
+            120,
+            109
+          ],
+          "cells": [
+            7,
+            3,
+            6,
+            4,
+            3,
+            3
+          ],
+          "distance": [
+            0.26310790421806635,
+            0.1178295719397527,
+            0.29714893542453813,
+            0.15328591646048173,
+            0.11207563009517896,
+            0.13606390057193904
+          ],
+          "forecast": [
+            0.028984088946384903,
+            0.0708805535290425,
+            0.162564942008282,
+            0.14640825407212588,
+            0.17611708999454279,
+            0.11456311672218814
+          ]
+        },
+        "aster_glands": {
+          "stalled": [
+            33,
+            161,
+            57,
+            116,
+            143,
+            109
+          ],
+          "cells": [
+            8,
+            4,
+            5,
+            4,
+            3,
+            4
+          ],
+          "distance": [
+            0.2720845020551887,
+            0.13193091457055262,
+            0.31876017412863794,
+            0.13423994600554576,
+            0.0812160212099009,
+            0.13452583183728875
+          ],
+          "forecast": [
+            0.02429958071270579,
+            0.07900482003352653,
+            0.16212085649689206,
+            0.14410628507297374,
+            0.16755984769814847,
+            0.11868153407907289
+          ]
+        },
+        "aster_timing": {
+          "stalled": [
+            33,
+            162,
+            57,
+            89,
+            121,
+            71
+          ],
+          "cells": [
+            8,
+            2,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distance": [
+            0.27067143270005267,
+            0.1341630451400467,
+            0.3200666753563641,
+            0.1831876893464203,
+            0.138844563998583,
+            0.19376484360307802
+          ],
+          "forecast": [
+            0.022975196450111625,
+            0.07731746463716452,
+            0.1688592308159903,
+            0.14673154962597024,
+            0.2219612742066597,
+            0.11776293896044338
+          ]
+        },
+        "aster_resonance": {
+          "stalled": [
+            34,
+            162,
+            47,
+            97,
+            122,
+            85
+          ],
+          "cells": [
+            7,
+            3,
+            5,
+            4,
+            4,
+            4
+          ],
+          "distance": [
+            0.26921203665536925,
+            0.1314580981505691,
+            0.34095222277735204,
+            0.16349530612697746,
+            0.11334600671136491,
+            0.17437994222126713
+          ],
+          "forecast": [
+            0.02668790428442066,
+            0.07859606765169504,
+            0.1695523159823698,
+            0.13731642475071598,
+            0.17735884858695117,
+            0.10733333250937584
+          ]
+        },
+        "soft": {
+          "stalled": [
+            25,
+            172,
+            110,
+            120,
+            133,
+            92
+          ],
+          "cells": [
+            8,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distance": [
+            0.28012355716091786,
+            0.1283765732932329,
+            0.16715605443654816,
+            0.11374348135640781,
+            0.09142303797932433,
+            0.1508460394934705
+          ],
+          "forecast": [
+            0.028943901849868846,
+            0.07143215487443096,
+            0.13513259952703793,
+            0.10865848890220468,
+            0.18033800285189805,
+            0.10697392627954706
+          ]
+        },
+        "firm": {
+          "stalled": [
+            81,
+            177,
+            2,
+            124,
+            81,
+            131
+          ],
+          "cells": [
+            6,
+            2,
+            8,
+            3,
+            6,
+            3
+          ],
+          "distance": [
+            0.19994808659859353,
+            0.07694469348954677,
+            0.6074295958660635,
+            0.146875215896411,
+            0.2338266819006407,
+            0.13161219826826628
+          ],
+          "forecast": [
+            0.028168807103892305,
+            0.07692775670802736,
+            0.07494139190763546,
+            0.07698656927961676,
+            0.2444780709670581,
+            0.11671526821892843
+          ]
+        },
+        "yang": {
+          "stalled": [
+            38,
+            160,
+            69,
+            133,
+            146,
+            105
+          ],
+          "cells": [
+            7,
+            4,
+            4,
+            3,
+            3,
+            4
+          ],
+          "distance": [
+            0.26277775902336525,
+            0.13734436880041184,
+            0.283807966080736,
+            0.10757269292431854,
+            0.08219967549633088,
+            0.1398904143959926
+          ],
+          "forecast": [
+            0.029324753673319714,
+            0.07071971329831278,
+            0.17007902621973456,
+            0.14756840188839754,
+            0.17253377517989063,
+            0.11217566888633151
+          ]
+        },
+        "yin": {
+          "stalled": [
+            60,
+            180,
+            165,
+            180,
+            180,
+            180
+          ],
+          "cells": [
+            9,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "distance": [
+            0.24065018869107924,
+            0.07218380251224461,
+            0.06944582159426617,
+            1.0255750146946204e-05,
+            2.78669222361477e-05,
+            0.00042283215505455757
+          ],
+          "forecast": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "lumen": {
+          "stalled": [
+            21,
+            72,
+            0,
+            17,
+            106,
+            30
+          ],
+          "cells": [
+            10,
+            4,
+            7,
+            4,
+            3,
+            7
+          ],
+          "distance": [
+            0.3005006971639476,
+            0.15748895161111337,
+            0.504842273505372,
+            0.2703476770549813,
+            0.15768365776155358,
+            0.24260889666047758
+          ],
+          "forecast": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "pillbug8": {
+          "arrival": [
+            4.080000000000001,
+            13.09999999999981,
+            19.499999999999673,
+            9.159999999999894,
+            4.799999999999986,
+            25.69999999999954
+          ]
+        },
+        "pillbug32": {
+          "arrival": [
+            4.179999999999999,
+            12.61999999999982,
+            17.75999999999971,
+            9.279999999999891,
+            5.019999999999981,
+            25.33999999999955
+          ]
+        },
+        "kraken-plain": {
+          "eaten": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "kraken-mirrored": {
+          "eaten": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "growing": {
+        "aster_resonance": {
+          "stalled": [
+            34,
+            162,
+            47,
+            105,
+            129,
+            93
+          ],
+          "cells": [
+            7,
+            3,
+            5,
+            4,
+            4,
+            4
+          ],
+          "distance": [
+            0.26921203665536925,
+            0.1314580981505691,
+            0.34095222277735204,
+            0.14922661800614623,
+            0.1087145238254539,
+            0.1519815951777596
+          ],
+          "forecast": [
+            0.02668790428442066,
+            0.07859606765169504,
+            0.16955231590058292,
+            0.15647838678102954,
+            0.1758281436892289,
+            0.10919950187895935
+          ]
+        },
+        "aster_survival": {
+          "stalled": [
+            33,
+            164,
+            51,
+            92,
+            136,
+            98
+          ],
+          "cells": [
+            8,
+            4,
+            5,
+            4,
+            4,
+            3
+          ],
+          "distance": [
+            0.2714317446741771,
+            0.13017601902147105,
+            0.3207498937143102,
+            0.1729854162792222,
+            0.10982786750285255,
+            0.14714330068026985
+          ],
+          "forecast": [
+            0.031162109228609215,
+            0.07861149091569825,
+            0.18841925357233516,
+            0.14949728500828713,
+            0.20252385081146565,
+            0.10638627423824366
+          ]
+        },
+        "aster_turtles": {
+          "stalled": [
+            33,
+            164,
+            48,
+            87,
+            139,
+            75
+          ],
+          "cells": [
+            8,
+            4,
+            5,
+            4,
+            4,
+            4
+          ],
+          "distance": [
+            0.2714317446741771,
+            0.13017601902147105,
+            0.32749397786863055,
+            0.17786101432792614,
+            0.09701590841998985,
+            0.18479702939700943
+          ],
+          "forecast": [
+            0.031162108627520446,
+            0.07861148502034629,
+            0.1872160591651972,
+            0.14454970958312321,
+            0.1852143657701668,
+            0.11787612164552998
+          ]
+        }
+      },
+      "pairedAtEnd": 1080
+    },
+    "terrain": {
+      "dusk": [
+        {
+          "seed": 171222,
+          "terrain": true,
+          "sites": 32,
+          "packets": "c131ac803ad5420483e6f77d199bb52ec1b086ab59b53069ef3572bfc043bef5",
+          "matched": {
+            "control": {
+              "interest": 0.88014602803727,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            },
+            "cleared": {
+              "interest": 2.16064552740007,
+              "changed": 177,
+              "first": 0,
+              "sitesChanged": true
+            },
+            "levelZ": {
+              "interest": 0.880146022155406,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": true
+            }
+          },
+          "free": {
+            "intact": {
+              "interest": 0.88014602803727,
+              "newCells": 1,
+              "revisits": 6,
+              "contactTicks": 0,
+              "episodes": 0,
+              "escapes": 0,
+              "stalled": 61,
+              "distance": 0.2473940298358693,
+              "rest": true
+            },
+            "cleared": {
+              "interest": 2.0912214667983617,
+              "newCells": 1,
+              "revisits": 6,
+              "contactTicks": 0,
+              "episodes": 0,
+              "escapes": 0,
+              "stalled": 72,
+              "distance": 0.22590669228791457,
+              "rest": true
+            }
+          }
+        },
+        {
+          "seed": 181222,
+          "terrain": true,
+          "sites": 32,
+          "packets": "e6729b4f898dc1e2633a23da2e7d2fe2f6bb6aa2edcff4bc190fc3a325725afa",
+          "matched": {
+            "control": {
+              "interest": 0.8403974765620296,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            },
+            "cleared": {
+              "interest": 2.0295636711272302,
+              "changed": 179,
+              "first": 0,
+              "sitesChanged": true
+            },
+            "levelZ": {
+              "interest": 0.8403974707550649,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": true
+            }
+          },
+          "free": {
+            "intact": {
+              "interest": 0.8403974765620296,
+              "newCells": 1,
+              "revisits": 9,
+              "contactTicks": 0,
+              "episodes": 0,
+              "escapes": 0,
+              "stalled": 43,
+              "distance": 0.25460884132933803,
+              "rest": true
+            },
+            "cleared": {
+              "interest": 2.2093530784269864,
+              "newCells": 2,
+              "revisits": 7,
+              "contactTicks": 0,
+              "episodes": 0,
+              "escapes": 0,
+              "stalled": 74,
+              "distance": 0.2403986346577626,
+              "rest": true
+            }
+          }
+        },
+        {
+          "seed": 191222,
+          "terrain": true,
+          "sites": 32,
+          "packets": "744440ba8dcd2e132da4a5bfb2c48f83c5fbd4c579463b15a5ee1dc479c36b15",
+          "matched": {
+            "control": {
+              "interest": 0.8488343979428278,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": false
+            },
+            "cleared": {
+              "interest": 2.2523772493356304,
+              "changed": 180,
+              "first": 0,
+              "sitesChanged": true
+            },
+            "levelZ": {
+              "interest": 0.8488343933863103,
+              "changed": 0,
+              "first": null,
+              "sitesChanged": true
+            }
+          },
+          "free": {
+            "intact": {
+              "interest": 0.8488343979428278,
+              "newCells": 1,
+              "revisits": 7,
+              "contactTicks": 0,
+              "episodes": 0,
+              "escapes": 0,
+              "stalled": 68,
+              "distance": 0.240106499723623,
+              "rest": true
+            },
+            "cleared": {
+              "interest": 2.317602862519273,
+              "newCells": 1,
+              "revisits": 9,
+              "contactTicks": 0,
+              "episodes": 0,
+              "escapes": 0,
+              "stalled": 74,
+              "distance": 0.23471995923081554,
+              "rest": true
+            }
+          }
+        }
+      ],
+      "corners": [
+        {
+          "intact": {
+            "first": null,
+            "contacts": 12
+          },
+          "cleared": {
+            "first": null,
+            "contacts": 20
+          },
+          "passive": {
+            "first": null,
+            "contacts": 60
+          }
+        },
+        {
+          "intact": {
+            "first": null,
+            "contacts": 60
+          },
+          "cleared": {
+            "first": null,
+            "contacts": 60
+          },
+          "passive": {
+            "first": null,
+            "contacts": 60
+          }
+        },
+        {
+          "intact": {
+            "first": 17,
+            "contacts": 6
+          },
+          "cleared": {
+            "first": 20,
+            "contacts": 14
+          },
+          "passive": {
+            "first": 54,
+            "contacts": 25
+          }
+        },
+        {
+          "intact": {
+            "first": 7,
+            "contacts": 0
+          },
+          "cleared": {
+            "first": 6,
+            "contacts": 0
+          },
+          "passive": {
+            "first": 8,
+            "contacts": 0
+          }
+        }
+      ],
+      "compact": {
+        "aster_resonance": {
+          "probes": {
+            "familiar": {
+              "read": 15,
+              "raw": 16,
+              "roll": 15
+            },
+            "bend": {
+              "read": 14,
+              "raw": 16,
+              "roll": 15
+            },
+            "activity": {
+              "read": 0,
+              "raw": 16,
+              "roll": 13
+            },
+            "seams.sign": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.load": {
+              "read": 13,
+              "raw": 15,
+              "roll": 12
+            },
+            "seams.resistance": {
+              "read": 11,
+              "raw": 13,
+              "roll": 11
+            },
+            "rings": {
+              "read": 13,
+              "raw": 16,
+              "roll": 2
+            },
+            "aster.even": {
+              "read": 16,
+              "raw": 16,
+              "roll": 4
+            },
+            "aster.odd": {
+              "read": 16,
+              "raw": 16,
+              "roll": 9
+            },
+            "aster.fast": {
+              "read": 15,
+              "raw": 16,
+              "roll": 14
+            },
+            "aster.slow": {
+              "read": 14,
+              "raw": 16,
+              "roll": 14
+            },
+            "cloud.history": {
+              "read": 14,
+              "raw": 16,
+              "roll": 15
+            },
+            "cloud.stretch": {
+              "read": 14,
+              "raw": 16,
+              "roll": 12
+            },
+            "glands": {
+              "read": 16,
+              "raw": 16,
+              "roll": 8
+            },
+            "timing.weights": {
+              "read": 16,
+              "raw": 15,
+              "roll": 7
+            },
+            "resonance.history": {
+              "read": 0,
+              "raw": 0,
+              "roll": 0
+            },
+            "resonance.summary": {
+              "read": 16,
+              "raw": 14,
+              "roll": 0
+            }
+          },
+          "rests": [
+            {
+              "old": 47789,
+              "bytes": 42574,
+              "bins": 37,
+              "history": 164,
+              "pending": 15
+            },
+            {
+              "old": 29885,
+              "bytes": 23025,
+              "bins": 47,
+              "history": 351,
+              "pending": 8
+            },
+            {
+              "old": 62486,
+              "bytes": 56312,
+              "bins": 59,
+              "history": 519,
+              "pending": 20
+            },
+            {
+              "old": 33527,
+              "bytes": 26438,
+              "bins": 63,
+              "history": 710,
+              "pending": 9
+            },
+            {
+              "old": 63145,
+              "bytes": 56719,
+              "bins": 66,
+              "history": 879,
+              "pending": 20
+            },
+            {
+              "old": 40150,
+              "bytes": 33140,
+              "bins": 71,
+              "history": 1068,
+              "pending": 11
+            }
+          ],
+          "samples": 1080,
+          "changedRooms": {
+            "familiar": 6,
+            "bend": 6,
+            "activity": 6,
+            "seams.load": 6,
+            "seams.resistance": 6,
+            "seams.sign": 6,
+            "rings": 6,
+            "cloud.stretch": 6,
+            "cloud.history": 6,
+            "aster.even": 6,
+            "aster.odd": 6,
+            "aster.fast": 6,
+            "aster.slow": 6,
+            "glands.0.fluid": 6,
+            "glands.1.fluid": 6,
+            "glands.0.gain": 6,
+            "glands.1.gain": 6,
+            "timing.weights": 6,
+            "timing.shadow": 6,
+            "timing.tag": 6,
+            "resonance.sleep": 6,
+            "resonance.history": 6
+          },
+          "forecast": [
+            0.04995253632313246,
+            0.05933719879038547,
+            0.06145587566282539,
+            0.07407186809570862,
+            0.13000224087281623,
+            0.07784007484523048
+          ]
+        },
+        "aster_survival": {
+          "probes": {
+            "familiar": {
+              "read": 15,
+              "raw": 16,
+              "roll": 16
+            },
+            "bend": {
+              "read": 14,
+              "raw": 16,
+              "roll": 15
+            },
+            "activity": {
+              "read": 0,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.sign": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.load": {
+              "read": 14,
+              "raw": 15,
+              "roll": 15
+            },
+            "seams.resistance": {
+              "read": 14,
+              "raw": 15,
+              "roll": 14
+            },
+            "rings": {
+              "read": 14,
+              "raw": 16,
+              "roll": 7
+            },
+            "aster.even": {
+              "read": 16,
+              "raw": 16,
+              "roll": 15
+            },
+            "aster.odd": {
+              "read": 16,
+              "raw": 16,
+              "roll": 8
+            },
+            "aster.fast": {
+              "read": 15,
+              "raw": 16,
+              "roll": 16
+            },
+            "aster.slow": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "cloud.history": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "cloud.stretch": {
+              "read": 14,
+              "raw": 16,
+              "roll": 14
+            },
+            "glands": {
+              "read": 16,
+              "raw": 16,
+              "roll": 11
+            },
+            "timing.weights": {
+              "read": 16,
+              "raw": 15,
+              "roll": 9
+            },
+            "survival.history": {
+              "read": 0,
+              "raw": 0,
+              "roll": 0
+            },
+            "survival.summary": {
+              "read": 15,
+              "raw": 13,
+              "roll": 0
+            }
+          },
+          "rests": [
+            {
+              "old": 58981,
+              "bytes": 79621,
+              "bins": 132,
+              "history": 160,
+              "pending": 19
+            },
+            {
+              "old": 68453,
+              "bytes": 77413,
+              "bins": 214,
+              "history": 347,
+              "pending": 12
+            },
+            {
+              "old": 107112,
+              "bytes": 109098,
+              "bins": 260,
+              "history": 519,
+              "pending": 20
+            },
+            {
+              "old": 94945,
+              "bytes": 95795,
+              "bins": 304,
+              "history": 707,
+              "pending": 12
+            },
+            {
+              "old": 101480,
+              "bytes": 101562,
+              "bins": 343,
+              "history": 888,
+              "pending": 11
+            },
+            {
+              "old": 109346,
+              "bytes": 107287,
+              "bins": 371,
+              "history": 1068,
+              "pending": 11
+            }
+          ],
+          "samples": 1080,
+          "changedRooms": {
+            "familiar": 6,
+            "bend": 6,
+            "activity": 6,
+            "seams.load": 6,
+            "seams.resistance": 6,
+            "seams.sign": 6,
+            "rings": 6,
+            "cloud.stretch": 6,
+            "cloud.history": 6,
+            "aster.even": 6,
+            "aster.odd": 6,
+            "aster.fast": 6,
+            "aster.slow": 6,
+            "glands.0.fluid": 6,
+            "glands.1.fluid": 6,
+            "glands.0.gain": 6,
+            "glands.1.gain": 6,
+            "timing.weights": 6,
+            "timing.shadow": 6,
+            "timing.tag": 6,
+            "survival.sleep": 6,
+            "survival.history": 6
+          },
+          "forecast": [
+            0.04989585231159178,
+            0.06594403524768584,
+            0.059733352906405926,
+            0.06882015668678633,
+            0.11946960037631923,
+            0.12295700707966331
+          ]
+        },
+        "aster_turtles": {
+          "probes": {
+            "familiar": {
+              "read": 15,
+              "raw": 16,
+              "roll": 15
+            },
+            "bend": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "activity": {
+              "read": 0,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.sign": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "seams.load": {
+              "read": 14,
+              "raw": 15,
+              "roll": 15
+            },
+            "seams.resistance": {
+              "read": 14,
+              "raw": 15,
+              "roll": 14
+            },
+            "rings": {
+              "read": 14,
+              "raw": 16,
+              "roll": 9
+            },
+            "aster.even": {
+              "read": 16,
+              "raw": 16,
+              "roll": 8
+            },
+            "aster.odd": {
+              "read": 16,
+              "raw": 16,
+              "roll": 5
+            },
+            "aster.fast": {
+              "read": 15,
+              "raw": 16,
+              "roll": 14
+            },
+            "aster.slow": {
+              "read": 14,
+              "raw": 16,
+              "roll": 15
+            },
+            "cloud.history": {
+              "read": 14,
+              "raw": 16,
+              "roll": 15
+            },
+            "cloud.stretch": {
+              "read": 14,
+              "raw": 16,
+              "roll": 16
+            },
+            "glands": {
+              "read": 16,
+              "raw": 16,
+              "roll": 12
+            },
+            "timing.weights": {
+              "read": 16,
+              "raw": 15,
+              "roll": 11
+            },
+            "survival.history": {
+              "read": 0,
+              "raw": 0,
+              "roll": 0
+            },
+            "survival.summary": {
+              "read": 16,
+              "raw": 14,
+              "roll": 0
+            },
+            "trees": {
+              "read": 16,
+              "raw": 15,
+              "roll": 1
+            }
+          },
+          "rests": [
+            {
+              "old": 43186,
+              "bytes": 62936,
+              "bins": 129,
+              "history": 166,
+              "pending": 13
+            },
+            {
+              "old": 67831,
+              "bytes": 73842,
+              "bins": 196,
+              "history": 347,
+              "pending": 12
+            },
+            {
+              "old": 119026,
+              "bytes": 121889,
+              "bins": 245,
+              "history": 513,
+              "pending": 26
+            },
+            {
+              "old": 108295,
+              "bytes": 110820,
+              "bins": 297,
+              "history": 701,
+              "pending": 18
+            },
+            {
+              "old": 100142,
+              "bytes": 99959,
+              "bins": 336,
+              "history": 888,
+              "pending": 11
+            },
+            {
+              "old": 124282,
+              "bytes": 121203,
+              "bins": 358,
+              "history": 1062,
+              "pending": 17
+            }
+          ],
+          "samples": 1080,
+          "changedRooms": {
+            "familiar": 6,
+            "bend": 6,
+            "activity": 6,
+            "seams.load": 6,
+            "seams.resistance": 6,
+            "seams.sign": 6,
+            "rings": 6,
+            "cloud.stretch": 6,
+            "cloud.history": 6,
+            "aster.even": 6,
+            "aster.odd": 6,
+            "aster.fast": 6,
+            "aster.slow": 6,
+            "glands.0.fluid": 6,
+            "glands.1.fluid": 6,
+            "glands.0.gain": 6,
+            "glands.1.gain": 6,
+            "timing.weights": 6,
+            "timing.shadow": 6,
+            "timing.tag": 6,
+            "trees": 6,
+            "survival.sleep": 6,
+            "survival.history": 6
+          },
+          "forecast": [
+            0.050901906617286885,
+            0.06009951668378654,
+            0.05974898620506311,
+            0.07498936916807729,
+            0.1127755616487093,
+            0.06460097664577504
+          ]
+        }
+      },
+      "standard": {
+        "aster": {
+          "stalled": [
+            66,
+            135,
+            45,
+            48,
+            34,
+            65
+          ],
+          "cells": [
+            3,
+            1,
+            1,
+            2,
+            6,
+            2
+          ],
+          "distance": [
+            0.2486571463535436,
+            0.15352819057186942,
+            0.2606607717903225,
+            0.26022998340164655,
+            0.36794167433013614,
+            0.23597526434617316
+          ],
+          "forecast": [
+            0.054769742917702334,
+            0.05533151929784853,
+            0.05407809828987299,
+            0.07127107087369938,
+            0.09872601699029217,
+            0.0601782492884782
+          ]
+        },
+        "aster_glands": {
+          "stalled": [
+            50,
+            122,
+            45,
+            47,
+            35,
+            58
+          ],
+          "cells": [
+            3,
+            1,
+            2,
+            1,
+            8,
+            2
+          ],
+          "distance": [
+            0.26754168783519594,
+            0.15948424096742073,
+            0.28495507401527903,
+            0.262549610056924,
+            0.38699263417977553,
+            0.24204087538733546
+          ],
+          "forecast": [
+            0.055566082745258503,
+            0.060621041806903066,
+            0.05867885841030109,
+            0.07041804088787518,
+            0.10602852859214242,
+            0.05588071511547995
+          ]
+        },
+        "aster_timing": {
+          "stalled": [
+            48,
+            134,
+            35,
+            18,
+            36,
+            44
+          ],
+          "cells": [
+            3,
+            1,
+            1,
+            1,
+            8,
+            2
+          ],
+          "distance": [
+            0.2640894253590864,
+            0.14827090327881395,
+            0.27811116125155716,
+            0.28606079067086015,
+            0.3751417274286555,
+            0.26110874948927165
+          ],
+          "forecast": [
+            0.045878349591009414,
+            0.0543083083471499,
+            0.05836242517456921,
+            0.07574676663126087,
+            0.10321873259336548,
+            0.0631560023680347
+          ]
+        },
+        "aster_resonance": {
+          "stalled": [
+            43,
+            123,
+            28,
+            33,
+            37,
+            41
+          ],
+          "cells": [
+            3,
+            1,
+            2,
+            1,
+            6,
+            2
+          ],
+          "distance": [
+            0.2739445614182863,
+            0.15846255474100765,
+            0.29624533758368715,
+            0.2716365447873532,
+            0.35991745582784046,
+            0.28597194137283427
+          ],
+          "forecast": [
+            0.04995253632313246,
+            0.05933719879038547,
+            0.061455875662825385,
+            0.07407168192782462,
+            0.12903603653405182,
+            0.08474774665650447
+          ]
+        },
+        "soft": {
+          "stalled": [
+            66,
+            127,
+            47,
+            121,
+            52,
+            88
+          ],
+          "cells": [
+            3,
+            1,
+            1,
+            3,
+            6,
+            2
+          ],
+          "distance": [
+            0.2554996373908425,
+            0.15301608354255566,
+            0.27276755248568585,
+            0.16847912394051007,
+            0.32773075520391676,
+            0.202320328706104
+          ],
+          "forecast": [
+            0.05839352314281416,
+            0.051646749292950225,
+            0.06487114196749671,
+            0.04275290282281305,
+            0.12360172388020454,
+            0.05307862751984662
+          ]
+        },
+        "firm": {
+          "stalled": [
+            37,
+            164,
+            35,
+            28,
+            11,
+            22
+          ],
+          "cells": [
+            3,
+            1,
+            2,
+            1,
+            5,
+            2
+          ],
+          "distance": [
+            0.28264684107711463,
+            0.09828477651625524,
+            0.2966935414374912,
+            0.2728368333830311,
+            0.4598574620664968,
+            0.30119393619962176
+          ],
+          "forecast": [
+            0.06439928064659704,
+            0.046067300249620906,
+            0.04542288830740211,
+            0.09166305027896936,
+            0.09946520439794529,
+            0.0827009129670363
+          ]
+        },
+        "yang": {
+          "stalled": [
+            43,
+            113,
+            29,
+            21,
+            38,
+            101
+          ],
+          "cells": [
+            3,
+            1,
+            1,
+            1,
+            11,
+            4
+          ],
+          "distance": [
+            0.2797513184394494,
+            0.1608729752345151,
+            0.2714028432579251,
+            0.2789547543180452,
+            0.35453511919930264,
+            0.1663516984142286
+          ],
+          "forecast": [
+            0.05922757758948264,
+            0.050142309295592456,
+            0.05488421863199801,
+            0.06978901094324882,
+            0.10988620338281546,
+            0.10447918593447672
+          ]
+        },
+        "yin": {
+          "stalled": [
+            161,
+            180,
+            127,
+            136,
+            169,
+            180
+          ],
+          "cells": [
+            4,
+            1,
+            4,
+            6,
+            2,
+            1
+          ],
+          "distance": [
+            0.06966176152346824,
+            0.02424597923896218,
+            0.17368202044889844,
+            0.14914562604254902,
+            0.03093894381513226,
+            0.010792949129087416
+          ],
+          "forecast": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "lumen": {
+          "stalled": [
+            56,
+            102,
+            41,
+            83,
+            23,
+            61
+          ],
+          "cells": [
+            3,
+            1,
+            4,
+            3,
+            4,
+            2
+          ],
+          "distance": [
+            0.2748842903000573,
+            0.1699533937384886,
+            0.3362829670440585,
+            0.19864972984026058,
+            0.3586831815712915,
+            0.2473940298358693
+          ],
+          "forecast": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "pillbug8": {
+          "arrival": [
+            4.080000000000001,
+            13.09999999999981,
+            19.499999999999673,
+            9.159999999999894,
+            4.799999999999986,
+            25.69999999999954
+          ]
+        },
+        "pillbug32": {
+          "arrival": [
+            4.179999999999999,
+            12.61999999999982,
+            17.75999999999971,
+            9.279999999999891,
+            5.019999999999981,
+            25.33999999999955
+          ]
+        },
+        "kraken-plain": {
+          "eaten": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "kraken-mirrored": {
+          "eaten": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "growing": {
+        "aster_resonance": {
+          "stalled": [
+            43,
+            123,
+            28,
+            33,
+            38,
+            37
+          ],
+          "cells": [
+            3,
+            1,
+            2,
+            1,
+            5,
+            2
+          ],
+          "distance": [
+            0.2739445614182863,
+            0.15846255474100765,
+            0.29624533758368715,
+            0.2716513295138823,
+            0.3531583577255789,
+            0.28159892079804183
+          ],
+          "forecast": [
+            0.04995253632313246,
+            0.05933719879038547,
+            0.061455875662825385,
+            0.07407186809570862,
+            0.13000224087281623,
+            0.07784007484523048
+          ]
+        },
+        "aster_survival": {
+          "stalled": [
+            43,
+            126,
+            56,
+            34,
+            35,
+            111
+          ],
+          "cells": [
+            3,
+            1,
+            1,
+            1,
+            12,
+            4
+          ],
+          "distance": [
+            0.2733305671977145,
+            0.15555931493193947,
+            0.26301501204942396,
+            0.2642024477163472,
+            0.3821013978323451,
+            0.16257213704173873
+          ],
+          "forecast": [
+            0.04989585231159178,
+            0.06594403524768584,
+            0.05973335290640591,
+            0.06882015668678641,
+            0.11946960037631953,
+            0.12295700707966341
+          ]
+        },
+        "aster_turtles": {
+          "stalled": [
+            45,
+            137,
+            34,
+            19,
+            43,
+            46
+          ],
+          "cells": [
+            3,
+            1,
+            2,
+            1,
+            8,
+            2
+          ],
+          "distance": [
+            0.26978244398054546,
+            0.14546446634399085,
+            0.30303657557071073,
+            0.28528825512609157,
+            0.3534364781514426,
+            0.26116824588776566
+          ],
+          "forecast": [
+            0.050901906617286885,
+            0.060099516683786394,
+            0.059748986205062825,
+            0.07498936916807684,
+            0.11277556164870765,
+            0.06460097664577505
+          ]
+        }
+      },
+      "pairedAtEnd": 1080
+    }
+  }
+}

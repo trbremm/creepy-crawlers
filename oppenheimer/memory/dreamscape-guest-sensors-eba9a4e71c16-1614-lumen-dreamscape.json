@@ -1,0 +1,13 @@
+{
+  "topic": "dreamscape-guest-sensors",
+  "intent": "Verify that guest memories receive the signals they need.",
+  "intervention": "Compare ordinary planar Dreamscape packets with a level accelerometer fixture for Lumen.",
+  "observation": "Both visits replayed 48 episodes. The planar light map recorded zero samples. The fixture enabled 1080 and six map rests.",
+  "interpretation": "A missing vertical channel blocked initialization of the paired place reader.",
+  "uncertainty": "One guest and seed. Constant vertical gravity does not simulate impact or tilt.",
+  "next_test": "Audit channels and actual memory writes for each guest before comparing sleep.",
+  "source": "log/2026-12-17/1614-lumen-dreamscape.md",
+  "revision": "eba9a4e71c16d0e243fe7f44f4585a8b43916ba7",
+  "outcome": "supports",
+  "audience": "Dreamscape, Spark and guest adapters"
+}

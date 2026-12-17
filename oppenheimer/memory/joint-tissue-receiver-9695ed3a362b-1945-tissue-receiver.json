@@ -1,0 +1,13 @@
+{
+  "topic": "joint-tissue-receiver",
+  "intent": "Determine which tissue settings reach the compiled fish.",
+  "intervention": "Compare all 16 settings at intent 01 with a plain card, rider, diagnostic gain adapter and reversed adapter.",
+  "observation": "16 rider values round-trip to one descriptor. Supplied gain altered 22/24 head and 126/288 bend samples.",
+  "interpretation": "Composition loses the rider before compilation. Equal survival can hide different bends.",
+  "uncertainty": "One fixed replay with supplied scaling on both organs. Native tissue semantics remain open.",
+  "next_test": "Read gain on food alone and challenge with hunter alone.",
+  "source": "log/2026-12-17/1945-tissue-receiver.md",
+  "revision": "9695ed3a362b0b7ed8f6cacb608c5a2fe8794f4b",
+  "outcome": "supports",
+  "audience": "Council, Mendel, joint compiler and hive researchers"
+}

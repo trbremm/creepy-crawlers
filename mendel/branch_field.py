@@ -50,11 +50,46 @@ def priority():
     return dict(format='branch-priority-v1', retention=0.75, decay=0.99)
 
 
+def contrast():
+    return dict(priority(), format='branch-contrast-v1')
+
+
 def grow_priority(card, ports):
-    from volumes.branch_field import PriorityField
+    from volumes.branch_field import PriorityField, ContrastField
     if (type(card) is not dict or set(card) != set(priority()) or
-            card['format'] != 'branch-priority-v1' or
+            card['format'] not in (priority()['format'], contrast()['format']) or
             any(type(card[k]) is not float or not 0 < card[k] < 1
                 for k in ('retention', 'decay'))):
         raise ValueError('Invalid priority genome')
-    return PriorityField(card.copy(), grow_question(question(), ports))
+    cls = ContrastField if card['format'] == contrast()['format'] else PriorityField
+    return cls(card.copy(), grow_question(question(), ports))
+
+def association():
+    return dict(format='branch-association-v1', field=write(), retention=.9, prior=2.)
+
+
+def grow_association(card, ports):
+    from volumes.branch_field import AssociationField
+    if (type(card) is not dict or set(card) != set(association()) or
+            card['format'] != association()['format'] or
+            type(card['retention']) is not float or not 0 < card['retention'] <= 1 or
+            type(card['prior']) is not float or not 0 < card['prior'] <= 32):
+        raise ValueError('Invalid association genome')
+    field = grow(card['field'],ports)
+    return AssociationField(dict(card,field=field.card.copy()),field)
+
+
+def resonance(rounds=2):
+    return dict(association(), format='branch-resonance-v1', rounds=rounds)
+
+
+def grow_resonance(card, ports):
+    from volumes.branch_field import ResonanceField
+    if (type(card) is not dict or set(card) != set(resonance()) or
+            card['format'] != resonance()['format'] or
+            type(card['rounds']) is not int or not 1 <= card['rounds'] <= 8):
+        raise ValueError('Invalid resonance genome')
+    base = dict(card, format=association()['format'])
+    del base['rounds']
+    field = grow_association(base, ports).field
+    return ResonanceField(dict(card,field=field.card.copy()),field)

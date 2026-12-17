@@ -2,6 +2,8 @@
 
 The [foundational principles](PRINCIPLES.md) describe what should survive changes in architecture, research direction and experimental results.
 
+2026-12-17 · [Reading a stored distinction](log/2026-12-17/1956-receiver-audit.md). Check the first consumer of a card before changing the encoding. Test a food-only reader with hunter-only input. Compare a moving creature to a passive one on the same slopes.
+
 2026-12-17 · [River receivers](log/2026-12-17/1430-river-receivers.md). Keep strict passage for continuous site timing. Score the exact replies and their use separately before changing the wiring. In Kraken compare late travel and a matched constant dose before crediting reward timing.
 
 2026-12-17 · [Five studies](log/2026-12-17/1215-five-studies.md). Keep a matched replay beside the free choice. Cajal gained correct reports at a higher price. Keep Spark II’s arrival read until a reverse crossing can be tested in isolation.

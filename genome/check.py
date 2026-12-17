@@ -685,6 +685,20 @@ def run(bless=False, report_path=None):
     all_cards = cards()
     fails += [f"C8 {x}" for x in registry()]
 
+    from genome.bud import audit
+    try:
+        bud = audit(dialect_words("bud"), grow, wants_in)
+    except (ValueError, KeyError) as err:
+        fails.append(f"C8 bud: {err}")
+        bud = {"changed_of_32": {}}
+    for key, target in dict(intent=64, plain_full=0, rider_full=64,
+                            board_intent=64, straight_intent=16).items():
+        if key in bud and bud[key] != target:
+            fails.append(f"C8 bud {key}: {bud[key]} instead of {target}")
+    for path, changed in bud["changed_of_32"].items():
+        if changed != (32 if path.endswith(".away") else 0):
+            fails.append(f"C8 bud {path}: {changed}/32 wiring changes")
+
     # C1 closed world, with the margin as a ratchet
     margin_file = HERE/"margin.json"
     margin = load(margin_file)["cards"] if margin_file.exists() else {}
@@ -809,7 +823,7 @@ def run(bless=False, report_path=None):
         flips={p: dict(tried=r["tried"], changed=r["changed"], refused=r["refused"], said_back=r["said"], on=r["on"], examples=r["examples"]) for p, r in rows.items()},
         said_back=dict(words=len(said), of=len(live), not_stated=sorted(p for p, r in rows.items() if r["tried"] and not r["said"])),
         sentences={n: sentence(say_back(b)) for n, b in base.items() if "stopped" not in b},
-        golden=gold_now, misused=misused, known_mistakes=mistakes, genes=n_genes, front_door=door,
+        bud=bud, golden=gold_now, misused=misused, known_mistakes=mistakes, genes=n_genes, front_door=door,
         overdue=overdue(), notes=notes, fails=fails)
     page = page_data(report, all_cards, now_margin)
     page_file = ROOT/"docs"/"genome"/"data.js"
@@ -863,6 +877,9 @@ def admit(word, report):
         return 1
     for w in hits:
         r = report["flips"].get(w["path"], {})
+        if w["dialect"] == "bud":
+            changed = report["bud"]["changed_of_32"].get(w["path"], 0)
+            r = dict(changed=changed, said_back=changed and report["bud"]["board_intent"] == 64)
         rows = [
             ("G1 row complete (type, unit, meaning, reader)", all(k in w for k in NEEDED)),
             ("G2 a program reads it", not any(f"'{w['path']}' is" in f and "dead word" in f for f in report["fails"])),
