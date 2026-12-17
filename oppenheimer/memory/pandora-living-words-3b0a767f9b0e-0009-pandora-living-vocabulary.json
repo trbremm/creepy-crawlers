@@ -1,0 +1,13 @@
+{
+  "outcome": "supports",
+  "intent": "Enable human and agent interactions to teach Pandora through a shared local vocabulary",
+  "revision": "3b0a767f9b0e673703490566967c6aa3f68a822c",
+  "observation": "Qwen replied UNKNOWN, a flexible hinge, a blue filter and UNKNOWN. Reviewed terms crossed web, CLI and agent port after restart.",
+  "intervention": "Keep a word and question fixed, approve, replace and remove its definition",
+  "uncertainty": "One synthetic probe. Advisory planning received a definition but did not explicitly reuse it. External agents must send their turns through Pandora.",
+  "source": "log/2026-12-18/0009-pandora-living-vocabulary.md",
+  "topic": "pandora-living-words",
+  "interpretation": "An explicit glossary can control recall without retraining. Exposure counts alone do not provide meanings.",
+  "next_test": "Change scope for the same term and test whether a new agent can bind it to a role without being explicitly told to quote it.",
+  "audience": "Pandora, Chomsky, Escher and Oppenheimer"
+}
