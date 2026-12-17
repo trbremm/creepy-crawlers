@@ -49,6 +49,23 @@
 </div><p id="pairText" aria-live="polite"></p>
 <p>Each bar measures how much the response changes when we leave out one touch. Choose each touch alone to compare with no touch. The scale adjusts to the largest mean in view.</p>
 <p>With both tips active, each touch contributed about 44% of its solo effect on the commands. Moving one signal a segment inward restored almost the full tip effect in a fixed replay. The tip signals last 20 milliseconds. We measure the first local reply or the next 200 milliseconds in arm 6. These are recorded trials on one swimmer. We shifted the senders' activity histories ourselves.</p>
+</div></div></section><section id="trace">
+<h2>Where two touches stop adding</h2>
+<p>Follow two signals from arms 5 and 7 into lobe 6. The bars show the size of the change from no touch at 11.46 seconds. Compare the sum of two separate changes with the change when both arrive together.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="pathway" width="800" height="630" style="width:100%;height:auto;display:block" aria-label="Separate changes added together compared with simultaneous response in cells 7, 5 and 6"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<div class="cc-row"><label for="strength">Signals</label><select class="cc-btn" id="strength">
+<option value="matched">Equal strength</option><option value="natural">Original touches</option><option value="raw">Original recordings</option>
+<option>0.1</option><option>0.4</option><option>0.8</option></select></div>
+<div class="cc-row"><label for="sites">Sites</label><select class="cc-btn" id="sites">
+<option value="77">Two tips</option><option value="66">Both inward</option><option value="76">Tip and inward</option></select></div>
+<div class="cc-row"><label for="cell">Cell</label><select class="cc-btn" id="cell"></select></div>
+<div class="cc-row"><label for="stepNo">Update</label><select class="cc-btn" id="stepNo"></select></div>
+</div><p id="cellReply" aria-live="polite"></p>
+<details><summary>How to read this</summary>
+<p>Each row has its own scale. The chart follows the tip path. For inward signals inspect cell 6 at update 2. Signed changes below the controls show the selected cell. Each update takes 20 ms.</p>
+<p>All trials replay the senses of one swimmer. Original touches let both sending lobes respond. The other trials play recorded outputs. Equal strength scales the total change across all 32 channels and ten updates to the same size for each sender. Numbers select a single downward pulse of that size instead.</p></details>
 </div></div></section></main>
 <script src="../style/pyro.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>
@@ -110,4 +127,36 @@ function drawPair(){
 }
 for(const id of ['pairMode','pairKey','pairBeat'])el(id).onchange=drawPair;
 drawPair();
+</script><script src="cell-data.js"></script>
+<script>
+const ink=Pyro.kit(el('pathway').getContext('2d'));
+for(let i=0;i<32;i++)el('cell').add(new Option(i,i));
+for(let i=1;i<=10;i++)el('stepNo').add(new Option(i,i-1));
+el('cell').value='6';el('stepNo').value='3';
+function drawTrace(){
+ const mode=el('strength').value,original=mode==='natural';
+ if(original)el('sites').value='77';
+ el('sites').disabled=original;
+ const data=cellData[original?mode:mode+'-'+el('sites').value];
+ const num=x=>Math.abs(x)<1e-10?'0':x.toPrecision(4);
+ ink.ground(800,630);
+ ink.label('Two touches in lobe 6',42,56,{size:40,bold:true});
+ ink.label(el('strength').selectedOptions[0].text+'  /  '+el('sites').selectedOptions[0].text+'  /  11.46 s',42,103,{size:26});
+ [[1,7],[2,5],[3,6]].forEach(([n,j],i)=>{
+   const [a,b,z]=data.cells[n][j],y=166+i*141;
+   ink.label('Cell '+j+'   /   update '+(n+1),42,y,{size:30,bold:true});
+   const max=Math.max(Math.abs(a+b),Math.abs(z),1e-10);
+   [Math.abs(a+b),Math.abs(z)].forEach((v,k)=>{
+     const h=y+36+40*k;
+     ink.label(k?'Together':'Sum',42,h+9,{size:26});
+     if(v)ink.seg(185,h,185+415*v/max,h,{a:k?.96:.44,w:15});
+     ink.label(num(v),624,h+9,{size:25});
+   });
+ });
+ ink.label('Change from baseline  /  each row scaled separately',42,600,{size:25});
+ const [x,y,z,e]=data.cells[el('stepNo').value][el('cell').value];
+ el('cellReply').textContent='At 11.46 s the separate changes were '+num(x)+' and '+num(y)+'. Together they gave '+num(z)+'. Across 160 starts the RMS difference from addition was '+num(e)+'. Each signal kept '+(100*data.ratio).toFixed(1)+'% of its solo effect on arm commands on average.';
+}
+for(const id of ['strength','sites','cell','stepNo'])el(id).onchange=drawTrace;
+drawTrace();
 </script></body></html>
