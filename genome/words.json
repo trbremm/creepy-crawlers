@@ -88,7 +88,8 @@
     "symbiont/core.py"
    ],
    "owner": "codex:symbiont"
-  }
+  },
+  "experiment-genome": {"version": 1, "files": "genome/experiments/*.experiment.json", "closed": true, "readers": ["genome/experiments.py", "pandora/retrofit.py"], "owner": "claude:uskdu8 (thread 'Improve retrofitting old work to new methods')", "note": "One file per old experiment or toy: what it is in the current method's words, and how far up the retrofit ladder it stands. parent makes the files a tree rooted at the lab (owner 12-17: 'Turtles all the way!')."}
  },
  "invariants": {
   "I1": "a pair has 2 values, a dip 1, an arrow 2, a ring at least 3",
@@ -1341,6 +1342,216 @@
    "owner": "codex:symbiont",
    "review_by": "2027-01-14",
    "lacks": "Evidence beyond two binary sources"
+  },
+  {
+   "path": "format",
+   "dialect": "experiment-genome",
+   "kind": "envelope",
+   "type": "one of experiment-genome-v1",
+   "status": "trial",
+   "since": 1,
+   "means": "Which dialect and version this file is written in",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "name",
+   "dialect": "experiment-genome",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "The experiment's name; the file is <name>.experiment.json",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "sentence",
+   "dialect": "experiment-genome",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "What the old work is or showed, in plain words; the say-back is checked against it",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "parent",
+   "dialect": "experiment-genome",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "The experiment this one came from (null only for the lab); the reader refuses a parent with no file",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "body",
+   "dialect": "experiment-genome",
+   "kind": "body",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "Path of the body card; the ladder's body rung holds only if the judge accepts that card in the core",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "hand",
+   "dialect": "experiment-genome",
+   "kind": "body",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "Path of the hand reference: the running brain written as want lines; the lines rung needs it",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "causes",
+   "dialect": "experiment-genome",
+   "kind": "body",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "Path of the moved_by / keep overlay; the causes rung needs it and the retrofit route regrows from it",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "page",
+   "dialect": "experiment-genome",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "The site page that runs it; the survey counts creature pages that no genome names",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "code",
+   "dialect": "experiment-genome",
+   "kind": "envelope",
+   "type": "list of names",
+   "status": "trial",
+   "since": 1,
+   "means": "Source files of the old implementation; the reader refuses a missing file",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "links",
+   "dialect": "experiment-genome",
+   "kind": "body",
+   "type": "block",
+   "status": "trial",
+   "since": 1,
+   "means": "One entry per hand line: want, supplier in the running toy (learned | geometry | hand | gap), grows_from (null | card | card+causes | card+hive-causes); the regrows rung counts them",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "replay",
+   "dialect": "experiment-genome",
+   "kind": "number",
+   "type": "block",
+   "status": "trial",
+   "since": 1,
+   "means": "Command, file it writes and that file's sha256; --replay reruns it and compares",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "claim",
+   "dialect": "experiment-genome",
+   "kind": "number",
+   "type": "block",
+   "status": "trial",
+   "since": 1,
+   "means": "What was measured, the value and how many runs it rests on",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "route",
+   "dialect": "experiment-genome",
+   "kind": "envelope",
+   "type": "prose",
+   "status": "trial",
+   "since": 1,
+   "means": "The Pandora route that grows and verifies it; the reader refuses a name Pandora does not have",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
+  },
+  {
+   "path": "llm_off",
+   "dialect": "experiment-genome",
+   "kind": "envelope",
+   "type": "block",
+   "status": "trial",
+   "since": 1,
+   "means": "true if the live creature ran with every LLM disconnected, false if not, null if never checked",
+   "owner": "claude:uskdu8",
+   "review_by": "2027-01-17",
+   "lacks": "One writer so far (Claude); the hive as a second writer is the retrofit route's experiment",
+   "read_by_other": [
+    "genome/experiments.py"
+   ]
   }
  ]
 }

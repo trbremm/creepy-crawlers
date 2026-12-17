@@ -1,0 +1,25 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "causal-chain",
+ "sentence": "The body read backwards: with moved_by and keep, 17 of 89 hand lines of six animals grow back, against 14 without the chain and 5 before (PR 393).",
+ "parent": "bestiary",
+ "page": "docs/autobrain/chain.html",
+ "code": [
+  "autobrain/causal/regrow.py"
+ ],
+ "links": [],
+ "replay": {
+  "command": [
+   "python",
+   "autobrain/causal/regrow.py"
+  ],
+  "writes": "autobrain/causal/results/regrow.json",
+  "sha256": "3c8312953d9c110640e747dc709801eae86286de22790bc1294c2b40c24df814"
+ },
+ "claim": {
+  "measure": "hand lines grown back exactly, six animals",
+  "value": 17,
+  "runs": 1
+ },
+ "llm_off": null
+}

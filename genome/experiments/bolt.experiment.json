@@ -1,0 +1,121 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "bolt",
+ "sentence": "BOLT, the rolling ball, listens for knocks and remembers ways round.",
+ "parent": "causal-chain",
+ "body": "autobrain/bodies/bolt.body.json",
+ "hand": "autobrain/bodies/bolt.hand.json",
+ "causes": "autobrain/causal/overlays/bolt.overlay.json",
+ "page": "docs/bolt/",
+ "code": [
+  "docs/bolt/recall/course.js"
+ ],
+ "links": [
+  {
+   "want": "/bolt/ear/demodulate",
+   "supplier": "geometry",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/ear/count_phase",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/map/write_sound",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/map/recall_sound",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/head/locate",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/map/travel",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/map/warn",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/head/detour",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/body/stuck",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/body/back_away",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/head/which_end",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/head/recall",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/head/shift_goal",
+   "supplier": "geometry",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/bolt/head/anticipate",
+   "supplier": "geometry",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/head/turn",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/body/startle_write",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/body/ease",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/body/midroll",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/body/pace",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/body/calibrate",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/bolt/body/afford",
+   "supplier": "hand",
+   "grows_from": null
+  }
+ ],
+ "llm_off": null
+}

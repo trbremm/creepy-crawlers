@@ -1,0 +1,61 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "biped",
+ "sentence": "A human walker with arms on a stride clock restarted by touch.",
+ "parent": "causal-chain",
+ "body": "autobrain/bodies/biped.body.json",
+ "hand": "autobrain/bodies/biped.hand.json",
+ "causes": "autobrain/causal/overlays/biped.overlay.json",
+ "page": "docs/biped/",
+ "code": [
+  "biped/layers.py"
+ ],
+ "links": [
+  {
+   "want": "/biped/leg/clock",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/biped/leg/swap",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/biped/leg/fold",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/biped/body/place",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/biped/leg/step",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/biped/leg/stance",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/biped/arm/balance",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/biped/joint/servo",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/biped/arm/servo",
+   "supplier": "learned",
+   "grows_from": null
+  }
+ ],
+ "llm_off": null
+}

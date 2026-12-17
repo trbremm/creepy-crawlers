@@ -1,0 +1,106 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "tentacle",
+ "sentence": "One tentacle in a tank wall claims prey, reaches, mouths and eats.",
+ "parent": "causal-chain",
+ "body": "autobrain/bodies/tentacle.body.json",
+ "hand": "autobrain/bodies/tentacle.hand.json",
+ "causes": "autobrain/causal/overlays/tentacle.overlay.json",
+ "page": "docs/tentacle/",
+ "code": [
+  "docs/tentacle/index.html"
+ ],
+ "links": [
+  {
+   "want": "/tentacle/arms/claim",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/head/locate",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/arm/stage",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/arm/wait",
+   "supplier": "geometry",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/arm/carry",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/arm/error",
+   "supplier": "geometry",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/root/side",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/root/anchor",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/segment/reach",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/cord/carry_steer",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/skin/feel",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/tentacle/segment/wrap",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/grip/site",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/grip/suckers",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/self/effort",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/depth/reach",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/depth/yield",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/tentacle/twist/align",
+   "supplier": "learned",
+   "grows_from": null
+  }
+ ],
+ "llm_off": null
+}

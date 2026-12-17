@@ -1,0 +1,15 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "kraken",
+ "sentence": "The kraken: a mantle with a jet and eight arms in simple water catches shrimp, grown through Pandora's kraken route (PR 571).",
+ "parent": "lab",
+ "body": "autobrain/bodies/kraken.body.json",
+ "hand": null,
+ "causes": null,
+ "page": "docs/kraken/",
+ "code": ["pandora/kraken.py", "mendel/kraken.py", "kraken/experiment.cjs"],
+ "links": [],
+ "claim": {"measure": "shrimp eaten per simulated day, full kraken, 3 seeds x 10 worlds", "value": 2.17, "runs": 30},
+ "route": "kraken",
+ "llm_off": true
+}

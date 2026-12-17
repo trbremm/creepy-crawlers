@@ -14,7 +14,7 @@ Kinds say what the experiment is about, not which code runs it:
 FRANKENBOLT = "Frankenbolt"
 LAB = "Lab"
 
-_LAB = ("design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
+_LAB = ("retrofit", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
         "crossing", "recursive_cross")
 
 _ORDER = (
@@ -25,7 +25,7 @@ _ORDER = (
     "harmonics", "stem_modes", "phase_trace", "stem_echo", "recollection", "reciprocal",
     "recall_chain", "after_d", "self_rehearsal", "oriented_rehearsal", "horizon",
     "oriented", "oriented_fine", "composition", "composition_roll", "composition_slip",
-    "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours", "crossing",
+    "retrofit", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours", "crossing",
     "recursive_cross", "simmer_grids", "simmer_spread", "aster", "aster_glands",
     "aster_timing", "aster_resonance", "aster_survival", "aster_turtles",
     "aster_turtles_port", "aster_planes", "aster_receptors", "aster_chart", "aster_atlas",

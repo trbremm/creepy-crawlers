@@ -1,0 +1,46 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "libbug",
+ "sentence": "The critters library bug: a seek eye, a body wave and a relay walk it to food.",
+ "parent": "bestiary",
+ "body": "autobrain/bodies/libbug.body.json",
+ "hand": "autobrain/bodies/libbug.hand.json",
+ "causes": null,
+ "page": "docs/critters/",
+ "code": [
+  "library/export_libbug.py"
+ ],
+ "links": [
+  {
+   "want": "/libbug/head/turn",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/libbug/body/clock",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/libbug/body/wave",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/libbug/cord/carry_steer",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/libbug/leg/step",
+   "supplier": "hand",
+   "grows_from": "card"
+  },
+  {
+   "want": "/libbug/leg/twist",
+   "supplier": "learned",
+   "grows_from": null
+  }
+ ],
+ "llm_off": null
+}

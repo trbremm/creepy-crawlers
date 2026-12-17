@@ -1,0 +1,71 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "spider",
+ "sentence": "The web spinner lays an orb web from the hub outwards.",
+ "parent": "causal-chain",
+ "body": "autobrain/bodies/spider.body.json",
+ "hand": "autobrain/bodies/spider.hand.json",
+ "causes": "autobrain/causal/overlays/spider.overlay.json",
+ "page": "docs/spider/",
+ "code": [
+  "docs/spider/spider.js"
+ ],
+ "links": [
+  {
+   "want": "/spider/hub/pick_gap",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/hub/hold_goal",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/head/show_goal",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/head/locate",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/spider/head/turn",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/head/forget",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/side/keep",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/body/sequence",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/body/select",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/frame/turn_round",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/spider/side/glue",
+   "supplier": "hand",
+   "grows_from": null
+  }
+ ],
+ "llm_off": null
+}

@@ -1,0 +1,81 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "fly",
+ "sentence": "The flying fruit fly: eyes, halteres and a wing hinge joined by five adders catch fruit in rooms.",
+ "parent": "causal-chain",
+ "body": "autobrain/bodies/fly.body.json",
+ "hand": "autobrain/bodies/fly.hand.json",
+ "causes": "autobrain/causal/overlays/fly.overlay.json",
+ "page": "docs/fly/",
+ "code": [
+  "fly/fly.py"
+ ],
+ "links": [
+  {
+   "want": "/fly/head/locate",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/fly/head/locate_up",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/fly/head/loom",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/fly/head/brake_angle",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/fly/head/arrive",
+   "supplier": "geometry",
+   "grows_from": null
+  },
+  {
+   "want": "/fly/body/lean",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/fly/body/level",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/fly/body/steady",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/fly/body/climb",
+   "supplier": "hand",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/fly/head/turn",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/fly/wing/hinge_attitude",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/fly/wing/hinge_lift",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/fly/wing/hinge_yaw",
+   "supplier": "hand",
+   "grows_from": "card+causes"
+  }
+ ],
+ "llm_off": null
+}

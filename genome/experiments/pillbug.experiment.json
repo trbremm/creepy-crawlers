@@ -1,0 +1,61 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "pillbug",
+ "sentence": "The pillbug walks to scent and rolls up when its budgets run low.",
+ "parent": "bestiary",
+ "body": "autobrain/bodies/pillbug.body.json",
+ "hand": "autobrain/bodies/pillbug.hand.json",
+ "causes": null,
+ "page": "docs/pillbug/",
+ "code": [
+  "docs/pillbug/sim.mjs"
+ ],
+ "links": [
+  {
+   "want": "/pillbug/head/turn",
+   "supplier": "hand",
+   "grows_from": "card"
+  },
+  {
+   "want": "/pillbug/head/keep_off",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/pillbug/head/steer_sum",
+   "supplier": "hand",
+   "grows_from": "card"
+  },
+  {
+   "want": "/pillbug/head/gait",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/pillbug/head/arrive",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/pillbug/head/commit",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/pillbug/body/drive",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/pillbug/body/clock",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/pillbug/leg/step",
+   "supplier": "hand",
+   "grows_from": null
+  }
+ ],
+ "llm_off": null
+}

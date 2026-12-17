@@ -1,0 +1,101 @@
+{
+ "format": "experiment-genome-v1",
+ "name": "hopper",
+ "sentence": "The grasshopper sways to measure a gap by parallax, then jumps.",
+ "parent": "causal-chain",
+ "body": "autobrain/bodies/hopper.body.json",
+ "hand": "autobrain/bodies/hopper.hand.json",
+ "causes": "autobrain/causal/overlays/hopper.overlay.json",
+ "page": "docs/hopper/",
+ "code": [
+  "hopper/hopper.py"
+ ],
+ "links": [
+  {
+   "want": "/hopper/head/turn",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/hopper/body/clock",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/hopper/body/wave",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/hopper/cord/carry_steer",
+   "supplier": "learned",
+   "grows_from": "card"
+  },
+  {
+   "want": "/hopper/leg/step",
+   "supplier": "hand",
+   "grows_from": "card"
+  },
+  {
+   "want": "/hopper/leg/twist",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/head/sequence",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/head/locate",
+   "supplier": "learned",
+   "grows_from": "card+causes"
+  },
+  {
+   "want": "/hopper/head/face",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/head/sway",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/peer/delay",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/peer/parallax",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/peer/rectify",
+   "supplier": "geometry",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/peer/range",
+   "supplier": "learned",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/peer/keep",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/jump/charge",
+   "supplier": "hand",
+   "grows_from": null
+  },
+  {
+   "want": "/hopper/jump/release",
+   "supplier": "hand",
+   "grows_from": null
+  }
+ ],
+ "llm_off": null
+}
