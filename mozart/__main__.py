@@ -10,6 +10,10 @@ from . import inspect
 def main():
     parser = argparse.ArgumentParser(description="Mozart | inspect rhythms in simulated tissue")
     sub = parser.add_subparsers(dest="action", required=True)
+    access = sub.add_parser("access", help="cue one visual patch after unlabeled experience")
+    access.add_argument("--out", type=Path, required=True)
+    access.add_argument("--baseline", action="store_true", help="compare with preceding dark activity")
+    access.add_argument("--seeds", nargs="+", type=int, default=list(range(191, 197)))
     sight = sub.add_parser("sight", help="develop on unlabeled moving light or replay saved weights")
     sight.add_argument("--out", type=Path, required=True)
     sight.add_argument("--seeds", nargs="+", type=int, default=list(range(181, 187)))
@@ -31,6 +35,9 @@ def main():
     rings.add_argument("--out", type=Path, required=True)
     rings.add_argument("--traces", action="store_true", help="also save one CSV per pairing")
     args = parser.parse_args()
+    if args.action == "access":
+        from pandora.mozart_access import main as recall
+        return recall(args.out, args.seeds, args.baseline)
     if args.action == "sight":
         from pandora.mozart_sight import main as sight_main
         return sight_main(["--out", str(args.out), "--seeds", *map(str, args.seeds)]

@@ -1,5 +1,17 @@
 # Mozart
 
+## Can one patch remind the other two regions?
+
+    python -m mozart access --baseline --out reminder --seeds 211 212 213 214 215 216
+
+Open [the saved run](access/prior/access.json). Compare cue with novel
+and mixed. In each, during.joint scores the two hidden states as they
+stand. prior_during asks which way they moved from their own dark
+activity. switches.B requires both missing patches correct before and
+after swapping B's association. after.phase_ABC tests a different idea,
+whether the relative rhythm identifies the missing pair after release.
+[Study and limitations](../log/2026-12-17/1500-mozart-access.md).
+
 ## What develops when nobody supplies a chord?
 
     python -m mozart sight --out light
