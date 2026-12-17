@@ -95,3 +95,17 @@ def grow_priority(card, ports):
                 for k in ('retention', 'decay'))):
         raise ValueError('Invalid priority genome')
     return PriorityField(card.copy(), grow_question(question(), ports))
+
+def circulation(drift=1., uptake=.125, threshold=.075, retention=.9):
+    return dict(format='circulation-v1', flow=flow(drift, 0., uptake),
+                threshold=threshold, retention=retention)
+
+
+def grow_circulation(card, phases):
+    from volumes.branch_field import Circulation
+    if (type(card) is not dict or set(card) != set(circulation()) or
+            card['format'] != 'circulation-v1' or
+            type(card['retention']) is not float or not 0 <= card['retention'] <= 1 or
+            type(card['threshold']) is not float or not 0 < card['threshold'] < float('inf')):
+        raise ValueError('Invalid circulation genome')
+    return Circulation(dict(card, flow=validate_flow(card['flow'])), phases)

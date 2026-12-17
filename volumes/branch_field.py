@@ -416,3 +416,64 @@ class PriorityField:
                     raise ValueError('Invalid local trace')
                 values[key] = w.copy()
         return net
+
+
+class Circulation:
+    """Excitable tissue with activity-grown conductances and local inhibition."""
+    def __init__(self, card, phases):
+        self.card = card
+        self.phase = dict(phases)
+        if not self.phase or any(len(p) != 3 or any(type(x) is not int for x in p)
+                                 or type(v) is not int or v not in range(4)
+                                 for p,v in self.phase.items()):
+            raise ValueError('Invalid excitable tissue')
+        self.contacts = {p: [(k, neighbour(p,k)) for k in range(6)
+                             if neighbour(p,k) in self.phase] for p in self.phase}
+        # Same six outgoing face slots as a developed branch field.
+        self.tissue = {p: [0.]*10 for p in self.phase}
+        self.flow = Flow(self.tissue, card['flow'])
+
+    def tick(self, *, sense=True, plastic=True):
+        firing = {p for p,v in self.phase.items() if v == 3}
+        for p in sorted(firing):
+            self.flow.release(p, 0)
+        bound = self.flow.tick()
+        following = {}
+        for p, phase in self.phase.items():
+            if phase:
+                following[p] = phase-1
+            else:
+                inhibited = sense and bound.get((p,0), 0.) >= self.card['threshold']
+                drive = sum(q in firing for _,q in self.contacts[p])
+                following[p] = 3 if drive >= 1 + inhibited else 0
+        if plastic:
+            for p, edges in self.contacts.items():
+                for k, q in edges:
+                    strength = self.tissue[p][4+k]
+                    self.tissue[p][4+k] = (strength * self.card['retention']
+                                            + int(p in firing and following[q] == 3))
+        self.phase = following
+        return bound
+
+    def checkpoint(self):
+        return dict(card=dict(self.card, flow=self.card['flow'].copy()),
+                    cells=[[p,v,self.tissue[p][4:]] for p,v in sorted(self.phase.items())],
+                    mobile=self.flow.checkpoint())
+
+    @classmethod
+    def restore(cls, state):
+        from mendel.branch_field import grow_circulation
+        cells = state['cells']
+        net = grow_circulation(state['card'], [(tuple(p),v) for p,v,_ in cells])
+        if len(cells) != len(net.phase):
+            raise ValueError('Repeated voxel')
+        for p,_,weights in cells:
+            if len(weights) != 6 or any(type(w) is not float or not 0 <= w < float('inf')
+                                        for w in weights):
+                raise ValueError('Invalid conductance')
+            net.tissue[tuple(p)][4:] = weights.copy()
+        for p,s,dose in state['mobile']:
+            if (tuple(p),s) in net.flow.mobile:
+                raise ValueError('Repeated tracer')
+            net.flow.release(tuple(p),s,dose)
+        return net
