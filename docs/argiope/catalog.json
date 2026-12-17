@@ -297,7 +297,7 @@
       "lab": "argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html",
       "sha256": {
         "log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md": "a4771948d1326133ebc265e76d71ec4c2707a9a88e03ff05efb7c236fada54a0",
-        "erasure/README.md": "e4d1f2d733b09700dac9ce5cf385a3028510119ec32fe323d2d28086fd295b96",
+        "erasure/README.md": "8ca4eff7981df58032951affcc25a2621be45e0f672f08452cb3a96ec7e47d3a",
         "erasure/projection.py": "de3caba38061194881fd4c44e792ce30ada95a9a205ceb2b826b635f93cd01f5",
         "erasure/freeze.py": "d8aa5c12681131cc5fe0fc35fe530be5d546e3c10c6678b5055169c53f17528b",
         "erasure/trial.py": "3f7e6e094f04ecb55b0e713bac8937743454cbba4edcbc83ad250e15b48b0367",
@@ -358,11 +358,11 @@
       "lab": "argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html",
       "sha256": {
         "log/2026-12-17/2258-erasure-audit-of-the-meadow-and-flight-consumers.md": "a42d4ecaab06179c35e0bf4c42eccb5d53067ec7ae8f581a4da2b721e27f58cf",
-        "erasure/README.md": "e4d1f2d733b09700dac9ce5cf385a3028510119ec32fe323d2d28086fd295b96",
-        "erasure/consumers.py": "fca77709da632948fe59024e8ebcd00e4c3ab25254737ccd12093b1229c42977",
-        "docs/decide/brain.js": "c08c1dabb41771eb922fe2819da3677b684f01fe6e16f7591ad7d09b58c1b7a0",
+        "erasure/README.md": "8ca4eff7981df58032951affcc25a2621be45e0f672f08452cb3a96ec7e47d3a",
+        "erasure/consumers.py": "0ab368954a425601707d97e833ff286b0381a929fa1a2eb28b97a6c593b3fa10",
+        "docs/decide/brain.js": "e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67",
         "docs/fly/rhythm-world.js": "7834bc717014fc9180cc8d92d6e5d2043f18714ea7a4c6b737920b004520f450",
-        "rationality/build_flight.py": "953bed182f85ce8200cf5f86a2b5613d8283fff600d9e7df12be8f08137496a3"
+        "rationality/build_flight.py": "bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b"
       }
     },
     {
@@ -423,7 +423,7 @@
       "lab": "argiope/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.html",
       "sha256": {
         "log/2026-12-17/2258-erasure-fatigue-latch-without-hidden-reset.md": "2ec7dc6784184f5e92b67acb945ce9955f11956d8f3b2e6470df22f7fb2f7379",
-        "decide/choose.py": "e0b412f619629a7e33951244617a394d9c75c3e25501495f242879b3acd9270e",
+        "decide/choose.py": "e839222e8dd9cea62833565e940dd6d2eb1692319d95edefa54f9062a42f43eb",
         "erasure/fatigue/confirm.py": "f494918ecdfd366e849efa2b993fbaa576f863190fd13dba32525283a4537d86",
         "erasure/fatigue/confirm-hand.json": "9c0bda100284d068e97a82ac68346402e42d50ec8120f1602d94ab111d19e232",
         "erasure/fatigue/confirm-dial.json": "5ae35bcca9ab9cc75d59fdef7db0115b01fde255a018ab230dec1d4c91b809cc",
@@ -502,6 +502,183 @@
         "fly/rhythm_handoff/pursuit/seed29.json": "e9d455c074fd3e1876d4b6426384674652208ceb92c4416581452da5a47906b2",
         "fly/rhythm_handoff/pursuit/seed47.json": "36266fb05bdeed8b426863c60c7c5ce052ba75d4c73d7156185bac9a4a659d8e",
         "fly/rhythm_handoff/pursuit/run.py": "befaed0dcbc591e673c8522227f720fdb44f992bd5ff388bac473b2f825af9d1"
+      }
+    },
+    {
+      "genome": {
+        "title": "Can a fly learn to steer and climb?",
+        "question": "Can the fly follow a flashing lamp and regain its height with the old pilot unplugged?",
+        "mechanism": "A second colony of 32 sites receives the urge to chase, light direction, motion, height and two memories. Five trained outputs steer, climb and adjust those memories.",
+        "try": "In the flight, choose Dark and lift the fly. Watch the height, then try the other direction.",
+        "observe": "The fly passed all 36 visual trials. After a four centimetre displacement it finished within 0.33 millimetres of its target.",
+        "prediction": "Taking away steering should cost captures. Taking away climb should prevent recovery.",
+        "control": "Without steering the fly missed every target. Without climb it stayed inside the safety limits while missing its target height by more than three centimetres.",
+        "procedure": "Run python fly/rhythm_handoff/flight_school/run.py then python fly/rhythm_handoff/flight_school/verify.py.",
+        "limits": "One colony and one fresh test packet. The earlier pilot's handwritten equations supplied the training examples. Memory integration and command limits remain supplied. Compensation arrives one tick later.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2339-erasure-fly-steering-and-altitude-school",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+        "sources": [
+          "log/2026-12-17/2339-erasure-fly-steering-and-altitude-school.md",
+          "fly/rhythm_handoff/flight_school/train.py",
+          "fly/rhythm_handoff/flight_school/live.json",
+          "fly/rhythm_handoff/flight_school/steer.json",
+          "fly/rhythm_handoff/flight_school/vertical.json",
+          "fly/rhythm_handoff/flight_school/verify.py"
+        ],
+        "related": [
+          "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+          "2026-12-17-2340-erasure-second-pass-live-controls-audit"
+        ],
+        "parts": [
+          "Pursuit",
+          "Motor colony",
+          "Drift memory"
+        ],
+        "claims": [
+          [
+            "Visual trials",
+            "12 captures, 12 rejections and 12 sated passes",
+            "Packet 263777"
+          ],
+          [
+            "Climb disconnected",
+            "36.8 and 43.2 mm off target",
+            "After 2.8 seconds"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2339-erasure-fly-steering-and-altitude-school.html",
+      "lab": "argiope/2026-12-17-2339-erasure-fly-steering-and-altitude-school.html",
+      "sha256": {
+        "log/2026-12-17/2339-erasure-fly-steering-and-altitude-school.md": "3d8b768333b81b06ad644351cfdbc6118a0cb76dfb77270f1765c852a19fe9e0",
+        "fly/rhythm_handoff/flight_school/train.py": "4341c20a063e5eadf324d2df6667b593408cc5d3a80e8c1f93c37105099eb767",
+        "fly/rhythm_handoff/flight_school/live.json": "910f63a0184b48a156629cf9ccfb411474eb3e81011ddbc941d1687e4c213f8a",
+        "fly/rhythm_handoff/flight_school/steer.json": "9f055c80e95f6eb619400607f2834c37993a35a38aa614a211533f1b52f95007",
+        "fly/rhythm_handoff/flight_school/vertical.json": "1cd979bcfeb8562e569d5939f2608be35ead9a98ca7cc40ea7cfdfede8f44355",
+        "fly/rhythm_handoff/flight_school/verify.py": "7e630d0e6a2a63ca8599acc92dee4fbcfa06972078a6e19a8de7a22520a64824"
+      }
+    },
+    {
+      "genome": {
+        "title": "When does the bug need a rest?",
+        "question": "Can a bug learn when to stop and when to wake from examples?",
+        "mechanism": "We showed the school what happened to an awake bug and a sleeping bug at the same fatigue. It fitted two boundaries and measured how much to amplify the comparator signal to switch the memory.",
+        "try": "Change the teacher in the school test. Try the same tiredness twice, starting awake and asleep.",
+        "observe": "The fitted memory matched all 76,800 recorded states. Mean exhaustion rose from 6.795 to 31.205 seconds when we disconnected it.",
+        "prediction": "Changing the examples should move the boundaries. Halving the signal should double its amplification.",
+        "control": "Changing the teacher moved both boundaries. The previous gain left 17 of 256 nearby writes incomplete. The new gain completed all 256.",
+        "procedure": "Run python -m unittest erasure.rest.test_school and python -m erasure.rest.probe. Run python -m erasure.rest.live hand and repeat with dial.",
+        "limits": "One comparator copied human preferences. The starting state and feedback wiring are supplied. Of 180 training probes, 44 lacked a usable difference. Rounding can hide small changes.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+        "sources": [
+          "log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md",
+          "erasure/rest/school.py",
+          "erasure/rest/readout.json",
+          "erasure/rest/probe.json",
+          "erasure/rest/hand.json",
+          "erasure/rest/dial.json",
+          "decide/choose.py"
+        ],
+        "related": [
+          "2026-12-17-2339-erasure-fly-steering-and-altitude-school",
+          "2026-12-17-2340-erasure-second-pass-live-controls-audit"
+        ],
+        "parts": [
+          "Fatigue",
+          "Comparator",
+          "Rest memory"
+        ],
+        "claims": [
+          [
+            "Meadow",
+            "No differences in held state",
+            "Eight worlds, two boards and four densities, including ticks after death"
+          ],
+          [
+            "Switches",
+            "256 complete writes",
+            "First 32 float32 values past each boundary at four densities"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html",
+      "lab": "argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html",
+      "sha256": {
+        "log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md": "6063c84e1fdde967cb75a0ec16293f2e48e5d4e11640b343ab6705c0d4cc453f",
+        "erasure/rest/school.py": "abe4a1c9dca2a7a7d399f8ce070f484ca6fb297875b6be38e2b7f1d8dcc62fab",
+        "erasure/rest/readout.json": "0eecb36530923c8b191dd8c555172d672b9df243fd3eea66b375c3fbb2e525e5",
+        "erasure/rest/probe.json": "d2f20cec5b4f0c7b8d5a18bc5fc4914e36672dbeab051cd394949de4ff0d2706",
+        "erasure/rest/hand.json": "eb33a0a9809e0b2dafb423ed220589dca7297e0360e3e5681669a8c17affbfc4",
+        "erasure/rest/dial.json": "87a19abdb1a9225c6a23b278dc602f7a482c9e0e454f9d13ce78857fcf125b59",
+        "decide/choose.py": "e839222e8dd9cea62833565e940dd6d2eb1692319d95edefa54f9062a42f43eb"
+      }
+    },
+    {
+      "genome": {
+        "title": "What can a catch hide?",
+        "question": "Can the fly reach the lamp even when it cannot correct its height?",
+        "mechanism": "We disconnected one command at a time in the running flight. In the meadow we disabled the old rest limits and checked both directions of the switch.",
+        "try": "Choose Dark and lift or lower the fly by two centimetres. Watch the height return toward 20 cm.",
+        "observe": "The fly caught both lamps with climb disconnected. Only the height disturbance exposed the missing correction. The meadow still switched with the old levels disabled.",
+        "prediction": "Removing climb should leave a height error after a disturbance. Removing steering should prevent the chase.",
+        "control": "The intact fly returned to within 0.34 mm after two seconds. Without climb it stayed over 17 mm away. Without steering it missed both lamps.",
+        "procedure": "Run python erasure/consumers.py with Playwright. Compare the site with the saved flight.",
+        "limits": "Two lamp positions and one browser body. The meadow checks use fixed inputs. The earlier rules taught both schools offline.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2340-erasure-second-pass-live-controls-audit",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+        "sources": [
+          "log/2026-12-17/2340-erasure-second-pass-live-controls-audit.md",
+          "erasure/consumers.py",
+          "erasure/second.json",
+          "erasure/export_rest.py",
+          "rationality/build_flight.py"
+        ],
+        "related": [
+          "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+          "2026-12-17-2339-erasure-fly-steering-and-altitude-school"
+        ],
+        "parts": [
+          "Meadow",
+          "Flight",
+          "Offline copy"
+        ],
+        "claims": [
+          [
+            "Dark flight",
+            "Two height corrections",
+            "Site and saved copy"
+          ],
+          [
+            "Meadow",
+            "Six probes passed",
+            "Two boards and three eye seeds"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html",
+      "lab": "argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html",
+      "sha256": {
+        "log/2026-12-17/2340-erasure-second-pass-live-controls-audit.md": "86bbc009ef6081c788207fbfdbab3167638474ece92a6cfd6f5874a39a3f7764",
+        "erasure/consumers.py": "0ab368954a425601707d97e833ff286b0381a929fa1a2eb28b97a6c593b3fa10",
+        "erasure/second.json": "a9a3d1736d3f26927ce744830edad1646b5e7ef624fb2d9b5a3663d4efab6b7f",
+        "erasure/export_rest.py": "37e056da948634dee1e8d7a03372f023bcbef743daacc170c71a52185a6585ee",
+        "rationality/build_flight.py": "bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b"
       }
     },
     {
@@ -1814,7 +1991,7 @@
         "style/effortcell_parts.js": "d5a3da8894596746b895faecca689c76912a69a653fefab481f824550834b4a5",
         "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759",
         "decide/decide_parts.js": "83f10e4f7393a20b98551e7467a3a449781b3172d49b0dd1e801918178e08ada",
-        "decide/brain.js": "c08c1dabb41771eb922fe2819da3677b684f01fe6e16f7591ad7d09b58c1b7a0",
+        "decide/brain.js": "e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67",
         "bolt/twin.js": "f4dad333eb1d1a395a65e8ac5dc8120010c874afbf80a2643bb2de0bb612966e",
         "bolt/tapear.js": "a669ec7b472421ecfa33f344d0316bf3f6bda4dc5a880b080d3caeca17f2af84",
         "bolt/echo-weights.js": "acb9474a21965fd7ee7899ae3b78959cbe9225d4464377ab0eb7c8898713083c",
@@ -1955,14 +2132,14 @@
         "fly/fly_parts.js": "83b655e13ef009091cd2aaede751a31adf8a8a900cc6c5b07aa1cd55f51229ee",
         "fly/fly_calib.js": "fcd193d8d97e8163f90c15b768b0ac73bd4902401ec5961374becfc1c530d3d2",
         "fly/adder.js": "00696c741d11ec395cce03d5f1ed23ddd36e90cc7c65460aad0acc48f6b5fd32",
-        "fly/rhythm-board.js": "6775394995162a2fa921d1e728712f5f6ae0bba3768add9c6e377f6b578cc1a0",
+        "fly/rhythm-board.js": "413253a513440a98e2d30b6b6630d55e3ae418b2c19ae10b075c530b7f6d9dd4",
         "fly/rhythm-world.js": "7834bc717014fc9180cc8d92d6e5d2043f18714ea7a4c6b737920b004520f450",
-        "fly/rhythm-view.js": "3cf7210d5e0f63a085deca192ceb58e6de3247eddaa78c0ee5d682cbcdc40861",
+        "fly/rhythm-view.js": "ed23b82179949814ffd2144d433a8744690a4dad91b09350a7718523c3fc608e",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "ab9c814ca3c3274285ab2036eb2965430256920a577bab4df684220371627d04",
-      "instrument_sha256": "4f19e5f20829bda773f1a59164b92dcd0a9bd1f4fdc9eab644d6666afc68aa8d",
-      "output_sha256": "86a828ff5f957699a5a34b5adffcd7281967773cf1d49d8b102f6d41421111f3"
+      "genome_sha256": "ec0ecfc9dd49a4deaa8fe9d738dcaa385317e552992f4d0ad077add2baaa5a4b",
+      "instrument_sha256": "921a24ab41a84986532dc840a6179e3ff06287e7148293db4c3b29a6612a8540",
+      "output_sha256": "b9f588dcf17c04af730bcb7514539640c954ca92e5c83c0437d6c63d8bea1865"
     },
     {
       "id": "site-antennae",
@@ -3225,7 +3402,7 @@
         "style/hyper-bench.js": "e9b7d5a1ff11662cd5b34182c5508e0883a46dcb20a1e80bbf10637a4bd0979f",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "decide/decide_parts.js": "83f10e4f7393a20b98551e7467a3a449781b3172d49b0dd1e801918178e08ada",
-        "decide/brain.js": "c08c1dabb41771eb922fe2819da3677b684f01fe6e16f7591ad7d09b58c1b7a0",
+        "decide/brain.js": "e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67",
         "volume/moire_data.js": "c6554c53263de70b76d31e77e50c2838807eb7aa0596238a9052f54a73dc7810",
         "volume/tree_core.js": "9f39181d1c0569ce1ff28aa40335e2ed2be2f0ab2a2d070c219820bff1d17cb4",
         "volume/beat_counter_data.js": "576fc13ce3f7df6df29c7dbb7c8d260fffda760e113798da841a295396514fb3",
@@ -3238,8 +3415,8 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
       "genome_sha256": "d749c7973e25d5797fd41eaa573e5b6151039b7073a758ef84555d406df3740b",
-      "instrument_sha256": "81d9a52292fa523a44b98314179623aec65878532154386c2d2f45a9fbc249f9",
-      "output_sha256": "096a224b1f9fcc58d616f014aff666698dd9dedcf17a91275de19209f0c431f0"
+      "instrument_sha256": "9957ecdc587f538406328787320c7931d20eebd6f76afbffd790414626241c37",
+      "output_sha256": "dbbad66cdee16b50d7e667c16841b0cd10e5a0349154a1453c45bb40fedbe4d8"
     },
     {
       "id": "site-channels",
@@ -4567,8 +4744,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "e9a479e9ed1af9aff2fc248e7772ed21e0839f136dab24409c0e2bfc86269a9d",
-      "instrument_sha256": "89e1d26015add0b75613e5452ff3d3b025a8059c8bd1b3f397285f7d41acd1c8",
-      "output_sha256": "e03fee3b4cd888519902f6634b741ced7b1c4dd7c01dfa2d670c53b60db167f8"
+      "instrument_sha256": "1764159f4dfe645c5ce5c0972e90ea8baa11352f3b5b817c620b9af38c13bdff",
+      "output_sha256": "1bd45f8523aa47f438942908fc455c37a6755af6eee3912f9b7229193d203b38"
     },
     {
       "id": "site-choosing",

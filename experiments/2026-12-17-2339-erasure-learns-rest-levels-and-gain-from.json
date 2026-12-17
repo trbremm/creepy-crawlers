@@ -1,0 +1,48 @@
+{
+  "title": "When does the bug need a rest?",
+  "question": "Can a bug learn when to stop and when to wake from examples?",
+  "mechanism": "We showed the school what happened to an awake bug and a sleeping bug at the same fatigue. It fitted two boundaries and measured how much to amplify the comparator signal to switch the memory.",
+  "try": "Change the teacher in the school test. Try the same tiredness twice, starting awake and asleep.",
+  "observe": "The fitted memory matched all 76,800 recorded states. Mean exhaustion rose from 6.795 to 31.205 seconds when we disconnected it.",
+  "prediction": "Changing the examples should move the boundaries. Halving the signal should double its amplification.",
+  "control": "Changing the teacher moved both boundaries. The previous gain left 17 of 256 nearby writes incomplete. The new gain completed all 256.",
+  "procedure": "Run python -m unittest erasure.rest.test_school and python -m erasure.rest.probe. Run python -m erasure.rest.live hand and repeat with dial.",
+  "limits": "One comparator copied human preferences. The starting state and feedback wiring are supplied. Of 180 training probes, 44 lacked a usable difference. Rounding can hide small changes.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+  "sources": [
+    "log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md",
+    "erasure/rest/school.py",
+    "erasure/rest/readout.json",
+    "erasure/rest/probe.json",
+    "erasure/rest/hand.json",
+    "erasure/rest/dial.json",
+    "decide/choose.py"
+  ],
+  "related": [
+    "2026-12-17-2339-erasure-fly-steering-and-altitude-school",
+    "2026-12-17-2340-erasure-second-pass-live-controls-audit"
+  ],
+  "parts": [
+    "Fatigue",
+    "Comparator",
+    "Rest memory"
+  ],
+  "claims": [
+    [
+      "Meadow",
+      "No differences in held state",
+      "Eight worlds, two boards and four densities, including ticks after death"
+    ],
+    [
+      "Switches",
+      "256 complete writes",
+      "First 32 float32 values past each boundary at four densities"
+    ]
+  ]
+}
