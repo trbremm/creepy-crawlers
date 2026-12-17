@@ -1,0 +1,384 @@
+{
+  "format": "lumen-release-v1",
+  "parent": {
+    "format": "lumen-v1",
+    "parent": {
+      "format": "spark-II.1-v1",
+      "parent": {
+        "format": "spark-II-v1",
+        "parent": {
+          "format": "spark-episodic-v1",
+          "parent": {
+            "format": "spark-adaptive-v1",
+            "parent": {
+              "format": "spark-scale-v1",
+              "parent": {
+                "format": "partner-thump-v1",
+                "parent": {
+                  "format": "partner-atlas-v1",
+                  "parent": {
+                    "format": "ear-voice-v1",
+                    "founder": "spark",
+                    "shape": [
+                      5,
+                      5,
+                      7
+                    ],
+                    "substeps": 3,
+                    "lateral": 0.075,
+                    "axial": 0.29,
+                    "damping": 0.87,
+                    "restore": 0.025,
+                    "plasticity": 0.045,
+                    "fatigue": 6.0,
+                    "coupling": 0.65,
+                    "copy": 0.45,
+                    "ears": [
+                      [
+                        2,
+                        0
+                      ],
+                      [
+                        3,
+                        1
+                      ],
+                      [
+                        4,
+                        2
+                      ],
+                      [
+                        3,
+                        3
+                      ],
+                      [
+                        2,
+                        4
+                      ],
+                      [
+                        1,
+                        3
+                      ],
+                      [
+                        0,
+                        2
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "taps": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        3,
+                        1
+                      ],
+                      [
+                        3,
+                        2
+                      ],
+                      [
+                        2,
+                        0
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ]
+                  },
+                  "donor": {
+                    "format": "aster-atlas-v1",
+                    "parent": {
+                      "format": "aster-receptors-v1",
+                      "parent": {
+                        "format": "aster-survival-v1",
+                        "parent": {
+                          "format": "aster-timing-v1",
+                          "parent": {
+                            "format": "aster-glands-v1",
+                            "parent": {
+                              "format": "frankenbolt-aster-v1",
+                              "founder": {
+                                "format": "frankenbolt-cloud-v1",
+                                "paired": false,
+                                "founder": {
+                                  "format": "effort-v1",
+                                  "founder": {
+                                    "format": "t1-load-follow-v1",
+                                    "founder": {
+                                      "format": "t1-resistance-v1",
+                                      "founder": {
+                                        "format": "t1-seam-v1",
+                                        "founder": {
+                                          "format": "t1-ring-pair-v1",
+                                          "founder": {
+                                            "format": "frankenbolt-whole-v1",
+                                            "founder": "curious-t1.json",
+                                            "afferent_gain": 0.16,
+                                            "feedback_gain": 0.07,
+                                            "expression_gain": 0.85
+                                          },
+                                          "part": "bit_ring_b4_s2",
+                                          "axes": [
+                                            "vx",
+                                            "vy"
+                                          ],
+                                          "slices": 6,
+                                          "write_scale": 0.05,
+                                          "read_scale": 1.0
+                                        },
+                                        "polarity": {
+                                          "tau_s": 1.0,
+                                          "threshold": 0.1,
+                                          "signal": "neighbour_minus_local"
+                                        }
+                                      },
+                                      "material": {
+                                        "low": 0.04,
+                                        "high": 0.18,
+                                        "fatigue_s": 2.0,
+                                        "recovery_s": 30.0,
+                                        "stiffen": 0.5
+                                      }
+                                    },
+                                    "follow_s": 0.65
+                                  },
+                                  "fatigue_rate": 1.5
+                                },
+                                "material": {
+                                  "radius": 0.18,
+                                  "dilation": 0.12,
+                                  "delay_s": 0.32,
+                                  "extension_s": 0.52,
+                                  "width_s": 0.22,
+                                  "adaptation_s": 2.4,
+                                  "restoring": 2.4
+                                }
+                              },
+                              "junction": {
+                                "order": 2,
+                                "tau": 0.21,
+                                "fast": 0.35,
+                                "slow": 3.0,
+                                "rate": 0.35,
+                                "compliance": 1.6,
+                                "normals": [
+                                  1,
+                                  -1
+                                ]
+                              }
+                            },
+                            "caps": {
+                              "fraction": 0.25,
+                              "diffusion": 0.8,
+                              "learning": 0.4,
+                              "regularizer": 0.002,
+                              "reach": 1.0,
+                              "base_hz": 1.0,
+                              "detune_hz": 0.33,
+                              "depth": 0.8
+                            }
+                          },
+                          "timing": {
+                            "rate": 0.42,
+                            "floor": 1e-05,
+                            "depth": 0.95,
+                            "limit": 3.14
+                          }
+                        },
+                        "resonance": {
+                          "depart": 0.35,
+                          "return_at": 0.85,
+                          "bandwidth": 0.65,
+                          "prior": 3.0,
+                          "capacity": 512,
+                          "minimum": 1e-14
+                        }
+                      },
+                      "receptors": {
+                        "elastic": 0.32,
+                        "plastic": 0.16,
+                        "baseline": 0.06,
+                        "retention": 0.97,
+                        "support": 10,
+                        "evidence": 1.5,
+                        "release": 0.25,
+                        "coupling": 0.65,
+                        "spaces": [
+                          "body",
+                          "local",
+                          "inside",
+                          "mixed",
+                          "relation"
+                        ],
+                        "jobs": [
+                          "motion",
+                          "credit"
+                        ]
+                      }
+                    },
+                    "atlas": {
+                      "inputs": 16,
+                      "seed": 5963,
+                      "depth": 2,
+                      "signal": 0.8,
+                      "rate": 0.12,
+                      "maps": [
+                        "plane",
+                        "circle",
+                        "product"
+                      ]
+                    }
+                  }
+                },
+                "thump": {
+                  "field": "tapear-hard",
+                  "points": 16,
+                  "seed": 716,
+                  "tail": 1.4,
+                  "retention": 0.96,
+                  "support": 8,
+                  "dominance": 0.8,
+                  "width": 4.0,
+                  "coupling": 1.0,
+                  "contact": [
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              },
+              "delay": {
+                "depth": 64,
+                "prior": 2,
+                "coupling": 0.45,
+                "threshold": 0.1,
+                "ports": [
+                  [
+                    "light",
+                    [
+                      6
+                    ]
+                  ],
+                  [
+                    "accelerometer",
+                    [
+                      0.2,
+                      0.2,
+                      0.2
+                    ]
+                  ],
+                  [
+                    "velocity",
+                    [
+                      0.05,
+                      0.05
+                    ]
+                  ],
+                  [
+                    "applied_roll",
+                    [
+                      0.03,
+                      0.03
+                    ]
+                  ],
+                  [
+                    "gyroscope",
+                    [
+                      180,
+                      180,
+                      180
+                    ]
+                  ],
+                  [
+                    "ir",
+                    [
+                      255,
+                      255,
+                      255,
+                      255
+                    ]
+                  ],
+                  [
+                    "speed",
+                    [
+                      0.05
+                    ]
+                  ]
+                ]
+              }
+            },
+            "recall": {
+              "ends": [
+                4,
+                16,
+                64
+              ],
+              "retention": 0.98,
+              "inverseTemp": 4,
+              "history": 64,
+              "budget": 8,
+              "consolidation": 0.5
+            },
+            "muscle": {
+              "rate": 0.16,
+              "spread": 0.12,
+              "gain": 1.6
+            }
+          },
+          "archive": {
+            "blocks": 128,
+            "context": 3
+          }
+        },
+        "inquiry": {
+          "side": 41,
+          "spacing": 0.016,
+          "directions": 12,
+          "calibration": 0.055,
+          "units": [
+            6.0,
+            0.2
+          ],
+          "adaptation": 0.22,
+          "spread": 0.14,
+          "persistence": 0.62,
+          "resistance": 32.0,
+          "exploration": 2.8,
+          "attraction": 2.0,
+          "decay": 0.96
+        }
+      },
+      "alignment": {
+        "exposure": 0.04,
+        "contrast": 0.18,
+        "tau": 0.21,
+        "noise": 0.012,
+        "variation": 0.035,
+        "margin": 4.0,
+        "contact": 0.004,
+        "force": 0.015,
+        "repeats": 2,
+        "radius": 0.048,
+        "pull": 0.7,
+        "horizon": 512,
+        "sleepWeight": 4.0
+      }
+    },
+    "recoil": {
+      "retention": 0.72,
+      "spread": 0.14,
+      "strength": 20.0,
+      "quiet": true
+    },
+    "field": {}
+  },
+  "release": {
+    "halfSpeed": 0.5,
+    "fraction": 0.9
+  }
+}
