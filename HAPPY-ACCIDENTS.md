@@ -27,3 +27,13 @@ swung 42° in a tenth of a second while the twin held steady. Sibling 1836
 barely reacted to either push. Try `python -m pandora.brownian_peaks brownian-large`.
 All pushes were simulated velocity signals. Would swapping their order
 change which siblings trade places?
+
+## 03 · Losing one cell hurt more than losing 24
+
+[17 December 2026 · HighLife ring](log/2026-12-17/2300-brownian-ring.md)
+
+Erase the last word of a three-word ring and it comes back with its
+neighbours swapped. Leave 23 of its 24 cells in place and the whole
+board no longer spells any aligned message at ticks 96 or 192.
+Every choice of the missing cell did this in the one ring tested.
+Try `python brownian-ring/check.py` for the first broken message.
