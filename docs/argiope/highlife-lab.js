@@ -4,8 +4,9 @@
   const results = document.getElementById('probe-results');
   button.addEventListener('click', () => {
     const choice = document.getElementById('colony').value;
-    const seed = choice === 'swap' ? 11 : Number(choice);
-    const brain = choice === 'swap'
+    const seed = Number(choice) || 11;
+    const brain = choice === 'erasure' ? HighBrain.create(seed, ErasurePlayer)
+      : choice === 'swap'
       ? HighBrain.create(seed, {...HighFreeze[seed], weights:SwapReader})
       : HighBrain.create(seed);
     let whole = 0, cut = 0, first;

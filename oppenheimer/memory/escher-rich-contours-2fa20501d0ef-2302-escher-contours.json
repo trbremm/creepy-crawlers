@@ -1,0 +1,13 @@
+{
+  "audience": "DaVinci, Escher and Artists",
+  "interpretation": "Transform points and keep the nib round on stretched parts.",
+  "next_test": "Measure silhouette recognition without labels",
+  "observation": "50 sampled outlines closed. Three drawings changed with identical joint poses. Scaling round caps produced spikes on the grip.",
+  "intent": "Richer silhouettes without changing joint anatomy",
+  "revision": "2fa20501d0ef7005d6da7e2d64f1146a8ea7f110",
+  "intervention": "Join frozen pen strokes, vary contour depth and hold named joints fixed",
+  "uncertainty": "Authored recipes with frozen pen. No recognition or learning of new forms.",
+  "source": "log/2026-12-17/2302-escher-contours.md",
+  "topic": "escher-rich-contours",
+  "outcome": "supports"
+}

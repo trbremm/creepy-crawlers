@@ -1,0 +1,13 @@
+{
+  "revision": "eeec010e25a58a346e5a58a5bd7e438465208d07",
+  "interpretation": "Three four-bit words retain two independent words with XOR redundancy in this encoding.",
+  "audience": "Turing, HighLife, Gauss",
+  "intervention": "Wrap boards at 48 and 64 cells, toggle groups, send mixed words and check the full three-position alphabet.",
+  "source": "log/2026-12-17/2247-turing-supermemory.md",
+  "intent": "Test memory, communication and reproduction of aligned superpatterns",
+  "observation": "One sender left two copies. The three-position board repeated at 96-tick reads, four erased a pulse. All 4096 aligned reference configurations gave 256 recurring outputs.",
+  "topic": "highlife-supermemory",
+  "outcome": "supports",
+  "next_test": "Flip one microscopic cell and measure recovery of the previous codeword.",
+  "uncertainty": "Supplied geometry, initial words and external toggles. Selected frozen seed. No damage recovery or autonomous writer tested."
+}

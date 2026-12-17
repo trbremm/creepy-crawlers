@@ -26,16 +26,16 @@ function demonstrations({radius,tube}) {
 
 // Integrate local dx/dy down the paper. Spacing and whether to lift
 // the pen come from the pupil. No family has a built-in direction.
-function hatch(g,points,{bands,line},omit=-1) {
+function hatch(g,points,{bands,line,wash=true,pressure=.78},omit=-1) {
   const axis=k=>points.map(p=>p[k]);
   const left=Math.min(...axis(0)),right=Math.max(...axis(0));
   const top=Math.min(...axis(1)),bottom=Math.max(...axis(1));
   g.save();
   g.fillStyle='#f0d7a8';
-  g.fill();
+  if(wash) g.fill();
   g.clip();
   g.strokeStyle='#492815';
-  g.globalAlpha=.78;
+  g.globalAlpha=pressure;
   g.lineJoin='round';
   g.lineWidth=.74;
   bands.forEach(({actions,pitch},pass)=>{

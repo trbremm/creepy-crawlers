@@ -1,0 +1,53 @@
+{
+  "title": "When does a tired bug rest?",
+  "question": "Can a trained comparison keep the bug resting until it recovers?",
+  "mechanism": "A frozen comparator receives fatigue and a reference in both orders. Their difference changes a stored level. The level moves the reference from 0.75 towards 0.15 as rest begins. Each comparison starts fresh. The stored level begins at zero.",
+  "try": "Open the meadow. Replay the same day with trained feedback and then with the hand latch.",
+  "observe": "Both boards matched the old rest decisions. Cutting the rest signal roughly quadrupled exhaustion.",
+  "prediction": "Fatigue halfway between the two limits should mean different things before and after a rest begins.",
+  "control": "With the signal cut, points rose on one board and fell on the other. The clearest effect was the time spent exhausted.",
+  "procedure": "Run python -m erasure.fatigue.confirm hand and repeat with dial. Run python -m unittest erasure.fatigue.test_default for the restart and boundary checks.",
+  "limits": "Eight fresh starts per board at each of four densities, including ticks after death. The reference levels, initial state and gain are supplied. Differences smaller than float32 precision can disappear.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "a35af6fd513619debf10a0e5619893291ee8024f",
+  "sources": [
+    "log/2026-12-17/2258-erasure-fatigue-latch-without-hidden-reset.md",
+    "decide/choose.py",
+    "erasure/fatigue/confirm.py",
+    "erasure/fatigue/confirm-hand.json",
+    "erasure/fatigue/confirm-dial.json",
+    "erasure/fatigue/confirmed-isolated.json",
+    "erasure/fatigue/test_default.py"
+  ],
+  "related": [
+    "2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live",
+    "2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers"
+  ],
+  "parts": [
+    "Fatigue",
+    "Mirrored comparator",
+    "Rest memory"
+  ],
+  "claims": [
+    [
+      "Held samples",
+      "76,800 of 76,800 matched",
+      "Both boards, half to triple density"
+    ],
+    [
+      "Hand board",
+      "6.38 to 27.28 seconds exhausted",
+      "Cut the signal"
+    ],
+    [
+      "Dial board",
+      "6.20 to 26.62 seconds exhausted",
+      "Same cut"
+    ]
+  ]
+}

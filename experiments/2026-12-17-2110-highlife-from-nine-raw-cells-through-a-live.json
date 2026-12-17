@@ -1,12 +1,12 @@
 {
   "title": "HighLife from nine cells",
   "question": "Can a brain play HighLife without being told the count?",
-  "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nThe school supplied examples and the idea of trying sensor swaps. The playground uses colony 11 with the reader trained on 384 labels and 126 inferred labels. The other lab choices used all 512 labels. On the board each decision runs the frozen brain again.",
+  "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nProject Erasure gave a teacher 384 examples. It learned to weigh the outer cells together and read the centre separately. That supplied 126 more examples. The board runs colony 11 on raw cells. You can compare the older swap teacher and fully labelled colonies below.",
   "try": "Press Step, then Reset. Tap a living cell to remove it and step again. For two copies, choose the replicator and step twelve times. Use arrow keys on the board to move the ring and Space to flip a cell.",
   "observe": "Watch a ring of six wake the empty centre. Then try the replicator and see one shape become two.",
   "prediction": "Six neighbours should bring the empty centre to life. Five should leave it empty.",
   "control": "Run the lab with the links between groups cut. The same reader now sees different pulses.",
-  "procedure": "Run python -m playground.highlife.train, python -m playground.highlife.swaps and python -m playground.highlife.check --swaps. Omit --swaps for the fully labelled comparison.",
+  "procedure": "Run python -m erasure.freeze and python -m playground.highlife.check --erasure. Compare the earlier training with --swaps. Omit both flags to check fully labelled colonies.",
   "limits": "Training happens offline. The board keeps its cells between turns. Each brain starts fresh for each decision.",
   "status": "demonstration",
   "version": 1,
@@ -18,7 +18,7 @@
     "speed": 3,
     "instant": 6
   },
-  "source_revision": "7169d72ca5fabad8332baedae3981362202872dc",
+  "source_revision": "af2ccc95bd49d633691e12510ce372463862b797",
   "sources": [
     "log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md",
     "playground/highlife/brain.js",
@@ -30,10 +30,17 @@
     "playground/highlife/swaps.py",
     "playground/highlife/swap-evidence.json",
     "playground/highlife/reader.js",
-    "playground/highlife/frozen.js"
+    "playground/highlife/frozen.js",
+    "erasure/projection.py",
+    "erasure/examples.json",
+    "erasure/freeze.py",
+    "erasure/player.js",
+    "erasure/evidence.json",
+    "playground/highlife/readout.py"
   ],
   "related": [
-    "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade"
+    "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade",
+    "2026-12-17-2232-project-erasure-highlife-without-a-handwritten"
   ],
   "parts": [
     "Nine sensors",

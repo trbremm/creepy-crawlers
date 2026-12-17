@@ -3,7 +3,7 @@
 window.makeLampFlight = function () {
   const {Fly,Brain,DT,heading,mv,ommatidia,makeSensor,makeCadence,makePilot}=window.RhythmFlight;
   const lamps = [[.115,.167,.2],[.115,-.167,.2]];
-  const s = {lamps, mode:'A', gap:65, speed:.35, forget:false};
+  const s = {lamps, mode:'A', gap:65, speed:.35, forget:false, hunger:1};
   let sensor, pilot, board, command, parity, next, active, cadence, lit;
   function launch() {
     s.fly = new Fly([-.105,0,.2],0);
@@ -50,7 +50,7 @@ window.makeLampFlight = function () {
     const [frame]=heading(f.R);
     s.cue=sensor(ring,2*DT);
     s.strength=Math.hypot(...s.cue);
-    const [forward,left,climb]=pilot({cue:s.cue,hunger:1,height:f.p[2],
+    const [forward,left,climb]=pilot({cue:s.cue,hunger:s.hunger,height:f.p[2],
       flow:mv(frame,f.v).slice(0,2),dt:2*DT});
     board.eh=[forward,left];
     board.ev=[0,climb];

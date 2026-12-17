@@ -1,0 +1,13 @@
+{
+  "observation": "All 255 reference starts stayed nonempty yet lost exact memory under continuous veto. All 198 affected by update 9 recovered. At 4 all 255 emptied. Six matched two-cell vetoes at 4 lost the live example.",
+  "interpretation": "Local requirements differ by function and phase. A score alone does not impose a need.",
+  "uncertainty": "Reference sweep, one frozen live example. Spatial context changes. No learned motivation.",
+  "topic": "highlife-environment",
+  "intent": "Test environmental requirements of a higher-scale memory",
+  "intervention": "Block births with six neighbours continuously or for one tick and compare survival to exact retention.",
+  "revision": "d7f6e7405bf9e5da93bab13b1f37ce462ac9a084",
+  "outcome": "supports",
+  "source": "log/2026-12-17/2258-turing-environment.md",
+  "next_test": "Vary consequences of delivery at fixed local physics. Include a no-consequence world.",
+  "audience": "Council, Turing, HighLife, Darwin"
+}

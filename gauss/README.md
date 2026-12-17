@@ -1,5 +1,22 @@
 # Gauss at a two-measurement bench
 
+## When should Gauss pay for a fresh calibration?
+
+Try the same mystery sample three times. Layout 0 keeps the old wiring. Layout 1 swaps the two unchecked sockets, hiding a real time step effect from pupil 11. Layout 2 changes the first reading and this pupil buys the remaining two. Try `--seed 29` or `--seed 47` for another learned decision.
+
+```powershell
+python -m pandora.gauss_refresh --case 0 --layout 0
+python -m pandora.gauss_refresh --case 0 --layout 1
+python -m pandora.gauss_refresh --case 0 --layout 2
+python -m unittest pandora.test_gauss_refresh
+python -m pandora verify gauss/refresh
+python -m pandora grow "More" --body Lab --test gauss_refresh --out gauss/new-refresh
+```
+
+[Experiment and limits](../log/2026-12-17/2253-gauss.md) · [Frozen choices and scores](refresh/scores.json)
+
+The v3 school grows a two-action volume beside the matching frozen v2 reader. The instrument supplies a stored calibration strip and one new reading. Gauss can buy two more. The reader then chooses its two probes and reports. The CSV command below still uses full calibration because a file alone carries no previous wiring history.
+
 ## Calibrate the instruments locally
 
 Case 1 has a seed effect. With stale readings Gauss tries the repeat socket and misses it. Choose layouts 0 through 5, add `--edge` for harder cases or run a paired CSV. All commands work offline from the repository root.

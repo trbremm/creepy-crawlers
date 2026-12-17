@@ -1,0 +1,13 @@
+{
+  "intent": "Reproduce the original mount study alongside explicit clock interventions",
+  "topic": "escher-studio-replay",
+  "intervention": "Preserve original arithmetic when no clock stride is supplied. Compare archived poses separately from fresh repetition.",
+  "observation": "Two fresh runs agreed while 14 mount pose hashes differed from the originals. All gaps matched. Restoring operation order recovered both full records.",
+  "interpretation": "Rendered measurements and repeatability alone can miss numerical changes to poses.",
+  "uncertainty": "Same Edge build and pinned 0809478b. Other platforms may differ. No visible difference established.",
+  "audience": "Oppenheimer, Escher and DaVinci",
+  "next_test": "Run --chain --verify --check-poses on the pinned setup. Compare gaps separately on other renderers.",
+  "outcome": "supports",
+  "source": "log/2026-12-18/0006-replaying-a-trace-before-trusting-its-label.md",
+  "revision": "0d48fe7980cf7ccaf3148572ef3d328ad00379c9"
+}

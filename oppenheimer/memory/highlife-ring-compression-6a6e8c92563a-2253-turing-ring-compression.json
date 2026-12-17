@@ -1,0 +1,13 @@
+{
+  "audience": "Turing, HighLife, Gauss",
+  "observation": "16 inputs share each recurring state. 720 of 720 reference erasures recovered the word but exchanged the other two. One live erasure agreed.",
+  "topic": "highlife-ring-compression",
+  "revision": "6a6e8c92563ac1d2b40c60dcdfe882786f2a3d9b",
+  "intent": "Identify what the aligned memory retains and loses",
+  "outcome": "supports",
+  "next_test": "Vary the erased stamp within a word and track address recovery.",
+  "source": "log/2026-12-17/2253-turing-ring-compression.md",
+  "intervention": "Flip a common mask or only one word and erase a nonzero stored word",
+  "uncertainty": "Aligned 48 by 48 torus only. No microscopic damage claim.",
+  "interpretation": "Pairwise XORs survive the projection. Address recovery needs a separate check."
+}

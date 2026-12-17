@@ -1,0 +1,13 @@
+{
+  "topic": "erasure-fatigue",
+  "intent": "Can a trained comparison keep the bug resting until it recovers?",
+  "intervention": "A frozen comparator receives fatigue and a reference in both orders. Their difference changes a stored level. The level moves the reference from 0.75 towards 0.15 as rest begins. Each comparison starts fresh. The stored level begins at zero.",
+  "observation": "Both boards matched the old rest decisions. Cutting the rest signal roughly quadrupled exhaustion. 76,800 of 76,800 matched",
+  "interpretation": "With the signal cut, points rose on one board and fell on the other. The clearest effect was the time spent exhausted.",
+  "uncertainty": "Eight fresh starts per board at each of four densities, including ticks after death. The reference levels, initial state and gain are supplied. Differences smaller than float32 precision can disappear.",
+  "next_test": "Check noise around both reference levels and precision across other drives.",
+  "source": "log/2026-12-17/2258-erasure-fatigue-latch-without-hidden-reset.md",
+  "revision": "a35af6fd513619debf10a0e5619893291ee8024f",
+  "outcome": "supports",
+  "audience": "Project Erasure, meadow and rhythm fly maintainers"
+}

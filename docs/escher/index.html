@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escher’s living drawing · Creepy crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+[hidden]{display:none!important}
+#request{width:100%;font:16px/1.35 Georgia;box-sizing:border-box;padding:.6em;border:1px solid #aa8557;border-radius:6px;background:#fff3d6;color:inherit}
+#response{display:block;overflow-wrap:anywhere;font-size:15px}
+#phrases{display:grid;gap:6px}
+#phrases .cc-btn{white-space:normal;text-align:left}
+#waterControls{display:grid;gap:8px}
+#subject,#release,#medium{font:inherit;color:inherit;background:#f9edce;border:1px solid #aa8557;border-radius:6px;padding:.3em .6em}
+#gene{width:100%;max-width:100%;box-sizing:border-box;font:13px monospace}
+#paper{touch-action:none;cursor:crosshair}
+.cc-row input{min-width:80px;flex:1}
+.cc-row label{min-width:102px}
+#reading{font:italic 16px Georgia;min-height:1.6em}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+<p class="cc-kicker">Drawing school · Escher and DaVinci</p>
+<h1 class="cc-title">Where does the shadow go?</h1>
+<p class="cc-lede">Ask Escher to draw a scene. Drag the glass or the ripples across the ink. Watch what happens to a line as it passes through.</p>
+<div class="cc-toy">
+<div class="cc-stage"><canvas id="paper" width="1200" height="780" aria-label="Jointed creature drawn in ink. Drag to move the light or use the Sun slider."></canvas></div>
+<div class="cc-side">
+<form id="say">
+<label><input id="learned" type="checkbox"> Try the reader trained on examples</label>
+<div id="earHint" hidden>
+<label>Longest phrase <select id="earWidth"><option value="2">Two words</option><option value="3">Three words</option></select></label>
+<button class="cc-btn" id="earChallenge" type="button">Try opposite sides</button>
+<small>Try “Could you sketch a fish beneath glass?” Check the guess before drawing. The reader can miss words like “not”. Detailed sketches use the regular reader.</small></div>
+<label for="request"><b>Tell Escher what to draw</b></label>
+<textarea id="request" rows="4" maxlength="1200" spellcheck="false">Draw a moon moth under glass with light from the upper left.</textarea>
+<button type="submit" class="cc-btn" id="drawRequest">Draw</button>
+<button type="button" class="cc-btn" id="applyEar" hidden>Draw this guess</button> <a class="cc-btn" id="saveInk" download="drawing.png">Save PNG</a>
+<output id="response" role="status"></output>
+<small>For detailed sketches, try a tentacle, stem, leaf, feather, ribbon or simple shape. Give it a colour, a curve and counted marks. Start another sentence to add a shape.</small>
+<details><summary>Try a sentence</summary>
+<p>Choose one to put it in the box. Press Draw to apply it. With two ripples, reverse one and slide the source gap down to zero.</p>
+<div id="phrases"></div>
+<p>The sketch tool uses handwritten English and geometry rules. Try dots, stripes, leaves, spikes or suckers along the left, right or both sides. Counts apply per side. Use “at the tip” to attach a flower. Place shapes on the left, in the middle or on the right.</p>
+<p>For the four jointed drawings, Chomsky reads a small English grammar. Try combining a subject, glass, silver or water, and a light direction. Join actions with “and”.</p>
+</details></form>
+<div class="cc-controls">
+<div class="cc-row"><label for="subject">Drawing</label>
+<select id="subject"><option value="insect">Winged creature</option><option value="moth">Moon moth</option><option value="fish">Jointed fish</option><option value="barbell">Barbell</option></select></div>
+<div class="cc-row"><label for="medium">Material</label>
+<select id="medium"><option value="paper">Bare paper</option><option value="glass">Glass</option><option value="silver">Polished silver</option><option value="water">Two ripples</option></select></div>
+<div class="cc-row" id="sizeRow" hidden><label for="size">Size</label><input id="size" type="range" min="70" max="245" value="157"></div>
+<div id="waterControls" hidden>
+<div class="cc-row"><label for="separation">Source gap</label><input type="range" id="separation" min="0" max="460" value="210"></div>
+<label><input type="checkbox" id="reverse"> Reverse the second ripple</label>
+<button type="button" class="cc-btn" id="cancel">Cancel waves</button></div>
+<label id="plainRow" hidden><input type="checkbox" id="plain"> Show bending alone</label>
+<div class="cc-row" id="curveRow"><label for="curve">Wing scallops</label><input id="curve" type="range" min="0" max="1" step=".01" value=".65"></div>
+<div class="cc-row" id="releaseRow" hidden><label for="release">Release</label>
+<select id="release"><option value="">Neither weight</option><option value="left">Left weight</option><option value="right">Right weight</option></select></div>
+<div class="cc-row" id="travelRow" hidden><label for="travel">Turn the rod</label><input id="travel" type="range" min="0" max="1.5" step=".01" value="0"></div>
+<div class="cc-row"><button type="button" class="cc-btn" id="pause">Pause</button>
+<button type="button" class="cc-btn" id="pair">Add a friend</button>
+<button type="button" class="cc-btn" id="crowd" hidden>Nudge together</button></div>
+<div class="cc-row"><label for="sun">Sun</label><input id="sun" type="range" min="0" max="360" value="225"></div>
+<div class="cc-row"><label for="mount">Wing joint</label><input id="mount" type="range" min="1" max="6" value="1"><output id="joint">1</output></div>
+<div class="cc-row"><label for="bend">Spine bend</label><input id="bend" type="range" min="-4" max="4" value="0" step=".1"></div>
+<div class="cc-row"><label for="depth">Friend’s depth</label><input id="depth" type="range" min="0" max="15" value="8" disabled></div>
+<label><input type="checkbox" id="bones"> Show the joints</label>
+<div id="reading"></div>
+</div>
+<p id="hint">Pause, bend the spine and slide the wings toward the tail. Each wing travels with its joint. The light stays where you left it.</p>
+<p>Add a friend, then push it into the distance. The drawing measures the gap between the two silhouettes. On the next frame Escher can shift them apart or draw them closer.</p>
+<details class="cc-more-text" id="editor" hidden><summary>Edit the drawing DNA</summary>
+<p>Try a form such as <code>gill</code>, <code>scute</code>, <code>fork</code>, <code>grip</code> or <code>sleeve</code>. Change a part’s material from <code>solid</code> to <code>thin</code>. Apply the change and watch the same joint move with a lighter texture. Edits stay on this page until you reload.</p>
+<textarea id="gene" rows="10" spellcheck="false" aria-label="Drawing DNA as JSON"></textarea>
+<button id="apply" type="button" class="cc-btn">Apply DNA</button>
+<output id="message" role="status"></output></details>
+<details class="cc-more-text"><summary>Who draws what?</summary>
+<p>DaVinci supplied the spine. Mendel’s drawing instructions name each joint. A written motion cycle turns the joints. The barbell replays a turn from the start. A released weight carries on along the tangent. Escher uses practised pen strokes and three small trained networks for light, ink and spacing. The paper, colours and part shapes come from the drawing kit and the creature design.</p>
+<p>The glass and silver sample the drawing beneath them. Their optics are hand-built. A trained volume combines the two ripple signals. Drag on bare paper to move the sun.</p><p>He reads a surface direction supplied by the outline. He has yet to find a light source in a photograph. The drawing loop runs on this device.</p></details>
+</div></div></main>
+<script src="../style/pyro.js"></script>
+<script src="pupil.js"></script>
+<script src="engine.js"></script>
+<script src="rigs.js"></script>
+<script src="marks.js"></script>
+<script src="contours.js"></script>
+<script src="wave.js"></script>
+<script src="material.js"></script>
+<script src="language.js"></script>
+<script src="description.js"></script>
+<script src="play.js"></script>
+<script src="requests.js"></script>
+<script src="ear-pupil.js"></script>
+<script src="ear-triples.js"></script>
+<script src="ears.js"></script>
+<script src="../style/pin.js" data-pin=".cc-stage"></script>
+</body></html>

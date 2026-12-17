@@ -5,25 +5,13 @@ import json
 from pathlib import Path
 import subprocess
 import numpy as np
+from .readout import fit
 
 HERE = Path(__file__).parent
 PATCHES = (np.arange(512)[:, None] >> np.arange(9)) & 1
 # Teacher only. The runtime has no access to the labels.
 n = PATCHES.sum(axis=1) - PATCHES[:, 4]
 Y = 2*np.where(PATCHES[:, 4], (n == 2) | (n == 3), (n == 3) | (n == 6))-1
-
-
-def fit(x, y):
-    """Ridge-preconditioned corrections to examples inside a unit margin."""
-    p = np.linalg.solve(x.T @ x + 1e-8*np.eye(x.shape[1]), x.T)
-    w = p @ y
-    first = int((x @ w * y <= 0).sum())
-    for iteration in range(5000):
-        margin = x @ w * y
-        if margin.min() > .5:
-            return w, first, iteration
-        w += p @ (y*np.maximum(0, 1-margin))
-    raise RuntimeError("Insufficient margin")
 
 
 def train():
