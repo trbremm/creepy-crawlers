@@ -686,6 +686,23 @@ The agent must load [AGENTS.md](../AGENTS.md) and the selected guide. Review the
 
 ## Maintain and verify
 
+Run local storage maintenance from the checkout you want to shrink.
+Preview with `python -m pandora maintenance --dry-run`, then run
+`python -m pandora maintenance`. Doctor only points to the preview.
+There is no background job. On a volume without NTFS compression only
+the preview is supported.
+
+Pandora uses Windows compact.exe on individual tracked JSON and JSONL
+files of at least 1 MiB under results directories. It skips changed,
+untracked, linked, absent and already compressed files and paths containing
+“genome”. It leaves Git history, other worktrees and the data format alone.
+The same readers still open the same paths. Each compressed file must
+read back with the original SHA-256. A failure stops the pass with a
+nonzero exit. Earlier verified files remain compressed. The report
+estimates bytes saved from Windows file sizes, excluding filesystem overhead.
+To reverse compression for a file use `compact.exe /U "path/to/file.json"`.
+New checkouts need their own maintenance pass.
+
 ~~~sh
 python -B -S -m unittest -v pandora.test_pandora pandora.test_migration
 python -m pandora doctor --release

@@ -136,6 +136,8 @@ def parser(commands=None):
     it = sub.add_parser("it", help="inspect this runtime and its compute capabilities")
     it.add_argument("--probe", action="store_true", help="test small calculations in child processes")
     it.add_argument("--json", action="store_true")
+    maintenance = sub.add_parser("maintenance", help="compress large clean result files in this checkout on NTFS")
+    maintenance.add_argument("--dry-run", action="store_true", help="inventory candidates without compressing")
     check = sub.add_parser("doctor", help="check this checkout and optional dependencies")
     check.add_argument("--release", action="store_true", help="check catalog against local Git HEAD")
     ls = sub.add_parser("list", help="search paths, modules and workflows")
@@ -208,6 +210,15 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "maintenance":
+        from .maintenance import maintain
+        try:
+            report = maintain(dry_run=opts.dry_run)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print(json.dumps(report, indent=2))
+        return int(bool(report["errors"]) or (not opts.dry_run and report["backend"] == "unavailable"))
     if opts.action == "ship":
         from .ship import command
         try:
