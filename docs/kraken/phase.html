@@ -80,6 +80,16 @@
 <p>Compare the second touch with and without the first, subtracting the appropriate background each time. The ten updates must match within the chosen tolerance at this gap and all longer tested gaps, every 20 ms through 540 ms. A point above 540 means the test ran out of time.</p>
 <p>The usual tolerance scales with that moment's solo response. The fixed tolerance uses the original mean solo response. Reset and carry change just the first tip's expectation or keep only that change after the first tap. These trials and the arm 4 controls start at 20 ms. Direct pulses replace the outgoing signals with recordings plus one test increment.</p>
 <p>These are replays from a single swimmer with the sensory background fixed. Moving arm 4 changes only its tip contact bit. Beat boundaries always follow the original recording.</p></details>
+</div></div></section><section id="river"><h2>Which arm started the ripple?</h2>
+<p>In a sensory replay, a touch on one neighbouring tip predicts a touch on arm 6 one tick later. Halfway through, the other tip takes over. The two neighbours send equally many signals.</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="sourcePlot" width="800" height="600" style="width:100%;height:auto;display:block" aria-label="Prediction difference during a reversal or prediction error after two routes merge"></canvas></div>
+<div class="cc-side"><div class="cc-controls">
+<div class="cc-row"><label for="riverMode">Learning</label><select class="cc-btn" id="riverMode"><option value="glands">With glands</option><option value="fixed">Fixed rate</option></select></div>
+<div class="cc-row"><label for="riverSite">Signals</label><select class="cc-btn" id="riverSite"><option value="-1">Distinct tips</option><option value="0">River upstream</option><option value="1">River downstream</option></select></div>
+</div><p id="riverReply" aria-live="polite"></p>
+<details><summary>What enters the brain?</summary><p>The first chart follows the two learned inputs to cell 7 in lobe 6. The difference is how much more contact it predicts after the first cue than after the other in a quiet probe. Each round includes both tips. The curve averages six layouts with each side taking a turn as the first cue.</p>
+<p>The other charts use recorded crossing counts from a separate lattice experiment. A crossing activates one tip and absence activates the other. We score prediction error before and after the routes change, then after more practice. Each chart averages three shuffled orders on one selected junction. The animal receives no source labels or scores. This is a recorded test with supplied timing.</p></details>
 </div></div></section></main>
 <script src="../style/pyro.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>
@@ -225,4 +235,37 @@ function drawTime(){
  el('timingText').textContent=v.filter(n=>n<=3).length+' of 160 starts recovered within 60 ms. '+(compare?'The pale line keeps the original contact timing. Try a fixed tolerance to see how much the changing solo response matters.':'Each start uses the same recorded background for its paired comparisons.');
 }
 el('viewTime').onchange=timeOptions;el('timeArm').onchange=el('tolerance').onchange=drawTime;timeOptions();
+</script><script src="river-data.js"></script>
+<script>
+const riverPen=Pyro.kit(el('sourcePlot').getContext('2d'));
+function drawRiver(){
+ const p=riverPen,m=el('riverMode').value,s=+el('riverSite').value;
+ const label=(v,x,y,size=25,bold=false)=>p.label(v,x,y,{size,bold});
+ p.ground(800,600);
+ label(s<0?'Which touch predicts the next?':'Two sources, one crossing',39,57,38,true);
+ label(el('riverMode').selectedOptions[0].text+'   /   '+el('riverSite').selectedOptions[0].text,40,107,27);
+ if(s<0){
+   const X=i=>98+i*28,Y=v=>320-v*151;
+   for(const v of [-1,0,1]){label(String(v),42,Y(v)+7);p.seg(90,Y(v),752,Y(v),{a:.35});}
+   p.seg(420,151,420,479,{a:.6,w:3});
+   label('First cue',131,210,24,true);label('Other cue',524,438,24,true);
+   const v=riverData.kraken[m].curve;
+   p.line(v.map((a,i)=>[X(i),Y(a)]),{w:4});
+   v.forEach((a,i)=>p.knot(X(i),Y(a),5,.92));
+   label('12 rounds',159,519);label('12 rounds',514,519);
+   label('The reliable side switches at the centre.',56,569,27);
+   el('riverReply').textContent='The prediction difference reached '+v[11].toFixed(2)+' before the switch. It changed sign after '+(1+v.slice(12).findIndex(a=>a<0))+' more rounds. Pooling the two learned inputs erased the difference.';
+ }else{
+   const a=riverData.switch[m][s];
+   a.forEach((v,i)=>{
+     const y=188+110*i;
+     label(['Before the change','Old learning after the change','After more practice'][i],45,y,26,true);
+     if(v>.0001)p.seg(45,y+35,45+1030*v,y+35,{w:16,a:.85});
+     label(v<.0001?'<0.0001':v.toFixed(3),625,y+43);
+   });
+   label('Mean squared error   /   lower is better',45,540,28);
+   el('riverReply').textContent=s?'Both sources now cross here almost every time. More practice helps, but a constant half guess scores 0.250.':'Here the two sources remain distinct even when the downstream routes merge.';
+ }
+}
+el('riverMode').onchange=el('riverSite').onchange=drawRiver;drawRiver();
 </script></body></html>
