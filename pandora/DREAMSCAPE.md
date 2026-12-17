@@ -19,6 +19,27 @@ screen sleep and stops at a round boundary on battery. Leave the lid open.
 One worker starts at most once a minute in timed runs. A round already
 running at the deadline can finish.
 
+## Yang's two-phase rest
+
+The regular roster now gives Yang one rest after each 180-sample room.
+No flag is needed. Look for **sleep cycle** on Yang's line in the input
+and memory check. **Deep** rehearses four evenly spaced moments from
+the current room after reserving the four largest motion prediction
+misses. **REM-like** then rehearses those four misses. These names
+describe replay order. The simulator schedules rest and Yang selects
+the experiences. He learns without rolling or advancing his sensor clock.
+
+The checkpoint carries the prediction weights and cycle count. Under
+Yang's latest audit, `cycle.deep` and `cycle.rem` show the selected ticks.
+Resuming a pre-cycle sensor run starts the counter at the next complete
+room. Archived planar runs keep the original behaviour. Growth and
+three-Lumen rosters have no Yang. No physical device is involved.
+
+Run `python -m unittest pandora.test_dreamscape_yang` for paired rooms
+with and without rehearsal. Moving farther can also reflect wind or
+slip. [The first comparison](../log/2026-12-18/0011-dreamscape-cycle.md)
+found mixed effects on stalls and prediction.
+
 ## Checking senses and memory
 
 Add `--lumen` to include Lumen in the regular rotation. Start a fresh folder

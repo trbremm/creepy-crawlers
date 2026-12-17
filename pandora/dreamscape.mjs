@@ -89,6 +89,21 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
       ...rollingMemory(board,before,memory,tick)};
     if(telemetry)audit.telemetry={...received,volts:sample.telemetry.voltage[0]};
     if(terrain)audit.terrain=world.metrics;
+    if(board.sleep){
+      const ids=brain.dream('cycle'), after=brain.save();
+      assert.equal(ids.length,board.sleep.budget);
+      assert.equal(new Set(ids).size,ids.length);
+      assert.equal(after.sleep.rests,memory.sleep.rests+1);
+      assert.equal(after.sleep.events.length,0);
+      assert.equal(after.sleep.ticks,tick);
+      const {even,odd}=after.aster;
+      assert.deepEqual(after,{...memory,sleep:after.sleep,aster:{...memory.aster,even,odd}});
+      const changed=even.some((row,i)=>row.some((v,j)=>v!==memory.aster.even[i][j]||
+        odd[i][j]!==memory.aster.odd[i][j]));
+      const split=Math.ceil(ids.length/2);
+      audit.cycle={deep:ids.slice(0,split),rem:ids.slice(split),rests:after.sleep.rests,changed};
+      memory=after;
+    }
     if(board.delay){
       const slept=rest(brain,memory);
       memory=slept.after;
@@ -152,6 +167,12 @@ export function round(grow,{boards,states,index,seed,legacy=false,terrain=false,
   if(telemetry)assert(terrain&&!legacy&&boards.lumen?.voice&&boards.lumen_peer?.voice);
   for(const [id,board] of Object.entries(boards)){
     if(index>0&&!states[id]?.memory)throw Error('missing rolling memory '+id);
+    if(board.sleep&&states[id]&&!Object.hasOwn(states[id].memory,'sleep')){
+      // Upgrade a pre-cycle room at a complete checkpoint without inventing past episodes.
+      const prior=states[id];
+      states={...states,[id]:{...prior,memory:{...prior.memory,
+        sleep:{events:[],ticks:prior.tick,rests:0}}}};
+    }
     const brain=grow(id,board,states[id]?.memory);
     if(!telemetry)keep(id,roll(brain,states[id],seed,index,legacy?null:board,terrain));
     else lives[id]=life(brain,states[id],id==='lumen_peer'?seed+17:seed,index,board,true,null,180,true);

@@ -30,8 +30,10 @@ def roster(growing=False, include_lumen=False, telemetry=False, together=False):
     check = mendel_step()
     if not check["regrow"]["same"] or not all(check["refused"].values()):
         raise ValueError("Kraken genome")
+    from mendel import dreamscape
     boards = {m.__name__.split(".")[-1]: m.grow(m.write()) for m in FAMILY} | {
-        "soft": aster.grow(aster.write(.4)), "firm": aster.grow(aster.write(6.4)), "yang": partners.yang(), "yin": partners.yin()}
+        "soft": aster.grow(aster.write(.4)), "firm": aster.grow(aster.write(6.4)),
+        "yang": dreamscape.grow_yang(dreamscape.yang_card()), "yin": partners.yin()}
 
     if include_lumen:
         from mendel import lumen
@@ -51,6 +53,8 @@ def worker_command(boards, probe=False):
     src = src.replace("    sense(sample,cut={}){", "    dream:core.dream,\n    sense(sample,cut={}){")
     for key in boards:
         name = {"lumen_third":"lumen", "lumen_peer":"lumen", "yin":"effort", "soft":"aster", "firm":"aster"}.get(key, key)
+        if key == "yang" and "sleep" in boards[key]:
+            name = "dreamscape_yang"
         src += f"import {{develop as {key}}} from './volumes/{name}.mjs';\n"
     cmd[2:2] = ["--allow-fs-read="+p for p in (
         "volumes", "docs", "walk/web", "water/web", "kraken", "autobrain/bodies",
@@ -75,6 +79,8 @@ for await(const line of createInterface({input:process.stdin})){
 
 
 def play(boards, states, index, seed, legacy=False, terrain=False):
+    if legacy and "yang" in boards:
+        boards = dict(boards, yang=partners.yang())
     cmd = worker_command(boards)
     if terrain and legacy:
         raise ValueError("Archived profile cannot use terrain")
@@ -139,6 +145,11 @@ def health_lines(stats):
             m = a["terrain"]
             notes.extend([f"slip {m['slipping']}/{m['steps']} substeps",
                           f"wall impacts {m['contacts']}", f"peak vertical change {m['peakVerticalG']:.6g} g"])
+        if "cycle" in a:
+            c = a["cycle"]
+            notes.extend([f"sleep cycle {c['rests']}", f"deep {len(c['deep'])} routine",
+                          f"REM-like {len(c['rem'])} surprising",
+                          f"prediction weights changed {c['changed']}"])
         if "rest" in a:
             rest = a["rest"]
             notes.extend([f"{len(rest['replayed'])} replayed",
