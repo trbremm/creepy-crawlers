@@ -232,6 +232,26 @@ class PriorityField:
         self.weights = {}
         self.tags = {}
         self.background = 0
+        self.medium = Relay(self.field, card['medium'], 1) if 'medium' in card else None
+
+    def deposit(self, site, channel):
+        """One release into the medium. Unabsorbed material washes out."""
+        route = self.medium.route
+
+        def mark(point, dose):
+            tag = self.tags.setdefault((point, self.background), [0., 0.])
+            tag[channel] += dose
+
+        mark(site, 1. if route == 'local' else .5)
+        if route in ('local', 'half'):
+            return
+        receivers = []
+        for k in range(6):
+            target = neighbour(site, k)
+            if target in self.field.tissue and self.medium.permits(site, k, target):
+                receivers.append(target)
+        for target in receivers:
+            mark(target, .5 / len(receivers))
 
     def sense(self, background):
         if type(background) is not int or background not in (0, 1):
@@ -256,6 +276,13 @@ class PriorityField:
             # continues downstream even when this site prefers the broadcast.
             local[site] = old if w[0] > w[1] else now
             competing[site] = (self.field.current(site, old), self.field.current(site, now))
+        if self.medium:
+            blocked = self.trace.base.pending[0]
+            for site, currents in competing.items():
+                # Only a freely selected silence with a viable alternative.
+                chosen = int(local[site] == now)
+                if site not in blocked and not currents[chosen] and currents[1-chosen]:
+                    self.deposit(site, chosen)
         events = self.trace.base.tick(local, local_bias=local)
         for site, output in events.items():
             if site in competing:
@@ -291,6 +318,8 @@ class PriorityField:
             raise ValueError('Invalid priority checkpoint')
         net = grow_priority(state['card'], trace.field.ports)
         net.trace, net.field = trace, trace.field
+        if net.medium:
+            net.medium.field = trace.field
         net.sense(state['background'])
         for name in ('weights', 'tags'):
             values = getattr(net, name)

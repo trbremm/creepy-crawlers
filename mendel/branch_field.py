@@ -50,10 +50,16 @@ def priority():
     return dict(format='branch-priority-v1', retention=0.75, decay=0.99)
 
 
+def medium(route='local'):
+    return dict(priority(), format='branch-medium-v1', medium=route)
+
+
 def grow_priority(card, ports):
     from volumes.branch_field import PriorityField
-    if (type(card) is not dict or set(card) != set(priority()) or
-            card['format'] != 'branch-priority-v1' or
+    spec = medium() if type(card) is dict and 'medium' in card else priority()
+    if (type(card) is not dict or set(card) != set(spec) or
+            card['format'] != spec['format'] or
+            card.get('medium', 'local') not in ('local', 'half', 'valve', 'flip', 'all') or
             any(type(card[k]) is not float or not 0 < card[k] < 1
                 for k in ('retention', 'decay'))):
         raise ValueError('Invalid priority genome')
