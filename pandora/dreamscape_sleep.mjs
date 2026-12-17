@@ -66,19 +66,21 @@ export function round(grow,q){
 // Matched positions and a single cut of the local deficit-to-tissue write.
 function yin(grow,{boards,prior,seed,index}){
   const board=boards.yin;
-  const make=()=>grow('yin',board,structuredClone(prior.memory));
+  // Disable just the write coefficient on a disposable board. Keep the
+  // shared effort module byte-identical for existing Yang checkpoints.
+  const make=(cut=false)=>grow('yin',cut?{...board,effort:0}:board,structuredClone(prior.memory));
   const result={};
   for(const place of ['wall','centre']){
     const start=structuredClone(prior);
     if(place==='centre')start.sample.position=[.15,.115];
     const packets=[],arms={};
     for(const noEffortWrite of [false,true]){
-      const brain=make(),commands=[];
+      const brain=make(noEffortWrite),commands=[];
       let deficit=0,dose=0;
       const r=roll({
         sense(p){
           if(!noEffortWrite)packets.push(structuredClone(p));
-          const intent=brain.sense(p,{noEffortWrite});
+          const intent=brain.sense(p);
           if(commands.length>0&&commands.length<=40)deficit+=intent.deficit;
           dose+=intent.dose;
           commands.push(cmd(intent));
@@ -90,8 +92,8 @@ function yin(grow,{boards,prior,seed,index}){
       arms[noEffortWrite?'cut':'intact']={commands,intoCorner,distance:r.stats.distance,
         stalled:r.stats.stalled,end:r.state.sample.position,deficit:deficit/40,dose};
     }
-    const replay=make();
-    const cut=packets.map(p=>cmd(replay.sense(p,{noEffortWrite:true})));
+    const replay=make(true);
+    const cut=packets.map(p=>cmd(replay.sense(p)));
     const liveChanges=changes(arms.intact.commands,arms.cut.commands);
     const replayChanges=changes(arms.intact.commands,cut);
     assert.deepEqual(arms.intact.commands[0],arms.cut.commands[0]);
