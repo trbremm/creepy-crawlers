@@ -20,16 +20,21 @@ function read(w, port) {
   return Math.abs(fine.reduce((s,x,i)=>s+x-endpoint(w,w.starts[i],other),0)/fine.length);
 }
 
-export function run({board, saved, worlds, teach=false, budget=2, cut={}, fixed=false, swap=false, layouts, stale=false}) {
+const standard={starts:[-2,0,2], n:4, scale:16, power:1};
+
+export function run(job) {
+  if (job.board.gene.format==='gauss-v3') return refresh(job);
+  const {board, saved, worlds, teach=false, budget=2, cut={}, fixed=false,
+         swap=false, layouts, stale=false, calibration}=job;
   if (teach && (stale || swap || fixed || Object.keys(cut).length || budget!==2)) throw Error('control in school');
   const pupil=develop(board,saved), rows=[];
   for (const w of worlds) {
     const wiring=layouts?.[rows.length] ?? (swap ? [2,1,0] : [0,1,2]);
     if (board.gene.format==='gauss-v2') {
       // Known specimen, sample SD 2, paired change 1, repeat 0.
-      const standard={starts:[-2,0,2], n:4, scale:16, power:1};
+
       const leads=stale ? [0,1,2] : wiring;
-      pupil.inspect([0,0,0,...leads.map(i=>read(standard,i))],cut);
+      pupil.inspect([0,0,0,...(calibration?.[rows.length] ?? leads.map(i=>read(standard,i)))],cut);
     }
     const path=[], readings=[], reports=[3,4,5,6];
     for (;;) {
@@ -50,4 +55,30 @@ export function run({board, saved, worlds, teach=false, budget=2, cut={}, fixed=
     }
   }
   return {state:pupil.save(),rows};
+}
+
+// The stored strip is a supplied physical record from the preceding setup.
+// Only its first reading and one fresh reading reach the two decision sites.
+function refresh({board, reader, saved, worlds, layouts, previous,
+                  teach=false, split=false, force=null, price}) {
+  if (teach && (split || force!==null)) throw Error('control during practice');
+  const gate=develop(board,saved), rows=[];
+  for (const [i,w] of worlds.entries()) {
+    const old=previous[i].map(p=>read(standard,p));
+    const wiring=layouts[i];
+    const current=read(standard,wiring[0]);
+    gate.inspect([old[0],current],{split});
+    const allowed=force===null ? [0,1] : [force];
+    const step=gate.choose(allowed,teach);
+    const buy=step.action;
+    const strip=buy ? [current,...wiring.slice(1).map(p=>read(standard,p))] : old;
+    const [report]=run({board:board.reader, saved:reader, worlds:[w],
+                        layouts:[wiring], calibration:[strip]}).rows;
+    const cost=price*(1+2*buy+report.path.length);
+    gate.finish(teach ? Number(report.report===w.target)-cost : 0,teach);
+    rows.push({buy, report:report.report, path:report.path,
+               ...(teach ? {} : {allowed, requested:buy, delivered:buy,
+                 field:step.field, loads:step.loads, readings:report.readings})});
+  }
+  return {state:gate.save(),rows};
 }

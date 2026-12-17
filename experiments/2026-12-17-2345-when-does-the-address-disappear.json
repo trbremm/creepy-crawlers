@@ -1,0 +1,60 @@
+{
+  "title": "When does the address disappear?",
+  "question": "If the missing word returns, can we tell which order the three words were in?",
+  "mechanism": "Three words sit on a ring of cells. Each word has four marks that can be on or off. The third word marks where the first two differ. We erase one nonempty word and watch the cells update. Different starts can turn into exactly the same picture.",
+  "try": "Imagine three possible orders. Look only at the board at tick 48. Now point to the position that was erased. Which uncertainty vanishes?",
+  "observe": "Count a history only if every start that yields this picture agrees on the original order.",
+  "prediction": "Every twelve ticks, more histories should become indistinguishable until the original order is uncertain in every case.",
+  "control": "Give the observer the erased value instead of its location. The value resolves 630 of 720 histories at tick 96. The location resolves all 720.",
+  "procedure": "Run python -m oppenheimer.address_timeline. The first number after each label counts certain answers. The last allows a best guess in each group.",
+  "limits": "The 720 histories use three aligned words on a 48 by 48 board, one whole-word erasure and a known clock. Removing a single cell can break the alignment. The observer never steers the board.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-17-2345-when-does-the-address-disappear",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-17/2345-when-does-the-address-disappear.md",
+    "oppenheimer/address_timeline.py",
+    "oppenheimer/highlife_address.py",
+    "playground/highlife/compare-players.cjs"
+  ],
+  "related": [
+    "reading-the-swap"
+  ],
+  "parts": [
+    "HighLife",
+    "Turing",
+    "Chomsky",
+    "Oppenheimer"
+  ],
+  "claims": [
+    [
+      "Tick 0",
+      "630 of 720 orders certain",
+      "Board alone"
+    ],
+    [
+      "Tick 12",
+      "546 of 720 orders certain",
+      "Board alone"
+    ],
+    [
+      "Tick 24",
+      "396 of 720 orders certain",
+      "Board alone"
+    ],
+    [
+      "Tick 36",
+      "168 of 720 orders certain",
+      "Board alone"
+    ],
+    [
+      "Tick 48",
+      "0 of 720 orders certain",
+      "Board alone"
+    ]
+  ]
+}

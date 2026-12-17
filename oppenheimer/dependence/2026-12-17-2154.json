@@ -9,5 +9,27 @@
     "other_help": "unknown",
     "runtime": "unknown",
     "result": "pending"
+  },
+  {
+    "member": "Oppenheimer",
+    "task": "local-art-investigator-v1",
+    "gate": "Log 2228-local-investigator, select from pilot measurements, confirm against cut, reproduce and reject invalid evidence",
+    "gpt": "used",
+    "gpt_turns": null,
+    "other_help": "none",
+    "runtime": "local",
+    "result": "pass",
+    "evidence": "log/2026-12-17/2228-local-investigator.md and studio-study.json"
+  },
+  {
+    "member": "Oppenheimer",
+    "task": "local-art-clock-v1",
+    "gate": "Log 2228 second decision. Require untied real selection, paired cut and sham, exact replay and control rejection.",
+    "gpt": "used",
+    "gpt_turns": null,
+    "other_help": "none",
+    "runtime": "local",
+    "result": "pass",
+    "evidence": "log/2026-12-17/2228-local-investigator.md and studio-clock.json"
   }
 ]

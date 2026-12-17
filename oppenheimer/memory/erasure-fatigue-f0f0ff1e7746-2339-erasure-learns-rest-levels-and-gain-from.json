@@ -1,0 +1,13 @@
+{
+  "topic": "erasure-fatigue",
+  "intent": "Can a bug learn when to stop and when to wake from examples?",
+  "intervention": "We showed the school what happened to an awake bug and a sleeping bug at the same fatigue. It fitted two boundaries and measured how much to amplify the comparator signal to switch the memory.",
+  "observation": "The fitted memory matched all 76,800 recorded states. Mean exhaustion rose from 6.795 to 31.205 seconds when we disconnected it.",
+  "interpretation": "Changing the teacher moved both boundaries. The previous gain left 17 of 256 nearby writes incomplete. The new gain completed all 256.",
+  "uncertainty": "One comparator copied human preferences. The starting state and feedback wiring are supplied. Of 180 training probes, 44 lacked a usable difference. Rounding can hide small changes.",
+  "next_test": "Refit with a different comparator and check unresolved writes.",
+  "source": "log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md",
+  "revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+  "outcome": "supports",
+  "audience": "Project Erasure and creature builders"
+}

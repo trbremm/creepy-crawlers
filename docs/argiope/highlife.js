@@ -3,7 +3,7 @@
   'use strict';
   const el = id => document.getElementById(id);
   const seed = Number(el('garden').dataset.seed);
-  const brain = HighBrain.create(seed, {...HighFreeze[seed], weights:SwapReader});
+  const brain = HighBrain.create(seed, ErasurePlayer);
   const cv = el('garden-board'), ctx = cv.getContext('2d'), pen = Pyro.kit(ctx);
   const N = 17, mid = 8, pitch = 40, left = 32, top = 60;
   const index = (x,y) => ((y+N)%N)*N + ((x+N)%N);

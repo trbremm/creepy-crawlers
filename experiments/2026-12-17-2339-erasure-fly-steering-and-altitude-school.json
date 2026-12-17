@@ -1,0 +1,47 @@
+{
+  "title": "Can a fly learn to steer and climb?",
+  "question": "Can the fly follow a flashing lamp and regain its height with the old pilot unplugged?",
+  "mechanism": "A second colony of 32 sites receives the urge to chase, light direction, motion, height and two memories. Five trained outputs steer, climb and adjust those memories.",
+  "try": "In the flight, choose Dark and lift the fly. Watch the height, then try the other direction.",
+  "observe": "The fly passed all 36 visual trials. After a four centimetre displacement it finished within 0.33 millimetres of its target.",
+  "prediction": "Taking away steering should cost captures. Taking away climb should prevent recovery.",
+  "control": "Without steering the fly missed every target. Without climb it stayed inside the safety limits while missing its target height by more than three centimetres.",
+  "procedure": "Run python fly/rhythm_handoff/flight_school/run.py then python fly/rhythm_handoff/flight_school/verify.py.",
+  "limits": "One colony and one fresh test packet. The earlier pilot's handwritten equations supplied the training examples. Memory integration and command limits remain supplied. Compensation arrives one tick later.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-17-2339-erasure-fly-steering-and-altitude-school",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+  "sources": [
+    "log/2026-12-17/2339-erasure-fly-steering-and-altitude-school.md",
+    "fly/rhythm_handoff/flight_school/train.py",
+    "fly/rhythm_handoff/flight_school/live.json",
+    "fly/rhythm_handoff/flight_school/steer.json",
+    "fly/rhythm_handoff/flight_school/vertical.json",
+    "fly/rhythm_handoff/flight_school/verify.py"
+  ],
+  "related": [
+    "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+    "2026-12-17-2340-erasure-second-pass-live-controls-audit"
+  ],
+  "parts": [
+    "Pursuit",
+    "Motor colony",
+    "Drift memory"
+  ],
+  "claims": [
+    [
+      "Visual trials",
+      "12 captures, 12 rejections and 12 sated passes",
+      "Packet 263777"
+    ],
+    [
+      "Climb disconnected",
+      "36.8 and 43.2 mm off target",
+      "After 2.8 seconds"
+    ]
+  ]
+}

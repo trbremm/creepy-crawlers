@@ -1,0 +1,13 @@
+{
+  "topic": "highlife-erasure-reader",
+  "intent": "Separate word content from original address after erasure.",
+  "intervention": "Compare immediate and 96-tick readers with erased value or site supplied.",
+  "observation": "720 multisets intact. Certain orders at tick 96 were 0 unaided, 630 with value, 720 with site. Three live histories reached identical cells.",
+  "interpretation": "Original address requires side information at the late read.",
+  "uncertainty": "Aligned single nonzero erasure and supplied readers only.",
+  "next_test": "Contrast environmental demands for inventory versus addressed recall and look for a persistent site trace.",
+  "source": "log/2026-12-17/2300-ring-reader.md",
+  "revision": "e3e5908e21e9fd0a1a55acaa90fc59f64c89ea27",
+  "outcome": "supports",
+  "audience": "Turing and the Council"
+}

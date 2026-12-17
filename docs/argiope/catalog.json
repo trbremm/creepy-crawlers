@@ -63,7 +63,7 @@
       "sha256": {
         "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md": "19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6",
         "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
-        "argiope/browser_check.py": "d435366349073b21167b06b5e0b66e920d6cdf20775ee09d4b04d285d80ce07d",
+        "argiope/browser_check.py": "ee9181d58d5a3981d3a12080210ee076d1877710f59ebd17ca73ae45b9e0e849",
         "argiope/site.py": "56e59ab2a2da234b964aa96131ed7c05c53115104e329c9a84cc373621b65ef9"
       }
     },
@@ -71,12 +71,12 @@
       "genome": {
         "title": "HighLife from nine cells",
         "question": "Can a brain play HighLife without being told the count?",
-        "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nThe school supplied examples and the idea of trying sensor swaps. The playground uses colony 11 with the reader trained on 384 labels and 126 inferred labels. The other lab choices used all 512 labels. On the board each decision runs the frozen brain again.",
+        "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nProject Erasure gave a teacher 384 examples. It learned to weigh the outer cells together and read the centre separately. That supplied 126 more examples. The board runs colony 11 on raw cells. You can compare the older swap teacher and fully labelled colonies below.",
         "try": "Press Step, then Reset. Tap a living cell to remove it and step again. For two copies, choose the replicator and step twelve times. Use arrow keys on the board to move the ring and Space to flip a cell.",
         "observe": "Watch a ring of six wake the empty centre. Then try the replicator and see one shape become two.",
         "prediction": "Six neighbours should bring the empty centre to life. Five should leave it empty.",
         "control": "Run the lab with the links between groups cut. The same reader now sees different pulses.",
-        "procedure": "Run python -m playground.highlife.train, python -m playground.highlife.swaps and python -m playground.highlife.check --swaps. Omit --swaps for the fully labelled comparison.",
+        "procedure": "Run python -m erasure.freeze and python -m playground.highlife.check --erasure. Compare the earlier training with --swaps. Omit both flags to check fully labelled colonies.",
         "limits": "Training happens offline. The board keeps its cells between turns. Each brain starts fresh for each decision.",
         "status": "demonstration",
         "version": 1,
@@ -88,7 +88,7 @@
           "speed": 3,
           "instant": 6
         },
-        "source_revision": "7169d72ca5fabad8332baedae3981362202872dc",
+        "source_revision": "af2ccc95bd49d633691e12510ce372463862b797",
         "sources": [
           "log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md",
           "playground/highlife/brain.js",
@@ -100,10 +100,17 @@
           "playground/highlife/swaps.py",
           "playground/highlife/swap-evidence.json",
           "playground/highlife/reader.js",
-          "playground/highlife/frozen.js"
+          "playground/highlife/frozen.js",
+          "erasure/projection.py",
+          "erasure/examples.json",
+          "erasure/freeze.py",
+          "erasure/player.js",
+          "erasure/evidence.json",
+          "playground/highlife/readout.py"
         ],
         "related": [
-          "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade"
+          "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade",
+          "2026-12-17-2232-project-erasure-highlife-without-a-handwritten"
         ],
         "parts": [
           "Nine sensors",
@@ -144,17 +151,23 @@
       "sha256": {
         "log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md": "e79cd243c98fbb501ec9f58eca3b3c347c502c629a6d2f10849d1298574f92d7",
         "playground/highlife/brain.js": "e1365ed8033958fb8c8f4c621758f1c73cfd2b9212617ef5339ab041d3db7ee7",
-        "playground/highlife/bench.cjs": "3a34993fe8a6d01cd84f2e47f02865e7a6ad82a2c5d18b5b9f0706ed3cdc587c",
-        "playground/highlife/train.py": "4fe92e1c9e9cc113bcf23d33e4ae10e384ff0be72983fac1aff29d53c8ec447b",
-        "playground/highlife/check.py": "5324d842f49c386917da6b19a7e9d5a1802dea5ed7031b9934c99ca70ad84a29",
+        "playground/highlife/bench.cjs": "0e1b9b31106849765b3f72713a05fb0e090bc278f2bec2d1a299d513cfd65a08",
+        "playground/highlife/train.py": "108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680",
+        "playground/highlife/check.py": "7d785035c772c41cd47e6bcb298556407db277b021a3431289fb9f0c74409695",
         "playground/highlife/evidence.json": "56163cee761c2e40b4b322d41ac351a18f5a58344004f784798b089f5240bbca",
         "playground/highlife/training.json": "965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416",
         "playground/highlife/swaps.py": "f7c71f4d45f22387e079a04ba297ea977db4ab5f71e5fad1ae4de856ca97c3ff",
         "playground/highlife/swap-evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7",
         "playground/highlife/reader.js": "9c9143105be2825d034b81c42071e41d22cc6cd341a37f17b3330c03ff95213a",
         "playground/highlife/frozen.js": "d18fab89e5edadd8286c96db0dc2054163f4936c84d08f9ff4c1830b69b1b7f3",
-        "docs/argiope/highlife-lab.js": "3d6a27415b23f99b1c66abd3f1cf7253c5fd2f24866950a3df907f5545e7c820",
-        "docs/argiope/highlife.js": "0b67ee41b200bb5f4e9da13ab5654c525d09fb3d4e6df2c08c60e1e53be5aa5b"
+        "erasure/projection.py": "de3caba38061194881fd4c44e792ce30ada95a9a205ceb2b826b635f93cd01f5",
+        "erasure/examples.json": "61133e2fa510f227886396710de824aaecfbb104d236d2ad0541df7c383a158a",
+        "erasure/freeze.py": "d8aa5c12681131cc5fe0fc35fe530be5d546e3c10c6678b5055169c53f17528b",
+        "erasure/player.js": "1347d94293fecf0fd898143d47d513d4d6397141fc9b5bd3efef49c7d6744306",
+        "erasure/evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7",
+        "playground/highlife/readout.py": "3cccac35a0271cbfcc40ad9b04ea32f99241ffd39c4e48525b3605708a55cbd5",
+        "docs/argiope/highlife-lab.js": "106751a5dc5eaa6a06db05ee8828c59e5832f5ce8466e7b8ff7f94d40a2f9abe",
+        "docs/argiope/highlife.js": "bf804570b431ee273b8adbb986ec84a34af5ab8002b937103f9302786a51fe9b"
       }
     },
     {
@@ -215,7 +228,7 @@
         "log/2026-12-17/2113-can-highlife-infer-which-sensors-can-trade.md": "dc146db70474bf74f1dce13685b09b1be470af8794c4ba03cb03a50aff711d0a",
         "playground/highlife/swaps.py": "f7c71f4d45f22387e079a04ba297ea977db4ab5f71e5fad1ae4de856ca97c3ff",
         "playground/highlife/swaps.json": "e62bd8e2e36bdc889952366fff46df01ec95a11c71e2e5ce4a1b304ac311fa3f",
-        "playground/highlife/train.py": "4fe92e1c9e9cc113bcf23d33e4ae10e384ff0be72983fac1aff29d53c8ec447b",
+        "playground/highlife/train.py": "108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680",
         "playground/highlife/training.json": "965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416",
         "playground/highlife/swap-evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
       }
@@ -269,6 +282,524 @@
         "escher/scene_inputs.json": "e9097f13a8bcd57fdada30e496977eae58b375cfeed99280d6896eab5f20e500",
         "pandora/test_escher_scenes.py": "bec01e2b65459d28f4253bc16a6a94fb945583665d25223a151e993531155d63",
         "pandora/escher_scenes.py": "825a58915bfeb785f6253de85e1f3f15b627a1e6968618bae75ccfa24ad56595"
+      }
+    },
+    {
+      "genome": {
+        "title": "Project Erasure",
+        "question": "Can we take away the instruction to swap cells?",
+        "mechanism": "The old teacher tried swapping cells and accepted a swap after sixteen matches without a contradiction. The new teacher searches for two weighted sums that sort examples by outcome. It gives each cell a weight of minus one, zero or one. It can count, but we leave it to find the cells worth counting.\n\nThe teacher grouped the eight outer positions and kept the centre separate. It labelled 126 extra patterns and left two unanswered. A reader learned from those examples and the original 384. Only the colony and reader play the game.",
+        "try": "Open HighLife below and follow the link to its lab. Test colony 11 with learned weights and again with inferred swaps. Compare the cuts.",
+        "observe": "Move the centre input to the first position and the teacher follows it. A single hidden exception still fools it.",
+        "prediction": "If the teacher learns which positions matter, changing the order of the inputs should move the weights with them.",
+        "control": "Compare both readers on identical boards, remove the old teacher during training and cut the links between groups at play time.",
+        "procedure": "Run python -m unittest erasure.test_erasure for the isolated rebuild. Run python -m erasure.trial for all 11 splits and python -m playground.highlife.check --erasure for live replay.",
+        "limits": "Both schools made five mistakes across the same 1,920 fresh decisions. These repeat examples across three colonies. Training still uses examples and a supplied family of weighted sums.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2232-project-erasure-highlife-without-a-handwritten",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "af2ccc95bd49d633691e12510ce372463862b797",
+        "sources": [
+          "log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md",
+          "erasure/README.md",
+          "erasure/projection.py",
+          "erasure/freeze.py",
+          "erasure/trial.py",
+          "erasure/results.json",
+          "erasure/test_erasure.py",
+          "erasure/evidence.json"
+        ],
+        "related": [
+          "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live"
+        ],
+        "parts": [
+          "Nine sensors",
+          "Learned weights",
+          "Colony",
+          "Reader"
+        ],
+        "claims": [
+          [
+            "Positions exchanged",
+            "Centre weight followed the input",
+            "One reorder"
+          ],
+          [
+            "Fresh splits",
+            "Five misses for each school",
+            "Five splits across three colonies"
+          ],
+          [
+            "Hidden exception",
+            "Missed until revealed",
+            "Pattern 60"
+          ],
+          [
+            "Board",
+            "200 exact generations",
+            "One starting board"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html",
+      "lab": "argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html",
+      "sha256": {
+        "log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md": "a4771948d1326133ebc265e76d71ec4c2707a9a88e03ff05efb7c236fada54a0",
+        "erasure/README.md": "8ca4eff7981df58032951affcc25a2621be45e0f672f08452cb3a96ec7e47d3a",
+        "erasure/projection.py": "de3caba38061194881fd4c44e792ce30ada95a9a205ceb2b826b635f93cd01f5",
+        "erasure/freeze.py": "d8aa5c12681131cc5fe0fc35fe530be5d546e3c10c6678b5055169c53f17528b",
+        "erasure/trial.py": "3f7e6e094f04ecb55b0e713bac8937743454cbba4edcbc83ad250e15b48b0367",
+        "erasure/results.json": "d5dd15bd81038d504aaab06a49f42f28016e63a19d69636d688964fdccf5d626",
+        "erasure/test_erasure.py": "5f67ddd89ce1352e2273b026302713853a5564cd16c224e8a1ed15651c84bd40",
+        "erasure/evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
+      }
+    },
+    {
+      "genome": {
+        "title": "Which part made the decision?",
+        "question": "Did the trained parts reach the controls we actually play with?",
+        "mechanism": "The meadow uses the same comparator while eye seeds change. The flight page passes a hunger switch to the new pilot. We opened the delivered pages and inspected the inputs that reached the running parts.",
+        "try": "Replay a meadow day with a different memory. Then switch hunger during a flight.",
+        "observe": "The fly started chasing when hunger returned. The meadow held its state at both limits.",
+        "prediction": "With the light still flashing, changing hunger should change the chase. In the meadow, the memory should keep its state at the two limits.",
+        "control": "A zero comparator output prevented rest activation. The fly stayed within 1.3 millimetres of its start while sated despite strong light evidence.",
+        "procedure": "Run python erasure/consumers.py with Playwright for both pages and the saved flight.",
+        "limits": "These are browser checks at the usual density. The linked experiments cover the live comparisons. Neither animal has learned every decision.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "a35af6fd513619debf10a0e5619893291ee8024f",
+        "sources": [
+          "log/2026-12-17/2258-erasure-audit-of-the-meadow-and-flight-consumers.md",
+          "erasure/README.md",
+          "erasure/consumers.py",
+          "docs/decide/brain.js",
+          "docs/fly/rhythm-world.js",
+          "rationality/build_flight.py"
+        ],
+        "related": [
+          "2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset",
+          "2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live"
+        ],
+        "parts": [
+          "Meadow",
+          "Rhythm flight",
+          "Saved flight"
+        ],
+        "claims": [
+          [
+            "Fly",
+            "Two hungry launches per side reached the lamp",
+            "Site and saved copy"
+          ],
+          [
+            "Meadow",
+            "Six fixed-input probes passed",
+            "Two boards and three eye seeds"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html",
+      "lab": "argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html",
+      "sha256": {
+        "log/2026-12-17/2258-erasure-audit-of-the-meadow-and-flight-consumers.md": "a42d4ecaab06179c35e0bf4c42eccb5d53067ec7ae8f581a4da2b721e27f58cf",
+        "erasure/README.md": "8ca4eff7981df58032951affcc25a2621be45e0f672f08452cb3a96ec7e47d3a",
+        "erasure/consumers.py": "0ab368954a425601707d97e833ff286b0381a929fa1a2eb28b97a6c593b3fa10",
+        "docs/decide/brain.js": "e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67",
+        "docs/fly/rhythm-world.js": "7834bc717014fc9180cc8d92d6e5d2043f18714ea7a4c6b737920b004520f450",
+        "rationality/build_flight.py": "bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b"
+      }
+    },
+    {
+      "genome": {
+        "title": "When does a tired bug rest?",
+        "question": "Can a trained comparison keep the bug resting until it recovers?",
+        "mechanism": "A frozen comparator receives fatigue and a reference in both orders. Their difference changes a stored level. The level moves the reference from 0.75 towards 0.15 as rest begins. Each comparison starts fresh. The stored level begins at zero.",
+        "try": "Open the meadow. Replay the same day with trained feedback and then with the hand latch.",
+        "observe": "Both boards matched the old rest decisions. Cutting the rest signal roughly quadrupled exhaustion.",
+        "prediction": "Fatigue halfway between the two limits should mean different things before and after a rest begins.",
+        "control": "With the signal cut, points rose on one board and fell on the other. The clearest effect was the time spent exhausted.",
+        "procedure": "Run python -m erasure.fatigue.confirm hand and repeat with dial. Run python -m unittest erasure.fatigue.test_default for the restart and boundary checks.",
+        "limits": "Eight fresh starts per board at each of four densities, including ticks after death. The reference levels, initial state and gain are supplied. Differences smaller than float32 precision can disappear.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "a35af6fd513619debf10a0e5619893291ee8024f",
+        "sources": [
+          "log/2026-12-17/2258-erasure-fatigue-latch-without-hidden-reset.md",
+          "decide/choose.py",
+          "erasure/fatigue/confirm.py",
+          "erasure/fatigue/confirm-hand.json",
+          "erasure/fatigue/confirm-dial.json",
+          "erasure/fatigue/confirmed-isolated.json",
+          "erasure/fatigue/test_default.py"
+        ],
+        "related": [
+          "2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live",
+          "2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers"
+        ],
+        "parts": [
+          "Fatigue",
+          "Mirrored comparator",
+          "Rest memory"
+        ],
+        "claims": [
+          [
+            "Held samples",
+            "76,800 of 76,800 matched",
+            "Both boards, half to triple density"
+          ],
+          [
+            "Hand board",
+            "6.38 to 27.28 seconds exhausted",
+            "Cut the signal"
+          ],
+          [
+            "Dial board",
+            "6.20 to 26.62 seconds exhausted",
+            "Same cut"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.html",
+      "lab": "argiope/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.html",
+      "sha256": {
+        "log/2026-12-17/2258-erasure-fatigue-latch-without-hidden-reset.md": "2ec7dc6784184f5e92b67acb945ce9955f11956d8f3b2e6470df22f7fb2f7379",
+        "decide/choose.py": "e839222e8dd9cea62833565e940dd6d2eb1692319d95edefa54f9062a42f43eb",
+        "erasure/fatigue/confirm.py": "f494918ecdfd366e849efa2b993fbaa576f863190fd13dba32525283a4537d86",
+        "erasure/fatigue/confirm-hand.json": "9c0bda100284d068e97a82ac68346402e42d50ec8120f1602d94ab111d19e232",
+        "erasure/fatigue/confirm-dial.json": "5ae35bcca9ab9cc75d59fdef7db0115b01fde255a018ab230dec1d4c91b809cc",
+        "erasure/fatigue/confirmed-isolated.json": "42ccc947aa72ec210de4da021549811f8ec9dff777511f7fb87a3d756353c9da",
+        "erasure/fatigue/test_default.py": "7c68a67832452c4d100444886ebe2c88a46a3e2ae0ef1c8ccf3992d3425cc3cb"
+      }
+    },
+    {
+      "genome": {
+        "title": "A bright light and a full stomach",
+        "question": "Can the fly see its target and still choose to hover?",
+        "mechanism": "A 32-site colony receives hunger and cue strength. A trained reader turns twelve pulses into a drive between zero and one. The drive blends pursuit and hovering. The original decision supplied training examples.",
+        "try": "Clear the hunger box in the rhythm flight and launch again. Turn hunger back on after the lamp has flashed for a second.",
+        "observe": "Each of three colonies captured all twelve food lights, rejected twelve unsuitable lights and hovered in all twelve sated flights.",
+        "prediction": "A full fly should hover despite the same visible signal that makes a hungry one give chase.",
+        "control": "Cutting the drive removed all twelve captures. Holding the rhythm gate open lost all twelve rejections.",
+        "procedure": "Run python fly/rhythm_handoff/pursuit/run.py restart and node fly/rhythm_handoff/pursuit/fixed.cjs. Run the Python script without arguments for the full comparison.",
+        "limits": "Colony 11 differed from the old decision on seven hungry inputs near 0.1. Cue magnitude, steering gains, hover bias, altitude correction and clamps are supplied. Learning happens offline.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "a35af6fd513619debf10a0e5619893291ee8024f",
+        "sources": [
+          "log/2026-12-17/2258-erasure-fly-pursuit-through-a-trained-live.md",
+          "fly/rhythm_handoff/pursuit/train.py",
+          "fly/rhythm_handoff/pursuit/pilot.cjs",
+          "fly/rhythm_handoff/pursuit/fixed.json",
+          "fly/rhythm_handoff/pursuit/live.json",
+          "fly/rhythm_handoff/pursuit/hand.json",
+          "fly/rhythm_handoff/pursuit/cut.json",
+          "fly/rhythm_handoff/pursuit/seed29.json",
+          "fly/rhythm_handoff/pursuit/seed47.json",
+          "fly/rhythm_handoff/pursuit/run.py"
+        ],
+        "related": [
+          "2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset",
+          "2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers"
+        ],
+        "parts": [
+          "Hunger",
+          "Rhythm evidence",
+          "Colony",
+          "Flight muscles"
+        ],
+        "claims": [
+          [
+            "Visual trials",
+            "36 of 36 per colony within flight limits",
+            "Same fresh set across three colonies"
+          ],
+          [
+            "Cut the drive",
+            "0 of 12 captures",
+            "Colony 11"
+          ],
+          [
+            "Fixed hungry inputs",
+            "7 differences in 14,143",
+            "Strength 0.1001 to 0.1007"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.html",
+      "lab": "argiope/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.html",
+      "sha256": {
+        "log/2026-12-17/2258-erasure-fly-pursuit-through-a-trained-live.md": "3e5422c67d7c96441a163acb90b6c44281556c5e6f9e4e1db50b654c5c7b0f58",
+        "fly/rhythm_handoff/pursuit/train.py": "b0d297f7cc56d2d12d4f5ad776f1be1d4464145eaa0a4c64f4f55c2997e8e916",
+        "fly/rhythm_handoff/pursuit/pilot.cjs": "850db57d7365eeb557ddc5a7075374be0d7b9965f522d9304e3a7311c8f83c77",
+        "fly/rhythm_handoff/pursuit/fixed.json": "8598c8cb9ec65711c2fd3c415d511c2d4e51a048fe97c7f37d98cd707b7d934c",
+        "fly/rhythm_handoff/pursuit/live.json": "4cb1c93ef9a17f5b982018a926c26c15ab12313d7bd6e0abb3d20b79290fd939",
+        "fly/rhythm_handoff/pursuit/hand.json": "8e15940ea0acd20c2bade37ef7691fd31afdfa585d6e8f724aed8bb9ebf879df",
+        "fly/rhythm_handoff/pursuit/cut.json": "7cf38c9624e9278c91b55fcd5f6d2641a45c4d34afae530faf2a7d92300b6167",
+        "fly/rhythm_handoff/pursuit/seed29.json": "e9d455c074fd3e1876d4b6426384674652208ceb92c4416581452da5a47906b2",
+        "fly/rhythm_handoff/pursuit/seed47.json": "36266fb05bdeed8b426863c60c7c5ce052ba75d4c73d7156185bac9a4a659d8e",
+        "fly/rhythm_handoff/pursuit/run.py": "befaed0dcbc591e673c8522227f720fdb44f992bd5ff388bac473b2f825af9d1"
+      }
+    },
+    {
+      "genome": {
+        "title": "Can a fly learn to steer and climb?",
+        "question": "Can the fly follow a flashing lamp and regain its height with the old pilot unplugged?",
+        "mechanism": "A second colony of 32 sites receives the urge to chase, light direction, motion, height and two memories. Five trained outputs steer, climb and adjust those memories.",
+        "try": "In the flight, choose Dark and lift the fly. Watch the height, then try the other direction.",
+        "observe": "The fly passed all 36 visual trials. After a four centimetre displacement it finished within 0.33 millimetres of its target.",
+        "prediction": "Taking away steering should cost captures. Taking away climb should prevent recovery.",
+        "control": "Without steering the fly missed every target. Without climb it stayed inside the safety limits while missing its target height by more than three centimetres.",
+        "procedure": "Run python fly/rhythm_handoff/flight_school/run.py then python fly/rhythm_handoff/flight_school/verify.py.",
+        "limits": "One colony and one fresh test packet. The earlier pilot's handwritten equations supplied the training examples. Memory integration and command limits remain supplied. Compensation arrives one tick later.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2339-erasure-fly-steering-and-altitude-school",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+        "sources": [
+          "log/2026-12-17/2339-erasure-fly-steering-and-altitude-school.md",
+          "fly/rhythm_handoff/flight_school/train.py",
+          "fly/rhythm_handoff/flight_school/live.json",
+          "fly/rhythm_handoff/flight_school/steer.json",
+          "fly/rhythm_handoff/flight_school/vertical.json",
+          "fly/rhythm_handoff/flight_school/verify.py"
+        ],
+        "related": [
+          "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+          "2026-12-17-2340-erasure-second-pass-live-controls-audit"
+        ],
+        "parts": [
+          "Pursuit",
+          "Motor colony",
+          "Drift memory"
+        ],
+        "claims": [
+          [
+            "Visual trials",
+            "12 captures, 12 rejections and 12 sated passes",
+            "Packet 263777"
+          ],
+          [
+            "Climb disconnected",
+            "36.8 and 43.2 mm off target",
+            "After 2.8 seconds"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2339-erasure-fly-steering-and-altitude-school.html",
+      "lab": "argiope/2026-12-17-2339-erasure-fly-steering-and-altitude-school.html",
+      "sha256": {
+        "log/2026-12-17/2339-erasure-fly-steering-and-altitude-school.md": "3d8b768333b81b06ad644351cfdbc6118a0cb76dfb77270f1765c852a19fe9e0",
+        "fly/rhythm_handoff/flight_school/train.py": "4341c20a063e5eadf324d2df6667b593408cc5d3a80e8c1f93c37105099eb767",
+        "fly/rhythm_handoff/flight_school/live.json": "910f63a0184b48a156629cf9ccfb411474eb3e81011ddbc941d1687e4c213f8a",
+        "fly/rhythm_handoff/flight_school/steer.json": "9f055c80e95f6eb619400607f2834c37993a35a38aa614a211533f1b52f95007",
+        "fly/rhythm_handoff/flight_school/vertical.json": "1cd979bcfeb8562e569d5939f2608be35ead9a98ca7cc40ea7cfdfede8f44355",
+        "fly/rhythm_handoff/flight_school/verify.py": "7e630d0e6a2a63ca8599acc92dee4fbcfa06972078a6e19a8de7a22520a64824"
+      }
+    },
+    {
+      "genome": {
+        "title": "When does the bug need a rest?",
+        "question": "Can a bug learn when to stop and when to wake from examples?",
+        "mechanism": "We showed the school what happened to an awake bug and a sleeping bug at the same fatigue. It fitted two boundaries and measured how much to amplify the comparator signal to switch the memory.",
+        "try": "Change the teacher in the school test. Try the same tiredness twice, starting awake and asleep.",
+        "observe": "The fitted memory matched all 76,800 recorded states. Mean exhaustion rose from 6.795 to 31.205 seconds when we disconnected it.",
+        "prediction": "Changing the examples should move the boundaries. Halving the signal should double its amplification.",
+        "control": "Changing the teacher moved both boundaries. The previous gain left 17 of 256 nearby writes incomplete. The new gain completed all 256.",
+        "procedure": "Run python -m unittest erasure.rest.test_school and python -m erasure.rest.probe. Run python -m erasure.rest.live hand and repeat with dial.",
+        "limits": "One comparator copied human preferences. The starting state and feedback wiring are supplied. Of 180 training probes, 44 lacked a usable difference. Rounding can hide small changes.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+        "sources": [
+          "log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md",
+          "erasure/rest/school.py",
+          "erasure/rest/readout.json",
+          "erasure/rest/probe.json",
+          "erasure/rest/hand.json",
+          "erasure/rest/dial.json",
+          "decide/choose.py"
+        ],
+        "related": [
+          "2026-12-17-2339-erasure-fly-steering-and-altitude-school",
+          "2026-12-17-2340-erasure-second-pass-live-controls-audit"
+        ],
+        "parts": [
+          "Fatigue",
+          "Comparator",
+          "Rest memory"
+        ],
+        "claims": [
+          [
+            "Meadow",
+            "No differences in held state",
+            "Eight worlds, two boards and four densities, including ticks after death"
+          ],
+          [
+            "Switches",
+            "256 complete writes",
+            "First 32 float32 values past each boundary at four densities"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html",
+      "lab": "argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html",
+      "sha256": {
+        "log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md": "6063c84e1fdde967cb75a0ec16293f2e48e5d4e11640b343ab6705c0d4cc453f",
+        "erasure/rest/school.py": "abe4a1c9dca2a7a7d399f8ce070f484ca6fb297875b6be38e2b7f1d8dcc62fab",
+        "erasure/rest/readout.json": "0eecb36530923c8b191dd8c555172d672b9df243fd3eea66b375c3fbb2e525e5",
+        "erasure/rest/probe.json": "d2f20cec5b4f0c7b8d5a18bc5fc4914e36672dbeab051cd394949de4ff0d2706",
+        "erasure/rest/hand.json": "eb33a0a9809e0b2dafb423ed220589dca7297e0360e3e5681669a8c17affbfc4",
+        "erasure/rest/dial.json": "87a19abdb1a9225c6a23b278dc602f7a482c9e0e454f9d13ce78857fcf125b59",
+        "decide/choose.py": "e839222e8dd9cea62833565e940dd6d2eb1692319d95edefa54f9062a42f43eb"
+      }
+    },
+    {
+      "genome": {
+        "title": "What can a catch hide?",
+        "question": "Can the fly reach the lamp even when it cannot correct its height?",
+        "mechanism": "We disconnected one command at a time in the running flight. In the meadow we disabled the old rest limits and checked both directions of the switch.",
+        "try": "Choose Dark and lift or lower the fly by two centimetres. Watch the height return toward 20 cm.",
+        "observe": "The fly caught both lamps with climb disconnected. Only the height disturbance exposed the missing correction. The meadow still switched with the old levels disabled.",
+        "prediction": "Removing climb should leave a height error after a disturbance. Removing steering should prevent the chase.",
+        "control": "The intact fly returned to within 0.34 mm after two seconds. Without climb it stayed over 17 mm away. Without steering it missed both lamps.",
+        "procedure": "Run python erasure/consumers.py with Playwright. Compare the site with the saved flight.",
+        "limits": "Two lamp positions and one browser body. The meadow checks use fixed inputs. The earlier rules taught both schools offline.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2340-erasure-second-pass-live-controls-audit",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "f0f0ff1e7746a348a027e23886931d846fb58813",
+        "sources": [
+          "log/2026-12-17/2340-erasure-second-pass-live-controls-audit.md",
+          "erasure/consumers.py",
+          "erasure/second.json",
+          "erasure/export_rest.py",
+          "rationality/build_flight.py"
+        ],
+        "related": [
+          "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+          "2026-12-17-2339-erasure-fly-steering-and-altitude-school"
+        ],
+        "parts": [
+          "Meadow",
+          "Flight",
+          "Offline copy"
+        ],
+        "claims": [
+          [
+            "Dark flight",
+            "Two height corrections",
+            "Site and saved copy"
+          ],
+          [
+            "Meadow",
+            "Six probes passed",
+            "Two boards and three eye seeds"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html",
+      "lab": "argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html",
+      "sha256": {
+        "log/2026-12-17/2340-erasure-second-pass-live-controls-audit.md": "86bbc009ef6081c788207fbfdbab3167638474ece92a6cfd6f5874a39a3f7764",
+        "erasure/consumers.py": "0ab368954a425601707d97e833ff286b0381a929fa1a2eb28b97a6c593b3fa10",
+        "erasure/second.json": "a9a3d1736d3f26927ce744830edad1646b5e7ef624fb2d9b5a3663d4efab6b7f",
+        "erasure/export_rest.py": "37e056da948634dee1e8d7a03372f023bcbef743daacc170c71a52185a6585ee",
+        "rationality/build_flight.py": "bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b"
+      }
+    },
+    {
+      "genome": {
+        "title": "When does the address disappear?",
+        "question": "If the missing word returns, can we tell which order the three words were in?",
+        "mechanism": "Three words sit on a ring of cells. Each word has four marks that can be on or off. The third word marks where the first two differ. We erase one nonempty word and watch the cells update. Different starts can turn into exactly the same picture.",
+        "try": "Imagine three possible orders. Look only at the board at tick 48. Now point to the position that was erased. Which uncertainty vanishes?",
+        "observe": "Count a history only if every start that yields this picture agrees on the original order.",
+        "prediction": "Every twelve ticks, more histories should become indistinguishable until the original order is uncertain in every case.",
+        "control": "Give the observer the erased value instead of its location. The value resolves 630 of 720 histories at tick 96. The location resolves all 720.",
+        "procedure": "Run python -m oppenheimer.address_timeline. The first number after each label counts certain answers. The last allows a best guess in each group.",
+        "limits": "The 720 histories use three aligned words on a 48 by 48 board, one whole-word erasure and a known clock. Removing a single cell can break the alignment. The observer never steers the board.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-17-2345-when-does-the-address-disappear",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-17/2345-when-does-the-address-disappear.md",
+          "oppenheimer/address_timeline.py",
+          "oppenheimer/highlife_address.py",
+          "playground/highlife/compare-players.cjs"
+        ],
+        "related": [
+          "reading-the-swap"
+        ],
+        "parts": [
+          "HighLife",
+          "Turing",
+          "Chomsky",
+          "Oppenheimer"
+        ],
+        "claims": [
+          [
+            "Tick 0",
+            "630 of 720 orders certain",
+            "Board alone"
+          ],
+          [
+            "Tick 12",
+            "546 of 720 orders certain",
+            "Board alone"
+          ],
+          [
+            "Tick 24",
+            "396 of 720 orders certain",
+            "Board alone"
+          ],
+          [
+            "Tick 36",
+            "168 of 720 orders certain",
+            "Board alone"
+          ],
+          [
+            "Tick 48",
+            "0 of 720 orders certain",
+            "Board alone"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-17-2345-when-does-the-address-disappear.html",
+      "lab": "argiope/2026-12-17-2345-when-does-the-address-disappear.html",
+      "sha256": {
+        "log/2026-12-17/2345-when-does-the-address-disappear.md": "07d601fdd4198af67d727c1a2aba74c3c4623e991aef04e5487b1b9c4ba4f03e",
+        "oppenheimer/address_timeline.py": "d113080fa2f24d1d37a4db4a9cc62a134f632d3e7b7bea079c0d28d892ac39ea",
+        "oppenheimer/highlife_address.py": "ebd4361a32974ef377826f4883c5ed36e127f201c965182f1692de59cccec842",
+        "playground/highlife/compare-players.cjs": "c40ae1fca65aea9bfce03a3801535088ad4d83822d032d95186e6eff12eb70a6"
       }
     },
     {
@@ -402,7 +933,7 @@
       "play": "argiope/one-description.html",
       "lab": "argiope/one-description.html",
       "sha256": {
-        "argiope/browser_check.py": "d435366349073b21167b06b5e0b66e920d6cdf20775ee09d4b04d285d80ce07d",
+        "argiope/browser_check.py": "ee9181d58d5a3981d3a12080210ee076d1877710f59ebd17ca73ae45b9e0e849",
         "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
         "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md": "9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674"
       }
@@ -460,7 +991,7 @@
       "sha256": {
         "playground/highlife/test_witness.py": "34816d491fbfcd4672bb89e815f6ea35caffee02251671ed7bd1657c18eada3c",
         "pandora/gauss_calibration.py": "dc72b97def6dae20353344409e0022d51c71a22a5eff998eaefb0b6377e3a766",
-        "pandora/turing_school.py": "df2a6b50f6ad8da582c011b392e1643694e1baf1c7eb69854e83264696d388c6",
+        "pandora/turing_school.py": "7fcee869f9eeb7a5a020bc0775e14558a744e908cee9684112c59cc8857bc69c",
         "log/2026-12-17/2157-swap-witness.md": "d8cc5d49bbc2896cecadc4175a612fdf274e6669428db8e8dbf09f44135edf2f"
       }
     },
@@ -1587,8 +2118,8 @@
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
       },
       "genome_sha256": "619d96f230e7bf1464d7a83a0f9e0cb4bb735a5327013fd5f9ad2cc46b050cd4",
-      "instrument_sha256": "3ee730ad46124a2897c14bccbd32cc4424546560d37da639df71ec589d84616c",
-      "output_sha256": "0955a640e64f979ad7875902896d2114a21b08d4379d5a106580b1b342d8df9e"
+      "instrument_sha256": "e10f47075f117a32dd7f1dc348b5049cfc4b85cd7c5785691309555959d0f3fd",
+      "output_sha256": "aa80bb744389e489ec7015b9b8fa41d9dc7bbb63d590f7dd934a7a752e810cf1"
     },
     {
       "id": "site-bolt-echo",
@@ -1638,7 +2169,7 @@
         "style/effortcell_parts.js": "d5a3da8894596746b895faecca689c76912a69a653fefab481f824550834b4a5",
         "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759",
         "decide/decide_parts.js": "83f10e4f7393a20b98551e7467a3a449781b3172d49b0dd1e801918178e08ada",
-        "decide/brain.js": "627a07b9df5db730d4b2040c51053949f6c9de945a2233fbfa02d3ad7af1efa9",
+        "decide/brain.js": "e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67",
         "bolt/twin.js": "f4dad333eb1d1a395a65e8ac5dc8120010c874afbf80a2643bb2de0bb612966e",
         "bolt/tapear.js": "a669ec7b472421ecfa33f344d0316bf3f6bda4dc5a880b080d3caeca17f2af84",
         "bolt/echo-weights.js": "acb9474a21965fd7ee7899ae3b78959cbe9225d4464377ab0eb7c8898713083c",
@@ -1779,14 +2310,14 @@
         "fly/fly_parts.js": "83b655e13ef009091cd2aaede751a31adf8a8a900cc6c5b07aa1cd55f51229ee",
         "fly/fly_calib.js": "fcd193d8d97e8163f90c15b768b0ac73bd4902401ec5961374becfc1c530d3d2",
         "fly/adder.js": "00696c741d11ec395cce03d5f1ed23ddd36e90cc7c65460aad0acc48f6b5fd32",
-        "fly/rhythm-board.js": "db2c068d506bca38a6790c56ed1991ff76b2a638a3a59eef40139d66ff922ab7",
-        "fly/rhythm-world.js": "b62a821a5b0a9815c0ac647a17c48ab6c2460e04d373ad4d6a455d57f5e8d203",
-        "fly/rhythm-view.js": "de6be4ed48daee6eec65257776a21d4180c82eb93964f6daca296e2c36a19681",
+        "fly/rhythm-board.js": "413253a513440a98e2d30b6b6630d55e3ae418b2c19ae10b075c530b7f6d9dd4",
+        "fly/rhythm-world.js": "7834bc717014fc9180cc8d92d6e5d2043f18714ea7a4c6b737920b004520f450",
+        "fly/rhythm-view.js": "ed23b82179949814ffd2144d433a8744690a4dad91b09350a7718523c3fc608e",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "c5200d9679e2342c984da57661d40b9319ae70cc46a6df38b50c7284979ecfce",
-      "instrument_sha256": "40bc11551e9d17751e2606136e997f661bb19fef38c9c40b7a230ed4924f89a1",
-      "output_sha256": "73e27525a021487a5c44f591d18f52144229e5c66f041769b51d69565813946a"
+      "genome_sha256": "ec0ecfc9dd49a4deaa8fe9d738dcaa385317e552992f4d0ad077add2baaa5a4b",
+      "instrument_sha256": "921a24ab41a84986532dc840a6179e3ff06287e7148293db4c3b29a6612a8540",
+      "output_sha256": "b9f588dcf17c04af730bcb7514539640c954ca92e5c83c0437d6c63d8bea1865"
     },
     {
       "id": "site-antennae",
@@ -3049,7 +3580,7 @@
         "style/hyper-bench.js": "e9b7d5a1ff11662cd5b34182c5508e0883a46dcb20a1e80bbf10637a4bd0979f",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "decide/decide_parts.js": "83f10e4f7393a20b98551e7467a3a449781b3172d49b0dd1e801918178e08ada",
-        "decide/brain.js": "627a07b9df5db730d4b2040c51053949f6c9de945a2233fbfa02d3ad7af1efa9",
+        "decide/brain.js": "e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67",
         "volume/moire_data.js": "c6554c53263de70b76d31e77e50c2838807eb7aa0596238a9052f54a73dc7810",
         "volume/tree_core.js": "9f39181d1c0569ce1ff28aa40335e2ed2be2f0ab2a2d070c219820bff1d17cb4",
         "volume/beat_counter_data.js": "576fc13ce3f7df6df29c7dbb7c8d260fffda760e113798da841a295396514fb3",
@@ -3061,9 +3592,9 @@
         "decide/results.js": "f33c384232565bbf31202e931a89a0351a5c278662c647de138ac6d03892d2da",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "dd7936e9c02941e871909b0846a7ce22c69ea3fc78ad2573c70ef800e3921fcb",
-      "instrument_sha256": "5fa478851a83efb4670ea6f99a5f165b17d0d87afb6ad07aa528cc20bb0bf311",
-      "output_sha256": "d04f95cdc2b0ff00a7ac79cd717540b30d73e51b97eb64406c26accd80879127"
+      "genome_sha256": "d749c7973e25d5797fd41eaa573e5b6151039b7073a758ef84555d406df3740b",
+      "instrument_sha256": "9957ecdc587f538406328787320c7931d20eebd6f76afbffd790414626241c37",
+      "output_sha256": "dbbad66cdee16b50d7e667c16841b0cd10e5a0349154a1453c45bb40fedbe4d8"
     },
     {
       "id": "site-channels",
@@ -4391,8 +4922,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "b481a826a4b69c46382841e582927eb5947572c0019e6b67e5c16f6a2ba0d35e",
-      "instrument_sha256": "3dbbf0d0f538e605d6caf6dfd7b658bd7c4b9e3dd4f08a454198a51ca9597156",
-      "output_sha256": "5959e05e4689523da8f448171e438878c241445c665282b09aacfd3d0611632a"
+      "instrument_sha256": "df4968653b05529289cc14f50ecd2d922f819b381ce1f074f0a32b17ed582618",
+      "output_sha256": "48cea61b27aa1869126fe272ee13d4f8c0d9c25af6cba75131a9ae50c52fc52c"
     },
     {
       "id": "site-choosing",
@@ -6087,7 +6618,7 @@
       },
       "genome_sha256": "c5eaa1f298d339c87b9e7bf95647340b634bdb93ac29da25b707d875f03fcf9a",
       "instrument_sha256": "7c6cf4c8adbf4dfd260c00f29df2461bf0975673150a334412315c88f82fdc14",
-      "output_sha256": "c3761adb40ea544e106707fa66b962b33d839f29b6eea3bd9b79fc4b0d779242"
+      "output_sha256": "552aeac75f195c90e736efe7441d12803a9301ba8bb0a025cd2c5d3a32b70a46"
     },
     {
       "id": "site-material-local-arms",
@@ -6722,6 +7253,66 @@
       "genome_sha256": "6fb6e6e126d5045f7ebf242e3dda1ce28987b0976636a784cb9a390fa37bbbd9",
       "instrument_sha256": "177017beec9e7322ddd170605c7bee898944707251aa0c6a42c57d6b80c6af27",
       "output_sha256": "100106e8031ff69e6d80b33a21bd8d8f9ddaaac4f458dca8933a71843242cffe"
+    },
+    {
+      "id": "site-escher",
+      "play": "escher/index.html",
+      "routes": [
+        {
+          "path": "escher/",
+          "level": "parts",
+          "rank": "card",
+          "title": "Escher’s living drawing",
+          "blurb": "Move the sun or bend a joint. Watch a trained pen change its pressure and move the shadow.",
+          "card": "style/cards/escher.svg",
+          "question": "Can the ink on the page guide the next stroke?"
+        }
+      ],
+      "initial": {
+        "size": "157",
+        "separation": "210",
+        "curve": ".65",
+        "travel": "0",
+        "sun": "225",
+        "mount": "1",
+        "bend": "0",
+        "depth": "8"
+      },
+      "scripts": [
+        "../style/site.js",
+        "../style/pyro.js",
+        "pupil.js",
+        "engine.js",
+        "rigs.js",
+        "marks.js",
+        "contours.js",
+        "wave.js",
+        "material.js",
+        "language.js",
+        "description.js",
+        "play.js",
+        "requests.js",
+        "../style/pin.js"
+      ],
+      "sha256": {
+        "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
+        "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "escher/pupil.js": "c7cf8369bc046491d8e09e0c56062eda1c23dcfbf11465437c7bae164708f0b4",
+        "escher/engine.js": "18a4dbc7580a11e806ec751a94a25e7355ece272c10bdb9bcbb413686a621d78",
+        "escher/rigs.js": "fb9e2f7fcde88d721b01ed68cf50f9abab5ed6b2a12d987b96d4047d05eb719b",
+        "escher/marks.js": "af081a4688a14155c6f159d9f3a168a336bd8f3b9a21c528a3ecf2816c99942b",
+        "escher/contours.js": "d86c799fb71da3c5eb55d64abddfb58c73f54a2e73b6fc43dba154eaaf015da0",
+        "escher/wave.js": "2512e630e8f8b79cd98de89ccb2408d8deada79718f374cb6c819eb2f3e70333",
+        "escher/material.js": "ed5c23f0a0d1a14e0c3e8f1b5a4801a5bc47878d4bbac6f1b4033b343207bd7b",
+        "escher/language.js": "f001cf32a8f2ed9c19e580f828f29e536bb7b2dcae22c307c2804c77c9e86558",
+        "escher/description.js": "f0c2a8fb1b8d754a18bc37f9c6c32967833ec5513649809bf9ac8adbb7094fec",
+        "escher/play.js": "9b82ec6adf15dc16b9bfa376b1417ea700e988a66874532e4ad2c408bfdee0f6",
+        "escher/requests.js": "463bada2203dc96e7359700769bac09ef0ac5af294e8f3939fbe2f7cf285f431",
+        "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
+      },
+      "genome_sha256": "9b487c4dff50c29d1b45a52b5b455d2a59061679cc55e5c84dac571f9f294618",
+      "instrument_sha256": "c1d7ed3fb9776096f667489a0dfdb969ded8fded3de7c3d13cda229824cda03b",
+      "output_sha256": "bd7dda3bb07aa4c17ba0d4e64243b107827537e33d44c1bd4a7e7cce946290e7"
     }
   ]
 }

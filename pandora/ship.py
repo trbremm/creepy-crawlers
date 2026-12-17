@@ -64,7 +64,10 @@ def deliver(root=ROOT):
         deps = list(g["sources"])
         if g["instrument"] == "highlife":
             deps.append("docs/argiope/highlife-lab.js")
-        for script in render.SCRIPTS[g["instrument"]]:
+        scripts = render.SCRIPTS[g["instrument"]]
+        if g["instrument"] == "highlife":
+            scripts = dict.fromkeys([*scripts, *render.BRAIN_FILES])
+        for script in scripts:
             source = render.BRAIN_FILES.get(script, "docs/"+script)
             deps.append(source)
             if script in render.BRAIN_FILES:

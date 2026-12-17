@@ -1,0 +1,13 @@
+{
+  "topic": "highlife-differential-persistence",
+  "intent": "Test whether the world enforces persistence after equal damage.",
+  "intervention": "Move only an initially empty clearing patch in a periodic HighLife hazard.",
+  "observation": "Two translated founders each lost 12 cells and rebuilt. The moved patch reversed which went extinct at hit two. Neither died under B alone.",
+  "interpretation": "Copied offset affects persistence when the next strike overlaps both copies.",
+  "uncertainty": "Supplied positions and phase. No genetic difference or learning.",
+  "next_test": "Shift injury time by one tick.",
+  "source": "log/2026-12-17/2300-darwin-ring.md",
+  "revision": "aff195a5483434801cc4c715d680288b2ea090b7",
+  "outcome": "supports",
+  "audience": "Council HighLife research"
+}

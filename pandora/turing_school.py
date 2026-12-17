@@ -91,8 +91,8 @@ def score(trials, rows):
     return dict(correct=sum(matrix[i][i] for i in range(3)), deep=deep, matrix=matrix)
 
 
-def school(seed):
-    board = turing.grow(turing.write(seed))
+def school(seed, codec=None):
+    board = turing.grow(turing.write(seed) if codec is None else turing.packed(seed, codec))
     trials = curriculum(seed)
     mid = len(trials)//2
     whole, half, frozen = worker(board, [dict(trials=trials, teach=True),

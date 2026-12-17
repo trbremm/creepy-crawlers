@@ -17,11 +17,11 @@ for _ in range(200):
     truth.append(grid[0])
 
 
-SWAPS = "--swaps" in sys.argv
+MODE = "erasure" if "--erasure" in sys.argv else "swaps" if "--swaps" in sys.argv else "full"
 
 
 def run():
-    return subprocess.check_output(["node", HERE/"bench.cjs", "swaps" if SWAPS else "full"], input=request)
+    return subprocess.check_output(["node", HERE/"bench.cjs", MODE], input=request)
 
 
 if __name__ == "__main__":
@@ -37,4 +37,6 @@ if __name__ == "__main__":
         results["models"][row["seed"]] = dict(errors=errors, exact_live_ticks=len(truth))
     out = json.dumps(results, indent=2)
     print(out)
-    (HERE/("swap-evidence.json" if SWAPS else "evidence.json")).write_text(out+"\n", encoding="utf8")
+    path = {"erasure": HERE.parents[1]/"erasure/evidence.json",
+            "swaps": HERE/"swap-evidence.json", "full": HERE/"evidence.json"}[MODE]
+    path.write_text(out+"\n", encoding="utf8")

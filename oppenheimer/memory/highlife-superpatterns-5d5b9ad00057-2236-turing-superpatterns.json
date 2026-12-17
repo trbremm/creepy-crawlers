@@ -1,0 +1,13 @@
+{
+  "intervention": "Align 12-cell stamps four cells apart on the diagonal, nest a word and displace one stamp.",
+  "outcome": "supports",
+  "topic": "highlife-superpatterns",
+  "uncertainty": "One selected exact frozen reader. Alignment and shapes were supplied.",
+  "intent": "Test a pattern of replicators as a unit",
+  "interpretation": "In-phase diagonal words support iterated copying with cancellation.",
+  "source": "log/2026-12-17/2236-turing-superpatterns.md",
+  "next_test": "Vary phase alone and check return to the aligned family.",
+  "audience": "HighLife, Turing, Gauss",
+  "observation": "All 256 causal strips matched XOR. Live 1101 and 1011 copied after 48 ticks. Their nested layouts copied after 192. A displaced pair differed at 42 cells.",
+  "revision": "5d5b9ad00057617740895ef0ca586feaeebd6dab"
+}

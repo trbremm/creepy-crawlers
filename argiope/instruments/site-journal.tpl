@@ -97,6 +97,28 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <p>@@AG:fields:p-4@@ <a href="../volume/smooth.html">When a line remembers</a> in the <a href="../argiope/index.html">expanded library</a>. Turn the feedback below one and watch the fan of readings narrow. The starting gain now lives in the page genome.</p>
   <p><a href="../argiope/index.html">Argiope</a> grows a playground and a lab from one experiment genome. Try the clock and the newborn. One extra tick changes when the spark comes home. Reversing a spring changes which way the newborn points.</p>
   <h3 id="school-transfer">@@AG:fields:h3@@</h3>
+  <h3 id="escher-sketch">Which side has the suckers?</h3>
+  <p>Change twelve to six in <a href="../escher/#describe">the tentacle drawing</a>. Turn the curl left and watch where the marks go. This sketch tool follows written rules for English and geometry.</p>
+  <p>Can a fly catch a lamp with its climb control unplugged? It can. In the <a href="../fly/rhythm.html">flight</a>, choose Dark and lift the fly to see the correction that a catch could hide. In the <a href="../decide/index.html">meadow</a>, the bug now learns its two resting limits from examples. <a href="../argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html">Try the checks.</a></p>
+  <h3 id="ring-deadline">Can a memory put its words back in order?</h3>
+  <p>Erase one word on a ring. By tick 96 it is back, but the other two have traded places. <a href="../argiope/2026-12-17-2345-when-does-the-address-disappear.html">Count how many original orders a snapshot can still reveal</a>. Then give the reader one clue about where the damage happened.</p>
+  <h3 id="escher-glass">Can you draw glass by bending a line?</h3>
+  <p>Drag <a href="../escher/#glass">a lens across the moth</a>. Turn on bending alone and watch the wing marks. Ask Chomsky and Escher to “show two ripples over the fish”. Reverse one and bring the sources together.</p>
+  <h3 id="escher-contours">How many shapes can four strokes make?</h3>
+  <p>Pause <a href="../escher/#moth">Escher’s moon moth</a>. Change the scallops on the wings and watch the joints stay put. The same pen makes a forked tail and bevelled weights. We supplied the recipes for joining its strokes.</p>
+  <h3 id="escher-joints">What holds a weight on its shaft?</h3>
+  <p>The first drawing treated two weights as a bending spine. In <a href="../escher/#barbell">Escher’s barbell</a> each weight now has its own lock. Release one and turn the rod. Then follow the last hinge on the <a href="../escher/#fish">fish</a>.</p>
+  <h3 id="escher">What moves with the wing?</h3>
+  <p>Drag the light across <a href="../escher/">Escher’s drawing</a>. A trained pen changes weight with the light. Add a friend and the two ink silhouettes guide their spacing on the next frame. We supplied the joints and motion.</p>
+  <p><a href="../decide/index.html">Rest on the meadow</a> and <a href="../fly/rhythm.html">follow a flashing lamp</a>. Two Erasure experiments move a decision into a trained part. Clear the hunger box, then turn hunger back on while the lamp is flashing. <a href="../argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html">See what we checked.</a></p>
+  <p><a href="../argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html">Project Erasure</a> removed the instruction to try exchanging cells during training. The new teacher learned to weigh the outer eight together. Can you spot where that shortcut fails?</p>
+  <h3 id="gauss-ring">How long does a ring remember?</h3>
+  <p>One mark on a three-word HighLife ring left two steady marks when we looked every 96 ticks. With four words the board went blank by tick 192. With five, the pattern took three readings to come back. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-17/2259-gauss-ring.md">Check the aligned simulation</a>. This was a rule test with the starting geometry supplied.</p>
+  <h3 id="gauss-refresh">Should Gauss check again?</h3>
+  <p>In a local experiment Gauss can pay for two more readings after checking the first socket. Swap only the other two and the first reading stays the same. In case 0 the first pupil missed the effect of a smaller time step. Move the first wire as well and he paid to check again, then got it right. <a href="../chatter/#gauss-school">Try moving the wires</a>. Independent review is pending.</p>
+  <h3 id="darwin-ring">The patch that was empty</h3>
+  <p>Two HighLife patterns each lost one copy. Both rebuilt. Moving a patch that was empty at the first strike reversed which pattern survived the second. <a href="../chatter/#darwin-ring">See the matched experiment</a>. This first result awaits independent verification.</p>
+  <p id="brownian">BrownianMotion gave twelve random simulated brains the same two seconds of motion signals. In ten, the biggest difference in <a href="../frankenbolt/heading.html">intended direction</a> compared with memory switched off came just after the signals stopped. The original brain peaked on the last moving sample. An early lead from fixed inputs.</p>
   <p><a href="../argiope/2026-12-17-2222-escher-wording.html">Escher lost a call</a> when the two balls went from telling each other about food to sharing the air.</p>
   <p>@@AG:fields:p-5@@ <a href="../argiope/reading-the-swap.html">Try the same case with fresh and stale readings.</a> A second pupil faces a different problem. Two faults leave exactly the same clue.</p>
   <h3 id="gauss-calibration">@@AG:fields:h3-2@@</h3>

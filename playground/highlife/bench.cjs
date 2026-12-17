@@ -25,20 +25,28 @@ if(process.argv[2]==='grow'){
 } else {
   const assert=require('node:assert/strict');
   const {signal}=require('../../volumes/genome_colonies.cjs');
-  require('./frozen.js');
-  const swaps=process.argv[2]==='swaps';
-  if(swaps) {
-    require('./reader.js');
-    HighFreeze[11].weights=SwapReader;
+  const mode=process.argv[2];
+  const single=mode==='swaps'||mode==='erasure';
+  let models;
+  if(mode==='erasure'){
+    require('../../erasure/player.js');
+    models={11:ErasurePlayer};
+  } else {
+    require('./frozen.js');
+    models=HighFreeze;
+    if(mode==='swaps'){
+      require('./reader.js');
+      models[11].weights=SwapReader;
+    }
   }
   const rows=[];
   const raw=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-  for(const seed of (swaps?[11]:[11,29,47])){
-    const model=grow(seed), brain=HighBrain.create(seed);
+  for(const seed of (single?[11]:[11,29,47])){
+    const model=grow(seed), brain=HighBrain.create(seed,models[seed]);
     assert.deepEqual(model.nodes,brain.nodes);
     assert.deepEqual(model.owners,brain.owners);
     const bitsOut=[],cut=[],sever=[];
-    const none=HighBrain.create(seed,{...HighFreeze[seed],
+    const none=HighBrain.create(seed,{...models[seed],
       nodes:model.nodes.map(c=>({...c,inputs:[]}))});
     for(let i=0;i<512;i++){
       const b=bits(i), ref={};

@@ -1,0 +1,131 @@
+{
+  "3": {
+    "side": 48,
+    "starts": 32,
+    "cell_mismatches": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "impulse": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "images_per_lane": 4,
+    "common_mask_lost": true,
+    "pairs_preserved": 8,
+    "single_lane_starts": 8,
+    "erasures": 4,
+    "erased_bit_restored": 4,
+    "restored_after_three": 4
+  },
+  "4": {
+    "side": 64,
+    "starts": 52,
+    "cell_mismatches": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "impulse": [
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "images_per_lane": 4,
+    "common_mask_lost": true,
+    "pairs_preserved": 2,
+    "single_lane_starts": 16,
+    "erasures": 8,
+    "erased_bit_restored": 0,
+    "restored_after_three": 0
+  },
+  "5": {
+    "side": 80,
+    "starts": 92,
+    "cell_mismatches": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "impulse": [
+      [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "images_per_lane": 16,
+    "common_mask_lost": true,
+    "pairs_preserved": 2,
+    "single_lane_starts": 32,
+    "erasures": 16,
+    "erased_bit_restored": 8,
+    "restored_after_three": 16
+  }
+}

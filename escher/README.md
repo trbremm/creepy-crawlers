@@ -210,3 +210,70 @@ for the local DaVinci dependency, controls and limits.
 
 Run `python -m pandora.escher_hatch` to see [the separate pen passes](hatch/stages.png)
 and [the shaded creature](hatch/study.png). [Controls and replay](../log/2026-12-17/2145-escher-hatch.md).
+
+### The living drawing
+
+Open [Escher](../docs/escher/index.html) directly in a browser. Drag the
+lamp, show the joints and change the wing mount. Add a second figure and
+nudge them together. [School, measurements and replay](../log/2026-12-17/2156-escher-elements.md).
+
+### Drawing DNA v2
+
+Open [fish](../docs/escher/index.html#fish) or [barbell](../docs/escher/index.html#barbell)
+directly in a browser. Use **Show the joints** and **Edit the drawing DNA**.
+Try reversing the parts list, changing a material from `solid` to `thin`,
+or modifying one hinge amplitude. **Apply DNA** validates a complete card.
+Edits last until reload. Copy the JSON out to keep them.
+
+[Example cards](rig/dna.json) contain one tree each. Each part carries a
+stable ID, descriptive role, visual form, material, unique paint layer,
+rest pose in world units [x, y, radians], two positive visual scales and
+named local sockets. A joint connects a parent socket to a child socket.
+They must meet at rest. A lock keeps the relative pose. A hinge adds
+amplitude times sin(speed times time plus phase), plus the bend input.
+A drive supplies root displacement and rotation per unit of travel.
+Release replays a direct child of the root from zero travel with its
+initial tangential velocity. The slider scrubs this path in either direction.
+The five form keys oval, rib, dot, feather and filament refer to existing
+Escher stroke programs. Choose shapes explicitly. A role is descriptive.
+
+The [Mendel interpreter](../mendel/drawing_rig.js) validates and grows
+these drawing cards independently of the neural genomes. The [DaVinci
+adapter](davinci_rig.js) translates the fish plan. The browser uses
+`studio(...).useRig(DrawingRig.grow(card,drawingForms))`.
+Run `python -m pandora.escher_rig` to regenerate the bundled cards,
+test both paths and export the studies. See [measurements and dependencies](../log/2026-12-17/2249-escher-general.md).
+
+### Shaped outlines
+
+[Moon moth](../docs/escher/index.html#moth) · [Fish](../docs/escher/index.html#fish) · [Barbell](../docs/escher/index.html#barbell)
+
+Pause and move the shape slider. It adjusts the wing margins and eyespots,
+the fork and scale arcs, or the bevels. The slider is a drawing control
+outside the joint DNA. Local form names in the editor include fore_l,
+fore_r, hind_l, hind_r, thorax, gill, scute, fork, grip and sleeve.
+The older form names still work. In docs/escher/contours.js each path
+vertex gives x, y, optional signed bend and optional mark kind. A closed
+path uses the first vertex's bend on the return edge.
+
+Rebuild the four frozen pen performances with
+`python -m pandora.escher_contours`, then run `python -m escher.study_contours`.
+See [the measurements](../log/2026-12-17/2302-escher-contours.md).
+
+### Chomsky and Escher • material studies
+
+Open [glass](../docs/escher/index.html#glass), [silver](../docs/escher/index.html#silver)
+or [ripples](../docs/escher/index.html#water). Drag on the picture to move
+the effect. With bare paper the same gesture moves the sun. For a controlled
+comparison pause and turn on **Show bending alone**.
+
+Try “Draw a moon moth under glass with light from the upper left”,
+“Show two ripples over the fish”, then “Cancel them”. Try “Draw a
+barbell and release the left weight” or “Show a winged creature and
+move the wings to segment five”. The box accepts a small English grammar
+and uses the live local parser. The lexicon, reference checks and translation
+to controls are supplied. Unknown requests leave the current setup intact.
+
+See [the measurements](../log/2026-12-17/2317-escher-material.md). Regenerate with
+`python -m pandora.escher_interference` and `python -m pandora.escher_language`.
+Run `python -m escher.material_test` to exercise the shipped page offline.

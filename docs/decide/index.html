@@ -65,7 +65,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="wrap">
   <h1>Choosing: a decision volume on drives</h1>
   <p class="lede">A bug on a floating meadow has three things it can do: <b>forage</b> (go to the food it sees, else walk on), <b>flee</b> (away from the spider) and <b>rest</b> (stand still to recover).</p>
-<details class="cc-fold"><summary>More</summary><p>Bugs on this site so far just <i>add</i> their steering arrows. Here two small trained cells read the bug's <b>drives</b> (hunger, fatigue, fear and a held "I am resting" bit) and <b>gate</b> the skills. The eyes, the fear and the memory bit are shelf parts. Hunger and fatigue are now <b>counted</b> by an up/down integrator made of a trained chain part (switch to "read from the body" for the old stand-ins). The rest latch's set and reset thresholds are still hand-written. Everything runs live from the trained numbers. On hills, an effort cell sets how hard the legs push, and fatigue is counted from that push.</p></details>
+<details class="cc-fold"><summary>More</summary><p>Bugs on this site so far just <i>add</i> their steering arrows. Here two small trained cells read the bug's <b>drives</b> (hunger, fatigue, fear and a held "I am resting" bit) and <b>gate</b> the skills. The eyes, the fear and the memory bit are shelf parts. Hunger and fatigue are now <b>counted</b> by an up/down integrator made of a trained chain part (switch to "read from the body" for the old stand-ins). The bug learned when to rest and wake from examples of the old rule. Everything runs live from the trained numbers. On hills, an effort cell sets how hard the legs push, and fatigue is counted from that push.</p></details>
   <div class="stage">
     <div class="fig">
       <canvas id="cv" aria-label="A floating meadow with food, a spider and the bug. Its colour wash shows its choice. A ray marks the direction sampled by the listening tree."></canvas>
@@ -93,7 +93,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
         </details>
       </div>
       <div class="row"><span>Brain</span><button data-a="dial" class="on">choice dial</button><button data-a="trained">trained gates</button><button data-a="hand">hand rule</button><button data-a="blend">today's blend</button></div>
-      <div class="row"><span>Memory</span><button data-l="bit" class="on">trained ring bit</button><button data-l="cmp">bit + trained comparators</button><button data-l="hand">hand latch</button></div>
+      <div class="row"><span>Memory</span><button data-l="feedback" class="on">trained feedback</button><button data-l="bit">trained ring bit</button><button data-l="cmp">bit + trained comparators</button><button data-l="hand">hand latch</button></div>
       <div class="row"><span>Ground</span><button data-g="effort" class="on">hills + effort</button><button data-g="hills">hills, no effort</button><button data-g="flat">flat</button></div>
       <div class="row"><span>Drives</span><button data-d="chain" class="on">counted (two-way chain)</button><button data-d="body">read from the body</button></div>
       <div class="row"><span>Seed</span><button data-s="1" class="on">1</button><button data-s="2">2</button><button data-s="3">3</button></div>
@@ -112,10 +112,11 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <ul>
     <li><b>Senses (shelf):</b> the mirror-paired bearing eye, once on the food and once on the spider. A <b>calibration probe</b> (no training) subtracts each eye's arrow on an empty scene. Without it, at 2× point density the eye "saw" a spider that was not there, and every board fled until exhausted.</li>
     <li><b>Fear (shelf):</b> the hold cell from the antennae, on the danger arrow's length: a fading memory of the spider.</li>
-    <li><b>Held (shelf):</b> the memory thread's ring bit. It is set while fatigue is above 0.75 and reset below 0.15. The bit replaced the hand latch with <b>no retraining</b> of anything: the port was designed for it.
+    <li><b>Rest memory:</b> the trained comparator reads fatigue against a reference that moves with the last result. When the bug is resting, it takes a greater recovery to start moving again. The same part reads the inputs in both orders. Their difference updates the memory. Examples teach the two levels. The smallest reliable differences guide how strongly the result changes memory. Each life still starts awake.</li>
+    <li><b>Earlier ring memory:</b> the memory thread's ring bit. It is set while fatigue is above 0.75 and reset below 0.15. The bit replaced the hand latch with <b>no retraining</b> of anything: the port was designed for it.
       <b>New (12-12, a lead):</b> who decides "above 0.75" and "below 0.15" can now be a trained part too. One small <b>compare</b> cell answers "is a above b?". Two copies of it, one fed 0.75 and one fed 0.15 on its second field, write the bit: (s(fatigue, 0.75) + s(fatigue, 0.15)) / 2 is +1 above, −1 below and 0 between. On 256 fresh meadows × 3 part seeds × 1× to 3×, it scores the same as the hand comparators: +0.25 ± 0.15 points with the hand selector, −0.25 ± 0.17 with the dial. Without any latch the bug loses 0.8 to 1.2 points and stays exhausted 4 to 6 times longer. A single cell that tried the whole window failed 9 of 9 runs: cells drift to one S curve, and a comparator <i>is</i> one S curve. Try it with the <b>bit + trained comparators</b> button. It waits for an independent check before becoming the default. <a href="../journal/">Journal 12-12</a></li>
     <li><b>Drives (shelf, new):</b> hunger and fatigue are <b>counted</b>, not read from the body. Each is a chain of 16 slices of the new <b>two-way relay</b> holding a thermometer code: a run of full arrows from the head, then empty ones. An <i>up</i> tick shifts a full arrow in at the head; a <i>down</i> tick runs the same points with the links' direction term flipped (the chain seen end for end) and shifts an empty arrow in at the tail. Between ticks the chain is not stepped, so it holds with no leak; full and empty saturate by themselves. The level is the mean arrow, with no trained read-out. Hunger ticks up with a clock and down on each meal (the "ate" sense); fatigue ticks up with effort (speed²) and down while standing still. The spike makers (a rate turned into ticks) are the hand-written part. The shelf relay alone could not do it: its mirror carries backwards but sags (level off by 11 to 24%), so a small school taught one part both ways. It counts within 2.5 to 4% at 1× to 3× (3 of 3 seeds), not at ½×. Two fixes with no training: a tick fires at half a tick pending, and a power-on probe reads the empty and the full chain to scale the level. On 256 fresh meadows per board the counted drives score the same as the body's numbers at 1× to 3× (hand rule −0.13 points on average over 9 boards, trained gates −0.11 over 12; every board within noise; 3 of 3 part seeds), and a little worse at ½× (−0.4, −0.25). <b>Spike makers from shelf parts (13 Dec):</b> the hunger clock is now a 4-slice relay ring with a half-turn seam, read by trained compare copies (a tie at 1× to 3×). The meal is a pulse stretcher (a relay line read front minus back, then one compare copy) around a 16-slice delay line and the ring bit: exactly 18 down ticks per spaced meal, but a second meal while the first is counting is lost. That ties the hand meal size on the hand board and loses 0.9 points at 1× on the dial (3 seeds, 256 fresh worlds), so it stays an option (<code>HMEAL=1</code>). <b>Effort ticks (14 Dec, failed):</b> effort ticks need a clock that reads a wave at every phase. Two clocks with seams both have even periods and lock together. A ring with no seam carries a pattern written at birth around a lap of 7.3 ticks, so the lock goes and the effort rate follows speed² at 1×. Away from 1× it fails: with no seam nothing keeps the swing loud, and it fades to a level the compare part misreads.</li>
-    <li><b>Scaffolds:</b> the latch's set and reset rule (unless the trained comparators are chosen; then only the two threshold numbers and a 3-tick reset at birth remain), and the spike makers of the drives.</li>
+    <li><b>Scaffolds:</b> the drive spikes and the reference levels. The earlier ring options keep a three-tick reset. The plain ring and hand latch also use handwritten comparisons.</li>
     <li><b>Teacher:</b> a hand rule (sums inside a squashing function) is the school's target, one tick late. It is scaffolding too.</li>
   </ul>
 
@@ -208,7 +209,7 @@ function ring(objs) {   // brightness per column from [[bearing, dist], ...]
   return b.map(x => 0.05 + 0.6 * x);
 }
 const listening = new URLSearchParams(location.search).get('listen') === '1';
-const opt = {arm: 'dial', latch: 'bit', drives: 'chain', seed: '1', speed: listening ? 1 : 3, ground: 'effort',
+const opt = {arm: 'dial', latch: 'feedback', drives: 'chain', seed: '1', speed: listening ? 1 : 3, ground: 'effort',
              vision: listening ? 'tree' : 'full', fork: listening, blink: listening};
 // hills and effort (decide/meadow.py HILLS=1 + decide/effort_body.py; log 2026-12-09 effort into fatigue): 4 round hills (or hollows) per meadow;
 // the ground speed is drive x (1 - KG grade); the effort body layer (the shelf effort cell, docs/style/effortcell.js) pushes harder uphill and
@@ -360,7 +361,7 @@ function drawBoard() {
     gauge(PB, 16, 56, 110, W.F, 'fatigue · read from the body', 'clay', 12);
   }
   gauge(PB, 16, 78, 110, L.fear, 'fear · shelf hold cell', 'ember', 13);
-  gauge(PB, 16, 100, 110, held, opt.latch === 'bit' ? 'held · trained ring bit' : opt.latch === 'cmp' ? 'held · bit + trained comparators' : 'held · hand latch', 'sea', 14);
+  gauge(PB, 16, 100, 110, held, opt.latch === 'feedback' ? 'held · trained feedback' : opt.latch === 'bit' ? 'held · trained ring bit' : opt.latch === 'cmp' ? 'held · bit + trained comparators' : 'held · hand latch', 'sea', 14);
   PB.arrow(220, 126, 220, 150, {w: 1.2});
   c.fillText(opt.arm === 'dial' ? 'the choice dial (a head on a ring)' : opt.arm === 'trained' ? 'two trained gate cells' : opt.arm === 'hand' ? 'hand rule (the teacher)' : 'no gates: arrows summed', 16, 146);
   if (opt.arm === 'dial' && brain.dial) {        // the dial: 12 slices of the two-way relay; the head is the half that points (+), drawn as a hand
@@ -435,7 +436,7 @@ function frame(now) {
   showAttention();
   drawRetina();
   document.getElementById('r1').textContent = `day ${day}: ${W.eaten} food eaten${W.alive ? '' : ' · ' + W.how}`;
-  document.getElementById('r2').textContent = `${opt.arm === 'dial' ? 'choice dial (two-way ring seed ' + opt.seed + ')' : opt.arm === 'trained' ? 'trained gates (seed ' + opt.seed + ')' : opt.arm === 'hand' ? 'hand rule' : "today's blend"} · eye and hold seed ${opt.seed} · memory: ${opt.latch === 'bit' ? 'trained ring bit' : opt.latch === 'cmp' ? 'ring bit set and reset by a trained compare part' : 'hand latch'} · drives: ${opt.drives === 'chain' ? 'counted' : 'from the body'}`;
+  document.getElementById('r2').textContent = `${opt.arm === 'dial' ? 'choice dial (two-way ring seed ' + opt.seed + ')' : opt.arm === 'trained' ? 'trained gates (seed ' + opt.seed + ')' : opt.arm === 'hand' ? 'hand rule' : "today's blend"} · eye and hold seed ${opt.seed} · memory: ${opt.latch === 'feedback' ? 'feedback with comparator 2' : opt.latch === 'bit' ? 'trained ring bit' : opt.latch === 'cmp' ? 'ring bit set and reset by a trained compare part' : 'hand latch'} · drives: ${opt.drives === 'chain' ? 'counted' : 'from the body'}`;
   requestAnimationFrame(frame);
 }
 function group(attr, key, conv) { document.querySelectorAll(`button[data-${attr}]`).forEach(b => b.onclick = () => {

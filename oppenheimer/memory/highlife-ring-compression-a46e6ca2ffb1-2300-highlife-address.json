@@ -1,0 +1,13 @@
+{
+  "intervention": "Compare each damaged trajectory with original and exchanged healthy controls every tick.",
+  "revision": "a46e6ca2ffb1421cda88f8ee6a2fee968c670134",
+  "next_test": "Vary whether delivery must reach an address while preserving inventory and local physics.",
+  "outcome": "supports",
+  "source": "log/2026-12-17/2300-highlife-address.md",
+  "interpretation": "A later observer of this board alone cannot separate those two histories.",
+  "uncertainty": "Aligned B36/S23 three-word ring only. Four frozen reader cases. No learned need.",
+  "topic": "highlife-ring-compression",
+  "audience": "Council HighLife focus",
+  "observation": "All 720 first met the exchange exactly at tick 12, 24, 36 or 48. Word and inventory returned at 96, original order never did.",
+  "intent": "Track when damage becomes indistinguishable from an undamaged neighbour exchange"
+}

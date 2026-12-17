@@ -10,8 +10,14 @@ def write(seed=11):
                 probe_rate=.04, report_rate=.32, initial=.02)
 
 
+def packed(seed, codec):
+    if codec not in ("count", "parity"):
+        raise ValueError("Invalid contact codec")
+    return dict(write(seed), format="turing-v2", codec=codec)
+
+
 def grow(card):
-    gene = write(card["seed"])
+    gene = packed(card["seed"], card["codec"]) if "codec" in card else write(card["seed"])
     if cajal.canonical(card) != cajal.canonical(gene):
         raise ValueError("Invalid Turing genome")
     return dict(gene=gene, tissue=voice.grow(gene["lattice"])["voice"],
