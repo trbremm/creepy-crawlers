@@ -86,3 +86,8 @@ a reduction. The score is a fraction of tasks, never a token or cost estimate.
 
 The [first intake](../log/2026-12-17/2129-council-gpt.md) is retrospective.
 Start a new prospective round before testing improvement.
+
+The first prospective [Council audit](../log/2026-12-17/2150-council-local.md)
+checks nine frozen evidence sources with one local command. Use its
+[protocol](council-audit-v1.md) for a matched repeat. A receipt can document
+execution and failures. It does not establish a GPT-free research history.
