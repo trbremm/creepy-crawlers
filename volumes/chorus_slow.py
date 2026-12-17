@@ -34,7 +34,7 @@ def leaks(board, arm, slow=.2):
     return a
 
 
-def run(board, arm, seed, ticks, gain, periods=(1, 16), loudness=.6, slow=.2):
+def run(board, arm, seed, ticks, gain, periods=(1, 16), loudness=.6, slow=.2, *, inlet=None, stream_gains=None):
     idx, w = board["idx"], board["w"]
     n = len(idx)
     a = leaks(board, arm, slow)
@@ -48,7 +48,12 @@ def run(board, arm, seed, ticks, gain, periods=(1, 16), loudness=.6, slow=.2):
     sig = np.array(sig)
     ports = np.random.default_rng([board["card"]["seed"], 92]).standard_normal((len(periods), n))
     ports /= np.sqrt(len(periods))
+    if inlet is not None:
+        ports *= inlet
     scale = loudness / (np.std(sig.T @ ports) + 1e-12)
+    # Change one stream after calibration without rescaling the other.
+    if stream_gains is not None:
+        ports *= np.asarray(stream_gains)[:, None]
     noise = np.random.default_rng([board["card"]["seed"], seed, 93])
     x = np.zeros(n)
     ro = board["readout"]
