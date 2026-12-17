@@ -40,6 +40,8 @@ def parser(commands=None):
     choice = methods.add_mutually_exclusive_group()
     choice.add_argument("--ask", help="goal for the local hive")
     choice.add_argument("--method", help="run a named method offline")
+    choice.add_argument("--verify", action="store_true", help="replay all saved method genomes offline")
+    methods.add_argument("--grow", action="store_true", help="offer missing methods with trusted tests")
     methods.add_argument("--rows", type=json.loads, help="JSON rows ending with the measured output")
     compiler = sub.add_parser("compiler", help="grow a missing numeric operation or replay the compiler shelf")
     compiler.add_argument("source", nargs="?", help="Python file with a numeric step")
@@ -179,11 +181,17 @@ def main():
         args = ["ask", *args]
     opts = p.parse_args(args)
     if opts.action == "methods":
-        from library.methods import menu, measure
+        from library.methods import menu, measure, genome
         from .hive import consult
         try:
-            result = menu() if opts.rows is None and opts.ask is None and opts.method is None else measure(
-                opts.rows, method=opts.method, goal=opts.ask, ask=consult)
+            if opts.verify:
+                if opts.rows is not None or opts.grow:
+                    p.error("--verify takes no rows or growth flag")
+                result = genome.replay()
+            elif opts.rows is None and opts.ask is None and opts.method is None:
+                result = menu(grow=opts.grow)
+            else:
+                result = measure(opts.rows, method=opts.method, goal=opts.ask, ask=consult, grow=opts.grow)
             print(json.dumps(result, indent=2))
             return 0
         except (ValueError, ArithmeticError, OSError, RuntimeError) as error:

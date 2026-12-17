@@ -17,7 +17,7 @@ def research_compiler(grow):
     from .hive import consult
 
     def probe(symbol, rows):
-        evidence = measure(rows, goal=f"Explain the operation {symbol}", ask=consult)
+        evidence = measure(rows, goal=f"Explain the operation {symbol}", ask=consult, grow=True)
         print("Compiler measurement", symbol, json.dumps(evidence))
         return evidence
 

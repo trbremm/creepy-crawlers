@@ -762,8 +762,11 @@ use double precision. Column and row indices start at zero.
 | sensitivity | one to three inputs, output | Largest output span per input at fixed other inputs, null without a pair |
 | remainder | dividend, nonzero divisor, output | Error counts before and after sign correction |
 | branches | three inputs, output | All matching orders of condition, true value and false value |
+| rmse | expected, observed | Root mean square error |
+| bias | expected, observed | Mean signed error, observed minus expected |
+| spread | expected, observed | Population standard deviation of signed errors |
 
-To add a method, write a pure function in the [shelf](../library/methods/__init__.py),
+To add a fixed method, write a pure function in the [shelf](../library/methods/__init__.py),
 register its accepted input counts in METHODS and add positive and
 negative examples to [the tests](test_methods.py). Its docstring is
 the description the hive sees. Only registered names with compatible
@@ -771,10 +774,41 @@ widths are offered. The model sees up to five sample rows for selection.
 Python runs the chosen method on all rows.
 
 During live or standalone compiler growth, each missing supported rule
-gets one measurement on training examples. Pandora prints the result
+gets one measurement on training examples. For a unary rule the input
+and output form a pair. A selected missing metric can itself grow here.
+Its verified recipe is saved independently of the compiler rule. Pandora prints the result
 and sends it to the hive before asking which family to search first.
 The independent checks still decide admission. Cached compiler rules
 skip both model calls. No method is called by the running creature.
+
+### Grow a numerical method
+
+    python -m pandora methods --grow
+    python -m pandora methods --ask "Measure root mean square error" --grow --rows '[[2,-1],[1,5]]'
+    python -m pandora methods --method bias --grow --rows '[[2,-1],[1,5]]'
+    python -m pandora methods --method spread --rows '[[2,-1],[1,5]]'
+    python -m pandora methods --verify
+
+The first command lists supported targets including missing ones.
+With --grow a missing target prompts the local hive for four instructions.
+Pandora starts with signed errors, optionally centers them, transforms
+each value, reduces the sequence and optionally takes a square root.
+The proposed recipe goes first. On a miss Pandora searches the 36
+combinations. Three examples identify one recipe per current target.
+It must pass 27 separate checks plus the supplied rows before writing
+a [method genome](../library/methods/genomes). No trace data is saved.
+
+The checkout includes three grown recipes. Calling by name replays
+them offline, even with --grow. Use --verify to replay all saved
+methods. To repeat cold growth without touching this shelf, run the
+[temporary shelf tests](test_method_genome.py) or use the procedure in
+the [log](../log/2026-12-17/0849-method-genome.md).
+
+Each row is one equally weighted scalar pair. For errors -3 and 4,
+RMSE is about 3.536, bias is 0.5 and spread is 3.5. Inputs outside
+the supported metrics need an independent reference, description
+and checks in the [interpreter](../library/methods/genome.py).
+A goal alone cannot establish what an unknown metric should compute.
 
 ### Grow missing compiler rules
 

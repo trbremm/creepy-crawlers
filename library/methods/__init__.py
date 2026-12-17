@@ -3,10 +3,12 @@ from itertools import permutations
 import math
 from statistics import linear_regression
 
+from . import genome
+
 
 def difference(rows):
     """Compare two traces for disagreement and measure the largest absolute error."""
-    errors = [abs(x-y) for x, y in rows]
+    errors = list(map(abs, genome.errors(rows)))
     return dict(first_difference=next((i for i, e in enumerate(errors) if e), None),
                 max_error=max(errors), mean_error=math.fsum(errors)/len(rows))
 
@@ -68,12 +70,18 @@ METHODS = {difference: (1,), line: (1,), remainder: (2,), branches: (3,),
            sensitivity: (1, 2, 3)}
 
 
-def menu(arity=None):
-    return {f.__name__: dict(inputs=sizes, purpose=f.__doc__)
+def menu(arity=None, *, grow=False):
+    choices = {f.__name__: dict(inputs=sizes, purpose=f.__doc__)
             for f, sizes in METHODS.items() if arity is None or arity in sizes}
+    if arity in (None, 1):
+        for name, purpose in genome.TARGETS.items():
+            ready = genome.path_for(name).is_file()
+            if ready or grow:
+                choices[name] = dict(inputs=(1,), purpose=purpose, saved=ready)
+    return choices
 
 
-def measure(rows, *, method=None, goal=None, ask=None):
+def measure(rows, *, method=None, goal=None, ask=None, grow=False):
     """Choose one compatible function by name. Neither goal nor response supplies code."""
     import json
     if not isinstance(rows, (list, tuple)) or not 1 <= len(rows) <= 4096:
@@ -83,13 +91,16 @@ def measure(rows, *, method=None, goal=None, ask=None):
            not -1e50 <= x <= 1e50 for x in r) for r in rows):
         raise ValueError("Use rectangular finite numeric rows with 2 to 4 columns and magnitude <= 1e50")
     data = [tuple(map(float, r)) for r in rows]
-    choices = menu(len(data[0])-1)
+    choices = menu(len(data[0])-1, grow=grow)
     if method is None:
         if not ask or not goal:
             raise ValueError("Supply a method name or ask the hive with a goal")
         method = ask("Choose the method naming the requested operation if available. Otherwise match the goal. Last column is output. Reply only with its name.",
                      json.dumps(dict(goal=goal, methods=choices, sample=data[:5])), 12,
                      grammar="root ::= " + " | ".join(map(json.dumps, choices))).strip()
+    if method in genome.TARGETS and len(data[0]) == 2:
+        result = genome.evaluate(method, data, ask if grow else None)
+        return dict(method=method, rows=len(data), result=result)
     if method not in choices:
         raise ValueError("Unknown or incompatible numerical method")
     fn = next(f for f in METHODS if f.__name__ == method)
