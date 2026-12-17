@@ -4,36 +4,25 @@ import json
 import math
 import random
 
-from . import genome, verification
+from . import genome, primitive, verification
 
 VERSION = "paired-adversary-v1"
-# Only these parameter grids are executable, including during offline replay.
-FAULTS = {"truncate": (32, 64, 128, 256), "clip": (24, 32, 40, 48), "unique": (0,), "trim": (1,)}
-PROBES = {"stretch": (2, 4, 8, 16), "shift": (26, 34, 42, 50), "echo": (1, 2, 4), "loop": (1, 2, 4)}
+FAULTS = primitive.FAULTS
+PROBES = primitive.PROBES
 
 
-def mutate(rows, fault, level):
-    if fault == "truncate":
-        return rows[:level]
-    if fault == "clip":
-        return [(min(x, 2**level), min(y, 2**level)) for x, y in rows]
-    if fault == "unique":
-        return list(dict.fromkeys(rows))
-    if fault == "trim":
-        return rows[:-1] if len(rows) > 1 and rows[-1] == rows[0] else rows
-    raise ValueError("Invalid trace fault")
+def mutate(rows, fault, level, programs=None):
+    if fault not in FAULTS:
+        raise ValueError("Invalid trace fault")
+    gene = primitive.load(fault) if programs is None else programs[fault]
+    return primitive.run(gene, rows, level)
 
 
-def challenge(rows, probe, strength):
-    if probe == "stretch":
-        return [r for r in rows for _ in range(strength)]
-    if probe == "shift":
-        return [(x+2**strength, y+2**strength) for x, y in rows]
-    if probe == "echo":
-        return rows[:1]*strength + rows
-    if probe == "loop":
-        return rows + rows[:strength]
-    raise ValueError("Invalid trace probe")
+def challenge(rows, probe, strength, programs=None):
+    if probe not in PROBES:
+        raise ValueError("Invalid trace probe")
+    gene = primitive.load(probe) if programs is None else programs[probe]
+    return primitive.run(gene, rows, strength)
 
 
 def fixtures(held):
@@ -55,7 +44,7 @@ def survives(metric, reference, laws):
                for law in laws.items())
 
 
-def find(reference, laws, proposal):
+def find(reference, laws, proposal, programs):
     """Prefer the hive pairing, then search stronger mutations and probe sizes."""
     options = {}
     for fault in sorted(FAULTS, key=lambda key: key != proposal[0]):
@@ -63,13 +52,13 @@ def find(reference, laws, proposal):
         options[fault] = []
         for level in FAULTS[fault]:
             def mutant(rows):
-                return reference(mutate(rows, fault, level))
+                return reference(mutate(rows, fault, level, programs))
 
             if not survives(mutant, reference, laws):
                 continue
             for probe in probes:
                 for strength in PROBES[probe]:
-                    cases = [challenge(rows, probe, strength) for rows in fixtures(False)]
+                    cases = [challenge(rows, probe, strength, programs) for rows in fixtures(False)]
                     if all(not close(mutant(rows), reference(rows)) for rows in cases):
                         options[fault].append([level, probe, strength])
                         break
@@ -114,15 +103,16 @@ def check(name, reference, candidate, laws, ask=None):
         proposal = saved.get("proposal") if isinstance(saved, dict) else None
         if not isinstance(proposal, list) or proposal not in map(list, product(FAULTS, PROBES)):
             raise ValueError("Invalid adversary proposal")
-    suite = find(reference, laws, proposal)
+    programs = primitive.replay(ask)
+    suite = find(reference, laws, proposal, programs)
     gene = dict(name=name, version=VERSION, proposal=proposal, challenges=suite)
     if not cold and saved != gene:
         raise ValueError("Altered adversary or stale evidence")
     for fault, (level, probe, strength) in suite.items():
         for base in fixtures(True):
-            rows = challenge(base, probe, strength)
+            rows = challenge(base, probe, strength, programs)
             expected = reference(rows)
-            if close(reference(mutate(rows, fault, level)), expected):
+            if close(reference(mutate(rows, fault, level, programs)), expected):
                 raise ValueError(f"Adversary missed {fault} on fresh rows")
             if not close(candidate(rows), expected):
                 raise ValueError(f"Method {name} failed adversary {probe}")

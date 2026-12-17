@@ -871,6 +871,35 @@ faults and trace changes. See the [saved challenges](../library/methods/genomes/
 and [experiment](../log/2026-12-17/0907-adversary-genome.md) for what
 escaped the first search and how to repeat it.
 
+### Grow the trace primitives
+
+    python -m pandora methods --primitives --grow
+    python -m pandora methods --primitives
+
+The first command fills gaps in the [primitive shelf](../library/methods/primitives)
+using the local hive. The second checks every saved primitive offline.
+Adversary growth also fills a missing primitive automatically. The eight
+programs are shared by all metrics. Each is verified independently and
+saved once. Missing or damaged files stop offline replay.
+
+The hive proposes a join, a copy count and a change to the values.
+Pandora searches row selectors for that proposal before trying other
+combinations. A selector keeps or drops rows satisfying up to three
+conditions on position, membership in the first k rows, previous
+occurrence and equality with the first row. The interpreter checks
+those conditions against the original trace. It emits one or k copies,
+optionally adds or caps at 2^k, then returns that output alone, before
+the original or after it.
+
+For example, echo selects the first pair and prepends k copies. Loop
+appends the first k pairs. A repeated pair in the middle survives trim
+and disappears under unique. The [interpreter](../library/methods/primitive.py)
+uses the previous implementations only to label and verify examples.
+The programs execute the faults and probes during adversary search.
+Parameter choices stay within the original grids. Input traces contain
+numeric pairs. The small instruction set and trusted original behavior
+are supplied code. See the [experiment](../log/2026-12-17/0914-primitive-genome.md).
+
 ### Grow missing compiler rules
 
 The live Python route can now grow a [compiler genome](../library/compiler/README.md)

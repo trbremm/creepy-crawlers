@@ -93,7 +93,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
-- **L210** Prism stress also silenced hypercloud restoring force. **Do:** trace interventions and require identical outputs before the first eligible event. ([Prism](log/2026-12-16/1933-prism.md)) Try [faults](log/2026-12-17/0900-verification-genome.md) and [unequal repeats](log/2026-12-17/0907-adversary-genome.md). · fires on: `library/methods/*` `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py`
+- **L210** Prism stress also cut restoring force. **Do:** require identical outputs until the first eligible event. ([Prism](log/2026-12-16/1933-prism.md)) Try [faults](log/2026-12-17/0900-verification-genome.md), [unequal repeats](log/2026-12-17/0907-adversary-genome.md) and [longer inputs](log/2026-12-17/0914-primitive-genome.md). · fires on: `library/methods/*` `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py`
 
 - **L209** A single nearby phrase suggested a local tool on all four unsupported remote requests. **Do:** test an unfamiliar substitution alongside each new combination and check that a failed part leaves the editor unchanged. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`
 

@@ -1,0 +1,18 @@
+{
+  "name": "loop",
+  "version": "trace-program-v1",
+  "proposal": [
+    "append",
+    "once",
+    "cap"
+  ],
+  "stages": [
+    "append",
+    "once",
+    "copy"
+  ],
+  "selector": [
+    "keep",
+    "prefix"
+  ]
+}
