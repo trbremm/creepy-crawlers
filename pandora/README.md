@@ -741,7 +741,52 @@ writes physical commands or changes the CLI evidence.
 
 ## From research files to a toy or recorded lab
 
-### Grow a toy genome
+### Grow a live simulation with DaVinci
+
+```sh
+python -m pandora toy chorus-criticality --grow --live
+python -m pandora toy chorus-criticality --check
+```
+
+Open [Wake the lantern](../docs/play-chorus-criticality/index.html) directly
+in a browser. Pause, restart and choose **Tap left** with Quiet and strength
+6. Step five more times. The pulse reaches the scoring threshold on tick
+six. Restart with strength 1 or a Loud background and try the same spot.
+A tap starts a new measurement in the current cloud. Restart restores
+the seeded initial state and keeps your controls.
+
+A clean research folder needs README.md, request.json from pandora/chorus.py
+with a chorus-v1 card and best.json with measured centre and spread per arm.
+Use a separate folder for a recorded recipe. The first live adapter accepts
+a four-harmonic graph of 16 to 4,000 points with up to 64 neighbours.
+It supports only measured arms with a browser implementation in the
+[Chorus solver](../docs/volume/chorus.mjs). No research-folder code runs.
+
+Pandora asks the installed local hive for one supported material and an ink
+or faceted view. [Mendel](../mendel/live_toy.py) validates those choices
+and grows the graph using the source seed. The adapter supplies the lantern,
+tap, score and clock. The solver supplies the evolving point states. The
+seeded background uses new bits and noise. The measurement copy receives
+the same background without the tap. It never feeds back into the cloud.
+DaVinci draws both views. The browser runs offline with no model or hardware.
+
+**Save toy genome** keeps your drawing choice. Put the saved file in the
+research folder as toy.genome.json and run `python -m pandora toy chorus-criticality`
+to rebuild without the hive. Edit threshold (0.001 to 1) or window (2 to
+200 ticks) to change the challenge. Source changes require fresh growth.
+Other simulation types need their own validated adapter and stepping test.
+
+```sh
+python -m unittest pandora.test_toy
+node volumes/check_chorus.mjs
+node chorus-criticality/check_live.cjs
+python chorus-criticality/check_toy.py
+```
+
+Growth and rebuild require NumPy. The last check uses Playwright and
+Chrome. The browser needs only the local site files.
+
+### Grow a recorded toy genome
 
 Start with a research folder inside the repository, a public README.md
 and a public JSON table. The first command uses the installed local hive.
@@ -786,8 +831,7 @@ vectors and uses shared numeric fields. The smallest varying numeric
 column with at most 16 settings supplies the axis if another measure
 exists. Otherwise up to 16 rows can be indexed directly. The first short
 text column with 2–7 distinct values groups rows. At most eight measures
-are shown. Provide a smaller public export for other shapes. For a live
-engine or a custom visualization use the manual route below.
+are shown. Provide a smaller public export for other shapes. For a custom visualization or another live engine use the manual route below.
 
 Run `python chorus-levels/check_toy.py` with Chrome and Playwright for
 the raw-data comparison, gene flip, download and browser checks.

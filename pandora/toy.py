@@ -58,7 +58,7 @@ def payload(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
 
 
-def develop(folder, grow, source):
+def develop(folder, grow, source, live):
     from mendel import toy as genome
     from .hive import consult
     path = folder / "toy.genome.json"
@@ -66,10 +66,28 @@ def develop(folder, grow, source):
     if any(p.is_symlink() for p in (path, *products)):
         raise ValueError("Refusing redirected genome outputs")
     notes = read(public_file(folder, "README.md", ".md"))
-    if grow:
-        if not path.exists() and any(p.exists() for p in products):
-            raise ValueError("Preserve the hand-authored recipe and renderer in this folder")
-        previous = json.loads(read(path)) if path.exists() else {}
+    if grow and not path.exists() and any(p.exists() for p in products):
+        raise ValueError("Preserve the hand-authored recipe and renderer in this folder")
+    previous = json.loads(read(path)) if path.exists() else {}
+    name = re.sub("[^a-z0-9]+", "-", folder.name.lower()).strip("-")
+    if previous and live and previous["version"] == genome.VERSION:
+        raise ValueError("Keep the recorded lab in its own folder")
+    if previous and previous.get("version") != genome.VERSION and not previous.get("version", "").startswith("live-"):
+        raise ValueError("Unknown toy genome")
+    if live or previous.get("version", "").startswith("live-"):
+        from mendel import live_toy
+        if source:
+            raise ValueError("Live toys use request.json and best.json")
+        inputs = {"README.md": notes}
+        for filename in ("request.json", "best.json"):
+            inputs[filename] = read(public_file(folder, filename, ".json"))
+        genes = previous
+        if grow:
+            genes = dict(live_toy.select(inputs, consult),
+                         slug=previous.get("slug", "play-" + name),
+                         date=previous.get("date", date.today().isoformat()))
+        spec, renderer, data = live_toy.express(genes, inputs)
+    elif grow:
         source = source or previous.get("source")
         if not source:
             matches = []
@@ -89,28 +107,28 @@ def develop(folder, grow, source):
             raise ValueError("Choose a research JSON filename")
         raw = read(public_file(folder, source, ".json"))
         options = genome.choices(genome.table(json.loads(raw)))
-        name = re.sub("[^a-z0-9]+", "-", folder.name.lower()).strip("-")
         genes = dict(version=genome.VERSION, source=source,
                      slug=previous.get("slug", "lab-" + name),
                      date=previous.get("date", date.today().isoformat()),
                      inputs=[genome.digest(raw), genome.digest(notes)],
                      **genome.select(options, notes, consult))
     else:
-        genes = json.loads(read(path))
+        genes = previous
         raw = read(public_file(folder, genes["source"], ".json"))
-    spec, renderer, data = genome.express(genes, raw, notes)
+    if genes["version"] == genome.VERSION:
+        spec, renderer, data = genome.express(genes, raw, notes)
     def dump(obj):
         return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
     outputs = {path: dump(genes), products[0]: dump(spec), products[1]: renderer}
     return spec, renderer, data, outputs
 
 
-def generate(folder, *, grow=False, source=None):
+def generate(folder, *, grow=False, source=None, live=False):
     folder = Path(folder).resolve()
     relative = folder.relative_to(ROOT).as_posix()
     outputs = {}
     if grow or (folder / "toy.genome.json").exists():
-        spec, renderer, data, outputs = develop(folder, grow, source)
+        spec, renderer, data, outputs = develop(folder, grow, source, live)
     else:
         spec = json.loads(read(public_file(folder, "toy.json", ".json")))
         renderer = read(public_file(folder, "toy.js", ".js"))
@@ -134,6 +152,12 @@ def generate(folder, *, grow=False, source=None):
     def link(path):
         return "https://github.com/trbremm/creepy-crawlers/blob/main/" + quote(path.relative_to(ROOT).as_posix())
     fields["recorded"] = " data-recorded" if spec["kind"] == "lab" else ""
+    fields["drawing"] = ""
+    if outputs and spec["kind"] == "toy":
+        for engine in ("davinci", "leonardo", "facets"):
+            public_file(DOCS, f"bodygen/{engine}.js", ".js")
+            fields["drawing"] += f'<script src="../bodygen/{engine}.js"></script>\n'
+        fields["kind"] = "Live simulation · Chorus"
     fields["genome"] = ""
     if outputs:
         url = link(folder / "toy.genome.json")
@@ -195,13 +219,15 @@ def advise(folder):
                    "Do not invent results or write code.", json.dumps(prompt, ensure_ascii=False), limit=100)
 
 
-def run(folder, *, check=False, hive=False, grow=False, source=None):
+def run(folder, *, check=False, hive=False, grow=False, source=None, live=False):
+    if live and not grow:
+        raise ValueError("Use --grow --live to grow a simulation")
     if source and not grow:
         raise ValueError("--source requires --grow")
     if hive:
         print(advise(Path(folder).resolve()))
         return 0
-    files = generate(folder, grow=grow, source=source)
+    files = generate(folder, grow=grow, source=source, live=live)
     changed = [p for p in files if not p.exists() or read(p) != files[p]]
     for path in changed:
         print("stale" if check else "building", path.relative_to(ROOT))

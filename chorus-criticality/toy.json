@@ -1,0 +1,36 @@
+{
+  "slug": "play-chorus-criticality",
+  "date": "2026-12-17",
+  "kind": "toy",
+  "level": "volume",
+  "title": "Wake the lantern",
+  "card": "volume-chorus",
+  "source": "request.json",
+  "notes": "README.md",
+  "blurb": "Tap the cloud outside the ring. Can you send a ripple far enough to light the lantern?",
+  "journal": "A tap enters a running Chorus volume. The lantern measures how far its effect travels.",
+  "limit": "A live material experiment. The lantern, tap and scoring rule are supplied by the toy. The cloud has no goal or trained controller.",
+  "method": "Mendel grew 1,000 points with 12 neighbours each from seed 1. The incoherent setting uses gain 1.5 and spread 0.05 from best.json. On each tap a copy continues without the pulse, with identical bits and noise. Beads swell where the two states diverge. The lantern lights if its absolute difference reaches 0.15 within 40 ticks. The copy only measures. Each tap adds a one-tick push to points within 62 drawing units, fading to zero at the rim. The seeded background uses the card’s noise scale and a new stream of bits.",
+  "controls": [
+    {
+      "id": "world",
+      "label": "Background",
+      "values": [
+        0,
+        1
+      ],
+      "captions": [
+        "Quiet",
+        "Loud"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "Tap strength",
+      "min": 1,
+      "initial": 6,
+      "max": 10
+    }
+  ],
+  "try": "Tap just beyond the ring. Watch the beads swell as the pulse travels. Each tap starts a new attempt and advances one tick, even on pause."
+}

@@ -106,3 +106,52 @@ class Genome(unittest.TestCase):
         self.assertEqual(len(files), 9)
         for path, content in files.items():
             self.assertEqual(toy.read(path), content, str(path))
+
+
+class LiveGenome(unittest.TestCase):
+    def setUp(self):
+        self.example = toy.ROOT / "chorus-criticality"
+        self.inputs = {k: toy.read(self.example / k) for k in ("README.md", "request.json", "best.json")}
+
+    def test_offline_rebuild(self):
+        with patch("pandora.hive.consult", side_effect=AssertionError):
+            files = toy.generate(self.example)
+        self.assertEqual(len(files), 9)
+        for path, content in files.items():
+            self.assertEqual(toy.read(path), content, str(path))
+
+    def test_fresh_live_folder(self):
+        with tempfile.TemporaryDirectory(dir=toy.ROOT) as temp:
+            folder = Path(temp)
+            for k, v in self.inputs.items():
+                (folder / k).write_text(v, encoding="utf8")
+            # A different seed and size must reach the actual grown board.
+            request = json.loads(self.inputs["request.json"])
+            request["card"].update(seed=71, points=120)
+            (folder / "request.json").write_text(json.dumps(request))
+            with patch("pandora.hive.consult", return_value="moving facets") as ask:
+                files = toy.generate(folder, grow=True, live=True)
+                ask.assert_called_once()
+            genes = json.loads(files[folder / "toy.genome.json"])
+            html = files[toy.DOCS / genes["slug"] / "index.html"]
+            data = json.loads(html.split('id="research">')[1].split('</script>')[0])["data"]
+            self.assertEqual(data["genome"], genes)
+            self.assertEqual(data["board"]["card"]["seed"], 71)
+            self.assertEqual(len(data["board"]["idx"]), 120 * 12)
+            self.assertEqual(data["board"]["card"]["spread"], json.loads(self.inputs["best.json"])["moving"]["spread"])
+            self.assertIn("bodygen/davinci.js", html)
+            self.assertNotIn("data-recorded", html)
+            self.assertNotIn(request["request"], html)
+
+    def test_live_validation(self):
+        from mendel import live_toy
+        genes = json.loads(toy.read(self.example / "toy.genome.json"))
+        for changes in (dict(arm="eigen"), dict(style="other"), dict(window=0), dict(threshold=-1)):
+            with self.assertRaises(ValueError):
+                live_toy.express(dict(genes, **changes), self.inputs)
+        with self.assertRaisesRegex(ValueError, "changed"):
+            live_toy.express(genes, {**self.inputs, "best.json": "{}"})
+        with self.assertRaisesRegex(ValueError, "outside"):
+            live_toy.select(self.inputs, lambda *args, **kw: "untrusted response")
+        with self.assertRaisesRegex(ValueError, "recorded lab"):
+            toy.generate(toy.ROOT / "chorus-levels", live=True, grow=True)

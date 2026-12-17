@@ -41,6 +41,7 @@ def parser(commands=None):
     mode = toy.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="check generated files without writing")
     mode.add_argument("--grow", action="store_true", help="grow a display genome from README.md and a public JSON table")
+    toy.add_argument("--live", action="store_true", help="with --grow, compile a supported simulation from its research card")
     toy.add_argument("--source", help="public JSON filename for --grow when several tables match")
     mode.add_argument("--hive", action="store_true", help="request local editorial advice only")
     hive = sub.add_parser("hive", help="plan and review a catalog operation with local Qwen3-1.7B")
@@ -170,7 +171,7 @@ def main():
     if opts.action == "toy":
         from . import toy
         try:
-            return toy.run(opts.folder, check=opts.check, hive=opts.hive, grow=opts.grow, source=opts.source)
+            return toy.run(opts.folder, check=opts.check, hive=opts.hive, grow=opts.grow, source=opts.source, live=opts.live)
         except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
             p.error(str(error))
     if opts.action == "cajal":
