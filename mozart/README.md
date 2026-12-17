@@ -1,5 +1,12 @@
 # Mozart
 
+## Can an ordinary seam control transmission?
+
+Run `python mozart/triad/report.py` to check the archived local and
+aggregate responses. The [Council test](../log/2026-12-17/1658-seam-triad.md)
+includes replay commands and the two-bond transplant. Compare
+[single flips](triad/single.json) with [paired swaps](triad/swap.json).
+
 ## Can neighbors learn to hear different relationships?
 
     python -m mozart neighbors --out scratch
