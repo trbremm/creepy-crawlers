@@ -1,5 +1,7 @@
 # Starting research in Creepy Crawlers
 
+**[Chomsky drives a parser](log/2026-12-17/1102-chomsky.md)** (17 December, lead). After exhaustive local training three offline pupils reproduced 384 syntax trees and 384 error locations. A fresh pupil can practice another small SLR grammar. The stack and compiler semantics are supplied. [Try a grammar conflict or find a counterexample](chomsky/README.md).
+
 **[Mendel tries a reversible change](log/2026-12-17/1023-mendel-spare.md)** (17 December, lead). A matching spare let Mendel resolve hidden mirror cases, reaching 572/576 versus 528 without it. Identical extra practice reduced this to 564, while slower updates to the decision to test gave 574. An oppositely mounted spare misled the pupil. Check what the copy preserves.
 
 **[Mendel learns when to ask Cajal](mendel/README.md)** (17 December, lead). Three offline pupils made the requested one-switch change on 528/576 simulated forks, compared with 480 without Cajal. All 48 misses involved a hidden mirror and symmetric original. Test an intervention before inferring orientation from a symmetric specimen.

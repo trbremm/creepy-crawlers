@@ -21,6 +21,15 @@ def parser(commands=None):
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
+    linguist = sub.add_parser("chomsky", help="parse hive conditions or analyze an SLR grammar offline")
+    linguist.add_argument("source", nargs="?", help="expression, or space-separated terminals for a custom grammar")
+    linguist.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    linguist.add_argument("--grammar", help="JSON list of [head, ...body] rules")
+    linguist.add_argument("--analyze", action="store_true", help="inspect grammar without a pupil")
+    linguist.add_argument("--formal", action="store_true", help="run the deterministic reference only")
+    linguist.add_argument("--trace", action="store_true", help="show parser decisions")
+    linguist.add_argument("--env", help="JSON object of Boolean or integer input values")
+    linguist.add_argument("--compare", help="test equivalence over up to twelve Boolean inputs")
     spare = sub.add_parser("mendel-spare", help="try a reversible change on a simulated spare fork")
     spare.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
     spare.add_argument("--switches", default="000")
@@ -192,6 +201,13 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "chomsky":
+        from .chomsky_school import bench
+        try:
+            print(json.dumps(bench(opts), indent=2))
+        except (ValueError, OSError) as exc:
+            p.error(str(exc))
+        return
     if opts.action == "mendel-spare":
         from .mendel_spare import bench
         print(bench(opts.seed, opts.switches, opts.target, opts.control, opts.practice))
