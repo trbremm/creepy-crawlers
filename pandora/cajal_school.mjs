@@ -25,7 +25,7 @@ export function run({board, specimenMesh, saved, trials, cut={}, teach=false, in
     const voltage = raw*trial.gain + trial.noise;
     const report = pupil.report(voltage,cut);
     const success = report === (Number(trial.intact) ^ Number(invert));
-    const feedback = teach ? (success ? 1 : -1) : 0;
+    const feedback = teach && !trial.blind ? (success ? 1 : -1) : 0;
     const trace = pupil.finish(feedback,cut);
     correct+=Number(success);
     right+=requested;

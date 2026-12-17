@@ -21,6 +21,10 @@ def parser(commands=None):
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
+    swaps = sub.add_parser("cajal-switch", help="watch Cajal adapt to hidden cable swaps")
+    swaps.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
+    swaps.add_argument("--freeze-probe", action="store_true")
+    swaps.add_argument("--fixed", action="store_true")
     bench = sub.add_parser("cajal-bench", help="ask a schooled Cajal to probe two matched specimens")
     bench.add_argument("--seed", type=int, choices=(11, 29, 47), default=11)
     bench.add_argument("--sockets", type=int, nargs=2, choices=range(8), default=[0, 2])
@@ -165,6 +169,10 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "cajal-switch":
+        from .cajal_reversal import demonstrate
+        print(demonstrate(opts.seed, opts.freeze_probe, opts.fixed))
+        return
     if opts.action == "cajal-bench":
         from .cajal_school import bench
         print(json.dumps(bench(opts.seed, opts.sockets, opts.cut, opts.newborn), indent=2))

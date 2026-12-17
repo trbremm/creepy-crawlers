@@ -5,8 +5,9 @@ import {tissue} from './voice.mjs';
 export function develop(board, saved) {
   const {gene:g, tissue:mesh, contacts} = board;
   const n = contacts.length;
+  const version = g.format==="cajal-v2" ? 2 : 1;
   const state = saved ? structuredClone(saved) : {
-    version:1, seed:g.seed, rng:g.seed, rounds:0, probe:[], report:[], pending:null
+    version, seed:g.seed, rng:g.seed, rounds:0, probe:[], report:[], pending:null
   };
   function random() {
     state.rng = (Math.imul(1664525, state.rng) + 1013904223) >>> 0;
@@ -16,7 +17,7 @@ export function develop(board, saved) {
     for (const bank of [state.probe, state.report])
       for (let i=0; i<n; i++) bank.push(g.initial*(2*random()-1));
   }
-  if (state.version!==1 || state.seed!==g.seed ||
+  if (state.version!==version || state.seed!==g.seed ||
       ![state.probe,state.report].every(bank=>Array.isArray(bank) && bank.length===n &&
         bank.every(v=>Number.isFinite(v) && Math.abs(v)<=4)) ||
       !Number.isInteger(state.rng) || state.rng<0 || state.rng>4294967295 ||
@@ -64,6 +65,18 @@ export function develop(board, saved) {
       if (!cut.freeze && reward) {
         for (const key of ['probe','report']) {
           const bank = state[key];
+          if (key==="probe" && cut.freezeProbe) continue;
+          if (key==="probe" && version===2) {
+            // Decaying Hebbian trace of the sampled motor command. The same
+            // reward modulates both faces, without knowing the socket map.
+            const p = record.probe;
+            const modulation = g.probe_rate*(reward-g.reward_baseline)*(2*p.choice-1);
+            contacts.forEach((c,i)=>{
+              const next = g.retention*bank[i]+modulation*c.normal*p.local[i];
+              bank[i] = Math.max(-g.probe_limit, Math.min(g.probe_limit,next));
+            });
+            continue;
+          }
           record[key].trace.forEach((e,i)=>{
             bank[i] = Math.max(-4,Math.min(4,bank[i]+g.rate*reward*e));
           });

@@ -33,6 +33,36 @@ class CajalSchool(unittest.TestCase):
         for bank in ("probe", "report"):
             self.assertEqual(exam["state"][bank], half["state"][bank])
 
+    def test_adaptive_genome_and_feedback_gate(self):
+        gene = cajal.adaptive()
+        with self.assertRaises(ValueError):
+            cajal.grow(dict(gene, retention=1))
+        board = cajal.grow(gene)
+        trials = lab.panel(21, 12)
+        job = dict(trials=trials, teach=True)
+        live, locked, blind, silent = lab.worker(board, [
+            job, dict(job, cut={"freezeProbe": True}),
+            dict(job, trials=[dict(t, blind=True) for t in trials]),
+            dict(job, teach=False)])
+        self.assertEqual(live["rows"][0], locked["rows"][0])
+        self.assertEqual(blind, silent)
+        self.assertEqual(locked["state"]["probe"], silent["state"]["probe"])
+        self.assertNotEqual(live["state"]["probe"], silent["state"]["probe"])
+
+    def test_reversal_records(self):
+        from pandora.cajal_reversal import stream, summarize
+        for seed in lab.SEEDS:
+            pupil = json.loads((lab.ROOT / f"cajal/reversal/{seed}.json").read_bytes())
+            stream_rows, blocks = stream(seed)
+            fixed, _ = stream(seed, fixed=True)
+            for moving, steady in zip(stream_rows, fixed, strict=True):
+                self.assertEqual(dict(moving, sockets=sorted(moving["sockets"])),
+                                 dict(steady, sockets=sorted(steady["sockets"])))
+            arms = pupil["arms"]
+            self.assertEqual(summarize(pupil, blocks), arms["adaptive"])
+            scores = {key: sum(b["blind"] for b in arm["blocks"]) for key, arm in arms.items()}
+            self.assertGreater(scores["adaptive"], max(76, scores["locked"], scores["original"]))
+
     def test_silence(self):
         normal = lab.bench(29, [0, 2])
         crossed = lab.bench(29, [2, 0])

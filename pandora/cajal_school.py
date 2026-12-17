@@ -45,7 +45,7 @@ def worker(board, jobs):
             cable = None if job.get("cut", {}).get("unplug") else t["sockets"][chosen]
             ok = report == (int(t["intact"]) ^ int(job.get("invert", False)))
             if (actual != t["intact"] or delivered != cable or
-                    reward != ((1 if ok else -1) if job.get("teach") else 0)):
+                    reward != ((1 if ok else -1) if job.get("teach") and not t.get("blind") else 0)):
                 raise ValueError("Bench transcript mismatch")
             correct += ok
             right += chosen

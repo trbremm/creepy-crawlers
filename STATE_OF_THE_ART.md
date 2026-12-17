@@ -1,6 +1,6 @@
 # Starting research in Creepy Crawlers
 
-**[Cajal's connectivity school](cajal/README.md)** (17 December, lead). Three offline pupils diagnosed 442/480 fresh specimens. Erasing the report contacts preserved their probe choices and left 263 correct. Try swapping the two cables on the bench.
+**[Cajal's connectivity school](cajal/README.md)** (17 December, lead). Three offline pupils diagnosed 442/480 fresh specimens. Erasing the report contacts preserved their probe choices and left 263 correct. With six hidden swaps per life and feedback between exams, [the adaptive pupil](log/2026-12-17/0844-cajal-reversal.md) scored 265/288 against 206 for the original. Fixed cables still favour the original by six reports.
 
 Read [what we are trying to build](PRINCIPLES.md) first. The principles guide how to investigate. The recommendations below change with the evidence.
 

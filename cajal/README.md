@@ -1,5 +1,31 @@
 # Cajal studies connections
 
+## Watch Cajal change his mind
+
+~~~powershell
+python -m pandora cajal-switch --seed 11
+python -m pandora cajal-switch --seed 11 --freeze-probe
+python -m pandora cajal-switch --seed 11 --fixed
+~~~
+
+Each line is one stretch of the same life. The first letter names the useful socket for the reader. Cajal sees only the voltage after his choice. Read his choices from left to right. The slash marks where feedback ends. On the sixth line he tries left nine times in a row before trying right. By the final sixteen cases he gets every diagnosis right. Freeze just his probe contacts and watch the first line instead. He tries right on all sixteen final cases and gets eight right.
+
+[The new genome](reversal/genome.json) keeps the old report rule. On each graded trial, probe contacts retain 90% of their strength and learn from the direction of the chosen action and the local wave. A correct answer reinforces the action a little. An error weakens it more. Without feedback neither bank changes. No countdown or socket identity enters the learner.
+
+| Correct reports without feedback | Six changes per life | Fixed wiring |
+| --- | ---: | ---: |
+| Original pupil with continued learning | 206/288 | 267/288 |
+| Adaptive pupil | 265/288 | 261/288 |
+
+Each pupil starts from a fresh genome and receives the same 480 lessons. Each change allows 32 to 56 graded attempts, then 16 ungraded ones. The adaptive pupil still needs feedback to adjust. Keep the original bench for stable wiring.
+
+~~~powershell
+python -m pandora grow "Improve it more" --body Lab --test cajal_reversal --out spawn/local/my-switch
+python -m pandora verify cajal/reversal
+~~~
+
+[Prediction, costs and controls](../log/2026-12-17/0844-cajal-reversal.md) · [Scores](reversal/scores.json) · [School](../pandora/cajal_reversal.py)
+
 ## Grow a pupil
 
 Cajal gets one pulse to spend. Which socket should he use to tell whether a seam is intact? One socket can give silence even when every wire works. Try the same trained brain twice, moving only the cables.

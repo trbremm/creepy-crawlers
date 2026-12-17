@@ -14,12 +14,18 @@ def write(seed=11, rate=.09):
                 clock=6, output_ticks=3, drive=.55, initial=.04)
 
 
+def adaptive(seed=11, rate=.09):
+    return dict(write(seed, rate), format="cajal-v2", retention=.9,
+                probe_rate=1.1, reward_baseline=.55, probe_limit=2.5)
+
+
 def canonical(obj):
     return json.dumps(obj, sort_keys=True, allow_nan=False)
 
 
 def grow(card):
-    gene = write(card["seed"], card["rate"])
+    writer = adaptive if card.get("format") == "cajal-v2" else write
+    gene = writer(card["seed"], card["rate"])
     if canonical(gene) != canonical(card):
         raise ValueError("Unrecognised Cajal genome")
     lattice = voice.grow(gene["lattice"])["voice"]
