@@ -12,41 +12,160 @@
   "head": "front",
   "mirror": "left-right",
   "locomotion": "walk",
-  "gaits": ["walk", "roll"]
+  "gaits": [
+   "walk",
+   "roll"
+  ]
  },
  "senses": {
-  "gradient": {"code": "arrow", "size": 2, "range": [-0.09, 0.09], "at": "head", "moves_with": "body",
-               "layout": "an arrow in the body's frame: scent ahead minus behind, scent left minus right, over 0.045 m arms",
-               "reports": "shelter", "sign": "(+ = more shelter scent ahead, + = more to the left)"},
-  "scent": {"code": "dip", "size": 1, "range": [0, 1], "at": "head",
-            "reports": "shelter", "sign": "exp(-distance to the shelter in metres): 1 at the shelter"},
-  "cover": {"code": "dip", "size": 1, "range": [0, 1], "at": "body",
-            "reports": "shelter", "sign": "1 when the body is under the shelter (within 0.085 m)"},
-  "contact": {"code": "dip", "size": 1, "range": [0, 1], "at": "body",
-              "reports": "rough ground", "sign": "roughness of the ground under the body: 0 smooth, 1 gravel"},
-  "tips": {"code": "pair", "size": 2, "range": [0, 1], "at": "head", "moves_with": "body",
-           "layout": "left and right feeler tip, a mirror pair, 0.24 m ahead and 0.046 m to each side",
-           "reports": "rough ground", "sign": "roughness under the left and the right feeler tip"},
-  "whiskers": {"code": "ring", "size": 4, "range": [0, 1], "at": "head", "moves_with": "body",
-               "layout": "four whiskers by direction: two near ahead (+-0.23 rad, reach 0.26 m), two to the sides (+-1.18 rad, reach 0.19 m); left-right mirror pairs",
-               "reports": "stone", "sign": "pressure per whisker: 0 free, 1 touching a stone; order front-left, front-right, side-left, side-right"},
-  "own": {"code": "ring", "size": 14, "range": [-1, 1], "at": "legs", "proprio": true,
-          "sign": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right"},
-  "load": {"code": "dip", "size": 1, "range": [0, 1], "at": "body", "proprio": true, "optional": true,
-           "reports": "climb", "sign": "what the motors push beyond accelerating the body's own mass and its drag (PR 329); + = working against a slope"}
+  "gradient": {
+   "code": "arrow",
+   "size": 2,
+   "range": [
+    -0.09,
+    0.09
+   ],
+   "at": "head",
+   "moves_with": "body",
+   "layout": "an arrow in the body's frame: scent ahead minus behind, scent left minus right, over 0.045 m arms",
+   "reports": "shelter",
+   "sign": "(+ = more shelter scent ahead, + = more to the left)"
+  },
+  "scent": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "head",
+   "reports": "shelter",
+   "sign": "exp(-distance to the shelter in metres): 1 at the shelter"
+  },
+  "cover": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "body",
+   "reports": "shelter",
+   "sign": "1 when the body is under the shelter (within 0.085 m)"
+  },
+  "contact": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "body",
+   "reports": "rough ground",
+   "sign": "roughness of the ground under the body: 0 smooth, 1 gravel"
+  },
+  "tips": {
+   "code": "pair",
+   "size": 2,
+   "range": [
+    0,
+    1
+   ],
+   "at": "head",
+   "moves_with": "body",
+   "layout": "left and right feeler tip, a mirror pair, 0.24 m ahead and 0.046 m to each side",
+   "reports": "rough ground",
+   "sign": "roughness under the left and the right feeler tip"
+  },
+  "whiskers": {
+   "code": "ring",
+   "size": 4,
+   "range": [
+    0,
+    1
+   ],
+   "at": "head",
+   "moves_with": "body",
+   "layout": "four whiskers by direction: two near ahead (+-0.23 rad, reach 0.26 m), two to the sides (+-1.18 rad, reach 0.19 m); left-right mirror pairs",
+   "reports": "stone",
+   "sign": "pressure per whisker: 0 free, 1 touching a stone; order front-left, front-right, side-left, side-right"
+  },
+  "own": {
+   "code": "ring",
+   "size": 14,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "legs",
+   "proprio": true,
+   "sign": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right"
+  },
+  "load": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "body",
+   "proprio": true,
+   "optional": true,
+   "reports": "climb",
+   "sign": "what the motors push beyond accelerating the body's own mass and its drag (PR 329); + = working against a slope"
+  }
  },
  "actions": {
-  "legs": {"code": "ring", "size": 14, "range": [-1, 1], "at": "legs",
-           "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right"},
-  "curl": {"code": "dip", "size": 1, "range": [0, 1], "at": "body",
-           "sign": "shell closure wanted: 0 open (on its legs), 1 closed (a ball)"},
-  "drive": {"code": "arrow", "size": 2, "range": [-1, 1], "at": "body",
-            "sign": "rolling command when closed: (speed, heading) as an arrow in the world frame"}
+  "legs": {
+   "code": "ring",
+   "size": 14,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "legs",
+   "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right"
+  },
+  "curl": {
+   "code": "dip",
+   "size": 1,
+   "range": [
+    0,
+    1
+   ],
+   "at": "body",
+   "sign": "shell closure wanted: 0 open (on its legs), 1 closed (a ball)"
+  },
+  "drive": {
+   "code": "arrow",
+   "size": 2,
+   "range": [
+    -1,
+    1
+   ],
+   "at": "body",
+   "sign": "rolling command when closed: (speed, heading) as an arrow in the world frame"
+  }
  },
  "needs": [
-  {"what": "shelter", "sensed_by": "gradient", "approach": true, "arrive": "cover"},
-  {"what": "stone", "sensed_by": "whiskers", "approach": false},
-  {"what": "energy", "sensed_by": "contact", "approach": false, "economy": true}
+  {
+   "what": "shelter",
+   "sensed_by": "gradient",
+   "approach": true,
+   "arrive": "cover"
+  },
+  {
+   "what": "stone",
+   "sensed_by": "whiskers",
+   "approach": false,
+   "patience_ticks": 30
+  },
+  {
+   "what": "energy",
+   "sensed_by": "contact",
+   "approach": false,
+   "economy": true
+  }
  ],
  "numbers": {
   "note": "numbers no rule derives: the card must give them. Costs are fractions of a full reserve.",
@@ -55,9 +174,13 @@
   "costs": {
    "walk_per_m": 0.19,
    "roll_per_m": 0.095,
-   "roll_extra_per_m": {"rough ground": 0.075},
+   "roll_extra_per_m": {
+    "rough ground": 0.075
+   },
    "curl_once": 0.045,
-   "blind": {"climb": "rolling up a slope costs motor work that no listed sense reports unless 'load' is fitted"}
+   "blind": {
+    "climb": "rolling up a slope costs motor work that no listed sense reports unless 'load' is fitted"
+   }
   },
   "trip_m": 2.3,
   "feeler_lead_m": 0.24
