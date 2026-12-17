@@ -1,5 +1,26 @@
 # Gauss at a two-measurement bench
 
+## Calibrate the instruments locally
+
+Case 1 has a seed effect. With stale readings Gauss tries the repeat socket and misses it. Choose layouts 0 through 5, add `--edge` for harder cases or run a paired CSV. All commands work offline from the repository root.
+
+```powershell
+python -m pandora.gauss_calibration --case 1 --layout 5
+python -m pandora.gauss_calibration --case 1 --layout 5 --stale
+python -m pandora.gauss_csv gauss/example.csv
+python -m unittest pandora.test_gauss_calibration pandora.test_gauss pandora.test_routes
+python -m pandora verify gauss/calibrated
+python -m pandora grow "Make him even more powerful, while still local" --body Lab --test gauss_calibration --out gauss/new-calibration
+```
+
+[Calibration log](../log/2026-12-17/2143-gauss.md) · [Frozen results](calibrated/scores.json)
+
+Use the [example CSV](example.csv) format with one independent seed per row, one common duration and matched endpoints at the original and halved time step. You supply the pairing and step sizes. The file stays local. Use units where 0.5 is meaningful. Effects above 1.5 fall outside this reader. The trained task uses 24 starts and additive changes. Other data are exploratory. Opposite effects can cancel in the paired mean.
+
+The Python reference reports fine-grid sample SD and signed mean change with approximate percentile intervals from 2,000 resamples of whole pairs. These assume independent representative seeds and can be unreliable for small samples. Gauss receives neither intervals nor labels. He reads the spread and magnitude through his chosen instruments. The repeat socket on CSV reuses the fine column. It cannot test simulator reproducibility.
+
+## Original school
+
 From the repository root with Python 3.13 and Node 22.17, try case 2 with one purchase, then two. Watch the report change from both to seed. Case 34 on the harder bench fooled every pupil.
 
 ```powershell

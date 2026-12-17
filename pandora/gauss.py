@@ -49,8 +49,10 @@ def cases(seed, count, exam=False, edge=False):
 def offline(gene, **job):
     board = gauss.grow(gene)
     if not job.get("teach"):
-        job["worlds"] = [{k: w[k] for k in ("starts", "scale", "power", "n")}
-                         for w in job["worlds"]]
+        job["worlds"] = [
+            {"pairs": w["pairs"]} if "pairs" in w else
+            {k: w[k] for k in ("starts", "scale", "power", "n")}
+            for w in job["worlds"]]
     script = WORKER.replace(FILES[0], INPUTS[0])
     cmd = ["node", "--permission", *["--allow-fs-read="+f for f in INPUTS],
            "--input-type=module", "-e", script]
