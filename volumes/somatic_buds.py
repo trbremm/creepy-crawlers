@@ -103,8 +103,14 @@ class Growing(Pool):
         self.count[rows] += 1
         self.refresh()
 
+    def _growth_pressure(self):
+        return self.accum
+
+    def _plastic_signal(self):
+        return self.signal
+
     def learn(self, dose):
-        load = self.signal * (dose[:, None] * self.c.board["material"]["plasticity"])
+        load = self._plastic_signal() * (dose[:, None] * self.c.board["material"]["plasticity"])
         load[:, : self.n] *= 1 + self.rna
         self.bend.add_(load)
         self.accum.add_((self.bend.abs() - 1).relu())
@@ -116,7 +122,7 @@ class Growing(Pool):
         write = (self.charge.abs() >= 1) & self.genes[:, None]
         self.lengths += write.long()
         self.charge.masked_fill_(write, 0)
-        high, site = self.accum.max(1)
+        high, site = self._growth_pressure().max(1)
         self.peak = torch.maximum(self.peak, high)
         fire = (high >= self.threshold) & self.tissue
         self.denied += (fire & (self.count >= LIMIT)).long()

@@ -72,5 +72,54 @@
     }
     animation=requestAnimationFrame(frame);
   };
-  store();
+  if(typeof window.liveBuds==="function"){
+    el("manual").hidden=true;
+    el("manual").style.display="none";
+    el("instructions").hidden=true;
+    el("living").hidden=false;
+    left=Rings.blank();right=null;stored="Empty";
+    probe();
+    async function expose(rest,series=false){
+      const a=+el("a").value,b=+el("b").value;
+      if(!rest && a===b){el("reply").textContent="Choose two different numbers.";return;}
+      const pair=rest || el("block").checked ? null : [a,b];
+      const controls=document.querySelectorAll("#panel button,#panel input,#panel select");
+      controls.forEach(x=>x.disabled=true);
+      el("buds").textContent="Running volume…";
+      try{
+        const counts=await window.liveBuds(pair,rest || +el("duration").value,el("alternate").checked);
+        if(!rest){
+          stored="Stored "+a+" and "+b;
+          left=Rings.write(a,b);
+        }
+        right=Rings.socket(right,counts,rest?null:a);
+        const first=counts.findIndex(n=>n>0);
+        const n=counts[counts.length-1];
+        el("meter").value=n;
+        el("buds").textContent=n+" buds after "+counts.length+" steps"+
+          (!rest && first>=0?" · connected from step "+(first+1):"");
+        probe();
+      }catch(e){
+        el("buds").textContent="Volume unavailable. Restart the lab.";
+        throw e;
+      }finally{if(!series) controls.forEach(x=>x.disabled=false);}
+    }
+    el("cycle").onclick=async()=>{
+      if(el("a").value===el("b").value){el("reply").textContent="Choose two different numbers.";return;}
+      const history=[];
+      try{
+        for(const rest of [0,96,96,96,96,96,96,96,0]){
+          await expose(rest,true);
+          history.push(el("meter").value);
+          el("sequence").textContent="Bud counts  "+history.join(" → ");
+          await new Promise(resolve=>setTimeout(resolve,350));
+        }
+      }finally{
+        document.querySelectorAll("#panel button,#panel input,#panel select").forEach(x=>x.disabled=false);
+      }
+    };
+    el("store").onclick=()=>expose(0);
+    el("wait").onclick=()=>expose(96);
+    el("long").onclick=()=>expose(672);
+  }else store();
 })();
