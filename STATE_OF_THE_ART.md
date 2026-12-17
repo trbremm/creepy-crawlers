@@ -38,6 +38,8 @@ The [Windows replay](debt/research/2026-12-17-chorus-criticality-select-replay-d
 
 **Measure duration and capacity separately.** In [the rate study](chorus-levels/README.md), independent streams retained about 7–9 volume ticks across input rates. Count both elapsed ticks and the number of input changes. In [the packing study](chorus-pack/README.md), total capacity rose from 12.0 with one stream to 35.5 with six superposed streams, versus 27.7 with separate regions. Each individual stream retained less. These figures describe a fitted reader under the tested drive and geometry.
 
+**Give different delays different locations.** [Slower tissue](chorus-slow/README.md) averaged the input and lost fast detail. In the [time-axis experiment](chorus-arrow/README.md), four slices fed at one end reached 26.3 delays on average. A flat volume thinned to the same link count reached 16–17 across the three seeds. Sixteen slices fell to 14.7. Check input placement and points per slice before extending the axis. Transfer to pulsed slow inputs remains open.
+
 ## What should I reuse?
 
 For an integrated T1 brain start with [Aster](frankenbolt-aster/README.md). Its longest powered stall averaged 0.625 s against Storm’s 1.075 s in 12 small twin enclosures. Keep Storm and the uncorrected arm as controls. The learned correction worsened velocity forecasts on all four recorded T1 runs. Physical transfer remains open.
