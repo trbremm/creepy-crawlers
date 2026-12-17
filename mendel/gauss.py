@@ -13,7 +13,20 @@ def calibrated(seed):
     return dict(write(seed), format="gauss-v2", reference_sites=[24, 10, 14])
 
 
+def refresh(seed):
+    return dict(write(seed), format="gauss-v3", sockets=[0, 24], lanes=2,
+                verdict_rate=.055, reader=calibrated(seed))
+
+
 def grow(gene):
+    if gene.get("format") == "gauss-v3":
+        expected = refresh(gene.get("seed"))
+        if cajal.canonical(gene) != cajal.canonical(expected):
+            raise ValueError("Invalid Gauss refresh genome")
+        return dict(gene=expected, reader=grow(expected["reader"]),
+                    tissue=voice.grow(expected["lattice"])["voice"],
+                    receptors=expected["sockets"], sites=[100, 124], probes=0,
+                    motors=[0, 2], centres=list(map(list, product(range(3), repeat=2))))
     if gene.get("format") == "gauss-v2":
         expected = calibrated(gene.get("seed"))
         if cajal.canonical(gene) != cajal.canonical(expected):
