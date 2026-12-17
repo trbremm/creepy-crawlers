@@ -738,3 +738,45 @@ process. Persistent high errors with little progress open a local need.
 The browser uses the reviewed plan and its own working memory. It never
 writes physical commands or changes the CLI evidence.
 
+
+## From research files to a toy or recorded lab
+
+Run from the root of a clean branch. Start with a research folder containing
+a public README.md and a small public JSON export. The optional local hive can
+suggest copy from the first 1,800 characters of the notes, even before you
+write a recipe. With a recipe it also sees the proposed controls and copy.
+It needs the local hive installation in this checkout and prints advice only.
+
+```sh
+python -m pandora toy chorus-pack --hive
+python -m pandora toy chorus-pack
+python -m pandora toy chorus-pack --check
+```
+
+1. Copy [toy.json](../chorus-pack/toy.json) to your folder. Choose a new
+   slug, an existing schematic stem from docs/style/cards, a level
+   (volume, parts, creatures or method) and a date. Use kind **lab** for
+   recorded comparisons and **toy** for a running experiment. Review every
+   claim against the notes. Point source and notes at files inside the
+   folder. **The entire source JSON goes into the page.** Export only
+   public fields. The notes and data links target main after integration.
+2. Supply a trusted [toy.js](../chorus-pack/toy.js) for the data shape.
+   The shared shell calls `window.mountToy({canvas, pen, data, result})`
+   once. Return a function taking the latest control values keyed by id.
+   It runs on load and on each change. Use integer values for buttons
+   (first selected) or min, max and initial for a slider. Draw with the
+   Pyro pen and set result.value for a text readout. A live renderer
+   should start its engine once and pass changes to the next tick.
+3. Build with your folder in place of chorus-pack. Pandora owns the
+   generated index.html and toy.js, registry entry, card placement and
+   marked journal paragraph. Keep the folder and slug stable. Edit the
+   sources and rebuild. The check command compares all six outputs without
+   writing and runs the site check on a match. Review the diff before
+   committing. A failed site check leaves the edits available for repair.
+4. Open docs/stream-memory/index.html for the example. With Python
+   Playwright and Chrome installed, run `python chorus-pack/check_toy.py`.
+   Adapt its assertions to your own gesture and expected result.
+   Run `python -m unittest pandora.test_toy` for generator regressions.
+
+No model is used during generation or playback. The command builds local
+files only. It does not publish the site.

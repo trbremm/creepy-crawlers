@@ -17,6 +17,9 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 - `godot-fly/`: the planar Godot demo and its Web release bundle. See [the export instructions](../volumes/GODOT.md#export-to-web).
 - Other pages: `tentacle/`, `tm/` (the Turing machines), `catalog/` (the parts shelves: `index.html` draws every trained part from its learned points, read from the runs by `python docs/catalog/build.py` into `shelf_points.js`; `table.html` is the older periodic table, kept as history with the reactions), `lab/`, `bestiary/` (one schematic per working composition of parts), and `volume/`: `index.html` the volume viewer (point-cloud loops: points and one distance curve, no wires), `seams.html`, and two history pages, `lattice.html` (early wired-lattice memory volumes) and `passes.html` (clustering passes). `ribbon.html` only redirects to the viewer.
 
+For a research folder with a JSON export, use the [Pandora toy pipeline](../pandora/README.md#from-research-files-to-a-toy-or-recorded-lab).
+It builds the page, journal entry and landing card together.
+
 ## Rules for every page (owner, 2026-12-08)
 
 For a worked example, compare the [two-lamp toy](fly/rhythm.html) with its [fixed-input lab](fly/rhythm-lab.html). The toy runs the fly, the lab compares recorded replies. Rebuild the flight runtime and local notebook entry point with `python rationality/build_flight.py`. Rebuild both lab copies with `node rationality/stranger.cjs`.

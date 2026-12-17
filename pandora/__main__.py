@@ -36,6 +36,11 @@ def parser(commands=None):
     verify = sub.add_parser("verify", help="replay a creature audit without new model calls")
     verify.add_argument("folder")
     verify.add_argument("--goal", help="require an exact match to the original owner goal")
+    toy = sub.add_parser("toy", help="turn a research folder into a site toy or lab")
+    toy.add_argument("folder", help="directory containing toy.json")
+    mode = toy.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="check generated files without writing")
+    mode.add_argument("--hive", action="store_true", help="request local editorial advice only")
     hive = sub.add_parser("hive", help="plan and review a catalog operation with local Qwen3-1.7B")
     hive.add_argument("operation")
     hive.add_argument("request")
@@ -160,6 +165,12 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "toy":
+        from . import toy
+        try:
+            return toy.run(opts.folder, check=opts.check, hive=opts.hive)
+        except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+            p.error(str(error))
     if opts.action == "cajal":
         from cajal import probe
         print(json.dumps(probe(opts.founder, opts.channel), indent=2))

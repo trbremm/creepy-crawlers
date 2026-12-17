@@ -1,0 +1,19 @@
+{
+  "slug": "stream-memory",
+  "kind": "lab",
+  "level": "volume",
+  "card": "memory-tiers",
+  "title": "How many streams fit in one memory?",
+  "blurb": "Add streams of bits to the same cloud. Watch how far back you can read each stream.",
+  "try": "Start with one stream. Move the marker until the beads shrink. Add five more streams and look at the same delay.",
+  "limit": "These are recorded runs with overlapping inputs. The controls explore measurements from three seeds. They do not train a new cloud.",
+  "method": "Each row follows one stream through 30 delays. Bead area shows how closely a reader recovered earlier bits (r²), averaged across seeds 41–43. The reader trained on a different run. Add the scores across delays and streams to get total capacity.",
+  "journal": "One shared cloud held more in total as we added streams, while each stream kept less. Try moving the marker across the three-seed averages.",
+  "date": "2026-12-17",
+  "source": "pack.json",
+  "notes": "README.md",
+  "controls": [
+    {"id":"streams","label":"Streams","values":[1,2,3,4,6]},
+    {"id":"delay","label":"Ticks back","min":1,"max":30,"initial":10}
+  ]
+}
