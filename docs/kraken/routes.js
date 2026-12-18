@@ -71,7 +71,7 @@ function resonate(r,g,pulse,light,mean,exposed,cut,x,y){
         const change=g.rate*Math.sign(light-mean)*r.hold[k]*(g.untapered?1:taper[i]);
         r.weights[k]=Math.max(-8,Math.min(8,r.weights[k]+change));
       }
-      r.hold[k]=exposed?0:g.persist*r.hold[k]+pulse*(k===j?u:v);
+      r.hold[k]=exposed?0:(cut.keepTrace?1:g.persist)*r.hold[k]+pulse*(k===j?u:v);
     }
     i++;
   }

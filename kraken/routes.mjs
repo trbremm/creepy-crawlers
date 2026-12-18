@@ -73,6 +73,7 @@ function trial(w,gap,options={}){
       sea.mj.mj_forward(sea.m,sea.d);
     }
     sea.step();
+    if(options.observe)options.observe(sea,t-onset);
     if(t===onset)flow=sea.brain.lobes.map(l=>l.channel.flow);
     const hits=[false,false];
     for(let n=0;n<sea.d.ncon;n++){
@@ -286,6 +287,10 @@ if(job==='transfer'||job==='transferFilm'){
 if(job==='spectrum'){
   const {run}=await import('./spectrum.mjs');
   run({id,school,trial,folder,sea});
+}
+if(job==='autopsy'){
+  const {inspect}=await import('../cajal/spectrum.mjs');
+  inspect({id,school,trial,folder,sea});
 }
 sea.close();
 assert.equal(attempts,0);

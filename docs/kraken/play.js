@@ -78,7 +78,7 @@ async function play(){
     sea.reset();
     el('blocks').hidden=!triple;
     el('singleTiming').style.display=triple||adaptive?'none':'';
-    lesson=routed?begin(sea,config,{spacing:adaptive?Number(el('spacing').value):0,equal:el('equalMix').checked,jitter:Number(el('mistime').value),blocks:triple?[0,1,2].map(j=>Number(el('clue'+j).value)):null,world:el('flipSchool').checked?-1:1,second:Number(el('timing').value),swap:el('flipOutlet').checked}):null;
+    lesson=routed?begin(sea,config,{odd:el('odd').value,keep:el('keepTrace').checked,spacing:adaptive?Number(el('spacing').value):0,equal:el('equalMix').checked,jitter:Number(el('mistime').value),blocks:triple?[0,1,2].map(j=>Number(el('clue'+j).value)):null,world:el('flipSchool').checked?-1:1,second:Number(el('timing').value),swap:el('flipOutlet').checked}):null;
     if(routed)el('routeFirst').textContent='Waiting for first contact';
     if(learner)sea.brain.cut.noCredit=el('noCredit').checked;
     if(soft){
@@ -161,7 +161,7 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  for(const key of ['spacing','equalMix','beat','mistime','series','clue0','clue1','clue2'])el(key).onchange=rebirth;
+  for(const key of ['odd','keepTrace','spacing','equalMix','beat','mistime','series','clue0','clue1','clue2'])el(key).onchange=rebirth;
   el('timing').onchange=el('flipSchool').onchange=el('flipOutlet').onchange=el('noCredit').onchange=el('substance').onchange=el('reset').onclick=selector.onchange=drive.onchange=rebirth;
   rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{

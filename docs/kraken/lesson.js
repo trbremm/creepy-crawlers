@@ -1,6 +1,6 @@
 // External tank stimuli only. The brain receives the pressure samples and
 // light from actual food. This module never selects an arm or motor.
-export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter=0,spacing=0,equal=false}={}){
+export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter=0,spacing=0,equal=false,odd='middle',keep=false}={}){
   sea.foodCount=0;
   for(let i=0;i<8;i++)sea.place(i,[20+i,20]);
   sea.mj.mj_forward(sea.m,sea.d);
@@ -17,7 +17,8 @@ export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter
     time+=gap+11;
   }
   const start=time;
-  const gaps=spacing?[16,17,16].flatMap(d=>[stretch(d),40-stretch(d)]):blocks?blocks.flatMap(b=>b?[6,18]:[11,13]):[second,24-second,6,18,11];
+  const word={first:[21,12,16],last:[16,12,21],middle:[16,17,16]}[odd];
+  const gaps=spacing?word.flatMap(d=>[stretch(d),40-stretch(d)]):blocks?blocks.flatMap(b=>b?[6,18]:[11,13]):[second,24-second,6,18,11];
   if(blocks){gaps[0]+=jitter;gaps[1]-=jitter;}
   const train=[0];
   pulses.add(time);
@@ -32,7 +33,10 @@ export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter
   return {start,release,train,spacing,
     before(){
       const t=sea.t;
-      if(spacing&&t>=start)sea.brain.cut.equal=equal;
+      if(spacing&&t>=start){
+        sea.brain.cut.equal=equal;
+        sea.brain.cut.keepTrace=keep&&t<release;
+      }
       if(t>=start)sea.brain.cut.reverseValve=swap;
       if(flashes.has(t)){
         sea.foodCount=1;
