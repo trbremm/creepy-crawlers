@@ -1,5 +1,6 @@
 import {create} from './bolt-value.mjs';
 import {tissue} from './voice.mjs';
+import {cord} from './compass-cord.mjs';
 
 export function pair(g,practice,cut={},saved){
   const sides=cut.swap?[1,0]:[0,1];
@@ -9,6 +10,7 @@ export function pair(g,practice,cut={},saved){
     return create(body,practice[cut.copy||cut.shared?0:side],saved?.brains[i]);
   });
   const bridge=tissue({...g.bridge,ports:[]});
+  const spine=g.cord&&cord(g,saved?.cord,cut);
   const inputs=[...g.ports,...g.ports.map(i=>150+i)],middle=g.ports.map(i=>75+i);
   const s=structuredClone(saved?.state??{gain:[1,1],pending:null,heading:0,
     residual:[[0,0,0],[0,0,0]]});
@@ -19,7 +21,7 @@ export function pair(g,practice,cut={},saved){
   }
   const winner=row=>['ask','reuse','wait'][row.indexOf(Math.max(...row))];
   function step(sample){
-    const turns=brains.map(b=>b.cycle(sample));
+    const turns=brains.map((b,i)=>b.cycle(sample,spine?.read(i)));
     const first=turns.map(t=>t.next());
     if(first[0].done!==first[1].done)throw Error('Decision clocks diverged');
     let vote=null,commands;
@@ -63,7 +65,8 @@ export function pair(g,practice,cut={},saved){
       s.pending=null;
     }
     if(commands[0].speed!==commands[1].speed)throw Error('Unshared pulse');
-    return {speed:commands[0].speed,heading:s.heading,vote};
+    const wave=spine?.advance(commands,first.map(r=>r.done?[0,0,0]:r.value.drive));
+    return {speed:commands[0].speed,heading:s.heading,vote,wave};
   }
-  return {step,save:()=>({state:structuredClone(s),brains:brains.map(b=>b.save())})};
+  return {step,save:()=>({state:structuredClone(s),brains:brains.map(b=>b.save()),cord:spine?.save()})};
 }

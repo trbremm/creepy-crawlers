@@ -22,7 +22,7 @@ export function create(board,experience,saved,cut={}){
   const ears=board.ears&&motion(board.ears,board.leaf,saved?.ears,cut);
   const paint=board.ink&&ink(board.ink,cut,saved?.ink);
   const local=structuredClone(saved?.local??{last:null,quiet:0,onset:null,peak:0});
-  function* cycle(sample){
+  function* cycle(sample,returnWave){
     if(sample.reconnected){
       // The locator restarts at zero. Never reward a cross-link displacement.
       local.onset=null;
@@ -53,7 +53,9 @@ export function create(board,experience,saved,cut={}){
         action='observed';
       }else action='listen';
     }else if(query){
-      const choice=organ.choose((feedback?.doubt??0)+(heard?.trace.doubt??0),paint?.feedback());
+      const back=paint?.feedback();
+      const choice=organ.choose((feedback?.doubt??0)+(heard?.trace.doubt??0),
+        returnWave?returnWave.map((q,i)=>q+(back?.[i]??0)):back);
       if(paint)paint.listen(choice.drive);
       // A paired body can present both proposals before committing either.
       // The ordinary driver resumes immediately with the original choice.

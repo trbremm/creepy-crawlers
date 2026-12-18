@@ -38,12 +38,17 @@ def trial(call,config,body,seed,arm,frames=450):
     changed=0
     returns=0
     travel=0.
+    strength=[0.,0.]
     queries=0
     for i in range(frames):
         dt=arena.rng.uniform(.09,.13 if body=='yin' else .11)
         sample=arena.advance(cmd,dt)
         travel+=math.hypot(*arena.v)*dt
         cmd=call(sample=sample)
+        wave=cmd.pop('wave',None)
+        if wave:
+            strength[0]+=wave['common']**2
+            strength[1]+=wave['opposed']**2
         v=cmd.pop('vote')
         if not v:
             continue
@@ -61,6 +66,8 @@ def trial(call,config,body,seed,arm,frames=450):
                                 gain=[round(g,4) for g in v['gain']],heading=round(math.degrees(cmd['heading']),3)))
     leaders=[int(a['gain'][0]<a['gain'][1]) for a in actions if abs(a['gain'][0]-a['gain'][1])>.01]
     extra=dict(returns=returns) if 'rebid' in arm else {}
+    if wave:
+        extra['rms']=[math.sqrt(v/frames) for v in strength]
     return dict(body=body,seed=seed,arm=arm,queries=queries,conflictWins=conflicts,**extra,
                 changed=changed,rolls=len(actions),shifts=sum(a['change']>5 for a in actions),
                 switches=sum(x!=y for x,y in zip(leaders,leaders[1:])),travel=round(travel,3),

@@ -51,7 +51,10 @@ export function tissue(g,saved){
     if(!Number.isInteger(site)||site<0||site>=n||!Number.isFinite(amount))throw Error('invalid impulse');
     s.v[site]+=amount;
   }
-  return {step,pulse,excite,displacement:sites=>sites.map(i=>s.x[i]),save:()=>structuredClone(s)};
+  function clearMotion(){
+    s.x.fill(0);s.v.fill(0);
+  }
+  return {step,pulse,excite,clearMotion,displacement:sites=>sites.map(i=>s.x[i]),save:()=>structuredClone(s)};
 }
 
 export function develop(board,saved,body){
