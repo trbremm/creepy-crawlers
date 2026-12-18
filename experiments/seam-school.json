@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "seam-school",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Which links are worth keeping?",
+  "question": "Can a growing brain remember what was true and which eye someone touched?",
+  "mechanism": "A wave travels through a four-dimensional spring mesh. Each connection to the answering tissue costs something. After practice the pupil recruits or releases links according to their effect on prediction error.",
+  "prediction": "When a teacher gives contradictory answers about the eye, the pupil should release connections that used to predict it. Reliable answers should bring them back.",
+  "control": "Repeat the same examples with consistent feedback. Try an equally large rewired pupil, interrupt the links or compare a return request with silent waiting.",
+  "procedure": "Run python -B -m unittest pandora.test_seam_school and try python -B -m pandora seam --stream 0 4 7. Compare with 0 3 6.",
+  "limits": "Two binary eyes. Feedback and the growth rule are supplied. Only the links to the answer tissue grow. Unfamiliar delays and deeper sequences often fail.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora"
+  ],
+  "related": [
+    "return-seams"
+  ],
+  "sources": [
+    "log/2026-12-18/1220-seam-school.md",
+    "mendel/return_seams.py",
+    "volumes/return_seams.mjs",
+    "pandora/seam_school.py",
+    "pandora/seam_joint.py",
+    "ouroboros/seam-school/README.md",
+    "ouroboros/seam-school/timing.json",
+    "ouroboros/seam-school/joint/trial-11.json",
+    "ouroboros/seam-school/joint/trial-29.json",
+    "ouroboros/seam-school/joint/trial-47.json"
+  ],
+  "source_revision": "63eb155d03a8f81e734122d191fa151fb67de75f",
+  "claims": [
+    [
+      "Links to the edit answer",
+      "All released",
+      "Conflicting feedback at fixed price in three runs"
+    ],
+    [
+      "Two edits remembered after recovery",
+      "96 of 96",
+      "Three pupils and two practiced waits with a physical request signal"
+    ],
+    [
+      "Three edits remembered",
+      "5 of 768",
+      "Same pupils on a longer sequence"
+    ]
+  ],
+  "observe": "Changing the cost changes how many connections survive. A correct answer at a familiar time can also hide a timing shortcut.",
+  "try": "Reverse the order of the two edits. Compare the first answers. Try adding --wait 1 to the original pupil.",
+  "graphics": {
+    "subject": "cells",
+    "relation": "exchange",
+    "partner": "waves",
+    "alt": "A cluster of cells exchanges signals with waves."
+  }
+}

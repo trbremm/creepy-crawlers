@@ -7,7 +7,7 @@ from string import Template
 from urllib.parse import quote
 
 HOME = Path(__file__).parent
-ART = {"research": "librarian", "highlife": "highlife", "clock": "volume-checkerboard", "heading": "newborn-heading", "record": "argiope"}
+
 LEGACY = {"slow-link": "volume/checkerboard.html", "first-heading": "frankenbolt/heading.html"}
 BRAIN_FILES = {"argiope/highlife-"+s: "playground/highlife/"+s for s in ("frozen.js","brain.js","reader.js")}
 BRAIN_FILES["argiope/highlife-player.js"] = "erasure/player.js"
@@ -16,6 +16,14 @@ SCRIPTS = {"research": ["style/pyro.js","argiope/research.js"],
            "clock": ["argiope/clock.js"],
            "heading": ["frankenbolt/heading-data.js", "frankenbolt/heading-law.js", "argiope/heading.js"],
            "record": ["style/pyro.js","recursive-hive/discover.js","recursive-hive/core.js","argiope/bench.js"]}
+
+
+def art_path(g):
+    return f"argiope/illustrations/{g['id']}.svg"
+
+
+def artwork(g, prefix):
+    return f'<img src="{prefix}{art_path(g)}" alt="{h(g["graphics"]["alt"])}" width="240" height="120" loading="lazy">'
 
 
 def paths(g):
@@ -138,12 +146,16 @@ def report(g, style, all_genes, receipt):
 <button type="button" class="cc-btn" id="probe">Test all 512 patterns</button></div>
 <p id="probe-results" aria-live="polite"></p>"""
     sections = findings + anatomy if style["layout"] == "evidence-first" else anatomy + findings
+    figure = ""
+    if "graphics" in g:
+        figure = (f'<figure class="ag-illustration"><a href="../{art_path(g)}">{artwork(g,"../")}</a>'
+                  '<figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>\n')
     return page(g["title"] + " · Lab", f'''<article class="cc-read">
 {nav(g, style, True)}
 <p class="cc-kicker">{h(style["record"])} · {h(g["status"])}</p>
 <h1 class="cc-title">{h(g["question"])}</h1>
 <p class="cc-lede">{h(g["prediction"])}</p>
-<h2>Change one thing</h2><p>{h(g["try"])}</p><p>{h(g["observe"])}</p>
+{figure}<h2>Change one thing</h2><p>{h(g["try"])}</p><p>{h(g["observe"])}</p>
 <div class="cc-note"><b>Control</b> {h(g["control"])}</div>
 {panel(receipt.get("insight"))}
 {sections}
@@ -174,7 +186,7 @@ def library_body(genes, style, docs, directory, prefix="../"):
                             lab=prefix+lab, toy=prefix+toy))
         if g["instrument"] == "site":
             continue  # Its original illustrated directory card owns this link.
-        art = (docs / "style/cards" / (ART[g["instrument"]]+".svg")).read_text(encoding="utf8")
+        art = artwork(g, prefix)
         destination = lab if g["instrument"]=="record" else toy
         entries.append(f'''<a class="cc-card" href="{prefix}{destination}" data-study="{g['id']}" data-terms="{h(terms)}" data-parts="{len(g["parts"])}">
 {art}<b>{h(g["title"])}</b><span>{h(g["question"])}</span>

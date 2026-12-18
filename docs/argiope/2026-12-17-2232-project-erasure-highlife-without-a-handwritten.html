@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can we take away the instruction to swap cells?</h1>
 <p class="cc-lede">If the teacher learns which positions matter, changing the order of the inputs should move the weights with them.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.svg"><img src="../argiope/illustrations/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.svg" alt="A grid of cells connects to a spherical reader." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Open HighLife below and follow the link to its lab. Test colony 11 with learned weights and again with inferred swaps. Compare the cuts.</p><p>Move the centre input to the first position and the teacher follows it. A single hidden exception still fools it.</p>
 <div class="cc-note"><b>Control</b> Compare both readers on identical boards, remove the old teacher during training and cut the links between groups at play time.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>playground/highlife/train.py</code> → bits</li><li><code>erasure/projection.py</code> → labels</li><li><code>playground/highlife/bench.cjs</code> → colony</li><li><code>playground/highlife/readout.py</code> → linear-reader</li><li><code>playground/highlife/brain.js</code> → history</li><li><code>erasure/freeze.py</code> → player</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;cells&quot;,
+      &quot;relation&quot;: &quot;connect&quot;,
+      &quot;partner&quot;: &quot;sphere&quot;,
+      &quot;alt&quot;: &quot;A grid of cells connects to a spherical reader.&quot;
+    },
     &quot;title&quot;: &quot;Project Erasure&quot;,
     &quot;question&quot;: &quot;Can we take away the instruction to swap cells?&quot;,
     &quot;mechanism&quot;: &quot;The old teacher tried swapping cells and accepted a swap after sixteen matches without a contradiction. The new teacher searches for two weighted sums that sort examples by outcome. It gives each cell a weight of minus one, zero or one. It can count, but we leave it to find the cells worth counting.\n\nThe teacher grouped the eight outer positions and kept the centre separate. It labelled 126 extra patterns and left two unanswered. A reader learned from those examples and the original 384. Only the colony and reader play the game.&quot;,
@@ -110,6 +117,36 @@
     &quot;erasure/results.json&quot;: &quot;d5dd15bd81038d504aaab06a49f42f28016e63a19d69636d688964fdccf5d626&quot;,
     &quot;erasure/test_erasure.py&quot;: &quot;5f67ddd89ce1352e2273b026302713853a5564cd16c224e8a1ed15651c84bd40&quot;,
     &quot;erasure/evidence.json&quot;: &quot;faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;connect&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;cells&quot;,
+          &quot;at&quot;: [
+            55,
+            62
+          ],
+          &quot;scale&quot;: 0.91,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;sphere&quot;,
+          &quot;at&quot;: [
+            185,
+            62
+          ],
+          &quot;scale&quot;: 0.91,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;bc68df9b147d8b2a72c1fc7531402b0a36b02d96b984a9fa2643f0930fb6a0fb&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;mapped&quot;,

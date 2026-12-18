@@ -1,0 +1,52 @@
+{
+  "title": "Did teaching Pandora save work?",
+  "question": "Can three reviewed examples reduce how many unfamiliar questions need help?",
+  "mechanism": "A fixed bench offers three measurements. Pandora points to a study and the bench runs its measurement on three new tables. Every count must agree with a separate check.",
+  "try": "Compare questions 7 and 13. Both mention channel symmetry. Which one asks the investigator to ignore it?",
+  "observe": "Teaching lifted exact answers from seven to nine out of eighteen. Five answers were wrong. Before teaching the bench left eleven blank and gave no wrong answers.",
+  "prediction": "Shared words should help choose a measurement. Misleading words could pull the bench toward the wrong study.",
+  "control": "A simple word lookup matched the taught results exactly. Rotating the links left only three correct answers.",
+  "procedure": "With NumPy and the bundled snapshot of the public library, run python -B -m unittest pandora.test_research_trial.",
+  "limits": "Codex supplied the trial, training cues and corrections. Nine questions needed help after teaching and eleven before. Charging one correction per teaching example makes the first batch cost twelve instead of eleven. Actual time and token savings remain unknown.",
+  "status": "lead",
+  "version": 1,
+  "id": "2026-12-18-1219-does-hive-teaching-reduce-pandora-research",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "2679bfcc707867fcb7bc4e87248ccc47144074ab",
+  "sources": [
+    "log/2026-12-18/1219-does-hive-teaching-reduce-pandora-research.md",
+    "pandora/research_tasks.py",
+    "pandora/research_trial.py",
+    "pandora/research_grade.py",
+    "pandora/research_rescue.py",
+    "pandora/trial_answers.json",
+    "pandora/trial_results.json",
+    "pandora/test_research_trial.py"
+  ],
+  "related": [],
+  "parts": [
+    "Public experiment catalog",
+    "Reviewed wording",
+    "Exact count checks"
+  ],
+  "claims": [
+    [
+      "18 prompts",
+      "Five gains and three lost passes",
+      "One shared set of synthetic worlds"
+    ],
+    [
+      "After help",
+      "All four conditions reached eighteen",
+      "Interventions were shared across conditions"
+    ]
+  ],
+  "graphics": {
+    "subject": "book",
+    "relation": "compare",
+    "partner": "book",
+    "alt": "Two books side by side."
+  }
+}

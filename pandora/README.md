@@ -701,7 +701,7 @@ The agent must load [AGENTS.md](../AGENTS.md) and the selected guide. Review the
 Run local storage maintenance from the checkout you want to shrink.
 Preview with `python -m pandora maintenance --dry-run`, then run
 `python -m pandora maintenance`. Doctor only points to the preview.
-There is no background job. On a volume without NTFS compression only
+The optional [research body task](../librarian/HOMEOSTASIS.md) can schedule local work. On a volume without NTFS compression only
 the preview is supported.
 
 Pandora uses Windows compact.exe on individual tracked JSON and JSONL
@@ -775,3 +775,10 @@ process. Persistent high errors with little progress open a local need.
 The browser uses the reviewed plan and its own working memory. It never
 writes physical commands or changes the CLI evidence.
 
+[Try the live return pupil](../ouroboros/seam-school/README.md) with `python -B -m pandora seam --stream 0 4 7`.
+
+[Try mixed-length recall](../ouroboros/convergence/README.md) with `python -B -m pandora seam --reader strain --edits E1 W1 E0 --returns 3`.
+
+[Move a memory between two silent volumes](../ouroboros/contact-memory/README.md) and test which earlier touch follows the contacts.
+
+[Read the same three edits twice](../ouroboros/reread/README.md) with a learned probe setting.

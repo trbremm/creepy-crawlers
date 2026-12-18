@@ -10,6 +10,7 @@ import time
 from mendel import (aster, aster_glands, aster_timing, aster_resonance,
                     partners)
 from .kraken import mendel_step
+from .maintenance import plugged_in
 from .seam_births import ROOT, core_command
 
 FAMILY = (aster, aster_glands, aster_timing, aster_resonance)
@@ -210,13 +211,6 @@ def report(folder, state, status):
     else:
         lines.extend(["", "Archived planar sensor profile. Memory coverage unverified."])
     put(folder/"Dreamscape.md", "\n".join(lines))
-
-
-def plugged_in():
-    if os.name != "nt":
-        return True
-    power = (ctypes.c_ubyte * 12)()
-    return ctypes.windll.kernel32.GetSystemPowerStatus(power) and power[0] == 1
 
 
 def train(folder, hours, seed, limit, growing=False, include_lumen=False, terrain=False, telemetry=False, together=False, include_aurora=False):

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "seam-meaning",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "A memory without a clock",
+  "question": "Can a contact remember which eye was touched after the wave is gone?",
+  "mechanism": "Opposing springs share a fixed strength. A touch shifts the balance. A reading sends a wave through the springs and weakens the trace.",
+  "prediction": "After two different touches with identical visible results, moving the contacts should move the older answer.",
+  "control": "Swap only the contacts sensing the eye chosen, then only those sensing the visible facts. Keep the final touch and the pauses fixed.",
+  "procedure": "Erase every wave. Ask for the two edits in reverse order. Repeat after long pauses and try an extra edit.",
+  "limits": "Two binary eyes. We supplied the sensory groups, retention rates and hold during silence. Only the motor links learned. Six pupils shared the same small set of possible histories.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora"
+  ],
+  "related": [
+    "pandora-convergence",
+    "seam-school",
+    "return-seams"
+  ],
+  "sources": [
+    "log/2026-12-18/1354-seam-meaning.md",
+    "mendel/return_seams.py",
+    "volumes/return_seams.mjs",
+    "pandora/contact_lab.py",
+    "pandora/contact_lab.mjs",
+    "ouroboros/contact-memory/README.md",
+    "ouroboros/contact-memory/boundary.json",
+    "pandora/contact_report.py"
+  ],
+  "source_revision": "56ecb90ee5f8e1c43a9169c05c177e4dde554f5d",
+  "claims": [
+    [
+      "The earlier touch followed the side contacts.",
+      "96 of 96 swaps changed it. Fact swaps changed it zero times.",
+      "Paired unchanged touches"
+    ],
+    [
+      "Long silence preserved both edits.",
+      "96 of 96 histories after waits of 127 and 257 steps.",
+      "Two edits"
+    ],
+    [
+      "An extra edit broke recall.",
+      "428 of 1536 complete histories.",
+      "Three edits"
+    ],
+    [
+      "The failures began with distinct traces.",
+      "256 of 256 different contact patterns before reading in every pupil.",
+      "Three edits"
+    ]
+  ],
+  "observe": "The newest answer stays the same when the earlier one changes.",
+  "try": "Follow the contact-memory instructions to swap side and fact contacts. Change the pauses and watch the last digit.",
+  "graphics": {
+    "subject": "cell",
+    "relation": "exchange",
+    "partner": "cells",
+    "alt": "A single cell exchanges signals with its neighbours."
+  }
+}

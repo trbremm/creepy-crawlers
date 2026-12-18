@@ -11,6 +11,13 @@ from .catalog import ROOT
 MIN_BYTES = 1 << 20
 
 
+def plugged_in():
+    if os.name != "nt":
+        return True
+    power = (ctypes.c_ubyte * 12)()
+    return ctypes.windll.kernel32.GetSystemPowerStatus(power) and power[0] == 1
+
+
 def candidates(root):
     """Use HEAD for size filtering so sparse checkouts never hydrate missing paths."""
     def git(*args):

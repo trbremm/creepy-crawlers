@@ -58,3 +58,13 @@ The owner set the question. The research team fixed nine design choices across g
 Then hide a detector for each of the 32 five-bit patterns. Only two respond, almost the same as random (126/2048). Both responses leave one compatible explanation and both are wrong. A separately budgeted, externally designed check preserves the first bit and flips the rest. It rejects both false fits and retains both true delays. The other 30 still hide. The extra cost is substantial even before the held-out tests. The chooser simulates six echoes over 30 training inputs and 64 candidates, 2,892 ticks for one real probe. No reduction in outside design decisions is established.
 
 **Horizon control.** The same chooser found no separating six-bit word for silence versus depth six. Supplying a seventh tick exposed 1000000 as a split (128 more candidates, 5,376 simulated echo ticks). The host supplied the extension. **Resume** by removing the host decision. Can the investigator tell when to buy more time versus a new hypothesis, given a trigger outside the delay family?
+
+[What must a temporary connection remember?](../log/2026-12-18/1205-return-seams.md) Test nested returns with `node ouroboros/return-seams.mjs`.
+
+[Try the live return pupil](../ouroboros/seam-school/README.md) with `python -B -m pandora seam --stream 0 4 7`.
+
+[Try mixed-length recall](../ouroboros/convergence/README.md) with `python -B -m pandora seam --reader strain --edits E1 W1 E0 --returns 3`.
+
+[Move a memory between two silent volumes](../ouroboros/contact-memory/README.md) and test which earlier touch follows the contacts.
+
+[Read the same three edits twice](../ouroboros/reread/README.md) with a learned probe setting.

@@ -63,6 +63,11 @@
 </details>
 <a href="lab.html">Open the lab to cut a thread or remove the observer</a>
 <a href="metabolism.html">Ouroboros II · Can curiosity pay for itself?</a>
+<a href="../argiope/return-seams.html">Can a memory undo an edit and forget who changed?</a>
+<a href="../argiope/seam-school.html">Which links are worth keeping?</a>
+<a href="../argiope/pandora-convergence.html">What did it cost to remember four edits?</a>
+<a href="../argiope/seam-meaning.html">Which eye did you touch?</a>
+<a href="../argiope/seam-reread.html">Try asking twice</a>
 </aside>
 </div>
 </main>

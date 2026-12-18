@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "pandora-convergence",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "A fourth edit for Pandora",
+  "question": "Can one pupil remember four edits without forgetting shorter sequences?",
+  "mechanism": "A wave carries each observation across 81 sites. Pandora can briefly disconnect a whole plane or let strain recruit extra springs. The reader learns which connections are worth keeping.",
+  "prediction": "Spreading the signal should help a pupil trained at two lengths. Replacing some short lessons with longer examples may cost earlier skills.",
+  "control": "Freeze temporary contacts during recall, remove their sensitivity to requests or use a fixed switch. Compare the same held histories and feedback count before and after longer lessons.",
+  "procedure": "Try python -B -m pandora seam --reader long-switch --edits E1 W1 E0 W0 --returns 4. Repeat with long-strain.",
+  "limits": "Two binary objects and a supplied observer. Three new founders share the same finite history space. The longer curriculum costs more links. Unfamiliar delays can break recall.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora"
+  ],
+  "related": [
+    "seam-school",
+    "return-seams"
+  ],
+  "sources": [
+    "log/2026-12-18/1247-pandora-convergence.md",
+    "mendel/return_seams.py",
+    "volumes/return_seams.mjs",
+    "pandora/convergence_trial.py",
+    "pandora/convergence_length.py",
+    "ouroboros/convergence/README.md",
+    "ouroboros/convergence/long/101-switch-report.json",
+    "ouroboros/convergence/long/101-quiet-report.json",
+    "ouroboros/convergence/long/103-switch-report.json",
+    "ouroboros/convergence/long/103-quiet-report.json",
+    "ouroboros/convergence/long/107-switch-report.json",
+    "ouroboros/convergence/long/107-quiet-report.json"
+  ],
+  "source_revision": "875938640e91120ae00455156aaf9756387ae19c",
+  "claims": [
+    [
+      "Four edits with the fixed switch",
+      "218 to 5,471 of 5,784",
+      "Same 960 feedback replies on three new founders"
+    ],
+    [
+      "Two and three edits after longer practice",
+      "864 of 864",
+      "Fixed switch"
+    ],
+    [
+      "Four edits with strain",
+      "36 to 1,999 of 5,784",
+      "Some shorter histories lost"
+    ]
+  ],
+  "observe": "Changing the lessons can stretch memory without adding feedback. The fixed switch reached farther than the temporary links.",
+  "try": "Reverse the order of the first two edits. Do the earlier replies still match? Try waiting two ticks.",
+  "graphics": {
+    "subject": "waves",
+    "relation": "compare",
+    "partner": "cells",
+    "alt": "Waves beside a group of cells."
+  }
+}

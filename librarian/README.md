@@ -1,5 +1,7 @@
 # Librarian · which question is new?
 
+[Local homeostasis](HOMEOSTASIS.md) schedules the research body and isolated Dreamscape.
+
 The [project Librarian](ROLE.md) checks relationships and runs the
 [research body](../docs/argiope/play.research-body.html). The frozen
 comparison experiments below remain independent controls.

@@ -1,5 +1,9 @@
 # Pandora operator
 
+Follow the [hive learning loop](GROWTH.md) during all work. Carry the
+acceptance test, local supplier, outside assistance and remaining gap
+through each handoff. Keep blind, private and read-only work isolated.
+
 For creature behavior carry the goal through the [creature workflow](CREATURES.md).
 Pandora coordinates the [division of responsibility](CREATURES.md#division-of-responsibility).
 Receive wants and needs through the [pipeline](PIPELINE.md). Keep the goal

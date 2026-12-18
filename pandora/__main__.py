@@ -17,12 +17,15 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    from . import seam_port
+    seam_port.arguments(sub)
     study = sub.add_parser("cognition", help="Probe what Pandora's own recall operations preserve")
     study.add_argument("folder", help="fresh report directory, or prior report for verification")
     study.add_argument("--recovery", action="store_true", help="challenge cancellation and alternate routes")
     mode = study.add_mutually_exclusive_group()
     mode.add_argument("--verify", action="store_true")
     mode.add_argument("--try", dest="probe", nargs=2, metavar=("PORT", "MASK"))
+    sub.add_parser("homeostasis", help="Inspect or pause the optional local research body task")
     sub.add_parser("librarian", help="Find comparisons, trace the body or check a change")
     sub.add_parser("growth", help="Inspect local practice or teach a reviewed correction")
     from agent_shelf.communication.runner import arguments as communication_arguments
@@ -235,6 +238,9 @@ def chat(entries, save_routes=None):
 
 
 def main():
+    if sys.argv[1:2] == ["homeostasis"]:
+        from librarian.homeostasis import control
+        return control(sys.argv[2:])
     if sys.argv[1:2] == ["librarian"]:
         from librarian.relations import main as librarian
         return librarian(sys.argv[2:])
@@ -271,6 +277,9 @@ def main():
 
 
 def dispatch(p, opts):
+    if opts.action == "seam":
+        from . import seam_port
+        return seam_port.run(opts)
     if opts.action == "insight":
         from insight import command
         return command(opts)

@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can one missing answer make two rules look identical?</h1>
 <p class="cc-lede">A single hidden exception should let seven bad exchanges pass.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/reading-the-swap.svg"><img src="../argiope/illustrations/reading-the-swap.svg" alt="A single cell exchanges places with a neighbour in a patch." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Run the same Gauss case twice. On the second run, give it the old instrument readings.</p><p>Compare the first instrument selected. Then look for the observation that changes the set of permitted exchanges.</p>
 <div class="cc-note"><b>Control</b> Hide the blank patch instead. Exchanging any two cells leaves it blank, so no exchange can supply its answer.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>playground/highlife/readout.py</code> → linear-reader</li><li><code>playground/highlife/train.py</code> → teacher-examples</li><li><code>playground/highlife/swaps.py</code> → sensor-swaps</li><li><code>playground/highlife/test_witness.py</code> → hidden-exception</li><li><code>pandora/gauss_calibration.py</code> → instrument-calibration</li><li><code>pandora/turing_school.py</code> → machine-probe</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;cell&quot;,
+      &quot;relation&quot;: &quot;exchange&quot;,
+      &quot;partner&quot;: &quot;cells&quot;,
+      &quot;alt&quot;: &quot;A single cell exchanges places with a neighbour in a patch.&quot;
+    },
     &quot;title&quot;: &quot;Reading the swap&quot;,
     &quot;question&quot;: &quot;Can one missing answer make two rules look identical?&quot;,
     &quot;mechanism&quot;: &quot;HighLife tries exchanging two cells in a patch. Gauss checks which instrument is connected. Turing probes a faulty machine. In each case we can ask which observation would separate two explanations.&quot;,
@@ -116,6 +123,36 @@
     &quot;docs/recursive-hive/discover.js&quot;: &quot;0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691&quot;,
     &quot;docs/recursive-hive/core.js&quot;: &quot;554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9&quot;,
     &quot;docs/argiope/bench.js&quot;: &quot;a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/reading-the-swap.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;exchange&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            58,
+            60
+          ],
+          &quot;scale&quot;: 0.9,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cells&quot;,
+          &quot;at&quot;: [
+            182,
+            60
+          ],
+          &quot;scale&quot;: 0.9,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;277ae9e67c3049423c27e4c5ce4fe865147f624f3c4a301a81d7cd7252a11280&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;mapped&quot;,

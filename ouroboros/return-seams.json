@@ -1,0 +1,210 @@
+{
+  "witnesses": [
+    {
+      "word": "000",
+      "before": "00",
+      "after": "00",
+      "target": "0"
+    },
+    {
+      "word": "100",
+      "before": "00",
+      "after": "00",
+      "target": "1"
+    }
+  ],
+  "crossed": [
+    {
+      "word": "010110",
+      "firstReturn": "10",
+      "end": "11"
+    },
+    {
+      "word": "110010",
+      "firstReturn": "01",
+      "end": "11"
+    }
+  ],
+  "probes": 372,
+  "cellsBytes": 887,
+  "states": [
+    {
+      "~s0": 0,
+      "~s1": 0,
+      "~s2": 0,
+      "~s3": 0
+    },
+    {
+      "~s0": 0,
+      "~s1": 1,
+      "~s2": 1,
+      "~s3": 1
+    },
+    {
+      "~s0": 0,
+      "~s1": 1,
+      "~s2": 1,
+      "~s3": 0
+    },
+    {
+      "~s0": 1,
+      "~s1": 0,
+      "~s2": 1,
+      "~s3": 1
+    }
+  ],
+  "write": [
+    [
+      0,
+      2,
+      0,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      2,
+      3
+    ],
+    [
+      1,
+      3,
+      2,
+      3
+    ]
+  ],
+  "prev": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "full": [
+    [
+      0,
+      1,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      3,
+      6
+    ],
+    [
+      0,
+      4,
+      5,
+      7
+    ],
+    [
+      2,
+      5,
+      6,
+      7
+    ]
+  ],
+  "rows": [
+    {
+      "depth": 1,
+      "total": 16,
+      "restored": 16,
+      "exact": 16,
+      "swapped": 8,
+      "fifo": 16,
+      "currentOracle": 8,
+      "oldBitsOracle": 10,
+      "targetOracleGivenStateTrace": 12,
+      "tracesPerEndpoint": 3,
+      "packedBits": 2
+    },
+    {
+      "depth": 2,
+      "total": 64,
+      "restored": 64,
+      "exact": 64,
+      "swapped": 16,
+      "fifo": 30,
+      "currentOracle": 16,
+      "oldBitsOracle": 28,
+      "targetOracleGivenStateTrace": 36,
+      "tracesPerEndpoint": 9,
+      "packedBits": 4
+    },
+    {
+      "depth": 3,
+      "total": 256,
+      "restored": 256,
+      "exact": 256,
+      "swapped": 32,
+      "fifo": 94,
+      "currentOracle": 32,
+      "oldBitsOracle": 80,
+      "targetOracleGivenStateTrace": 108,
+      "tracesPerEndpoint": 27,
+      "packedBits": 5
+    },
+    {
+      "depth": 4,
+      "total": 1024,
+      "restored": 1024,
+      "exact": 1024,
+      "swapped": 64,
+      "fifo": 180,
+      "currentOracle": 64,
+      "oldBitsOracle": 224,
+      "targetOracleGivenStateTrace": 324,
+      "tracesPerEndpoint": 81,
+      "packedBits": 7
+    },
+    {
+      "depth": 5,
+      "total": 4096,
+      "restored": 4096,
+      "exact": 4096,
+      "swapped": 128,
+      "fifo": 556,
+      "currentOracle": 128,
+      "oldBitsOracle": 624,
+      "targetOracleGivenStateTrace": 972,
+      "tracesPerEndpoint": 243,
+      "packedBits": 8
+    },
+    {
+      "depth": 6,
+      "total": 16384,
+      "restored": 16384,
+      "exact": 16384,
+      "swapped": 256,
+      "fifo": 1056,
+      "currentOracle": 256,
+      "oldBitsOracle": 1744,
+      "targetOracleGivenStateTrace": 2916,
+      "tracesPerEndpoint": 729,
+      "packedBits": 10
+    }
+  ]
+}

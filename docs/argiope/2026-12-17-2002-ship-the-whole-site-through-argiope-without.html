@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · demonstration</p>
 <h1 class="cc-title">What happens if we take away every finished page?</h1>
 <p class="cc-lede">The same instruments should open at the same settings after a rebuild.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-17-2002-ship-the-whole-site-through-argiope-without.svg"><img src="../argiope/illustrations/2026-12-17-2002-ship-the-whole-site-through-argiope-without.svg" alt="An open notebook feeds a web of pages." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Search the library for When a line remembers. Move Feedback gain to its lowest setting.</p><p>Watch the colored lines close in as the feedback weakens.</p>
 <div class="cc-note"><b>Control</b> Change the feedback gain in one genome and check that only its instrument receives that value.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>mendel/experiment.py</code> → validated-description</li><li><code>mendel/page.py</code> → page-validation</li><li><code>argiope/site.py</code> → page-expression</li><li><code>argiope/render.py</code> → experiment-views</li><li><code>pandora/ship.py</code> → delivery</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;book&quot;,
+      &quot;relation&quot;: &quot;connect&quot;,
+      &quot;partner&quot;: &quot;web&quot;,
+      &quot;alt&quot;: &quot;An open notebook feeds a web of pages.&quot;
+    },
     &quot;title&quot;: &quot;Can a website grow back?&quot;,
     &quot;question&quot;: &quot;What happens if we take away every finished page?&quot;,
     &quot;mechanism&quot;: &quot;Each page carries its words and settings in a small file called a genome. Pandora checks the files. Argiope fits the words and settings back into the original instruments.&quot;,
@@ -87,9 +94,39 @@
   ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md&quot;: &quot;19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6&quot;,
-    &quot;argiope/test_ship.py&quot;: &quot;f16461256cadcb416091600e53c9738fb8affbce566d18f820cfc2ce7134c833&quot;,
-    &quot;argiope/browser_check.py&quot;: &quot;87d42ebdddfb5726c1e79b50d821ce6c384886aec4d7ca5c32367d8c3d32942f&quot;,
+    &quot;argiope/test_ship.py&quot;: &quot;373cbf7805c6f136a4a3f2109dd6618433995aca9319cb5b757524c767077598&quot;,
+    &quot;argiope/browser_check.py&quot;: &quot;44937d150c4b6bab5c12c4630caf7544d41514fce4645ccf5c9d5aaf81098ee1&quot;,
     &quot;argiope/site.py&quot;: &quot;b16e4bd7731ec297d152d85270007878dd1549d8470433bf9f965d4cfaf9b381&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-17-2002-ship-the-whole-site-through-argiope-without.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;connect&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;book&quot;,
+          &quot;at&quot;: [
+            55,
+            62
+          ],
+          &quot;scale&quot;: 0.91,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;web&quot;,
+          &quot;at&quot;: [
+            185,
+            62
+          ],
+          &quot;scale&quot;: 0.907,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;b9c63c4ce15198e20314dd4c9d206a761dd0770d05b319babd9e8e46214e6eb3&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;mapped&quot;,

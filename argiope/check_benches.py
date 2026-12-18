@@ -78,6 +78,12 @@ def check_body(browser, width, base):
     reached("side-pressure")
     page.click("#restore")
     assert reached() == total
+    for question in ("contact-history", "quiet-twin", "reviewed-recall"):
+        page.select_option("#question", question)
+        page.check("#cut")
+        reached(question)
+        page.click("#restore")
+        assert reached() == total
     page.select_option("#question", "second-question")
     page.check("#cut")
     assert reached("second-question") == total

@@ -10,6 +10,16 @@ from pandora.ship import deliver, seed, ship, write_pages
 
 
 class Site(unittest.TestCase):
+    def test_share_only_after_build(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from pandora.ship import command
+        for mode, status in (("check", 0), ("build", 1), ("build", 0)):
+            with patch("subprocess.run"), patch("subprocess.call", return_value=status), \
+                    patch("pandora.exchange.sync") as sync:
+                self.assertEqual(command(SimpleNamespace(mode=mode, source=None, title=None)), status)
+                self.assertEqual(sync.call_count, int(mode == "build" and status == 0))
+
     def test_embedded_data(self):
         from argiope.site import express
         key = "site-volume-colonies"
@@ -160,6 +170,49 @@ class Delivery(unittest.TestCase):
         self.assertEqual(html, (self.root/"docs"/path).read_text(encoding="utf8"))
         with self.assertRaises(ValueError):
             write_pages({"../escape.html": html}, root=self.root)
+
+    def test_artists(self):
+        from hashlib import sha256
+        from xml.etree import ElementTree
+        art = "argiope/illustrations/slow-link.svg"
+        baseline = deliver(self.root)
+        self.g["graphics"]["alt"] = 'Ring "<script>" & delay'
+        self.g["initial"].update(cells=12, slow=True)
+        self.genome.write_text(json.dumps(self.g))
+        files = deliver(self.root)
+        self.assertNotEqual(baseline[art], files[art])
+        root = ElementTree.fromstring(files[art])
+        self.assertEqual(root[0].text, self.g["graphics"]["alt"])
+        receipt = next(s for s in json.loads(files["argiope/catalog.json"])["experiments"]
+                       if s["genome"]["id"]=="slow-link")["illustration"]
+        self.assertEqual(len(receipt["plan"]["pieces"]), 13)
+        self.assertTrue(receipt["plan"]["delay"])
+        self.assertEqual(receipt["sha256"], sha256(files[art].encode()).hexdigest())
+        for path in ("index.html","argiope/index.html","argiope/slow-link.html"):
+            prefix = "" if path=="index.html" else "../"
+            self.assertIn(f'src="{prefix}{art}"', files[path])
+            self.assertIn("&lt;script&gt;", files[path])
+            self.assertNotIn('Ring "<script>', files[path])
+        ship(root=self.root)
+        path = self.root/"docs"/art
+        path.write_text("<svg/>")
+        with self.assertRaisesRegex(ValueError,"refusing to overwrite"):
+            ship(root=self.root)
+        path.unlink()
+        with self.assertRaisesRegex(ValueError,"stale delivery"):
+            ship(check=True,root=self.root)
+
+    def test_graphic_brief(self):
+        from mendel.experiment import draft, FORMS
+        from escher.illustrate import PENS
+        self.assertEqual(FORMS, set(PENS)|{"shell"})
+        source = self.g["sources"][0]
+        brief = draft("pending","Pending",source)["graphics"]
+        validate(self.g | dict(phase="draft",graphics=brief),"slow-link",self.root)
+        for b in (brief, None, self.g["graphics"] | dict(subject="../other"),
+                  self.g["graphics"] | dict(svg="<script>")):
+            with self.assertRaisesRegex(ValueError,"graphics"):
+                validate(self.g | dict(graphics=b),"slow-link",self.root)
 
     def test_bad_inputs(self):
         for bad in (dict(version=2),dict(id="../test"),dict(instrument="script"),
