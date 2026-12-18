@@ -38,7 +38,9 @@ def blobs(repo, revision, paths):
 
 def trees(repo, now):
     records = git(repo, "worktree", "list", "--porcelain", "-z").decode().split("\0\0")
-    paths, heads, missing, locked = [], [], 0, 0
+    paths, heads, missing, locked = [], {}, 0, 0
+    suspect = []
+    common = (repo/".git").resolve()
     for raw in records:
         if not raw:
             continue
@@ -49,12 +51,31 @@ def trees(repo, now):
         elif "locked" in row:
             locked += 1
         else:
+            # Exclude moved or replaced checkouts and pending writes.
+            meta = path/".git"
+            if meta.is_file():
+                pointer = meta.read_text(encoding="utf8").strip()
+                meta = (path/pointer.removeprefix("gitdir: ")).resolve()
+                if meta.parent != common/"worktrees" or not meta.is_dir():
+                    missing += 1
+                    continue
+            elif meta.resolve() != common:
+                missing += 1
+                continue
+            writing = meta/"index.lock"
+            if writing.exists():
+                locked += 1
+                if now-writing.stat().st_mtime>7200:
+                    suspect.append(str(path))
+                continue
             paths.append(path)
-        if "HEAD" in row:
-            heads.append(row["HEAD"])
-    stamps = git(repo, "log", "--no-walk", "--format=%ct", *set(heads), "--").splitlines() if heads else []
+            if "HEAD" in row:
+                heads[str(path)] = row["HEAD"]
+    stamps = git(repo, "log", "--no-walk", "--format=%H %ct", *set(heads.values()), "--") if heads else b""
+    dates = dict(line.split() for line in stamps.decode().splitlines())
+    older = [p for p,key in heads.items() if key in dates and now-int(dates[key])>604800]
     return paths, dict(available=len(paths), missing=missing, locked=locked,
-                       tips_older_than_week=sum(now-int(t)>604800 for t in stamps))
+                       old_tips_for_review=older, long_index_locks=suspect)
 
 
 def library(genes, body):
@@ -146,8 +167,11 @@ def weekly(repo, rev, failures):
     paths = git(repo, "ls-tree","-r","--name-only",rev,"--","debt").decode().splitlines()
     items = [p for p in paths if re.match(r"debt/(research|pool|tech)/\d.*\.md$",p)]
     counts = Counter()
+    attention = []
     for path,raw in blobs(repo,rev,items).items():
         notes = NOTE.findall(raw.decode("utf8"))
         if notes:
             counts[path.split("/")[1]+"/"+notes[-1][-1]] += 1
-    return dict(debt=dict(counts), repeated_failures={k:v for k,v in failures.items() if v>=2})
+            if notes[-1][-1] in ("ask","open","reopen","release"):
+                attention.append(path)
+    return dict(debt=dict(counts), for_review=sorted(attention), repeated_failures={k:v for k,v in failures.items() if v>=2})

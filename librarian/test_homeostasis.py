@@ -68,6 +68,19 @@ class Rest(unittest.TestCase):
             with h.lock(home):
                 pass
 
+    def test_stalled_worktree_is_reported_and_left_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/".git").mkdir()
+            pending=root/".git/index.lock"
+            pending.write_bytes(b"unfinished")
+            raw=f"worktree {root}\0HEAD a\0\0".encode()
+            with patch.object(health,"git",return_value=raw):
+                paths,info=health.trees(root,pending.stat().st_mtime+7201)
+            self.assertFalse(paths)
+            self.assertEqual(info["long_index_locks"],[str(root)])
+            self.assertEqual(pending.read_bytes(),b"unfinished")
+
     def test_flags(self):
         rows=[dict(evidence="a",outcome="supports",stale=False),
               dict(evidence="a",outcome="challenges",stale=True)]

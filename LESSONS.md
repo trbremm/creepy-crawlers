@@ -93,7 +93,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
-- **L210** Prism's cut silenced cloud force. **Do:** match pre-cut commands, span delays, compare stripped parent. [Prism](log/2026-12-16/1933-prism.md) [Delay](log/2026-12-17/1930-dreamscape-telemetry.md) [Aurora](log/2026-12-18/0742-aurora.md). Compare equal budgets on fixed futures. [Yang](log/2026-12-18/0809-yang-replay.md) lost 6/6. · fires on: `volumes/yang_dream.mjs` `pandora/yang_dream*.py` `pandora/dreamscape*.py` `pandora/dreamscape*.mjs` `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py` `volumes/aurora.mjs`
+- **L210** Prism's cut silenced cloud force. **Do:** match pre-cut commands, span delays, compare stripped parent. [Prism](log/2026-12-16/1933-prism.md) [Delay](log/2026-12-17/1930-dreamscape-telemetry.md) [Aurora](log/2026-12-18/0742-aurora.md). Compare equal budgets on fixed futures. [Yang](log/2026-12-18/0809-yang-replay.md) lost 6/6. [Replay before replacing](log/2026-12-18/1357-research-homeostasis.md). · fires on: `volumes/yang_dream.mjs` `pandora/yang_dream*.py` `pandora/dreamscape*.py` `pandora/dreamscape*.mjs` `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py` `volumes/aurora.mjs`
 
 - **L209** Nearby phrase misrouted 4/4. **Do:** test substitution, keep editor on failure. [Reorder by ID](pandora/GROWTH.md). [Test returns](log/2026-12-18/0958-recovery.md). ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `pandora/growth.py` `monkeys/*.py` `pandora/recovery*`
 

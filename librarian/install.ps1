@@ -42,6 +42,7 @@ $config = @{revision=$revision;repo=$repo;first_night=$FirstNight.ToString('yyyy
 $scriptFile = Join-Path $folder 'librarian\wake.py'
 if (!(Test-Path -LiteralPath $scriptFile)) { throw 'Incomplete installation' }
 if ($StageOnly) { Write-Output $scriptFile; return }
+if (!(Test-Path -LiteralPath (Join-Path $repo '.git'))) { throw 'Expected a primary checkout' }
 $action = New-ScheduledTaskAction -Execute $pythonw -WorkingDirectory $folder -Argument ('-I -B -S "' + $scriptFile + '"')
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(30) -RepetitionInterval (New-TimeSpan -Minutes 30)
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 20)

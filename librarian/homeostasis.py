@@ -97,7 +97,7 @@ def storage(paths, cursor, urgent, stop):
             break
         root = paths[out["cursor"] % len(paths)]
         out["cursor"] += 1
-        if not disk.available(root) or not (root/".git").exists():
+        if not (root/".git").exists() or not disk.available(root):
             out["skipped"] += 1
             continue
         out["checked"] += 1
@@ -106,9 +106,9 @@ def storage(paths, cursor, urgent, stop):
                 return out
             if info.st_file_attributes & stat.FILE_ATTRIBUTE_COMPRESSED or info.st_size>budget:
                 continue
-            if "thiago" in path.relative_to(root).parts or path.stat().st_mtime>time.time()-3600:
+            if "thiago" in path.relative_to(root).as_posix().casefold() or info.st_mtime>time.time()-3600:
                 continue
-            if path.resolve()!=path or info != path.lstat():
+            if path.resolve()!=path or info != path.lstat() or path.lstat().st_nlink!=1:
                 continue
             out["saved_bytes"] += disk.compress(path)
             out["verified"] += 1
@@ -181,6 +181,8 @@ def tick(repo, home, config, *, now=None, once=False):
         schedule = regulate(body,s,now,free,s["ac"], first_night=config["first_night"],
                             stopped=(home/"STOP-DREAM").exists())
         s["schedule"] = schedule
+        # A failed pass does not reset its demand. A new snapshot can
+        # also invalidate yesterday's route comparisons before they are due.
         jobs = {
             "library": lambda: health.library(genes,body),
             "handoffs": lambda: health.handoffs(repo,rev),
@@ -214,7 +216,11 @@ def tick(repo, home, config, *, now=None, once=False):
                 s["errors"].pop(job,None)
                 s["retry"].pop(job,None)
             except Exception as exc:
-                s["errors"][job] = type(exc).__name__
+                # A child error must be diagnosable without saving its inputs.
+                detail = type(exc).__name__
+                if isinstance(exc,subprocess.CalledProcessError) and exc.stderr:
+                    detail += " " + exc.stderr.decode("utf8","replace").strip().splitlines()[-1][:240]
+                s["errors"][job] = detail
                 s["failures"][job] = s["failures"].get(job,0)+1
                 s["retry"][job] = stamp+7200
             s["active"] = None
@@ -222,6 +228,12 @@ def tick(repo, home, config, *, now=None, once=False):
         if s["ac"] and not stop.exists():
             s["snapshot"] = rev
         s.update(active=None, finished=datetime.now().isoformat(timespec="seconds"))
+        s["attention"] = {
+            "site": sum(len(s["results"].get("site",{}).get(k,[])) for k in ("missing","stale","broken")),
+            "handoffs": len(s["results"].get("handoffs",{}).get("review",{})),
+            "stalled_indexes": len(inventory["long_index_locks"]),
+            "unreachable_studies": len(genes)-schedule["reach"],
+        }
         s["history"] = (s.get("history",[])+[dict(at=s["at"], free=free, jobs=ran,
                                                  errors=sorted(s["errors"]))])[-336:]
         write(file,s)
