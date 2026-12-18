@@ -36,6 +36,17 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_selective_shift(self):
+        r=json.loads(self.cli("seam","--reader","select","--audit"))
+        self.assertEqual(r["joint"],r["depth"])
+        self.assertGreater(r["depth"],0)
+
+    def test_selective_disconnect(self):
+        r=json.loads(self.cli("seam","--reader","reverse","--audit"))
+        self.assertLess(r["disconnected"],r["joint"])
+        self.assertLess(r["swapped"],r["joint"])
+        self.assertEqual(r["cut"],0)
+
     def test_repeated_history(self):
         r=json.loads(self.cli("seam","--reader","reread","--audit"))
         self.assertTrue(r["forward"]["protect"])

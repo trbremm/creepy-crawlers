@@ -53,6 +53,14 @@ def run(args):
     if args.state and args.reader:
         raise ValueError("use a checkpoint or a named reader")
     if args.reader in ("select","reverse") or args.cue or args.append:
+        if args.audit:
+            if args.state or args.stream or args.edits or args.initial or args.cue or args.append or args.out or args.cut or args.hold or args.wait or args.gaps or args.returns!=2 or args.donor or args.bank:
+                raise ValueError("audit is a separate comparison")
+            name=f"{args.seed}-"+("BA" if args.reader=="reverse" else "AB")
+            trials=json.loads((LAB.parent/"rail"/"scores.json").read_bytes())[name]["trials"]
+            print(json.dumps({k:sum(r[k] for r in trials)
+                              for k in ("depth","joint","swapped","cut","disconnected")}))
+            return
         from .selective import query
         return query(args)
     if args.initial and not args.edits:

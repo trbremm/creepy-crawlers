@@ -8,7 +8,7 @@ from .seam_school import ROOT, dna
 from .contact_lab import SEEDS
 from .seam_port import edit_stream
 
-LAB = ROOT/"ouroboros/selective"
+LAB = ROOT/"ouroboros/rail"
 
 
 def worker(gene, **kwargs):
@@ -80,7 +80,7 @@ def exam(state, reverse, lengths=(7,8,9,17,32,63)):
     report = []
     for trial, targets, row in zip(trials,labels,result,strict=True):
         counts = {k:sum(a==b for a,b in zip(row[k],targets,strict=True))
-                  for k in ("answers","after","untouched","resumed","cut","swapped")}
+                  for k in ("answers","after","untouched","resumed","cut","swapped","disconnected")}
         counts["joint"] = sum(all(row[k][j]==y for k in ("answers","after","untouched","resumed"))
                               for j,y in enumerate(targets)) if row["intact"] else 0
         report.append(dict(depth=len(targets),tiles=row["tiles"],intact=row["intact"],**counts))
@@ -115,12 +115,6 @@ def query(args):
     if args.reader not in ("select","reverse") and not args.state:
         raise ValueError("choose a strip reader or its saved state")
     name = f"{args.seed}-"+("BA" if args.reader=="reverse" else "AB")
-    if args.audit:
-        if args.state or args.stream or args.edits or args.initial or args.cue or args.append or args.out or args.cut:
-            raise ValueError("audit is a separate comparison")
-        rows = json.loads((LAB/"scores.json").read_bytes())[name]["trials"]
-        print(json.dumps({k:sum(r[k] for r in rows) for k in ("depth","joint","swapped","cut")}))
-        return
     if args.initial and not args.edits or args.stream and args.edits:
         raise ValueError("use --initial with --edits, or supply a raw stream")
     if args.state and (args.edits or args.stream) or args.append and not args.state:

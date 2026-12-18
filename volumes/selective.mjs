@@ -12,7 +12,7 @@ export function selective(board,saved){
   const voice=tissue(motor), taps=[0,12,24]
   const axial=g.edges.flatMap(([a,b,axis],i)=>axis?[i]:[])
   const unit=Array(27).fill(1)
-  let reader=saved?.reader, tiles=[], head
+  let reader=saved?.reader, tiles=[], cells=[], rail
   if(saved){
     if(JSON.stringify(saved.gene)!==JSON.stringify(gene) ||
        !row(reader?.hop,2) || reader.hop.some(h=>!strides.includes(h)) ||
@@ -21,19 +21,18 @@ export function selective(board,saved){
       throw Error("invalid selective pupil")
     reader=structuredClone(reader)
   }
-  function reset(){tiles=[];head=undefined}
+  function reset(){tiles=[];cells=[];rail=undefined}
   function grow(){
     const tile={strength:Array(27).fill(.5),size:0}
     tiles.push(tile)
     return tile
   }
   function extend(tile){
-    // Within a tile, a pulse arriving from the newer side starts at phase zero.
-    let cell=head
-    for(let i=0;i<tile.size;i++)cell=cell.older
+    // Grow one receiver and reconnect only the open tile.
+    cells.length-=tile.size
     tile.size++
-    for(let i=tile.size-1;i>=0;i--)cell={tile,phase:i,older:cell}
-    head=cell
+    for(let i=tile.size-1;i>=0;i--)cells.push({tile,phase:i})
+    rail=undefined
   }
   if(saved){
     if(!Array.isArray(saved.tiles))throw Error("bad strip")
@@ -76,16 +75,33 @@ export function selective(board,saved){
     // The boundary observation excites the new material too. No replay buffer.
     if(tile.size===width)pulse(grow(),drive,false,false)
   }
-  function route(cue,hop){
-    let cell=head
+  function route(cue,hop,cut=false){
+    const n=cells.length
+    if(!n)return
+    // Free newest end. Site zero detects escape past the oldest.
+    // The isolated last site gives the escape sensor a quiet reference.
+    rail??={...gene.strip.rail,shape:[n+2,1,1],ports:[[0,n+1]],
+            edges:range(n).map(i=>[i,i+1,1,1])}
+    const x=zeros(n+2)
+    x[n]=1
+    const packet=tissue(rail,{x,v:zeros(n+2),load:zeros(n)})
     for(const token of cue){
       if(token!=="A"&&token!=="B")throw Error("bad cue")
-      for(let t=0;t<hop[+(token==="B")]&&cell;t++)cell=cell.older
+      for(let t=0;t<hop[+(token==="B")];t++)
+        if(packet.step({},{split:cut})[0]!==0)return
     }
-    return cell
+    const field=packet.save().x
+    // Ideal unit coupling gives a single nonzero displacement.
+    // Refuse to pick a winner if the signal has spread.
+    let hit
+    for(let i=0;i<n;i++)if(field[i+1]!==0){
+      if(hit || field[i+1]!==1)return
+      hit=cells[i]
+    }
+    return hit
   }
-  function ask(cue,{cut=false,swap=false,erode=false}={}){
-    const cell=route(cue,swap?reader.hop.slice().reverse():reader.hop)
+  function ask(cue,{cut=false,swap=false,erode=false,disconnect=false}={}){
+    const cell=route(cue,swap?reader.hop.slice().reverse():reader.hop,disconnect)
     if(!cell)return [null,null,null]
     const wave=pulse(cell.tile,reader.probes[cell.phase],true,reader.protect&&!erode)
     // The same three spatial sums and same motor taps for all questions.

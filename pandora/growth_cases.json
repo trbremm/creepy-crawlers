@@ -124,5 +124,14 @@
     "test": "test_repeated_history",
     "control": "test_probe_reversal",
     "limit": "Three fixed output triples. The two probe settings and practice comparisons are supplied."
+  },
+  {
+    "goal": "Ask about an earlier edit through one set of motor outputs",
+    "tried": "Add a new group of outputs for every edit",
+    "scaffold": "Walk an explicit pointer along the stored events",
+    "replacement": "Use seam --reader select --edits E1 W1 E0 --cue A B NOW and repeat with --reader reverse.",
+    "test": "test_selective_shift",
+    "control": "test_selective_disconnect",
+    "limit": "Relative positions, supplied growth schedule and ideal Voice transmission. Extra storage grows with experience."
   }
 ]

@@ -54,7 +54,9 @@ def reread(seed, bank="nine"):
 
 def selective(seed):
     """Repeat one three-event contact tile, with a single three-port motor."""
-    return dict(memory(seed, "grid"), strip=dict(width=3, strides=[0,1,2]))
+    return dict(memory(seed, "grid"), strip=dict(width=3, strides=[0,1,2],
+                rail=dict(axial=1, lateral=0, restore=0, damping=1, substeps=1,
+                          fatigue=0, plasticity=0, coupling=1)))
 
 
 def grow(gene):
