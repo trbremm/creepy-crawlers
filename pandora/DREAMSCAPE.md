@@ -1,5 +1,22 @@
 # Dreamscape
 
+## Quill's choice school
+
+Run the Ink Critters guest in a fresh private directory. No waking memories
+are read. The guest uses a two-action lane over Dreamscape terrain.
+
+~~~powershell
+python -m pandora grow "Practice holding and switching" --body InkCritters --test quill_school --out spawn/local/my-quill
+python -m pandora verify spawn/local/my-quill
+~~~
+
+Open results.json. Compare hive.lessons with reversal.lessons for either
+twin. Each lesson records the planner's path and both choices. A null
+turned value means Quill kept walking toward food. Only two learned eye
+contacts carry between trials. Swap them in a disposable probe with
+pandora.quill_school.room or inspect tests.swap. The browser toy retains
+its original controller. See the [experiment](../log/2026-12-18/1915-quill-school.md).
+
 ## Dream DNA for one brain
 
 Give Pandora the name of a rolling individual. It grows the existing Mendel

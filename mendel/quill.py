@@ -14,3 +14,14 @@ def emit(card):
     if payload != json.dumps(genome(), sort_keys=True):
         raise ValueError("Unvalidated Quill wiring")
     return "window.QUILL_GENOME = " + payload + ";\n"
+
+
+def school():
+    return dict(format="quill-school-v1", parent=genome(),
+                contact=dict(delay=6, rate=.45, threshold=.2, depth=.99))
+
+
+def develop(card):
+    if json.dumps(card, sort_keys=True, allow_nan=False) != json.dumps(school(), sort_keys=True):
+        raise ValueError("Invalid school card")
+    return school()
