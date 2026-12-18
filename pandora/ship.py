@@ -40,16 +40,27 @@ def deliver(root=ROOT):
             g = validate(load(path), path.stem, root)
         except ValueError as exc:
             raise ValueError(f"{path.name}: {exc}") from exc
+        require(g["instrument"] != "site", "site studies are generated from registered page genomes")
         if g["phase"] == "ship":
             genes[path.stem] = g
     for g in genes.values():
         require(set(g["related"]) <= genes.keys(), f"{g['id']}: dangling or draft relation")
-    from argiope.site import collection, directory
+    from argiope.site import collection, directory, public_route
     from argiope.inspector import inspect_studies
-    reviews = inspect_studies(root, genes)
+    from argiope.retrofit import adapt
     from docs.tools.site import built_landing, built_pages_js
     reg, files, records = collection(root, digest)
     pages = {p["path"]: p for p in reg["pages"]}
+    adapted = adapt(root, records)
+    require(not genes.keys() & adapted.keys(), "two studies own the same id")
+    genes.update(adapted)
+    reviews = inspect_studies(root, genes)
+    by_id = {r["id"]:r for r in records}
+    for key in adapted:
+        record = by_id[key]
+        record["study"] = key
+        for route in record["routes"]:
+            pages[route["path"]]["lab"] = render.paths(adapted[key])[1]
 
     def add(path, title, **attrs):
         require(path not in pages, "page already owned: " + path)
@@ -72,7 +83,8 @@ def deliver(root=ROOT):
         deps = list(g["sources"])
         if g["instrument"] == "highlife":
             deps.append("docs/argiope/highlife-lab.js")
-        scripts = render.SCRIPTS[g["instrument"]]
+        shared = g["instrument"] == "record" and key in render.bench.LIVE
+        scripts = () if key in adapted or shared else render.SCRIPTS[g["instrument"]]
         if g["instrument"] == "highlife":
             scripts = dict.fromkeys([*scripts, *render.BRAIN_FILES])
         for script in scripts:
@@ -81,10 +93,16 @@ def deliver(root=ROOT):
             if script in render.BRAIN_FILES:
                 files[script] = (root/source).read_text(encoding="utf8")
         receipt = dict(genome=g, play=toy, lab=lab, sha256={s:digest(root/s) for s in deps})
+        if key in adapted:
+            record = by_id[key]
+            receipt["instrument"] = dict(template=record["instrument_sha256"], scripts=record["sha256"],
+                                         settings=record["initial"])
         if key in reviews:
             receipt['insight'] = reviews[key]
         catalogue.append(receipt)
-        if toy != lab:
+        if shared:
+            receipt["delivery"] = "shared instrument"
+        elif toy != lab and key not in adapted:
             if key in render.LEGACY:
                 pages[toy].update(title=g["title"], question=g["question"], blurb=g["observe"])
             else:
@@ -93,9 +111,15 @@ def deliver(root=ROOT):
                         card="style/cards/highlife.svg", blurb=g["observe"])
                 else:
                     add(toy, g["title"], rank="sub", parent="argiope/")
-            files[toy] = render.playground(g, style)
-        add(lab, g["title"]+" · Lab", rank="sub", parent="argiope/" if toy == lab else toy)
+            if g["instrument"] == "record":
+                receipt["delivery"] = render.bench.TOOLS.get(key,"match")
+                files[toy] = render.bench.draw(root, g, style)
+            else:
+                files[toy] = render.playground(g, style)
+        add(lab, g["title"]+" · Lab", rank="sub", parent=public_route(by_id[key])["path"] if key in adapted else ("argiope/" if shared else toy))
         files[lab] = render.report(g, style, genes, receipt)
+    for receipt in catalogue:
+        require(receipt["play"] in files, f"missing playground {receipt['play']}")
     files["index.html"] = built_landing(reg, files["index.html"], docs)
     files["style/pages.js"] = built_pages_js(reg)
     files["pages.json"] = json.dumps(reg, ensure_ascii=False, indent=1) + "\n"
@@ -174,6 +198,10 @@ def write_pages(outputs, root=ROOT):
 def command(opts):
     import subprocess
     import sys
+    if opts.mode == "inventory":
+        from argiope.retrofit import inventory
+        print(encode(inventory(ROOT)))
+        return 0
     if opts.mode == "capture":
         from argiope.capture import capture
         key = opts.source

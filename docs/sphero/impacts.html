@@ -91,6 +91,7 @@
       </div>
     </section>
   </main>
+  <script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
   <script src="../style/pyro.js"></script>
   <script src="../style/pin.js" data-pin="#world"></script>
   <script src="../style/effortcell_parts.js"></script>

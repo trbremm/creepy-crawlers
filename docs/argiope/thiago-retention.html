@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script></head>
 <body><article class="cc-read">
-<nav class="cc-row"><a href="../argiope/index.html">Experiment library</a></nav>
+<nav class="cc-row"><a href="../argiope/index.html">Experiment library</a> · <a href="../argiope/play.thiago-retention.html">Try it</a></nav>
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">How long should a research hint remember an old choice?</h1>
 <p class="cc-lede">Keeping a previous address should speed recovery when a pattern returns. A single misleading return could also wake a stale hint.</p>
@@ -17,7 +17,7 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Second choice after a genuine return</td><td>5 correct out of 5</td><td>0 with the address erased</td></tr><tr><td>After a false return</td><td>0 correct out of 5</td><td>5 with the address erased</td></tr><tr><td>First 16 after a reversal</td><td>9 correct</td><td>Previous majority got 3 and recency got 12</td></tr></tbody></table><p>All inputs are invented. The timing rule is supplied. Every forecast is advisory. No personal benefit has been established.</p><h2>Parts and connections</h2><p>Thiago · Pandora · Dormant address</p>
-<p>Thiago waits for two matching choices before switching. For eight visits to the same context and menu, one return can wake an old preference.</p><p><a href="../argiope/thiago-pilot.html">When should a hint stay quiet?</a></p>
+<p>Thiago waits for two matching choices before switching. For eight visits to the same context and menu, one return can wake an old preference.</p><p><a href="../argiope/play.thiago-pilot.html">When should a hint stay quiet?</a></p>
 <h2>Repeat the experiment</h2><p>Run python -B -S -m thiago.frontiers and python -B -S -m thiago.tool_probe on synthetic streams.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f7babeb4f11ce3068bf14f841d3f17d6cb7ab4c8/log/2026-12-18/0920-retention.md">log/2026-12-18/0920-retention.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f7babeb4f11ce3068bf14f841d3f17d6cb7ab4c8/thiago/frontiers.py">thiago/frontiers.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f7babeb4f11ce3068bf14f841d3f17d6cb7ab4c8/thiago/retention.py">thiago/retention.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f7babeb4f11ce3068bf14f841d3f17d6cb7ab4c8/thiago/menus.json">thiago/menus.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f7babeb4f11ce3068bf14f841d3f17d6cb7ab4c8/thiago/retention.json">thiago/retention.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -72,14 +72,18 @@
     &quot;observe&quot;: &quot;Compare the next offer after a single change with the next offer after a genuine return.&quot;,
     &quot;try&quot;: &quot;In the synthetic report, compare return and falseReturn. Then check whether removing the previous address reverses the result.&quot;
   },
-  &quot;play&quot;: &quot;argiope/thiago-retention.html&quot;,
+  &quot;play&quot;: &quot;argiope/play.thiago-retention.html&quot;,
   &quot;lab&quot;: &quot;argiope/thiago-retention.html&quot;,
   &quot;sha256&quot;: {
     &quot;log/2026-12-18/0920-retention.md&quot;: &quot;d7cef4ec879f28e986cada250eb7a4c50b109e553ff1c0648dce18da09b20323&quot;,
     &quot;thiago/frontiers.py&quot;: &quot;f61280ad19de6e7418d3076cece7d21789aaf2c21e9ba40e987c880ca37ed6d1&quot;,
     &quot;thiago/retention.py&quot;: &quot;7a8d8578e773a274022af0d9f5b03ff5120c99be32eacb4fc78e85ee0c1e0c6a&quot;,
     &quot;thiago/menus.json&quot;: &quot;1e3166676f9dfe13a8d5895e16853e5306a407e5c274fc81b390262d64ad13f3&quot;,
-    &quot;thiago/retention.json&quot;: &quot;1ee888adda1a5b2ca9b409c1add1c6294887b2ea331d5e9b6114262380503160&quot;
+    &quot;thiago/retention.json&quot;: &quot;1ee888adda1a5b2ca9b409c1add1c6294887b2ea331d5e9b6114262380503160&quot;,
+    &quot;docs/style/pyro.js&quot;: &quot;493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67&quot;,
+    &quot;docs/recursive-hive/discover.js&quot;: &quot;0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691&quot;,
+    &quot;docs/recursive-hive/core.js&quot;: &quot;554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9&quot;,
+    &quot;docs/argiope/bench.js&quot;: &quot;a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;unmapped&quot;,
@@ -90,7 +94,8 @@
       &quot;Dormant address&quot;
     ],
     &quot;reader&quot;: &quot;unmapped&quot;
-  }
+  },
+  &quot;delivery&quot;: &quot;return&quot;
 }</pre></details>
 </article>
 </body></html>

@@ -37,7 +37,7 @@ def parser(commands=None):
     lab.add_argument("--verify", action="store_true", help="check the archive and needs memory")
     lab.add_argument("--draw", action="store_true", help="draw a measured Escher plate on first run")
     ship = sub.add_parser("ship", help="Deliver experiment genomes to Argiope locally")
-    ship.add_argument("mode", choices=["new", "capture", "build", "check"], default="build", nargs="?")
+    ship.add_argument("mode", choices=["new", "capture", "build", "check", "inventory"], default="build", nargs="?")
     ship.add_argument("source", nargs="?")
     ship.add_argument("--title")
     from .dream_dna import arguments

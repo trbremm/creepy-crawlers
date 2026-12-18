@@ -13,8 +13,9 @@ The guided tour keeps links to the original five levels.
 
 Choose **Explore studies** and answer, skip or undo a question. The guide
 compares shipped records by part and evidence type. It orders questions
-by the largest group that could remain. The recursive hive checks the
-answers and selects a question that separates candidates. It stops asking
+by the largest group that could remain. Above 128 candidates Argiope
+filters and ranks the full set, then asks the recursive hive to check the
+best question on two studies that answer it differently. It stops asking
 when the records tie or the hive budget is exceeded. Text search still
 works without the hive. Answers stay in the tab and are never saved.
 
@@ -65,7 +66,22 @@ Use version 1. The notebook and measurements remain the scientific record.
 | sources | Existing public repository paths to notebooks, code or data. SHA-256 fingerprints use LF line endings. Set source_revision to a full commit for durable links or use main for current work. |
 | related | Other shipped ids. Evidence links can run both ways. |
 
-The default **record** takes `{}` and produces a lab and library entry.
+The default **record** takes `{}` and produces a lab, a library entry and
+a toy. [Bindings](bench.py) can reuse an existing instrument or choose a
+reviewed comparison with its cited data. An unbound record gets a puzzle
+about its claims. This tests recall of the evidence only. A shared toy
+illustrates a mechanism and need not reproduce the study's measurements.
+
+Pandora also generates **site** studies from registered public instruments.
+The original page genome owns the toy, URL, labels and settings. Add the
+part and a specific challenge in [studies.json](studies.json). List supporting
+pages there separately. These demonstrations never confer a measured result.
+Run `python -m pandora ship inventory` for counts, drafts and local notebook
+paths without a direct citation. Review those paths before writing a study.
+A notebook may contain several investigations or none. It is never published
+by discovery alone. Run `python argiope/check_benches.py` with Playwright and
+Edge to check each generated comparison and reset at both widths.
+
 **clock** takes even cells 4–16, boolean slow and integer speed 1–12.
 **heading** takes dial and move in degrees 0–359, secs 0–8 and after 0–20
 in whole seconds at start. The live controls also allow fractions of a second.

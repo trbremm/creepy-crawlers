@@ -39,7 +39,7 @@ function comparison(rows) {
         body.append(p);
       }
       const finding = element('details','');
-      finding.append(element('summary','Reveal one recorded result'),element('p',s.finding.join(' · ')));
+      finding.append(element('summary',s.site?'Inspect the instrument':'Reveal one recorded result'),element('p',s.finding.join(' · ')));
       body.append(finding);
       if (s.toy !== s.lab) {
         const play = element('a','Try it');
@@ -87,9 +87,15 @@ function narrow(matches) {
     if (!excluded.has(trait)) counts.set(trait,(counts.get(trait)||0)+1);
   const worst = k => Math.max(counts.get(k), remaining.length-counts.get(k));
   const probes = Array.from(counts.keys()).sort((a,b)=>worst(a)-worst(b)||a.localeCompare(b));
-  const bounded = models.length > 0 && models.length <= 128 && historySteps.length < 64;
-  const decision = bounded ? Hive.investigate({models,examples,predict,probes:probes.slice(0,64)}) :
-    {candidates:remaining,ask:null};
+  // Keep the full set. The hive only needs two witnesses to confirm the
+  // best separating question. Never drop candidates beyond its 128 limit.
+  const decision = {candidates:remaining,ask:null};
+  if (remaining.length > 1 && historySteps.length < 64 && probes.length) {
+    const lead = probes[0];
+    const other = remaining.find(m=>predict(m,lead)!==predict(remaining[0],lead));
+    const pool = models.length<=128 ? models : other ? [remaining[0],other] : [];
+    if (pool.length) decision.ask = Hive.investigate({models:pool,examples,predict,probes:probes.slice(0,64)}).ask;
+  }
   question = decision.ask;
   const size = decision.candidates.length;
   byId('prompt').textContent = question ?

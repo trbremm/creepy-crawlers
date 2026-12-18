@@ -1,0 +1,675 @@
+{
+  "support": [
+    "site-bend-results",
+    "site-bend-template",
+    "site-bestiary",
+    "site-catalog",
+    "site-catalog-frankenstein",
+    "site-catalog-table",
+    "site-godot-fly-game",
+    "site-idea",
+    "site-index",
+    "site-journal",
+    "site-method",
+    "site-notes",
+    "site-schools",
+    "site-terrain-results-note",
+    "site-timeline",
+    "site-toys",
+    "site-volume-ribbon"
+  ],
+  "studies": {
+    "site-antennae": {
+      "part": "Feelers",
+      "try": "Jam the bug against a wall and compare contacts on each side."
+    },
+    "site-arena": {
+      "part": "Food",
+      "try": "Follow two bugs from the same generation and count who reaches food first."
+    },
+    "site-autobrain-chain": {
+      "part": "Wiring",
+      "try": "Change one link in the body description and follow the first movement it changes."
+    },
+    "site-autobrain": {
+      "part": "Wiring",
+      "try": "Compare the senses the body offers with the inputs the compiler actually connects."
+    },
+    "site-babel-keeper": {
+      "part": "Memory",
+      "try": "Hide a seed and compare what the keeper asks with the second signal available and absent."
+    },
+    "site-babel": {
+      "part": "Translation",
+      "try": "Exchange the scouts and watch the receiver before and after repair."
+    },
+    "site-basis": {
+      "part": "Feedback",
+      "try": "Feed one bit back and compare the unfolded and folded answers."
+    },
+    "site-bend": {
+      "part": "Joints",
+      "try": "Follow the same bend from the head to the last joint."
+    },
+    "site-bestiary-genomes": {
+      "part": "Genome",
+      "try": "Compare the same animal before and after its genome round trip."
+    },
+    "site-biped-third-lift": {
+      "part": "Balance",
+      "try": "Follow the right knee at the start and end of the third lift."
+    },
+    "site-biped-two-palms": {
+      "part": "Balance",
+      "try": "Switch the supporting palm and follow the opposite shoulder."
+    },
+    "site-biped": {
+      "part": "Balance",
+      "try": "Push to either side and compare where the feet land."
+    },
+    "site-bodygen": {
+      "part": "Genome",
+      "try": "Stretch the fish and check which connections follow its body."
+    },
+    "site-bolt-bodycard": {
+      "part": "Motion",
+      "try": "Compare the response to the first push with the prediction after calibration."
+    },
+    "site-bolt-duet": {
+      "part": "Hearing",
+      "try": "Compare the two shells’ estimates of the same knock."
+    },
+    "site-bolt-ear": {
+      "part": "Hearing",
+      "try": "Change the gap between knocks and count the pairs heard."
+    },
+    "site-bolt-echo": {
+      "part": "Motivation",
+      "try": "Repeat the knock before and after feeding the ball."
+    },
+    "site-bolt-habit": {
+      "part": "Memory",
+      "try": "Compare the first approach with the next approach after the floor changes."
+    },
+    "site-bolt-light-loop": {
+      "part": "Memory",
+      "try": "Take a second walk among the same lamps and compare the turns."
+    },
+    "site-bolt-light": {
+      "part": "Light",
+      "try": "Cover the shell and then uncover it. Track the first change in the reading."
+    },
+    "site-bolt-listen-twice": {
+      "part": "Hearing",
+      "try": "Change the movement between knocks and see which end remains possible."
+    },
+    "site-bolt-moving-eye": {
+      "part": "Light",
+      "try": "Compare the forward and backward sweeps of the same lamp."
+    },
+    "site-bolt-place-memory": {
+      "part": "Memory",
+      "try": "Change the grip at a familiar patch and follow the next visit."
+    },
+    "site-bolt-recall": {
+      "part": "Memory",
+      "try": "Swap which experience the tree reads and compare the resulting grip estimate."
+    },
+    "site-bolt-senses": {
+      "part": "Motion",
+      "try": "Repeat one push on the normal and slippery floors."
+    },
+    "site-bolt-taps": {
+      "part": "Hearing",
+      "try": "Move the thumper and watch when the next roll changes direction."
+    },
+    "site-bolt": {
+      "part": "Motion",
+      "try": "Nudge the ball twice and watch how its path changes."
+    },
+    "site-brain-garden": {
+      "part": "Growth",
+      "try": "Reverse the tide and compare which stem reaches the fruit."
+    },
+    "site-calib": {
+      "part": "Calibration",
+      "try": "Compare the response of the same frozen part before and after calibration."
+    },
+    "site-channels": {
+      "part": "Signals",
+      "try": "Change the carriers and check each request at the end of the cord."
+    },
+    "site-chatter": {
+      "part": "Signals",
+      "try": "Cut a signal between the balls and follow which reply disappears."
+    },
+    "site-choosing": {
+      "part": "Choice",
+      "try": "Compare two recipes on the same task and check where their results disagree."
+    },
+    "site-colony-lab": {
+      "part": "Cooperation",
+      "try": "Compare the replies of two neighbours to the same offer."
+    },
+    "site-colony-questions": {
+      "part": "Cooperation",
+      "try": "Hide the evidence and see which neighbour the beetle chooses to test."
+    },
+    "site-colony": {
+      "part": "Cooperation",
+      "try": "Cut the bond and compare the two beetles’ decisions."
+    },
+    "site-critters": {
+      "part": "Vision",
+      "try": "Place danger in the bug’s path and follow the first steering change."
+    },
+    "site-decide": {
+      "part": "Motivation",
+      "try": "Change tiredness at fixed hunger and watch the change between foraging and rest."
+    },
+    "site-density": {
+      "part": "Density",
+      "try": "Compare a part at two densities and watch how its answer changes."
+    },
+    "site-dreamwalker-lab": {
+      "part": "Memory",
+      "try": "Compare the same alarm before and after forgetting."
+    },
+    "site-dreamwalker-wheels": {
+      "part": "Translation",
+      "try": "Compare the word produced by each wheel on the same input."
+    },
+    "site-dreamwalker": {
+      "part": "Memory",
+      "try": "Change the next lamp and check when the observer reacts."
+    },
+    "site-energy-contact": {
+      "part": "Joints",
+      "try": "Draw two loops with different histories and release the joint to the same position."
+    },
+    "site-energy-rings": {
+      "part": "Signals",
+      "try": "Drag the centre and compare the alignment of the two gratings."
+    },
+    "site-energy-tuning": {
+      "part": "Signals",
+      "try": "Increase frequency and watch the lag between drive and response."
+    },
+    "site-energy": {
+      "part": "Signals",
+      "try": "Compare activity entering and leaving the same join."
+    },
+    "site-escher": {
+      "part": "Translation",
+      "try": "Ask for the same object on opposite sides and compare the marks."
+    },
+    "site-fly-rhythm-lab": {
+      "part": "Hearing",
+      "try": "Compare the familiar and unfamiliar lamps at the same instant."
+    },
+    "site-fly-rhythm": {
+      "part": "Hearing",
+      "try": "Switch which lamp carries the rhythm and follow the fly’s next turn."
+    },
+    "site-fly": {
+      "part": "Flight",
+      "try": "Move the target across the eyes and compare the two wings."
+    },
+    "site-flyvision": {
+      "part": "Vision",
+      "try": "Compare a turn of the eye with motion in the scene."
+    },
+    "site-frankenbolt-compiled": {
+      "part": "Hearing",
+      "try": "Compare the sent pattern with the pattern the receiver reports."
+    },
+    "site-frankenbolt-dents": {
+      "part": "Springs",
+      "try": "Compare the spring signs before and after a push."
+    },
+    "site-frankenbolt-ear": {
+      "part": "Hearing",
+      "try": "Change the pieces of a word and check the whole word the ear reports."
+    },
+    "site-frankenbolt-loops": {
+      "part": "Hearing",
+      "try": "Change how the table rings and compare the two loops."
+    },
+    "site-frankenbolt-molt": {
+      "part": "Growth",
+      "try": "Choose a childhood and compare the first change after continuing."
+    },
+    "site-frankenbolt-motion": {
+      "part": "Hearing",
+      "try": "Compare the predicted vibration with the measured response."
+    },
+    "site-frankenbolt-onestream": {
+      "part": "Hearing",
+      "try": "Add the beat beneath a word and count which knocks survive."
+    },
+    "site-frankenbolt-rollear": {
+      "part": "Hearing",
+      "try": "Repeat a knock with and without the ball pushing."
+    },
+    "site-frankenbolt-rooms": {
+      "part": "Light",
+      "try": "Move the lamp between rooms while keeping the floor the same."
+    },
+    "site-frankenbolt-shadow": {
+      "part": "Vision",
+      "try": "Move the hand past both twins and compare their reactions."
+    },
+    "site-frankenbolt-whole": {
+      "part": "Hearing",
+      "try": "Compare an external knock with the signal from the ball’s own push."
+    },
+    "site-frankenbolt": {
+      "part": "Growth",
+      "try": "Change the beacon rhythm and follow which cells respond."
+    },
+    "site-genome": {
+      "part": "Genome",
+      "try": "Flip a single word and check what the judge reports."
+    },
+    "site-godot-fly": {
+      "part": "Flight",
+      "try": "Move the fruit and watch which way the fly turns."
+    },
+    "site-graft": {
+      "part": "Memory",
+      "try": "Compare the read position before and after changing the address."
+    },
+    "site-grammar": {
+      "part": "Genome",
+      "try": "Change the shelf and inspect which genome words become usable."
+    },
+    "site-habit": {
+      "part": "Feedback",
+      "try": "Repeat a signal and compare the first and last response."
+    },
+    "site-hive": {
+      "part": "Translation",
+      "try": "Exchange the examples and check the answer to the same final question."
+    },
+    "site-hopper": {
+      "part": "Motion",
+      "try": "Change the gap and compare the head sway and jump."
+    },
+    "site-hybrid": {
+      "part": "Memory",
+      "try": "Change the address of attention and compare the retrieved pattern."
+    },
+    "site-joint": {
+      "part": "Genome",
+      "try": "Change one word and trace it through the genes to the fish."
+    },
+    "site-kraken-lab": {
+      "part": "Motion",
+      "try": "Compare two recorded responses at the same point in the movement."
+    },
+    "site-kraken-phase": {
+      "part": "Motion",
+      "try": "Compare the same arm at two phases of the recorded run."
+    },
+    "site-kraken": {
+      "part": "Motion",
+      "try": "Pull one tentacle and compare the nearby and distant lobes."
+    },
+    "site-lab": {
+      "part": "Wiring",
+      "try": "Change one link between trained units and follow the next movement."
+    },
+    "site-librarian": {
+      "part": "Memory",
+      "try": "Compare the first question with the one asked after reading the earlier answer."
+    },
+    "site-material-local-arms": {
+      "part": "Joints",
+      "try": "Compare the motion of the two arms from the same starting pose."
+    },
+    "site-material-local-carry": {
+      "part": "Signals",
+      "try": "Add one to 127 and compare the moving and copied heads."
+    },
+    "site-material-local-context": {
+      "part": "Memory",
+      "try": "Keep the request for B fixed and change one example above it."
+    },
+    "site-material-local-dial-001": {
+      "part": "Choice",
+      "try": "Change the cost of thought and compare the number of questions."
+    },
+    "site-material-local-dial-002": {
+      "part": "Choice",
+      "try": "Change the cost of another question and check when it gets skipped."
+    },
+    "site-material-local-growth": {
+      "part": "Growth",
+      "try": "Start from eight ones and compare the open and closed outlet."
+    },
+    "site-material-local-join": {
+      "part": "Cooperation",
+      "try": "Exchange the two partners and check which moves still match."
+    },
+    "site-material-local-mothlight": {
+      "part": "Motion",
+      "try": "Change the return angle and watch where the moth goes next."
+    },
+    "site-material-local-observer": {
+      "part": "Vision",
+      "try": "Move E in small steps and compare the five readings."
+    },
+    "site-material-local-rings": {
+      "part": "Vision",
+      "try": "Change the stage position and compare the two views of the rings."
+    },
+    "site-material-local-tape": {
+      "part": "Memory",
+      "try": "Step through the same bit sequence with each counter."
+    },
+    "site-material-local-toddler-first-offset": {
+      "part": "Balance",
+      "try": "Compare the first hand offset with the next supporting pose."
+    },
+    "site-material-local-toddler-long-return": {
+      "part": "Balance",
+      "try": "Compare the pose at hand return with the later fall."
+    },
+    "site-material-local-toddler-return-reference": {
+      "part": "Balance",
+      "try": "Follow the lifted hand until all four supports return."
+    },
+    "site-material-local-toddler-second-lift": {
+      "part": "Balance",
+      "try": "Compare shoulder height at the two lifts."
+    },
+    "site-material-local-toddler-third-lift": {
+      "part": "Balance",
+      "try": "Watch the right knee when the left hand lifts again."
+    },
+    "site-material-local-toddler-weight-shift": {
+      "part": "Balance",
+      "try": "Compare the supports before and after one hand comes free."
+    },
+    "site-memory": {
+      "part": "Memory",
+      "try": "Close a relay into a ring and compare it with a twisted ring."
+    },
+    "site-neurons": {
+      "part": "Choice",
+      "try": "Compare the activity of the strongest point and its neighbours."
+    },
+    "site-ouroboros-dial": {
+      "part": "Choice",
+      "try": "Change the cost of a mistake and count the extra questions."
+    },
+    "site-ouroboros-lab": {
+      "part": "Memory",
+      "try": "Remove the observer and compare the same trail."
+    },
+    "site-ouroboros-metabolism": {
+      "part": "Choice",
+      "try": "Remove one resource and watch when the next question is affordable."
+    },
+    "site-ouroboros": {
+      "part": "Memory",
+      "try": "Exchange the trails and follow the observer’s next choice."
+    },
+    "site-pattern-garden": {
+      "part": "Translation",
+      "try": "Change the first green stem in the shared stem puzzle before and after describing the ink."
+    },
+    "site-pillbug": {
+      "part": "Motion",
+      "try": "Move the shelter and follow the first change in the pillbug’s path."
+    },
+    "site-recursive-hive": {
+      "part": "Translation",
+      "try": "Teach a mark to follow its parent, then turn the shield."
+    },
+    "site-reverse": {
+      "part": "Motion",
+      "try": "Compare the first and last relay when the bug backs up."
+    },
+    "site-scavenger": {
+      "part": "Wiring",
+      "try": "Ask for one reply and test the copy with a different input."
+    },
+    "site-sphero": {
+      "part": "Motion",
+      "try": "Raise the drive speed. Compare the first contact time for a still target and one rolling toward you."
+    },
+    "site-sphero-impacts": {
+      "part": "Motion",
+      "try": "Compare simulated and recorded impacts at the same time after contact."
+    },
+    "site-spider": {
+      "part": "Motion",
+      "try": "Watch the order in which the spider lays the next spokes."
+    },
+    "site-symbiont": {
+      "part": "Cooperation",
+      "try": "Switch the beetle and compare what the shared memory returns."
+    },
+    "site-tentacle-capsule-shear": {
+      "part": "Touch",
+      "try": "Push the far end sideways and follow a band along the arm."
+    },
+    "site-tentacle-contact-integration": {
+      "part": "Touch",
+      "try": "Compare a brief touch with one that moves between segments."
+    },
+    "site-tentacle-lab": {
+      "part": "Touch",
+      "try": "Compare the same contact across two recorded arms."
+    },
+    "site-tentacle-sensory-capacitor": {
+      "part": "Touch",
+      "try": "Insert a gap in contact and follow the buffered reading."
+    },
+    "site-tentacle-sheared-skin": {
+      "part": "Touch",
+      "try": "Follow one patch across a capsule join as the arm bends."
+    },
+    "site-tentacle-skin": {
+      "part": "Touch",
+      "try": "Compare the touch spacing on two arm lengths."
+    },
+    "site-tentacle": {
+      "part": "Joints",
+      "try": "Change one end of the arm and follow the motion down the segments."
+    },
+    "site-terrain": {
+      "part": "Vision",
+      "try": "Compare what the eye sees near a bridge and near the river."
+    },
+    "site-tm": {
+      "part": "Memory",
+      "try": "Step the counter across a carry and compare the tape before and after."
+    },
+    "site-transplant": {
+      "part": "Translation",
+      "try": "Cover a bit and compare the same reader in each model."
+    },
+    "site-two-rings": {
+      "part": "Memory",
+      "try": "Remove a ring after writing a pair and check the first reply."
+    },
+    "site-vision": {
+      "part": "Vision",
+      "try": "Move the light across the eye and watch the active points follow it."
+    },
+    "site-vivarium-sketch": {
+      "part": "Motion",
+      "try": "Pull a point and release it. Watch how the neighbouring shapes respond."
+    },
+    "site-vivarium": {
+      "part": "Motion",
+      "try": "Compare two positions on the island and watch how the paths differ."
+    },
+    "site-volume-arrow": {
+      "part": "Signals",
+      "try": "Send one pulse and compare it with repeated input."
+    },
+    "site-volume-bodies": {
+      "part": "Motion",
+      "try": "Move the lamp and follow the first response of the swimmer."
+    },
+    "site-volume-branch": {
+      "part": "Choice",
+      "try": "Change the first word and check which branch receives the report."
+    },
+    "site-volume-chorus": {
+      "part": "Signals",
+      "try": "Compare moving gain with a steady setting on the same input."
+    },
+    "site-volume-colonies": {
+      "part": "Growth",
+      "try": "Change the gap between flashes and compare the copies of the cluster."
+    },
+    "site-volume-comparison": {
+      "part": "Choice",
+      "try": "Exchange two unequal inputs and watch the order of the output."
+    },
+    "site-volume-couriers": {
+      "part": "Signals",
+      "try": "Move the food and follow the messages sent by the two cells."
+    },
+    "site-volume-development-lab": {
+      "part": "Growth",
+      "try": "Grow two feelers and compare their responses to a familiar taste."
+    },
+    "site-volume-feeding": {
+      "part": "Motion",
+      "try": "Send a bead downstream and watch how long it stays inside the ring."
+    },
+    "site-volume-fringe-life": {
+      "part": "Growth",
+      "try": "Plant a patch of cells and watch which bands bend first."
+    },
+    "site-volume-genome": {
+      "part": "Genome",
+      "try": "Change the beat and inspect where the chain folds."
+    },
+    "site-volume-growing": {
+      "part": "Growth",
+      "try": "Compare the same skill before and after adding points."
+    },
+    "site-volume-habitats": {
+      "part": "Light",
+      "try": "Reverse the light and follow the rolling animal."
+    },
+    "site-volume-hive": {
+      "part": "Translation",
+      "try": "Change the message and compare what the two readers conclude."
+    },
+    "site-volume-inheritance": {
+      "part": "Light",
+      "try": "Switch off the light and follow the next turn of the larva."
+    },
+    "site-volume-lattice": {
+      "part": "Density",
+      "try": "Compare the neighbourhoods of two points in the lattice."
+    },
+    "site-volume-learnbeat": {
+      "part": "Memory",
+      "try": "Tap twice, change the gap and listen with the visual trace for the next pulse."
+    },
+    "site-volume-lifecycle-lab": {
+      "part": "Growth",
+      "try": "Injure the nose and follow the response of line 47."
+    },
+    "site-volume-memory-tiers": {
+      "part": "Memory",
+      "try": "Change one cue and compare when each memory tier notices."
+    },
+    "site-volume-moire": {
+      "part": "Vision",
+      "try": "Move the firefly and compare the two scans of the rim."
+    },
+    "site-volume-organ-lab": {
+      "part": "Growth",
+      "try": "Swap the pulse organ and check whether the forager reaches the fruit."
+    },
+    "site-volume-passes": {
+      "part": "Signals",
+      "try": "Compare the clusters before and after a pass."
+    },
+    "site-volume-poles": {
+      "part": "Signals",
+      "try": "Scatter the readings and watch whether the line returns."
+    },
+    "site-volume-products": {
+      "part": "Signals",
+      "try": "Change one input and count the ticks until the product changes."
+    },
+    "site-volume-relations": {
+      "part": "Wiring",
+      "try": "Compare the response after one twist, two twists and a straight join."
+    },
+    "site-volume-reread": {
+      "part": "Memory",
+      "try": "Give the crawler two instructions and compare what it reads back."
+    },
+    "site-volume-rhythm": {
+      "part": "Memory",
+      "try": "Compare the three gaps and see which one changes the next response."
+    },
+    "site-volume-router": {
+      "part": "Signals",
+      "try": "Follow a signal to the branch where its route changes."
+    },
+    "site-volume-seams": {
+      "part": "Wiring",
+      "try": "Twist a single join and compare the loop’s output."
+    },
+    "site-volume-smooth": {
+      "part": "Feedback",
+      "try": "Move feedback gain below one and then above one. Count the resting places."
+    },
+    "site-volume-tensors": {
+      "part": "Density",
+      "try": "Change density and compare the same product and choice."
+    },
+    "site-volume-tide": {
+      "part": "Motion",
+      "try": "Change the current and compare the next displacement of the ring."
+    },
+    "site-volume-transformers": {
+      "part": "Memory",
+      "try": "Change the delay and follow where the earlier signal is read."
+    },
+    "site-volume-universe": {
+      "part": "Memory",
+      "try": "Compare the same pulse after one turn of two different rings."
+    },
+    "site-volume-vernier": {
+      "part": "Signals",
+      "try": "Advance one ring and follow where the two sets of points meet."
+    },
+    "site-volume-windows": {
+      "part": "Vision",
+      "try": "Move the slider one notch and compare the first two windows."
+    },
+    "site-volume-zeta": {
+      "part": "Memory",
+      "try": "Compare leakage and recall on the same loop using two read sockets."
+    },
+    "site-volume": {
+      "part": "Signals",
+      "try": "Change the spacing and follow which neighbours hear the signal."
+    },
+    "site-water": {
+      "part": "Motion",
+      "try": "Compare the movements of two animals in the same pond."
+    },
+    "site-workflow": {
+      "part": "Wiring",
+      "try": "Change one connection and check which worker receives the next message."
+    },
+    "site-zeta": {
+      "part": "Density",
+      "try": "Compare the shelf count with the prime count over the same interval."
+    }
+  }
+}

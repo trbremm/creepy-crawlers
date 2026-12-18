@@ -73,6 +73,7 @@
         </div>
         <label class="control">@@AG:fields:label-4@@ <output id="time-value"></output><input id="time" type="range" min="0" max="4" step="0.02" value="@@AG:initial:time@@"></label>
         <output id="status" role="status"></output>
+        <output id="shortfall"></output>
       </div>
       <div class="panel stats">
         <h2>@@AG:fields:h2-2@@</h2>
@@ -95,6 +96,8 @@
   <script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
   <script src="../style/pyro.js"></script>
   <script src="../style/pin.js" data-pin="#world"></script>
+  <script src="../style/effortcell_parts.js"></script>
+  <script src="../style/effortcell.js"></script>
   <script type="module" src="view.mjs"></script>
 </body>
 </html>

@@ -88,5 +88,14 @@
     "test": "test_argiope_reader",
     "control": "test_argiope_missing_input",
     "limit": "Recorded pairs can share observations. An absent reader test leaves the question open."
+  },
+  {
+    "goal": "Generate a study and its original toy together from a registered page",
+    "tried": "Match by title or copy the toy into a second page",
+    "scaffold": "Reviewed part and intervention descriptions",
+    "replacement": "Bind by registered identity and derive controls and starting settings from the page genome",
+    "test": "test_ship_binding",
+    "control": "test_ship_wrong_target",
+    "limit": "An instrument binding cannot establish a scientific result or qualify a controller."
   }
 ]

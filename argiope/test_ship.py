@@ -38,6 +38,16 @@ class Site(unittest.TestCase):
         routes = [p["path"] for p in json.loads(files["pages.json"])["pages"]]
         self.assertEqual(len(routes), len(set(routes)))
         self.assertEqual({target(p) for p in routes}, {p for p in files if p.endswith(".html")})
+        studies = json.loads(files["argiope/catalog.json"])["experiments"]
+        ids = {s["genome"]["id"] for s in studies}
+        self.assertEqual(len(ids), len(studies))
+        for index in ("index.html", "argiope/index.html"):
+            self.assertEqual(files[index].count('data-study="'), len(ids))
+        for s in studies:
+            validate(s["genome"], s["genome"]["id"], ROOT)
+            self.assertIn(s["play"], files)
+            self.assertIn(s["lab"], files)
+            self.assertNotEqual(s["play"], s["lab"])
         for alias in ("catalog/frankenstein/", "sphero/"):
             self.assertIn(alias, routes)
             self.assertIn(alias+"index.html", routes)
@@ -50,15 +60,18 @@ class Delivery(unittest.TestCase):
         self.root = Path(tmp.name).resolve()
         for folder in ("experiments", "argiope"):
             copytree(ROOT/folder, self.root/folder, ignore=ignore_patterns("instruments","site","__pycache__"))
-        config = load(ROOT/"argiope/site.json")
-        config["instruments"] = {"site-index":"index.html", "site-volume-smooth":"volume/smooth.html"}
-        config["order"] = ["", "volume/smooth.html", *[row["path"] for row in config["native"]]]
-        (self.root/"argiope/site.json").write_text(json.dumps(config))
         for folder in ("docs/style/cards","docs/argiope"):
-            copytree(ROOT/folder, self.root/folder, ignore=ignore_patterns("instruments","site","__pycache__"))
+            copytree(ROOT/folder, self.root/folder, ignore=ignore_patterns("*.html", "catalog.json"))
         config = load(ROOT/"argiope/site.json")
         config["instruments"] = {"site-index":"index.html", "site-volume-smooth":"volume/smooth.html"}
         config["order"] = ["", "volume/smooth.html", *[row["path"] for row in config["native"]]]
+        from argiope.bench import LIVE
+        # A small checkout keeps the dependent toys registered, just as a full build does.
+        for key, path in load(ROOT/"argiope/site.json")["instruments"].items():
+            if path in LIVE.values() and key not in config["instruments"]:
+                config["instruments"][key] = path
+                genome = load(ROOT/f"experiments/site/{key}.json")
+                config["order"].extend(row["path"] for row in genome["routes"])
         (self.root/"argiope/site.json").write_text(json.dumps(config))
         sources = {"docs/pages.json","docs/frankenbolt/heading-data.js","docs/frankenbolt/heading-law.js"}
         sources.update(["docs/recursive-hive/discover.js", "docs/recursive-hive/core.js",
@@ -66,6 +79,12 @@ class Delivery(unittest.TestCase):
                         "docs/style/pin.js","docs/volume/smooth-program.js"])
         for key in config["instruments"]:
             sources.update([f"experiments/site/{key}.json",f"argiope/instruments/{key}.tpl"])
+            import posixpath
+            from urllib.parse import urlsplit
+            for script in load(ROOT/f"experiments/site/{key}.json")["scripts"]:
+                url = urlsplit(script)
+                if not url.scheme and not url.netloc:
+                    sources.add(posixpath.normpath("docs/"+posixpath.dirname(config["instruments"][key])+"/"+url.path))
         for path in (self.root/"experiments").glob("*.json"):
             sources.update(load(path)["sources"])
         for src in sources:
@@ -88,9 +107,20 @@ class Delivery(unittest.TestCase):
         self.assertIn('value="94" id="gain"', html)
         self.assertIn('&lt;script&gt;unsafe()', html)
         self.assertTrue((self.root/"docs/index.html").exists())
+        lab = self.root/"docs/argiope/site-volume-smooth.html"
+        self.assertIn("gain = 94", lab.read_text(encoding="utf8"))
         page.write_text("uncommitted author edits")
         with self.assertRaisesRegex(ValueError,"unshipped edits"):
             ship(root=self.root)
+
+    def test_new_record_gets_an_evidence_toy(self):
+        key = "fresh-comparison"
+        study = dict(self.g, id=key, instrument="record", initial={})
+        (self.root/f"experiments/{key}.json").write_text(json.dumps(study))
+        files = deliver(self.root)
+        html = files[f"argiope/play.{key}.html"]
+        self.assertIn('"kind": "match"', html)
+        self.assertIn(f"play.{key}.html", files[f"argiope/{key}.html"])
 
     def test_reject_invalid_instrument(self):
         path = self.root/"experiments/site/site-volume-smooth.json"

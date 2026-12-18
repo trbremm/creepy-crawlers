@@ -49,7 +49,7 @@ def check(browser, width):
     assert "checkerboard" in page.locator("#study-pair article").last.inner_text().lower()
     page.locator("#study-pair summary").first.click()
     assert "0 versus 24" in page.locator("#study-pair details").first.inner_text()
-    page.locator("#study-pair a").first.click()
+    page.locator("#study-pair article").first.get_by_role("link", name="Inspect the evidence →").click()
     assert page.url.endswith("argiope/genesis-address.html")
     assert "9 of 21" in page.inner_text(".ag-reader")
     page.check(".ag-reader input")
