@@ -1,0 +1,13 @@
+{
+  "topic": "pandora-descriptions",
+  "intent": "Can Pandora read enough English to find the missing lesson?",
+  "intervention": "Remove the definitions or move the same sentences to other words. Keep the references fixed. Try new animal names and incomplete descriptions.",
+  "observation": "Four missed names recovered through text. The puppy request and dog lesson have identical checkpoints. Ordered pairs separate a synthetic modifier swap before any learning.",
+  "interpretation": "Preserve the word span, sense and relation separately from the downstream reference.",
+  "uncertainty": "Animal senses only. The reader uses a supplied pattern. A species reference loses the age of the animal. Search suggestions cannot start a lesson.",
+  "next_test": "Change one relation with a fixed species and test for a visible age distinction. Freeze token addresses before comparing trained pupils.",
+  "source": "log/2026-12-18/1047-descriptions.md",
+  "revision": "a48e1eb9da3256462dedfd6b3f072db4262192ab",
+  "outcome": "open",
+  "audience": "Pandora, Escher and Chomsky"
+}

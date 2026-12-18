@@ -90,6 +90,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-descriptions">
+<h2>A puppy reaches the dog lesson</h2>
+<p>The local hive ran out of answers. Pandora <a href="../argiope/pandora-descriptions.html">read a dictionary definition</a> and found the dog. The unchanged drawing shows exactly where the animal's age disappeared.</p>
+</article>
+
 <article class="day" id="d2026-12-18-animal-school">
 <h2>A dog from memory</h2>
 <p>Pandora put away a picture from the local emoji font. Escher drew the dog again from learned contacts. <a href="../argiope/pandora-animal-school.html">Repeat the school</a> or compare the <a href="../argiope/escher-dog.png">first drawing after practice</a> with <a href="../argiope/escher-shuffled.png">shuffled lessons</a>.</p>

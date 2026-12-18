@@ -1112,7 +1112,7 @@
       "lab": "argiope/pandora-animal-school.html",
       "sha256": {
         "log/2026-12-18/1038-dog.md": "c58ee917f2416b7ab3c1bffd30dbc313496f48526de352e2e68cd7d1ce8611f6",
-        "pandora/animal_school.py": "47757c461b8a6218ee6552d92a411441c006419d9ba24f0e6d8a432edaf0095a",
+        "pandora/animal_school.py": "4555b4215b3652fabaafbb9cf32765652bfded18badaa9603ce9f8c51de4d536",
         "pandora/animal_hive.py": "81d9217deb988e759f47e47a1993b32f70e677e5e2efea714d12812811fcdb6a",
         "escher/dog/scores.json": "81280e2b9d8158fbf3023765764cda3facf7d8b198501ed2b8faf546cba931e0",
         "escher/dog/README.md": "c28db9aa6edbf813e8ddc399e0b8f8afbf756551b1931a21b41b4f45ca04d32c"
@@ -1294,6 +1294,67 @@
         "pandora/curiosity-study.json": "79fb771ccf967c8e43ac4d519d7502134ff79118b3b00e8ea17d872323d15d26",
         "pandora/curiosity-stream.json": "2c15a9b9736df9a084d4042306d949c17c94ac5abb406f6400c8f0fdfd73d725",
         "pandora/curiosity-transfer.json": "5c25485396b8e955246c0bb0cb2485edb820d663fffadf4b2669534b84d5a9fe"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "pandora-descriptions",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "What can a definition teach a drawing school?",
+        "question": "Can Pandora read enough English to find the missing lesson?",
+        "mechanism": "Pandora reads 7509 animal senses from WordNet. A short English pattern links the name of a young animal to a species. The school checks for a matching reference before teaching.",
+        "prediction": "Several previously unanswered requests should find a reference through the words in a definition.",
+        "control": "Remove the definitions or move the same sentences to other words. Keep the references fixed. Try new animal names and incomplete descriptions.",
+        "procedure": "Run python -B -S -m pandora descriptions --read puppy and follow the source sentence to the drawing reference.",
+        "limits": "Animal senses only. The reader uses a supplied pattern. A species reference loses the age of the animal. Search suggestions cannot start a lesson.",
+        "parts": [
+          "Pandora",
+          "Escher",
+          "WordNet"
+        ],
+        "related": [
+          "pandora-animal-school"
+        ],
+        "sources": [
+          "log/2026-12-18/1047-descriptions.md",
+          "pandora/descriptions.py",
+          "pandora/description_search.py",
+          "escher/descriptions/README.md",
+          "escher/descriptions/study.json"
+        ],
+        "source_revision": "a48e1eb9da3256462dedfd6b3f072db4262192ab",
+        "claims": [
+          [
+            "Previously missed names",
+            "4 of 4 recovered",
+            "Zero with shifted definitions"
+          ],
+          [
+            "Five additional names",
+            "Three species, one drawable",
+            "Two unresolved"
+          ],
+          [
+            "Six fresh descriptions",
+            "Three in the first five, zero first",
+            "Rarity and adjacent pairs"
+          ]
+        ],
+        "observe": "Puppy reaches the same picture as dog. Duckling has a species but the catalog lacks its picture.",
+        "try": "Replace puppy with duckling or calf. Try --search instead of --read with a longer phrase."
+      },
+      "play": "argiope/pandora-descriptions.html",
+      "lab": "argiope/pandora-descriptions.html",
+      "sha256": {
+        "log/2026-12-18/1047-descriptions.md": "e308277049ff8cb907cfb49d3850706c1accc9c89c6764427a74767e04e8ba18",
+        "pandora/descriptions.py": "8734ebf0ca9b50adb707dc42b43acb7a4e0d95c5a1c25d27f259056eb7bc7cc7",
+        "pandora/description_search.py": "f7d062a659455b73c5c8e5328c1682cead2ab949c6195be2dc9b641db005776d",
+        "escher/descriptions/README.md": "d62584c94b86f162ee6e479050886724e20647581e9b10c8a79272bd84fb57a3",
+        "escher/descriptions/study.json": "5f620ad12d4d2a45485caf11fe00daa69c0956f0ec4821db3ea36294a93073f9"
       }
     },
     {
@@ -5280,8 +5341,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "d700e684f2f907e48931ac051d6a72561b5d3d61b5ea6287f6be3c71382ba268",
-      "output_sha256": "2d0dd14f3fd40a4b887ef817877135888a3e8832125fa74896ff311689fb1e59"
+      "instrument_sha256": "b5aa1220a24735b219608232f9012032291a3986154e545ae1d97e732ed34494",
+      "output_sha256": "9622eed19c623b8d08d39c247066193e4a63304acd9d9df0345dc36b55a9ab7b"
     },
     {
       "id": "site-choosing",

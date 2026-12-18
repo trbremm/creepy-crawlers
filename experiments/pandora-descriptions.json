@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "pandora-descriptions",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "What can a definition teach a drawing school?",
+  "question": "Can Pandora read enough English to find the missing lesson?",
+  "mechanism": "Pandora reads 7509 animal senses from WordNet. A short English pattern links the name of a young animal to a species. The school checks for a matching reference before teaching.",
+  "prediction": "Several previously unanswered requests should find a reference through the words in a definition.",
+  "control": "Remove the definitions or move the same sentences to other words. Keep the references fixed. Try new animal names and incomplete descriptions.",
+  "procedure": "Run python -B -S -m pandora descriptions --read puppy and follow the source sentence to the drawing reference.",
+  "limits": "Animal senses only. The reader uses a supplied pattern. A species reference loses the age of the animal. Search suggestions cannot start a lesson.",
+  "parts": [
+    "Pandora",
+    "Escher",
+    "WordNet"
+  ],
+  "related": [
+    "pandora-animal-school"
+  ],
+  "sources": [
+    "log/2026-12-18/1047-descriptions.md",
+    "pandora/descriptions.py",
+    "pandora/description_search.py",
+    "escher/descriptions/README.md",
+    "escher/descriptions/study.json"
+  ],
+  "source_revision": "a48e1eb9da3256462dedfd6b3f072db4262192ab",
+  "claims": [
+    [
+      "Previously missed names",
+      "4 of 4 recovered",
+      "Zero with shifted definitions"
+    ],
+    [
+      "Five additional names",
+      "Three species, one drawable",
+      "Two unresolved"
+    ],
+    [
+      "Six fresh descriptions",
+      "Three in the first five, zero first",
+      "Rarity and adjacent pairs"
+    ]
+  ],
+  "observe": "Puppy reaches the same picture as dog. Duckling has a species but the catalog lacks its picture.",
+  "try": "Replace puppy with duckling or calf. Try --search instead of --read with a longer phrase."
+}
