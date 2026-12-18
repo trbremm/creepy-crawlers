@@ -1,0 +1,24 @@
+{
+  "kind": "extend",
+  "target": "log/2026-12-18/2031-early-signals.md",
+  "because": "Separate unmapped readers from disconnected studies and expose alternate routes after the original comparison is removed.",
+  "check": "Cut which-touch and test both directions for each reader. Replay Insight with no change to mapping status.",
+  "paths": [
+    "argiope/research-body.json",
+    "docs/argiope/catalog.json",
+    "docs/argiope/eraser-events.html",
+    "docs/argiope/index.html",
+    "docs/argiope/play.research-body.html",
+    "docs/argiope/research-body.html",
+    "docs/argiope/seam-meaning-query.html",
+    "docs/argiope/seam-meaning.html",
+    "docs/argiope/seam-select.html",
+    "docs/index.html",
+    "librarian/README.md",
+    "librarian/UNMAPPED.md",
+    "librarian/routes.py",
+    "librarian/test_routes.py",
+    "log/2026-12-18/2203-librarian-routes.md",
+    "oppenheimer/memory/argiope-delivery-2a7643a69b6c-2203-librarian-routes.json"
+  ]
+}
