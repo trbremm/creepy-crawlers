@@ -76,6 +76,7 @@
 <a href="../argiope/seebug-trend.html">Which way is recall changing?</a>
 <a href="../argiope/seebug-difficulty.html">A harder question or a fading memory</a>
 <a href="../argiope/seebug-truth.html">When a familiar answer fails</a>
+<a href="../argiope/seebug-arbitration.html">What tips a second look?</a>
 </aside>
 </div>
 </main>

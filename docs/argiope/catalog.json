@@ -1264,7 +1264,7 @@
         "log/2026-12-18/1511-bug-consequence.md": "723cef504fd159d8efac6a36ac40e602f5e4117959f4292b7fe3991da8cfaaa7",
         "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
         "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
-        "volumes/recalling_bug.mjs": "3d43eb171fae526ebcd7b7f38b9ffeb0486e20658ee8e5421edafca8d9b4fe45",
+        "volumes/recalling_bug.mjs": "0defdbe609b1dabdcb4fb53066d5466df9da65ffdbe648135359900fd27476f2",
         "walk/web/seebug.js": "da3f7a9f46a07039c442144a77a4c89924a4e8c53b4f02d87eef400124448b70",
         "pandora/bug_consequence.py": "83f5dff8677b2eb733fb98d3b23c0119c3ce7e40f9824ac07b1391521b8326ec",
         "pandora/bug_consequence.mjs": "2ee65e1326889c57bb2c228080713e9e5af5a3687e8f8cc58eed9ea99da0c722",
@@ -2397,6 +2397,84 @@
           "Voice tissue",
           "Mendel",
           "Pandora"
+        ],
+        "reader": "unmapped"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seebug-arbitration",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "What tips a second look?",
+        "question": "Can experience change whether Seebug checks a memory?",
+        "mechanism": "A remembered bit, an early view and a price reach the same tissue. Taking one step may reveal another marker. The bug learns from the result of its report.",
+        "prediction": "After practice, a reliable glimpse should attract more looks than an unrelated one. Small disturbances should matter most near a tie.",
+        "control": "Exchange the learned connections for the step. Keep the report connections. In a separate replay, disturb the price signal on either side of a close decision.",
+        "procedure": "Compare three pairs of readers after 128 and 512 turns. Each pair shares the same body and initial views. In one world the second marker tells the truth. In the other it carries no useful information.",
+        "limits": "A single step, one memory bit, a supplied price signal and a fixed tie breaker. The reader can override a report. The stored memory remains intact. These are exploratory leads.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "seebug-truth",
+          "seebug-difficulty"
+        ],
+        "sources": [
+          "log/2026-12-18/2059-seebug-arbitration.md",
+          "log/2026-12-18/2059-seebug-arbitration.json",
+          "log/2026-12-18/2059-seebug-reversal.json",
+          "volumes/seebug_look.mjs",
+          "pandora/arbitration_school.py",
+          "pandora/arbitration_score.py"
+        ],
+        "source_revision": "83deb0e6785fe1770b60604a1481d00acafc6215",
+        "claims": [
+          [
+            "Cheap disagreement",
+            "96 looks versus zero",
+            "The informative view helped correct all 48 wrong memories in these trials."
+          ],
+          [
+            "Swap one set of connections",
+            "128 looks disappeared",
+            "The reverse swap restored 96. The competing report signals matter too."
+          ],
+          [
+            "Tiny disturbances",
+            "Nine constructed ties tipped",
+            "No ordinary look decision switched. A simple threshold predicted the nine switches."
+          ]
+        ],
+        "observe": "In the reliable world, look for the extra steps taken even when the first two clues agree.",
+        "try": "Compare the two directions of the swap. Now check the switch study and see how many useful looks returned when an unreliable view began telling the truth."
+      },
+      "play": "argiope/seebug-arbitration.html",
+      "lab": "argiope/seebug-arbitration.html",
+      "sha256": {
+        "log/2026-12-18/2059-seebug-arbitration.md": "a332377a6fd02cb3aaf3033ba3bcfbc5ba04d942c6f64ad92622fa0a93ddab24",
+        "log/2026-12-18/2059-seebug-arbitration.json": "c1480568b3725e28704a613652acf7c105e035d4fc91bc4b98be7791cb67235f",
+        "log/2026-12-18/2059-seebug-reversal.json": "fad5982e578e33ff9afd49468f1037c8ec5b6b96db0d85342c8d9e32d0524787",
+        "volumes/seebug_look.mjs": "f8612bbe89d8f6b5beae59f3c330e4d3c3bf102ce921c3c05dac0a35d1f0ee18",
+        "pandora/arbitration_school.py": "f00dcdf33548829d87197bcf26bda5658a405c5dea1e0fdc71818d4e51518bbd",
+        "pandora/arbitration_score.py": "71a40f776290b74e02cac7ecc7ab23acdee898621508a2cb5e5e2552bcd1dc7d"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
         ],
         "reader": "unmapped"
       }
@@ -4769,7 +4847,7 @@
           "level": "parts",
           "rank": "card",
           "title": "Can a creature learn to notice?",
-          "blurb": "Grow a tiny observer. Watch Seebug question a familiar answer.",
+          "blurb": "Grow a tiny observer. Discover when Seebug takes a second look.",
           "card": "style/cards/ouroboros.svg"
         }
       ],
@@ -4786,9 +4864,9 @@
         "ouroboros/view.js": "48ac1d78345762a073ccfae8c244334ff5375e74a9543195873439cd4e90c855",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "1d413f8b9db10a24c2d9aa72a6f22679eb7fc17436f854aeb1f608633eaa49b7",
-      "instrument_sha256": "92ac39d0c4af9a6462da26930924e834a93240f84c89ce7f0216e1f0c7bd8125",
-      "output_sha256": "0686a2253021a8f33f263ed2e7b96ba668d1fd32d1938e87df079ed0a9137bf9"
+      "genome_sha256": "543adf7e38476512b63595bf6b3d44ffc410a07dea0ca24fd192e451a30eb0ab",
+      "instrument_sha256": "253ee86ef27724eebc42bcd5365434f07a6e79a5659a82a3f4f237860ad8255a",
+      "output_sha256": "e41cd56dbc66041ca24de9869a48539c6858bd368c86350f0b56a540d273d42a"
     },
     {
       "id": "site-ouroboros-metabolism",
@@ -6894,8 +6972,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "65e3d6a5552e723df78807a5d7a9a1ef3695cb348b918c955541e6b843426a99",
-      "output_sha256": "4668c67aeb66c93ff1b6e58f6a84c14cf799935163ed2c5d631a26946d2e2696"
+      "instrument_sha256": "16d57434da31d437b21c7bda2242ffc7f692aea28625094180003588f7b643ca",
+      "output_sha256": "f94f987b391672797433da97f05f09e292c650430f4c72e73d325894246a564e"
     },
     {
       "id": "site-choosing",
@@ -8598,7 +8676,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "468b46711560385a2aee5c264193eb73a5f76de63befcdea79e5388da3ee353d"
+      "output_sha256": "ee705aa3c55aea3eee61a3b552a7a8dae36ad43e8bc82262b9ac5bf9b4dabc23"
     },
     {
       "id": "site-material-local-arms",

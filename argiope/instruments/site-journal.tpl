@@ -90,6 +90,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-seebug-arbitration"><h2>18 December 2026. What tips a second look?</h2><p>Two bugs see the same first clue. <a href="../argiope/seebug-arbitration.html">Which one spends a step checking its memory?</a></p></article>
+
 <article class="day" id="d2026-12-18-seebug-truth"><h2>18 December 2026. A familiar answer fails</h2><p>Seebug answered correctly eight times. Then the world changed. <a href="../argiope/seebug-truth.html">What convinced the bug to change its mind?</a></p></article>
 
 <article class="day" id="d2026-12-18-seebug-difficulty"><h2>18 December 2026. A question gets harder</h2><p>Seebug kept all seven familiar choices. It became less sure of them and missed the deepest questions. <a href="../argiope/seebug-difficulty.html">Try the search exam</a>.</p></article>
