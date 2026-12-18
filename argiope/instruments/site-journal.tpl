@@ -90,6 +90,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-aurora">
+<h2>@@AG:fields:aurora-h2@@</h2>
+<h3>@@AG:fields:aurora-h3@@</h3>
+<p>@@AG:fields:aurora-p-3@@ <a href="../frankenbolt/#aurora">Meet Aurora</a>.</p>
+</article>
 <article class="day" id="d2026-12-17-zeta">
   <h2>@@AG:fields:h2@@</h2>
   <p>@@AG:fields:p-3@@ <a href="../volume/arrow.html">four slices</a> at one end gave 402 correct first moves in 576 trials, against 323 for a flat cloud and 318 for input everywhere. After four rolls only 358 ended on the right side for their flash. At four ticks every layout got the first move right.</p>

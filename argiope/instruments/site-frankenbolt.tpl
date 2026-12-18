@@ -55,13 +55,16 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <p>@@AG:fields:p-3@@</p>
 <p>@@AG:fields:p-4@@</p>
 <p><a href="../volume/genome.html">Grow a clock from scratch</a></p></details>
-<details id="dream-senses"><summary>@@AG:fields:summary-2@@</summary>
+<details id="aurora"><summary>@@AG:fields:summary-2@@</summary>
 <p>@@AG:fields:p-5@@</p>
-<p>@@AG:fields:p-6@@</p>
-<p>@@AG:fields:p-7@@ <a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/DREAMSCAPE.md">Try the room checks</a>.</p></details>
-<details id="lumen"><summary>@@AG:fields:summary-3@@</summary>
+<p>@@AG:fields:p-6@@ <a href="https://github.com/trbremm/creepy-crawlers/blob/codex/frankenbolt-aurora/frankenbolt-aurora/README.md">Give Aurora a life in Dreamscape</a>.</p></details>
+<details id="dream-senses"><summary>@@AG:fields:summary-3@@</summary>
+<p>@@AG:fields:p-7@@</p>
 <p>@@AG:fields:p-8@@</p>
-<p>@@AG:fields:p-9@@</p>
+<p>@@AG:fields:p-9@@ <a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/DREAMSCAPE.md">Try the room checks</a>.</p></details>
+<details id="lumen"><summary>@@AG:fields:summary-4@@</summary>
+<p>@@AG:fields:p-10@@</p>
+<p>@@AG:fields:p-11@@</p>
 <p><a href="https://github.com/trbremm/creepy-crawlers/tree/main/frankenbolt-lumen">Try a blocked push and change its direction</a></p></details>
 </aside></section></main>
 <script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js" data-reference></script>
