@@ -77,3 +77,42 @@ and `python -B -S -m pandora growth check`. A fixed-time test cuts the
 storage contact without changing free space. Another preserves the prior
 checkpoint under a forced verification failure. Changing the body can make
 an old cut redundant. Recheck the actual contact before interpreting it.
+
+## Insight extraction
+
+The reviewed-recall contact lets the research body request Insight on
+the first powered tick after a local origin/main change or an installed
+runtime change, and every 24 hours. The existing half-hour task handles
+this. It skips extraction below 20 GiB, on battery, during a scheduled
+Dreamscape lesson or while paused. A failure retries after two hours.
+
+    python -m pandora homeostasis skills
+    python -m pandora homeostasis skills eraser-events
+    python -m pandora homeostasis pause-insight
+    python -m pandora homeostasis resume-insight
+
+The first command reports the scheduled snapshot and any separate
+backfill. The second shows one study's dependencies and control scores.
+STOP-INSIGHT in the state directory also pauses promotion. The manual
+backfill command below runs on the installed revision, sharing the
+maintenance lock. Run on AC with space for two short replays.
+
+    python -I -S -B PATH_TO_WAKE.PY backfill
+
+The local insight directory has latest.json for origin/main and
+backfill.json for the installed revision. Each keeps only its last
+successful result. A new process must reproduce the complete result
+before replacement. Reports include revision IDs because a retained
+report may describe an older snapshot. A failed or paused pass leaves
+the previous file intact. No scheduled job commits, fetches, edits a
+checkout or promotes a creature part.
+
+Insight rebuilds the approved operations in the pinned installation.
+It reads the public catalog, definition records and cited evidence
+hashes from Git as data. It attempts bindings for authored and adapted
+studies, checks for unpublished drafts and excludes layout-only records.
+An ID with a manual entry is reported separately from replayed evidence.
+A new consumer can reuse a supported output only with matching evidence
+and compatible ports. A new family or changed supplier needs deliberate
+review, a successful Insight grow and a new pinned installation. See
+[Insight](../insight/README.md) for the controls.

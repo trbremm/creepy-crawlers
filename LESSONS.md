@@ -27,7 +27,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L07** Cells schooled alone can compound down a chain (gain above 1 coils a 16-joint body). **Do:** school a part that will be chained as a chain, and test it at the chain length it will run. ([SCHOOLS 15](SCHOOLS.md#15-follow-a-control-told-us-which-skill-and-the-bar-had-to-be-the-chain)) · fires on: `library/follow_school.py` `library/bendsteer.py` `~CHAIN=`
 - **L08** One shelf part per board join adds a tick of lag; a chain at 1 tick per join was too slow for a steering loop. **Do:** count the loop's lag budget and run fast chains in sub-ticks. ([SCHOOLS failures](SCHOOLS.md#failures-that-teach-keep-them-in-mind)) · fires on: `decide/*` `volumes/assemblies/*`
 - **L09** Exact controls isolate missing skills (leak 17.2 vs delay 13.7 food). **Do:** test ideal parts and [indistinguishable faults](log/2026-12-17/2124-turing-school.md) before attributing a failure. ([SCHOOLS 15](SCHOOLS.md#15-follow-a-control-told-us-which-skill-and-the-bar-had-to-be-the-chain)) · fires on: `*school*.py` `library/bendsteer.py`
-- **L10** Before tuning, run `python lookup.py` on the missing operation. [Reuse](log/2026-12-18/0853-insight.md), [cut](log/2026-12-18/0908-insight-growth.md), [rank probes blind](log/2026-12-18/0936-insight-questions.md) and [score opposite turns together](log/2026-12-18/1000-paired-turns.md). · fires on: `escher/probe_check.js` `insight/*` `experiments/*` `toddler/*` `*school*.py`
+- **L10** Before tuning, run `python lookup.py` on the missing operation. [Reuse](log/2026-12-18/0853-insight.md), [cut](log/2026-12-18/0908-insight-growth.md), [rank probes blind](log/2026-12-18/0936-insight-questions.md) and [score opposite turns together](log/2026-12-18/1000-paired-turns.md). [Check evidence before binding][ih323]. · fires on: `escher/probe_check.js` `insight/*` `experiments/*` `toddler/*` `*school*.py` `insight/harvest.py`
 - **L50** A chooser only pays if cases need incompatible actions: per-start best choices gave the third palm lift no more than the best fixed clock (8/12); BOLT's brake forecast matched always braking early (38/46). **Do:** compare the per-case best with the best fixed rule before schooling a selector. ([easing](log/2026-12-13/0951-does-graded-easing-help-with-the-stronger.md)) · fires on: `biped/toddler_*` `volumes/bolt_pascal/*` `~select|chooser|policy`
 
 ## Schools and curricula
@@ -275,3 +275,4 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [h1207]: log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md
 [r1441]: log/2026-12-18/1441-research-bridges.md
 [e323]: log/2026-12-18/1559-eraser-event-gate.md
+[ih323]: log/2026-12-18/1630-insight-homeostasis.md
