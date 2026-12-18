@@ -8,7 +8,7 @@
   "title": "The surviving row",
   "question": "Can a single row of marks tell us which way a missing wing goes?",
   "mechanism": "DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.",
-  "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split. Below the wing, change the first stroke and follow the pen through time.",
+  "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split. Below the wing, change the first stroke and follow the pen through time. In the crossing strands, switch between the smoothest route and timing.",
   "observe": "A symmetric row cannot settle the direction. Larger patterns may need several separate decisions.",
   "prediction": "Distant evidence should change the missing wing even when no ink survives inside the gap.",
   "control": "Hide the surviving pattern. Keep the intact wing, its length and its joints fixed.",
@@ -38,6 +38,18 @@
     "volumes/voice.mjs",
     "escher/wings.js",
     "escher/time.js",
+    "davinci/ink_graph.py",
+    "escher/duet.js",
+    "escher/duet/plate.json",
+    "escher/duet/11-contacts.json",
+    "escher/duet/duet.json",
+    "volumes/artist_pair.mjs",
+    "mendel/artist_pair.py",
+    "pandora/artist_pair.py",
+    "pandora/duet.py",
+    "pandora/duet_plate.py",
+    "pandora/duet_audit.py",
+    "log/2026-12-18/2048-escher-davinci-graph-clocks.md",
     "pandora/escher_time.mjs",
     "pandora/escher_time.py",
     "pandora/escher_strobe.py",
@@ -58,6 +70,11 @@
     "Voice"
   ],
   "claims": [
+    [
+      "Two crossing strands",
+      "62 of 62 timed routes",
+      "The smoothest route got 5. All 124 addressed edits matched a numerical reference. Two wrong crossings can cancel in the check."
+    ],
     [
       "Combining stroke changes",
       "108 of 108 with joint clocks",

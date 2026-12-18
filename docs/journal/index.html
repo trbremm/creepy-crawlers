@@ -107,6 +107,14 @@ A new six-question game asks which room to try again after a prediction fails. M
 and try the same change at the tip joint. A demonstration with supplied movement.</p>
 </article>
 
+<article class="day" id="d2026-12-18-artist-pair">
+<h2>A strand through four crossings</h2>
+<p>DaVinci follows connected ink. Escher compares the times of two marks.
+Together they can change one strand while its neighbour stays still.
+<a href="../argiope/play.escher-wings.html#duet">Swap the edited strand</a>.
+One bad crossing was recoverable in the lab. Two could fool the check.</p>
+</article>
+
 <article class="day" id="d2026-12-18-escher-wings">
 <h2>A wing from a single row</h2>
 <p>A surviving row can tell DaVinci which way a wing faces. A symmetric row
