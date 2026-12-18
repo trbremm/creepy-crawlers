@@ -9,6 +9,7 @@ const channels=[
   ['Accel X',r=>r.acceleration.x,1,'g','#147686'],
   ['Accel Y',r=>r.acceleration.y,1,'g','#147686'],
   ['Accel Z',r=>r.acceleration.z,2,'g','#147686'],
+  ...['x','y','z'].map(k=>['Gyro '+k.toUpperCase(),r=>r.gyroscope?.[k],360,'°/s','#64538b']),
   ['Pitch',r=>r.attitude.pitch,90,'°','#925120'],
   ['Roll',r=>r.attitude.roll,180,'°','#925120'],
   ['Motor',r=>r.motor,255,'','#903925']
@@ -16,7 +17,7 @@ const channels=[
   const strip=document.createElement('div'),canvas=document.createElement('canvas'),out=document.createElement('output');
   strip.className='strip';canvas.setAttribute('aria-label',label);
   strip.append(label,canvas,out);$('channels').append(strip);
-  return {canvas,out,read,range,unit,color};
+  return {strip,canvas,out,read,range,unit,color};
 });
 function surface(canvas){
   const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio;
@@ -51,13 +52,16 @@ function draw(rows){
     }
   });
   const recent=rows.filter(r=>r.t>=last.t-8);
-  for(const {canvas,out,read,unit,color,range} of channels){
+  for(const {strip,canvas,out,read,unit,color,range} of channels){
+    strip.style.display=unit==='°/s'&&!last?.chorus?'none':'';
+    if(strip.style.display==='none')continue;
     const {c,w,h}=surface(canvas);
-    out.textContent=last?read(last).toFixed(unit==='g'||unit==='m/s'?2:0)+' '+unit:'—';
+    out.textContent=last&&Number.isFinite(read(last))?read(last).toFixed(unit==='g'||unit==='m/s'?2:0)+' '+unit:'—';
     c.fillStyle='#baa98f';c.fillRect(0,h/2,w,1);
     c.fillStyle=color;
-    const max=Math.max(range,...recent.map(r=>Math.abs(read(r))));
+    const max=Math.max(range,...recent.map(r=>Math.abs(read(r)??0)));
     for(const r of recent){
+      if(!Number.isFinite(read(r)))continue;
       const x=w-2-(last.t-r.t)*w/8,v=read(r)/max*(h/2-2);
       c.fillRect(x,h/2,Math.max(1,w/105),-v);
     }
@@ -69,9 +73,15 @@ function draw(rows){
     const {gain,axial,valid}=last.impulse;
     $('action').textContent+=' / gain '+gain.toFixed(2)+' / '+(valid?axial.toFixed(2)+' m/s':'gap');
   }
+  if(last?.chorus){
+    const {leaf,visits,complete}=last.chorus;
+    if(!complete)$('action').textContent+=' / incomplete IMU';
+    else if(leaf!==null)$('action').textContent+=' / memory '+leaf+' × '+visits;
+  }
 }
 let busy=false,version='',rows=[],editing=false;
 function lock(){
+  $('brain').disabled=busy||scanning;
 
   $('device').disabled=busy||!$('device').options.length;
   $('start').disabled=scanning||busy||!$('device').value;
@@ -80,6 +90,7 @@ function lock(){
 function render(s){
   if(s.level===undefined){$('status').textContent='Waiting for live server';return;}
   busy=s.busy;
+  $('brain').value=s.brain??'gland';
   const devices=JSON.stringify(s.devices);
   if(version!==devices){
     version=devices;
@@ -95,6 +106,7 @@ function render(s){
 $('start').onclick=()=>send($('device').value);
 $('stop').onclick=()=>send('stop');
 $('device').onchange=()=>{lock();sync();};
+$('brain').onchange=()=>send('brain='+$('brain').value);
 $('level').oninput=()=>{editing=true;$('units').textContent=$('level').value;};
 $('level').onchange=async()=>{await send('level='+$('level').value);editing=false;};
 window.addEventListener('resize',()=>draw(rows));

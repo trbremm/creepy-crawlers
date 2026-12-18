@@ -70,8 +70,9 @@ def scan():
 
 
 class Session:
-    def __init__(self,gland=False):
-        self.gland=gland
+    def __init__(self,gland=False,chorus=False):
+        self.gland=gland or chorus
+        self.chorus=chorus
         self.lock=Lock()
         self.stop=Event()
         self.busy=False
@@ -88,7 +89,8 @@ class Session:
             status=self.status
             if status=='Running' and time.monotonic()-self.updated>2:
                 status='Waiting for telemetry'
-            return dict(busy=self.busy,status=status,mode=self.mode,rows=self.rows[:],level=self.level,
+            brain='chorus' if self.chorus else 'gland' if self.gland else 'original'
+            return dict(busy=self.busy,status=status,mode=self.mode,rows=self.rows[:],level=self.level,brain=brain,
                         file=self.file,devices={k:f'{v.name} / {v.address}' for k,v in self.devices.items()})
 
     def add(self,row):
@@ -111,6 +113,13 @@ class Session:
                 return
             if self.busy:
                 raise ValueError('Another operation is in progress.')
+            if action in ('brain=original','brain=gland','brain=chorus'):
+                self.chorus=action=='brain=chorus'
+                self.gland=action!='brain=original'
+                self.rows=[]
+                self.file=None
+                self.status='Ready' if self.devices else 'Scan for device'
+                return
             if action not in self.devices:
                 raise ValueError('Scan again and select the ball.')
             self.stop.clear()
@@ -129,7 +138,8 @@ class Session:
                     self.status='Connecting'
                     toy=self.devices[action]
                 try:
-                    result=trial.run_selected(toy,self.stop,self.add,lambda:self.level,gland=self.gland)
+                    result=trial.run_selected(toy,self.stop,self.add,lambda:self.level,
+                                              gland=self.gland,chorus=self.chorus)
                 except TimeoutError as exc:
                     if self.stop.is_set():
                         status='Stop unconfirmed / Bluetooth timeout'
@@ -153,9 +163,9 @@ class Session:
 
 
 class Twins:
-    def __init__(self,gland=False):
+    def __init__(self,gland=False,chorus=False):
         self.lock=Lock()
-        self.balls={key:Session(gland) for key in ('yin','yang')}
+        self.balls={key:Session(gland,chorus) for key in ('yin','yang')}
         self.scanning=False
         self.error=''
 
@@ -255,10 +265,10 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200,self.server.session.snapshot())
 
 
-def serve(port=8735,*,gland=False):
+def serve(port=8735,*,gland=False,chorus=False):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     server.host=f'127.0.0.1:{server.server_port}'
-    server.session=Twins(gland)
+    server.session=Twins(gland,chorus)
     server.token=secrets.token_hex(24)
     return server
 
@@ -267,6 +277,8 @@ if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument('--gland',action='store_true',help='Use gland-modulated acceleration on both boards')
-    with serve(gland=parser.parse_args().gland) as server:
+    parser.add_argument('--chorus',action='store_true',help='Use six Chorus ears, curved memory and gland')
+    args=parser.parse_args()
+    with serve(gland=args.gland,chorus=args.chorus) as server:
         print('http://'+server.host+'/',flush=True)
         server.serve_forever()

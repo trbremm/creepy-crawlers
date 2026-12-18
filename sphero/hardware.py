@@ -269,7 +269,8 @@ def run_body(body, args, trace, step, *, observe_sample=None, report=None, finis
             sensors = toy.sensor_control
             sensors.add_sensor_data_listener(receive)
             sensors.set_interval(PERIOD_MS)
-            sensors.enable(*SENSORS)
+            channels=SENSORS+('gyroscope',) if getattr(args,'gyro',False) else SENSORS
+            sensors.enable(*channels)
             opened = time.monotonic()
             deadline = opened + args.seconds
             while time.monotonic() < deadline:

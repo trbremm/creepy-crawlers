@@ -39,10 +39,12 @@ def experience(board,pattern="intermittent"):
 
 
 @contextmanager
-def controller(pattern="intermittent", *, live=False, cancel=None, gland=False):
+def controller(pattern="intermittent", *, live=False, cancel=None, gland=False, chorus=False):
+    gland=gland or chorus
     if gland and not live:
         raise ValueError('The gland requires the live body interface')
-    board=value.grow(value.write('bolt-gland' if gland else 'bolt-live' if live else 'bolt'))
+    body='bolt-chorus' if chorus else 'bolt-gland' if gland else 'bolt-live' if live else 'bolt'
+    board=value.grow(value.write(body))
     with TemporaryDirectory() as d:
         path=Path(d)/'card.json'
         path.write_text(json.dumps(dict(board=board,experience=experience(board,pattern))),encoding='utf8')
@@ -92,27 +94,36 @@ def physical(address):
     return run_selected(matches[0])
 
 
-def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False):
+def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,chorus=False):
     cancelled=stop.is_set if stop else lambda:False
     out=Path(os.environ['LOCALAPPDATA'])/'CreepyCrawlers'/'chronos-trials'
     out.mkdir(parents=True,exist_ok=True)
     from uuid import uuid4
     path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'-'+uuid4().hex[:10]+'.jsonl')
     print('Local recording',path,flush=True)
-    with controller(live=True,cancel=cancelled,gland=gland) as step,path.open('x',encoding='utf8') as trace:
-        hardware.emit(trace,dict(event='session',protocol='gland-1' if gland else 'value-live',seconds=None,budget=None))
+    with controller(live=True,cancel=cancelled,gland=gland,chorus=chorus) as step,path.open('x',encoding='utf8') as trace:
+        protocol='chorus-1' if chorus else 'gland-1' if gland else 'value-live'
+        hardware.emit(trace,dict(event='session',protocol=protocol,seconds=None,budget=None))
         print('Starting BOLT. Ctrl+C to stop.',flush=True)
         try:
-            args=SimpleNamespace(mode='controller',seconds=math.inf,heading_zero=0.,gain=200.,roll_cap=255)
+            args=SimpleNamespace(mode='controller',seconds=math.inf,heading_zero=0.,gain=200.,roll_cap=255,gyro=chorus)
             def senses(row):
                 raw=row['raw']
                 row['sample'].update(accelerometer=raw['accelerometer'],attitude=raw['attitude'])
+                if chorus:
+                    gyro=raw.get('gyroscope')
+                    if isinstance(gyro,dict) and all(type(gyro.get(k)) in (int,float)
+                            and math.isfinite(gyro[k]) for k in 'xyz'):
+                        row['sample']['gyroscope']=gyro
+                    elif 'gyroscope' in raw:
+                        row['raw']=dict(raw,gyroscope=None)
             def port(sample,frame):
                 command=step(sample,frame)
                 command['speed']*=hardware.roll_limit(level)/255
                 if observe:
                     observe(dict(frame=frame,t=sample['t'],position=sample['position'],
                                  acceleration=sample['accelerometer'],attitude=sample['attitude'],
+                                 gyroscope=sample.get('gyroscope'),
                                  velocity=math.hypot(*sample['velocity']),
                                  motor=round(command['speed']*200),**command['mind']))
                 if stop and stop.is_set():

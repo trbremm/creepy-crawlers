@@ -9,7 +9,7 @@ Closing the tab leaves the host running. Reopen the link to reconnect.
 Each locator has its own origin and heading. The paths cannot measure
 distance between the balls.
 
-Motor sets the strength of the next forward pulse from 0 to 255.
+Motor sets the strength of the next pulse from 0 to 255.
 The initial setting is 255. Moving the slider to zero leaves the
 volume running. The volume can listen, wait or reuse a previous
 observation between pulses. Its receptor still waits for quiet before
@@ -29,6 +29,24 @@ boards. The display adds gland gain and a signed, short-memory estimate
 of forward velocity change in m/s. It does not replace the locator.
 The plain launcher retains the original reader. Run
 `python -B -m pandora.chronos_gland` for offline comparisons.
+
+## Chorus experiment
+
+Select Chorus independently on either idle panel, or launch both with
+`.\Chronos-Page.cmd --chorus`. The two bodies have separate learning
+histories. Start creates fresh tissue. Stop ends the session. The
+dashboard does not reload earlier memories. The offline restart test
+restores a full checkpoint, including a movement still awaiting feedback.
+
+Chorus adds three gyro traces, a memory address and the number of earlier
+outcomes at that address. The gyro display assumes degrees per second.
+Confirm units and signs independently on each device. Incomplete IMU
+means the reader lacks a full packet or a continuous sampling interval.
+The motor field can choose forward, left or right. Heading is relative
+to the SDK origin. The locator trail remains an estimate.
+
+Use `python -B -m pandora.chronos_confluence` to run the synthetic
+[paired study](../log/2026-12-18/2147-chronos-confluence.md).
 
 ## BOLT command line
 

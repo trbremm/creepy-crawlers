@@ -1,5 +1,6 @@
 import {develop,school} from './value.mjs';
 import {integrator} from './chronos-integrator.mjs';
+import {motion} from './chorus-motion.mjs';
 
 // A narrow trial of the same memory and inquiry port. A speed observation
 // cannot substitute for motor current or prove where the ball went.
@@ -16,30 +17,37 @@ export function create(board,experience,saved,cut={}){
   const organ=develop(board,school(board.value,experience),saved?.organ);
   if(board.integration&&saved&&!saved.impulse)throw Error('Missing integrator state');
   const impulse=board.integration&&integrator(board.integration,saved?.impulse,cut);
+  if(board.ears&&saved&&!saved.ears)throw Error('Missing Chorus state');
+  const ears=board.ears&&motion(board.ears,board.leaf,saved?.ears,cut);
   const local=structuredClone(saved?.local??{last:null,quiet:0,onset:null,peak:0});
   function step(sample){
     const t=sample.t,speed=Math.hypot(...sample.velocity);
     if(!Number.isFinite(t+speed)||t<0||local.last!==null&&
        (t<=local.last||(g.gap!==null&&t-local.last>g.gap)))throw Error('Missing or stale BOLT telemetry');
-    const feedback=impulse?.step(sample,local.last===null?0:t-local.last);
+    const dt=local.last===null?0:t-local.last;
+    local.quiet=speed<g.rest?local.quiet+1:0;
+    const query=local.onset===null&&t>=g.start&&local.quiet>=g.quiet;
+    const heard=ears?.step(sample,dt,board.integration.gap,query);
+    const feedback=impulse?.step(heard?.input??sample,dt,heard?.turn);
     local.last=t;
     organ.tick();
-    local.quiet=speed<g.rest?local.quiet+1:0;
     let action='settle',answer=null;
     if(local.onset!==null){
       local.peak=Math.max(local.peak,speed);
       if(t-local.onset>=g.listen){
         answer=local.peak>=g.response;
         organ.hear(answer);
+        ears?.hear(answer,sample.position);
         local.onset=null;
         action='observed';
       }else action='listen';
-    }else if(t>=g.start&&local.quiet>=g.quiet){
-      const choice=organ.choose(feedback?.doubt);
+    }else if(query){
+      const choice=organ.choose((feedback?.doubt??0)+(heard?.trace.doubt??0));
       action=choice.action;
       if(action==='ask'&&g.last!==null&&t>g.last)action='wait';
       if(action==='ask'){
         organ.spend();
+        ears?.ask(heard.trace.leaf,sample.position);
         local.onset=t;
         local.peak=0;
         local.quiet=0;
@@ -47,10 +55,10 @@ export function create(board,experience,saved,cut={}){
     }
     const memory=organ.save();
     const moving=local.onset!==null&&t-local.onset<g.width;
-    return {speed:moving?g.speed:0,heading:0,
+    return {speed:moving?g.speed:0,heading:ears?.heading()??0,
       mind:{action,answer,peak:local.peak,left:memory.left,last:memory.last,age:memory.age,
-            ...(feedback?{impulse:feedback}:{})}};
+            ...(feedback?{impulse:feedback}:{}),...(heard?{chorus:heard.trace}:{})}};
   }
   return {step,save:()=>({local:structuredClone(local),organ:organ.save(),
-                          ...(impulse?{impulse:impulse.save()}:{})})};
+                          ...(impulse?{impulse:impulse.save()}:{}),...(ears?{ears:ears.save()}:{})})};
 }

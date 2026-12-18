@@ -4,6 +4,14 @@ from . import inquiry
 
 
 def write(body="fusion"):
+    if body=="bolt-chorus":
+        from . import chorus
+        return dict(write("bolt-gland"),body=body,
+                    ears=dict(cloud=chorus.write(points=128,seed=71,arms=['fixed']),
+                              scales=[1.,1.,1.,360.,360.,360.],delay=4,tau=.85,
+                              floor=.12,plasticity=.48,coupling=.4,slow=.32,
+                              motor=dict(angles=[0.,1.5707963267948966,-1.5707963267948966],
+                                         sites=[0,3,6],offset=25,travel=.10,rate=.6)))
     if body=="bolt-gland":
         from . import aster_glands
         return dict(write("bolt-live"),body=body,
@@ -22,6 +30,11 @@ def grow(card):
     if json.dumps(card,sort_keys=True,allow_nan=False)!=json.dumps(write(card["body"]),sort_keys=True):
         raise ValueError("Invalid question genome")
     board=inquiry.grow(card['parent'])
+    if card['body']=='bolt-chorus':
+        from .chorus_motion import develop
+        board=grow(write("bolt-gland"))
+        board['ears']=develop(card['ears'])
+        return board
     if card['body']=='bolt-gland':
         board=grow(write("bolt-live"))
         xyz=[[x,y,z] for z in (-1,1) for y in (-1,1) for x in (-1,1)]

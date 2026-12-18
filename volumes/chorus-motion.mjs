@@ -1,0 +1,134 @@
+import {upward,route} from '../docs/bolt/recall/curved.js';
+import tree from '../sphero/terrain-router.mjs';
+import {tissue} from './voice.mjs';
+
+// Each axis has its own pair of opposed Chorus fields. Only the frozen
+// anatomy and learned now/delay contacts are shared between the six ears.
+export function motion(g,leaf,saved,cut={}){
+  const n=g.inp.length,zero=()=>Array(n).fill(0);
+  const field=tissue({...leaf,ports:[]});
+  const sites=g.motor.sites.map(i=>leaf.inputs[i]),out=sites.map(i=>i+g.motor.offset);
+  // Matched delay-line comparison only. The live reader has no sample tape.
+  const tape=cut.tape?Array.from({length:6},()=>Array(g.delay).fill(0)):null;
+  const s=saved?structuredClone(saved):{
+    clouds:Array.from({length:12},zero),integral:Array(6).fill(0),slow:Array(6).fill(0),
+    pending:null,heading:0,
+    cells:Array.from({length:16},()=>({last:null,change:0,visits:0,
+      conductance:g.motor.angles.map(()=>1)}))
+  };
+  if(s.clouds.length!==12||s.clouds.some(x=>x.length!==n||!x.every(Number.isFinite))||
+    s.integral.length!==6||!s.integral.every(Number.isFinite)||s.cells.length!==16||
+    s.slow?.length!==6||!s.slow.every(Number.isFinite)||
+    s.cells.some(c=>c.conductance.length!==sites.length||
+      !c.conductance.every(x=>Number.isFinite(x)&&x>=0&&x<=1)))
+    throw Error('Invalid Chorus motion checkpoint');
+  function advance(x,u){
+    const y=zero();
+    for(let i=0;i<n;i++){
+      const row=g.idx[i],w=g.w[i];
+      let z=0;
+      for(let j=0;j<row.length;j++)z+=w[j]*x[row[j]];
+      y[i]=Math.tanh(1.5*z+g.bias[i]+.6*u*g.inp[i]);
+    }
+    return y;
+  }
+  function listen(k,u){
+    const pos=s.clouds[2*k]=advance(s.clouds[2*k],u);
+    const neg=s.clouds[2*k+1]=advance(s.clouds[2*k+1],-u);
+    let now=0,past=0;
+    for(let i=0;i<n;i++){
+      const d=(pos[i]-neg[i])*.5;
+      now+=g.ports[i][0]*d;past+=g.ports[i][1]*d;
+    }
+    return [now,past];
+  }
+  function step(sample,dt,gap,query=true){
+    const a=sample.accelerometer,r=sample.attitude,w=sample.gyroscope;
+    const valid=dt>0&&dt<=gap;
+    const accel=[a?.x,a?.y,a?.z,r?.pitch,r?.roll].every(Number.isFinite);
+    const gyro=[w?.x,w?.y,w?.z].every(Number.isFinite);
+    const p=accel?r.pitch*Math.PI/180:0,b=accel?r.roll*Math.PI/180:0;
+    // Remove the static gravity estimate in sensor coordinates.
+    const gravity=[Math.sin(b)*Math.cos(p),-Math.sin(p),Math.cos(b)*Math.cos(p)];
+    const past=[],now=[];
+    for(let k=0;k<6;k++){
+      const i=k%3,axis='xyz'[i];
+      if(!valid||!(k<3?accel:gyro)){
+        if(tape)tape[k].fill(0);
+        s.clouds[2*k]=zero();s.clouds[2*k+1]=zero();
+        s.slow[k]=s.integral[k]=now[k]=past[k]=0;
+        continue;
+      }
+      const raw=k<3?a[axis]-gravity[i]:w[axis];
+      const u=(k<3?cut.accel:cut.gyro)?0:raw/g.scales[k];
+      const bounded=Math.max(-1,Math.min(1,u));
+      [now[k],past[k]]=cut.direct||tape?[bounded,0]:listen(k,bounded);
+      if(tape){past[k]=tape[k].shift();tape[k].push(bounded);}
+      if(cut.noLag)past[k]=0;
+      s.integral[k]=(cut.noHistory?0:Math.exp(-dt/g.tau)*s.integral[k])+now[k]*dt;
+      // The slower contact integrates the first one's previous activity.
+      // It can remain displaced even when an opposing pulse cancels area.
+      s.slow[k]+=(1-Math.exp(-dt/g.slow))*(s.integral[k]-s.slow[k]);
+    }
+    // Four groups, each with three axis contacts and a delayed axial
+    // contact. Preserve polarity until AFTER the upward tree has read it.
+    const bits=[];
+    for(const offset of [0,3])for(const sign of [1,-1]){
+      for(let k=offset;k<offset+3;k++){
+        const area=s.integral[k]+(cut.single?0:s.slow[k]);
+        bits.push(+(sign*area>.1*g.floor));
+      }
+      bits.push(+(sign*past[offset===0?0:5]>g.floor));
+    }
+    const complete=valid&&accel&&gyro;
+    let leaf;
+    if(complete&&query){
+      const regions=cut.flat?[0,4,8,12].map(i=>+bits.slice(i,i+4).some(Boolean)):
+        upward(bits).slice(1).map(x=>+(x>0));
+      const key=regions.reduce((v,bit,i)=>v+(bit<<i),0);
+      [leaf]=cut.flat?[key]:route(tree,[key],cut.mute);
+    }
+    const cell=s.cells[leaf];
+    const delta=now.map((u,k)=>u*g.scales[k]*dt*(k<3?9.80665:1));
+    return {
+      input:{...sample,accelerometer:accel?Object.fromEntries(
+        gravity.map((v,i)=>['xyz'[i],v+now[i]*g.scales[i]])):null},
+      turn:cut.transport?0:delta[5]*Math.PI/180,
+      trace:{leaf:leaf??null,complete,delta,integral:s.integral.map((v,i)=>
+        v*g.scales[i]*(i<3?9.80665:1)),visits:cell?.visits??0,
+        doubt:cut.read?0:(cell?.change??0)*g.coupling}
+    };
+  }
+  // The chosen contact retains its address until feedback, even if the
+  // body rotates into another sensory region while the roll is in flight.
+  function ask(leaf,position){
+    const address=cut.swap&&leaf!==null?leaf^12:leaf;
+    const weights=cut.read?null:s.cells[address]?.conductance;
+    field.pulse(sites,weights??sites.map(()=>1),out);
+    field.step({});
+    const drive=field.displacement(out);
+    const i=drive.indexOf(Math.max(...drive));
+    s.heading=g.motor.angles[i];
+    s.pending={leaf,i,position:position?.slice()??null};
+  }
+  function hear(answer,position){
+    const pending=s.pending;
+    s.pending=null;
+    if(!pending)return;
+    const cell=s.cells[pending.leaf];
+    if(!cell||cut.write)return;
+    if(position&&pending.position){
+      const progress=Math.hypot(...position.map((x,j)=>x-pending.position[j]));
+      const i=pending.i;
+      if(Number.isFinite(progress)){
+        const target=Math.min(1,progress/g.motor.travel);
+        cell.conductance[i]+=g.motor.rate*(target-cell.conductance[i]);
+      }
+    }
+    if(cell.last!==null)
+      cell.change+=g.plasticity*(Number(cell.last!==answer)-cell.change);
+    cell.last=answer;
+    cell.visits++;
+  }
+  return {step,hear,ask,heading:()=>s.heading,save:()=>structuredClone(s)};
+}

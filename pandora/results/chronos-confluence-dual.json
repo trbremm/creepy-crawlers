@@ -1,0 +1,270 @@
+{
+  "totals": {
+    "practice0": {
+      "passed": 0,
+      "n": 24,
+      "travel": 0
+    },
+    "practice1": {
+      "passed": 12,
+      "n": 24,
+      "travel": 0.127
+    },
+    "practice2": {
+      "passed": 24,
+      "n": 24,
+      "travel": 0.2541
+    },
+    "practice3": {
+      "passed": 24,
+      "n": 24,
+      "travel": 0.2541
+    },
+    "intact": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "flat": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "mute": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "accelCut": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "gyroCut": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "direct": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "noLag": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "noHistory": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "noRead": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "swap": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "noGland": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "transplant": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "newTiming": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "longerDelay": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "echo": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "echoDirect": {
+      "passed": 24,
+      "n": 48,
+      "travel": 0.127
+    },
+    "echoTape": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "echoNoLag": {
+      "passed": 24,
+      "n": 48,
+      "travel": 0.127
+    },
+    "echoNoHistory": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "echoLag3": {
+      "passed": 24,
+      "n": 48,
+      "travel": 0.127
+    },
+    "tapeLag3": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "singleLag3": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "slowDirectLag3": {
+      "passed": 24,
+      "n": 48,
+      "travel": 0.127
+    },
+    "echoLag5": {
+      "passed": 24,
+      "n": 48,
+      "travel": 0.127
+    },
+    "tapeLag5": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "singleLag5": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "slowDirectLag5": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "singleEcho": {
+      "passed": 48,
+      "n": 48,
+      "travel": 0.2541
+    },
+    "singleDirectEcho": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    },
+    "singleNoLagEcho": {
+      "passed": 0,
+      "n": 48,
+      "travel": 0
+    }
+  },
+  "examples": [
+    [
+      -1,
+      0,
+      10,
+      0,
+      false
+    ],
+    [
+      -1,
+      1,
+      10,
+      1,
+      false
+    ],
+    [
+      -1,
+      2,
+      10,
+      -1,
+      true
+    ],
+    [
+      -1,
+      3,
+      10,
+      -1,
+      true
+    ],
+    [
+      1,
+      0,
+      10,
+      0,
+      false
+    ],
+    [
+      1,
+      1,
+      10,
+      1,
+      true
+    ],
+    [
+      1,
+      2,
+      10,
+      1,
+      true
+    ],
+    [
+      1,
+      3,
+      10,
+      1,
+      true
+    ]
+  ],
+  "streams": [
+    {
+      "world": -1,
+      "intact": {
+        "asks": 22,
+        "correct": 20,
+        "path": 5.1
+      },
+      "direct": {
+        "asks": 22,
+        "correct": 21,
+        "path": 5.227
+      },
+      "cold": {
+        "asks": 25,
+        "correct": 19,
+        "path": 4.845
+      }
+    },
+    {
+      "world": 1,
+      "intact": {
+        "asks": 21,
+        "correct": 20,
+        "path": 5.1
+      },
+      "direct": {
+        "asks": 21,
+        "correct": 20,
+        "path": 5.1
+      },
+      "cold": {
+        "asks": 24,
+        "correct": 18,
+        "path": 4.59
+      }
+    }
+  ]
+}

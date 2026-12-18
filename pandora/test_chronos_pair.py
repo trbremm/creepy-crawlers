@@ -18,7 +18,7 @@ def pair():
         def listen(callback,f=f):
             def feed():
                 while 'closed' not in f.calls:
-                    callback(raw(0,0))
+                    callback(dict(raw(0,0),gyroscope=dict(x=0,y=0,z=45)))
                     time.sleep(.1)
             Thread(target=feed,daemon=True).start()
         sensor.add_sensor_data_listener=listen
@@ -27,6 +27,15 @@ def pair():
 
 
 class Both(unittest.TestCase):
+    def test_select_independently(self):
+        hub=c.Twins(gland=True)
+        hub.start('yang:brain=chorus')
+        s=hub.snapshot()
+        self.assertEqual((s['yin']['brain'],s['yang']['brain']),('gland','chorus'))
+        self.assertFalse(s['yin']['busy'] or s['yang']['busy'])
+        hub.start('yang:brain=original')
+        self.assertEqual(hub.snapshot()['yang']['brain'],'original')
+
     def test_stalled_stream(self):
         s=c.Session()
         s.add({'frame':1})
@@ -67,8 +76,11 @@ class Both(unittest.TestCase):
     def test_gland_pair(self):
         self.check_pair(True)
 
-    def check_pair(self,gland):
-        hub=c.Twins(gland)
+    def test_chorus_pair(self):
+        self.check_pair(True,True)
+
+    def check_pair(self,gland,chorus=False):
+        hub=c.Twins(gland,chorus)
         toys=pair()
         def wait(predicate):
             for _ in range(900):
@@ -90,6 +102,10 @@ class Both(unittest.TestCase):
                 wait(lambda:all(any(r['motor'] for r in s.rows) for s in (a,b)))
                 for s in (a,b):
                     self.assertEqual('impulse' in s.rows[-1],gland)
+                    self.assertEqual('chorus' in s.rows[-1],chorus)
+                    if chorus:
+                        self.assertTrue(s.rows[-1]['chorus']['complete'])
+                        self.assertEqual(s.rows[-1]['gyroscope']['z'],45)
                 self.assertEqual([max(r['motor'] for r in s.rows) for s in (a,b)],[255,139])
                 hub.start('yin:stop')
                 wait(lambda:not a.busy)
@@ -102,5 +118,6 @@ class Both(unittest.TestCase):
             self.assertNotEqual(a.file,b.file)
             for key,level in [('yin',255),('yang',139)]:
                 calls=toys[key][0].calls
+                self.assertEqual(any('gyroscope' in c for c in calls),chorus)
                 self.assertIn(('roll',0,level),calls)
                 self.assertEqual(calls[-2][0],'stop')
