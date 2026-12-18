@@ -88,6 +88,7 @@ def payload(root, g):
             data["duet"]=dict(board=artist_pair.grow(artist_pair.write(11)),
                               saved=load(root/"escher/duet/11-contacts.json"),
                               art=load(root/"escher/duet/plate.json"))
+            data["regions"]=load(root/"escher/butterfly/regions.json")
             data["butterfly"]=load(root/"escher/butterfly/plate.json")
             data["rank"]=load(root/"escher/time/11-rank.json")
             data["branches"] = [c["frame"] for c in load(root/"escher/wings/mixed.json")]

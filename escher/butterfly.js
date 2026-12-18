@@ -1,20 +1,20 @@
 // The studio owns the identical mounts, paper, wing wash and body.
 // Each active recipe is evaluated by the same frozen Voice pupil as the duet.
 window.addEventListener("DOMContentLoaded",()=>{
-  const {butterfly:plate,duet:{board,saved}}=JSON.parse(document.getElementById("trial-data").textContent).data;
+  const {butterfly:plate,regions,duet:{board,saved}}=JSON.parse(document.getElementById("trial-data").textContent).data;
   const panel=document.createElement("section");
   panel.className="cc-stage";panel.id="butterfly";
   panel.innerHTML=`<h2>One wing, three controls</h2>
     <p>DaVinci traces the Comet pixels. Escher edits only the right wing.
     Contour controls fine bends, material controls mean pen pressure and texture
-    controls fine pressure variation. Both wings start with the same supplied nib pattern.</p>
+    controls fine pressure variation. Both wings start with the same supplied nib pattern. Try Bold above and Bold below to swap the two regional recipes. The root stays unchanged.</p>
     <p><label>Right wing <select id="butterflyMode"></select></label></p>
     <canvas id="cometPlate" width="1280" height="960" style="width:100%;height:auto"
     aria-label="Mirrored Comet wings with a fixed reference on the left"></canvas>
     <p id="cometStats" aria-live="polite"></p>`;
   document.querySelector("main").append(panel);
   const menu=panel.querySelector("select"),canvas=panel.querySelector("canvas");
-  const names={base:"Original",contour:"Contour × 0",jagged:"Contour × 2",material:"Material × 1.55",
+  const names={split:"Bold above",swap:"Bold below",upper:"Upper only",lower:"Lower only",base:"Original",contour:"Contour × 0",jagged:"Contour × 2",material:"Material × 1.55",
     light:"Material × 0.55",texture:"Texture × 0",grain:"Texture × 1.6"};
   for(const [key,name] of Object.entries(names))menu.add(new Option(name,key));
   function perform(mode){
@@ -87,8 +87,25 @@ window.addEventListener("DOMContentLoaded",()=>{
     dot(0,232,26,"#3c2b21");dot(-9,224,5,"#e3bf74");dot(8,224,5,"#e3bf74");
     g.restore();
   }
+  function regional(mode){
+    const ink=structuredClone(base);
+    regions.modes[mode].forEach((key,i)=>{
+      if(key==="base")return;
+      const part=regions.parts[i===0?"upper":"lower"],p=part.recipes[key];
+      for(const index of part.jobs){
+        const job=plate.jobs[index];
+        const recipe={...p,route:job.recipe.route};
+        const output=run({board,saved,cut:{power:true},painting:{recipe,channels:job.channels}});
+        job.vertices.forEach((v,j)=>{ink.xy[v][job.axis]=plate.xy[v][job.axis]+output[j][0]-job.channels[j][0];});
+      }
+      const channels=part.samples.map(j=>plate.jobs.at(-1).channels[j]);
+      const output=run({board,saved,cut:{power:true},painting:{recipe:p,channels}});
+      part.samples.forEach((v,j)=>{ink.pressure[v]=output[j][1];});
+    });
+    return ink;
+  }
   function show(){
-    const ink=menu.value==="base"?base:perform(menu.value);
+    const ink=regions.modes[menu.value]?regional(menu.value):menu.value==="base"?base:perform(menu.value);
     canvas.dataset.measurement=JSON.stringify(ink);
     g.lineCap="round";g.lineJoin="round";
     const bg=g.createLinearGradient(0,0,0,960);
@@ -109,5 +126,5 @@ window.addEventListener("DOMContentLoaded",()=>{
     const avg=ink.pressure.reduce((a,b)=>a+b)/ink.pressure.length;
     panel.querySelector("#cometStats").textContent=changed+" points moved · 40 fixed anchors · mean pressure "+avg.toFixed(2);
   }
-  menu.onchange=show;menu.value="contour";show();
+  menu.onchange=show;menu.value="split";show();
 });

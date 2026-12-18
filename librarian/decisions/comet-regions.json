@@ -1,0 +1,28 @@
+{
+  "kind": "extend",
+  "target": "log/2026-12-18/2130-butterfly-rendering-genome.md",
+  "because": "Let the upper and lower areas carry different rendering gains.",
+  "check": "Swap recipes, preserve the left half and verify disjoint changes.",
+  "paths": [
+    "argiope/bench.py",
+    "argiope/instruments/site-journal.tpl",
+    "davinci/wing_regions.py",
+    "debt/pool/2026-12-18-comet-regional-rendering-gains-compose-on.md",
+    "docs/argiope/catalog.json",
+    "docs/argiope/escher-wings.html",
+    "docs/argiope/play.escher-wings.html",
+    "docs/journal/index.html",
+    "escher/butterfly.js",
+    "escher/butterfly/README.md",
+    "escher/butterfly/lower.png",
+    "escher/butterfly/region-reference.json",
+    "escher/butterfly/regions.json",
+    "escher/butterfly/split.png",
+    "escher/butterfly/swap.png",
+    "escher/butterfly/upper.png",
+    "experiments/escher-wings.json",
+    "log/2026-12-18/2142-comet-regional-swap.md",
+    "pandora/check_wing_genome.py",
+    "pandora/wing_regions.py"
+  ]
+}

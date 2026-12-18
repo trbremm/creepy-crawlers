@@ -111,7 +111,7 @@ and try the same change at the tip joint. A demonstration with supplied movement
 <h2>One wing, three controls</h2>
 <p>DaVinci traces a graph from Comet. Escher changes fine bends, average ink pressure or its texture.
 <a href="../argiope/play.escher-wings.html#butterfly">Compare the wings</a>.
-The left side stays fixed. Both begin with the same supplied pressure pattern.</p>
+The left side stays fixed. Both begin with the same supplied pressure pattern. Switch Bold above to Bold below to exchange the two regional recipes.</p>
 </article>
 
 <article class="day" id="d2026-12-18-artist-pair">

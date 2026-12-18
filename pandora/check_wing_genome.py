@@ -18,6 +18,7 @@ def check(browser,width):
     assert not errors,errors
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     ref=json.loads((HOME/"reference.json").read_bytes())
+    ref.update(json.loads((HOME/"region-reference.json").read_bytes()))
     canvas=page.locator("#cometPlate")
     images={}
     for name in ref:
@@ -28,7 +29,7 @@ def check(browser,width):
         images[name]=canvas.evaluate("c=>c.toDataURL()")
         if width==1240:
             (HOME/f"{name}.png").write_bytes(base64.b64decode(images[name].split(",")[1]))
-    assert len(set(images.values()))==7
+    assert len(set(images.values()))==len(ref)
     page.select_option("#butterflyMode",value="contour")
     assert canvas.evaluate("c=>c.toDataURL()")==images["contour"] and not errors
     if width==1240:

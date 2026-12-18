@@ -37,6 +37,22 @@ and anchors. The browser uses seed 11, checks the entire left half and
 compares its numeric arrays to [reference.json](reference.json). The
 gallery uses identical crops of the right wing. No retraining.
 
+## Swap the regional settings
+
+[Bold above](split.png) and [Bold below](swap.png) exchange the same two
+recipes. Compare [upper alone](upper.png) and [lower alone](lower.png).
+DaVinci assigns each whole graph run to the landmark with the smallest
+total edge distance. Upper (15,0), lower (6,18) and root (0,9) are supplied
+grid positions. This is a geometric partition. The root keeps the original
+156 pressure samples. The other regions have 212 and 224 samples.
+
+In contour, material, texture order, bold uses (0,1.65,0) and fine uses
+(1.85,0.7,1.35). Pressure is decomposed independently within each region.
+The four regional settings use the frozen seed 11 browser pupil. Compare
+against the NumPy reference and test that single changes compose.
+Regenerate the regional inputs with
+`python -m pandora.wing_regions escher/butterfly` before rebuilding the site.
+
 ## Offline replay
 
 Use the repository root with Python, NumPy and Node. For browser replay
