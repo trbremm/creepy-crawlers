@@ -1,5 +1,11 @@
 # Oppenheimer • memory between Codex threads
 
+## Project priority · Relative timing in learned connections
+
+Start with the [research brief for lab #362](../log/2026-12-18/2234-relative-time.md) and [original probe-timing handoff](memory/probe-timing-f8c02cd8798f-2208-einstein-probe.json). Check whether changing the delay of the body and its internal motor copy together preserves the learned timing. Keep a helpful correction and reaching the goal as separate outcomes.
+
+## Using the memory
+
 From the repository root, try the same evidence with a different question.
 
 ~~~powershell

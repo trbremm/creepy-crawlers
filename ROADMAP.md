@@ -2,6 +2,14 @@
 
 The [foundational principles](PRINCIPLES.md) describe what should survive changes in architecture, research direction and experimental results.
 
+## Project priority · Learn when an action matters
+
+Can a connection learn which earlier movement produced a sensation? Start with [relative timing, lab #362](log/2026-12-18/2234-relative-time.md). In two simulated bodies, a single tick of delay in the internal copy of a motor command often reversed the correction. With a separate timing choice for each motor, 334 of 336 corrections helped. Only 258 ended in the requested direction.
+
+First reproduce the [motor experiment](log/2026-12-18/2208-einstein-probe.md) independently. Then vary the time a body takes to respond separately from the time its internal copy takes to arrive. Before adopting this mechanism elsewhere, test a slower body and report failures alongside successes.
+
+## Other active research
+
 2026-12-17 · [Reading a stored distinction](log/2026-12-17/1956-receiver-audit.md). Check the first consumer of a card before changing the encoding. Test a food-only reader with hunter-only input. Compare a moving creature to a passive one on the same slopes.
 
 2026-12-17 · [River receivers](log/2026-12-17/1430-river-receivers.md). Keep strict passage for continuous site timing. Score the exact replies and their use separately before changing the wiring. In Kraken compare late travel and a matched constant dose before crediting reward timing.

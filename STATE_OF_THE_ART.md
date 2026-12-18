@@ -1,5 +1,13 @@
 # Starting research in Creepy Crawlers
 
+## First research question · What tells a connection when to listen?
+
+[Project priority #362](log/2026-12-18/2234-relative-time.md) follows the [two-body timing experiment](log/2026-12-18/2208-einstein-probe.md). The tissue recovered all 48 relative timing offsets in six runs. We supplied the short memory, timing choices and the path back to the motors. The swimmer still missed many movement goals. This is a lead awaiting independent verification.
+
+Start with the [comparison figure](docs/kraken/probe.svg) and [replay checks](kraken/check_probe.py). The next test separates delay in the body from delay in the internal copy.
+
+## Other research leads
+
 **[Chomsky drives a parser](log/2026-12-17/1102-chomsky.md)** (17 December, lead). After exhaustive local training three offline pupils reproduced 384 syntax trees and 384 error locations. A fresh pupil can practice another small SLR grammar. The stack and compiler semantics are supplied. [Try a grammar conflict or find a counterexample](chomsky/README.md).
 
 **[Mendel tries a reversible change](log/2026-12-17/1023-mendel-spare.md)** (17 December, lead). A matching spare let Mendel resolve hidden mirror cases, reaching 572/576 versus 528 without it. Identical extra practice reduced this to 564, while slower updates to the decision to test gave 574. An oppositely mounted spare misled the pupil. Check what the copy preserves.
