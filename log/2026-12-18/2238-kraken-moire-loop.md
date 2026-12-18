@@ -234,3 +234,8 @@ unknown, different baseline gate. No independent task rows for Cajal,
 Chomsky, Einstein, Mozart, Mendel, Turing, Gauss, Darwin, BrownianMotion,
 Toddler or Thiago. The research pass covers the tests, with negative
 outcomes retained. Automate assignment of the paired replay next.
+
+After the run the Council app confirmed all nine dispatches. Tests
+above rely only on the two local reviews. The initial film link was
+hidden in the route panel during offline review. Move it to the
+introduction so playback works independently of the simulator.

@@ -18,7 +18,7 @@
 <main class="cc-wide">
 <p class="cc-kicker">@@AG:fields:p@@</p>
 <h1 class="cc-title">@@AG:fields:h1@@</h1>
-<p class="cc-lede">@@AG:fields:p-2@@ <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
+<p class="cc-lede">@@AG:fields:p-2@@ <a href="../tentacle/">Ink tentacles</a> now share one moving body. <a href="fringe.mp4">Watch the free swim</a>. <a href="../argiope/kraken-moire.html">Test the listening arms</a>.</p>
 <div class="cc-toy">
 <div class="cc-stage"><canvas id="stage" width="900" height="740" aria-label="Eight jointed tentacles on a floating mantle. Drag an arm to pull it."></canvas></div>
 <div class="cc-side" id="play">
@@ -45,7 +45,7 @@
 <p id="routeStage"></p>
 <canvas id="pulseLine" width="600" height="130" style="width:100%" aria-label="Test pulse times and transmission through the upper and lower routes"></canvas>
 <p id="routeFirst"></p>
-<p>@@AG:fields:p-5@@ <a href="../journal/index.html#kraken-routes">See the timing tests</a>. <a href="../argiope/kraken-spread.html">Challenge the gap shortcut</a>. <a href="../argiope/kraken-earned.html">Price another clue</a>. <a href="fringe.mp4">Watch the free swim</a>. <a href="../argiope/kraken-moire.html">Test the listening arms</a>.</p>
+<p>@@AG:fields:p-5@@ <a href="../journal/index.html#kraken-routes">See the timing tests</a>. <a href="../argiope/kraken-spread.html">Challenge the gap shortcut</a>. <a href="../argiope/kraken-earned.html">Price another clue</a>.</p>
 </div>
 <div id="materialPanel" hidden>
 <label>@@AG:fields:label-7@@ <select id="substance" class="cc-btn"><option value="full">@@AG:fields:option-15@@</option><option value="elastic">@@AG:fields:option-16@@</option><option value="rigid">@@AG:fields:option-17@@</option></select></label>

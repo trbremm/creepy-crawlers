@@ -1,0 +1,14 @@
+{
+  "kind": "extend",
+  "target": "site-kraken",
+  "because": "Keep the recorded swim available before the live simulation initializes.",
+  "check": "Open the free swim from the introduction with the browser offline.",
+  "paths": [
+    "argiope/instruments/site-kraken.tpl",
+    "docs/argiope/catalog.json",
+    "docs/argiope/kraken-moire.html",
+    "docs/argiope/site-kraken.html",
+    "docs/kraken/index.html",
+    "log/2026-12-18/2238-kraken-moire-loop.md"
+  ]
+}
