@@ -69,6 +69,9 @@ def study(rows, seed, width, freeze=False, mask=False, rounds=24, stable=False, 
 
 def read(model, prompts, cut=None):
     probes = [pixels(t,model['grid'],model['width']) for t in prompts]
+    if 'clauses' in model:
+        from .escher_clauses import interpret
+        return interpret(model, prompts, cut)[0]
     if 'binding' in model:
         from .escher_binding import transmit
         probes, _ = transmit(model, prompts)

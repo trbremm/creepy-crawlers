@@ -64,6 +64,38 @@ export function develop(board,saved) {
       memory.lessons++;
       return d.action;
     },
+    // Each frame carries a displaced state and a token address. Motors
+    // choose changes, pushes and returns. There are no word IDs here.
+    clauses(input,cut={}) {
+      const frame=(state,at)=>({held:encode(state,cut),at});
+      const stack=[frame(0,-1)], links=[], steps=[];
+      const finish=ok=>({ok,links,steps});
+      if(input.length>256) return finish(false);
+      for(let pos=0;pos<input.length;pos++) {
+        const f=stack.at(-1), token=input[pos];
+        const action=decide(f.held,token,cut).action;
+        steps.push([Math.round(f.held/gain)-1,token,action,stack.length-1]);
+        if(action===0) return finish(false);
+        if(action<=12) f.held=encode(action,cut);
+        else if(action===13 || action===14) {
+          if(stack.length>=32 || (cut.flat && stack.length>1)) return finish(false);
+          stack.push(action===13 ? frame(5,pos) : frame(8,-1));
+        } else if(action===15 || action===16) {
+          if(stack.length<2) return finish(false);
+          f.at=pos;
+          f.held=encode(10,cut);
+          const p=stack.at(-2);
+          if(action===16 && p.at>=0) [p.at,f.at]=[f.at,p.at];
+        } else {
+          if(stack.length<2 || f.at<0) return finish(false);
+          links.push([f.at,pos,action===17]);
+          stack.pop();
+          if(action===17) stack.at(-1).held=encode(13,cut);
+          if(cut.overwrite && stack.length>1) stack.at(-1).at=f.at;
+        }
+      }
+      return finish(stack.length===1 && Math.round(stack[0].held/gain)-1===13);
+    },
     parse(input,tool,cut={}) {
       const stack=[{held:encode(0,cut)}], steps=[];
       let pos=0, peak=1;
