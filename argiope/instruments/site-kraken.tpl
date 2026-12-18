@@ -45,7 +45,7 @@
 <p id="routeStage"></p>
 <canvas id="pulseLine" width="600" height="130" style="width:100%" aria-label="Test pulse times and transmission through the upper and lower routes"></canvas>
 <p id="routeFirst"></p>
-<p>@@AG:fields:p-5@@ <a href="../journal/index.html#kraken-routes">See the timing tests</a>. <a href="../argiope/kraken-spread.html">Challenge the gap shortcut</a>. <a href="../argiope/kraken-earned.html">Price another clue</a>.</p>
+<p>@@AG:fields:p-5@@ <a href="../journal/index.html#kraken-routes">See the timing tests</a>. <a href="../argiope/kraken-spread.html">Challenge the gap shortcut</a>. <a href="../argiope/kraken-earned.html">Price another clue</a>. <a href="fringe.mp4">Watch the free swim</a>. <a href="../argiope/kraken-moire.html">Test the listening arms</a>.</p>
 </div>
 <div id="materialPanel" hidden>
 <label>@@AG:fields:label-7@@ <select id="substance" class="cc-btn"><option value="full">@@AG:fields:option-15@@</option><option value="elastic">@@AG:fields:option-16@@</option><option value="rigid">@@AG:fields:option-17@@</option></select></label>

@@ -2996,7 +2996,8 @@
         "related": [
           "kraken-spread",
           "genesis-address",
-          "site-kraken"
+          "site-kraken",
+          "kraken-moire"
         ],
         "sources": [
           "log/2026-12-18/2202-kraken-earned-look.md",
@@ -3046,6 +3047,16 @@
           ],
           "question": "Does another pressure sample change the reach?",
           "check": "Compare equal durations and opposite pressure returns at one price."
+        },
+        {
+          "id": "kraken-listening-arms",
+          "members": [
+            "kraken-moire",
+            "kraken-earned",
+            "site-kraken"
+          ],
+          "question": "Which listening pattern changes the reach?",
+          "check": "Move identical purchases between trials and follow every first contact for 25 ticks."
         }
       ],
       "sha256": {
@@ -3091,6 +3102,138 @@
         "layout": "DaVinci",
         "pen": "Escher",
         "sha256": "49483d08896a2554be5f83f989f24d6755b702002e56514bfec64b007238e3c0"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Kraken",
+          "Mendel",
+          "Pandora",
+          "Cajal"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "kraken-moire",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "graphics": {
+          "subject": "waves",
+          "relation": "connect",
+          "partner": "cell",
+          "alt": "Two waves reach a growing contact."
+        },
+        "title": "What does a listening arm grow?",
+        "question": "Can listening change a rhythm that guides the next question?",
+        "mechanism": "Two waves overlap in a field of cells. Opening a sensor lets a returning wave mix with that pattern again. A contact that predicts a payoff can influence which sensors open next.",
+        "prediction": "Change which bands tell the truth and the swimmer should learn a different listening pattern. Break the returning phase and that skill should weaken.",
+        "control": "Scramble the returning wave. Move the same purchases to other trials. Disconnect the new contacts. Then replay the same muscle signals out of step.",
+        "procedure": "Practice in three pressure worlds and test new phases. Count held reaches and measure motion in a tank without food or a jet. Keep watching late contacts for a full 25 ticks.",
+        "limits": "Three simulated bodies. The mixing rule, four sensors and possible orders were supplied. At the original deadline the learned contacts scored 16 holds against 24 when cut. Shifted commands can also swim.",
+        "parts": [
+          "Kraken",
+          "Mendel",
+          "Pandora",
+          "Cajal"
+        ],
+        "related": [
+          "kraken-earned",
+          "kraken-spread",
+          "site-kraken"
+        ],
+        "sources": [
+          "log/2026-12-18/2238-kraken-moire-loop.md",
+          "kraken/results/moire-v1/learning.json",
+          "kraken/moire.mjs",
+          "kraken/moire_live.mjs",
+          "kraken/moire_check.mjs",
+          "volumes/kraken_fringe.mjs",
+          "pandora/kraken_moire.py"
+        ],
+        "source_revision": "fed5e24157cd614423219d016e089a0a6a076ab7",
+        "claims": [
+          [
+            "Direction",
+            "1413 of 1536",
+            "Reallocating the same purchases gave 1025 in the fourth-order world."
+          ],
+          [
+            "Full holds",
+            "48 of 48",
+            "Allowing each contact to finish gave 39 with moved purchases and 24 with the new contacts cut."
+          ],
+          [
+            "Free swim",
+            "64 changes",
+            "The first swimmer changed its listening pattern 64 times in the sampled frames over 18 seconds."
+          ]
+        ],
+        "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
+        "try": "Shift the first swimmer's commands by half the run. Does it travel farther than the animal choosing in real time?"
+      },
+      "play": "argiope/play.kraken-moire.html",
+      "lab": "argiope/kraken-moire.html",
+      "comparisons": [
+        {
+          "id": "kraken-listening-arms",
+          "members": [
+            "kraken-moire",
+            "kraken-earned",
+            "site-kraken"
+          ],
+          "question": "Which listening pattern changes the reach?",
+          "check": "Move identical purchases between trials and follow every first contact for 25 ticks."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/2238-kraken-moire-loop.md": "862c5a269af1d351ef8c6ebd93e83927f5925ae66ada35f05c3f63a70f4c4bcd",
+        "kraken/results/moire-v1/learning.json": "66cbed12fb76c3256a9da291899dd970508d6b3410c56fb3b07f6aece14533fc",
+        "kraken/moire.mjs": "993500911ef1029447eb16315e01543cc0b25d775671d67be1a1bee0f39aa0e7",
+        "kraken/moire_live.mjs": "c16445f48737f791a934cd96ef683bde5b7dcc2acee770ed3b2a8691a6403cb7",
+        "kraken/moire_check.mjs": "4ce64d9f65fc3fe453d12800444e21d737bf5007d71abdf7e5a1fec251d8b504",
+        "volumes/kraken_fringe.mjs": "41d993472afe6a9874fb45fe0f35256e05c1067e345e2b606931d35d0f17a9e8",
+        "pandora/kraken_moire.py": "65ca14fe96f619dec6dcc8933a11314db41e3e53a02e90144b6802043deb59b2",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/kraken-moire.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "7958fa19c5435c6d14f3af9113f60f82bf56aa884d06ab7dc01836512b2f33f0"
       },
       "insight": {
         "status": "unmapped",
@@ -4100,7 +4243,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "40fb1e9f6e0718449a7ec840816af95edfe4b4be127adf65135fb3b48bff2363",
+        "argiope/research-body.json": "f6eeb5ee11276d8ab8b016a097bb739c5757b7a1e544d25a45a0a49730c18133",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -7116,7 +7259,7 @@
         },
         "title": "The kraken",
         "question": "What happens when all eight tentacles share a moving body?",
-        "mechanism": "Move one pulse to change a reach. Challenge a timing shortcut and price another clue.",
+        "mechanism": "Move one pulse to change a reach. Watch four listening apertures move eight arms.",
         "parts": [
           "Motion",
           "Creatures"
@@ -7155,7 +7298,8 @@
           "site-kraken-phase",
           "site-kraken-lab",
           "kraken-spread",
-          "kraken-earned"
+          "kraken-earned",
+          "kraken-moire"
         ]
       },
       "play": "kraken/index.html",
@@ -7204,14 +7348,24 @@
           ],
           "question": "Does another pressure sample change the reach?",
           "check": "Compare equal durations and opposite pressure returns at one price."
+        },
+        {
+          "id": "kraken-listening-arms",
+          "members": [
+            "kraken-moire",
+            "kraken-earned",
+            "site-kraken"
+          ],
+          "question": "Which listening pattern changes the reach?",
+          "check": "Move identical purchases between trials and follow every first contact for 25 ticks."
         }
       ],
       "sha256": {
-        "experiments/site/site-kraken.json": "a1c8250034e431b96bcd7f90af149d04db7c729ae4250a745ea3bbe3cb47a59a",
+        "experiments/site/site-kraken.json": "578d61cdd5685057ade4d7c0306bbc1b783d85b4a0481d016a8b57e6958cfd2f",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "0ad2aaa1d0e6b5025e88619231769c17df187fec1a00fff9842a2b3d657fd88b",
+        "template": "a1979121578b95120e766d1a6fc470e4b2b464c1fb491a8147544b231a2b7dd0",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -21415,7 +21569,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "The kraken",
-          "blurb": "Move one pulse to change a reach. Challenge a timing shortcut and price another clue.",
+          "blurb": "Move one pulse to change a reach. Watch four listening apertures move eight arms.",
           "card": "style/cards/kraken.svg",
           "question": "What happens when all eight tentacles share a moving body?",
           "lab": "argiope/site-kraken.html"
@@ -21438,10 +21592,10 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
         "kraken/play.js": "cc7e58c5bfb070340de1e90738d69e390a551d301c64eb8504a2198d92883de3"
       },
-      "genome_sha256": "a1c8250034e431b96bcd7f90af149d04db7c729ae4250a745ea3bbe3cb47a59a",
-      "instrument_sha256": "0ad2aaa1d0e6b5025e88619231769c17df187fec1a00fff9842a2b3d657fd88b",
+      "genome_sha256": "578d61cdd5685057ade4d7c0306bbc1b783d85b4a0481d016a8b57e6958cfd2f",
+      "instrument_sha256": "a1979121578b95120e766d1a6fc470e4b2b464c1fb491a8147544b231a2b7dd0",
       "study": "site-kraken",
-      "output_sha256": "9f016447cbf3f8a33aebb18246bb5360fa906336046c17f3a6e9f10203823099"
+      "output_sha256": "1d03af95d2b9361780f4ceb7fa78311718d87f0d1c7119b0a5984935846a6fcd"
     },
     {
       "id": "site-bodygen",
@@ -24579,8 +24733,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "6a7c964e4103944e8645887814c0ecdda41d8eed78f680c387eb421e4fa15009",
-      "instrument_sha256": "7f1c5f30a7d934f22afe31976b9506b3453df2ea6d06c5971866bec60cfd4447",
-      "output_sha256": "98553c3001aa2f2e555511587286c433693484fc43a1a89b8bc75d9fd9c334e0"
+      "instrument_sha256": "0d797fbf9170685582197f825ee9eb950d80b68568981f4fce64e399c1cc92d8",
+      "output_sha256": "0205d6f4459318dcc6a6230c40c35af8c0d61bd0590492fd372df72a4d5846e7"
     },
     {
       "id": "site-choosing",
@@ -26376,7 +26530,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "902ea249dbfda62b90a01b9974b393df3f53506285fe3597d13761d004ab6217"
+      "output_sha256": "b24656b8efa6b6dbe3f7ac8370ac00204dfc749590fac53d4dc83ca39e71fbdb"
     },
     {
       "id": "site-material-local-arms",

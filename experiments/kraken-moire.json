@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "kraken-moire",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "graphics": {
+    "subject": "waves",
+    "relation": "connect",
+    "partner": "cell",
+    "alt": "Two waves reach a growing contact."
+  },
+  "title": "What does a listening arm grow?",
+  "question": "Can listening change a rhythm that guides the next question?",
+  "mechanism": "Two waves overlap in a field of cells. Opening a sensor lets a returning wave mix with that pattern again. A contact that predicts a payoff can influence which sensors open next.",
+  "prediction": "Change which bands tell the truth and the swimmer should learn a different listening pattern. Break the returning phase and that skill should weaken.",
+  "control": "Scramble the returning wave. Move the same purchases to other trials. Disconnect the new contacts. Then replay the same muscle signals out of step.",
+  "procedure": "Practice in three pressure worlds and test new phases. Count held reaches and measure motion in a tank without food or a jet. Keep watching late contacts for a full 25 ticks.",
+  "limits": "Three simulated bodies. The mixing rule, four sensors and possible orders were supplied. At the original deadline the learned contacts scored 16 holds against 24 when cut. Shifted commands can also swim.",
+  "parts": [
+    "Kraken",
+    "Mendel",
+    "Pandora",
+    "Cajal"
+  ],
+  "related": [
+    "kraken-earned",
+    "kraken-spread"
+  ],
+  "sources": [
+    "log/2026-12-18/2238-kraken-moire-loop.md",
+    "kraken/results/moire-v1/learning.json",
+    "kraken/moire.mjs",
+    "kraken/moire_live.mjs",
+    "kraken/moire_check.mjs",
+    "volumes/kraken_fringe.mjs",
+    "pandora/kraken_moire.py"
+  ],
+  "source_revision": "fed5e24157cd614423219d016e089a0a6a076ab7",
+  "claims": [
+    [
+      "Direction",
+      "1413 of 1536",
+      "Reallocating the same purchases gave 1025 in the fourth-order world."
+    ],
+    [
+      "Full holds",
+      "48 of 48",
+      "Allowing each contact to finish gave 39 with moved purchases and 24 with the new contacts cut."
+    ],
+    [
+      "Free swim",
+      "64 changes",
+      "The first swimmer changed its listening pattern 64 times in the sampled frames over 18 seconds."
+    ]
+  ],
+  "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
+  "try": "Shift the first swimmer's commands by half the run. Does it travel farther than the animal choosing in real time?"
+}
