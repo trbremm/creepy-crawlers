@@ -88,6 +88,13 @@ def payload(root, g):
             data["duet"]=dict(board=artist_pair.grow(artist_pair.write(11)),
                               saved=load(root/"escher/duet/11-contacts.json"),
                               art=load(root/"escher/duet/plate.json"))
+            data["studies"]={}
+            for study in ("relation","future"):
+                folder=root/"escher/ink"/study
+                trials=load(folder/"plates.json")
+                data["studies"][study]=dict(
+                    plates={key:{k:v[k] for k in ("w","h","snap")} for key,v in trials.items()},
+                    scores=load(folder/"scores.json")["Comet"]["11"])
             data["regions"]=load(root/"escher/butterfly/regions.json")
             data["butterfly"]=load(root/"escher/butterfly/plate.json")
             data["rank"]=load(root/"escher/time/11-rank.json")
@@ -140,6 +147,7 @@ def draw(root, g, style):
         if name=="wings":
             source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/duet.js")+"\n"+module("escher/butterfly.js")+"\n})();\n"
             source += "(()=>{\n"+module("pandora/escher_time.mjs")+"\n"+module("escher/time.js")+"\n})();\n"
+            source += module("escher/ink.js")+"\n"
         inline = "<script>(()=>{\n"+source+"\n})();</script>"
     return page(g["title"], f"""<main class="cc-wide">
 <p class="cc-kicker">Argiope · Experiment bench</p>

@@ -107,6 +107,12 @@ A new six-question game asks which room to try again after a prediction fails. M
 and try the same change at the tip joint. A demonstration with supplied movement.</p>
 </article>
 
+<article class="day" id="d2026-12-18-ink">
+<h2>How much fits on a wing?</h2>
+<p>DaVinci and Escher take turns dividing Comet. Each new vein borrows ink from another line.
+<a href="../argiope/play.escher-wings.html#ink">Change the guide's question</a> and shrink the print. Try saving the advice for the final turn.</p>
+</article>
+
 <article class="day" id="d2026-12-18-butterfly">
 <h2>One wing, three controls</h2>
 <p>DaVinci traces a graph from Comet. Escher changes fine bends, average ink pressure or its texture.

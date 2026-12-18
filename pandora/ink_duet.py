@@ -79,11 +79,18 @@ if __name__=="__main__":
     out=Path(sys.argv[1])
     out.mkdir(exist_ok=True,parents=True)
     pilot="pilot" in sys.argv
+    future="future" in sys.argv
+    relation="relation" in sys.argv or future
+    tiles="tiles" in sys.argv or relation
+    triad="triad" in sys.argv or tiles
+    modes=("free","both","wrong","free4","both4","soloD","soloE") if triad else MODES
+    if tiles:
+        modes+=("last",)
     scores={}
     for shape in (["Comet"] if pilot else ["Comet","Reed"]):
         scores[shape]={}
         for seed in SEEDS[:1] if pilot else SEEDS:
-            trials=play(seed,shape,MODES,1 if pilot else 3 if "fork" in sys.argv else 2)
+            trials=play(seed,shape,modes,9 if future else 8 if relation else 7 if tiles else 6 if triad else 1 if pilot else 5 if "guard" in sys.argv else 4 if "even" in sys.argv else 3 if "fork" in sys.argv else 2)
             assert len({v["snap"][0]["ink"] for v in trials.values()})==1
             if seed==11 and shape=="Comet":
                 save(out/"plates.json",trials)

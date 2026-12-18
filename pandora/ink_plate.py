@@ -21,9 +21,10 @@ def gallery(folder):
         d=trials[key]
         return unpack(d["snap"][t]["ink"],d["w"],d["h"])
     png(folder/"progress.png",np.hstack([panel("both",t) for t in range(4)]))
-    png(folder/"cut.png",np.hstack([panel(key,-1) for key in ("neither","DtoE","EtoD","both")]))
+    keys=("neither","DtoE","EtoD","both") if "neither" in trials else ("free","wrong","both4","both")
+    png(folder/"cut.png",np.hstack([panel(key,-1) for key in keys]))
 
 
 if __name__=="__main__":
-    for d in ("pilot","reach","fork"):
+    for d in ("pilot","reach","fork","even","guard","triad","tiles","relation","future"):
         gallery(ROOT/"escher/ink"/d)

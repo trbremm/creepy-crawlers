@@ -26,9 +26,9 @@ export function clearance(ink,w){
   return d;
 }
 
-export function propose(ink,w,role,phase,contact,fork=false){
+export function propose(ink,w,role,phase,contact,fork=false,guide=null){
   const cells=pockets(ink,w),d=clearance(ink,w);
-  let value=-Infinity,at;
+  let value=-Infinity,at,region;
   for(const {ids,x,y} of cells){
     let best=-Infinity,center=0;
     for(const i of ids){
@@ -37,7 +37,7 @@ export function propose(ink,w,role,phase,contact,fork=false){
       if(score>best){best=score;center=i;}
     }
     const rank=role==="D"?ids.length:d[center]+Math.sqrt(ids.length)*.12;
-    if(rank>value){value=rank;at=center;}
+    if(rank>value){value=rank;at=center;region=ids;}
   }
   if(at===undefined)throw Error("no closed pocket");
   const x=at%w,y=Math.floor(at/w);
@@ -51,6 +51,7 @@ export function propose(ink,w,role,phase,contact,fork=false){
   }
   let best=Infinity,proposal;
   if(fork){
+    const options=[];
     for(let j=0;j<8;j++){
       const a=phase+j*Math.PI/12;
       const rays=[0,1,2].map(k=>ray(a+k*2*Math.PI/3,1));
@@ -58,8 +59,10 @@ export function propose(ink,w,role,phase,contact,fork=false){
       const [sum,diff]=role==="D"?[l+r,l-r]:contact(l,r);
       const cost=role==="D"?sum+s+.4*(Math.max(...rays)-Math.min(...rays)):
         Math.abs(diff)+Math.abs(sum-Math.SQRT2*s)+.25*sum;
+      options.push({x,y,a,rays,role,cost});
       if(cost<best){best=cost;proposal={x,y,a,rays,role};}
     }
+    if(guide)return guide(options,region,d,w);
     return proposal;
   }
   for(let j=0;j<8;j++){

@@ -3142,6 +3142,15 @@
           "volumes/voice.mjs",
           "escher/wings.js",
           "escher/time.js",
+          "escher/ink.js",
+          "escher/ink/relation/plates.json",
+          "escher/ink/relation/scores.json",
+          "escher/ink/future/plates.json",
+          "escher/ink/future/scores.json",
+          "pandora/ink_duet.py",
+          "pandora/ink_duet.mjs",
+          "davinci/paper_graph.mjs",
+          "log/2026-12-18/2152-comet-fixed-ink-duet.md",
           "davinci/ink_graph.py",
           "escher/duet.js",
           "davinci/wing_graph.py",
@@ -3187,6 +3196,11 @@
           "Voice"
         ],
         "claims": [
+          [
+            "Equal ink",
+            "15,008 pixels per Comet wing",
+            "At quarter scale, asking whether a faint mark separates spaces raised the count from 83 to 87 on seed 11. A final correction tied. These are supplied rules."
+          ],
           [
             "Comet rendering",
             "40 anchors held fixed",
@@ -3274,13 +3288,22 @@
         "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
         "escher/wings.js": "a2f0692accdb0ad9a8449f0bc14d277190690039c8a5d59240c1449a45d42e87",
         "escher/time.js": "47af7b93511c60c00cfc0a58b213fcde7d2a25484e75f915094e9baba3a7ff25",
+        "escher/ink.js": "3310b5f99e945d568015162271ce35afbc8ef4f968dbf3179e8c9a81e7f3dffc",
+        "escher/ink/relation/plates.json": "c8101906d7de3fc94b410223e07ba43dcb4e06c6ed1bae0b86102d20251b0bee",
+        "escher/ink/relation/scores.json": "1efa9b343c6aa4eaed46c3ee40187395642684bfad6f7d6d18841f796965371e",
+        "escher/ink/future/plates.json": "d132289d01807ba53411c3c9b2bbbed49725de442ca73a9f90da49d6aa88a525",
+        "escher/ink/future/scores.json": "28b36712f6280a6f468065c9a7f602b2f047c95a244ab5ea7cce14289ff0b814",
+        "pandora/ink_duet.py": "b8b9c92c87aed93f9286441b09ff709f7907b72498d27584980173ea4c98896c",
+        "pandora/ink_duet.mjs": "2e3c911ea34ce0797ffb80fdc849427da3c798430a8bd8d59e6525a55164a2ab",
+        "davinci/paper_graph.mjs": "bdef2739da49d1c21afd4cc165385bf3b76e8e3b7afefa3026e411e34b959730",
+        "log/2026-12-18/2152-comet-fixed-ink-duet.md": "9489a5a9fb973d8be7a60fc27b16318b668d2f140e65ba95b6d6a4c9487cb06a",
         "davinci/ink_graph.py": "596acb001d6b874d4fdec89dd3040af0ccaf97aa7a890f8130d35e954fcc8671",
         "escher/duet.js": "76d410c15cccb28866d9948c870373de707a73de50f88644940fd8d3b6aac018",
         "davinci/wing_graph.py": "aabe154e9e864215ac7f65e497575c4335703c6e4ff7df298d1ba76fc6f50b59",
         "davinci/wing_regions.py": "51cf5706691549b626ecf8f3b5b46b98f75b63f3839eae4b67d3e8019431a421",
         "pandora/wing_regions.py": "ef46cd1142e393d2e687e001240c09eaf8aa70761e4a0084746e88e40a46e765",
         "escher/butterfly/regions.json": "205639fc64c1f87edbd5f9858949add744bfc80d0921aac7b93726f7ec8e4d06",
-        "log/2026-12-18/2142-comet-regional-swap.md": "6d192d76fb1a2214770ae179357a553993c66392a44d86cbb66c7fe2a6a9d5b9",
+        "log/2026-12-18/2142-comet-regional-swap.md": "5a53376cef9717a5888c62a5faebb2f253850beff127b96f5ea9a0de1161e118",
         "escher/butterfly.js": "2ee4bd2f727e20dbdc20368be7c70d51db5195b67d926434e8b1c2736004ae88",
         "escher/butterfly/plate.json": "a52fa814dbda5c27685ca4081a0112860e39fafdbf194f6b6e233403c830cbe9",
         "escher/butterfly/scores.json": "effd183951e685f92726f07847f30ea4b73cd6568e319a29143336cfd2a32e09",
@@ -25134,8 +25157,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "36852a8e05c5854953317748d4907937bf3cc0af533b53e4ccbebc0a1ef4b0c9",
-      "output_sha256": "882ef9e7e09f50fdf3f034ba6bbc4876f171e7353a00098058e211f9eae90869"
+      "instrument_sha256": "a9d216b45cbe60156da2c1ffdad7ff0842147130a14a9d77dd0117a8696528dc",
+      "output_sha256": "a2a8b52c91eb8bfd1a7ee5410e208a01b66a9847819a1dbb432c1768507656bc"
     },
     {
       "id": "site-choosing",
@@ -26931,7 +26954,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "3c07144b9a780e2c0c491772952dba03d9ed0d39dc2dd363c12c2f54303537ad"
+      "output_sha256": "c92b026c242c8da69065ec30a504335a175c9d538a1a76050c4cea44c5ce5355"
     },
     {
       "id": "site-material-local-arms",

@@ -38,6 +38,15 @@
     "volumes/voice.mjs",
     "escher/wings.js",
     "escher/time.js",
+    "escher/ink.js",
+    "escher/ink/relation/plates.json",
+    "escher/ink/relation/scores.json",
+    "escher/ink/future/plates.json",
+    "escher/ink/future/scores.json",
+    "pandora/ink_duet.py",
+    "pandora/ink_duet.mjs",
+    "davinci/paper_graph.mjs",
+    "log/2026-12-18/2152-comet-fixed-ink-duet.md",
     "davinci/ink_graph.py",
     "escher/duet.js",
     "davinci/wing_graph.py",
@@ -80,6 +89,11 @@
     "Voice"
   ],
   "claims": [
+    [
+      "Equal ink",
+      "15,008 pixels per Comet wing",
+      "At quarter scale, asking whether a faint mark separates spaces raised the count from 83 to 87 on seed 11. A final correction tied. These are supplied rules."
+    ],
     [
       "Comet rendering",
       "40 anchors held fixed",
