@@ -305,5 +305,13 @@ if(['mouth','feed','filmFeed','lean','longFeed'].includes(job)){
   const {run}=await import('./forage.mjs');
   run({id,school,sea,folder,offer,job});
 }
+if(job==='billReplay'){
+  const {replay}=await import('../cajal/bill_replay.mjs');
+  replay({id,school,sea,folder});
+}
+if(job==='abandon'){
+  const {run}=await import('../cajal/abandon.mjs');
+  run({id,school,sea,folder});
+}
 sea.close();
 assert.equal(attempts,0);

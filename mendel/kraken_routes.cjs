@@ -1,6 +1,6 @@
 const parent=require('./kraken_rhythm.cjs');
 function read(g){
-  if(![1,2,3,4,5,6,7,8].includes(g?.version)||Object.keys(g).sort().join()!=='gain,orders,parent,periods,persist,rate,version'||
+  if(![1,2,3,4,5,6,7,8,9,10].includes(g?.version)||Object.keys(g).sort().join()!=='gain,orders,parent,periods,persist,rate,version'||
     ![g.rate,g.persist,g.gain].every(Number.isFinite)||g.rate<=0||g.rate>1||
     g.persist<0||g.persist>1||g.gain<0||g.gain>200||
     ![g.periods,g.orders].every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isInteger))||
@@ -13,7 +13,8 @@ function read(g){
   if(g.version===3)routes.beat=true;
   if(g.version>=4)Object.assign(routes,{spectrum:true,untapered:g.version>=5});
   if(g.version>=6)routes.retention={short:.92,learning:1,slope:g.version===6?6:gain};
-  if(g.version===8)routes.retention.taste={turnover:.25,rate:.15,grip:5};
+  if(g.version>=8)routes.retention.taste={turnover:.25,rate:.15,grip:5};
+  if(g.version>=9)routes.retention.taste.unit=g.version===9 ? .15 : .075;
   return {nodes,plasticity:{...plasticity,routes}};
 }
 module.exports={read};

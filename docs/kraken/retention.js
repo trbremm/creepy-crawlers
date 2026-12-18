@@ -10,7 +10,10 @@ export function regulate(lobes,g,s,mean,cut){
   if(gene.taste&&s.taste){
     for(const [i,c] of cells.entries()){
       if(!cut.noGlandLearning&&c.phase){
-        const change=gene.taste.rate*s.taste[i]*(c.eligible??0);
+        const value=gene.taste.unit&&!cut.noReserveCredit
+          ?Math.abs(s.taste[i])*(c.depletion-s.depletion)/gene.taste.unit
+          :s.taste[i];
+        const change=gene.taste.rate*value*(c.eligible??0);
         c.w=c.w.map((v,j)=>Math.max(-2,Math.min(2,v*(1-gene.taste.turnover)+change*c.phase[j])));
       }
       c.eligible=0;
@@ -20,6 +23,7 @@ export function regulate(lobes,g,s,mean,cut){
     let norm=0;
     lobes.forEach(({history:h,channel},i)=>{
       const c=cells[i];
+      if(gene.taste?.unit)c.depletion=s.depletion;
       c.phase=h[0].map((v,j)=>v-h[1][j]);
       norm+=dot(c.phase,c.phase);
       c.slow=structuredClone(channel);
