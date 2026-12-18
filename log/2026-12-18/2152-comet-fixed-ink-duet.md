@@ -20,3 +20,10 @@ and 42, with DaVinci alone at 58. The higher count on a larger canvas
 can reward incidental slivers. Keep the primary endpoint. Next examine
 the minimum over the three sizes separately. All Comet checkpoints used
 15008 occupied pixels. See escher/ink/pilot/progress.png.
+
+Second pilot. Extending joins from 1.5 to 2.88 pixels left full exchange
+at 62 on Comet. The fork variant gives all arms three connected rays per
+step on equal budgets. Full exchange beat both cuts on all six seeded
+panels at one third size but lost to a solo on all six. Extra area counts
+are not a guarantee of synergy. Try a flatter pressure profile to protect
+fine veins at one quarter. Keep the primary endpoint and earlier gallery.

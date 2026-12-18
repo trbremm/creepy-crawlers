@@ -83,7 +83,7 @@ if __name__=="__main__":
     for shape in (["Comet"] if pilot else ["Comet","Reed"]):
         scores[shape]={}
         for seed in SEEDS[:1] if pilot else SEEDS:
-            trials=play(seed,shape,MODES,1 if pilot else 2)
+            trials=play(seed,shape,MODES,1 if pilot else 3 if "fork" in sys.argv else 2)
             assert len({v["snap"][0]["ink"] for v in trials.values()})==1
             if seed==11 and shape=="Comet":
                 save(out/"plates.json",trials)

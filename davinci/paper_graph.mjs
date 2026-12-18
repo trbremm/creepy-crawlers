@@ -26,7 +26,7 @@ export function clearance(ink,w){
   return d;
 }
 
-export function propose(ink,w,role,phase,contact){
+export function propose(ink,w,role,phase,contact,fork=false){
   const cells=pockets(ink,w),d=clearance(ink,w);
   let value=-Infinity,at;
   for(const {ids,x,y} of cells){
@@ -50,6 +50,18 @@ export function propose(ink,w,role,phase,contact){
     throw Error("escaped contour");
   }
   let best=Infinity,proposal;
+  if(fork){
+    for(let j=0;j<8;j++){
+      const a=phase+j*Math.PI/12;
+      const rays=[0,1,2].map(k=>ray(a+k*2*Math.PI/3,1));
+      const [l,r,s]=rays;
+      const [sum,diff]=role==="D"?[l+r,l-r]:contact(l,r);
+      const cost=role==="D"?sum+s+.4*(Math.max(...rays)-Math.min(...rays)):
+        Math.abs(diff)+Math.abs(sum-Math.SQRT2*s)+.25*sum;
+      if(cost<best){best=cost;proposal={x,y,a,rays,role};}
+    }
+    return proposal;
+  }
   for(let j=0;j<8;j++){
     const a=phase+j*Math.PI/8,l=ray(a,-1),r=ray(a,1);
     // DaVinci cuts across the narrow axis. Escher uses two signed

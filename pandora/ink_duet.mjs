@@ -55,12 +55,14 @@ export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
     const phase=((state=(1664525*state+1013904223)>>>0)/4294967296-.5)*Math.PI/8;
     const role=mode==="soloD"?"D":mode==="soloE"?"E":t%2?"D":"E";
     const own=role==="D"?D:E,partner=role==="D"?E:D;
-    const q=propose(print(own,budget),w,role,phase,hand);
-    const {x,y,a,l,r}=q,L=l+r;
+    const q=propose(print(own,budget),w,role,phase,hand,revision>=3);
+    const branches=q.rays?q.rays.map((r,j)=>({...q,a:q.a+j*2*Math.PI/3,l:0,r})):[q];
+    for(const branch of branches){
+    const {x,y,a,l,r}=branch,L=l+r;
     const cos=Math.cos(a),sin=Math.sin(a);
     const send=mode==="both"||mode==="shift"||mode===role+"to"+(role==="D"?"E":"D");
     const pad=revision===1?1.5:scale*.18;
-    const radius=scale*(role==="D"?.12:.095);
+    const radius=revision>=3?scale*.145:scale*(role==="D"?.12:.095);
     for(let i=0;i<=2*(L+2*pad);i++){
       const s=i/(L+2*pad)/2,dx=i*.5-pad-l;
       const bow=Math.sin(Math.PI*s)*Math.min(4,L*.07)*(role==="D"?1:-1);
@@ -68,6 +70,7 @@ export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
       const size=radius*(.86+.25*Math.sin(Math.PI*s));
       dab(own,px,py,size);dab(all,px,py,size);
       if(send)dab(partner,mode==="shift"?w-1-px:px,py,size);
+    }
     }
     log.push(q);
     if([8,24,steps].includes(t))record(t);
