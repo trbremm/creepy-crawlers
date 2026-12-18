@@ -83,7 +83,18 @@ export function develop(board,saved){
   function observe(symbol){
     if(!Number.isInteger(symbol)||symbol<0||symbol>7)throw Error("bad sensory symbol")
     pending=undefined
-    field.step({message:[symbol]})
+    if(brain.spread){
+      const state=field.save()
+      brain.spread.forEach(([i,sign],j)=>{state.v[i]+=sign*((symbol>>(j%3))&1?1:-1)/9})
+      field=tissue(brain,state)
+      field.step({})
+    }else if(gene.mixed?.projection==="bits"){
+      // Same total squared impulse as the original one-of-eight receptor.
+      const state=field.save()
+      for(let j=0;j<3;j++)state.v[brain.inputs[j]]+=((symbol>>j)&1?1:-1)/Math.sqrt(3)
+      field=tissue(brain,state)
+      field.step({})
+    }else field.step({message:[symbol]})
     for(let i=1;i<gene.dwell;i++)field.step({})
   }
   function wait(){

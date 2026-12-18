@@ -97,5 +97,14 @@
     "test": "test_return_memory",
     "control": "test_disconnected_return",
     "limit": "Recorded depth-two school. Use pandora.test_seam_school for live checks and timing limits."
+  },
+  {
+    "goal": "Recall two or three edits in one strain-sensitive pupil",
+    "tried": "Use a clock calibrated to one length",
+    "scaffold": "Disconnect the same whole plane on every request",
+    "replacement": "Use seam --reader strain --edits E1 W1 E0 --returns 3 and compare --hold.",
+    "test": "test_mixed_reader",
+    "control": "test_frozen_reader",
+    "limit": "Recorded trials on two-bit objects. Run pandora.test_convergence for live checks."
   }
 ]

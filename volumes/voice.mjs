@@ -26,7 +26,7 @@ export function tissue(g,saved){
       for(let j=0;j<n;j++)f[j]=-g.restore*s.x[j];
       for(let k=0;k<g.edges.length;k++){
         const [a,b,axial,middle]=g.edges[k];
-        if(middle&&cut.split)continue;
+        if(cut.split&&(g.second?g.edges[k][4]:middle))continue;
         const d=s.x[b]-s.x[a];
         // For strain founders only, load is a contact bit. A permanent
         // half-spring remains when the parallel half is absent.

@@ -4,7 +4,7 @@ from . import voice
 
 
 def write(seed=11, switched=False):
-    if type(seed) is not int or seed not in (11,29,47):
+    if type(seed) is not int or seed not in (11,29,47,101,103,107):
         raise ValueError("unrecognized founder")
     if type(switched) is not bool:
         raise ValueError("invalid receptor")
@@ -22,11 +22,28 @@ def strain(seed=11, sensitive=True):
     return dict(write(seed), strain=dict(on=.12, off=.045, request=.06 if sensitive else .12))
 
 
+def mixed(seed=11, receptor="strain", projection="bits"):
+    """Practice on both lengths. Sample count is a clock, never a response input."""
+    if receptor not in ("strain","silent","switch","second","hybrid","passive","quiet","deaf","quiet_hybrid","deaf_hybrid") or projection not in ("bits","same","legacy","spread"):
+        raise ValueError("unknown mixed school")
+    base = write(seed,True) if receptor=="switch" else strain(seed,receptor=="strain")
+    if receptor=="second":
+        base=write(seed,True)
+    if receptor in ("hybrid","passive"):
+        base=dict(strain(seed,receptor=="hybrid"),switch=True)
+    if receptor in ("quiet","deaf","quiet_hybrid","deaf_hybrid"):
+        base=dict(write(seed,receptor.endswith("_hybrid")),
+                  strain=dict(on=.45,off=.025,request=.03 if receptor.startswith("quiet") else .45))
+    return dict(base, interval=960, mixed=dict(receptor=receptor,projection=projection))
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
     if "strain" in gene:
         clean = strain(gene["seed"],gene["strain"]["request"] == .06)
+    if "mixed" in gene:
+        clean = mixed(gene["seed"],**gene["mixed"])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))
@@ -46,5 +63,13 @@ def grow(gene):
                  fatigue=0,plasticity=0)
     if "strain" in clean:
         brain.update(strain=clean["strain"])
+    spec=clean.get("mixed",{})
+    if spec.get("receptor") in ("second","hybrid","passive","quiet_hybrid","deaf_hybrid"):
+        brain["second"]=True
+        for edge in edges:
+            edge.append(int(edge[2] and not edge[3]))
+    if spec.get("projection")=="spread":
+        rng=random.Random(clean["seed"]+4000)
+        brain["spread"]=[[i,rng.choice([-1,1])] for i in rng.sample(range(size),size)]
     motor = dict(material,substeps=2,ports=[])
     return dict(gene=clean,brain=brain,motor=motor)

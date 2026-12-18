@@ -776,3 +776,5 @@ The browser uses the reviewed plan and its own working memory. It never
 writes physical commands or changes the CLI evidence.
 
 [Try the live return pupil](../ouroboros/seam-school/README.md) with `python -B -m pandora seam --stream 0 4 7`.
+
+[Try mixed-length recall](../ouroboros/convergence/README.md) with `python -B -m pandora seam --reader strain --edits E1 W1 E0 --returns 3`.

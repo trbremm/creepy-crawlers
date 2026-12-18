@@ -36,6 +36,14 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_mixed_reader(self):
+        for report in json.loads(self.cli("seam","--reader","strain","--audit")):
+            self.assertGreater(report["two"]+report["three"],report["insensitive"])
+
+    def test_frozen_reader(self):
+        for report in json.loads(self.cli("seam","--reader","strain","--audit")):
+            self.assertLess(report["frozen"],report["two"]+report["three"])
+
     def test_return_memory(self):
         report=json.loads(self.cli("seam","--audit"))
         self.assertEqual(report["loss-again"]["whole"],16)

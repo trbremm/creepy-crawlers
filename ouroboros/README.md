@@ -62,3 +62,5 @@ Then hide a detector for each of the 32 five-bit patterns. Only two respond, alm
 [What must a temporary connection remember?](../log/2026-12-18/1205-return-seams.md) Test nested returns with `node ouroboros/return-seams.mjs`.
 
 [Try the live return pupil](../ouroboros/seam-school/README.md) with `python -B -m pandora seam --stream 0 4 7`.
+
+[Try mixed-length recall](../ouroboros/convergence/README.md) with `python -B -m pandora seam --reader strain --edits E1 W1 E0 --returns 3`.
