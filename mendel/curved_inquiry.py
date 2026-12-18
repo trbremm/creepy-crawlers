@@ -16,9 +16,16 @@ def reader(seed, mode):
     return dict(write(seed, 25, 80), reader=mode)
 
 
+def crossed(seed, mode='pair'):
+    if mode not in ('pair','direct','single','shared','parallel'):
+        raise ValueError('unknown crossing')
+    return dict(reader(seed,'pair'), crossing=mode)
+
+
 def grow(card):
     seed = card['parent']['seed']
-    expected = (reader(seed, card['reader']) if 'reader' in card
+    expected = (crossed(seed, card['crossing']) if 'crossing' in card else
+                reader(seed, card['reader']) if 'reader' in card
                 else write(seed, card['cone'], card['forks']))
     if card != expected:
         raise ValueError('unknown developmental card')

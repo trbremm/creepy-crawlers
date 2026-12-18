@@ -37,7 +37,8 @@ export function readHead(angle,mode){
 // The emitter has no child address. Every grown nonroot site can receive.
 // The structural parent is used to position tissue, never to deliver a pulse.
 export function geometry(nodes,c,cut={}){
-  const frames=[[[1,0,0],[0,1,0],[0,0,1]]], links=[];
+  const base=[[1,0,0],[0,1,0],[0,0,1]];
+  const frames=[cut.turn ? move(base,cut.turn,0,false):base], links=[];
   const flat=!!cut.flat;
   for(let i=1;i<nodes.length;i++){
     const {parent,side}=nodes[i], b=cut.straight?0:nodes[parent].angle;
@@ -81,6 +82,8 @@ export function develop(board,saved,opts={}){
       weights:weights?.slice()??motors.map((_,k)=>(k<4?g.initial_probe:g.initial_report)+g.initial*(2*draw()-1))};
   }
   if(!saved) nodes.push(bud(-1,0));
+  const crossing=c.crossing ? makeCrossing(c,opts) : null;
+  let cue=-1;
   let lesson=0;
   const episodes=state.episodes??[];
   let links, last=null, held=receptors.map(()=>0);
@@ -103,6 +106,7 @@ export function develop(board,saved,opts={}){
     const n=nodes[i];
     n.count++;
     held.forEach((v,k)=>{
+      if(opts.blindGrowth && k===cue) v=opts.keepOpening?1.5:0;
       const d=v-n.mean[k];
       n.mean[k]+=d/n.count;
       n.m2[k]+=d*(v-n.mean[k]);
@@ -145,6 +149,13 @@ export function develop(board,saved,opts={}){
     nodes[i].weights[a]+=(a<4?g.probe_rate:g.verdict_rate)*(target-load);
   }
   return {
+    observe(port,before,after){
+      if(!crossing || last || cue!==-1) throw Error('unexpected observation');
+      cue=port;
+      const v=receptors.map(()=>0);
+      v[port]=1+crossing(port,before,after);
+      held[port]=aff.pulse(receptors,v,sites)[port]/(mesh.damping*mesh.axial**4);
+    },
     choose(allowed,teach){
       const i=route(teach);
       const loads=eff.pulse(drive,nodes[i].weights,exits).map(x=>x/(mesh.damping*mesh.axial**2));
@@ -163,8 +174,30 @@ export function develop(board,saved,opts={}){
     },
     finish(reward,teach){
       if(teach){update(reward); lesson++;}
-      held.fill(0); last=null;
+      held.fill(0); last=null; cue=-1;
     },
     save(){return structuredClone({...state,episodes});}
+  };
+}
+
+// Two depth-two hyperbolic input trees terminate at shared receptor slots.
+// Their leaf registration is supplied. No target or action enters this layer.
+function makeCrossing(c,opts){
+  const tree=Array.from({length:7},(_,i)=>({angle:0,parent:Math.floor((i-1)/2),
+    side:i%2?1:-1,children:i<3?[2*i+1,2*i+2]:null}));
+  function paths(turn){
+    const links=geometry(tree,c,{turn});
+    const power=[1,0,0,0,0,0,0];
+    for(let i=0;i<3;i++) for(const j of links[i]) if(j>=0) power[j]+=power[i];
+    return power.slice(3);
+  }
+  const first=paths(0);
+  const second=c.crossing==='shared'?first:paths(c.crossing==='parallel'?0:Math.PI/2);
+  return (port,a,b)=>{
+    const x=first[port]*(opts.cutFirst?0:1);
+    const y=second[port]*(opts.cutSecond||c.crossing==='single'?0:1);
+    if(c.crossing==='direct') return (1+Math.cos(b-a))/2;
+    const u=x*Math.cos(a)+y*Math.cos(b),v=x*Math.sin(a)+y*Math.sin(b);
+    return (u*u+v*v)/4;
   };
 }
