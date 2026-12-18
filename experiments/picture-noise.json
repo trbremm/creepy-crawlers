@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "picture-noise",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Which detail deserves a cell?",
+  "question": "Can a second look keep a drawing brain from growing around a distracting pattern?",
+  "mechanism": "Each pupil can divide 600 regions. One grows where the words predict fine detail. A second pupil also discounts detail that changes between views.",
+  "prediction": "A pattern tied to each animal should fool prediction. A changed view may expose the trick.",
+  "control": "Repeat the same picture or average the two observations. Keep the same first view for learning contacts.",
+  "procedure": "Run python -B -m pandora.picture_noise first and python -B -m pandora.noise_views second with fresh destinations. Compare checker counts and error outside them.",
+  "limits": "One pose per animal. The camera supplies a second view. Moving the subject by one pixel also raised drawing error.",
+  "parts": [
+    "Mendel",
+    "Pandora",
+    "Escher",
+    "Hypervolume"
+  ],
+  "related": [
+    "picture-growth",
+    "shared-picture"
+  ],
+  "sources": [
+    "log/2026-12-18/1134-puppy-noise.md",
+    "mendel/shared_picture.py",
+    "pandora/picture_noise.py",
+    "pandora/noise_views.py",
+    "escher/noise/README.md",
+    "escher/noise/11.json",
+    "escher/noise/views/11.json"
+  ],
+  "source_revision": "451926e153094beaa05a64385c3d9eff82222dfc",
+  "claims": [
+    [
+      "Checker regions divided",
+      "4 to 6 of 360",
+      "Repeating the picture cost all 360"
+    ],
+    [
+      "Drawing error",
+      "16.17 versus 29.59",
+      "Average of both views as control"
+    ],
+    [
+      "Independent captions",
+      "36 of 36 for both",
+      "Same four animals in three runs"
+    ]
+  ],
+  "observe": "The pupil can name a puppy even when its drawing is full of checks.",
+  "try": "Shift the subject and see how the drawing changes even if the checker count stays low."
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "site-picture-noise",
+  "routes": [
+    {
+      "path": "picture-noise/",
+      "level": "parts",
+      "rank": "feature",
+      "title": "Which detail deserves a cell?",
+      "blurb": "Two drawing pupils compete for space. Can a second look keep checkers from taking over?",
+      "card": "style/cards/picture-noise.svg",
+      "question": "When does another view help?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "brain.js",
+    "../picture-growth/exposure.js",
+    "toy.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Which detail deserves a cell? · Creepy Crawlers",
+    "p": "Escher · Competition for space",
+    "h1": "Which detail deserves a cell?",
+    "p-2": "Two newborn pupils have room to enlarge 600 regions each. Will they spend it on the puppy or the checkers?",
+    "label": "Checkers",
+    "option": "Follow the animal",
+    "option-2": "Stay still",
+    "option-3": "Flicker at random",
+    "label-2": "Second look",
+    "option-4": "New flicker",
+    "option-5": "Identical view",
+    "option-6": "The picture moves too",
+    "label-3": "Right pupil",
+    "option-7": "Penalize changing detail",
+    "option-8": "Average both views",
+    "option-9": "Use just the first view",
+    "button": "Teach both again",
+    "p-3": "The left pupil chooses the strongest contrast. The right asks which details the words help predict. Both learn to draw from the first view alone.",
+    "p-4": "Try an identical second view. Then change just the flicker. How much does a new look buy?",
+    "summary": "About this school",
+    "p-5": "Each pupil sees 24 examples. The plain puppy is kept back. The bars count how many of 360 checker regions grew. Shorter is better here.",
+    "p-6": "The study uses"
+  }
+}

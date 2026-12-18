@@ -43,6 +43,7 @@
 </div></div></main>
 <script src="../style/pyro.js"></script>
 <script src="brain.js"></script>
+<script src="exposure.js"></script>
 <script src="toy.js"></script>
 <script src="../style/pin.js" data-pin=".cc-stage"></script>
 </body></html>

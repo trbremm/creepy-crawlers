@@ -1415,12 +1415,79 @@
       "lab": "argiope/picture-growth.html",
       "sha256": {
         "log/2026-12-18/1121-puppy-development.md": "5eb945de2886245b2927e864f68bee6870fab6e685af8a01910c3d260151efbf",
-        "mendel/shared_picture.py": "f21bfe3b7705795686738ab0205a6e003a841388baf6d727e3cd8bdfa2ce2524",
+        "mendel/shared_picture.py": "846866c3195879b40e6eadcd673bccf7638e8b8c9a58b2f56fabcdae2596f252",
         "pandora/picture_growth.py": "e965015dc37495c2497744d8f3b979de1fd26c75e4e9bcda12a956956735a123",
         "escher/development/README.md": "8fb553f8f3d636d39e674c19bc189483717b81bf4fc08800dc5253561af5710f",
         "escher/development/11-adaptive.json": "c0e6092f16c8583d63844579a11fb67914a07e6008205900f6e1372a8bf56fdc",
         "escher/development/rare/rare.json": "52403ec47f7bdbe472026327ff5ec256abcd0aab6d2a4126551d59a5284739e9",
         "escher/development/rare/random.json": "0117411ac9e6c64f55af70c4e6b3bac0591f07b459a5c70c2dc3a9f829e4a24f"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "picture-noise",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Which detail deserves a cell?",
+        "question": "Can a second look keep a drawing brain from growing around a distracting pattern?",
+        "mechanism": "Each pupil can divide 600 regions. One grows where the words predict fine detail. A second pupil also discounts detail that changes between views.",
+        "prediction": "A pattern tied to each animal should fool prediction. A changed view may expose the trick.",
+        "control": "Repeat the same picture or average the two observations. Keep the same first view for learning contacts.",
+        "procedure": "Run python -B -m pandora.picture_noise first and python -B -m pandora.noise_views second with fresh destinations. Compare checker counts and error outside them.",
+        "limits": "One pose per animal. The camera supplies a second view. Moving the subject by one pixel also raised drawing error.",
+        "parts": [
+          "Mendel",
+          "Pandora",
+          "Escher",
+          "Hypervolume"
+        ],
+        "related": [
+          "picture-growth",
+          "shared-picture"
+        ],
+        "sources": [
+          "log/2026-12-18/1134-puppy-noise.md",
+          "mendel/shared_picture.py",
+          "pandora/picture_noise.py",
+          "pandora/noise_views.py",
+          "escher/noise/README.md",
+          "escher/noise/11.json",
+          "escher/noise/views/11.json"
+        ],
+        "source_revision": "451926e153094beaa05a64385c3d9eff82222dfc",
+        "claims": [
+          [
+            "Checker regions divided",
+            "4 to 6 of 360",
+            "Repeating the picture cost all 360"
+          ],
+          [
+            "Drawing error",
+            "16.17 versus 29.59",
+            "Average of both views as control"
+          ],
+          [
+            "Independent captions",
+            "36 of 36 for both",
+            "Same four animals in three runs"
+          ]
+        ],
+        "observe": "The pupil can name a puppy even when its drawing is full of checks.",
+        "try": "Shift the subject and see how the drawing changes even if the checker count stays low."
+      },
+      "play": "argiope/picture-noise.html",
+      "lab": "argiope/picture-noise.html",
+      "sha256": {
+        "log/2026-12-18/1134-puppy-noise.md": "51334cd684cc3df23864b30a03750c0db2bd77884557165758b9660733608f79",
+        "mendel/shared_picture.py": "846866c3195879b40e6eadcd673bccf7638e8b8c9a58b2f56fabcdae2596f252",
+        "pandora/picture_noise.py": "80c7776f9fbf6bc09c88a9a31a317a3bad30505d5f7617999185d2e7cf429b08",
+        "pandora/noise_views.py": "6599bb9715867808037eee8c5770a2fa788b85ee6611f3a304cc23138e3ac40c",
+        "escher/noise/README.md": "82e27ef196628c4bb8dbc90df2eed8b1df2aa46042a1bbe936d110a09ebdca72",
+        "escher/noise/11.json": "f1908f6461f906aee368f0a29229a1cf69be28f6376c5cb9e8e4d3eb0cdc13d6",
+        "escher/noise/views/11.json": "ae07b3a39ed35e12f65065232d21d1c661d8a22ccf335c727f4b68402de57405"
       }
     },
     {
@@ -1539,7 +1606,7 @@
       "sha256": {
         "log/2026-12-18/1103-shared-puppy.md": "f7dfde89a9a951e2bc12f9014206f15f1f1966212eb13094ab04b144e5b16a32",
         "pandora/shared_school.py": "8a4f6e7f9b78718b13d4cf22dccd25727c1a9b3957f88946bbe8cedd0beb780c",
-        "mendel/shared_picture.py": "f21bfe3b7705795686738ab0205a6e003a841388baf6d727e3cd8bdfa2ce2524",
+        "mendel/shared_picture.py": "846866c3195879b40e6eadcd673bccf7638e8b8c9a58b2f56fabcdae2596f252",
         "escher/shared/README.md": "fc2aa2e47a7d8608ed4a7318e9e9ac5689fe5c8cfe9f13e41af500a77a7dedd6",
         "escher/shared/connected/report.json": "5d2b84ea701325d189b7bd8984220da378007b11b426e7ce33aded11c536cc9e",
         "escher/shared/background/report.json": "e79b6a90610a428d8cd496d9c833a72cdb319c503b5716b9d8978a45a39f0921"
@@ -5472,8 +5539,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "8a83ec72426cba386d9b06df61529a6e4014ddc02fa3961c633528ffaf2406fa",
-      "output_sha256": "10ca45678e2bd4a5f1b9bfd22e74c76b7bc11ada7dd3d1ca12ae3203b4ec9f75"
+      "instrument_sha256": "038c826e327730f0bfc76d9095c19b4cc897f234a265916df16c6106a027e424",
+      "output_sha256": "4450c1a307ef1a85d89d7d603cc453f14141653d0795e3708afa4a2fde557f48"
     },
     {
       "id": "site-choosing",
@@ -7168,7 +7235,7 @@
       },
       "genome_sha256": "c5eaa1f298d339c87b9e7bf95647340b634bdb93ac29da25b707d875f03fcf9a",
       "instrument_sha256": "7c6cf4c8adbf4dfd260c00f29df2461bf0975673150a334412315c88f82fdc14",
-      "output_sha256": "cba78668ffba343009f56904382fd962b91827817a397d4391b0734cf316c892"
+      "output_sha256": "114add5a5efc7591ccb17164ed00bf9864cb326a93faac787056b200973988e7"
     },
     {
       "id": "site-material-local-arms",
@@ -7957,19 +8024,56 @@
         "../style/site.js",
         "../style/pyro.js",
         "brain.js",
+        "exposure.js",
         "toy.js",
         "../style/pin.js"
       ],
       "sha256": {
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "picture-growth/brain.js": "4b50279f23de2863f969586ac349dce782a2926e1315c19ba090777a1bfd4960",
-        "picture-growth/toy.js": "228448aba0e4869564979081b9f048a09a1b638f5ad452349626d9a76411196d",
+        "picture-growth/brain.js": "43a13df864b1027168cf52ca4171ee9973cac77bed21b731d908e90a5a9db1bc",
+        "picture-growth/exposure.js": "6cc0fd25701bae45a63c32b741efd211060c9c56c540659962fec25d969ec236",
+        "picture-growth/toy.js": "0bf8753779a4c1e29b9c92b865699e5fa51fb5858d5b7b1725f8329f65a524da",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "b61530a8272f406857a853f8c18d20ae939382f3f559638fdb0355ef6104e82e",
-      "instrument_sha256": "f6243034868bc9fc58f42f78ff67cdccf9863cef50a4f02ddfb6f6d58cc36cbb",
-      "output_sha256": "16d9492f20abfeb9ee4a63d3690e42f7ceb892bcff171e9a67bfe555c614c455"
+      "genome_sha256": "5e3d8ef6a1ccf7cbc0c372cb4358197d49d447b5a2e90dc09b2274c7acae24bd",
+      "instrument_sha256": "9f2d9f5f0d90051a002361b4e7ed148f1c8050da2701b3a12f1a4b62e2eea795",
+      "output_sha256": "1bcbf6d1d7faa32d7f502538b801aa08d3e7988c20d4a62b784cca45b32f5c08"
+    },
+    {
+      "id": "site-picture-noise",
+      "play": "picture-noise/index.html",
+      "routes": [
+        {
+          "path": "picture-noise/",
+          "level": "parts",
+          "rank": "feature",
+          "title": "Which detail deserves a cell?",
+          "blurb": "Two drawing pupils compete for space. Can a second look keep checkers from taking over?",
+          "card": "style/cards/picture-noise.svg",
+          "question": "When does another view help?"
+        }
+      ],
+      "initial": {},
+      "scripts": [
+        "../style/site.js",
+        "../style/pyro.js",
+        "brain.js",
+        "../picture-growth/exposure.js",
+        "toy.js",
+        "../style/pin.js"
+      ],
+      "sha256": {
+        "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
+        "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "picture-noise/brain.js": "d0a4bb2bc63ca0b85910563de01fab3bf09ac572a9ada300a0bbb7298a988153",
+        "picture-growth/exposure.js": "6cc0fd25701bae45a63c32b741efd211060c9c56c540659962fec25d969ec236",
+        "picture-noise/toy.js": "9f60a38306995982a9cebb3f5a4ce153d738b0e68ba3f0aed2f324436d221f9b",
+        "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
+      },
+      "genome_sha256": "66a535b6fba194c1c04111669d4b332cff1c2c633e484aca1988b6c3d8305a05",
+      "instrument_sha256": "ddbe73ed20477e089aeff328c65764b4abcf9ccb0ebe56202140e26832b32614",
+      "output_sha256": "f661a0fc6d0a8fdd1d7c562a2d4443ced61a7784f826368cec1533e6e489bc96"
     }
   ]
 }

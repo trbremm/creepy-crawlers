@@ -1468,6 +1468,15 @@
    "question": "Which regions should a quiet brain keep?"
   },
   {
+   "path": "picture-noise/",
+   "level": "parts",
+   "rank": "feature",
+   "title": "Which detail deserves a cell?",
+   "blurb": "Two drawing pupils compete for space. Can a second look keep checkers from taking over?",
+   "card": "style/cards/picture-noise.svg",
+   "question": "When does another view help?"
+  },
+  {
    "path": "argiope/",
    "title": "Argiope",
    "generator": "argiope",
@@ -1636,6 +1645,13 @@
   {
    "path": "argiope/picture-growth.html",
    "title": "Growth and shrinkage in a drawing brain · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/"
+  },
+  {
+   "path": "argiope/picture-noise.html",
+   "title": "Which detail deserves a cell? · Lab",
    "generator": "argiope",
    "rank": "sub",
    "parent": "argiope/"
