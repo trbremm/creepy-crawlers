@@ -96,7 +96,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
   </div>
   <p class="glab mute" id="glab" aria-live="polite"></p>
   <p class="small mute" style="margin:2px 0 4px">Tap another bug, or use the arrows, to watch it. Zoom with the magnifier buttons, the mouse wheel or a pinch. The target button switches between following the bug and panning: drag to look around. Tap the ground to drop a moth. Tap a foot to pull off a leg (tap again to put it back).</p>
-  <button id="forkOpen">Play Quill's fork</button>
+
   <dialog id="forkLab" aria-labelledby="forkTitle">
     <div class="row" style="justify-content:space-between"><h1 id="forkTitle">Which way to the berry?</h1><button id="forkClose">Close</button></div>
     <canvas id="forkMap" width="1440" height="880" aria-label="Quill in a five-way clearing"></canvas>
@@ -117,9 +117,11 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
       <button id="hand" aria-pressed="false">Classic</button>
       <button id="forgetQ" title="Clear the watched bug's Quill fields only">Reset traces</button>
     </div>
+    <p id="islandTrip" class="small"></p>
     <div id="qRanks" style="min-height:4.2em;margin-top:.4em"></div>
     <label class="small"><input type="checkbox" id="qFeedback" checked> Use recent outcomes</label>
     <p class="small mute" id="qNote"></p>
+    <div class="row"><button id="islandWind">Reverse island wind</button><button id="forkOpen">Play Quill's fork</button></div>
   </section>
   <h2 class="step">1 · Type</h2>
   <div class="row" role="group" aria-label="Type of critter">
@@ -164,6 +166,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
 <script src="fork.js"></script>
 <script src="fork_pupil.js"></script>
 <script src="fork_view.js"></script>
+<script src="island_quill.js"></script>
 <script>
 // JavaScript port of walk/crawl.py (Crawler), walk/crawl_es.py (LegRule: leg / leg3) and walk/chain.py (Chain, SegRule).
 // Same equations, same constants; checked step by step against the Python originals (see test.js).
@@ -1135,9 +1138,18 @@ const SKB = { seek: R.c_seek, avoid: R.c_avoid, flee: R.c_flee, warm: R.c_warm, 
 const MASK = { seek: [0, 3], flee: [3, 6], avoid: [6, 11], trail: [11, 13], listen: [16, 18], warm: [18, 20] };
 const SKNAME = { vol: 'its trained parts', curious: 'curious: going to a thing that answers its taps', detour: 'finding its way by its own map', mem: 'its own map', feel: 'following the drumming it feels in its feet', seek: 'heading for food', avoid: 'dodging', flee: 'running from the spider', warm: 'going to the warm spot', trail: 'following a scent trail', listen: 'going to the chirping mate', pace: 'walking with the mate', none: 'wandering' };
 let chooser = 'quill', outcomeFeedback = true;
+let groves=[], windFlip=0, islandRoutes=true;
+$('islandWind').onclick=()=>{
+  windFlip^=1;
+  $('islandWind').setAttribute('aria-pressed',String(!!windFlip));
+};
 function renderQuill() {
   $('quillBox').hidden = !!CRE[cur].vol;
   const q = WA && mem.quill, live = chooser === 'quill';
+  $('islandWind').disabled=!live;
+  $('islandTrip').textContent=!live?'':q && q.trip ?
+    q.path.join(' > ')+'  |  '+q.meals+' route meals' :
+    'Quill checks the wind when hungry. Follow the dotted line to his next stop.';
   $('qFeedback').disabled = !live;
   $('forgetQ').disabled = !live || !q;
   $('qNote').textContent = live ? 'The strongest drive steers. Reset clears traces for the watched bug and leaves its map intact. Turn outcomes off to cut feedback for all bugs.' :
@@ -1969,6 +1981,17 @@ function drawMouths() {
     g.beginPath(); g.ellipse(x, y, 0.95, 0.8, 0, 0, 6.283); g.fillStyle = 'rgba(38,22,10,0.93)'; g.fill();                                         // the hole itself: solid dark
     g.beginPath(); g.ellipse(x, y, 0.95, 0.8, 0, 0, 6.283); g.lineWidth = 1.6 * px; g.strokeStyle = 'rgba(38,22,10,0.9)'; g.stroke(); });
 }
+function drawIslandTrip(){
+  const trip=mem.quill?.trip;
+  if(!trip || chooser!=='quill' || (FLO && offBase(env.vf)) || WA.under || WA.dead)return;
+  const [x,y]=LP(...trip.patch.nodes[trip.motor]);
+  const p=LP(...env.pos);
+  g.save();
+  g.lineWidth=2*px; g.strokeStyle='rgba(141,61,24,.78)';
+  g.setLineDash([3*px,6*px]); g.beginPath(); g.moveTo(...p); g.lineTo(x,y); g.stroke();
+  g.setLineDash([]); g.beginPath(); g.arc(x,y,Math.max(9*px,.72),0,Math.PI*2); g.stroke();
+  g.restore();
+}
 function drawBerries() {
   const seen = new Set();
   for (const b of berries) { if (Math.abs(b[3] - cam[0]) > VR + 3 || Math.abs(b[4] - cam[1]) > VR + 3) continue; const key = b[3] * 1000 + b[4];
@@ -2000,6 +2023,8 @@ function newWorld() {
   busyWorld();
   hunger = 0; cold = 0; wslow = null; coldS = 0; eaten = 0; caches = 0; mates = 0; caughtN = 0; touchN = 0; mphase = Math.random() * 0.6; food = null;
   spawnArena();
+  groves=quillGroves(berries,p=>onLand(p,1.8) && clearOf(p,1.8) &&
+    !steepAt(p[0],p[1],.4) && !nearStones(p,2).some(s=>Math.hypot(p[0]-s[0],p[1]-s[1])<s[2]+.65),stoneSeed);
 }
 const SPIDER_TH = R.target_legg_6_3.concat(Z(10));
 function newSpider(x, y, heading) { const e = new S.Crawler(8); e.reset(); e.pos = [x, y]; e.th = heading; const k = new S.LegRule(SPIDER_TH, 'legf'); k.reset(e); return { e, k, o: e.obs([0, 0, 0], false) }; }
@@ -2277,12 +2302,20 @@ function steerCmd() {
     if (steps - u.t >= 125) { if (Math.hypot(env.pos[0] - u.p[0], env.pos[1] - u.p[1]) < 0.8 && Math.max(x[6], x[7], x[8], x[9], x[10]) > 0.5 && !pace) { u.until = steps + 60; u.dir = x[6] + x[7] > x[9] + x[10] ? -1 : x[6] + x[7] < x[9] + x[10] ? 1 : Math.random() < 0.5 ? 1 : -1; } u.p = env.pos.slice(); u.t = steps; } }
   if (chooser === 'quill') {
     antVals = x.slice(6,11);
-    const q = mem.quill || (mem.quill = new Quill());
+    const q = mem.quill || (mem.quill = new IslandQuill());
+    const landmark=islandRoutes && FLCUR===0 && have.has('seek')
+      ? q.target(env.pos,hunger,steps,groves,windFlip) : null;
+    q.pull=landmark ? q.trip.strength : 0;
     active = q.step(x, {
       hunger, cold, pace: !!(pace && mate), detour: detourStep(x),
       back: steps < mem.un.until, curious: !!(causeOn && cz && cz.target && AGC === WA),
       listen: steps >= mateCool, feel: CRE[cur].kind !== 'chain' && steps - vib.last < 60
     }, have, outcomeFeedback);
+    // Inside the last three metres, let the original food eyes steer.
+    if(landmark && active==='seek' && x[2]<.85){
+      look3(landmark,0,x);
+      q.turns++;
+    }
     if (active === 'back') { active = 'avoid'; return mem.un.dir; }
     if (active === 'pace') { paceDrive = paceDrives(); return 0; }
     if (active === 'detour') return detourCmd();
@@ -3002,7 +3035,7 @@ function draw() {
   if (stonesOn) nearStones(cam, VR * 1.2).filter(s => !s[5]).sort((a, b) => (b[6] ? 1 : 0) - (a[6] ? 1 : 0) || depthOf(b[0], b[1]) - depthOf(a[0], a[1])).forEach(s => { const id = (s[0] * 13 + s[1] * 7) | 0; lifted(s[0], s[1], () => s[6] === 'pond' ? drawPond(s, id) : drawStone(s, id)); });   // ponds first (they lie flat), then stones from the back
   drawMouths();
   drawMaze();
-  drawBerries(); drawFood(); drawCause(); drawPantry(); drawPits(); drawMarks(); drawRouteSheet(); drawOthers(); drawBusyAbove();
+  drawBerries(); drawIslandTrip(); drawFood(); drawCause(); drawPantry(); drawPits(); drawMarks(); drawRouteSheet(); drawOthers(); drawBusyAbove();
   if (pred) lifted(pred.e.pos[0], pred.e.pos[1], drawPred);
   if (!(WA && WA.under) && !flWhoE(env)) withFloor(env, () => lifted(env.pos[0], env.pos[1], drawBugHere));
   drawBurst();
@@ -3253,7 +3286,7 @@ function lifeStep0(A, full) {       // one 0.02 s step of one bug's life, with t
   if (FLCUR === 0 && steps >= (A.tunCool || 0)) for (const Mo of mouths) if (Math.hypot(Mo[0] - env.pos[0], Mo[1] - env.pos[1]) < 0.9) { const E = mouths[Mo[2]]; A.under = { t0: steps, t1: steps + Math.max(50, Math.round(Math.hypot(E[0] - Mo[0], E[1] - Mo[1]) / 6 / 0.02)), from: [Mo[0], Mo[1]], to: [E[0], E[1]] }; burst.push([Mo[0], Mo[1], steps, Math.random()]); break; }   // into a tunnel mouth: underground at 6 m/s to its partner
   const mouth = c.vol ? env.lead(ctl.tailLeads)[0] : env.pos;   // the volume bug eats at its head, as in Python
   for (let i = 0; i < moths.length; i++) if (onMyFloor(moths[i]) && Math.hypot(moths[i][0] - mouth[0], moths[i][1] - mouth[1]) < 1.5) { eaten++; hunger = 0; if (ctl && ctl.mem && memMoth) ctl.mem.write(moths[i][0], moths[i][1], 1); burst.push([moths[i][0], moths[i][1], steps, Math.random()]); moths[i] = newMoth(); }
-  if (FLCUR === 0) for (const b of berries) if (steps >= b[2] && Math.hypot(b[0] - mouth[0], b[1] - mouth[1]) < 1.5) { eaten++; hunger = 0; if (ctl && ctl.mem) ctl.mem.write(b[0], b[1], 1); burst.push([b[0], b[1], steps, Math.random()]); b[2] = steps + 1250; }   // a berry grows back in 25 s
+  if (FLCUR === 0) for (const b of berries) if (steps >= b[2] && Math.hypot(b[0] - mouth[0], b[1] - mouth[1]) < 1.5) { eaten++; hunger = 0; mem.quill?.ate(b); if (ctl && ctl.mem) ctl.mem.write(b[0], b[1], 1); burst.push([b[0], b[1], steps, Math.random()]); b[2] = steps + 1250; }   // a berry grows back in 25 s
   if (Math.min(Math.hypot(trail[0][0] - mouth[0], trail[0][1] - mouth[1]), Math.hypot(trail[80][0] - mouth[0], trail[80][1] - mouth[1])) < 2) { caches++; hunger = 0; burst.push([mouth[0], mouth[1], steps, Math.random()]); trail = layTrail(); }
   if (M && !pace && steps >= mateCool && hunger < 0.3 && Math.hypot(mate[0] - mouth[0], mate[1] - mouth[1]) < 2) {
     mates++; M.c.mates++; mateCool = steps + 1500; M.c.mateCool = steps + 1500; burst.push([mate[0], mate[1], steps, Math.random()]); paceStart(M); }

@@ -6550,7 +6550,7 @@
         },
         "title": "Live critters",
         "question": "Do parts trained apart make a bug that copes?",
-        "mechanism": "Play Quill's fork. Hide the scent, reverse the wind or meet a bug raised on steep ground.",
+        "mechanism": "Watch Quill follow the wind to berry bushes in the arena. Reverse the wind or play his fork school.",
         "parts": [
           "Vision",
           "Creatures"
@@ -6608,11 +6608,11 @@
         }
       ],
       "sha256": {
-        "experiments/site/site-critters.json": "cff124f05169756f0405ac1b51d1a96dbb0dcc7e4eabb6a90d69da97c173aecd",
+        "experiments/site/site-critters.json": "b5d5b4f636fa1d0263def896b27377e027f66b793598ef2dfc61cce4884162e1",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "5fe9bc805ccf2371b1a28f091b01478b66928e3dc06cca888a35fe3ee06240e3",
+        "template": "09411c33e69f375c9b7e3ea45046f5a556445828c30e604943a6e4ff5e0dceef",
         "scripts": {
           "style/vivarium.js": "dc3204d7045e386d7a3a48d0ba2553332999a241d80710fda8605bbee786e643",
           "vivarium/world.js": "ba05a9723ca2945d622a81f55290bb8459f4f96473371efd5206cfaac25a9ee5",
@@ -6633,7 +6633,8 @@
           "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece",
           "critters/fork.js": "755b4fbe9d968153e242a11ae052471ec2952572d5cc9648561d276c18fa33e9",
           "critters/fork_pupil.js": "17671aed61e61c27305d70c774fc156890a31da45257b42ccaac5fd335452fd3",
-          "critters/fork_view.js": "2f3ff9c231b5bac923f19f523a08581cb8b9ab0b4ca3d032ffcd7953f057f300"
+          "critters/fork_view.js": "2f3ff9c231b5bac923f19f523a08581cb8b9ab0b4ca3d032ffcd7953f057f300",
+          "critters/island_quill.js": "5e3732614c34126aa3dee198c856b033d4c148010ee5c8e0d2f4e88db0de8b75"
         },
         "settings": {
           "spd": "1",
@@ -21053,7 +21054,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "Live critters",
-          "blurb": "Play Quill's fork. Hide the scent, reverse the wind or meet a bug raised on steep ground.",
+          "blurb": "Watch Quill follow the wind to berry bushes in the arena. Reverse the wind or play his fork school.",
           "card": "style/cards/critters.svg",
           "shell": "float",
           "question": "Do parts trained apart make a bug that copes?",
@@ -21084,7 +21085,8 @@
         "quill.js",
         "fork.js",
         "fork_pupil.js",
-        "fork_view.js"
+        "fork_view.js",
+        "island_quill.js"
       ],
       "sha256": {
         "style/vivarium.js": "dc3204d7045e386d7a3a48d0ba2553332999a241d80710fda8605bbee786e643",
@@ -21106,12 +21108,13 @@
         "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece",
         "critters/fork.js": "755b4fbe9d968153e242a11ae052471ec2952572d5cc9648561d276c18fa33e9",
         "critters/fork_pupil.js": "17671aed61e61c27305d70c774fc156890a31da45257b42ccaac5fd335452fd3",
-        "critters/fork_view.js": "2f3ff9c231b5bac923f19f523a08581cb8b9ab0b4ca3d032ffcd7953f057f300"
+        "critters/fork_view.js": "2f3ff9c231b5bac923f19f523a08581cb8b9ab0b4ca3d032ffcd7953f057f300",
+        "critters/island_quill.js": "5e3732614c34126aa3dee198c856b033d4c148010ee5c8e0d2f4e88db0de8b75"
       },
-      "genome_sha256": "cff124f05169756f0405ac1b51d1a96dbb0dcc7e4eabb6a90d69da97c173aecd",
-      "instrument_sha256": "5fe9bc805ccf2371b1a28f091b01478b66928e3dc06cca888a35fe3ee06240e3",
+      "genome_sha256": "b5d5b4f636fa1d0263def896b27377e027f66b793598ef2dfc61cce4884162e1",
+      "instrument_sha256": "09411c33e69f375c9b7e3ea45046f5a556445828c30e604943a6e4ff5e0dceef",
       "study": "site-critters",
-      "output_sha256": "c60104c76da33a7154c03180fe42a801cdac5b57e74577abde978f4df06278bc"
+      "output_sha256": "006785c32374a2e81326d7236f8f64bb04c13ed8e6ed9fb81ae3f4c68355ab12"
     },
     {
       "id": "site-biped",
@@ -24411,8 +24414,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "c7f02e7ac4892d1719916025b22e933886df21b5fbc6e4bca2b74991b724451a",
-      "output_sha256": "3215ce3375e30e1a97c4aa3efcd2bcc96e8e64e56aba20119ceb23e365ed6062"
+      "instrument_sha256": "30f3545347ba4fd236e5e7d3bd5e2ca812a73e8757f6a21b49b98f15615f376b",
+      "output_sha256": "93d861e6eae0de0700bcdfafa645cf01ce56d64d38d19643771cd81c609a1ab7"
     },
     {
       "id": "site-choosing",
@@ -26208,7 +26211,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "2c7186dac495ba435a3f5b8fd1404e956f97aa53b17609d96572ed11a9bf4e63"
+      "output_sha256": "ab760b40d24b132136de73e114787544937da073bb9fc164546b658dc9cf6af9"
     },
     {
       "id": "site-material-local-arms",

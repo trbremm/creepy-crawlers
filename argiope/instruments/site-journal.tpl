@@ -92,6 +92,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-quill-island">
+<h2>Quill walks the island</h2>
+<p>Open <a href="../critters/">Ink Critters</a> and watch a hungry bug. The dotted line marks its destination. Reverse the island wind before the bug reaches the ridge and see which lookout it chooses. A spider, a wall or a passing moth can interrupt the trip.</p>
+</article>
+
 <article class="day" id="d2026-12-18-quill-fork">
 <h2>How much is a clue worth?</h2>
 <p>In <a href="../critters/">Ink Critters</a>, open Quill's fork. With no clue he climbs for wind, checks a lookout and follows scent. Give him the scent first and watch which trips disappear. His twin grew up paying six times the effort to climb. Reverse the wind to see the cost of his shortcut.</p>
