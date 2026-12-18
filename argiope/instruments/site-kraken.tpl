@@ -37,7 +37,7 @@
 <div id="rhythmPanel" hidden>
 <label><input id="noCredit" type="checkbox"> Restart with exploration only</label>
 <p id="size"></p>
-<p>@@AG:fields:p-4@@ <a href="../journal/index.html#kraken-rhythm">What did Cajal see?</a></p>
+<p>@@AG:fields:p-4@@ <a href="../journal/index.html#kraken-rhythm">What did Cajal see?</a> Then explore <a href="../journal/index.html#kraken-trace">how long a touch stays visible</a>.</p>
 </div>
 <p>@@AG:fields:p-5@@ <a href="../journal/index.html#kraken-material">Cajal</a>. Try a new birth with elasticity alone.</p>
 </div>
