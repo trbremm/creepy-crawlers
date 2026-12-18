@@ -168,7 +168,7 @@ class Studio(Handler):
             path = "/escher/index.html"
         if not re.fullmatch(r"/(?:escher/(?:index\.html|[\w-]+\.js)|style/[\w-]+\.(?:js|css))", path):
             return self.send_error(404)
-        file = DOCS / path[1:]
+        file = self.server.docs / path[1:]
         if not file.is_file():
             return self.send_error(404)
         mime = {".js":"text/javascript", ".html":"text/html", ".css":"text/css"}[file.suffix]
@@ -235,12 +235,13 @@ class LocalHTTP(ThreadingHTTPServer):
     request_queue_size = 32
 
 
-def studio(ask=translate, shelf=None):
+def studio(ask=translate, shelf=None, *, docs=DOCS):
     server = LocalHTTP(("127.0.0.1", 0), Studio)
     server.host = "127.0.0.1:"+str(server.server_port)
     server.network = None
     server.busy = threading.Lock()
     server.ask = ask
+    server.docs = docs
     server.shelf = shelf or Shelf()
     return server
 

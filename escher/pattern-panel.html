@@ -1,0 +1,20 @@
+<details id="patterns">
+<summary>Pattern Garden &middot; draw a family of forms</summary>
+<p>Change five to seven and compose again. Which stems keep their leaf count?</p>
+<label for="patternWords">Name a part, use it, then edit one copy.</label>
+<textarea id="patternWords" rows="8" maxlength="2400">A reed is a green straight stem with five leaves on the left.
+A sun is a gold flower with eight petals.
+A lantern is a reed with a sun at its tip.
+A gate is a lantern beside a mirrored lantern.
+Draw a gate beside a lantern.
+Give the second reed 3 leaves.</textarea>
+<button type="button" class="cc-btn" id="compose">Compose</button>
+<button type="button" class="cc-btn" id="recover" disabled>Describe ink</button>
+<output id="gardenStatus" role="status"></output>
+<canvas hidden width="1200" height="780" id="print" style="width:100%;height:auto">Pattern print</canvas>
+<p>Describe ink tries a small set of shapes. It can recover a recipe for a matching print. Your names and edits may differ.</p>
+<pre id="recipe" style="white-space:pre-wrap"></pre>
+<button type="button" class="cc-btn" id="reuse" hidden>Use recovered words</button>
+<button type="button" class="cc-btn" id="restoreWords" hidden>Restore my words</button>
+<p>Try changing the first green to red in each recipe. Do the same stems change?</p>
+</details>

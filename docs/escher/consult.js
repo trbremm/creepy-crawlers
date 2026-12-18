@@ -141,19 +141,23 @@ if(document.documentElement.dataset.pandora==='local'){
     if(value)ask([...answers,value]);
   };
   answer.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();reply.click();}};
+  byId('earChallenge')?.addEventListener('click',reset);
   byId('useDraft').onclick=()=>{
     if(source!==original.value||review.hidden)return;
     try{
-      if(rig)readRequest(draft.value);
-      else if(!describe(draft.value))throw Error('Use a sketch shape in the draft.');
-      original.value=draft.value;
-      byId('say').requestSubmit();
+      if(typeof resetEar==='function')resetEar();
+      if(rig)byId('response').textContent=executeRequest(readRequest(draft.value));
+      else{
+        const next=describe(draft.value);
+        if(!next)throw Error('Use a sketch shape in the draft.');
+        drawSketch(next);
+      }
       if(!rig&&byId('remember').checked){
         if(draft.value===offered)save(resolved,draft.value,source);
         else dialogue.textContent='Edited draft. Name it on the language shelf to keep it.';
       }
     }catch(e){dialogue.textContent=e.message;}
-    finally{original.value=source;}
+
   };
   const b=document.createElement('button');
   b.type='button';b.className='cc-btn';

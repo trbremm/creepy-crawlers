@@ -137,20 +137,22 @@ function executeRequest(plan) {
   return labels.join(' · ');
 }
 
+function drawSketch(next){
+  sketch=next;
+  if(!subject.querySelector('[value=sketch]'))subject.add(new Option('My sketch','sketch'));
+  executeRequest({subject:'sketch',mode:next.mode,sun:next.sun});
+  byId('response').textContent='Sketch · '+next.scene.map(o=>[o.paint,o.kind,o.bend,o.anchor,
+    ...o.marks.map(m=>m.count+' '+m.name+' '+m.side)].filter(Boolean).join(' ')).join(' · ');
+}
+
 byId('say').onsubmit=event=>{
   event.preventDefault();
+  if(byId('learned')?.checked)return previewEar();
   let plan;
   try {
     const text=byId('request').value;
     const next=describe(text);
-    if(next) {
-      sketch=next;
-      if(!subject.querySelector('[value=sketch]'))subject.add(new Option('My sketch','sketch'));
-      executeRequest({subject:'sketch',mode:next.mode,sun:next.sun});
-      byId('response').textContent='Sketch · '+next.scene.map(o=>[o.paint,o.kind,o.bend,o.anchor,
-        ...o.marks.map(m=>m.count+' '+m.name+' '+m.side)].filter(Boolean).join(' ')).join(' · ');
-      return;
-    }
+    if(next)return drawSketch(next);
     plan=readRequest(text);
   }
   catch(error) {byId('response').textContent=error.message;return;}
