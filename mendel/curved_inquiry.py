@@ -10,8 +10,17 @@ def write(seed, cone=25, forks=31):
                 angle=.7, reach=.5, radius=.8, rebuild=128)
 
 
+def reader(seed, mode):
+    if mode not in ('pair', 'direct'):
+        raise ValueError('unknown reader')
+    return dict(write(seed, 25, 80), reader=mode)
+
+
 def grow(card):
-    if card != write(card['parent']['seed'], card['cone'], card['forks']):
+    seed = card['parent']['seed']
+    expected = (reader(seed, card['reader']) if 'reader' in card
+                else write(seed, card['cone'], card['forks']))
+    if card != expected:
         raise ValueError('unknown developmental card')
     board = cajal.grow(card['parent'])
     cajal.say_back(board)

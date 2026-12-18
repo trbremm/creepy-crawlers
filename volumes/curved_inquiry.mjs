@@ -14,6 +14,26 @@ function distance(a,b,flat){
     : Math.acosh(Math.max(1,a[0]*b[0]-a[1]*b[1]-a[2]*b[2]));
 }
 
+// Local rotary encoder. Three pads sense interference power. No leaf ID.
+// The encoder is supplied, using the current hinge displacement as input.
+export function readHead(angle,mode){
+  if(!mode || mode==='fixed') return 0;
+  if(mode==='direct') return angle;
+  const common=mode==='common'?1.73:0;
+  const a=16*angle+common;
+  const b=17*angle+common+(mode==='slip'?.2:0);
+  let best=-1, position=0;
+  for(const pad of [0,-.2,.2]){
+    const x=mode==='reverse'?b:a, y=mode==='reverse'?a:b;
+    const gain=mode==='single'?0:1;
+    const re=Math.cos(x)+gain*Math.cos(y-pad);
+    const im=Math.sin(x)+gain*Math.sin(y-pad);
+    const power=(re*re+im*im)/4;
+    if(power>best){best=power; position=pad;}
+  }
+  return position;
+}
+
 // The emitter has no child address. Every grown nonroot site can receive.
 // The structural parent is used to position tissue, never to deliver a pulse.
 export function geometry(nodes,c,cut={}){
@@ -25,10 +45,11 @@ export function geometry(nodes,c,cut={}){
   }
   for(const [i,n] of nodes.entries()){
     if(!n.children) continue;
+    const offset=readHead(cut.straight?0:n.angle,cut.reader??c.reader);
     links[i]=[1,-1].map(side=>{
-      const socket=move(frames[i],side*c.angle,c.reach,flat)[0];
+      const socket=move(frames[i],side*c.angle+offset,c.reach,flat)[0];
       // Forward cone excludes the emitting parent and backward receivers.
-      const tip=move(frames[i],side*c.angle,c.reach+.12,flat)[0];
+      const tip=move(frames[i],side*c.angle+offset,c.reach+.12,flat)[0];
       let best=c.radius, target=-1;
       for(let j=1;j<nodes.length;j++){
         if(j===i) continue;
