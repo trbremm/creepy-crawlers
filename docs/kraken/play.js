@@ -14,10 +14,10 @@ async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
   const [genes,glands,reward,satisfaction,curiosity]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json'),json('curiosity.json')]);
-  const mantle=await json('active.json');
+  const mantle=await json('active.json'), material=await json('material.json');
   const selector=el('brain');
   const requested=new URLSearchParams(location.search).get('brain');
-  selector.value=['original','forecast','glands','reward','satisfaction','curious','active'].includes(requested)?requested:'active';
+  selector.value=['original','forecast','glands','reward','satisfaction','curious','active','material'].includes(requested)?requested:'active';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const drive=el('drive');
   const requestedDrive=new URLSearchParams(location.search).get('drive');
@@ -35,6 +35,7 @@ async function play(){
   function rebirth(){
     sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
       reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction},
+      material:{...genes,glands,reward,satisfaction,curiosity,mantle,material},
       active:{...genes,glands,reward,satisfaction,curiosity,mantle},
       curious:{...genes,glands,reward,satisfaction,curiosity}})[selector.value];
     el('interest').hidden=!sea.plasticity?.curiosity;
@@ -50,11 +51,18 @@ async function play(){
     const active=selector.value==='active';
     el('reach').hidden=!active;
     el('blind').checked=false;
-    drive.disabled=active;
+    const soft=selector.value==='material';
+    el('materialPanel').hidden=!soft;
+    drive.disabled=active||soft;
+    if(soft)drive.value='arms';
     if(active)drive.value='arms';
     sea.drive=drive.value;
     sea.foodCount=active?1:8;
     sea.reset();
+    if(soft){
+      sea.brain.cut.elasticOnly=el('substance').value==='elastic';
+      sea.brain.cut.rigid=el('substance').value==='rigid';
+    }
     if(active){
       for(let i=1;i<8;i++)sea.place(i,[20+i,20]);
       offer(1,.14,1.34);
@@ -73,7 +81,7 @@ async function play(){
     sea.brain.cut.mute=el('mute').checked;
     const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
     sea.step();
-    if(sea.plasticity.mantle){
+    if(selector.value==='active'){
       const ids=sea.last.touch.flatMap((row,i)=>row.some(Boolean)?[i+1]:[]);
       contactTime=ids.length?contactTime+1:0;
       el('catch').textContent=!ids.length?'No contact':
@@ -102,7 +110,7 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  el('reset').onclick=selector.onchange=drive.onchange=rebirth;
+  el('substance').onchange=el('reset').onclick=selector.onchange=drive.onchange=rebirth;
   rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{
     const v=e.target.value/100;
@@ -221,6 +229,21 @@ async function play(){
     P.circle(u,v,6,{w:2});P.knot(u,v,2.4);
     P.label(drive.selectedOptions[0].text,24,34,{size:22});
     const distance=Math.hypot(...sea.massCenter.map((n,i)=>n-origin[i]));
+    if(sea.plasticity?.material){
+      const ctx=el('bends').getContext('2d');
+      ctx.clearRect(0,0,640,360);
+      let written=0;
+      sea.brain.lobes.forEach((l,i)=>l.material.forEach(({bend,rest},j)=>{
+        if(Math.abs(rest)>.001)written++;
+        for(const [row,x] of [[0,bend-rest],[1,rest]]){
+          ctx.fillStyle=x<0?'#266679':'#9a441e';
+          ctx.globalAlpha=Math.min(1,.08+Math.abs(x)*2.6);
+          ctx.fillRect(j*20+1,row*192+i*21+1,18,19);
+        }
+      }));
+      ctx.globalAlpha=1;
+      el('retained').textContent=written+' of 256 cells shifted their resting level by more than 0.001';
+    }
     el('travel').textContent=(distance*100).toFixed(1)+' cm from birth / whole body';
     P.label((sea.t*.02).toFixed(1)+' s',790,34,{size:16});
     for(const [key,value] of Object.entries({hunger:1-sea.gut,energy:sea.energy,curiosity:sea.curiosity}))

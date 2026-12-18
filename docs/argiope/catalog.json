@@ -6840,7 +6840,7 @@
         },
         "title": "The kraken",
         "question": "What happens when all eight tentacles share a moving body?",
-        "mechanism": "Offer food between two tentacles, then cover the new visual inputs.",
+        "mechanism": "Move food between the arms or watch a pulse leave a trace inside the swimming Kraken.",
         "parts": [
           "Motion",
           "Creatures"
@@ -6860,7 +6860,7 @@
           ],
           [
             "Controls and labels",
-            "Pull · Drop food · Cast shadow · Offer above · Offer below · Swimming · Pause · Slow motion",
+            "Pull · Drop food · Cast shadow · Rebirth with · Offer above · Offer below · Swimming · Pause",
             "Instrument layout"
           ]
         ],
@@ -6909,16 +6909,16 @@
         }
       ],
       "sha256": {
-        "experiments/site/site-kraken.json": "5f5363ca5cdfd04044bb718924a85befcf001e6d216d25a84d37f92c49caaf40",
+        "experiments/site/site-kraken.json": "217e9e6c2469978bef838309301318a54d98f3110e86ef53e0b9e8048811432a",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "c7be1a2bfbf11488bf6abf5e2984ef7c4eeac71ce54ad46e41d286a9d24a0c62",
+        "template": "f4781764a365b2c6684ada959f11add3af9d692ebdb9142ed6ab970ded5a3042",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
           "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
-          "kraken/play.js": "a4fbdfc5e18c8ef8a32a7dd0bf6e7101af94030aa93740f0c7ee9d465d81df49"
+          "kraken/play.js": "b33d31d0d61a66511eba6bd81010cfe78a0ae2c034d394989eee49bd6e2b08c7"
         },
         "settings": {
           "hunger": "45",
@@ -21106,7 +21106,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "The kraken",
-          "blurb": "Offer food between two tentacles, then cover the new visual inputs.",
+          "blurb": "Move food between the arms or watch a pulse leave a trace inside the swimming Kraken.",
           "card": "style/cards/kraken.svg",
           "question": "What happens when all eight tentacles share a moving body?",
           "lab": "argiope/site-kraken.html"
@@ -21127,12 +21127,12 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
-        "kraken/play.js": "a4fbdfc5e18c8ef8a32a7dd0bf6e7101af94030aa93740f0c7ee9d465d81df49"
+        "kraken/play.js": "b33d31d0d61a66511eba6bd81010cfe78a0ae2c034d394989eee49bd6e2b08c7"
       },
-      "genome_sha256": "5f5363ca5cdfd04044bb718924a85befcf001e6d216d25a84d37f92c49caaf40",
-      "instrument_sha256": "c7be1a2bfbf11488bf6abf5e2984ef7c4eeac71ce54ad46e41d286a9d24a0c62",
+      "genome_sha256": "217e9e6c2469978bef838309301318a54d98f3110e86ef53e0b9e8048811432a",
+      "instrument_sha256": "f4781764a365b2c6684ada959f11add3af9d692ebdb9142ed6ab970ded5a3042",
       "study": "site-kraken",
-      "output_sha256": "1970ace7290b46ef60224b3f9837cac89d8c685bdc7960e84139a92224ea57ba"
+      "output_sha256": "9d4dd3808a926decb38e50e479bc53c076ee1e247e3a0465d12981bbe15ea00b"
     },
     {
       "id": "site-bodygen",
@@ -24269,9 +24269,9 @@
       "sha256": {
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
-      "genome_sha256": "780fd8f2dca62ab629782dde5f36fd9afa902ebc7379253e748270eaf65f054a",
-      "instrument_sha256": "3607b77381b2d2618572472a55949979f34eda8430e28dbba28133a4779ad1ae",
-      "output_sha256": "7b8d8d78402f9c6a9a157383939bf494bb31ab6ad33339e8938b0d070cea3458"
+      "genome_sha256": "df82cb059e9a8bbdbde146b21491765396ab4ab5e5a4ef9aeb8b5ff646110ac4",
+      "instrument_sha256": "c7a134da74e7de16ffde95ea6f9cc275f843a53c368cd3ec5707029168af277f",
+      "output_sha256": "b47fdae5dbeb761ecfaad4065bdff4c1c6eb801a8d0e9d950f306c7f23f97e69"
     },
     {
       "id": "site-choosing",
@@ -26067,7 +26067,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "e460100450aa04960a51e89955d8717831567e3ae8be29a1e256617092b4fe8f"
+      "output_sha256": "22d3e9230b8bd815a5a5467595a6d4f36badb0eed43df9bbd396292b83a24257"
     },
     {
       "id": "site-material-local-arms",

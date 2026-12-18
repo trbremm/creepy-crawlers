@@ -1,9 +1,10 @@
+import {transmit} from './material.js';
 // Repeated across eight lobes, eight hinge positions and three planes.
 // All reads are from earlier states. Mirrored terminals share their weights.
 export function growMantle(){
   return Array.from({length:8},()=>[0,0,0]);
 }
-export function mantle(lobes,s,genes,cut){
+export function mantle(lobes,s,genes,cut,material){
   const [side,own,feedback,spread,bias,contact,leak,old]=genes;
   const next=lobes.map((l,i)=>{
     const get=j=>lobes[(i+j+8)%8].mantle;
@@ -22,7 +23,7 @@ export function mantle(lobes,s,genes,cut){
   next.forEach((plane,i)=>{
     const l=lobes[i];
     l.mantle=plane;
-    const v=l.history[0];
+    const v=material?l.history[0].map((x,j)=>x*transmit(l,j,material,cut)):l.history[0];
     torque.push(plane.map((p,k)=>cut.quiet?0:.24*Math.tanh(p[2]+old*(v[k]-v[15-k]))));
     suck.push(plane.map((p,k)=>cut.quiet||cut.dry?0:Math.max(0,Math.tanh(bias*p[0]+old*v[16+k]))));
   });
