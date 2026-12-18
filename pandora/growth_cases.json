@@ -25,5 +25,14 @@
     "test": "test_sparse",
     "control": "test_failure",
     "limit": "The full workbench still needs its dependencies"
+  },
+  {
+    "goal": "Design relevant Dreamscape dream DNA for an individual brain",
+    "tried": "Rotate the same rooms for everyone or select a lesson from one future",
+    "scaffold": "Manually pick a room and check whether slippery ground reached the body",
+    "replacement": "Generate a terrain variation from individual trials and require exposure and two screening wins",
+    "test": "test_dream_design",
+    "control": "test_dream_control",
+    "limit": "Bounded rolling worlds and supplied scores. Screening cannot guarantee transfer."
   }
 ]

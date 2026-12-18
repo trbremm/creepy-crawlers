@@ -147,3 +147,30 @@ class Practice(unittest.TestCase):
         for bad in ({"control":cases[0]["test"]}, {"test":"test_invented"}, {"tried":""}):
             with self.assertRaises(ValueError):
                 g.validate([cases[0] | bad], Practice)
+
+    def test_dream_design(self):
+        from .dream_dna import generate, select
+        row = dict(mask=7, places=5, stalls=14, slip=0, grade=.01, lightLevels=12)
+        child = generate(row, 4, None)
+        self.assertEqual(child["mask"], 6)
+        self.assertEqual(child["position"], [.036, .036])
+        self.assertNotEqual(child["offset"], child["gripOffset"])
+        changed = generate(dict(row, stalls=0, places=11, slip=5), 4, child)
+        self.assertEqual(changed["mask"], 4)
+        self.assertNotEqual(child["position"], changed["position"])
+        self.assertNotEqual(changed["offset"], child["offset"])
+        rows = [row, dict(row, mask=0), dict(row, mask=6, slip=100)]
+        trials = [dict(rms=v) for v in (.11, .13, .08)]
+        self.assertEqual(select(rows, trials, trials), 2)
+        self.assertEqual(select(rows, trials, trials, fixed=True), 0)
+
+    def test_dream_control(self):
+        from .dream_dna import select, tissue
+        a = dict(mask=0, places=6, stalls=1)
+        b = dict(mask=2, places=9, stalls=0, slip=0)
+        self.assertEqual(select([a,b], [a,b], [a,b]), 0)
+        b["slip"] = 1
+        self.assertEqual(select([a,b], [a,b], [b,a]), 0)
+        self.assertEqual(select([a,b], [a,b], [a,b]), 1)
+        with self.assertRaises(ValueError):
+            tissue(dict(tick=179, memory={"test":1}))

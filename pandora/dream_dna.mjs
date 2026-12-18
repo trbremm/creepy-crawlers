@@ -14,7 +14,7 @@ export function round(grow,{boards,seed,dna,priors,exam=false}){
   const packets=[];
   function live(prior){
     const commands=[],cells=new Set(),lights=new Set();
-    let stalls=0,slip=0;
+    let stalls=0;
     const {state,stats}=roll(make(prior),prior,seed,mask&4?5:0,b,true,
       ({input,position:[x,y],speed,heading,d})=>{
         if(exam&&b.aster)packets.push(structuredClone(input));
