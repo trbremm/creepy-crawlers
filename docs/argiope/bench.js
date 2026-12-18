@@ -35,6 +35,46 @@
   const recorded='Recompute from recorded observations';
   let run;
   switch (kind) {
+    case 'forecast':
+      explain('A single pulse gives the starting number. Each fold doubles its distance from the nearer end of the interval. Can the last layer tell which half it lands in? Block the middle crossing for one tick and compare. Half right is 128.', 'Frozen curved network · seed 71');
+      choose('Block the crossing',['Never','Tick 2','Tick 3']);
+      choose('Read the last layer',['Tick 3','Tick 6']);
+      run=(cut,delay)=>{
+        const {level,idx,w,drive,gain,bias,x,noise,heads}=data;
+        const [center,weights]=heads[delay], tick=delay?6:3;
+        const totals=[0,0,0,0];
+        let now=new Float64Array(level.length), next=now.slice();
+        for(let trial=0;trial<x.length;trial++){
+          now.fill(0);
+          for(let t=0;t<=tick;t++){
+            const eta=noise[t][Math.floor(trial/16)];
+            for(let i=0;i<level.length;i++){
+              let sum=0;
+              const closed=cut && t===cut+1 && level[i]===2;
+              for(let j=0;j<idx[i].length;j++){
+                const source=idx[i][j];
+                if(!closed || level[source]!==1) sum+=w[i][j]*now[source];
+              }
+              next[i]=Math.tanh(gain*sum+bias[i]+eta[i]+(t?0:1.2*(x[trial]-.5)*drive[i]));
+            }
+            [now,next]=[next,now];
+          }
+          const scores=[0,0,0,0];
+          for(let i=0,j=0;i<level.length;i++) if(level[i]===3){
+            for(let k=0;k<4;k++) scores[k]+=(now[i]-center[j])*weights[j][k];
+            j++;
+          }
+          let truth=x[trial];
+          for(let k=0;k<4;k++){
+            if((scores[k]>0)===(truth>.5)) totals[k]++;
+            truth=1-Math.abs(2*truth-1);
+          }
+        }
+        const names=['Start','One fold','Two folds','Three folds'];
+        bars('Correct out of 256 at tick '+tick,names.map((n,i)=>[n,totals[i]]),
+          names.map((n,i)=>n+' '+totals[i]).join(' · ')+'. Each bar uses the same 256 starting values.',256);
+      };
+      break;
     case 'waves':
       explain('Hold the tick fixed and change the mesh. How many different waves can one positive address identify?', recorded);
       choose('Mesh',['Lexical','Ordinary']);

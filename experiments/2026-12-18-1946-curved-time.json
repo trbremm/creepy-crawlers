@@ -1,0 +1,61 @@
+{
+  "title": "Can a curved path carry a forecast?",
+  "question": "When a pulse reaches the far end of a growing network, can it still predict what comes next?",
+  "mechanism": "One pulse gives a starting number. Double it below halfway or double its distance from one above halfway. Repeat three times. Four layers carry the pulse forward. As more links open, a curved distance rule changes their strengths. Each layer has a reader fitted on separate examples.",
+  "try": "Block the crossing at tick two, then at tick three. Read at tick three and again at six. Which clues return?",
+  "observe": "At the entrance the reader got the next side right 93 times in 100. Three hops later it could still read the starting side, but the next side was close to a coin toss.",
+  "prediction": "I expected curvature to improve late predictions across all three networks.",
+  "control": "Compare the same links with flat distances. Block the middle crossing for one tick, then repeat one tick later.",
+  "procedure": "Run python -B -m pandora verify einstein/forecast and python -B -m pandora.curved_trace. Inspect the first four rows in each trace.",
+  "limits": "Fixed inputs, fitted readers and three growing networks. Growth followed echoes during practice without seeing the forecasts. The task gave the timing and the direction of travel.",
+  "status": "lead",
+  "version": 1,
+  "id": "2026-12-18-1946-curved-time",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "cells",
+    "relation": "exchange",
+    "partner": "waves",
+    "alt": "A pulse crosses a group of cells."
+  },
+  "source_revision": "acd3c08f06ee59437f8299317dffd1c26f90764e",
+  "sources": [
+    "log/2026-12-18/1946-curved-time.md",
+    "mendel/curved_time.py",
+    "volumes/curved_time.py",
+    "pandora/curved_time.py",
+    "pandora/curved_trace.py",
+    "einstein/forecast/71.json",
+    "einstein/forecast/72.json",
+    "einstein/forecast/73.json",
+    "einstein/forecast/trace.json",
+    "einstein/forecast/pupil.json"
+  ],
+  "related": [
+    "site-volume-arrow"
+  ],
+  "parts": [
+    "Chorus",
+    "Mendel",
+    "Pandora"
+  ],
+  "claims": [
+    [
+      "Late forecasts on the same curved-grown links",
+      "51.1% curved and 52.0% flat",
+      "Three steps, waits of nine and twelve ticks"
+    ],
+    [
+      "Starting side at first arrival",
+      "530 of 768",
+      "Three networks on the same 256 fresh inputs"
+    ],
+    [
+      "Next side at first arrival",
+      "389 of 768",
+      "The first step of the folded map"
+    ]
+  ]
+}

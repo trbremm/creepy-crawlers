@@ -18,6 +18,7 @@ LIVE = {
 }
 
 TOOLS = {
+    "2026-12-18-1946-curved-time": "forecast",
     "2026-12-17-2222-escher-wording": "verb",
     "2026-12-17-2250-pandora-storage-maintenance": "bytes",
     "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from": "rest",
@@ -30,7 +31,7 @@ TOOLS = {
     "thiago-pilot": "recent", "thiago-retention": "return",
 }
 
-INPUTS = dict(rest="erasure/rest/readout.json", trail="frankenbolt-aurora/fresh.json",
+INPUTS = dict(forecast="einstein/forecast/pupil.json", rest="erasure/rest/readout.json", trail="frankenbolt-aurora/fresh.json",
               waves="genesis/lesson-address.json", recall="pandora/cognition-study.json",
               repair="pandora/recovery-study.json", **{"return": "thiago/retention.json"})
 
@@ -42,6 +43,8 @@ def payload(root, g):
         path = INPUTS[kind]
         require(path in g["sources"], f"{g['id']} needs cited data {path}")
         src = load(root/path)
+        if kind == "forecast":
+            data = src
         if kind == "rest":
             data = {k: src[k] for k in ("on","off")}
         if kind == "waves":
