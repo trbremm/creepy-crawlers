@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "goal": "Can the organism discover what it needs to know and act to find out?",
+  "body": "Seebug",
+  "test": "seebug_truth",
+  "pair": {
+    "theory": "Einstein",
+    "integration": "Cajal",
+    "focus": "timing and embodiment"
+  },
+  "checks": {
+    "baseline": "a0763f6f #338 frozen Seebug only",
+    "prediction": "An identical passive history cannot separate the twins",
+    "intervention": "Cut the independent view after voluntary movement versus sham",
+    "retention": "Old K and walking after sleep and disconnected restart",
+    "next_question": "Does remembered probe utility reverse when the channel changes?"
+  },
+  "reuse": [
+    {
+      "goal": "Find a preferred result again after renumbering",
+      "tried": "Compare result lists and immediate selections",
+      "scaffold": "Remember a display position by hand",
+      "replacement": "Count selected entries by identity within the same result set",
+      "test": "test_reorder",
+      "control": "test_split_and_tie",
+      "limit": "Preference is shared locally and never evidence of correctness",
+      "matched": [
+        "find"
+      ]
+    },
+    {
+      "goal": "Investigate failures without the full workbench",
+      "tried": "Start Pandora in a sparse checkout missing volumes",
+      "scaffold": "Expand the checkout just to inspect previous failures",
+      "replacement": "Start the growth report before importing the full command parser",
+      "test": "test_sparse",
+      "control": "test_failure",
+      "limit": "The full workbench still needs its dependencies",
+      "matched": [
+        "needs"
+      ]
+    },
+    {
+      "goal": "Talk to Pandora offline using microphone speech recognition and speech output",
+      "tried": "Dictate find fly to the local Windows recognizer",
+      "scaffold": "Type catalog questions in chat",
+      "replacement": "Review one transcript, correct or skip, then speak the catalog reply with the microphone closed",
+      "test": "test_speech",
+      "control": "test_speech_control",
+      "limit": "Simulated I/O in CI. Use speech --check for Windows voices. Human audio remains unverified.",
+      "matched": [
+        "find"
+      ]
+    }
+  ],
+  "measures": [
+    "retained tasks and failures",
+    "capacity and work per successful task",
+    "distinct brains tested",
+    "research and runtime assistance"
+  ],
+  "route": [
+    "python",
+    "-B",
+    "-m",
+    "pandora",
+    "grow",
+    "Can the organism discover what it needs to know and act to find out?",
+    "--body",
+    "Seebug",
+    "--test",
+    "seebug_truth",
+    "--out",
+    "FRESH_RUN"
+  ]
+}

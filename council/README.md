@@ -64,3 +64,6 @@ The plan returns a grow argument list. It never executes stored text
 or authorizes new work. Run the registered route under the actual
 owner scope. Use the [first replay](../ouroboros/seebug-recovery/README.md)
 to see the returned evidence and outstanding limitations.
+
+[Genesis — The Unfamiliar World](unfamiliar/README.md) coordinates the
+five fronts, shared controls and three rounds before convergence.
