@@ -70,5 +70,14 @@
     "test": "test_description_evidence",
     "control": "test_missing_reference",
     "limit": "Animal senses only. An adult reference does not preserve age. Longer descriptions are search hints."
+  },
+  {
+    "goal": "Draw and describe a puppy with the hive disconnected",
+    "tried": "Route puppy to the adult dog picture and lose age",
+    "scaffold": "Echo the request or look up a caption",
+    "replacement": "Use shared-picture with one contact bank both ways. Test the caption after substituting only the pixels.",
+    "test": "test_puppy_age_port",
+    "control": "test_no_caption_from_missing_evidence",
+    "limit": "One exemplar per animal. Run pandora.test_shared_picture for the causal tests. No general age transformation."
   }
 ]

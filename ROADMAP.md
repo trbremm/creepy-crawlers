@@ -2,6 +2,14 @@
 
 The [foundational principles](PRINCIPLES.md) describe what should survive changes in architecture, research direction and experimental results.
 
+2026-12-18 · [A shared hypervolume for every front](escher/shared/README.md#council-work).
+For each new capability, identify its input and output on the shared field,
+which contacts experience changes, and the intervention that would show
+whether another capability uses those same changes. Keep the old supplier
+as a control. Check a fresh process with the hive, teacher and lookup
+disconnected. The first drawing and reading test lives in
+`python -B -m pandora shared-picture`. Other fronts remain open.
+
 2026-12-17 · [Reading a stored distinction](log/2026-12-17/1956-receiver-audit.md). Check the first consumer of a card before changing the encoding. Test a food-only reader with hunter-only input. Compare a moving creature to a passive one on the same slopes.
 
 2026-12-17 · [River receivers](log/2026-12-17/1430-river-receivers.md). Keep strict passage for continuous site timing. Score the exact replies and their use separately before changing the wiring. In Kraken compare late travel and a matched constant dose before crediting reward timing.

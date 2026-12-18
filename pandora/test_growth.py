@@ -219,3 +219,17 @@ class Practice(unittest.TestCase):
         self.assertEqual(reader.read("duckling")["species"], "duck")
         for word in ("duckling", "gosling", "calf", "cub"):
             self.assertEqual(reader.read(word)["choice"], "NONE")
+
+    def test_puppy_age_port(self):
+        from .shared_picture import caption, parse
+        juvenile = parse("Draw a puppy in a blue frame with a dot on the right.")
+        adult = parse("Draw a dog in a blue frame with a dot on the right.")
+        self.assertNotEqual(juvenile[0], adult[0])
+        self.assertEqual(juvenile[1:], adult[1:])
+        self.assertEqual(caption(juvenile),"A puppy in a blue frame with a dot on the right.")
+
+    def test_no_caption_from_missing_evidence(self):
+        from .shared_picture import caption, parse
+        self.assertEqual(caption([None, 2, 1]), "Unresolved.")
+        with self.assertRaises(ValueError):
+            parse("A puppy smiling under the stars.")

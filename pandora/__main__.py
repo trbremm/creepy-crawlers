@@ -29,6 +29,13 @@ def parser(commands=None):
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
     from pathlib import Path
+    shared = sub.add_parser("shared-picture", help="School one reciprocal drawing and description field")
+    shared.add_argument("--pupil", type=Path, default=ROOT/"escher/shared/connected/pupil.json")
+    shared.add_argument("--output", type=Path, help="fresh PNG for --draw")
+    direction = shared.add_mutually_exclusive_group(required=True)
+    direction.add_argument("--school", type=Path, help="fresh school folder")
+    direction.add_argument("--draw", help="e.g. Draw a puppy in a blue frame with a dot on the right.")
+    direction.add_argument("--describe", type=Path, help="80x80 school PNG")
     reader = sub.add_parser("descriptions", help="Inspect grounded animal meanings and source sentences")
     read = reader.add_mutually_exclusive_group(required=True)
     read.add_argument("--search", help="rank supporting descriptions without selecting a reference")
@@ -255,6 +262,9 @@ def main():
     except SystemExit as exc:
         growth.note("command", "parser", "error" if exc.code else "completed")
         raise
+    if opts.action == "shared-picture":
+        from .shared_picture import main as shared_main
+        return shared_main(opts)
     if opts.action == "descriptions":
         from .descriptions import main as describe
         return describe(opts)

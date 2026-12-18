@@ -1,5 +1,7 @@
 # Pandora
 
+[One memory for drawing and description](../escher/shared/README.md) runs offline with `python -B -m pandora shared-picture --draw "Draw a puppy." --output puppy.png`.
+
 [Read descriptions](../escher/descriptions/README.md) with `python -B -S -m pandora descriptions --read puppy` to see which words support a lesson.
 
 [Animal school](../escher/dog/README.md) teaches Escher from a local reference. Draw from memory with `python -B -m pandora animal-school dog.png --replay escher/dog/pupil.json`.

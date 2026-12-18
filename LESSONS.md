@@ -101,7 +101,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L208** [A toddler][addrToddler] bypassed its brain. Swap hive choice, cut communication and field, check motor forces and pose. A [fly catch](log/2026-12-17/2340-erasure-second-pass-live-controls-audit.md) hid lost climb control. Swap [Gauss sockets][addrGauss], [stale readings][addrStale] and [refresh cost][addrRefresh]. · fires on: `pandora/*` `biped/toddler_*` `fly/rhythm_handoff/*`
 
 - **L80** Perfect knowledge separates body from mind: given its true sideways drift during the hold, the kneeling toddler's third lift passed 19/20 fresh starts (clocks 6/20); upright toddler 144/144 with true COM, 0/144 without velocity. **Do:** try a new body skill with an oracle first: pass = school a sense. ([oracle](log/2026-12-13/1217-biped-mechanics-or-cognition-perfect-knowledge.md)) · fires on: `biped/*` `~oracle`
-- **L33** Seven [parses][addrParse] shared one shift. Test [capacity][addrDepth] and early failures across three seeds. Fix [exam][eswords]. [Check sense][d300]. [Blocks](log/2026-12-18/1038-dog.md). Test [edges][eseye], [parts][espix], [hatch][esh] and [cancellation](log/2026-12-17/2317-escher-material.md). · fires on: `*school*.py` `debt/pool/*` `pandora/chomsky*` `chomsky/*` `escher/*` `pandora/description*`
+- **L33** 7 [parses][addrParse], 1 shift. Test [capacity][addrDepth], early errors, 3 seeds. Freeze [exam][eswords]. [Check sense][d300]. [Blocks][d299]. [Swap pixels][d301]. Test [edges][eseye], [parts][espix], [hatch][esh] and [cancellation](log/2026-12-17/2317-escher-material.md). · fires on: `*school*.py` `debt/pool/*` `pandora/chomsky*` `chomsky/*` `escher/*` `pandora/description*` `*shared_picture*`
 - **L34** One start cannot verify fresh worlds. [Local audit][audit241] alone cannot verify GPT independence. **Do:** tick only what the Claim's numbers show; verifiers check every ticked box against the evidence, not the tick. ([second lamp lead](debt/pool/2026-12-13-a-second-lamp-can-take-over-pursuit-by.md), [pool](debt/pool/README.md#criteria)) · fires on: `debt/pool/*` `oppenheimer/*`
 - **L35** An offline test fed the wrong inputs gave a confident wrong diagnosis (adders tested at the already-too-small live scale). **Do:** record the live input statistics and replay them before explaining a failure. ([adders](log/2026-12-13/0339-verified-the-shelf-adders-ran-cold-they-did-not.md))
 - **L36** Check leaks, equal inputs, resets and hidden readouts. Test [attachment][att36] before replacement. **Do:** score prompts and [expansion][exp161]. Vary [history][relay152]. [Try rewiring][relay153]. [Check transitions][wire157]. [Retest order][order160]. [Reset between lessons][reset158]. [Reversal helped][glue36]. [Vary prefixes][quorum165]. [Withhold a reader][omit166] ([log](transplant/README.md)). · fires on: `transplant/*` `cambrian/*.py` `volumes/*history*.py` `language_shelf/stop*.py` `language_shelf/reset*.py` `agent_shelf/prompt_ops/*` `volumes/substitution.py` `volumes/diagrams.py` `debt/pool/*` `volumes/development*` `agent_shelf/information/glue*.py` `basis/*` `shelf_grammar/*`
@@ -222,10 +222,14 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krrock]: log/2026-12-17/1415-kraken-reward.md
 [krdose]: log/2026-12-17/1425-kraken-satisfaction.md
 [krlags]: log/2026-12-17/1435-kraken-curiosity.md
+[d299]: log/2026-12-18/1038-dog.md
+[d301]: log/2026-12-18/1103-shared-puppy.md
 [d300]: log/2026-12-18/1047-descriptions.md
 [eswords]: log/2026-12-17/2222-escher-wording.md
 [es]: log/2026-12-17/1953-escher.md
 [n2es]: log/2026-12-12/2106-toy-bot-commit-broke-the-compiler-fly-replay.md
+[d299]: log/2026-12-18/1038-dog.md
+[d301]: log/2026-12-18/1103-shared-puppy.md
 [d300]: log/2026-12-18/1047-descriptions.md
 [eswords]: log/2026-12-17/2008-escher-scenes.md
 [eseye]: log/2026-12-17/2020-escher-strokes.md
