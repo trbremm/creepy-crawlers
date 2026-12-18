@@ -1,0 +1,42 @@
+{
+  "title": "Can the hive teach Pandora during everyday work?",
+  "question": "Can a later task recover an earlier experiment using different words?",
+  "mechanism": "Pandora shares public experiment records locally after a successful build. A reviewed use on another task links its words to one exact revision.",
+  "try": "Try the synthetic example with just one of the two new words. Does the link survive?",
+  "observe": "A second checkout found the missing study after indexing. A fresh process recovered it from two new words after an assisted review.",
+  "prediction": "A reviewed link should survive a restart and stay attached to the same evidence.",
+  "control": "A single new word missed. Changing the control kept the new revision separate. A conflicting review called for another test.",
+  "procedure": "Run python -B -S -m pandora growth check with a disposable practice database.",
+  "limits": "Retrieval can surface a misleading result. Outcomes are reported by workers. We have yet to measure whether a fresh investigator solves more tasks independently.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-18-1207-hive-work-teaches-pandora-through-shared",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "66206fe5999645f04b9ddbfa2fd49ceecb49b155",
+  "sources": [
+    "log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md",
+    "pandora/exchange.py",
+    "pandora/test_growth.py",
+    "pandora/GROWTH.md"
+  ],
+  "related": [],
+  "parts": [
+    "Hive",
+    "Local practice",
+    "Argiope receipts"
+  ],
+  "claims": [
+    [
+      "Two misses",
+      "The next candidate kept the history",
+      "Search evidence only"
+    ],
+    [
+      "Review a new task",
+      "Two words recovered the control",
+      "Synthetic feedback"
+    ]
+  ]
+}

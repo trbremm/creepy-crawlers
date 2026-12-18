@@ -62,7 +62,7 @@
       "lab": "argiope/2026-12-17-2002-ship-the-whole-site-through-argiope-without.html",
       "sha256": {
         "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md": "19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6",
-        "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
+        "argiope/test_ship.py": "1328fce5b5795b2548c6c7bbff51053b4c01a08965b66a5be0895afe287fafb6",
         "argiope/browser_check.py": "ee9181d58d5a3981d3a12080210ee076d1877710f59ebd17ca73ae45b9e0e849",
         "argiope/site.py": "56e59ab2a2da234b964aa96131ed7c05c53115104e329c9a84cc373621b65ef9"
       }
@@ -969,10 +969,10 @@
       "lab": "argiope/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html",
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
-        "pandora/growth.py": "b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600",
-        "pandora/test_growth.py": "7d5ed1356f0ba4e1036bcb9e32f099d71e37f25636a97dea51c0b16287885e30",
-        "pandora/growth_cases.json": "4badc3a558bf7f04c7cc68717e4a847279e03454b96f6eb05a9b7d44b6adb290",
-        "pandora/GROWTH.md": "57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f"
+        "pandora/growth.py": "39f08790e1e02337932d7cdaa1f19e3389b9bdf4ea423f80d89e9a60549cd7cc",
+        "pandora/test_growth.py": "937823e43837a08af2231d0abbfe1c9c1a31b03f5d8e033afe7be167d597b1b1",
+        "pandora/growth_cases.json": "d7a0a00432c87928c9026969a61c2141e7f5c3242fb437e7cc06fb9c825397c0",
+        "pandora/GROWTH.md": "d1c8812bc326c46d3d1e835f7a4a961c8a3169da5ef83acfc192523c02409e3e"
       }
     },
     {
@@ -1076,6 +1076,58 @@
         "thiago/wording.py": "4b052371a25268011c8571bf87fd7626c2fcee788bb2aa6f1666cd89bd39934c",
         "thiago/test_wording.py": "ff6fbd09943e541d1ce7cf971361b15811f75db342cce199cff21162b2ccd103",
         "thiago/OBSERVER.md": "f4a8bddc68567a587058cf8b4b4905719dff6503f34c7cfc39dfdb4b58dad13f"
+      }
+    },
+    {
+      "genome": {
+        "title": "Can the hive teach Pandora during everyday work?",
+        "question": "Can a later task recover an earlier experiment using different words?",
+        "mechanism": "Pandora shares public experiment records locally after a successful build. A reviewed use on another task links its words to one exact revision.",
+        "try": "Try the synthetic example with just one of the two new words. Does the link survive?",
+        "observe": "A second checkout found the missing study after indexing. A fresh process recovered it from two new words after an assisted review.",
+        "prediction": "A reviewed link should survive a restart and stay attached to the same evidence.",
+        "control": "A single new word missed. Changing the control kept the new revision separate. A conflicting review called for another test.",
+        "procedure": "Run python -B -S -m pandora growth check with a disposable practice database.",
+        "limits": "Retrieval can surface a misleading result. Outcomes are reported by workers. We have yet to measure whether a fresh investigator solves more tasks independently.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-18-1207-hive-work-teaches-pandora-through-shared",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "66206fe5999645f04b9ddbfa2fd49ceecb49b155",
+        "sources": [
+          "log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md",
+          "pandora/exchange.py",
+          "pandora/test_growth.py",
+          "pandora/GROWTH.md"
+        ],
+        "related": [],
+        "parts": [
+          "Hive",
+          "Local practice",
+          "Argiope receipts"
+        ],
+        "claims": [
+          [
+            "Two misses",
+            "The next candidate kept the history",
+            "Search evidence only"
+          ],
+          [
+            "Review a new task",
+            "Two words recovered the control",
+            "Synthetic feedback"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-18-1207-hive-work-teaches-pandora-through-shared.html",
+      "lab": "argiope/2026-12-18-1207-hive-work-teaches-pandora-through-shared.html",
+      "sha256": {
+        "log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md": "45651031cafb2d81fb302a4d14a32a058673a5f67c79392d3beed76fadb75635",
+        "pandora/exchange.py": "439db6c8bc34fc8b1ba0f12ce794822a314f03eddfaadebff20351824ec42e51",
+        "pandora/test_growth.py": "937823e43837a08af2231d0abbfe1c9c1a31b03f5d8e033afe7be167d597b1b1",
+        "pandora/GROWTH.md": "d1c8812bc326c46d3d1e835f7a4a961c8a3169da5ef83acfc192523c02409e3e"
       }
     },
     {
@@ -1210,7 +1262,7 @@
       "lab": "argiope/one-description.html",
       "sha256": {
         "argiope/browser_check.py": "ee9181d58d5a3981d3a12080210ee076d1877710f59ebd17ca73ae45b9e0e849",
-        "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
+        "argiope/test_ship.py": "1328fce5b5795b2548c6c7bbff51053b4c01a08965b66a5be0895afe287fafb6",
         "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md": "9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674"
       }
     },
@@ -5248,8 +5300,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "33deac3dda1b9a7b6f1cc814c68199866bd28d27a3eef77739401bcc55f0badf",
-      "output_sha256": "35d33add376d4c5740fbf4930adc6339c73636f1f44e491531dd4c498b0fd6ed"
+      "instrument_sha256": "b5eb3e5c761ccc30080fe760800381a985ce538fa6ea4edcc674f627e9c9dd90",
+      "output_sha256": "3574109c97b5300de323198e10df05d450892cde58f50211a08c7245615ce6a8"
     },
     {
       "id": "site-choosing",
