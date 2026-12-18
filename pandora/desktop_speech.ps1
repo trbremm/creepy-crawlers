@@ -30,7 +30,7 @@ try {
         @{voices=$voices; languages=$languages} | ConvertTo-Json -Compress
         return
     }
-    if ($job.mode -in 'speak','render','probe') {
+    if ($job.mode -in 'speak','render','probe','wave') {
         $synth = [System.Speech.Synthesis.SpeechSynthesizer]::new()
         if ($job.voice) { $synth.SelectVoice($job.voice) }
         if ($job.mode -eq 'speak') {
@@ -41,6 +41,10 @@ try {
         }
         $synth.Speak($job.text)
         $synth.SetOutputToNull()
+        if ($job.mode -eq 'wave') {
+            @{wave=[Convert]::ToBase64String($buffer.ToArray())} | ConvertTo-Json -Compress
+            return
+        }
         if ($job.mode -ne 'probe') {
             @{bytes=$buffer.Length} | ConvertTo-Json -Compress
             return
@@ -66,7 +70,11 @@ try {
     } else {
         $rec.LoadGrammar([System.Speech.Recognition.DictationGrammar]::new())
     }
-    if ($job.mode -eq 'listen') {
+    if ($job.mode -eq 'pcm') {
+        $format = [System.Speech.AudioFormat.SpeechAudioFormatInfo]::new(16000,16,1)
+        $buffer = [IO.MemoryStream]::new([Convert]::FromBase64String($job.pcm))
+        $rec.SetInputToAudioStream($buffer,$format)
+    } elseif ($job.mode -eq 'listen') {
         $rec.SetInputToDefaultAudioDevice()
         [Console]::Error.WriteLine('Listening now. Speak one question.')
     } elseif ($job.mode -eq 'probe') {

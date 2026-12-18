@@ -43,5 +43,14 @@
     "test": "test_local_ear",
     "control": "test_local_ear_disabled",
     "limit": "Whole phrases only. Synthetic speech and simulated microphone. Windows voice optional."
+  },
+  {
+    "goal": "Talk and type to the offline catalog in one local browser page",
+    "tried": "Separate desktop speech prompt and text console",
+    "scaffold": "Manually copy a transcript into a separate conversation",
+    "replacement": "Editable microphone draft and typed text share one catalog and choice list",
+    "test": "test_conversation_page",
+    "control": "test_conversation_control",
+    "limit": "Windows speech or taught examples. Optional Edge replay uses synthetic audio."
   }
 ]

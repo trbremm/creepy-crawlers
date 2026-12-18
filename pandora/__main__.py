@@ -99,6 +99,9 @@ def parser(commands=None):
     web.add_argument("--bolt-trace", help="Open Frankenbolt and follow one local deploy JSONL file")
     from . import speech
     speech.arguments(sub)
+    conversation = sub.add_parser("conversation", help="Local text and voice page")
+    conversation.add_argument("--port", type=int, default=0)
+    conversation.add_argument("--no-browser", action="store_true")
     ear = sub.add_parser("ear", help="Teach local microphone phrases without desktop dictation")
     ear.add_argument("--quiet", action="store_true", help="No spoken replies")
     terminal = sub.add_parser("chat", help="use chat in the terminal")
@@ -473,6 +476,9 @@ def dispatch(p, opts):
     if opts.action == "ui":
         from .server import serve
         return serve(entries, opts.port, opts.no_browser, opts.bolt_trace, opts.lan, getattr(opts,'t1_control',False))
+    if opts.action == "conversation":
+        from .conversation import serve
+        return serve(entries, opts)
     if opts.action == "ear":
         from . import local_ear
         return local_ear.run(entries, opts)

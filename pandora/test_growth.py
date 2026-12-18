@@ -217,3 +217,49 @@ class Practice(unittest.TestCase):
         self.assertIsNone(match([], [[1.0]]))
         self.assertEqual(features(bytes(32000)), [])
         self.assertIsNone(match([dict(text=x,frames=[[1.]]) for x in ('a','b')], [[1.]]))
+
+    def conversation_post(self):
+        from . import conversation
+        server = conversation.build(self.entries)
+        self.addCleanup(server.server_close)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+
+        def post(path, origin="http://" + server.host, **data):
+            conn = http.client.HTTPConnection(server.host, timeout=10)
+            try:
+                conn.request("POST", path, json.dumps(data),
+                             {"Origin": origin, "Content-Type": "application/json"})
+                result = conn.getresponse()
+                raw = result.read()
+                return result.status, raw if result.status == 200 and path == "/say" else json.loads(raw)
+            finally:
+                conn.close()
+        return post
+
+    def test_conversation_page(self):
+        from . import speech
+        post = self.conversation_post()
+        with patch.object(speech, "bridge", return_value={"text":"tools"}) as engine, \
+                patch.object(g, "reply", side_effect=AssertionError):
+            self.assertEqual(post("/hear", pcm="AAAA"*1200, mode="guided"), (200, {"text":"tools"}))
+            self.assertEqual(engine.call_args.kwargs["phrases"], speech.PROMPTS)
+        status, result = post("/ask", text="tools")
+        self.assertEqual(status, 200)
+        prior = result["choices"]
+        self.assertEqual(post("/ask", text="show the first one", prior=prior),
+                         post("/ask", text=prior[0]))
+        with patch.object(speech, "bridge", return_value={"wave":"UklGRg=="}):
+            self.assertEqual(post("/say", text=result["spoken"]), (200, b"RIFF"))
+        self.assertFalse(self.path.exists())
+
+    def test_conversation_control(self):
+        from . import speech, local_ear
+        post = self.conversation_post()
+        with patch.object(speech, "bridge", side_effect=AssertionError):
+            self.assertEqual(post("/say", origin="https://example.com", text="hello")[0], 403)
+            self.assertEqual(post("/ask", text="1", prior=["../invalid"])[0], 400)
+            self.assertEqual(post("/hear", mode="guided", pcm="AAAA")[0], 400)
+            with patch.object(local_ear, "location", return_value=self.path.with_suffix(".missing")):
+                self.assertEqual(post("/hear", mode="taught", pcm="AAAA"*1200), (200, {"text":""}))
+            self.assertEqual(post("/ask", text="tools")[0], 200)

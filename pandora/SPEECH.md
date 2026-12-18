@@ -1,5 +1,32 @@
 # Talk to Pandora on Windows
 
+## One page for typing and talking
+
+Double-click [Conversation.cmd](Conversation.cmd) or run
+`python -B -S -m pandora conversation` at the repository root.
+Keep the terminal open. Ctrl+C stops the local server. Use Edge on this PC.
+The browser page loads its assets from the loopback server and makes no
+requests to a hosted speech service.
+
+1. Try **Browse tools**, then type **show the first one**. Use Shift+Enter
+   for a new line. A listed choice opens its catalog entry.
+2. Select **Voice settings** to switch between US English Windows dictation,
+   guided phrases and your own examples from TeachEar.cmd.
+3. Press the microphone, allow access, wait for Listening, say **tools**,
+   and press **Finish**. The limit is 12 seconds. Discard or Escape cancels.
+   A transcript fills the draft. Correct it before pressing the up arrow.
+4. **Read aloud** speaks a summary of each new reply. **Listen to summary**
+   plays an individual summary. Stop or Escape ends playback.
+
+The page keeps the conversation in the tab and clears it on reload or
+**New chat**. It skips practice history. The taught mode reads existing
+local examples without adding any. This interface searches the project
+catalog and prepares briefs. It cannot run commands or answer general
+questions. Voice requires local Windows speech components for dictation,
+guided input and spoken output. Typing works independently.
+
+## Terminal
+
 Double-click Talk.cmd in this folder, or run `python -B -S -m pandora speech`
 from the repository root. This prototype uses the local catalog. It can
 answer questions about the project, find tools and follow up on listed
