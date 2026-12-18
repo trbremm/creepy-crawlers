@@ -1,4 +1,4 @@
-"""Private, loopback-only browser console for the Chronos trial."""
+"""Loopback console for continuous Chronos BOLT play."""
 import json
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import secrets
@@ -19,6 +19,7 @@ class Session:
         self.stop=Event()
         self.busy=False
         self.devices={}
+        self.level=255
         self.status='Ready'
         self.mode=''
         self.rows=[]
@@ -26,16 +27,20 @@ class Session:
 
     def snapshot(self):
         with self.lock:
-            return dict(busy=self.busy,status=self.status,mode=self.mode,rows=self.rows[:],
+            return dict(busy=self.busy,status=self.status,mode=self.mode,rows=self.rows[:],level=self.level,
                         file=self.file,devices={k:f'{v.name} / {v.address}' for k,v in self.devices.items()})
 
     def add(self,row):
         with self.lock:
             self.rows.append(row)
+            del self.rows[:-600]
             self.status='Running'
 
     def start(self,action):
         with self.lock:
+            if action.startswith('level='):
+                self.level=trial.hardware.roll_limit(int(action[6:]))
+                return
             if action=='stop':
                 if self.busy:
                     self.stop.set()
@@ -67,15 +72,11 @@ class Session:
                         break
                     self.add(dict(row,t=row['frame']/10))
             else:
-                moving=trial.summary(trial.demo())
-                still=trial.summary(trial.demo(0))
-                if not moving['observed'] or not all(moving['observed']) or not still['observed'] or any(still['observed']):
-                    raise RuntimeError('Offline response controls failed.')
                 if not self.stop.is_set():
                     with self.lock:
                         self.status='Connecting'
                         toy=self.devices[action]
-                    result=trial.run_selected(toy,self.stop,self.add)
+                    result=trial.run_selected(toy,self.stop,self.add,lambda:self.level)
                     if result:
                         with self.lock:
                             self.file=result['recording']
@@ -83,6 +84,8 @@ class Session:
                             raise RuntimeError('Final stop was not recorded. Check the ball.')
             if self.stop.is_set():
                 status='Stopped'
+        except InterruptedError:
+            status='Stopped' if self.stop.is_set() else 'Connection interrupted'
         except Exception as exc:
             status=f'{type(exc).__name__} / {str(exc)[:180]}'
         finally:

@@ -27,7 +27,7 @@ export function develop({value:g,leaf},cells,saved){
   const outputs=sites.map(i=>i+25);
   function losses(){
     const row=s.last===null?[1,2]:cells[+s.last][bin(g,s.age)];
-    return [s.left&&!s.pending?g.cost:1,row[0]/row[1],g.unknown];
+    return [(s.left===null||s.left>0)&&!s.pending?g.cost:1,row[0]/row[1],g.unknown];
   }
   function choose(){
     const loss=losses();
@@ -38,8 +38,9 @@ export function develop({value:g,leaf},cells,saved){
     return {action:['ask','reuse','wait'][i],loss,drive,answer:s.last,left:s.left};
   }
   function spend(){
-    if(!s.left||s.pending)throw Error('movement unavailable');
-    s.left--;s.pending=true;
+    if(s.left===0||s.pending)throw Error('movement unavailable');
+    if(s.left!==null)s.left--;
+    s.pending=true;
   }
   function hear(answer){
     if(!s.pending)throw Error('no pending question');

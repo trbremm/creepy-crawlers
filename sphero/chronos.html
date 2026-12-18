@@ -1,45 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="token" content="__TOKEN__"><title>Chronos | BOLT trial</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/style/pyro.css">
+<meta name="token" content="__TOKEN__"><title>Yin · Chronos</title>
+<link rel="stylesheet" href="/style/pyro.css"><link rel="stylesheet" href="/style/site.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}
-main{width:min(1060px,93%);margin:3vh auto}header,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{border-bottom:1px solid var(--dim);padding:14px 0;font:600 13px monospace;letter-spacing:2px}
-h1,h2{font:normal 2rem Georgia;margin:0}h1{font-size:clamp(2.5rem,5vw,4rem);margin:28px 0 8px;line-height:1.04}
-.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;margin-top:26px;align-items:start}
-section{min-width:0}article,#stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-article+article{margin-top:16px}#stage{position:sticky;top:15px}p{margin:8px 0 14px;color:var(--mute)}
-button,select{font:600 15px system-ui;padding:.8em;border:1px solid var(--dim);background:var(--panel);border-radius:9px;color:var(--ink);cursor:pointer}
-button:hover:enabled{box-shadow:0 0 0 2px var(--acc)}button:disabled,select:disabled{opacity:.52;cursor:default}
-.primary{background:var(--ink);color:var(--panel)}.row>*{flex:1}select{width:100%;margin:12px 0}#stop{background:#953c24;color:white;min-width:88px}#stop:disabled{opacity:.55}
-label{display:flex;gap:8px;font-size:14px;margin-bottom:16px;align-items:start}input{width:20px;height:20px;flex:none;accent-color:var(--acc)}
-canvas{display:block;width:100%;border-radius:10px;margin:16px 0}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}strong{display:block;font:normal 1.65rem Georgia;margin-top:5px}
-small,.tag{font:600 12px monospace;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
-#status{overflow-wrap:anywhere;flex:1}#note{margin:16px 0 0;font-size:14px;min-height:44px;overflow-wrap:anywhere}
-#file{font:13px monospace;overflow-wrap:anywhere}#events{padding:0;list-style:none;font-size:14px;margin:12px 0 0}li{border-top:1px solid var(--line);padding:6px 0}
-@media(max-width:780px){.layout{grid-template-columns:1fr;gap:16px}#stage{position:static}article,#stage{padding:14px}strong{font-size:1.25rem}h2{font-size:1.6rem}small{font-size:10px}header{font-size:11px}}
-</style><link rel="stylesheet" href="/style/site.css"></head>
-<body data-cc="bare"><main><header><span>CHRONOS &nbsp; / &nbsp; BOLT</span><span>LOCAL TRIAL &nbsp; 01</span></header>
-<h1>Is another roll worth it?</h1>
-<p>Five seconds. Three short rolls available. Watch Yin check, reuse a response or wait.</p>
-<div class="layout"><section id="stage">
-<div class="head"><div id="status" role="status">Connecting to local host</div><button id="stop" disabled>Stop</button></div>
-<div class="metrics"><div><small>Rolls left</small><strong id="budget">3 / 3</strong></div><div><small>Time</small><strong id="time">0.0 s</strong></div><div><small>Decision</small><strong id="action">Idle</strong></div></div>
-<canvas id="chart" width="1000" height="420" aria-label="Commanded motor units across five seconds"></canvas>
-<small>Motor command &nbsp; / &nbsp; 0 to 20 units</small>
-<p id="note">Choose a simulation or scan for your BOLT. Opening this page leaves the motors off.</p>
-<ul id="events"></ul><div id="file"></div>
-</section>
-<section>
-<article><h2>Run Yin</h2><p>Wake BOLT, take it off the charger and disconnect other Bluetooth controllers.</p>
-<button id="scan" style="width:100%">Scan for BOLT</button>
-<select id="device" aria-label="Choose BOLT" disabled><option value="">No BOLT selected</option></select>
-<button id="start" class="primary" style="width:100%" disabled>Start 5-second trial</button>
-</article>
-<article><h2>Try a simulation</h2><p>No Bluetooth. Compare how the same reader reacts when a roll produces motion or none.</p>
-<div class="row"><button id="rolling">Rolling</button><button id="still">Stationary</button></div></article>
-</section></div></main>
-<script src="/style/pyro.js"></script><script src="/style/site.js"></script><script src="/style/pin.js" data-pin="#stage"></script><script src="/console.js"></script>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui}
+main{width:min(1120px,94%);margin:3vh auto}header,nav,.line,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}h1{font:normal 2.4rem Georgia;margin:0}small,output,#status{font:600 13px monospace;letter-spacing:.04em}
+#status{overflow-wrap:anywhere}nav{margin:20px 0;gap:8px}button,select{font:600 15px system-ui;padding:.8em 1.25em;border-radius:9px;border:1px solid var(--dim);background:var(--panel);color:var(--ink);cursor:pointer}
+select{min-width:0;flex:1}button:disabled,select:disabled{opacity:.5;cursor:default}#start{background:#236453;color:#fff}#stop{background:#9e4126;color:white}
+label{min-width:200px;flex:1;padding:0 6px}input{min-width:70px;width:80px;flex:1;accent-color:#236453}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+section{min-width:0;background:var(--panel);padding:20px;border-radius:16px;border:1px solid var(--line)}
+canvas{display:block;width:100%}#path{height:clamp(300px,54vh,600px);margin:12px 0;border-radius:10px}
+.line{font:1.3rem Georgia}#channels{display:grid;grid-template-rows:repeat(7,1fr);height:calc(100% - 34px);margin-top:12px;gap:8px}
+.strip{display:grid;grid-template-columns:82px 1fr 84px;gap:6px;align-items:center;font:14px system-ui}
+.strip output{text-align:right;font-size:12px}.strip canvas{height:42px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}#path{height:32vh}section{padding:14px}nav{margin:12px 0}label{flex-basis:100%}button,select{padding:.75em}#channels{gap:1px}.strip canvas{height:30px}h1{font-size:1.8rem}}
+</style></head>
+<body data-cc="bare"><main>
+<header><h1>Yin <small> / CHRONOS</small></h1><span id="status" role="status">Connecting</span></header>
+<nav aria-label="BOLT controls">
+<button id="scan" disabled>Scan</button><select id="device" aria-label="BOLT" disabled><option>Select BOLT</option></select>
+<button id="start" disabled>Start</button><button id="stop" disabled>Stop</button>
+<label>Motor <input type="range" min="0" max="255" value="255" id="level"><output id="units">255</output></label>
+</nav>
+<div class="layout"><section>
+<div class="line">Estimated path <small id="scale"></small></div>
+<canvas id="path" aria-label="Path from onboard locator, forward up"></canvas>
+<div class="line"><small id="position">Awaiting locator</small><output id="time">0.0 s</output></div>
+</section><section>
+<div class="line">Senses <output id="action">Idle</output></div>
+<div id="channels"></div></section></div></main>
+<script src="/style/site.js"></script><script src="/console.js"></script>
 </body></html>

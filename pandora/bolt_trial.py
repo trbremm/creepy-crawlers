@@ -1,4 +1,4 @@
-"""Five-second BOLT commissioning. No Bluetooth unless explicitly armed."""
+"""Continuous BOLT play and offline five-second comparisons."""
 import argparse
 import math
 from contextlib import contextmanager
@@ -39,15 +39,15 @@ def experience(board,pattern="intermittent"):
 
 
 @contextmanager
-def controller(pattern="intermittent"):
-    board=value.grow(value.write('bolt'))
+def controller(pattern="intermittent", *, live=False, cancel=None):
+    board=value.grow(value.write('bolt-live' if live else 'bolt'))
     with TemporaryDirectory() as d:
         path=Path(d)/'card.json'
         path.write_text(json.dumps(dict(board=board,experience=experience(board,pattern))),encoding='utf8')
         prior=os.environ.get('CHRONOS_TRIAL')
         os.environ['CHRONOS_TRIAL']=str(path)
         try:
-            with hardware.worker(str(ROOT/'sphero/value-trial.mjs'),'value') as step:
+            with hardware.worker(str(ROOT/'sphero/value-trial.mjs'),'value',cancel=cancel) as step:
                 yield step
         finally:
             if prior is None:
@@ -94,39 +94,43 @@ def physical(address):
         for b in toys:
             print(b.name,b.address)
         raise SystemExit('Need one awake BOLT. If several appear use --address ADDRESS.')
-    if not address:
-        print('Found',matches[0].name,matches[0].address)
-        if input('If this is your BOLT and the area is clear, type GO to start: ').strip()!='GO':
-            raise SystemExit('No connection made.')
     return run_selected(matches[0])
 
 
-def run_selected(toy,stop=None,observe=None):
+def run_selected(toy,stop=None,observe=None,level=lambda:255):
+    cancelled=stop.is_set if stop else lambda:False
     out=Path(os.environ['LOCALAPPDATA'])/'CreepyCrawlers'/'chronos-trials'
     out.mkdir(parents=True,exist_ok=True)
     path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.jsonl')
     print('Local recording',path,flush=True)
-    with controller() as step,path.open('x',encoding='utf8') as trace:
-        hardware.emit(trace,dict(event='session',protocol='value-1',seconds=5.,budget=3))
-        print('Starting five-second BOLT trial. Ctrl+C to stop.',flush=True)
+    with controller(live=True,cancel=cancelled) as step,path.open('x',encoding='utf8') as trace:
+        hardware.emit(trace,dict(event='session',protocol='value-live',seconds=None,budget=None))
+        print('Starting BOLT. Ctrl+C to stop.',flush=True)
         try:
+            args=SimpleNamespace(mode='controller',seconds=math.inf,heading_zero=0.,gain=200.,roll_cap=255)
+            def senses(row):
+                raw=row['raw']
+                row['sample'].update(accelerometer=raw['accelerometer'],attitude=raw['attitude'])
             def port(sample,frame):
                 command=step(sample,frame)
+                command['speed']*=hardware.roll_limit(level)/255
                 if observe:
-                    observe(dict(frame=frame,t=sample['t'],velocity=math.hypot(*sample['velocity']),
+                    observe(dict(frame=frame,t=sample['t'],position=sample['position'],
+                                 acceleration=sample['accelerometer'],attitude=sample['attitude'],
+                                 velocity=math.hypot(*sample['velocity']),
                                  motor=round(command['speed']*200),**command['mind']))
                 if stop and stop.is_set():
                     return hardware.STOP
                 return command
             if stop and stop.is_set():
                 return None
-            hardware.run_body(hardware.connected(toy),host_args(),trace,port,
-                              finished=stop.is_set if stop else None)
+            hardware.run_body(hardware.connected(toy),args,trace,port,
+                              observe_sample=senses,continuous=lambda:not cancelled())
         except BaseException as exc:
             hardware.emit(trace,dict(event='failure',error=type(exc).__name__))
             raise
         hardware.emit(trace,dict(event='finished'))
-    return dict(review(path),recording=path.name)
+    return dict(stopped=True,finished=True,recording=path.name)
 
 
 def review(path,centers=None):
@@ -153,7 +157,7 @@ def review(path,centers=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     modes=parser.add_mutually_exclusive_group()
-    modes.add_argument('--arm',action='store_true',help='Run one supervised five-second physical trial')
+    modes.add_argument('--arm',action='store_true',help='Run BOLT until Ctrl+C')
     modes.add_argument('--review',type=Path)
     modes.add_argument('--controls',type=Path,help='Save offline synthetic response controls')
     parser.add_argument('--centers',type=Path)
@@ -167,12 +171,11 @@ if __name__=='__main__':
             f.write('\n')
     elif args.review:
         print(review(args.review,args.centers))
+    elif args.arm:
+        print(physical(args.address))
     else:
         moving,still=summary(demo()),summary(demo(0))
         if not moving['observed'] or not all(moving['observed']) or not still['observed'] or any(still['observed']):
             raise RuntimeError('Offline response controls failed')
         print('Offline moving and stationary controls',moving,still)
-        if args.arm:
-            print(physical(args.address))
-        else:
-            print('Offline only. No robot connection.')
+        print('Offline only. No robot connection.')

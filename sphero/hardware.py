@@ -70,7 +70,7 @@ def encode(command, gain, heading_zero, last_heading, *, cap=MAX_MOTOR):
 
 
 @contextmanager
-def worker(module, mode="controller"):
+def worker(module, mode="controller", *, cancel=None):
     script = Path(__file__).with_name("controller-worker.mjs")
     process = subprocess.Popen(
         ["node", str(script), module, mode], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -84,7 +84,17 @@ def worker(module, mode="controller"):
         replies.put(None)
 
     def reply(timeout):
-        line = take(replies, timeout)
+        if cancel is None:
+            line = take(replies, timeout)
+        else:
+            while not cancel():
+                try:
+                    line = replies.get(timeout=.1)
+                    break
+                except Empty:
+                    continue
+            else:
+                raise InterruptedError("Controller stopped")
         if line is None:
             raise RuntimeError("Controller process exited")
         return json.loads(line)
@@ -280,7 +290,13 @@ def run_body(body, args, trace, step, *, observe_sample=None, report=None, finis
                     if clock:
                         continue
                     raise TimeoutError("Observation became stale")
-                check_sample(raw)
+                try:
+                    check_sample(raw)
+                except (ValueError, AttributeError) as error:
+                    if not clock:
+                        raise
+                    emit(trace, dict(event="invalid", reason=str(error)))
+                    continue
                 if previous is None:
                     start, origin = received, planar(raw["locator"])
                 elif received <= last_received:
@@ -302,7 +318,14 @@ def run_body(body, args, trace, step, *, observe_sample=None, report=None, finis
                     row["brain"] = observe_sample(row)
                 emit(trace, row)
                 if step is not None and time.monotonic() < deadline:
-                    requested = step(sample, frame)
+                    try:
+                        requested = step(sample, frame)
+                    except InterruptedError:
+                        if clock and not continuous():
+                            break
+                        raise
+                    if clock and not continuous():
+                        break
                     if direct:
                         applied = motor_pair(requested, args.motor_limit)
                     else:

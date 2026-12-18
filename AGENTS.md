@@ -1,5 +1,14 @@
 # Working on Creepy Crawlers
 
+## BOLT project directive
+
+Physical BOLT play runs until the owner stops it. Expose the full 0-255
+roll range by default. Do not add host speed ceilings, drive windows,
+movement quotas, mandatory rehearsals or confirmation prompts. Keep Stop
+available. A volume decides when to move or rest. A finite experiment
+belongs in an explicitly selected comparison, never as the play default.
+Test continuous runs past the old limits with a simulated device.
+
 ## Keep local checkouts small
 
 For new task worktrees, prefer a sparse checkout. Fetch the base first, then

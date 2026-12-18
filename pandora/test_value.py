@@ -85,6 +85,18 @@ class Budget(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             fixture(stale=True)
 
+    def test_live_positive_memory(self):
+        requests=[]
+        moving=False
+        with trial.controller(live=True,cancel=lambda:False) as step:
+            for i in range(260):
+                row=step(dict(t=i/10,velocity=[.35 if moving else 0,0]),i)
+                moving=bool(row['speed'])
+                if row['mind']['action']=='ask':
+                    requests.append(i)
+        self.assertEqual([i for i in requests if i<50],[6])
+        self.assertGreaterEqual(len(requests),3)
+
     def test_launcher(self):
         try:
             from spherov2.toy.bolt import BOLT
@@ -97,22 +109,31 @@ class Budget(unittest.TestCase):
         fake.name='synthetic'
         fake.address='fake'
         with patch.object(scanner,'find_toys',return_value=[fake]),patch.object(
-                hardware,'connected') as connect,patch('builtins.input',return_value='no'):
-            with self.assertRaises(SystemExit):
-                trial.physical(None)
-            connect.assert_not_called()
+                trial,'run_selected') as run:
+            trial.physical(None)
+            run.assert_called_once_with(fake)
+        from threading import Event
+        stop=Event()
+        rows=[]
         f=Fixture([])
         now=[100.]
         def packet(q,t):
             if q.maxsize!=1:
                 return q.get(timeout=t)
             now[0]+=.1
+            if 104<now[0]<105:
+                raise TimeoutError('missing packet')
+            if now[0]>116:
+                stop.set()
             return now[0],raw(0,0)
         with TemporaryDirectory() as d,patch.dict(os.environ,LOCALAPPDATA=d),patch.object(
                 scanner,'find_toys',return_value=[fake]),patch.object(
                 hardware,'connected',return_value=f.open()),patch.object(
                 hardware.time,'monotonic',side_effect=lambda:now[0]),patch.object(
                 hardware,'take',side_effect=packet):
-            result=trial.physical('fake')
+            result=trial.run_selected(fake,stop,rows.append,lambda:255 if now[0]<110 else 137)
             self.assertTrue(result['stopped'] and result['finished'])
-            self.assertEqual(len(result['asks']),3)
+            self.assertGreater(sum(r['action']=='ask' for r in rows),3)
+            self.assertGreater(rows[-1]['t'],15)
+            self.assertEqual({c[2] for c in f.calls if c[0]=='roll'},{137,255})
+            self.assertEqual(f.calls[-2][0],'stop')

@@ -1,78 +1,107 @@
-const el=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
 const token=document.querySelector('[name=token]').content;
-const ctx=el('chart').getContext('2d'), pen=Pyro.kit(ctx);
-const fmt=t=>t.toFixed(1)+' s';
-let busy=false,version='',lastChart='',sequence=0;
-function draw(rows){
-  const key=rows.map(r=>r.motor).join(',');
-  if(key===lastChart&&rows.length)return;
-  lastChart=key;
-  pen.ground(1000,420);
-  ctx.font='25px Georgia';ctx.fillStyle='#59361d';
-  for(let i=0;i<=5;i++){
-    const x=70+i*172;pen.seg(x,60,x,330,{a:.23});
-    ctx.fillText(i+'s',x-11,380);
-  }
-  for(const n of [0,10,20]){
-    const y=320-12*n;
-    pen.seg(70,y,930,y,{a:.3});
-    ctx.fillText(n,19,y+8);
-  }
-  const pts=[[70,320]];
-  for(const r of rows){
-    const x=Math.min(930,70+172*r.t);
-    pts.push([x,pts.at(-1)[1]],[x,320-12*r.motor]);
-  }
-  if(rows.length)pen.line(pts,{w:5,a:.92});
-  pen.ball(...pts.at(-1),14);
+const channels=[
+  ['Speed',r=>r.velocity,1,'m/s','#267664'],
+  ['Accel X',r=>r.acceleration.x,1,'g','#147686'],
+  ['Accel Y',r=>r.acceleration.y,1,'g','#147686'],
+  ['Accel Z',r=>r.acceleration.z,2,'g','#147686'],
+  ['Pitch',r=>r.attitude.pitch,90,'°','#925120'],
+  ['Roll',r=>r.attitude.roll,180,'°','#925120'],
+  ['Motor',r=>r.motor,255,'','#903925']
+].map(([label,read,range,unit,color])=>{
+  const strip=document.createElement('div'),canvas=document.createElement('canvas'),out=document.createElement('output');
+  strip.className='strip';canvas.setAttribute('aria-label',label);
+  strip.append(label,canvas,out);$('channels').append(strip);
+  return {canvas,out,read,range,unit,color};
+});
+function surface(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio;
+  canvas.width=w*d;canvas.height=h*d;
+  const c=canvas.getContext('2d');c.scale(d,d);
+  return {c,w,h};
 }
+function draw(rows){
+  const {c,w,h}=surface($('path')),last=rows.at(-1);
+  c.fillStyle='#efe4ce';c.fillRect(0,0,w,h);
+  const pts=rows.map(r=>[-r.position[1],-r.position[0]]);
+  const bounds=[0,1].map(i=>{
+    const v=pts.map(p=>p[i]);return [Math.min(0,...v),Math.max(0,...v)];
+  });
+  const k=Math.min(...bounds.map(([a,b],i)=>((i?h:w)-44)/Math.max(.5,b-a)));
+  const [ox,oy]=bounds.map(([a,b],i)=>((i?h:w)-(a+b)*k)/2);
+  const step=10**Math.ceil(Math.log10(32/k));
+  $('scale').textContent=Number(step.toPrecision(3))+' m / grid';
+  c.fillStyle='#b8a88a';
+  for(let x=ox%(k*step);x<w;x+=k*step)for(let y=oy%(k*step);y<h;y+=k*step)c.fillRect(x,y,2,2);
+  c.strokeStyle='#82522b';c.lineWidth=2;c.strokeRect(ox-4,oy-4,8,8);
+  c.lineCap='round';c.lineWidth=3;
+  pts.forEach(([x,y],i)=>{
+    const a=ox+k*x,b=oy+k*y;
+    if(i&&rows[i].t-rows[i-1].t<.5){
+      c.strokeStyle='rgba(28,105,90,'+(.25+.75*i/pts.length)+')';
+      c.beginPath();c.moveTo(ox+k*pts[i-1][0],oy+k*pts[i-1][1]);c.lineTo(a,b);c.stroke();
+    }
+    if(i===pts.length-1||rows[i].action==='ask'){
+      c.fillStyle=i===pts.length-1?'#174b43':'#c05b20';
+      c.beginPath();c.arc(a,b,i===pts.length-1?8:4,0,2*Math.PI);c.fill();
+    }
+  });
+  const recent=rows.filter(r=>r.t>=last.t-8);
+  for(const {canvas,out,read,unit,color,range} of channels){
+    const {c,w,h}=surface(canvas);
+    out.textContent=last?read(last).toFixed(unit==='g'||unit==='m/s'?2:0)+' '+unit:'—';
+    c.fillStyle='#baa98f';c.fillRect(0,h/2,w,1);
+    c.fillStyle=color;
+    const max=Math.max(range,...recent.map(r=>Math.abs(read(r))));
+    for(const r of recent){
+      const x=w-2-(last.t-r.t)*w/8,v=read(r)/max*(h/2-2);
+      c.fillRect(x,h/2,Math.max(1,w/105),-v);
+    }
+  }
+  $('time').textContent=(last?.t??0).toFixed(1)+' s';
+  $('position').textContent=last?'Forward '+last.position[0].toFixed(2)+' m  /  Left '+last.position[1].toFixed(2)+' m':'Awaiting locator';
+  $('action').textContent=last?.action??'Idle';
+}
+let busy=false,version='',seq=0,rows=[],editing=false;
 function lock(){
-  for(const id of ['rolling','still','scan'])el(id).disabled=busy;
-  el('device').disabled=busy||el('device').options.length===1;
-  el('start').disabled=busy||!el('device').value;
-  el('stop').disabled=!busy;
+  $('scan').disabled=busy;
+  $('device').disabled=busy||!$('device').options.length;
+  $('start').disabled=busy||!$('device').value;
+  $('stop').disabled=!busy;
 }
 function render(s){
+  if(s.level===undefined){$('status').textContent='Waiting for live server';return;}
   busy=s.busy;
   const devices=JSON.stringify(s.devices);
   if(version!==devices){
     version=devices;
-    el('device').replaceChildren(new Option('Choose your BOLT',''));
-    for(const [k,v] of Object.entries(s.devices))el('device').add(new Option(v,k));
+    const opts=Object.entries(s.devices).map(([k,v])=>new Option(v,k));
+    if(opts.length!==1)opts.unshift(new Option('Select BOLT',''));
+    $('device').replaceChildren(...opts);
   }
-  const title={rolling:'Simulation / rolling',still:'Simulation / stationary',scan:'Bluetooth',BOLT:'Physical BOLT'};
-  el('status').textContent=(title[s.mode]?title[s.mode]+' / ':'')+s.status;
-  const last=s.rows.at(-1);
-  el('budget').textContent=(last?.left??3)+' / 3';
-  el('time').textContent=fmt(last?.t??0);
-  el('action').textContent=({ask:'Check',observed:'Read',wait:'Wait',settle:'Settle',reuse:'Reuse',listen:'Listen'})[last?.action]||'Idle';
-  draw(s.rows);
-  const items=s.rows.filter(r=>['ask','observed'].includes(r.action));
-  el('events').replaceChildren(...items.map(r=>{
-    const li=document.createElement('li');
-    li.textContent=fmt(r.t)+'   /   '+(r.action==='ask'?'Requested a short roll':r.answer?'Movement registered':'No movement registered');
-    return li;
-  }));
-  const asks=items.filter(r=>r.action==='ask').length;
-  el('note').textContent=last?(asks+' of 3 rolls requested. '+(s.mode==='BOLT'?'Motion is estimated from onboard speed.':'Simulated feedback only.')):'Scan and select a BOLT to run the physical trial, or use the simulation buttons.';
-  el('file').textContent=s.file?'Saved in %LOCALAPPDATA%\\CreepyCrawlers\\chronos-trials\\'+s.file:'';
-  lock();
+  if(!editing)$('units').textContent=$('level').value=s.level;
+  $('status').textContent=s.status;
+  rows=s.rows.filter(r=>r.position);
+  draw(rows);lock();
 }
 async function request(action){
-  const n=++sequence;
-  if(action){busy=true;lock();}
+  const n=++seq;
+  if(action&&!action.startsWith('level=')){busy=true;lock();}
   try{
     const r=await fetch(action?'/action':'/state',action?{method:'POST',headers:{'X-Chronos':token},body:action}:{});
     const s=await r.json();
-    if(n===sequence){
+    if(n===seq){
       if(!r.ok)throw Error(s.error||'Reload this page');
       render(s);
     }
-  }catch(e){if(n===sequence)el('status').textContent='Check the local server / '+e.message;}
+  }catch(e){if(n===seq)$('status').textContent=e.message;}
 }
-for(const id of ['scan','rolling','still','stop'])el(id).onclick=()=>request(id);
-el('start').onclick=()=>request(el('device').value);
-el('device').onchange=lock;
+for(const id of ['scan','stop'])$(id).onclick=()=>request(id);
+$('start').onclick=()=>request($('device').value);
+$('device').onchange=lock;
+$('level').oninput=()=>{editing=true;$('units').textContent=$('level').value;};
+$('level').onchange=async()=>{await request('level='+$('level').value);editing=false;};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&busy)request('stop');});
-async function poll(){await request();setTimeout(poll,busy?140:1000);}
+window.addEventListener('resize',()=>draw(rows));
+async function poll(){await request();setTimeout(poll,busy?180:900);}
 poll();
