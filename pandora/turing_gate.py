@@ -1,7 +1,6 @@
 """Offline gate school and examiner. Run python -m pandora.turing_gate."""
 import json
 import subprocess
-from pathlib import Path
 from mendel import turing_gate as dna
 from .seam_school import ROOT, partition, cases, batch, score, session, dna as base
 
@@ -10,8 +9,8 @@ FILES = ['pandora/turing_gate.mjs', 'volumes/turing_gate.mjs',
          'volumes/return_seams.mjs', 'volumes/voice.mjs']
 
 
-def call(seed, **data):
-    board = dna.grow(dna.write(seed))
+def call(seed, interrupted=False, **data):
+    board = dna.grow((dna.interrupted if interrupted else dna.write)(seed))
     cmd = ['node', '--permission', *['--allow-fs-read='+p for p in FILES], FILES[0]]
     return json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=180,
         input=json.dumps(dict(board=board, **data), allow_nan=False).encode()))

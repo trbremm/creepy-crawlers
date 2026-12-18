@@ -126,5 +126,15 @@ export function develop(board,saved){
                             B:stats.B.map(row=>Array.from(row))}
     return state
   }
-  return {reset,observe,wait,recall,feedback,save}
+  // Examiner intervention. Keep contact state, replace waves by one
+  // identical displacement across every candidate spring.
+  function interrupt(){
+    if(!brain.contact)throw Error('missing contact plane')
+    const s=field.save()
+    s.x.fill(0)
+    s.v.fill(0)
+    for(const [a,, ,middle] of brain.edges)if(middle)s.x[a]=gene.contact.probe
+    field=tissue(brain,s)
+  }
+  return {reset,observe,wait,recall,feedback,save,interrupt}
 }

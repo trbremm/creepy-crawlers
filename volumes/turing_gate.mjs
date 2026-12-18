@@ -6,9 +6,21 @@ export function pupil(board, weights, saved, options={}){
   const [bias,strain,prior,pulse]=weights
   const {record,donor}=options
   let index=0, cost=0, count=0
-  function contact(d,old,request){
+  const rule=board.gene.contact
+  const scales=options.scales
+  function contact(d,old,request,k){
     const z=bias+strain*Math.min(1,4*Math.abs(d))+prior*old+pulse*Number(request)
-    const value=donor ? donor[index++] : z<-.5?0:z>.5?1:.5
+    let value=z<-.5?0:z>.5?1:.5
+    if(scales){
+      if(options.learn)scales[k]+=rule.rate*(Math.abs(d)-scales[k])
+      const drive=rule.persistence*old+rule.gain*Math.abs(d)/Math.max(scales[k],1e-6)
+      value=drive<.25?0:drive>.75?1:.5
+    }
+    if(options.block && old!==value){
+      const action=old===0?'create':value===0?'prune':'change'
+      if(action===options.block && (!options.onlyRecall || request))value=old
+    }
+    if(donor)value=donor[index++]
     if(![0,.5,1].includes(value))throw Error('contact replay')
     if(record)record.push(value)
     cost+=value
@@ -20,6 +32,7 @@ export function pupil(board, weights, saved, options={}){
     if(e.reset)brain.reset()
     for(const s of e.observations)brain.observe(s)
     for(let i=0;i<e.delay;i++)brain.wait()
+    if(e.reset && rule.probe)brain.interrupt()
     return Array.from({length:e.count},(_,i)=>{
       const result=brain.recall(false,hold)
       if(teach)brain.feedback(e.labels[i],{mode:'dense'})

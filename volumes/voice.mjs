@@ -42,7 +42,7 @@ export function tissue(g,saved){
           strength=(1+s.load[k])/2;
         }
         if(g.contact && middle){
-          if(!cut.hold)s.load[k]=g.contact(d,s.load[k],!!cut.request);
+          if(!cut.hold)s.load[k]=g.contact(d,s.load[k],!!cut.request,k);
           strength=s.load[k];
         }
         const pull=strength*(axial?g.axial:g.lateral)*d/(1+g.fatigue*s.load[k]);
