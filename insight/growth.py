@@ -187,6 +187,8 @@ def grow():
             if recipes.setdefault(key, spec) != spec:
                 raise ValueError(f"Transfer changed prior recipe {key}")
         files.update(transfer.FILES)
+        for path, source, _ in transfer.questions.inventory():
+            files.update((path, source))
         names = result["roots"]["heading"]
         for row in targets:
             files.add(row["path"])

@@ -5,12 +5,12 @@ import math
 
 from pandora.primitive_search import learn, run, unique
 from pandora.recipe_hive import Supplier, compose, execute
-from . import suppliers as s
+from . import questions, suppliers as s
 
 SEARCH = "pandora/primitive_search.py"
 HERE = "insight/transfer.py"
 HEADING = "mendel/heading.py"
-FILES = {SEARCH, HERE, HEADING, "mendel/material.py", "mendel/whole.py", "mendel/rings.py",
+FILES = {questions.WORKER, questions.SOURCE, SEARCH, HERE, HEADING, "mendel/material.py", "mendel/whole.py", "mendel/rings.py",
          "genome/curious-t1.json", "genome/whole-t1.json", "docs/memory/parts.js",
          "volumes/t1_geometry.json", "volumes/field_board.py", "docs/fly/fly_field.js",
          "docs/fly/fly_parts.js"}
@@ -19,7 +19,13 @@ FILES = {SEARCH, HERE, HEADING, "mendel/material.py", "mendel/whole.py", "mendel
 def calibration():
     from mendel import heading as h
     # Positive clock observations. No labels for reversed time or signed positions.
-    clock = learn([([8, 16], 8), ([0, 8], 8), ([16, 24], 8), ([0, 9], 9), ([9, 18], 9)])
+    clock = questions.clock()
+    ports = questions.inventory()
+    route = questions.consult(clock["survivors"], questions.library(ports))
+    if route["status"] != "resolved":
+        raise ValueError("Library could not distinguish the clock rules")
+    # Freeze the selected parent before requesting the full historical calibration.
+    parent, = route["survivors"]
     board = h.grow(1)
     xyz = board["geometry"]["xyz"]
     # Start with height. A positive displacement alone is another tie.
@@ -28,8 +34,12 @@ def calibration():
             for d in (2, 0, 1)]
     direct = learn(rows)
     joint = learn(rows, clock["survivors"])
-    unique(joint)
-    return dict(clock=clock, joint=joint, without_parent=direct["status"])
+    # Retain the prior all-parent trial as a check on the narrower search.
+    selected = learn(rows, [parent])
+    if unique(selected) != unique(joint):
+        raise ValueError("Selected route disagrees with prior calibration")
+    return dict(clock=clock, joint=joint, without_parent=direct["status"], route=route,
+                selected=unique(selected))
 
 
 def binary(code, ctx):
@@ -84,7 +94,9 @@ def network(ctx, board, axes, traces):
 
 def operators(programs):
     # Both consumers must use the same frozen parent. Remove the old gaps port.
-    code = unique(programs["joint"])
+    code = programs["selected"]
+    if code != unique(programs["joint"]) or [code["parent"]] != programs["route"]["survivors"]:
+        raise ValueError("Changed primitive binding")
     return tuple(op for op in s.OPS if op.output != "gaps") + (
         Supplier("pair", SEARCH, "pair", (), partial(binary, code["parent"])),
         Supplier("scaled", SEARCH, "scaled", ("pair",), partial(ternary, code["child"])),

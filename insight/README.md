@@ -79,13 +79,44 @@ pairs. It searches expressions made from the two input columns, addition,
 multiplication, negation and absolute value, with at most three operations.
 Four candidates agree. One would turn a backwards arrow forwards.
 
-[Transfer](transfer.py) gives each candidate to a second search as an
-available operation. That search sees four springs from cloud 1, each
-with three pairs of coordinates, a length and a measured axis component.
-It can also divide by a column. The hive asks which measurement separates
-the competing programs. Look at discovery.joint.questions in the JSON.
-Question 1 is the second row, counting from zero. The height measurement
-in the first row was already given.
+## Which experiment should answer next?
+
+    python -B -m pandora insight --questions
+    python -B -m insight --questions --details
+    python -B -m insight --questions --details --json
+
+The first command chooses a question without asking for the new answer.
+The second reveals one reading at a time and repeats with restricted inputs.
+The third includes the scores and surviving expressions.
+
+[Insight](questions.py) checks source and part declarations against three
+supplied measurement interfaces. The four clock rules predict what each
+probe could report. A spring component can report the raw change or the
+change divided by length. An equality probe reports whether a proposed
+change is zero. A write reports a signed transition. The ranker counts a
+rule in every answer group it could belong to. It chooses the question
+whose largest group is smallest. Equally good questions use stable order.
+If every question could leave all the rules alive, the search stops.
+
+The [worker](../pandora/question_choice.cjs) receives only groups of
+anonymous prediction bins. It runs under Node permissions. The parent
+reads local definitions and computes predictions. Supplied adapters bind
+the chosen probe back to an experiment. No procedures are executed from
+the definitions. The fallback uses synthetic inputs with the original
+HighLife swap test and a numerical stand-in for a rest-memory write.
+
+Try restricting spring readings to heights. The same study is still in
+the library, but all four rules agree there. Watch the selector turn to
+two other experiments. This is a retrospective test of question choice
+with hand-supplied interfaces. It does not discover new measurement ports.
+
+[Transfer](transfer.py) now freezes the selected rule before reading the
+full spring calibration. The second search may divide by a column. It
+learns the normalized component from four springs and checks agreement
+with the original search over all four parents. In the --primitives JSON,
+discovery.route contains the new choice and discovery.joint retains the
+earlier comparison. The first spring's x component has index 1 because
+the probes are ordered by height, x and y, starting at zero.
 
 The selected pair operation supplies both the alternative clock and the
 normalized spring readout. The test checks the latter on clouds 2 and 3
@@ -170,4 +201,4 @@ dynamic calls, foreign runtimes and data dependencies. Declare those joins
 explicitly where relevant. Candidate lists never authorize execution.
 
 Run the cut, restart and delivery checks with
-`python -B -m unittest insight.test_primitives insight.test_growth insight.test_insight pandora.test_recursive_lab argiope.test_ship`.
+`python -B -m unittest insight.test_questions insight.test_primitives insight.test_growth insight.test_insight pandora.test_recursive_lab argiope.test_ship`.
