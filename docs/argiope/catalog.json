@@ -2658,6 +2658,14 @@
         "sources": [
           "log/2026-12-18/1912-causal-dream.md",
           "mendel/causal_dream.py",
+          "log/2026-12-18/1937-dreamscape-adaptive-experiments.md",
+          "mendel/dream_search.py",
+          "volumes/dream_search.mjs",
+          "pandora/dream_search.mjs",
+          "pandora/dream_search.py",
+          "pandora/dream_transfer.mjs",
+          "pandora/dream_transfer.py",
+          "escher/dream/search/primary.json",
           "volumes/causal_dream.mjs",
           "pandora/causal_dream.py",
           "pandora/causal_dream.mjs",
@@ -2688,6 +2696,11 @@
           "Voice"
         ],
         "claims": [
+          [
+            "Six questions",
+            "57 of 256 complete worlds",
+            "Replaying questions from rotated rooms gave 25 to 30. Late surprises reversed the advantage."
+          ],
           [
             "Watch only",
             "0 of 1,536 exact",
@@ -2727,6 +2740,14 @@
       "sha256": {
         "log/2026-12-18/1912-causal-dream.md": "de01a6a1ad38b568d1d19b2bab4a695e7d4994db969e421a5a7f649aa7295320",
         "mendel/causal_dream.py": "bab2c4046e3bbf382ab6b4263cdef39a34c37995a5af0b46983571bcbf24d270",
+        "log/2026-12-18/1937-dreamscape-adaptive-experiments.md": "92d1af70fcc93a266edc4aa1ea3990679fe8fb0e9724c5f89c3210ffe10557d6",
+        "mendel/dream_search.py": "7be25b059c58c7b835bc50ad359b2693d2bd1038b40e3f4371ab01a5f43928a0",
+        "volumes/dream_search.mjs": "7229287c06e1acee08509d4408c42e11639c964b4566ae15dd1393354cabb72f",
+        "pandora/dream_search.mjs": "f4955965d66a56571731adc7fb2523d854698c91d9b6567e22a4a3561804a902",
+        "pandora/dream_search.py": "29b1ad8113242fff4718bef4e21b21809e0f54343f13bffc6ab522b73a5a1247",
+        "pandora/dream_transfer.mjs": "875b71abb9a59189797e0a634f5662c297f8b2ba9816afb6671b5a65e55a86a3",
+        "pandora/dream_transfer.py": "f767a1d3bdd4d8a133db8270baa16199730c1c112a34a2e350a02b826ff7c1cf",
+        "escher/dream/search/primary.json": "dbf5fbd94fdb7d708989d980d5fe53e659a836580cb1886e32902cf2583dbdeb",
         "volumes/causal_dream.mjs": "a499cab808649684e67b069ff1d48d08671cb4bb50a02fc66c34dc3cdc533003",
         "pandora/causal_dream.py": "18e9f500dd6671b5c8fa12e9f3d4c15d4421d47c6ad7a867ef5c74e7e2acd201",
         "pandora/causal_dream.mjs": "8108464f826f37301120d6bbafb9f397d7c3036ec7d09471c8f6abbb15b587a5",
@@ -2743,7 +2764,7 @@
         "pandora/escher_wings.mjs": "d07d59a2f01dfef80669561eff45b79b3bfa3ef44f1afa213ecf698b7a274d65",
         "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
         "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
-        "escher/dream.js": "5f1f2563d43ed4490db187f535e30ea151de52adb50541116f62a638070463ae",
+        "escher/dream.js": "ffd0b9678a4cb10ded30442d085e6a492033951fa2120175ec9e831ebbbe5121",
         "escher/dream_plate.js": "5b25d48559088b3c6225ca67a009f0670addeb07b42eb1a3d8a484cc9213e8d9",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
       },
@@ -25027,8 +25048,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "859fbb0c21a8a832acba2f3e004dda3030a490f38f6e68f42c2d2528d27da944",
-      "output_sha256": "27b60c59fa38b2dce89535e62a797a173d00905d4ca7a4d136e965fd0de11419"
+      "instrument_sha256": "9828586fc838fa6e105d9323498e4f522ce373f0f94a81615737e7a41c1a6569",
+      "output_sha256": "8c01e6fcd1a525226e35b4c51462165bd2d5df883f44e4ea0a390c37d897bf1b"
     },
     {
       "id": "site-choosing",
@@ -26824,7 +26845,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "7b4de6456c7790bee2db671b03c3800d1e072ad02ff7c5899e17e1cd5bc0e4c5"
+      "output_sha256": "158a193d0247f5f43ed6b688ec8f733a05abb64abd716dd64bbaca737e76cb0b"
     },
     {
       "id": "site-material-local-arms",

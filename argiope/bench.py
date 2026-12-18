@@ -86,9 +86,11 @@ def payload(root, g):
         if kind == "wings":
             data["branches"] = [c["frame"] for c in load(root/"escher/wings/mixed.json")]
         else:
-            from mendel import causal_dream
+            from mendel import causal_dream, dream_search
             twins=load(root/"escher/dream/audit-11.json")["twins"]
             data=dict(artists=data,board=causal_dream.grow(causal_dream.write(11,2)),
+                      search=dream_search.grow(dream_search.write(11)),
+                      prior=load(root/"escher/dream/search/primary.json")["runs"]["11"]["trained"],
                       rooms=twins["worlds"],rest=[r["base"] for r in twins["passive"]["log"]])
     if kind == "modes":
         data = dict(trials=load(root/"escher/wing_modes.json"),
@@ -119,7 +121,8 @@ def draw(root, g, style):
         source = ("const tissue=(()=>{\n"+module("volumes/voice.mjs")+"\nreturn tissue;})();\n"
                   +module("volumes/escher.mjs")+"\n")
         if name == "dream":
-            source += ("const investigator=(()=>{\n"+module("volumes/causal_dream.mjs")
+            source += ("const searchMind=(()=>{\n"+module("volumes/dream_search.mjs")
+                       +"\nreturn grow;})();\nconst investigator=(()=>{\n"+module("volumes/causal_dream.mjs")
                        +"\nreturn investigator;})();\nconst world=(()=>{\n"
                        +module("pandora/causal_dream.mjs")+"\nreturn {tick,run};})();\n"
                        +"const plate=(()=>{\n"+module("pandora/escher_wings.mjs")+"\n"

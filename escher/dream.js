@@ -74,4 +74,44 @@ window.addEventListener("DOMContentLoaded",()=>{
   form.onchange=dream;
   el("restore").onclick=()=>{form.reset();dream();};
   dream();
+
+  // A separate experiment. Only the bench sees the chosen response sequence.
+  const {search,prior}=JSON.parse(el("trial-data").textContent).data;
+  const panel=document.createElement("section");
+  panel.innerHTML=`<h3>Six questions in four rooms</h3>
+    <p>One key lights each room. Pandora can add one key at a time.
+    She expects the light to stay as she last saw it. Move the faulty
+    switch and see which room she returns to.</p>
+    <label>Fault in <select id="where"><option>C</option><option>B</option>
+    <option>A</option><option>D</option></select></label>
+    <label>First failure <select id="when"><option>Two keys</option>
+    <option>Three keys</option></select></label>
+    <p id="next"></p><button type="button" class="cc-btn" id="step">Try it</button>
+    <ol id="history"></ol>`;
+  el("reading").after(panel);
+  let pupil,action,n;
+  const state=v=>v?"lit":"dark";
+  function prepare(){
+    action=n<6?pupil.choose(6-n):null;
+    el("step").textContent=action?"Try it":"Run again";
+    el("next").textContent=action?
+      `Next question · ${letters[action.i]} with ${action.keys.length} keys. Prediction · ${state(pupil.forecast(action.i,action.keys))}.`:
+      "Six questions spent. Did she reach the fault?";
+  }
+  function begin(){
+    n=0;pupil=searchMind(search,prior);
+    el("history").replaceChildren();prepare();
+  }
+  panel.onchange=begin;
+  el("step").onclick=()=>{
+    if(!action)return begin();
+    const {i,keys}=action;
+    const pattern=letters[i]===el("where").value?(el("when").selectedIndex?"101":"010"):"111";
+    const bit=Number(pattern[keys.length-2]);
+    const result=pupil.learn(action,bit);
+    const line=document.createElement("li");
+    line.textContent=`${letters[i]} · ${keys.length} keys · ${state(bit)} · ${result.error?"surprise":"as expected"}`;
+    el("history").append(line);n++;prepare();
+  };
+  begin();
 });

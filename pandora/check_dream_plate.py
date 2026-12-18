@@ -47,6 +47,20 @@ def check(browser,width):
         page.click("#restore")
         assert photo()==start
     assert photos[0]!=photos[1] and not errors
+    for room in "CBAD":
+        page.select_option("#where",label=room)
+        for step in range(6):
+            if step>=4:
+                assert f"{room} with {step-1} keys" in page.inner_text("#next")
+            page.click("#step")
+        assert page.inner_text("#history").count("surprise")==3
+    page.select_option("#when",index=1)
+    for step in range(6):
+        page.click("#step")
+    assert "surprise" not in page.inner_text("#history")  # late D missed
+    page.click("#step")
+    assert not page.inner_text("#history") and not errors
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     if width==1240:
         page.evaluate("""async photos=>{
           const g=document.createElement('div');g.id='proof';

@@ -97,7 +97,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>Two rooms look alike until the second light is held still.
 <a href="../argiope/play.causal-dream.html">Let Pandora investigate</a>.
 DaVinci and Escher draw what the pupil expects before you reveal what happened.
-A first lead from a world of delayed signals.</p>
+A new six-question game asks which room to try again after a prediction fails. Move the fault to see when she misses it.</p>
 </article>
 
 <article class="day" id="d2026-12-18-wing-modes">
