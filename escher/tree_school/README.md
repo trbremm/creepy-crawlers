@@ -79,3 +79,5 @@ sentence remains an open challenge.
 
 Run `python -m unittest pandora.test_escher_tree` for the nearest-colour
 comparison, the missing sensor check and byte-for-byte checkpoint replay.
+
+[Next lesson: which thin marks survive?](../fine/README.md)

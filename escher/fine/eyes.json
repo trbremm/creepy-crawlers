@@ -1,0 +1,211 @@
+{
+  "per_kind": 300,
+  "prior": {
+    "detected": 139,
+    "directed": 129,
+    "gap_false": 53,
+    "step_false": 182,
+    "offset_false": 34,
+    "plain_false": 0
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "restart": true,
+      "trained": {
+        "detected": 183,
+        "directed": 165,
+        "signed": 165,
+        "gap_false": 67,
+        "step_false": 20,
+        "offset_false": 5,
+        "plain_false": 0
+      },
+      "naive": {
+        "detected": 300,
+        "directed": 63,
+        "signed": 38,
+        "gap_false": 300,
+        "step_false": 300,
+        "offset_false": 300,
+        "plain_false": 300
+      },
+      "shuffled": {
+        "detected": 0,
+        "directed": 0,
+        "signed": 0,
+        "gap_false": 0,
+        "step_false": 0,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "split": {
+        "detected": 0,
+        "directed": 0,
+        "signed": 0,
+        "gap_false": 0,
+        "step_false": 0,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "muted": {
+        "detected": 0,
+        "directed": 0,
+        "signed": 0,
+        "gap_false": 0,
+        "step_false": 0,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "centre_blind": {
+        "detected": 159,
+        "directed": 153,
+        "signed": 153,
+        "gap_false": 129,
+        "step_false": 0,
+        "offset_false": 13,
+        "plain_false": 62
+      },
+      "paired_exam": {
+        "pairs": 400,
+        "both": 168,
+        "any_mark": 251,
+        "false_bridge": 81
+      }
+    },
+    {
+      "seed": 29,
+      "restart": true,
+      "trained": {
+        "detected": 167,
+        "directed": 167,
+        "signed": 167,
+        "gap_false": 55,
+        "step_false": 12,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "naive": {
+        "detected": 300,
+        "directed": 88,
+        "signed": 43,
+        "gap_false": 300,
+        "step_false": 300,
+        "offset_false": 300,
+        "plain_false": 300
+      },
+      "shuffled": {
+        "detected": 61,
+        "directed": 12,
+        "signed": 11,
+        "gap_false": 93,
+        "step_false": 47,
+        "offset_false": 91,
+        "plain_false": 133
+      },
+      "split": {
+        "detected": 0,
+        "directed": 0,
+        "signed": 0,
+        "gap_false": 0,
+        "step_false": 0,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "muted": {
+        "detected": 0,
+        "directed": 0,
+        "signed": 0,
+        "gap_false": 0,
+        "step_false": 0,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "centre_blind": {
+        "detected": 130,
+        "directed": 130,
+        "signed": 130,
+        "gap_false": 98,
+        "step_false": 2,
+        "offset_false": 9,
+        "plain_false": 55
+      },
+      "paired_exam": {
+        "pairs": 400,
+        "both": 188,
+        "any_mark": 223,
+        "false_bridge": 65
+      }
+    },
+    {
+      "seed": 47,
+      "restart": true,
+      "trained": {
+        "detected": 126,
+        "directed": 121,
+        "signed": 121,
+        "gap_false": 19,
+        "step_false": 2,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "naive": {
+        "detected": 300,
+        "directed": 80,
+        "signed": 30,
+        "gap_false": 300,
+        "step_false": 300,
+        "offset_false": 300,
+        "plain_false": 300
+      },
+      "shuffled": {
+        "detected": 0,
+        "directed": 0,
+        "signed": 0,
+        "gap_false": 0,
+        "step_false": 0,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "split": {
+        "detected": 0,
+        "directed": 0,
+        "signed": 0,
+        "gap_false": 0,
+        "step_false": 0,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "muted": {
+        "detected": 0,
+        "directed": 0,
+        "signed": 0,
+        "gap_false": 0,
+        "step_false": 0,
+        "offset_false": 0,
+        "plain_false": 0
+      },
+      "centre_blind": {
+        "detected": 89,
+        "directed": 87,
+        "signed": 87,
+        "gap_false": 57,
+        "step_false": 0,
+        "offset_false": 4,
+        "plain_false": 52
+      },
+      "paired_exam": {
+        "pairs": 400,
+        "both": 157,
+        "any_mark": 164,
+        "false_bridge": 26
+      }
+    }
+  ],
+  "prior_pairs": {
+    "pairs": 400,
+    "both": 143,
+    "any_mark": 180,
+    "false_bridge": 58
+  }
+}

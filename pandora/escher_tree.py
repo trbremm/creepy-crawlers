@@ -225,11 +225,12 @@ def assemble(rows):
 
 
 def sensors(code):
-    if code not in ("tiles","tiles-fresh","spot","spot-fresh"):
+    if code not in ("tiles","tiles-fresh","spot","spot-fresh","spot-half"):
         raise ValueError("Unknown position sensor")
     if code.startswith("tiles"):
         return blank(8,8)
-    return [[round(math.exp(-.5*((x*4/7-u)**2+(y*4/7-v)**2)),6)
+    falloff=2 if code=="spot-half" else .5
+    return [[round(math.exp(-falloff*((x*4/7-u)**2+(y*4/7-v)**2)),6)
              for v in range(5) for u in range(5)] for y in range(8) for x in range(8)]
 
 

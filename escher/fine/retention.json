@@ -1,0 +1,215 @@
+{
+  "quantized": {
+    "total": 94,
+    "hits": 73,
+    "false": 75,
+    "mark_error": 12.851,
+    "whole_error": 8.268
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "code": "spot",
+      "calls": 279,
+      "patterns": {
+        "pairs": 48,
+        "continuous": 0,
+        "broken": 0,
+        "both": 0,
+        "perfect": 0,
+        "extra": 7
+      },
+      "ordinary": {
+        "total": 94,
+        "hits": 38,
+        "false": 70,
+        "mark_error": 25.174,
+        "whole_error": 11.73
+      },
+      "random": {
+        "total": 94,
+        "hits": 32,
+        "false": 56,
+        "mark_error": 26.262,
+        "whole_error": 11.513
+      },
+      "eye": {
+        "total": 94,
+        "hits": 43,
+        "false": 87,
+        "mark_error": 16.496,
+        "whole_error": 11.741
+      }
+    },
+    {
+      "seed": 11,
+      "code": "spot-half",
+      "calls": 279,
+      "patterns": {
+        "pairs": 48,
+        "continuous": 1,
+        "broken": 0,
+        "both": 0,
+        "perfect": 0,
+        "extra": 22
+      },
+      "ordinary": {
+        "total": 94,
+        "hits": 51,
+        "false": 88,
+        "mark_error": 16.848,
+        "whole_error": 9.775
+      },
+      "random": {
+        "total": 94,
+        "hits": 52,
+        "false": 91,
+        "mark_error": 16.734,
+        "whole_error": 9.877
+      },
+      "eye": {
+        "total": 94,
+        "hits": 56,
+        "false": 85,
+        "mark_error": 14.16,
+        "whole_error": 9.786
+      }
+    },
+    {
+      "seed": 29,
+      "code": "spot",
+      "calls": 244,
+      "patterns": {
+        "pairs": 48,
+        "continuous": 0,
+        "broken": 0,
+        "both": 0,
+        "perfect": 0,
+        "extra": 16
+      },
+      "ordinary": {
+        "total": 94,
+        "hits": 34,
+        "false": 62,
+        "mark_error": 25.422,
+        "whole_error": 11.555
+      },
+      "random": {
+        "total": 94,
+        "hits": 29,
+        "false": 79,
+        "mark_error": 23.44,
+        "whole_error": 11.651
+      },
+      "eye": {
+        "total": 94,
+        "hits": 43,
+        "false": 104,
+        "mark_error": 19.131,
+        "whole_error": 11.632
+      }
+    },
+    {
+      "seed": 29,
+      "code": "spot-half",
+      "calls": 244,
+      "patterns": {
+        "pairs": 48,
+        "continuous": 0,
+        "broken": 0,
+        "both": 0,
+        "perfect": 0,
+        "extra": 12
+      },
+      "ordinary": {
+        "total": 94,
+        "hits": 44,
+        "false": 78,
+        "mark_error": 18.408,
+        "whole_error": 9.715
+      },
+      "random": {
+        "total": 94,
+        "hits": 48,
+        "false": 89,
+        "mark_error": 17.234,
+        "whole_error": 9.717
+      },
+      "eye": {
+        "total": 94,
+        "hits": 63,
+        "false": 94,
+        "mark_error": 14.518,
+        "whole_error": 9.698
+      }
+    },
+    {
+      "seed": 47,
+      "code": "spot",
+      "calls": 83,
+      "patterns": {
+        "pairs": 48,
+        "continuous": 0,
+        "broken": 0,
+        "both": 0,
+        "perfect": 0,
+        "extra": 26
+      },
+      "ordinary": {
+        "total": 94,
+        "hits": 37,
+        "false": 78,
+        "mark_error": 20.638,
+        "whole_error": 11.608
+      },
+      "random": {
+        "total": 94,
+        "hits": 36,
+        "false": 85,
+        "mark_error": 20.238,
+        "whole_error": 11.614
+      },
+      "eye": {
+        "total": 94,
+        "hits": 41,
+        "false": 100,
+        "mark_error": 18.035,
+        "whole_error": 11.995
+      }
+    },
+    {
+      "seed": 47,
+      "code": "spot-half",
+      "calls": 83,
+      "patterns": {
+        "pairs": 48,
+        "continuous": 1,
+        "broken": 0,
+        "both": 0,
+        "perfect": 0,
+        "extra": 30
+      },
+      "ordinary": {
+        "total": 94,
+        "hits": 54,
+        "false": 88,
+        "mark_error": 15.936,
+        "whole_error": 9.753
+      },
+      "random": {
+        "total": 94,
+        "hits": 50,
+        "false": 91,
+        "mark_error": 16.55,
+        "whole_error": 9.754
+      },
+      "eye": {
+        "total": 94,
+        "hits": 53,
+        "false": 83,
+        "mark_error": 15.592,
+        "whole_error": 9.879
+      }
+    }
+  ]
+}
