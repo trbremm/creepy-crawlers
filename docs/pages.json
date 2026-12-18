@@ -1450,6 +1450,15 @@
    "title": "The light trap · Creepy Crawlers"
   },
   {
+   "path": "shared-picture/",
+   "level": "parts",
+   "rank": "feature",
+   "title": "The picture talks back",
+   "blurb": "Ask for a puppy. Switch the picture behind the painter’s back. Which one does it describe?",
+   "card": "style/cards/shared-picture.svg",
+   "question": "Can the same memory draw and read?"
+  },
+  {
    "path": "argiope/",
    "title": "Argiope",
    "generator": "argiope",
@@ -1618,6 +1627,13 @@
   {
    "path": "argiope/reading-the-swap.html",
    "title": "Reading the swap · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/"
+  },
+  {
+   "path": "argiope/shared-picture.html",
+   "title": "A picture read by the same memory · Lab",
    "generator": "argiope",
    "rank": "sub",
    "parent": "argiope/"

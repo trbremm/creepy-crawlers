@@ -1416,6 +1416,71 @@
     },
     {
       "genome": {
+        "version": 1,
+        "id": "shared-picture",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "A picture read by the same memory",
+        "question": "Can Escher describe a drawing after someone changes it?",
+        "mechanism": "A pulse crosses a four-dimensional spring network. Learned contacts drive color outward. A fresh reader sends pixels back and uses those same contacts to recover three words. The sentence structure is supplied.",
+        "prediction": "A change to the animal alone should change the noun and preserve the frame and dot.",
+        "control": "Shift the lessons, cut the fourth axis or bypass the springs. Keep the learned contact budget fixed. Test independent pictures as well as the pupil’s own.",
+        "procedure": "Run python -B -m pandora shared-picture --school NEW_FOLDER and compare the source hashes. Inspect the hidden captions and image errors in report.json.",
+        "limits": "One picture per animal. Green pixels alone evoked puppy. A simpler direct memory drew more accurately and tied all captions. Additional background practice impaired earlier readings in two runs.",
+        "parts": [
+          "Pandora",
+          "Escher",
+          "Mendel",
+          "Hypervolume"
+        ],
+        "related": [
+          "pandora-descriptions",
+          "pandora-animal-school"
+        ],
+        "sources": [
+          "log/2026-12-18/1103-shared-puppy.md",
+          "pandora/shared_school.py",
+          "mendel/shared_picture.py",
+          "escher/shared/README.md",
+          "escher/shared/connected/report.json",
+          "escher/shared/background/report.json"
+        ],
+        "source_revision": "6d0e8d88665f208b4f6145d55dc004d374d18093",
+        "claims": [
+          [
+            "Independent pictures",
+            "12 of 12 exact captions",
+            "Same 12 held-out scenes in each of three runs"
+          ],
+          [
+            "One shifted school",
+            "12 self-readings but no independent matches",
+            "Seed 29"
+          ],
+          [
+            "Keeping only green",
+            "Puppy",
+            "Seed 11 before extra background lessons"
+          ]
+        ],
+        "observe": "During a picture swap the animal changes while the blue frame and right dot keep their names.",
+        "try": "Draw the puppy, keep only the green pixels and ask what remains. Then try removing them instead."
+      },
+      "play": "argiope/shared-picture.html",
+      "lab": "argiope/shared-picture.html",
+      "sha256": {
+        "log/2026-12-18/1103-shared-puppy.md": "f7dfde89a9a951e2bc12f9014206f15f1f1966212eb13094ab04b144e5b16a32",
+        "pandora/shared_school.py": "8a4f6e7f9b78718b13d4cf22dccd25727c1a9b3957f88946bbe8cedd0beb780c",
+        "mendel/shared_picture.py": "4c069e7be8e81767ae41634dbc274b90cf639b410c3f2f370572c1b81d404763",
+        "escher/shared/README.md": "fc2aa2e47a7d8608ed4a7318e9e9ac5689fe5c8cfe9f13e41af500a77a7dedd6",
+        "escher/shared/connected/report.json": "5d2b84ea701325d189b7bd8984220da378007b11b426e7ce33aded11c536cc9e",
+        "escher/shared/background/report.json": "e79b6a90610a428d8cd496d9c833a72cdb319c503b5716b9d8978a45a39f0921"
+      }
+    },
+    {
+      "genome": {
         "title": "A clock on a checkerboard",
         "question": "Can eight cells keep a nine-tick beat?",
         "mechanism": "Colour the grid like a checkerboard. Neighbours always have different colours, so a spark that moves one cell per tick is on a dark square at even ticks and a light one at odd ticks. A cell can only be busy on one kind of tick, and every gap it can time is even. That costs a clock one bit: of the beats up to 16 it can make 7 of 13 (4, 6, 8 … 16).\n\nFor the two-ring clock (a clock that learns your beat) it costs everything. Its two rings must share no factor, but two even rings share 2. And a ring's spark can only re-enter at a cell of the other colour, so half the re-entries are missing. Counted over the 34 ring pairs up to 12 cells: 0 beats with plain links; 608 of 1,647 with a slow link inside a ring; 1,442 with slow links on the ring and its contact, which is every beat for all 23 pairs whose rings have at least 4 cells.\n\nThree things break the rule: a link that takes two ticks, a cell that hears its own last value (every memory latch does), and a cell that fires on silence (a pacemaker). In a body, a slow link is a slower nerve. The genome needs it as a gene: where the slow link sits is part of the beat.",
@@ -5341,8 +5406,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "b5aa1220a24735b219608232f9012032291a3986154e545ae1d97e732ed34494",
-      "output_sha256": "9622eed19c623b8d08d39c247066193e4a63304acd9d9df0345dc36b55a9ab7b"
+      "instrument_sha256": "19b88468365aaa8ff126253f1ec9e2918202bf1b086b4cd1a7ac65d231397dc6",
+      "output_sha256": "9d55c3b7c941f627df036cbeb362adbf42f70d27bfc7faf3bbf960fe57cdcc74"
     },
     {
       "id": "site-choosing",
@@ -7037,7 +7102,7 @@
       },
       "genome_sha256": "c5eaa1f298d339c87b9e7bf95647340b634bdb93ac29da25b707d875f03fcf9a",
       "instrument_sha256": "7c6cf4c8adbf4dfd260c00f29df2461bf0975673150a334412315c88f82fdc14",
-      "output_sha256": "9a010683fd59ed3248308520cb958365d9ac848be045450e620852b8121e4f22"
+      "output_sha256": "9267ec8943f6422108d80845be5b67e8ab333530d7640c9ab2ffb3a165632fcf"
     },
     {
       "id": "site-material-local-arms",
@@ -7773,6 +7838,39 @@
       "genome_sha256": "17e8291b94e2fea176f2630cd4dbe69f9877612209add6b05bd388691eb4976d",
       "instrument_sha256": "eb64bf216f239b0ed2dcc24133e799db6d6d153fff5b2b2a8d5b1dad20ddb577",
       "output_sha256": "d314b17f33d62393d6f2775d2a978e12be1195d3639db1a1f3e482cbed14c63e"
+    },
+    {
+      "id": "site-shared-picture",
+      "play": "shared-picture/index.html",
+      "routes": [
+        {
+          "path": "shared-picture/",
+          "level": "parts",
+          "rank": "feature",
+          "title": "The picture talks back",
+          "blurb": "Ask for a puppy. Switch the picture behind the painter’s back. Which one does it describe?",
+          "card": "style/cards/shared-picture.svg",
+          "question": "Can the same memory draw and read?"
+        }
+      ],
+      "initial": {},
+      "scripts": [
+        "../style/site.js",
+        "../style/pyro.js",
+        "brain.js",
+        "toy.js",
+        "../style/pin.js"
+      ],
+      "sha256": {
+        "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
+        "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "shared-picture/brain.js": "ad877b9f39d501ef84a8b307f13501cbaaec1e4db19e9a3fa6fc9a9f297bcb51",
+        "shared-picture/toy.js": "c77a6219262f97122483cea4438429938bd372d280d9bec20f81836a78e2a1be",
+        "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
+      },
+      "genome_sha256": "a9e7791d3ef202e10831bc2b0f4e5a8ef4fa3083e74289a6406c468435c8e051",
+      "instrument_sha256": "543722bea32b7a015998c2c596e9252ec709b7b1abc12a4fdef16cc7ac791300",
+      "output_sha256": "db34f154e550782a3496579ff739fb39bc09a8714416577e32cf8a717267ec9b"
     }
   ]
 }

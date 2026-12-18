@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "site-shared-picture",
+  "routes": [
+    {
+      "path": "shared-picture/",
+      "level": "parts",
+      "rank": "feature",
+      "title": "The picture talks back",
+      "blurb": "Ask for a puppy. Switch the picture behind the painter’s back. Which one does it describe?",
+      "card": "style/cards/shared-picture.svg",
+      "question": "Can the same memory draw and read?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "brain.js",
+    "toy.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "The picture talks back · Creepy Crawlers",
+    "p": "Escher · A memory with two directions",
+    "h1": "The picture talks back",
+    "p-2": "Ask for a picture. Then slip a different one under the reader’s eye. Does it describe your request or what it sees?",
+    "label": "Animal",
+    "label-2": "Frame",
+    "label-3": "Dot",
+    "button": "Draw",
+    "button-2": "Describe",
+    "button-3": "Switch the picture",
+    "button-4": "Blank paper",
+    "button-5": "Keep green only",
+    "button-6": "Remove green",
+    "p-3": "Try a puppy with a blue frame and a dot on the right. This combination was missing from practice. Switch the picture without moving the menus, then ask for a description.",
+    "p-4": "Now draw the plain puppy, keep only the green pixels and ask again. How much does the reader rely on the grass?",
+    "summary": "Where the pictures came from",
+    "p-5": "The school used",
+    "p-6": "The spring network carried signals in both directions. A simpler memory matched the captions and made cleaner pictures."
+  }
+}

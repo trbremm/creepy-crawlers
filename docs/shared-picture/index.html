@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The picture talks back · Creepy Crawlers</title>
+<style>
+#plate{width:100%;height:auto;display:block}
+#speech{font:italic 1.35rem/1.35 Georgia,serif;text-align:center;padding:1rem .5rem;min-height:3em}
+#panel label{min-width:5rem}
+#panel select{background:transparent;color:inherit;font:inherit;border:1px solid currentColor;border-radius:.32rem;padding:.38rem}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+<p class="cc-kicker">Escher · A memory with two directions</p>
+<h1 class="cc-title">The picture talks back</h1>
+<p class="cc-lede">Ask for a picture. Then slip a different one under the reader’s eye. Does it describe your request or what it sees?</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<canvas id="plate" width="860" height="580" aria-label="Drawing made from learned contacts"></canvas>
+<div id="speech" aria-live="polite">Opening the pupil…</div>
+</div>
+<div class="cc-side">
+<div class="cc-controls" id="panel">
+<div class="cc-row"><label for="animal">Animal</label><select id="animal"></select></div>
+<div class="cc-row"><label for="frame">Frame</label><select id="frame"></select></div>
+<div class="cc-row"><label for="dot">Dot</label><select id="dot"></select></div>
+<div class="cc-row"><button type="button" class="cc-btn on" id="draw">Draw</button>
+<button type="button" class="cc-btn" id="read">Describe</button></div>
+<div class="cc-row"><button type="button" class="cc-btn" id="swap">Switch the picture</button>
+<button type="button" class="cc-btn" id="clear">Blank paper</button></div>
+<div class="cc-row"><button type="button" class="cc-btn" id="keep">Keep green only</button>
+<button type="button" class="cc-btn" id="remove">Remove green</button></div>
+</div>
+<p>Try a puppy with a blue frame and a dot on the right. This combination was missing from practice. Switch the picture without moving the menus, then ask for a description.</p>
+<p>Now draw the plain puppy, keep only the green pixels and ask again. How much does the reader rely on the grass?</p>
+<div class="cc-note">One pupil uses its learned contacts both ways. Only the pixels cross from drawing to reading. The sentence has three fixed slots. The four animals each have one pose.</div>
+<details class="cc-more-text"><summary>Where the pictures came from</summary>
+<p>The school used <a href="https://commons.wikimedia.org/wiki/File:WhitePuppy.gif">Orangemonster2k1’s public-domain puppy</a> and three animal studies from Segoe UI Emoji. The pupil learned 24 combinations. It has no examples to open here.</p>
+<p>The spring network carried signals in both directions. A simpler memory matched the captions and made cleaner pictures. <a href="../argiope/shared-picture.html">See the comparison.</a></p></details>
+</div></div></main>
+<script src="../style/pyro.js"></script>
+<script src="brain.js"></script>
+<script src="toy.js"></script>
+<script src="../style/pin.js" data-pin=".cc-stage"></script>
+</body></html>

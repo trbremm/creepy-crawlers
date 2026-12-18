@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "shared-picture",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "A picture read by the same memory",
+  "question": "Can Escher describe a drawing after someone changes it?",
+  "mechanism": "A pulse crosses a four-dimensional spring network. Learned contacts drive color outward. A fresh reader sends pixels back and uses those same contacts to recover three words. The sentence structure is supplied.",
+  "prediction": "A change to the animal alone should change the noun and preserve the frame and dot.",
+  "control": "Shift the lessons, cut the fourth axis or bypass the springs. Keep the learned contact budget fixed. Test independent pictures as well as the pupil\u2019s own.",
+  "procedure": "Run python -B -m pandora shared-picture --school NEW_FOLDER and compare the source hashes. Inspect the hidden captions and image errors in report.json.",
+  "limits": "One picture per animal. Green pixels alone evoked puppy. A simpler direct memory drew more accurately and tied all captions. Additional background practice impaired earlier readings in two runs.",
+  "parts": [
+    "Pandora",
+    "Escher",
+    "Mendel",
+    "Hypervolume"
+  ],
+  "related": [
+    "pandora-descriptions",
+    "pandora-animal-school"
+  ],
+  "sources": [
+    "log/2026-12-18/1103-shared-puppy.md",
+    "pandora/shared_school.py",
+    "mendel/shared_picture.py",
+    "escher/shared/README.md",
+    "escher/shared/connected/report.json",
+    "escher/shared/background/report.json"
+  ],
+  "source_revision": "6d0e8d88665f208b4f6145d55dc004d374d18093",
+  "claims": [
+    [
+      "Independent pictures",
+      "12 of 12 exact captions",
+      "Same 12 held-out scenes in each of three runs"
+    ],
+    [
+      "One shifted school",
+      "12 self-readings but no independent matches",
+      "Seed 29"
+    ],
+    [
+      "Keeping only green",
+      "Puppy",
+      "Seed 11 before extra background lessons"
+    ]
+  ],
+  "observe": "During a picture swap the animal changes while the blue frame and right dot keep their names.",
+  "try": "Draw the puppy, keep only the green pixels and ask what remains. Then try removing them instead."
+}
