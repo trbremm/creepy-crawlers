@@ -1,0 +1,163 @@
+"""Five-second BOLT commissioning. No Bluetooth unless explicitly armed."""
+import argparse
+import math
+from contextlib import contextmanager
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import random
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from mendel import value
+from sphero import hardware
+from .chronos import ROOT
+
+
+def experience(board,pattern="intermittent"):
+    """Synthetic practice. Observe repeated short roll responses at varied gaps."""
+    rng=random.Random(3109)
+    histories=[]
+    for _ in range(96):
+        free=rng.random()<.7
+        rows=[]
+        for t in range(0,120,6):
+            speed=peak=0
+            for i in range(6):
+                target=.1*free*(i<2)
+                speed+=.55*(target-speed)
+                peak=max(peak,abs(speed+rng.uniform(-.005,.005)))
+                # Scenarios change the persistence of motion, never the reader.
+                rate=.045 if pattern=='symmetric' else (.012 if free else .09)
+                if pattern=='reverse':
+                    rate=.09 if free else .012
+                if rng.random()<rate:
+                    free=not free
+            rows.append([t,int(peak>=board['body']['response'])])
+        histories.append(rows)
+    return histories
+
+
+@contextmanager
+def controller(pattern="intermittent"):
+    board=value.grow(value.write('bolt'))
+    with TemporaryDirectory() as d:
+        path=Path(d)/'card.json'
+        path.write_text(json.dumps(dict(board=board,experience=experience(board,pattern))),encoding='utf8')
+        prior=os.environ.get('CHRONOS_TRIAL')
+        os.environ['CHRONOS_TRIAL']=str(path)
+        try:
+            with hardware.worker(str(ROOT/'sphero/value-trial.mjs'),'value') as step:
+                yield step
+        finally:
+            if prior is None:
+                os.environ.pop('CHRONOS_TRIAL',None)
+            else:
+                os.environ['CHRONOS_TRIAL']=prior
+
+
+def demo(gain=1.,noise=.003,seed=853,pattern='intermittent'):
+    rng=random.Random(seed)
+    speed=0.
+    rows=[]
+    with controller(pattern) as step:
+        for i in range(50):
+            command=step(dict(t=i/10,velocity=[speed+rng.uniform(-noise,noise),0]),i)
+            motor,angle,applied=hardware.encode(command,200,0,0,cap=20)
+            speed+=.45*(gain*applied['speed']-speed)
+            rows.append(dict(frame=i,motor=motor,**command['mind']))
+    return rows
+
+
+def summary(rows):
+    return dict(asks=[r['frame'] for r in rows if r['action']=='ask'],
+                observed=[r['answer'] for r in rows if r['action']=='observed'],
+                reuse=sum(r['action']=='reuse' for r in rows),
+                wait=sum(r['action']=='wait' for r in rows))
+
+
+def controls():
+    return {p:{'rolling' if gain else 'still':summary(demo(gain,pattern=p)) for gain in (0,1)}
+            for p in ('intermittent','reverse','symmetric')}
+
+
+def host_args():
+    return SimpleNamespace(mode='controller',seconds=5.,heading_zero=0.,gain=200.,roll_cap=20)
+
+
+def physical(address):
+    from spherov2 import scanner
+    from spherov2.toy.bolt import BOLT
+    toys=[b for b in scanner.find_toys(toy_types=(BOLT,)) if isinstance(b,BOLT)]
+    matches=[b for b in toys if not address or b.address.casefold()==address.casefold()]
+    if len(matches)!=1:
+        for b in toys:
+            print(b.name,b.address)
+        raise SystemExit('Need one awake BOLT. If several appear use --address ADDRESS.')
+    if not address:
+        print('Found',matches[0].name,matches[0].address)
+        if input('If this is your BOLT and the area is clear, type GO to start: ').strip()!='GO':
+            raise SystemExit('No connection made.')
+    out=Path(os.environ['LOCALAPPDATA'])/'CreepyCrawlers'/'chronos-trials'
+    out.mkdir(parents=True,exist_ok=True)
+    path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.jsonl')
+    print('Local recording',path,flush=True)
+    with controller() as step,path.open('x',encoding='utf8') as trace:
+        hardware.emit(trace,dict(event='session',protocol='value-1',seconds=5.,budget=3))
+        print('Starting five-second BOLT trial. Ctrl+C to stop.',flush=True)
+        try:
+            hardware.run_body(hardware.connected(matches[0]),host_args(),trace,step)
+        except BaseException as exc:
+            hardware.emit(trace,dict(event='failure',error=type(exc).__name__))
+            raise
+        hardware.emit(trace,dict(event='finished'))
+    return review(path)
+
+
+def review(path,centers=None):
+    events=[json.loads(line) for line in path.read_text(encoding='utf8').splitlines()]
+    rows=[dict(frame=e['frame'],**e['requested']['mind']) for e in events if e['event']=='command']
+    result=dict(**summary(rows),stopped=any(e['event']=='stop' for e in events),
+                finished=bool(events and events[-1]['event']=='finished'),
+                interpretation='Onboard velocity only. Confirm displacement with independent video.')
+    if centers:
+        # Fixed overhead video. One pair of pixel coordinates per frame.
+        points=json.loads(centers.read_text(encoding='utf8'))
+        baseline,after=points['idle'],points['response']
+        if len(baseline)<5 or len(after)<3 or not all(
+                len(p)==2 and all(math.isfinite(x) for x in p) for p in baseline+after):
+            raise ValueError('Need five idle and three response centers or more')
+        jitter=max(math.dist(a,b) for a in baseline for b in baseline)
+        excursion=max(math.dist(a,baseline[-1]) for a in after)
+        result['video']=dict(jitter=jitter,excursion=excursion,
+                             moved=excursion>max(2,3*jitter))
+        result['interpretation']='Compare the first video response with observed[0] and the next decision.'
+    return result
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument('--arm',action='store_true',help='Run one supervised five-second physical trial')
+    modes.add_argument('--review',type=Path)
+    modes.add_argument('--controls',type=Path,help='Save offline synthetic response controls')
+    parser.add_argument('--centers',type=Path)
+    parser.add_argument('--address')
+    args=parser.parse_args()
+    if args.centers and not args.review:
+        parser.error('--centers requires --review')
+    if args.controls:
+        with args.controls.open('x',encoding='utf8') as f:
+            json.dump(controls(),f,indent=2)
+            f.write('\n')
+    elif args.review:
+        print(review(args.review,args.centers))
+    else:
+        moving,still=summary(demo()),summary(demo(0))
+        if not moving['observed'] or not all(moving['observed']) or not still['observed'] or any(still['observed']):
+            raise RuntimeError('Offline response controls failed')
+        print('Offline moving and stationary controls',moving,still)
+        if args.arm:
+            print(physical(args.address))
+        else:
+            print('Offline only. No robot connection.')

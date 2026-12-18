@@ -20,6 +20,6 @@ for await (const line of createInterface({ input: process.stdin, crlfDelay: Infi
   }
   const reply = Object.fromEntries(keys.map(k => [k, command[k]]));
   // The host logs requested values but applies only the two motor channels.
-  if (process.argv[3] === 'deploy' && controller.traceMind === true) reply.mind = command.mind;
+  if (['deploy','value'].includes(process.argv[3]) && controller.traceMind === true) reply.mind = command.mind;
   process.stdout.write(JSON.stringify(reply) + '\n');
 }

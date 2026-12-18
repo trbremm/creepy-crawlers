@@ -1,0 +1,84 @@
+{
+  "intermittent": {
+    "still": {
+      "asks": [
+        6,
+        13,
+        21
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ],
+      "reuse": 0,
+      "wait": 22
+    },
+    "rolling": {
+      "asks": [
+        6
+      ],
+      "observed": [
+        true
+      ],
+      "reuse": 37,
+      "wait": 0
+    }
+  },
+  "reverse": {
+    "still": {
+      "asks": [
+        6
+      ],
+      "observed": [
+        false
+      ],
+      "reuse": 37,
+      "wait": 0
+    },
+    "rolling": {
+      "asks": [
+        6,
+        13,
+        21
+      ],
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "reuse": 0,
+      "wait": 22
+    }
+  },
+  "symmetric": {
+    "still": {
+      "asks": [
+        6,
+        13,
+        21
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ],
+      "reuse": 6,
+      "wait": 16
+    },
+    "rolling": {
+      "asks": [
+        6,
+        13,
+        21
+      ],
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "reuse": 6,
+      "wait": 16
+    }
+  }
+}

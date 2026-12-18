@@ -73,7 +73,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L211** BOLT's default IR target replied bad_device_id while the secondary returned four empty bytes. **Do:** check the reply status and decode all four registers before claiming silence. Channel zero is valid. ([bench](frankenbolt-prism-ir/README.md)) · fires on: `sphero/prism_ir.py` `sphero/whole_stream.py` `sphero/whole_ports.py`
 - **L164** One late tick cut reading to 29%, [refit to 64%](log/2026-12-13/2224-grasshopper-sway-and-parallax-seam-from-one.md). [Score release and landing separately](log/2026-12-17/0854-slice-choice-in-motion.md). [Learn lags, test noisy loss](log/2026-12-18/1750-chronos-synchrony.md). · fires on: `pandora/chorus_choice.py` `agent_shelf/information/*` `hopper/*` `~sway|efference` `volumes/synchrony.mjs`
 
-- **L162** Six pushes found [BOLT](log/2026-12-13/2159-bolt-body-card-results-on-80-hidden-bodies-and.md) scale per tick, floor, lag and age (80/80), never ruler or aim (135,162,239/240 stops). [Probe](log/2026-12-18/1802-chronos-inquiry.md) before trusting feedback. Test interception of the probe too. · fires on: `biped/*` `sphero/*` `docs/bolt/*` `~feedback|calibrat` `volumes/inquiry.mjs`
+- **L162** Six pushes found [BOLT][boltCard] scale per tick, floor, lag and age (80/80), never ruler or aim (135,162,239/240 stops). [Probe](log/2026-12-18/1802-chronos-inquiry.md) before trusting feedback. Test interception and [fixed spacing][voi336]. · fires on: `biped/*` `sphero/*` `docs/bolt/*` `~feedback|calibrat` `volumes/inquiry.mjs` `volumes/value.mjs`
 - **L29** Motion reads temporal frequency (turn varies +/-70% by texture). **Do:** fix lag first. Split spot gain from [offset](log/2026-12-17/1945-motion-brightness.md). ([constancy](log/2026-12-12/2240-vision-ladder-rung-2c-speed-constancy-by-a.md), [cleaner eye](log/2026-12-12/2235-vision-ladder-a-cleaner-eye-does-not-steady-the.md)) · fires on: `vision/*` `fly/rhythm_handoff/shift/*`
 - **L30** A [lamina][addrLam] lost direction. [Swap context](log/2026-12-17/2353-two-rings.md). [Counting passes][addrCount] hid regression. **Do:** group histories by the full observation before training another reader. [Order](log/2026-12-17/2345-when-does-the-address-disappear.md) vanished by tick 48 while the [relation][addrPair] survived. · fires on: `vision/*lam*` `~glam_` `playground/highlife/*` `oppenheimer/highlife*` `oppenheimer/address*`
 - **L31** Direction can live in movement, not in the sensor: BOLT's "listen twice" side came from listening after moving, not from prealignment. **Do:** run the ablation that removes the claimed cause. ([listen twice](log/2026-12-13/0221-listen-twice-verified-on-the-tap-twin-the.md)) · fires on: `sphero/*`
@@ -262,6 +262,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [addrRefresh]: log/2026-12-17/2253-gauss.md
 [freeRing]: log/2026-12-14/0930-fatigue-effort-ticks-a-seamless-pacer-ring.md
 [prop330]: log/2026-12-18/1733-chronos-proprioception.md
+[boltCard]: log/2026-12-13/2159-bolt-body-card-results-on-80-hidden-bodies-and.md
+[voi336]: log/2026-12-18/1810-chronos-value.md
 [earMotion]: log/2026-12-13/2220-rolling-tap-ear-results-the-copy-alone-teaches.md
 [innerPulse]: log/2026-12-18/1703-chronos-growth.md
 [poseGap]: log/2026-12-18/0006-replaying-a-trace-before-trusting-its-label.md
