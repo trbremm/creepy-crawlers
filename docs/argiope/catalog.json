@@ -1180,8 +1180,8 @@
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
         "pandora/growth.py": "b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600",
-        "pandora/test_growth.py": "ef11c943575bd7cd6e5b036dd111d2e8b03017150a961ce07f093cf4b119b860",
-        "pandora/growth_cases.json": "8c5832de0aca3af5ecba09ab42e9c7aca510a10585744610de1b6e5ad50302a4",
+        "pandora/test_growth.py": "c5f35962197f9b41bf410cdb4946b3327e04b7c5bc5859b32e1dc3b0f90d21f8",
+        "pandora/growth_cases.json": "8097b780e88694563a905d8fe4549b7168e64302d8e6bae47f6803bf0fcfe232",
         "pandora/GROWTH.md": "57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f"
       },
       "insight": {
@@ -1354,7 +1354,7 @@
         "pandora/lesson_address.py": "a9785c945ae00c63f5532a5fc2fec3e770e2fb965b3c9066290a118e2d0990c4",
         "genesis/lesson-address.json": "343eb4ca3e588910ecc89d7253bec4ef0f48bbe5618f052374ebf56d10353757",
         "mendel/genesis.py": "20515b1b444c4afd5ab1cb572eb1c2f82ca201eb6f5e44800bc4c0f01239db2e",
-        "volumes/voice.mjs": "8866ddb80a94bb41eb460a49cb0e5956f2e1f0720a058ef8f2a6be7a87ceae9b"
+        "volumes/voice.mjs": "a560d69b21ca343929beed015732f32e24b7663dd830951e9fc39f059b1bc49b"
       },
       "insight": {
         "status": "mapped",
@@ -1636,8 +1636,8 @@
       "lab": "argiope/pandora-convergence.html",
       "sha256": {
         "log/2026-12-18/1247-pandora-convergence.md": "15b8c457ec90cb8cd64d671659a19456164bf93c64394730535fcc36de84081d",
-        "mendel/return_seams.py": "40f87a6e8a1f406e88d92d8535e2ed559bc8924d01b77100496e60831a4cf244",
-        "volumes/return_seams.mjs": "bb6223479ab7d4f1a9efebaf1476fc3f6b474069168e44e86c6fb7159ab65256",
+        "mendel/return_seams.py": "f39a03d35128e0755755e7dc2bb7932f00f1ebc77559d4e7af703e899a551b8a",
+        "volumes/return_seams.mjs": "1a8463b9920cf541936d5f224aa66cd45f593e9a37cec089e9b00a3d411d5634",
         "pandora/convergence_trial.py": "0f30b4c7872a40ecc31a6046774d3f63aa7bb7042e4e75e0a27ee5e754917098",
         "pandora/convergence_length.py": "1ac99d342713078084764f5481c8dbcb17c3023e54a6f19c001460abac0f74f5",
         "ouroboros/convergence/README.md": "d6fd962927725f1def1b4062254a22ec16e240e2f2275af2ebec9fc23ba69952",
@@ -1887,6 +1887,92 @@
     {
       "genome": {
         "version": 1,
+        "id": "seam-meaning",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "A memory without a clock",
+        "question": "Can a contact remember which eye was touched after the wave is gone?",
+        "mechanism": "Opposing springs share a fixed strength. A touch shifts the balance. A reading sends a wave through the springs and weakens the trace.",
+        "prediction": "After two different touches with identical visible results, moving the contacts should move the older answer.",
+        "control": "Swap only the contacts sensing the eye chosen, then only those sensing the visible facts. Keep the final touch and the pauses fixed.",
+        "procedure": "Erase every wave. Ask for the two edits in reverse order. Repeat after long pauses and try an extra edit.",
+        "limits": "Two binary eyes. We supplied the sensory groups, retention rates and hold during silence. Only the motor links learned. Six pupils shared the same small set of possible histories.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "pandora-convergence",
+          "seam-school",
+          "return-seams"
+        ],
+        "sources": [
+          "log/2026-12-18/1354-seam-meaning.md",
+          "mendel/return_seams.py",
+          "volumes/return_seams.mjs",
+          "pandora/contact_lab.py",
+          "pandora/contact_lab.mjs",
+          "ouroboros/contact-memory/README.md",
+          "ouroboros/contact-memory/boundary.json",
+          "pandora/contact_report.py"
+        ],
+        "source_revision": "56ecb90ee5f8e1c43a9169c05c177e4dde554f5d",
+        "claims": [
+          [
+            "The earlier touch followed the side contacts.",
+            "96 of 96 swaps changed it. Fact swaps changed it zero times.",
+            "Paired unchanged touches"
+          ],
+          [
+            "Long silence preserved both edits.",
+            "96 of 96 histories after waits of 127 and 257 steps.",
+            "Two edits"
+          ],
+          [
+            "An extra edit broke recall.",
+            "428 of 1536 complete histories.",
+            "Three edits"
+          ],
+          [
+            "The failures began with distinct traces.",
+            "256 of 256 different contact patterns before reading in every pupil.",
+            "Three edits"
+          ]
+        ],
+        "observe": "The newest answer stays the same when the earlier one changes.",
+        "try": "Follow the contact-memory instructions to swap side and fact contacts. Change the pauses and watch the last digit."
+      },
+      "play": "argiope/seam-meaning.html",
+      "lab": "argiope/seam-meaning.html",
+      "sha256": {
+        "log/2026-12-18/1354-seam-meaning.md": "fa21d3adcc0daea235616fc251cb7806fa025a4c8278c0dd0fe03038708e9d06",
+        "mendel/return_seams.py": "f39a03d35128e0755755e7dc2bb7932f00f1ebc77559d4e7af703e899a551b8a",
+        "volumes/return_seams.mjs": "1a8463b9920cf541936d5f224aa66cd45f593e9a37cec089e9b00a3d411d5634",
+        "pandora/contact_lab.py": "2a9ab6a5020419deda4cde393e9e22b094d38fa0be2e38d0c12a5909a43c6bd6",
+        "pandora/contact_lab.mjs": "4e1b279c45b50607fdeb673e98df9e3c6cf489aa8bab9e0a1077f92644b2292d",
+        "ouroboros/contact-memory/README.md": "f0e238713d71477a53a1ad421b4ad662d7534b3390730e35c6e282088b7c6525",
+        "ouroboros/contact-memory/boundary.json": "4231472fb19f5a8d8f89d60fa6a42a9cabce74620e4fa0b07a510bee248407da",
+        "pandora/contact_report.py": "d76f65d03694f3befa1e9157548412592890608f415d42f681a38f232628533f"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "reader": "unmapped"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
         "id": "seam-school",
         "phase": "ship",
         "instrument": "record",
@@ -1945,8 +2031,8 @@
       "lab": "argiope/seam-school.html",
       "sha256": {
         "log/2026-12-18/1220-seam-school.md": "f2fe85513273e1fd035912713ebcbc809fcbb847eac7a91bed39819bd1014c3d",
-        "mendel/return_seams.py": "40f87a6e8a1f406e88d92d8535e2ed559bc8924d01b77100496e60831a4cf244",
-        "volumes/return_seams.mjs": "bb6223479ab7d4f1a9efebaf1476fc3f6b474069168e44e86c6fb7159ab65256",
+        "mendel/return_seams.py": "f39a03d35128e0755755e7dc2bb7932f00f1ebc77559d4e7af703e899a551b8a",
+        "volumes/return_seams.mjs": "1a8463b9920cf541936d5f224aa66cd45f593e9a37cec089e9b00a3d411d5634",
         "pandora/seam_school.py": "c6050b94fae05c7cf817fef38c4f66e8ee55c398c4976633095e8f5835f800d8",
         "pandora/seam_joint.py": "4d80e5a25ac8939e68f2c9e5e729a65742191ed10ca10d6834e846b945090951",
         "ouroboros/seam-school/README.md": "b9e72ec404e1da102523d97db134f67cd2ac8e374d86d661e651ba7bf5ffdee0",
@@ -3927,7 +4013,7 @@
           "level": "parts",
           "rank": "card",
           "title": "Can a creature learn to notice?",
-          "blurb": "Grow a tiny observer. Test what survives four edits and see which links a pupil grows back.",
+          "blurb": "Grow a tiny observer. Test what survives four edits and move a memory between two pupils.",
           "card": "style/cards/ouroboros.svg"
         }
       ],
@@ -3944,9 +4030,9 @@
         "ouroboros/view.js": "48ac1d78345762a073ccfae8c244334ff5375e74a9543195873439cd4e90c855",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "80a3b6cfac1007a0c202619913dbcbcaa82d84927cfc314d2bceab50716a6315",
-      "instrument_sha256": "de83911e89768527149e13b35f99b2c836facecf1ca4c3a89ad4d694abc364b2",
-      "output_sha256": "cab2037a6cb9494e92ced46feafa7bb33dfbdaa870810fcdfcbbdf4682d60287"
+      "genome_sha256": "9f98f00282a618e43dd89df3786b51aee274f367c9690ca0c8709938964ca8a7",
+      "instrument_sha256": "017e4323b445b583ca3e52dd414c9d6ae266fd1fa72bbfdeb3e18d7b5dcc4c8a",
+      "output_sha256": "36d05bbca669f4d31f60ec0140bd0f2ba2c144b6348698117ab6fa60f7023fe3"
     },
     {
       "id": "site-ouroboros-metabolism",
@@ -6052,8 +6138,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "ae58ce11b660d1fc747fea6ac4bcdca016ce771fb1610b5ebe6fa90f2f6e200e",
-      "output_sha256": "cecff86ec9b9766ed58ff72608975d687c69c454314fc3d241db015597147547"
+      "instrument_sha256": "f46d01c9b6037d3b432c0168ab1516329c06818679197a808d53790b77b5c6e1",
+      "output_sha256": "7996b003c31155a14e1f1250f661f8b38390528eb37dc1cdc222bc8fc780dd01"
     },
     {
       "id": "site-choosing",
@@ -7756,7 +7842,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "e301890ae5dcc8fbca1122b748e26e0e0343c6d24de0c138d34300a79f862a33"
+      "output_sha256": "437c6aa57b11d60b839f27b5f9e18136dfc67fa1dcb056f2b0d6a831dbe1b762"
     },
     {
       "id": "site-material-local-arms",
