@@ -207,3 +207,50 @@ and no feedback link. The pulse protocol and field update are supplied.
 The learned contacts determine which new combinations can be reconstructed.
 This is a composite lab instrument. The original Chorus alone cannot do
 all those jobs. See the [experiment and controls](../log/2026-12-18/0119-integration.md).
+
+## A listener that can ask
+
+Run with Python and NumPy. For a first exchange, start in the project root.
+
+~~~console
+python -B -m pandora.clarify --mode single --slot 3
+python -B -m pandora.clarify --mode cut
+python -B -m pandora.clarify --mode persistent
+python -B -m pandora.clarify --mode column
+python -B -m pandora.clarify --mode all
+~~~
+
+For the portable version make a new archive and run the same exchange.
+Use a fresh filename. The launcher loads local Python code from the archive.
+
+~~~console
+python -B -m oppenheimer.pack_listener receiver.pyz
+python -B -m pandora.clarify --bundle receiver.pyz --mode column
+~~~
+
+The receiver can leave the checkout. Copy just receiver.pyz to a computer
+with Python and NumPy. Use a fresh checkpoint for practice.
+
+~~~console
+python receiver.pyz --demo --slot 3
+python receiver.pyz --practice ear.npz
+python receiver.pyz ear.npz < readings.json
+python receiver.pyz --reset ear.npz
+~~~
+
+The redirection example uses a POSIX shell. In PowerShell use
+Get-Content -Raw readings.json | python receiver.pyz ear.npz.
+Each input is a JSON array containing one list of twelve triples of booleans.
+They are the three demodulated signs for each address after removing the
+second polarity and the third time shift and clock parity. Start with all
+false and change just one sign at position 3. It should request that position.
+Send the all-false frame next. Every invocation restores learned weights
+and accepted signs. Reset starts a fresh packet with the same weights.
+The archive includes the learned contact mask and a local Chorus practice
+school. It contains no example drawings, function generator or scorer.
+The receiver still needs incoming signals and a responding partner.
+
+The three possible actions are learned from later sensory agreement, the
+return from trying a request and the price of asking. Practice ends before
+the drawing arrives. A coherent change to all three readings can look
+exactly like another legitimate message. See the [limits and controls](../log/2026-12-18/0132-clarify.md).

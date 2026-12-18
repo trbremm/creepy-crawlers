@@ -19,14 +19,16 @@ class Listener:
         x[..., 3] = 1
         return np.tanh(x @ self.mix)
 
-    def practice(self, readings, later, exploration, cost):
+    def practice(self, readings, later, exploration, heard, cost):
         """Fit motor returns from a local later sensation, never the source bit."""
         z = self.cells(readings).reshape(-1, 48)
         for action in range(3):
             use = exploration.ravel() == action
             active = z[use]
-            # One unit for predicting the later sense. Deferral has fixed utility.
-            reward = (np.full(len(active), 1-cost) if action == ASK else
+            # Pay only for later agreement, including actual replies after asking.
+            # The first two reply rails have opposite idle polarities.
+            reward = ((heard[..., :2] == later[..., None]).mean(-1).ravel()[use]-cost
+                      if action == ASK else
                       (later.ravel()[use] == action).astype(float))
             self.weights[:, action] = np.linalg.solve(
                 active.T @ active + .001*np.eye(48), active.T @ reward)
@@ -55,4 +57,3 @@ class Listener:
             for name in ("tissue", "mix", "weights", "activity"):
                 setattr(obj, name, data[name])
         return obj
-

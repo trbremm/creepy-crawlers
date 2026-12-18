@@ -22,4 +22,3 @@ def step(path, readings):
 
 if __name__ == "__main__":
     print(json.dumps(step(Path(sys.argv[1]), np.asarray(json.load(sys.stdin)))))
-

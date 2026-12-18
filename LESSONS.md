@@ -73,7 +73,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L211** BOLT's default IR target replied bad_device_id while the secondary returned four empty bytes. **Do:** check the reply status and decode all four registers before claiming silence. Channel zero is valid. ([bench](frankenbolt-prism-ir/README.md)) · fires on: `sphero/prism_ir.py` `sphero/whole_stream.py` `sphero/whole_ports.py`
 - **L164** A tick of delay cut a reader to 29% (refit 64%). **Do:** refit after a [clock change](log/2026-12-13/2224-grasshopper-sway-and-parallax-seam-from-one.md). [Score release and landing separately](log/2026-12-17/0854-slice-choice-in-motion.md). · fires on: `pandora/chorus_choice.py` `agent_shelf/information/*` `hopper/*` `~sway|efference`
 
-- **L162** A body learns by pushing only what lives in its own senses and clock: six pushes gave a hidden BOLT its speed scale, floor, lag and reading age (80/80), never its ruler or aim (stops on a mark 135, 162, 239 of 240: guess, card, card + tape). **Do:** probe your own act before a loop; ask outside for scale. ([card](log/2026-12-13/2159-bolt-body-card-results-on-80-hidden-bodies-and.md)) · fires on: `biped/*` `sphero/*` `docs/bolt/*` `~feedback|calibrat`
+- **L162** A body learns by pushing only what lives in its own senses and clock: six pushes gave a hidden BOLT its speed scale, floor, lag and reading age (80/80), never its ruler or aim (stops on a mark 135, 162, 239 of 240: guess, card, card + tape). **Do:** probe your own act and ask outside for scale. [Measure replies][q279]. ([card](log/2026-12-13/2159-bolt-body-card-results-on-80-hidden-bodies-and.md)) · fires on: `biped/*` `sphero/*` `docs/bolt/*` `~feedback|calibrat|dialogue`
 - **L29** Motion reads temporal frequency (turn varies +/-70% by texture). **Do:** fix lag first. Split spot gain from [offset](log/2026-12-17/1945-motion-brightness.md). ([constancy](log/2026-12-12/2240-vision-ladder-rung-2c-speed-constancy-by-a.md), [cleaner eye](log/2026-12-12/2235-vision-ladder-a-cleaner-eye-does-not-steady-the.md)) · fires on: `vision/*` `fly/rhythm_handoff/shift/*`
 - **L30** A lamina that reports one-tick change drops local direction; a band-pass lamina restores part of it. **Do:** check what the upstream code keeps before schooling the next layer harder. ([band-pass](log/2026-12-13/0420-does-the-band-pass-lamina-still-dip-at-double.md)) · fires on: `vision/*lam*` `~glam_`
 - **L31** Direction can live in movement, not in the sensor: BOLT's "listen twice" side came from listening after moving, not from prealignment. **Do:** run the ablation that removes the claimed cause. ([listen twice](log/2026-12-13/0221-listen-twice-verified-on-the-tap-twin-the.md)) · fires on: `sphero/*`
@@ -224,6 +224,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krlags]: log/2026-12-17/1435-kraken-curiosity.md
 [audit241]: log/2026-12-17/2150-council-local.md
 [art246]: log/2026-12-17/2228-local-investigator.md
+[q279]: log/2026-12-18/0132-clarify.md
 [r278]: log/2026-12-18/0119-integration.md
 [d277]: log/2026-12-18/0105-discovery.md
 [rh276]: log/2026-12-18/0052-recursive-hive.md
