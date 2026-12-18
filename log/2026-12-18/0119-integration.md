@@ -18,3 +18,9 @@ all twelve outputs and all missing positions after two hops for lossless
 credit. Test interruption, swap, restart, absent learning, identity ambiguity
 and shorter budget. Retain every failed trial and count incomplete states.
 The field layout, competition, protocol and offline schooling are supplied.
+
+First failure. All senders recovered 432/432 per seed, no transport bit
+errors, yet direct decoding gave zero exact. The strongest row changed
+after every half split. The first 12 ticks split 12 different rows without
+finishing even one. Keep the failed results. Next hold attention until
+the selected row resolves and then release it. Compare at the same width.
