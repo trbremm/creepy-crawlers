@@ -65,6 +65,7 @@
 <a href="metabolism.html">Ouroboros II · Can curiosity pay for itself?</a>
 <a href="../argiope/return-seams.html">Can a memory undo an edit and forget who changed?</a>
 <a href="../argiope/seam-school.html">Which links are worth keeping?</a>
+<a href="../argiope/pandora-convergence.html">What did it cost to remember four edits?</a>
 </aside>
 </div>
 </main>

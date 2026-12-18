@@ -1180,8 +1180,8 @@
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
         "pandora/growth.py": "b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600",
-        "pandora/test_growth.py": "0f3ab59c87991a14ac9f3c8b350f4a251177d86ded863f1172f6d65762039914",
-        "pandora/growth_cases.json": "0618b7b35c267af536d60c86886cfe3000e4cbd3c541c3eb49cf7e218ad83a80",
+        "pandora/test_growth.py": "ef11c943575bd7cd6e5b036dd111d2e8b03017150a961ce07f093cf4b119b860",
+        "pandora/growth_cases.json": "8c5832de0aca3af5ecba09ab42e9c7aca510a10585744610de1b6e5ad50302a4",
         "pandora/GROWTH.md": "57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f"
       },
       "insight": {
@@ -1354,7 +1354,7 @@
         "pandora/lesson_address.py": "a9785c945ae00c63f5532a5fc2fec3e770e2fb965b3c9066290a118e2d0990c4",
         "genesis/lesson-address.json": "343eb4ca3e588910ecc89d7253bec4ef0f48bbe5618f052374ebf56d10353757",
         "mendel/genesis.py": "20515b1b444c4afd5ab1cb572eb1c2f82ca201eb6f5e44800bc4c0f01239db2e",
-        "volumes/voice.mjs": "5a71283f5d1ba036a96922ea4ad8d71213194889790d492d28557bcfcb476138"
+        "volumes/voice.mjs": "8866ddb80a94bb41eb460a49cb0e5956f2e1f0720a058ef8f2a6be7a87ceae9b"
       },
       "insight": {
         "status": "mapped",
@@ -1568,6 +1568,94 @@
           "Pandora",
           "Recursive hive",
           "Recall"
+        ],
+        "reader": "unmapped"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "pandora-convergence",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "A fourth edit for Pandora",
+        "question": "Can one pupil remember four edits without forgetting shorter sequences?",
+        "mechanism": "A wave carries each observation across 81 sites. Pandora can briefly disconnect a whole plane or let strain recruit extra springs. The reader learns which connections are worth keeping.",
+        "prediction": "Spreading the signal should help a pupil trained at two lengths. Replacing some short lessons with longer examples may cost earlier skills.",
+        "control": "Freeze temporary contacts during recall, remove their sensitivity to requests or use a fixed switch. Compare the same held histories and feedback count before and after longer lessons.",
+        "procedure": "Try python -B -m pandora seam --reader long-switch --edits E1 W1 E0 W0 --returns 4. Repeat with long-strain.",
+        "limits": "Two binary objects and a supplied observer. Three new founders share the same finite history space. The longer curriculum costs more links. Unfamiliar delays can break recall.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "seam-school",
+          "return-seams"
+        ],
+        "sources": [
+          "log/2026-12-18/1247-pandora-convergence.md",
+          "mendel/return_seams.py",
+          "volumes/return_seams.mjs",
+          "pandora/convergence_trial.py",
+          "pandora/convergence_length.py",
+          "ouroboros/convergence/README.md",
+          "ouroboros/convergence/long/101-switch-report.json",
+          "ouroboros/convergence/long/101-quiet-report.json",
+          "ouroboros/convergence/long/103-switch-report.json",
+          "ouroboros/convergence/long/103-quiet-report.json",
+          "ouroboros/convergence/long/107-switch-report.json",
+          "ouroboros/convergence/long/107-quiet-report.json"
+        ],
+        "source_revision": "875938640e91120ae00455156aaf9756387ae19c",
+        "claims": [
+          [
+            "Four edits with the fixed switch",
+            "218 to 5,471 of 5,784",
+            "Same 960 feedback replies on three new founders"
+          ],
+          [
+            "Two and three edits after longer practice",
+            "864 of 864",
+            "Fixed switch"
+          ],
+          [
+            "Four edits with strain",
+            "36 to 1,999 of 5,784",
+            "Some shorter histories lost"
+          ]
+        ],
+        "observe": "Changing the lessons can stretch memory without adding feedback. The fixed switch reached farther than the temporary links.",
+        "try": "Reverse the order of the first two edits. Do the earlier replies still match? Try waiting two ticks."
+      },
+      "play": "argiope/pandora-convergence.html",
+      "lab": "argiope/pandora-convergence.html",
+      "sha256": {
+        "log/2026-12-18/1247-pandora-convergence.md": "15b8c457ec90cb8cd64d671659a19456164bf93c64394730535fcc36de84081d",
+        "mendel/return_seams.py": "40f87a6e8a1f406e88d92d8535e2ed559bc8924d01b77100496e60831a4cf244",
+        "volumes/return_seams.mjs": "bb6223479ab7d4f1a9efebaf1476fc3f6b474069168e44e86c6fb7159ab65256",
+        "pandora/convergence_trial.py": "0f30b4c7872a40ecc31a6046774d3f63aa7bb7042e4e75e0a27ee5e754917098",
+        "pandora/convergence_length.py": "1ac99d342713078084764f5481c8dbcb17c3023e54a6f19c001460abac0f74f5",
+        "ouroboros/convergence/README.md": "d6fd962927725f1def1b4062254a22ec16e240e2f2275af2ebec9fc23ba69952",
+        "ouroboros/convergence/long/101-switch-report.json": "1682d522e2b1870e21def4a1ef83fdbb6e494346a19377e2dc49c621e384beda",
+        "ouroboros/convergence/long/101-quiet-report.json": "a594be103a039c44cae1cae26fcd0309d43e4f5d9bd9863d0a123afb48563b0b",
+        "ouroboros/convergence/long/103-switch-report.json": "7864319e0abb4ca43adede8a544981a070f47d55dcfe6b2f3d92773727b423b9",
+        "ouroboros/convergence/long/103-quiet-report.json": "1cf5d61022d92f675fee98babc364551f16019b100daac8c4d719856de4c7ba1",
+        "ouroboros/convergence/long/107-switch-report.json": "29c05604453b97935d72094377596ff2ea22860087d2211e130d4bfd00e14980",
+        "ouroboros/convergence/long/107-quiet-report.json": "8b63a21cb9ef7be58ba7f91d11c3c4061b71068ac1f5c6c62cb6b3f198e49939"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
         ],
         "reader": "unmapped"
       }
@@ -1857,8 +1945,8 @@
       "lab": "argiope/seam-school.html",
       "sha256": {
         "log/2026-12-18/1220-seam-school.md": "f2fe85513273e1fd035912713ebcbc809fcbb847eac7a91bed39819bd1014c3d",
-        "mendel/return_seams.py": "48f44f5f73404b097eaba6c14dd0718579c365aded5eb8661bd072eac7ab6532",
-        "volumes/return_seams.mjs": "3743f9cf561d41c481dd986ec6be1baea2a4dc9cf1bec276116ffa1840477fbb",
+        "mendel/return_seams.py": "40f87a6e8a1f406e88d92d8535e2ed559bc8924d01b77100496e60831a4cf244",
+        "volumes/return_seams.mjs": "bb6223479ab7d4f1a9efebaf1476fc3f6b474069168e44e86c6fb7159ab65256",
         "pandora/seam_school.py": "c6050b94fae05c7cf817fef38c4f66e8ee55c398c4976633095e8f5835f800d8",
         "pandora/seam_joint.py": "4d80e5a25ac8939e68f2c9e5e729a65742191ed10ca10d6834e846b945090951",
         "ouroboros/seam-school/README.md": "b9e72ec404e1da102523d97db134f67cd2ac8e374d86d661e651ba7bf5ffdee0",
@@ -3839,7 +3927,7 @@
           "level": "parts",
           "rank": "card",
           "title": "Can a creature learn to notice?",
-          "blurb": "Grow a tiny observer. Test what survives an edit and see which links a pupil grows back.",
+          "blurb": "Grow a tiny observer. Test what survives four edits and see which links a pupil grows back.",
           "card": "style/cards/ouroboros.svg"
         }
       ],
@@ -3856,9 +3944,9 @@
         "ouroboros/view.js": "48ac1d78345762a073ccfae8c244334ff5375e74a9543195873439cd4e90c855",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "7a1bbfeee7b86d1c5f4970f3852a0232a32840b7725a65c961195068a8e8299d",
-      "instrument_sha256": "c8cba14d3e18db9a1ddbe58a4943b540a69a0bbaaf17cf186a05fc384c16b2a1",
-      "output_sha256": "ea5982ad744bcc776e535b2dbd4d02c3325f4359feefa02c98eb852c855b1835"
+      "genome_sha256": "80a3b6cfac1007a0c202619913dbcbcaa82d84927cfc314d2bceab50716a6315",
+      "instrument_sha256": "de83911e89768527149e13b35f99b2c836facecf1ca4c3a89ad4d694abc364b2",
+      "output_sha256": "cab2037a6cb9494e92ced46feafa7bb33dfbdaa870810fcdfcbbdf4682d60287"
     },
     {
       "id": "site-ouroboros-metabolism",
@@ -5964,8 +6052,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "0e62e0dc60c6d5a993da7f29b47f1c6492a9f28a8c8d355b5aa86c6c2cbe2018",
-      "output_sha256": "fe2f4d736e647da0587b44e4cf923af0cb6ea3af9e34a4dfec9bbb0f652fc071"
+      "instrument_sha256": "ae58ce11b660d1fc747fea6ac4bcdca016ce771fb1610b5ebe6fa90f2f6e200e",
+      "output_sha256": "cecff86ec9b9766ed58ff72608975d687c69c454314fc3d241db015597147547"
     },
     {
       "id": "site-choosing",
@@ -7668,7 +7756,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "9522cea81c21edfbcdc24188be93289f03448ca35577fe90203455d9ef514a22"
+      "output_sha256": "e301890ae5dcc8fbca1122b748e26e0e0343c6d24de0c138d34300a79f862a33"
     },
     {
       "id": "site-material-local-arms",
