@@ -1,0 +1,13 @@
+{
+  "topic": "escher-nested-returns",
+  "intent": "Preserve a pending modifier target across nested comparisons",
+  "intervention": "Omit the sole new state-token pair at depth two, then resume practice on only that cell.",
+  "observation": "Shallow cases stayed 48/48. Deeper cases went from 0/96 to 96/96. Overwriting the parent pointer still allowed 144 completed parses but broke all nested link sets.",
+  "interpretation": "The learned controller repeats a demonstrated transition inside a supplied stack.",
+  "uncertainty": "Teacher supplied state actions, word classes and a bounded stack. No independent grammar induction.",
+  "next_test": "Separate recognition of a new clause opener from retention of its enclosing reference.",
+  "source": "log/2026-12-18/1114-escher-returns-from-nested-relative-clauses.md",
+  "revision": "c38de3df81afcb057bde924cdd41c8ecbe5d5bff",
+  "outcome": "supports",
+  "audience": "Oppenheimer, Chomsky and Escher"
+}
