@@ -8,6 +8,8 @@ joints stay fixed. Display colors and line styling are supplied.
 
 ![Two crossing strands](proof.png)
 
+[Swap strands](strands.png) · [Contour, material and texture](layers.png) · [Route comparisons](routes.png)
+
 ## Offline replay
 
 From the repository root with Python, NumPy and Node with permissions
@@ -22,6 +24,7 @@ seed 11 example using the site and browser dependencies.
     python -m pandora.duet_plate
     python -m pandora ship build
     python -m pandora.check_duet
+    python -m pandora.duet_gallery
 
 The first four commands write independent results to fresh-duet. The
 plate generator writes escher/duet/plate.json from the deterministic
