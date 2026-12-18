@@ -84,6 +84,7 @@ def payload(root, g):
         data["memory"]["bridge"] = old["ink"]
         data["pictures"] = load(root/"escher/wings/specimens.json")
         if kind == "wings":
+            data["rank"]=load(root/"escher/time/11-rank.json")
             data["branches"] = [c["frame"] for c in load(root/"escher/wings/mixed.json")]
         else:
             from mendel import causal_dream, dream_search
@@ -130,6 +131,8 @@ def draw(root, g, style):
         else:
             source += module(f"pandora/escher_{name}.mjs")+"\n"
         source += module(f"escher/{name}.js")
+        if name=="wings":
+            source += "(()=>{\n"+module("pandora/escher_time.mjs")+"\n"+module("escher/time.js")+"\n})();\n"
         inline = "<script>(()=>{\n"+source+"\n})();</script>"
     return page(g["title"], f"""<main class="cc-wide">
 <p class="cc-kicker">Argiope · Experiment bench</p>

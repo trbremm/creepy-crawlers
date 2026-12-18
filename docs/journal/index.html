@@ -112,7 +112,7 @@ and try the same change at the tip joint. A demonstration with supplied movement
 <p>A surviving row can tell DaVinci which way a wing faces. A symmetric row
 leaves two possibilities. Escher uses the old pixel lesson between marks.
 <a href="../argiope/play.escher-wings.html">Try row 20 of Comet</a>, then
-give it another row. An early lead on two supplied patterns.</p>
+give it another row. Below the wing, switch the first stroke. Eight journeys leave the same finished ink. Can three glimpses tell them apart?</p>
 </article>
 
 <article class="day" id="d2026-12-18-escher-mosaic">

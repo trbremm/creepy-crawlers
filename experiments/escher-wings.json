@@ -8,7 +8,7 @@
   "title": "The surviving row",
   "question": "Can a single row of marks tell us which way a missing wing goes?",
   "mechanism": "DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.",
-  "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split.",
+  "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split. Below the wing, change the first stroke and follow the pen through time.",
   "observe": "A symmetric row cannot settle the direction. Larger patterns may need several separate decisions.",
   "prediction": "Distant evidence should change the missing wing even when no ink survives inside the gap.",
   "control": "Hide the surviving pattern. Keep the intact wing, its length and its joints fixed.",
@@ -36,7 +36,15 @@
     "pandora/escher_wings.mjs",
     "volumes/escher.mjs",
     "volumes/voice.mjs",
-    "escher/wings.js"
+    "escher/wings.js",
+    "escher/time.js",
+    "pandora/escher_time.mjs",
+    "pandora/escher_time.py",
+    "pandora/escher_strobe.py",
+    "pandora/escher_recover.py",
+    "escher/time/11-rank.json",
+    "escher/time/scores.json",
+    "log/2026-12-18/2014-escher-time-paths.md"
   ],
   "related": [
     "escher-mosaic"
@@ -47,6 +55,11 @@
     "Voice"
   ],
   "claims": [
+    [
+      "Three glimpses",
+      "216 of 216 journeys",
+      "Each finished loop pattern admits eight journeys. A one-step chooser tied recursive search. The best fixed schedule resolved 106."
+    ],
     [
       "Original pen",
       "84 of 108 whole strips",

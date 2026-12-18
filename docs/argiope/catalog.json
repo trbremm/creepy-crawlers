@@ -3112,7 +3112,7 @@
         "title": "The surviving row",
         "question": "Can a single row of marks tell us which way a missing wing goes?",
         "mechanism": "DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.",
-        "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split.",
+        "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split. Below the wing, change the first stroke and follow the pen through time.",
         "observe": "A symmetric row cannot settle the direction. Larger patterns may need several separate decisions.",
         "prediction": "Distant evidence should change the missing wing even when no ink survives inside the gap.",
         "control": "Hide the surviving pattern. Keep the intact wing, its length and its joints fixed.",
@@ -3140,7 +3140,15 @@
           "pandora/escher_wings.mjs",
           "volumes/escher.mjs",
           "volumes/voice.mjs",
-          "escher/wings.js"
+          "escher/wings.js",
+          "escher/time.js",
+          "pandora/escher_time.mjs",
+          "pandora/escher_time.py",
+          "pandora/escher_strobe.py",
+          "pandora/escher_recover.py",
+          "escher/time/11-rank.json",
+          "escher/time/scores.json",
+          "log/2026-12-18/2014-escher-time-paths.md"
         ],
         "related": [
           "escher-mosaic",
@@ -3154,6 +3162,11 @@
           "Voice"
         ],
         "claims": [
+          [
+            "Three glimpses",
+            "216 of 216 journeys",
+            "Each finished loop pattern admits eight journeys. A one-step chooser tied recursive search. The best fixed schedule resolved 106."
+          ],
           [
             "Original pen",
             "84 of 108 whole strips",
@@ -3220,6 +3233,14 @@
         "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
         "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
         "escher/wings.js": "a2f0692accdb0ad9a8449f0bc14d277190690039c8a5d59240c1449a45d42e87",
+        "escher/time.js": "47af7b93511c60c00cfc0a58b213fcde7d2a25484e75f915094e9baba3a7ff25",
+        "pandora/escher_time.mjs": "51d310cc97e02dfcd919c363e5ba58e90eaef528ef4d369d749b3b118933bd5f",
+        "pandora/escher_time.py": "bc5354a8aad33eb0664f3840bd5b10f92dbe8098da563a425b4279daffc36bc5",
+        "pandora/escher_strobe.py": "9f74420bc30e8e01764e13d09a1fe8df453ace80b9e4383609fb109090242365",
+        "pandora/escher_recover.py": "3e71c5b8930a24d42bd0b98077a0d190c19f562e47fabd901b0ef011dc4cf022",
+        "escher/time/11-rank.json": "313b9f251051b728581037964da89e14ab35ba46fb9c386eb715f854b9b60a59",
+        "escher/time/scores.json": "953664924929176a6c003eba6fa808e376af26d4e2d7d30fe31b4610d426a9f4",
+        "log/2026-12-18/2014-escher-time-paths.md": "8313d380f8563db8f9149e0e5d87424e6a741687619d3bf4461663462c7d1fbb",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
       },
       "illustration": {
@@ -25048,8 +25069,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "9828586fc838fa6e105d9323498e4f522ce373f0f94a81615737e7a41c1a6569",
-      "output_sha256": "8c01e6fcd1a525226e35b4c51462165bd2d5df883f44e4ea0a390c37d897bf1b"
+      "instrument_sha256": "b5a887071d6f95e7ba6814e6af8b59b63c44a4ebed3eb4343ee67fcc06cbe82e",
+      "output_sha256": "92840188c47abb01ad05c06fa82252719aac776983f3646618171255014c5c31"
     },
     {
       "id": "site-choosing",
@@ -26845,7 +26866,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "158a193d0247f5f43ed6b688ec8f733a05abb64abd716dd64bbaca737e76cb0b"
+      "output_sha256": "e180d321d0dfdd7092355c9ab0839ce51bfc69daf62bb8fdbbb56dcdbd12b84b"
     },
     {
       "id": "site-material-local-arms",
