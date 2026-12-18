@@ -63,12 +63,21 @@ def draft(key, title, source):
         source_revision="main", sources=[source], related=[], parts=[], claims=[])
 
 
-def validate(g, key, root=ROOT):
+def validate(g, key, root=ROOT, *, lessons=None):
     require(isinstance(g, dict), "expected experiment")
     if g.get("instrument")=="site":
         require(set(g)==KEYS, "unexpected or missing site fields")
     else:
         require(set(g)==KEYS | {"graphics"}, "unexpected or missing fields including graphics")
+        brief = g["graphics"]
+        if isinstance(brief, dict) and set(brief)=={"sentence"}:
+            from bodygen.brief import describe
+            result = describe(root, {key:brief["sentence"]})
+            require(not result["questions"], " ".join(result["questions"]))
+            answer = result["answers"][key]
+            g = dict(g, graphics=answer["graphics"])
+            if lessons is not None:
+                lessons[key] = answer["examples"]
         graphics(g)
     require(type(g["version"]) is int and g["version"] == 1, "unsupported version")
     require(SLUG.fullmatch(key) and key == g["id"] and key != "index", "invalid id or filename")

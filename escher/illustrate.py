@@ -1,6 +1,7 @@
 """Deterministic SVG pens for a validated DaVinci plan. No external assets."""
 from html import escape
-from . import ink
+from bodygen.davinci import guide
+from . import ink, linework
 
 
 def cells():
@@ -34,12 +35,10 @@ def render(plan,alt):
              '<rect width="240" height="120" rx="8" fill="#faebca" stroke="none"/>']
     marks.extend(ink.path(f'M0 {y}q55 -4 105 0t135 -1',.7,stroke='#ebd6ae')
                  for y in range(6,120,9))
-    if relation=='compare':
-        marks.append(ink.path('M120 15q-2 42 0 90',1,extra='stroke-dasharray="2 4"'))
+    if relation in ('compare','approach'):
+        marks.append(linework.draw(guide(plan)))
     elif relation=='exchange':
         marks.append(ink.path('M77 21Q120 -4 163 21l-10 1m10 -1 -4 -9 M163 99Q120 124 77 99l10 -1m-10 1 4 9',2,stroke=ink.RED))
-    elif relation=='approach':
-        marks.append(ink.path('M8 96Q36 100 58 79T160 44',2,stroke=ink.RED,extra='stroke-dasharray="3 5"'))
     elif relation=='connect':
         marks.append(ink.tube('M55 62Q120 32 185 62',5)+ink.ball(120,47,5,ink.RED))
     elif relation=='orbit':
