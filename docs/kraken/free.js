@@ -89,7 +89,7 @@ export class Cortex {
       const illumination=route?.coupled?s.eye.reduce((a,b)=>a+b,0)/8:0;
       let eyes=s.eye;
       if(route){
-        const flow=s.eye.map((v,i)=>advance(this.lobes[i].channel,route,s.pulse??0,v,this.cut,illumination));
+        const flow=s.eye.map((v,i)=>advance(this.lobes[i].channel,route,s.pulse??0,v,this.cut.transplant?{...this.cut,gains:this.cut.transplant[i]}:this.cut,illumination));
         eyes=s.eye.map((v,i)=>v*flow[this.cut.reverseValve?7-i:i]);
       }
       const out=mantle(this.lobes,route?{...s,eye:eyes}:s,this.plasticity.mantle,this.cut,g);

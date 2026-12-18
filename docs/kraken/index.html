@@ -29,8 +29,14 @@
 <button type="button" class="cc-btn" data-tool="shadow">Cast shadow</button>
 </div>
 <div id="routePanel" hidden>
-<p>Four flashes teach the swimmer. Then two morsels appear together. Move one pulse and watch which morsel he touches first.</p>
-<label>Test <select id="series" class="cc-btn"><option value="pair">Move one pulse</option><option value="three">Combine three clues</option></select></label>
+<p>Flashes teach the swimmer. Then two morsels appear together. Move one pulse and watch which morsel he touches first.</p>
+<label>Test <select id="series" class="cc-btn"><option value="pair">Move one pulse</option><option value="three">Combine three clues</option><option value="spectrum">Learn the rhythm</option></select></label>
+<div id="spectrum" hidden>
+<p>Twelve flashes pair a rhythm with a side. Three clues follow with larger timing errors. Watch which of twelve beats grows strongest, then change the spacing and let him learn again.</p>
+<label>Pulse spacing <select class="cc-btn" id="spacing"><option value="1">A</option><option value="2">B</option><option value="3">C</option></select></label>
+<label><input type="checkbox" id="equalMix"> Give all beats equal influence</label>
+<p id="dominant"></p>
+</div>
 <div id="blocks" hidden>
 <p>Each clue lasts 480 ms. A middle pulse comes after 120 or 220 ms. Try changing the odd clue, then change one of the other two.</p>
 <label>Shift the first clue <select class="cc-btn" id="mistime"><option value="0">On time</option><option value="-1">20 ms early</option><option value="1">20 ms late</option><option value="2">40 ms late</option></select></label>
@@ -40,7 +46,7 @@
 <label>Third <select class="cc-btn" id="clue2"><option value="0">220 ms</option><option value="1">120 ms</option></select></label>
 </div>
 <label id="singleTiming">Second pulse <select id="timing" class="cc-btn"><option value="6">120 ms</option><option value="11">220 ms</option></select></label>
-<label><input type="checkbox" id="flipSchool"> Reverse the four lessons</label>
+<label><input type="checkbox" id="flipSchool"> Reverse the lessons</label>
 <label><input type="checkbox" id="flipOutlet"> Cross the outlets after training</label>
 <p id="routeStage"></p>
 <canvas id="pulseLine" width="600" height="130" style="width:100%" aria-label="Test pulse times and transmission through the upper and lower routes"></canvas>
