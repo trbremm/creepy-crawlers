@@ -9,10 +9,18 @@ A gate is a lantern beside a mirrored lantern.
 Draw a gate beside a lantern.
 Give the second reed 3 leaves.</textarea>
 <button type="button" class="cc-btn" id="compose">Compose</button>
+<button type="button" class="cc-btn" id="armsExample">Try tentacles</button>
 <button type="button" class="cc-btn" id="recover" disabled>Describe ink</button>
 <output id="gardenStatus" role="status"></output>
 <canvas hidden width="1200" height="780" id="print" style="width:100%;height:auto">Pattern print</canvas>
 <p>Describe ink tries a small set of shapes. It can recover a recipe for a matching print. Your names and edits may differ.</p>
+<section hidden id="family">
+<p id="familyQuestion" role="status"></p>
+<button type="button" class="cc-btn" id="linkYes">Yes, share</button>
+<button type="button" class="cc-btn" id="linkNo">No, separate</button>
+<button type="button" class="cc-btn" id="linkUndo">Undo answer</button>
+<p>Until you finish, the words below are one possible recipe. Matching ink leaves the original names and defaults unknown.</p>
+</section>
 <pre id="recipe" style="white-space:pre-wrap"></pre>
 <button type="button" class="cc-btn" id="reuse" hidden>Use recovered words</button>
 <button type="button" class="cc-btn" id="restoreWords" hidden>Restore my words</button>

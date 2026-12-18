@@ -50,6 +50,14 @@ def garden(page, dest, results, record):
     page.wait_for_function("!byId('recover').disabled", timeout=90000)
     print(ascii(page.inner_text("#gardenStatus")), flush=True)
     assert page.is_visible("#reuse")
+    assert "5 ways" in page.inner_text("#familyQuestion")
+    page.click("#linkNo")
+    page.click("#linkUndo")
+    assert "5 ways" in page.inner_text("#familyQuestion")
+    page.click("#linkYes")
+    page.click("#linkYes")
+    assert "One matching" in page.inner_text("#familyQuestion")
+    assert "second alba 3 leaves" in page.inner_text("#recipe")
     page.click("#reuse")
     assert png() == edited
     page.click("#restoreWords")
@@ -191,6 +199,8 @@ def check(dest, record):
             language(page,dest,results)
             plates(page,dest,results)
             garden(page,dest,results,record)
+            from .family_checks import examine
+            examine(browser,page,dest,results,record)
             assert not errors, errors
         finally:
             browser.close()

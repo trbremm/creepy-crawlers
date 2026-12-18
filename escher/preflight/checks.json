@@ -154,5 +154,128 @@
       "reflected": false,
       "joined": true
     }
-  ]
+  ],
+  "blind_families": {
+    "models": 5,
+    "trials": {
+      "aaa": {
+        "answers": [
+          {
+            "input": [
+              0,
+              1
+            ],
+            "observed": true
+          },
+          {
+            "input": [
+              0,
+              2
+            ],
+            "observed": true
+          }
+        ],
+        "baseline": 0,
+        "guided": 3
+      },
+      "aab": {
+        "answers": [
+          {
+            "input": [
+              0,
+              1
+            ],
+            "observed": true
+          },
+          {
+            "input": [
+              0,
+              2
+            ],
+            "observed": false
+          }
+        ],
+        "baseline": 0,
+        "guided": 3
+      },
+      "aba": {
+        "answers": [
+          {
+            "input": [
+              0,
+              1
+            ],
+            "observed": false
+          },
+          {
+            "input": [
+              0,
+              2
+            ],
+            "observed": true
+          }
+        ],
+        "baseline": 3,
+        "guided": 3
+      },
+      "abb": {
+        "answers": [
+          {
+            "input": [
+              0,
+              1
+            ],
+            "observed": false
+          },
+          {
+            "input": [
+              0,
+              2
+            ],
+            "observed": false
+          },
+          {
+            "input": [
+              1,
+              2
+            ],
+            "observed": true
+          }
+        ],
+        "baseline": 0,
+        "guided": 3
+      },
+      "abc": {
+        "answers": [
+          {
+            "input": [
+              0,
+              1
+            ],
+            "observed": false
+          },
+          {
+            "input": [
+              0,
+              2
+            ],
+            "observed": false
+          },
+          {
+            "input": [
+              1,
+              2
+            ],
+            "observed": false
+          }
+        ],
+        "baseline": 1,
+        "guided": 3
+      }
+    },
+    "count_edit": [
+      true,
+      false
+    ]
+  }
 }

@@ -11,7 +11,7 @@ local shelf and translator. The Garden does not consult them or save definitions
 
 1. Change five to seven and press **Compose**. The centre copy keeps three leaves.
    Count attachment points. The flower partly hides the upper leaves.
-2. Press **Describe ink**, then **Use recovered words**. The print stays the same.
+2. Press **Describe ink**, skip the questions and press **Use recovered words**. The print stays the same.
 3. Replace only the first green with red and compose. The centre stays green.
 4. **Restore my words**, make the same substitution and compose. All three change.
 
@@ -62,6 +62,33 @@ The rehearsal now checks main's Hive.investigate in an isolated page.
 See main_probe in checks.json. Given two candidate recipes and two possible
 edits, the selector skips leaf count and selects colour. The human question
 would be "If the first stem turns red, should the middle one change too?"
-Both answers are simulated. The test does not enable automatic prompting or
-modify the shelf. The selector came from Council 0153bc94 via main, where
+This earlier control simulates both answers. The interactive test below
+asks about sharing without access to the author recipe. The selector came from Council 0153bc94 via main, where
 Aurora uses it outside the live animal. Garden still comes from Council.
+
+## Try the blind reader
+
+Press **Try tentacles**, then **Describe ink**. Count drawings from the left.
+Answer **No**, **No**, **Yes** to link the last two. You can undo an answer.
+Press **Use recovered words**. In the definition for brio, replace purple
+with blue and compose. The middle and right drawings change together. Try
+the same print again with **Yes**, **Yes** to give all three one body.
+**Restore my words** returns to the words before trying the example.
+The example and recovered text are temporary. Keep the original separately.
+
+The isolated test in family_checks.py passes a PNG to a fresh offline browser
+context with the drawing scripts. The browser has no editor. It receives
+simulated yes/no answers only after committing its alternatives. The local
+UI uses the same search in the studio page and edits stay in memory.
+
+The search covers at most four separated motifs supported by Garden. Start
+from one exact inverse. Group bodies with identical descriptions except for
+mark count and reflection. Use the first count in a group as its default,
+write local count exceptions, and keep only exact pixel matches. Ask about
+pairs on which the possible groups disagree. Neither original names nor
+invisible overrides can be recovered this way. Do not equate resolving
+colour links with resolving every property.
+
+At consolidation keep the main recursive-hive scripts canonical. The local
+rehearsal copies discover.js and core.js alongside families.js for the
+restricted preview server. No new public routes are needed for this test.

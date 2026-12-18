@@ -17,7 +17,8 @@ MAIN = "44a2a38514b280f4ea5a3203dfc24237864f489c"
 COUNCIL = "0153bc94fe51291133d9a3d4065cb18f0d57819c"
 LAYOUT = "argiope/instruments/site-escher.tpl"
 GENOME = "experiments/site/site-escher.json"
-EXTRA = ["consult.js", "patterns.js", "inverse.js", "pattern-studio.js"]
+EXTRA = ["consult.js", "patterns.js", "inverse.js", "discover.js", "core.js",
+         "families.js", "pattern-studio.js"]
 
 
 def unpack(dest, revision, *paths):
@@ -53,7 +54,10 @@ def build(dest):
         shutil.copy(ROOT/"docs/style"/name, style)
     for path in (dest/"docs/pattern-garden").glob("*.js"):
         shutil.copy(path, page)
-    shutil.copy(ROOT/"escher/pattern-studio.js", page)
+    for path in (dest/"docs/recursive-hive").glob("*.js"):
+        shutil.copy(path, page)
+    for name in ("families.js","pattern-studio.js"):
+        shutil.copy(ROOT/"escher"/name, page)
     html = (local/"index.html").read_text("utf8")
     shelf = html[html.index('<section hidden id="pandoraSketch">'):html.index('<output id="response"')]
     scripts = "".join(f'<script src="{s}"></script>\n' for s in EXTRA)
