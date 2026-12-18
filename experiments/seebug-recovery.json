@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "seebug-recovery",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "When Seebug lets go",
+  "question": "Can a bug choose when to loosen a memory?",
+  "mechanism": "Confident mistakes build pressure on the connections for one question. When pressure crosses a threshold the bug limits their strength. As successes ease the pressure it releases the limit.",
+  "prediction": "A struggling reader should loosen its grip while a healthy one keeps practicing normally.",
+  "control": "Disconnect pressure, cap the first two questions, or move the same number of limits to other moments within each cue.",
+  "procedure": "Teach with success or failure alone. Change which memory earns success. Restart during contraction and check individual answers alongside live walks.",
+  "limits": "Three founders and two cues. We supplied the rule, healthy calibration exercise and feedback. The two cues share randomness. Only connection strengths contracted.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora",
+    "Seebug"
+  ],
+  "related": [
+    "bug-consequence",
+    "seam-meaning-query",
+    "seam-select"
+  ],
+  "sources": [
+    "log/2026-12-18/1610-seebug-recovery.md",
+    "mendel/return_seams.py",
+    "volumes/selective.mjs",
+    "pandora/seebug_recovery.py",
+    "pandora/recovery_followup.py",
+    "ouroboros/seebug-recovery/README.md",
+    "ouroboros/seebug-recovery/comparison.json",
+    "ouroboros/seebug-recovery/followup.json"
+  ],
+  "source_revision": "585f16be5b94c0536149c3a047ec9e3691df8ef8",
+  "claims": [
+    [
+      "Weak cue",
+      "89 to 96 correct out of 96",
+      "Shifting seven limits left 89. Two early limits also reached 96."
+    ],
+    [
+      "Late switch",
+      "80 of 96 despite four successful walks",
+      "Another 2048 questions restored the last 16 without further limits."
+    ]
+  ],
+  "observe": "Watch the eighth question and the nineteenth. The weaker cue contracts and then releases.",
+  "try": "In the linked lab, run bug_play with the later and continued pupils. Switch the cue from M to K."
+}

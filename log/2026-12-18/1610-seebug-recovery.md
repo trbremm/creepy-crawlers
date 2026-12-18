@@ -109,3 +109,9 @@ This is one body, three founders and exploratory tuning. Test separate
 per-cue noise and delayed consequences before generalizing.
 
 See [reproduction and saved states](../../ouroboros/seebug-recovery/README.md).
+
+Pandora inventory check. The new three modules were discoverable.
+The broader test failed on contact_boundary.py. Inventory lookup had
+no matching lesson. Added explicit experimental library entries for
+26 existing contact, convergence and memory research files. This is
+source discovery only. They gain no authority over the animal.

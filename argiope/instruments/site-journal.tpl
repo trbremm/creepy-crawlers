@@ -90,6 +90,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-seebug-recovery"><h2>18 December 2026. When Seebug lets go</h2><p>Four walks looked perfect. Sixteen questions still went wrong. More practice recovered all sixteen. <a href="../argiope/seebug-recovery.html">Try the timing comparison</a>.</p></article>
+
 <article class="day" id="d2026-12-18-bug-consequence"><h2>18 December 2026. A question turns a walking bug</h2><p>Two equal food sources came into view. Changing one question changed which one Seebug approached. <a href="../argiope/bug-consequence.html">Follow the turn</a>.</p></article>
 
 <article class="day" id="d2026-12-18-seam-meaning-query"><h2>18 December 2026. Which touch changed something?</h2><p>One touch changed the answer to one question and left the other answer alone. <a href="../argiope/seam-meaning-query.html">Ask without giving a position</a>.</p></article>

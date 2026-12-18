@@ -135,7 +135,15 @@ def inventory():
         "pandora/chorus_" + name + ".py" for name in (
             "local", "phase", "phase_fork", "echo", "irregular", "irregular_report", "outer", "pulse_axis",
             "return", "rhythm", "rhythm_report"))
-    rows["field_studies"]["files"].extend(["pandora/recovery_followup.py", "pandora/retrofit.py", "pandora/bug_arena.mjs", "pandora/bug_continuation.py", "pandora/bug_play.py"])
+    # Include the experimental readers and controls behind Seebug's retrofit.
+    rows["field_studies"]["files"].extend("pandora/" + name for name in (
+        "contact_boundary.py", "contact_lab.mjs", "contact_lab.py", "contact_report.py",
+        "convergence.py", "convergence_length.py", "convergence_report.py", "convergence_trial.py",
+        "meaning.py", "meaning_rank.py", "read_damage.mjs", "read_damage.py", "read_gate.py",
+        "reread.mjs", "reread.py", "seam_cases.py", "seam_joint.py", "seam_port.py",
+        "seam_school.mjs", "seam_school.py", "seam_timing.py", "selective.mjs", "selective.py",
+        "select_distance.py", "select_tiles.py", "turing_stress.py",
+        "recovery_followup.py", "retrofit.py", "bug_arena.mjs", "bug_continuation.py", "bug_play.py"))
     for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon"), (SEEBUG, "field_studies")):
         rows[card]["files"] += [path for path in files(Path(__file__).resolve().parents[1]).get(kind, [])
                                 if path not in owned]
