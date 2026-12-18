@@ -1,8 +1,8 @@
 // Pressure on the first face -> displaced sheet -> plastic contacts -> five pen motors.
 import {tissue} from './voice.mjs';
 
-export function develop({gene:g,tissue:mesh,receptors,sites,motors}, saved) {
-  const visual = tissue({...mesh,substeps:g.clock});
+export function develop({gene:g,tissue:mesh,receptors,sites,motors}, saved, sensory=mesh) {
+  const visual = tissue({...sensory,substeps:g.clock});
   const hand = tissue({...mesh,substeps:g.output_ticks});
   const drive = motors.map(i=>100+i), tips = motors.map(i=>150+i);
   let seed = g.seed;
@@ -47,5 +47,5 @@ export function develop({gene:g,tissue:mesh,receptors,sites,motors}, saved) {
     memory.lessons++;
     return action;
   }
-  return {look,practice,save:()=>structuredClone(memory)};
+  return {look,practice,displacement:()=>visual.save().x,save:()=>structuredClone(memory)};
 }

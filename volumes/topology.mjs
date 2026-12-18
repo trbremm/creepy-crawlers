@@ -2,7 +2,7 @@
 import {develop} from './escher.mjs';
 
 export function grow(board, saved) {
-  const ear=develop(board,saved?.ear), feet=develop(board,saved?.feet);
+  const ear=develop(board,saved?.ear,board.sensory), feet=develop(board,saved?.feet);
   function school({pairs,stars,matches=[]}) {
     for(const [x,y] of pairs) ear.practice(x,y,false);
     // Freeze the graph teacher's responses before any cross-view update.
@@ -18,5 +18,5 @@ export function grow(board, saved) {
     }
     return feet.look(x,{split:cut==='feet'}).action;
   }
-  return {school,step,save:()=>({ear:ear.save(),feet:feet.save()})};
+  return {school,step,probe:x=>({...ear.look(x),volume:ear.displacement()}),save:()=>({ear:ear.save(),feet:feet.save()})};
 }

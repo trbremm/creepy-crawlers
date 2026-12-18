@@ -1,0 +1,1719 @@
+{
+  "world": 4187,
+  "labels": [
+    {
+      "kind": "path",
+      "expected": [
+        3,
+        1,
+        0,
+        4,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        3,
+        1,
+        0,
+        4,
+        5,
+        3,
+        1
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        3,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        3,
+        1,
+        0,
+        4,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        1,
+        0,
+        4,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        5,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        6,
+        3,
+        1,
+        4,
+        0,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        6,
+        3,
+        1,
+        4,
+        0,
+        2,
+        6,
+        3
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        6,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        6,
+        3,
+        1,
+        4,
+        0,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        3,
+        1,
+        4,
+        0,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        2,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        7,
+        1,
+        8,
+        2,
+        3,
+        6,
+        5,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        7,
+        1,
+        8,
+        2,
+        3,
+        6,
+        5,
+        0,
+        7,
+        1
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        7,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        7,
+        1,
+        8,
+        2,
+        3,
+        6,
+        5,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        1,
+        8,
+        2,
+        3,
+        6,
+        5,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        0,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        5,
+        0,
+        1,
+        3,
+        4,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        5,
+        0,
+        1,
+        3,
+        4,
+        6,
+        5,
+        0
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        5,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        5,
+        0,
+        1,
+        3,
+        4,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        6,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        7,
+        0,
+        2,
+        4,
+        1,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        7,
+        0,
+        2,
+        4,
+        1,
+        3,
+        5,
+        7,
+        0
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        7,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        7,
+        0,
+        2,
+        4,
+        1,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        5,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        0,
+        4,
+        5,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        0,
+        4,
+        5,
+        3,
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        0,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        0,
+        4,
+        5,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        4,
+        5,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        1,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        7,
+        6,
+        9,
+        1,
+        0,
+        5,
+        2,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        7,
+        6,
+        9,
+        1,
+        0,
+        5,
+        2,
+        3,
+        4,
+        7,
+        6
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        7,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        7,
+        6,
+        9,
+        1,
+        0,
+        5,
+        2,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        6,
+        9,
+        1,
+        0,
+        5,
+        2,
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        4,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        2,
+        0,
+        4,
+        5,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        2,
+        0,
+        4,
+        5,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        2,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        2,
+        0,
+        4,
+        5,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        0,
+        4,
+        5,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        3,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        5,
+        2,
+        4,
+        7,
+        6,
+        0,
+        8,
+        9,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        5,
+        2,
+        4,
+        7,
+        6,
+        0,
+        8,
+        9,
+        1,
+        5,
+        2
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        5,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        5,
+        2,
+        4,
+        7,
+        6,
+        0,
+        8,
+        9,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        2,
+        4,
+        7,
+        6,
+        0,
+        8,
+        9,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        1,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        3,
+        0,
+        5,
+        9,
+        6,
+        2,
+        1,
+        7,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        3,
+        0,
+        5,
+        9,
+        6,
+        2,
+        1,
+        7,
+        8,
+        3,
+        0
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        3,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        3,
+        0,
+        5,
+        9,
+        6,
+        2,
+        1,
+        7,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        0,
+        5,
+        9,
+        6,
+        2,
+        1,
+        7,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        8,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        4,
+        0,
+        3,
+        2,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        4,
+        0,
+        3,
+        2,
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        4,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        4,
+        0,
+        3,
+        2,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        0,
+        3,
+        2,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        1,
+        "stop"
+      ]
+    },
+    {
+      "kind": "path",
+      "expected": [
+        2,
+        7,
+        4,
+        0,
+        5,
+        3,
+        1,
+        6,
+        "stop"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "expected": [
+        2,
+        7,
+        4,
+        0,
+        5,
+        3,
+        1,
+        6,
+        9,
+        2,
+        7
+      ]
+    },
+    {
+      "kind": "island",
+      "expected": [
+        "stop"
+      ]
+    },
+    {
+      "kind": "fork",
+      "expected": [
+        2,
+        "fork"
+      ]
+    },
+    {
+      "kind": "merge",
+      "expected": [
+        2,
+        7,
+        4,
+        0,
+        5,
+        3,
+        1,
+        6,
+        "stop"
+      ]
+    },
+    {
+      "kind": "forward",
+      "expected": [
+        7,
+        4,
+        0,
+        5,
+        3,
+        1,
+        6,
+        "stop"
+      ]
+    },
+    {
+      "kind": "reverse",
+      "expected": [
+        9,
+        "stop"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "seed": 11,
+      "kind": "columns",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 24,
+        "text": 18,
+        "graph": 84,
+        "cloud": 12,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        3
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        4,
+        5
+      ],
+      "effective": 2.0,
+      "first_swap": 2
+    },
+    {
+      "seed": 11,
+      "kind": "grid",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 24,
+        "text": 18,
+        "graph": 84,
+        "cloud": 12,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        3
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        5,
+        4
+      ],
+      "effective": 2.1660688400124055,
+      "first_swap": 2
+    },
+    {
+      "seed": 11,
+      "kind": "rewired",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 24,
+        "text": 18,
+        "graph": 84,
+        "cloud": 12,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        5,
+        4
+      ],
+      "effective": 2.1508208967791,
+      "first_swap": 2
+    },
+    {
+      "seed": 11,
+      "kind": "crossbar",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 24,
+        "text": 18,
+        "graph": 84,
+        "cloud": 12,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        5,
+        4
+      ],
+      "effective": 2.623908922739828,
+      "first_swap": 2
+    },
+    {
+      "seed": 29,
+      "kind": "columns",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 24
+      },
+      "opposite": {
+        "mixed": 30,
+        "text": 18,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 24
+      },
+      "base": [
+        0,
+        1,
+        3,
+        3,
+        0,
+        2,
+        0,
+        3
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        5,
+        4
+      ],
+      "effective": 1.9999999999999998,
+      "first_swap": 2
+    },
+    {
+      "seed": 29,
+      "kind": "grid",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 24
+      },
+      "opposite": {
+        "mixed": 30,
+        "text": 18,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        1,
+        3,
+        0,
+        0,
+        2,
+        3
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        4,
+        5
+      ],
+      "effective": 2.0697120481844657,
+      "first_swap": 2
+    },
+    {
+      "seed": 29,
+      "kind": "rewired",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 24
+      },
+      "opposite": {
+        "mixed": 30,
+        "text": 18,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        0,
+        3,
+        0,
+        2,
+        0,
+        1
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        4,
+        5
+      ],
+      "effective": 2.0380587612255288,
+      "first_swap": 2
+    },
+    {
+      "seed": 29,
+      "kind": "crossbar",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 30,
+        "text": 18,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        5,
+        4
+      ],
+      "effective": 2.295078226675737,
+      "first_swap": 2
+    },
+    {
+      "seed": 47,
+      "kind": "columns",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 30,
+        "text": 18,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        3,
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        4,
+        5
+      ],
+      "effective": 2.0000000000000004,
+      "first_swap": 2
+    },
+    {
+      "seed": 47,
+      "kind": "grid",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 30,
+        "text": 18,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        4,
+        5
+      ],
+      "effective": 2.0830179565644396,
+      "first_swap": 2
+    },
+    {
+      "seed": 47,
+      "kind": "rewired",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 30,
+        "text": 18,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 24
+      },
+      "base": [
+        0,
+        1,
+        3,
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        4,
+        5
+      ],
+      "effective": 2.099923636808105,
+      "first_swap": 2
+    },
+    {
+      "seed": 47,
+      "kind": "crossbar",
+      "walks": {
+        "mixed": 84,
+        "text": 84,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "opposite": {
+        "mixed": 30,
+        "text": 18,
+        "graph": 84,
+        "cloud": 84,
+        "ear": 12
+      },
+      "base": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "reverse": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "low": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sites": [
+        5,
+        4
+      ],
+      "effective": 2.4240287640051137,
+      "first_swap": 2
+    }
+  ]
+}

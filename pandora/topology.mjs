@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import net from 'node:net';
 import {grow} from '../volumes/topology.mjs';
 globalThis.fetch=net.Socket.prototype.connect=()=>{throw Error('offline')};
-const {board,lessons,saved,worlds,arms}=JSON.parse(readFileSync(0,'utf8'));
+const {board,lessons,saved,worlds,arms,probes,variants}=JSON.parse(readFileSync(0,'utf8'));
 const brain=grow(board,saved);
 if(lessons) brain.school(lessons);
 // Slot i points to a neighbouring node. Only a motor can change the viewpoint.
@@ -23,4 +23,8 @@ function walk({views,start,steps},arm){
   return trace;
 }
 const results=Object.fromEntries(arms.map(a=>[a,worlds.map(w=>walk(w,a))]));
-process.stdout.write(JSON.stringify({saved:brain.save(),results}));
+const interventions=variants?.map(state=>{
+  const twin=grow(board,state);
+  return probes.map(x=>twin.probe(x).action);
+});
+process.stdout.write(JSON.stringify({saved:brain.save(),results,probes:probes?.map(brain.probe),interventions}));
