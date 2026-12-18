@@ -1,0 +1,41 @@
+{
+  "title": "Can three phrases teach a fourth?",
+  "question": "Can Thiago recognize a request that never appeared in a list?",
+  "mechanism": "Teach two ways to start a request and two ways to finish it. If three pairings have the same meaning, the reader can suggest that meaning for the fourth.",
+  "try": "Pair let me see with the map and the trail. Pair could we watch with the map. What happens when you ask to watch the trail?",
+  "observe": "The unseen phrase followed each of four different labels. Removing any one example stopped the guess in all twelve trials.",
+  "prediction": "If the examples supply the meaning, changing all their labels should change the suggestion.",
+  "control": "The old list missed the new phrase. The reader also made a wrong guess when the last pairing had an exceptional meaning. Teaching that exception blocked the guess.",
+  "procedure": "Run python -B -S -m unittest thiago.test_wording on Windows with invented examples.",
+  "limits": "Four intention labels are fixed. The reader cannot distinguish two meanings of identical words in different conversations. Personal benefit remains untested.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-18-0942-erasure-learns-intention-wording-from-reviewed",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "ebb6793e0fcb91cc5064eb121c7683d1e3a3bdec",
+  "sources": [
+    "log/2026-12-18/0942-erasure-learns-intention-wording-from-reviewed.md",
+    "thiago/wording.py",
+    "thiago/test_wording.py",
+    "thiago/OBSERVER.md"
+  ],
+  "related": [],
+  "parts": [
+    "Reviewed examples",
+    "Phrase combinations"
+  ],
+  "claims": [
+    [
+      "One missing phrase",
+      "Four label changes followed",
+      "Invented combinations only"
+    ],
+    [
+      "Remove one example",
+      "Twelve abstentions",
+      "Three cuts for each label"
+    ]
+  ]
+}
