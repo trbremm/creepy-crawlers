@@ -499,6 +499,7 @@
           "pandora/escher_scenes.py"
         ],
         "related": [
+          "escher-paper",
           "site-escher",
           "one-description",
           "site-pattern-garden"
@@ -527,6 +528,7 @@
           "id": "expression",
           "members": [
             "2026-12-17-2222-escher-wording",
+            "escher-paper",
             "site-escher",
             "one-description",
             "site-pattern-garden"
@@ -2631,6 +2633,136 @@
       "genome": {
         "graphics": {
           "subject": "sphere",
+          "relation": "connect",
+          "partner": "cells",
+          "alt": "A pen tip connects to a grid of ink marks."
+        },
+        "title": "The pen that sees its own ink",
+        "question": "Can Escher draw on blank paper and decide when to stop?",
+        "mechanism": "One pupil sees the cue, tip and ink. A second pupil sees only the finished cells. Both use a small spring lattice and trained contacts.",
+        "try": "Hide the ink. Then restore it and erase the second cell of the top row of the square. Draw a cup and fill the third cell of its top row.",
+        "observe": "The reader gets the same picture from two different drawings.",
+        "prediction": "If ink carries history, a pen returning to its starting point needs that ink to stop.",
+        "control": "Keep the cue and tip. Hide the ink or cut the middle of the tissue.",
+        "procedure": "Run python -m pandora.escher_paper fresh-paper. Compare three seeds and every single-cell change.",
+        "limits": "Four rehearsed figures on a four by four grid. Two different origins can give identical edited pictures.",
+        "status": "lead",
+        "version": 1,
+        "id": "escher-paper",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-18/1809-escher-paper.md",
+          "escher/paper/scores.json",
+          "escher/paper/11-memory.json",
+          "pandora/escher_paper.py",
+          "pandora/escher_paper.mjs",
+          "volumes/escher.mjs",
+          "volumes/voice.mjs",
+          "escher/paper.js"
+        ],
+        "related": [
+          "2026-12-17-2222-escher-wording",
+          "site-escher",
+          "one-description",
+          "site-pattern-garden"
+        ],
+        "parts": [
+          "Escher",
+          "Voice"
+        ],
+        "claims": [
+          [
+            "Ink and tip",
+            "12 of 12 exact",
+            "Four rehearsed paths across three seeds"
+          ],
+          [
+            "Tip alone",
+            "0 of 12 exact",
+            "The command stays visible"
+          ],
+          [
+            "One changed cell",
+            "185 of 192 identified",
+            "A nearest pattern tied on 12 and got 180 right"
+          ]
+        ]
+      },
+      "play": "argiope/play.escher-paper.html",
+      "lab": "argiope/escher-paper.html",
+      "comparisons": [
+        {
+          "id": "expression",
+          "members": [
+            "2026-12-17-2222-escher-wording",
+            "escher-paper",
+            "site-escher",
+            "one-description",
+            "site-pattern-garden"
+          ],
+          "question": "How much of a description survives a change of form?",
+          "check": "Keep the meaning fixed and compare two wordings or pictures before reading the explanation."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1809-escher-paper.md": "0b9dbd59ff56eab515984d656671091a0c0ab248a53c6aa356a454dd9d2dd8a0",
+        "escher/paper/scores.json": "6fc9b7e08384c3a07669b7123074364aa782e234be1274b753dafda10a1168c3",
+        "escher/paper/11-memory.json": "45759604f811440b9daefef4b948196d1205a2f5cbcd8c2e7e606fa80b9aa8fb",
+        "pandora/escher_paper.py": "788de4974ef46d2770b60dd2cc3465027fa06cb57f3b8f1c56535fcc555d8d2f",
+        "pandora/escher_paper.mjs": "ff8987742ced139f2d783e33e39463d1ac80ffbdd9bdd3c21a399e26654f8108",
+        "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
+        "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
+        "escher/paper.js": "005a522f7c00d6b9aef3a375ac4afa29da86a3a9e1facd3032bc9096668d1ba3",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/escher-paper.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "sphere",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "2f53406c6554679fef12828938c567567b8c7e7e10ac1dd2f1c36120c5bd6210"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Escher",
+          "Voice"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "paper"
+    },
+    {
+      "genome": {
+        "graphics": {
+          "subject": "sphere",
           "relation": "orient",
           "partner": "lamp",
           "alt": "A ball and a light mark a direction on the dial."
@@ -3004,6 +3136,7 @@
           "2026-12-17-2250-pandora-storage-maintenance",
           "2026-12-18-0006-replaying-a-trace-before-trusting-its-label",
           "2026-12-17-2222-escher-wording",
+          "escher-paper",
           "site-escher",
           "site-pattern-garden"
         ],
@@ -3056,6 +3189,7 @@
           "id": "expression",
           "members": [
             "2026-12-17-2222-escher-wording",
+            "escher-paper",
             "site-escher",
             "one-description",
             "site-pattern-garden"
@@ -3824,7 +3958,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "301f7931787c5cd2678373506a3d8c10daa2e3e3b33eae77ff86b8a5732b7db0",
+        "argiope/research-body.json": "5a4ca913660e318464c40dac927b0c46cb0032036bf32b8fe08279baacb68091",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -19846,6 +19980,7 @@
         "source_revision": "main",
         "related": [
           "2026-12-17-2222-escher-wording",
+          "escher-paper",
           "one-description",
           "site-pattern-garden"
         ]
@@ -19857,6 +19992,7 @@
           "id": "expression",
           "members": [
             "2026-12-17-2222-escher-wording",
+            "escher-paper",
             "site-escher",
             "one-description",
             "site-pattern-garden"
@@ -20176,6 +20312,7 @@
         "source_revision": "main",
         "related": [
           "2026-12-17-2222-escher-wording",
+          "escher-paper",
           "site-escher",
           "one-description"
         ]
@@ -20187,6 +20324,7 @@
           "id": "expression",
           "members": [
             "2026-12-17-2222-escher-wording",
+            "escher-paper",
             "site-escher",
             "one-description",
             "site-pattern-garden"
@@ -24270,8 +24408,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "627cd64a3c4fa724c3725efbc958eceaa4034f6817f3401b93805451935546fd",
-      "output_sha256": "758df1228b7e765c04a574ded7136a50d4b639b72fe8e78af87a77f5a06319fc"
+      "instrument_sha256": "5351633a607abc365447fec73d78df61d7b4938ecd03a5b57af0e04cd7cd056a",
+      "output_sha256": "af795ad2164ceb633cf129777e52ef40c959aa31a3f64a20428498eaed894c68"
     },
     {
       "id": "site-choosing",
@@ -26067,7 +26205,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "087a21367a53bda714bca3857a58dda14838643568d3d9e5bd74da011bd3a9c4"
+      "output_sha256": "627d17c0a51c4771e57604da1e8d3f0e057b2def58a73f025a774d12ea4b080f"
     },
     {
       "id": "site-material-local-arms",

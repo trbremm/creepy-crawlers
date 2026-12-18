@@ -18,6 +18,7 @@ LIVE = {
 }
 
 TOOLS = {
+    "escher-paper": "paper",
     "2026-12-17-2222-escher-wording": "verb",
     "2026-12-17-2250-pandora-storage-maintenance": "bytes",
     "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from": "rest",
@@ -57,6 +58,10 @@ def payload(root, g):
             data = {name:{arm:src["scores"][name][arm]["afterReturnCorrect"]
                           for arm in ("adaptive","erase","rotate","noRhythm")}
                     for name in ("return","falseReturn")}
+    if kind == "paper":
+        from mendel import escher
+        data = load(root/"escher/paper/11-memory.json")
+        data["board"] = escher.grow(data.pop("gene"))
     if kind == "match":
         data = g["claims"]
     return dict(kind=kind, data=data)
@@ -66,6 +71,21 @@ def draw(root, g, style):
     from .render import nav, page, SCRIPTS
     spec = payload(root, g)
     body = json.dumps(spec, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
+    scripts = SCRIPTS["record"]
+    inline = ""
+    if spec["kind"] == "paper":
+        # Bundle the same three modules for file:// play. Only reviewed
+        # repository paths can supply code, never experiment data.
+        scripts = ["style/pyro.js"]
+        def module(path):
+            require(path in g["sources"], "missing paper dependency")
+            return "\n".join(line.removeprefix("export ") for line in
+                             (root/path).read_text(encoding="utf8").splitlines()
+                             if not line.startswith("import "))
+        source = ("const tissue=(()=>{\n"+module("volumes/voice.mjs")+"\nreturn tissue;})();\n"
+                  +module("volumes/escher.mjs")+"\n"+module("pandora/escher_paper.mjs")
+                  +"\n"+module("escher/paper.js"))
+        inline = "<script>(()=>{\n"+source+"\n})();</script>"
     return page(g["title"], f"""<main class="cc-wide">
 <p class="cc-kicker">Argiope · Experiment bench</p>
 <h1 class="cc-title">{escape(g["title"])}</h1>
@@ -76,5 +96,5 @@ def draw(root, g, style):
 <div class="cc-side"><p class="cc-kicker" id="mode"></p><p id="instruction"></p>
 <form id="settings"></form><button type="button" class="cc-btn" id="restore">Start over</button>
 {nav(g, style, False)}</div></div>
-<script id="trial-data" type="application/json">{body}</script></main>""",
-                SCRIPTS["record"], "trial")
+<script id="trial-data" type="application/json">{body}</script></main>{inline}""",
+                scripts, "trial")

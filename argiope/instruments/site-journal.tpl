@@ -92,6 +92,13 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-escher-paper">
+<h2>How does a square know when to stop?</h2>
+<p>Escher returns to the corner where the pen began. Hide its own ink and try again.
+A second pupil sees only the finished marks. <a href="../argiope/play.escher-paper.html">Change a single cell</a>
+to make a cup and a square look alike. A first lead on four practised drawings.</p>
+</article>
+
 <article class="day" id="d2026-12-18-research-bridges">
 <h2>Did asking change the answer?</h2>
 <p><a href="../argiope/play.research-body.html">Send a pulse through the library</a> and cut the comparison about the last picture. Five studies go quiet. Repair the link and try the question about reading an edit. This time only two go quiet. <a href="../argiope/seam-reread.html">Meet the twins</a> who answered three times or waited in silence.</p>
