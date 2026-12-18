@@ -38,3 +38,14 @@ def develop_endocrine(card):
     if json.dumps(card, sort_keys=True, allow_nan=False) != json.dumps(endocrine(), sort_keys=True):
         raise ValueError("Invalid Quill gland placement")
     return endocrine()
+
+
+def anticipation():
+    return dict(format="quill-anticipation-v1", parent=endocrine(),
+                trace=dict(scale=24, rate=.8))
+
+
+def validate_anticipation(card):
+    if json.dumps(card, sort_keys=True, allow_nan=False) != json.dumps(anticipation(), sort_keys=True):
+        raise ValueError("Invalid anticipatory wiring")
+    return anticipation()

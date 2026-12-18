@@ -40,6 +40,7 @@ INK = "InkCritters"
 ROUTES["ink_critters"] = INK
 ROUTES["quill_school"] = INK
 ROUTES["quill_glands"] = INK
+ROUTES["quill_anticipation"] = INK
 BODIES = (FRANKENBOLT, LAB, INK)
 
 

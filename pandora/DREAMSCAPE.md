@@ -1,5 +1,19 @@
 # Dreamscape
 
+## Quill prepares for a future need
+
+~~~powershell
+python -m pandora grow "Prepare before hunger" --body InkCritters --test quill_anticipation --out spawn/local/forecast
+python -m pandora verify spawn/local/forecast
+~~~
+
+Compare the same ear in the two pupils in results.json. The first test's
+live action trace begins at warmth. In the first world the left chirp
+starts a search on tick five. In the mirror the same chirp leaves Quill
+at warmth. Try the erased trace or muted gland control in the same record.
+The [school log](../log/2026-12-18/1934-quill-anticipation.md) explains
+the lane and how to interpret the food and threat trials.
+
 ## Quill's choice school
 
 Run the Ink Critters guest in a fresh private directory. No waking memories
