@@ -1,5 +1,6 @@
 """Compile existing page genomes into the same validated study contract as new work."""
 import re
+from .site import public_route
 from mendel.experiment import load, require, validate, string
 
 
@@ -8,8 +9,8 @@ def adapt(root, records):
     studies = {}
     for record in records:
         key = record["id"]
-        row = record["routes"][0]
-        if key in guide["support"] or row["rank"] == "skip" or not row["path"]:
+        row = public_route(record)
+        if key in guide["support"] or not row:
             continue
         source = f"experiments/site/{key}.json"
         page = load(root / source)

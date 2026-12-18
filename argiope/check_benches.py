@@ -57,9 +57,52 @@ def check(browser, width, base):
     page.close()
 
 
+def impacts(browser, base):
+    page = browser.new_page(viewport={"width":390, "height":860})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    for path in ("sphero/impacts.html", "sphero/index.html"):
+        page.goto(base+path)
+        assert not errors, errors
+        assert page.locator("#results tr").count() == 3, page.inner_text("#status")
+        before = page.inner_text("#results")
+        page.locator("#speed").press("End")
+        assert page.inner_text("#results") != before
+        assert page.inner_text("#shortfall")
+        page.locator("#speed").fill("0.62")
+        if page.locator("#rerun").count():
+            page.click("#rerun")
+        assert page.inner_text("#results") == before and not errors, errors
+        print(path, "speed and replay OK")
+    page.close()
+
+
+def check_impacts(browser):
+    import functools
+    import http.server
+    import threading
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        extensions_map = {".mjs": "text/javascript"}
+
+        def log_message(self, *args):
+            pass
+
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 64
+
+    with Server(("127.0.0.1", 0), functools.partial(Handler, directory=DOCS)) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            impacts(browser, "http://127.0.0.1:%s/" % server.server_port)
+        finally:
+            server.shutdown()
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(args=["--disable-accelerated-2d-canvas"], channel="msedge" if sys.platform=="win32" else None)
         for width in (1240,390):
             check(browser, width, DOCS.as_uri()+"/")
+        check_impacts(browser)
         browser.close()

@@ -48,3 +48,15 @@ the last test edit. All 13 delivery tests passed. At phone width all 188
 lab links reached their toys with no lab overflow. The local HTTP pass
 reported script errors on Echo, Taps and Tuning. All three loaded from
 disk without those errors. Check the deployed copies separately.
+
+## Corrected coverage after opening every lab
+
+Serving local assets directly cleared all three initial errors and exposed
+a separate failure on Sphero impacts. Its shared script expected a rerun
+button and a pressure model. The twin page lacked the shortfall output and
+effort cell. Both now load both dependencies. A skipped alias had also
+concealed the twin's second public route. Use the first public route for
+guidance and keep the registered output as the toy. Final count is 189
+studies (163 instruments plus 26 explicit studies), 17 support sources
+and 388 routes. Both Sphero pages produced three rows, changed with speed
+and recovered the starting table at 0.62 m/s. Serve mjs as JavaScript.

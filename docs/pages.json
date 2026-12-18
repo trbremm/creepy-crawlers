@@ -1369,7 +1369,8 @@
   {
    "path": "sphero/index.html",
    "rank": "skip",
-   "why": "redirect"
+   "why": "redirect",
+   "lab": "argiope/site-sphero.html"
   },
   {
    "path": "volume/ribbon.html",
@@ -1606,7 +1607,8 @@
    "path": "sphero/",
    "rank": "sub",
    "parent": "journal/",
-   "title": "Sphero twin · Creepy Crawlers"
+   "title": "Sphero twin · Creepy Crawlers",
+   "lab": "argiope/site-sphero.html"
   },
   {
    "path": "volume/hive.html",
@@ -2823,6 +2825,13 @@
    "generator": "argiope",
    "rank": "sub",
    "parent": "vivarium/sketch.html"
+  },
+  {
+   "path": "argiope/site-sphero.html",
+   "title": "Sphero twin · Creepy Crawlers · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "sphero/"
   },
   {
    "path": "argiope/site-autobrain.html",

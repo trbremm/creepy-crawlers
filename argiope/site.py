@@ -57,11 +57,15 @@ def collection(root, digest):
                 pages=[rows[path] for path in order]), files, records
 
 
+def public_route(record):
+    return next((r for r in record["routes"] if r["rank"] != "skip" and r["path"]), None)
+
+
 def directory(records, prefix="../"):
     cards = []
     for record in records:
-        row = record['routes'][0]
-        if row['rank'] == 'skip' or not row['path']:
+        row = public_route(record)
+        if not row:
             continue
         topic = row.get('question') or row.get('blurb') or ''
         terms = ' '.join([record['id'], row.get('level',''), row.get('parent',''), *record['initial']])

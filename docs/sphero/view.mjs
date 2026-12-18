@@ -196,7 +196,7 @@ function prepare() {
   }
 }
 
-$('rerun').addEventListener('click',prepare);
+$('rerun')?.addEventListener('click',prepare);
 for (const button of document.querySelectorAll('[data-mode]')) {
   button.addEventListener('click', () => {
     mode = button.dataset.mode;

@@ -45,7 +45,7 @@ def deliver(root=ROOT):
             genes[path.stem] = g
     for g in genes.values():
         require(set(g["related"]) <= genes.keys(), f"{g['id']}: dangling or draft relation")
-    from argiope.site import collection, directory
+    from argiope.site import collection, directory, public_route
     from argiope.inspector import inspect_studies
     from argiope.retrofit import adapt
     from docs.tools.site import built_landing, built_pages_js
@@ -116,7 +116,7 @@ def deliver(root=ROOT):
                 files[toy] = render.bench.draw(root, g, style)
             else:
                 files[toy] = render.playground(g, style)
-        add(lab, g["title"]+" · Lab", rank="sub", parent=by_id[key]["routes"][0]["path"] if key in adapted else ("argiope/" if shared else toy))
+        add(lab, g["title"]+" · Lab", rank="sub", parent=public_route(by_id[key])["path"] if key in adapted else ("argiope/" if shared else toy))
         files[lab] = render.report(g, style, genes, receipt)
     for receipt in catalogue:
         require(receipt["play"] in files, f"missing playground {receipt['play']}")
