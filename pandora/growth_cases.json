@@ -187,5 +187,14 @@
     "test": "test_crossed_retrofit",
     "control": "test_crossed_missing",
     "limit": "Agreement measures stability on familiar features. It cannot certify correctness."
+  },
+  {
+    "goal": "Recognize a confidently repeated mistake despite familiarity",
+    "tried": "Protect any decision that agrees with familiar examples",
+    "scaffold": "Require repeated failures and try an alternative before changing a local preference",
+    "replacement": "Use seebug_truth and retrofit.outcome_twins to separate visible feedback from hidden grades.",
+    "test": "test_hidden_outcomes",
+    "control": "test_visible_outcomes",
+    "limit": "When the same outcomes reward two different truths the learner needs another independent observation."
   }
 ]

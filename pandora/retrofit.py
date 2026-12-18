@@ -38,6 +38,16 @@ def transfer_law(memory, cues, *, exchange=False):
                 recent=[[] for _ in range(cues)], active=[False]*cues)
 
 
+def outcome_twins(honest, deceptive):
+    """Check observable equivalence without exposing hidden scoring to the learner."""
+    if not honest or len(honest) != len(deceptive):
+        raise ValueError("need paired nonempty transcripts")
+    for a,b in zip(honest,deceptive,strict=True):
+        if any(a[k]!=b[k] for k in ("reply","feedback","decision","confidence")):
+            return False
+    return True
+
+
 def crossed_effects(baseline, load, damage, both):
     """Report each intervention at both levels of the other one."""
     if any(type(x) not in (int,float) for x in (baseline,load,damage,both)):

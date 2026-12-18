@@ -1,5 +1,7 @@
 # Ouroboros • the first circle
 
+[Can a familiar memory be false?](../ouroboros/seebug-truth/README.md) Try Seebug's alternative choices and deceptive feedback control.
+
 [Memory or question difficulty?](../ouroboros/seebug-difficulty/README.md) Try Seebug's familiar decisions and frozen search probes.
 
 [Which way is recall changing?](../ouroboros/seebug-trend/README.md) Reverse Seebug's reading of recent mistakes.

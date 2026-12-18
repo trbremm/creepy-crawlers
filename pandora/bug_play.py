@@ -39,6 +39,16 @@ DIFFICULTY={"difficulty-"+k:v for k,v in (("weak",11), ("other",11), ("easy",29)
 GRADED={"graded-stable":29, "graded-partial":29, "graded-severe":29}
 
 
+TRUTH={"truth-weak":11,"truth-changed":29,"truth-noise":29,"truth-silent":29}
+
+
+GUARD={k.replace("truth-", "guard-"):seed for k,seed in TRUTH.items()}
+SEARCH={k.replace("truth-", "search-"):seed for k,seed in TRUTH.items()}
+
+
+RENEW={k.replace("truth-", "renew-"):seed for k,seed in TRUTH.items()}
+
+
 def play(lesson,seed,cue,edits):
     path=LAB/f"{seed}-{lesson}.json"
     if lesson in RECOVERED:
@@ -65,6 +75,16 @@ def play(lesson,seed,cue,edits):
     if lesson in GRADED:
         seed=GRADED[lesson]
         path=LAB.parent/"seebug-difficulty/graded"/(lesson.split("-")[1]+".json")
+    if lesson in TRUTH:
+        seed=TRUTH[lesson]
+        path=LAB.parent/"seebug-truth"/(lesson.split("-")[1]+".json")
+    if lesson in GUARD or lesson in SEARCH:
+        seed=(GUARD if lesson in GUARD else SEARCH)[lesson]
+        group="guard" if lesson in GUARD else "transfer"
+        path=LAB.parent/"seebug-truth"/group/(lesson.split("-")[1]+".json")
+    if lesson in RENEW:
+        seed=RENEW[lesson]
+        path=LAB.parent/"seebug-truth/renew"/(lesson.split("-")[1]+".json")
     if lesson in SUSTAINED:
         seed=SUSTAINED[lesson]
         path=LAB.parent/"seebug-learned/context/sustained.json"
@@ -81,6 +101,8 @@ def play(lesson,seed,cue,edits):
         stream[0]*=2
         scene.update(stream=stream,ticks=len(stream)+100)
     reverse=lesson in GRADED or lesson in DIFFICULTY or lesson in ("reverse","budget","temporary") or lesson.split("-")[-1] in ("weak","healthy","stable")
+    if lesson in TRUTH or lesson in GUARD or lesson in SEARCH or lesson in RENEW:
+        reverse=not lesson.endswith("-changed") or cue=="K"
     want=targets(scene["stream"],cue,reverse)[0]
     with worker(state) as c:
         base=c(arena=dict(scene,arm="original",cue=None))["trace"]
@@ -94,7 +116,7 @@ def play(lesson,seed,cue,edits):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--lesson",choices=("ordinary","reverse","shuffled","budget","temporary",*RECOVERED,*LEARNED,*CONTEXT,*RELEASE,*SUSTAINED,*TREND,*SWITCH,*PRICE,*DIFFICULTY,*GRADED),default="ordinary")
+    p.add_argument("--lesson",choices=("ordinary","reverse","shuffled","budget","temporary",*RECOVERED,*LEARNED,*CONTEXT,*RELEASE,*SUSTAINED,*TREND,*SWITCH,*PRICE,*DIFFICULTY,*GRADED,*TRUTH,*GUARD,*SEARCH,*RENEW),default="ordinary")
     p.add_argument("--seed",type=int,choices=(11,29,47),default=11)
     p.add_argument("--cue",choices=("K","M"),default="K")
     p.add_argument("--edits",choices=("E0","W0","E1","W1"),nargs="+")

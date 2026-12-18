@@ -36,6 +36,18 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_hidden_outcomes(self):
+        from .retrofit import outcome_twins
+        a = dict(reply=[0,0,1], decision=None, feedback=1, confidence=.98, real=1)
+        self.assertTrue(outcome_twins([a],[dict(a,real=0)]))
+
+    def test_visible_outcomes(self):
+        from .retrofit import outcome_twins
+        a = dict(reply=[0,0,1], decision=None, feedback=1, confidence=.98, real=1)
+        self.assertFalse(outcome_twins([a],[dict(a,feedback=0)]))
+        with self.assertRaises(ValueError):
+            outcome_twins([a],[])
+
     def test_crossed_retrofit(self):
         from .retrofit import crossed_effects
         self.assertEqual(crossed_effects(90, 84, 65, 50),

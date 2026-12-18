@@ -105,6 +105,13 @@ def familiarity(seed, mode="use", graded=False):
                 familiarity=check)
 
 
+def inquiry(seed, mode="learn"):
+    """Local paired challenges. No feature or desired answer in the gene."""
+    if mode not in ("learn", "observe", "guard", "probe", "search", "scout", "renew"):
+        raise ValueError("invalid inquiry mode")
+    return dict(familiarity(seed), inquiry=dict(mode=mode, confidence=.9, span=3, capacity=16))
+
+
 def recovery(seed, mode="adaptive"):
     """Local error field and hysteresis. No cue identity, date or action table."""
     if mode not in ("adaptive","severed","yoked","latched","calibrate","pilot"):
@@ -137,6 +144,8 @@ def grow(gene):
                         gene["regulation_school"].get("context"), "cost" in gene["regulation_school"])
     if "familiarity" in gene:
         clean = familiarity(gene["seed"], gene["familiarity"]["mode"], "graded" in gene["familiarity"])
+    if "inquiry" in gene:
+        clean = inquiry(gene["seed"],gene["inquiry"]["mode"])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))

@@ -216,6 +216,110 @@ export function selective(board,saved){
       return sum+1/(1+Math.exp(p.stop?z:-z))
     },0)/probes.length
   }
+  // A local feature is a reason to run an experiment, never a stored reply.
+  const inquiry=gene.inquiry
+  const search=["search","scout","renew"].includes(inquiry?.mode)
+  const guarded=search||["guard","probe"].includes(inquiry?.mode)
+  const trials=inquiry && structuredClone(saved?.trials??spec.cues.map(()=>[]))
+  if(inquiry&&(!Array.isArray(trials)||trials.length!==spec.cues.length||
+    trials.some(a=>!Array.isArray(a)||a.length>inquiry.capacity||a.some(t=>
+      !row(t.x,features(zeros(5)).length)||typeof t.stop!=="boolean"||
+      (guarded&&typeof t.pause!=="boolean")||
+      (search&&(![1,2,3].includes(t.target)||!Array.isArray(t.paths)||
+        t.paths.length>t.tries||t.paths.some(a=>!Array.isArray(a)||a.length!==t.target||
+          a.some(x=>!row(x,t.x.length)))))||
+      ![t.misses,t.tries,t.wins,t.successes].every(n=>Number.isSafeInteger(n)&&n>=0)||
+      t.misses>inquiry.span||t.tries>=inquiry.span||t.wins>t.tries||
+      (t.tries>0&&t.misses!==inquiry.span)))))
+    throw Error("invalid local inquiry")
+  function candidates(stop){
+    return search?{target:stop?2:1,paths:[]}:{}
+  }
+  function investigate(x,z,p,ordinary){
+    const bank=trials[pending.k], stop=z>0
+    const confidence=Math.max(p,1-p)
+    let t=bank.find(v=>v.x.every((w,j)=>w===x[j]))
+    if(t&&t.stop!==stop)Object.assign(t,{stop,misses:0,tries:0,wins:0,successes:0,...candidates(stop),...(guarded?{pause:false}:{})})
+    if(confidence<inquiry.confidence){
+      if(t)Object.assign(t,{misses:0,tries:0,wins:0,...candidates(stop)})
+      return ordinary
+    }
+    if(!t&&bank.length<inquiry.capacity){
+      t={x,stop,misses:0,tries:0,wins:0,successes:0}
+      if(guarded)t.pause=false
+      Object.assign(t,candidates(stop))
+      bank.push(t)
+    }
+    if(!t)return ordinary
+    const testing=t.misses===inquiry.span
+    if(testing||stop===ordinary)
+      pending.inquiry={t,testing,confidence,index:bank.indexOf(t)}
+    if(search&&testing){
+      pending.path=[x]
+      return t.target===1
+    }
+    return testing?!stop:ordinary
+  }
+  function reconsider(bit,w){
+    if(!pending.inquiry)return null
+    const {t,testing,confidence,index}=pending.inquiry
+    const info={index,confidence,stop:t.stop,testing,successes:t.successes}
+    if(!testing){
+      if(guarded&&bit)t.pause=false
+      t.misses=bit||t.pause?0:t.misses+1
+      t.successes+=bit
+      return {...info,misses:t.misses}
+    }
+    if(search){
+      info.target=t.target
+      if(bit&&pending.path.length===t.target)t.paths.push(pending.path)
+    }
+    t.tries++
+    t.wins+=bit
+    Object.assign(info,{tries:t.tries,wins:t.wins})
+    if(t.tries===inquiry.span){
+      if(search){
+        const supported=t.paths.find(path=>2*t.paths.filter(other=>
+          other.every((x,j)=>x.every((v,i)=>v===path[j][i]))).length>inquiry.span)
+        info.supported=Boolean(supported)
+        info.write=info.supported&&inquiry.mode!=="scout"
+        // Project each tested stop/pass back onto the ordinary shared reader.
+        // No path or candidate index is used by the frozen readout.
+        if(info.write){
+          if(inquiry.mode==="renew")law.recent[pending.k]=[]
+          const margin=Math.log(inquiry.confidence/(1-inquiry.confidence))
+          for(let pass=0;pass<8;pass++)supported.forEach((x,j)=>{
+            const sign=j===supported.length-1?1:-1
+            const gap=margin-sign*x.reduce((s,v,i)=>s+v*w[i],0)
+            const norm=x.reduce((s,v)=>s+v*v,0)
+            if(gap>0)for(let i=0;i<w.length;i++)w[i]+=sign*gap*x[i]/norm
+          })
+        }
+        t.paths=[]
+        t.tries=t.wins=0
+        if(!supported&&t.target<3&&pending.path.length===t.target){
+          t.target++
+        }else{
+          t.pause=!supported
+          t.misses=0
+          Object.assign(t,candidates(t.stop))
+        }
+        return info
+      }
+      info.supported=2*t.wins>inquiry.span
+      info.write=info.supported&&["learn","guard"].includes(inquiry.mode)
+      if(guarded)t.pause=t.wins===0
+      if(info.write){
+        // Reflect the disputed projection, preserving orthogonal components.
+        const margin=t.x.reduce((s,v,j)=>s+v*w[j],0)
+        const norm=t.x.reduce((s,v)=>s+v*v,0)
+        if((margin>0)===t.stop)
+          for(let j=0;j<w.length;j++)w[j]-=2*margin*t.x[j]/norm
+      }
+      Object.assign(t,{misses:0,tries:0,wins:0})
+    }
+    return info
+  }
   const regulation=gene.recovery
   const gauge=regulation && structuredClone(saved?.gauge??{peak:0,mean:0,count:0,confidence:0})
   if(regulation && (!Number.isSafeInteger(gauge.count)||gauge.count<0||
@@ -239,7 +343,12 @@ export function selective(board,saved){
       const z=w.reduce((s,v,j)=>s+v*x[j],0)
       const p=1/(1+Math.exp(-z))
       randomState=(Math.imul(1664525,randomState)+1013904223)>>>0
-      const accept=randomState/4294967296<p
+      const ordinary=randomState/4294967296<p
+      let accept=inquiry&&!pending.depth?investigate(x,z,p,ordinary):ordinary
+      if(search&&pending.depth&&pending.path){
+        pending.path.push(x)
+        accept=pending.path.length===pending.inquiry.t.target
+      }
       if(familiar?.mode==="collect"&&!pending.probe)
         pending.probe={x,stop:z>0}
       pending.depth++
@@ -264,7 +373,16 @@ export function selective(board,saved){
       if(a.length<familiar.capacity &&
          !a.some(p=>p.x.every((v,i)=>pending.probe.x[i]===v)))a.push(pending.probe)
     }
+    // A forced choice tests a hypothesis, not the ordinary read policy.
+    if(guarded&&pending.inquiry?.testing){
+      const verdict=reconsider(bit,w)
+      const active=law.active[k]
+      const info={k,before:active,active,bit,verdict,confidence:pending.confidence}
+      pending=undefined
+      return info
+    }
     for(let i=0;i<w.length;i++)w[i]+=gene.insect.plasticity*(2*bit-1)*trace[i]
+    const verdict=inquiry?reconsider(bit,w):null
     let limit=gene.insect.budget, measure
     if(school){
       if(school.school!== (typeof probe==="boolean") || (!school.school && probe!==undefined))
@@ -290,6 +408,7 @@ export function selective(board,saved){
       measure={k,before,active,bin,size:Math.hypot(...w)}
       if(directional)Object.assign(measure,{delta,group,bit,confidence:pending.confidence})
       if(familiar)Object.assign(measure,{lost,proposed,condition})
+      if(inquiry)measure.verdict=verdict
       if(familiar?.graded)Object.assign(measure,{uncertainty,depth:pending.depth,
         longSearch:pending.depth>checks.depth[k]})
     }
@@ -350,6 +469,7 @@ export function selective(board,saved){
     const state={gene,reader:structuredClone(reader),tiles:structuredClone(tiles)}
     if(school)state.law=structuredClone(law)
     if(familiar)state.checks=structuredClone(checks)
+    if(inquiry)state.trials=structuredClone(trials)
     if(gene.insect)state.randomState=randomState
     if(regulation)Object.assign(state,structuredClone({regulators,gauge}))
     return state
