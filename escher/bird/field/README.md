@@ -6,6 +6,8 @@ Both pictures were held out of the picture school. The earlier language
 reader already knew the bird and its markings. The small pictures are
 80 by 80 pixels. The wing markings are hard to distinguish at this scale.
 
+For sharper markings and separated backup contacts, add `--folded` to either command. [Compare drawings and interruptions](fold/README.md).
+
 ## Try it offline
 
 From the repository root with Node 22 and Python, choose a fresh filename.

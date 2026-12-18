@@ -100,9 +100,13 @@ if __name__=='__main__':
     action.add_argument('--draw')
     action.add_argument('--describe',type=Path)
     parser.add_argument('--out',type=Path)
-    parser.add_argument('--folder',type=Path,default=FIELD)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--folder',type=Path,default=FIELD)
+    source.add_argument('--folded',action='store_true',help='Use separated picture contacts')
     parser.add_argument('--seed',type=int,choices=[11,29,47],default=11)
     args = parser.parse_args()
+    if args.folded:
+        args.folder = FIELD.parent/'fold'
     if args.draw:
         if not args.out:
             parser.error('Supply --out for a drawing')

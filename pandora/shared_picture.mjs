@@ -17,6 +17,11 @@ if(op==="school"){
 }else if(op==="life" && growing){
   result=items.map(experience=>pupil.practice(experience));
   result={events:result,saved:pupil.save()};
+}else if(op==="interrupt" && board.gene.format==="folded-picture-v1"){
+  result=items.map(({rows,ports})=>{
+    pupil.interrupt(rows);
+    return pupil.draw(ports,false);
+  });
 }else if(op==="draw"){
   result=items.map(ports=>pupil.draw(ports,split));
 }else if(op==="describe"){

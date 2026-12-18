@@ -28,8 +28,25 @@ export function develop({gene:g,material:m}, saved, mode="live", spatial=null) {
     return graph.pulse(reverse?back:front,v,reverse?front:back,{split}).map(x=>x/gain);
   }
 
-  // Orthogonal signed sensory patterns spread each token over every contact.
-  const symbols=range(g.slots.reduce((a,b)=>a+b)).map(k=>range(h).map(j=>{
+  // A complete cue has one shared mean and sum(count-1) contrasts.
+  // Helmert contrasts preserve inner products between complete cues.
+  const folded=g.format==="folded-picture-v1";
+  function pairedSymbols(){
+    const mean=Math.sqrt(g.slots.reduce((a,k)=>a+1/k,0));
+    let offset=1;
+    return g.slots.flatMap(count=>{
+      const rows=range(count).map(i=>{
+        const half=Array(h/2).fill(0);
+        half[0]=1/(count*mean);
+        for(let k=1;k<count;k++)
+          half[offset+k-1]=(i<k?1:i===k?-k:0)/Math.sqrt(k*(k+1));
+        return [...half,...half].map(v=>v/Math.SQRT2);
+      });
+      offset+=count-1;
+      return rows;
+    });
+  }
+  const symbols=folded?pairedSymbols():range(g.slots.reduce((a,b)=>a+b)).map(k=>range(h).map(j=>{
     let sign=1;
     for(let b=k&j;b;b&=b-1)sign=-sign;
     return sign/Math.sqrt(h);
@@ -52,11 +69,35 @@ export function develop({gene:g,material:m}, saved, mode="live", spatial=null) {
   }
   // Each receptor owns h plastic contacts. There is only one trainable array.
   const W=new Float32Array(n*h);
+  // The second half of a receptor's contacts lives forty rows away.
+  const apart=folded && g.layout==="apart";
+  const address=(i,j)=>((apart && j>=h/2)?(i+n/2)%n:i)*h+j;
+  let gap=null;
+  function read(i,j){
+    if(!folded)return W[i*h+j];
+    const a=address(i,j), b=address(i,j^8);
+    if(!gap)return W[a]||W[b];
+    const available=k=>!gap||!gap.has(Math.floor(k/(nx*nc*h)));
+    // Two equal banks. A disconnected route contributes through its mate.
+    if(!available(a))return available(b)?W[b]:0;
+    return W[a] || (available(b)?W[b]:0);
+  }
+  function interrupt(rows){
+    if(!folded || !Array.isArray(rows) || !rows.every(y=>Number.isInteger(y)&&y>=0&&y<ny))
+      throw Error("invalid contact interruption");
+    gap=new Set(rows);
+    gram=undefined;
+  }
   if(saved!=null){
     const bytes=Uint8Array.from(atob(saved),c=>c.charCodeAt(0));
     if(bytes.length!==W.byteLength)throw Error("bad checkpoint");
     new Uint8Array(W.buffer).set(bytes);
     if(!W.every(v=>Number.isFinite(v)&&Math.abs(v)<8))throw Error("bad contact");
+    if(folded)for(let i=0;i<n;i++){
+      const a=i*h,b=address(i,8);
+      if(W.subarray(a,a+8).every(v=>v===0)||W.subarray(b,b+8).every(v=>v===0))continue;
+      for(let j=0;j<8;j++)if(W[a+j]!==W[b+j])throw Error("conflicting picture banks");
+    }
   }
   function practice(rows){
     gram=undefined;
@@ -69,17 +110,21 @@ export function develop({gene:g,material:m}, saved, mode="live", spatial=null) {
         [examples[i],examples[j]]=[examples[j],examples[i]];
       }
       for(const [x,y] of examples)for(let i=0;i<n;i++){
-        const a=i*h;
         let error=y[i];
-        for(let j=0;j<h;j++)error-=W[a+j]*x[j];
+        for(let j=0;j<h;j++)error-=read(i,j)*x[j];
         const change=(g.development?.rate ?? .24)*error;
-        for(let j=0;j<h;j++)W[a+j]+=change*x[j];
+        if(folded){
+          for(let j=0;j<8;j++){
+            const updated=read(i,j)+change*x[j];
+            W[address(i,j)]=W[address(i,j+8)]=updated;
+          }
+        }else for(let j=0;j<h;j++)W[i*h+j]+=change*x[j];
       }
     }
   }
   function draw(ids,split){
     const x=encode(ids), face=zeros(n);
-    for(let i=0;i<n;i++)for(let j=0;j<h;j++)face[i]+=W[i*h+j]*x[j];
+    for(let i=0;i<n;i++)for(let j=0;j<h;j++)face[i]+=read(i,j)*x[j];
     return Array.from(travel(face,false,split),v=>Math.round(255*Math.max(0,Math.min(1,1-v))));
   }
 
@@ -93,11 +138,11 @@ export function develop({gene:g,material:m}, saved, mode="live", spatial=null) {
       gram=range(h).map(()=>zeros(h));
       for(let j=0;j<h;j++)for(let k=0;k<=j;k++){
         let s=0;
-        for(let i=0;i<n;i++)s+=W[i*h+j]*W[i*h+k];
+        for(let i=0;i<n;i++)s+=read(i,j)*read(i,k);
         gram[j][k]=gram[k][j]=s+(j===k ? .001 : 0);
       }
     }
-    for(let i=0;i<n;i++)for(let j=0;j<h;j++)b[j]+=W[i*h+j]*y[i];
+    for(let i=0;i<n;i++)for(let j=0;j<h;j++)b[j]+=read(i,j)*y[i];
     let x=zeros(h), r=b, p=r, rr=dot(r,r);
     for(let t=0;t<2*h && rr>1e-14;t++){
       const v=gram.map(row=>dot(row,p)), step=rr/dot(p,v);
@@ -118,16 +163,17 @@ export function develop({gene:g,material:m}, saved, mode="live", spatial=null) {
   function exchange(a,b){
     const d=symbols[a].map((v,j)=>v-symbols[b][j]);
     for(let i=0;i<n;i++){
-      const row=W.subarray(i*h,(i+1)*h), amount=dot(row,d);
-      for(let j=0;j<h;j++)row[j]-=amount*d[j];
+      const row=range(h).map(j=>read(i,j)), amount=dot(row,d);
+      for(let j=0;j<h;j++)W[address(i,j)]=row[j]-amount*d[j];
     }
     gram=undefined;
   }
   function save(){
-    if(typeof Buffer!=="undefined")return Buffer.from(W.buffer).toString("base64");
+    const physical=W;
+    if(typeof Buffer!=="undefined")return Buffer.from(physical.buffer).toString("base64");
     let bytes="";
-    for(const b of new Uint8Array(W.buffer))bytes+=String.fromCharCode(b);
+    for(const b of new Uint8Array(physical.buffer))bytes+=String.fromCharCode(b);
     return btoa(bytes);
   }
-  return {practice,draw,describe,exchange,save};
+  return {practice,draw,describe,exchange,save,interrupt};
 }
