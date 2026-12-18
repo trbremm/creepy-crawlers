@@ -1,4 +1,5 @@
-"""Loopback console for continuous Chronos BOLT play."""
+"""One local dashboard, two independent Chronos controllers."""
+import asyncio
 import json
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import secrets
@@ -7,10 +8,58 @@ from . import bolt_trial as trial
 from .chronos import ROOT
 
 
+class Connection:
+    """Own one Bleak event loop per toy, including service discovery."""
+    def __init__(self,device):
+        from bleak import BleakClient
+        self.loop=asyncio.new_event_loop()
+        self.thread=Thread(target=self.loop.run_forever,daemon=True)
+        self.client=BleakClient(device,timeout=90.,winrt={'use_cached_services':False})
+        self.thread.start()
+        try:
+            self.execute(self.client.connect())
+        except BaseException:
+            self.close()
+            raise
+
+    def execute(self,operation):
+        return asyncio.run_coroutine_threadsafe(operation,self.loop).result()
+
+    def set_callback(self,uuid,callback):
+        self.execute(self.client.start_notify(uuid,callback))
+
+    def write(self,uuid,data):
+        self.execute(self.client.write_gatt_char(uuid,data,response=True))
+
+    def close(self):
+        try:
+            if self.client.is_connected:
+                self.execute(self.client.disconnect())
+        finally:
+            self.loop.call_soon_threadsafe(self.loop.stop)
+            self.thread.join()
+            self.loop.close()
+
+
 def scan():
     from spherov2 import scanner
     from spherov2.toy.bolt import BOLT
-    return [t for t in scanner.find_toys(toy_types=(BOLT,)) if isinstance(t,BOLT)]
+    from spherov2.toy.sprk2 import Sprk2
+    from spherov2.adapter.bleak_adapter import BleakAdapter
+    # Pass discovered BLEDevice objects through to Bleak. Address-only
+    # connects would each trigger a second, competing Windows scan.
+    found={}
+    class Adapter(Connection):
+        @staticmethod
+        def scan_toys(timeout):
+            devices=BleakAdapter.scan_toys(timeout)
+            found.update((d.address,d) for d in devices)
+            return devices
+        def __init__(self,address):
+            super().__init__(found[address])
+    toys=scanner.find_toys(toy_types=(BOLT,Sprk2),adapter=Adapter,timeout=7)
+    return {key:[t for t in toys if isinstance(t,cls)]
+            for key,cls in [('yin',BOLT),('yang',Sprk2)]}
 
 
 class Session:
@@ -48,40 +97,29 @@ class Session:
                 return
             if self.busy:
                 raise ValueError('Another operation is in progress.')
-            if action not in ('scan','rolling','still') and action not in self.devices:
-                raise ValueError('Scan again and select your BOLT.')
+            if action not in self.devices:
+                raise ValueError('Scan again and select the ball.')
             self.stop.clear()
             self.busy=True
             self.rows=[]
             self.file=None
-            self.mode='BOLT' if action in self.devices else action
-            self.status='Scanning' if action=='scan' else 'Preparing'
+            self.mode=type(self.devices[action]).__name__
+            self.status='Preparing'
             Thread(target=self.work,args=(action,),daemon=True).start()
 
     def work(self,action):
         status='Complete'
         try:
-            if action=='scan':
-                devices={secrets.token_hex(12):t for t in scan()}
+            if not self.stop.is_set():
                 with self.lock:
-                    self.devices=devices
-                status='Select your BOLT' if devices else 'No BOLT found. Wake it and scan again.'
-            elif action in ('rolling','still'):
-                for row in trial.demo(float(action=='rolling')):
-                    if self.stop.wait(.1):
-                        break
-                    self.add(dict(row,t=row['frame']/10))
-            else:
-                if not self.stop.is_set():
+                    self.status='Connecting'
+                    toy=self.devices[action]
+                result=trial.run_selected(toy,self.stop,self.add,lambda:self.level)
+                if result:
                     with self.lock:
-                        self.status='Connecting'
-                        toy=self.devices[action]
-                    result=trial.run_selected(toy,self.stop,self.add,lambda:self.level)
-                    if result:
-                        with self.lock:
-                            self.file=result['recording']
-                        if not result['stopped']:
-                            raise RuntimeError('Final stop was not recorded. Check the ball.')
+                        self.file=result['recording']
+                    if not result['stopped']:
+                        raise RuntimeError('Final stop was not recorded.')
             if self.stop.is_set():
                 status='Stopped'
         except InterruptedError:
@@ -92,6 +130,60 @@ class Session:
             with self.lock:
                 self.status=status
                 self.busy=False
+
+
+class Twins:
+    def __init__(self):
+        self.lock=Lock()
+        self.balls={key:Session() for key in ('yin','yang')}
+        self.scanning=False
+        self.error=''
+
+    def snapshot(self):
+        with self.lock:
+            return dict(scanning=self.scanning,error=self.error,
+                        **{key:s.snapshot() for key,s in self.balls.items()})
+
+    def discover(self):
+        try:
+            found=scan()
+            with self.lock:
+                for key,s in self.balls.items():
+                    with s.lock:
+                        if not s.busy:
+                            s.devices={secrets.token_hex(12):t for t in found[key]}
+                            s.status='Ready' if s.devices else 'Not found'
+        except Exception as exc:
+            with self.lock:
+                self.error=type(exc).__name__+' '+str(exc)[:120]
+        finally:
+            with self.lock:
+                self.scanning=False
+
+    def start(self,action):
+        with self.lock:
+            key,_,command=action.partition(':')
+            if action=='scan':
+                if not self.scanning:
+                    self.scanning=True
+                    self.error=''
+                    Thread(target=self.discover,daemon=True).start()
+            elif action=='stop':
+                for s in self.balls.values():
+                    s.start('stop')
+            elif key=='both':
+                ids=command.split(':')
+                if self.scanning or len(ids)!=2 or any(s.busy or k not in s.devices
+                        for k,s in zip(ids,self.balls.values())):
+                    raise ValueError('Select both devices first.')
+                for k,s in zip(ids,self.balls.values()):
+                    s.start(k)
+            elif key in self.balls:
+                if self.scanning and command not in ('stop',) and not command.startswith('level='):
+                    raise ValueError('Scanning')
+                self.balls[key].start(command)
+            else:
+                raise ValueError('Unknown board')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -146,7 +238,7 @@ class Handler(BaseHTTPRequestHandler):
 def serve(port=8735):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     server.host=f'127.0.0.1:{server.server_port}'
-    server.session=Session()
+    server.session=Twins()
     server.token=secrets.token_hex(24)
     return server
 

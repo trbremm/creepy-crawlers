@@ -70,11 +70,11 @@ def encode(command, gain, heading_zero, last_heading, *, cap=MAX_MOTOR):
 
 
 @contextmanager
-def worker(module, mode="controller", *, cancel=None):
+def worker(module, mode="controller", *, cancel=None, env=None):
     script = Path(__file__).with_name("controller-worker.mjs")
     process = subprocess.Popen(
         ["node", str(script), module, mode], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-        text=True, encoding="utf-8",
+        text=True, encoding="utf-8", env=env,
     )
     replies = Queue()
 

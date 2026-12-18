@@ -1,9 +1,13 @@
-# Chronos BOLT
+# Chronos twins
 
 Run `.\Chronos-Page.cmd` and open http://127.0.0.1:8735/ on this computer.
-Scan, select the BOLT if several are present, then press Start. The
-session continues until Stop or Esc. Closing the tab leaves the host
-running. Reopening the link restores the current session.
+Scan once for both balls. Yin uses BOLT and Yang uses SPRK+. Select
+the devices if several appear, then press Start both or start either
+one independently. Each has a separate Chronos worker and recording.
+Stop affects its own panel. Stop both or Esc ends both sessions.
+Closing the tab leaves the host running. Reopen the link to reconnect.
+Each locator has its own origin and heading. The paths cannot measure
+distance between the balls.
 
 Motor sets the strength of the next forward pulse from 0 to 255.
 The initial setting is 255. Moving the slider to zero leaves the
@@ -18,7 +22,7 @@ Gaps in telemetry break the line. The meters show the last eight seconds.
 Motor shows requested strength. The locator can drift and velocity
 alone cannot distinguish a shove from delivered motor effort.
 
-## Command line
+## BOLT command line
 
 - `.\Chronos-BOLT.cmd --arm` runs until Ctrl+C. To select a specific
   device supply `--address ADDRESS`.

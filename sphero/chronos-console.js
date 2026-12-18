@@ -1,5 +1,9 @@
-const $=id=>document.getElementById(id);
+const byId=id=>document.getElementById(id);
 const token=document.querySelector('[name=token]').content;
+let seq=0,scanning=false;
+function board(key){
+const $=id=>byId(key).querySelector('[data-id="'+id+'"]');
+const send=action=>request(key+':'+action);
 const channels=[
   ['Speed',r=>r.velocity,1,'m/s','#267664'],
   ['Accel X',r=>r.acceleration.x,1,'g','#147686'],
@@ -62,11 +66,11 @@ function draw(rows){
   $('position').textContent=last?'Forward '+last.position[0].toFixed(2)+' m  /  Left '+last.position[1].toFixed(2)+' m':'Awaiting locator';
   $('action').textContent=last?.action??'Idle';
 }
-let busy=false,version='',seq=0,rows=[],editing=false;
+let busy=false,version='',rows=[],editing=false;
 function lock(){
-  $('scan').disabled=busy;
+
   $('device').disabled=busy||!$('device').options.length;
-  $('start').disabled=busy||!$('device').value;
+  $('start').disabled=scanning||busy||!$('device').value;
   $('stop').disabled=!busy;
 }
 function render(s){
@@ -75,8 +79,8 @@ function render(s){
   const devices=JSON.stringify(s.devices);
   if(version!==devices){
     version=devices;
-    const opts=Object.entries(s.devices).map(([k,v])=>new Option(v,k));
-    if(opts.length!==1)opts.unshift(new Option('Select BOLT',''));
+    const opts=Object.entries(s.devices).map(([k,v])=>new Option(v.split(' / ')[0],k));
+    if(opts.length!==1)opts.unshift(new Option('Select device',''));
     $('device').replaceChildren(...opts);
   }
   if(!editing)$('units').textContent=$('level').value=s.level;
@@ -84,24 +88,35 @@ function render(s){
   rows=s.rows.filter(r=>r.position);
   draw(rows);lock();
 }
+$('start').onclick=()=>send($('device').value);
+$('stop').onclick=()=>send('stop');
+$('device').onchange=()=>{lock();sync();};
+$('level').oninput=()=>{editing=true;$('units').textContent=$('level').value;};
+$('level').onchange=async()=>{await send('level='+$('level').value);editing=false;};
+window.addEventListener('resize',()=>draw(rows));
+return {render,selected:()=>$('device').value,running:()=>busy};
+}
+const yin=board('yin'),yang=board('yang');
+function sync(){
+  byId('both').disabled=scanning||yin.running()||yang.running()||!yin.selected()||!yang.selected();
+  byId('scan').disabled=scanning;
+}
 async function request(action){
   const n=++seq;
-  if(action&&!action.startsWith('level=')){busy=true;lock();}
   try{
     const r=await fetch(action?'/action':'/state',action?{method:'POST',headers:{'X-Chronos':token},body:action}:{});
     const s=await r.json();
-    if(n===seq){
-      if(!r.ok)throw Error(s.error||'Reload this page');
-      render(s);
-    }
-  }catch(e){if(n===seq)$('status').textContent=e.message;}
+    if(n!==seq)return;
+    if(!r.ok)throw Error(s.error||'Reload this page');
+    if(!s.yin)throw Error('Waiting for twin server');
+    scanning=s.scanning;
+    byId('notice').textContent=scanning?'Scanning…':s.error;
+    yin.render(s.yin);yang.render(s.yang);sync();
+  }catch(e){if(n===seq)byId('notice').textContent=e.message;}
 }
-for(const id of ['scan','stop'])$(id).onclick=()=>request(id);
-$('start').onclick=()=>request($('device').value);
-$('device').onchange=lock;
-$('level').oninput=()=>{editing=true;$('units').textContent=$('level').value;};
-$('level').onchange=async()=>{await request('level='+$('level').value);editing=false;};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&busy)request('stop');});
-window.addEventListener('resize',()=>draw(rows));
-async function poll(){await request();setTimeout(poll,busy?180:900);}
+byId('scan').onclick=()=>request('scan');
+byId('both').onclick=()=>request('both:'+yin.selected()+':'+yang.selected());
+byId('halt').onclick=()=>request('stop');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')request('stop');});
+async function poll(){await request();setTimeout(poll,scanning||yin.running()||yang.running()?200:1000);}
 poll();

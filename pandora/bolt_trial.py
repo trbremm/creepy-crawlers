@@ -44,16 +44,9 @@ def controller(pattern="intermittent", *, live=False, cancel=None):
     with TemporaryDirectory() as d:
         path=Path(d)/'card.json'
         path.write_text(json.dumps(dict(board=board,experience=experience(board,pattern))),encoding='utf8')
-        prior=os.environ.get('CHRONOS_TRIAL')
-        os.environ['CHRONOS_TRIAL']=str(path)
-        try:
-            with hardware.worker(str(ROOT/'sphero/value-trial.mjs'),'value',cancel=cancel) as step:
-                yield step
-        finally:
-            if prior is None:
-                os.environ.pop('CHRONOS_TRIAL',None)
-            else:
-                os.environ['CHRONOS_TRIAL']=prior
+        env=dict(os.environ,CHRONOS_TRIAL=str(path))
+        with hardware.worker(str(ROOT/'sphero/value-trial.mjs'),'value',cancel=cancel,env=env) as step:
+            yield step
 
 
 def demo(gain=1.,noise=.003,seed=853,pattern='intermittent'):
@@ -101,7 +94,8 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255):
     cancelled=stop.is_set if stop else lambda:False
     out=Path(os.environ['LOCALAPPDATA'])/'CreepyCrawlers'/'chronos-trials'
     out.mkdir(parents=True,exist_ok=True)
-    path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.jsonl')
+    from uuid import uuid4
+    path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'-'+uuid4().hex[:10]+'.jsonl')
     print('Local recording',path,flush=True)
     with controller(live=True,cancel=cancelled) as step,path.open('x',encoding='utf8') as trace:
         hardware.emit(trace,dict(event='session',protocol='value-live',seconds=None,budget=None))

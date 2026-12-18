@@ -1,35 +1,57 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="token" content="__TOKEN__"><title>Yin · Chronos</title>
+<meta name="token" content="__TOKEN__"><title>Yin + Yang · Chronos</title>
 <link rel="stylesheet" href="/style/pyro.css"><link rel="stylesheet" href="/style/site.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui}
 main{width:min(1120px,94%);margin:3vh auto}header,nav,.line,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header,.line{justify-content:space-between}h1{font:normal 2.4rem Georgia;margin:0}small,output,#status{font:600 13px monospace;letter-spacing:.04em}
-#status{overflow-wrap:anywhere}nav{margin:20px 0;gap:8px}button,select{font:600 15px system-ui;padding:.8em 1.25em;border-radius:9px;border:1px solid var(--dim);background:var(--panel);color:var(--ink);cursor:pointer}
-select{min-width:0;flex:1}button:disabled,select:disabled{opacity:.5;cursor:default}#start{background:#236453;color:#fff}#stop{background:#9e4126;color:white}
+header,.line{justify-content:space-between}h1{font:normal 2.4rem Georgia;margin:0}small,output,[data-id="status"]{font:600 13px monospace;letter-spacing:.04em}
+[data-id="status"]{overflow-wrap:anywhere}nav{margin:20px 0;gap:8px}button,select{font:600 15px system-ui;padding:.8em 1.25em;border-radius:9px;border:1px solid var(--dim);background:var(--panel);color:var(--ink);cursor:pointer}
+select{min-width:0;flex:1}button:disabled,select:disabled{opacity:.5;cursor:default}[data-id="start"]{background:#236453;color:#fff}[data-id="stop"]{background:#9e4126;color:white}
 label{min-width:200px;flex:1;padding:0 6px}input{min-width:70px;width:80px;flex:1;accent-color:#236453}
 .layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
 section{min-width:0;background:var(--panel);padding:20px;border-radius:16px;border:1px solid var(--line)}
-canvas{display:block;width:100%}#path{height:clamp(300px,54vh,600px);margin:12px 0;border-radius:10px}
-.line{font:1.3rem Georgia}#channels{display:grid;grid-template-rows:repeat(7,1fr);height:calc(100% - 34px);margin-top:12px;gap:8px}
+canvas{display:block;width:100%}[data-id="path"]{height:clamp(300px,54vh,600px);margin:12px 0;border-radius:10px}
+.line{font:1.3rem Georgia}[data-id="channels"]{display:grid;grid-template-rows:repeat(7,1fr);height:calc(100% - 34px);margin-top:12px;gap:8px}
 .strip{display:grid;grid-template-columns:82px 1fr 84px;gap:6px;align-items:center;font:14px system-ui}
 .strip output{text-align:right;font-size:12px}.strip canvas{height:42px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}#path{height:32vh}section{padding:14px}nav{margin:12px 0}label{flex-basis:100%}button,select{padding:.75em}#channels{gap:1px}.strip canvas{height:30px}h1{font-size:1.8rem}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}[data-id="path"]{height:32vh}section{padding:14px}nav{margin:12px 0}label{flex-basis:100%}button,select{padding:.75em}[data-id="channels"]{gap:1px}.strip canvas{height:30px}h1{font-size:1.8rem}}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.layout{grid-template-columns:1fr;gap:12px}
+#all{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}
+#both{background:#236453;color:white}#halt{background:#9e4126;color:white}
+[data-id="path"]{height:30vh;min-height:180px}
+[data-id="channels"]{gap:2px;height:auto}.strip canvas{height:27px}
+nav{margin:10px 0}label{flex-basis:100%}section{padding:14px}
+@media(max-width:850px){#pair{grid-template-columns:1fr}}
 </style></head>
 <body data-cc="bare"><main>
-<header><h1>Yin <small> / CHRONOS</small></h1><span id="status" role="status">Connecting</span></header>
+<nav id="all"><button id="scan">Scan</button><button id="both" disabled>Start both</button><button id="halt">Stop both</button><small id="notice"></small></nav>
+<div id="pair"><article id="yin"><header><h1>Yin <small> / BOLT</small></h1><span data-id="status" role="status">Connecting</span></header>
 <nav aria-label="BOLT controls">
-<button id="scan" disabled>Scan</button><select id="device" aria-label="BOLT" disabled><option>Select BOLT</option></select>
-<button id="start" disabled>Start</button><button id="stop" disabled>Stop</button>
-<label>Motor <input type="range" min="0" max="255" value="255" id="level"><output id="units">255</output></label>
+<select data-id="device" aria-label="BOLT" disabled><option>Select BOLT</option></select>
+<button data-id="start" disabled>Start</button><button data-id="stop" disabled>Stop</button>
+<label>Motor <input type="range" min="0" max="255" value="255" data-id="level"><output data-id="units">255</output></label>
 </nav>
 <div class="layout"><section>
-<div class="line">Estimated path <small id="scale"></small></div>
-<canvas id="path" aria-label="Path from onboard locator, forward up"></canvas>
-<div class="line"><small id="position">Awaiting locator</small><output id="time">0.0 s</output></div>
+<div class="line">Estimated path <small data-id="scale"></small></div>
+<canvas data-id="path" aria-label="Path from onboard locator, forward up"></canvas>
+<div class="line"><small data-id="position">Awaiting locator</small><output data-id="time">0.0 s</output></div>
 </section><section>
-<div class="line">Senses <output id="action">Idle</output></div>
-<div id="channels"></div></section></div></main>
+<div class="line">Senses <output data-id="action">Idle</output></div>
+<div data-id="channels"></div></section></div></article>
+<article id="yang"><header><h1>Yang <small> / SPRK+</small></h1><span data-id="status" role="status">Connecting</span></header>
+<nav aria-label="SPRK+ controls">
+<select data-id="device" aria-label="SPRK+" disabled><option>Select SPRK+</option></select>
+<button data-id="start" disabled>Start</button><button data-id="stop" disabled>Stop</button>
+<label>Motor <input type="range" min="0" max="255" value="255" data-id="level"><output data-id="units">255</output></label>
+</nav>
+<div class="layout"><section>
+<div class="line">Estimated path <small data-id="scale"></small></div>
+<canvas data-id="path" aria-label="Path from onboard locator, forward up"></canvas>
+<div class="line"><small data-id="position">Awaiting locator</small><output data-id="time">0.0 s</output></div>
+</section><section>
+<div class="line">Senses <output data-id="action">Idle</output></div>
+<div data-id="channels"></div></section></div></article></div></main>
 <script src="/style/site.js"></script><script src="/console.js"></script>
 </body></html>
