@@ -1,0 +1,13 @@
+{
+  "topic": "pandora-desktop-speech",
+  "intent": "Talk to Pandora locally with a microphone.",
+  "intervention": "Compare Windows System.Speech dictation and guided prompts, review then speak the catalog reply.",
+  "observation": "Two installed voices gave 5/6 free and 6/6 guided synthetic questions, two silent rejections and two correct menu follow-ups.",
+  "interpretation": "Use python -m pandora speech for an editable push-to-talk turn. Keep the recognizer closed during output.",
+  "uncertainty": "Synthetic evidence only. Human audio and enforced network isolation remain untested. This uses supplied Windows models.",
+  "next_test": "Separate transcript and routing accuracy with a disconnected human trial per pandora/SPEECH.md.",
+  "source": "log/2026-12-18/0906-pandora-speech.md",
+  "revision": "f71cc42e2a8b859632d4a16ade6c98af4bc2e68b",
+  "outcome": "supports",
+  "audience": "Pandora, Mozart and Chomsky"
+}
