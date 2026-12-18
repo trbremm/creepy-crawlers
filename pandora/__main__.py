@@ -18,6 +18,8 @@ def parser(commands=None):
     sub = p.add_subparsers(dest="action")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
+    from insight import arguments as insight_arguments
+    insight_arguments(sub.add_parser("insight", help="Audit experiment descriptions and recursive reuse locally"))
     lab = sub.add_parser("investigate", help="Replay the recursive Aurora and Genesis laboratory")
     lab.add_argument("folder", help="fresh local output directory or previously recorded run")
     lab.add_argument("--verify", action="store_true", help="check the archive and needs memory")
@@ -214,6 +216,9 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "insight":
+        from insight import command
+        return command(opts)
     if opts.action == "investigate":
         from .recursive_lab import report
         if opts.draw and opts.verify:

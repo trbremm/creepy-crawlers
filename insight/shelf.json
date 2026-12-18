@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "recipes": {
+    "voice-card": {
+      "operation": "mendel/voice.py",
+      "provides": "voice-genome",
+      "requires": {}
+    },
+    "canonical": {
+      "operation": "mendel/cajal.py",
+      "provides": "mesh-check",
+      "requires": {}
+    },
+    "contacts": {
+      "operation": "mendel/genesis.py",
+      "provides": "noun-mesh",
+      "requires": {
+        "voice-card": "voice-genome",
+        "canonical": "mesh-check"
+      }
+    },
+    "tissue": {
+      "operation": "volumes/voice.mjs",
+      "provides": "pulse",
+      "requires": {}
+    },
+    "family": {
+      "operation": "volumes/genesis.mjs",
+      "provides": "family-reader",
+      "requires": {
+        "tissue": "pulse"
+      }
+    },
+    "recruit": {
+      "operation": "volumes/lesson_growth.mjs",
+      "provides": "learner",
+      "requires": {
+        "family": "family-reader",
+        "tissue": "pulse"
+      }
+    },
+    "practice": {
+      "operation": "pandora/lesson_growth.mjs",
+      "provides": "arm-results",
+      "requires": {
+        "recruit": "learner"
+      }
+    },
+    "trial": {
+      "operation": "pandora/lesson_growth.py",
+      "provides": "trial-runner",
+      "requires": {
+        "practice": "arm-results",
+        "contacts": "noun-mesh"
+      }
+    },
+    "address": {
+      "operation": "pandora/lesson_address.py",
+      "provides": "address-report",
+      "requires": {
+        "trial": "trial-runner",
+        "contacts": "noun-mesh",
+        "tissue": "pulse"
+      }
+    },
+    "validate": {
+      "operation": "mendel/experiment.py",
+      "provides": "validated-description",
+      "requires": {}
+    },
+    "render": {
+      "operation": "argiope/render.py",
+      "provides": "experiment-views",
+      "requires": {}
+    },
+    "assemble": {
+      "operation": "pandora/ship.py",
+      "provides": "delivery",
+      "requires": {
+        "validate": "validated-description",
+        "render": "experiment-views",
+        "instrument": "page-expression"
+      }
+    },
+    "delivery-test": {
+      "operation": "argiope/test_ship.py",
+      "provides": "delivery-check",
+      "requires": {
+        "assemble": "delivery"
+      }
+    },
+    "page": {
+      "operation": "mendel/page.py",
+      "provides": "page-validation",
+      "requires": {
+        "validate": "validated-description"
+      }
+    },
+    "instrument": {
+      "operation": "argiope/site.py",
+      "provides": "page-expression",
+      "requires": {
+        "page": "page-validation"
+      }
+    },
+    "fit": {
+      "operation": "playground/highlife/readout.py",
+      "provides": "linear-reader",
+      "requires": {}
+    },
+    "patches": {
+      "operation": "playground/highlife/train.py",
+      "provides": "teacher-examples",
+      "requires": {
+        "fit": "linear-reader"
+      }
+    },
+    "swap": {
+      "operation": "playground/highlife/swaps.py",
+      "provides": "sensor-swaps",
+      "requires": {
+        "patches": "teacher-examples"
+      }
+    },
+    "witness": {
+      "operation": "playground/highlife/test_witness.py",
+      "provides": "hidden-exception",
+      "requires": {
+        "swap": "sensor-swaps"
+      }
+    },
+    "gauss": {
+      "operation": "pandora/gauss_calibration.py",
+      "provides": "instrument-calibration",
+      "requires": {}
+    },
+    "turing": {
+      "operation": "pandora/turing_school.py",
+      "provides": "machine-probe",
+      "requires": {}
+    }
+  },
+  "studies": {
+    "genesis-address": {
+      "parts": {
+        "Contact genome": [
+          "contacts",
+          "noun-mesh"
+        ],
+        "Voice tissue": [
+          "tissue",
+          "pulse"
+        ],
+        "Address comparison": [
+          "address",
+          "address-report"
+        ]
+      },
+      "reader": {
+        "source": "genesis/lesson-address.json",
+        "rows": "waves",
+        "keep": [
+          "tick",
+          "distinct"
+        ],
+        "restore": "name",
+        "target": "uniqueSingle"
+      }
+    },
+    "one-description": {
+      "parts": {
+        "Experiment genome": [
+          "validate",
+          "validated-description"
+        ],
+        "Mendel": [
+          "validate",
+          "validated-description"
+        ],
+        "Pandora": [
+          "delivery-test",
+          "delivery-check"
+        ],
+        "Argiope": [
+          "render",
+          "experiment-views"
+        ]
+      }
+    },
+    "2026-12-17-2002-ship-the-whole-site-through-argiope-without": {
+      "parts": {
+        "Page genome": [
+          "page",
+          "page-validation"
+        ],
+        "Instrument": [
+          "instrument",
+          "page-expression"
+        ],
+        "Library": [
+          "render",
+          "experiment-views"
+        ],
+        "Registry": [
+          "assemble",
+          "delivery"
+        ]
+      }
+    },
+    "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade": {
+      "parts": {
+        "Paired examples": [
+          "patches",
+          "teacher-examples"
+        ],
+        "Sensor swaps": [
+          "swap",
+          "sensor-swaps"
+        ],
+        "Reader": [
+          "fit",
+          "linear-reader"
+        ]
+      }
+    },
+    "reading-the-swap": {
+      "parts": {
+        "HighLife": [
+          "witness",
+          "hidden-exception"
+        ],
+        "Gauss": [
+          "gauss",
+          "instrument-calibration"
+        ],
+        "Turing": [
+          "turing",
+          "machine-probe"
+        ]
+      }
+    }
+  }
+}

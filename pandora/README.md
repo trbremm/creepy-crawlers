@@ -1,5 +1,7 @@
 # Pandora
 
+**[Insight](../insight/README.md)** reviews descriptions, reader evidence and recursive reuse. Run `python -B -m pandora insight` or inspect a single study with `python -B -m insight experiments/genesis-address.json`.
+
 **[Which distinction was lost?](DISTINCTION.md)** Search the shared dictionary with `python -m pandora list "what distinction was lost"`. Compare Aurora, Genesis and the hive with `python -B -m pandora investigate FRESH_FOLDER`.
 
 **[Argiope](../argiope/README.md)** turns validated experiment genomes into the local website. Run `python -m pandora ship build` or use `python -m pandora ship check` to verify without writing.

@@ -1,0 +1,89 @@
+# Insight
+
+Run from the checkout root. Insight reads Argiope experiment genomes and
+Pandora's live local catalog. It never runs the cited experiments, modifies
+the needs ledger, promotes a part or writes a page. No model or network
+is needed. Use a full checkout so absent files are meaningful.
+
+    python -B -m insight
+    python -B -m pandora insight experiments/genesis-address.json --check
+    python -B -m insight experiments --details
+    python -B -m insight --json
+
+A single file prints its questions and plan automatically. The default crawl
+includes nested JSON under experiments, excluding the site layout directory.
+Select another directory containing just definitions to review it separately.
+Paths are relative to the checkout. Normal reports exit 0 even with findings.
+Use --check for exit 1 if any review is open. An invalid shelf or missing
+scan path is a tool error. --shelf accepts another checkout-local bindings file.
+
+## Three independent questions
+
+1. **Is the study described?** Insight checks the [experiment schema](../mendel/experiment.py),
+   nonempty fields, common placeholders, local evidence paths and shipped
+   relations. Drafts are also tested against the complete field requirements
+   in memory. An incomplete draft is still safe to save. The author judges
+   whether the prediction is actually falsifiable and the procedure adequate.
+2. **Can we trace a build plan?** Each part must have a recipe and an
+   expected output. Insight resolves computational suppliers through
+   Pandora's registry, checks the named outputs at each join, and lists
+   dependencies before consumers once per study. Unmapped means no explicit
+   binding. Blocked means some dependency or contract is missing or invalid.
+   Mapped means static coverage of the declared steps. No dependency
+   installation, signature check, execution or scientific verification
+   is implied. A guide or name match cannot satisfy a computational port.
+3. **Can a reader use the proposed distinction?** Insight reuses
+   [Pandora's comparison](../pandora/DISTINCTION.md). Two records that
+   look identical to a reader but have different outcomes are a witness.
+   Add a field and repeat. If the affected records become unique the
+   explanation remains untested. If a collision persists, ask for another
+   distinction. A clean comparison only covers the supplied observations.
+
+In [Genesis](../experiments/genesis-address.json), the tick and the number
+of distinct waves hide nine opposing pairs. Adding the mesh name separates
+them, with twelve comparisons left. At tick five the two meshes both have
+24 distinct waves but yield 0 and 24 usable single addresses. The name
+separates these observations without explaining the underlying cause.
+
+## Bind another study
+
+Keep the existing experiment genome unchanged. Extend [shelf.json](shelf.json)
+with entries like these. The study key must match the genome ID and every
+part name must match the corresponding item in parts. Pick an existing
+recipe before adding one. A supplier may be shared across studies.
+
+```json
+{
+  "version": 1,
+  "recipes": {
+    "fit": {"operation":"playground/highlife/readout.py","provides":"linear-reader","requires":{}},
+    "patches": {"operation":"playground/highlife/train.py","provides":"teacher-examples","requires":{"fit":"linear-reader"}}
+  },
+  "studies": {
+    "my-study": {
+      "parts": {"Examples":["patches","teacher-examples"]},
+      "reader": {"source":"study/trials.json","keep":["tick","code"],"restore":"arm","target":"correct"}
+    }
+  }
+}
+```
+
+The reader file must be a cited local JSON array up to 4 MB. For nested
+records add a rows field naming the array in each object, as in Genesis.
+Choose 2–256 observation rows with homogeneous scalar fields. Use independent
+field names. Count repetitions on the whole group. Never put the expected
+answer in the retained address. Source revisions remain provenance in the
+genome. Insight examines the current files, without fetching older versions.
+
+Recipe names are shared across the shelf. An edge declares the particular
+output the consumer needs. Cycles, paths over 32 recipe levels and oversized
+plans are reported as gaps. Related studies are citations, never automatic
+dependencies. A repeated part label like “Colony” could hide different
+implementations. Inspect the cited scripts first. JSON hints include possible
+local Python imports, capped at 64 scripts per study and 1 MB per parsed
+file. This is a static search. It can include conditional imports and miss
+dynamic calls, foreign runtimes and data dependencies. Declare those joins
+explicitly where relevant. Candidate lists never authorize execution.
+
+Run the cut, restart and delivery checks with
+`python -B -m unittest insight.test_insight pandora.test_recursive_lab argiope.test_ship`.
