@@ -36,6 +36,21 @@ class Rest(unittest.TestCase):
                          {"seam-meaning", "seam-reread"})
         self.assertEqual(pulse(fragment, "seam-reread"), ids)
 
+    def test_insight(self):
+        day = NOW-timedelta(hours=8)
+        self.assertIn("insight",self.due(day))
+        self.assertNotIn("insight",self.due(day,cut="reviewed-recall"))
+        self.assertNotIn("insight",self.due(day,free=10))
+        self.assertNotIn("insight",self.due(day,ac=False))
+        self.assertNotIn("insight",self.due())
+        self.state["last"] = {"insight":day.timestamp()}
+        self.assertNotIn("insight",self.due(day))
+        self.assertIn("insight",self.due(day+timedelta(days=1)))
+        self.state["insight_pending"] = True
+        self.assertIn("insight",self.due(day))
+        self.state["insight_paused"] = True
+        self.assertNotIn("insight",self.due(day))
+
     def test_calendar(self):
         self.assertIn("dream",self.due())
         self.assertNotIn("dream",self.due(first_night="2026-12-20"))

@@ -14,7 +14,7 @@
 <figure class="ag-illustration"><a href="../argiope/illustrations/eraser-events.svg"><img src="../argiope/illustrations/eraser-events.svg" alt="A pulse travels along a thread to a cluster of cells." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Choose one or many, swap the contact and send twelve pulses. Does the answer change when you repair it?</p><p>Compare the last three signals after a long run. Does the cue survive?</p>
 <div class="cc-note"><b>Control</b> Hold the signals fixed and disconnect the contact. Then move it to the other colour. Check one pulse and twelve as a pair.</div>
-<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Ouroboros, Voice tissue, Mendel, Pandora.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>erasure/events/school.py</code> → event-pupils</li><li><code>mendel/event_contact.py</code> → event-genes</li><li><code>volumes/event_sheet.mjs</code> → event-contact</li><li><code>erasure/events/live.py</code> → paired-events</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>The selected contact followed the role.</td><td>6 of 6 schools</td><td>Three practice orders with opposite conventions</td></tr><tr><td>The new output solved both halves.</td><td>96 of 96 pairs</td><td>One pulse against nine to twelve</td></tr><tr><td>Swapping the contact broke most pairs.</td><td>24 of 96 pairs</td><td>The same trained output</td></tr><tr><td>The original forecast struggled.</td><td>3 of 12 count pairs</td><td>One against two</td></tr></tbody></table><p>We supplied the symbols, final marker, one-contact search and labelled practice. The binary output reads traces directly. It still works with prediction learning frozen at zero. One versus many does not require an exact count.</p><h2>Parts and connections</h2><p>Ouroboros · Voice tissue · Mendel · Pandora</p>
@@ -162,14 +162,26 @@
     &quot;sha256&quot;: &quot;d791936d0271a0f55fa10936b4b079e6e468b9aae08762744b31883bd7368bb5&quot;
   },
   &quot;insight&quot;: {
-    &quot;status&quot;: &quot;unmapped&quot;,
-    &quot;steps&quot;: [],
-    &quot;missing&quot;: [
-      &quot;Ouroboros&quot;,
-      &quot;Voice tissue&quot;,
-      &quot;Mendel&quot;,
-      &quot;Pandora&quot;
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;erasure/events/school.py&quot;,
+        &quot;output&quot;: &quot;event-pupils&quot;
+      },
+      {
+        &quot;source&quot;: &quot;mendel/event_contact.py&quot;,
+        &quot;output&quot;: &quot;event-genes&quot;
+      },
+      {
+        &quot;source&quot;: &quot;volumes/event_sheet.mjs&quot;,
+        &quot;output&quot;: &quot;event-contact&quot;
+      },
+      {
+        &quot;source&quot;: &quot;erasure/events/live.py&quot;,
+        &quot;output&quot;: &quot;paired-events&quot;
+      }
     ],
+    &quot;missing&quot;: [],
     &quot;reader&quot;: &quot;unmapped&quot;
   },
   &quot;delivery&quot;: &quot;events&quot;

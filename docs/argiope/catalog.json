@@ -2766,14 +2766,26 @@
         "sha256": "d791936d0271a0f55fa10936b4b079e6e468b9aae08762744b31883bd7368bb5"
       },
       "insight": {
-        "status": "unmapped",
-        "steps": [],
-        "missing": [
-          "Ouroboros",
-          "Voice tissue",
-          "Mendel",
-          "Pandora"
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "erasure/events/school.py",
+            "output": "event-pupils"
+          },
+          {
+            "source": "mendel/event_contact.py",
+            "output": "event-genes"
+          },
+          {
+            "source": "volumes/event_sheet.mjs",
+            "output": "event-contact"
+          },
+          {
+            "source": "erasure/events/live.py",
+            "output": "paired-events"
+          }
         ],
+        "missing": [],
         "reader": "unmapped"
       },
       "delivery": "events"

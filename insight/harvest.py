@@ -20,11 +20,13 @@ def inputs(repo, revision):
     raw = health.blobs(repo, revision, [*authored, "docs/argiope/catalog.json"])
     records = json.loads(raw["docs/argiope/catalog.json"])["experiments"]
     studies = {}
+    published = {}
     for item in records:
         g = item["genome"]
         key = g["id"]
         if key in studies or g["phase"] != "ship":
             raise ValueError("Invalid or duplicate public study")
+        published[key] = g
         studies[key] = dict(parts=g["parts"], hashes=item["sha256"], kind="adapted")
     for path in authored:
         gene = json.loads(raw[path])
@@ -35,7 +37,9 @@ def inputs(repo, revision):
             studies[key] = dict(parts=gene["parts"], hashes={}, kind="draft")
             continue
         row = studies[key]
-        if row["kind"] != "adapted" or row["parts"] != gene["parts"]:
+        # The Librarian extends related links when it builds the public catalog.
+        if (row["kind"] != "adapted" or
+                dict(gene, related=published[key]["related"]) != published[key]):
             raise ValueError("Stale public study")
         row.update(kind="authored")
     # Check evidence against Git itself. Receipts alone never establish provenance.
@@ -54,8 +58,12 @@ def templates(record):
     from .transfer import HEADING
     for goal, proof in record["proofs"].items():
         anchors = {HEADING} if goal == "heading" else growth.DOMAINS[goal][0]
+        ports = {}
         for key in proof["studies"]:
-            yield goal, anchors, record["studies"][key]["parts"]
+            for name, binding in record["studies"][key]["parts"].items():
+                if ports.setdefault(name, binding) != binding:
+                    raise ValueError("Conflicting skill templates")
+        yield goal, anchors, ports
 
 
 def bind(row, rules):
@@ -64,10 +72,9 @@ def bind(row, rules):
     parts = set(row["parts"])
     matches = {}
     for goal, anchors, bindings in rules:
-        if parts == set(bindings) and anchors.issubset(row["sources"]):
-            if goal in matches and matches[goal] != bindings:
-                raise ValueError("Conflicting skill templates")
-            matches[goal] = bindings
+        if (parts <= bindings.keys() and anchors.issubset(row["sources"])
+                and any(bindings[k][1] == goal for k in parts)):
+            matches[goal] = {k: bindings[k] for k in sorted(parts)}
     if len(matches) != 1:
         return dict(status="ambiguous" if matches else "unmapped", parts=sorted(parts))
     goal, = matches
@@ -96,6 +103,9 @@ def extract(snapshot):
     summary = dict(scanned=len(rows), authored=sum(r["kind"]=="authored" for r in rows.values()),
                    adapted=sum(r["kind"]=="adapted" for r in rows.values()),
                    recipes=len(record["recipes"]), counts=dict(counts), shelf=record["digest"])
+    missing = Counter(part for row in rows.values() if row["status"]=="unmapped"
+                      and row["kind"]=="authored" for part in row["parts"])
+    summary["recurring_gaps"] = {k:n for k,n in sorted(missing.items()) if n>1}
     return dict(summary=summary, studies=rows, verified=record)
 
 
@@ -104,8 +114,10 @@ def promote(path, result, repeat, paused):
         raise ValueError("Insight stopped or cold replay disagreed")
     if path.exists():
         previous = load(path)["verified"]
-        for section in ("recipes","studies"):
-            if any(result["verified"][section].get(k) != v for k,v in previous[section].items()):
+        for section in ("recipes","studies","proofs"):
+            current = result["verified"][section]
+            if any(k not in current or (section!="proofs" and current[k]!=v)
+                   for k,v in previous[section].items()):
                 raise ValueError("Prior verified skill would change")
     from librarian.homeostasis import write
     write(path, result)
