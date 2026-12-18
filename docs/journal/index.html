@@ -92,6 +92,14 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-escher-mosaic">
+<h2>One missing pixel can change a name</h2>
+<p>Escher practised on square frames. A gap in a wider frame fooled the reader
+until a local pen filled it. A simple neighbour rule did just as well.
+<a href="../argiope/play.escher-mosaic.html">Erase a corner or draw a gap</a> and
+see where the two lessons disagree. A first lead.</p>
+</article>
+
 <article class="day" id="d2026-12-18-escher-paper">
 <h2>How does a square know when to stop?</h2>
 <p>Escher returns to the corner where the pen began. Hide its own ink and try again.

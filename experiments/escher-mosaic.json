@@ -1,0 +1,60 @@
+{
+  "graphics": {
+    "subject": "cells",
+    "relation": "compare",
+    "partner": "cell",
+    "alt": "A single missing mark can change how a grid is read."
+  },
+  "title": "One pixel changes the picture",
+  "question": "Can a local pen help a reader recognize a broken shape it never practised?",
+  "mechanism": "One volume sees a small neighbourhood at each blank cell. All additions happen together. Another volume reads the resulting sheet.",
+  "try": "Change the repair to Motor cut. Restore the straight lesson. Try Lost corner and switch to the corner lesson.",
+  "observe": "The gap in a wide frame changes its name. A corner can change the picture without changing its name.",
+  "prediction": "A straight gap should be easier to mend than a missing corner.",
+  "control": "Keep the reader fixed. Compare the learned pen with the neighbour rule and then cut its motors.",
+  "procedure": "Run python -m pandora.escher_mosaic fresh-mosaic. Compare each saved paper with its undamaged outline and compare the five names separately.",
+  "limits": "The same 23 held-out frames repeat across three seeds. Only the five familiar opening categories are tested. The browser uses seed 11. The reader always picks a class.",
+  "status": "lead",
+  "version": 1,
+  "id": "escher-mosaic",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-18/1822-escher-contours.md",
+    "escher/mosaic/scores.json",
+    "escher/mosaic/cases.json",
+    "escher/mosaic/11-memory.json",
+    "escher/mosaic/11-bend.json",
+    "pandora/escher_mosaic.py",
+    "pandora/escher_mosaic.mjs",
+    "volumes/escher.mjs",
+    "volumes/voice.mjs",
+    "escher/mosaic.js"
+  ],
+  "related": [
+    "escher-paper"
+  ],
+  "parts": [
+    "Escher",
+    "Voice"
+  ],
+  "claims": [
+    [
+      "Before repair",
+      "431 of 552 named",
+      "Straight gaps only"
+    ],
+    [
+      "Straight lesson",
+      "542 of 552 named",
+      "Every straight gap repaired. A neighbour rule tied."
+    ],
+    [
+      "Corner lesson",
+      "157 of 177 bends repaired",
+      "It added unwanted ink on some stepped frames."
+    ]
+  ]
+}

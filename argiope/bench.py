@@ -18,6 +18,7 @@ LIVE = {
 }
 
 TOOLS = {
+    "escher-mosaic": "mosaic",
     "escher-paper": "paper",
     "2026-12-17-2222-escher-wording": "verb",
     "2026-12-17-2250-pandora-storage-maintenance": "bytes",
@@ -62,6 +63,15 @@ def payload(root, g):
         from mendel import escher
         data = load(root/"escher/paper/11-memory.json")
         data["board"] = escher.grow(data.pop("gene"))
+    if kind == "mosaic":
+        from mendel import escher
+        data = load(root/"escher/mosaic/11-memory.json")
+        data["board"] = escher.grow(data.pop("gene"))
+        bend = load(root/"escher/mosaic/11-bend.json")
+        data["corner"] = escher.grow(bend["gene"])
+        data["elbow"] = bend["ink"]
+        rows = load(root/"escher/mosaic/cases.json")
+        data["samples"] = [rows[i]["pixels"] for i in [2,269,1,261,16,0]]
     if kind == "match":
         data = g["claims"]
     return dict(kind=kind, data=data)
@@ -73,7 +83,8 @@ def draw(root, g, style):
     body = json.dumps(spec, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
     scripts = SCRIPTS["record"]
     inline = ""
-    if spec["kind"] == "paper":
+    if spec["kind"] in ("paper","mosaic"):
+        name = spec["kind"]
         # Bundle the same three modules for file:// play. Only reviewed
         # repository paths can supply code, never experiment data.
         scripts = ["style/pyro.js"]
@@ -83,8 +94,8 @@ def draw(root, g, style):
                              (root/path).read_text(encoding="utf8").splitlines()
                              if not line.startswith("import "))
         source = ("const tissue=(()=>{\n"+module("volumes/voice.mjs")+"\nreturn tissue;})();\n"
-                  +module("volumes/escher.mjs")+"\n"+module("pandora/escher_paper.mjs")
-                  +"\n"+module("escher/paper.js"))
+                  +module("volumes/escher.mjs")+"\n"+module(f"pandora/escher_{name}.mjs")
+                  +"\n"+module(f"escher/{name}.js"))
         inline = "<script>(()=>{\n"+source+"\n})();</script>"
     return page(g["title"], f"""<main class="cc-wide">
 <p class="cc-kicker">Argiope · Experiment bench</p>
