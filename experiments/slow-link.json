@@ -1,4 +1,10 @@
 {
+  "graphics": {
+    "subject": "sphere",
+    "relation": "orbit",
+    "partner": "cell",
+    "alt": "A ring of cells carries a pulse around a clock."
+  },
   "title": "A clock on a checkerboard",
   "question": "Can eight cells keep a nine-tick beat?",
   "mechanism": "Colour the grid like a checkerboard. Neighbours always have different colours, so a spark that moves one cell per tick is on a dark square at even ticks and a light one at odd ticks. A cell can only be busy on one kind of tick, and every gap it can time is even. That costs a clock one bit: of the beats up to 16 it can make 7 of 13 (4, 6, 8 … 16).\n\nFor the two-ring clock (a clock that learns your beat) it costs everything. Its two rings must share no factor, but two even rings share 2. And a ring's spark can only re-enter at a cell of the other colour, so half the re-entries are missing. Counted over the 34 ring pairs up to 12 cells: 0 beats with plain links; 608 of 1,647 with a slow link inside a ring; 1,442 with slow links on the ring and its contact, which is every beat for all 23 pairs whose rings have at least 4 cells.\n\nThree things break the rule: a link that takes two ticks, a cell that hears its own last value (every memory latch does), and a cell that fires on silence (a pacemaker). In a body, a slow link is a slower nerve. The genome needs it as a gene: where the slow link sits is part of the beat.",

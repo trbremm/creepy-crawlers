@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Did the trained parts reach the controls we actually play with?</h1>
 <p class="cc-lede">With the light still flashing, changing hunger should change the chase. In the meadow, the memory should keep its state at the two limits.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.svg"><img src="../argiope/illustrations/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.svg" alt="A crawling bug and a fly share a test." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Replay a meadow day with a different memory. Then switch hunger during a flight.</p><p>The fly started chasing when hunger returned. The meadow held its state at both limits.</p>
 <div class="cc-note"><b>Control</b> A zero comparator output prevented rest activation. The fly stayed within 1.3 millimetres of its start while sated despite strong light evidence.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Meadow, Rhythm flight, Saved flight.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;bug&quot;,
+      &quot;relation&quot;: &quot;compare&quot;,
+      &quot;partner&quot;: &quot;fly&quot;,
+      &quot;alt&quot;: &quot;A crawling bug and a fly share a test.&quot;
+    },
     &quot;title&quot;: &quot;Which part made the decision?&quot;,
     &quot;question&quot;: &quot;Did the trained parts reach the controls we actually play with?&quot;,
     &quot;mechanism&quot;: &quot;The meadow uses the same comparator while eye seeds change. The flight page passes a hunger switch to the new pilot. We opened the delivered pages and inspected the inputs that reached the running parts.&quot;,
@@ -97,6 +104,36 @@
     &quot;docs/decide/brain.js&quot;: &quot;e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67&quot;,
     &quot;docs/fly/rhythm-world.js&quot;: &quot;7834bc717014fc9180cc8d92d6e5d2043f18714ea7a4c6b737920b004520f450&quot;,
     &quot;rationality/build_flight.py&quot;: &quot;bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;compare&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;bug&quot;,
+          &quot;at&quot;: [
+            61,
+            63
+          ],
+          &quot;scale&quot;: 0.824,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;fly&quot;,
+          &quot;at&quot;: [
+            179,
+            63
+          ],
+          &quot;scale&quot;: 0.93,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;c14350d3beacf819458ef0d9fb01cdd16405ebab6d912d83535c3fa4b1a4fbf6&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;unmapped&quot;,

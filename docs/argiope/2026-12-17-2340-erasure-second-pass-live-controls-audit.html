@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can the fly reach the lamp even when it cannot correct its height?</h1>
 <p class="cc-lede">Removing climb should leave a height error after a disturbance. Removing steering should prevent the chase.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-17-2340-erasure-second-pass-live-controls-audit.svg"><img src="../argiope/illustrations/2026-12-17-2340-erasure-second-pass-live-controls-audit.svg" alt="A thread joins the fly to its target." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Choose Dark and lift or lower the fly by two centimetres. Watch the height return toward 20 cm.</p><p>The fly caught both lamps with climb disconnected. Only the height disturbance exposed the missing correction. The meadow still switched with the old levels disabled.</p>
 <div class="cc-note"><b>Control</b> The intact fly returned to within 0.34 mm after two seconds. Without climb it stayed over 17 mm away. Without steering it missed both lamps.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Meadow, Flight, Offline copy.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;fly&quot;,
+      &quot;relation&quot;: &quot;connect&quot;,
+      &quot;partner&quot;: &quot;lamp&quot;,
+      &quot;alt&quot;: &quot;A thread joins the fly to its target.&quot;
+    },
     &quot;title&quot;: &quot;What can a catch hide?&quot;,
     &quot;question&quot;: &quot;Can the fly reach the lamp even when it cannot correct its height?&quot;,
     &quot;mechanism&quot;: &quot;We disconnected one command at a time in the running flight. In the meadow we disabled the old rest limits and checked both directions of the switch.&quot;,
@@ -95,6 +102,36 @@
     &quot;erasure/second.json&quot;: &quot;a9a3d1736d3f26927ce744830edad1646b5e7ef624fb2d9b5a3663d4efab6b7f&quot;,
     &quot;erasure/export_rest.py&quot;: &quot;37e056da948634dee1e8d7a03372f023bcbef743daacc170c71a52185a6585ee&quot;,
     &quot;rationality/build_flight.py&quot;: &quot;bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-17-2340-erasure-second-pass-live-controls-audit.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;connect&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;fly&quot;,
+          &quot;at&quot;: [
+            55,
+            62
+          ],
+          &quot;scale&quot;: 0.907,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;lamp&quot;,
+          &quot;at&quot;: [
+            185,
+            62
+          ],
+          &quot;scale&quot;: 0.91,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;f6c3f50e53be2aa945cab6316353c337be94a80c4f971ec3268e1273559a2ab3&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;unmapped&quot;,

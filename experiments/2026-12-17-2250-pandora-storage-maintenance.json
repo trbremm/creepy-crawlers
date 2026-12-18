@@ -1,4 +1,10 @@
 {
+  "graphics": {
+    "subject": "book",
+    "relation": "compare",
+    "partner": "book",
+    "alt": "Two copies of an open record sit side by side."
+  },
   "title": "Pandora storage maintenance",
   "question": "Can local compression keep existing readers working?",
   "mechanism": "Pandora requests NTFS compression and checks each result file by SHA-256.",

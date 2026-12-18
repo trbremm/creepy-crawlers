@@ -1,4 +1,10 @@
 {
+  "graphics": {
+    "subject": "cells",
+    "relation": "exchange",
+    "partner": "cell",
+    "alt": "One red cell trades places with a patch of nine."
+  },
   "title": "Which sensors can trade places?",
   "question": "Can examples reveal which parts of a pattern matter?",
   "mechanism": "The school checks each pair of input positions against 384 labelled examples. It accepts a swap after at least sixteen matched pairs agree with no exceptions. It then uses those swaps to label more arrangements. Only the colony and its fitted reader run during play.",

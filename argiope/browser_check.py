@@ -28,6 +28,15 @@ def check(browser, width):
     page.reload()
     page.fill("#find", "")
     page.wait_for_selector("#guide")
+    def check_art():
+        images = page.locator('img[src*="argiope/illustrations/"]')
+        assert images.count() > 0
+        assert images.evaluate_all("""async imgs => {
+            await Promise.all(imgs.map(img => {img.loading='eager';return img.decode()}));
+            return imgs.every(img => img.naturalWidth>0 && img.alt.trim().length);
+        }""")
+        return images.count()
+    count = check_art()
     home = page.locator("[data-terms]").evaluate_all("links => links.map(a => a.href)")
     assert home and page.locator("#weaver").is_visible()
     page.click("#guide")
@@ -101,10 +110,13 @@ def check(browser, width):
         assert page.inner_text("#beat") == f"every {8+slow} ticks"
     assert "6 of 6" in page.inner_text("#check")
     visit("argiope/slow-link.html")
+    assert check_art()==1
+    assert page.locator('figure img').get_attribute('src').endswith('/slow-link.svg')
     assert page.locator("tbody tr").count() == 5
     visit("argiope/one-description.html")
     assert page.locator("tbody tr").count() >= 2
     visit("argiope/index.html")
+    assert check_art()==count
     page.fill("#find", "HighLife")
     page.locator('[href*="play.2026-12-17-2110-highlife"]').click()
     # Navigation may expose the empty live region before prepare() draws.

@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can eight cells keep a nine-tick beat?</h1>
 <p class="cc-lede">If each step changes square colour, a spark must take an even number of steps to come home.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/slow-link.svg"><img src="../argiope/illustrations/slow-link.svg" alt="A ring of cells carries a pulse around a clock." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Keep eight cells. Give one link an extra tick, then try another ring size.</p><p>Watch the spark change squares. Count the ticks between flashes at the top left.</p>
 <div class="cc-note"><b>Control</b> Keep eight cells and remove the extra delay. The interval should return to eight ticks.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>volumes/genome.py</code> → grid</li><li><code>volumes/genome.py</code> → ring</li><li><code>autobrain/dna/parity.py</code> → circuit</li><li><code>volumes/engine.py</code> → hits</li><li><code>autobrain/dna/parity.py</code> → gaps</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;sphere&quot;,
+      &quot;relation&quot;: &quot;orbit&quot;,
+      &quot;partner&quot;: &quot;cell&quot;,
+      &quot;alt&quot;: &quot;A ring of cells carries a pulse around a clock.&quot;
+    },
     &quot;title&quot;: &quot;A clock on a checkerboard&quot;,
     &quot;question&quot;: &quot;Can eight cells keep a nine-tick beat?&quot;,
     &quot;mechanism&quot;: &quot;Colour the grid like a checkerboard. Neighbours always have different colours, so a spark that moves one cell per tick is on a dark square at even ticks and a light one at odd ticks. A cell can only be busy on one kind of tick, and every gap it can time is even. That costs a clock one bit: of the beats up to 16 it can make 7 of 13 (4, 6, 8 … 16).\n\nFor the two-ring clock (a clock that learns your beat) it costs everything. Its two rings must share no factor, but two even rings share 2. And a ring&#x27;s spark can only re-enter at a cell of the other colour, so half the re-entries are missing. Counted over the 34 ring pairs up to 12 cells: 0 beats with plain links; 608 of 1,647 with a slow link inside a ring; 1,442 with slow links on the ring and its contact, which is every beat for all 23 pairs whose rings have at least 4 cells.\n\nThree things break the rule: a link that takes two ticks, a cell that hears its own last value (every memory latch does), and a cell that fires on silence (a pacemaker). In a body, a slow link is a slower nerve. The genome needs it as a gene: where the slow link sits is part of the beat.&quot;,
@@ -112,6 +119,99 @@
     &quot;autobrain/dna/parity.py&quot;: &quot;36d6953c950a61049594d4cdf0eeb8e9d5008dd91e03acfa444ba0d407611c3f&quot;,
     &quot;autobrain/out/parity.json&quot;: &quot;2539fe41dcd7d8dc7bc1046692f1bc7e23bf6326ac67c8c3a1d6586675beb25a&quot;,
     &quot;docs/argiope/clock.js&quot;: &quot;f2dfc97f76dc27f86409fe8d76e64985da25ef81466388ab4243cc335c1b58af&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/slow-link.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;orbit&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;sphere&quot;,
+          &quot;at&quot;: [
+            120,
+            60
+          ],
+          &quot;scale&quot;: 0.71,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            208.0,
+            60.0
+          ],
+          &quot;scale&quot;: 0.19,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            182.225,
+            91.113
+          ],
+          &quot;scale&quot;: 0.19,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            120.0,
+            104.0
+          ],
+          &quot;scale&quot;: 0.19,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            57.775,
+            91.113
+          ],
+          &quot;scale&quot;: 0.19,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            32.0,
+            60.0
+          ],
+          &quot;scale&quot;: 0.19,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            57.775,
+            28.887
+          ],
+          &quot;scale&quot;: 0.19,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            120.0,
+            16.0
+          ],
+          &quot;scale&quot;: 0.19,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            182.225,
+            28.887
+          ],
+          &quot;scale&quot;: 0.19,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;78d05fc4b21b94049681e010651878cf5c3f6ba429273ab38708d4c4c08b887b&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;mapped&quot;,

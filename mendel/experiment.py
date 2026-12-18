@@ -40,13 +40,36 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
 
 
+FORMS = frozenset("fly fish spider bug shell hopper octopus sphere web lamp waves cells cell book".split())
+RELATIONS = frozenset("approach compare exchange connect orbit orient".split())
+
+
+def graphics(g):
+    b = g.get("graphics")
+    require(isinstance(b,dict) and set(b)=={"subject","relation","partner","alt"},
+            "graphics needs subject, relation, partner and alt")
+    for field,options in (("subject",FORMS),("partner",FORMS),("relation",RELATIONS)):
+        v = b[field]
+        require(string(v) and v in options or (g["phase"]=="draft" and v==""),
+                "unsupported graphics "+field)
+    alt = b["alt"]
+    require(isinstance(alt,str) and len(alt)<=240 and (alt.isprintable() or not alt)
+            and (g["phase"]=="draft" or string(alt)), "invalid graphics alt")
+
+
 def draft(key, title, source):
     return dict.fromkeys(TEXT, "") | dict(version=1, id=key, phase="draft", title=title,
-        instrument="record", initial={}, source_revision="main", sources=[source], related=[], parts=[], claims=[])
+        instrument="record", initial={}, graphics=dict(subject="",relation="",partner="",alt=""),
+        source_revision="main", sources=[source], related=[], parts=[], claims=[])
 
 
 def validate(g, key, root=ROOT):
-    require(isinstance(g, dict) and set(g) == KEYS, "unexpected or missing fields")
+    require(isinstance(g, dict), "expected experiment")
+    if g.get("instrument")=="site":
+        require(set(g)==KEYS, "unexpected or missing site fields")
+    else:
+        require(set(g)==KEYS | {"graphics"}, "unexpected or missing fields including graphics")
+        graphics(g)
     require(type(g["version"]) is int and g["version"] == 1, "unsupported version")
     require(SLUG.fullmatch(key) and key == g["id"] and key != "index", "invalid id or filename")
     require(g["phase"] in ("draft", "ship"), "expected draft or ship")

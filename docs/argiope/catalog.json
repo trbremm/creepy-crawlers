@@ -14,6 +14,12 @@
   "experiments": [
     {
       "genome": {
+        "graphics": {
+          "subject": "book",
+          "relation": "connect",
+          "partner": "web",
+          "alt": "An open notebook feeds a web of pages."
+        },
         "title": "Can a website grow back?",
         "question": "What happens if we take away every finished page?",
         "mechanism": "Each page carries its words and settings in a small file called a genome. Pandora checks the files. Argiope fits the words and settings back into the original instruments.",
@@ -77,9 +83,39 @@
       ],
       "sha256": {
         "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md": "19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6",
-        "argiope/test_ship.py": "f16461256cadcb416091600e53c9738fb8affbce566d18f820cfc2ce7134c833",
-        "argiope/browser_check.py": "87d42ebdddfb5726c1e79b50d821ce6c384886aec4d7ca5c32367d8c3d32942f",
+        "argiope/test_ship.py": "762b3e31c5564b41aaac3c6d32db23225118035ad8c6093a4575fcf5f37c1125",
+        "argiope/browser_check.py": "44937d150c4b6bab5c12c4630caf7544d41514fce4645ccf5c9d5aaf81098ee1",
         "argiope/site.py": "b16e4bd7731ec297d152d85270007878dd1549d8470433bf9f965d4cfaf9b381"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2002-ship-the-whole-site-through-argiope-without.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "web",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "b9c63c4ce15198e20314dd4c9d206a761dd0770d05b319babd9e8e46214e6eb3"
       },
       "insight": {
         "status": "mapped",
@@ -112,6 +148,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "cells",
+          "relation": "compare",
+          "partner": "bug",
+          "alt": "Nine cells beside the small creature learning to read them."
+        },
         "title": "HighLife from nine cells",
         "question": "Can a brain play HighLife without being told the count?",
         "mechanism": "Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.\n\nProject Erasure gave a teacher 384 examples. It learned to weigh the outer cells together and read the centre separately. That supplied 126 more examples. The board runs colony 11 on raw cells. You can compare the older swap teacher and fully labelled colonies below.",
@@ -228,6 +270,36 @@
         "docs/argiope/highlife-lab.js": "106751a5dc5eaa6a06db05ee8828c59e5832f5ce8466e7b8ff7f94d40a2f9abe",
         "docs/argiope/highlife.js": "bf804570b431ee273b8adbb986ec84a34af5ab8002b937103f9302786a51fe9b"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "cells",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "bug",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.824,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "d03755675428168c45f5169b250ed56854851061b5fc295e263a864800092a59"
+      },
       "insight": {
         "status": "mapped",
         "steps": [
@@ -262,6 +334,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "cells",
+          "relation": "exchange",
+          "partner": "cell",
+          "alt": "One red cell trades places with a patch of nine."
+        },
         "title": "Which sensors can trade places?",
         "question": "Can examples reveal which parts of a pattern matter?",
         "mechanism": "The school checks each pair of input positions against 384 labelled examples. It accepts a swap after at least sixteen matched pairs agree with no exceptions. It then uses those swaps to label more arrangements. Only the colony and its fitted reader run during play.",
@@ -339,6 +417,36 @@
         "playground/highlife/training.json": "965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416",
         "playground/highlife/swap-evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.svg",
+        "plan": {
+          "relation": "exchange",
+          "pieces": [
+            {
+              "form": "cells",
+              "at": [
+                58,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                182,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "9750828a047760c34bb6406f183a5d8463fb11bffa5d1087e1ce608cc957af61"
+      },
       "insight": {
         "status": "mapped",
         "steps": [
@@ -362,6 +470,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "sphere",
+          "relation": "connect",
+          "partner": "sphere",
+          "alt": "Two balls share a signal along a thread."
+        },
         "title": "The missing call",
         "question": "Can changing one word change what Escher draws?",
         "mechanism": "Escher chooses a subject, an object and an action from words it recognises. The reader knows tell and skips share.",
@@ -431,6 +545,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2222-escher-wording.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "sphere",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "sphere",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "7c72b04c6b12bde20846851aa9f4e99e16064a83c3bdc4b16e88b10a142212ac"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -444,6 +588,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "cells",
+          "relation": "connect",
+          "partner": "sphere",
+          "alt": "A grid of cells connects to a spherical reader."
+        },
         "title": "Project Erasure",
         "question": "Can we take away the instruction to swap cells?",
         "mechanism": "The old teacher tried swapping cells and accepted a swap after sixteen matches without a contradiction. The new teacher searches for two weighted sums that sort examples by outcome. It gives each cell a weight of minus one, zero or one. It can count, but we leave it to find the cells worth counting.\n\nThe teacher grouped the eight outer positions and kept the centre separate. It labelled 126 extra patterns and left two unanswered. A reader learned from those examples and the original 384. Only the colony and reader play the game.",
@@ -531,6 +681,36 @@
         "erasure/test_erasure.py": "5f67ddd89ce1352e2273b026302713853a5564cd16c224e8a1ed15651c84bd40",
         "erasure/evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "cells",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "sphere",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "bc68df9b147d8b2a72c1fc7531402b0a36b02d96b984a9fa2643f0930fb6a0fb"
+      },
       "insight": {
         "status": "mapped",
         "steps": [
@@ -566,6 +746,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "book",
+          "relation": "compare",
+          "partner": "book",
+          "alt": "Two copies of an open record sit side by side."
+        },
         "title": "Pandora storage maintenance",
         "question": "Can local compression keep existing readers working?",
         "mechanism": "Pandora requests NTFS compression and checks each result file by SHA-256.",
@@ -628,6 +814,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2250-pandora-storage-maintenance.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "book",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "985906eadd3d5eaaf7f6ef3af2e570bef596c9f6018ae7458061abfc94054091"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -641,6 +857,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "bug",
+          "relation": "compare",
+          "partner": "fly",
+          "alt": "A crawling bug and a fly share a test."
+        },
         "title": "Which part made the decision?",
         "question": "Did the trained parts reach the controls we actually play with?",
         "mechanism": "The meadow uses the same comparator while eye seeds change. The flight page passes a hunger switch to the new pilot. We opened the delivered pages and inspected the inputs that reached the running parts.",
@@ -715,6 +937,36 @@
         "docs/fly/rhythm-world.js": "7834bc717014fc9180cc8d92d6e5d2043f18714ea7a4c6b737920b004520f450",
         "rationality/build_flight.py": "bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.824,
+              "angle": 0
+            },
+            {
+              "form": "fly",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "c14350d3beacf819458ef0d9fb01cdd16405ebab6d912d83535c3fa4b1a4fbf6"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -729,6 +981,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "shell",
+          "relation": "compare",
+          "partner": "bug",
+          "alt": "A plated bug beside a standing crawler."
+        },
         "title": "When does a tired bug rest?",
         "question": "Can a trained comparison keep the bug resting until it recovers?",
         "mechanism": "A frozen comparator receives fatigue and a reference in both orders. Their difference changes a stored level. The level moves the reference from 0.75 towards 0.15 as rest begins. Each comparison starts fresh. The stored level begins at zero.",
@@ -810,6 +1068,45 @@
         "erasure/fatigue/confirmed-isolated.json": "42ccc947aa72ec210de4da021549811f8ec9dff777511f7fb87a3d756353c9da",
         "erasure/fatigue/test_default.py": "7c68a67832452c4d100444886ebe2c88a46a3e2ae0ef1c8ccf3992d3425cc3cb"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "shell",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0,
+              "plates": [
+                -33.005,
+                -22.003,
+                -11.002,
+                0.0,
+                11.002,
+                22.003,
+                33.005
+              ]
+            },
+            {
+              "form": "bug",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.824,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "b2b026a5a30f3e47a89438d8d057056a9ead9daad21a50aab70ee7640da73a0f"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -824,6 +1121,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "fly",
+          "relation": "compare",
+          "partner": "lamp",
+          "alt": "A fly faces a lamp across a gap."
+        },
         "title": "A bright light and a full stomach",
         "question": "Can the fly see its target and still choose to hover?",
         "mechanism": "A 32-site colony receives hunger and cue strength. A trained reader turns twelve pulses into a drive between zero and one. The drive blends pursuit and hovering. The original decision supplied training examples.",
@@ -928,6 +1231,36 @@
         "fly/rhythm_handoff/pursuit/seed47.json": "36266fb05bdeed8b426863c60c7c5ce052ba75d4c73d7156185bac9a4a659d8e",
         "fly/rhythm_handoff/pursuit/run.py": "befaed0dcbc591e673c8522227f720fdb44f992bd5ff388bac473b2f825af9d1"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "fly",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "lamp",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "3deded6f77bdb574ea2cbc818497815ed547afe2a6ebcb807b03d573dfca594b"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -943,6 +1276,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "fly",
+          "relation": "approach",
+          "partner": "lamp",
+          "alt": "A fly climbs toward a lamp."
+        },
         "title": "Can a fly learn to steer and climb?",
         "question": "Can the fly follow a flashing lamp and regain its height with the old pilot unplugged?",
         "mechanism": "A second colony of 32 sites receives the urge to chase, light direction, motion, height and two memories. Five trained outputs steer, climb and adjust those memories.",
@@ -1017,6 +1356,36 @@
         "fly/rhythm_handoff/flight_school/vertical.json": "1cd979bcfeb8562e569d5939f2608be35ead9a98ca7cc40ea7cfdfede8f44355",
         "fly/rhythm_handoff/flight_school/verify.py": "7e630d0e6a2a63ca8599acc92dee4fbcfa06972078a6e19a8de7a22520a64824"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2339-erasure-fly-steering-and-altitude-school.svg",
+        "plan": {
+          "relation": "approach",
+          "pieces": [
+            {
+              "form": "fly",
+              "at": [
+                65,
+                68
+              ],
+              "scale": 0.858,
+              "angle": -14
+            },
+            {
+              "form": "lamp",
+              "at": [
+                186,
+                40
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "99eed443595073e07ed9dd3b8f652b2fccfbdc3a03b3e3c573f3d86823a6b819"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -1031,6 +1400,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "bug",
+          "relation": "connect",
+          "partner": "shell",
+          "alt": "A crawler and its resting form share a signal."
+        },
         "title": "When does the bug need a rest?",
         "question": "Can a bug learn when to stop and when to wake from examples?",
         "mechanism": "We showed the school what happened to an awake bug and a sleeping bug at the same fatigue. It fitted two boundaries and measured how much to amplify the comparator signal to switch the memory.",
@@ -1127,6 +1502,45 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.795,
+              "angle": 0
+            },
+            {
+              "form": "shell",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0,
+              "plates": [
+                -33.005,
+                -22.003,
+                -11.002,
+                0.0,
+                11.002,
+                22.003,
+                33.005
+              ]
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "a071fe9111be9705d89c71ffb0008bb137f64c31fdab2de5341c4b76e8e63b62"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -1141,6 +1555,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "fly",
+          "relation": "connect",
+          "partner": "lamp",
+          "alt": "A thread joins the fly to its target."
+        },
         "title": "What can a catch hide?",
         "question": "Can the fly reach the lamp even when it cannot correct its height?",
         "mechanism": "We disconnected one command at a time in the running flight. In the meadow we disabled the old rest limits and checked both directions of the switch.",
@@ -1213,6 +1633,36 @@
         "erasure/export_rest.py": "37e056da948634dee1e8d7a03372f023bcbef743daacc170c71a52185a6585ee",
         "rationality/build_flight.py": "bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2340-erasure-second-pass-live-controls-audit.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "fly",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            },
+            {
+              "form": "lamp",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "f6c3f50e53be2aa945cab6316353c337be94a80c4f971ec3268e1273559a2ab3"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -1227,6 +1677,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "book",
+          "relation": "orbit",
+          "partner": "cell",
+          "alt": "A ring of pulses surrounds a remembered word."
+        },
         "title": "When does the address disappear?",
         "question": "If the missing word returns, can we tell which order the three words were in?",
         "mechanism": "Three words sit on a ring of cells. Each word has four marks that can be on or off. The third word marks where the first two differ. We erase one nonempty word and watch the cells update. Different starts can turn into exactly the same picture.",
@@ -1311,6 +1767,99 @@
         "oppenheimer/highlife_address.py": "ebd4361a32974ef377826f4883c5ed36e127f201c965182f1692de59cccec842",
         "playground/highlife/compare-players.cjs": "c40ae1fca65aea9bfce03a3801535088ad4d83822d032d95186e6eff12eb70a6"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-17-2345-when-does-the-address-disappear.svg",
+        "plan": {
+          "relation": "orbit",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                120,
+                60
+              ],
+              "scale": 0.71,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                208.0,
+                60.0
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                182.225,
+                91.113
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                120.0,
+                104.0
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                57.775,
+                91.113
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                32.0,
+                60.0
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                57.775,
+                28.887
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                120.0,
+                16.0
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                182.225,
+                28.887
+              ],
+              "scale": 0.19,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "21e8e24a99fa70df9a5decfb0dbc8d5c4a478fa726a47dada341e31183a936e4"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -1326,6 +1875,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "sphere",
+          "relation": "compare",
+          "partner": "sphere",
+          "alt": "Two similar bodies invite a closer look at their poses."
+        },
         "title": "Replaying a trace before trusting its label",
         "question": "Do equal measurements imply the same poses?",
         "mechanism": "Compare pose hashes on the same renderer with the original mount and clock runs.",
@@ -1388,6 +1943,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-18-0006-replaying-a-trace-before-trusting-its-label.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "sphere",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "sphere",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "41fabea144c7c4b5a04f06ca4b6b6931c2d13b651cabc636efcdd222d64d7eac"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -1401,6 +1986,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "sphere",
+          "relation": "approach",
+          "partner": "cell",
+          "alt": "A rolling ball approaches a new patch."
+        },
         "title": "Aurora remembers recent ground",
         "question": "Can a fading memory help a ball explore without trapping it?",
         "mechanism": "Twelve directional cells read recent visits from a second field and inhibit turns toward familiar ground.",
@@ -1481,6 +2072,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-18-0742-aurora.svg",
+        "plan": {
+          "relation": "approach",
+          "pieces": [
+            {
+              "form": "sphere",
+              "at": [
+                65,
+                68
+              ],
+              "scale": 1.02,
+              "angle": -14
+            },
+            {
+              "form": "cell",
+              "at": [
+                186,
+                40
+              ],
+              "scale": 0.817,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "5682eef2ccfab8d290a205eb9f0253848b191639cddc4d37e65e8535c8934540"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -1496,6 +2117,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "book",
+          "relation": "connect",
+          "partner": "sphere",
+          "alt": "A book of lessons leads to a rolling body."
+        },
         "title": "Can the hive design a childhood?",
         "question": "When Aurora struggles, which simpler room should come next?",
         "mechanism": "The hive removes one condition at a time from a difficult room. Dreamscape tests the explanation on copies of one saved pupil.",
@@ -1576,6 +2203,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-18-0758-hive-school.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "sphere",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "18a068582e91020d0c398e006eabe24526e7a27ca8bfe5823ee9f850fdb74c17"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -1590,6 +2247,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "book",
+          "relation": "exchange",
+          "partner": "sphere",
+          "alt": "A memory and a rolling body exchange a signal."
+        },
         "title": "Can Pandora remember a choice when the list moves?",
         "question": "Can local practice help on the next visit without turning every guess into a rule?",
         "mechanism": "Pandora counts choices by the identity of each tool in a set. For unanswered questions, an explicitly taught phrase can point to a local supplier. Pandora checks the supplier again before using it.",
@@ -1666,6 +2329,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.svg",
+        "plan": {
+          "relation": "exchange",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                58,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            },
+            {
+              "form": "sphere",
+              "at": [
+                182,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "6162e9cd042146f5e9f1296e5742a3605cfb4cea3f62171ac42c649a324e3181"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -1680,6 +2373,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "sphere",
+          "relation": "orient",
+          "partner": "lamp",
+          "alt": "A ball and a light mark a direction on the dial."
+        },
         "title": "Where does a newborn want to go?",
         "question": "Can the same body start in a different direction?",
         "mechanism": "The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain's readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).\n\nS can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.\n\nHow strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn's heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.",
@@ -1777,6 +2476,36 @@
         "docs/frankenbolt/heading-law.js": "ed303404121cb60966cf0ed3d05961b9641706e0cd87e14a3acd16cf557bd788",
         "docs/argiope/heading.js": "c5ccea3bf25a650c589e1f1a2f41613deea74e244c3dba339a30ef4b5d66b142"
       },
+      "illustration": {
+        "path": "argiope/illustrations/first-heading.svg",
+        "plan": {
+          "relation": "orient",
+          "pieces": [
+            {
+              "form": "sphere",
+              "at": [
+                120,
+                60
+              ],
+              "scale": 0.86,
+              "angle": 0
+            },
+            {
+              "form": "lamp",
+              "at": [
+                120.0,
+                98.0
+              ],
+              "scale": 0.53,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "56006ada64d543b9136daebfff13b3c548c2ba2f5ce7af5c8ecb1d7e59d6888c"
+      },
       "insight": {
         "status": "mapped",
         "steps": [
@@ -1811,6 +2540,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "waves",
+          "relation": "connect",
+          "partner": "cell",
+          "alt": "A travelling wave meets a single address."
+        },
         "version": 1,
         "id": "genesis-address",
         "phase": "ship",
@@ -1880,6 +2615,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/genesis-address.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "83c84f1fbcdac72774bd5a6331ddbbe847f2df4f94d46dc4e95a2b092d0a4d75"
+      },
       "insight": {
         "status": "mapped",
         "steps": [
@@ -1947,6 +2712,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "book",
+          "relation": "connect",
+          "partner": "spider",
+          "alt": "One study connects to a reader in the web."
+        },
         "title": "One description, two views",
         "question": "Can a playground and a lab share one experiment?",
         "mechanism": "Mendel checks the description. Pandora gathers the sources and records their fingerprints. Argiope makes the controls, the lab and this library. Each toy keeps its own way of drawing and calculating.",
@@ -2038,9 +2809,39 @@
         }
       ],
       "sha256": {
-        "argiope/browser_check.py": "87d42ebdddfb5726c1e79b50d821ce6c384886aec4d7ca5c32367d8c3d32942f",
-        "argiope/test_ship.py": "f16461256cadcb416091600e53c9738fb8affbce566d18f820cfc2ce7134c833",
+        "argiope/browser_check.py": "44937d150c4b6bab5c12c4630caf7544d41514fce4645ccf5c9d5aaf81098ee1",
+        "argiope/test_ship.py": "762b3e31c5564b41aaac3c6d32db23225118035ad8c6093a4575fcf5f37c1125",
         "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md": "9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/one-description.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "spider",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "986856ecc7423132a5dcec5b8487d4e631bdd6f29fdad9a6c3a1e0d8eab4918e"
       },
       "insight": {
         "status": "mapped",
@@ -2077,6 +2878,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "web",
+          "relation": "compare",
+          "partner": "spider",
+          "alt": "A web of possible routes beside its weaver."
+        },
         "version": 1,
         "id": "pandora-cognition",
         "phase": "ship",
@@ -2168,6 +2975,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/pandora-cognition.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "web",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "spider",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "3eb56fe1fd6665b7e61c01ce0bfe5bb773cbe30287064b1e1122b3c5d8539516"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -2182,6 +3019,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "web",
+          "relation": "connect",
+          "partner": "web",
+          "alt": "A thread connects two webs by an alternate route."
+        },
         "version": 1,
         "id": "pandora-counterexamples",
         "phase": "ship",
@@ -2261,6 +3104,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/pandora-counterexamples.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "web",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            },
+            {
+              "form": "web",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "33e7c8a7df03b93c43d47147c28d41bad49eb181d16de47f82e303f132a00138"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -2275,6 +3148,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "cell",
+          "relation": "exchange",
+          "partner": "cells",
+          "alt": "A single cell exchanges places with a neighbour in a patch."
+        },
         "title": "Reading the swap",
         "question": "Can one missing answer make two rules look identical?",
         "mechanism": "HighLife tries exchanging two cells in a patch. Gauss checks which instrument is connected. Turing probes a faulty machine. In each case we can ask which observation would separate two explanations.",
@@ -2368,6 +3247,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/reading-the-swap.svg",
+        "plan": {
+          "relation": "exchange",
+          "pieces": [
+            {
+              "form": "cell",
+              "at": [
+                58,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                182,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "277ae9e67c3049423c27e4c5ce4fe865147f624f3c4a301a81d7cd7252a11280"
+      },
       "insight": {
         "status": "mapped",
         "steps": [
@@ -2403,6 +3312,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "spider",
+          "relation": "connect",
+          "partner": "web",
+          "alt": "A spider draws one connecting thread to a web."
+        },
         "version": 1,
         "id": "research-body",
         "title": "A body of research",
@@ -2503,6 +3418,36 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/argiope/research.js": "e5f0c6af0d1d2d1970208cda9939822a5f2c006a59ac4e4c4605a8dfd7181367"
       },
+      "illustration": {
+        "path": "argiope/illustrations/research-body.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "spider",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "web",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "439e08a696a05d5f3d1705ee743319ab6c457952044b3fcb26b46a346edf92ac"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -2516,6 +3461,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "sphere",
+          "relation": "orbit",
+          "partner": "cell",
+          "alt": "A ring of cells carries a pulse around a clock."
+        },
         "title": "A clock on a checkerboard",
         "question": "Can eight cells keep a nine-tick beat?",
         "mechanism": "Colour the grid like a checkerboard. Neighbours always have different colours, so a spark that moves one cell per tick is on a dark square at even ticks and a light one at odd ticks. A cell can only be busy on one kind of tick, and every gap it can time is even. That costs a clock one bit: of the beats up to 16 it can make 7 of 13 (4, 6, 8 … 16).\n\nFor the two-ring clock (a clock that learns your beat) it costs everything. Its two rings must share no factor, but two even rings share 2. And a ring's spark can only re-enter at a cell of the other colour, so half the re-entries are missing. Counted over the 34 ring pairs up to 12 cells: 0 beats with plain links; 608 of 1,647 with a slow link inside a ring; 1,442 with slow links on the ring and its contact, which is every beat for all 23 pairs whose rings have at least 4 cells.\n\nThree things break the rule: a link that takes two ticks, a cell that hears its own last value (every memory latch does), and a cell that fires on silence (a pacemaker). In a body, a slow link is a slower nerve. The genome needs it as a gene: where the slow link sits is part of the beat.",
@@ -2605,6 +3556,99 @@
         "autobrain/out/parity.json": "2539fe41dcd7d8dc7bc1046692f1bc7e23bf6326ac67c8c3a1d6586675beb25a",
         "docs/argiope/clock.js": "f2dfc97f76dc27f86409fe8d76e64985da25ef81466388ab4243cc335c1b58af"
       },
+      "illustration": {
+        "path": "argiope/illustrations/slow-link.svg",
+        "plan": {
+          "relation": "orbit",
+          "pieces": [
+            {
+              "form": "sphere",
+              "at": [
+                120,
+                60
+              ],
+              "scale": 0.71,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                208.0,
+                60.0
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                182.225,
+                91.113
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                120.0,
+                104.0
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                57.775,
+                91.113
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                32.0,
+                60.0
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                57.775,
+                28.887
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                120.0,
+                16.0
+              ],
+              "scale": 0.19,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                182.225,
+                28.887
+              ],
+              "scale": 0.19,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "78d05fc4b21b94049681e010651878cf5c3f6ba429273ab38708d4c4c08b887b"
+      },
       "insight": {
         "status": "mapped",
         "steps": [
@@ -2635,6 +3679,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "book",
+          "relation": "exchange",
+          "partner": "book",
+          "alt": "Two open records exchange the order of choices."
+        },
         "title": "When should a hint stay quiet?",
         "question": "Can a recent majority adapt when invented choices reverse?",
         "mechanism": "Thiago waits for two observations in a context, then looks for a strict majority among its last eight choices. Every forecast precedes the answer.",
@@ -2701,6 +3751,36 @@
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
       },
+      "illustration": {
+        "path": "argiope/illustrations/thiago-pilot.svg",
+        "plan": {
+          "relation": "exchange",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                58,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            },
+            {
+              "form": "book",
+              "at": [
+                182,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "c4b35e296c23b53984f1e0a72a5dc43615ffff3164aa2ab701e5cd0101a2fdda"
+      },
       "insight": {
         "status": "unmapped",
         "steps": [],
@@ -2715,6 +3795,12 @@
     },
     {
       "genome": {
+        "graphics": {
+          "subject": "book",
+          "relation": "compare",
+          "partner": "cell",
+          "alt": "A written hint beside a single remembered choice."
+        },
         "version": 1,
         "id": "thiago-retention",
         "phase": "ship",
@@ -2789,6 +3875,36 @@
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
         "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/thiago-retention.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "5f6c646d335d50778c97dedf86f27be55ffe65999088b42c2c505625a22cf2c2"
       },
       "insight": {
         "status": "unmapped",
@@ -22171,8 +23287,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "d40e4588fcc05751caa88f4d46e3d9128d634a86141d284501b0567e7db2a4a8",
-      "output_sha256": "f52fff31bcd31ee76f2940853a407922a09a272d3c26c38b3867dcde60fdea41"
+      "instrument_sha256": "d6594bf0a5a5b93a7279f386ffbe26d9febac8bb0c5eaf859833c736063d1bbc",
+      "output_sha256": "d1956ded5e024d06dc33bd74df61e6622024013f9cba65a7645142a8b948e09d"
     },
     {
       "id": "site-choosing",
@@ -23968,7 +25084,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "6844bb859cdb461aba333aca355f02b6469a6594afc4cd191d385ceb0d170acf"
+      "output_sha256": "5040b9486bec37538df5f9e6eff51aa16f56f33744b4bbc52b2a72fda6a8517b"
     },
     {
       "id": "site-material-local-arms",

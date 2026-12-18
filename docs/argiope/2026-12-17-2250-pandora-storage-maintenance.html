@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can local compression keep existing readers working?</h1>
 <p class="cc-lede">Readers keep their paths and the next pass finds nothing left to compress.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-17-2250-pandora-storage-maintenance.svg"><img src="../argiope/illustrations/2026-12-17-2250-pandora-storage-maintenance.svg" alt="Two copies of an open record sit side by side." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Preview with python -m pandora maintenance --dry-run.</p><p>Compare the bytes saved on the first and second passes.</p>
 <div class="cc-note"><b>Control</b> A simulated changed file must fail verification.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Pandora, Project IT.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;book&quot;,
+      &quot;relation&quot;: &quot;compare&quot;,
+      &quot;partner&quot;: &quot;book&quot;,
+      &quot;alt&quot;: &quot;Two copies of an open record sit side by side.&quot;
+    },
     &quot;title&quot;: &quot;Pandora storage maintenance&quot;,
     &quot;question&quot;: &quot;Can local compression keep existing readers working?&quot;,
     &quot;mechanism&quot;: &quot;Pandora requests NTFS compression and checks each result file by SHA-256.&quot;,
@@ -85,6 +92,36 @@
     &quot;docs/recursive-hive/discover.js&quot;: &quot;0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691&quot;,
     &quot;docs/recursive-hive/core.js&quot;: &quot;554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9&quot;,
     &quot;docs/argiope/bench.js&quot;: &quot;a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-17-2250-pandora-storage-maintenance.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;compare&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;book&quot;,
+          &quot;at&quot;: [
+            61,
+            63
+          ],
+          &quot;scale&quot;: 0.93,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;book&quot;,
+          &quot;at&quot;: [
+            179,
+            63
+          ],
+          &quot;scale&quot;: 0.93,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;985906eadd3d5eaaf7f6ef3af2e570bef596c9f6018ae7458061abfc94054091&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;unmapped&quot;,
