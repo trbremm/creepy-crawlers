@@ -39,3 +39,12 @@ Reset drawing state and wait for fonts before comparing pixels.
 
 Still open are independent scientific review and exercising every legacy
 instrument by hand. Preserve the existing runtime when adding a binding.
+
+## Delivery check
+
+The first remote check caught stale hashes on two labs after adding the
+unbound-record test. The tests themselves are cited evidence. Rebuilt after
+the last test edit. All 13 delivery tests passed. At phone width all 188
+lab links reached their toys with no lab overflow. The local HTTP pass
+reported script errors on Echo, Taps and Tuning. All three loaded from
+disk without those errors. Check the deployed copies separately.
