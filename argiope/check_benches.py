@@ -5,6 +5,8 @@ import sys
 from playwright.sync_api import sync_playwright
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(DOCS.parent))
 
 
 def check(browser, width, base):
