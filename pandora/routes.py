@@ -36,7 +36,9 @@ _ORDER = (
 )
 
 ROUTES = {name: (LAB if name in _LAB else FRANKENBOLT) for name in _ORDER}
-BODIES = (FRANKENBOLT, LAB)
+INK = "InkCritters"
+ROUTES["ink_critters"] = INK
+BODIES = (FRANKENBOLT, LAB, INK)
 
 
 def accepts(name, body):

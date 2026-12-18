@@ -1,0 +1,1 @@
+window.QUILL_GENOME = {"feedback": 0.18, "ports": {"avoid": 0.39, "back": 0.46, "curious": 0.185, "detour": 0.315, "feel": 0.14, "flee": 0.5, "listen": 0.155, "pace": 0.365, "seek": 0.105, "trail": 0.2, "warm": 0.34}, "seed": 1, "version": 1};
