@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "seebug-difficulty",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "A harder question or a fading memory",
+  "question": "Can Seebug tell why it missed a question?",
+  "mechanism": "The bug saves a few familiar decisions to stop or keep looking. When recall falters, it checks whether those choices or their confidence have changed. Paired practice teaches when to allow a limit on connection strength.",
+  "prediction": "Searching further back can cause mistakes even when familiar decisions are steady.",
+  "control": "Hold history length fixed and move the relevant touch further back. Separately interfere with one connection row. Disconnect the new check and exchange what it learned.",
+  "procedure": "Compare frozen readers with common random draws. Test the same cases during live learning, then try the resulting reader on a walk.",
+  "limits": "One teacher and two recipient founders. The calibration period, possible intervention and simulated damage were supplied. A familiar mistake may be protected. Confidence alone did not improve the final ordinary exam.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora",
+    "Seebug"
+  ],
+  "related": [
+    "seebug-trend",
+    "seebug-learned",
+    "seebug-recovery"
+  ],
+  "sources": [
+    "log/2026-12-18/1832-seebug-difficulty.md",
+    "mendel/return_seams.py",
+    "volumes/selective.mjs",
+    "pandora/seebug_difficulty.py",
+    "ouroboros/seebug-difficulty/README.md",
+    "ouroboros/seebug-difficulty/graded/comparison.json",
+    "ouroboros/seebug-difficulty/graded/extended.json"
+  ],
+  "source_revision": "5cc33760b6229ad006a98eb2c17ac2f68638cd8c",
+  "claims": [
+    [
+      "Familiar choices",
+      "Seven stayed unchanged",
+      "Partial interference still reduced confidence."
+    ],
+    [
+      "Ordinary exam",
+      "96 of 96 versus 85 of 96",
+      "With the check versus disconnected."
+    ],
+    [
+      "Search exam",
+      "67 of 96 after practice",
+      "Same partial interference. Fresh questions and sampled recall."
+    ]
+  ],
+  "observe": "On question 83 the bug searched fourteen steps. Its familiar choices still agreed and the check vetoed contraction.",
+  "try": "In the linked experiment compare graded-partial and graded-severe. Change cue M to K."
+}
