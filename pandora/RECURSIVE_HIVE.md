@@ -172,3 +172,38 @@ console.log(host.read('life@1',replay.output[2].data,['life@1']))
 Expected position 10. Run `node oppenheimer/hive_pairs.cjs` for adversarial
 and exhaustive checks. Run `python -B -m oppenheimer.hive_browser` with
 Playwright and Edge for the lab and the separate Escher transfer test.
+
+## Two live hops without the program bank
+
+Run from the root with NumPy and Node. The browser remains the comparison
+reader. These commands start new receivers for each hop.
+
+~~~console
+python -B -m pandora.relay_play
+python -B -m pandora.relay_play --flip 3
+python -B -m pandora.relay_play --cut 2
+python -B -m pandora.relay_play --views 2 3 4 5 6 7 8 9 10 11 0 1
+~~~
+
+Try changing only reading 5. The reader never sees it during discovery.
+An arbitrary recording can violate the learned constraints. Only the
+independent test has access to all twelve readings.
+
+Each location in a sheet represents one possible input/output pair.
+A four-dimensional array of binary contacts records which two locations
+have fired together. Each observation inhibits incompatible locations.
+The largest remaining row draws attention. An unresolved row has no
+answer. A contradiction blocks emission. A resolved sender stimulates a
+second copy of its sheet, activating the upper or lower half of the
+remaining possibilities until a row resolves. Both ends use the same
+split and attention rule. Hold the selected row until it resolves.
+
+One pulse carries one yes/no decision. Only the first slice of a 600-point
+Mendel Chorus cloud gets the input. A delayed sign reader trained on random
+bits sees only the other three slices. It has no relation labels. A fresh
+recipient reconstructs activity and initiates the next transmission from
+its own sheet. The disposable experiment uses fixed clocks, private noise
+and no feedback link. The pulse protocol and field update are supplied.
+The learned contacts determine which new combinations can be reconstructed.
+This is a composite lab instrument. The original Chorus alone cannot do
+all those jobs. See the [experiment and controls](../log/2026-12-18/0119-integration.md).

@@ -108,4 +108,3 @@ class Wire:
         bits = np.column_stack((flank[:, :16], packet, flank[:, 16:]))
         received = self.flow(bits, trial, **kwargs)[:, 16+self.delay:]
         return received @ self.tap[:-1] + self.tap[-1] > 0
-

@@ -43,7 +43,7 @@ def run(seed):
     out["sender"] = score(source, truth)
     out["no_learning"] = score([examine(np.ones_like(links), r.__getitem__)[0] for r in truth], truth)
     out["contradiction"] = int(examine(links, lambda x: int(x == 2))[0].live.sum())
-    # No timing or validity flag is transmitted. An incomplete sender emits silence.
+    # No timing or validity flag is transmitted. An incomplete sender emits a fixed zero word.
     def encode(fields):
         return np.array([f.emit() if f.focus() is None and (f.live.sum(1)==1).all()
                          else np.zeros(12, bool) for f in fields])
@@ -55,9 +55,9 @@ def run(seed):
     out["distinct"] = len(np.unique(packet, axis=0))
     out["regrown_contacts"] = [int(a.sum()) for a in (middle, final)]
     out["independent_halves"] = score(decode(packet, develop(train[648:])), truth)
-    out["disjoint_school"] = score(decode(encode([
-        examine(develop_half, row.__getitem__)[0] for develop_half in [develop(train[:648])]
-        for row in truth]), develop(train[648:])), truth)
+    half = develop(train[:648])
+    disjoint = [examine(half, row.__getitem__)[0] for row in truth]
+    out["disjoint_school"] = score(decode(encode(disjoint), develop(train[648:])), truth)
     out["short"] = score(decode(packet[:, :10]), truth)
     out["direct"] = score(decode(packet), truth)
     wire = Wire(chorus.grow(chorus.write(points=600, seed=seed, arms=["fixed"])))
@@ -102,4 +102,3 @@ def run(seed):
 
 if __name__ == "__main__":
     print(json.dumps([run(i) for i in (71,72,73)], indent=2))
-
