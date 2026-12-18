@@ -92,6 +92,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-quill">
+<h2>How soon does a bug change its mind?</h2>
+<p>In <a href="../critters/">Ink Critters</a>, watch the three strongest drives. Switch from Quill to Classic, then back. On three short starts Quill made fewer brief choices. A spider still caught two bugs with each brain. Turn off recent outcomes to see how much the fading traces alone can do.</p>
+</article>
+
 <article class="day" id="d2026-12-18-research-bridges">
 <h2>Did asking change the answer?</h2>
 <p><a href="../argiope/play.research-body.html">Send a pulse through the library</a> and cut the comparison about the last picture. Five studies go quiet. Repair the link and try the question about reading an edit. This time only two go quiet. <a href="../argiope/seam-reread.html">Meet the twins</a> who answered three times or waited in silence.</p>

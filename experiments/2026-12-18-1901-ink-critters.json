@@ -1,0 +1,50 @@
+{
+  "title": "Quill in Ink Critters",
+  "question": "Can a bug hold a choice long enough to finish a meal?",
+  "mechanism": "Eleven competing fields receive sensations. Eleven more briefly remember changes after a choice.",
+  "try": "Open Ink Critters. Switch brains or turn off recent outcomes.",
+  "observe": "Follow the top three drives as the bug nears a wall or a spider.",
+  "prediction": "Quill should make fewer brief choices without increasing spider deaths.",
+  "control": "Run the original rules and disconnect the return from the outcome fields.",
+  "procedure": "Run python argiope/quill_trial.py with Playwright and Chrome for three paired arenas of 1000 steps each.",
+  "limits": "One field seed and three short worlds. The food difference against the cut came from a single start.",
+  "status": "lead",
+  "version": 1,
+  "id": "2026-12-18-1901-ink-critters",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "bug",
+    "relation": "compare",
+    "partner": "spider",
+    "alt": "A bug weighs a choice near a spider."
+  },
+  "source_revision": "c9e8760d3f0edf5682c7aa27db8f7b2075075cea",
+  "sources": [
+    "log/2026-12-18/1901-ink-critters.md",
+    "log/2026-12-18/1901-quill-results.json",
+    "docs/critters/quill.js",
+    "argiope/quill_trial.py"
+  ],
+  "related": [
+    "site-critters"
+  ],
+  "parts": [
+    "EffortCell",
+    "Quill",
+    "Ink Critters"
+  ],
+  "claims": [
+    [
+      "Choices lasting up to five ticks",
+      "61 with Quill and 814 with Classic",
+      "Three starting worlds"
+    ],
+    [
+      "Meals",
+      "44 with Quill and 39 with feedback off",
+      "Three starting worlds"
+    ]
+  ]
+}
