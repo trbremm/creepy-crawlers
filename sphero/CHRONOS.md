@@ -64,5 +64,5 @@ restart, connection to Yang or permanent change to the control page.
 Run `.\Chronos-Page.cmd` from the checkout and open http://127.0.0.1:8735/
 on this computer. Keep the launcher running. Rolling and Stationary
 simulate feedback without Bluetooth. For a physical trial choose Scan for
-BOLT, select the device, confirm placement and start. Stop or Esc requests
+BOLT, select the device and start. Stop or Esc requests
 a stop through the host. Closing the tab does not send Stop.

@@ -29,8 +29,7 @@ function draw(rows){
 function lock(){
   for(const id of ['rolling','still','scan'])el(id).disabled=busy;
   el('device').disabled=busy||el('device').options.length===1;
-  el('ready').disabled=busy||!el('device').value;
-  el('start').disabled=el('ready').disabled||!el('ready').checked;
+  el('start').disabled=busy||!el('device').value;
   el('stop').disabled=!busy;
 }
 function render(s){
@@ -40,7 +39,6 @@ function render(s){
     version=devices;
     el('device').replaceChildren(new Option('Choose your BOLT',''));
     for(const [k,v] of Object.entries(s.devices))el('device').add(new Option(v,k));
-    el('ready').checked=false;
   }
   const title={rolling:'Simulation / rolling',still:'Simulation / stationary',scan:'Bluetooth',BOLT:'Physical BOLT'};
   el('status').textContent=(title[s.mode]?title[s.mode]+' / ':'')+s.status;
@@ -73,9 +71,8 @@ async function request(action){
   }catch(e){if(n===sequence)el('status').textContent='Check the local server / '+e.message;}
 }
 for(const id of ['scan','rolling','still','stop'])el(id).onclick=()=>request(id);
-el('start').onclick=()=>{el('ready').checked=false;request(el('device').value);};
-el('device').onchange=()=>{el('ready').checked=false;lock();};
-el('ready').onchange=lock;
+el('start').onclick=()=>request(el('device').value);
+el('device').onchange=lock;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&busy)request('stop');});
 async function poll(){await request();setTimeout(poll,busy?140:1000);}
 poll();
