@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can the same body start in a different direction?</h1>
 <p class="cc-lede">Reversing the direction in which springs are read should turn the arrow without moving the points.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/first-heading.svg"><img src="../argiope/illustrations/first-heading.svg" alt="A ball and a light mark a direction on the dial." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Click a spring to reverse its arrow, or turn the dial. Balance the springs and see whether the body still wants to move.</p><p>The long arrow shows the direction a newborn would take. Its springs stay in place.</p>
 <div class="cc-note"><b>Control</b> Balance the arrows on cloud 1. The original prediction was scattered departures. Instead the command fell below the movement threshold.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>mendel/heading.py</code> → cloud</li><li><code>pandora/primitive_search.py</code> → pair</li><li><code>pandora/primitive_search.py</code> → scaled</li><li><code>insight/transfer.py</code> → axes</li><li><code>insight/transfer.py</code> → trace</li><li><code>insight/transfer.py</code> → heading</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;sphere&quot;,
+      &quot;relation&quot;: &quot;orient&quot;,
+      &quot;partner&quot;: &quot;lamp&quot;,
+      &quot;alt&quot;: &quot;A ball and a light mark a direction on the dial.&quot;
+    },
     &quot;title&quot;: &quot;Where does a newborn want to go?&quot;,
     &quot;question&quot;: &quot;Can the same body start in a different direction?&quot;,
     &quot;mechanism&quot;: &quot;The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain&#x27;s readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).\n\nS can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.\n\nHow strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn&#x27;s heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.&quot;,
@@ -120,6 +127,36 @@
     &quot;docs/frankenbolt/heading-data.js&quot;: &quot;b17f58e67387287f66a52548db0596d615c588762ccfa5afe614045413dea5d0&quot;,
     &quot;docs/frankenbolt/heading-law.js&quot;: &quot;ed303404121cb60966cf0ed3d05961b9641706e0cd87e14a3acd16cf557bd788&quot;,
     &quot;docs/argiope/heading.js&quot;: &quot;c5ccea3bf25a650c589e1f1a2f41613deea74e244c3dba339a30ef4b5d66b142&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/first-heading.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;orient&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;sphere&quot;,
+          &quot;at&quot;: [
+            120,
+            60
+          ],
+          &quot;scale&quot;: 0.86,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;lamp&quot;,
+          &quot;at&quot;: [
+            120.0,
+            98.0
+          ],
+          &quot;scale&quot;: 0.53,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;56006ada64d543b9136daebfff13b3c548c2ba2f5ce7af5c8ecb1d7e59d6888c&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;mapped&quot;,

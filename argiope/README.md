@@ -39,6 +39,7 @@ or local workbench is needed on the hosted site.
    A single investigation can cite several logs in one genome.
 2. Fill the draft using [a record](../experiments/one-description.json),
    [the clock](../experiments/slow-link.json) or [the heading model](../experiments/first-heading.json).
+   Fill the [graphics brief](#experiment-illustrations) before shipping.
    Leave unfinished studies in draft. A negative or inconclusive result can ship.
 3. Set phase to `ship`. Run `python -m pandora ship build` from the root.
    Open the local library and exercise the controls. Commit the sources,
@@ -48,6 +49,42 @@ or local workbench is needed on the hosted site.
 
 Review an experiment before shipping with [Insight](../insight/README.md).
 Use `python -B -m insight experiments/one-description.json` for its dependency order and open questions.
+
+## Experiment illustrations
+
+Every new experiment draft includes a graphics brief. Describe what
+the viewer needs to see with two subjects, their relationship and
+a short accessible description. For example, a steering experiment
+could ask for this composition.
+
+```json
+"graphics": {
+  "subject": "fly",
+  "relation": "approach",
+  "partner": "lamp",
+  "alt": "A fly climbs toward a lamp."
+}
+```
+
+Choose either subject from fly, fish, spider, bug, shell, hopper,
+octopus, sphere, web, lamp, waves, cells, cell or book. Relations are
+approach, compare, exchange, connect, orbit and orient. Orbit uses
+the clock's initial cells and delay when available. Orient uses the
+heading dial. Other compositions illustrate the idea. They do not
+predict or measure an outcome. A missing form needs a reviewed pen
+and bounds before shipping. Keep the study in draft in the meantime.
+
+[DaVinci](../bodygen/davinci.py) lays out the pieces and
+[Escher](../escher/illustrate.py) draws with the local SVG pens.
+These are procedural adapters. No model service, browser or creature
+action is needed to generate art. The illustrated cards, lab figure
+and catalog receipt all come from `python -m pandora ship build`.
+Review the actual SVG in the lab and change the source brief to revise
+it. Keep generated files in the commit. The site check catches drift.
+If Insight reports a stale shelf for a previously verified study,
+review the source changes and replay `python -B -m pandora insight --grow`
+before building. Existing site instruments keep the cards in their
+page genomes. A website build is local and never deploys.
 
 ## Connect a study
 

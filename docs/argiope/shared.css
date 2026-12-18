@@ -44,3 +44,7 @@
 #settings label{display:grid;gap:.35rem;margin:.75rem 0}
 #settings select{max-width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5rem}
 #reading{font-size:1.05rem}
+
+.ag-illustration{margin:1rem 0 1.6rem}
+.ag-illustration img{display:block;width:min(100%,26rem);height:auto;border-radius:10px}
+.ag-illustration figcaption{font-size:.87rem;margin-top:.4rem}

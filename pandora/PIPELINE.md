@@ -42,6 +42,21 @@ obtain help, build tools and grow a candidate. The organism can continue
 with its last verified brain while a question is open. An explanation
 from the hive never becomes an extra sensory channel.
 
+## From a question to a public illustration
+
+Capture the graphic need with the experiment. Every new study draft
+asks which subjects to show, how they relate and how to describe the
+drawing to a reader. Keep unsupported pictures open in the draft.
+At delivery Mendel validates the brief, DaVinci positions the parts,
+Escher draws and Argiope places the result in both directories and
+the lab. Pandora records the plan and image fingerprint with the
+study. These artists have no behavioural vote.
+
+Follow the [graphics contract](../argiope/README.md#experiment-illustrations).
+Run `python -m pandora ship build` and inspect the figure before
+publication. Run `python -m pandora ship check` to verify the delivery
+without writing. Neither command deploys.
+
 ## A–F · Understand the want before choosing a mechanism
 
 | Step | Pandora's responsibility | Evidence that permits the next step |

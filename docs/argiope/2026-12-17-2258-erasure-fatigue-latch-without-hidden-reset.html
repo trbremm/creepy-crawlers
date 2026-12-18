@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can a trained comparison keep the bug resting until it recovers?</h1>
 <p class="cc-lede">Fatigue halfway between the two limits should mean different things before and after a rest begins.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.svg"><img src="../argiope/illustrations/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.svg" alt="A plated bug beside a standing crawler." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Open the meadow. Replay the same day with trained feedback and then with the hand latch.</p><p>Both boards matched the old rest decisions. Cutting the rest signal roughly quadrupled exhaustion.</p>
 <div class="cc-note"><b>Control</b> With the signal cut, points rose on one board and fell on the other. The clearest effect was the time spent exhausted.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Fatigue, Mirrored comparator, Rest memory.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;shell&quot;,
+      &quot;relation&quot;: &quot;compare&quot;,
+      &quot;partner&quot;: &quot;bug&quot;,
+      &quot;alt&quot;: &quot;A plated bug beside a standing crawler.&quot;
+    },
     &quot;title&quot;: &quot;When does a tired bug rest?&quot;,
     &quot;question&quot;: &quot;Can a trained comparison keep the bug resting until it recovers?&quot;,
     &quot;mechanism&quot;: &quot;A frozen comparator receives fatigue and a reference in both orders. Their difference changes a stored level. The level moves the reference from 0.75 towards 0.15 as rest begins. Each comparison starts fresh. The stored level begins at zero.&quot;,
@@ -104,6 +111,45 @@
     &quot;erasure/fatigue/confirm-dial.json&quot;: &quot;5ae35bcca9ab9cc75d59fdef7db0115b01fde255a018ab230dec1d4c91b809cc&quot;,
     &quot;erasure/fatigue/confirmed-isolated.json&quot;: &quot;42ccc947aa72ec210de4da021549811f8ec9dff777511f7fb87a3d756353c9da&quot;,
     &quot;erasure/fatigue/test_default.py&quot;: &quot;7c68a67832452c4d100444886ebe2c88a46a3e2ae0ef1c8ccf3992d3425cc3cb&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;compare&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;shell&quot;,
+          &quot;at&quot;: [
+            61,
+            63
+          ],
+          &quot;scale&quot;: 0.93,
+          &quot;angle&quot;: 0,
+          &quot;plates&quot;: [
+            -33.005,
+            -22.003,
+            -11.002,
+            0.0,
+            11.002,
+            22.003,
+            33.005
+          ]
+        },
+        {
+          &quot;form&quot;: &quot;bug&quot;,
+          &quot;at&quot;: [
+            179,
+            63
+          ],
+          &quot;scale&quot;: 0.824,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;b2b026a5a30f3e47a89438d8d057056a9ead9daad21a50aab70ee7640da73a0f&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;unmapped&quot;,

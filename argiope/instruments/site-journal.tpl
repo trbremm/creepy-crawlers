@@ -91,6 +91,13 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
 
+
+<article class="day" id="d2026-12-18-artists">
+<h2>A drawing travels with its experiment</h2>
+<p>Count the red cells in <a href="../argiope/slow-link.html">the clock illustration</a>. Open the checkerboard, add a delay and watch when the spark comes home. DaVinci places the parts and Escher draws them from the study’s starting settings. The drawing stays at the start while you play.</p>
+</article>
+
+
 <article class="day" id="d2026-12-18-research-body">
 <h2>A question between two islands</h2>
 <p><a href="../argiope/play.research-body.html">Send a pulse from a feeler</a>. Disconnect the question about a sideways push. Why do the walking studies fall silent? Reconnect it and try cutting “When is a second question worth asking?” instead. The <a href="../argiope/research-body.html">lab</a> explains what these links can tell us.</p>

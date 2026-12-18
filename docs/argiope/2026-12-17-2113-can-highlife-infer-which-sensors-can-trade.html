@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · lead</p>
 <h1 class="cc-title">Can examples reveal which parts of a pattern matter?</h1>
 <p class="cc-lede">The eight outer squares should be interchangeable. Trading one for the centre should sometimes change the answer.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.svg"><img src="../argiope/illustrations/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.svg" alt="One red cell trades places with a patch of nine." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>In the playground, trade a living neighbour for an empty one while leaving the centre alone. Now trade one for the centre.</p><p>The marked cell has a special role. The school found the other eight could trade places.</p>
 <div class="cc-note"><b>Control</b> Train the same reader on the same examples without adding any inferred labels.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>playground/highlife/readout.py</code> → linear-reader</li><li><code>playground/highlife/train.py</code> → teacher-examples</li><li><code>playground/highlife/swaps.py</code> → sensor-swaps</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;cells&quot;,
+      &quot;relation&quot;: &quot;exchange&quot;,
+      &quot;partner&quot;: &quot;cell&quot;,
+      &quot;alt&quot;: &quot;One red cell trades places with a patch of nine.&quot;
+    },
     &quot;title&quot;: &quot;Which sensors can trade places?&quot;,
     &quot;question&quot;: &quot;Can examples reveal which parts of a pattern matter?&quot;,
     &quot;mechanism&quot;: &quot;The school checks each pair of input positions against 384 labelled examples. It accepts a swap after at least sixteen matched pairs agree with no exceptions. It then uses those swaps to label more arrangements. Only the colony and its fitted reader run during play.&quot;,
@@ -100,6 +107,36 @@
     &quot;playground/highlife/train.py&quot;: &quot;108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680&quot;,
     &quot;playground/highlife/training.json&quot;: &quot;965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416&quot;,
     &quot;playground/highlife/swap-evidence.json&quot;: &quot;faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;exchange&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;cells&quot;,
+          &quot;at&quot;: [
+            58,
+            60
+          ],
+          &quot;scale&quot;: 0.9,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;cell&quot;,
+          &quot;at&quot;: [
+            182,
+            60
+          ],
+          &quot;scale&quot;: 0.9,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;9750828a047760c34bb6406f183a5d8463fb11bffa5d1087e1ce608cc957af61&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;mapped&quot;,

@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Do equal measurements imply the same poses?</h1>
 <p class="cc-lede">Restoring the multiplication order should recover the saved poses.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-18-0006-replaying-a-trace-before-trusting-its-label.svg"><img src="../argiope/illustrations/2026-12-18-0006-replaying-a-trace-before-trusting-its-label.svg" alt="Two similar bodies invite a closer look at their poses." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Run the replay with and without the strict check.</p><p>Compare both records with the saved pair.</p>
 <div class="cc-note"><b>Control</b> Change a single pose digest while leaving gaps alone.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Escher, Oppenheimer.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;sphere&quot;,
+      &quot;relation&quot;: &quot;compare&quot;,
+      &quot;partner&quot;: &quot;sphere&quot;,
+      &quot;alt&quot;: &quot;Two similar bodies invite a closer look at their poses.&quot;
+    },
     &quot;title&quot;: &quot;Replaying a trace before trusting its label&quot;,
     &quot;question&quot;: &quot;Do equal measurements imply the same poses?&quot;,
     &quot;mechanism&quot;: &quot;Compare pose hashes on the same renderer with the original mount and clock runs.&quot;,
@@ -85,6 +92,36 @@
     &quot;docs/recursive-hive/discover.js&quot;: &quot;0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691&quot;,
     &quot;docs/recursive-hive/core.js&quot;: &quot;554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9&quot;,
     &quot;docs/argiope/bench.js&quot;: &quot;a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-18-0006-replaying-a-trace-before-trusting-its-label.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;compare&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;sphere&quot;,
+          &quot;at&quot;: [
+            61,
+            63
+          ],
+          &quot;scale&quot;: 0.93,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;sphere&quot;,
+          &quot;at&quot;: [
+            179,
+            63
+          ],
+          &quot;scale&quot;: 0.93,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;41fabea144c7c4b5a04f06ca4b6b6931c2d13b651cabc636efcdd222d64d7eac&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;unmapped&quot;,

@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · demonstration</p>
 <h1 class="cc-title">Can a playground and a lab share one experiment?</h1>
 <p class="cc-lede">A change to the starting conditions should reach the playground and its lab together.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/one-description.svg"><img src="../argiope/illustrations/one-description.svg" alt="One study connects to a reader in the web." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Open either study below. Change a single control, then visit its lab and find the comparison.</p><p>Compare the playground with the starting values inside the lab’s genome.</p>
 <div class="cc-note"><b>Control</b> Change one source after building. The site check should flag a stale delivery.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>mendel/experiment.py</code> → validated-description</li><li><code>argiope/render.py</code> → experiment-views</li><li><code>mendel/page.py</code> → page-validation</li><li><code>argiope/site.py</code> → page-expression</li><li><code>pandora/ship.py</code> → delivery</li><li><code>argiope/test_ship.py</code> → delivery-check</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;book&quot;,
+      &quot;relation&quot;: &quot;connect&quot;,
+      &quot;partner&quot;: &quot;spider&quot;,
+      &quot;alt&quot;: &quot;One study connects to a reader in the web.&quot;
+    },
     &quot;title&quot;: &quot;One description, two views&quot;,
     &quot;question&quot;: &quot;Can a playground and a lab share one experiment?&quot;,
     &quot;mechanism&quot;: &quot;Mendel checks the description. Pandora gathers the sources and records their fingerprints. Argiope makes the controls, the lab and this library. Each toy keeps its own way of drawing and calculating.&quot;,
@@ -115,9 +122,39 @@
     }
   ],
   &quot;sha256&quot;: {
-    &quot;argiope/browser_check.py&quot;: &quot;87d42ebdddfb5726c1e79b50d821ce6c384886aec4d7ca5c32367d8c3d32942f&quot;,
-    &quot;argiope/test_ship.py&quot;: &quot;f16461256cadcb416091600e53c9738fb8affbce566d18f820cfc2ce7134c833&quot;,
+    &quot;argiope/browser_check.py&quot;: &quot;44937d150c4b6bab5c12c4630caf7544d41514fce4645ccf5c9d5aaf81098ee1&quot;,
+    &quot;argiope/test_ship.py&quot;: &quot;762b3e31c5564b41aaac3c6d32db23225118035ad8c6093a4575fcf5f37c1125&quot;,
     &quot;log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md&quot;: &quot;9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/one-description.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;connect&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;book&quot;,
+          &quot;at&quot;: [
+            55,
+            62
+          ],
+          &quot;scale&quot;: 0.91,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;spider&quot;,
+          &quot;at&quot;: [
+            185,
+            62
+          ],
+          &quot;scale&quot;: 0.91,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;986856ecc7423132a5dcec5b8487d4e631bdd6f29fdad9a6c3a1e0d8eab4918e&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;mapped&quot;,

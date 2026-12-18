@@ -11,6 +11,7 @@
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can local practice help on the next visit without turning every guess into a rule?</h1>
 <p class="cc-lede">Changing position should preserve a hint. Removing its evidence should erase it.</p>
+<figure class="ag-illustration"><a href="../argiope/illustrations/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.svg"><img src="../argiope/illustrations/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.svg" alt="A memory and a rolling body exchange a signal." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Run python -m pandora chat. Enter tools and choose one item. Ask for tools again and look for the hint.</p><p>After we reversed the menu the hint followed the selected tool. After a restart a taught question led to the local phrase tool.</p>
 <div class="cc-note"><b>Control</b> A tie or a different set of choices removed the hint. A nearby question still missed. Removing the teaching restored the original miss.</div>
 <details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Local catalog, Practice memory, Needs.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
@@ -24,6 +25,12 @@
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
 <pre class="cc-pre">{
   &quot;genome&quot;: {
+    &quot;graphics&quot;: {
+      &quot;subject&quot;: &quot;book&quot;,
+      &quot;relation&quot;: &quot;exchange&quot;,
+      &quot;partner&quot;: &quot;sphere&quot;,
+      &quot;alt&quot;: &quot;A memory and a rolling body exchange a signal.&quot;
+    },
     &quot;title&quot;: &quot;Can Pandora remember a choice when the list moves?&quot;,
     &quot;question&quot;: &quot;Can local practice help on the next visit without turning every guess into a rule?&quot;,
     &quot;mechanism&quot;: &quot;Pandora counts choices by the identity of each tool in a set. For unanswered questions, an explicitly taught phrase can point to a local supplier. Pandora checks the supplier again before using it.&quot;,
@@ -92,13 +99,43 @@
   &quot;sha256&quot;: {
     &quot;log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md&quot;: &quot;33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867&quot;,
     &quot;pandora/growth.py&quot;: &quot;b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600&quot;,
-    &quot;pandora/test_growth.py&quot;: &quot;5a4c27a02bcd9e5e491f5fed4beceeeaab9f23c11983128e2d93e9f8fd8061be&quot;,
-    &quot;pandora/growth_cases.json&quot;: &quot;26a472bf0e72286cbac7b451cb3ad5f2258e28499257a3116b1e4f4b3ed1cc73&quot;,
+    &quot;pandora/test_growth.py&quot;: &quot;509315a26b94ced9864eb2d6ec7cd398fcddb36a06528285add19c29453987b9&quot;,
+    &quot;pandora/growth_cases.json&quot;: &quot;9a525cd3691f14dc8b5c2cde582782a13743fd1c11ff7942ce5da74f30ed7a39&quot;,
     &quot;pandora/GROWTH.md&quot;: &quot;57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f&quot;,
     &quot;docs/style/pyro.js&quot;: &quot;493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67&quot;,
     &quot;docs/recursive-hive/discover.js&quot;: &quot;0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691&quot;,
     &quot;docs/recursive-hive/core.js&quot;: &quot;554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9&quot;,
     &quot;docs/argiope/bench.js&quot;: &quot;a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8&quot;
+  },
+  &quot;illustration&quot;: {
+    &quot;path&quot;: &quot;argiope/illustrations/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.svg&quot;,
+    &quot;plan&quot;: {
+      &quot;relation&quot;: &quot;exchange&quot;,
+      &quot;pieces&quot;: [
+        {
+          &quot;form&quot;: &quot;book&quot;,
+          &quot;at&quot;: [
+            58,
+            60
+          ],
+          &quot;scale&quot;: 0.9,
+          &quot;angle&quot;: 0
+        },
+        {
+          &quot;form&quot;: &quot;sphere&quot;,
+          &quot;at&quot;: [
+            182,
+            60
+          ],
+          &quot;scale&quot;: 0.9,
+          &quot;angle&quot;: 0
+        }
+      ],
+      &quot;delay&quot;: false
+    },
+    &quot;layout&quot;: &quot;DaVinci&quot;,
+    &quot;pen&quot;: &quot;Escher&quot;,
+    &quot;sha256&quot;: &quot;6162e9cd042146f5e9f1296e5742a3605cfb4cea3f62171ac42c649a324e3181&quot;
   },
   &quot;insight&quot;: {
     &quot;status&quot;: &quot;unmapped&quot;,

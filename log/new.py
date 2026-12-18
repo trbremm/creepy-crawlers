@@ -43,6 +43,7 @@ def main():
     from pandora.ship import seed
     genome = seed(path, title)
     print(f"Experiment draft: {genome.name}", file=sys.stderr)
+    print("Fill graphics for DaVinci and Escher before shipping. See argiope/README.md.", file=sys.stderr)
     print("Librarian: find a baseline with python -m pandora librarian find WORDS. "
           "Name a comparison and a control before shipping.", file=sys.stderr)
     print(os.path.relpath(path, os.path.dirname(DIR)).replace(os.sep, '/'))
