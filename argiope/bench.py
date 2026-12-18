@@ -88,6 +88,7 @@ def payload(root, g):
             data["duet"]=dict(board=artist_pair.grow(artist_pair.write(11)),
                               saved=load(root/"escher/duet/11-contacts.json"),
                               art=load(root/"escher/duet/plate.json"))
+            data["butterfly"]=load(root/"escher/butterfly/plate.json")
             data["rank"]=load(root/"escher/time/11-rank.json")
             data["branches"] = [c["frame"] for c in load(root/"escher/wings/mixed.json")]
         else:
@@ -136,7 +137,7 @@ def draw(root, g, style):
             source += module(f"pandora/escher_{name}.mjs")+"\n"
         source += module(f"escher/{name}.js")
         if name=="wings":
-            source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/duet.js")+"\n})();\n"
+            source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/duet.js")+"\n"+module("escher/butterfly.js")+"\n})();\n"
             source += "(()=>{\n"+module("pandora/escher_time.mjs")+"\n"+module("escher/time.js")+"\n})();\n"
         inline = "<script>(()=>{\n"+source+"\n})();</script>"
     return page(g["title"], f"""<main class="cc-wide">

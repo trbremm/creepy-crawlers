@@ -8,7 +8,7 @@
   "title": "The surviving row",
   "question": "Can a single row of marks tell us which way a missing wing goes?",
   "mechanism": "DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.",
-  "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split. Below the wing, change the first stroke and follow the pen through time. In the crossing strands, switch between the smoothest route and timing.",
+  "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split. Below the wing, change the first stroke and follow the pen through time. In the crossing strands, switch between the smoothest route and timing. Try the three independent controls on Comet at the bottom.",
   "observe": "A symmetric row cannot settle the direction. Larger patterns may need several separate decisions.",
   "prediction": "Distant evidence should change the missing wing even when no ink survives inside the gap.",
   "control": "Hide the surviving pattern. Keep the intact wing, its length and its joints fixed.",
@@ -40,6 +40,12 @@
     "escher/time.js",
     "davinci/ink_graph.py",
     "escher/duet.js",
+    "davinci/wing_graph.py",
+    "escher/butterfly.js",
+    "escher/butterfly/plate.json",
+    "escher/butterfly/scores.json",
+    "pandora/wing_genome.py",
+    "log/2026-12-18/2130-butterfly-rendering-genome.md",
     "escher/duet/plate.json",
     "escher/duet/11-contacts.json",
     "escher/duet/duet.json",
@@ -70,6 +76,11 @@
     "Voice"
   ],
   "claims": [
+    [
+      "Comet rendering",
+      "40 anchors held fixed",
+      "Reducing fine bends moved 69 points. Material and texture only changed pressure. The starting nib pattern is supplied."
+    ],
     [
       "Two crossing strands",
       "62 of 62 timed routes",

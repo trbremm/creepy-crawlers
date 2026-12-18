@@ -107,6 +107,13 @@ A new six-question game asks which room to try again after a prediction fails. M
 and try the same change at the tip joint. A demonstration with supplied movement.</p>
 </article>
 
+<article class="day" id="d2026-12-18-butterfly">
+<h2>One wing, three controls</h2>
+<p>DaVinci traces a graph from Comet. Escher changes fine bends, average ink pressure or its texture.
+<a href="../argiope/play.escher-wings.html#butterfly">Compare the wings</a>.
+The left side stays fixed. Both begin with the same supplied pressure pattern.</p>
+</article>
+
 <article class="day" id="d2026-12-18-artist-pair">
 <h2>A strand through four crossings</h2>
 <p>DaVinci follows connected ink. Escher compares the times of two marks.

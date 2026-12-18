@@ -3112,7 +3112,7 @@
         "title": "The surviving row",
         "question": "Can a single row of marks tell us which way a missing wing goes?",
         "mechanism": "DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.",
-        "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split. Below the wing, change the first stroke and follow the pen through time. In the crossing strands, switch between the smoothest route and timing.",
+        "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split. Below the wing, change the first stroke and follow the pen through time. In the crossing strands, switch between the smoothest route and timing. Try the three independent controls on Comet at the bottom.",
         "observe": "A symmetric row cannot settle the direction. Larger patterns may need several separate decisions.",
         "prediction": "Distant evidence should change the missing wing even when no ink survives inside the gap.",
         "control": "Hide the surviving pattern. Keep the intact wing, its length and its joints fixed.",
@@ -3144,6 +3144,12 @@
           "escher/time.js",
           "davinci/ink_graph.py",
           "escher/duet.js",
+          "davinci/wing_graph.py",
+          "escher/butterfly.js",
+          "escher/butterfly/plate.json",
+          "escher/butterfly/scores.json",
+          "pandora/wing_genome.py",
+          "log/2026-12-18/2130-butterfly-rendering-genome.md",
           "escher/duet/plate.json",
           "escher/duet/11-contacts.json",
           "escher/duet/duet.json",
@@ -3177,6 +3183,11 @@
           "Voice"
         ],
         "claims": [
+          [
+            "Comet rendering",
+            "40 anchors held fixed",
+            "Reducing fine bends moved 69 points. Material and texture only changed pressure. The starting nib pattern is supplied."
+          ],
           [
             "Two crossing strands",
             "62 of 62 timed routes",
@@ -3261,6 +3272,12 @@
         "escher/time.js": "47af7b93511c60c00cfc0a58b213fcde7d2a25484e75f915094e9baba3a7ff25",
         "davinci/ink_graph.py": "596acb001d6b874d4fdec89dd3040af0ccaf97aa7a890f8130d35e954fcc8671",
         "escher/duet.js": "76d410c15cccb28866d9948c870373de707a73de50f88644940fd8d3b6aac018",
+        "davinci/wing_graph.py": "aabe154e9e864215ac7f65e497575c4335703c6e4ff7df298d1ba76fc6f50b59",
+        "escher/butterfly.js": "c8178fa63b5c34b3e64134e2185a60ac4bd8f35c4efe4fc3b748946165f4a28d",
+        "escher/butterfly/plate.json": "a52fa814dbda5c27685ca4081a0112860e39fafdbf194f6b6e233403c830cbe9",
+        "escher/butterfly/scores.json": "effd183951e685f92726f07847f30ea4b73cd6568e319a29143336cfd2a32e09",
+        "pandora/wing_genome.py": "66e3f7b9250bb890325a8e5154874db3b91e8c5df4109dfc8946bed60db52c30",
+        "log/2026-12-18/2130-butterfly-rendering-genome.md": "8fce4c11bb6145cab4ed48c6ce348a12464babc5c14b96be6f20aef6fa3c75a3",
         "escher/duet/plate.json": "68446e418c70793657f5594bbb513280e6d78a104d2e7458999dd7581c2dd59d",
         "escher/duet/11-contacts.json": "6ef40e759e35a5e63a99f7b99c8e6502982d977d42db2845aa540df331a3c936",
         "escher/duet/duet.json": "60ff9d2a39d829f5f49549f57a863297ee3fc50cc70a8ce477a6760352833234",
@@ -3270,7 +3287,7 @@
         "pandora/duet.py": "cc4c32ec1e064f90329ffc1870732d3128ca097d1653fdc4565068a45ca2d427",
         "pandora/duet_plate.py": "e1f2891a96472e89567bf9e8fc537bebe3d174d44f7f807acaa5d928e049e367",
         "pandora/duet_audit.py": "b3eaa96dc748155878a9a226029684529f0350689c5dc4a36d97324fa5cafffb",
-        "log/2026-12-18/2048-escher-davinci-graph-clocks.md": "79e039661e43d031e236b041ed13b54df9ae1ff4f4a29f127d399e31f62222b9",
+        "log/2026-12-18/2048-escher-davinci-graph-clocks.md": "233ada79b7b61108bc558c5962d1e76aca858ada418b6c931673f6bc855c56de",
         "pandora/escher_time.mjs": "51d310cc97e02dfcd919c363e5ba58e90eaef528ef4d369d749b3b118933bd5f",
         "pandora/escher_time.py": "bc5354a8aad33eb0664f3840bd5b10f92dbe8098da563a425b4279daffc36bc5",
         "pandora/escher_strobe.py": "9f74420bc30e8e01764e13d09a1fe8df453ace80b9e4383609fb109090242365",
@@ -25109,8 +25126,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "f3997da72ac1cbd807d404e0d5e69bb049988660f9446161aba2c6c7179fcb74",
-      "output_sha256": "1c1f4c7f7b8f1f59f3029f24d21109b1c5eee4ec2b4486a17e7d3910eb2dbc5f"
+      "instrument_sha256": "8c21df2df8e6f9b693fb4bb9b3296604f005dbbd0e5143cc2a4910719c9e38b0",
+      "output_sha256": "875b5c1b62a3105e20ad4a30d5836f5d88579b437882deb557a3aded1190c5cb"
     },
     {
       "id": "site-choosing",
@@ -26906,7 +26923,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "bfba1e8fa569bb0f70b97ba7598063bb9d495e30507d59ba8397cee76bb61964"
+      "output_sha256": "3c07144b9a780e2c0c491772952dba03d9ed0d39dc2dd363c12c2f54303537ad"
     },
     {
       "id": "site-material-local-arms",
