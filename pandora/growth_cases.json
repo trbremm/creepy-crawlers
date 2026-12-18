@@ -115,5 +115,14 @@
     "test": "test_contact_reader",
     "control": "test_rotated_contacts",
     "limit": "Two edits, synthetic symbols, inherited silent retention. Run pandora.test_contact_lab for live controls."
+  },
+  {
+    "goal": "Read the same three edits again without changing their traces",
+    "tried": "Let each probe weaken the contacts",
+    "scaffold": "Force a protected probe",
+    "replacement": "Use seam --reader reread --edits E1 W1 E0 to query a learned write gate twice.",
+    "test": "test_repeated_history",
+    "control": "test_probe_reversal",
+    "limit": "Three fixed output triples. The two probe settings and practice comparisons are supplied."
   }
 ]

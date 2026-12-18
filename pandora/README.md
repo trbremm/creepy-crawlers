@@ -780,3 +780,5 @@ writes physical commands or changes the CLI evidence.
 [Try mixed-length recall](../ouroboros/convergence/README.md) with `python -B -m pandora seam --reader strain --edits E1 W1 E0 --returns 3`.
 
 [Move a memory between two silent volumes](../ouroboros/contact-memory/README.md) and test which earlier touch follows the contacts.
+
+[Read the same three edits twice](../ouroboros/reread/README.md) with a learned probe setting.

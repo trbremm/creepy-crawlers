@@ -20,7 +20,7 @@ def edit_stream(start,edits):
 def arguments(sub):
     p=sub.add_parser("seam",help="Resume or challenge an offline return-memory pupil")
     p.add_argument("--seed",type=int,choices=(11,29,47,101,103,107),default=11)
-    p.add_argument("--reader",choices=("strain","switch","hybrid","long-switch","long-strain","memory","varied"),help="choose a saved pupil")
+    p.add_argument("--reader",choices=("strain","switch","hybrid","long-switch","long-strain","memory","varied","reread"),help="choose a saved pupil")
     p.add_argument("--gaps",type=int,nargs="+",help="idle ticks before each observation and each reply")
     p.add_argument("--donor",type=Path,help="contact-only diagnostic with a saved donor")
     p.add_argument("--bank",choices=("all","facts","side"))
@@ -67,7 +67,10 @@ def run(args):
     if args.audit:
         if args.state or args.gaps or args.hold or args.stream or args.out or args.wait or args.cut or args.returns!=2:
             raise ValueError("audit is a separate recorded comparison")
-        if args.reader in memory:
+        if args.reader=="reread":
+            report=json.loads((LAB.parent/"reread"/"gate.json").read_bytes())
+            print(json.dumps(report[str(args.seed)],indent=2))
+        elif args.reader in memory:
             from .contact_report import audit as inspect_contacts
             print(json.dumps(inspect_contacts(memory[args.reader]),indent=2))
         elif longer:
@@ -83,7 +86,9 @@ def run(args):
     if not 0<=args.returns<=1000 or not 0<=args.wait<=1000:
         raise ValueError("invalid number of ticks")
     path=args.state or LAB/f"state-{args.seed}.json"
-    if args.reader in memory:
+    if args.reader=="reread":
+        path=LAB.parent/"reread"/f"{args.seed}-learned.json"
+    elif args.reader in memory:
         path=LAB.parent/"contact-memory"/f"{args.seed}-{memory[args.reader]}-pupil.json"
     elif args.reader:
         arm=arms[family]
@@ -104,6 +109,8 @@ def run(args):
     if args.stream and not 0<=args.stream[0]<4:
         raise ValueError("initial pair must be from 0 to 3")
     stream=args.stream or []
+    if stream and state["gene"].get("parallel") and len(stream)!=4:
+        raise ValueError("this pupil expects exactly three edits")
     if stream and (isolated or state["gene"].get("mixed",{}).get("projection","legacy")!="legacy"):
         stream=[2*stream[0],*stream[1:]]
     episode=dict(reset=bool(stream),observations=stream,

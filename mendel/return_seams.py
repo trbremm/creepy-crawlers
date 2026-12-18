@@ -45,6 +45,13 @@ def memory(seed=11, arm="varied"):
                 resolution={"ternary":1,"coarse":15}.get(arm,127)))
 
 
+def reread(seed, bank="nine"):
+    """Three parallel motor triples share one non-writing probe."""
+    if bank not in ("grid", "nine"):
+        raise ValueError("unknown retention schedule")
+    return dict(memory(seed, "grid"), parallel=bank, ports=9, interval=192)
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
@@ -54,6 +61,8 @@ def grow(gene):
         clean = mixed(gene["seed"],**gene["mixed"])
     if "contact" in gene:
         clean = memory(gene["seed"],gene["contact"]["arm"])
+    if "parallel" in gene:
+        clean = reread(gene["seed"],gene["parallel"])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))
@@ -91,6 +100,9 @@ def grow(gene):
             rates=(.1,.5,.9)
             for j,(i,_) in enumerate(brain["face"]):
                 brain["rates"][i]=[rates[j//9],rates[(j//3)%3]]
+        if clean.get("parallel") == "nine":
+            for j,(i,_) in enumerate(brain["face"]):
+                brain["rates"][i][0]=(j//3+1)/10
         for e in edges:
             e[3]=e[2]  # both sides of the central plane
     motor = dict(material,substeps=2,ports=[])

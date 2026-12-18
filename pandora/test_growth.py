@@ -36,6 +36,16 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_repeated_history(self):
+        r=json.loads(self.cli("seam","--reader","reread","--audit"))
+        self.assertTrue(r["forward"]["protect"])
+        self.assertEqual(r["scores"]["protected"]["complete"],64)
+
+    def test_probe_reversal(self):
+        r=json.loads(self.cli("seam","--reader","reread","--audit"))
+        self.assertFalse(r["reverse"]["protect"])
+        self.assertEqual(r["scores"]["erode"]["intact"],0)
+
     def test_contact_reader(self):
         r=json.loads(self.cli("seam","--reader","memory","--audit"))
         self.assertEqual(r["directed"]["older"],2*r["strict"])

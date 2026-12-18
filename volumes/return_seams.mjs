@@ -77,13 +77,16 @@ export function develop(board,saved){
     if(!brain.precision)return undefined
     return {x:Array(81).fill(0),v:Array(81).fill(0),load:brain.edges.map(e=>e[3] ? .5 : 0)}
   }
-  let field=tissue(brain,saved?.field??neutral()), links=structuredClone(saved?.links??taps.map(()=>[]))
+  let field=tissue(brain,saved?.field??neutral()), links=structuredClone(saved?.links??range(gene.ports).map(()=>[]))
   const voice=tissue(motor)
   if(saved && JSON.stringify(saved.gene)!==JSON.stringify(gene))throw Error("wrong founder")
   if(links.length!==gene.ports || links.some(row=>!Array.isArray(row)||
     new Set(row.map(e=>e.source)).size!==row.length||row.some(({source,weight})=>
       !Number.isInteger(source)||source<0||source>=n||!Number.isFinite(weight))))throw Error("bad seam")
   let pending,stats
+  let protect=saved?.protect
+  if(protect!==undefined && (!gene.parallel || typeof protect!=="boolean"))
+    throw Error("bad read gate")
   if(saved?.practice){
     const {G,B,count}=saved.practice
     const matrix=(a,height)=>{
@@ -92,7 +95,7 @@ export function develop(board,saved){
       return a.map(row=>Float64Array.from(row))
     }
     if(!Number.isInteger(count)||count<1||count>=gene.interval)throw Error("bad practice count")
-    stats={G:matrix(G,n),B:matrix(B,taps.length),count}
+    stats={G:matrix(G,n),B:matrix(B,gene.ports),count}
   }
   function reset(){
     field=tissue(brain,neutral())
@@ -127,19 +130,22 @@ export function develop(board,saved){
     pending=undefined
     field.step({})
   }
-  function recall(cut=false,hold=false){
+  function recall(cut=false,hold=false,erode=false){
     if(brain.precision)interrupt()
-    field.step({},{split:gene.switch===true,request:true,hold})
+    field.step({},{split:gene.switch===true,request:true,hold:hold || (!!gene.parallel && protect===true && !erode)})
     const {x,v}=field.save()
     pending=x.concat(v)
     if(brain.precision)interrupt(false)
     const drive=links.map(row=>cut?0:row.reduce((s,e)=>s+pending[e.source]*e.weight,0))
-    const wave=voice.pulse(taps,drive,taps.map(i=>i+25))
+    // Independent motor triples read the same isolated response.
+    const wave=[]
+    for(let i=0;i<drive.length;i+=3)
+      wave.push(...voice.pulse(taps,drive.slice(i,i+3),taps.map(j=>j+25)))
     return wave.map(y=>Math.abs(y)<1e-9?null:+(y>0))
   }
   function feedback(label,control={}){
     if(!pending||label.length!==gene.ports||label.some(y=>y!==0&&y!==1))throw Error("bad feedback")
-    stats??={G:range(n).map(()=>zeros(n)),B:taps.map(()=>zeros(n)),count:0}
+    stats??={G:range(n).map(()=>zeros(n)),B:range(gene.ports).map(()=>zeros(n)),count:0}
     const {G,B}=stats
     for(let i=0;i<n;i++){
       for(let j=0;j<n;j++)G[i][j]+=pending[i]*pending[j]
@@ -161,6 +167,7 @@ export function develop(board,saved){
   }
   function save(){
     const state={gene,field:field.save(),links:structuredClone(links)}
+    if(protect!==undefined)state.protect=protect
     if(stats)state.practice={count:stats.count,G:stats.G.map(row=>Array.from(row)),
                             B:stats.B.map(row=>Array.from(row))}
     return state
@@ -178,5 +185,27 @@ export function develop(board,saved){
     }
     field=tissue(brain,s)
   }
-  return {reset,observe,wait,recall,feedback,save,interrupt}
+  // Practice only. Score the consequence on a later common probe.
+  // Never inspect the trace, restore contacts or keep a trial at exam.
+  function schoolGate(lessons){
+    if(!gene.parallel || stats || !lessons.length)throw Error("bad gate school")
+    const errors=[0,0]
+    protect=false
+    for(const {stream,label} of lessons){
+      if(label.length!==gene.ports || label.some(v=>v!==0 && v!==1))
+        throw Error("bad gate label")
+      for(const option of [0,1]){
+        reset()
+        stream.forEach(observe)
+        protect=!!option
+        recall()
+        const next=recall(false,true)
+        errors[option]+=next.filter((v,i)=>v!==label[i]).length
+      }
+    }
+    reset()
+    protect=errors[1]<errors[0]
+    return errors
+  }
+  return {reset,observe,wait,recall,feedback,save,interrupt,schoolGate}
 }
