@@ -2,6 +2,7 @@
 from html import escape as h
 import json
 from pathlib import Path
+from . import bench
 from string import Template
 from urllib.parse import quote
 
@@ -13,13 +14,17 @@ BRAIN_FILES["argiope/highlife-player.js"] = "erasure/player.js"
 SCRIPTS = {"highlife": ["argiope/highlife-brain.js","argiope/highlife-player.js","argiope/highlife.js"],
            "clock": ["argiope/clock.js"],
            "heading": ["frankenbolt/heading-data.js", "frankenbolt/heading-law.js", "argiope/heading.js"],
-           "record": []}
+           "record": ["style/pyro.js","recursive-hive/discover.js","recursive-hive/core.js","argiope/bench.js"]}
 
 
 def paths(g):
     key = g["id"]
     lab = f"argiope/{key}.html"
-    toy = LEGACY.get(key, f"argiope/play.{key}.html") if g["instrument"] != "record" else lab
+    if g["instrument"] == "site":
+        return g["initial"]["page"], lab
+    toy = LEGACY.get(key, f"argiope/play.{key}.html")
+    if g["instrument"] == "record":
+        toy = bench.LIVE.get(key, toy)
     return toy, lab
 
 
@@ -90,6 +95,8 @@ def report(g, style, all_genes, receipt):
     findings = f"""<h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody>{rows}</tbody></table><p>{h(g["limits"])}</p>"""
+    if g["instrument"] == "site":
+        findings = findings.replace("What happened", "What the instrument supplies").replace("<th>Result</th>", "<th>Setting or description</th>")
     anatomy = f"""<h2>{h(style["parts"])}</h2><p>{" · ".join(map(h,g["parts"]))}</p>
 {mechanism}<p>{related}</p>"""
     scripts = []
@@ -130,13 +137,16 @@ def library_body(genes, style, docs, directory, prefix="../"):
     studies = []
     for g in genes.values():
         toy, lab = paths(g)
-        art = (docs / "style/cards" / (ART[g["instrument"]]+".svg")).read_text(encoding="utf8")
         terms = " ".join([g["title"], g["question"], *g["parts"], g["status"]])
         studies.append(dict(id=g["id"], title=g["title"], question=g["question"],
-                            parts=g["parts"], status=g["status"], related=g["related"],
+                            parts=g["parts"], status=g["status"], related=g["related"], site=g["instrument"]=="site",
                             action=g["try"], control=g["control"], limits=g["limits"], finding=g["claims"][0],
                             lab=prefix+lab, toy=prefix+toy))
-        entries.append(f'''<a class="cc-card" href="{prefix}{toy}" data-study="{g['id']}" data-terms="{h(terms)}" data-parts="{len(g["parts"])}">
+        if g["instrument"] == "site":
+            continue  # Its original illustrated directory card owns this link.
+        art = (docs / "style/cards" / (ART[g["instrument"]]+".svg")).read_text(encoding="utf8")
+        destination = lab if g["instrument"]=="record" else toy
+        entries.append(f'''<a class="cc-card" href="{prefix}{destination}" data-study="{g['id']}" data-terms="{h(terms)}" data-parts="{len(g["parts"])}">
 {art}<b>{h(g["title"])}</b><span>{h(g["question"])}</span>
 <span>{" · ".join(map(h,g["parts"]))}</span><small>{h(g["status"].capitalize())}</small></a>''')
     # The guide is usable from file:// and only receives shipped public fields.

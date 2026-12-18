@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script></head>
 <body><article class="cc-read">
-<nav class="cc-row"><a href="../argiope/index.html">Experiment library</a></nav>
+<nav class="cc-row"><a href="../argiope/index.html">Experiment library</a> · <a href="../decide/index.html">Try it</a></nav>
 <p class="cc-kicker">Research record · comparison</p>
 <h1 class="cc-title">Can a trained comparison keep the bug resting until it recovers?</h1>
 <p class="cc-lede">Fatigue halfway between the two limits should mean different things before and after a rest begins.</p>
@@ -17,7 +17,7 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Held samples</td><td>76,800 of 76,800 matched</td><td>Both boards, half to triple density</td></tr><tr><td>Hand board</td><td>6.38 to 27.28 seconds exhausted</td><td>Cut the signal</td></tr><tr><td>Dial board</td><td>6.20 to 26.62 seconds exhausted</td><td>Same cut</td></tr></tbody></table><p>Eight fresh starts per board at each of four densities, including ticks after death. The reference levels, initial state and gain are supplied. Differences smaller than float32 precision can disappear.</p><h2>Parts and connections</h2><p>Fatigue · Mirrored comparator · Rest memory</p>
-<p>A frozen comparator receives fatigue and a reference in both orders. Their difference changes a stored level. The level moves the reference from 0.75 towards 0.15 as rest begins. Each comparison starts fresh. The stored level begins at zero.</p><p><a href="../argiope/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.html">A bright light and a full stomach</a> · <a href="../argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html">Which part made the decision?</a></p>
+<p>A frozen comparator receives fatigue and a reference in both orders. Their difference changes a stored level. The level moves the reference from 0.75 towards 0.15 as rest begins. Each comparison starts fresh. The stored level begins at zero.</p><p><a href="../fly/rhythm.html">A bright light and a full stomach</a> · <a href="../fly/rhythm.html">Which part made the decision?</a></p>
 <h2>Repeat the experiment</h2><p>Run python -m erasure.fatigue.confirm hand and repeat with dial. Run python -m unittest erasure.fatigue.test_default for the restart and boundary checks.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/log/2026-12-17/2258-erasure-fatigue-latch-without-hidden-reset.md">log/2026-12-17/2258-erasure-fatigue-latch-without-hidden-reset.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/decide/choose.py">decide/choose.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/erasure/fatigue/confirm.py">erasure/fatigue/confirm.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/erasure/fatigue/confirm-hand.json">erasure/fatigue/confirm-hand.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/erasure/fatigue/confirm-dial.json">erasure/fatigue/confirm-dial.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/erasure/fatigue/confirmed-isolated.json">erasure/fatigue/confirmed-isolated.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/erasure/fatigue/test_default.py">erasure/fatigue/test_default.py</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -75,7 +75,7 @@
       ]
     ]
   },
-  &quot;play&quot;: &quot;argiope/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.html&quot;,
+  &quot;play&quot;: &quot;decide/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.html&quot;,
   &quot;sha256&quot;: {
     &quot;log/2026-12-17/2258-erasure-fatigue-latch-without-hidden-reset.md&quot;: &quot;2ec7dc6784184f5e92b67acb945ce9955f11956d8f3b2e6470df22f7fb2f7379&quot;,
@@ -95,7 +95,8 @@
       &quot;Rest memory&quot;
     ],
     &quot;reader&quot;: &quot;unmapped&quot;
-  }
+  },
+  &quot;delivery&quot;: &quot;shared instrument&quot;
 }</pre></details>
 </article>
 </body></html>

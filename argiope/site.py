@@ -71,6 +71,7 @@ def directory(records, prefix="../"):
         if row.get('card'):
             art = f'<img src="{prefix}{escape(row["card"])}" alt="" loading="lazy">'
         count = len(record['initial'])
+        tag = f'data-study="{escape(record["study"])}" ' if "study" in record else ""
         cards.append(f'<a class="cc-card" href="{prefix}{url}" data-terms="{escape(terms)}" '
-                     f'data-parts="{count}">{art}<b>{title}</b><span>{escape(topic)}</span></a>')
+                     f'{tag}data-parts="{count}">{art}<b>{title}</b><span>{escape(topic)}</span></a>')
     return ''.join(cards)

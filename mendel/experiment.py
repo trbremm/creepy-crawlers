@@ -67,8 +67,16 @@ def validate(g, key, root=ROOT):
         require(isinstance(row, list) and len(row) == 3 and all(map(string, row)),
                 "expected [observation, result, scope]")
     instrument = g["instrument"]
-    require(string(instrument) and instrument in PORTS, "unknown instrument")
-    ports, values = PORTS[instrument], g["initial"]
+    if instrument == "site":
+        # A page binding may only name its registered, already reviewed instrument.
+        owner = load(root/"argiope/site.json")["instruments"].get(key)
+        require(string(owner) and g["initial"] == {"page": owner} and
+                f"experiments/site/{key}.json" in g["sources"], "invalid page binding")
+        ports = {"page": (owner,)}
+    else:
+        require(string(instrument) and instrument in PORTS, "unknown instrument")
+        ports = PORTS[instrument]
+    values = g["initial"]
     require(isinstance(values, dict) and set(values) == set(ports), "wrong initial controls")
     for name, options in ports.items():
         require(type(values[name]) is type(options[0]) and values[name] in options, f"invalid {name}")

@@ -1,0 +1,80 @@
+"""Reviewed bindings. The payload is data, never a program supplied by a study."""
+import json
+from html import escape
+from mendel.experiment import load, require
+
+# Reuse the complete running instrument instead of copying its controller.
+LIVE = {
+    "2026-12-17-2002-ship-the-whole-site-through-argiope-without": "volume/smooth.html",
+    "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade": "argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html",
+    "2026-12-17-2232-project-erasure-highlife-without-a-handwritten": "argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html",
+    "2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers": "fly/rhythm.html",
+    "2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset": "decide/index.html",
+    "2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live": "fly/rhythm.html",
+    "2026-12-17-2339-erasure-fly-steering-and-altitude-school": "fly/rhythm.html",
+    "2026-12-17-2340-erasure-second-pass-live-controls-audit": "fly/rhythm.html",
+    "2026-12-17-2345-when-does-the-address-disappear": "two-rings/index.html",
+    "one-description": "volume/checkerboard.html",
+}
+
+TOOLS = {
+    "2026-12-17-2222-escher-wording": "verb",
+    "2026-12-17-2250-pandora-storage-maintenance": "bytes",
+    "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from": "rest",
+    "2026-12-18-0006-replaying-a-trace-before-trusting-its-label": "pose",
+    "2026-12-18-0742-aurora": "trail",
+    "2026-12-18-0758-hive-school": "school",
+    "2026-12-18-0846-pandora-remembers-local-obstacles-and-replays": "order",
+    "genesis-address": "waves", "pandora-cognition": "recall",
+    "pandora-counterexamples": "repair", "reading-the-swap": "swap",
+    "thiago-pilot": "recent", "thiago-retention": "return",
+}
+
+INPUTS = dict(rest="erasure/rest/readout.json", trail="frankenbolt-aurora/fresh.json",
+              waves="genesis/lesson-address.json", recall="pandora/cognition-study.json",
+              repair="pandora/recovery-study.json", **{"return": "thiago/retention.json"})
+
+
+def payload(root, g):
+    kind = TOOLS.get(g["id"], "match")
+    data = {}
+    if kind in INPUTS:
+        path = INPUTS[kind]
+        require(path in g["sources"], f"{g['id']} needs cited data {path}")
+        src = load(root/path)
+        if kind == "rest":
+            data = {k: src[k] for k in ("on","off")}
+        if kind == "waves":
+            data = {str(r["seed"]):r["waves"] for r in src}
+        if kind == "trail":
+            data = [dict(seed=r["seed"], terrain=r["terrain"],
+                         arms={a:[v["places"],v["stalls"]] for a,v in r["results"].items()}) for r in src]
+        if kind in ("recall", "repair"):
+            data = {k:src["exam"][k]["truth"] for k in
+                    (("analogy","menu","phrase") if kind=="recall" else ("pair","triple","decoy","single"))}
+            require(all(len(t)==32 and all(type(b) is bool for b in t) for t in data.values()), "invalid recall table")
+        if kind == "return":
+            data = {name:{arm:src["scores"][name][arm]["afterReturnCorrect"]
+                          for arm in ("adaptive","erase","rotate","noRhythm")}
+                    for name in ("return","falseReturn")}
+    if kind == "match":
+        data = g["claims"]
+    return dict(kind=kind, data=data)
+
+
+def draw(root, g, style):
+    from .render import nav, page, SCRIPTS
+    spec = payload(root, g)
+    body = json.dumps(spec, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
+    return page(g["title"], f"""<main class="cc-wide">
+<p class="cc-kicker">Argiope · Experiment bench</p>
+<h1 class="cc-title">{escape(g["title"])}</h1>
+<p class="cc-lede">{escape(g["question"])}</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="trial" width="900" height="510" aria-label="Comparison of the selected inputs"></canvas>
+<p id="reading" class="cc-note" aria-live="polite"></p></div>
+<div class="cc-side"><p class="cc-kicker" id="mode"></p><p id="instruction"></p>
+<form id="settings"></form><button type="button" class="cc-btn" id="restore">Start over</button>
+{nav(g, style, False)}</div></div>
+<script id="trial-data" type="application/json">{body}</script></main>""",
+                SCRIPTS["record"], "trial")

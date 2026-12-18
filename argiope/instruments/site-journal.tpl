@@ -90,6 +90,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-argiope-retrofit">
+<h2>Which change made the difference?</h2>
+<p><a href="../argiope/play.pandora-counterexamples.html">Undo a change</a> and see whether the saved answer comes back. Then try two together. For a live comparison, <a href="../volume/smooth.html">turn up the gain</a> and count where the signal settles. Open <a href="../argiope/site-volume-smooth.html">the lab</a> to find the starting setting and repeat the test.</p>
+</article>
+
 <article class="day" id="d2026-12-18-argiope-home">
 <h2>Argiope opens the front door</h2>
 <p>Try searching for “directed readout” on the <a href="../">homepage</a>. Balance the springs and see what the newborn does. Pandora builds this library from the same experiment records as the labs. Choose Explore studies to compare controls, or <a href="../argiope/genesis-address.html">give the reader one more clue</a> and watch the disagreements change. The <a href="../#tour">guided tour</a> still starts with a pulse on a ring.</p>

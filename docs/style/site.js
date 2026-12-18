@@ -63,6 +63,10 @@
     nav.innerHTML = '<a class="cc-mark" href="' + root + '" title="Home">' + MARK + 'Creepy crawlers</a>' +
       '<span class="cc-crumb">' + crumb + '</span>' +
       '<span class="cc-links"><a href="' + root + 'method/">Method</a><a href="' + root + 'journal/">Journal</a></span>';
+    if (page && page.lab) {
+      var lab = el('a', {href: root + page.lab}, 'Lab');
+      nav.querySelector('.cc-links').prepend(lab);
+    }
     document.body.insertBefore(nav, document.body.firstChild);
   }
 

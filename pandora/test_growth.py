@@ -29,6 +29,23 @@ class Practice(unittest.TestCase):
         self.enterContext(patch.object(os, "environ", os.environ.copy()))
         self.enterContext(patch.dict(os.environ, PANDORA_NEEDS_DB=str(self.path), PANDORA_GROWTH="1"))
 
+    def smooth_study(self, path):
+        from mendel.experiment import load
+        from argiope.retrofit import adapt
+        key = "site-volume-smooth"
+        page = load(ROOT/f"experiments/site/{key}.json")
+        return adapt(ROOT, [dict(id=key, play=path, routes=page["routes"])])[key]
+
+    def test_ship_binding(self):
+        study = self.smooth_study("volume/smooth.html")
+        self.assertIn("gain", study["try"])
+        self.assertIn("gain =", study["claims"][0][1])
+        self.assertEqual(study["status"], "demonstration")
+
+    def test_ship_wrong_target(self):
+        with self.assertRaisesRegex(ValueError, "invalid page binding"):
+            self.smooth_study("volume/other.html")
+
     def cli(self, *args, lines=None):
         result = subprocess.run([sys.executable, "-B", "-S", "-m", "pandora", *args],
                               cwd=ROOT, env=os.environ, input=lines, encoding="utf8", capture_output=True,
