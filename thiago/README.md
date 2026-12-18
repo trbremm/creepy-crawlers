@@ -1,5 +1,7 @@
 # Project Thiago
 
+See [the private Windows observer](OBSERVER.md) for silent Codex turn learning.
+
 Thiago offers a research action or abstains. It cannot run commands, grant
 permission, change a conclusion or act for anyone. A suggestion carries no
 authority. The current instruction always wins.

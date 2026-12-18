@@ -15,6 +15,11 @@ Do not pass private material to Codex, Council threads, Oppenheimer memory,
 the website or any external service. Respect blind trials and disable switches.
 Record only the public method, synthetic results and remaining uncertainty.
 
+The [silent local observer](thiago/OBSERVER.md) is controlled by the owner.
+Never enable it, trust hooks, read or report its state on the owner's behalf.
+Use disposable synthetic profiles when testing. Its observations and guesses
+are private and have no authority over Codex or the creature.
+
 ## Grow Pandora through local work
 
 On each development task, read the [local practice guide](pandora/GROWTH.md).
