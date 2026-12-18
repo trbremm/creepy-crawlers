@@ -4,6 +4,31 @@
 the checkerboard and put one extra tick on the first link. The lab records
 the control. Follow the connection to the newborn and reverse a spring.
 
+The [homepage](../docs/index.html) and library use the same validated entries.
+Pandora fills the library slot in the homepage layout on each build. Capturing
+the page strips the generated list so withdrawn studies cannot linger there.
+The guided tour keeps links to the original five levels.
+
+## Explore studies
+
+Choose **Explore studies** and answer, skip or undo a question. The guide
+compares shipped records by part and evidence type. It orders questions
+by the largest group that could remain. The recursive hive checks the
+answers and selects a question that separates candidates. It stops asking
+when the records tie or the hive budget is exceeded. Text search still
+works without the hive. Answers stay in the tab and are never saved.
+
+Choose two studies to compare their controls and limits before revealing
+a result. The second list includes every shipped study. Explicit links
+and shared part names put possible comparisons first. This does not imply
+a shared mechanism.
+
+The lab shows Insight's dependency check or the missing steps. On the
+[Genesis reader](../docs/argiope/genesis-address.html), switch the mesh
+name on and off to compare conflicting pairs of observations. Pandora
+computes both readings during delivery from the cited records. No model
+or local workbench is needed on the hosted site.
+
 ## Write once
 
 1. Start a notebook entry with `python log/new.py "Your question"`. Keep

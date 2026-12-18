@@ -13,6 +13,7 @@
 <p class="cc-lede">The eight outer squares should be interchangeable. Trading one for the centre should sometimes change the answer.</p>
 <h2>Change one thing</h2><p>In the playground, trade a living neighbour for an empty one while leaving the centre alone. Now trade one for the centre.</p><p>The marked cell has a special role. The school found the other eight could trade places.</p>
 <div class="cc-note"><b>Control</b> Train the same reader on the same examples without adding any inferred labels.</div>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>playground/highlife/readout.py</code> → linear-reader</li><li><code>playground/highlife/train.py</code> → teacher-examples</li><li><code>playground/highlife/swaps.py</code> → sensor-swaps</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Exchanges accepted</td><td>28 of 36</td><td>All six splits</td></tr><tr><td>Direct training</td><td>835 misses</td><td>1,920 decisions across five fresh splits</td></tr><tr><td>With inferred examples</td><td>One miss</td><td>Same decisions</td></tr></tbody></table><p>Swaps supplied 638 of 640 withheld labels across the five fresh splits. The one remaining error was an empty patch. These are repeated decisions on one rule.</p><h2>Parts and connections</h2><p>Paired examples · Sensor swaps · Reader</p>
@@ -81,6 +82,25 @@
     &quot;playground/highlife/train.py&quot;: &quot;108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680&quot;,
     &quot;playground/highlife/training.json&quot;: &quot;965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416&quot;,
     &quot;playground/highlife/swap-evidence.json&quot;: &quot;faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7&quot;
+  },
+  &quot;insight&quot;: {
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;playground/highlife/readout.py&quot;,
+        &quot;output&quot;: &quot;linear-reader&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/train.py&quot;,
+        &quot;output&quot;: &quot;teacher-examples&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/swaps.py&quot;,
+        &quot;output&quot;: &quot;sensor-swaps&quot;
+      }
+    ],
+    &quot;missing&quot;: [],
+    &quot;reader&quot;: &quot;unmapped&quot;
   }
 }</pre></details>
 </article>

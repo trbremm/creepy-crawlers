@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@@AG:fields:title@@</title>
 <meta name="description" content="Little animals whose brains are built from small learned parts: neurons laid out in space, one shared local rule, each skill trained alone and joined at standard ports. Toys you can poke, the parts inside them, and the method.">
+<link rel="stylesheet" href="argiope/shared.css">
 <link rel="stylesheet" href="style/site.css">
 <style>
+.cc-landing .cc-crumb{display:none}
 .cc-why{max-width:1180px;margin:0 auto;padding:36px clamp(14px,3vw,28px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 28px}
 .cc-why div{border-top:2px solid color-mix(in srgb,var(--lv) 45%,transparent);padding-top:10px}
 .cc-why h3{font:700 19px/1.25 var(--serif);margin:0 0 4px}
@@ -15,11 +17,15 @@
 .cc-verse a:hover{color:var(--acc)}
 </style>
 </head>
-<body class="cc-landing">
+<body class="cc-landing" data-cc-more="off">
+<!-- ag:library -->
+<details id="guided" class="cc-archive">
+<summary>Guided tour of Creepy crawlers</summary>
+<div id="tour"></div>
 <header class="cc-hero">
   <div>
     <p class="cc-kicker">@@AG:fields:p@@</p>
-    <h1 class="cc-title">@@AG:fields:h1@@</h1>
+    <h2 class="cc-title">@@AG:fields:h1@@</h2>
     <ul class="cc-verse">
       <li class="lv-idea"><a href="idea/"><span>idea</span>A rule small enough to remember,</a></li>
       <li class="lv-volume"><a href="#volume"><span>volume</span>repeated over space, becomes a shape.</a></li>
@@ -67,10 +73,15 @@
 <!-- cc:cards archive --><!-- /cc:cards archive -->
 </details>
 
+</details>
 <footer class="cc-foot">
   <p>@@AG:fields:p-11@@ <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. The drawings follow the owner's pyrography board; the brains were schooled by Claude and Codex, one small skill at a time. Free software under the GPL.</p>
 </footer>
 <script src="style/pyro.js"></script>
+<script src="recursive-hive/discover.js"></script>
+<script src="recursive-hive/core.js"></script>
+<script src="argiope/library.js"></script>
+<script src="argiope/weaver.js"></script>
 <script src="style/hero.js"></script>
 <script src="style/site.js" defer></script>
 </body>

@@ -13,6 +13,7 @@
 <p class="cc-lede">A change to the starting conditions should reach the playground and its lab together.</p>
 <h2>Change one thing</h2><p>Open either study below. Change a single control, then visit its lab and find the comparison.</p><p>Compare the playground with the starting values inside the lab’s genome.</p>
 <div class="cc-note"><b>Control</b> Change one source after building. The site check should flag a stale delivery.</div>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>mendel/experiment.py</code> → validated-description</li><li><code>argiope/render.py</code> → experiment-views</li><li><code>mendel/page.py</code> → page-validation</li><li><code>argiope/site.py</code> → page-expression</li><li><code>pandora/ship.py</code> → delivery</li><li><code>argiope/test_ship.py</code> → delivery-check</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>First return on eight cells</td><td>8 ticks, then 9 with the delay</td><td>Two display widths</td></tr><tr><td>Heading on cloud 1</td><td>323.27° by number, below threshold when balanced</td><td>Two display widths</td></tr></tbody></table><p>The two instruments reuse existing calculations. Passing the website checks cannot establish whether a scientific claim is true.</p><h2>Parts and connections</h2><p>Experiment genome · Mendel · Pandora · Argiope</p>
@@ -69,9 +70,40 @@
   &quot;play&quot;: &quot;argiope/one-description.html&quot;,
   &quot;lab&quot;: &quot;argiope/one-description.html&quot;,
   &quot;sha256&quot;: {
-    &quot;argiope/browser_check.py&quot;: &quot;ee9181d58d5a3981d3a12080210ee076d1877710f59ebd17ca73ae45b9e0e849&quot;,
-    &quot;argiope/test_ship.py&quot;: &quot;4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8&quot;,
+    &quot;argiope/browser_check.py&quot;: &quot;f651643fe901b52caafceccad80f9e95c63bddb5c55bde209fe8bf9ad76f254c&quot;,
+    &quot;argiope/test_ship.py&quot;: &quot;01f108f5e42f94f4980484f7050e1fdb6f7a84d884c3a9da9fad263214b9f2f2&quot;,
     &quot;log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md&quot;: &quot;9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674&quot;
+  },
+  &quot;insight&quot;: {
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;mendel/experiment.py&quot;,
+        &quot;output&quot;: &quot;validated-description&quot;
+      },
+      {
+        &quot;source&quot;: &quot;argiope/render.py&quot;,
+        &quot;output&quot;: &quot;experiment-views&quot;
+      },
+      {
+        &quot;source&quot;: &quot;mendel/page.py&quot;,
+        &quot;output&quot;: &quot;page-validation&quot;
+      },
+      {
+        &quot;source&quot;: &quot;argiope/site.py&quot;,
+        &quot;output&quot;: &quot;page-expression&quot;
+      },
+      {
+        &quot;source&quot;: &quot;pandora/ship.py&quot;,
+        &quot;output&quot;: &quot;delivery&quot;
+      },
+      {
+        &quot;source&quot;: &quot;argiope/test_ship.py&quot;,
+        &quot;output&quot;: &quot;delivery-check&quot;
+      }
+    ],
+    &quot;missing&quot;: [],
+    &quot;reader&quot;: &quot;unmapped&quot;
   }
 }</pre></details>
 </article>

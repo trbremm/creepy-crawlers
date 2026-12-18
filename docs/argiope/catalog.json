@@ -62,9 +62,36 @@
       "lab": "argiope/2026-12-17-2002-ship-the-whole-site-through-argiope-without.html",
       "sha256": {
         "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md": "19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6",
-        "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
-        "argiope/browser_check.py": "ee9181d58d5a3981d3a12080210ee076d1877710f59ebd17ca73ae45b9e0e849",
-        "argiope/site.py": "56e59ab2a2da234b964aa96131ed7c05c53115104e329c9a84cc373621b65ef9"
+        "argiope/test_ship.py": "01f108f5e42f94f4980484f7050e1fdb6f7a84d884c3a9da9fad263214b9f2f2",
+        "argiope/browser_check.py": "f651643fe901b52caafceccad80f9e95c63bddb5c55bde209fe8bf9ad76f254c",
+        "argiope/site.py": "c30b662ba655398a6c6408d293d55adc350cba68ac47920f8288a798df7d661e"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "mendel/experiment.py",
+            "output": "validated-description"
+          },
+          {
+            "source": "mendel/page.py",
+            "output": "page-validation"
+          },
+          {
+            "source": "argiope/site.py",
+            "output": "page-expression"
+          },
+          {
+            "source": "argiope/render.py",
+            "output": "experiment-views"
+          },
+          {
+            "source": "pandora/ship.py",
+            "output": "delivery"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
       }
     },
     {
@@ -168,6 +195,37 @@
         "playground/highlife/readout.py": "3cccac35a0271cbfcc40ad9b04ea32f99241ffd39c4e48525b3605708a55cbd5",
         "docs/argiope/highlife-lab.js": "106751a5dc5eaa6a06db05ee8828c59e5832f5ce8466e7b8ff7f94d40a2f9abe",
         "docs/argiope/highlife.js": "bf804570b431ee273b8adbb986ec84a34af5ab8002b937103f9302786a51fe9b"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "playground/highlife/train.py",
+            "output": "bits"
+          },
+          {
+            "source": "playground/highlife/bench.cjs",
+            "output": "colony"
+          },
+          {
+            "source": "playground/highlife/brain.js",
+            "output": "history"
+          },
+          {
+            "source": "playground/highlife/readout.py",
+            "output": "linear-reader"
+          },
+          {
+            "source": "erasure/projection.py",
+            "output": "labels"
+          },
+          {
+            "source": "erasure/freeze.py",
+            "output": "player"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
       }
     },
     {
@@ -231,6 +289,25 @@
         "playground/highlife/train.py": "108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680",
         "playground/highlife/training.json": "965d97397e4f68cc14141fedea600e8a7581c8862f4e8f0d30708150d2933416",
         "playground/highlife/swap-evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "playground/highlife/readout.py",
+            "output": "linear-reader"
+          },
+          {
+            "source": "playground/highlife/train.py",
+            "output": "teacher-examples"
+          },
+          {
+            "source": "playground/highlife/swaps.py",
+            "output": "sensor-swaps"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
       }
     },
     {
@@ -282,6 +359,15 @@
         "escher/scene_inputs.json": "e9097f13a8bcd57fdada30e496977eae58b375cfeed99280d6896eab5f20e500",
         "pandora/test_escher_scenes.py": "bec01e2b65459d28f4253bc16a6a94fb945583665d25223a151e993531155d63",
         "pandora/escher_scenes.py": "825a58915bfeb785f6253de85e1f3f15b627a1e6968618bae75ccfa24ad56595"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Escher",
+          "Chatter"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -355,6 +441,37 @@
         "erasure/results.json": "d5dd15bd81038d504aaab06a49f42f28016e63a19d69636d688964fdccf5d626",
         "erasure/test_erasure.py": "5f67ddd89ce1352e2273b026302713853a5564cd16c224e8a1ed15651c84bd40",
         "erasure/evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "playground/highlife/train.py",
+            "output": "bits"
+          },
+          {
+            "source": "erasure/projection.py",
+            "output": "labels"
+          },
+          {
+            "source": "playground/highlife/bench.cjs",
+            "output": "colony"
+          },
+          {
+            "source": "playground/highlife/readout.py",
+            "output": "linear-reader"
+          },
+          {
+            "source": "playground/highlife/brain.js",
+            "output": "history"
+          },
+          {
+            "source": "erasure/freeze.py",
+            "output": "player"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
       }
     },
     {
@@ -414,6 +531,16 @@
         "docs/decide/brain.js": "e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67",
         "docs/fly/rhythm-world.js": "7834bc717014fc9180cc8d92d6e5d2043f18714ea7a4c6b737920b004520f450",
         "rationality/build_flight.py": "bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Meadow",
+          "Rhythm flight",
+          "Saved flight"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -480,6 +607,16 @@
         "erasure/fatigue/confirm-dial.json": "5ae35bcca9ab9cc75d59fdef7db0115b01fde255a018ab230dec1d4c91b809cc",
         "erasure/fatigue/confirmed-isolated.json": "42ccc947aa72ec210de4da021549811f8ec9dff777511f7fb87a3d756353c9da",
         "erasure/fatigue/test_default.py": "7c68a67832452c4d100444886ebe2c88a46a3e2ae0ef1c8ccf3992d3425cc3cb"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Fatigue",
+          "Mirrored comparator",
+          "Rest memory"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -553,6 +690,17 @@
         "fly/rhythm_handoff/pursuit/seed29.json": "e9d455c074fd3e1876d4b6426384674652208ceb92c4416581452da5a47906b2",
         "fly/rhythm_handoff/pursuit/seed47.json": "36266fb05bdeed8b426863c60c7c5ce052ba75d4c73d7156185bac9a4a659d8e",
         "fly/rhythm_handoff/pursuit/run.py": "befaed0dcbc591e673c8522227f720fdb44f992bd5ff388bac473b2f825af9d1"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Hunger",
+          "Rhythm evidence",
+          "Colony",
+          "Flight muscles"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -612,6 +760,16 @@
         "fly/rhythm_handoff/flight_school/steer.json": "9f055c80e95f6eb619400607f2834c37993a35a38aa614a211533f1b52f95007",
         "fly/rhythm_handoff/flight_school/vertical.json": "1cd979bcfeb8562e569d5939f2608be35ead9a98ca7cc40ea7cfdfede8f44355",
         "fly/rhythm_handoff/flight_school/verify.py": "7e630d0e6a2a63ca8599acc92dee4fbcfa06972078a6e19a8de7a22520a64824"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Pursuit",
+          "Motor colony",
+          "Drift memory"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -673,6 +831,16 @@
         "erasure/rest/hand.json": "eb33a0a9809e0b2dafb423ed220589dca7297e0360e3e5681669a8c17affbfc4",
         "erasure/rest/dial.json": "87a19abdb1a9225c6a23b278dc602f7a482c9e0e454f9d13ce78857fcf125b59",
         "decide/choose.py": "e839222e8dd9cea62833565e940dd6d2eb1692319d95edefa54f9062a42f43eb"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Fatigue",
+          "Comparator",
+          "Rest memory"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -730,6 +898,16 @@
         "erasure/second.json": "a9a3d1736d3f26927ce744830edad1646b5e7ef624fb2d9b5a3663d4efab6b7f",
         "erasure/export_rest.py": "37e056da948634dee1e8d7a03372f023bcbef743daacc170c71a52185a6585ee",
         "rationality/build_flight.py": "bc8f3948fdc93d4fe8732a83cc149130824fedc49640476610995bbc2466450b"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Meadow",
+          "Flight",
+          "Offline copy"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -800,6 +978,17 @@
         "oppenheimer/address_timeline.py": "d113080fa2f24d1d37a4db4a9cc62a134f632d3e7b7bea079c0d28d892ac39ea",
         "oppenheimer/highlife_address.py": "ebd4361a32974ef377826f4883c5ed36e127f201c965182f1692de59cccec842",
         "playground/highlife/compare-players.cjs": "c40ae1fca65aea9bfce03a3801535088ad4d83822d032d95186e6eff12eb70a6"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "HighLife",
+          "Turing",
+          "Chomsky",
+          "Oppenheimer"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -860,6 +1049,17 @@
         "frankenbolt-aurora/trials.json": "450750f094337b5ab3b2188310f8e099312c603a7b5e1bfea1bd460e94fae9d2",
         "frankenbolt-aurora/fresh.json": "1ea9d4835cc99e744d940ffa50ff7d1f76895975dffd751a19a83a3fbe29494b",
         "volumes/aurora.mjs": "eba1e080768a9eddc31f575ec28746be4f2d87a918f9827d561df239e8163070"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Aurora",
+          "Frankenbolt",
+          "Lumen",
+          "Dreamscape"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -919,6 +1119,16 @@
         "frankenbolt-aurora/SCHOOL.md": "61d0bc53261c824d7f5c14e347e5714cd8520ce7486552a88d31519db1a92da4",
         "frankenbolt-aurora/school.json": "02b0a856f6d247e1fdff406e2851687f1dcbca1fd8761a9ba9c4f0a3041a0f22",
         "frankenbolt-aurora/exposure.json": "894d2a42c0967da84168f92b27c36afb32d52d66c6867346aa3cf516a14e86e0"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Aurora",
+          "Recursive hive",
+          "Dreamscape"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -970,9 +1180,19 @@
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
         "pandora/growth.py": "b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600",
-        "pandora/test_growth.py": "a67b7444f9cea77672bc0a7f703b5486165d4102ec6f22802c48392c19e87e09",
-        "pandora/growth_cases.json": "7297758fc90c6e57d42ee91bbbe9e29be505f667b80f311c38221e12b9dd4b86",
+        "pandora/test_growth.py": "bf8639e2c8019dca76d4feacc7c3f16b74b704f630a3bc808ce399fe3b1c5c9f",
+        "pandora/growth_cases.json": "0cb386d437d95b2aee6649a0bf4145fa1f087ebc252b99df6ad2ad2930b11c9c",
         "pandora/GROWTH.md": "57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Local catalog",
+          "Practice memory",
+          "Needs"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -1055,6 +1275,149 @@
         "docs/frankenbolt/heading-data.js": "b17f58e67387287f66a52548db0596d615c588762ccfa5afe614045413dea5d0",
         "docs/frankenbolt/heading-law.js": "ed303404121cb60966cf0ed3d05961b9641706e0cd87e14a3acd16cf557bd788",
         "docs/argiope/heading.js": "c5ccea3bf25a650c589e1f1a2f41613deea74e244c3dba339a30ef4b5d66b142"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "mendel/heading.py",
+            "output": "cloud"
+          },
+          {
+            "source": "pandora/primitive_search.py",
+            "output": "pair"
+          },
+          {
+            "source": "pandora/primitive_search.py",
+            "output": "scaled"
+          },
+          {
+            "source": "insight/transfer.py",
+            "output": "axes"
+          },
+          {
+            "source": "insight/transfer.py",
+            "output": "trace"
+          },
+          {
+            "source": "insight/transfer.py",
+            "output": "heading"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "genesis-address",
+        "phase": "ship",
+        "title": "Can the next reader use a distinct signal?",
+        "question": "Does a distinct wave guarantee a unique single address?",
+        "mechanism": "Mendel supplies noun contacts on the Voice mesh. Pandora compares complete waves and the sites a single-address reader could use.",
+        "parts": [
+          "Contact genome",
+          "Voice tissue",
+          "Address comparison"
+        ],
+        "try": "Compare the lexical mesh and ordinary mesh at tick five. Repeat at tick four.",
+        "observe": "Count distinct waves and unique single positive addresses on the readout plane.",
+        "prediction": "At tick five the ordinary mesh will distinguish all members with a single active site each.",
+        "control": "Hold input addresses and readout time fixed while exchanging the two meshes. Compare a stable remapping with a test-only swap separately.",
+        "procedure": "Run python -B -m pandora.lesson_address with Node permission support and compare the parsed output to genesis/lesson-address.json for seeds 101, 103 and 107.",
+        "limits": "Isolated impulses from rest. Complete waves and a supplied single-address readout measure different abilities. Generalization remains open.",
+        "status": "comparison",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "aaab01443ec8b857215faf3a39245f13e4596a70",
+        "sources": [
+          "log/2026-12-18/0904-address.md",
+          "pandora/lesson_address.py",
+          "genesis/lesson-address.json",
+          "mendel/genesis.py",
+          "volumes/voice.mjs"
+        ],
+        "related": [],
+        "claims": [
+          [
+            "Tick five, 24 distinct waves in each mesh",
+            "0 versus 24 usable single addresses",
+            "Lexical versus ordinary on the three recorded seeds"
+          ]
+        ]
+      },
+      "play": "argiope/genesis-address.html",
+      "lab": "argiope/genesis-address.html",
+      "sha256": {
+        "log/2026-12-18/0904-address.md": "b369e3964480119f542c832ba552b0490143e4e07258a1fb7c16ac00b6aa26e0",
+        "pandora/lesson_address.py": "a9785c945ae00c63f5532a5fc2fec3e770e2fb965b3c9066290a118e2d0990c4",
+        "genesis/lesson-address.json": "343eb4ca3e588910ecc89d7253bec4ef0f48bbe5618f052374ebf56d10353757",
+        "mendel/genesis.py": "20515b1b444c4afd5ab1cb572eb1c2f82ca201eb6f5e44800bc4c0f01239db2e",
+        "volumes/voice.mjs": "5a71283f5d1ba036a96922ea4ad8d71213194889790d492d28557bcfcb476138"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "mendel/voice.py",
+            "output": "voice-genome"
+          },
+          {
+            "source": "mendel/cajal.py",
+            "output": "mesh-check"
+          },
+          {
+            "source": "mendel/genesis.py",
+            "output": "noun-mesh"
+          },
+          {
+            "source": "volumes/voice.mjs",
+            "output": "pulse"
+          },
+          {
+            "source": "volumes/genesis.mjs",
+            "output": "family-reader"
+          },
+          {
+            "source": "volumes/lesson_growth.mjs",
+            "output": "learner"
+          },
+          {
+            "source": "pandora/lesson_growth.mjs",
+            "output": "arm-results"
+          },
+          {
+            "source": "pandora/lesson_growth.py",
+            "output": "trial-runner"
+          },
+          {
+            "source": "pandora/lesson_address.py",
+            "output": "address-report"
+          }
+        ],
+        "missing": [],
+        "reader": "separated",
+        "comparison": [
+          {
+            "fields": [
+              "tick",
+              "distinct"
+            ],
+            "pairs": 21,
+            "conflicts": 9
+          },
+          {
+            "fields": [
+              "tick",
+              "distinct",
+              "name"
+            ],
+            "pairs": 12,
+            "conflicts": 0
+          }
+        ],
+        "target": "uniqueSingle"
       }
     },
     {
@@ -1106,9 +1469,40 @@
       "play": "argiope/one-description.html",
       "lab": "argiope/one-description.html",
       "sha256": {
-        "argiope/browser_check.py": "ee9181d58d5a3981d3a12080210ee076d1877710f59ebd17ca73ae45b9e0e849",
-        "argiope/test_ship.py": "4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8",
+        "argiope/browser_check.py": "f651643fe901b52caafceccad80f9e95c63bddb5c55bde209fe8bf9ad76f254c",
+        "argiope/test_ship.py": "01f108f5e42f94f4980484f7050e1fdb6f7a84d884c3a9da9fad263214b9f2f2",
         "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md": "9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "mendel/experiment.py",
+            "output": "validated-description"
+          },
+          {
+            "source": "argiope/render.py",
+            "output": "experiment-views"
+          },
+          {
+            "source": "mendel/page.py",
+            "output": "page-validation"
+          },
+          {
+            "source": "argiope/site.py",
+            "output": "page-expression"
+          },
+          {
+            "source": "pandora/ship.py",
+            "output": "delivery"
+          },
+          {
+            "source": "argiope/test_ship.py",
+            "output": "delivery-check"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
       }
     },
     {
@@ -1166,6 +1560,16 @@
         "pandora/cognition.py": "2784c672732b3ea5e5a7a3512bf5e972a240345a104474ee5ac58bb7477ea62e",
         "pandora/self_study.py": "5fb3b1b6883e4371864ced317c0f271afa8d6996aa171df13583a600f17993ec",
         "pandora/cognition-study.json": "b686e9d7154b2e774a5212f8cd41b00351bd3e1cf6ce6aa41b5c75c34e949280"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Pandora",
+          "Recursive hive",
+          "Recall"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -1225,6 +1629,16 @@
         "pandora/recovery.py": "b07511514ca2e212209f49499a3d171076376f8ee21b3fd961fa1c3fb5cf9ff2",
         "pandora/recovery_lab.py": "fdb6e05e37023984a01b855797503a03c90cd1087b1df7fda92be2729721571e",
         "pandora/recovery-study.json": "c8d53e38a0630751985bcb87ede491c5cde9085bfc9f4528f26d00edc467032b"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Pandora",
+          "Alternate route",
+          "Combination test"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -1282,6 +1696,37 @@
         "pandora/gauss_calibration.py": "dc72b97def6dae20353344409e0022d51c71a22a5eff998eaefb0b6377e3a766",
         "pandora/turing_school.py": "7fcee869f9eeb7a5a020bc0775e14558a744e908cee9684112c59cc8857bc69c",
         "log/2026-12-17/2157-swap-witness.md": "d8cc5d49bbc2896cecadc4175a612fdf274e6669428db8e8dbf09f44135edf2f"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "playground/highlife/readout.py",
+            "output": "linear-reader"
+          },
+          {
+            "source": "playground/highlife/train.py",
+            "output": "teacher-examples"
+          },
+          {
+            "source": "playground/highlife/swaps.py",
+            "output": "sensor-swaps"
+          },
+          {
+            "source": "playground/highlife/test_witness.py",
+            "output": "hidden-exception"
+          },
+          {
+            "source": "pandora/gauss_calibration.py",
+            "output": "instrument-calibration"
+          },
+          {
+            "source": "pandora/turing_school.py",
+            "output": "machine-probe"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
       }
     },
     {
@@ -1356,6 +1801,33 @@
         "autobrain/dna/parity.py": "36d6953c950a61049594d4cdf0eeb8e9d5008dd91e03acfa444ba0d407611c3f",
         "autobrain/out/parity.json": "2539fe41dcd7d8dc7bc1046692f1bc7e23bf6326ac67c8c3a1d6586675beb25a",
         "docs/argiope/clock.js": "f2dfc97f76dc27f86409fe8d76e64985da25ef81466388ab4243cc335c1b58af"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "volumes/genome.py",
+            "output": "grid"
+          },
+          {
+            "source": "volumes/genome.py",
+            "output": "ring"
+          },
+          {
+            "source": "autobrain/dna/parity.py",
+            "output": "circuit"
+          },
+          {
+            "source": "volumes/engine.py",
+            "output": "hits"
+          },
+          {
+            "source": "autobrain/dna/parity.py",
+            "output": "gaps"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
       }
     },
     {
@@ -1406,6 +1878,16 @@
         "thiago/bench.py": "41faef48bddf660199b11056c304709aceaa80b0d5b408320951c7f03e39a863",
         "thiago/synthetic.json": "5744e70fb0be1579746a6e069ae7af979cfb65ae97c1a077a250e32ee48cf012",
         "log/2026-12-18/0913-thiago-pilot.md": "34170545c080a62972224ff635761373189167c292984803af08dc62c8c0cabb"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Thiago",
+          "Context counter",
+          "Recent majority"
+        ],
+        "reader": "unmapped"
       }
     },
     {
@@ -1467,6 +1949,16 @@
         "thiago/retention.py": "7a8d8578e773a274022af0d9f5b03ff5120c99be32eacb4fc78e85ee0c1e0c6a",
         "thiago/menus.json": "1e3166676f9dfe13a8d5895e16853e5306a407e5c274fc81b390262d64ad13f3",
         "thiago/retention.json": "1ee888adda1a5b2ca9b409c1add1c6294887b2ea331d5e9b6114262380503160"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Thiago",
+          "Pandora",
+          "Dormant address"
+        ],
+        "reader": "unmapped"
       }
     }
   ],
@@ -5322,8 +5814,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "fdf15d673ad01ffa28fd7e4f95c5ce295c3dde1b39ff20145d8b909ceec73039",
-      "output_sha256": "f5d31948dfe8bbb4dc94e2d3de33545df475654e16b6ec58e7bf397d8bd11e8a"
+      "instrument_sha256": "9a20ec8901fb36f64861c4775f434566b14b3b5ee20065838e6f73a2cb597d04",
+      "output_sha256": "c8ffb296ddc4970127e9d18c9c3f5a859cb705caf3fda6986650d8f3c5f204dc"
     },
     {
       "id": "site-choosing",
@@ -7002,23 +7494,31 @@
           "path": "",
           "rank": "sub",
           "parent": "journal/",
-          "title": "Creepy crawlers: small rules, living shapes"
+          "title": "Argiope · Creepy crawlers"
         }
       ],
       "initial": {},
       "scripts": [
         "style/pyro.js",
+        "recursive-hive/discover.js",
+        "recursive-hive/core.js",
+        "argiope/library.js",
+        "argiope/weaver.js",
         "style/hero.js",
         "style/site.js"
       ],
       "sha256": {
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "style/hero.js": "b6b5f864da41a6e6d869441ba215a039fe9703d48eaf29053886d105be0f779f",
+        "recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "argiope/library.js": "adf88a547e93a88c748f4b78cfb689b73caa0b896da8a7bc30d4c6fbc462724c",
+        "argiope/weaver.js": "5277493c043dd7282e6caf81987ef25e554ba1be78f3138a73c8b5eaa4702f07",
+        "style/hero.js": "a60ba9692f8d5ac05094075d91bd97407a207a8c3f5cd9a788ff67ab2895ae27",
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
-      "genome_sha256": "c5eaa1f298d339c87b9e7bf95647340b634bdb93ac29da25b707d875f03fcf9a",
-      "instrument_sha256": "7c6cf4c8adbf4dfd260c00f29df2461bf0975673150a334412315c88f82fdc14",
-      "output_sha256": "972a0796f453166a7d48d2538a63ae03545b2b0e39d4f0c35c67069054310c9b"
+      "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
+      "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
+      "output_sha256": "22970689088292a08593f63a1fa1c7b1be14807fa3fafbd28cb5aa784e863176"
     },
     {
       "id": "site-material-local-arms",

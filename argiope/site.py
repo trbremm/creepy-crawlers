@@ -57,7 +57,7 @@ def collection(root, digest):
                 pages=[rows[path] for path in order]), files, records
 
 
-def directory(records):
+def directory(records, prefix="../"):
     cards = []
     for record in records:
         row = record['routes'][0]
@@ -69,8 +69,8 @@ def directory(records):
         title = escape(row['title'])
         art = ''
         if row.get('card'):
-            art = f'<img src="../{escape(row["card"])}" alt="" loading="lazy">'
+            art = f'<img src="{prefix}{escape(row["card"])}" alt="" loading="lazy">'
         count = len(record['initial'])
-        cards.append(f'<a class="cc-card" href="../{url}" data-terms="{escape(terms)}" '
+        cards.append(f'<a class="cc-card" href="{prefix}{url}" data-terms="{escape(terms)}" '
                      f'data-parts="{count}">{art}<b>{title}</b><span>{escape(topic)}</span></a>')
     return ''.join(cards)

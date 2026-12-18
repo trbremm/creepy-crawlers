@@ -13,6 +13,7 @@
 <p class="cc-lede">The same instruments should open at the same settings after a rebuild.</p>
 <h2>Change one thing</h2><p>Search the library for When a line remembers. Move Feedback gain to its lowest setting.</p><p>Watch the colored lines close in as the feedback weakens.</p>
 <div class="cc-note"><b>Control</b> Change the feedback gain in one genome and check that only its instrument receives that value.</div>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>mendel/experiment.py</code> → validated-description</li><li><code>mendel/page.py</code> → page-validation</li><li><code>argiope/site.py</code> → page-expression</li><li><code>argiope/render.py</code> → experiment-views</li><li><code>pandora/ship.py</code> → delivery</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Before the journal update</td><td>175 pages matched their originals</td><td>Compared after normalizing line endings</td></tr><tr><td>Feedback gain</td><td>Changing the gain redrew the fan of readings</td><td>When a line remembers</td></tr></tbody></table><p>The build checks every registered route. We tried a sample of the running toys. The old experiments keep their original code and evidence.</p><h2>Parts and connections</h2><p>Page genome · Instrument · Library · Registry</p>
@@ -70,9 +71,36 @@
   &quot;lab&quot;: &quot;argiope/2026-12-17-2002-ship-the-whole-site-through-argiope-without.html&quot;,
   &quot;sha256&quot;: {
     &quot;log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md&quot;: &quot;19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6&quot;,
-    &quot;argiope/test_ship.py&quot;: &quot;4c02291f7e72b24e6fa21c672138fe98329a2dc5ee1315da901288f9c14d53f8&quot;,
-    &quot;argiope/browser_check.py&quot;: &quot;ee9181d58d5a3981d3a12080210ee076d1877710f59ebd17ca73ae45b9e0e849&quot;,
-    &quot;argiope/site.py&quot;: &quot;56e59ab2a2da234b964aa96131ed7c05c53115104e329c9a84cc373621b65ef9&quot;
+    &quot;argiope/test_ship.py&quot;: &quot;01f108f5e42f94f4980484f7050e1fdb6f7a84d884c3a9da9fad263214b9f2f2&quot;,
+    &quot;argiope/browser_check.py&quot;: &quot;f651643fe901b52caafceccad80f9e95c63bddb5c55bde209fe8bf9ad76f254c&quot;,
+    &quot;argiope/site.py&quot;: &quot;c30b662ba655398a6c6408d293d55adc350cba68ac47920f8288a798df7d661e&quot;
+  },
+  &quot;insight&quot;: {
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;mendel/experiment.py&quot;,
+        &quot;output&quot;: &quot;validated-description&quot;
+      },
+      {
+        &quot;source&quot;: &quot;mendel/page.py&quot;,
+        &quot;output&quot;: &quot;page-validation&quot;
+      },
+      {
+        &quot;source&quot;: &quot;argiope/site.py&quot;,
+        &quot;output&quot;: &quot;page-expression&quot;
+      },
+      {
+        &quot;source&quot;: &quot;argiope/render.py&quot;,
+        &quot;output&quot;: &quot;experiment-views&quot;
+      },
+      {
+        &quot;source&quot;: &quot;pandora/ship.py&quot;,
+        &quot;output&quot;: &quot;delivery&quot;
+      }
+    ],
+    &quot;missing&quot;: [],
+    &quot;reader&quot;: &quot;unmapped&quot;
   }
 }</pre></details>
 </article>

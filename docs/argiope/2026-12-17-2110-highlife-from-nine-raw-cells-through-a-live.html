@@ -13,6 +13,7 @@
 <p class="cc-lede">Six neighbours should bring the empty centre to life. Five should leave it empty.</p>
 <h2>Change one thing</h2><p>Press Step, then Reset. Tap a living cell to remove it and step again. For two copies, choose the replicator and step twelve times. Use arrow keys on the board to move the ring and Space to flip a cell.</p><p>Watch a ring of six wake the empty centre. Then try the replicator and see one shape become two.</p>
 <div class="cc-note"><b>Control</b> Run the lab with the links between groups cut. The same reader now sees different pulses.</div>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>playground/highlife/train.py</code> → bits</li><li><code>playground/highlife/bench.cjs</code> → colony</li><li><code>playground/highlife/brain.js</code> → history</li><li><code>playground/highlife/readout.py</code> → linear-reader</li><li><code>erasure/projection.py</code> → labels</li><li><code>erasure/freeze.py</code> → player</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Three fully labelled colonies</td><td>512 of 512 each</td><td>All local arrangements</td></tr><tr><td>Playground brain</td><td>512 of 512</td><td>Selected after fitting</td></tr><tr><td>Between groups cut</td><td>342 of 512</td><td>Same playground reader</td></tr><tr><td>Board with feedback</td><td>200 exact generations</td><td>One 16 by 16 starting board</td></tr><tr><td>Fresh process</td><td>Identical replay</td><td>Same start</td></tr></tbody></table><p>Training happens offline. The board keeps its cells between turns. Each brain starts fresh for each decision.</p><h2>Do the groups need each other?</h2>
@@ -126,6 +127,37 @@
     &quot;playground/highlife/readout.py&quot;: &quot;3cccac35a0271cbfcc40ad9b04ea32f99241ffd39c4e48525b3605708a55cbd5&quot;,
     &quot;docs/argiope/highlife-lab.js&quot;: &quot;106751a5dc5eaa6a06db05ee8828c59e5832f5ce8466e7b8ff7f94d40a2f9abe&quot;,
     &quot;docs/argiope/highlife.js&quot;: &quot;bf804570b431ee273b8adbb986ec84a34af5ab8002b937103f9302786a51fe9b&quot;
+  },
+  &quot;insight&quot;: {
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;playground/highlife/train.py&quot;,
+        &quot;output&quot;: &quot;bits&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/bench.cjs&quot;,
+        &quot;output&quot;: &quot;colony&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/brain.js&quot;,
+        &quot;output&quot;: &quot;history&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/readout.py&quot;,
+        &quot;output&quot;: &quot;linear-reader&quot;
+      },
+      {
+        &quot;source&quot;: &quot;erasure/projection.py&quot;,
+        &quot;output&quot;: &quot;labels&quot;
+      },
+      {
+        &quot;source&quot;: &quot;erasure/freeze.py&quot;,
+        &quot;output&quot;: &quot;player&quot;
+      }
+    ],
+    &quot;missing&quot;: [],
+    &quot;reader&quot;: &quot;unmapped&quot;
   }
 }</pre></details>
 </article>

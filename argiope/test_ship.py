@@ -61,7 +61,8 @@ class Delivery(unittest.TestCase):
         config["order"] = ["", "volume/smooth.html", *[row["path"] for row in config["native"]]]
         (self.root/"argiope/site.json").write_text(json.dumps(config))
         sources = {"docs/pages.json","docs/frankenbolt/heading-data.js","docs/frankenbolt/heading-law.js"}
-        sources.update(["docs/style/hero.js","docs/style/site.js","docs/style/pyro.js",
+        sources.update(["docs/recursive-hive/discover.js", "docs/recursive-hive/core.js",
+                        "docs/style/hero.js","docs/style/site.js","docs/style/pyro.js",
                         "docs/style/pin.js","docs/volume/smooth-program.js"])
         for key in config["instruments"]:
             sources.update([f"experiments/site/{key}.json",f"argiope/instruments/{key}.tpl"])
@@ -141,6 +142,10 @@ class Delivery(unittest.TestCase):
         page = (self.root/"docs/volume/checkerboard.html").read_text(encoding="utf8")
         self.assertIn('value="12"',page)
         self.assertNotIn("<script>bad()",page)
+        for path in ("index.html", "argiope/index.html"):
+            library = (self.root/"docs"/path).read_text(encoding="utf8")
+            self.assertNotIn("<script>bad()", library)
+            self.assertIn(r"\u003cscript>bad()", library)
         self.assertIn("&lt;script&gt;",page)
 
     def test_draft_does_not_publish(self):
@@ -162,6 +167,25 @@ class Delivery(unittest.TestCase):
         report = new["argiope/slow-link.html"]
         self.assertLess(report.index("Parts and connections"), report.index("What happened"))
 
+    def test_home_tracks_library_after_capture(self):
+        from argiope.capture import capture
+        self.g.update(id="extra-clock", title="Temporary clock")
+        extra = self.genome.parent/"extra-clock.json"
+        extra.write_text(json.dumps(self.g))
+        files = deliver(self.root)
+        home = files["index.html"]
+        self.assertIn("Temporary clock", home)
+        self.assertIn('href="volume/smooth.html" data-terms=', home)
+        self.assertNotIn('href="../', home)
+        genome = load(self.root/"experiments/site/site-index.json")
+        capture("site-index", home, genome["routes"], self.root)
+        self.assertEqual(deliver(self.root)["index.html"], home)
+        self.g["phase"] = "draft"
+        extra.write_text(json.dumps(self.g))
+        updated = deliver(self.root)
+        for path in ("index.html", "argiope/index.html"):
+            self.assertNotIn("Temporary clock", updated[path])
+
     def test_second_expression(self):
         self.g.update(id="other-clock",title="Another clock")
         (self.genome.parent/"other-clock.json").write_text(json.dumps(self.g))
@@ -169,3 +193,4 @@ class Delivery(unittest.TestCase):
         self.assertIn("argiope/play.other-clock.html",out)
         self.assertIn("argiope/other-clock.html",out)
         self.assertIn("Another clock",out["argiope/index.html"])
+        self.assertIn('href="argiope/play.other-clock.html" data-study="other-clock"', out["index.html"])

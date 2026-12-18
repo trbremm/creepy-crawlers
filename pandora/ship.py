@@ -45,6 +45,8 @@ def deliver(root=ROOT):
     for g in genes.values():
         require(set(g["related"]) <= genes.keys(), f"{g['id']}: dangling or draft relation")
     from argiope.site import collection, directory
+    from argiope.inspector import inspect_studies
+    reviews = inspect_studies(root, genes)
     from docs.tools.site import built_landing, built_pages_js
     reg, files, records = collection(root, digest)
     pages = {p["path"]: p for p in reg["pages"]}
@@ -58,6 +60,12 @@ def deliver(root=ROOT):
     add("argiope/", style["title"], rank="card", level="method",
         card="style/cards/argiope.svg", blurb=style["intro"])
     files["argiope/index.html"] = render.library(genes, style, docs, directory(records))
+    # Both addresses use the same validated studies. Pages mounts the root
+    # under the repository name, so keep every URL relative to its document.
+    marker = "<!-- ag:library -->"
+    require(files["index.html"].count(marker) == 1, "missing or duplicate home library slot")
+    home = render.library_body(genes, style, docs, directory(records, prefix=""), prefix="")
+    files["index.html"] = files["index.html"].replace(marker, marker + home + "<!-- /ag:library -->")
     catalogue = []
     for key, g in genes.items():
         toy, lab = render.paths(g)
@@ -73,6 +81,8 @@ def deliver(root=ROOT):
             if script in render.BRAIN_FILES:
                 files[script] = (root/source).read_text(encoding="utf8")
         receipt = dict(genome=g, play=toy, lab=lab, sha256={s:digest(root/s) for s in deps})
+        if key in reviews:
+            receipt['insight'] = reviews[key]
         catalogue.append(receipt)
         if toy != lab:
             if key in render.LEGACY:

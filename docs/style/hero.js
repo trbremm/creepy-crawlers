@@ -95,6 +95,21 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
     var v = es[0].isIntersecting; if (v && !visible && !still) { visible = true; requestAnimationFrame(tick); } visible = v;
   }).observe(cv);
+  var guide = document.getElementById('guided');
+  if (guide) {
+    function reveal() {
+      var target = document.getElementById(location.hash.slice(1));
+      if (!target || !guide.contains(target)) return;
+      guide.open = true;
+      if (target.tagName === 'DETAILS') target.open = true;
+      target.scrollIntoView();
+    }
+    guide.addEventListener('toggle', function () {
+      if (guide.open) { size(); draw(performance.now()); }
+    });
+    window.addEventListener('hashchange', reveal);
+    reveal();
+  }
   size();
   if (still) draw(0); else requestAnimationFrame(tick);
 })();
