@@ -106,5 +106,14 @@
     "test": "test_mixed_reader",
     "control": "test_frozen_reader",
     "limit": "Recorded trials on two-bit objects. Run pandora.test_convergence for live checks."
+  },
+  {
+    "goal": "Recall an earlier operation after all waves have been erased",
+    "tried": "Keep the last observation",
+    "scaffold": "Let a request select an address",
+    "replacement": "Use seam --reader memory --audit or graft a donor with --bank side.",
+    "test": "test_contact_reader",
+    "control": "test_rotated_contacts",
+    "limit": "Two edits, synthetic symbols, inherited silent retention. Run pandora.test_contact_lab for live controls."
   }
 ]

@@ -10,6 +10,11 @@ export function tissue(g,saved){
       throw Error('bad voice checkpoint');
   if(g.strain && s.load.some((v,i)=>v!==0 && (v!==1 || !g.edges[i][3])))
     throw Error('bad strain seam');
+  if(g.precision && s.load.some((v,i)=>g.edges[i][3] ?
+    v>1 || Math.abs((2*v-1)*g.precision-Math.round((2*v-1)*g.precision))>1e-8 : v!==0))
+    throw Error('bad paired contact')
+  if(!g.precision && g.contact && s.load.some((v,i)=>v!==0 && (![.5,1].includes(v) || !g.edges[i][3])))
+    throw Error('bad contact state');
   function channel(fields,count){
     if(fields===undefined)return null;
     if(!Array.isArray(fields)||fields.length!==count||!Number.isInteger(fields[0])||
@@ -38,6 +43,10 @@ export function tissue(g,saved){
             s.load[k]=+(Math.abs(d)>=threshold);
           }
           strength=(1+s.load[k])/2;
+        }
+        if(g.contact && middle){
+          if(!cut.hold)s.load[k]=g.contact(d,s.load[k],!!cut.request,k);
+          strength=s.load[k];
         }
         const pull=strength*(axial?g.axial:g.lateral)*d/(1+g.fatigue*s.load[k]);
         f[a]+=pull;

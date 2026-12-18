@@ -37,6 +37,14 @@ def mixed(seed=11, receptor="strain", projection="bits"):
     return dict(base, interval=960, mixed=dict(receptor=receptor,projection=projection))
 
 
+def memory(seed=11, arm="varied"):
+    """Conductance levels count the central neutral value."""
+    if arm not in ("varied","uniform","ternary","grid","coarse"):
+        raise ValueError("invalid contact bank")
+    return dict(write(seed),steps=1,contact=dict(arm=arm,probe=1,
+                resolution={"ternary":1,"coarse":15}.get(arm,127)))
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
@@ -44,6 +52,8 @@ def grow(gene):
         clean = strain(gene["seed"],gene["strain"]["request"] == .06)
     if "mixed" in gene:
         clean = mixed(gene["seed"],**gene["mixed"])
+    if "contact" in gene:
+        clean = memory(gene["seed"],gene["contact"]["arm"])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))
@@ -71,5 +81,17 @@ def grow(gene):
     if spec.get("projection")=="spread":
         rng=random.Random(clean["seed"]+4000)
         brain["spread"]=[[i,rng.choice([-1,1])] for i in rng.sample(range(size),size)]
+    if "contact" in clean:
+        rng=random.Random(clean["seed"]+4000)
+        brain["face"]=[[i,rng.choice([-1,1])] for i in rng.sample(range(27),27)]
+        brain["rates"]=[[.5,.5] if clean["contact"]["arm"]=="uniform" else
+                        [rng.uniform(.04,.94),rng.uniform(.08,.98)] for _ in range(27)]
+        brain["precision"]=clean["contact"]["resolution"]
+        if clean["contact"]["arm"] in ("grid","coarse"):
+            rates=(.1,.5,.9)
+            for j,(i,_) in enumerate(brain["face"]):
+                brain["rates"][i]=[rates[j//9],rates[(j//3)%3]]
+        for e in edges:
+            e[3]=e[2]  # both sides of the central plane
     motor = dict(material,substeps=2,ports=[])
     return dict(gene=clean,brain=brain,motor=motor)

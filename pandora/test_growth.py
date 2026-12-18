@@ -36,6 +36,15 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_contact_reader(self):
+        r=json.loads(self.cli("seam","--reader","memory","--audit"))
+        self.assertEqual(r["directed"]["older"],2*r["strict"])
+        self.assertGreater(r["strict"],0)
+
+    def test_rotated_contacts(self):
+        r=json.loads(self.cli("seam","--reader","memory","--audit"))
+        self.assertLess(r["rotate"],r["live"])
+
     def test_mixed_reader(self):
         for report in json.loads(self.cli("seam","--reader","strain","--audit")):
             self.assertGreater(report["two"]+report["three"],report["insensitive"])

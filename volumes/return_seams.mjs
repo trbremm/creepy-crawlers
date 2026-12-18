@@ -56,10 +56,28 @@ function settle(G,b,old,rent,mode){
 }
 
 export function develop(board,saved){
-  const {gene,brain,motor}=board
+  const {gene,motor}=board
+  const brain={...board.brain}
+  if(brain.precision){
+    // Local leaky traces. Opposing extensions leave the pair sum fixed.
+    brain.contact=(d,old,request,k)=>{
+      if(!request && d===0)return old
+      const [write,read]=brain.rates[brain.edges[k][0]%27]
+      const q=brain.precision
+      // Recover integer levels before updating. Complementary contacts
+      // must round half-levels in opposite directions, even at read=.5.
+      const level=Math.round((2*old-1)*q)
+      const next=request?read*level:write*level+(1-write)*q*d*Math.sqrt(27)
+      return (1+Math.sign(next)*Math.round(Math.min(q,Math.abs(next)))/q)/2
+    }
+  }
   const n=2*brain.shape.reduce((a,b)=>a*b)
   const taps=[0,12,24]
-  let field=tissue(brain,saved?.field), links=structuredClone(saved?.links??taps.map(()=>[]))
+  function neutral(){
+    if(!brain.precision)return undefined
+    return {x:Array(81).fill(0),v:Array(81).fill(0),load:brain.edges.map(e=>e[3] ? .5 : 0)}
+  }
+  let field=tissue(brain,saved?.field??neutral()), links=structuredClone(saved?.links??taps.map(()=>[]))
   const voice=tissue(motor)
   if(saved && JSON.stringify(saved.gene)!==JSON.stringify(gene))throw Error("wrong founder")
   if(links.length!==gene.ports || links.some(row=>!Array.isArray(row)||
@@ -77,12 +95,20 @@ export function develop(board,saved){
     stats={G:matrix(G,n),B:matrix(B,taps.length),count}
   }
   function reset(){
-    field=tissue(brain)
+    field=tissue(brain,neutral())
     pending=undefined
   }
   function observe(symbol){
     if(!Number.isInteger(symbol)||symbol<0||symbol>7)throw Error("bad sensory symbol")
     pending=undefined
+    if(brain.precision){
+      const s=field.save()
+      brain.face.forEach(([i,sign],j)=>{s.x[27+i]=sign*((symbol>>(j%3))&1?1:-1)/Math.sqrt(27)})
+      field=tissue(brain,s)
+      field.step({})
+      interrupt(false)
+      return
+    }
     if(brain.spread){
       const state=field.save()
       brain.spread.forEach(([i,sign],j)=>{state.v[i]+=sign*((symbol>>(j%3))&1?1:-1)/9})
@@ -102,9 +128,11 @@ export function develop(board,saved){
     field.step({})
   }
   function recall(cut=false,hold=false){
+    if(brain.precision)interrupt()
     field.step({},{split:gene.switch===true,request:true,hold})
     const {x,v}=field.save()
     pending=x.concat(v)
+    if(brain.precision)interrupt(false)
     const drive=links.map(row=>cut?0:row.reduce((s,e)=>s+pending[e.source]*e.weight,0))
     const wave=voice.pulse(taps,drive,taps.map(i=>i+25))
     return wave.map(y=>Math.abs(y)<1e-9?null:+(y>0))
@@ -137,5 +165,18 @@ export function develop(board,saved){
                             B:stats.B.map(row=>Array.from(row))}
     return state
   }
-  return {reset,observe,wait,recall,feedback,save}
+  // Examiner intervention. Keep contact state, replace waves by one
+  // identical displacement across every candidate spring.
+  function interrupt(probe=true){
+    if(!brain.contact)throw Error('missing contact plane')
+    const s=field.save()
+    s.x.fill(0)
+    s.v.fill(0)
+    if(probe){
+      if(brain.precision)s.x.fill(gene.contact.probe,27,54)
+      else for(const [a,, ,middle] of brain.edges)if(middle)s.x[a]=gene.contact.probe
+    }
+    field=tissue(brain,s)
+  }
+  return {reset,observe,wait,recall,feedback,save,interrupt}
 }

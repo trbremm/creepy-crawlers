@@ -20,7 +20,10 @@ def edit_stream(start,edits):
 def arguments(sub):
     p=sub.add_parser("seam",help="Resume or challenge an offline return-memory pupil")
     p.add_argument("--seed",type=int,choices=(11,29,47,101,103,107),default=11)
-    p.add_argument("--reader",choices=("strain","switch","hybrid","long-switch","long-strain"),help="mixed-length pupil")
+    p.add_argument("--reader",choices=("strain","switch","hybrid","long-switch","long-strain","memory","varied"),help="choose a saved pupil")
+    p.add_argument("--gaps",type=int,nargs="+",help="idle ticks before each observation and each reply")
+    p.add_argument("--donor",type=Path,help="contact-only diagnostic with a saved donor")
+    p.add_argument("--bank",choices=("all","facts","side"))
     p.add_argument("--hold",action="store_true",help="freeze temporary contacts during recall")
     p.add_argument("--edits",choices=("E0","E1","W0","W1"),nargs="+",help="new episode of east or west writes")
     p.add_argument("--initial",choices=("00","01","10","11"))
@@ -58,10 +61,16 @@ def run(args):
     arms={"strain":"quiet","switch":"switch","hybrid":"quiet_hybrid"}
     family=(args.reader or "").removeprefix("long-")
     longer=bool(args.reader and args.reader.startswith("long-"))
+    memory={"memory":"grid","varied":"varied"}
+    if bool(args.donor)!=bool(args.bank) or (args.donor and (not args.state or args.stream)):
+        raise ValueError("use --donor and --bank with a saved host and no new stream")
     if args.audit:
-        if args.state or args.hold or args.stream or args.out or args.wait or args.cut or args.returns!=2:
+        if args.state or args.gaps or args.hold or args.stream or args.out or args.wait or args.cut or args.returns!=2:
             raise ValueError("audit is a separate recorded comparison")
-        if longer:
+        if args.reader in memory:
+            from .contact_report import audit as inspect_contacts
+            print(json.dumps(inspect_contacts(memory[args.reader]),indent=2))
+        elif longer:
             from .convergence_report import long_audit
             print(json.dumps(long_audit(args.seed,arms[family]),indent=2))
         elif args.reader:
@@ -74,7 +83,9 @@ def run(args):
     if not 0<=args.returns<=1000 or not 0<=args.wait<=1000:
         raise ValueError("invalid number of ticks")
     path=args.state or LAB/f"state-{args.seed}.json"
-    if args.reader:
+    if args.reader in memory:
+        path=LAB.parent/"contact-memory"/f"{args.seed}-{memory[args.reader]}-pupil.json"
+    elif args.reader:
         arm=arms[family]
         path=LAB.parent/"convergence"/"paid"/f"{args.seed}-{arm}-wave.json"
         if longer:
@@ -82,15 +93,25 @@ def run(args):
             if not args.stream:
                 raise ValueError("start the long pupil with --edits or --stream")
     state=json.loads(path.read_bytes())
-    if args.hold and not state["gene"].get("strain"):
+    isolated="contact" in state["gene"]
+    if args.donor:
+        if not isolated:
+            raise ValueError("a contact-only checkpoint is required")
+        from .contact_lab import transplant
+        state=transplant(state,json.loads(args.donor.read_bytes()),args.bank)
+    if args.hold and not (isolated or state["gene"].get("strain")):
         raise ValueError("this pupil has no strain contacts")
     if args.stream and not 0<=args.stream[0]<4:
         raise ValueError("initial pair must be from 0 to 3")
     stream=args.stream or []
-    if stream and state["gene"].get("mixed",{}).get("projection","legacy")!="legacy":
+    if stream and (isolated or state["gene"].get("mixed",{}).get("projection","legacy")!="legacy"):
         stream=[2*stream[0],*stream[1:]]
     episode=dict(reset=bool(stream),observations=stream,
                  count=args.returns,delay=args.wait,hold=args.hold)
+    if args.gaps:
+        if len(args.gaps)!=len(stream)+args.returns or not all(0<=g<=1000 for g in args.gaps):
+            raise ValueError("one gap from 0 to 1000 per observation and reply")
+        episode["gaps"]=args.gaps
     result=session(state["gene"],[episode],state,cut=args.cut)
     if args.out:
         with args.out.open("x",encoding="utf8") as f:
