@@ -57,6 +57,15 @@ function train(twin){
 if(process.argv[2]==='train'){
   for(const {lines} of dialogs(false))lines.forEach(s=>sense(s))
   console.log(JSON.stringify({saved:bits.map(train),addresses:[...vocabulary]}))
+}else if(process.argv[2]==='stream'){
+  const b=organ(mesh,planes,saved[0])
+  const examples=words.filter(r=>families.indexOf(r.parent)%2===0).map(r=>{
+    const lines=bits.map(c=>line(r.word,c,r.exam))
+    const signals=lines.map(s=>digest(b,[s]))
+    const folded=digest(b,lines)
+    return {exam:r.exam,lines,signals,folded}
+  })
+  console.log(JSON.stringify(examples))
 }else{
   const result={}
   for(const arm of ['intact','cross','swap','cut','blank']){
