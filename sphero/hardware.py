@@ -246,6 +246,8 @@ def run_body(body, args, trace, step, *, observe_sample=None, report=None, finis
         alerts = Queue()
         power = inspect_power(toy)
         emit(trace, dict(event="power", **power))
+        if getattr(args,'relink',False) and power.get('error') in ('TimeoutError','BleakError','OSError'):
+            raise TimeoutError("Power query lost its link")
         if step is not None:
             if not power["allowed"]:
                 raise RuntimeError(f"Motion blocked. Battery {power['state']}, charger {power['charger']}. Check power off the cradle.")
@@ -283,6 +285,8 @@ def run_body(body, args, trace, step, *, observe_sample=None, report=None, finis
                     received, raw = take(packets, .1 if clock else max(0, timeout))
                 except TimeoutError:
                     if clock:
+                        if getattr(args,'relink',False) and time.monotonic()-stale_at>3:
+                            raise TimeoutError("Sensor stream stalled")
                         continue
                     if previous is None or stale_at <= deadline:
                         raise

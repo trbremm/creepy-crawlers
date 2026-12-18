@@ -48,6 +48,22 @@ the requested direction reinforces memory of the measured displacement.
 The locator trail remains an estimate. The three-contact Chorus 1
 genome remains available as `bolt-chorus` for the original study.
 
+Compass now grows an Escher sheet and pen motors. Accumulated acceleration,
+spin, memory activity, commanded heading and sensed impulse feed its
+contacts. Yin has front and rear RGB lamps and an 8 by 8 line between
+the heading and impulse tips. Yang has a main RGB lamp and rear blue
+lamp. The colours and line are expressive signals. They are neither
+calibrated gauges nor evidence of communication. In each trace,
+`mind.ink` is requested and `mind.lamp.applied` is the latest complete
+device acknowledgment. A partial write can change the LEDs before
+acknowledgment. Stop requests a blank display.
+
+If a Bluetooth request times out or telemetry stalls, the dashboard
+rescans for the same address and model. The same worker keeps the
+learned contacts. On reconnection the locator starts over and an
+unfinished roll is discarded. Stop cancels further retries. Refresh
+the page after a server restart to get the current control token.
+
 Use `python -B -m pandora.compass` for the two-dimensional Compass trials.
 Use `python -B -m pandora.chronos_confluence --slot-fixture` only for the historical synthetic
 [paired study](../log/2026-12-18/2147-chronos-confluence.md).

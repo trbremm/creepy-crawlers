@@ -69,6 +69,9 @@ def scan():
             for key,cls in [('yin',BOLT),('yang',Sprk2)]}
 
 
+_scan_lock=Lock()
+
+
 class Session:
     def __init__(self,gland=False,chorus=False):
         self.gland=gland or chorus
@@ -130,6 +133,20 @@ class Session:
             self.status='Preparing'
             Thread(target=self.work,args=(action,),daemon=True).start()
 
+    def reconnect(self,old):
+        with self.lock:
+            if not self.stop.is_set():
+                self.status='Reconnecting'
+        with _scan_lock:
+            if self.stop.is_set():
+                return old
+            found=scan()
+        for devices in found.values():
+            for new in devices:
+                if new.address==old.address and type(new) is type(old):
+                    return new
+        raise TimeoutError('Waiting for original ball')
+
     def work(self,action):
         status='Complete'
         try:
@@ -139,7 +156,7 @@ class Session:
                     toy=self.devices[action]
                 try:
                     result=trial.run_selected(toy,self.stop,self.add,lambda:self.level,
-                                              gland=self.gland,chorus=self.chorus)
+                                              gland=self.gland,chorus=self.chorus,relink=self.reconnect)
                 except TimeoutError as exc:
                     if self.stop.is_set():
                         status='Stop unconfirmed / Bluetooth timeout'
@@ -176,7 +193,8 @@ class Twins:
 
     def discover(self):
         try:
-            found=scan()
+            with _scan_lock:
+                found=scan()
             with self.lock:
                 for key,s in self.balls.items():
                     with s.lock:

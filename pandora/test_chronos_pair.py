@@ -27,6 +27,48 @@ def pair():
 
 
 class Both(unittest.TestCase):
+    def test_reconnect_same_device_and_stop(self):
+        s=c.Session(chorus=True)
+        old=pair()['yin'][0]
+        fresh=pair()['yin'][0]
+        wrong=pair()['yang'][0]
+        s.devices={'one':old}
+        s.busy=True
+        seen=[]
+        def drop(link,args,trace,step,**kwargs):
+            with link as toy:
+                seen.append(toy)
+                if len(seen)==1:
+                    raise TimeoutError('lost command')
+                s.start('stop')
+        with TemporaryDirectory() as d,patch.dict(os.environ,LOCALAPPDATA=d),patch.object(
+                c,'scan',return_value={'yin':[wrong,fresh]}),patch.object(
+                c.trial.hardware,'connected',lambda f:f.open()),patch.object(
+                c.trial.hardware,'run_body',side_effect=drop),patch.object(
+                c.trial,'controller',return_value=old.open()):
+            s.work('one')
+            self.assertEqual(seen,[old.toy,fresh.toy])
+            self.assertEqual(s.status,'Stopped')
+            self.assertIs(s.reconnect(old),old)
+
+    def test_light_packets(self):
+        from sphero.compass_light import write,strokes
+        from unittest.mock import Mock
+        frame=dict(rgb=[255,100,180,4,0,254],line=[0,7,5,2],color=[255,0,7])
+        self.assertEqual(list(strokes([6,4,3,3],[1,2,3])),
+                         [(45,[*p,1,2,3]) for p in [(6,4),(5,4),(4,3),(3,3)]])
+        self.assertEqual(list(strokes([4,4,4,4],[1,2,3])),[(45,[4,4,1,2,3])])
+        for panel in (True,False):
+            toy=Mock(spec=['_execute']+(['draw_compressed_frame_player_line'] if panel else []))
+            with patch('spherov2.commands.io.IO._encode' if panel else
+                       'spherov2.commands.sphero.Sphero._encode') as packet:
+                result=write(toy,frame)
+                self.assertEqual([x.args[1] for x in packet.call_args_list],
+                                 [28,47,61] if panel else [32,33])
+                self.assertEqual(packet.call_args.args[-1],[0,7,5,2,255,0,7] if panel else [254])
+                self.assertEqual(toy._execute.return_value.check_error.call_count,3 if panel else 2)
+                self.assertEqual('line' in result,panel)
+
     def test_select_independently(self):
         hub=c.Twins(gland=True)
         hub.start('yang:brain=chorus')

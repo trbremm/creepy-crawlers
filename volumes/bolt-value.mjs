@@ -1,6 +1,7 @@
 import {develop,school} from './value.mjs';
 import {integrator} from './chronos-integrator.mjs';
 import {motion} from './chorus-motion.mjs';
+import {ink} from './compass-ink.mjs';
 
 // A narrow trial of the same memory and inquiry port. A speed observation
 // cannot substitute for motor current or prove where the ball went.
@@ -19,8 +20,17 @@ export function create(board,experience,saved,cut={}){
   const impulse=board.integration&&integrator(board.integration,saved?.impulse,cut);
   if(board.ears&&saved&&!saved.ears)throw Error('Missing Chorus state');
   const ears=board.ears&&motion(board.ears,board.leaf,saved?.ears,cut);
+  const paint=board.ink&&ink(board.ink,cut);
   const local=structuredClone(saved?.local??{last:null,quiet:0,onset:null,peak:0});
   function step(sample){
+    if(sample.reconnected){
+      // The locator restarts at zero. Never reward a cross-link displacement.
+      local.onset=null;
+      local.quiet=0;
+      local.peak=0;
+      ears?.discard();
+      organ.discard();
+    }
     const t=sample.t,speed=Math.hypot(...sample.velocity);
     if(!Number.isFinite(t+speed)||t<0||local.last!==null&&
        (t<=local.last||(g.gap!==null&&t-local.last>g.gap)))throw Error('Missing or stale BOLT telemetry');
@@ -57,6 +67,7 @@ export function create(board,experience,saved,cut={}){
     const moving=local.onset!==null&&t-local.onset<g.width;
     return {speed:moving?g.speed:0,heading:ears?.heading()??0,
       mind:{action,answer,peak:local.peak,left:memory.left,last:memory.last,age:memory.age,
+            ...(paint?{ink:paint(ears.heading(),moving,feedback,heard.trace,memory)}:{}),
             ...(feedback?{impulse:feedback}:{}),...(heard?{chorus:heard.trace}:{})}};
   }
   return {step,save:()=>({local:structuredClone(local),organ:organ.save(),

@@ -66,3 +66,25 @@ class Compass(unittest.TestCase):
             return [r['heading'] for r in result['steps'] if r['mind']['action']=='ask']
         self.assertNotEqual(moves(whole),moves(self.replay(rows,read=True)))
         self.assertTrue(any(math.cos(h)<-.7 for h in moves(whole)))
+
+    def test_ink_and_relink(self):
+        rows=[old.sample(i) for i in range(50)]
+        for r in rows[9:20]:
+            r['gyroscope']['z']=160
+            r['accelerometer']['x']=.3
+        rows[8]['reconnected']=True
+        for r in rows[8:]:
+            r['t']+=7
+        before=self.replay(rows[:8])['state']
+        after=self.replay(rows[8:9],before)['state']
+        self.assertTrue(before['organ']['pending'])
+        self.assertFalse(after['organ']['pending'])
+        self.assertIsNone(after['ears']['pending'])
+        self.assertEqual(before['ears']['cells'],after['ears']['cells'])
+        a,b=self.replay(rows),self.replay(rows,dark=True)
+        self.assertEqual(a['state'],b['state'])
+        ink=[s['mind']['ink'] for s in a['steps']]
+        for key in ('rgb','line','color'):
+            self.assertGreater(len({tuple(i[key]) for i in ink}),3)
+            self.assertTrue(all(0<=v<=(7 if key=='line' else 255) for i in ink for v in i[key]))
+        self.assertTrue(all(not any(s['mind']['ink']['rgb']) for s in b['steps']))

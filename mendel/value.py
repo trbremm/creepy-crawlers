@@ -5,8 +5,10 @@ from . import inquiry
 
 def write(body="fusion"):
     if body=="bolt-compass":
+        from . import escher
         card=write("bolt-chorus")
         card["body"]=body
+        card["ink"]=escher.contrast()
         card["ears"]["motor"]=dict(sites=[0,4,2,6],offset=25,travel=.06,
                                    rate=.45,spin=2.38,recall=1.3,seed=[1.,0.])
         return card
@@ -40,6 +42,9 @@ def grow(card):
         from .chorus_motion import develop
         board=grow(write("bolt-gland"))
         board['ears']=develop(card['ears'])
+        if 'ink' in card:
+            from . import escher
+            board['ink']=escher.grow(card['ink'])
         return board
     if card['body']=='bolt-gland':
         board=grow(write("bolt-live"))

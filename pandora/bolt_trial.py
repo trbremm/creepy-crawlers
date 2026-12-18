@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import random
+import time
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from mendel import value
@@ -97,7 +98,8 @@ def physical(address):
     return run_selected(matches[0])
 
 
-def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,chorus=False):
+def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,chorus=False,relink=None):
+    from sphero.compass_light import Lamps
     cancelled=stop.is_set if stop else lambda:False
     out=Path(os.environ['LOCALAPPDATA'])/'CreepyCrawlers'/'chronos-trials'
     out.mkdir(parents=True,exist_ok=True)
@@ -105,12 +107,32 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
     path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'-'+uuid4().hex[:10]+'.jsonl')
     print('Local recording',path,flush=True)
     with controller(live=True,cancel=cancelled,gland=gland,chorus=chorus) as step,path.open('x',encoding='utf8') as trace:
-        protocol='chorus-2' if chorus else 'gland-1' if gland else 'value-live'
+        protocol='chorus-ink' if chorus else 'gland-1' if gland else 'value-live'
         hardware.emit(trace,dict(event='session',protocol=protocol,seconds=None,budget=None))
         print('Starting BOLT. Ctrl+C to stop.',flush=True)
         try:
             args=SimpleNamespace(mode='controller',seconds=math.inf,heading_zero=0.,gain=200.,roll_cap=255,gyro=chorus)
+            args.relink=relink is not None
+            epoch=None
+            lamps=None
+            number=0
+            @contextmanager
+            def link(device):
+                nonlocal lamps
+                with hardware.connected(device) as active:
+                    lamps=Lamps(active) if chorus and hasattr(active,'_execute') else None
+                    try:
+                        yield active
+                    finally:
+                        if lamps:
+                            lamps.close(cancelled())
             def senses(row):
+                nonlocal epoch
+                if epoch is None:
+                    epoch=row['host_t']
+                row['sample']['t']=row['host_t']-epoch
+                if number and row['frame']==0:
+                    row['sample']['reconnected']=True
                 raw=row['raw']
                 row['sample'].update(accelerometer=raw['accelerometer'],attitude=raw['attitude'])
                 if chorus:
@@ -123,6 +145,8 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
             def port(sample,frame):
                 command=step(sample,frame)
                 command['speed']*=hardware.roll_limit(level)/255
+                if lamps and not cancelled():
+                    command['mind']['lamp']=lamps.update(command['mind']['ink'],command['speed']>0)
                 if observe:
                     observe(dict(frame=frame,t=sample['t'],position=sample['position'],
                                  acceleration=sample['accelerometer'],attitude=sample['attitude'],
@@ -134,8 +158,27 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
                 return command
             if stop and stop.is_set():
                 return None
-            hardware.run_body(hardware.connected(toy),args,trace,port,
-                              observe_sample=senses,continuous=lambda:not cancelled())
+            while not cancelled():
+                try:
+                    if number:
+                        toy=relink(toy)
+                        if cancelled():
+                            break
+                    hardware.run_body(link(toy),args,trace,port,
+                                      observe_sample=senses,continuous=lambda:not cancelled())
+                    break
+                except Exception as exc:
+                    if not relink or not (isinstance(exc,(TimeoutError,ConnectionError))
+                                          or getattr(exc,'winerror',None) in (21,31,1167,121,995)
+                                          or type(exc).__module__.startswith('bleak')):
+                        raise
+                    hardware.emit(trace,dict(event='relink',reason=type(exc).__name__,
+                                             detail=str(exc)[:120],attempt=number+1))
+                    if cancelled():
+                        raise
+                    number+=1
+                    if stop.wait(1):
+                        break
         except BaseException as exc:
             hardware.emit(trace,dict(event='failure',error=type(exc).__name__))
             raise

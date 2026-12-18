@@ -157,5 +157,5 @@ export function motion(g,leaf,saved,cut={}){
     cell.last=answer;
     cell.visits++;
   }
-  return {step,hear,ask,heading:()=>s.heading,save:()=>structuredClone(s)};
+  return {step,hear,ask,discard:()=>{s.pending=null;},heading:()=>s.heading,save:()=>structuredClone(s)};
 }

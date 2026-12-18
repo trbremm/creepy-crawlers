@@ -47,5 +47,5 @@ export function develop({value:g,leaf},cells,saved){
     s.pending=false;
     if(answer!==null){s.last=answer;s.age=0;}
   }
-  return {choose,spend,hear,tick:()=>s.age++,save:()=>structuredClone(s)};
+  return {choose,spend,hear,discard:()=>{s.pending=false;},tick:()=>s.age++,save:()=>structuredClone(s)};
 }
