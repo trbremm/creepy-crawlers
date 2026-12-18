@@ -977,6 +977,58 @@
     },
     {
       "genome": {
+        "title": "When should a companion change its mind?",
+        "question": "Does remembering every past choice help when preferences change?",
+        "mechanism": "Project Thiago compared two ways to suggest a next step. One counted every past choice in the same situation. The other remembered only the latest choice. Both guessed before seeing the next answer.",
+        "try": "Run reversal with another seed in oppenheimer/thiago.py. Change when the choices switch and compare both memories.",
+        "observe": "Both scored 44 of 48 before the change. After it, the counter got 2 of 48 and the latest choice got 44 of 48.",
+        "prediction": "A stable connection between a situation and an action should help until that connection changes.",
+        "control": "Changing menu order preserved the answers. Without learning the counter gave no answers. Swapping the situations cost every correct prediction in the original exercise.",
+        "procedure": "Run python -B -S -m oppenheimer thiago. Compare the first three runs with the second half of the seed 83 reversal.",
+        "limits": "All choices were invented. The reversal changed every preference abruptly. No personal data or conclusions about a person are part of this test.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-18-0909-thiago-council-offline-preference-rehearsal",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "9f77e581959442875b82421e6b3c35d019e58df3",
+        "sources": [
+          "log/2026-12-18/0909-thiago-council-offline-preference-rehearsal.md",
+          "oppenheimer/thiago.py",
+          "oppenheimer/test_thiago.py",
+          "council/thiago/README.md"
+        ],
+        "related": [],
+        "parts": [
+          "Context counter",
+          "Recent choice",
+          "Council review"
+        ],
+        "claims": [
+          [
+            "Before the switch",
+            "Both scored 44 of 48",
+            "Four invented situations"
+          ],
+          [
+            "After the switch",
+            "2 versus 44 correct out of 48",
+            "Counter answered 46 times and recent choice answered 48 times"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-18-0909-thiago-council-offline-preference-rehearsal.html",
+      "lab": "argiope/2026-12-18-0909-thiago-council-offline-preference-rehearsal.html",
+      "sha256": {
+        "log/2026-12-18/0909-thiago-council-offline-preference-rehearsal.md": "a0a4055fedac5b00e9ea6948b6fe79660db7e57138d93913819560d47917ac65",
+        "oppenheimer/thiago.py": "fd10a1cf158e79ae06b323477ad00adc1a52e02507f4abe726665e411d664344",
+        "oppenheimer/test_thiago.py": "bccd24a951d5edb08af3b1db2109bd770b2fdcd74fc92e595c1ae37a3172c4c9",
+        "council/thiago/README.md": "bbaef20544b8897994698f239d71862c2c773706d5a156164e0ebb8e4e00c06b"
+      }
+    },
+    {
+      "genome": {
         "title": "Where does a newborn want to go?",
         "question": "Can the same body start in a different direction?",
         "mechanism": "The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain's readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).\n\nS can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.\n\nHow strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn's heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.",
@@ -5095,8 +5147,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "ffec9f1ff4b7b9b372ae1eea1cc80b013abedb7160eee7f7b6569a2e637f7ff2",
-      "output_sha256": "da9de72d3a0b1567ab03380b35737ecd4bde079d9c134f06ea02d0b1401df8fa"
+      "instrument_sha256": "a51cd78f60dc27426c7cde840fbd17f8804b148e97a5e3b27300f9ca074721c2",
+      "output_sha256": "741a2b5551e01448e280eccb4fd07ce098f679ea4b0a4838f6472c321b6bcd9b"
     },
     {
       "id": "site-choosing",

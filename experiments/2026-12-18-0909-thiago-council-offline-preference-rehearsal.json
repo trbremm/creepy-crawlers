@@ -1,0 +1,42 @@
+{
+  "title": "When should a companion change its mind?",
+  "question": "Does remembering every past choice help when preferences change?",
+  "mechanism": "Project Thiago compared two ways to suggest a next step. One counted every past choice in the same situation. The other remembered only the latest choice. Both guessed before seeing the next answer.",
+  "try": "Run reversal with another seed in oppenheimer/thiago.py. Change when the choices switch and compare both memories.",
+  "observe": "Both scored 44 of 48 before the change. After it, the counter got 2 of 48 and the latest choice got 44 of 48.",
+  "prediction": "A stable connection between a situation and an action should help until that connection changes.",
+  "control": "Changing menu order preserved the answers. Without learning the counter gave no answers. Swapping the situations cost every correct prediction in the original exercise.",
+  "procedure": "Run python -B -S -m oppenheimer thiago. Compare the first three runs with the second half of the seed 83 reversal.",
+  "limits": "All choices were invented. The reversal changed every preference abruptly. No personal data or conclusions about a person are part of this test.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-18-0909-thiago-council-offline-preference-rehearsal",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "9f77e581959442875b82421e6b3c35d019e58df3",
+  "sources": [
+    "log/2026-12-18/0909-thiago-council-offline-preference-rehearsal.md",
+    "oppenheimer/thiago.py",
+    "oppenheimer/test_thiago.py",
+    "council/thiago/README.md"
+  ],
+  "related": [],
+  "parts": [
+    "Context counter",
+    "Recent choice",
+    "Council review"
+  ],
+  "claims": [
+    [
+      "Before the switch",
+      "Both scored 44 of 48",
+      "Four invented situations"
+    ],
+    [
+      "After the switch",
+      "2 versus 44 correct out of 48",
+      "Counter answered 46 times and recent choice answered 48 times"
+    ]
+  ]
+}
