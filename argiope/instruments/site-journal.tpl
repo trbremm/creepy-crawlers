@@ -92,6 +92,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-kraken-birth"><h2>18 December 2026. Ask again or grow a new ear?</h2><p>In a pressure test, three learners paid for a second sample when the first left them guessing. When the clue was already in the rhythm, all three paid to find it. <a href="../kraken/#new-ear">One extra rhythm came from the way we taught them.</a></p></article>
+
 <article class="day" id="d2026-12-18-kraken-spread"><h2>18 December 2026. A shortcut changes sides</h2><p>A simple guess matched all 48 reaches. <a href="../argiope/kraken-spread.html">Move a delay across a pulse and see the guess fail.</a></p></article>
 
 <article class="day" id="d2026-12-18-research-bridges">

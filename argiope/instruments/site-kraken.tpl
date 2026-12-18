@@ -136,6 +136,7 @@
 <p><a href="https://github.com/trbremm/creepy-crawlers/blob/codex/kraken-moving-arms/kraken/results/space-time.mp4">Watch all 256 cells during a free swim</a>. At eight seconds, watch two signals meet in cell 25.</p>
 <p><a href="phase.html#watch">Watch Cajal choose among 256 cells</a> during a free swim.</p>
 <p><a href="phase.html#river">Which arm started the ripple?</a> Watch two information rivers meet, then <a href="phase.html#cajal">see Cajal trace their source</a>.</p>
+<p id="new-ear"><strong>Ask again or grow a new ear?</strong> In a separate experiment, three learners could spend a little reward on another pressure sample or on growing connections to read a rhythm. All three found a useful rhythm they had never practised buying. They sometimes kept paying when it cost too much. Four arm groups also grew a useless response to the spacing of our lessons. <a href="https://github.com/trbremm/creepy-crawlers/blob/codex/kraken-birth-choice/log/2026-12-18/2226-kraken-birth-choice.md">Read the experiment and the controls.</a></p>
 <p><a href="phase.html">Shift one lobe’s rhythm</a> in the recorded experiment.</p>
 <p><a href="lab.html">Try the earlier kraken</a> with its scripted hunt and elbow.</p>
 </details>

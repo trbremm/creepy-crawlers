@@ -3042,9 +3042,9 @@
       "sha256": {
         "log/2026-12-18/2148-kraken-spread.md": "398b24817818f329953b2a08a291cef7c6e7a3a5544c44b93f191835b20745d7",
         "log/2026-12-18/2148-kraken-spread.json": "f78e296ec5c7baf5f5d1eca06d6d7f5c7502f47651a5651e297909484f1b6cd5",
-        "kraken/routes.mjs": "a32173752b1948606af666b606b82a87c7f436a0122bd17132d0cde5d99bec87",
+        "kraken/routes.mjs": "e3486570817b182475b0ef435df5685b2b4ac374d726c78d3860bc5bcf9d8b2e",
         "pandora/kraken_spread.py": "dd8d09083e0c84de915e16881a4e3e2aac50637486aac198f65dbf6275d7455a",
-        "docs/kraken/routes.js": "28d5c4b9b2642465b1b265505e440fdc14afc39b6a74323f29fba51005b319a3",
+        "docs/kraken/routes.js": "70b18df30bff459c23324f664dcce374ae120b36c50d1c5e2eef57b40292e218",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
@@ -6966,7 +6966,7 @@
         },
         "title": "The kraken",
         "question": "What happens when all eight tentacles share a moving body?",
-        "mechanism": "Move one pulse to change a reach. Try three conflicting clues and challenge a timing shortcut.",
+        "mechanism": "Move one pulse to change a reach. Read how three learners chose between another sample and growing a new ear.",
         "parts": [
           "Motion",
           "Creatures"
@@ -7046,11 +7046,11 @@
         }
       ],
       "sha256": {
-        "experiments/site/site-kraken.json": "d37883f335fb693b26816e3480560eb382411d355255bfe263094c13878a3de5",
+        "experiments/site/site-kraken.json": "5b58d25fc5c650a8f3b0bf3f754de59954e0b1d095e3b3ec0a9e8d72b697cfbc",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "b1d9251abe368ee4b08d8e83499db99cdb85b259a64bde158b433b41ac28812a",
+        "template": "4a92855f047b910654f9de96f150d98d775a2d1d947bba08641c04fcf6e55ae9",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -21254,7 +21254,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "The kraken",
-          "blurb": "Move one pulse to change a reach. Try three conflicting clues and challenge a timing shortcut.",
+          "blurb": "Move one pulse to change a reach. Read how three learners chose between another sample and growing a new ear.",
           "card": "style/cards/kraken.svg",
           "question": "What happens when all eight tentacles share a moving body?",
           "lab": "argiope/site-kraken.html"
@@ -21277,10 +21277,10 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
         "kraken/play.js": "cc7e58c5bfb070340de1e90738d69e390a551d301c64eb8504a2198d92883de3"
       },
-      "genome_sha256": "d37883f335fb693b26816e3480560eb382411d355255bfe263094c13878a3de5",
-      "instrument_sha256": "b1d9251abe368ee4b08d8e83499db99cdb85b259a64bde158b433b41ac28812a",
+      "genome_sha256": "5b58d25fc5c650a8f3b0bf3f754de59954e0b1d095e3b3ec0a9e8d72b697cfbc",
+      "instrument_sha256": "4a92855f047b910654f9de96f150d98d775a2d1d947bba08641c04fcf6e55ae9",
       "study": "site-kraken",
-      "output_sha256": "d48f080dd609520938373b7b15abe2d86c5771ca8ad71de6e266e0fa1a24152d"
+      "output_sha256": "ec2ad5d3ff36030cd928f42646894ea0af54c00fff760d654a3ccb48275a5235"
     },
     {
       "id": "site-bodygen",
@@ -24418,8 +24418,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "6a7c964e4103944e8645887814c0ecdda41d8eed78f680c387eb421e4fa15009",
-      "instrument_sha256": "390bc7f8e16cc184d837de6b5b6a97b33a2d1767b1b01ad27afd1f24536b5e3c",
-      "output_sha256": "76b7ba7850edc43edc33fd3a1072bf99e3f2e3c4e0e0d7b864f9307e5865f2ff"
+      "instrument_sha256": "f62f0b521db4c5e358fa7ada78c499e4f8660f8da74f09e597e2bef456fdcd64",
+      "output_sha256": "3d8d3bcb924f00732da89610b33f7c901c4bce46c6a2489567372abf09f9cb4d"
     },
     {
       "id": "site-choosing",
@@ -26215,7 +26215,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "7143881e5a55c06a33cfa2d668f588cd78e8c14fb9d907efc8ffbcdcc6046e8f"
+      "output_sha256": "5d69ea1502f59c51bcb7d34726057ae11b396138a7448f541f30bca81aba83b7"
     },
     {
       "id": "site-material-local-arms",
