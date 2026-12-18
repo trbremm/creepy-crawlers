@@ -1,0 +1,13 @@
+{
+  "intent": "Require a researcher to respond to relevant history before beginning work.",
+  "next_test": "Evaluate retrieval against a held public series and compare the stated check to the actual trial.",
+  "interpretation": "A recorded response is enforceable at these boundaries. A researcher can disagree.",
+  "outcome": "supports",
+  "observation": "Missing review blocked claim and card. A challenge passed. Staged checks detected a manual log without a staged review.",
+  "audience": "Historian, Librarian and research coordinators",
+  "revision": "8f984260590a78af9b2c13ba7fbb2ae1b6c81d24",
+  "intervention": "Check title, evidence, decision, reason and control at claim and log creation, then recheck the proposed index.",
+  "source": "log/2026-12-18/2121-historian-research-intake.md",
+  "uncertainty": "No guarantee of comprehension, timing of manual entries or activity outside these commands.",
+  "topic": "historian-intake"
+}
