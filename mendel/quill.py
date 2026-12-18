@@ -25,3 +25,16 @@ def develop(card):
     if json.dumps(card, sort_keys=True, allow_nan=False) != json.dumps(school(), sort_keys=True):
         raise ValueError("Invalid school card")
     return school()
+
+
+def endocrine():
+    from .aster_glands import write
+    caps = dict(write()["caps"], fraction=16/144)
+    return dict(format="quill-glands-v1", parent=school(), caps=caps,
+                strips=[["seek", 2, 1], ["trail", 0, 1], ["warm", -2, -1]])
+
+
+def develop_endocrine(card):
+    if json.dumps(card, sort_keys=True, allow_nan=False) != json.dumps(endocrine(), sort_keys=True):
+        raise ValueError("Invalid Quill gland placement")
+    return endocrine()
