@@ -31,7 +31,12 @@ def main():
     metric = commands.add_parser("dependence", help="report Council GPT dependence")
     metric.add_argument("--current", type=Path)
     metric.add_argument("--baseline", type=Path)
+    commands.add_parser("thiago", help="Run the synthetic preference rehearsal offline")
     args = parser.parse_args()
+    if args.action == "thiago":
+        from .thiago import rehearsal
+        print(json.dumps(rehearsal(), indent=2))
+        return
     if args.action == "dependence":
         from .dependence import run
         print(json.dumps(run(args.current, args.baseline), indent=2))

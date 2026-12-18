@@ -1,0 +1,35 @@
+[
+  {
+    "member": "Oppenheimer",
+    "task": "thiago-kit",
+    "gate": "86e727b0, stdlib offline synthetic rehearsal on three seeds, compare pooled, cut, rotated and reordered inputs, abstain on unseen context and preserve earlier rosters.",
+    "gpt": "used",
+    "gpt_turns": null,
+    "other_help": "none",
+    "runtime": "local",
+    "result": "pass",
+    "evidence": "log/2026-12-18/0909-thiago-council-offline-preference-rehearsal.md"
+  },
+  {
+    "member": "Oppenheimer",
+    "task": "thiago-pilot",
+    "gate": "Use the kit in council/thiago/README.md. Local opt-in predictor with explicit labels, correction, erasure, disable and offline restart. Synthetic probes only. Report negative results too.",
+    "gpt": "used",
+    "gpt_turns": null,
+    "other_help": "none",
+    "runtime": "unknown",
+    "result": "pending",
+    "evidence": "log/2026-12-18/0909-thiago-council-offline-preference-rehearsal.md"
+  },
+  {
+    "member": "Thiago",
+    "task": "thiago-review",
+    "gate": "Independent read-only review of the public kit. Identify a false positive, a falsifying comparison and one privacy or authority boundary. No personal data.",
+    "gpt": "used",
+    "gpt_turns": null,
+    "other_help": "none",
+    "runtime": "unknown",
+    "result": "pending",
+    "evidence": "log/2026-12-18/0909-thiago-council-offline-preference-rehearsal.md"
+  }
+]

@@ -100,3 +100,9 @@ have no assignment recorded in this new round yet. Do not copy previous
 passes or invent pending work. The 21:30 and 21:50 reports and audit v1
 keep their nine original members. Freeze closed rosters before adding
 future members. A round with a different slate cannot show a trend.
+
+## Thiago intake
+
+[Thiago](../council/thiago/README.md) joins from the 2026-12-18-0909 round.
+Run `python -B -S -m oppenheimer thiago` for the synthetic baseline.
+Keep private forecasts and outcomes out of retrieval and the Council ledger.

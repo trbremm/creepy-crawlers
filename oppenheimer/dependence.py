@@ -4,7 +4,9 @@ from pathlib import Path
 
 FOUNDING_MEMBERS = ("Cajal", "Chomsky", "Darwin", "Einstein", "Gauss", "Mendel",
            "Mozart", "Oppenheimer", "Turing")
-MEMBERS = (*FOUNDING_MEMBERS, "BrownianMotion")
+BEFORE_THIAGO = (*FOUNDING_MEMBERS, "BrownianMotion")
+MEMBERS = (*BEFORE_THIAGO, "Thiago")
+THIAGO_INTAKE = "2026-12-18-0909.json"
 # A later addition cannot be absent from a round held before it joined.
 FROZEN_ROSTERS = {
     "2026-12-17-2130.json": FOUNDING_MEMBERS,
@@ -106,6 +108,9 @@ def run(current=None, baseline=None):
         current = files[-1]
         if baseline is None and len(files) > 1:
             baseline = files[-2]
+    roster = MEMBERS
+    if current.name[:4].isdigit() and current.name < THIAGO_INTAKE:
+        roster = BEFORE_THIAGO
     return dict(current=current.name, baseline=baseline.name if baseline else None,
                 **report(read_round(current), read_round(baseline) if baseline else None,
-                         roster=FROZEN_ROSTERS.get(current.name, MEMBERS)))
+                         roster=FROZEN_ROSTERS.get(current.name, roster)))

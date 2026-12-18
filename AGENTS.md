@@ -1,5 +1,20 @@
 # Working on Creepy Crawlers
 
+## Project Thiago
+
+For work on the owner's preferences, follow [Thiago's charter](council/thiago/README.md).
+Oppenheimer builds and evaluates the offline tool. The Thiago Council seat
+challenges suggestions and protects the owner's ability to disagree. It cannot
+speak for the owner. Never treat a prediction, silence or a repeated choice
+as authorization. Explicit current instructions always win.
+
+Use synthetic fixtures by default. Keep personal examples, profiles, model
+state, scores and corrections on the owner's device outside Git. Never import
+private conversations, Pandora history or other people's choices implicitly.
+Do not pass private material to Codex, Council threads, Oppenheimer memory,
+the website or any external service. Respect blind trials and disable switches.
+Record only the public method, synthetic results and remaining uncertainty.
+
 ## Grow Pandora through local work
 
 On each development task, read the [local practice guide](pandora/GROWTH.md).

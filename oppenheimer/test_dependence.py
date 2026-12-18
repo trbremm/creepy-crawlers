@@ -22,7 +22,9 @@ class Dependence(unittest.TestCase):
     def test_roster_change(self):
         old = DIRECTORY / "2026-12-17-2150.json"
         self.assertEqual(len(run(old)["members"]), 9)
-        self.assertEqual(len(MEMBERS), 10)
+        self.assertIn("Thiago", MEMBERS)
+        self.assertNotIn("Thiago", run(DIRECTORY / "2026-12-17-2353.json")["members"])
+        self.assertIn("Thiago", run(DIRECTORY / "2026-12-18-0909.json")["members"])
         r = run(DIRECTORY / "2026-12-17-2154.json", old)
         self.assertIn("BrownianMotion", r["members"])
         self.assertEqual(r["comparison"]["status"], "different slate or quality gate")
@@ -34,7 +36,7 @@ class Dependence(unittest.TestCase):
                     task(task="open", result="pending", gpt="unknown", gpt_turns=None),
                     task(task="other", other_help="used", runtime="other_remote"),
                     task(task="codex", gpt="used", gpt_turns=2)])
-        self.assertEqual(len(r["missing_members"]), 9)
+        self.assertEqual(len(r["missing_members"]), len(MEMBERS)-1)
         self.assertEqual(r["council"]["gpt_free_pass_pct"], 40)
         self.assertEqual(r["council"]["local_unassisted_passes"], 1)
         self.assertEqual(r["council"]["unknown_gpt"], 1)

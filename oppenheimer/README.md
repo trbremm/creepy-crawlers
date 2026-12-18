@@ -81,3 +81,9 @@ used six new questions, two excerpts per aided case and three readers.
 In the pilot checkout at 8e4b43ed run `python -m oppenheimer.score_decisions` to audit the recorded scores.
 
 Run `python -m unittest oppenheimer.test_oppenheimer agent_shelf.test_compose`.
+
+## Thiago intake
+
+[Thiago](../council/thiago/README.md) joins from the 2026-12-18-0909 round.
+Run `python -B -S -m oppenheimer thiago` for the synthetic baseline.
+Keep private forecasts and outcomes out of retrieval and the Council ledger.

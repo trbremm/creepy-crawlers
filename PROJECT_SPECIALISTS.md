@@ -31,11 +31,12 @@ problem, constraints and evidence budget. Record any unequal access.
 
 ## Starting briefs
 
-Both entries are unassessed. Their linked examples motivate questions.
+These entries are unassessed. Their linked examples motivate questions.
 They do not certify a specialist.
 
 | Internal specialty | Question to bring | Evidence and known trap | Next challenge |
 | --- | --- | --- | --- |
+| [Thiago](council/thiago/README.md) | Which next step might the owner value, and what would disprove that? | Synthetic trials only. Popularity and exposure can mimic preference. | Compare held-out choices against a pooled baseline with the same options. |
 | Delayed information | Can a reader recover a distinction after timing changes? | [Pulse study](agent_shelf/CRITICALITY.md). A stale reader hid recoverable information. | [Frozen replay](agent_shelf/GROWTH.md) separated timing and storage. [Future answer rows](agent_shelf/PRIMITIVES.md) distinguish missing memory from missing gates. [Frozen state maps](agent_shelf/EMERGENCE.md) found unsafe averages. [Clock phases](agent_shelf/PATHS.md) changed which paths worked. Check whether a neutral event costs a deadline. |
 | Language and composition | Which observation would separate two readings of the same request? | [Leaf study](agent_shelf/LEAVES.md). Seeing every world still leaves owner preference uncertain. | Find a request that needs a third action and test a question that can reveal it. |
 
