@@ -33,6 +33,7 @@ if (!(Test-Path -LiteralPath $folder)) {
     # Pin the tested implementations, controls and evidence. No live branch code.
     $shelf = git show "${revision}:insight/grown.json" | Out-String | ConvertFrom-Json
     $parts += @('insight/*.py','insight/*.cjs','insight/grown.json','insight/shelf.json',
+        'agent_shelf/communication/*.py','agent_shelf/compose.py','agent_shelf/routing/collect.py',
         'experiments/*.json','pandora/*.cjs','volumes/*.cjs','autobrain/dna/*.py',
         'erasure/*.py','playground/highlife/*.py','argiope/*.py','argiope/site.json')
     $parts += $shelf.files.PSObject.Properties.Name
