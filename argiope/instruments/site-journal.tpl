@@ -92,6 +92,14 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-escher-wings">
+<h2>A wing from a single row</h2>
+<p>A surviving row can tell DaVinci which way a wing faces. A symmetric row
+leaves two possibilities. Escher uses the old pixel lesson between marks.
+<a href="../argiope/play.escher-wings.html">Try row 20 of Comet</a>, then
+give it another row. An early lead on two supplied patterns.</p>
+</article>
+
 <article class="day" id="d2026-12-18-escher-mosaic">
 <h2>One missing pixel can change a name</h2>
 <p>Escher practised on square frames. A gap in a wider frame fooled the reader

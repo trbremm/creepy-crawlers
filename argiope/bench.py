@@ -18,6 +18,7 @@ LIVE = {
 }
 
 TOOLS = {
+    "escher-wings": "wings",
     "escher-mosaic": "mosaic",
     "escher-paper": "paper",
     "2026-12-17-2222-escher-wording": "verb",
@@ -72,6 +73,15 @@ def payload(root, g):
         data["elbow"] = bend["ink"]
         rows = load(root/"escher/mosaic/cases.json")
         data["samples"] = [rows[i]["pixels"] for i in [2,269,1,261,16,0]]
+    if kind == "wings":
+        from mendel import escher
+        data = load(root/"escher/wings/11-memory.json")
+        old = load(root/"escher/mosaic/11-memory.json")
+        require(data["gene"]==old["gene"], "incompatible bridge")
+        data["board"] = escher.grow(data.pop("gene"))
+        data["memory"]["bridge"] = old["ink"]
+        data["pictures"] = load(root/"escher/wings/specimens.json")
+        data["branches"] = [c["frame"] for c in load(root/"escher/wings/mixed.json")]
     if kind == "match":
         data = g["claims"]
     return dict(kind=kind, data=data)
@@ -83,7 +93,7 @@ def draw(root, g, style):
     body = json.dumps(spec, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
     scripts = SCRIPTS["record"]
     inline = ""
-    if spec["kind"] in ("paper","mosaic"):
+    if spec["kind"] in ("paper","mosaic","wings"):
         name = spec["kind"]
         # Bundle the same three modules for file:// play. Only reviewed
         # repository paths can supply code, never experiment data.

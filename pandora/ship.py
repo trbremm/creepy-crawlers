@@ -92,7 +92,7 @@ def deliver(root=ROOT):
         scripts = () if key in adapted or shared else render.SCRIPTS[g["instrument"]]
         if g["instrument"] == "highlife":
             scripts = dict.fromkeys([*scripts, *render.BRAIN_FILES])
-        if key in ("escher-paper","escher-mosaic"):
+        if key in ("escher-paper","escher-mosaic","escher-wings"):
             scripts = ["style/pyro.js"]
         for script in scripts:
             source = render.BRAIN_FILES.get(script, "docs/"+script)

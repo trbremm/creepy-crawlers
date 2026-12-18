@@ -2669,6 +2669,7 @@
         ],
         "related": [
           "escher-paper",
+          "escher-wings",
           "2026-12-17-2222-escher-wording",
           "site-escher",
           "one-description",
@@ -2699,6 +2700,16 @@
       "play": "argiope/play.escher-mosaic.html",
       "lab": "argiope/escher-mosaic.html",
       "comparisons": [
+        {
+          "id": "ink-across-scales",
+          "members": [
+            "escher-wings",
+            "escher-mosaic",
+            "escher-paper"
+          ],
+          "question": "Can the same ink lesson work at a new size?",
+          "check": "Double the span and silence only the contacts that join neighbouring marks."
+        },
         {
           "id": "expression",
           "members": [
@@ -2802,8 +2813,9 @@
           "escher/paper.js"
         ],
         "related": [
-          "2026-12-17-2222-escher-wording",
+          "escher-wings",
           "escher-mosaic",
+          "2026-12-17-2222-escher-wording",
           "site-escher",
           "one-description",
           "site-pattern-garden"
@@ -2833,6 +2845,16 @@
       "play": "argiope/play.escher-paper.html",
       "lab": "argiope/escher-paper.html",
       "comparisons": [
+        {
+          "id": "ink-across-scales",
+          "members": [
+            "escher-wings",
+            "escher-mosaic",
+            "escher-paper"
+          ],
+          "question": "Can the same ink lesson work at a new size?",
+          "check": "Double the span and silence only the contacts that join neighbouring marks."
+        },
         {
           "id": "expression",
           "members": [
@@ -2898,6 +2920,148 @@
         "reader": "unmapped"
       },
       "delivery": "paper"
+    },
+    {
+      "genome": {
+        "graphics": {
+          "subject": "fly",
+          "relation": "compare",
+          "partner": "fly",
+          "alt": "Two winged bodies invite a comparison of their markings."
+        },
+        "title": "The surviving row",
+        "question": "Can a single row of marks tell us which way a missing wing goes?",
+        "mechanism": "DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.",
+        "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split.",
+        "observe": "A symmetric row cannot settle the direction. Larger patterns may need several separate decisions.",
+        "prediction": "Distant evidence should change the missing wing even when no ink survives inside the gap.",
+        "control": "Hide the surviving pattern. Keep the intact wing, its length and its joints fixed.",
+        "procedure": "Run the four offline commands in escher/wings/README.md. Compare paired orders, joint locations and cuts across seeds 11, 29 and 47.",
+        "limits": "Two supplied pixel drawings, known spans, two possible orders and repeated halving. The body and sampling geometry are supplied. A hand-coded solver tied on the structural checks. The browser uses seed 11.",
+        "status": "lead",
+        "version": 1,
+        "id": "escher-wings",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-18/1838-escher-wings.md",
+          "escher/wings/specimens.json",
+          "escher/wings/11-memory.json",
+          "escher/mosaic/11-memory.json",
+          "escher/wings/mixed.json",
+          "escher/wings/branches.json",
+          "escher/wings/scores.json",
+          "pandora/escher_wings.py",
+          "pandora/escher_branches.py",
+          "pandora/check_escher_wings.py",
+          "pandora/escher_feathers.py",
+          "pandora/escher_wings.mjs",
+          "volumes/escher.mjs",
+          "volumes/voice.mjs",
+          "escher/wings.js"
+        ],
+        "related": [
+          "escher-mosaic",
+          "escher-paper"
+        ],
+        "parts": [
+          "Escher",
+          "DaVinci",
+          "Voice"
+        ],
+        "claims": [
+          [
+            "Original pen",
+            "84 of 108 whole strips",
+            "One seed failed on stretched lines."
+          ],
+          [
+            "Earlier contour pupil",
+            "108 of 108 whole strips",
+            "The ordering plan was unchanged."
+          ],
+          [
+            "Three levels",
+            "36 of 36 mixed panels",
+            "A single whole-panel decision got zero."
+          ]
+        ]
+      },
+      "play": "argiope/play.escher-wings.html",
+      "lab": "argiope/escher-wings.html",
+      "comparisons": [
+        {
+          "id": "ink-across-scales",
+          "members": [
+            "escher-wings",
+            "escher-mosaic",
+            "escher-paper"
+          ],
+          "question": "Can the same ink lesson work at a new size?",
+          "check": "Double the span and silence only the contacts that join neighbouring marks."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1838-escher-wings.md": "2e66c4bfeb13e80fd0629ba45458029cb72c8609cc49564ae7253ce5be721383",
+        "escher/wings/specimens.json": "f7ffcd91b8a6a7fe74c1252d04202e322ae2903e5bd1d8cd8d97ed2f5ea30be6",
+        "escher/wings/11-memory.json": "523455d69053cca54e7a77f02f81353bf448ca60c011b6e477805681839e1c9d",
+        "escher/mosaic/11-memory.json": "9965b62d47a52fbfbd59fbe5ada4df679999bb6409acf4e0c2794e3e17a133b2",
+        "escher/wings/mixed.json": "8fea0093368d5a2b01be58d14f661283a056d8c3e04a95b1cf493568d960097a",
+        "escher/wings/branches.json": "1a1fcc4eea7da5fb417a3676c8f217b49f9329b8301b15ee4eafe80e69ddb880",
+        "escher/wings/scores.json": "ca63d788a8df99c78806198e7700b3560cccfb2dd87c56ba5d741a76b050830e",
+        "pandora/escher_wings.py": "f3412daf498b27a4db85e2b96e9a9ea46ab5312e412bafcfb306e9391ff17265",
+        "pandora/escher_branches.py": "4da42d1dd8128e59cfc0f3fcb9d7fe93e1f6e8900541a23e49cfaa32c5d7a635",
+        "pandora/check_escher_wings.py": "01323699a0218e9f31964d104ff4b8fcfabec17008437afcb8ee95200e93af1d",
+        "pandora/escher_feathers.py": "2d851f3f36f997cf78f76e70b1cbb65ddd3a287c43313a3f7d9b6e51b96110fc",
+        "pandora/escher_wings.mjs": "d07d59a2f01dfef80669561eff45b79b3bfa3ef44f1afa213ecf698b7a274d65",
+        "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
+        "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
+        "escher/wings.js": "a2f0692accdb0ad9a8449f0bc14d277190690039c8a5d59240c1449a45d42e87",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/escher-wings.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "fly",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "fly",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "9da7878fb28ac232112a871f3029c552a54b1d0dbf69b7e12c9aed4f983c7d92"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Escher",
+          "DaVinci",
+          "Voice"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "wings"
     },
     {
       "genome": {
@@ -4100,7 +4264,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "b631e2ff62eaee85896c29a73b5016d76c4f7b37b49b83f26d99eb92528153ae",
+        "argiope/research-body.json": "0ae661fdb45abb512db43b087e64923f2e870b48e1a9690d2839345ed58167e9",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -24554,8 +24718,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "9d81200a502d2d6ace5ab2daec64cf5c2feda5715f3aab921be17d459fb70e9d",
-      "output_sha256": "3537535924a028ac14d01faaa6e777bf6f07ceb202cce74ffc09de17a52adba5"
+      "instrument_sha256": "f631ec81c0fe5da648a665d80a7471e946359db0062b6122a3d693d39634e7f9",
+      "output_sha256": "59499906def5f39849dfd923d03a9a2190f4a1ab17a14c74f912026b4c20993b"
     },
     {
       "id": "site-choosing",
@@ -26351,7 +26515,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "fd7e1cee2bcd8abd9542056f79d9f6ec0815c80924fecb92d8718323a27c8cdf"
+      "output_sha256": "e42678fa7575c0b0d5dc640ff1082a17e1683583f4b18785354a694b3417961c"
     },
     {
       "id": "site-material-local-arms",
