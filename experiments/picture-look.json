@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "picture-look",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Paying for a second look",
+  "question": "Can a pupil choose which pictures deserve another look?",
+  "mechanism": "Fine contrast travels through the drawing brain. Receivers vote when contrast exceeds their average. The pupil asks if the average vote beats the price.",
+  "prediction": "When only a few pictures carry misleading texture, selective looks should beat equally many random looks.",
+  "control": "Freeze the requests before showing any new views. Shuffle their timing, cut the tissue, bypass it or repeat the first view.",
+  "procedure": "Run python -B -m pandora.picture_look NEW_FOLDER and inspect the three numbered records. Compare errors outside the stripes.",
+  "limits": "Three runs with one pose per animal. A direct contrast calculation made the same requests. The price and rule are supplied. Repeating the picture wasted every request.",
+  "parts": [
+    "Mendel",
+    "Pandora",
+    "Escher",
+    "Hypervolume"
+  ],
+  "related": [
+    "picture-noise",
+    "picture-growth"
+  ],
+  "sources": [
+    "log/2026-12-18/1151-puppy-look.md",
+    "mendel/shared_picture.py",
+    "volumes/development.mjs",
+    "volumes/shared_picture.mjs",
+    "pandora/picture_look.py",
+    "escher/look/README.md",
+    "escher/look/11.json",
+    "escher/look/29.json",
+    "escher/look/47.json"
+  ],
+  "source_revision": "51176e1701d81af71e3e42aedc10ebe6a79ab60c",
+  "claims": [
+    [
+      "Requests",
+      "26 of 72",
+      "At a price of 0.08 per look"
+    ],
+    [
+      "Mean drawing error",
+      "16.36 versus 19.17",
+      "Selected versus random timing on stationary scenes with changing stripes"
+    ],
+    [
+      "Lower error outside the stripes",
+      "7 of 9 comparisons",
+      "When the subject also moved"
+    ]
+  ],
+  "observe": "The same first picture can precede a useful change or a useless repeat.",
+  "try": "Choose Puppy only and Ask for a look. Change the price or repeat the first view."
+}

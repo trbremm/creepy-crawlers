@@ -1415,12 +1415,83 @@
       "lab": "argiope/picture-growth.html",
       "sha256": {
         "log/2026-12-18/1121-puppy-development.md": "5eb945de2886245b2927e864f68bee6870fab6e685af8a01910c3d260151efbf",
-        "mendel/shared_picture.py": "846866c3195879b40e6eadcd673bccf7638e8b8c9a58b2f56fabcdae2596f252",
+        "mendel/shared_picture.py": "16226d1e57ff9e4e3d3bf5e2b038eaf6c35a8bc49811bd8ece58c4c495a8f244",
         "pandora/picture_growth.py": "e965015dc37495c2497744d8f3b979de1fd26c75e4e9bcda12a956956735a123",
         "escher/development/README.md": "8fb553f8f3d636d39e674c19bc189483717b81bf4fc08800dc5253561af5710f",
         "escher/development/11-adaptive.json": "c0e6092f16c8583d63844579a11fb67914a07e6008205900f6e1372a8bf56fdc",
         "escher/development/rare/rare.json": "52403ec47f7bdbe472026327ff5ec256abcd0aab6d2a4126551d59a5284739e9",
         "escher/development/rare/random.json": "0117411ac9e6c64f55af70c4e6b3bac0591f07b459a5c70c2dc3a9f829e4a24f"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "picture-look",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Paying for a second look",
+        "question": "Can a pupil choose which pictures deserve another look?",
+        "mechanism": "Fine contrast travels through the drawing brain. Receivers vote when contrast exceeds their average. The pupil asks if the average vote beats the price.",
+        "prediction": "When only a few pictures carry misleading texture, selective looks should beat equally many random looks.",
+        "control": "Freeze the requests before showing any new views. Shuffle their timing, cut the tissue, bypass it or repeat the first view.",
+        "procedure": "Run python -B -m pandora.picture_look NEW_FOLDER and inspect the three numbered records. Compare errors outside the stripes.",
+        "limits": "Three runs with one pose per animal. A direct contrast calculation made the same requests. The price and rule are supplied. Repeating the picture wasted every request.",
+        "parts": [
+          "Mendel",
+          "Pandora",
+          "Escher",
+          "Hypervolume"
+        ],
+        "related": [
+          "picture-noise",
+          "picture-growth"
+        ],
+        "sources": [
+          "log/2026-12-18/1151-puppy-look.md",
+          "mendel/shared_picture.py",
+          "volumes/development.mjs",
+          "volumes/shared_picture.mjs",
+          "pandora/picture_look.py",
+          "escher/look/README.md",
+          "escher/look/11.json",
+          "escher/look/29.json",
+          "escher/look/47.json"
+        ],
+        "source_revision": "51176e1701d81af71e3e42aedc10ebe6a79ab60c",
+        "claims": [
+          [
+            "Requests",
+            "26 of 72",
+            "At a price of 0.08 per look"
+          ],
+          [
+            "Mean drawing error",
+            "16.36 versus 19.17",
+            "Selected versus random timing on stationary scenes with changing stripes"
+          ],
+          [
+            "Lower error outside the stripes",
+            "7 of 9 comparisons",
+            "When the subject also moved"
+          ]
+        ],
+        "observe": "The same first picture can precede a useful change or a useless repeat.",
+        "try": "Choose Puppy only and Ask for a look. Change the price or repeat the first view."
+      },
+      "play": "argiope/picture-look.html",
+      "lab": "argiope/picture-look.html",
+      "sha256": {
+        "log/2026-12-18/1151-puppy-look.md": "f92de69d97c6c3c72440a57c359d21c69b7d05282249b1c47633ffa9a9f9c3cf",
+        "mendel/shared_picture.py": "16226d1e57ff9e4e3d3bf5e2b038eaf6c35a8bc49811bd8ece58c4c495a8f244",
+        "volumes/development.mjs": "a89a7fb4ea5df7dd510ac5c93f74b5270071d8db456f3e13c57ba363e05cde00",
+        "volumes/shared_picture.mjs": "893a03d7b602aab83df8cea4eb13c16e4e7a0556cc0dfc118ac3c117d0e50b2f",
+        "pandora/picture_look.py": "91c5efdadeab795f60f26233e34e35f26a4289a59c10d4ec3ccdddb0c2646b59",
+        "escher/look/README.md": "1296ddc20eb975d8f279473e94c6eddc4667eb18b4f945e7d4496ee4e4ea2092",
+        "escher/look/11.json": "bdd7e429ae8f7f981a067365d7891cc45670bf332ae81d208c5e5bc07629a085",
+        "escher/look/29.json": "fa70de747b0a98c406fcd0cb34414dffd42cca39f4798d8a78cb368d6d5296fa",
+        "escher/look/47.json": "46db6c2c3b32f9da8da1cd1fa14dd57c180b213476fd14ee46507760242be325"
       }
     },
     {
@@ -1482,7 +1553,7 @@
       "lab": "argiope/picture-noise.html",
       "sha256": {
         "log/2026-12-18/1134-puppy-noise.md": "51334cd684cc3df23864b30a03750c0db2bd77884557165758b9660733608f79",
-        "mendel/shared_picture.py": "846866c3195879b40e6eadcd673bccf7638e8b8c9a58b2f56fabcdae2596f252",
+        "mendel/shared_picture.py": "16226d1e57ff9e4e3d3bf5e2b038eaf6c35a8bc49811bd8ece58c4c495a8f244",
         "pandora/picture_noise.py": "80c7776f9fbf6bc09c88a9a31a317a3bad30505d5f7617999185d2e7cf429b08",
         "pandora/noise_views.py": "6599bb9715867808037eee8c5770a2fa788b85ee6611f3a304cc23138e3ac40c",
         "escher/noise/README.md": "82e27ef196628c4bb8dbc90df2eed8b1df2aa46042a1bbe936d110a09ebdca72",
@@ -1606,7 +1677,7 @@
       "sha256": {
         "log/2026-12-18/1103-shared-puppy.md": "f7dfde89a9a951e2bc12f9014206f15f1f1966212eb13094ab04b144e5b16a32",
         "pandora/shared_school.py": "8a4f6e7f9b78718b13d4cf22dccd25727c1a9b3957f88946bbe8cedd0beb780c",
-        "mendel/shared_picture.py": "846866c3195879b40e6eadcd673bccf7638e8b8c9a58b2f56fabcdae2596f252",
+        "mendel/shared_picture.py": "16226d1e57ff9e4e3d3bf5e2b038eaf6c35a8bc49811bd8ece58c4c495a8f244",
         "escher/shared/README.md": "fc2aa2e47a7d8608ed4a7318e9e9ac5689fe5c8cfe9f13e41af500a77a7dedd6",
         "escher/shared/connected/report.json": "5d2b84ea701325d189b7bd8984220da378007b11b426e7ce33aded11c536cc9e",
         "escher/shared/background/report.json": "e79b6a90610a428d8cd496d9c833a72cdb319c503b5716b9d8978a45a39f0921"
@@ -5539,8 +5610,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "038c826e327730f0bfc76d9095c19b4cc897f234a265916df16c6106a027e424",
-      "output_sha256": "4450c1a307ef1a85d89d7d603cc453f14141653d0795e3708afa4a2fde557f48"
+      "instrument_sha256": "b705f3e4ecb18e415a4ecda97611be74e276e718ee14f8b8b2e741cd055c41f9",
+      "output_sha256": "6b346b8d1dcf34dfd2252e80154855db93ad266be6722f3deb6327de9c79d7fc"
     },
     {
       "id": "site-choosing",
@@ -7997,7 +8068,7 @@
       "sha256": {
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "shared-picture/brain.js": "5b1461c76514cda47c2e80fb356849308c3555527b7f3cd76750fc3f55fe53b9",
+        "shared-picture/brain.js": "11ee1a6a3ab5be28f0effabe06ca4ecf2d911ffabecf2784fe9c96e6b7bd2ef7",
         "shared-picture/toy.js": "c77a6219262f97122483cea4438429938bd372d280d9bec20f81836a78e2a1be",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
@@ -8031,7 +8102,7 @@
       "sha256": {
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "picture-growth/brain.js": "43a13df864b1027168cf52ca4171ee9973cac77bed21b731d908e90a5a9db1bc",
+        "picture-growth/brain.js": "06bb6945ce137a2b6cf130d254171ee50421c874c8268dfad70a3c8d2ca00ca2",
         "picture-growth/exposure.js": "6cc0fd25701bae45a63c32b741efd211060c9c56c540659962fec25d969ec236",
         "picture-growth/toy.js": "0bf8753779a4c1e29b9c92b865699e5fa51fb5858d5b7b1725f8329f65a524da",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
@@ -8066,14 +8137,14 @@
       "sha256": {
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "picture-noise/brain.js": "d0a4bb2bc63ca0b85910563de01fab3bf09ac572a9ada300a0bbb7298a988153",
+        "picture-noise/brain.js": "dd0b9bc38319d0b8028425ea2831d25dd19bb373c275b83cf992f73232896b72",
         "picture-growth/exposure.js": "6cc0fd25701bae45a63c32b741efd211060c9c56c540659962fec25d969ec236",
-        "picture-noise/toy.js": "9f60a38306995982a9cebb3f5a4ce153d738b0e68ba3f0aed2f324436d221f9b",
+        "picture-noise/toy.js": "50ffd775f62272d712bfac942d26a2263f1fe530bdd1f35311879dad365e3841",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
       "genome_sha256": "66a535b6fba194c1c04111669d4b332cff1c2c633e484aca1988b6c3d8305a05",
-      "instrument_sha256": "ddbe73ed20477e089aeff328c65764b4abcf9ccb0ebe56202140e26832b32614",
-      "output_sha256": "f661a0fc6d0a8fdd1d7c562a2d4443ced61a7784f826368cec1533e6e489bc96"
+      "instrument_sha256": "7d07916649269f530f4c066a876947e01a4c2c8dd3bdab65d2ded8fbcc1058b4",
+      "output_sha256": "c3964ec9ff3e2b43d596d8ca13443bbaa51c8c8fc63f9be676071f49226ea0e0"
     }
   ]
 }
