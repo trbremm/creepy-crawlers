@@ -90,6 +90,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-observer">
+<h2>Does a question count as a choice?</h2>
+<p>Five invented questions helped a local observer guess what kind of message might come next. It still had no evidence about which action to suggest. <a href="../argiope/2026-12-18-0928-thiago-silent-local-turn-observer.html">Try the two forecasts.</a></p>
+</article>
+
 <article class="day" id="d2026-12-18-thiago">
 <h2>How long does an old habit last?</h2>
 <p>When invented choices reversed, a recent majority guessed three of the next sixteen. Remembering just the last choice in each context got twelve. <a href="../argiope/thiago-pilot.html">See the synthetic comparison.</a></p>

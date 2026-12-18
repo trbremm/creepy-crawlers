@@ -1,0 +1,13 @@
+{
+  "topic": "thiago-observer",
+  "intent": "Can an offline companion predict the next kind of message without treating every message as a preference?",
+  "intervention": "At the end of a synthetic turn, the observer saves two guesses. One concerns the form of the next message. The other concerns the next explicitly labeled action. The next submission in the same session tests those guesses.",
+  "observation": "Five questions gave two correct form guesses after a short warm-up. None of the questions counted as an action choice.",
+  "interpretation": "Switching sessions kept the old forecast separate. Disabling the observer left the input unread. Removing an example invalidated later scores.",
+  "uncertainty": "This measures the local interface. It cannot establish personal benefit or coverage across all Codex clients.",
+  "next_test": "Replay interrupted and repeated turn IDs on an isolated client with synthetic fixtures.",
+  "source": "log/2026-12-18/0928-thiago-silent-local-turn-observer.md",
+  "revision": "24dffd4a9844309e71ac9546eac46fd9ffa3f3a3",
+  "outcome": "supports",
+  "audience": "Thiago and Oppenheimer"
+}

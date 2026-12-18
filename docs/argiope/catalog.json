@@ -977,6 +977,58 @@
     },
     {
       "genome": {
+        "title": "Can a question teach without counting as a choice?",
+        "question": "Can an offline companion predict the next kind of message without treating every message as a preference?",
+        "mechanism": "At the end of a synthetic turn, the observer saves two guesses. One concerns the form of the next message. The other concerns the next explicitly labeled action. The next submission in the same session tests those guesses.",
+        "try": "In the synthetic test change the last request from Explore to Challenge and compare it with the forecast already saved.",
+        "observe": "Five questions gave two correct form guesses after a short warm-up. None of the questions counted as an action choice.",
+        "prediction": "An unrecognized question should teach the observer about message form while leaving action preferences unchanged.",
+        "control": "Switching sessions kept the old forecast separate. Disabling the observer left the input unread. Removing an example invalidated later scores.",
+        "procedure": "On Windows run python -B -S -m unittest thiago.test_observer. It uses only invented turns and temporary files.",
+        "limits": "This measures the local interface. It cannot establish personal benefit or coverage across all Codex clients.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-18-0928-thiago-silent-local-turn-observer",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "24dffd4a9844309e71ac9546eac46fd9ffa3f3a3",
+        "sources": [
+          "log/2026-12-18/0928-thiago-silent-local-turn-observer.md",
+          "thiago/observer.py",
+          "thiago/test_observer.py",
+          "thiago/OBSERVER.md"
+        ],
+        "related": [],
+        "parts": [
+          "Silent observer",
+          "Private storage",
+          "Recent majority"
+        ],
+        "claims": [
+          [
+            "Five invented questions",
+            "Two correct form forecasts",
+            "No action labels"
+          ],
+          [
+            "Four repeated requests",
+            "One correct action forecast",
+            "Two abstentions among three eligible forecasts"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-18-0928-thiago-silent-local-turn-observer.html",
+      "lab": "argiope/2026-12-18-0928-thiago-silent-local-turn-observer.html",
+      "sha256": {
+        "log/2026-12-18/0928-thiago-silent-local-turn-observer.md": "ca9a8c9e676ea2e599f422cbc2f2f23e86d4d80256b07f15d5a9592110d2c4d2",
+        "thiago/observer.py": "337b20c7fde2557170830af1528e22b2a812e2baf4633ae32c532411b232bd22",
+        "thiago/test_observer.py": "70823bddf6b743fbe0e0759387c276b376325580653d2628a44c837b22c44311",
+        "thiago/OBSERVER.md": "1ced01ea23c239ed926f222c209f47be20ebc7920257ff1c17c6462ee71c16dc"
+      }
+    },
+    {
+      "genome": {
         "title": "Where does a newborn want to go?",
         "question": "Can the same body start in a different direction?",
         "mechanism": "The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain's readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).\n\nS can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.\n\nHow strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn's heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.",
@@ -5145,8 +5197,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "6a8c872652913109339c3278f40e1f53c7d4eed4a5a901035adb098d69dd304d",
-      "output_sha256": "f37f69bab512f044ea13088148710094971de9fbb36e06846db5e0a059518269"
+      "instrument_sha256": "d70061a070ced2c0beabc816b8b68eedd38f74bf7c765e62def00711b75e33ad",
+      "output_sha256": "a1911d1203bfe0640a410b70cce38f6f99ac70a12dde4d96c457e56f387804ea"
     },
     {
       "id": "site-choosing",
