@@ -90,6 +90,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-seam-reread"><h2>18 December 2026. Ask twice, then change something</h2><p>One twin rested while the other answered three questions. Could they both take in another change? <a href="../argiope/seam-reread.html">Compare the twins</a>.</p></article>
+
 <article class="day" id="d2026-12-18-seam-meaning"><h2>18 December 2026. A memory without a clock</h2><p>Both eyes stayed dark. Swapping a few contacts changed which eye the pupil remembered touching first. <a href="../argiope/seam-meaning.html">Try the swap</a>.</p></article>
 
 <article class="day" id="d2026-12-18-pandora-convergence"><h2>18 December 2026. A fourth edit for Pandora</h2><p>We traded some short lessons for longer ones. With a fixed switch, the pupils remembered four edits much more often and kept their shorter answers. The strain readers gave up some of those answers. <a href="../argiope/pandora-convergence.html">Compare the two readers</a>.</p></article>

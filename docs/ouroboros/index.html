@@ -67,6 +67,7 @@
 <a href="../argiope/seam-school.html">Which links are worth keeping?</a>
 <a href="../argiope/pandora-convergence.html">What did it cost to remember four edits?</a>
 <a href="../argiope/seam-meaning.html">Which eye did you touch?</a>
+<a href="../argiope/seam-reread.html">Try asking twice</a>
 </aside>
 </div>
 </main>
