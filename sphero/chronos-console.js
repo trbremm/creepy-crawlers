@@ -65,6 +65,10 @@ function draw(rows){
   $('time').textContent=(last?.t??0).toFixed(1)+' s';
   $('position').textContent=last?'Forward '+last.position[0].toFixed(2)+' m  /  Left '+last.position[1].toFixed(2)+' m':'Awaiting locator';
   $('action').textContent=last?.action??'Idle';
+  if(last?.impulse){
+    const {gain,axial,valid}=last.impulse;
+    $('action').textContent+=' / gain '+gain.toFixed(2)+' / '+(valid?axial.toFixed(2)+' m/s':'gap');
+  }
 }
 let busy=false,version='',rows=[],editing=false;
 function lock(){

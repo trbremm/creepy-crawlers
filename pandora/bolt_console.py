@@ -70,7 +70,8 @@ def scan():
 
 
 class Session:
-    def __init__(self):
+    def __init__(self,gland=False):
+        self.gland=gland
         self.lock=Lock()
         self.stop=Event()
         self.busy=False
@@ -128,7 +129,7 @@ class Session:
                     self.status='Connecting'
                     toy=self.devices[action]
                 try:
-                    result=trial.run_selected(toy,self.stop,self.add,lambda:self.level)
+                    result=trial.run_selected(toy,self.stop,self.add,lambda:self.level,gland=self.gland)
                 except TimeoutError as exc:
                     if self.stop.is_set():
                         status='Stop unconfirmed / Bluetooth timeout'
@@ -152,9 +153,9 @@ class Session:
 
 
 class Twins:
-    def __init__(self):
+    def __init__(self,gland=False):
         self.lock=Lock()
-        self.balls={key:Session() for key in ('yin','yang')}
+        self.balls={key:Session(gland) for key in ('yin','yang')}
         self.scanning=False
         self.error=''
 
@@ -254,15 +255,18 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200,self.server.session.snapshot())
 
 
-def serve(port=8735):
+def serve(port=8735,*,gland=False):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     server.host=f'127.0.0.1:{server.server_port}'
-    server.session=Twins()
+    server.session=Twins(gland)
     server.token=secrets.token_hex(24)
     return server
 
 
 if __name__=='__main__':
-    with serve() as server:
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--gland',action='store_true',help='Use gland-modulated acceleration on both boards')
+    with serve(gland=parser.parse_args().gland) as server:
         print('http://'+server.host+'/',flush=True)
         server.serve_forever()

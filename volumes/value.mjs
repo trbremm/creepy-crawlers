@@ -25,12 +25,12 @@ export function develop({value:g,leaf},cells,saved){
   const field=tissue({...leaf,ports:[]});
   const sites=[0,3,6].map(k=>leaf.inputs[k]);
   const outputs=sites.map(i=>i+25);
-  function losses(){
+  function losses(doubt){
     const row=s.last===null?[1,2]:cells[+s.last][bin(g,s.age)];
-    return [(s.left===null||s.left>0)&&!s.pending?g.cost:1,row[0]/row[1],g.unknown];
+    return [(s.left===null||s.left>0)&&!s.pending?g.cost:1,Math.min(1,row[0]/row[1]+doubt),g.unknown];
   }
-  function choose(){
-    const loss=losses();
+  function choose(doubt=0){
+    const loss=losses(doubt);
     field.pulse(sites,loss.map(l=>1-l),outputs);
     field.step({});
     const drive=field.displacement(outputs);

@@ -62,7 +62,13 @@ class Both(unittest.TestCase):
         self.assertFalse(link.thread.is_alive())
 
     def test_pair(self):
-        hub=c.Twins()
+        self.check_pair(False)
+
+    def test_gland_pair(self):
+        self.check_pair(True)
+
+    def check_pair(self,gland):
+        hub=c.Twins(gland)
         toys=pair()
         def wait(predicate):
             for _ in range(900):
@@ -82,6 +88,8 @@ class Both(unittest.TestCase):
             hub.start('both:'+ka+':'+kb)
             try:
                 wait(lambda:all(any(r['motor'] for r in s.rows) for s in (a,b)))
+                for s in (a,b):
+                    self.assertEqual('impulse' in s.rows[-1],gland)
                 self.assertEqual([max(r['motor'] for r in s.rows) for s in (a,b)],[255,139])
                 hub.start('yin:stop')
                 wait(lambda:not a.busy)

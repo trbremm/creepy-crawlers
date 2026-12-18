@@ -1,8 +1,9 @@
 import {develop,school} from './value.mjs';
+import {integrator} from './chronos-integrator.mjs';
 
 // A narrow trial of the same memory and inquiry port. A speed observation
 // cannot substitute for motor current or prove where the ball went.
-export function create(board,experience,saved){
+export function create(board,experience,saved,cut={}){
   const g=board.body;
   if(board.value.body==='bolt-live'){
     // The final ordinary bin pools all longer delays. Beyond the longest
@@ -13,11 +14,14 @@ export function create(board,experience,saved){
     board={...board,value:{...board.value,bins}};
   }
   const organ=develop(board,school(board.value,experience),saved?.organ);
+  if(board.integration&&saved&&!saved.impulse)throw Error('Missing integrator state');
+  const impulse=board.integration&&integrator(board.integration,saved?.impulse,cut);
   const local=structuredClone(saved?.local??{last:null,quiet:0,onset:null,peak:0});
   function step(sample){
     const t=sample.t,speed=Math.hypot(...sample.velocity);
     if(!Number.isFinite(t+speed)||t<0||local.last!==null&&
        (t<=local.last||(g.gap!==null&&t-local.last>g.gap)))throw Error('Missing or stale BOLT telemetry');
+    const feedback=impulse?.step(sample,local.last===null?0:t-local.last);
     local.last=t;
     organ.tick();
     local.quiet=speed<g.rest?local.quiet+1:0;
@@ -31,7 +35,7 @@ export function create(board,experience,saved){
         action='observed';
       }else action='listen';
     }else if(t>=g.start&&local.quiet>=g.quiet){
-      const choice=organ.choose();
+      const choice=organ.choose(feedback?.doubt);
       action=choice.action;
       if(action==='ask'&&g.last!==null&&t>g.last)action='wait';
       if(action==='ask'){
@@ -44,7 +48,9 @@ export function create(board,experience,saved){
     const memory=organ.save();
     const moving=local.onset!==null&&t-local.onset<g.width;
     return {speed:moving?g.speed:0,heading:0,
-      mind:{action,answer,peak:local.peak,left:memory.left,last:memory.last,age:memory.age}};
+      mind:{action,answer,peak:local.peak,left:memory.left,last:memory.last,age:memory.age,
+            ...(feedback?{impulse:feedback}:{})}};
   }
-  return {step,save:()=>({local:structuredClone(local),organ:organ.save()})};
+  return {step,save:()=>({local:structuredClone(local),organ:organ.save(),
+                          ...(impulse?{impulse:impulse.save()}:{})})};
 }

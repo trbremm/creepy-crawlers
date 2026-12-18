@@ -22,6 +22,14 @@ Gaps in telemetry break the line. The meters show the last eight seconds.
 Motor shows requested strength. The locator can drift and velocity
 alone cannot distinguish a shove from delivered motor effort.
 
+## Experimental acceleration integrator
+
+Launch the local server with `.\Chronos-Page.cmd --gland` for both
+boards. The display adds gland gain and a signed, short-memory estimate
+of forward velocity change in m/s. It does not replace the locator.
+The plain launcher retains the original reader. Run
+`python -B -m pandora.chronos_gland` for offline comparisons.
+
 ## BOLT command line
 
 - `.\Chronos-BOLT.cmd --arm` runs until Ctrl+C. To select a specific
