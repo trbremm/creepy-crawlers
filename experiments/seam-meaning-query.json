@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "seam-meaning-query",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Which touch changed something?",
+  "question": "Can one cue bring back an event without giving its position?",
+  "mechanism": "A wave visits the newest contacts first. The pupil compares nearby signals and learns which combinations match each cue. The same three outputs describe the selected touch.",
+  "prediction": "Teach opposite meanings for the same cue. With the memories held fixed, the answer should follow the lesson.",
+  "control": "Keep equal numbers of both kinds of touch. Append one more. Only the matching cue should change its answer. Compare with the best fixed position chosen in hindsight.",
+  "procedure": "Practice with one touch at a time. Ask about longer streams. Repeat after restart and try a cue with no matching event.",
+  "limits": "Four supervised relations over two binary eyes. Practice taught the reader about changes. We supplied the order of search and a symmetry between dark and bright. The earlier reader had seen all eye pairs.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora"
+  ],
+  "related": [
+    "seam-select",
+    "seam-reread",
+    "seam-meaning"
+  ],
+  "sources": [
+    "log/2026-12-18/1449-seam-meaning-query.md",
+    "mendel/return_seams.py",
+    "volumes/selective.mjs",
+    "pandora/meaning.py",
+    "pandora/meaning_rank.py",
+    "pandora/selective.mjs",
+    "ouroboros/meaning/README.md",
+    "ouroboros/meaning/scores.json",
+    "ouroboros/meaning-rank.json"
+  ],
+  "source_revision": "522a30a01fb2e8524eaf4aa406a5276b1af2d7b7",
+  "claims": [
+    [
+      "A touch updated the matching answer alone.",
+      "576 of 576 paired trials.",
+      "Equal frequencies before the new touch"
+    ],
+    [
+      "Content helped more than a fixed rank.",
+      "1152 correct against 662 at the best fixed positions.",
+      "Balanced cue requests"
+    ],
+    [
+      "The new school transferred to two bright eyes.",
+      "16 of 16 held questions per pupil with pair products alone.",
+      "Single events after feature selection"
+    ]
+  ],
+  "observe": "Changing only the learned cue weights changes which touch returns.",
+  "try": "Follow the meaning instructions. Ask K and M about the same three touches and switch pupils. Then try two touches that changed nothing.",
+  "graphics": {
+    "subject": "waves",
+    "relation": "compare",
+    "partner": "waves",
+    "alt": "Two waves meet as the reader compares successive touches."
+  }
+}

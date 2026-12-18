@@ -18,13 +18,14 @@ from mendel.research import validate
 
 PORTS = {
     "library": "site-librarian",
+    "insight": "2026-12-18-1207-hive-work-teaches-pandora-through-shared",
     "handoffs": "one-description",
     "site": "2026-12-17-2002-ship-the-whole-site-through-argiope-without",
     "hive": "site-recursive-hive",
     "storage": "2026-12-17-2250-pandora-storage-maintenance",
     "dream": "2026-12-18-0742-aurora",
 }
-PERIOD = {"library": 2, "handoffs": 4, "site": 24, "hive": 168}
+PERIOD = {"library": 2, "handoffs": 4, "site": 24, "hive": 168, "insight": 24}
 GIB = 1 << 30
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,6 +73,8 @@ def regulate(body, state, now, free, ac, *, cut=None, first_night="", stopped=Fa
     # Public snapshots change independently of the installed code.
     if state.get("changed"):
         pressure["library"] = pressure["handoffs"] = pressure["site"] = 1
+    if state.get("changed") or state.get("insight_pending"):
+        pressure["insight"] = 1
     pressure["storage"] = int(night or low)
     pressure["dream"] = int(night and day>=first_night and state.get("night","") < day)
     if low:
@@ -80,6 +83,8 @@ def regulate(body, state, now, free, ac, *, cut=None, first_night="", stopped=Fa
            and t>=state.get("retry",{}).get(job,0)]
     if not ac or free < 20*GIB or stopped or len(reached)!=len(state["ids"]):
         due = [k for k in due if k!="dream"]
+    if free < 20*GIB or state.get("insight_paused") or "dream" in due:
+        due = [k for k in due if k!="insight"]
     if not ac:
         due = []
     return dict(reach=len(reached), disconnected=sorted(set(PORTS)-connected),
@@ -178,12 +183,19 @@ def tick(repo, home, config, *, now=None, once=False):
         validate(genes,body)
         s.update(changed=rev!=s.get("snapshot"), worktrees=inventory,
                  free_bytes=free, ac=bool(plugged_in()), ids=sorted(genes))
+        previous = s["results"].get("insight", {})
+        s["insight_pending"] = (previous.get("snapshot") != rev or
+                                previous.get("runtime") != config["revision"] or
+                                not (home/"insight/latest.json").is_file())
+        s["insight_paused"] = (home/"STOP-INSIGHT").exists()
         schedule = regulate(body,s,now,free,s["ac"], first_night=config["first_night"],
                             stopped=(home/"STOP-DREAM").exists())
         s["schedule"] = schedule
         # A failed pass does not reset its demand. A new snapshot can
         # also invalidate yesterday's route comparisons before they are due.
+        from insight.harvest import harvest
         jobs = {
+            "insight": lambda: harvest(repo,home,config["revision"],rev),
             "library": lambda: health.library(genes,body),
             "handoffs": lambda: health.handoffs(repo,rev),
             "site": lambda: health.site(repo,rev,catalog),
@@ -209,6 +221,8 @@ def tick(repo, home, config, *, now=None, once=False):
                 if job=="storage":
                     s["cursor"] = result["cursor"]
                     s["free_after_storage"] = shutil.disk_usage(repo).free
+                if job=="insight":
+                    s["insight_pending"] = False
                 if job=="dream":
                     s["night"] = night_id(now)
                 s["last"][job] = stamp
@@ -229,6 +243,7 @@ def tick(repo, home, config, *, now=None, once=False):
             s["snapshot"] = rev
         s.update(active=None, finished=datetime.now().isoformat(timespec="seconds"))
         s["attention"] = {
+            "insight_unmapped": s["results"].get("insight",{}).get("counts",{}).get("unmapped"),
             "site": sum(len(s["results"].get("site",{}).get(k,[])) for k in ("missing","stale","broken")),
             "handoffs": len(s["results"].get("handoffs",{}).get("review",{})),
             "stalled_indexes": len(inventory["long_index_locks"]),
@@ -242,9 +257,38 @@ def tick(repo, home, config, *, now=None, once=False):
 
 def control(argv):
     parser = argparse.ArgumentParser(prog="python -m pandora homeostasis")
-    parser.add_argument("action", choices=["status","pause","resume","pause-dream","resume-dream"])
+    parser.add_argument("action", choices=["status","pause","resume","pause-dream","resume-dream",
+                                           "pause-insight","resume-insight","skills"])
+    parser.add_argument("study", nargs="?")
     args = parser.parse_args(argv)
     home = folder()
+    if args.action=="skills":
+        found = False
+        for name in ("latest", "backfill"):
+            path = home/"insight"/(name+".json")
+            if not path.exists():
+                continue
+            data = json.loads(path.read_bytes())
+            result = dict(report=name, snapshot=data["snapshot"], runtime=data["runtime"])
+            if args.study:
+                if args.study not in data["studies"]:
+                    continue
+                study = data["studies"][args.study]
+                result.update(study)
+                if "goal" in study:
+                    result["control"] = data["verified"]["proofs"][study["goal"]]["control"]
+                    result["plan"] = [data["verified"]["recipes"].get(step, {"base":step})
+                                      for step in study["steps"]]
+            else:
+                result.update(data["summary"])
+            print(json.dumps(result, indent=2))
+            found = True
+        if not found:
+            print("No matching completed Insight report")
+            return 1
+        return 0
+    if args.study:
+        parser.error("Only skills accepts a study ID")
     if args.action=="status":
         report = home/"status.json"
         if not report.exists():
@@ -253,9 +297,12 @@ def control(argv):
         data = json.loads(report.read_bytes())
         print(json.dumps({k:v for k,v in data.items() if k not in ("ids","results","history")} |
                          dict(paused=(home/"STOP").exists(), dream_paused=(home/"STOP-DREAM").exists(),
+                              insight_paused=(home/"STOP-INSIGHT").exists(),
+                              insight=data["results"].get("insight"),
                               dream=data["results"].get("dream")),indent=2))
     else:
-        flag = home/("STOP-DREAM" if args.action.endswith("-dream") else "STOP")
+        flag = home/("STOP-INSIGHT" if args.action.endswith("-insight") else
+                     "STOP-DREAM" if args.action.endswith("-dream") else "STOP")
         if args.action.startswith("pause"):
             home.mkdir(parents=True,exist_ok=True)
             flag.touch()

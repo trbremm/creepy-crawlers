@@ -50,3 +50,11 @@ def plan(study):
     else:
         place(brief["partner"],right)
     return dict(relation=action,pieces=pieces,delay=action=="orbit" and initial.get("slow",False))
+
+
+def guide(plan):
+    """The composition owns the path. It never specifies the dash lengths."""
+    return {
+        "compare": ("divider", "M120 15q-2 42 0 90"),
+        "approach": ("trail", "M8 96Q36 100 58 79T160 44"),
+    }[plan["relation"]]

@@ -1,0 +1,13 @@
+{
+  "topic": "wing-modes",
+  "intent": "Separate a supplied ripple from two useful wing movements.",
+  "intervention": "Remove one Fourier bin before or after subtracting the shoulder. Match the ripple first to the shoulder and then to the intended bend.",
+  "observation": "At shoulder rate the absolute edit gave 19.799 degrees RMS error and the relative edit zero. At bend rate both gave 9.899 degrees versus 6.364 unedited.",
+  "interpretation": "A joint address can protect the parent when rates coincide. Rate alone cannot identify components within the same joint.",
+  "uncertainty": "Supplied angles, known frequency, prescribed hinge. No learned separation or dynamics.",
+  "next_test": "Perturb the estimated parent angle and measure leakage.",
+  "source": "log/2026-12-18/1854-wing-modes.md",
+  "revision": "41fbbaa61fa7613eef17e57ac61ceee93f19449c",
+  "outcome": "supports",
+  "audience": "DaVinci and Escher"
+}

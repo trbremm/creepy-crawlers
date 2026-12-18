@@ -8,13 +8,14 @@ import sys
 
 from pandora.recipe_hive import compose, investigate
 from . import ROOT, Shelf, catalog, load, scan
-from . import suppliers as s
+from . import events, suppliers as s
 
 GROWN = ROOT/"insight/grown.json"
 BASE = ROOT/"insight/shelf.json"
 
 # A vocabulary and a test contract per domain. No study IDs or recipe edges.
 DOMAINS = {
+    "paired-events": events.CONTRACT,
     "gaps": ({s.PARITY}, {
         "Square grid": "grid", "Ring of cells": "ring", "Delayed link": "circuit",
         "Spark": "hits", "Flash detector": "gaps"}),
@@ -25,7 +26,7 @@ DOMAINS = {
 
 FILES = {"insight/__init__.py", "insight/suppliers.py", "insight/growth.py", "insight/investigate.cjs",
          "pandora/recipe_hive.py", "docs/recursive-hive/core.js", "insight/shelf.json"}
-DATA = {"player": {"insight/player.cjs", "volumes/genome_colonies.cjs",
+DATA = {"paired-events": events.FILES, "player": {"insight/player.cjs", "volumes/genome_colonies.cjs",
                    "volumes/genome_foragers.cjs", "volumes/hive_ca/brains.json",
                    "volumes/results/genome_colonies.json", "erasure/examples.json", s.EVIDENCE},
         "gaps": {"volumes/artifacts.py"}}
@@ -86,6 +87,9 @@ def select(goal, suppliers, base, entries):
     if goal == "gaps":
         truth = {"8-0": 8, "8-1": 9}
         probe = s.clock
+    elif goal == "paired-events":
+        truth = events.totals(load(ROOT/events.EVIDENCE)[:2])
+        probe = events.probe
     elif goal == "heading":
         from .transfer import measure, reference
         truth, probe = reference(), measure
@@ -156,17 +160,21 @@ def grow():
             files.add(row["path"])
         if not targets:
             continue
-        plan, proof = select(goal, s.OPS, base, entries)
+        ops = events.OPS if goal == "paired-events" else s.OPS
+        plan, proof = select(goal, ops, base, entries)
         names, additions = compile_plan(plan, {**base["recipes"], **recipes})
         recipes.update(additions)
         saved = json.loads(json.dumps(dict(base, recipes={**base["recipes"], **recipes}), sort_keys=True))
-        restored = replay(Shelf(entries, saved), goal, names[goal], s.OPS)
+        restored = replay(Shelf(entries, saved), goal, names[goal], ops)
         if restored != plan:
             raise ValueError("Round trip changed a supplier")
-        control = s.verify_clock(restored) if goal == "gaps" else s.player(restored, fresh=True)
+        if goal == "paired-events":
+            control = events.probe(restored, fresh=True)
+        else:
+            control = s.verify_clock(restored) if goal == "gaps" else s.player(restored, fresh=True)
         proofs[goal] = dict(proof, studies=sorted(targets), control=control)
         files.update(DATA[goal])
-        files.update(op.source for candidate in compose(goal, s.OPS) for op in candidate.values())
+        files.update(op.source for candidate in compose(goal, ops) for op in candidate.values())
         for key, parts in targets.items():
             bindings = {part: [names[ports[part]], ports[part]] for part in parts}
             studies[key] = dict(parts=bindings)

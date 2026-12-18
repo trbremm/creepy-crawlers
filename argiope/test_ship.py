@@ -78,8 +78,10 @@ class Delivery(unittest.TestCase):
         config["order"] = ["", "volume/smooth.html", *[row["path"] for row in config["native"]]]
         from argiope.bench import LIVE
         # A small checkout keeps the dependent toys registered, just as a full build does.
+        related = {ref for p in (self.root/"experiments").glob("*.json")
+                   for ref in load(p).get("related", [])}
         for key, path in load(ROOT/"argiope/site.json")["instruments"].items():
-            if path in LIVE.values() and key not in config["instruments"]:
+            if (path in LIVE.values() or key in related) and key not in config["instruments"]:
                 config["instruments"][key] = path
                 genome = load(ROOT/f"experiments/site/{key}.json")
                 config["order"].extend(row["path"] for row in genome["routes"])
@@ -170,6 +172,62 @@ class Delivery(unittest.TestCase):
         self.assertEqual(html, (self.root/"docs"/path).read_text(encoding="utf8"))
         with self.assertRaises(ValueError):
             write_pages({"../escape.html": html}, root=self.root)
+
+    def test_roles_reach_the_marks(self):
+        from bodygen.brief import describe
+        from escher.illustrate import render
+        from bodygen.davinci import plan
+        drawings = []
+        for a,b in (("fish","spider"),("spider","fish")):
+            sentence = f"The {b} is approached by the {a}."
+            self.g["graphics"] = dict(sentence=sentence)
+            self.genome.write_text(json.dumps(self.g))
+            files = deliver(self.root)
+            studies = json.loads(files["argiope/catalog.json"])["experiments"]
+            art = next(s["illustration"] for s in studies if s["genome"]["id"]=="slow-link")
+            self.assertEqual(art["examples"][0]["id"], "fly-passive")
+            explicit = dict(subject=a, relation="approach", partner=b, alt=sentence)
+            control = plan(dict(self.g, graphics=explicit))
+            self.assertEqual(art["plan"], control)
+            self.assertEqual(files[art["path"]], render(control, sentence))
+            drawings.append(files[art["path"]].split("</title>")[-1])
+        self.assertNotEqual(*drawings)
+        with self.assertRaisesRegex(ValueError, "which relation"):
+            validate(dict(self.g, graphics={"sentence":"Fish never approaches spider."}),
+                     "slow-link", self.root)
+
+    def test_shared_question_and_conflict(self):
+        from bodygen.brief import describe
+        import subprocess
+        import sys
+        path = self.root/"argiope/phrases.json"
+        lessons = load(path)
+        row = lessons.pop("fly-passive")
+        requests = {"x":"Fish is approached by spider", "y":"Book is approached by bug",
+                    "z":"A spider approaches a fish."}
+
+        def restart():
+            path.write_text(json.dumps(lessons))
+            script = ("from bodygen.brief import describe; import json, sys; from pathlib import Path; "
+                      "print(json.dumps(describe(Path(sys.argv[1]), json.load(sys.stdin))))")
+            return json.loads(subprocess.check_output([sys.executable, "-c", script, str(self.root)],
+                              input=json.dumps(requests), text=True, cwd=ROOT))
+
+        cold = restart()
+        self.assertEqual(list(cold["questions"].values()), [["x","y"]])
+        self.assertEqual(set(cold["answers"]), {"z"})
+        lessons["fly-passive"] = row
+        warm = restart()
+        self.assertFalse(warm["questions"])
+        self.assertEqual([warm["answers"][k]["graphics"]["subject"] for k in requests],
+                         ["spider","bug","spider"])
+        lessons["opposite"] = dict(row, sentence="Fly is approached by lamp.")
+        conflict = restart()
+        self.assertEqual(conflict["answers"], cold["answers"])
+        self.assertEqual(list(conflict["questions"].values()), [["x","y"]])
+        for name in ("fly-passive","opposite"):
+            self.assertIn(name, next(iter(conflict["questions"])))
+        self.assertTrue(describe(self.root, {"x":"Bird approaches lamp"})["questions"])
 
     def test_artists(self):
         from hashlib import sha256

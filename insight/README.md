@@ -202,3 +202,14 @@ explicitly where relevant. Candidate lists never authorize execution.
 
 Run the cut, restart and delivery checks with
 `python -B -m unittest insight.test_questions insight.test_primitives insight.test_growth insight.test_insight pandora.test_recursive_lab argiope.test_ship`.
+
+## Local extraction across the catalog
+
+See [homeostasis](../librarian/HOMEOSTASIS.md#insight-extraction) for
+the periodic extraction and backfill commands. The CLI audit remains
+authored-only. The installed job also tries every adapted study in the
+public catalog. It records unresolved parts and keeps manual bindings
+separate. The paired event contract compares the selected and swapped
+contacts, then regrades replies on the other two practice orders. Its
+binary output reads the admitted traces even with an untrained forecast.
+A mapped recipe does not qualify the reader or promote a creature part.

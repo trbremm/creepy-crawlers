@@ -36,6 +36,33 @@ class Rest(unittest.TestCase):
                          {"seam-meaning", "seam-reread"})
         self.assertEqual(pulse(fragment, "seam-reread"), ids)
 
+    def test_timing_and_recall_are_separate_comparisons(self):
+        from .relations import pulse
+        timing = {"eraser-events", "2026-12-18-1946-curved-time",
+                  "2026-12-18-1901-ink-critters", "causal-dream"}
+        recall = {"seam-reread", "seam-select", "seam-meaning-query"}
+        groups = [g for g in self.body["groups"] if g["id"] in {"early-signal", "which-touch"}]
+        fragment = dict(self.body, groups=groups)
+        for edge, members in (("early-signal", timing), ("which-touch", recall)):
+            for root in members:
+                self.assertEqual(pulse(fragment, root), members)
+                self.assertEqual(pulse(fragment, root, edge), {root})
+
+    def test_insight(self):
+        day = NOW-timedelta(hours=8)
+        self.assertIn("insight",self.due(day))
+        self.assertNotIn("insight",self.due(day,cut="reviewed-recall"))
+        self.assertNotIn("insight",self.due(day,free=10))
+        self.assertNotIn("insight",self.due(day,ac=False))
+        self.assertNotIn("insight",self.due())
+        self.state["last"] = {"insight":day.timestamp()}
+        self.assertNotIn("insight",self.due(day))
+        self.assertIn("insight",self.due(day+timedelta(days=1)))
+        self.state["insight_pending"] = True
+        self.assertIn("insight",self.due(day))
+        self.state["insight_paused"] = True
+        self.assertNotIn("insight",self.due(day))
+
     def test_calendar(self):
         self.assertIn("dream",self.due())
         self.assertNotIn("dream",self.due(first_night="2026-12-20"))

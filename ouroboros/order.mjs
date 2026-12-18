@@ -150,6 +150,7 @@ function run({stream,fit,sheet}){
   for(const twin of [0,1]){
     const train=marked(1005,[1,2,3])
     const readers=['events','change','blank'].map(mode=>[mode,practice(train,twin,mode)])
+    if(sheet.inhibition)readers.push(['selected',practice(train,twin,'selected')])
     const entry={}
     for(const [kind,counts] of Object.entries({familiar:[1,2,3],novel:[4,5,6]})){
       const rows=marked(930,counts)

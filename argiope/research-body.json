@@ -8,6 +8,40 @@
   ],
   "groups": [
     {
+      "id": "early-signal",
+      "members": ["eraser-events", "2026-12-18-1946-curved-time", "2026-12-18-1901-ink-critters", "causal-dream"],
+      "question": "Can the same final answer hide a different first response?",
+      "check": "Interrupt one early signal with the same input. Compare the first change and the final outcome separately."
+    },
+    {
+      "id": "which-touch",
+      "members": ["seam-reread", "seam-select", "seam-meaning-query"],
+      "question": "Does the question pick a position or a kind of touch?",
+      "check": "Append a touch of the other kind. Ask again, then move the position back one place."
+    },
+    {
+      "id": "causal-intervention",
+      "members": ["causal-dream", "wing-modes", "escher-wings"],
+      "question": "Can the same visible movement come from different causes?",
+      "check": "Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation."
+    },
+    {
+      "id": "wing-frames",
+      "members": ["wing-modes", "escher-wings"],
+      "question": "Which part of the wing owns the change?",
+      "check": "Keep the inner part fixed and edit the outer part. Then move both together."
+    },
+    {
+      "id": "ink-across-scales",
+      "members": [
+        "escher-wings",
+        "escher-mosaic",
+        "escher-paper"
+      ],
+      "question": "Can the same ink lesson work at a new size?",
+      "check": "Double the span and silence only the contacts that join neighbouring marks."
+    },
+    {
       "id": "new-question",
       "members": [
         "research-body",
@@ -33,6 +67,8 @@
       "id": "expression",
       "members": [
         "2026-12-17-2222-escher-wording",
+        "escher-paper",
+        "escher-mosaic",
         "site-escher",
         "one-description",
         "site-pattern-garden"
@@ -646,6 +682,34 @@
       ],
       "question": "When does a familiar phrase lead to the wrong study?",
       "check": "Remove the reviewed example and try a question that asks you to ignore the familiar cue."
+    },
+    {
+      "id": "meaningful-repeat",
+      "members": [
+        "eraser-events",
+        "seam-reread",
+        "site-ouroboros"
+      ],
+      "question": "Which repetitions should leave a memory alone?",
+      "check": "Exchange the two colours and compare the admitted pulses with a resting twin."
+    },
+    {
+      "id": "curved-time",
+      "members": [
+        "site-volume-arrow",
+        "2026-12-18-1946-curved-time"
+      ],
+      "question": "Does remembering the input also preserve a forecast?",
+      "check": "Compare the initial side with the next side on the same pulse at each crossing."
+    },
+    {
+      "id": "quill-choices",
+      "members": [
+        "site-critters",
+        "2026-12-18-1901-ink-critters"
+      ],
+      "question": "Does a steadier choice help a bug find food?",
+      "check": "Turn off recent outcomes while keeping the same steering skills. Count brief choices and meals separately."
     }
   ]
 }

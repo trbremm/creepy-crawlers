@@ -83,7 +83,7 @@
       ],
       "sha256": {
         "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md": "19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6",
-        "argiope/test_ship.py": "373cbf7805c6f136a4a3f2109dd6618433995aca9319cb5b757524c767077598",
+        "argiope/test_ship.py": "b163e356ddc9f28f7de91cd91828cb769e5caa778a23fe2ed3c440a399f96dd2",
         "argiope/browser_check.py": "44937d150c4b6bab5c12c4630caf7544d41514fce4645ccf5c9d5aaf81098ee1",
         "argiope/site.py": "b16e4bd7731ec297d152d85270007878dd1549d8470433bf9f965d4cfaf9b381"
       },
@@ -499,6 +499,8 @@
           "pandora/escher_scenes.py"
         ],
         "related": [
+          "escher-paper",
+          "escher-mosaic",
           "site-escher",
           "one-description",
           "site-pattern-garden"
@@ -527,6 +529,8 @@
           "id": "expression",
           "members": [
             "2026-12-17-2222-escher-wording",
+            "escher-paper",
+            "escher-mosaic",
             "site-escher",
             "one-description",
             "site-pattern-garden"
@@ -543,7 +547,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-17-2222-escher-wording.svg",
@@ -673,7 +677,7 @@
       ],
       "sha256": {
         "log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md": "a4771948d1326133ebc265e76d71ec4c2707a9a88e03ff05efb7c236fada54a0",
-        "erasure/README.md": "8ca4eff7981df58032951affcc25a2621be45e0f672f08452cb3a96ec7e47d3a",
+        "erasure/README.md": "c45a421487c3b4638eefe386ba798505dd92767ba7cbfb462d271b53885812b2",
         "erasure/projection.py": "de3caba38061194881fd4c44e792ce30ada95a9a205ceb2b826b635f93cd01f5",
         "erasure/freeze.py": "d8aa5c12681131cc5fe0fc35fe530be5d546e3c10c6678b5055169c53f17528b",
         "erasure/trial.py": "3f7e6e094f04ecb55b0e713bac8937743454cbba4edcbc83ad250e15b48b0367",
@@ -812,7 +816,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-17-2250-pandora-storage-maintenance.svg",
@@ -931,7 +935,7 @@
       ],
       "sha256": {
         "log/2026-12-17/2258-erasure-audit-of-the-meadow-and-flight-consumers.md": "a42d4ecaab06179c35e0bf4c42eccb5d53067ec7ae8f581a4da2b721e27f58cf",
-        "erasure/README.md": "8ca4eff7981df58032951affcc25a2621be45e0f672f08452cb3a96ec7e47d3a",
+        "erasure/README.md": "c45a421487c3b4638eefe386ba798505dd92767ba7cbfb462d271b53885812b2",
         "erasure/consumers.py": "0ab368954a425601707d97e833ff286b0381a929fa1a2eb28b97a6c593b3fa10",
         "docs/decide/brain.js": "e97f7d08dba8d64d8ba98d6a134e84b573a1082ab7fdb0ba5dbf2c0071d14c67",
         "docs/fly/rhythm-world.js": "7834bc717014fc9180cc8d92d6e5d2043f18714ea7a4c6b737920b004520f450",
@@ -1500,7 +1504,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.svg",
@@ -1941,7 +1945,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-18-0006-replaying-a-trace-before-trusting-its-label.svg",
@@ -2070,7 +2074,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-18-0742-aurora.svg",
@@ -2201,7 +2205,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-18-0758-hive-school.svg",
@@ -2333,13 +2337,13 @@
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
         "pandora/growth.py": "39f08790e1e02337932d7cdaa1f19e3389b9bdf4ea423f80d89e9a60549cd7cc",
-        "pandora/test_growth.py": "db34b2005863652564e42f800d6b49fa774b0866ad829eb43d0830b4d3d78e8a",
-        "pandora/growth_cases.json": "00f21197356ebd65e532b525e3f516ac04fe2e2a3660a52ae522b1b9303707ce",
+        "pandora/test_growth.py": "8831607d351b86b977930a99fd66e5e0e3b1cab653be8b7d8274039f8426cf98",
+        "pandora/growth_cases.json": "da7ac0fde451961a59698c07f4d09be24af8cbb0888f237f4e1828d1284454d3",
         "pandora/GROWTH.md": "944e6bb35646bbb6aa565df1008fdeab621474b61809319322413b6b2dad2ca9",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.svg",
@@ -2452,12 +2456,12 @@
       "sha256": {
         "log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md": "45651031cafb2d81fb302a4d14a32a058673a5f67c79392d3beed76fadb75635",
         "pandora/exchange.py": "a487e03863ecb5a40d6a2635c351a47bc0bb7fdd42626469d6c084eeb8bba06f",
-        "pandora/test_growth.py": "db34b2005863652564e42f800d6b49fa774b0866ad829eb43d0830b4d3d78e8a",
+        "pandora/test_growth.py": "8831607d351b86b977930a99fd66e5e0e3b1cab653be8b7d8274039f8426cf98",
         "pandora/GROWTH.md": "944e6bb35646bbb6aa565df1008fdeab621474b61809319322413b6b2dad2ca9",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-18-1207-hive-work-teaches-pandora-through-shared.svg",
@@ -2583,7 +2587,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/2026-12-18-1219-does-hive-teaching-reduce-pandora-research.svg",
@@ -2626,6 +2630,1107 @@
         "reader": "unmapped"
       },
       "delivery": "match"
+    },
+    {
+      "genome": {
+        "title": "Quill in Ink Critters",
+        "question": "Can a bug hold a choice long enough to finish a meal?",
+        "mechanism": "Eleven competing fields receive sensations. Eleven more briefly remember changes after a choice.",
+        "try": "Open Ink Critters. Switch brains or turn off recent outcomes.",
+        "observe": "Follow the top three drives as the bug nears a wall or a spider.",
+        "prediction": "Quill should make fewer brief choices without increasing spider deaths.",
+        "control": "Run the original rules and disconnect the return from the outcome fields.",
+        "procedure": "Run python argiope/quill_trial.py with Playwright and Chrome for three paired arenas of 1000 steps each.",
+        "limits": "One field seed and three short worlds. The food difference against the cut came from a single start.",
+        "status": "lead",
+        "version": 1,
+        "id": "2026-12-18-1901-ink-critters",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "graphics": {
+          "subject": "bug",
+          "relation": "compare",
+          "partner": "spider",
+          "alt": "A bug weighs a choice near a spider."
+        },
+        "source_revision": "c9e8760d3f0edf5682c7aa27db8f7b2075075cea",
+        "sources": [
+          "log/2026-12-18/1901-ink-critters.md",
+          "results/2026-12-18/1901-quill-results.json",
+          "docs/critters/quill.js",
+          "argiope/quill_trial.py"
+        ],
+        "related": [
+          "site-critters",
+          "eraser-events",
+          "2026-12-18-1946-curved-time",
+          "causal-dream"
+        ],
+        "parts": [
+          "EffortCell",
+          "Quill",
+          "Ink Critters"
+        ],
+        "claims": [
+          [
+            "Choices lasting up to five ticks",
+            "61 with Quill and 814 with Classic",
+            "Three starting worlds"
+          ],
+          [
+            "Meals",
+            "44 with Quill and 39 with feedback off",
+            "Three starting worlds"
+          ]
+        ]
+      },
+      "play": "argiope/play.2026-12-18-1901-ink-critters.html",
+      "lab": "argiope/2026-12-18-1901-ink-critters.html",
+      "comparisons": [
+        {
+          "id": "early-signal",
+          "members": [
+            "eraser-events",
+            "2026-12-18-1946-curved-time",
+            "2026-12-18-1901-ink-critters",
+            "causal-dream"
+          ],
+          "question": "Can the same final answer hide a different first response?",
+          "check": "Interrupt one early signal with the same input. Compare the first change and the final outcome separately."
+        },
+        {
+          "id": "quill-choices",
+          "members": [
+            "site-critters",
+            "2026-12-18-1901-ink-critters"
+          ],
+          "question": "Does a steadier choice help a bug find food?",
+          "check": "Turn off recent outcomes while keeping the same steering skills. Count brief choices and meals separately."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1901-ink-critters.md": "b1c68b88db373037e1a294ca9d54dcc748720c7d56433683f7a0bfcb65077e0a",
+        "results/2026-12-18/1901-quill-results.json": "cd0db71fdb148de24a8aa7516fd1aedd47627fafdc1ba1c80b357f947a217c58",
+        "docs/critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece",
+        "argiope/quill_trial.py": "62e29f1353b9cb9bf36533d56198d081bb023c55476a370eb9ffe43716f76dd7",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-18-1901-ink-critters.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.824,
+              "angle": 0
+            },
+            {
+              "form": "spider",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "10e3e99340fa885dbb1655750057a3b7fbbbf8f1d80eb32b5094d52a4e46b8b8"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "EffortCell",
+          "Quill",
+          "Ink Critters"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "title": "Can a curved path carry a forecast?",
+        "question": "When a pulse reaches the far end of a growing network, can it still predict what comes next?",
+        "mechanism": "One pulse gives a starting number. Double it below halfway or double its distance from one above halfway. Repeat three times. Four layers carry the pulse forward. As more links open, a curved distance rule changes their strengths. Each layer has a reader fitted on separate examples.",
+        "try": "Block the crossing at tick two, then at tick three. Read at tick three and again at six. Which clues return?",
+        "observe": "At the entrance the reader got the next side right 93 times in 100. Three hops later it could still read the starting side, but the next side was close to a coin toss.",
+        "prediction": "I expected curvature to improve late predictions across all three networks.",
+        "control": "Compare the same links with flat distances. Block the middle crossing for one tick, then repeat one tick later.",
+        "procedure": "Run python -B -m pandora verify einstein/forecast and python -B -m pandora.curved_trace. Inspect the first four rows in each trace.",
+        "limits": "Fixed inputs, fitted readers and three growing networks. Growth followed echoes during practice without seeing the forecasts. The task gave the timing and the direction of travel.",
+        "status": "lead",
+        "version": 1,
+        "id": "2026-12-18-1946-curved-time",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "graphics": {
+          "subject": "cells",
+          "relation": "exchange",
+          "partner": "waves",
+          "alt": "A pulse crosses a group of cells."
+        },
+        "source_revision": "acd3c08f06ee59437f8299317dffd1c26f90764e",
+        "sources": [
+          "log/2026-12-18/1946-curved-time.md",
+          "mendel/curved_time.py",
+          "volumes/curved_time.py",
+          "pandora/curved_time.py",
+          "pandora/curved_trace.py",
+          "einstein/forecast/71.json",
+          "einstein/forecast/72.json",
+          "einstein/forecast/73.json",
+          "einstein/forecast/trace.json",
+          "einstein/forecast/pupil.json"
+        ],
+        "related": [
+          "site-volume-arrow",
+          "eraser-events",
+          "2026-12-18-1901-ink-critters",
+          "causal-dream"
+        ],
+        "parts": [
+          "Chorus",
+          "Mendel",
+          "Pandora"
+        ],
+        "claims": [
+          [
+            "Late forecasts on the same curved-grown links",
+            "51.1% curved and 52.0% flat",
+            "Three steps, waits of nine and twelve ticks"
+          ],
+          [
+            "Starting side at first arrival",
+            "530 of 768",
+            "Three networks on the same 256 fresh inputs"
+          ],
+          [
+            "Next side at first arrival",
+            "389 of 768",
+            "The first step of the folded map"
+          ]
+        ]
+      },
+      "play": "argiope/play.2026-12-18-1946-curved-time.html",
+      "lab": "argiope/2026-12-18-1946-curved-time.html",
+      "comparisons": [
+        {
+          "id": "early-signal",
+          "members": [
+            "eraser-events",
+            "2026-12-18-1946-curved-time",
+            "2026-12-18-1901-ink-critters",
+            "causal-dream"
+          ],
+          "question": "Can the same final answer hide a different first response?",
+          "check": "Interrupt one early signal with the same input. Compare the first change and the final outcome separately."
+        },
+        {
+          "id": "curved-time",
+          "members": [
+            "site-volume-arrow",
+            "2026-12-18-1946-curved-time"
+          ],
+          "question": "Does remembering the input also preserve a forecast?",
+          "check": "Compare the initial side with the next side on the same pulse at each crossing."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1946-curved-time.md": "01c0cbb9772b3c23b1bf3a3019cdef13ad231282206b24dcdd42df72a75516fb",
+        "mendel/curved_time.py": "63d3c6c7ca2a44e7eafd153589da95b08e73a4677c3b263362248aa64af001a0",
+        "volumes/curved_time.py": "5a55519aa10322f7a7a3bac3388a92c4341a365ffd21212561dcde0f07350df9",
+        "pandora/curved_time.py": "2e0082efa89560451a8007b660872c703e74853a318bb8091a8fe39f75e767f0",
+        "pandora/curved_trace.py": "31c305a1a905533e7d70c0db0a0d76e166017176ed30cfa9936289db9d731004",
+        "einstein/forecast/71.json": "58b503139efd899277ca38581051004f97fa3f59c0fdf7802123d03f9196906e",
+        "einstein/forecast/72.json": "9356187c5e0f69ca50dee1d94ba87b430d1f076a83b6769e43cd23c235fafe47",
+        "einstein/forecast/73.json": "c9ce881216bad3167043a4a7e27c54b40f0a7938db816d132d56df332b5ee976",
+        "einstein/forecast/trace.json": "94c380478425026f0d3389de2717b100a5ce86997d6481042155ddebd12d6dd2",
+        "einstein/forecast/pupil.json": "fbef973fe144f2d64bbfe262ff7861ba63f0946f1b9847eb4bf2d461ef525ece",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-18-1946-curved-time.svg",
+        "plan": {
+          "relation": "exchange",
+          "pieces": [
+            {
+              "form": "cells",
+              "at": [
+                58,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            },
+            {
+              "form": "waves",
+              "at": [
+                182,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "7afa3a277fc09d4c8c83e5ca8bca76685d164c033473fce7569cb8537fce58cb"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Chorus",
+          "Mendel",
+          "Pandora"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "forecast"
+    },
+    {
+      "genome": {
+        "graphics": {
+          "subject": "fly",
+          "relation": "connect",
+          "partner": "fly",
+          "alt": "Two fireflies share a flash. Can one switch the other on?"
+        },
+        "title": "The fireflies that blinked together",
+        "question": "Which light changes the others? Watch Pandora tap four lights and predict what happens when two are held still.",
+        "mechanism": "Both rooms blink together at rest. The pupil picks a light to tap. It adjusts contacts from the difference between expected and observed changes. A second set tracks later arrivals. DaVinci and Escher draw the prediction before you reveal the outcome.",
+        "try": "Light A alone in both rooms at tick 3. Then hold B dark while A stays on. Compare C and D. Try Only watch.",
+        "observe": "In one room C needs B. In the other a slower connection from A reaches C at the same time. Holding B still exposes the difference.",
+        "prediction": "If the pupil uses the consequence of each tap, changing which tap it remembers should break its predictions.",
+        "control": "Compare watching alone, a stuck pad and working taps. The lab records separate tests that shuffled tap addresses and cut the tissue.",
+        "procedure": "Run the commands in escher/dream/README.md. Count an exact trajectory only when every free light at every tick is correct. Keep uncertain answers as misses.",
+        "limits": "Four sites with one incoming link per child, one or two ticks of delay and no noise. A fixed sequence of taps also works. The movements and drawing vocabulary are supplied. A separate test breaks the one-parent assumption.",
+        "status": "lead",
+        "version": 1,
+        "id": "causal-dream",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-18/1912-causal-dream.md",
+          "mendel/causal_dream.py",
+          "log/2026-12-18/1937-dreamscape-adaptive-experiments.md",
+          "mendel/dream_search.py",
+          "volumes/dream_search.mjs",
+          "pandora/dream_search.mjs",
+          "pandora/dream_search.py",
+          "pandora/dream_transfer.mjs",
+          "pandora/dream_transfer.py",
+          "escher/dream/search/primary.json",
+          "volumes/causal_dream.mjs",
+          "pandora/causal_dream.py",
+          "pandora/causal_dream.mjs",
+          "pandora/dream_arrivals.py",
+          "pandora/dream_pairs.py",
+          "pandora/check_causal_dream.py",
+          "escher/dream/scores.json",
+          "escher/dream/lag-scores.json",
+          "escher/dream/pairs.json",
+          "escher/dream/audit-11.json",
+          "escher/wings/11-memory.json",
+          "escher/mosaic/11-memory.json",
+          "escher/wings/specimens.json",
+          "pandora/escher_wings.mjs",
+          "volumes/escher.mjs",
+          "volumes/voice.mjs",
+          "escher/dream.js",
+          "escher/dream_plate.js"
+        ],
+        "related": [
+          "escher-wings",
+          "wing-modes",
+          "eraser-events",
+          "2026-12-18-1946-curved-time",
+          "2026-12-18-1901-ink-critters"
+        ],
+        "parts": [
+          "Pandora",
+          "Escher",
+          "DaVinci",
+          "Voice"
+        ],
+        "claims": [
+          [
+            "Six questions",
+            "57 of 256 complete worlds",
+            "Replaying questions from rotated rooms gave 25 to 30. Late surprises reversed the advantage."
+          ],
+          [
+            "Watch only",
+            "0 of 1,536 exact",
+            "Each forecast had unresolved lights."
+          ],
+          [
+            "Four taps",
+            "1,536 of 1,536 exact",
+            "Uniform delays. Shuffling addresses gave 512."
+          ],
+          [
+            "Two arrival times",
+            "1,536 of 1,536 exact",
+            "Eight taps. Overlapping pulses gave 768 of 768 per seed."
+          ],
+          [
+            "One paired tap",
+            "48 of 48 other pairs",
+            "Triple accuracy fell from 24 to 12 of 24."
+          ]
+        ]
+      },
+      "play": "argiope/play.causal-dream.html",
+      "lab": "argiope/causal-dream.html",
+      "comparisons": [
+        {
+          "id": "early-signal",
+          "members": [
+            "eraser-events",
+            "2026-12-18-1946-curved-time",
+            "2026-12-18-1901-ink-critters",
+            "causal-dream"
+          ],
+          "question": "Can the same final answer hide a different first response?",
+          "check": "Interrupt one early signal with the same input. Compare the first change and the final outcome separately."
+        },
+        {
+          "id": "causal-intervention",
+          "members": [
+            "causal-dream",
+            "wing-modes",
+            "escher-wings"
+          ],
+          "question": "Can the same visible movement come from different causes?",
+          "check": "Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1912-causal-dream.md": "de01a6a1ad38b568d1d19b2bab4a695e7d4994db969e421a5a7f649aa7295320",
+        "mendel/causal_dream.py": "bab2c4046e3bbf382ab6b4263cdef39a34c37995a5af0b46983571bcbf24d270",
+        "log/2026-12-18/1937-dreamscape-adaptive-experiments.md": "92d1af70fcc93a266edc4aa1ea3990679fe8fb0e9724c5f89c3210ffe10557d6",
+        "mendel/dream_search.py": "7be25b059c58c7b835bc50ad359b2693d2bd1038b40e3f4371ab01a5f43928a0",
+        "volumes/dream_search.mjs": "7229287c06e1acee08509d4408c42e11639c964b4566ae15dd1393354cabb72f",
+        "pandora/dream_search.mjs": "f4955965d66a56571731adc7fb2523d854698c91d9b6567e22a4a3561804a902",
+        "pandora/dream_search.py": "29b1ad8113242fff4718bef4e21b21809e0f54343f13bffc6ab522b73a5a1247",
+        "pandora/dream_transfer.mjs": "875b71abb9a59189797e0a634f5662c297f8b2ba9816afb6671b5a65e55a86a3",
+        "pandora/dream_transfer.py": "f767a1d3bdd4d8a133db8270baa16199730c1c112a34a2e350a02b826ff7c1cf",
+        "escher/dream/search/primary.json": "dbf5fbd94fdb7d708989d980d5fe53e659a836580cb1886e32902cf2583dbdeb",
+        "volumes/causal_dream.mjs": "a499cab808649684e67b069ff1d48d08671cb4bb50a02fc66c34dc3cdc533003",
+        "pandora/causal_dream.py": "18e9f500dd6671b5c8fa12e9f3d4c15d4421d47c6ad7a867ef5c74e7e2acd201",
+        "pandora/causal_dream.mjs": "8108464f826f37301120d6bbafb9f397d7c3036ec7d09471c8f6abbb15b587a5",
+        "pandora/dream_arrivals.py": "b46b3e391b0773c1fc55cf974208eeda71fdf52df37deb84afc14c75e008be21",
+        "pandora/dream_pairs.py": "d82858108646d4662a879655d66b76cd0b11bd43433371e9e5e37e5797595391",
+        "pandora/check_causal_dream.py": "81e57f529c3d72a786fd91a64b93cfdb75e60c20390eca3950c55e9069ef7911",
+        "escher/dream/scores.json": "3bea6e0bcc3c9518a6b5120a08b3c5287c112b7ae5a9255c6686be708cf9415a",
+        "escher/dream/lag-scores.json": "2e54a86e78c9ddb50b9181abf8040a2e50b85a8e65f40434fdc381061b90ff6c",
+        "escher/dream/pairs.json": "5c7f639f7c18810e4cd71afec05272e0c08164267d2e9955152b16cfe6006ef0",
+        "escher/dream/audit-11.json": "a04b1bbcbe55170a6a838b6c55e2b7cba98f8f6b131039f26df62af15c33fd95",
+        "escher/wings/11-memory.json": "523455d69053cca54e7a77f02f81353bf448ca60c011b6e477805681839e1c9d",
+        "escher/mosaic/11-memory.json": "9965b62d47a52fbfbd59fbe5ada4df679999bb6409acf4e0c2794e3e17a133b2",
+        "escher/wings/specimens.json": "f7ffcd91b8a6a7fe74c1252d04202e322ae2903e5bd1d8cd8d97ed2f5ea30be6",
+        "pandora/escher_wings.mjs": "d07d59a2f01dfef80669561eff45b79b3bfa3ef44f1afa213ecf698b7a274d65",
+        "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
+        "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
+        "escher/dream.js": "ffd0b9678a4cb10ded30442d085e6a492033951fa2120175ec9e831ebbbe5121",
+        "escher/dream_plate.js": "5b25d48559088b3c6225ca67a009f0670addeb07b42eb1a3d8a484cc9213e8d9",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/causal-dream.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "fly",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            },
+            {
+              "form": "fly",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "10766f0be78b34ea0e68ace9922ed31f458db0aec233d5b78998618077a451ed"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Pandora",
+          "Escher",
+          "DaVinci",
+          "Voice"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "dream"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "eraser-events",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "lead",
+        "title": "Which repeats matter?",
+        "question": "Can a sheet ignore a repeated signal in one game and keep it in another?",
+        "mechanism": "One learned contact can stop an arrival from pushing the cue out of memory. A second trained output reads the last three admitted signals.",
+        "prediction": "If the contact protects the cue, swapping it should hurt both games.",
+        "control": "Hold the signals fixed and disconnect the contact. Then move it to the other colour. Check one pulse and twelve as a pair.",
+        "procedure": "Run python -B -m erasure.events.school to refit six pupils. Run python -B -m erasure.events.live to replay the saved pupils without the school.",
+        "limits": "We supplied the symbols, final marker, one-contact search and labelled practice. The binary output reads traces directly. It still works with prediction learning frozen at zero. One versus many does not require an exact count.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "seam-reread",
+          "2026-12-18-1946-curved-time",
+          "2026-12-18-1901-ink-critters",
+          "causal-dream",
+          "site-ouroboros"
+        ],
+        "sources": [
+          "log/2026-12-18/1559-eraser-event-gate.md",
+          "erasure/events/school.py",
+          "erasure/events/school.mjs",
+          "erasure/events/live.py",
+          "erasure/events/exam.mjs",
+          "erasure/events/history.py",
+          "erasure/events/results.json",
+          "erasure/events/live.json",
+          "erasure/events/history.json",
+          "mendel/event_contact.py",
+          "volumes/event_sheet.mjs",
+          "volumes/ouro_temporal.mjs",
+          "ouroboros/order.mjs",
+          "ouroboros/river.py",
+          "docs/argiope/bench.js"
+        ],
+        "source_revision": "8ef0b11d8f77ea6e831f5feac4f0f723036df213",
+        "claims": [
+          [
+            "The selected contact followed the role.",
+            "6 of 6 schools",
+            "Three practice orders with opposite conventions"
+          ],
+          [
+            "The new output solved both halves.",
+            "96 of 96 pairs",
+            "One pulse against nine to twelve"
+          ],
+          [
+            "Swapping the contact broke most pairs.",
+            "24 of 96 pairs",
+            "The same trained output"
+          ],
+          [
+            "The original forecast struggled.",
+            "3 of 12 count pairs",
+            "One against two"
+          ]
+        ],
+        "observe": "Compare the last three signals after a long run. Does the cue survive?",
+        "try": "Choose one or many, swap the contact and send twelve pulses. Does the answer change when you repair it?",
+        "graphics": {
+          "subject": "waves",
+          "relation": "connect",
+          "partner": "cells",
+          "alt": "A pulse travels along a thread to a cluster of cells."
+        }
+      },
+      "play": "argiope/play.eraser-events.html",
+      "lab": "argiope/eraser-events.html",
+      "comparisons": [
+        {
+          "id": "early-signal",
+          "members": [
+            "eraser-events",
+            "2026-12-18-1946-curved-time",
+            "2026-12-18-1901-ink-critters",
+            "causal-dream"
+          ],
+          "question": "Can the same final answer hide a different first response?",
+          "check": "Interrupt one early signal with the same input. Compare the first change and the final outcome separately."
+        },
+        {
+          "id": "meaningful-repeat",
+          "members": [
+            "eraser-events",
+            "seam-reread",
+            "site-ouroboros"
+          ],
+          "question": "Which repetitions should leave a memory alone?",
+          "check": "Exchange the two colours and compare the admitted pulses with a resting twin."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1559-eraser-event-gate.md": "5c3e80e04944c7082fbd98a4822eab3157fa2425c277c8c3be93ea3988ef42a0",
+        "erasure/events/school.py": "749c0299364d61e6fc385119a349394b2e663c34f259ec64ec50fffdab628e05",
+        "erasure/events/school.mjs": "7f5584b0bf17395c89d13e744c58886d2f0d508ee8f8cb95a6f3865047f478a6",
+        "erasure/events/live.py": "2cf97ad359f902ca098397b37f413848df4619f961ac50faaa7943ee4a726b18",
+        "erasure/events/exam.mjs": "cff09125114d3dfd378c43054757b227500f3421e2c1ece326c98031dfa7c262",
+        "erasure/events/history.py": "239029345c9f943bbee673a4e5dd192071cd3f7ac1dbe71325bf0395760b72c4",
+        "erasure/events/results.json": "f5213d3bfa290c9215c5582a72ad9e647cebd7274fa998c24757db4ce6dac065",
+        "erasure/events/live.json": "3084dd63f0e667b1affeb90ec57621d9e31f9fb8c5caea19f425a9bf4439d561",
+        "erasure/events/history.json": "c258175f17dc9f251c2da115f9b6ae0c58823adaf3e61fff76c2d03b59494024",
+        "mendel/event_contact.py": "5c456ed1ec0f5206363b9a531406357440e99197104939e793e6ff6b09a746a0",
+        "volumes/event_sheet.mjs": "3ab31697fe5ba49522dc2536a47ce76ee9afc58fb2b94e78b83028c2c375a071",
+        "volumes/ouro_temporal.mjs": "e8686d2a8bdd227652f3c6a5b7e199ea763f0f31bd480a8fdeca6a3b14926eeb",
+        "ouroboros/order.mjs": "178afe1ebb5c0e92f2c87458cf9f91a4bf5021b86006f9bd0f2b894fe3de0307",
+        "ouroboros/river.py": "a3f1bd44e3a106fbd6822c5a864785417532517cbda7e6c7c4dca7f75772ece0",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/eraser-events.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "d791936d0271a0f55fa10936b4b079e6e468b9aae08762744b31883bd7368bb5"
+      },
+      "insight": {
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "erasure/events/school.py",
+            "output": "event-pupils"
+          },
+          {
+            "source": "mendel/event_contact.py",
+            "output": "event-genes"
+          },
+          {
+            "source": "volumes/event_sheet.mjs",
+            "output": "event-contact"
+          },
+          {
+            "source": "erasure/events/live.py",
+            "output": "paired-events"
+          }
+        ],
+        "missing": [],
+        "reader": "unmapped"
+      },
+      "delivery": "events"
+    },
+    {
+      "genome": {
+        "graphics": {
+          "subject": "cells",
+          "relation": "compare",
+          "partner": "cell",
+          "alt": "A single missing mark can change how a grid is read."
+        },
+        "title": "One pixel changes the picture",
+        "question": "Can a local pen help a reader recognize a broken shape it never practised?",
+        "mechanism": "One volume sees a small neighbourhood at each blank cell. All additions happen together. Another volume reads the resulting sheet.",
+        "try": "Change the repair to Motor cut. Restore the straight lesson. Try Lost corner and switch to the corner lesson.",
+        "observe": "The gap in a wide frame changes its name. A corner can change the picture without changing its name.",
+        "prediction": "A straight gap should be easier to mend than a missing corner.",
+        "control": "Keep the reader fixed. Compare the learned pen with the neighbour rule and then cut its motors.",
+        "procedure": "Run python -m pandora.escher_mosaic fresh-mosaic. Compare each saved paper with its undamaged outline and compare the five names separately.",
+        "limits": "The same 23 held-out frames repeat across three seeds. Only the five familiar opening categories are tested. The browser uses seed 11. The reader always picks a class.",
+        "status": "lead",
+        "version": 1,
+        "id": "escher-mosaic",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-18/1822-escher-contours.md",
+          "escher/mosaic/scores.json",
+          "escher/mosaic/cases.json",
+          "escher/mosaic/11-memory.json",
+          "escher/mosaic/11-bend.json",
+          "pandora/escher_mosaic.py",
+          "pandora/escher_mosaic.mjs",
+          "volumes/escher.mjs",
+          "volumes/voice.mjs",
+          "escher/mosaic.js"
+        ],
+        "related": [
+          "escher-paper",
+          "escher-wings",
+          "2026-12-17-2222-escher-wording",
+          "site-escher",
+          "one-description",
+          "site-pattern-garden"
+        ],
+        "parts": [
+          "Escher",
+          "Voice"
+        ],
+        "claims": [
+          [
+            "Before repair",
+            "431 of 552 named",
+            "Straight gaps only"
+          ],
+          [
+            "Straight lesson",
+            "542 of 552 named",
+            "Every straight gap repaired. A neighbour rule tied."
+          ],
+          [
+            "Corner lesson",
+            "157 of 177 bends repaired",
+            "It added unwanted ink on some stepped frames."
+          ]
+        ]
+      },
+      "play": "argiope/play.escher-mosaic.html",
+      "lab": "argiope/escher-mosaic.html",
+      "comparisons": [
+        {
+          "id": "ink-across-scales",
+          "members": [
+            "escher-wings",
+            "escher-mosaic",
+            "escher-paper"
+          ],
+          "question": "Can the same ink lesson work at a new size?",
+          "check": "Double the span and silence only the contacts that join neighbouring marks."
+        },
+        {
+          "id": "expression",
+          "members": [
+            "2026-12-17-2222-escher-wording",
+            "escher-paper",
+            "escher-mosaic",
+            "site-escher",
+            "one-description",
+            "site-pattern-garden"
+          ],
+          "question": "How much of a description survives a change of form?",
+          "check": "Keep the meaning fixed and compare two wordings or pictures before reading the explanation."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1822-escher-contours.md": "28993b6a64d31ee64deed6f3e2f72ea2e44690d4f0cc2aad2052d54a4fbbea71",
+        "escher/mosaic/scores.json": "5e6a6f5a395948a17c343d95840ca78fa96d3110e7ddc77d4cdf5e38322a3ba4",
+        "escher/mosaic/cases.json": "1af9993936a50b5dd0bcefdfad3a02852f7e9380013905cce672eed6eb63ceef",
+        "escher/mosaic/11-memory.json": "9965b62d47a52fbfbd59fbe5ada4df679999bb6409acf4e0c2794e3e17a133b2",
+        "escher/mosaic/11-bend.json": "c16392fc273e2d77a91286a00f11a4fbda66fcb1c7f10531b7766e9b836cad3e",
+        "pandora/escher_mosaic.py": "7d4eb30eeb7bc46c40b2320dbfb63a933ef5b90f7e35333e2a4a9c6a1601e2a6",
+        "pandora/escher_mosaic.mjs": "5c37223f0751ea30e509fe936bacab27248bd96d0b63b6f7126f79c91fcf0778",
+        "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
+        "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
+        "escher/mosaic.js": "a4482cba50bbae2c024db0505cfc4e604a4c218420dd628c2348f39d929c3d1a",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/escher-mosaic.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "cells",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "1d20b7e290864d0ee05d646419a732341aa957aa1c647f79d7c03a4866bdc433"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Escher",
+          "Voice"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "mosaic"
+    },
+    {
+      "genome": {
+        "graphics": {
+          "subject": "sphere",
+          "relation": "connect",
+          "partner": "cells",
+          "alt": "A pen tip connects to a grid of ink marks."
+        },
+        "title": "The pen that sees its own ink",
+        "question": "Can Escher draw on blank paper and decide when to stop?",
+        "mechanism": "One pupil sees the cue, tip and ink. A second pupil sees only the finished cells. Both use a small spring lattice and trained contacts.",
+        "try": "Hide the ink. Then restore it and erase the second cell of the top row of the square. Draw a cup and fill the third cell of its top row.",
+        "observe": "The reader gets the same picture from two different drawings.",
+        "prediction": "If ink carries history, a pen returning to its starting point needs that ink to stop.",
+        "control": "Keep the cue and tip. Hide the ink or cut the middle of the tissue.",
+        "procedure": "Run python -m pandora.escher_paper fresh-paper. Compare three seeds and every single-cell change.",
+        "limits": "Four rehearsed figures on a four by four grid. Two different origins can give identical edited pictures.",
+        "status": "lead",
+        "version": 1,
+        "id": "escher-paper",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-18/1809-escher-paper.md",
+          "escher/paper/scores.json",
+          "escher/paper/11-memory.json",
+          "pandora/escher_paper.py",
+          "pandora/escher_paper.mjs",
+          "volumes/escher.mjs",
+          "volumes/voice.mjs",
+          "escher/paper.js"
+        ],
+        "related": [
+          "escher-wings",
+          "escher-mosaic",
+          "2026-12-17-2222-escher-wording",
+          "site-escher",
+          "one-description",
+          "site-pattern-garden"
+        ],
+        "parts": [
+          "Escher",
+          "Voice"
+        ],
+        "claims": [
+          [
+            "Ink and tip",
+            "12 of 12 exact",
+            "Four rehearsed paths across three seeds"
+          ],
+          [
+            "Tip alone",
+            "0 of 12 exact",
+            "The command stays visible"
+          ],
+          [
+            "One changed cell",
+            "185 of 192 identified",
+            "A nearest pattern tied on 12 and got 180 right"
+          ]
+        ]
+      },
+      "play": "argiope/play.escher-paper.html",
+      "lab": "argiope/escher-paper.html",
+      "comparisons": [
+        {
+          "id": "ink-across-scales",
+          "members": [
+            "escher-wings",
+            "escher-mosaic",
+            "escher-paper"
+          ],
+          "question": "Can the same ink lesson work at a new size?",
+          "check": "Double the span and silence only the contacts that join neighbouring marks."
+        },
+        {
+          "id": "expression",
+          "members": [
+            "2026-12-17-2222-escher-wording",
+            "escher-paper",
+            "escher-mosaic",
+            "site-escher",
+            "one-description",
+            "site-pattern-garden"
+          ],
+          "question": "How much of a description survives a change of form?",
+          "check": "Keep the meaning fixed and compare two wordings or pictures before reading the explanation."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1809-escher-paper.md": "0b9dbd59ff56eab515984d656671091a0c0ab248a53c6aa356a454dd9d2dd8a0",
+        "escher/paper/scores.json": "6fc9b7e08384c3a07669b7123074364aa782e234be1274b753dafda10a1168c3",
+        "escher/paper/11-memory.json": "45759604f811440b9daefef4b948196d1205a2f5cbcd8c2e7e606fa80b9aa8fb",
+        "pandora/escher_paper.py": "788de4974ef46d2770b60dd2cc3465027fa06cb57f3b8f1c56535fcc555d8d2f",
+        "pandora/escher_paper.mjs": "ff8987742ced139f2d783e33e39463d1ac80ffbdd9bdd3c21a399e26654f8108",
+        "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
+        "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
+        "escher/paper.js": "005a522f7c00d6b9aef3a375ac4afa29da86a3a9e1facd3032bc9096668d1ba3",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/escher-paper.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "sphere",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "2f53406c6554679fef12828938c567567b8c7e7e10ac1dd2f1c36120c5bd6210"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Escher",
+          "Voice"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "paper"
+    },
+    {
+      "genome": {
+        "graphics": {
+          "subject": "fly",
+          "relation": "compare",
+          "partner": "fly",
+          "alt": "Two winged bodies invite a comparison of their markings."
+        },
+        "title": "The surviving row",
+        "question": "Can a single row of marks tell us which way a missing wing goes?",
+        "mechanism": "DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.",
+        "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split.",
+        "observe": "A symmetric row cannot settle the direction. Larger patterns may need several separate decisions.",
+        "prediction": "Distant evidence should change the missing wing even when no ink survives inside the gap.",
+        "control": "Hide the surviving pattern. Keep the intact wing, its length and its joints fixed.",
+        "procedure": "Run the four offline commands in escher/wings/README.md. Compare paired orders, joint locations and cuts across seeds 11, 29 and 47.",
+        "limits": "Two supplied pixel drawings, known spans, two possible orders and repeated halving. The body and sampling geometry are supplied. A hand-coded solver tied on the structural checks. The browser uses seed 11.",
+        "status": "lead",
+        "version": 1,
+        "id": "escher-wings",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-18/1838-escher-wings.md",
+          "escher/wings/specimens.json",
+          "escher/wings/11-memory.json",
+          "escher/mosaic/11-memory.json",
+          "escher/wings/mixed.json",
+          "escher/wings/branches.json",
+          "escher/wings/scores.json",
+          "pandora/escher_wings.py",
+          "pandora/escher_branches.py",
+          "pandora/check_escher_wings.py",
+          "pandora/escher_feathers.py",
+          "pandora/escher_wings.mjs",
+          "volumes/escher.mjs",
+          "volumes/voice.mjs",
+          "escher/wings.js"
+        ],
+        "related": [
+          "escher-mosaic",
+          "causal-dream",
+          "wing-modes",
+          "escher-paper"
+        ],
+        "parts": [
+          "Escher",
+          "DaVinci",
+          "Voice"
+        ],
+        "claims": [
+          [
+            "Original pen",
+            "84 of 108 whole strips",
+            "One seed failed on stretched lines."
+          ],
+          [
+            "Earlier contour pupil",
+            "108 of 108 whole strips",
+            "The ordering plan was unchanged."
+          ],
+          [
+            "Three levels",
+            "36 of 36 mixed panels",
+            "A single whole-panel decision got zero."
+          ]
+        ]
+      },
+      "play": "argiope/play.escher-wings.html",
+      "lab": "argiope/escher-wings.html",
+      "comparisons": [
+        {
+          "id": "causal-intervention",
+          "members": [
+            "causal-dream",
+            "wing-modes",
+            "escher-wings"
+          ],
+          "question": "Can the same visible movement come from different causes?",
+          "check": "Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation."
+        },
+        {
+          "id": "wing-frames",
+          "members": [
+            "wing-modes",
+            "escher-wings"
+          ],
+          "question": "Which part of the wing owns the change?",
+          "check": "Keep the inner part fixed and edit the outer part. Then move both together."
+        },
+        {
+          "id": "ink-across-scales",
+          "members": [
+            "escher-wings",
+            "escher-mosaic",
+            "escher-paper"
+          ],
+          "question": "Can the same ink lesson work at a new size?",
+          "check": "Double the span and silence only the contacts that join neighbouring marks."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1838-escher-wings.md": "2e66c4bfeb13e80fd0629ba45458029cb72c8609cc49564ae7253ce5be721383",
+        "escher/wings/specimens.json": "f7ffcd91b8a6a7fe74c1252d04202e322ae2903e5bd1d8cd8d97ed2f5ea30be6",
+        "escher/wings/11-memory.json": "523455d69053cca54e7a77f02f81353bf448ca60c011b6e477805681839e1c9d",
+        "escher/mosaic/11-memory.json": "9965b62d47a52fbfbd59fbe5ada4df679999bb6409acf4e0c2794e3e17a133b2",
+        "escher/wings/mixed.json": "8fea0093368d5a2b01be58d14f661283a056d8c3e04a95b1cf493568d960097a",
+        "escher/wings/branches.json": "1a1fcc4eea7da5fb417a3676c8f217b49f9329b8301b15ee4eafe80e69ddb880",
+        "escher/wings/scores.json": "ca63d788a8df99c78806198e7700b3560cccfb2dd87c56ba5d741a76b050830e",
+        "pandora/escher_wings.py": "f3412daf498b27a4db85e2b96e9a9ea46ab5312e412bafcfb306e9391ff17265",
+        "pandora/escher_branches.py": "4da42d1dd8128e59cfc0f3fcb9d7fe93e1f6e8900541a23e49cfaa32c5d7a635",
+        "pandora/check_escher_wings.py": "01323699a0218e9f31964d104ff4b8fcfabec17008437afcb8ee95200e93af1d",
+        "pandora/escher_feathers.py": "2d851f3f36f997cf78f76e70b1cbb65ddd3a287c43313a3f7d9b6e51b96110fc",
+        "pandora/escher_wings.mjs": "d07d59a2f01dfef80669561eff45b79b3bfa3ef44f1afa213ecf698b7a274d65",
+        "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
+        "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
+        "escher/wings.js": "a2f0692accdb0ad9a8449f0bc14d277190690039c8a5d59240c1449a45d42e87",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/escher-wings.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "fly",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "fly",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "9da7878fb28ac232112a871f3029c552a54b1d0dbf69b7e12c9aed4f983c7d92"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Escher",
+          "DaVinci",
+          "Voice"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "wings"
     },
     {
       "genome": {
@@ -2869,7 +3974,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/genesis-address.svg",
@@ -3004,6 +4109,8 @@
           "2026-12-17-2250-pandora-storage-maintenance",
           "2026-12-18-0006-replaying-a-trace-before-trusting-its-label",
           "2026-12-17-2222-escher-wording",
+          "escher-paper",
+          "escher-mosaic",
           "site-escher",
           "site-pattern-garden"
         ],
@@ -3056,6 +4163,8 @@
           "id": "expression",
           "members": [
             "2026-12-17-2222-escher-wording",
+            "escher-paper",
+            "escher-mosaic",
             "site-escher",
             "one-description",
             "site-pattern-garden"
@@ -3066,7 +4175,7 @@
       ],
       "sha256": {
         "argiope/browser_check.py": "44937d150c4b6bab5c12c4630caf7544d41514fce4645ccf5c9d5aaf81098ee1",
-        "argiope/test_ship.py": "373cbf7805c6f136a4a3f2109dd6618433995aca9319cb5b757524c767077598",
+        "argiope/test_ship.py": "b163e356ddc9f28f7de91cd91828cb769e5caa778a23fe2ed3c440a399f96dd2",
         "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md": "9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674"
       },
       "illustration": {
@@ -3229,7 +4338,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/pandora-cognition.svg",
@@ -3370,8 +4479,8 @@
       ],
       "sha256": {
         "log/2026-12-18/1247-pandora-convergence.md": "15b8c457ec90cb8cd64d671659a19456164bf93c64394730535fcc36de84081d",
-        "mendel/return_seams.py": "3829a1f39f63a342679634fa5ff031fbe34491c003e1fd7ff2f69d3e1d6aae33",
-        "volumes/return_seams.mjs": "5a1121289596332872f7eb0c6935249a754e9baaf526d865d4efa153a3a1351e",
+        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/convergence_trial.py": "0f30b4c7872a40ecc31a6046774d3f63aa7bb7042e4e75e0a27ee5e754917098",
         "pandora/convergence_length.py": "1ac99d342713078084764f5481c8dbcb17c3023e54a6f19c001460abac0f74f5",
         "ouroboros/convergence/README.md": "d6fd962927725f1def1b4062254a22ec16e240e2f2275af2ebec9fc23ba69952",
@@ -3384,7 +4493,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/pandora-convergence.svg",
@@ -3514,7 +4623,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/pandora-counterexamples.svg",
@@ -3657,7 +4766,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/reading-the-swap.svg",
@@ -3824,7 +4933,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "301f7931787c5cd2678373506a3d8c10daa2e3e3b33eae77ff86b8a5732b7db0",
+        "argiope/research-body.json": "ecfd80c48750bb986eaf22aedbfd2c9e8de8a1e3d2f86f2c613a13364ccd8397",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -3952,7 +5061,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/return-seams.svg",
@@ -3991,6 +5100,142 @@
           "Ouroboros",
           "Recursive hive",
           "Memory"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seam-meaning-query",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Which touch changed something?",
+        "question": "Can one cue bring back an event without giving its position?",
+        "mechanism": "A wave visits the newest contacts first. The pupil compares nearby signals and learns which combinations match each cue. The same three outputs describe the selected touch.",
+        "prediction": "Teach opposite meanings for the same cue. With the memories held fixed, the answer should follow the lesson.",
+        "control": "Keep equal numbers of both kinds of touch. Append one more. Only the matching cue should change its answer. Compare with the best fixed position chosen in hindsight.",
+        "procedure": "Practice with one touch at a time. Ask about longer streams. Repeat after restart and try a cue with no matching event.",
+        "limits": "Four supervised relations over two binary eyes. Practice taught the reader about changes. We supplied the order of search and a symmetry between dark and bright. The earlier reader had seen all eye pairs.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "seam-select",
+          "seam-reread",
+          "seam-meaning"
+        ],
+        "sources": [
+          "log/2026-12-18/1449-seam-meaning-query.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "pandora/meaning.py",
+          "pandora/meaning_rank.py",
+          "pandora/selective.mjs",
+          "ouroboros/meaning/README.md",
+          "ouroboros/meaning/scores.json",
+          "ouroboros/meaning-rank.json"
+        ],
+        "source_revision": "522a30a01fb2e8524eaf4aa406a5276b1af2d7b7",
+        "claims": [
+          [
+            "A touch updated the matching answer alone.",
+            "576 of 576 paired trials.",
+            "Equal frequencies before the new touch"
+          ],
+          [
+            "Content helped more than a fixed rank.",
+            "1152 correct against 662 at the best fixed positions.",
+            "Balanced cue requests"
+          ],
+          [
+            "The new school transferred to two bright eyes.",
+            "16 of 16 held questions per pupil with pair products alone.",
+            "Single events after feature selection"
+          ]
+        ],
+        "observe": "Changing only the learned cue weights changes which touch returns.",
+        "try": "Follow the meaning instructions. Ask K and M about the same three touches and switch pupils. Then try two touches that changed nothing.",
+        "graphics": {
+          "subject": "waves",
+          "relation": "compare",
+          "partner": "waves",
+          "alt": "Two waves meet as the reader compares successive touches."
+        }
+      },
+      "play": "argiope/play.seam-meaning-query.html",
+      "lab": "argiope/seam-meaning-query.html",
+      "comparisons": [
+        {
+          "id": "which-touch",
+          "members": [
+            "seam-reread",
+            "seam-select",
+            "seam-meaning-query"
+          ],
+          "question": "Does the question pick a position or a kind of touch?",
+          "check": "Append a touch of the other kind. Ask again, then move the position back one place."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1449-seam-meaning-query.md": "b0d11a795dfce92ef5aa5f3cb01ecda319d96cc5ef622e52a35802933dd5ef6b",
+        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "volumes/selective.mjs": "dae02ac44cfe661aa31d0045f3e24aa488299132c0a5f62e28efb607c30c8ee6",
+        "pandora/meaning.py": "daad3f3bb02207f0f130f088c3d8a5a5a6913aa3605b660296fc38a958e39021",
+        "pandora/meaning_rank.py": "54ab44757f211b3deafccf2c4ec748c5c4b28c98a5154e94d1c8f86e7a80d311",
+        "pandora/selective.mjs": "17253d9bae831a07bec7bb6fe732b97af75730882558c842fb6982dc0d14cbe6",
+        "ouroboros/meaning/README.md": "f65c988cc60bbea0d9e0ec8f227d695a181ab9ca9f2c464d944a7bbf8d696633",
+        "ouroboros/meaning/scores.json": "102f47f108f4edf5c12b125c77eb3b962c208da7b9f2fba21789787e97796f6a",
+        "ouroboros/meaning-rank.json": "7ba3aa8832265ea439b6a2dea0b1c9773e04131f126276cedcf97edab38b03d7",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seam-meaning-query.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "waves",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "7352ab693267b703963da34d68fc34a633571587ae55700f615226fd78a25b12"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
         ],
         "reader": "unmapped"
       },
@@ -4082,8 +5327,8 @@
       ],
       "sha256": {
         "log/2026-12-18/1354-seam-meaning.md": "fa21d3adcc0daea235616fc251cb7806fa025a4c8278c0dd0fe03038708e9d06",
-        "mendel/return_seams.py": "3829a1f39f63a342679634fa5ff031fbe34491c003e1fd7ff2f69d3e1d6aae33",
-        "volumes/return_seams.mjs": "5a1121289596332872f7eb0c6935249a754e9baaf526d865d4efa153a3a1351e",
+        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/contact_lab.py": "2a9ab6a5020419deda4cde393e9e22b094d38fa0be2e38d0c12a5909a43c6bd6",
         "pandora/contact_lab.mjs": "4e1b279c45b50607fdeb673e98df9e3c6cf489aa8bab9e0a1077f92644b2292d",
         "ouroboros/contact-memory/README.md": "f0e238713d71477a53a1ad421b4ad662d7534b3390730e35c6e282088b7c6525",
@@ -4092,7 +5337,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/seam-meaning.svg",
@@ -4161,7 +5406,11 @@
         "related": [
           "seam-meaning",
           "pandora-convergence",
-          "seam-school"
+          "seam-school",
+          "seam-select",
+          "seam-meaning-query",
+          "eraser-events",
+          "site-ouroboros"
         ],
         "sources": [
           "log/2026-12-18/1421-seam-reread.md",
@@ -4206,6 +5455,16 @@
       "lab": "argiope/seam-reread.html",
       "comparisons": [
         {
+          "id": "which-touch",
+          "members": [
+            "seam-reread",
+            "seam-select",
+            "seam-meaning-query"
+          ],
+          "question": "Does the question pick a position or a kind of touch?",
+          "check": "Append a touch of the other kind. Ask again, then move the position back one place."
+        },
+        {
           "id": "quiet-twin",
           "members": [
             "seam-school",
@@ -4215,12 +5474,22 @@
           ],
           "question": "Does reading an edit change what happens next?",
           "check": "Let one twin rest while the other answers three times. Apply the same edit and compare their contacts."
+        },
+        {
+          "id": "meaningful-repeat",
+          "members": [
+            "eraser-events",
+            "seam-reread",
+            "site-ouroboros"
+          ],
+          "question": "Which repetitions should leave a memory alone?",
+          "check": "Exchange the two colours and compare the admitted pulses with a resting twin."
         }
       ],
       "sha256": {
         "log/2026-12-18/1421-seam-reread.md": "657456ecf2acdc0f0461d6974820cd88aa0d193929adbfa0c08f87c4dacd64cf",
-        "mendel/return_seams.py": "3829a1f39f63a342679634fa5ff031fbe34491c003e1fd7ff2f69d3e1d6aae33",
-        "volumes/return_seams.mjs": "5a1121289596332872f7eb0c6935249a754e9baaf526d865d4efa153a3a1351e",
+        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/reread.py": "f017e82ff4245445f04cb4634bba462d1c999eb2dbbad3811ee193b320b24f12",
         "pandora/reread.mjs": "a4723a3fca9a8f838f3db2b254cf3f2dc86000e8ec4f330122143d66fc29f20a",
         "pandora/read_gate.py": "8c021f5428966e77ec833eff09671568414ffb736225ca1c3edcdb37c739ba08",
@@ -4231,7 +5500,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/seam-reread.svg",
@@ -4371,8 +5640,8 @@
       ],
       "sha256": {
         "log/2026-12-18/1220-seam-school.md": "f2fe85513273e1fd035912713ebcbc809fcbb847eac7a91bed39819bd1014c3d",
-        "mendel/return_seams.py": "3829a1f39f63a342679634fa5ff031fbe34491c003e1fd7ff2f69d3e1d6aae33",
-        "volumes/return_seams.mjs": "5a1121289596332872f7eb0c6935249a754e9baaf526d865d4efa153a3a1351e",
+        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/seam_school.py": "c6050b94fae05c7cf817fef38c4f66e8ee55c398c4976633095e8f5835f800d8",
         "pandora/seam_joint.py": "4d80e5a25ac8939e68f2c9e5e729a65742191ed10ca10d6834e846b945090951",
         "ouroboros/seam-school/README.md": "b9e72ec404e1da102523d97db134f67cd2ac8e374d86d661e651ba7bf5ffdee0",
@@ -4383,7 +5652,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/seam-school.svg",
@@ -4414,6 +5683,147 @@
         "layout": "DaVinci",
         "pen": "Escher",
         "sha256": "bd1492d0aadc48780ae59c503f22fbb36fe2b35782041938456219b5b696dd8f"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seam-select",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Which edit do you mean?",
+        "question": "Can one mouth answer questions about different memories?",
+        "mechanism": "A wave starts at the newest event. Practice teaches how far two cues move it. When it stops, a small group of springs sends its response through the same three outputs.",
+        "prediction": "After one new edit, ask one position further back. The earlier answer should follow the event.",
+        "control": "Cut the path of the wave, exchange the meanings of the cues or silence the motor connections.",
+        "procedure": "Practice through six edits. Shuffle questions about longer histories. Append an edit, shift each request one position and compare with a silent twin and a restarted pupil.",
+        "limits": "Two binary eyes, ideal transmission and supplied growth every three edits. The reader stays the same size. Storage and travel cost grow. The long run sampled one founder.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "seam-reread",
+          "seam-meaning",
+          "pandora-convergence",
+          "seam-meaning-query"
+        ],
+        "sources": [
+          "log/2026-12-18/1435-seam-select.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "pandora/selective.py",
+          "pandora/selective.mjs",
+          "pandora/select_distance.py",
+          "pandora/select_tiles.py",
+          "ouroboros/rail/README.md",
+          "ouroboros/rail/scores.json",
+          "ouroboros/select-distance.json",
+          "ouroboros/select-tiles.json"
+        ],
+        "source_revision": "d1684488c4ee9c5a4b27d7a59a46c78bfe41aadb",
+        "claims": [
+          [
+            "Replies followed the event after a new edit.",
+            "9792 of 9792 shifted questions matched the correct event.",
+            "Six lengths from 7 to 63"
+          ],
+          [
+            "The path carried the question.",
+            "1696 of 9792 correct after severing the path.",
+            "Original questions"
+          ],
+          [
+            "The wave reached the oldest edit.",
+            "Both pupils recovered it after 1024 edits.",
+            "One founder in two dialects"
+          ]
+        ],
+        "observe": "The same cue asks the two pupils about different events. Both use the same three outputs.",
+        "try": "Follow the rail instructions and ask A, B and NOW. Try AA in place of B, then switch dialects.",
+        "graphics": {
+          "subject": "waves",
+          "relation": "connect",
+          "partner": "cells",
+          "alt": "A wave travels to one group of cells along the row."
+        }
+      },
+      "play": "argiope/play.seam-select.html",
+      "lab": "argiope/seam-select.html",
+      "comparisons": [
+        {
+          "id": "which-touch",
+          "members": [
+            "seam-reread",
+            "seam-select",
+            "seam-meaning-query"
+          ],
+          "question": "Does the question pick a position or a kind of touch?",
+          "check": "Append a touch of the other kind. Ask again, then move the position back one place."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1435-seam-select.md": "21de66489bb63c6c29423485896dc00da737f590e174921dc1d89c1383cb2c7d",
+        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "volumes/selective.mjs": "dae02ac44cfe661aa31d0045f3e24aa488299132c0a5f62e28efb607c30c8ee6",
+        "pandora/selective.py": "0eed3330a91e1cd46d4d19b2ce214888feccfc2df4b3a9b3bb03ab5bdec10a77",
+        "pandora/selective.mjs": "17253d9bae831a07bec7bb6fe732b97af75730882558c842fb6982dc0d14cbe6",
+        "pandora/select_distance.py": "b883aefadd6b0bf79af3ed22b1cde3d11bcb206a18d0053492c7e91e82a0bf86",
+        "pandora/select_tiles.py": "ba0989472929f03887ba32c4715bdb329f2e789fa97ebaf4c9a485c67367445a",
+        "ouroboros/rail/README.md": "b9653c31e6590914883126556aad4d2a0d86a8569a9a6617f83da4264f57f8a3",
+        "ouroboros/rail/scores.json": "fc533b96520579e68a9308d4e2d58627d54c97cf616980b68822698ae19e0a2a",
+        "ouroboros/select-distance.json": "dd63ab0bacae54c54868829f1e8750da9d837d3e317e673f6533cbe741b6a8a2",
+        "ouroboros/select-tiles.json": "34714552286e544e0513f23af2c0b5035bffda2617df08b2d0732210e6349a65",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seam-select.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "76af2bbf91c47b1b2faf304848f6b483d5488ea28bd1d9d0249262edd261dc36"
       },
       "insight": {
         "status": "unmapped",
@@ -4718,7 +6128,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/thiago-pilot.svg",
@@ -4843,7 +6253,7 @@
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
-        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
       },
       "illustration": {
         "path": "argiope/illustrations/thiago-retention.svg",
@@ -4886,6 +6296,135 @@
         "reader": "unmapped"
       },
       "delivery": "return"
+    },
+    {
+      "genome": {
+        "graphics": {
+          "subject": "waves",
+          "relation": "connect",
+          "partner": "fly",
+          "alt": "A repeating movement reaches a wing."
+        },
+        "title": "The wing in three movements",
+        "question": "Can we take a ripple out of a wing without losing its sweep?",
+        "mechanism": "We supply a shoulder sweep, a bend and a ripple. Fourier analysis separates repeating movements by rate. One edit uses the whole outer angle. The other subtracts the shoulder before filtering and adds it back afterwards.",
+        "try": "Match the ripple to the sweep. Slide through one cycle. Then match it to the bend.",
+        "observe": "The joint protects the shoulder. It cannot separate two movements at the same rate inside the same joint.",
+        "prediction": "If the two movements share a frequency, removing that frequency from the whole angle removes both.",
+        "control": "Compare with the desired pose, the unfiltered angle and a locked joint. Test two starting phases.",
+        "procedure": "Run python -m escher.wing_modes. Angles are in degrees. RMS is the root mean square of the angle errors over 64 samples.",
+        "limits": "Supplied planar kinematics with a known hinge and ripple rate. The wings illustrate the same angles. No pupil was trained.",
+        "status": "demonstration",
+        "version": 1,
+        "id": "wing-modes",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-18/1854-wing-modes.md",
+          "escher/wing_modes.json",
+          "escher/wing_modes.py",
+          "escher/wings/specimens.json",
+          "docs/argiope/wing-modes.js"
+        ],
+        "related": [
+          "escher-wings",
+          "causal-dream"
+        ],
+        "parts": [
+          "Escher",
+          "DaVinci"
+        ],
+        "claims": [
+          [
+            "Five ripple cycles",
+            "0° error",
+            "Either filter"
+          ],
+          [
+            "Ripple matches shoulder",
+            "19.80° whole, 0° joint",
+            "One cycle"
+          ],
+          [
+            "Ripple matches bend",
+            "9.90° in both",
+            "Two cycles"
+          ]
+        ]
+      },
+      "play": "argiope/play.wing-modes.html",
+      "lab": "argiope/wing-modes.html",
+      "comparisons": [
+        {
+          "id": "causal-intervention",
+          "members": [
+            "causal-dream",
+            "wing-modes",
+            "escher-wings"
+          ],
+          "question": "Can the same visible movement come from different causes?",
+          "check": "Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation."
+        },
+        {
+          "id": "wing-frames",
+          "members": [
+            "wing-modes",
+            "escher-wings"
+          ],
+          "question": "Which part of the wing owns the change?",
+          "check": "Keep the inner part fixed and edit the outer part. Then move both together."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1854-wing-modes.md": "3d9c074723d91092f6da5755e37567041fab3bb917e345c6031218cac05a6237",
+        "escher/wing_modes.json": "1bd86d085da6ba808394fac6f4fc4ac8b415b41f97882a3e1c0988029955b432",
+        "escher/wing_modes.py": "4ee1e74a3400c75c9614484e1e7947e17b20408dad82e2568b14ecd8330f7218",
+        "escher/wings/specimens.json": "f7ffcd91b8a6a7fe74c1252d04202e322ae2903e5bd1d8cd8d97ed2f5ea30be6",
+        "docs/argiope/wing-modes.js": "ceb06afc218a1079434dd017531779ac4002c055399f102966542e7a9cc1dee7",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/wing-modes.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "fly",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "80add55c152ce41c98af0fcc5788f19989989edf65d71b9db7c74da7cdee3fac"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Escher",
+          "DaVinci"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "modes"
     },
     {
       "genome": {
@@ -6434,7 +7973,7 @@
         },
         "title": "Live critters",
         "question": "Do parts trained apart make a bug that copes?",
-        "mechanism": "A bug built from trained parts. It sees pits and water and steers away. Drop a moth, or pull off a leg.",
+        "mechanism": "Watch competing needs steer eight bugs. Switch brains or clear one bug's traces while it walks.",
         "parts": [
           "Vision",
           "Creatures"
@@ -6462,7 +8001,8 @@
           "site-fly",
           "site-vision",
           "site-flyvision",
-          "site-frankenbolt-shadow"
+          "site-frankenbolt-shadow",
+          "2026-12-18-1901-ink-critters"
         ]
       },
       "play": "critters/index.html",
@@ -6479,14 +8019,23 @@
           ],
           "question": "Which change in the image is enough to steer?",
           "check": "Move a single cue across the centre and compare the first change in direction."
+        },
+        {
+          "id": "quill-choices",
+          "members": [
+            "site-critters",
+            "2026-12-18-1901-ink-critters"
+          ],
+          "question": "Does a steadier choice help a bug find food?",
+          "check": "Turn off recent outcomes while keeping the same steering skills. Count brief choices and meals separately."
         }
       ],
       "sha256": {
-        "experiments/site/site-critters.json": "b372c45a7d7acc1dcec7c8e4faafb64d1a77907c378361f2ed93718a3dd30c81",
+        "experiments/site/site-critters.json": "b7e63b1ddacd3910ff712424eb8582243ea5c4b9be84ea2cb85f4967b4160276",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "03e7db031a6d6c0728f1f53a51fe100fcce53f33f8aaeb7ab64c2a6e37b23a36",
+        "template": "790fec0e72da1acfea815ef3f3abb540e91e0a4f9103441c7ff2d6dca71b159e",
         "scripts": {
           "style/vivarium.js": "dc3204d7045e386d7a3a48d0ba2553332999a241d80710fda8605bbee786e643",
           "vivarium/world.js": "ba05a9723ca2945d622a81f55290bb8459f4f96473371efd5206cfaac25a9ee5",
@@ -6502,7 +8051,9 @@
           "critters/compiled/scanhold.js": "469ccd37836c0005fb8d771259615c07d936c3df38bb4a0b6e38b25ce7ccbccb",
           "critters/compiled/scanover.js": "06560fecb75b2b1abb6d94005e4e54eb97bf4232b2b9df24c46efac507feb78b",
           "style/effortcell_parts.js": "d5a3da8894596746b895faecca689c76912a69a653fefab481f824550834b4a5",
-          "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759"
+          "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759",
+          "critters/quill_genome.js": "a7ac5b6e08bbcdac79a5aa0b4df9130fedb842a8992d4f15cf9d264354f1a5a6",
+          "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece"
         },
         "settings": {
           "spd": "1",
@@ -9200,7 +10751,7 @@
         },
         "title": "Can a creature learn to notice?",
         "question": "Can a creature learn to notice?",
-        "mechanism": "Grow a tiny observer. Move a memory between pupils and ask again after another edit.",
+        "mechanism": "Grow a tiny observer. Ask which touch changed something without saying when it happened.",
         "parts": [
           "Memory",
           "Parts"
@@ -9237,7 +10788,9 @@
           "site-recursive-hive",
           "return-seams",
           "seam-school",
-          "pandora-convergence"
+          "pandora-convergence",
+          "eraser-events",
+          "seam-reread"
         ]
       },
       "play": "ouroboros/index.html",
@@ -9288,14 +10841,24 @@
           ],
           "question": "Can the last picture tell us which eye changed?",
           "check": "Match the final picture and the clock. Swap the contacts and ask which edit each pupil remembers."
+        },
+        {
+          "id": "meaningful-repeat",
+          "members": [
+            "eraser-events",
+            "seam-reread",
+            "site-ouroboros"
+          ],
+          "question": "Which repetitions should leave a memory alone?",
+          "check": "Exchange the two colours and compare the admitted pulses with a resting twin."
         }
       ],
       "sha256": {
-        "experiments/site/site-ouroboros.json": "e6316e52f1d13c3b98d4cb19218b0f06f438b3a3a1a78b6abe41e7072e3cf90d",
+        "experiments/site/site-ouroboros.json": "699f7971e989b164219d9b7b8169c13fac206fc1a51791b1c7ae897265e43945",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "908c0ec799813b002da3771e752e6d4b33baf42fbffdd9f7dd62310802d1f917",
+        "template": "dec31a950736c4e34c7dc1542ad9fa6d2568155160c0b11601f432ceef6340b5",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -13067,7 +14630,8 @@
           "site-volume-chorus",
           "site-volume-couriers",
           "site-volume",
-          "site-channels"
+          "site-channels",
+          "2026-12-18-1946-curved-time"
         ]
       },
       "play": "volume/arrow.html",
@@ -13085,6 +14649,15 @@
           ],
           "question": "Which change in a travelling signal can be read at a distance?",
           "check": "Compare two nearby starting positions and inspect the first arrival at one receiver."
+        },
+        {
+          "id": "curved-time",
+          "members": [
+            "site-volume-arrow",
+            "2026-12-18-1946-curved-time"
+          ],
+          "question": "Does remembering the input also preserve a forecast?",
+          "check": "Compare the initial side with the next side on the same pulse at each crossing."
         }
       ],
       "sha256": {
@@ -13092,7 +14665,7 @@
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "865823fb93442f94ca1b9dfeeb9b376c134b810922fca784e588421e939e9d33",
+        "template": "375ab591498a4058c7181026215f1ebedab7dab1e2800abd319d64cee6c18204",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -19846,6 +21419,8 @@
         "source_revision": "main",
         "related": [
           "2026-12-17-2222-escher-wording",
+          "escher-paper",
+          "escher-mosaic",
           "one-description",
           "site-pattern-garden"
         ]
@@ -19857,6 +21432,8 @@
           "id": "expression",
           "members": [
             "2026-12-17-2222-escher-wording",
+            "escher-paper",
+            "escher-mosaic",
             "site-escher",
             "one-description",
             "site-pattern-garden"
@@ -20176,6 +21753,8 @@
         "source_revision": "main",
         "related": [
           "2026-12-17-2222-escher-wording",
+          "escher-paper",
+          "escher-mosaic",
           "site-escher",
           "one-description"
         ]
@@ -20187,6 +21766,8 @@
           "id": "expression",
           "members": [
             "2026-12-17-2222-escher-wording",
+            "escher-paper",
+            "escher-mosaic",
             "site-escher",
             "one-description",
             "site-pattern-garden"
@@ -20922,7 +22503,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "Live critters",
-          "blurb": "A bug built from trained parts. It sees pits and water and steers away. Drop a moth, or pull off a leg.",
+          "blurb": "Watch competing needs steer eight bugs. Switch brains or clear one bug's traces while it walks.",
           "card": "style/cards/critters.svg",
           "shell": "float",
           "question": "Do parts trained apart make a bug that copes?",
@@ -20948,7 +22529,9 @@
         "compiled/scanhold.js",
         "compiled/scanover.js",
         "../style/effortcell_parts.js",
-        "../style/effortcell.js"
+        "../style/effortcell.js",
+        "quill_genome.js",
+        "quill.js"
       ],
       "sha256": {
         "style/vivarium.js": "dc3204d7045e386d7a3a48d0ba2553332999a241d80710fda8605bbee786e643",
@@ -20965,12 +22548,14 @@
         "critters/compiled/scanhold.js": "469ccd37836c0005fb8d771259615c07d936c3df38bb4a0b6e38b25ce7ccbccb",
         "critters/compiled/scanover.js": "06560fecb75b2b1abb6d94005e4e54eb97bf4232b2b9df24c46efac507feb78b",
         "style/effortcell_parts.js": "d5a3da8894596746b895faecca689c76912a69a653fefab481f824550834b4a5",
-        "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759"
+        "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759",
+        "critters/quill_genome.js": "a7ac5b6e08bbcdac79a5aa0b4df9130fedb842a8992d4f15cf9d264354f1a5a6",
+        "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece"
       },
-      "genome_sha256": "b372c45a7d7acc1dcec7c8e4faafb64d1a77907c378361f2ed93718a3dd30c81",
-      "instrument_sha256": "03e7db031a6d6c0728f1f53a51fe100fcce53f33f8aaeb7ab64c2a6e37b23a36",
+      "genome_sha256": "b7e63b1ddacd3910ff712424eb8582243ea5c4b9be84ea2cb85f4967b4160276",
+      "instrument_sha256": "790fec0e72da1acfea815ef3f3abb540e91e0a4f9103441c7ff2d6dca71b159e",
       "study": "site-critters",
-      "output_sha256": "cc2b00c95d78435ddbd6b4be962d58b3c7e7d1b252eb3427a88c4ce9ba5fadb3"
+      "output_sha256": "13c49ba3df086ab8c64bfe76a302c95e7e9901880abc7fd0f18bae96afa8329f"
     },
     {
       "id": "site-biped",
@@ -22037,7 +23622,7 @@
           "level": "parts",
           "rank": "card",
           "title": "Can a creature learn to notice?",
-          "blurb": "Grow a tiny observer. Move a memory between pupils and ask again after another edit.",
+          "blurb": "Grow a tiny observer. Ask which touch changed something without saying when it happened.",
           "card": "style/cards/ouroboros.svg",
           "lab": "argiope/site-ouroboros.html"
         }
@@ -22055,10 +23640,10 @@
         "ouroboros/view.js": "48ac1d78345762a073ccfae8c244334ff5375e74a9543195873439cd4e90c855",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "e6316e52f1d13c3b98d4cb19218b0f06f438b3a3a1a78b6abe41e7072e3cf90d",
-      "instrument_sha256": "908c0ec799813b002da3771e752e6d4b33baf42fbffdd9f7dd62310802d1f917",
+      "genome_sha256": "699f7971e989b164219d9b7b8169c13fac206fc1a51791b1c7ae897265e43945",
+      "instrument_sha256": "dec31a950736c4e34c7dc1542ad9fa6d2568155160c0b11601f432ceef6340b5",
       "study": "site-ouroboros",
-      "output_sha256": "874856858893fecf8b2848327c8ca6b8f8f50904b69832e513bd1b33661b87ea"
+      "output_sha256": "d93395b2f61cac409ef16e59485758be6baefab0dbc54e226c7a968b7083dbf4"
     },
     {
       "id": "site-ouroboros-metabolism",
@@ -23723,9 +25308,9 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
       "genome_sha256": "5a01085fc55cd7967ed15f9e3c2d084ce8e146ff31bc1a13b8a8fc2fcea3eab3",
-      "instrument_sha256": "865823fb93442f94ca1b9dfeeb9b376c134b810922fca784e588421e939e9d33",
+      "instrument_sha256": "375ab591498a4058c7181026215f1ebedab7dab1e2800abd319d64cee6c18204",
       "study": "site-volume-arrow",
-      "output_sha256": "a530364b17857b1376fe177fe8c03a42c2fcd1bdbfa970d3d5d5662c1d24e8fc"
+      "output_sha256": "af7a1ebe7ffd40b66a8af61e304488a8ed0948825e84451ea1878c37b5adccd0"
     },
     {
       "id": "site-volume-chorus",
@@ -24270,8 +25855,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "627cd64a3c4fa724c3725efbc958eceaa4034f6817f3401b93805451935546fd",
-      "output_sha256": "758df1228b7e765c04a574ded7136a50d4b639b72fe8e78af87a77f5a06319fc"
+      "instrument_sha256": "5743b9608a1e7034f402f36fa51dd03ac785c7ad2bfaee8f9265ca5a6a66c154",
+      "output_sha256": "407742cb2a8a424bd656b2428c3761dfed258220a463eb5dbf6cd8a981984a5c"
     },
     {
       "id": "site-choosing",
@@ -26067,7 +27652,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "087a21367a53bda714bca3857a58dda14838643568d3d9e5bd74da011bd3a9c4"
+      "output_sha256": "e0f81834e7b92c32fa8d000ae50f0018704c596818018a244a8664f008750f4a"
     },
     {
       "id": "site-material-local-arms",

@@ -1,0 +1,66 @@
+{
+  "graphics": {
+    "subject": "fly",
+    "relation": "compare",
+    "partner": "fly",
+    "alt": "Two winged bodies invite a comparison of their markings."
+  },
+  "title": "The surviving row",
+  "question": "Can a single row of marks tell us which way a missing wing goes?",
+  "mechanism": "DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.",
+  "try": "Choose Comet and row 20. Add a second row. Then double the length and compare the original pen. Try eight parts with one split.",
+  "observe": "A symmetric row cannot settle the direction. Larger patterns may need several separate decisions.",
+  "prediction": "Distant evidence should change the missing wing even when no ink survives inside the gap.",
+  "control": "Hide the surviving pattern. Keep the intact wing, its length and its joints fixed.",
+  "procedure": "Run the four offline commands in escher/wings/README.md. Compare paired orders, joint locations and cuts across seeds 11, 29 and 47.",
+  "limits": "Two supplied pixel drawings, known spans, two possible orders and repeated halving. The body and sampling geometry are supplied. A hand-coded solver tied on the structural checks. The browser uses seed 11.",
+  "status": "lead",
+  "version": 1,
+  "id": "escher-wings",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-18/1838-escher-wings.md",
+    "escher/wings/specimens.json",
+    "escher/wings/11-memory.json",
+    "escher/mosaic/11-memory.json",
+    "escher/wings/mixed.json",
+    "escher/wings/branches.json",
+    "escher/wings/scores.json",
+    "pandora/escher_wings.py",
+    "pandora/escher_branches.py",
+    "pandora/check_escher_wings.py",
+    "pandora/escher_feathers.py",
+    "pandora/escher_wings.mjs",
+    "volumes/escher.mjs",
+    "volumes/voice.mjs",
+    "escher/wings.js"
+  ],
+  "related": [
+    "escher-mosaic"
+  ],
+  "parts": [
+    "Escher",
+    "DaVinci",
+    "Voice"
+  ],
+  "claims": [
+    [
+      "Original pen",
+      "84 of 108 whole strips",
+      "One seed failed on stretched lines."
+    ],
+    [
+      "Earlier contour pupil",
+      "108 of 108 whole strips",
+      "The ordering plan was unchanged."
+    ],
+    [
+      "Three levels",
+      "36 of 36 mixed panels",
+      "A single whole-panel decision got zero."
+    ]
+  ]
+}
