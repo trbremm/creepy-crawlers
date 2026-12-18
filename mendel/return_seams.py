@@ -59,6 +59,12 @@ def selective(seed):
                           fatigue=0, plasticity=0, coupling=1)))
 
 
+def associative(seed, basis="full"):
+    if basis not in ("full","linear","even"):
+        raise ValueError("unknown coupling")
+    return dict(selective(seed), association=dict(basis=basis, cues=["K","M","P","R"]))
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
@@ -72,6 +78,8 @@ def grow(gene):
         clean = reread(gene["seed"],gene["parallel"])
     if "strip" in gene:
         clean = selective(gene["seed"])
+    if "association" in gene:
+        clean = associative(gene["seed"],gene["association"]["basis"])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))

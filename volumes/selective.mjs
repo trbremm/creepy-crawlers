@@ -75,7 +75,7 @@ export function selective(board,saved){
     // The boundary observation excites the new material too. No replay buffer.
     if(tile.size===width)pulse(grow(),drive,false,false)
   }
-  function route(cue,hop,cut=false){
+  function launch(){
     const n=cells.length
     if(!n)return
     // Free newest end. Site zero detects escape past the oldest.
@@ -84,12 +84,20 @@ export function selective(board,saved){
             edges:range(n).map(i=>[i,i+1,1,1])}
     const x=zeros(n+2)
     x[n]=1
-    const packet=tissue(rail,{x,v:zeros(n+2),load:zeros(n)})
+    return tissue(rail,{x,v:zeros(n+2),load:zeros(n)})
+  }
+  function route(cue,hop,cut=false){
+    const packet=launch()
+    if(!packet)return
     for(const token of cue){
       if(token!=="A"&&token!=="B")throw Error("bad cue")
       for(let t=0;t<hop[+(token==="B")];t++)
         if(packet.step({},{split:cut})[0]!==0)return
     }
+    return arrival(packet)
+  }
+  function arrival(packet){
+    const n=cells.length
     const field=packet.save().x
     // Ideal unit coupling gives a single nonzero displacement.
     // Refuse to pick a winner if the signal has spread.
@@ -103,11 +111,75 @@ export function selective(board,saved){
   function ask(cue,{cut=false,swap=false,erode=false,disconnect=false}={}){
     const cell=route(cue,swap?reader.hop.slice().reverse():reader.hop,disconnect)
     if(!cell)return [null,null,null]
+    return emit(local(cell,erode),cut)
+  }
+  function local(cell,erode=false){
     const wave=pulse(cell.tile,reader.probes[cell.phase],true,reader.protect&&!erode)
     // The same three spatial sums and same motor taps for all questions.
     const drive=zeros(3)
-    if(!cut)wave.forEach((v,j)=>{drive[2-j%3]+=v})
-    return voice.pulse(taps,drive,taps.map(i=>i+25)).map(y=>Math.abs(y)<1e-9?null:+(y>0))
+    wave.forEach((v,j)=>{drive[2-j%3]+=v})
+    return drive
+  }
+  function emit(drive,cut=false){
+    return voice.pulse(taps,cut?zeros(3):drive,taps.map(i=>i+25)).map(y=>Math.abs(y)<1e-9?null:+(y>0))
+  }
+  // Context in the wave immediately ahead is the outcome of this edit.
+  // At the newest boundary the fast receptors carry the present observation.
+  const spec=gene.association
+  function features(v){
+    const out=[1]
+    if(spec.basis!=="even")out.push(...v)
+    if(spec.basis!=="linear")
+      for(let i=0;i<v.length;i++)for(let j=0;j<i;j++)out.push(v[i]*v[j])
+    return out
+  }
+  if(spec && reader?.keys && (!Array.isArray(reader.keys) ||
+     reader.keys.length!==spec.cues.length ||
+     reader.keys.some(k=>!row(k,features(zeros(5)).length))))throw Error("bad cue connections")
+  function* scan(disconnect=false){
+    const packet=launch()
+    if(!packet)return
+    const latest=pulse(tiles.at(-1),unit,true,true)
+    let next=[2,1].map(j=>Math.sign(latest[j]*g.face[j][1]))
+    for(let i=0;i<cells.length;i++){
+      const cell=arrival(packet)
+      if(!cell)return
+      const drive=local(cell), previous=drive.map(Math.sign)
+      yield {drive,x:features([...previous,...next])}
+      next=previous.slice(0,2)
+      if(disconnect || packet.step({})[0]!==0)return
+    }
+  }
+  function associate(cue,{cut=false,disconnect=false,oldest=false}={}){
+    const k=spec.cues.indexOf(cue)
+    if(k<0 || !reader.keys)throw Error("untrained or unknown cue")
+    let match
+    for(const {drive,x} of scan(disconnect)){
+      const score=reader.keys[k].reduce((s,w,j)=>s+w*x[j],0)
+      if(score>1e-8){
+        match=drive
+        if(!oldest)break
+      }
+    }
+    return match?emit(match,cut):[null,null,null]
+  }
+  function ground(lessons){
+    const n=features(zeros(5)).length
+    const G=range(n).map((_,i)=>range(n).map(j=>i===j?gene.ridge*lessons.length:0))
+    const B=spec.cues.map(()=>zeros(n))
+    for(const {stream,feedback} of lessons){
+      if(stream.length!==2 || !row(feedback,B.length) ||
+         feedback.some(y=>y!==0&&y!==1))throw Error("bad single-event practice")
+      reset()
+      stream.forEach(observe)
+      const {x}=scan().next().value
+      for(let i=0;i<n;i++){
+        for(let j=0;j<n;j++)G[i][j]+=x[i]*x[j]
+        for(let k=0;k<B.length;k++)B[k][i]+=x[i]*(2*feedback[k]-1)
+      }
+    }
+    reader.keys=B.map(b=>settle(G,b,[],0,"dense").links.map(e=>e.weight))
+    reset()
   }
   function save(){return {gene,reader:structuredClone(reader),tiles:structuredClone(tiles)}}
   function teach(lessons,protect){
@@ -158,5 +230,5 @@ export function selective(board,saved){
     reset()
     return candidates.map(({hop,loss})=>({hop,loss}))
   }
-  return {observe,ask,save,reset,teach}
+  return {observe,ask,save,reset,teach,ground,associate}
 }

@@ -20,8 +20,8 @@ def edit_stream(start,edits):
 def arguments(sub):
     p=sub.add_parser("seam",help="Resume or challenge an offline return-memory pupil")
     p.add_argument("--seed",type=int,choices=(11,29,47,101,103,107),default=11)
-    p.add_argument("--reader",choices=("strain","switch","hybrid","long-switch","long-strain","memory","varied","reread","select","reverse"),help="choose a saved pupil")
-    p.add_argument("--cue",nargs="+",help="NOW or a sequence of A and B impulses per request")
+    p.add_argument("--reader",choices=("strain","switch","hybrid","long-switch","long-strain","memory","varied","reread","select","reverse","meaning","opposite"),help="choose a saved pupil")
+    p.add_argument("--cue",nargs="+",help="relative NOW/A/B or learned meaning K/M/P/R")
     p.add_argument("--append",nargs="+",type=int,help="additional packed observations for a saved strip")
     p.add_argument("--gaps",type=int,nargs="+",help="idle ticks before each observation and each reply")
     p.add_argument("--donor",type=Path,help="contact-only diagnostic with a saved donor")
@@ -52,10 +52,14 @@ def audit(seed):
 def run(args):
     if args.state and args.reader:
         raise ValueError("use a checkpoint or a named reader")
-    if args.reader in ("select","reverse") or args.cue or args.append:
+    if args.reader in ("select","reverse","meaning","opposite") or args.cue or args.append:
         if args.audit:
             if args.state or args.stream or args.edits or args.initial or args.cue or args.append or args.out or args.cut or args.hold or args.wait or args.gaps or args.returns!=2 or args.donor or args.bank:
                 raise ValueError("audit is a separate comparison")
+            if args.reader in ("meaning","opposite"):
+                name=f"{args.seed}-"+("reverse" if args.reader=="opposite" else "ordinary")
+                print(json.dumps(json.loads((LAB.parent/"meaning"/"scores.json").read_bytes())[name]))
+                return
             name=f"{args.seed}-"+("BA" if args.reader=="reverse" else "AB")
             trials=json.loads((LAB.parent/"rail"/"scores.json").read_bytes())[name]["trials"]
             print(json.dumps({k:sum(r[k] for r in trials)

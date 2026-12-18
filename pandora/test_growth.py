@@ -36,6 +36,20 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_semantic_update(self):
+        r=json.loads(self.cli("seam","--reader","meaning","--audit"))
+        b=r["report"]["balanced"]
+        self.assertEqual(b["joint"],48)
+        self.assertEqual(b["queries"],b["hits"])
+        self.assertEqual(r["singles"]["even"],[48,16])
+
+    def test_semantic_controls(self):
+        r=json.loads(self.cli("seam","--reader","opposite","--audit"))
+        b=r["report"]["balanced"]
+        self.assertLess(b["latest_only"],b["hits"])
+        self.assertEqual(b["opposite"],0)
+        self.assertEqual(b["cut_hits"],0)
+
     def test_selective_shift(self):
         r=json.loads(self.cli("seam","--reader","select","--audit"))
         self.assertEqual(r["joint"],r["depth"])

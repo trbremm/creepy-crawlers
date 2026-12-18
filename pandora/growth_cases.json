@@ -133,5 +133,14 @@
     "test": "test_selective_shift",
     "control": "test_selective_disconnect",
     "limit": "Relative positions, supplied growth schedule and ideal Voice transmission. Extra storage grows with experience."
+  },
+  {
+    "goal": "Ask about a change without supplying a rank",
+    "tried": "Give each token a fixed distance",
+    "scaffold": "Use a supplied match predicate",
+    "replacement": "Use seam --reader meaning --edits E1 W1 E1 --cue K M and repeat with --reader opposite.",
+    "test": "test_semantic_update",
+    "control": "test_semantic_controls",
+    "limit": "Four supervised relations, newest match order and polarity symmetry supplied. See pandora.test_meaning for live checks."
   }
 ]

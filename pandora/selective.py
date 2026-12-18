@@ -112,14 +112,18 @@ if __name__=="__main__":
 def query(args):
     if args.gaps or args.hold or args.wait or args.returns!=2 or args.donor or args.bank:
         raise ValueError("use --cue to request each strip answer")
-    if args.reader not in ("select","reverse") and not args.state:
+    if args.reader not in ("select","reverse","meaning","opposite") and not args.state:
         raise ValueError("choose a strip reader or its saved state")
     name = f"{args.seed}-"+("BA" if args.reader=="reverse" else "AB")
     if args.initial and not args.edits or args.stream and args.edits:
         raise ValueError("use --initial with --edits, or supply a raw stream")
     if args.state and (args.edits or args.stream) or args.append and not args.state:
         raise ValueError("resume a saved memory with --append")
-    state = json.loads((args.state or LAB/f"{name}.json").read_bytes())
+    path=LAB/f"{name}.json"
+    if args.reader in ("meaning","opposite"):
+        dialect="reverse" if args.reader=="opposite" else "ordinary"
+        path=LAB.parent/"meaning"/f"{args.seed}-{dialect}.json"
+    state = json.loads((args.state or path).read_bytes())
     if "strip" not in state["gene"]:
         raise ValueError("a selective checkpoint is required")
     stream = edit_stream(args.initial or "00", args.edits) if args.edits else args.stream
@@ -129,6 +133,9 @@ def query(args):
         stream[0] *= 2
     if not args.state and not stream:
         raise ValueError("start a strip with observations")
+    if "association" in state["gene"] and (not args.cue or
+            any(c not in state["gene"]["association"]["cues"] for c in args.cue)):
+        raise ValueError("specify one or more cues K, M, P or R")
     cues = ["" if c=="NOW" else c for c in args.cue or ["NOW"]]
     result = worker(state["gene"],saved=state,episode=dict(
         stream=stream or args.append or [],cues=cues,cut=args.cut))
