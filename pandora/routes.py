@@ -15,10 +15,10 @@ FRANKENBOLT = "Frankenbolt"
 LAB = "Lab"
 
 _LAB = ("darwin_school", "turing_school", "turing_compression", "chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "gauss", "gauss_calibration", "gauss_refresh", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
-        "crossing", "recursive_cross", "fusion", "fusion_memory")
+        "crossing", "recursive_cross", "fusion", "fusion_memory", "chronos")
 
 _ORDER = (
-    "fusion", "fusion_memory",
+    "fusion", "fusion_memory", "chronos",
     "darwin_school", "turing_school", "turing_compression", "chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "gauss", "gauss_calibration", "gauss_refresh",
     "shadow", "molt", "pressure", "critical", "surfaces", "opponent", "tips", "unary",
     "simmer", "somatic_buds", "curious", "whole", "roam", "births", "seam_births",
