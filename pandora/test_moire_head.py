@@ -1,6 +1,7 @@
 """Separate head positioning from the stored motor contacts."""
 import json
 import subprocess
+import unittest
 from mendel.curved_inquiry import reader
 from .cajal_school import ROOT
 
@@ -28,6 +29,14 @@ def sweep():
     assert counts['single']==counts['fixed']<661
     assert counts['reverse']<counts['pair'] and counts['slip']<counts['pair']
     return counts
+
+
+class HeadPosition(unittest.TestCase):
+    def test_matched_sweep(self):
+        self.assertEqual(sweep(), {
+            "fixed": 395, "pair": 661, "direct": 661, "single": 395,
+            "common": 661, "reverse": 201, "slip": 456,
+        })
 
 
 if __name__ == '__main__':

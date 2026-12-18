@@ -58,3 +58,11 @@ All 47 growth checks then passed. The generated registry checked 424
 pages without warnings. All 30 bench interventions and resets passed
 at each of 390 and 1240 pixels, including a separate graph cut and repair
 at each width. Insight still reports both new readers as unmapped.
+
+The per-module CI run found that the head sweep had no discoverable
+unittest. Its direct run returned 661 paired, 395 fixed and 201 reversed
+across the same 661 angles. The discovery test now pins all seven counts.
+Eight raw records moved from log to results with identical blob hashes.
+The sparse site fixture now copies linked instruments. Its 15 tests passed.
+The CI site build needs the existing NumPy install before Mendel grows
+the Escher boards.
