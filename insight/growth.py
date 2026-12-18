@@ -66,7 +66,8 @@ def compile_plan(plan, base):
     for port, op in plan.items():
         spec = dict(operation=op.source, provides=port,
                     requires={names[key]: key for key in op.inputs})
-        existing = [name for name, old in base.items() if old == spec]
+        existing = [name for name, old in base.items() if old == spec
+                    and (not name.startswith("grown-") or name == "grown-"+op.name)]
         if len(existing) > 1:
             raise ValueError(f"Ambiguous prior recipe for {port}")
         if existing:
@@ -85,6 +86,9 @@ def select(goal, suppliers, base, entries):
     if goal == "gaps":
         truth = {"8-0": 8, "8-1": 9}
         probe = s.clock
+    elif goal == "heading":
+        from .transfer import measure, reference
+        truth, probe = reference(), measure
     else:
         errors = load(ROOT/s.EVIDENCE)["models"]["11"]["errors"]
         truth = dict(intact=errors["bitsOut"], cut=errors["cut"])
@@ -119,6 +123,9 @@ def replay(shelf, goal, name, suppliers):
         inputs = list(step["requires"].values())
         matches = [op for op in suppliers if op.output == port and op.source == step["source"]
                    and sorted(op.inputs) == sorted(inputs)]
+        if step["recipe"].startswith("grown-"):
+            # Siblings may share the same source file, port and input types.
+            matches = [op for op in matches if step["recipe"] == "grown-"+op.name]
         if len(matches) != 1 or port in plan:
             raise ValueError(f"Unknown or ambiguous replay operation {port}")
         plan[port], = matches
@@ -163,6 +170,31 @@ def grow():
         for key, parts in targets.items():
             bindings = {part: [names[ports[part]], ports[part]] for part in parts}
             studies[key] = dict(parts=bindings)
+    # Keep the original clock binding as a control and add the transferred route.
+    from . import transfer
+    ports = {"Spring cloud":"cloud", "Directed readout":"axes",
+             "Arrow network":"heading", "Fading trace":"trace"}
+    targets = []
+    for row in report["studies"]:
+        if row["description"] or row["id"] in base["studies"] or row["id"] in studies:
+            continue
+        study = load(ROOT/row["path"])
+        if set(study["parts"]) == set(ports) and transfer.HEADING in study["sources"]:
+            targets.append(row)
+    if targets and "gaps" in proofs:
+        result = transfer.rebuild(base, entries)
+        for key, spec in result["recipes"].items():
+            if recipes.setdefault(key, spec) != spec:
+                raise ValueError(f"Transfer changed prior recipe {key}")
+        files.update(transfer.FILES)
+        names = result["roots"]["heading"]
+        for row in targets:
+            files.add(row["path"])
+            studies[row["id"]] = dict(parts={k:[names[v],v] for k,v in ports.items()})
+        proofs["heading"] = dict(result["trials"]["heading"], discovery=result["discovery"],
+                                 studies=sorted(row["id"] for row in targets))
+        proofs["gaps"]["alternative"] = dict(result["trials"]["gaps"],
+                                             recipe=result["roots"]["gaps"]["gaps"])
     if not studies:
         raise ValueError("No supported gaps found")
     record = dict(recipes=recipes, studies=studies, proofs=proofs, files=fingerprint(ROOT, files))

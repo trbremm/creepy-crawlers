@@ -273,6 +273,7 @@ def arguments(parser):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--grow", action="store_true", help="build, test and save derived recipes")
     mode.add_argument("--verify", action="store_true", help="rebuild and compare without writing")
+    mode.add_argument("--primitives", action="store_true", help="rediscover clock and heading operations without writing")
     mode.add_argument("--base", action="store_true", help="disable derived recipes")
     parser.add_argument("--json",action="store_true",help="print machine-readable findings")
     parser.add_argument("--check",action="store_true",help="exit 1 for any open review question")
@@ -281,6 +282,22 @@ def arguments(parser):
 
 def command(opts):
     growth = None
+    if opts.primitives:
+        if opts.target != "experiments" or opts.shelf != "insight/shelf.json" or opts.check:
+            raise ValueError("Primitive discovery uses fixed fixtures without audit options")
+        from .transfer import rebuild
+        from .growth import BASE
+        result = rebuild(load(BASE), catalog(ROOT))
+        evidence = result["discovery"]
+        if opts.json:
+            print(json.dumps(result, indent=2, allow_nan=False))
+        else:
+            print("Clock alone left", len(evidence["clock"]["survivors"]), "candidates")
+            print("With spring observations", evidence["joint"]["survivors"])
+            print("Without inheritance", evidence["without_parent"])
+            for name, trial in result["trials"].items():
+                print(name, trial["control"])
+        return 0
     if opts.grow or opts.verify:
         if opts.target != "experiments" or opts.shelf != "insight/shelf.json":
             raise ValueError("Growth and replay use the full local corpus and default shelf")

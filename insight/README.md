@@ -65,8 +65,41 @@ in DOMAINS and provide distinguishing probes plus an independent control
 in growth.py. Add tests for a successful rebuild and a broken input.
 No study procedure, inferred import or remembered command is executable
 authority. The search covers combinations of supplied operations.
-It cannot invent a new numerical primitive. These controls cover specific
+The primitive search below also composes numerical expressions. These controls cover specific
 outputs and do not qualify a new creature capability.
+
+## Which operation did the clock need?
+
+    python -B -m pandora insight --primitives
+    python -B -m insight --primitives --json
+
+This read-only trial removes the original flash interval reader. The
+[learner](../pandora/primitive_search.py) receives five labelled number
+pairs. It searches expressions made from the two input columns, addition,
+multiplication, negation and absolute value, with at most three operations.
+Four candidates agree. One would turn a backwards arrow forwards.
+
+[Transfer](transfer.py) gives each candidate to a second search as an
+available operation. That search sees four springs from cloud 1, each
+with three pairs of coordinates, a length and a measured axis component.
+It can also divide by a column. The hive asks which measurement separates
+the competing programs. Look at discovery.joint.questions in the JSON.
+Question 1 is the second row, counting from zero. The height measurement
+in the first row was already given.
+
+The selected pair operation supplies both the alternative clock and the
+normalized spring readout. The test checks the latter on clouds 2 and 3
+with reversed and mixed orientations. It compares calculated headings
+against Mendel's existing law. No live animal is trained. The supplied
+recurrence and arrow network remain scaffolds.
+
+Run --grow to save both programs and their recipe graphs in grown.json.
+The original clock binding stays available for comparison. Look in
+proofs.heading.discovery for the programs and proofs.gaps.alternative
+for the second clock route. --verify rebuilds everything offline.
+These are bounded searches. Grouping by outputs on a small integer grid
+can hide differences elsewhere. A failed search without the first program
+only tests the second search's smaller instruction budget.
 
 ## Three independent questions
 
@@ -137,4 +170,4 @@ dynamic calls, foreign runtimes and data dependencies. Declare those joins
 explicitly where relevant. Candidate lists never authorize execution.
 
 Run the cut, restart and delivery checks with
-`python -B -m unittest insight.test_growth insight.test_insight pandora.test_recursive_lab argiope.test_ship`.
+`python -B -m unittest insight.test_primitives insight.test_growth insight.test_insight pandora.test_recursive_lab argiope.test_ship`.
