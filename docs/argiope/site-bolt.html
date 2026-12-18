@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>energy-time = 0, context-time = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Arena · Motor energy · Recall · Edit obstacles · Start run · Reset · Plant thumper · Return</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion · Creatures</p>
-<p>Nudge a rolling robot and watch memory change its path. In the memory arena, compare the shapes Aster chose for three questions.</p><p></p>
+<p>Nudge a rolling robot and watch memory change its path. In the memory arena, compare the shapes Aster chose for three questions.</p><p><a href="../argiope/play.2026-12-18-0742-aurora.html">Aurora remembers recent ground</a> · <a href="../frankenbolt/heading.html">Where does a newborn want to go?</a> · <a href="../frankenbolt/index.html">Frankenbolt</a> · <a href="../frankenbolt/dents.html">How long does a dent last?</a> · <a href="../calib/index.html">The sleep probe</a> · <a href="../bolt/senses.html">Senses</a> · <a href="../sphero/impacts.html">Impact diagnostics</a> · <a href="../sphero/index.html">Sphero twin · Creepy Crawlers</a></p>
+<h2>Questions to try across studies</h2><p><b>Which starting bias survives the first roll?</b> Change the starting direction and compare the first motion with the later heading.</p><p><a href="../argiope/2026-12-18-0742-aurora.html">Aurora remembers recent ground</a> · <a href="../argiope/first-heading.html">Where does a newborn want to go?</a> · <a href="../argiope/site-frankenbolt.html">Frankenbolt</a> · <a href="../argiope/site-frankenbolt-dents.html">How long does a dent last?</a></p><p><b>How far does the measured movement differ from the command?</b> Change launch speed and compare the intended motion with the next measured displacement.</p><p><a href="../argiope/site-calib.html">The sleep probe</a> · <a href="../argiope/site-bolt-senses.html">Senses</a> · <a href="../argiope/site-sphero-impacts.html">Impact diagnostics</a> · <a href="../argiope/site-sphero.html">Sphero twin · Creepy Crawlers</a></p>
 <h2>Repeat the experiment</h2><p>Nudge the ball twice and watch how its path changes. Start again with energy-time = 0, context-time = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-bolt.json">experiments/site/site-bolt.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;2026-12-18-0742-aurora&quot;,
+      &quot;first-heading&quot;,
+      &quot;site-frankenbolt&quot;,
+      &quot;site-frankenbolt-dents&quot;,
+      &quot;site-calib&quot;,
+      &quot;site-bolt-senses&quot;,
+      &quot;site-sphero-impacts&quot;,
+      &quot;site-sphero&quot;
+    ]
   },
   &quot;play&quot;: &quot;bolt/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-bolt.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;heading&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-18-0742-aurora&quot;,
+        &quot;first-heading&quot;,
+        &quot;site-bolt&quot;,
+        &quot;site-frankenbolt&quot;,
+        &quot;site-frankenbolt-dents&quot;
+      ],
+      &quot;question&quot;: &quot;Which starting bias survives the first roll?&quot;,
+      &quot;check&quot;: &quot;Change the starting direction and compare the first motion with the later heading.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;impact&quot;,
+      &quot;members&quot;: [
+        &quot;site-calib&quot;,
+        &quot;site-bolt-senses&quot;,
+        &quot;site-sphero-impacts&quot;,
+        &quot;site-sphero&quot;,
+        &quot;site-bolt&quot;
+      ],
+      &quot;question&quot;: &quot;How far does the measured movement differ from the command?&quot;,
+      &quot;check&quot;: &quot;Change launch speed and compare the intended motion with the next measured displacement.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-bolt.json&quot;: &quot;ddb4cdb553bb6a3008d34f9f79e3374ec83ba9ece999e7e446f48a63468ed2ca&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

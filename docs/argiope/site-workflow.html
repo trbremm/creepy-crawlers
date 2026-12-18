@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>pr = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>PR</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Wiring · Method</p>
-<p>Agents as the points of a volume: rules hold where they sit at the act, and every agent now reads everything.</p><p></p>
+<p>Agents as the points of a volume: rules hold where they sit at the act, and every agent now reads everything.</p><p><a href="../argiope/play.research-body.html">A body of research</a> · <a href="../librarian/index.html">Which question goes first?</a> · <a href="../volume/checkerboard.html">One description, two views</a> · <a href="../lab/index.html">Make your own brain</a> · <a href="../hive/index.html">What did the reader hear?</a> · <a href="../volume/hive.html">The late question · Creepy Crawlers</a> · <a href="../recursive-hive/index.html">The recursive hive</a></p>
+<h2>Questions to try across studies</h2><p><b>When can a new connection change the next question?</b> Cut the only contact of one study and check whether another route still reaches it.</p><p><a href="../argiope/research-body.html">A body of research</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a> · <a href="../argiope/one-description.html">One description, two views</a></p><p><b>Where does a question change as it passes between parts?</b> Trace a single request across two joins and inspect the first missing distinction.</p><p><a href="../argiope/site-lab.html">Make your own brain</a> · <a href="../argiope/site-hive.html">What did the reader hear?</a> · <a href="../argiope/site-volume-hive.html">The late question · Creepy Crawlers</a> · <a href="../argiope/site-recursive-hive.html">The recursive hive</a></p>
 <h2>Repeat the experiment</h2><p>Change one connection and check which worker receives the next message. Start again with pr = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-workflow.json">experiments/site/site-workflow.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,43 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;research-body&quot;,
+      &quot;site-librarian&quot;,
+      &quot;one-description&quot;,
+      &quot;site-lab&quot;,
+      &quot;site-hive&quot;,
+      &quot;site-volume-hive&quot;,
+      &quot;site-recursive-hive&quot;
+    ]
   },
   &quot;play&quot;: &quot;workflow/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-workflow.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;new-question&quot;,
+      &quot;members&quot;: [
+        &quot;research-body&quot;,
+        &quot;site-librarian&quot;,
+        &quot;site-workflow&quot;,
+        &quot;one-description&quot;
+      ],
+      &quot;question&quot;: &quot;When can a new connection change the next question?&quot;,
+      &quot;check&quot;: &quot;Cut the only contact of one study and check whether another route still reaches it.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;handoff&quot;,
+      &quot;members&quot;: [
+        &quot;site-lab&quot;,
+        &quot;site-hive&quot;,
+        &quot;site-workflow&quot;,
+        &quot;site-volume-hive&quot;,
+        &quot;site-recursive-hive&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a question change as it passes between parts?&quot;,
+      &quot;check&quot;: &quot;Trace a single request across two joins and inspect the first missing distinction.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-workflow.json&quot;: &quot;d34cf76a0321450f16ab3d4fd1aee9ee1126d7c3424276a745acd9fa0d251928&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

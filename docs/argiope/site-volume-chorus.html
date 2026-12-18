@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>centre = 1.5, spread = 0.3</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Gain · fixed · adapts slowly · breathes · still moiré · moving moiré · shuffled moiré · parity of the input</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Signals · Volume</p>
-<p>Can moving waves of gain beat one steady setting? The notes explore what a reader misses when pulses speed up.</p><p></p>
+<p>Can moving waves of gain beat one steady setting? The notes explore what a reader misses when pulses speed up.</p><p><a href="../volume/vernier.html">A spark that moves its own door</a> · <a href="../volume/arrow.html">Where in a volume does a moment of the past live?</a> · <a href="../volume/couriers.html">Two couriers</a> · <a href="../volume/index.html">Volume viewer</a> · <a href="../channels/index.html">Two messages, one path</a></p>
+<h2>Questions to try across studies</h2><p><b>Which change in a travelling signal can be read at a distance?</b> Compare two nearby starting positions and inspect the first arrival at one receiver.</p><p><a href="../argiope/site-volume-vernier.html">A spark that moves its own door</a> · <a href="../argiope/site-volume-arrow.html">Where in a volume does a moment of the past live?</a> · <a href="../argiope/site-volume-couriers.html">Two couriers</a> · <a href="../argiope/site-volume.html">Volume viewer</a> · <a href="../argiope/site-channels.html">Two messages, one path</a></p>
 <h2>Repeat the experiment</h2><p>Compare moving gain with a steady setting on the same input. Start again with centre = 1.5, spread = 0.3.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-chorus.json">experiments/site/site-volume-chorus.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-vernier&quot;,
+      &quot;site-volume-arrow&quot;,
+      &quot;site-volume-couriers&quot;,
+      &quot;site-volume&quot;,
+      &quot;site-channels&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/chorus.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-chorus.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;arrival&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-vernier&quot;,
+        &quot;site-volume-arrow&quot;,
+        &quot;site-volume-chorus&quot;,
+        &quot;site-volume-couriers&quot;,
+        &quot;site-volume&quot;,
+        &quot;site-channels&quot;
+      ],
+      &quot;question&quot;: &quot;Which change in a travelling signal can be read at a distance?&quot;,
+      &quot;check&quot;: &quot;Compare two nearby starting positions and inspect the first arrival at one receiver.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-chorus.json&quot;: &quot;13e927fcfd0ccfa0889c6e9b5a7979460fba81957340c86f6a22bd9c3bade7f2&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

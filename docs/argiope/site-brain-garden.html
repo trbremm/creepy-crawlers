@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Pause · 1× speed · Start over · A · B · C · Cycle · Reverse tide ↻</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Growth · Creatures</p>
-<p>Four stem cells race for fruit. Reverse the tide and watch their private maps change.</p><p></p>
+<p>Four stem cells race for fruit. Reverse the tide and watch their private maps change.</p><p><a href="../frankenbolt/index.html">Frankenbolt</a> · <a href="../frankenbolt/rooms.html">The light rooms</a> · <a href="../frankenbolt/molt.html">Frankenbolt · First molt</a> · <a href="../frankenbolt/shadow.html">Frankenbolt · Two childhoods</a> · <a href="../volume/growing.html">A brain that grows</a> · <a href="../volume/fringe-life.html">Life in the fringes</a> · <a href="../volume/development-lab.html">A second nose</a> · <a href="../volume/organ-lab.html">Change an organ mid-stride</a> · <a href="../volume/lifecycle-lab.html">A nose for life · DrFrankenstein</a></p>
+<h2>Questions to try across studies</h2><p><b>How much of a response survives growth?</b> Hold the scene fixed and compare the first response before and after changing the body.</p><p><a href="../argiope/site-frankenbolt.html">Frankenbolt</a> · <a href="../argiope/site-frankenbolt-rooms.html">The light rooms</a> · <a href="../argiope/site-frankenbolt-molt.html">Frankenbolt · First molt</a> · <a href="../argiope/site-frankenbolt-shadow.html">Frankenbolt · Two childhoods</a></p><p><b>Where does a new part first become useful?</b> Compare the same input before and after growth and trace the first changed response.</p><p><a href="../argiope/site-volume-growing.html">A brain that grows</a> · <a href="../argiope/site-volume-fringe-life.html">Life in the fringes</a> · <a href="../argiope/site-volume-development-lab.html">A second nose</a> · <a href="../argiope/site-volume-organ-lab.html">Change an organ mid-stride</a> · <a href="../argiope/site-volume-lifecycle-lab.html">A nose for life · DrFrankenstein</a></p>
 <h2>Repeat the experiment</h2><p>Reverse the tide and compare which stem reaches the fruit. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-brain-garden.json">experiments/site/site-brain-garden.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,47 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-frankenbolt&quot;,
+      &quot;site-frankenbolt-rooms&quot;,
+      &quot;site-frankenbolt-molt&quot;,
+      &quot;site-frankenbolt-shadow&quot;,
+      &quot;site-volume-growing&quot;,
+      &quot;site-volume-fringe-life&quot;,
+      &quot;site-volume-development-lab&quot;,
+      &quot;site-volume-organ-lab&quot;,
+      &quot;site-volume-lifecycle-lab&quot;
+    ]
   },
   &quot;play&quot;: &quot;brain-garden/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-brain-garden.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;growth&quot;,
+      &quot;members&quot;: [
+        &quot;site-frankenbolt&quot;,
+        &quot;site-brain-garden&quot;,
+        &quot;site-frankenbolt-rooms&quot;,
+        &quot;site-frankenbolt-molt&quot;,
+        &quot;site-frankenbolt-shadow&quot;
+      ],
+      &quot;question&quot;: &quot;How much of a response survives growth?&quot;,
+      &quot;check&quot;: &quot;Hold the scene fixed and compare the first response before and after changing the body.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;development&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-growing&quot;,
+        &quot;site-volume-fringe-life&quot;,
+        &quot;site-volume-development-lab&quot;,
+        &quot;site-volume-organ-lab&quot;,
+        &quot;site-volume-lifecycle-lab&quot;,
+        &quot;site-brain-garden&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a new part first become useful?&quot;,
+      &quot;check&quot;: &quot;Compare the same input before and after growth and trace the first changed response.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-brain-garden.json&quot;: &quot;7211fe61306ba94fad13937f59ee03bbcb766189af9fe25350481ff0fdb5caab&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

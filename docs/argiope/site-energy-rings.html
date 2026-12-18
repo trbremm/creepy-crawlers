@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>a = 8, b = 14, d = .65, f = 24</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Overlay · Rings bend grid · Grid bends rings · Grid twist · Ring spacing mismatch · Bend · Fine lines · Hold for 12 ticks</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Signals</p>
-<p>Drag the centre. Two concentric gratings have slightly different pitches. Two square grids have slightly different angles.</p><p></p>
+<p>Drag the centre. Two concentric gratings have slightly different pitches. Two square grids have slightly different angles.</p><p><a href="../volume/checkerboard.html">A clock on a checkerboard</a> · <a href="../two-rings/index.html">Two rings of memory</a> · <a href="../volume/learnbeat.html">A clock that learns your beat</a> · <a href="../volume/rhythm.html">Three gaps in memory</a> · <a href="../channels/index.html">Two messages, one path</a> · <a href="../energy/index.html">Energy balance</a> · <a href="../volume/poles.html">Between two pulls</a> · <a href="../volume/products.html">Paying for a product</a> · <a href="../energy/tuning.html">How a volume bends · Creepy Crawlers</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a delay change the rhythm?</b> Add a delay on one route and count ticks until the same event returns.</p><p><a href="../argiope/slow-link.html">A clock on a checkerboard</a> · <a href="../argiope/site-two-rings.html">Two rings of memory</a> · <a href="../argiope/site-volume-learnbeat.html">A clock that learns your beat</a> · <a href="../argiope/site-volume-rhythm.html">Three gaps in memory</a></p><p><b>Which signal reaches the receiver after a change of drive?</b> Change one input and compare the received direction and strength separately.</p><p><a href="../argiope/site-channels.html">Two messages, one path</a> · <a href="../argiope/site-energy.html">Energy balance</a> · <a href="../argiope/site-volume-poles.html">Between two pulls</a> · <a href="../argiope/site-volume-products.html">Paying for a product</a> · <a href="../argiope/site-energy-tuning.html">How a volume bends · Creepy Crawlers</a></p>
 <h2>Repeat the experiment</h2><p>Drag the centre and compare the alignment of the two gratings. Start again with a = 8, b = 14, d = .65, f = 24.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-energy-rings.json">experiments/site/site-energy-rings.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,47 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;slow-link&quot;,
+      &quot;site-two-rings&quot;,
+      &quot;site-volume-learnbeat&quot;,
+      &quot;site-volume-rhythm&quot;,
+      &quot;site-channels&quot;,
+      &quot;site-energy&quot;,
+      &quot;site-volume-poles&quot;,
+      &quot;site-volume-products&quot;,
+      &quot;site-energy-tuning&quot;
+    ]
   },
   &quot;play&quot;: &quot;energy/rings.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-energy-rings.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;rhythm&quot;,
+      &quot;members&quot;: [
+        &quot;slow-link&quot;,
+        &quot;site-two-rings&quot;,
+        &quot;site-volume-learnbeat&quot;,
+        &quot;site-volume-rhythm&quot;,
+        &quot;site-energy-rings&quot;
+      ],
+      &quot;question&quot;: &quot;When does a delay change the rhythm?&quot;,
+      &quot;check&quot;: &quot;Add a delay on one route and count ticks until the same event returns.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;drive&quot;,
+      &quot;members&quot;: [
+        &quot;site-channels&quot;,
+        &quot;site-energy&quot;,
+        &quot;site-volume-poles&quot;,
+        &quot;site-volume-products&quot;,
+        &quot;site-energy-rings&quot;,
+        &quot;site-energy-tuning&quot;
+      ],
+      &quot;question&quot;: &quot;Which signal reaches the receiver after a change of drive?&quot;,
+      &quot;check&quot;: &quot;Change one input and compare the received direction and strength separately.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-energy-rings.json&quot;: &quot;0376109caf53e57325eac2c6b10385759fd4cead967cada39f44dfae7e5466a9&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

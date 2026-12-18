@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>age = 135</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Time since flash five · 65 ms · 95 ms · 135 ms · Stay dark · Same lamp · Stranger</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Hearing · Method</p>
-<p>Recorded replies of the fly to a familiar lamp and a stranger, side by side.</p><p></p>
+<p>Recorded replies of the fly to a familiar lamp and a stranger, side by side.</p><p><a href="../fly/rhythm.html">A bright light and a full stomach</a> · <a href="../fly/index.html">A fruit fly</a> · <a href="../fly/rhythm.html">Who gets the next flash?</a> · <a href="../decide/index.html">Choosing</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a timing change alter pursuit?</b> Move one cue later while keeping its location fixed and follow the first turn.</p><p><a href="../argiope/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.html">A bright light and a full stomach</a> · <a href="../argiope/site-fly.html">A fruit fly</a> · <a href="../argiope/site-fly-rhythm.html">Who gets the next flash?</a> · <a href="../argiope/site-decide.html">Choosing</a></p>
 <h2>Repeat the experiment</h2><p>Compare the familiar and unfamiliar lamps at the same instant. Start again with age = 135.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-fly-rhythm-lab.json">experiments/site/site-fly-rhythm-lab.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+      &quot;site-fly&quot;,
+      &quot;site-fly-rhythm&quot;,
+      &quot;site-decide&quot;
+    ]
   },
   &quot;play&quot;: &quot;fly/rhythm-lab.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-fly-rhythm-lab.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;pursuit&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+        &quot;site-fly&quot;,
+        &quot;site-fly-rhythm&quot;,
+        &quot;site-decide&quot;,
+        &quot;site-fly-rhythm-lab&quot;
+      ],
+      &quot;question&quot;: &quot;Can a timing change alter pursuit?&quot;,
+      &quot;check&quot;: &quot;Move one cue later while keeping its location fixed and follow the first turn.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-fly-rhythm-lab.json&quot;: &quot;3e4ca40a1e32330c23ee1017fe21b27208531fbae35aa8bf57e57b75906f7160&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

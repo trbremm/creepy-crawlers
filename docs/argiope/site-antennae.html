@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>spd = 2, tt = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Pause · Whole arena · Speed</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Feelers · Creatures</p>
-<p>Feelers swept by the bug’s own clock help it out of a jam in the wood pile.</p><p></p>
+<p>Feelers swept by the bug’s own clock help it out of a jam in the wood pile.</p><p><a href="../pillbug/index.html">Pillbug</a> · <a href="../spider/index.html">The web spinner</a> · <a href="../hopper/index.html">A peering grasshopper</a> · <a href="../bolt/senses.html">Senses</a> · <a href="../biped/index.html">A walker with arms</a></p>
+<h2>Questions to try across studies</h2><p><b>What does a blocked movement tell a body?</b> Compare movement in open space and against an obstacle with the same initial drive.</p><p><a href="../argiope/site-pillbug.html">Pillbug</a> · <a href="../argiope/site-spider.html">The web spinner</a> · <a href="../argiope/site-hopper.html">A peering grasshopper</a> · <a href="../argiope/site-bolt-senses.html">Senses</a></p><p><b>Which side makes contact after a push?</b> Reverse the push and compare the next footfall or feeler contact with the original side.</p><p><a href="../argiope/site-biped.html">A walker with arms</a></p>
 <h2>Repeat the experiment</h2><p>Jam the bug against a wall and compare contacts on each side. Start again with spd = 2, tt = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-antennae.json">experiments/site/site-antennae.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,39 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-pillbug&quot;,
+      &quot;site-spider&quot;,
+      &quot;site-hopper&quot;,
+      &quot;site-bolt-senses&quot;,
+      &quot;site-biped&quot;
+    ]
   },
   &quot;play&quot;: &quot;antennae/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-antennae.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;blocked&quot;,
+      &quot;members&quot;: [
+        &quot;site-pillbug&quot;,
+        &quot;site-spider&quot;,
+        &quot;site-hopper&quot;,
+        &quot;site-antennae&quot;,
+        &quot;site-bolt-senses&quot;
+      ],
+      &quot;question&quot;: &quot;What does a blocked movement tell a body?&quot;,
+      &quot;check&quot;: &quot;Compare movement in open space and against an obstacle with the same initial drive.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;side-pressure&quot;,
+      &quot;members&quot;: [
+        &quot;site-biped&quot;,
+        &quot;site-antennae&quot;
+      ],
+      &quot;question&quot;: &quot;Which side makes contact after a push?&quot;,
+      &quot;check&quot;: &quot;Reverse the push and compare the next footfall or feeler contact with the original side.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-antennae.json&quot;: &quot;0ed58851bacbe3efc91aaf56b47118c1d5fffd331b22524de043a7db8d2fc2bd&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

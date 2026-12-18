@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>scrub = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>trained parts · parts + ring sway · true distance · no peering (6 m) · 1 · 2 · 3 · real time</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion · Creatures</p>
-<p>It sways its head to judge a distance, then loads its jump to match.</p><p></p>
+<p>It sways its head to judge a distance, then loads its jump to match.</p><p><a href="../pillbug/index.html">Pillbug</a> · <a href="../spider/index.html">The web spinner</a> · <a href="../antennae/index.html">Antennae that scan</a> · <a href="../bolt/senses.html">Senses</a></p>
+<h2>Questions to try across studies</h2><p><b>What does a blocked movement tell a body?</b> Compare movement in open space and against an obstacle with the same initial drive.</p><p><a href="../argiope/site-pillbug.html">Pillbug</a> · <a href="../argiope/site-spider.html">The web spinner</a> · <a href="../argiope/site-antennae.html">Antennae that scan</a> · <a href="../argiope/site-bolt-senses.html">Senses</a></p>
 <h2>Repeat the experiment</h2><p>Change the gap and compare the head sway and jump. Start again with scrub = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-hopper.json">experiments/site/site-hopper.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-pillbug&quot;,
+      &quot;site-spider&quot;,
+      &quot;site-antennae&quot;,
+      &quot;site-bolt-senses&quot;
+    ]
   },
   &quot;play&quot;: &quot;hopper/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-hopper.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;blocked&quot;,
+      &quot;members&quot;: [
+        &quot;site-pillbug&quot;,
+        &quot;site-spider&quot;,
+        &quot;site-hopper&quot;,
+        &quot;site-antennae&quot;,
+        &quot;site-bolt-senses&quot;
+      ],
+      &quot;question&quot;: &quot;What does a blocked movement tell a body?&quot;,
+      &quot;check&quot;: &quot;Compare movement in open space and against an obstacle with the same initial drive.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-hopper.json&quot;: &quot;81f88de404893bb09d8d56d88b8c4a9053f52290f81d759c3af3912b1a9bdc71&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

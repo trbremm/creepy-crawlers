@@ -22,7 +22,8 @@
 <select id="colony" class="cc-btn"><option value="erasure">11 with learned weights</option><option value="swap">11 with inferred swaps</option><option>29</option><option>11</option><option>47</option></select>
 <button type="button" class="cc-btn" id="probe">Test all 512 patterns</button></div>
 <p id="probe-results" aria-live="polite"></p><h2>Parts and connections</h2><p>Nine sensors · Colony · Delayed links · Linear reader</p>
-<p>Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.</p><p>Project Erasure gave a teacher 384 examples. It learned to weigh the outer cells together and read the centre separately. That supplied 126 more examples. The board runs colony 11 on raw cells. You can compare the older swap teacher and fully labelled colonies below.</p><p><a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">Which sensors can trade places?</a> · <a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">Project Erasure</a></p>
+<p>Each cell sees its own square and the eight around it. The same 32 sites receive those nine signals repeatedly in growth order. Signals travel along delayed links. A fitted reader weighs the activity across twelve pulses. All cells update together, then the new board becomes the next input. The edges wrap around.</p><p>Project Erasure gave a teacher 384 examples. It learned to weigh the outer cells together and read the centre separately. That supplied 126 more examples. The board runs colony 11 on raw cells. You can compare the older swap teacher and fully labelled colonies below.</p><p><a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">Which sensors can trade places?</a> · <a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">Project Erasure</a> · <a href="../argiope/play.reading-the-swap.html">Reading the swap</a> · <a href="../argiope/play.research-body.html">A body of research</a></p>
+<h2>Questions to try across studies</h2><p><b>Which connections can trade places without changing an answer?</b> Keep the signals fixed and exchange just two addresses. Compare the first differing output.</p><p><a href="../argiope/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.html">Which sensors can trade places?</a> · <a href="../argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html">Project Erasure</a> · <a href="../argiope/reading-the-swap.html">Reading the swap</a> · <a href="../argiope/research-body.html">A body of research</a></p>
 <h2>Repeat the experiment</h2><p>Run python -m erasure.freeze and python -m playground.highlife.check --erasure. Compare the earlier training with --swaps. Omit both flags to check fully labelled colonies.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md">log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/brain.js">playground/highlife/brain.js</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/bench.cjs">playground/highlife/bench.cjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/train.py">playground/highlife/train.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/check.py">playground/highlife/check.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/evidence.json">playground/highlife/evidence.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/training.json">playground/highlife/training.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/swaps.py">playground/highlife/swaps.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/swap-evidence.json">playground/highlife/swap-evidence.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/reader.js">playground/highlife/reader.js</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/frozen.js">playground/highlife/frozen.js</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/projection.py">erasure/projection.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/examples.json">erasure/examples.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/freeze.py">erasure/freeze.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/player.js">erasure/player.js</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/evidence.json">erasure/evidence.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/playground/highlife/readout.py">playground/highlife/readout.py</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -69,7 +70,9 @@
     ],
     &quot;related&quot;: [
       &quot;2026-12-17-2113-can-highlife-infer-which-sensors-can-trade&quot;,
-      &quot;2026-12-17-2232-project-erasure-highlife-without-a-handwritten&quot;
+      &quot;2026-12-17-2232-project-erasure-highlife-without-a-handwritten&quot;,
+      &quot;reading-the-swap&quot;,
+      &quot;research-body&quot;
     ],
     &quot;parts&quot;: [
       &quot;Nine sensors&quot;,
@@ -107,6 +110,20 @@
   },
   &quot;play&quot;: &quot;argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html&quot;,
   &quot;lab&quot;: &quot;argiope/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;switches&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live&quot;,
+        &quot;2026-12-17-2113-can-highlife-infer-which-sensors-can-trade&quot;,
+        &quot;2026-12-17-2232-project-erasure-highlife-without-a-handwritten&quot;,
+        &quot;reading-the-swap&quot;,
+        &quot;research-body&quot;
+      ],
+      &quot;question&quot;: &quot;Which connections can trade places without changing an answer?&quot;,
+      &quot;check&quot;: &quot;Keep the signals fixed and exchange just two addresses. Compare the first differing output.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-17/2110-highlife-from-nine-raw-cells-through-a-live.md&quot;: &quot;e79cd243c98fbb501ec9f58eca3b3c347c502c629a6d2f10849d1298574f92d7&quot;,
     &quot;playground/highlife/brain.js&quot;: &quot;e1365ed8033958fb8c8f4c621758f1c73cfd2b9212617ef5339ab041d3db7ee7&quot;,

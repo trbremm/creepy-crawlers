@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>gain = 65</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Make a loop · Retrace · Repeat · Clear · Scale of the next bend</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Joints</p>
-<p>Draw a loop on the left. Release to return the joint to rest. The fibre on the right can stay turned even after the joint is back where it started.</p><p></p>
+<p>Draw a loop on the left. Release to return the joint to rest. The fibre on the right can stay turned even after the joint is back where it started.</p><p><a href="../material-local/arms.html">Ink tentacle</a> · <a href="../material-local/carry.html">Passing the carry</a> · <a href="../material-local/join.html">Sixteen numbers · Creepy Crawlers</a> · <a href="../joint/index.html">A sentence becomes a fish</a></p>
+<h2>Questions to try across studies</h2><p><b>What crosses a joint when an arm moves?</b> Change the load on one side and inspect the response on the other side.</p><p><a href="../argiope/site-material-local-arms.html">Ink tentacle</a> · <a href="../argiope/site-material-local-carry.html">Passing the carry</a> · <a href="../argiope/site-material-local-join.html">Sixteen numbers · Creepy Crawlers</a> · <a href="../argiope/site-joint.html">A sentence becomes a fish</a></p>
 <h2>Repeat the experiment</h2><p>Draw two loops with different histories and release the joint to the same position. Start again with gain = 65.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-energy-contact.json">experiments/site/site-energy-contact.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-material-local-arms&quot;,
+      &quot;site-material-local-carry&quot;,
+      &quot;site-material-local-join&quot;,
+      &quot;site-joint&quot;
+    ]
   },
   &quot;play&quot;: &quot;energy/contact.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-energy-contact.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;load&quot;,
+      &quot;members&quot;: [
+        &quot;site-energy-contact&quot;,
+        &quot;site-material-local-arms&quot;,
+        &quot;site-material-local-carry&quot;,
+        &quot;site-material-local-join&quot;,
+        &quot;site-joint&quot;
+      ],
+      &quot;question&quot;: &quot;What crosses a joint when an arm moves?&quot;,
+      &quot;check&quot;: &quot;Change the load on one side and inspect the response on the other side.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-energy-contact.json&quot;: &quot;32e72a3b59bebf64f99f06c24d18d874084a6a930a48222778b04facb24623d3&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>price = 1200, children = 9</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Run · Step · Reset · Replay · Observer · Send 0 · Send 1 · Clear trail</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory</p>
-<p>Run the same world with three ways to compare replies. Then interrupt the copy’s memory. Which change lets a mistake slip through?</p><p></p>
+<p>Run the same world with three ways to compare replies. Then interrupt the copy’s memory. Which change lets a mistake slip through?</p><p><a href="../ouroboros/index.html">Can a creature learn to notice?</a> · <a href="../ouroboros/metabolism.html">Can curiosity pay for itself?</a> · <a href="../ouroboros/dial.html">When can a question be skipped?</a> · <a href="../choosing/index.html">Finding is not choosing</a></p>
+<h2>Questions to try across studies</h2><p><b>Can the cost of checking change the best choice?</b> Hold the choices fixed and increase the cost of asking for more evidence.</p><p><a href="../argiope/site-ouroboros.html">Can a creature learn to notice?</a> · <a href="../argiope/site-ouroboros-metabolism.html">Can curiosity pay for itself?</a> · <a href="../argiope/site-ouroboros-dial.html">When can a question be skipped?</a> · <a href="../argiope/site-choosing.html">Finding is not choosing</a></p>
 <h2>Repeat the experiment</h2><p>Remove the observer and compare the same trail. Start again with price = 1200, children = 9.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-ouroboros-lab.json">experiments/site/site-ouroboros-lab.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-ouroboros&quot;,
+      &quot;site-ouroboros-metabolism&quot;,
+      &quot;site-ouroboros-dial&quot;,
+      &quot;site-choosing&quot;
+    ]
   },
   &quot;play&quot;: &quot;ouroboros/lab.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-ouroboros-lab.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;cost&quot;,
+      &quot;members&quot;: [
+        &quot;site-ouroboros&quot;,
+        &quot;site-ouroboros-metabolism&quot;,
+        &quot;site-ouroboros-dial&quot;,
+        &quot;site-ouroboros-lab&quot;,
+        &quot;site-choosing&quot;
+      ],
+      &quot;question&quot;: &quot;Can the cost of checking change the best choice?&quot;,
+      &quot;check&quot;: &quot;Hold the choices fixed and increase the cost of asking for more evidence.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-ouroboros-lab.json&quot;: &quot;218c77a526965db1f37bc45d21026901daf6f5ef4cc795a0f83724f93432cfbb&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

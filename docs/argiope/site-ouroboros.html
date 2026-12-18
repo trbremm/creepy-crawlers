@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Run · Step · Reset · Replay · Send 0 · Send 1 · Clear trail · Test against</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory · Parts</p>
-<p>Grow a tiny observer. Let it follow two trails and discover when it needs to remember the difference.</p><p></p>
+<p>Grow a tiny observer. Let it follow two trails and discover when it needs to remember the difference.</p><p><a href="../hybrid/index.html">Where was the food last time?</a> · <a href="../babel/keeper.html">Will the keeper ask again?</a> · <a href="../babel/index.html">The first word</a> · <a href="../librarian/index.html">Which question goes first?</a> · <a href="../dreamwalker/index.html">Can darkness ring a bell?</a> · <a href="../ouroboros/metabolism.html">Can curiosity pay for itself?</a> · <a href="../ouroboros/dial.html">When can a question be skipped?</a> · <a href="../ouroboros/lab.html">Take away the observer</a> · <a href="../choosing/index.html">Finding is not choosing</a> · <a href="../recursive-hive/index.html">The recursive hive</a></p>
+<h2>Questions to try across studies</h2><p><b>When can an old answer help with a new request?</b> Change the request while holding the available memories fixed and inspect which one is used.</p><p><a href="../argiope/site-hybrid.html">Where was the food last time?</a> · <a href="../argiope/site-babel-keeper.html">Will the keeper ask again?</a> · <a href="../argiope/site-babel.html">The first word</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a> · <a href="../argiope/site-dreamwalker.html">Can darkness ring a bell?</a></p><p><b>Can the cost of checking change the best choice?</b> Hold the choices fixed and increase the cost of asking for more evidence.</p><p><a href="../argiope/site-ouroboros-metabolism.html">Can curiosity pay for itself?</a> · <a href="../argiope/site-ouroboros-dial.html">When can a question be skipped?</a> · <a href="../argiope/site-ouroboros-lab.html">Take away the observer</a> · <a href="../argiope/site-choosing.html">Finding is not choosing</a></p><p><b>When is a second question worth asking?</b> Compare asking again with stopping after one answer. Count how many distinct possibilities remain.</p><p><a href="../argiope/site-librarian.html">Which question goes first?</a> · <a href="../argiope/site-recursive-hive.html">The recursive hive</a></p>
 <h2>Repeat the experiment</h2><p>Exchange the trails and follow the observer’s next choice. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-ouroboros.json">experiments/site/site-ouroboros.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,58 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-hybrid&quot;,
+      &quot;site-babel-keeper&quot;,
+      &quot;site-babel&quot;,
+      &quot;site-librarian&quot;,
+      &quot;site-dreamwalker&quot;,
+      &quot;site-ouroboros-metabolism&quot;,
+      &quot;site-ouroboros-dial&quot;,
+      &quot;site-ouroboros-lab&quot;,
+      &quot;site-choosing&quot;,
+      &quot;site-recursive-hive&quot;
+    ]
   },
   &quot;play&quot;: &quot;ouroboros/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-ouroboros.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;memory&quot;,
+      &quot;members&quot;: [
+        &quot;site-hybrid&quot;,
+        &quot;site-babel-keeper&quot;,
+        &quot;site-babel&quot;,
+        &quot;site-librarian&quot;,
+        &quot;site-dreamwalker&quot;,
+        &quot;site-ouroboros&quot;
+      ],
+      &quot;question&quot;: &quot;When can an old answer help with a new request?&quot;,
+      &quot;check&quot;: &quot;Change the request while holding the available memories fixed and inspect which one is used.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;cost&quot;,
+      &quot;members&quot;: [
+        &quot;site-ouroboros&quot;,
+        &quot;site-ouroboros-metabolism&quot;,
+        &quot;site-ouroboros-dial&quot;,
+        &quot;site-ouroboros-lab&quot;,
+        &quot;site-choosing&quot;
+      ],
+      &quot;question&quot;: &quot;Can the cost of checking change the best choice?&quot;,
+      &quot;check&quot;: &quot;Hold the choices fixed and increase the cost of asking for more evidence.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;second-question&quot;,
+      &quot;members&quot;: [
+        &quot;site-librarian&quot;,
+        &quot;site-ouroboros&quot;,
+        &quot;site-recursive-hive&quot;
+      ],
+      &quot;question&quot;: &quot;When is a second question worth asking?&quot;,
+      &quot;check&quot;: &quot;Compare asking again with stopping after one answer. Count how many distinct possibilities remain.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-ouroboros.json&quot;: &quot;fb679205b139dd7ed718d007f6d1dabe556608a5f14c573beb8ec2b98a35f928&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

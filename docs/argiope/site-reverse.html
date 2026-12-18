@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Shelf comparison · Short-pulse probe · pause · restart · speed 1×</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion · Creatures</p>
-<p>Long bugs learn when to walk backwards, and a chain of relays tells them when to stop.</p><p></p>
+<p>Long bugs learn when to walk backwards, and a chain of relays tells them when to stop.</p><p><a href="../pillbug/index.html">Pillbug</a> · <a href="../tentacle/index.html">Ink tentacle</a> · <a href="../volume/seams.html">How seams work</a></p>
+<h2>Questions to try across studies</h2><p><b>What changes sign when the sides trade places?</b> Reverse the sides while keeping the source fixed and compare direction and magnitude separately.</p><p><a href="../argiope/site-pillbug.html">Pillbug</a> · <a href="../argiope/site-tentacle.html">Ink tentacle</a> · <a href="../argiope/site-volume-seams.html">How seams work</a></p>
 <h2>Repeat the experiment</h2><p>Compare the first and last relay when the bug backs up. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-reverse.json">experiments/site/site-reverse.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,27 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-pillbug&quot;,
+      &quot;site-tentacle&quot;,
+      &quot;site-volume-seams&quot;
+    ]
   },
   &quot;play&quot;: &quot;reverse/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-reverse.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;mirror&quot;,
+      &quot;members&quot;: [
+        &quot;site-reverse&quot;,
+        &quot;site-pillbug&quot;,
+        &quot;site-tentacle&quot;,
+        &quot;site-volume-seams&quot;
+      ],
+      &quot;question&quot;: &quot;What changes sign when the sides trade places?&quot;,
+      &quot;check&quot;: &quot;Reverse the sides while keeping the source fixed and compare direction and magnitude separately.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-reverse.json&quot;: &quot;cbd1732bfcf4371e6c33c722f62f4f5cd29a09b7f8306916cc574a73d42501f4&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

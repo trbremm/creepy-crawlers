@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>lamp = 60, scrub = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Reach for both · Pause · Magnify tissue · Room light · Dim lamp · Lift hand · Clear transients · Newborns</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Vision</p>
-<p>Tap a ball or drag a hand over it. Both twins get the same approach relative to their bodies. The fingers close after 1.2 seconds.</p><p></p>
+<p>Tap a ball or drag a hand over it. Both twins get the same approach relative to their bodies. The fingers close after 1.2 seconds.</p><p><a href="../frankenbolt/index.html">Frankenbolt</a> · <a href="../brain-garden/index.html">Tidepool</a> · <a href="../frankenbolt/rooms.html">The light rooms</a> · <a href="../frankenbolt/molt.html">Frankenbolt · First molt</a> · <a href="../fly/index.html">A fruit fly</a> · <a href="../critters/index.html">Live critters</a> · <a href="../vision/index.html">Eyes</a> · <a href="../flyvision/index.html">Seeing what you cause</a></p>
+<h2>Questions to try across studies</h2><p><b>How much of a response survives growth?</b> Hold the scene fixed and compare the first response before and after changing the body.</p><p><a href="../argiope/site-frankenbolt.html">Frankenbolt</a> · <a href="../argiope/site-brain-garden.html">Tidepool</a> · <a href="../argiope/site-frankenbolt-rooms.html">The light rooms</a> · <a href="../argiope/site-frankenbolt-molt.html">Frankenbolt · First molt</a></p><p><b>Which change in the image is enough to steer?</b> Move a single cue across the centre and compare the first change in direction.</p><p><a href="../argiope/site-fly.html">A fruit fly</a> · <a href="../argiope/site-critters.html">Live critters</a> · <a href="../argiope/site-vision.html">Eyes</a> · <a href="../argiope/site-flyvision.html">Seeing what you cause</a></p>
 <h2>Repeat the experiment</h2><p>Move the hand past both twins and compare their reactions. Start again with lamp = 60, scrub = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-frankenbolt-shadow.json">experiments/site/site-frankenbolt-shadow.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-frankenbolt&quot;,
+      &quot;site-brain-garden&quot;,
+      &quot;site-frankenbolt-rooms&quot;,
+      &quot;site-frankenbolt-molt&quot;,
+      &quot;site-fly&quot;,
+      &quot;site-critters&quot;,
+      &quot;site-vision&quot;,
+      &quot;site-flyvision&quot;
+    ]
   },
   &quot;play&quot;: &quot;frankenbolt/shadow.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-frankenbolt-shadow.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;growth&quot;,
+      &quot;members&quot;: [
+        &quot;site-frankenbolt&quot;,
+        &quot;site-brain-garden&quot;,
+        &quot;site-frankenbolt-rooms&quot;,
+        &quot;site-frankenbolt-molt&quot;,
+        &quot;site-frankenbolt-shadow&quot;
+      ],
+      &quot;question&quot;: &quot;How much of a response survives growth?&quot;,
+      &quot;check&quot;: &quot;Hold the scene fixed and compare the first response before and after changing the body.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sight&quot;,
+      &quot;members&quot;: [
+        &quot;site-fly&quot;,
+        &quot;site-critters&quot;,
+        &quot;site-vision&quot;,
+        &quot;site-flyvision&quot;,
+        &quot;site-frankenbolt-shadow&quot;
+      ],
+      &quot;question&quot;: &quot;Which change in the image is enough to steer?&quot;,
+      &quot;check&quot;: &quot;Move a single cue across the centre and compare the first change in direction.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-frankenbolt-shadow.json&quot;: &quot;0ad3c89e103793d103278762414b6be9fb786cbd9368593d4d056b41ae7e58b2&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

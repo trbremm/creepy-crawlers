@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>height = 1.15, reach = 1.65</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Grow again · Send both · Pause · Step · A + · B − · Reset · Send with message</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Growth · Volume</p>
-<p>Grow copies of a cluster. Send the same two flashes and change the question one cell answers.</p><p></p>
+<p>Grow copies of a cluster. Send the same two flashes and change the question one cell answers.</p><p><a href="../graft/index.html">Two rings teach a language model a beat</a> · <a href="../volume/seams.html">How seams work</a> · <a href="../transplant/index.html">Which box will it open?</a> · <a href="../scavenger/index.html">Which question splits the pair?</a></p>
+<h2>Questions to try across studies</h2><p><b>Which connections survive a change of neighbours?</b> Keep the part fixed and move its attachment to a different neighbour before replay.</p><p><a href="../argiope/site-graft.html">Two rings teach a language model a beat</a> · <a href="../argiope/site-volume-seams.html">How seams work</a> · <a href="../argiope/site-transplant.html">Which box will it open?</a> · <a href="../argiope/site-scavenger.html">Which question splits the pair?</a></p>
 <h2>Repeat the experiment</h2><p>Change the gap between flashes and compare the copies of the cluster. Start again with height = 1.15, reach = 1.65.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-colonies.json">experiments/site/site-volume-colonies.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-graft&quot;,
+      &quot;site-volume-seams&quot;,
+      &quot;site-transplant&quot;,
+      &quot;site-scavenger&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/colonies.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-colonies.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;graft&quot;,
+      &quot;members&quot;: [
+        &quot;site-graft&quot;,
+        &quot;site-volume-colonies&quot;,
+        &quot;site-volume-seams&quot;,
+        &quot;site-transplant&quot;,
+        &quot;site-scavenger&quot;
+      ],
+      &quot;question&quot;: &quot;Which connections survive a change of neighbours?&quot;,
+      &quot;check&quot;: &quot;Keep the part fixed and move its attachment to a different neighbour before replay.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-colonies.json&quot;: &quot;a77b9bb3b6a7e5afa5493faae861e85e6ad298a3c59eeb89cb42a66ad83435f4&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

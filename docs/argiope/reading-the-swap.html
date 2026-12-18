@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>One exceptional neighbour</td><td>28 swaps before revealing it, 21 after</td><td>Eight separate hiding places</td></tr><tr><td>Gauss</td><td>960 of 960 with current readings, 480 with stale readings</td><td>Each of three founders on six known layouts</td></tr><tr><td>Turing</td><td>Capacity and stuck close give the same probe replies</td><td>Swapping the gauges adds no information</td></tr></tbody></table><p>The exception is supplied by hand. This comparison tests a possible mistake in inference. The ordinary HighLife rule stays unchanged. The two faults are indistinguishable only under the probes tried.</p><h2>Parts and connections</h2><p>HighLife · Gauss · Turing</p>
-<p>HighLife tries exchanging two cells in a patch. Gauss checks which instrument is connected. Turing probes a faulty machine. In each case we can ask which observation would separate two explanations.</p><p></p>
+<p>HighLife tries exchanging two cells in a patch. Gauss checks which instrument is connected. Turing probes a faulty machine. In each case we can ask which observation would separate two explanations.</p><p><a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">HighLife from nine cells</a> · <a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">Which sensors can trade places?</a> · <a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">Project Erasure</a> · <a href="../argiope/play.research-body.html">A body of research</a> · <a href="../two-rings/index.html">When does the address disappear?</a> · <a href="../argiope/play.genesis-address.html">Can the next reader use a distinct signal?</a> · <a href="../librarian/index.html">Which question goes first?</a> · <a href="../two-rings/index.html">Two rings of memory</a></p>
+<h2>Questions to try across studies</h2><p><b>Which connections can trade places without changing an answer?</b> Keep the signals fixed and exchange just two addresses. Compare the first differing output.</p><p><a href="../argiope/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">HighLife from nine cells</a> · <a href="../argiope/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.html">Which sensors can trade places?</a> · <a href="../argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html">Project Erasure</a> · <a href="../argiope/research-body.html">A body of research</a></p><p><b>Can a reader distinguish a change of order from a change of meaning?</b> Swap the order of two inputs and count the distinctions the reader can still make.</p><p><a href="../argiope/2026-12-17-2345-when-does-the-address-disappear.html">When does the address disappear?</a> · <a href="../argiope/genesis-address.html">Can the next reader use a distinct signal?</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a> · <a href="../argiope/site-two-rings.html">Two rings of memory</a></p>
 <h2>Repeat the experiment</h2><p>Run python -m unittest playground.highlife.test_witness and python -m pandora.gauss_calibration --case 1 --layout 5. Repeat the latter with --stale.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/playground/highlife/test_witness.py">playground/highlife/test_witness.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/gauss_calibration.py">pandora/gauss_calibration.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/turing_school.py">pandora/turing_school.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-17/2157-swap-witness.md">log/2026-12-17/2157-swap-witness.md</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -44,7 +45,16 @@
       &quot;pandora/turing_school.py&quot;,
       &quot;log/2026-12-17/2157-swap-witness.md&quot;
     ],
-    &quot;related&quot;: [],
+    &quot;related&quot;: [
+      &quot;2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live&quot;,
+      &quot;2026-12-17-2113-can-highlife-infer-which-sensors-can-trade&quot;,
+      &quot;2026-12-17-2232-project-erasure-highlife-without-a-handwritten&quot;,
+      &quot;research-body&quot;,
+      &quot;2026-12-17-2345-when-does-the-address-disappear&quot;,
+      &quot;genesis-address&quot;,
+      &quot;site-librarian&quot;,
+      &quot;site-two-rings&quot;
+    ],
     &quot;parts&quot;: [
       &quot;HighLife&quot;,
       &quot;Gauss&quot;,
@@ -71,6 +81,32 @@
   },
   &quot;play&quot;: &quot;argiope/play.reading-the-swap.html&quot;,
   &quot;lab&quot;: &quot;argiope/reading-the-swap.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;switches&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live&quot;,
+        &quot;2026-12-17-2113-can-highlife-infer-which-sensors-can-trade&quot;,
+        &quot;2026-12-17-2232-project-erasure-highlife-without-a-handwritten&quot;,
+        &quot;reading-the-swap&quot;,
+        &quot;research-body&quot;
+      ],
+      &quot;question&quot;: &quot;Which connections can trade places without changing an answer?&quot;,
+      &quot;check&quot;: &quot;Keep the signals fixed and exchange just two addresses. Compare the first differing output.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;address&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2345-when-does-the-address-disappear&quot;,
+        &quot;genesis-address&quot;,
+        &quot;reading-the-swap&quot;,
+        &quot;site-librarian&quot;,
+        &quot;site-two-rings&quot;
+      ],
+      &quot;question&quot;: &quot;Can a reader distinguish a change of order from a change of meaning?&quot;,
+      &quot;check&quot;: &quot;Swap the order of two inputs and count the distinctions the reader can still make.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;playground/highlife/test_witness.py&quot;: &quot;34816d491fbfcd4672bb89e815f6ea35caffee02251671ed7bd1657c18eada3c&quot;,
     &quot;pandora/gauss_calibration.py&quot;: &quot;dc72b97def6dae20353344409e0022d51c71a22a5eff998eaefb0b6377e3a766&quot;,

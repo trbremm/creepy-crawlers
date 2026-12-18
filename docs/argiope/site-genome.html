@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Animal · Flip</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Genome · Method</p>
-<p>Every word a creature&#x27;s genome may use, and a judge that flips each word and reads back what the brain became.</p><p></p>
+<p>Every word a creature&#x27;s genome may use, and a judge that flips each word and reads back what the brain became.</p><p><a href="../bodygen/index.html">Grow a body</a> · <a href="../joint/index.html">A sentence becomes a fish</a> · <a href="../bolt/bodycard.html">Meet a new ball</a> · <a href="../bestiary/genomes.html">The bestiary as genomes</a></p>
+<h2>Questions to try across studies</h2><p><b>Which body details survive translation from a genome?</b> Change one joint or connection and inspect the first part of the body that changes.</p><p><a href="../argiope/site-bodygen.html">Grow a body</a> · <a href="../argiope/site-joint.html">A sentence becomes a fish</a> · <a href="../argiope/site-bolt-bodycard.html">Meet a new ball</a> · <a href="../argiope/site-bestiary-genomes.html">The bestiary as genomes</a></p>
 <h2>Repeat the experiment</h2><p>Flip a single word and check what the judge reports. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-genome.json">experiments/site/site-genome.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-bodygen&quot;,
+      &quot;site-joint&quot;,
+      &quot;site-bolt-bodycard&quot;,
+      &quot;site-bestiary-genomes&quot;
+    ]
   },
   &quot;play&quot;: &quot;genome/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-genome.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;plan&quot;,
+      &quot;members&quot;: [
+        &quot;site-bodygen&quot;,
+        &quot;site-joint&quot;,
+        &quot;site-bolt-bodycard&quot;,
+        &quot;site-bestiary-genomes&quot;,
+        &quot;site-genome&quot;
+      ],
+      &quot;question&quot;: &quot;Which body details survive translation from a genome?&quot;,
+      &quot;check&quot;: &quot;Change one joint or connection and inspect the first part of the body that changes.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-genome.json&quot;: &quot;07a33fc6f008ad56c477ec09f0bea3c20cbfd9676e2ea492f2fc2e3a3e774ee0&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

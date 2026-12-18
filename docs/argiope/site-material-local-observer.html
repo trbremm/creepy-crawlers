@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>shift = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Pause · One tick · Replay · Finish · World · Dose · Heat · Source pair</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Vision</p>
-<p>How far can E travel and still appear silent? Watch the five feelers cross D. The lower trace keeps the journey that the final position forgets.</p><p></p>
+<p>How far can E travel and still appear silent? Watch the five feelers cross D. The lower trace keeps the journey that the final position forgets.</p><p><a href="../material-local/growth.html">Where the carry branches</a> · <a href="../material-local/mothlight.html">Mothlight · Creepy Crawlers</a> · <a href="../material-local/rings.html">Living rings</a> · <a href="../volume/fringe-life.html">Life in the fringes</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a local change become visible across the material?</b> Disturb one small region and compare the first nearby change with the farthest one.</p><p><a href="../argiope/site-material-local-growth.html">Where the carry branches</a> · <a href="../argiope/site-material-local-mothlight.html">Mothlight · Creepy Crawlers</a> · <a href="../argiope/site-material-local-rings.html">Living rings</a> · <a href="../argiope/site-volume-fringe-life.html">Life in the fringes</a></p>
 <h2>Repeat the experiment</h2><p>Move E in small steps and compare the five readings. Start again with shift = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-material-local-observer.json">experiments/site/site-material-local-observer.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-material-local-growth&quot;,
+      &quot;site-material-local-mothlight&quot;,
+      &quot;site-material-local-rings&quot;,
+      &quot;site-volume-fringe-life&quot;
+    ]
   },
   &quot;play&quot;: &quot;material-local/observer.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-material-local-observer.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;spread&quot;,
+      &quot;members&quot;: [
+        &quot;site-material-local-growth&quot;,
+        &quot;site-material-local-mothlight&quot;,
+        &quot;site-material-local-observer&quot;,
+        &quot;site-material-local-rings&quot;,
+        &quot;site-volume-fringe-life&quot;
+      ],
+      &quot;question&quot;: &quot;When does a local change become visible across the material?&quot;,
+      &quot;check&quot;: &quot;Disturb one small region and compare the first nearby change with the farthest one.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-material-local-observer.json&quot;: &quot;989f8cd58e3e127a57c8bbad7a3c1cc800dcf3411a166841696fa8c6ddc5abf6&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

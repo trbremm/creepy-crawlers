@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>After · Two twists · Straight · Zero first · Zero last · Send again ↗ · Double the path · Undo</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Wiring · Volume</p>
-<p>Two twists bring you home. Can you tell them from a straight path by flipping the signal halfway?</p><p></p>
+<p>Two twists bring you home. Can you tell them from a straight path by flipping the signal halfway?</p><p><a href="../volume/universe.html">What does a tiny universe remember?</a> · <a href="../volume/transformers.html">Remembering in a travelling wave</a> · <a href="../volume/reread.html">A sentence takes root</a> · <a href="../argiope/play.research-body.html">A body of research</a> · <a href="../volume/router.html">A tree that routes</a> · <a href="../volume/comparison.html">Comparing</a> · <a href="../volume/couriers.html">Two couriers</a> · <a href="../volume/passes.html">Clustering passes</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a local contact change what a distant reader sees?</b> Remove a single connection and repeat the same initial signal at the same address.</p><p><a href="../argiope/site-volume-universe.html">What does a tiny universe remember?</a> · <a href="../argiope/site-volume-transformers.html">Remembering in a travelling wave</a> · <a href="../argiope/site-volume-reread.html">A sentence takes root</a> · <a href="../argiope/research-body.html">A body of research</a></p><p><b>What reaches a second route after the first path changes?</b> Hold the source fixed and compare the two destinations after changing one route.</p><p><a href="../argiope/site-volume-router.html">A tree that routes</a> · <a href="../argiope/site-volume-comparison.html">Comparing</a> · <a href="../argiope/site-volume-couriers.html">Two couriers</a> · <a href="../argiope/site-volume-passes.html">Clustering passes</a></p>
 <h2>Repeat the experiment</h2><p>Compare the response after one twist, two twists and a straight join. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-relations.json">experiments/site/site-volume-relations.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-universe&quot;,
+      &quot;site-volume-transformers&quot;,
+      &quot;site-volume-reread&quot;,
+      &quot;research-body&quot;,
+      &quot;site-volume-router&quot;,
+      &quot;site-volume-comparison&quot;,
+      &quot;site-volume-couriers&quot;,
+      &quot;site-volume-passes&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/relations.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-relations.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;contact&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-universe&quot;,
+        &quot;site-volume-transformers&quot;,
+        &quot;site-volume-relations&quot;,
+        &quot;site-volume-reread&quot;,
+        &quot;research-body&quot;
+      ],
+      &quot;question&quot;: &quot;Can a local contact change what a distant reader sees?&quot;,
+      &quot;check&quot;: &quot;Remove a single connection and repeat the same initial signal at the same address.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;route&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-router&quot;,
+        &quot;site-volume-comparison&quot;,
+        &quot;site-volume-relations&quot;,
+        &quot;site-volume-couriers&quot;,
+        &quot;site-volume-passes&quot;
+      ],
+      &quot;question&quot;: &quot;What reaches a second route after the first path changes?&quot;,
+      &quot;check&quot;: &quot;Hold the source fixed and compare the two destinations after changing one route.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-relations.json&quot;: &quot;5c1b75a9ea90d6f8df055aacb51f21e212b99a10e72e38f3b2ee92f0d4b0cb46&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

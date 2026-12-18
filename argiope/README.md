@@ -49,6 +49,14 @@ or local workbench is needed on the hosted site.
 Review an experiment before shipping with [Insight](../insight/README.md).
 Use `python -B -m insight experiments/one-description.json` for its dependency order and open questions.
 
+## Connect a study
+
+Follow the [Librarian](../librarian/ROLE.md) before publishing. The
+[research body](research-body.json) joins studies across the site. Its
+questions appear in both labs. The optional author list `related` retains
+directional references. A bare ID cannot replace a comparison. Try the
+[interactive body](../docs/argiope/play.research-body.html).
+
 ## Experiment genome v1
 
 The filename stem is the stable id. Use lowercase letters, digits and hyphens.

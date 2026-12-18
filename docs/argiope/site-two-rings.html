@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>tick = 96</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>First · Partner · Store pair · Cue · Watch cells · Tick · Release second ring · Replace trace with 4</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory · Parts</p>
-<p>Give a pattern a partner. Take away a ring and see which memory survives.</p><p></p>
+<p>Give a pattern a partner. Take away a ring and see which memory survives.</p><p><a href="../two-rings/index.html">When does the address disappear?</a> · <a href="../argiope/play.genesis-address.html">Can the next reader use a distinct signal?</a> · <a href="../argiope/play.reading-the-swap.html">Reading the swap</a> · <a href="../librarian/index.html">Which question goes first?</a> · <a href="../volume/checkerboard.html">A clock on a checkerboard</a> · <a href="../volume/learnbeat.html">A clock that learns your beat</a> · <a href="../volume/rhythm.html">Three gaps in memory</a> · <a href="../energy/rings.html">Rings within grids · Creepy Crawlers</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a reader distinguish a change of order from a change of meaning?</b> Swap the order of two inputs and count the distinctions the reader can still make.</p><p><a href="../argiope/2026-12-17-2345-when-does-the-address-disappear.html">When does the address disappear?</a> · <a href="../argiope/genesis-address.html">Can the next reader use a distinct signal?</a> · <a href="../argiope/reading-the-swap.html">Reading the swap</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a></p><p><b>When does a delay change the rhythm?</b> Add a delay on one route and count ticks until the same event returns.</p><p><a href="../argiope/slow-link.html">A clock on a checkerboard</a> · <a href="../argiope/site-volume-learnbeat.html">A clock that learns your beat</a> · <a href="../argiope/site-volume-rhythm.html">Three gaps in memory</a> · <a href="../argiope/site-energy-rings.html">Rings within grids · Creepy Crawlers</a></p>
 <h2>Repeat the experiment</h2><p>Remove a ring after writing a pair and check the first reply. Start again with tick = 96.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-two-rings.json">experiments/site/site-two-rings.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;2026-12-17-2345-when-does-the-address-disappear&quot;,
+      &quot;genesis-address&quot;,
+      &quot;reading-the-swap&quot;,
+      &quot;site-librarian&quot;,
+      &quot;slow-link&quot;,
+      &quot;site-volume-learnbeat&quot;,
+      &quot;site-volume-rhythm&quot;,
+      &quot;site-energy-rings&quot;
+    ]
   },
   &quot;play&quot;: &quot;two-rings/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-two-rings.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;address&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2345-when-does-the-address-disappear&quot;,
+        &quot;genesis-address&quot;,
+        &quot;reading-the-swap&quot;,
+        &quot;site-librarian&quot;,
+        &quot;site-two-rings&quot;
+      ],
+      &quot;question&quot;: &quot;Can a reader distinguish a change of order from a change of meaning?&quot;,
+      &quot;check&quot;: &quot;Swap the order of two inputs and count the distinctions the reader can still make.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;rhythm&quot;,
+      &quot;members&quot;: [
+        &quot;slow-link&quot;,
+        &quot;site-two-rings&quot;,
+        &quot;site-volume-learnbeat&quot;,
+        &quot;site-volume-rhythm&quot;,
+        &quot;site-energy-rings&quot;
+      ],
+      &quot;question&quot;: &quot;When does a delay change the rhythm?&quot;,
+      &quot;check&quot;: &quot;Add a delay on one route and count ticks until the same event returns.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-two-rings.json&quot;: &quot;bbb1df47b9fe9e4b0f4facf21e9c939bb6a202f8deadbeda3ead8e27ce12ed2e&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

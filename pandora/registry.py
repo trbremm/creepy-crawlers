@@ -18,7 +18,7 @@ ROLES = {
     "investigator": "SANDBOX_MANAGER.md", "curators": "curators/README.md",
     "historian": "PROMOTE.md", "journalist": "PROMOTE.md", "marketer": "PROMOTE.md",
     "game_designer": "PROMOTE.md", "web_designer": "PROMOTE.md",
-    "librarian": "spawn/README.md", "builder": "SCHOOLS.md", "school_worker": "SCHOOLS.md",
+    "librarian": "librarian/ROLE.md", "builder": "SCHOOLS.md", "school_worker": "SCHOOLS.md",
 }
 # Candidates without a working supplier. Retire a declaration when a source takes its place.
 PLANNED = {

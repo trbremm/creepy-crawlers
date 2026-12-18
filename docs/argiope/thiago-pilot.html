@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Independent noisy stream</td><td>156 correct, 204 answered of 240</td><td>Plain context counts got 179 correct</td></tr><tr><td>First 16 after reversal</td><td>3 correct, 15 answered</td><td>The last choice in context got 12 correct</td></tr></tbody></table><p>All decisions are invented. The pilot has no authority to act. Performance on these streams cannot establish a personal benefit.</p><h2>Parts and connections</h2><p>Thiago · Context counter · Recent majority</p>
-<p>Thiago waits for two observations in a context, then looks for a strict majority among its last eight choices. Every forecast precedes the answer.</p><p></p>
+<p>Thiago waits for two observations in a context, then looks for a strict majority among its last eight choices. Every forecast precedes the answer.</p><p><a href="../argiope/play.thiago-retention.html">When an old choice returns</a> · <a href="../argiope/play.pandora-cognition.html">Pandora studies her own tools</a></p>
+<h2>Questions to try across studies</h2><p><b>Does a remembered exception survive a conflicting example?</b> Use synthetic examples and compare the first answer before and after the conflict.</p><p><a href="../argiope/thiago-retention.html">When an old choice returns</a> · <a href="../argiope/pandora-cognition.html">Pandora studies her own tools</a></p>
 <h2>Repeat the experiment</h2><p>Run python -B -S -m thiago.bench. The kit uses seeds 11, 29 and 47. Seed 811 supplies the independent draws and reversal.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/23ff8c91435662a7c8d45eb4bc44d63fe58b4198/thiago/bench.py">thiago/bench.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/23ff8c91435662a7c8d45eb4bc44d63fe58b4198/thiago/synthetic.json">thiago/synthetic.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/23ff8c91435662a7c8d45eb4bc44d63fe58b4198/log/2026-12-18/0913-thiago-pilot.md">log/2026-12-18/0913-thiago-pilot.md</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -41,7 +42,10 @@
       &quot;thiago/synthetic.json&quot;,
       &quot;log/2026-12-18/0913-thiago-pilot.md&quot;
     ],
-    &quot;related&quot;: [],
+    &quot;related&quot;: [
+      &quot;thiago-retention&quot;,
+      &quot;pandora-cognition&quot;
+    ],
     &quot;parts&quot;: [
       &quot;Thiago&quot;,
       &quot;Context counter&quot;,
@@ -65,6 +69,18 @@
   },
   &quot;play&quot;: &quot;argiope/play.thiago-pilot.html&quot;,
   &quot;lab&quot;: &quot;argiope/thiago-pilot.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;exceptions&quot;,
+      &quot;members&quot;: [
+        &quot;thiago-pilot&quot;,
+        &quot;thiago-retention&quot;,
+        &quot;pandora-cognition&quot;
+      ],
+      &quot;question&quot;: &quot;Does a remembered exception survive a conflicting example?&quot;,
+      &quot;check&quot;: &quot;Use synthetic examples and compare the first answer before and after the conflict.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;thiago/bench.py&quot;: &quot;41faef48bddf660199b11056c304709aceaa80b0d5b408320951c7f03e39a863&quot;,
     &quot;thiago/synthetic.json&quot;: &quot;5744e70fb0be1579746a6e069ae7af979cfb65ae97c1a077a250e32ee48cf012&quot;,

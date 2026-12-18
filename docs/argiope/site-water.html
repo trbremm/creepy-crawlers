@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>All three · Fish · Octopus · Crab · 1× · 3× · 8× · Pause</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion · Creatures</p>
-<p>A fish, an octopus and a crab in a still pond, made from the same shelf of parts.</p><p></p>
+<p>A fish, an octopus and a crab in a still pond, made from the same shelf of parts.</p><p><a href="../kraken/index.html">The kraken</a> · <a href="../vivarium/index.html">Vivarium</a> · <a href="../kraken/phase.html">Between beats and information rivers</a> · <a href="../kraken/lab.html">Kraken comparison</a> · <a href="../vivarium/sketch.html">Vivarium sketch</a></p>
+<h2>Questions to try across studies</h2><p><b>Can two movements cancel each other in water?</b> Change the timing of one stroke and compare travel over a complete cycle.</p><p><a href="../argiope/site-kraken.html">The kraken</a> · <a href="../argiope/site-vivarium.html">Vivarium</a> · <a href="../argiope/site-kraken-phase.html">Between beats and information rivers</a> · <a href="../argiope/site-kraken-lab.html">Kraken comparison</a></p><p><b>What does adding a moving body change in the scene?</b> Follow one disturbance with and without a nearby moving neighbour.</p><p><a href="../argiope/site-vivarium-sketch.html">Vivarium sketch</a> · <a href="../argiope/site-vivarium.html">Vivarium</a></p>
 <h2>Repeat the experiment</h2><p>Compare the movements of two animals in the same pond. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-water.json">experiments/site/site-water.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,40 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-kraken&quot;,
+      &quot;site-vivarium&quot;,
+      &quot;site-kraken-phase&quot;,
+      &quot;site-kraken-lab&quot;,
+      &quot;site-vivarium-sketch&quot;
+    ]
   },
   &quot;play&quot;: &quot;water/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-water.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;stroke&quot;,
+      &quot;members&quot;: [
+        &quot;site-water&quot;,
+        &quot;site-kraken&quot;,
+        &quot;site-vivarium&quot;,
+        &quot;site-kraken-phase&quot;,
+        &quot;site-kraken-lab&quot;
+      ],
+      &quot;question&quot;: &quot;Can two movements cancel each other in water?&quot;,
+      &quot;check&quot;: &quot;Change the timing of one stroke and compare travel over a complete cycle.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;neighbour&quot;,
+      &quot;members&quot;: [
+        &quot;site-vivarium-sketch&quot;,
+        &quot;site-vivarium&quot;,
+        &quot;site-water&quot;
+      ],
+      &quot;question&quot;: &quot;What does adding a moving body change in the scene?&quot;,
+      &quot;check&quot;: &quot;Follow one disturbance with and without a nearby moving neighbour.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-water.json&quot;: &quot;457f3cf7a33a732a4c6f52cab478e36be5164cbf946d743994e8a81819c96b67&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

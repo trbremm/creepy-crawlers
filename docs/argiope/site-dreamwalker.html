@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>time = 2</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Play · Back · Step · Rewind · My guess · Light · Dark · Ask</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory · Parts</p>
-<p>Step inside an alarm. Choose the next lamp and see when the observer asks again.</p><p></p>
+<p>Step inside an alarm. Choose the next lamp and see when the observer asks again.</p><p><a href="../hybrid/index.html">Where was the food last time?</a> · <a href="../babel/keeper.html">Will the keeper ask again?</a> · <a href="../babel/index.html">The first word</a> · <a href="../librarian/index.html">Which question goes first?</a> · <a href="../ouroboros/index.html">Can a creature learn to notice?</a> · <a href="../dreamwalker/wheels.html">Which wheel slipped?</a> · <a href="../dreamwalker/lab.html">What changes when it forgets?</a> · <a href="../transplant/index.html">Which box will it open?</a></p>
+<h2>Questions to try across studies</h2><p><b>When can an old answer help with a new request?</b> Change the request while holding the available memories fixed and inspect which one is used.</p><p><a href="../argiope/site-hybrid.html">Where was the food last time?</a> · <a href="../argiope/site-babel-keeper.html">Will the keeper ask again?</a> · <a href="../argiope/site-babel.html">The first word</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a> · <a href="../argiope/site-ouroboros.html">Can a creature learn to notice?</a></p><p><b>Can a remembered route survive a change of body?</b> Keep the destination fixed and change the way a movement is expressed.</p><p><a href="../argiope/site-dreamwalker-wheels.html">Which wheel slipped?</a> · <a href="../argiope/site-dreamwalker-lab.html">What changes when it forgets?</a> · <a href="../argiope/site-transplant.html">Which box will it open?</a></p>
 <h2>Repeat the experiment</h2><p>Change the next lamp and check when the observer reacts. Start again with time = 2.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-dreamwalker.json">experiments/site/site-dreamwalker.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-hybrid&quot;,
+      &quot;site-babel-keeper&quot;,
+      &quot;site-babel&quot;,
+      &quot;site-librarian&quot;,
+      &quot;site-ouroboros&quot;,
+      &quot;site-dreamwalker-wheels&quot;,
+      &quot;site-dreamwalker-lab&quot;,
+      &quot;site-transplant&quot;
+    ]
   },
   &quot;play&quot;: &quot;dreamwalker/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-dreamwalker.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;memory&quot;,
+      &quot;members&quot;: [
+        &quot;site-hybrid&quot;,
+        &quot;site-babel-keeper&quot;,
+        &quot;site-babel&quot;,
+        &quot;site-librarian&quot;,
+        &quot;site-dreamwalker&quot;,
+        &quot;site-ouroboros&quot;
+      ],
+      &quot;question&quot;: &quot;When can an old answer help with a new request?&quot;,
+      &quot;check&quot;: &quot;Change the request while holding the available memories fixed and inspect which one is used.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;transfer&quot;,
+      &quot;members&quot;: [
+        &quot;site-dreamwalker&quot;,
+        &quot;site-dreamwalker-wheels&quot;,
+        &quot;site-dreamwalker-lab&quot;,
+        &quot;site-transplant&quot;
+      ],
+      &quot;question&quot;: &quot;Can a remembered route survive a change of body?&quot;,
+      &quot;check&quot;: &quot;Keep the destination fixed and change the way a movement is expressed.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-dreamwalker.json&quot;: &quot;341b40ba1e561d1fb0aff4ef977c1ca987b9e60deebf3ee45f42adc57a593286&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

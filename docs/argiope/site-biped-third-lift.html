@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>range = 440</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Play at half speed · Second lift · First support loss · Third lift</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Balance</p>
-<p>Same simulated body, no reset. Watch the right knee as the left hand prepares to rise again. The moving arm is rust red.</p><p></p>
+<p>Same simulated body, no reset. Watch the right knee as the left hand prepares to rise again. The moving arm is rust red.</p><p><a href="../biped/index.html">A walker with arms</a> · <a href="../biped/two-palms.html">Two hands in turn</a> · <a href="../material-local/toddler_second_lift.html">Left hand, then right</a> · <a href="../material-local/toddler_third_lift.html">The third lift</a> · <a href="../material-local/toddler_weight_shift.html">One hand free</a></p>
+<h2>Questions to try across studies</h2><p><b>What keeps the body supported while one contact lifts?</b> Follow the remaining supports through one lift and check where the weight moves.</p><p><a href="../argiope/site-biped.html">A walker with arms</a> · <a href="../argiope/site-biped-two-palms.html">Two hands in turn</a> · <a href="../argiope/site-material-local-toddler-second-lift.html">Left hand, then right</a> · <a href="../argiope/site-material-local-toddler-third-lift.html">The third lift</a> · <a href="../argiope/site-material-local-toddler-weight-shift.html">One hand free</a></p>
 <h2>Repeat the experiment</h2><p>Follow the right knee at the start and end of the third lift. Start again with range = 440.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-biped-third-lift.json">experiments/site/site-biped-third-lift.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-biped&quot;,
+      &quot;site-biped-two-palms&quot;,
+      &quot;site-material-local-toddler-second-lift&quot;,
+      &quot;site-material-local-toddler-third-lift&quot;,
+      &quot;site-material-local-toddler-weight-shift&quot;
+    ]
   },
   &quot;play&quot;: &quot;biped/third-lift.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-biped-third-lift.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;support&quot;,
+      &quot;members&quot;: [
+        &quot;site-biped&quot;,
+        &quot;site-biped-two-palms&quot;,
+        &quot;site-biped-third-lift&quot;,
+        &quot;site-material-local-toddler-second-lift&quot;,
+        &quot;site-material-local-toddler-third-lift&quot;,
+        &quot;site-material-local-toddler-weight-shift&quot;
+      ],
+      &quot;question&quot;: &quot;What keeps the body supported while one contact lifts?&quot;,
+      &quot;check&quot;: &quot;Follow the remaining supports through one lift and check where the weight moves.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-biped-third-lift.json&quot;: &quot;35a51e7d91f8cde3cf521cba70762512d41187dbf88a60c0f3c7f814e6c8ae77&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

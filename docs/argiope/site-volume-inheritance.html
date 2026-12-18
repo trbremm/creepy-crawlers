@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Pond · Hydra · Open sea · worm larva · Run a life · Pause · Step · Newborn · Forget</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Light · Volume</p>
-<p>Give a rolling larva a dim light. Switch to darkness and watch which cells hold on to the change.</p><p></p>
+<p>Give a rolling larva a dim light. Switch to darkness and watch which cells hold on to the change.</p><p><a href="../volume/habitats.html">The reach of a sense</a> · <a href="../volume/feeding.html">A meal on the current</a> · <a href="../volume/tide.html">The quiet tide pool</a> · <a href="../volume/bodies.html">Five little nervous systems</a> · <a href="../volume/development-lab.html">A second nose</a></p>
+<h2>Questions to try across studies</h2><p><b>Which part of an inherited response depends on the surroundings?</b> Change the environment while keeping the starting body fixed and follow its first movement.</p><p><a href="../argiope/site-volume-habitats.html">The reach of a sense</a> · <a href="../argiope/site-volume-feeding.html">A meal on the current</a> · <a href="../argiope/site-volume-tide.html">The quiet tide pool</a> · <a href="../argiope/site-volume-bodies.html">Five little nervous systems</a> · <a href="../argiope/site-volume-development-lab.html">A second nose</a></p>
 <h2>Repeat the experiment</h2><p>Switch off the light and follow the next turn of the larva. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-inheritance.json">experiments/site/site-volume-inheritance.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-habitats&quot;,
+      &quot;site-volume-feeding&quot;,
+      &quot;site-volume-tide&quot;,
+      &quot;site-volume-bodies&quot;,
+      &quot;site-volume-development-lab&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/inheritance.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-inheritance.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;environment&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-inheritance&quot;,
+        &quot;site-volume-habitats&quot;,
+        &quot;site-volume-feeding&quot;,
+        &quot;site-volume-tide&quot;,
+        &quot;site-volume-bodies&quot;,
+        &quot;site-volume-development-lab&quot;
+      ],
+      &quot;question&quot;: &quot;Which part of an inherited response depends on the surroundings?&quot;,
+      &quot;check&quot;: &quot;Change the environment while keeping the starting body fixed and follow its first movement.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-inheritance.json&quot;: &quot;b198c3e6b6fe3f04ba32534ade7f6476cb378ae0382fa62539062b1ddf295610&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

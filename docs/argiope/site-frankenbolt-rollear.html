@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>self = 2, lift = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Knock · Push · Both at once · Own push shakes it · Push also lifts it · New ear · Speed · Pause</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Hearing · Creatures</p>
-<p>Knock on the floor while the ball pushes itself. One ear hears every push as a knock. The other listens across its own push.</p><p></p>
+<p>Knock on the floor while the ball pushes itself. One ear hears every push as a knock. The other listens across its own push.</p><p><a href="../frankenbolt/ear.html">The missing knock</a> · <a href="../frankenbolt/onestream.html">One floor, two listeners</a> · <a href="../bolt/taps.html">The little sandworm</a> · <a href="../bolt/ear.html">The toddler ear</a> · <a href="../bolt/listen-twice.html">Listen twice</a></p>
+<h2>Questions to try across studies</h2><p><b>Can the listener separate outside sound from its own motion?</b> Repeat the same tap with and without rolling and compare what reaches the ear.</p><p><a href="../argiope/site-frankenbolt-ear.html">The missing knock</a> · <a href="../argiope/site-frankenbolt-onestream.html">One floor, two listeners</a> · <a href="../argiope/site-bolt-taps.html">The little sandworm</a> · <a href="../argiope/site-bolt-ear.html">The toddler ear</a> · <a href="../argiope/site-bolt-listen-twice.html">Listen twice</a></p>
 <h2>Repeat the experiment</h2><p>Repeat a knock with and without the ball pushing. Start again with self = 2, lift = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-frankenbolt-rollear.json">experiments/site/site-frankenbolt-rollear.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-frankenbolt-ear&quot;,
+      &quot;site-frankenbolt-onestream&quot;,
+      &quot;site-bolt-taps&quot;,
+      &quot;site-bolt-ear&quot;,
+      &quot;site-bolt-listen-twice&quot;
+    ]
   },
   &quot;play&quot;: &quot;frankenbolt/rollear.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-frankenbolt-rollear.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;self-noise&quot;,
+      &quot;members&quot;: [
+        &quot;site-frankenbolt-ear&quot;,
+        &quot;site-frankenbolt-rollear&quot;,
+        &quot;site-frankenbolt-onestream&quot;,
+        &quot;site-bolt-taps&quot;,
+        &quot;site-bolt-ear&quot;,
+        &quot;site-bolt-listen-twice&quot;
+      ],
+      &quot;question&quot;: &quot;Can the listener separate outside sound from its own motion?&quot;,
+      &quot;check&quot;: &quot;Repeat the same tap with and without rolling and compare what reaches the ear.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-frankenbolt-rollear.json&quot;: &quot;fbb47979f65493cfded31996a24a6aec56626e3fe21a4be32d270d8a54694988&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

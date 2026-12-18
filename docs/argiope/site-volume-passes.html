@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>time = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Run · Colour shows · Play</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Signals</p>
-<p>Sixteen neurons sit above every cell of a Game of Life board; the same sixteen are repeated at every cell. Every link follows from where the neurons are, so moving a neuron changes its links. Four times during training a pass groups the neurons by where they are and what they do, and moves each one part of the way towards its group. Drag to turn.</p><p></p>
+<p>Sixteen neurons sit above every cell of a Game of Life board; the same sixteen are repeated at every cell. Every link follows from where the neurons are, so moving a neuron changes its links. Four times during training a pass groups the neurons by where they are and what they do, and moves each one part of the way towards its group. Drag to turn.</p><p><a href="../volume/router.html">A tree that routes</a> · <a href="../volume/comparison.html">Comparing</a> · <a href="../volume/relations.html">The hidden crossing</a> · <a href="../volume/couriers.html">Two couriers</a></p>
+<h2>Questions to try across studies</h2><p><b>What reaches a second route after the first path changes?</b> Hold the source fixed and compare the two destinations after changing one route.</p><p><a href="../argiope/site-volume-router.html">A tree that routes</a> · <a href="../argiope/site-volume-comparison.html">Comparing</a> · <a href="../argiope/site-volume-relations.html">The hidden crossing</a> · <a href="../argiope/site-volume-couriers.html">Two couriers</a></p>
 <h2>Repeat the experiment</h2><p>Compare the clusters before and after a pass. Start again with time = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-passes.json">experiments/site/site-volume-passes.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-router&quot;,
+      &quot;site-volume-comparison&quot;,
+      &quot;site-volume-relations&quot;,
+      &quot;site-volume-couriers&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/passes.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-passes.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;route&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-router&quot;,
+        &quot;site-volume-comparison&quot;,
+        &quot;site-volume-relations&quot;,
+        &quot;site-volume-couriers&quot;,
+        &quot;site-volume-passes&quot;
+      ],
+      &quot;question&quot;: &quot;What reaches a second route after the first path changes?&quot;,
+      &quot;check&quot;: &quot;Hold the source fixed and compare the two destinations after changing one route.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-passes.json&quot;: &quot;49e5e71c64c7e7622e94a80d8189b0fe68b921870085d77e35fe61e67dcda5f4&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

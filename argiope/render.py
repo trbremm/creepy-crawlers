@@ -7,11 +7,12 @@ from string import Template
 from urllib.parse import quote
 
 HOME = Path(__file__).parent
-ART = {"highlife": "highlife", "clock": "volume-checkerboard", "heading": "newborn-heading", "record": "argiope"}
+ART = {"research": "librarian", "highlife": "highlife", "clock": "volume-checkerboard", "heading": "newborn-heading", "record": "argiope"}
 LEGACY = {"slow-link": "volume/checkerboard.html", "first-heading": "frankenbolt/heading.html"}
 BRAIN_FILES = {"argiope/highlife-"+s: "playground/highlife/"+s for s in ("frozen.js","brain.js","reader.js")}
 BRAIN_FILES["argiope/highlife-player.js"] = "erasure/player.js"
-SCRIPTS = {"highlife": ["argiope/highlife-brain.js","argiope/highlife-player.js","argiope/highlife.js"],
+SCRIPTS = {"research": ["style/pyro.js","argiope/research.js"],
+           "highlife": ["argiope/highlife-brain.js","argiope/highlife-player.js","argiope/highlife.js"],
            "clock": ["argiope/clock.js"],
            "heading": ["frankenbolt/heading-data.js", "frankenbolt/heading-law.js", "argiope/heading.js"],
            "record": ["style/pyro.js","recursive-hive/discover.js","recursive-hive/core.js","argiope/bench.js"]}
@@ -57,6 +58,29 @@ def nav(g, style, lab):
     return '<nav class="cc-row">' + " · ".join(links) + "</nav>"
 
 
+def research(g, style, genes, body):
+    data = dict(studies={k:s["title"] for k,s in genes.items()}, groups=body["groups"])
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return page(g["title"], f'''<main class="cc-wide">
+<p class="cc-kicker">Librarian · A pulse through the library</p>
+<h1 class="cc-title">{h(g["title"])}</h1>
+<p class="cc-lede">{h(g["observe"])}</p>
+<div class="cc-toy"><div class="cc-stage">
+<canvas id="trial" width="900" height="690" aria-label="Two crossing layers joined by vertical contacts"></canvas>
+<p id="reading" class="cc-note" aria-live="polite"></p>
+<p>Blue shows where the pulse has travelled. Rust marks the question you can disconnect.</p>
+<details><summary>Which studies are still quiet?</summary><p id="quiet"></p></details></div>
+<div class="cc-side"><div id="settings">
+<label>Send a pulse from<select id="source"></select></label>
+<label>Question to test<select id="question"></select></label>
+<label><span><input id="cut" type="checkbox"> Disconnect this question</span></label>
+<label>Follow the pulse<input type="range" id="step" min="0"></label></div>
+<button class="cc-btn" id="restore">Reconnect and run</button>
+<p id="test"></p><ul id="destinations"></ul>
+{nav(g, style, False)}</div></div>
+<script id="body-data" type="application/json">{payload}</script></main>''', SCRIPTS["research"], "trial")
+
+
 def playground(g, style):
     kind = g["instrument"]
     key, w, height = ("stage", 900, 600) if kind == "clock" else ("view", 1800, 1300)
@@ -91,6 +115,11 @@ def report(g, style, all_genes, receipt):
     evidence = "".join(f'<li><a href="https://github.com/trbremm/creepy-crawlers/blob/{g["source_revision"]}/{quote(s)}">'
                        f'{h(s)}</a></li>' for s in g["sources"])
     related = " · ".join(link(paths(all_genes[k])[0], all_genes[k]["title"]) for k in g["related"])
+    comparisons = []
+    for group in receipt["comparisons"]:
+        neighbours = " · ".join(link(paths(all_genes[k])[1], all_genes[k]["title"])
+                                 for k in group["members"] if k != g["id"])
+        comparisons.append(f'<p><b>{h(group["question"])}</b> {h(group["check"])}</p><p>{neighbours}</p>')
     mechanism = "".join(f"<p>{h(p)}</p>" for p in g["mechanism"].split("\n\n"))
     findings = f"""<h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
@@ -118,6 +147,7 @@ def report(g, style, all_genes, receipt):
 <div class="cc-note"><b>Control</b> {h(g["control"])}</div>
 {panel(receipt.get("insight"))}
 {sections}
+<h2>Questions to try across studies</h2>{"".join(comparisons)}
 <h2>Repeat the experiment</h2><p>{h(g["procedure"])}</p>
 <ul>{evidence}</ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>

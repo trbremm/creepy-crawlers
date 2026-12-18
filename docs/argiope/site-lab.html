@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Vertex · Pause · New day · Test 10 days</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Wiring · Parts</p>
-<p>Wire real trained units together and watch a bug live with the brain you built.</p><p></p>
+<p>Wire real trained units together and watch a bug live with the brain you built.</p><p><a href="../hive/index.html">What did the reader hear?</a> · <a href="../workflow/index.html">Does the workflow follow its own rules?</a> · <a href="../volume/hive.html">The late question · Creepy Crawlers</a> · <a href="../recursive-hive/index.html">The recursive hive</a></p>
+<h2>Questions to try across studies</h2><p><b>Where does a question change as it passes between parts?</b> Trace a single request across two joins and inspect the first missing distinction.</p><p><a href="../argiope/site-hive.html">What did the reader hear?</a> · <a href="../argiope/site-workflow.html">Does the workflow follow its own rules?</a> · <a href="../argiope/site-volume-hive.html">The late question · Creepy Crawlers</a> · <a href="../argiope/site-recursive-hive.html">The recursive hive</a></p>
 <h2>Repeat the experiment</h2><p>Change one link between trained units and follow the next movement. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-lab.json">experiments/site/site-lab.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-hive&quot;,
+      &quot;site-workflow&quot;,
+      &quot;site-volume-hive&quot;,
+      &quot;site-recursive-hive&quot;
+    ]
   },
   &quot;play&quot;: &quot;lab/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-lab.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;handoff&quot;,
+      &quot;members&quot;: [
+        &quot;site-lab&quot;,
+        &quot;site-hive&quot;,
+        &quot;site-workflow&quot;,
+        &quot;site-volume-hive&quot;,
+        &quot;site-recursive-hive&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a question change as it passes between parts?&quot;,
+      &quot;check&quot;: &quot;Trace a single request across two joins and inspect the first missing distinction.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-lab.json&quot;: &quot;c92f1ddb9ed78ec94566d2e6c13ffdf15e18db1a053010c9deef3053b4f9d1e5&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

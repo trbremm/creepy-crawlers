@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>two equal · three equal · random · release · flicker · noise · new options after release · 1×</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Choice · Parts</p>
-<p>Some points calm their neighbours. A ring of them picks one option among several.</p><p></p>
+<p>Some points calm their neighbours. A ring of them picks one option among several.</p><p><a href="../decide/index.html">Choosing</a> · <a href="../choosing/index.html">Finding is not choosing</a> · <a href="../volume/branch.html">Which question next?</a> · <a href="../volume/comparison.html">Comparing</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a small difference change a choice?</b> Balance two inputs and then disturb just one side to test the tie.</p><p><a href="../argiope/site-decide.html">Choosing</a> · <a href="../argiope/site-choosing.html">Finding is not choosing</a> · <a href="../argiope/site-volume-branch.html">Which question next?</a> · <a href="../argiope/site-volume-comparison.html">Comparing</a></p>
 <h2>Repeat the experiment</h2><p>Compare the activity of the strongest point and its neighbours. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-neurons.json">experiments/site/site-neurons.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-decide&quot;,
+      &quot;site-choosing&quot;,
+      &quot;site-volume-branch&quot;,
+      &quot;site-volume-comparison&quot;
+    ]
   },
   &quot;play&quot;: &quot;neurons/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-neurons.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;choice&quot;,
+      &quot;members&quot;: [
+        &quot;site-neurons&quot;,
+        &quot;site-decide&quot;,
+        &quot;site-choosing&quot;,
+        &quot;site-volume-branch&quot;,
+        &quot;site-volume-comparison&quot;
+      ],
+      &quot;question&quot;: &quot;When does a small difference change a choice?&quot;,
+      &quot;check&quot;: &quot;Balance two inputs and then disturb just one side to test the tie.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-neurons.json&quot;: &quot;541e92dca7e2c7062de880a32bfb73b4d5f80455a1efe06313e6b832632d014d&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

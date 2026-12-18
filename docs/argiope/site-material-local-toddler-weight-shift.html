@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>range = 41</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Play at half speed · See the lift</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Balance</p>
-<p>Simulated toddler · Seed 6131 · Left hand in amber · Joint landmarks viewed from the front</p><p></p>
+<p>Simulated toddler · Seed 6131 · Left hand in amber · Joint landmarks viewed from the front</p><p><a href="../biped/index.html">A walker with arms</a> · <a href="../biped/two-palms.html">Two hands in turn</a> · <a href="../biped/third-lift.html">The third lift</a> · <a href="../material-local/toddler_second_lift.html">Left hand, then right</a> · <a href="../material-local/toddler_third_lift.html">The third lift</a></p>
+<h2>Questions to try across studies</h2><p><b>What keeps the body supported while one contact lifts?</b> Follow the remaining supports through one lift and check where the weight moves.</p><p><a href="../argiope/site-biped.html">A walker with arms</a> · <a href="../argiope/site-biped-two-palms.html">Two hands in turn</a> · <a href="../argiope/site-biped-third-lift.html">The third lift</a> · <a href="../argiope/site-material-local-toddler-second-lift.html">Left hand, then right</a> · <a href="../argiope/site-material-local-toddler-third-lift.html">The third lift</a></p>
 <h2>Repeat the experiment</h2><p>Compare the supports before and after one hand comes free. Start again with range = 41.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-material-local-toddler-weight-shift.json">experiments/site/site-material-local-toddler-weight-shift.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-biped&quot;,
+      &quot;site-biped-two-palms&quot;,
+      &quot;site-biped-third-lift&quot;,
+      &quot;site-material-local-toddler-second-lift&quot;,
+      &quot;site-material-local-toddler-third-lift&quot;
+    ]
   },
   &quot;play&quot;: &quot;material-local/toddler_weight_shift.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-material-local-toddler-weight-shift.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;support&quot;,
+      &quot;members&quot;: [
+        &quot;site-biped&quot;,
+        &quot;site-biped-two-palms&quot;,
+        &quot;site-biped-third-lift&quot;,
+        &quot;site-material-local-toddler-second-lift&quot;,
+        &quot;site-material-local-toddler-third-lift&quot;,
+        &quot;site-material-local-toddler-weight-shift&quot;
+      ],
+      &quot;question&quot;: &quot;What keeps the body supported while one contact lifts?&quot;,
+      &quot;check&quot;: &quot;Follow the remaining supports through one lift and check where the weight moves.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-material-local-toddler-weight-shift.json&quot;: &quot;7a407a297f6adfd0a555a52141b8fe9a7bdde5509a36d9172fa2041cad0aec6b&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

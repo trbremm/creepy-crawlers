@@ -45,6 +45,7 @@ class Site(unittest.TestCase):
             self.assertEqual(files[index].count('data-study="'), len(ids))
         for s in studies:
             validate(s["genome"], s["genome"]["id"], ROOT)
+            self.assertTrue(s["genome"]["related"] and s["comparisons"])
             self.assertIn(s["play"], files)
             self.assertIn(s["lab"], files)
             self.assertNotEqual(s["play"], s["lab"])
@@ -93,6 +94,20 @@ class Delivery(unittest.TestCase):
             copy2(ROOT/src, target)
         self.genome = self.root/"experiments/slow-link.json"
         self.g = load(self.genome)
+        self.body = self.root/"argiope/research-body.json"
+        # This small checkout has its own connected comparison fixture.
+        self.fixture_ids = [p.stem for p in (self.root/"experiments").glob("*.json")
+                            if load(p)["phase"] == "ship"]
+        self.fixture_ids += [k for k in config["instruments"] if k != "site-index"]
+        self.compare()
+
+    def compare(self, *extra):
+        data = load(self.body)
+        data["groups"] = [dict(id="pair-"+str(i), members=["slow-link", key],
+                               question="Which input changes the first visible motion?",
+                               check="Reverse the input and repeat the same trial.")
+                          for i,key in enumerate([*self.fixture_ids,*extra]) if key != "slow-link"]
+        self.body.write_text(json.dumps(data))
 
     def test_clean_build_and_intervention(self):
         (self.root/"docs/pages.json").unlink()
@@ -117,6 +132,9 @@ class Delivery(unittest.TestCase):
         key = "fresh-comparison"
         study = dict(self.g, id=key, instrument="record", initial={})
         (self.root/f"experiments/{key}.json").write_text(json.dumps(study))
+        with self.assertRaisesRegex(ValueError, "fresh-comparison"):
+            deliver(self.root)
+        self.compare(key)
         files = deliver(self.root)
         html = files[f"argiope/play.{key}.html"]
         self.assertIn('"kind": "match"', html)
@@ -202,6 +220,7 @@ class Delivery(unittest.TestCase):
         self.g.update(id="extra-clock", title="Temporary clock")
         extra = self.genome.parent/"extra-clock.json"
         extra.write_text(json.dumps(self.g))
+        self.compare("extra-clock")
         files = deliver(self.root)
         home = files["index.html"]
         self.assertIn("Temporary clock", home)
@@ -212,6 +231,7 @@ class Delivery(unittest.TestCase):
         self.assertEqual(deliver(self.root)["index.html"], home)
         self.g["phase"] = "draft"
         extra.write_text(json.dumps(self.g))
+        self.compare()
         updated = deliver(self.root)
         for path in ("index.html", "argiope/index.html"):
             self.assertNotIn("Temporary clock", updated[path])
@@ -219,6 +239,7 @@ class Delivery(unittest.TestCase):
     def test_second_expression(self):
         self.g.update(id="other-clock",title="Another clock")
         (self.genome.parent/"other-clock.json").write_text(json.dumps(self.g))
+        self.compare("other-clock")
         out = deliver(self.root)
         self.assertIn("argiope/play.other-clock.html",out)
         self.assertIn("argiope/other-clock.html",out)

@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Pause · Step · Replay 8 → 12 → 8 · Auto · 8 · 12 · 16 · Skip one</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Growth · Creatures</p>
-<p>Change the beacon’s rhythm. Watch a ball grow two cells. Explore how a slippery floor changed its next roll.</p><p></p>
+<p>Change the beacon’s rhythm. Watch a ball grow two cells. Explore how a slippery floor changed its next roll.</p><p><a href="../argiope/play.2026-12-18-0742-aurora.html">Aurora remembers recent ground</a> · <a href="../frankenbolt/heading.html">Where does a newborn want to go?</a> · <a href="../bolt/index.html">BOLT</a> · <a href="../frankenbolt/dents.html">How long does a dent last?</a> · <a href="../frankenbolt/compiled.html">Listening Frankenbolt</a> · <a href="../frankenbolt/whole.html">Can it hear over itself?</a> · <a href="../frankenbolt/loops.html">Who gets trusted?</a> · <a href="../frankenbolt/motion.html">After the knock</a> · <a href="../frankenbolt/ear.html">The missing knock</a> · <a href="../brain-garden/index.html">Tidepool</a> · <a href="../frankenbolt/rooms.html">The light rooms</a> · <a href="../frankenbolt/molt.html">Frankenbolt · First molt</a> · <a href="../frankenbolt/shadow.html">Frankenbolt · Two childhoods</a></p>
+<h2>Questions to try across studies</h2><p><b>Which starting bias survives the first roll?</b> Change the starting direction and compare the first motion with the later heading.</p><p><a href="../argiope/2026-12-18-0742-aurora.html">Aurora remembers recent ground</a> · <a href="../argiope/first-heading.html">Where does a newborn want to go?</a> · <a href="../argiope/site-bolt.html">BOLT</a> · <a href="../argiope/site-frankenbolt-dents.html">How long does a dent last?</a></p><p><b>Where does a sound start to change movement?</b> Repeat a sound at rest and in motion and compare the first diverging response.</p><p><a href="../argiope/site-frankenbolt-compiled.html">Listening Frankenbolt</a> · <a href="../argiope/site-frankenbolt-whole.html">Can it hear over itself?</a> · <a href="../argiope/site-frankenbolt-loops.html">Who gets trusted?</a> · <a href="../argiope/site-frankenbolt-motion.html">After the knock</a> · <a href="../argiope/site-frankenbolt-ear.html">The missing knock</a></p><p><b>How much of a response survives growth?</b> Hold the scene fixed and compare the first response before and after changing the body.</p><p><a href="../argiope/site-brain-garden.html">Tidepool</a> · <a href="../argiope/site-frankenbolt-rooms.html">The light rooms</a> · <a href="../argiope/site-frankenbolt-molt.html">Frankenbolt · First molt</a> · <a href="../argiope/site-frankenbolt-shadow.html">Frankenbolt · Two childhoods</a></p>
 <h2>Repeat the experiment</h2><p>Change the beacon rhythm and follow which cells respond. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-frankenbolt.json">experiments/site/site-frankenbolt.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,63 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;2026-12-18-0742-aurora&quot;,
+      &quot;first-heading&quot;,
+      &quot;site-bolt&quot;,
+      &quot;site-frankenbolt-dents&quot;,
+      &quot;site-frankenbolt-compiled&quot;,
+      &quot;site-frankenbolt-whole&quot;,
+      &quot;site-frankenbolt-loops&quot;,
+      &quot;site-frankenbolt-motion&quot;,
+      &quot;site-frankenbolt-ear&quot;,
+      &quot;site-brain-garden&quot;,
+      &quot;site-frankenbolt-rooms&quot;,
+      &quot;site-frankenbolt-molt&quot;,
+      &quot;site-frankenbolt-shadow&quot;
+    ]
   },
   &quot;play&quot;: &quot;frankenbolt/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-frankenbolt.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;heading&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-18-0742-aurora&quot;,
+        &quot;first-heading&quot;,
+        &quot;site-bolt&quot;,
+        &quot;site-frankenbolt&quot;,
+        &quot;site-frankenbolt-dents&quot;
+      ],
+      &quot;question&quot;: &quot;Which starting bias survives the first roll?&quot;,
+      &quot;check&quot;: &quot;Change the starting direction and compare the first motion with the later heading.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ear-to-motor&quot;,
+      &quot;members&quot;: [
+        &quot;site-frankenbolt&quot;,
+        &quot;site-frankenbolt-compiled&quot;,
+        &quot;site-frankenbolt-whole&quot;,
+        &quot;site-frankenbolt-loops&quot;,
+        &quot;site-frankenbolt-motion&quot;,
+        &quot;site-frankenbolt-ear&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a sound start to change movement?&quot;,
+      &quot;check&quot;: &quot;Repeat a sound at rest and in motion and compare the first diverging response.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;growth&quot;,
+      &quot;members&quot;: [
+        &quot;site-frankenbolt&quot;,
+        &quot;site-brain-garden&quot;,
+        &quot;site-frankenbolt-rooms&quot;,
+        &quot;site-frankenbolt-molt&quot;,
+        &quot;site-frankenbolt-shadow&quot;
+      ],
+      &quot;question&quot;: &quot;How much of a response survives growth?&quot;,
+      &quot;check&quot;: &quot;Hold the scene fixed and compare the first response before and after changing the body.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-frankenbolt.json&quot;: &quot;f58336f6a789aa4079533c4041fc64d3c2fc22d536d4161c05b41ad491a5585b&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

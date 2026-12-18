@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>units = 20, mark = 30</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Push · Tape · It measures alone · You read the tape · Mark · Rule · Cruise, then let go</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion · Creatures</p>
-<p>A ball you have never met writes its own body card from a few pushes. One number it cannot find alone.</p><p></p>
+<p>A ball you have never met writes its own body card from a few pushes. One number it cannot find alone.</p><p><a href="../bodygen/index.html">Grow a body</a> · <a href="../joint/index.html">A sentence becomes a fish</a> · <a href="../bestiary/genomes.html">The bestiary as genomes</a> · <a href="../genome/index.html">The genome language</a></p>
+<h2>Questions to try across studies</h2><p><b>Which body details survive translation from a genome?</b> Change one joint or connection and inspect the first part of the body that changes.</p><p><a href="../argiope/site-bodygen.html">Grow a body</a> · <a href="../argiope/site-joint.html">A sentence becomes a fish</a> · <a href="../argiope/site-bestiary-genomes.html">The bestiary as genomes</a> · <a href="../argiope/site-genome.html">The genome language</a></p>
 <h2>Repeat the experiment</h2><p>Compare the response to the first push with the prediction after calibration. Start again with units = 20, mark = 30.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-bolt-bodycard.json">experiments/site/site-bolt-bodycard.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-bodygen&quot;,
+      &quot;site-joint&quot;,
+      &quot;site-bestiary-genomes&quot;,
+      &quot;site-genome&quot;
+    ]
   },
   &quot;play&quot;: &quot;bolt/bodycard.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-bolt-bodycard.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;plan&quot;,
+      &quot;members&quot;: [
+        &quot;site-bodygen&quot;,
+        &quot;site-joint&quot;,
+        &quot;site-bolt-bodycard&quot;,
+        &quot;site-bestiary-genomes&quot;,
+        &quot;site-genome&quot;
+      ],
+      &quot;question&quot;: &quot;Which body details survive translation from a genome?&quot;,
+      &quot;check&quot;: &quot;Change one joint or connection and inspect the first part of the body that changes.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-bolt-bodycard.json&quot;: &quot;de710c93e280d682f6ad91ead95c96d00e7c5feba50aff62f377d62786adb6fd&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

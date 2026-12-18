@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>speed = 6</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Tap (space) · Pause · Step · Rings · Learn by · Clear votes · Speed</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory · Volume</p>
-<p>Tap twice. Two rings hear the gap once, move their own contacts, and keep your beat after you stop.</p><p></p>
+<p>Tap twice. Two rings hear the gap once, move their own contacts, and keep your beat after you stop.</p><p><a href="../volume/checkerboard.html">A clock on a checkerboard</a> · <a href="../two-rings/index.html">Two rings of memory</a> · <a href="../volume/rhythm.html">Three gaps in memory</a> · <a href="../energy/rings.html">Rings within grids · Creepy Crawlers</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a delay change the rhythm?</b> Add a delay on one route and count ticks until the same event returns.</p><p><a href="../argiope/slow-link.html">A clock on a checkerboard</a> · <a href="../argiope/site-two-rings.html">Two rings of memory</a> · <a href="../argiope/site-volume-rhythm.html">Three gaps in memory</a> · <a href="../argiope/site-energy-rings.html">Rings within grids · Creepy Crawlers</a></p>
 <h2>Repeat the experiment</h2><p>Tap twice, change the gap and listen with the visual trace for the next pulse. Start again with speed = 6.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-learnbeat.json">experiments/site/site-volume-learnbeat.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;slow-link&quot;,
+      &quot;site-two-rings&quot;,
+      &quot;site-volume-rhythm&quot;,
+      &quot;site-energy-rings&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/learnbeat.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-learnbeat.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;rhythm&quot;,
+      &quot;members&quot;: [
+        &quot;slow-link&quot;,
+        &quot;site-two-rings&quot;,
+        &quot;site-volume-learnbeat&quot;,
+        &quot;site-volume-rhythm&quot;,
+        &quot;site-energy-rings&quot;
+      ],
+      &quot;question&quot;: &quot;When does a delay change the rhythm?&quot;,
+      &quot;check&quot;: &quot;Add a delay on one route and count ticks until the same event returns.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-learnbeat.json&quot;: &quot;f62583cead2208311de94ea322d9d80aa350c7fe959d7af4ed21f1228f89b7ac&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>a = 0.7, b = -0.5, dens = 1, gap = 0.05</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Multiplier · ring, arrow port · ring, 4 slices · tensor · tensor, dropout · a · b · Density</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Density · Volume</p>
-<p>A ring of points multiplies and chooses at any density; a list of connections cannot be resampled. Shake the points and see which skill survives.</p><p></p>
+<p>A ring of points multiplies and chooses at any density; a list of connections cannot be resampled. Shake the points and see which skill survives.</p><p><a href="../density/index.html">Parts as fields</a> · <a href="../zeta/index.html">Zeta functions</a> · <a href="../volume/lattice.html">Early lattice volumes</a> · <a href="../volume/zeta.html">Zeta loops and hold arms</a></p>
+<h2>Questions to try across studies</h2><p><b>What changes when points are packed closer together?</b> Compare the same-sized region at two spacings and track the size of its response.</p><p><a href="../argiope/site-density.html">Parts as fields</a> · <a href="../argiope/site-zeta.html">Zeta functions</a> · <a href="../argiope/site-volume-lattice.html">Early lattice volumes</a> · <a href="../argiope/site-volume-zeta.html">Zeta loops and hold arms</a></p>
 <h2>Repeat the experiment</h2><p>Change density and compare the same product and choice. Start again with a = 0.7, b = -0.5, dens = 1, gap = 0.05.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-tensors.json">experiments/site/site-volume-tensors.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-density&quot;,
+      &quot;site-zeta&quot;,
+      &quot;site-volume-lattice&quot;,
+      &quot;site-volume-zeta&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/tensors.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-tensors.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;density&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-tensors&quot;,
+        &quot;site-density&quot;,
+        &quot;site-zeta&quot;,
+        &quot;site-volume-lattice&quot;,
+        &quot;site-volume-zeta&quot;
+      ],
+      &quot;question&quot;: &quot;What changes when points are packed closer together?&quot;,
+      &quot;check&quot;: &quot;Compare the same-sized region at two spacings and track the size of its response.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-tensors.json&quot;: &quot;c0e3bffc6e9d62bff0116530dcbca67ced660a44ae958d9725a15f7c906d6cb7&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

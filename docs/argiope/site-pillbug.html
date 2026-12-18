@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>initialNeed = 80, initialReserve = 84, azimuth = -14, initialNeed-2 = 80, initialReserve-2 = 84</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>View · Gap (diameters) · Gap trial · Ground sensing · Starting need · Starting reserve · Camera angle · Brain</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion · Creatures</p>
-<p>Fourteen legs and a shell. Move its shelter and watch it decide whether to walk, roll up, or turn away.</p><p></p>
+<p>Fourteen legs and a shell. Move its shelter and watch it decide whether to walk, roll up, or turn away.</p><p><a href="../spider/index.html">The web spinner</a> · <a href="../hopper/index.html">A peering grasshopper</a> · <a href="../antennae/index.html">Antennae that scan</a> · <a href="../bolt/senses.html">Senses</a> · <a href="../reverse/index.html">Backing out</a> · <a href="../tentacle/index.html">Ink tentacle</a> · <a href="../volume/seams.html">How seams work</a></p>
+<h2>Questions to try across studies</h2><p><b>What does a blocked movement tell a body?</b> Compare movement in open space and against an obstacle with the same initial drive.</p><p><a href="../argiope/site-spider.html">The web spinner</a> · <a href="../argiope/site-hopper.html">A peering grasshopper</a> · <a href="../argiope/site-antennae.html">Antennae that scan</a> · <a href="../argiope/site-bolt-senses.html">Senses</a></p><p><b>What changes sign when the sides trade places?</b> Reverse the sides while keeping the source fixed and compare direction and magnitude separately.</p><p><a href="../argiope/site-reverse.html">Backing out</a> · <a href="../argiope/site-tentacle.html">Ink tentacle</a> · <a href="../argiope/site-volume-seams.html">How seams work</a></p>
 <h2>Repeat the experiment</h2><p>Move the shelter and follow the first change in the pillbug’s path. Start again with initialNeed = 80, initialReserve = 84, azimuth = -14, initialNeed-2 = 80, initialReserve-2 = 84.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-pillbug.json">experiments/site/site-pillbug.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,43 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-spider&quot;,
+      &quot;site-hopper&quot;,
+      &quot;site-antennae&quot;,
+      &quot;site-bolt-senses&quot;,
+      &quot;site-reverse&quot;,
+      &quot;site-tentacle&quot;,
+      &quot;site-volume-seams&quot;
+    ]
   },
   &quot;play&quot;: &quot;pillbug/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-pillbug.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;blocked&quot;,
+      &quot;members&quot;: [
+        &quot;site-pillbug&quot;,
+        &quot;site-spider&quot;,
+        &quot;site-hopper&quot;,
+        &quot;site-antennae&quot;,
+        &quot;site-bolt-senses&quot;
+      ],
+      &quot;question&quot;: &quot;What does a blocked movement tell a body?&quot;,
+      &quot;check&quot;: &quot;Compare movement in open space and against an obstacle with the same initial drive.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;mirror&quot;,
+      &quot;members&quot;: [
+        &quot;site-reverse&quot;,
+        &quot;site-pillbug&quot;,
+        &quot;site-tentacle&quot;,
+        &quot;site-volume-seams&quot;
+      ],
+      &quot;question&quot;: &quot;What changes sign when the sides trade places?&quot;,
+      &quot;check&quot;: &quot;Reverse the sides while keeping the source fixed and compare direction and magnitude separately.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-pillbug.json&quot;: &quot;ca3999f0a1228ea37872c39cf6ee8be2775453db2dc683cac1578a92086d1e95&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

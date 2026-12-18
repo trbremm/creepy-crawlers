@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Fresh coverage</td><td>191 cells versus 173 and 184</td><td>Totals over twelve starts</td></tr><tr><td>Level corner escapes</td><td>10 of 12 for all powered arms</td><td>Zero passive</td></tr><tr><td>Uneven corner escapes</td><td>6 of 12 for all arms</td><td>Passive drift tied</td></tr></tbody></table><p>The terrain advantage over faster release was only one cell with five more stalls. The supplied decay law is fixed. These are simulation results.</p><h2>Parts and connections</h2><p>Aurora · Frankenbolt · Lumen · Dreamscape</p>
-<p>Twelve directional cells read recent visits from a second field and inhibit turns toward familiar ground.</p><p></p>
+<p>Twelve directional cells read recent visits from a second field and inhibit turns toward familiar ground.</p><p><a href="../frankenbolt/heading.html">Where does a newborn want to go?</a> · <a href="../bolt/index.html">BOLT</a> · <a href="../frankenbolt/index.html">Frankenbolt</a> · <a href="../frankenbolt/dents.html">How long does a dent last?</a></p>
+<h2>Questions to try across studies</h2><p><b>Which starting bias survives the first roll?</b> Change the starting direction and compare the first motion with the later heading.</p><p><a href="../argiope/first-heading.html">Where does a newborn want to go?</a> · <a href="../argiope/site-bolt.html">BOLT</a> · <a href="../argiope/site-frankenbolt.html">Frankenbolt</a> · <a href="../argiope/site-frankenbolt-dents.html">How long does a dent last?</a></p>
 <h2>Repeat the experiment</h2><p>Run python -m pandora verify frankenbolt-aurora and python -m pandora.aurora_fresh using the recorded revision.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/53a9b7c0aed5843c92a271afcc4e660a5f4f3fb0/log/2026-12-18/0742-aurora.md">log/2026-12-18/0742-aurora.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/53a9b7c0aed5843c92a271afcc4e660a5f4f3fb0/frankenbolt-aurora/README.md">frankenbolt-aurora/README.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/53a9b7c0aed5843c92a271afcc4e660a5f4f3fb0/frankenbolt-aurora/trials.json">frankenbolt-aurora/trials.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/53a9b7c0aed5843c92a271afcc4e660a5f4f3fb0/frankenbolt-aurora/fresh.json">frankenbolt-aurora/fresh.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/53a9b7c0aed5843c92a271afcc4e660a5f4f3fb0/volumes/aurora.mjs">volumes/aurora.mjs</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -46,7 +47,12 @@
       &quot;frankenbolt-aurora/fresh.json&quot;,
       &quot;volumes/aurora.mjs&quot;
     ],
-    &quot;related&quot;: [],
+    &quot;related&quot;: [
+      &quot;first-heading&quot;,
+      &quot;site-bolt&quot;,
+      &quot;site-frankenbolt&quot;,
+      &quot;site-frankenbolt-dents&quot;
+    ],
     &quot;parts&quot;: [
       &quot;Aurora&quot;,
       &quot;Frankenbolt&quot;,
@@ -73,6 +79,20 @@
   },
   &quot;play&quot;: &quot;argiope/play.2026-12-18-0742-aurora.html&quot;,
   &quot;lab&quot;: &quot;argiope/2026-12-18-0742-aurora.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;heading&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-18-0742-aurora&quot;,
+        &quot;first-heading&quot;,
+        &quot;site-bolt&quot;,
+        &quot;site-frankenbolt&quot;,
+        &quot;site-frankenbolt-dents&quot;
+      ],
+      &quot;question&quot;: &quot;Which starting bias survives the first roll?&quot;,
+      &quot;check&quot;: &quot;Change the starting direction and compare the first motion with the later heading.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-18/0742-aurora.md&quot;: &quot;9a298fec8bf32c4c884d7a6a9ae98507b4be05369723377550cd10e7bec10cb9&quot;,
     &quot;frankenbolt-aurora/README.md&quot;: &quot;3c9644434d00fe7e9af5c4f0fbf5d9dc17a0d4ddb1e223fa4246175bfa9cb925&quot;,

@@ -1,5 +1,9 @@
 # Librarian · which question is new?
 
+The [project Librarian](ROLE.md) checks relationships and runs the
+[research body](../docs/argiope/play.research-body.html). The frozen
+comparison experiments below remain independent controls.
+
 [Play](../docs/librarian/index.html) · [Findings](../log/2026-12-14/1008-librarian-finds-the-same-question-under.md) · [Prediction and independent reading](../log/2026-12-14/1001-prediction-librarian-inherits-an-ordering.md) · [Unabridged request](BRIEF.md) · [Late choice experiment](../log/2026-12-14/1039-librarian-keeps-a-choice-until-the-request.md) · [Prediction card](../log/2026-12-14/1012-next-card-librarian-receives-a-late-preference.md)
 
 Pick **Opposite lights**, copy **Middle pair** and ask twice. Change **Compare splits** to **Prefer any split** in the lab and repeat. Every answer can flip without telling you anything new. The learned comparison puts a different question within reach. Try **Librarian’s own link** next.

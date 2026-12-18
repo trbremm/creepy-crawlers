@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>at = 60</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Synthetic example</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Light</p>
-<p>Shade the shell, then let the light back in. Watch the light level change alongside the ball’s rotation. SPRK+ recordings show relative yaw only.</p><p></p>
+<p>Shade the shell, then let the light back in. Watch the light level change alongside the ball’s rotation. SPRK+ recordings show relative yaw only.</p><p><a href="../bolt/light-loop.html">A room remembered</a> · <a href="../bolt/moving-eye.html">The moving eye</a> · <a href="../bolt/place-memory.html">Place memory</a> · <a href="../bolt/recall.html">Memory arena</a> · <a href="../bolt/habit.html">A change underfoot</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a turn outlast the light that started it?</b> Move the light to the opposite side and compare the turn before and after it disappears.</p><p><a href="../argiope/site-bolt-light-loop.html">A room remembered</a> · <a href="../argiope/site-bolt-moving-eye.html">The moving eye</a> · <a href="../argiope/site-bolt-place-memory.html">Place memory</a> · <a href="../argiope/site-bolt-recall.html">Memory arena</a> · <a href="../argiope/site-bolt-habit.html">A change underfoot</a></p>
 <h2>Repeat the experiment</h2><p>Cover the shell and then uncover it. Track the first change in the reading. Start again with at = 60.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-bolt-light.json">experiments/site/site-bolt-light.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-bolt-light-loop&quot;,
+      &quot;site-bolt-moving-eye&quot;,
+      &quot;site-bolt-place-memory&quot;,
+      &quot;site-bolt-recall&quot;,
+      &quot;site-bolt-habit&quot;
+    ]
   },
   &quot;play&quot;: &quot;bolt/light.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-bolt-light.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;light&quot;,
+      &quot;members&quot;: [
+        &quot;site-bolt-light-loop&quot;,
+        &quot;site-bolt-light&quot;,
+        &quot;site-bolt-moving-eye&quot;,
+        &quot;site-bolt-place-memory&quot;,
+        &quot;site-bolt-recall&quot;,
+        &quot;site-bolt-habit&quot;
+      ],
+      &quot;question&quot;: &quot;Can a turn outlast the light that started it?&quot;,
+      &quot;check&quot;: &quot;Move the light to the opposite side and compare the turn before and after it disappears.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-bolt-light.json&quot;: &quot;8ab5927f726277be51fc9d7533d5aaac79b7caee548862a011e0b67830250d83&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

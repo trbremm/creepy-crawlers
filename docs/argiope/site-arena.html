@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Pause · 1× · 4× · 16× · Max · Finish season · Bugs · Food</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Food · Archive</p>
-<p>Bugs compete for food and evolution picks which trained parts fill each slot.</p><p></p>
+<p>Bugs compete for food and evolution picks which trained parts fill each slot.</p><p><a href="../godot-fly/index.html">Godot fly</a> · <a href="../fly/index.html">A fruit fly</a> · <a href="../fly/rhythm.html">Who gets the next flash?</a></p>
+<h2>Questions to try across studies</h2><p><b>Which feature of a chase depends on the world?</b> Compare the first approach with the same target direction in two different settings.</p><p><a href="../argiope/site-godot-fly.html">Godot fly</a> · <a href="../argiope/site-fly.html">A fruit fly</a> · <a href="../argiope/site-fly-rhythm.html">Who gets the next flash?</a></p>
 <h2>Repeat the experiment</h2><p>Follow two bugs from the same generation and count who reaches food first. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-arena.json">experiments/site/site-arena.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,27 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-godot-fly&quot;,
+      &quot;site-fly&quot;,
+      &quot;site-fly-rhythm&quot;
+    ]
   },
   &quot;play&quot;: &quot;arena/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-arena.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;chase&quot;,
+      &quot;members&quot;: [
+        &quot;site-godot-fly&quot;,
+        &quot;site-fly&quot;,
+        &quot;site-fly-rhythm&quot;,
+        &quot;site-arena&quot;
+      ],
+      &quot;question&quot;: &quot;Which feature of a chase depends on the world?&quot;,
+      &quot;check&quot;: &quot;Compare the first approach with the same target direction in two different settings.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-arena.json&quot;: &quot;f1e8d04e6ca5cfd0a0df7a47c9e03a2c51e0afb0a9d155fe3d82135890cbe8bd&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;
