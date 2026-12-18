@@ -1,5 +1,22 @@
 # Dreamscape
 
+## Quill's fork
+
+Open [Ink Critters](../docs/critters/index.html) and choose Play Quill's fork.
+Reverse the wind and watch which lookout he visits. Give him scent at
+the start, then remove it and try the twin raised on steep ground.
+
+~~~powershell
+python -m pandora grow "Practice a costly fork" --body InkCritters --test quill_fork --out spawn/local/my-fork
+python -m pandora verify spawn/local/my-fork
+python -m unittest pandora.test_quill_fork
+~~~
+
+Compare hidden, wind and odor in each pupil's scores. Each path lists
+motor choices in order. The three follow-up schools in adaptResults
+separate the cost of the ridge from the value of the meal.
+See [methods and limits](../log/2026-12-18/1947-quill-fork.md).
+
 ## Quill prepares for a future need
 
 ~~~powershell

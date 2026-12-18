@@ -6550,7 +6550,7 @@
         },
         "title": "Live critters",
         "question": "Do parts trained apart make a bug that copes?",
-        "mechanism": "Watch competing needs steer eight bugs. Switch brains or clear one bug's traces while it walks.",
+        "mechanism": "Play Quill's fork. Hide the scent, reverse the wind or meet a bug raised on steep ground.",
         "parts": [
           "Vision",
           "Creatures"
@@ -6608,11 +6608,11 @@
         }
       ],
       "sha256": {
-        "experiments/site/site-critters.json": "b7e63b1ddacd3910ff712424eb8582243ea5c4b9be84ea2cb85f4967b4160276",
+        "experiments/site/site-critters.json": "cff124f05169756f0405ac1b51d1a96dbb0dcc7e4eabb6a90d69da97c173aecd",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "790fec0e72da1acfea815ef3f3abb540e91e0a4f9103441c7ff2d6dca71b159e",
+        "template": "5fe9bc805ccf2371b1a28f091b01478b66928e3dc06cca888a35fe3ee06240e3",
         "scripts": {
           "style/vivarium.js": "dc3204d7045e386d7a3a48d0ba2553332999a241d80710fda8605bbee786e643",
           "vivarium/world.js": "ba05a9723ca2945d622a81f55290bb8459f4f96473371efd5206cfaac25a9ee5",
@@ -6630,7 +6630,10 @@
           "style/effortcell_parts.js": "d5a3da8894596746b895faecca689c76912a69a653fefab481f824550834b4a5",
           "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759",
           "critters/quill_genome.js": "a7ac5b6e08bbcdac79a5aa0b4df9130fedb842a8992d4f15cf9d264354f1a5a6",
-          "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece"
+          "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece",
+          "critters/fork.js": "755b4fbe9d968153e242a11ae052471ec2952572d5cc9648561d276c18fa33e9",
+          "critters/fork_pupil.js": "17671aed61e61c27305d70c774fc156890a31da45257b42ccaac5fd335452fd3",
+          "critters/fork_view.js": "2f3ff9c231b5bac923f19f523a08581cb8b9ab0b4ca3d032ffcd7953f057f300"
         },
         "settings": {
           "spd": "1",
@@ -21050,7 +21053,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "Live critters",
-          "blurb": "Watch competing needs steer eight bugs. Switch brains or clear one bug's traces while it walks.",
+          "blurb": "Play Quill's fork. Hide the scent, reverse the wind or meet a bug raised on steep ground.",
           "card": "style/cards/critters.svg",
           "shell": "float",
           "question": "Do parts trained apart make a bug that copes?",
@@ -21078,7 +21081,10 @@
         "../style/effortcell_parts.js",
         "../style/effortcell.js",
         "quill_genome.js",
-        "quill.js"
+        "quill.js",
+        "fork.js",
+        "fork_pupil.js",
+        "fork_view.js"
       ],
       "sha256": {
         "style/vivarium.js": "dc3204d7045e386d7a3a48d0ba2553332999a241d80710fda8605bbee786e643",
@@ -21097,12 +21103,15 @@
         "style/effortcell_parts.js": "d5a3da8894596746b895faecca689c76912a69a653fefab481f824550834b4a5",
         "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759",
         "critters/quill_genome.js": "a7ac5b6e08bbcdac79a5aa0b4df9130fedb842a8992d4f15cf9d264354f1a5a6",
-        "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece"
+        "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece",
+        "critters/fork.js": "755b4fbe9d968153e242a11ae052471ec2952572d5cc9648561d276c18fa33e9",
+        "critters/fork_pupil.js": "17671aed61e61c27305d70c774fc156890a31da45257b42ccaac5fd335452fd3",
+        "critters/fork_view.js": "2f3ff9c231b5bac923f19f523a08581cb8b9ab0b4ca3d032ffcd7953f057f300"
       },
-      "genome_sha256": "b7e63b1ddacd3910ff712424eb8582243ea5c4b9be84ea2cb85f4967b4160276",
-      "instrument_sha256": "790fec0e72da1acfea815ef3f3abb540e91e0a4f9103441c7ff2d6dca71b159e",
+      "genome_sha256": "cff124f05169756f0405ac1b51d1a96dbb0dcc7e4eabb6a90d69da97c173aecd",
+      "instrument_sha256": "5fe9bc805ccf2371b1a28f091b01478b66928e3dc06cca888a35fe3ee06240e3",
       "study": "site-critters",
-      "output_sha256": "13c49ba3df086ab8c64bfe76a302c95e7e9901880abc7fd0f18bae96afa8329f"
+      "output_sha256": "c60104c76da33a7154c03180fe42a801cdac5b57e74577abde978f4df06278bc"
     },
     {
       "id": "site-biped",
@@ -24402,8 +24411,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "a688835995b24bfdb32d8716714e20c7304600f98714c853babfaed026eb4e0d",
-      "output_sha256": "e8319610fae7ca3d4b18e5809bf75f1cbcd7660ed71df4e3b6c1a04e411e46d3"
+      "instrument_sha256": "c7f02e7ac4892d1719916025b22e933886df21b5fbc6e4bca2b74991b724451a",
+      "output_sha256": "3215ce3375e30e1a97c4aa3efcd2bcc96e8e64e56aba20119ceb23e365ed6062"
     },
     {
       "id": "site-choosing",
@@ -26199,7 +26208,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "7b193b443cbea012ccbcdbf9a27c09edc410ef5b7768609dfa0affa779ef988d"
+      "output_sha256": "2c7186dac495ba435a3f5b8fd1404e956f97aa53b17609d96572ed11a9bf4e63"
     },
     {
       "id": "site-material-local-arms",

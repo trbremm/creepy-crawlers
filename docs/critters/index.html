@@ -57,6 +57,12 @@ label.sl input{accent-color:var(--acc);height:36px}
 .kpi b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
 details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
 @media(max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#forkLab{width:min(740px,96vw);padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);max-height:94dvh}
+#forkLab::backdrop{background:#211507af}
+#forkLab .row{margin:8px 0;gap:12px}
+#forkMap{display:block;width:100%;max-height:49dvh;object-fit:contain;border-radius:12px;margin:6px auto}
+#forkHint{font:inherit;padding:5px;border-radius:8px}
+#forkPath{color:var(--acc)}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
@@ -90,6 +96,20 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
   </div>
   <p class="glab mute" id="glab" aria-live="polite"></p>
   <p class="small mute" style="margin:2px 0 4px">Tap another bug, or use the arrows, to watch it. Zoom with the magnifier buttons, the mouse wheel or a pinch. The target button switches between following the bug and panning: drag to look around. Tap the ground to drop a moth. Tap a foot to pull off a leg (tap again to put it back).</p>
+  <button id="forkOpen">Play Quill's fork</button>
+  <dialog id="forkLab" aria-labelledby="forkTitle">
+    <div class="row" style="justify-content:space-between"><h1 id="forkTitle">Which way to the berry?</h1><button id="forkClose">Close</button></div>
+    <canvas id="forkMap" width="1440" height="880" aria-label="Quill in a five-way clearing"></canvas>
+    <strong id="forkPath"></strong>
+    <p id="forkNow" aria-live="polite"></p>
+    <div class="row">
+      <label>First clue <select id="forkHint"><option>None</option><option>Wind</option><option>Scent</option></select></label>
+      <label><input id="forkSteep" type="checkbox"> Raised on steep ground</label>
+      <label><input id="forkFull" type="checkbox"> Full belly</label>
+    </div>
+    <div class="row"><button id="forkWind">Reverse wind</button><button id="forkFood">Move berry</button><button id="forkAgain">Try again</button></div>
+    <p class="small mute">Only the upwind lookout carries the true scent. The other points the wrong way. Change a clue to start a new trip. The steep switch loads a twin who paid six times as much to climb.</p>
+  </dialog>
   <section id="quillBox" class="panel" aria-label="Brain comparison">
     <div class="row" role="group" aria-label="Arena brain">
       <strong>Brain</strong>
@@ -141,6 +161,9 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
 <script src="../style/effortcell.js"></script>
 <script src="quill_genome.js"></script>
 <script src="quill.js"></script>
+<script src="fork.js"></script>
+<script src="fork_pupil.js"></script>
+<script src="fork_view.js"></script>
 <script>
 // JavaScript port of walk/crawl.py (Crawler), walk/crawl_es.py (LegRule: leg / leg3) and walk/chain.py (Chain, SegRule).
 // Same equations, same constants; checked step by step against the Python originals (see test.js).

@@ -49,3 +49,19 @@ def validate_anticipation(card):
     if json.dumps(card, sort_keys=True, allow_nan=False) != json.dumps(anticipation(), sort_keys=True):
         raise ValueError("Invalid anticipatory wiring")
     return anticipation()
+
+
+def fork(field=1, delayed=True):
+    if type(field) is not int or field not in (1, 2, 3):
+        raise ValueError("Invalid field seed")
+    if type(delayed) is not bool:
+        raise ValueError("Invalid credit mode")
+    return dict(delayed=delayed, format="quill-fork-v1", parent=anticipation(), field=field,
+                explore=.32, retention=.98, rate=.035)
+
+
+def grow_fork(card):
+    checked = fork(card["field"], card["delayed"])
+    if json.dumps(card, sort_keys=True, allow_nan=False) != json.dumps(checked, sort_keys=True):
+        raise ValueError("Invalid fork contacts")
+    return checked
