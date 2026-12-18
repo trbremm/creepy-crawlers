@@ -69,6 +69,7 @@
 <a href="../argiope/seam-meaning.html">Which eye did you touch?</a>
 <a href="../argiope/seam-reread.html">Try asking twice</a>
 <a href="../argiope/seam-select.html">Which edit do you mean?</a>
+<a href="../argiope/seam-meaning-query.html">Recall by a learned cue</a>
 </aside>
 </div>
 </main>
