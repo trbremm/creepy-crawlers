@@ -1175,6 +1175,68 @@
     },
     {
       "genome": {
+        "version": 1,
+        "id": "pandora-curiosity",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Is another question worth asking?",
+        "question": "Can Pandora decide when more evidence is worth its cost?",
+        "mechanism": "Pandora checks how different replies would change her decision. She compares the cost of asking with the risk of guessing or staying silent.",
+        "prediction": "A pair of questions can be worth buying even when one alone looks too expensive.",
+        "control": "Compare stopping, asking three times and looking only one question ahead. Add a hidden route. Give Pandora a duplicate example or one that shows the extra route.",
+        "procedure": "Run python -B -S -m pandora curiosity --target 34 --reserve and repeat with --example.",
+        "limits": "Synthetic cases and prices. We supplied a complete example of the new pattern. A short memory of costly errors lost to random skipping within changed conditions.",
+        "parts": [
+          "Pandora",
+          "Curiosity"
+        ],
+        "related": [
+          "pandora-counterexamples"
+        ],
+        "sources": [
+          "log/2026-12-18/1023-curiosity.md",
+          "pandora/curiosity.py",
+          "pandora/curiosity_lab.py",
+          "pandora/curiosity-study.json",
+          "pandora/curiosity-stream.json",
+          "pandora/curiosity-transfer.json"
+        ],
+        "source_revision": "13a5519115b81b65b7ab82d1e33a3b54297abedb",
+        "claims": [
+          [
+            "At five units per question",
+            "150 correct after two questions each",
+            "One step ahead abstained throughout"
+          ],
+          [
+            "At twenty units",
+            "150 abstentions",
+            "Same familiar layouts"
+          ],
+          [
+            "Hidden route",
+            "60 errors fell to zero",
+            "One extra example on different words"
+          ]
+        ],
+        "observe": "Watch the questions change from 12 and 56 to 13 and 14. Both new questions refer to the same record.",
+        "try": "Raise the price with --price 20 or cut the budget with --budget 1."
+      },
+      "play": "argiope/pandora-curiosity.html",
+      "lab": "argiope/pandora-curiosity.html",
+      "sha256": {
+        "log/2026-12-18/1023-curiosity.md": "3cac5be0d421f5822d7ff59762a17f9b5e251c1335c636431d0a79413761af5d",
+        "pandora/curiosity.py": "b41b55124b00e49a0dbcb207e25605a0120cdcd4b28bb9e3f6ae2fb7ffe082b9",
+        "pandora/curiosity_lab.py": "fcedb387f5956ff079cb3ffa49af89d5d1e4815202794a749989514f82c53b5b",
+        "pandora/curiosity-study.json": "79fb771ccf967c8e43ac4d519d7502134ff79118b3b00e8ea17d872323d15d26",
+        "pandora/curiosity-stream.json": "2c15a9b9736df9a084d4042306d949c17c94ac5abb406f6400c8f0fdfd73d725",
+        "pandora/curiosity-transfer.json": "5c25485396b8e955246c0bb0cb2485edb820d663fffadf4b2669534b84d5a9fe"
+      }
+    },
+    {
+      "genome": {
         "title": "Reading the swap",
         "question": "Can one missing answer make two rules look identical?",
         "mechanism": "HighLife tries exchanging two cells in a patch. Gauss checks which instrument is connected. Turing probes a faulty machine. In each case we can ask which observation would separate two explanations.",
@@ -5157,8 +5219,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "da6039a040b9e1171df338de9336b55be3d70ef80a2636359b02ca6f723caa15",
-      "output_sha256": "05d21a8f787fc01237afdc7b59af339ed157d278a987b955cc22a3aa150a4f4f"
+      "instrument_sha256": "4168cdede30673e357e0fa5630dcab088429b8f09485b8e8d67bcbbf80a1d3ad",
+      "output_sha256": "6c708e4989625ea86128246978a22cec136b95c4e3977a5429bcdb4626117efc"
     },
     {
       "id": "site-choosing",

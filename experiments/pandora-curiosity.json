@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "pandora-curiosity",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Is another question worth asking?",
+  "question": "Can Pandora decide when more evidence is worth its cost?",
+  "mechanism": "Pandora checks how different replies would change her decision. She compares the cost of asking with the risk of guessing or staying silent.",
+  "prediction": "A pair of questions can be worth buying even when one alone looks too expensive.",
+  "control": "Compare stopping, asking three times and looking only one question ahead. Add a hidden route. Give Pandora a duplicate example or one that shows the extra route.",
+  "procedure": "Run python -B -S -m pandora curiosity --target 34 --reserve and repeat with --example.",
+  "limits": "Synthetic cases and prices. We supplied a complete example of the new pattern. A short memory of costly errors lost to random skipping within changed conditions.",
+  "parts": [
+    "Pandora",
+    "Curiosity"
+  ],
+  "related": [
+    "pandora-counterexamples"
+  ],
+  "sources": [
+    "log/2026-12-18/1023-curiosity.md",
+    "pandora/curiosity.py",
+    "pandora/curiosity_lab.py",
+    "pandora/curiosity-study.json",
+    "pandora/curiosity-stream.json",
+    "pandora/curiosity-transfer.json"
+  ],
+  "source_revision": "13a5519115b81b65b7ab82d1e33a3b54297abedb",
+  "claims": [
+    [
+      "At five units per question",
+      "150 correct after two questions each",
+      "One step ahead abstained throughout"
+    ],
+    [
+      "At twenty units",
+      "150 abstentions",
+      "Same familiar layouts"
+    ],
+    [
+      "Hidden route",
+      "60 errors fell to zero",
+      "One extra example on different words"
+    ]
+  ],
+  "observe": "Watch the questions change from 12 and 56 to 13 and 14. Both new questions refer to the same record.",
+  "try": "Raise the price with --price 20 or cut the budget with --budget 1."
+}

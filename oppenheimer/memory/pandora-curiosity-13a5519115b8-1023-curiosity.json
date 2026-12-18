@@ -1,0 +1,13 @@
+{
+  "topic": "pandora-curiosity",
+  "intent": "Can Pandora decide when more evidence is worth its cost?",
+  "intervention": "Compare stopping, asking three times and looking only one question ahead. Add a hidden route. Give Pandora a duplicate example or one that shows the extra route.",
+  "observation": "Two probes solved 150 familiar cases at price five. A hidden route caused 60 errors. Adding one observed reserve row removed all 60 at the same probe cost.",
+  "interpretation": "The set of possible explanations changes which questions pay.",
+  "uncertainty": "Synthetic cases and prices. We supplied a complete example of the new pattern. A short memory of costly errors lost to random skipping within changed conditions.",
+  "next_test": "Withhold part of a reserve route and charge for acquiring the new example.",
+  "source": "log/2026-12-18/1023-curiosity.md",
+  "revision": "13a5519115b81b65b7ab82d1e33a3b54297abedb",
+  "outcome": "open",
+  "audience": "Pandora and recursive hive"
+}
