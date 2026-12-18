@@ -15,12 +15,21 @@ def run(path, payload, *args):
         ["node", str(path), *args], input=json.dumps(payload).encode(), cwd=ROOT))
 
 
-def study(tmp):
+def study(tmp, worker_name="river.mjs"):
     # Isolate the exact companion implementation without changing either checkout.
     for file in ("mendel/return_seams.py", "mendel/turing_gate.py",
                  "volumes/return_seams.mjs", "volumes/voice.mjs"):
         (tmp / Path(file).name).write_bytes(subprocess.check_output(
             ["git", "show", SOURCE + ":" + file], cwd=ROOT))
+    if worker_name == "sync.mjs":
+        # Instrument the pinned Voice copy. Only source gain varies in weak-pulse
+        # tests. A narrow read port avoids cloning the entire mesh on every tick.
+        path = tmp / "voice.mjs"
+        text = path.read_text(encoding="utf-8")
+        assert text.count("s.v[g.inputs[heard]]+=1;") == 1
+        text = text.replace("s.v[g.inputs[heard]]+=1;", "s.v[g.inputs[heard]]+=(ports.gain??1);")
+        text = text.replace("return {step,pulse,save:", "return {step,pulse,face:()=>s.x.slice(0,27).concat(s.v.slice(0,27)),save:")
+        path.write_text(text, encoding="utf-8")
     # Constrain the measured face before fitting and during recall.
     source = (tmp / "return_seams.mjs").read_text(encoding="utf-8")
     line = "pending=x.concat(v)"
@@ -35,8 +44,8 @@ def study(tmp):
     (tmp / "return_seams.mjs").write_text(source.replace(line, mask), encoding="utf-8")
     mendel.__path__ = [str(tmp), *mendel.__path__]
     gate = importlib.import_module("mendel.turing_gate")
-    worker = tmp / "river.mjs"
-    worker.write_bytes((ROOT / "ouroboros/river.mjs").read_bytes())
+    worker = tmp / worker_name
+    worker.write_bytes((ROOT / "ouroboros" / worker_name).read_bytes())
     for seed in (11, 29, 47):
         packet = dict(**birth(seed), planes=4, indexed=True)
         path = ROOT / "ouroboros/english.mjs"
