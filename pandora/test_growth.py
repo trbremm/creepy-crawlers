@@ -465,6 +465,9 @@ class Practice(unittest.TestCase):
 
     def test_repeat_gap(self):
         from . import exchange
+        # A new public case can match even "extra". Isolate the no-match
+        # vocabulary while retaining the real recall and review path.
+        self.enterContext(patch.object(g, "cases", return_value=[]))
         task = "zirconium sandstone"
         with patch.dict(os.environ, PANDORA_GROWTH="0"):
             self.assertNotIn("search", g.work_brief(task))

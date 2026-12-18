@@ -8,6 +8,18 @@
   ],
   "groups": [
     {
+      "id": "early-signal",
+      "members": ["eraser-events", "2026-12-18-1946-curved-time", "2026-12-18-1901-ink-critters", "causal-dream"],
+      "question": "Can the same final answer hide a different first response?",
+      "check": "Interrupt one early signal with the same input. Compare the first change and the final outcome separately."
+    },
+    {
+      "id": "which-touch",
+      "members": ["seam-reread", "seam-select", "seam-meaning-query"],
+      "question": "Does the question pick a position or a kind of touch?",
+      "check": "Append a touch of the other kind. Ask again, then move the position back one place."
+    },
+    {
       "id": "causal-intervention",
       "members": ["causal-dream", "wing-modes", "escher-wings"],
       "question": "Can the same visible movement come from different causes?",

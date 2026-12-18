@@ -36,6 +36,18 @@ class Rest(unittest.TestCase):
                          {"seam-meaning", "seam-reread"})
         self.assertEqual(pulse(fragment, "seam-reread"), ids)
 
+    def test_timing_and_recall_are_separate_comparisons(self):
+        from .relations import pulse
+        timing = {"eraser-events", "2026-12-18-1946-curved-time",
+                  "2026-12-18-1901-ink-critters", "causal-dream"}
+        recall = {"seam-reread", "seam-select", "seam-meaning-query"}
+        groups = [g for g in self.body["groups"] if g["id"] in {"early-signal", "which-touch"}]
+        fragment = dict(self.body, groups=groups)
+        for edge, members in (("early-signal", timing), ("which-touch", recall)):
+            for root in members:
+                self.assertEqual(pulse(fragment, root), members)
+                self.assertEqual(pulse(fragment, root, edge), {root})
+
     def test_insight(self):
         day = NOW-timedelta(hours=8)
         self.assertIn("insight",self.due(day))
