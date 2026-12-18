@@ -1,6 +1,7 @@
 "use strict";
 // Pure description algebra. No IO, evaluation service, plug-in resolution or clocks.
 const Hive=(()=>{
+  const arithmetic=typeof module!=="undefined"?require("./discover.js"):Discovery;
   const mod=n=>((n%12)+12)%12;
   const fail=m=>{throw new Error(m);};
   const check=(v,m)=>{if(!v)fail(m);};
@@ -12,11 +13,18 @@ const Hive=(()=>{
   function num(v){check(Number.isInteger(v)&&v>=0&&v<12,"Expected a position from 0 to 11");}
   function rule(r){
     keys(r,["mode","value"]);
+    if(r.mode==="expression"){
+      arithmetic.run(r.value,0);
+      return r;
+    }
     check(["follow","fixed"].includes(r.mode),"Unknown frame");
     num(r.value);
     return r;
   }
-  const pos=(r,parent,sign=1)=>r.mode==="fixed"?r.value:mod(parent+sign*r.value);
+  function pos(r,parent,sign=1){
+    if(r.mode==="expression")return mod(sign*arithmetic.run(r.value,mod(sign*parent)));
+    return r.mode==="fixed"?r.value:mod(parent+sign*r.value);
+  }
   const copy=x=>JSON.parse(JSON.stringify(x));
   function freeze(x){
     if(x && typeof x==="object"){

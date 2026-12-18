@@ -95,7 +95,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 - **L210** Prism's first stress control also silenced hypercloud restoring force and changed a command before any memory returned. **Do:** check intervention names down the whole call path and require identical outputs before the first eligible event. ([Prism](log/2026-12-16/1933-prism.md)) [Hold the cut through the delay](log/2026-12-17/1930-dreamscape-telemetry.md). · fires on: `pandora/dreamscape*.mjs` `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py`
 
-- **L209** A nearby phrase misrouted four unsupported remote requests. **Do:** test unknown words and rollback. [Edit after replay][pg274]. [Try reverse motion][rh276]. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py` `*pattern-garden/*` `*recursive-hive/*`
+- **L209** A nearby phrase misrouted four unsupported remote requests. **Do:** test unknown words and rollback. [Edit after replay][pg274]. [Probe][rh276], [keep a middle tap][d277]. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py` `*pattern-garden/*` `*recursive-hive/*`
 
 - **L218** A plastic seam latches one contrast (own familiarity minus its neighbours'): 10 min of silence flipped 0 of 24 dents back, a push straight back 0-4 seams, a crossing push some every time (24/24). **Do:** erase or probe a dent by pushing across it; check a resistance genome's resting load against 0.0474. ([Dents](log/2026-12-16/2128-dent-memory-in-plastic-seams-what-the-math.md)) · fires on: `volumes/seams.mjs` `volumes/resistance.mjs` `frankenbolt-dents/*`
 - **L208** A walking toddler bypassed its intended brain. **Do:** swap the hive choice, cut communication in the developed genome and disconnect the field. Check delivered motor forces and pose before crediting those suppliers. Score walking separately. ([toddler](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)) · fires on: `pandora/*` `biped/toddler_*`
@@ -224,6 +224,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krlags]: log/2026-12-17/1435-kraken-curiosity.md
 [audit241]: log/2026-12-17/2150-council-local.md
 [art246]: log/2026-12-17/2228-local-investigator.md
+[d277]: log/2026-12-18/0105-discovery.md
 [rh276]: log/2026-12-18/0052-recursive-hive.md
 [pg274]: log/2026-12-18/0017-escher-patterns.md
 [hl272]: log/2026-12-18/0010-early-rings.md

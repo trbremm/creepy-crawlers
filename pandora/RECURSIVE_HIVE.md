@@ -2,7 +2,7 @@
 
 Start with [the shield](../docs/recursive-hive/index.html). Try both answers.
 Save a lesson, forget it, reload it and turn the shield to an angle that
-was absent from the lesson. Choose **Break the rule** to test a failure.
+was absent from the lesson. Choose **Discover a rule**, then **Two passes** and **Three passes**.
 
 This is a local research instrument. The existing Pandora hive keeps its
 current responsibilities. Nothing in this branch replaces it or gives a
@@ -108,8 +108,35 @@ files remain under the user's control.
 teacher supplies two positions via the drawing channel. The rule family
 consists of twelve offsets and twelve fixed places. Repeated evidence is
 deduplicated. A full turn adds no distinction. A half-turn can falsely
-support attachment if an unmodelled mark moves backwards. The third-rule
-demonstration is an explicit new model comparison, outside v1 execution.
+support attachment if an unmodelled mark moves backwards. The original hand-supplied third model stays in the old comparison test.
+
+## Pack, encode and follow the signal
+
+For each new Hive job name the state, relation, address and clock. Trace a
+state through a relation, then let a fresh observer induce a relation from
+the emitted states. Keep an intermediate tap. Two changes can cancel.
+Measure ambiguity before compression and after reconstruction. Swap the
+address, hold content fixed, cut a link, delay delivery, disturb a neighbour
+and restart. Count faithful continuations separately from activity. Record
+where the codebook, energy, readout and retained state live.
+
+In the [discovery experiment](../log/2026-12-18/0105-discovery.md), schema 2
+lessons carry evidence and postfix expressions (x, 0, 1, addition, product).
+A reflected use transforms both input and output to the local frame.
+Discovery.resume consumes a probe mask and sorted survivor indices. This
+internal checkpoint assumes exactly the same enumeration. Use the complete
+lesson for interchange. An 11-bit index costs a shared 1,728-entry bank.
+File verification checks internal consistency. It cannot certify provenance.
+
+The #272 tissue budgets external observations. Chorus carries a resolved
+address in a separate replay. Neither supplies the search. Next test an
+independent intermediate tap that can reject a wrong but valid address.
+For a future small-model teacher, freeze matched tasks first. Measure
+requests for help, rejected answers, fresh predictions, energy and restart.
+Withdraw the teacher and the symbolic supplier separately. Credit the
+volumetric replacement only if it can sense, retain, ask, learn and recover
+in the live volume after both are disconnected. Preserve Mendel authority
+over genomes. No model belongs in the sensor-to-action loop.
 
 ## Adding a tool
 
