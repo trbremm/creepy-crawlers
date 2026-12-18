@@ -1,0 +1,13 @@
+{
+  "topic": "probe-timing",
+  "intent": "Learn motor consequences without counterfactual labels and use them when direct torque is unavailable.",
+  "intervention": "Probe eight channels from exploratory cells. Block both target motors. Compare matched copy, one tick late, severed, rotated and independent mixed delays with per-axon or shared taps.",
+  "observation": "Matched copy helped 1002 of 1008 vs 30 with one tick late. With two ticks of local memory all 48 relative offsets matched. On mixed delays 334 of 336 improved and 258 ended in the requested direction.",
+  "interpretation": "An action copy needs temporal as well as spatial identity. Learned forward contacts can drive a supplied reciprocal readout without paired shams in learning.",
+  "uncertainty": "Related simulated bodies, dependent pairs, supplied probes, competition and needs. One-step control. Swimmer forecasts lost to zero at longer horizons.",
+  "next_test": "Vary plant delay independently of copy delay. Compare equal shifts with relative shifts, retaining blocked torque and held-out goals.",
+  "source": "log/2026-12-18/2208-einstein-probe.md",
+  "revision": "f8c02cd8798f4daef2a4e7e81fde2263233a0d21",
+  "outcome": "supports",
+  "audience": "Pandora, Kraken, Seebug, Cajal and motor learning researchers"
+}
