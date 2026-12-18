@@ -107,7 +107,7 @@ def familiarity(seed, mode="use", graded=False):
 
 def inquiry(seed, mode="learn"):
     """Local paired challenges. No feature or desired answer in the gene."""
-    if mode not in ("learn", "observe", "guard", "probe", "search", "scout", "renew"):
+    if mode not in ("learn", "observe", "guard", "probe", "search", "scout", "renew", "confirm"):
         raise ValueError("invalid inquiry mode")
     return dict(familiarity(seed), inquiry=dict(mode=mode, confidence=.9, span=3, capacity=16))
 

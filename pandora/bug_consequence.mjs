@@ -55,7 +55,7 @@ for await(const line of lines){
     q.practice.forEach(brain.observe)
     send(brain.attempt(q.cue))
   }else if(Object.hasOwn(q,"bit")){
-    send(brain.outcome(q.bit,q.probe)??"ok")
+    send(brain.outcome(q.bit,q.probe,q.confirm)??"ok")
   }else if(q.save){
     brain.reset()
     send(brain.save())

@@ -218,7 +218,8 @@ export function selective(board,saved){
   }
   // A local feature is a reason to run an experiment, never a stored reply.
   const inquiry=gene.inquiry
-  const search=["search","scout","renew"].includes(inquiry?.mode)
+  const confirmation=inquiry?.mode==="confirm"
+  const search=confirmation||["search","scout","renew"].includes(inquiry?.mode)
   const guarded=search||["guard","probe"].includes(inquiry?.mode)
   const trials=inquiry && structuredClone(saved?.trials??spec.cues.map(()=>[]))
   if(inquiry&&(!Array.isArray(trials)||trials.length!==spec.cues.length||
@@ -358,7 +359,9 @@ export function selective(board,saved){
     }
     return [null,null,null]
   }
-  function outcome(bit,probe){
+  function outcome(bit,probe,confirm){
+    if(confirmation ? ![0,1,null].includes(confirm) : confirm!==undefined)
+      throw Error("wrong confirmation channel")
     if(!pending || (bit!==0 && bit!==1))throw Error("expected one consequence bit")
     const {k,trace}=pending
     const w=reader.keys[k]
@@ -375,7 +378,10 @@ export function selective(board,saved){
     }
     // A forced choice tests a hypothesis, not the ordinary read policy.
     if(guarded&&pending.inquiry?.testing){
-      const verdict=reconsider(bit,w)
+      // Only a tested path needs corroboration. A disconnected contact
+      // (null) cannot contribute a successful trial. Ordinary reward,
+      // selection, confidence and the trigger remain on the old channel.
+      const verdict=reconsider(confirmation ? bit*Number(confirm===1) : bit,w)
       const active=law.active[k]
       const info={k,before:active,active,bit,verdict,confidence:pending.confidence}
       pending=undefined

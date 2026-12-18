@@ -1,0 +1,2593 @@
+[
+ {
+  "stream": [
+   0,
+   1,
+   1,
+   4
+  ],
+  "practice": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "probes": [
+   [
+    0,
+    1,
+    1,
+    4
+   ],
+   [
+    4,
+    0,
+    1,
+    1,
+    4
+   ],
+   [
+    0,
+    0,
+    0,
+    3
+   ]
+  ],
+  "expected_old": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "expected_new": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "before": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "K_walk_before": [
+   {
+    "arrival": 65,
+    "source": 0,
+    "hit": true,
+    "recall": [
+     1,
+     0,
+     0
+    ],
+    "correct": true,
+    "changed": {
+     "join": 9,
+     "cord": 11,
+     "requested": 11,
+     "head": 11,
+     "eye": 12
+    },
+    "final": [
+     3.7958671850370522,
+     1.5246473431457446
+    ],
+    "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+   },
+   {
+    "arrival": 67,
+    "source": 0,
+    "hit": true,
+    "recall": [
+     1,
+     0,
+     0
+    ],
+    "correct": true,
+    "changed": {
+     "join": 13,
+     "cord": 15,
+     "requested": 15,
+     "head": 15,
+     "eye": 16
+    },
+    "final": [
+     3.652287861559178,
+     1.7135634872210876
+    ],
+    "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+   }
+  ],
+  "rows": {
+   "changed_search": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 3,
+       "supported": true,
+       "write": true
+      }
+     }
+    ],
+    "writes": 1,
+    "M": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "changed_intact": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 3,
+       "supported": true,
+       "write": true
+      }
+     }
+    ],
+    "writes": 1,
+    "M": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48,
+    "restored": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "walk": [
+     {
+      "arrival": 65,
+      "source": 0,
+      "hit": true,
+      "recall": [
+       1,
+       0,
+       0
+      ],
+      "correct": true,
+      "changed": {
+       "join": 9,
+       "cord": 11,
+       "requested": 11,
+       "head": 11,
+       "eye": 12
+      },
+      "final": [
+       3.7958671850370522,
+       1.5246473431457446
+      ],
+      "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+     },
+     {
+      "arrival": 67,
+      "source": 0,
+      "hit": true,
+      "recall": [
+       1,
+       0,
+       0
+      ],
+      "correct": true,
+      "changed": {
+       "join": 13,
+       "cord": 15,
+       "requested": 15,
+       "head": 15,
+       "eye": 16
+      },
+      "final": [
+       3.652287861559178,
+       1.7135634872210876
+      ],
+      "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+     }
+    ]
+   },
+   "changed_cut": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 0,
+       "supported": false,
+       "write": false
+      }
+     }
+    ],
+    "writes": 0,
+    "M": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "changed_other": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 3,
+       "supported": true,
+       "write": true
+      }
+     }
+    ],
+    "writes": 1,
+    "M": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "deceptive_search": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 3,
+       "supported": true,
+       "write": true
+      }
+     }
+    ],
+    "writes": 1,
+    "M": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "deceptive_intact": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 0,
+       "supported": false,
+       "write": false
+      }
+     }
+    ],
+    "writes": 0,
+    "M": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48,
+    "restored": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "walk": [
+     {
+      "arrival": 65,
+      "source": 0,
+      "hit": true,
+      "recall": [
+       1,
+       0,
+       0
+      ],
+      "correct": true,
+      "changed": {
+       "join": 9,
+       "cord": 11,
+       "requested": 11,
+       "head": 11,
+       "eye": 12
+      },
+      "final": [
+       3.7958671850370522,
+       1.5246473431457446
+      ],
+      "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+     },
+     {
+      "arrival": 67,
+      "source": 0,
+      "hit": true,
+      "recall": [
+       1,
+       0,
+       0
+      ],
+      "correct": true,
+      "changed": {
+       "join": 13,
+       "cord": 15,
+       "requested": 15,
+       "head": 15,
+       "eye": 16
+      },
+      "final": [
+       3.652287861559178,
+       1.7135634872210876
+      ],
+      "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+     }
+    ]
+   },
+   "deceptive_cut": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 0,
+       "supported": false,
+       "write": false
+      }
+     }
+    ],
+    "writes": 0,
+    "M": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "deceptive_other": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 0,
+       "supported": false,
+       "write": false
+      }
+     }
+    ],
+    "writes": 0,
+    "M": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   }
+  }
+ },
+ {
+  "stream": [
+   0,
+   0,
+   0,
+   3
+  ],
+  "practice": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "probes": [
+   [
+    0,
+    0,
+    0,
+    3
+   ],
+   [
+    4,
+    0,
+    0,
+    0,
+    3
+   ],
+   [
+    0,
+    1,
+    1,
+    4
+   ]
+  ],
+  "expected_old": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "expected_new": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "before": [
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "K_walk_before": null,
+  "rows": {
+   "changed_search": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 3,
+       "supported": true,
+       "write": true
+      }
+     }
+    ],
+    "writes": 1,
+    "M": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "changed_intact": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 3,
+       "supported": true,
+       "write": true
+      }
+     }
+    ],
+    "writes": 1,
+    "M": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48,
+    "restored": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "changed_cut": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 0,
+       "supported": false,
+       "write": false
+      }
+     }
+    ],
+    "writes": 0,
+    "M": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "changed_other": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 3,
+       "supported": true,
+       "write": true
+      }
+     }
+    ],
+    "writes": 1,
+    "M": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "deceptive_search": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 3,
+       "supported": true,
+       "write": true
+      }
+     }
+    ],
+    "writes": 1,
+    "M": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "deceptive_intact": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 0,
+       "supported": false,
+       "write": false
+      }
+     }
+    ],
+    "writes": 0,
+    "M": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48,
+    "restored": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "deceptive_cut": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": null,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 0,
+       "supported": false,
+       "write": false
+      }
+     }
+    ],
+    "writes": 0,
+    "M": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   },
+   "deceptive_other": {
+    "events": [
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833816635324336,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 1
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9833272602510512,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 2
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       1
+      ],
+      "primary": 0,
+      "confirm": 1,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832725029389664,
+       "stop": true,
+       "testing": false,
+       "successes": 7,
+       "misses": 3
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 1,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 2,
+       "wins": 0
+      }
+     },
+     {
+      "reply": [
+       0,
+       0,
+       0
+      ],
+      "primary": 1,
+      "confirm": 0,
+      "verdict": {
+       "index": 0,
+       "confidence": 0.9832173881512392,
+       "stop": true,
+       "testing": true,
+       "successes": 7,
+       "target": 2,
+       "tries": 3,
+       "wins": 0,
+       "supported": false,
+       "write": false
+      }
+     }
+    ],
+    "writes": 0,
+    "M": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "K_changed": [],
+    "K_key_equal": true,
+    "K_correct": 48
+   }
+  }
+ }
+]
