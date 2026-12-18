@@ -30,3 +30,21 @@ Four runtime records remain unknown. Cajal repeated the passive witness
 and started the voluntary view intervention. Mendel separated the
 alternative contact. Mozart's Escher route needs a supplier. Darwin
 is checking command timing. Keep all five outcomes pending until review.
+
+## First two supplier checks
+
+* #345 at 0a421dbf, log/2026-12-18/2033-inquiry-port.md. Physical
+  motion revealed the marker. Seebug's M answers stayed at 2/4 on both
+  informative and sham reuses. The join only read an unchanged reply
+  bit. K survived two walks. No voluntary purchase or price comparison
+  yet. #350 genesis-look-return carries that missing port. Hold executed
+  motion, price and timing fixed and swap the return before commitment.
+* #347 at fe54d88a, log/2026-12-18/2031-genesis-capacity.md. The growing
+  tree beat the root on reports (464 vs 384) and trailed on useful
+  probes (256 vs 448). No cue-dependent switch. Separate the jobs of
+  choosing a question and interpreting its result. The matched conflict
+  trial is still open.
+
+Both checks ran locally with GPT-assisted research. Three experimental
+runtimes remain unrecorded at this review. A resolved supplier check
+cannot by itself pass the parent task. Leave the five gates pending.
