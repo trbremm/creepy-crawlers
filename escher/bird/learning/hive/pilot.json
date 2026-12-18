@@ -1,0 +1,51 @@
+[
+  {
+    "seed": 29,
+    "change": null,
+    "practice": 19,
+    "exact": 13,
+    "total": 17,
+    "errors": [
+      {
+        "request": "Draw a bird with star eyes and ring wings.",
+        "actual": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at base.",
+        "expected": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+      },
+      {
+        "request": "Draw a bird with star eyes and star wings.",
+        "actual": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white star both. small gold leaf at base.",
+        "expected": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white star both. small gold leaf at its base."
+      },
+      {
+        "request": "Draw a bird with ring wings and star eyes.",
+        "actual": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at base.",
+        "expected": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+      },
+      {
+        "request": "Draw a bird with star wings and star eyes.",
+        "actual": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white star both. small gold leaf at base.",
+        "expected": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white star both. small gold leaf at its base."
+      }
+    ]
+  },
+  {
+    "seed": 29,
+    "change": {
+      "rate": 0.15
+    },
+    "practice": 19,
+    "exact": 17,
+    "total": 17,
+    "errors": []
+  },
+  {
+    "seed": 29,
+    "change": {
+      "rate": 0.15
+    },
+    "practice": 19,
+    "exact": 17,
+    "total": 17,
+    "errors": []
+  }
+]

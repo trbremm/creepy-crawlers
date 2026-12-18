@@ -24,7 +24,25 @@ def contrast(seed=11):
     return dict(retina(seed),format="escher-contrast-v1",actions=13)
 
 
+def reader(seed, change):
+    """One bounded change to plasticity. No words, actions or weights."""
+    allowed = {'rate': (.06, .09, .15, .18), 'margin': (.15, .2, .3, .35)}
+    if type(change) is not dict or len(change) != 1:
+        raise ValueError('Expected a single change')
+    key, value = next(iter(change.items()))
+    if type(value) is not float or value not in allowed.get(key, ()):
+        raise ValueError('Invalid reader change')
+    return dict(contrast(seed), format='escher-reader-v1', **change)
+
+
 def grow(card):
+    if card.get("format") == "escher-reader-v1":
+        base = contrast(card["seed"])
+        change = {k: card.get(k) for k in ('rate','margin') if card.get(k)!=base[k]}
+        gene = reader(card["seed"], change)
+        if cajal.canonical(card) != cajal.canonical(gene):
+            raise ValueError('Invalid reader genome')
+        return dict(grow(base), gene=gene)
     if card.get("format") in ("escher-retina-v1","escher-contrast-v1"):
         writer = contrast if card["format"]=="escher-contrast-v1" else retina
         gene = writer(card["seed"])
