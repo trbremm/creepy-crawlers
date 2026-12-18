@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "picture-growth",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Growth and shrinkage in a drawing brain",
+  "question": "Can a quiet brain shrink while keeping the detail of a missing picture?",
+  "mechanism": "The genome sets two sizes. Nearby receptors that see different colors split into smaller regions. After two quiet rounds they can rejoin if their learned contacts agree. The same contacts draw and read.",
+  "prediction": "Clear experience should grow the mesh again. Protecting differences may help the pupil remember a picture missing from recent lessons.",
+  "control": "Keep every cell, prevent growth or move the same number of cells elsewhere. During the missing puppy test, keep the same number of regions at random.",
+  "procedure": "Run python -B -m pandora.picture_growth NEW_FOLDER and compare the 12 held-out pictures and their captions at each stage.",
+  "limits": "One pose per animal. The larger fixed mesh drew more accurately. All sizes read the 12 captions. The missing puppy comparison used one founder.",
+  "parts": [
+    "Mendel",
+    "Pandora",
+    "Escher",
+    "Hypervolume"
+  ],
+  "related": [
+    "shared-picture"
+  ],
+  "sources": [
+    "log/2026-12-18/1121-puppy-development.md",
+    "mendel/shared_picture.py",
+    "pandora/picture_growth.py",
+    "escher/development/README.md",
+    "escher/development/11-adaptive.json",
+    "escher/development/rare/rare.json",
+    "escher/development/rare/random.json"
+  ],
+  "source_revision": "43a5bfd73a8c1e60aa91ed6d7ca40a49a165ecfb",
+  "claims": [
+    [
+      "Live sites",
+      "14,400 to 36,540 and back",
+      "Regrowth in three runs"
+    ],
+    [
+      "Detail after recovery",
+      "5.65 error versus 8.07",
+      "Same number of sites placed elsewhere"
+    ],
+    [
+      "Missing puppy",
+      "9.84 error versus 13.01 to 13.38",
+      "Same number of regions kept at random"
+    ]
+  ],
+  "observe": "The drawing can blur before its cells rejoin. The second quiet round releases cells.",
+  "try": "Keep giving clear lessons instead. Check whether the same pupil shrinks at the same age."
+}

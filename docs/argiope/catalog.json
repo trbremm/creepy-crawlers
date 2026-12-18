@@ -1359,6 +1359,72 @@
     },
     {
       "genome": {
+        "version": 1,
+        "id": "picture-growth",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Growth and shrinkage in a drawing brain",
+        "question": "Can a quiet brain shrink while keeping the detail of a missing picture?",
+        "mechanism": "The genome sets two sizes. Nearby receptors that see different colors split into smaller regions. After two quiet rounds they can rejoin if their learned contacts agree. The same contacts draw and read.",
+        "prediction": "Clear experience should grow the mesh again. Protecting differences may help the pupil remember a picture missing from recent lessons.",
+        "control": "Keep every cell, prevent growth or move the same number of cells elsewhere. During the missing puppy test, keep the same number of regions at random.",
+        "procedure": "Run python -B -m pandora.picture_growth NEW_FOLDER and compare the 12 held-out pictures and their captions at each stage.",
+        "limits": "One pose per animal. The larger fixed mesh drew more accurately. All sizes read the 12 captions. The missing puppy comparison used one founder.",
+        "parts": [
+          "Mendel",
+          "Pandora",
+          "Escher",
+          "Hypervolume"
+        ],
+        "related": [
+          "shared-picture"
+        ],
+        "sources": [
+          "log/2026-12-18/1121-puppy-development.md",
+          "mendel/shared_picture.py",
+          "pandora/picture_growth.py",
+          "escher/development/README.md",
+          "escher/development/11-adaptive.json",
+          "escher/development/rare/rare.json",
+          "escher/development/rare/random.json"
+        ],
+        "source_revision": "43a5bfd73a8c1e60aa91ed6d7ca40a49a165ecfb",
+        "claims": [
+          [
+            "Live sites",
+            "14,400 to 36,540 and back",
+            "Regrowth in three runs"
+          ],
+          [
+            "Detail after recovery",
+            "5.65 error versus 8.07",
+            "Same number of sites placed elsewhere"
+          ],
+          [
+            "Missing puppy",
+            "9.84 error versus 13.01 to 13.38",
+            "Same number of regions kept at random"
+          ]
+        ],
+        "observe": "The drawing can blur before its cells rejoin. The second quiet round releases cells.",
+        "try": "Keep giving clear lessons instead. Check whether the same pupil shrinks at the same age."
+      },
+      "play": "argiope/picture-growth.html",
+      "lab": "argiope/picture-growth.html",
+      "sha256": {
+        "log/2026-12-18/1121-puppy-development.md": "5eb945de2886245b2927e864f68bee6870fab6e685af8a01910c3d260151efbf",
+        "mendel/shared_picture.py": "f21bfe3b7705795686738ab0205a6e003a841388baf6d727e3cd8bdfa2ce2524",
+        "pandora/picture_growth.py": "e965015dc37495c2497744d8f3b979de1fd26c75e4e9bcda12a956956735a123",
+        "escher/development/README.md": "8fb553f8f3d636d39e674c19bc189483717b81bf4fc08800dc5253561af5710f",
+        "escher/development/11-adaptive.json": "c0e6092f16c8583d63844579a11fb67914a07e6008205900f6e1372a8bf56fdc",
+        "escher/development/rare/rare.json": "52403ec47f7bdbe472026327ff5ec256abcd0aab6d2a4126551d59a5284739e9",
+        "escher/development/rare/random.json": "0117411ac9e6c64f55af70c4e6b3bac0591f07b459a5c70c2dc3a9f829e4a24f"
+      }
+    },
+    {
+      "genome": {
         "title": "Reading the swap",
         "question": "Can one missing answer make two rules look identical?",
         "mechanism": "HighLife tries exchanging two cells in a patch. Gauss checks which instrument is connected. Turing probes a faulty machine. In each case we can ask which observation would separate two explanations.",
@@ -1473,7 +1539,7 @@
       "sha256": {
         "log/2026-12-18/1103-shared-puppy.md": "f7dfde89a9a951e2bc12f9014206f15f1f1966212eb13094ab04b144e5b16a32",
         "pandora/shared_school.py": "8a4f6e7f9b78718b13d4cf22dccd25727c1a9b3957f88946bbe8cedd0beb780c",
-        "mendel/shared_picture.py": "4c069e7be8e81767ae41634dbc274b90cf639b410c3f2f370572c1b81d404763",
+        "mendel/shared_picture.py": "f21bfe3b7705795686738ab0205a6e003a841388baf6d727e3cd8bdfa2ce2524",
         "escher/shared/README.md": "fc2aa2e47a7d8608ed4a7318e9e9ac5689fe5c8cfe9f13e41af500a77a7dedd6",
         "escher/shared/connected/report.json": "5d2b84ea701325d189b7bd8984220da378007b11b426e7ce33aded11c536cc9e",
         "escher/shared/background/report.json": "e79b6a90610a428d8cd496d9c833a72cdb319c503b5716b9d8978a45a39f0921"
@@ -5406,8 +5472,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "19b88468365aaa8ff126253f1ec9e2918202bf1b086b4cd1a7ac65d231397dc6",
-      "output_sha256": "9d55c3b7c941f627df036cbeb362adbf42f70d27bfc7faf3bbf960fe57cdcc74"
+      "instrument_sha256": "8a83ec72426cba386d9b06df61529a6e4014ddc02fa3961c633528ffaf2406fa",
+      "output_sha256": "10ca45678e2bd4a5f1b9bfd22e74c76b7bc11ada7dd3d1ca12ae3203b4ec9f75"
     },
     {
       "id": "site-choosing",
@@ -7102,7 +7168,7 @@
       },
       "genome_sha256": "c5eaa1f298d339c87b9e7bf95647340b634bdb93ac29da25b707d875f03fcf9a",
       "instrument_sha256": "7c6cf4c8adbf4dfd260c00f29df2461bf0975673150a334412315c88f82fdc14",
-      "output_sha256": "9267ec8943f6422108d80845be5b67e8ab333530d7640c9ab2ffb3a165632fcf"
+      "output_sha256": "cba78668ffba343009f56904382fd962b91827817a397d4391b0734cf316c892"
     },
     {
       "id": "site-material-local-arms",
@@ -7864,13 +7930,46 @@
       "sha256": {
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "shared-picture/brain.js": "ad877b9f39d501ef84a8b307f13501cbaaec1e4db19e9a3fa6fc9a9f297bcb51",
+        "shared-picture/brain.js": "5b1461c76514cda47c2e80fb356849308c3555527b7f3cd76750fc3f55fe53b9",
         "shared-picture/toy.js": "c77a6219262f97122483cea4438429938bd372d280d9bec20f81836a78e2a1be",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
       "genome_sha256": "a9e7791d3ef202e10831bc2b0f4e5a8ef4fa3083e74289a6406c468435c8e051",
       "instrument_sha256": "543722bea32b7a015998c2c596e9252ec709b7b1abc12a4fdef16cc7ac791300",
       "output_sha256": "db34f154e550782a3496579ff739fb39bc09a8714416577e32cf8a717267ec9b"
+    },
+    {
+      "id": "site-picture-growth",
+      "play": "picture-growth/index.html",
+      "routes": [
+        {
+          "path": "picture-growth/",
+          "level": "parts",
+          "rank": "feature",
+          "title": "How much brain does a puppy need?",
+          "blurb": "Give clear or blurry lessons. Watch the same drawing brain grow, shrink and recover.",
+          "card": "style/cards/picture-growth.svg",
+          "question": "Which regions should a quiet brain keep?"
+        }
+      ],
+      "initial": {},
+      "scripts": [
+        "../style/site.js",
+        "../style/pyro.js",
+        "brain.js",
+        "toy.js",
+        "../style/pin.js"
+      ],
+      "sha256": {
+        "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
+        "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "picture-growth/brain.js": "4b50279f23de2863f969586ac349dce782a2926e1315c19ba090777a1bfd4960",
+        "picture-growth/toy.js": "228448aba0e4869564979081b9f048a09a1b638f5ad452349626d9a76411196d",
+        "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
+      },
+      "genome_sha256": "b61530a8272f406857a853f8c18d20ae939382f3f559638fdb0355ef6104e82e",
+      "instrument_sha256": "f6243034868bc9fc58f42f78ff67cdccf9863cef50a4f02ddfb6f6d58cc36cbb",
+      "output_sha256": "16d9492f20abfeb9ee4a63d3690e42f7ceb892bcff171e9a67bfe555c614c455"
     }
   ]
 }

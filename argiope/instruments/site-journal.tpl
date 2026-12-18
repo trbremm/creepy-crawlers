@@ -90,6 +90,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-picture-growth">
+<h2>A quiet patch can rejoin</h2>
+<p>Escher’s drawing brain grew extra cells where the pictures had detail. <a href="../picture-growth/">Give it blurry lessons</a> and watch it shrink. When the puppy disappeared from practice, <a href="../argiope/picture-growth.html">which cells helped it remember?</a></p>
+</article>
+
 <article class="day" id="d2026-12-18-shared-picture">
 <h2>The picture talks back</h2>
 <p>One memory drew a puppy and read the picture back. <a href="../shared-picture/">Switch the picture</a> without changing the request. Then keep only the green pixels. <a href="../argiope/shared-picture.html">What fooled the reader?</a></p>

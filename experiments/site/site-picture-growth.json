@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "site-picture-growth",
+  "routes": [
+    {
+      "path": "picture-growth/",
+      "level": "parts",
+      "rank": "feature",
+      "title": "How much brain does a puppy need?",
+      "blurb": "Give clear or blurry lessons. Watch the same drawing brain grow, shrink and recover.",
+      "card": "style/cards/picture-growth.svg",
+      "question": "Which regions should a quiet brain keep?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "brain.js",
+    "toy.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "How much brain does a puppy need? · Creepy Crawlers",
+    "p": "Escher · Development",
+    "h1": "How much brain does a puppy need?",
+    "p-2": "Give the same pupil clear or blurry lessons. Watch the drawing and the living mesh change together.",
+    "button": "Blurry lesson",
+    "button-2": "Clear lesson",
+    "label": "Ask for",
+    "button-3": "Reopen memory",
+    "button-4": "Start at birth",
+    "p-3": "The pupil has already had four lessons. Try two blurry lessons in a row, then a clear one.",
+    "p-4": "The dark regions have four times as many sites. One blurry lesson can change the drawing. A second lets similar neighbours rejoin. Each lesson contains 24 examples.",
+    "summary": "About the lesson",
+    "p-5": "The pupil starts from a saved school. New lessons use"
+  }
+}
