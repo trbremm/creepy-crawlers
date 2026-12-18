@@ -174,7 +174,8 @@ export function selective(board,saved){
   let pending,randomState=saved?.randomState??gene.seed
   if(gene.insect && reader)reader.keys??=spec.cues.map(()=>zeros(features(zeros(5)).length))
   const school=gene.regulation_school
-  const slots=school && (school.span+1)*(school.context?3:1)
+  const directional=school?.context==="trend"
+  const slots=school && (school.span+1)*(school.context?3:1)*(directional?3:1)
   const law=school && structuredClone(saved?.law??{
     gain:zeros(slots), samples:zeros(slots),
     recent:spec.cues.map(()=>[]), active:spec.cues.map(()=>false)
@@ -226,15 +227,20 @@ export function selective(board,saved){
       if(school.school!== (typeof probe==="boolean") || (!school.school && probe!==undefined))
         throw Error("experiment intervention outside school")
       const recent=law.recent[k], before=law.active[k]
-      recent.push(school.context==="confidence"?(1-bit)*pending.confidence:bit)
+      recent.push((directional||school.context==="confidence")?(1-bit)*pending.confidence:bit)
       if(recent.length>school.span)recent.shift()
       const band=school.context?Math.min(2,Math.floor(Math.log2(Math.max(1,Math.hypot(...w))))):0
-      const bin=recent.length===school.span?
+      const group=recent.length===school.span?
         band*(school.span+1)+Math.round(recent.reduce((a,b)=>a+b,0)):null
-      const active=school.school?probe:bin!==null && law.gain[bin]>0
+      // Change in experienced error burden, keeping the total and row band.
+      const delta=directional && group!==null?
+        (recent[2]+recent[3])-(recent[0]+recent[1]):0
+      const bin=directional && group!==null?3*group+1+Math.sign(delta):group
+      const active=school.school?probe:bin!==null && law.gain[bin]>(school.cost??0)*law.samples[bin]
       law.active[k]=active
       if(active)limit=school.limit
       measure={k,before,active,bin,size:Math.hypot(...w)}
+      if(directional)Object.assign(measure,{delta,group,bit,confidence:pending.confidence})
     }
     if(regulation){
       const {retention,margin,mode}=regulation

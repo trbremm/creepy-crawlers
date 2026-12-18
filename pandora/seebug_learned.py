@@ -6,7 +6,7 @@ from .retrofit import transfer_law
 from .seebug_recovery import calibrate, old, worker, train, grade, walk, dna, practice, targets, challenge
 
 
-def school(count=384, context=None, strength=None, offset=0, prior=None, sustain=False):
+def school(count=384, context=None, strength=None, offset=0, prior=None, sustain=False, transitions=False):
     state = dict(old(47), gene=dna.learned(47, True, context))
     if prior is not None:
         state["law"] = prior
@@ -20,9 +20,10 @@ def school(count=384, context=None, strength=None, offset=0, prior=None, sustain
             cue = "KM"[i % 2]
             reverse = (i // 2) % 2 == 0
             c(rehearse=True, sustain=sustain)
-            for stream, _ in practice(332000+offset+i, 28):
+            for j, (stream, _) in enumerate(practice(332000+offset+i, 28)):
                 replies = c(pair=stream, cue=cue)
-                wanted = targets(stream, cue, reverse)[0]
+                convention = (i // 4) % 2 == 0 if transitions and j < 2 else reverse
+                wanted = targets(stream, cue, convention)[0]
                 c(bits=[int(a == wanted) for a in replies])
         return c(save=True)
 

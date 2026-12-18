@@ -38,6 +38,23 @@ def transfer_law(memory, cues, *, exchange=False):
                 recent=[[] for _ in range(cues)], active=[False]*cues)
 
 
+def direction_control(law, mode):
+    """Pool or mirror consecutive improving, level and deteriorating bins."""
+    if mode not in ("trend", "pooled", "reverse"):
+        raise ValueError("unknown intervention")
+    result = dict(law)
+    for key in ("gain", "samples"):
+        values = law[key]
+        if not values or len(values) % 3 or len(values) != len(law["samples"]):
+            raise ValueError("incomplete direction record")
+        cells = [values[i:i+3] for i in range(0, len(values), 3)]
+        if mode == "pooled":
+            result[key] = [sum(v) for v in cells]
+        if mode == "reverse":
+            result[key] = [x for v in cells for x in reversed(v)]
+    return result
+
+
 def compare(before,after):
     """Keep regressions visible even when wins outnumber losses."""
     if not before or before.keys()!=after.keys():

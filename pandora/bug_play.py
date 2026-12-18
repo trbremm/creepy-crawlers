@@ -23,6 +23,15 @@ SUSTAINED={**{key.replace("release-", "sustained-"): seed for key,seed in RELEAS
            "sustained-test":11}
 
 
+TREND={"trend-weak":11, "trend-healthy":29, "trend-earlier":11, "trend-reserved":29}
+
+
+SWITCH={**{k.replace("trend-", "switch-"):v for k,v in TREND.items()}, "switch-test":29}
+
+
+PRICE={"price-weak":11, "price-healthy":29, "price-reserved":29, "price-final":11}
+
+
 def play(lesson,seed,cue,edits):
     path=LAB/f"{seed}-{lesson}.json"
     if lesson in RECOVERED:
@@ -34,6 +43,15 @@ def play(lesson,seed,cue,edits):
     if lesson in CONTEXT:
         seed=CONTEXT[lesson]
         path=LAB.parent/"seebug-learned/context"/(lesson.split("-")[1]+".json")
+    if lesson in TREND:
+        seed=TREND[lesson]
+        path=LAB.parent/"seebug-trend"/(lesson.split("-")[1]+".json")
+    if lesson in SWITCH:
+        seed=SWITCH[lesson]
+        path=LAB.parent/"seebug-trend/transitions"/(lesson.split("-")[1]+".json")
+    if lesson in PRICE:
+        seed=PRICE[lesson]
+        path=LAB.parent/"seebug-trend/price"/(lesson.split("-")[1]+".json")
     if lesson in SUSTAINED:
         seed=SUSTAINED[lesson]
         path=LAB.parent/"seebug-learned/context/sustained.json"
@@ -63,7 +81,7 @@ def play(lesson,seed,cue,edits):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--lesson",choices=("ordinary","reverse","shuffled","budget","temporary",*RECOVERED,*LEARNED,*CONTEXT,*RELEASE,*SUSTAINED),default="ordinary")
+    p.add_argument("--lesson",choices=("ordinary","reverse","shuffled","budget","temporary",*RECOVERED,*LEARNED,*CONTEXT,*RELEASE,*SUSTAINED,*TREND,*SWITCH,*PRICE),default="ordinary")
     p.add_argument("--seed",type=int,choices=(11,29,47),default=11)
     p.add_argument("--cue",choices=("K","M"),default="K")
     p.add_argument("--edits",choices=("E0","W0","E1","W1"),nargs="+")

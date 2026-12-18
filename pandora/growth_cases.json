@@ -169,5 +169,14 @@
     "test": "test_transfer_law",
     "control": "test_reverse_law",
     "limit": "Four local outcomes and two possible interventions are supplied. The paired school costs extra practice."
+  },
+  {
+    "goal": "Recognize improving and deteriorating memory in Seebug",
+    "tried": "Pool the recent confident misses",
+    "scaffold": "Hold strength and total evidence in bins, supply two local time windows",
+    "replacement": "Use seebug_trend. Pool or reverse signed bins with retrofit.direction_control. Test on a changing convention.",
+    "test": "test_trend_order",
+    "control": "test_trend_missing",
+    "limit": "Scores are observed misses. Inspect unseen bins and count repeated switching."
   }
 ]

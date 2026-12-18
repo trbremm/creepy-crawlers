@@ -36,6 +36,19 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_trend_order(self):
+        from .retrofit import direction_control
+        law = dict(gain=[-2, 0, 3, 5, 1, -3], samples=[1, 0, 2, 1, 1, 1])
+        self.assertEqual(direction_control(law, "pooled"), dict(gain=[1,3], samples=[3,3]))
+        other = direction_control(law, "reverse")
+        self.assertEqual(other["gain"], [3,0,-2,-3,1,5])
+        self.assertEqual(direction_control(other, "reverse"), law)
+
+    def test_trend_missing(self):
+        from .retrofit import direction_control
+        with self.assertRaises(ValueError):
+            direction_control(dict(gain=[-2, 0], samples=[1, 1]), "pooled")
+
     def test_transfer_law(self):
         from .retrofit import transfer_law
         law = dict(gain=[4, 2, 0, -5, -7], samples=[1]*5, recent=[[0]], active=[True])

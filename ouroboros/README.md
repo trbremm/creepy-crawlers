@@ -1,5 +1,7 @@
 # Ouroboros • the first circle
 
+[Which way is recall changing?](../ouroboros/seebug-trend/README.md) Reverse Seebug's reading of recent mistakes.
+
 [Can a bug learn when to weaken a memory?](../ouroboros/seebug-learned/README.md) Try paired rehearsal and transfer.
 
 [When Seebug lets go](seebug-recovery/README.md) compares feedback with a fixed schedule.

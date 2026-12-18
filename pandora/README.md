@@ -1,5 +1,7 @@
 # Pandora
 
+[Which way is recall changing?](../ouroboros/seebug-trend/README.md) Reverse Seebug's reading of recent mistakes.
+
 [Can a bug learn when to weaken a memory?](../ouroboros/seebug-learned/README.md) Try paired rehearsal and transfer.
 
 [Council retrofits](../council/README.md) pair theory with integration. Run `python -B -S -m pandora retrofit` to see the pairs.
