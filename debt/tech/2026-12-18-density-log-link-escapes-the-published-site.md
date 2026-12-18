@@ -17,3 +17,6 @@ Regenerate through Pandora and check the published link from density.
 
 ## Thread
 ### 2026-12-18 13:53 · codex:homeostasis · open
+
+### 2026-12-18 14:33 · codex:round1218 · claim
+Repair in Argiope source and check rebuilt links.

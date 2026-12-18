@@ -20,6 +20,22 @@ class Rest(unittest.TestCase):
     def due(self, when=NOW, free=60, ac=True, **kw):
         return h.regulate(self.body,self.state,when,free*h.GIB,ac,**kw)["due"]
 
+    def test_contact_comparisons_in_isolation(self):
+        # Restrict the intervention to these two comparisons. Future alternate
+        # paths in the full library should stay free to reconnect the studies.
+        edges = {"contact-history", "quiet-twin"}
+        groups = [g for g in self.body["groups"] if g["id"] in edges]
+        root = "site-ouroboros"
+        ids = {root, "seam-school", "return-seams", "pandora-convergence",
+               "seam-meaning", "seam-reread"}
+        from .relations import pulse
+        fragment = dict(self.body, groups=groups)
+        self.assertEqual(pulse(fragment, root), ids)
+        self.assertEqual(pulse(fragment, root, "contact-history"), {root})
+        self.assertEqual(ids - pulse(fragment, root, "quiet-twin"),
+                         {"seam-meaning", "seam-reread"})
+        self.assertEqual(pulse(fragment, "seam-reread"), ids)
+
     def test_calendar(self):
         self.assertIn("dream",self.due())
         self.assertNotIn("dream",self.due(first_night="2026-12-20"))

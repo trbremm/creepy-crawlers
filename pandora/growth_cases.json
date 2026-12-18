@@ -151,5 +151,32 @@
     "test": "test_repeated_history",
     "control": "test_probe_reversal",
     "limit": "Three fixed output triples. The two probe settings and practice comparisons are supplied."
+  },
+  {
+    "goal": "Reuse a shipped experiment in unfamiliar hive work",
+    "tried": "Search three hand maintained cases",
+    "scaffold": "Copy experiment controls between worktrees by hand",
+    "replacement": "Index public shipping receipts and recall reviewed task transfers",
+    "test": "test_share",
+    "control": "test_transfer_control",
+    "limit": "A matching task and a reported outcome still require independent replay"
+  },
+  {
+    "goal": "Notice repeated gaps during everyday work",
+    "tried": "Count completed commands",
+    "scaffold": "Remember earlier unsuccessful lookups by hand",
+    "replacement": "Track normalized misses and preserve them when a candidate appears",
+    "test": "test_repeat_gap",
+    "control": "test_privacy",
+    "limit": "A repeated lookup indicates a search gap only"
+  },
+  {
+    "goal": "Notice when only a transfer cue qualified a research result",
+    "tried": "Select the first reviewed method",
+    "scaffold": "Compare public and taught wording by hand",
+    "replacement": "Mark transfer-only hits and request a measurement check",
+    "test": "test_transfer_warning",
+    "control": "test_transfer_control",
+    "limit": "Cannot detect negation or establish that a method applies"
   }
 ]

@@ -236,4 +236,8 @@ def command(opts):
     tool = [sys.executable, "-X", "utf8", "docs/tools/site.py"]
     if opts.mode == "build":
         subprocess.run([*tool, "build"], cwd=ROOT, check=True)
-    return subprocess.call([*tool, "check"], cwd=ROOT)
+    status = subprocess.call([*tool, "check"], cwd=ROOT)
+    if opts.mode == "build":
+        from .exchange import after_build
+        after_build(status)
+    return status

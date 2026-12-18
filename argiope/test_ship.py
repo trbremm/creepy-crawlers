@@ -10,6 +10,16 @@ from pandora.ship import deliver, seed, ship, write_pages
 
 
 class Site(unittest.TestCase):
+    def test_share_only_after_build(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from pandora.ship import command
+        for mode, status in (("check", 0), ("build", 1), ("build", 0)):
+            with patch("subprocess.run"), patch("subprocess.call", return_value=status), \
+                    patch("pandora.exchange.sync") as sync:
+                self.assertEqual(command(SimpleNamespace(mode=mode, source=None, title=None)), status)
+                self.assertEqual(sync.call_count, int(mode == "build" and status == 0))
+
     def test_embedded_data(self):
         from argiope.site import express
         key = "site-volume-colonies"

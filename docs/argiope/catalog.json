@@ -83,7 +83,7 @@
       ],
       "sha256": {
         "log/2026-12-17/2002-ship-the-whole-site-through-argiope-without.md": "19a2d1e1163e22be10a0f24369ec9c9b8afb006073ca933ad032ec4911b66ef6",
-        "argiope/test_ship.py": "762b3e31c5564b41aaac3c6d32db23225118035ad8c6093a4575fcf5f37c1125",
+        "argiope/test_ship.py": "373cbf7805c6f136a4a3f2109dd6618433995aca9319cb5b757524c767077598",
         "argiope/browser_check.py": "44937d150c4b6bab5c12c4630caf7544d41514fce4645ccf5c9d5aaf81098ee1",
         "argiope/site.py": "b16e4bd7731ec297d152d85270007878dd1549d8470433bf9f965d4cfaf9b381"
       },
@@ -807,7 +807,7 @@
       ],
       "sha256": {
         "log/2026-12-17/2250-pandora-storage-maintenance.md": "b8ebf5a250a764f2aa2b07e3b1763deee0266f2e61d3f4d0cecb98ff2bdd686b",
-        "pandora/maintenance.py": "a4d2d8e3de5dc7eb0c508932e4acac514a07e67a97cc5c5470a358636ec53238",
+        "pandora/maintenance.py": "983d46f905ed87679248e61c4dd8f3b74de3eeab5738dec455ee6afdfec92ddc",
         "pandora/test_maintenance.py": "2ffb09a766cce147badbef73ae2f670f6e8b8368af202b302d6ae730f8f77dd6",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
@@ -2281,7 +2281,9 @@
           "pandora-cognition",
           "pandora-counterexamples",
           "site-librarian",
-          "site-recursive-hive"
+          "site-recursive-hive",
+          "2026-12-18-1207-hive-work-teaches-pandora-through-shared",
+          "2026-12-18-1219-does-hive-teaching-reduce-pandora-research"
         ],
         "parts": [
           "Local catalog",
@@ -2316,14 +2318,24 @@
           ],
           "question": "Which correction changes the next answer?",
           "check": "Undo a single correction and repeat the original question before testing another one."
+        },
+        {
+          "id": "reviewed-recall",
+          "members": [
+            "2026-12-18-0846-pandora-remembers-local-obstacles-and-replays",
+            "2026-12-18-1207-hive-work-teaches-pandora-through-shared",
+            "2026-12-18-1219-does-hive-teaching-reduce-pandora-research"
+          ],
+          "question": "When does a familiar phrase lead to the wrong study?",
+          "check": "Remove the reviewed example and try a question that asks you to ignore the familiar cue."
         }
       ],
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
-        "pandora/growth.py": "b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600",
-        "pandora/test_growth.py": "509315a26b94ced9864eb2d6ec7cd398fcddb36a06528285add19c29453987b9",
-        "pandora/growth_cases.json": "9a525cd3691f14dc8b5c2cde582782a13743fd1c11ff7942ce5da74f30ed7a39",
-        "pandora/GROWTH.md": "57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f",
+        "pandora/growth.py": "39f08790e1e02337932d7cdaa1f19e3389b9bdf4ea423f80d89e9a60549cd7cc",
+        "pandora/test_growth.py": "db34b2005863652564e42f800d6b49fa774b0866ad829eb43d0830b4d3d78e8a",
+        "pandora/growth_cases.json": "00f21197356ebd65e532b525e3f516ac04fe2e2a3660a52ae522b1b9303707ce",
+        "pandora/GROWTH.md": "944e6bb35646bbb6aa565df1008fdeab621474b61809319322413b6b2dad2ca9",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
@@ -2370,6 +2382,250 @@
         "reader": "unmapped"
       },
       "delivery": "order"
+    },
+    {
+      "genome": {
+        "title": "Can the hive teach Pandora during everyday work?",
+        "question": "Can a later task recover an earlier experiment using different words?",
+        "mechanism": "Pandora shares public experiment records locally after a successful build. A reviewed use on another task links its words to one exact revision.",
+        "try": "Try the synthetic example with just one of the two new words. Does the link survive?",
+        "observe": "A second checkout found the missing study after indexing. A fresh process recovered it from two new words after an assisted review.",
+        "prediction": "A reviewed link should survive a restart and stay attached to the same evidence.",
+        "control": "A single new word missed. Changing the control kept the new revision separate. A conflicting review called for another test.",
+        "procedure": "Run python -B -S -m pandora growth check with a disposable practice database.",
+        "limits": "Retrieval can surface a misleading result. Outcomes are reported by workers. We have yet to measure whether a fresh investigator solves more tasks independently.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-18-1207-hive-work-teaches-pandora-through-shared",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "66206fe5999645f04b9ddbfa2fd49ceecb49b155",
+        "sources": [
+          "log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md",
+          "pandora/exchange.py",
+          "pandora/test_growth.py",
+          "pandora/GROWTH.md"
+        ],
+        "related": [
+          "2026-12-18-0846-pandora-remembers-local-obstacles-and-replays",
+          "2026-12-18-1219-does-hive-teaching-reduce-pandora-research"
+        ],
+        "parts": [
+          "Hive",
+          "Local practice",
+          "Argiope receipts"
+        ],
+        "claims": [
+          [
+            "Two misses",
+            "The next candidate kept the history",
+            "Search evidence only"
+          ],
+          [
+            "Review a new task",
+            "Two words recovered the control",
+            "Synthetic feedback"
+          ]
+        ],
+        "graphics": {
+          "subject": "book",
+          "relation": "connect",
+          "partner": "web",
+          "alt": "A book connects to a web."
+        }
+      },
+      "play": "argiope/play.2026-12-18-1207-hive-work-teaches-pandora-through-shared.html",
+      "lab": "argiope/2026-12-18-1207-hive-work-teaches-pandora-through-shared.html",
+      "comparisons": [
+        {
+          "id": "reviewed-recall",
+          "members": [
+            "2026-12-18-0846-pandora-remembers-local-obstacles-and-replays",
+            "2026-12-18-1207-hive-work-teaches-pandora-through-shared",
+            "2026-12-18-1219-does-hive-teaching-reduce-pandora-research"
+          ],
+          "question": "When does a familiar phrase lead to the wrong study?",
+          "check": "Remove the reviewed example and try a question that asks you to ignore the familiar cue."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md": "45651031cafb2d81fb302a4d14a32a058673a5f67c79392d3beed76fadb75635",
+        "pandora/exchange.py": "a487e03863ecb5a40d6a2635c351a47bc0bb7fdd42626469d6c084eeb8bba06f",
+        "pandora/test_growth.py": "db34b2005863652564e42f800d6b49fa774b0866ad829eb43d0830b4d3d78e8a",
+        "pandora/GROWTH.md": "944e6bb35646bbb6aa565df1008fdeab621474b61809319322413b6b2dad2ca9",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-18-1207-hive-work-teaches-pandora-through-shared.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "web",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "11e44506c6d6ba39fa627da3ce1f4ee3f4dd0f48fd0fa24a0a0c4382200466f4"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Hive",
+          "Local practice",
+          "Argiope receipts"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "title": "Did teaching Pandora save work?",
+        "question": "Can three reviewed examples reduce how many unfamiliar questions need help?",
+        "mechanism": "A fixed bench offers three measurements. Pandora points to a study and the bench runs its measurement on three new tables. Every count must agree with a separate check.",
+        "try": "Compare questions 7 and 13. Both mention channel symmetry. Which one asks the investigator to ignore it?",
+        "observe": "Teaching lifted exact answers from seven to nine out of eighteen. Five answers were wrong. Before teaching the bench left eleven blank and gave no wrong answers.",
+        "prediction": "Shared words should help choose a measurement. Misleading words could pull the bench toward the wrong study.",
+        "control": "A simple word lookup matched the taught results exactly. Rotating the links left only three correct answers.",
+        "procedure": "With NumPy and the base revision available locally, run python -B -m unittest pandora.test_research_trial.",
+        "limits": "Codex supplied the trial, training cues and corrections. Nine questions needed help after teaching and eleven before. Charging one correction per teaching example makes the first batch cost twelve instead of eleven. Actual time and token savings remain unknown.",
+        "status": "lead",
+        "version": 1,
+        "id": "2026-12-18-1219-does-hive-teaching-reduce-pandora-research",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "2679bfcc707867fcb7bc4e87248ccc47144074ab",
+        "sources": [
+          "log/2026-12-18/1219-does-hive-teaching-reduce-pandora-research.md",
+          "pandora/research_tasks.py",
+          "pandora/research_trial.py",
+          "pandora/research_grade.py",
+          "pandora/research_rescue.py",
+          "pandora/trial_answers.json",
+          "pandora/trial_results.json",
+          "pandora/test_research_trial.py"
+        ],
+        "related": [
+          "2026-12-18-0846-pandora-remembers-local-obstacles-and-replays",
+          "2026-12-18-1207-hive-work-teaches-pandora-through-shared"
+        ],
+        "parts": [
+          "Public experiment catalog",
+          "Reviewed wording",
+          "Exact count checks"
+        ],
+        "claims": [
+          [
+            "18 prompts",
+            "Five gains and three lost passes",
+            "One shared set of synthetic worlds"
+          ],
+          [
+            "After help",
+            "All four conditions reached eighteen",
+            "Interventions were shared across conditions"
+          ]
+        ],
+        "graphics": {
+          "subject": "book",
+          "relation": "compare",
+          "partner": "book",
+          "alt": "Two books side by side."
+        }
+      },
+      "play": "argiope/play.2026-12-18-1219-does-hive-teaching-reduce-pandora-research.html",
+      "lab": "argiope/2026-12-18-1219-does-hive-teaching-reduce-pandora-research.html",
+      "comparisons": [
+        {
+          "id": "reviewed-recall",
+          "members": [
+            "2026-12-18-0846-pandora-remembers-local-obstacles-and-replays",
+            "2026-12-18-1207-hive-work-teaches-pandora-through-shared",
+            "2026-12-18-1219-does-hive-teaching-reduce-pandora-research"
+          ],
+          "question": "When does a familiar phrase lead to the wrong study?",
+          "check": "Remove the reviewed example and try a question that asks you to ignore the familiar cue."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1219-does-hive-teaching-reduce-pandora-research.md": "4a56cdec6d3143df74fd8a3d961fbc17968986ce79f1e00ef766ac0f252b4d6e",
+        "pandora/research_tasks.py": "c64195e3e4df14f85adc422ac340010509d8769bec96016bff924e05919171e5",
+        "pandora/research_trial.py": "a2ad374100893f8459be39262cd55dd6836a3b480dfcf5fa62e761ae5da34239",
+        "pandora/research_grade.py": "74524592ad00117176f205d7ccfbfd11e2429f078c458fd272777df3edfec5ff",
+        "pandora/research_rescue.py": "0fc60dff2a785ae42eb735475b8a53d96ec8b574b827320b36f1394b1af31d59",
+        "pandora/trial_answers.json": "40d89762ca8a63d6e234889a24f83f465f66bbf2618cacf2fc394ff2a88e667b",
+        "pandora/trial_results.json": "2392c5522643e05100d186b0c69308b768ada7d82acb47dade0e3facefbff095",
+        "pandora/test_research_trial.py": "d89e250719de3783d455fd7cd3b076eef27d691c3cf7c70db45eaf75bf576bbb",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/2026-12-18-1219-does-hive-teaching-reduce-pandora-research.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "book",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "book",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "291bebed75938caec44f2edba0dd717eeb1dd35d33a128394dc1c8478666f30b"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Public experiment catalog",
+          "Reviewed wording",
+          "Exact count checks"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
     },
     {
       "genome": {
@@ -2609,7 +2865,7 @@
         "pandora/lesson_address.py": "a9785c945ae00c63f5532a5fc2fec3e770e2fb965b3c9066290a118e2d0990c4",
         "genesis/lesson-address.json": "343eb4ca3e588910ecc89d7253bec4ef0f48bbe5618f052374ebf56d10353757",
         "mendel/genesis.py": "20515b1b444c4afd5ab1cb572eb1c2f82ca201eb6f5e44800bc4c0f01239db2e",
-        "volumes/voice.mjs": "5a71283f5d1ba036a96922ea4ad8d71213194889790d492d28557bcfcb476138",
+        "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
@@ -2810,7 +3066,7 @@
       ],
       "sha256": {
         "argiope/browser_check.py": "44937d150c4b6bab5c12c4630caf7544d41514fce4645ccf5c9d5aaf81098ee1",
-        "argiope/test_ship.py": "762b3e31c5564b41aaac3c6d32db23225118035ad8c6093a4575fcf5f37c1125",
+        "argiope/test_ship.py": "373cbf7805c6f136a4a3f2109dd6618433995aca9319cb5b757524c767077598",
         "log/2026-12-17/1936-argiope-grows-experiments-from-pandora.md": "9dc88d50d128e43735d264177fc0a5ecfb04d2f47dbd49e9c104f92b495bd674"
       },
       "illustration": {
@@ -3016,6 +3272,162 @@
         "reader": "unmapped"
       },
       "delivery": "recall"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "pandora-convergence",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "A fourth edit for Pandora",
+        "question": "Can one pupil remember four edits without forgetting shorter sequences?",
+        "mechanism": "A wave carries each observation across 81 sites. Pandora can briefly disconnect a whole plane or let strain recruit extra springs. The reader learns which connections are worth keeping.",
+        "prediction": "Spreading the signal should help a pupil trained at two lengths. Replacing some short lessons with longer examples may cost earlier skills.",
+        "control": "Freeze temporary contacts during recall, remove their sensitivity to requests or use a fixed switch. Compare the same held histories and feedback count before and after longer lessons.",
+        "procedure": "Try python -B -m pandora seam --reader long-switch --edits E1 W1 E0 W0 --returns 4. Repeat with long-strain.",
+        "limits": "Two binary objects and a supplied observer. Three new founders share the same finite history space. The longer curriculum costs more links. Unfamiliar delays can break recall.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "seam-school",
+          "return-seams",
+          "site-ouroboros",
+          "seam-meaning",
+          "seam-reread"
+        ],
+        "sources": [
+          "log/2026-12-18/1247-pandora-convergence.md",
+          "mendel/return_seams.py",
+          "volumes/return_seams.mjs",
+          "pandora/convergence_trial.py",
+          "pandora/convergence_length.py",
+          "ouroboros/convergence/README.md",
+          "ouroboros/convergence/long/101-switch-report.json",
+          "ouroboros/convergence/long/101-quiet-report.json",
+          "ouroboros/convergence/long/103-switch-report.json",
+          "ouroboros/convergence/long/103-quiet-report.json",
+          "ouroboros/convergence/long/107-switch-report.json",
+          "ouroboros/convergence/long/107-quiet-report.json"
+        ],
+        "source_revision": "875938640e91120ae00455156aaf9756387ae19c",
+        "claims": [
+          [
+            "Four edits with the fixed switch",
+            "218 to 5,471 of 5,784",
+            "Same 960 feedback replies on three new founders"
+          ],
+          [
+            "Two and three edits after longer practice",
+            "864 of 864",
+            "Fixed switch"
+          ],
+          [
+            "Four edits with strain",
+            "36 to 1,999 of 5,784",
+            "Some shorter histories lost"
+          ]
+        ],
+        "observe": "Changing the lessons can stretch memory without adding feedback. The fixed switch reached farther than the temporary links.",
+        "try": "Reverse the order of the first two edits. Do the earlier replies still match? Try waiting two ticks.",
+        "graphics": {
+          "subject": "waves",
+          "relation": "compare",
+          "partner": "cells",
+          "alt": "Waves beside a group of cells."
+        }
+      },
+      "play": "argiope/play.pandora-convergence.html",
+      "lab": "argiope/pandora-convergence.html",
+      "comparisons": [
+        {
+          "id": "contact-history",
+          "members": [
+            "site-ouroboros",
+            "return-seams",
+            "seam-school",
+            "pandora-convergence"
+          ],
+          "question": "Can the last picture tell us which eye changed?",
+          "check": "Match the final picture and the clock. Swap the contacts and ask which edit each pupil remembers."
+        },
+        {
+          "id": "quiet-twin",
+          "members": [
+            "seam-school",
+            "pandora-convergence",
+            "seam-meaning",
+            "seam-reread"
+          ],
+          "question": "Does reading an edit change what happens next?",
+          "check": "Let one twin rest while the other answers three times. Apply the same edit and compare their contacts."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1247-pandora-convergence.md": "15b8c457ec90cb8cd64d671659a19456164bf93c64394730535fcc36de84081d",
+        "mendel/return_seams.py": "3829a1f39f63a342679634fa5ff031fbe34491c003e1fd7ff2f69d3e1d6aae33",
+        "volumes/return_seams.mjs": "5a1121289596332872f7eb0c6935249a754e9baaf526d865d4efa153a3a1351e",
+        "pandora/convergence_trial.py": "0f30b4c7872a40ecc31a6046774d3f63aa7bb7042e4e75e0a27ee5e754917098",
+        "pandora/convergence_length.py": "1ac99d342713078084764f5481c8dbcb17c3023e54a6f19c001460abac0f74f5",
+        "ouroboros/convergence/README.md": "d6fd962927725f1def1b4062254a22ec16e240e2f2275af2ebec9fc23ba69952",
+        "ouroboros/convergence/long/101-switch-report.json": "1682d522e2b1870e21def4a1ef83fdbb6e494346a19377e2dc49c621e384beda",
+        "ouroboros/convergence/long/101-quiet-report.json": "a594be103a039c44cae1cae26fcd0309d43e4f5d9bd9863d0a123afb48563b0b",
+        "ouroboros/convergence/long/103-switch-report.json": "7864319e0abb4ca43adede8a544981a070f47d55dcfe6b2f3d92773727b423b9",
+        "ouroboros/convergence/long/103-quiet-report.json": "1cf5d61022d92f675fee98babc364551f16019b100daac8c4d719856de4c7ba1",
+        "ouroboros/convergence/long/107-switch-report.json": "29c05604453b97935d72094377596ff2ea22860087d2211e130d4bfd00e14980",
+        "ouroboros/convergence/long/107-quiet-report.json": "8b63a21cb9ef7be58ba7f91d11c3c4061b71068ac1f5c6c62cb6b3f198e49939",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/pandora-convergence.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "e0ccf4ac1eb669f4b07090e9cff2ca0367e4d983e23de72330b78d8482bd99a8"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
     },
     {
       "genome": {
@@ -3412,7 +3824,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "8becda28d2c7d00341f2fe1ceb5add2ba59d6b76769622cd3658bba5f516e655",
+        "argiope/research-body.json": "301f7931787c5cd2678373506a3d8c10daa2e3e3b33eae77ff86b8a5732b7db0",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -3458,6 +3870,563 @@
         ],
         "reader": "unmapped"
       }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "return-seams",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Which eye did you edit?",
+        "question": "Can a brain undo every change and still forget which eye you touched?",
+        "mechanism": "A learned circuit tracks two eyes. A supplied memory stores which earlier state led here. A second version also keeps the identity of the edited eye.",
+        "prediction": "Remembering the old state will restore the picture but lose the identity of an edit that changed nothing.",
+        "control": "Swap the changed side, reverse the return order or keep only displaced values. Ask about each past state and each edit separately.",
+        "procedure": "Run node ouroboros/return-seams.mjs and compare the six depths with ouroboros/return-seams.json.",
+        "limits": "Two binary eyes, known depth and supplied return memory. No spontaneous growth or language understanding tested.",
+        "parts": [
+          "Ouroboros",
+          "Recursive hive",
+          "Memory"
+        ],
+        "related": [
+          "site-ouroboros",
+          "seam-school",
+          "pandora-convergence"
+        ],
+        "sources": [
+          "log/2026-12-18/1205-return-seams.md",
+          "ouroboros/context.mjs",
+          "ouroboros/return-seams.mjs",
+          "ouroboros/return-seams.json"
+        ],
+        "source_revision": "c51506836c7c0e8d9432d236a2a6c8a0afa10d31",
+        "claims": [
+          [
+            "All prior states restored",
+            "16,384 of 16,384",
+            "Six temporary writes"
+          ],
+          [
+            "All edit targets identified",
+            "At most 2,916 of 16,384",
+            "Even with all the states available"
+          ],
+          [
+            "All edit targets identified",
+            "16,384 of 16,384",
+            "Keep the target with the prior state"
+          ]
+        ],
+        "observe": "Restoring the picture can leave the question of which eye was touched unanswered.",
+        "try": "Start with both eyes at zero. Set one to zero again. Can you tell from the picture which one you touched?",
+        "graphics": {
+          "subject": "cell",
+          "relation": "connect",
+          "partner": "cell",
+          "alt": "Two cells share a link."
+        }
+      },
+      "play": "argiope/play.return-seams.html",
+      "lab": "argiope/return-seams.html",
+      "comparisons": [
+        {
+          "id": "contact-history",
+          "members": [
+            "site-ouroboros",
+            "return-seams",
+            "seam-school",
+            "pandora-convergence"
+          ],
+          "question": "Can the last picture tell us which eye changed?",
+          "check": "Match the final picture and the clock. Swap the contacts and ask which edit each pupil remembers."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1205-return-seams.md": "5425def57e730c6e2eb852c5a9c0ebca83079f53f9784eb7da849651ca2f5137",
+        "ouroboros/context.mjs": "1ed38a9c6369ab34daba4345b0944278a31f4afda8f5fc0040c06159dd421cfd",
+        "ouroboros/return-seams.mjs": "1d8325dde894669e3ba870cf9b53c11248e94842841abc1b524f3750609ef377",
+        "ouroboros/return-seams.json": "29886323be7075ba8d4559e4321ad5a4354ebdd94e6ccc84664b22d80c30f0d6",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/return-seams.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "cell",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "a0b96dc7c3fec5e91d37143da4ecb028cb5b3f55c7e77483a7573fdfe726305a"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Recursive hive",
+          "Memory"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seam-meaning",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "A memory without a clock",
+        "question": "Can a contact remember which eye was touched after the wave is gone?",
+        "mechanism": "Opposing springs share a fixed strength. A touch shifts the balance. A reading sends a wave through the springs and weakens the trace.",
+        "prediction": "After two different touches with identical visible results, moving the contacts should move the older answer.",
+        "control": "Swap only the contacts sensing the eye chosen, then only those sensing the visible facts. Keep the final touch and the pauses fixed.",
+        "procedure": "Erase every wave. Ask for the two edits in reverse order. Repeat after long pauses and try an extra edit.",
+        "limits": "Two binary eyes. We supplied the sensory groups, retention rates and hold during silence. Only the motor links learned. Six pupils shared the same small set of possible histories.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "pandora-convergence",
+          "seam-school",
+          "return-seams",
+          "seam-reread"
+        ],
+        "sources": [
+          "log/2026-12-18/1354-seam-meaning.md",
+          "mendel/return_seams.py",
+          "volumes/return_seams.mjs",
+          "pandora/contact_lab.py",
+          "pandora/contact_lab.mjs",
+          "ouroboros/contact-memory/README.md",
+          "ouroboros/contact-memory/boundary.json",
+          "pandora/contact_report.py"
+        ],
+        "source_revision": "56ecb90ee5f8e1c43a9169c05c177e4dde554f5d",
+        "claims": [
+          [
+            "The earlier touch followed the side contacts.",
+            "96 of 96 swaps changed it. Fact swaps changed it zero times.",
+            "Paired unchanged touches"
+          ],
+          [
+            "Long silence preserved both edits.",
+            "96 of 96 histories after waits of 127 and 257 steps.",
+            "Two edits"
+          ],
+          [
+            "An extra edit broke recall.",
+            "428 of 1536 complete histories.",
+            "Three edits"
+          ],
+          [
+            "The failures began with distinct traces.",
+            "256 of 256 different contact patterns before reading in every pupil.",
+            "Three edits"
+          ]
+        ],
+        "observe": "The newest answer stays the same when the earlier one changes.",
+        "try": "Follow the contact-memory instructions to swap side and fact contacts. Change the pauses and watch the last digit.",
+        "graphics": {
+          "subject": "cell",
+          "relation": "exchange",
+          "partner": "cells",
+          "alt": "A single cell exchanges signals with its neighbours."
+        }
+      },
+      "play": "argiope/play.seam-meaning.html",
+      "lab": "argiope/seam-meaning.html",
+      "comparisons": [
+        {
+          "id": "quiet-twin",
+          "members": [
+            "seam-school",
+            "pandora-convergence",
+            "seam-meaning",
+            "seam-reread"
+          ],
+          "question": "Does reading an edit change what happens next?",
+          "check": "Let one twin rest while the other answers three times. Apply the same edit and compare their contacts."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1354-seam-meaning.md": "fa21d3adcc0daea235616fc251cb7806fa025a4c8278c0dd0fe03038708e9d06",
+        "mendel/return_seams.py": "3829a1f39f63a342679634fa5ff031fbe34491c003e1fd7ff2f69d3e1d6aae33",
+        "volumes/return_seams.mjs": "5a1121289596332872f7eb0c6935249a754e9baaf526d865d4efa153a3a1351e",
+        "pandora/contact_lab.py": "2a9ab6a5020419deda4cde393e9e22b094d38fa0be2e38d0c12a5909a43c6bd6",
+        "pandora/contact_lab.mjs": "4e1b279c45b50607fdeb673e98df9e3c6cf489aa8bab9e0a1077f92644b2292d",
+        "ouroboros/contact-memory/README.md": "f0e238713d71477a53a1ad421b4ad662d7534b3390730e35c6e282088b7c6525",
+        "ouroboros/contact-memory/boundary.json": "4231472fb19f5a8d8f89d60fa6a42a9cabce74620e4fa0b07a510bee248407da",
+        "pandora/contact_report.py": "d76f65d03694f3befa1e9157548412592890608f415d42f681a38f232628533f",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seam-meaning.svg",
+        "plan": {
+          "relation": "exchange",
+          "pieces": [
+            {
+              "form": "cell",
+              "at": [
+                58,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                182,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "9d9d4890ce7cb90d4080ebc1a938a25944c86b3ac5655d00de90af0ff3e05a6e"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seam-reread",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Ask twice, then change something",
+        "question": "Can a pupil learn to read a memory without changing it?",
+        "mechanism": "One wave drives three learned answers. In practice the pupil tries two settings and keeps the one that makes the next answer more accurate.",
+        "prediction": "Protecting the contacts should leave a pupil able to remember a new edit just as well as a twin that rested.",
+        "control": "Ask one twin three times while the other waits. Give both the same edit. Reverse the feedback in practice and see which setting wins.",
+        "procedure": "Compare every contact before and after the edit. Read the history again after a pause and restart the volume.",
+        "limits": "Three edits of two binary eyes. We supplied two possible gate settings, a practice routine and three groups of outputs. All six pupils drew from the same 256 histories.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "seam-meaning",
+          "pandora-convergence",
+          "seam-school"
+        ],
+        "sources": [
+          "log/2026-12-18/1421-seam-reread.md",
+          "mendel/return_seams.py",
+          "volumes/return_seams.mjs",
+          "pandora/reread.py",
+          "pandora/reread.mjs",
+          "pandora/read_gate.py",
+          "ouroboros/reread/README.md",
+          "ouroboros/reread/gate.json",
+          "ouroboros/reread/report.json",
+          "ouroboros/reread-damage.json"
+        ],
+        "source_revision": "774c4e6ff5de0e5bba5dcabefa135b98f1a60b91",
+        "claims": [
+          [
+            "The learned gate kept all contacts intact.",
+            "384 of 384 held trials with correct repeated answers.",
+            "Six pupils"
+          ],
+          [
+            "Feedback changed the gate.",
+            "Six of six chose the other setting after reversed feedback.",
+            "24 practice histories per pupil"
+          ],
+          [
+            "Changing a trace need not erase a distinction.",
+            "All 256 histories stayed distinct after three older probes.",
+            "Earlier reader"
+          ]
+        ],
+        "observe": "Even a wrong answer can come from a distinct memory. Check the contacts as well as the reply.",
+        "try": "Follow the reread instructions to change the first touch, pause and ask again. Cut the motor connections and compare.",
+        "graphics": {
+          "subject": "waves",
+          "relation": "compare",
+          "partner": "waves",
+          "alt": "Two wave patterns side by side."
+        }
+      },
+      "play": "argiope/play.seam-reread.html",
+      "lab": "argiope/seam-reread.html",
+      "comparisons": [
+        {
+          "id": "quiet-twin",
+          "members": [
+            "seam-school",
+            "pandora-convergence",
+            "seam-meaning",
+            "seam-reread"
+          ],
+          "question": "Does reading an edit change what happens next?",
+          "check": "Let one twin rest while the other answers three times. Apply the same edit and compare their contacts."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1421-seam-reread.md": "657456ecf2acdc0f0461d6974820cd88aa0d193929adbfa0c08f87c4dacd64cf",
+        "mendel/return_seams.py": "3829a1f39f63a342679634fa5ff031fbe34491c003e1fd7ff2f69d3e1d6aae33",
+        "volumes/return_seams.mjs": "5a1121289596332872f7eb0c6935249a754e9baaf526d865d4efa153a3a1351e",
+        "pandora/reread.py": "f017e82ff4245445f04cb4634bba462d1c999eb2dbbad3811ee193b320b24f12",
+        "pandora/reread.mjs": "a4723a3fca9a8f838f3db2b254cf3f2dc86000e8ec4f330122143d66fc29f20a",
+        "pandora/read_gate.py": "8c021f5428966e77ec833eff09671568414ffb736225ca1c3edcdb37c739ba08",
+        "ouroboros/reread/README.md": "4b288f83cd0e029b4f588355e64565ba8f220f32ece733282d21cb4a837cd4ae",
+        "ouroboros/reread/gate.json": "890d1dc96f298d5e2894c4bcd605a847fc0503de152b0d370dce077f25934aba",
+        "ouroboros/reread/report.json": "07789aa988672b5ad2a859f8ea677fb2cc6feb6d84ff68e38fc2786249305442",
+        "ouroboros/reread-damage.json": "7f3cd244aad1d13e3b4545c0982d2da8dc2abc2dee4c78c267c6e77202ca0cc9",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seam-reread.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            },
+            {
+              "form": "waves",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "8837ba5f4c3b47414612577474db313dee106737bdf1cac7f79f295f7117ccb6"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seam-school",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Which links are worth keeping?",
+        "question": "Can a growing brain remember what was true and which eye someone touched?",
+        "mechanism": "A wave travels through a four-dimensional spring mesh. Each connection to the answering tissue costs something. After practice the pupil recruits or releases links according to their effect on prediction error.",
+        "prediction": "When a teacher gives contradictory answers about the eye, the pupil should release connections that used to predict it. Reliable answers should bring them back.",
+        "control": "Repeat the same examples with consistent feedback. Try an equally large rewired pupil, interrupt the links or compare a return request with silent waiting.",
+        "procedure": "Run python -B -m unittest pandora.test_seam_school and try python -B -m pandora seam --stream 0 4 7. Compare with 0 3 6.",
+        "limits": "Two binary eyes. Feedback and the growth rule are supplied. Only the links to the answer tissue grow. Unfamiliar delays and deeper sequences often fail.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "return-seams",
+          "site-ouroboros",
+          "pandora-convergence",
+          "seam-meaning",
+          "seam-reread"
+        ],
+        "sources": [
+          "log/2026-12-18/1220-seam-school.md",
+          "mendel/return_seams.py",
+          "volumes/return_seams.mjs",
+          "pandora/seam_school.py",
+          "pandora/seam_joint.py",
+          "ouroboros/seam-school/README.md",
+          "ouroboros/seam-school/timing.json",
+          "ouroboros/seam-school/joint/trial-11.json",
+          "ouroboros/seam-school/joint/trial-29.json",
+          "ouroboros/seam-school/joint/trial-47.json"
+        ],
+        "source_revision": "63eb155d03a8f81e734122d191fa151fb67de75f",
+        "claims": [
+          [
+            "Links to the edit answer",
+            "All released",
+            "Conflicting feedback at fixed price in three runs"
+          ],
+          [
+            "Two edits remembered after recovery",
+            "96 of 96",
+            "Three pupils and two practiced waits with a physical request signal"
+          ],
+          [
+            "Three edits remembered",
+            "5 of 768",
+            "Same pupils on a longer sequence"
+          ]
+        ],
+        "observe": "Changing the cost changes how many connections survive. A correct answer at a familiar time can also hide a timing shortcut.",
+        "try": "Reverse the order of the two edits. Compare the first answers. Try adding --wait 1 to the original pupil.",
+        "graphics": {
+          "subject": "cells",
+          "relation": "exchange",
+          "partner": "waves",
+          "alt": "A cluster of cells exchanges signals with waves."
+        }
+      },
+      "play": "argiope/play.seam-school.html",
+      "lab": "argiope/seam-school.html",
+      "comparisons": [
+        {
+          "id": "contact-history",
+          "members": [
+            "site-ouroboros",
+            "return-seams",
+            "seam-school",
+            "pandora-convergence"
+          ],
+          "question": "Can the last picture tell us which eye changed?",
+          "check": "Match the final picture and the clock. Swap the contacts and ask which edit each pupil remembers."
+        },
+        {
+          "id": "quiet-twin",
+          "members": [
+            "seam-school",
+            "pandora-convergence",
+            "seam-meaning",
+            "seam-reread"
+          ],
+          "question": "Does reading an edit change what happens next?",
+          "check": "Let one twin rest while the other answers three times. Apply the same edit and compare their contacts."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1220-seam-school.md": "f2fe85513273e1fd035912713ebcbc809fcbb847eac7a91bed39819bd1014c3d",
+        "mendel/return_seams.py": "3829a1f39f63a342679634fa5ff031fbe34491c003e1fd7ff2f69d3e1d6aae33",
+        "volumes/return_seams.mjs": "5a1121289596332872f7eb0c6935249a754e9baaf526d865d4efa153a3a1351e",
+        "pandora/seam_school.py": "c6050b94fae05c7cf817fef38c4f66e8ee55c398c4976633095e8f5835f800d8",
+        "pandora/seam_joint.py": "4d80e5a25ac8939e68f2c9e5e729a65742191ed10ca10d6834e846b945090951",
+        "ouroboros/seam-school/README.md": "b9e72ec404e1da102523d97db134f67cd2ac8e374d86d661e651ba7bf5ffdee0",
+        "ouroboros/seam-school/timing.json": "4de8652bd5d68dada45d4f61049fa70a03ada421e33a93ed74f8ff2f2652270e",
+        "ouroboros/seam-school/joint/trial-11.json": "214b9eb8200d410fa8a545368f92417d081e4926c92587cd5cbf2c51d045392c",
+        "ouroboros/seam-school/joint/trial-29.json": "aaf6902a617199b2a3b938327ab1a85e52b9c940e6ee237e7a9cc1955b268fdd",
+        "ouroboros/seam-school/joint/trial-47.json": "7de4d7ee618e15a8424e681c8158ecb158ed0704ee384e04de1c49b387729eda",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seam-school.svg",
+        "plan": {
+          "relation": "exchange",
+          "pieces": [
+            {
+              "form": "cells",
+              "at": [
+                58,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            },
+            {
+              "form": "waves",
+              "at": [
+                182,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "bd1492d0aadc48780ae59c503f22fbb36fe2b35782041938456219b5b696dd8f"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
     },
     {
       "genome": {
@@ -8231,7 +9200,7 @@
         },
         "title": "Can a creature learn to notice?",
         "question": "Can a creature learn to notice?",
-        "mechanism": "Grow a tiny observer. Let it follow two trails and discover when it needs to remember the difference.",
+        "mechanism": "Grow a tiny observer. Move a memory between pupils and ask again after another edit.",
         "parts": [
           "Memory",
           "Parts"
@@ -8265,7 +9234,10 @@
           "site-ouroboros-dial",
           "site-ouroboros-lab",
           "site-choosing",
-          "site-recursive-hive"
+          "site-recursive-hive",
+          "return-seams",
+          "seam-school",
+          "pandora-convergence"
         ]
       },
       "play": "ouroboros/index.html",
@@ -8305,14 +9277,25 @@
           ],
           "question": "When is a second question worth asking?",
           "check": "Compare asking again with stopping after one answer. Count how many distinct possibilities remain."
+        },
+        {
+          "id": "contact-history",
+          "members": [
+            "site-ouroboros",
+            "return-seams",
+            "seam-school",
+            "pandora-convergence"
+          ],
+          "question": "Can the last picture tell us which eye changed?",
+          "check": "Match the final picture and the clock. Swap the contacts and ask which edit each pupil remembers."
         }
       ],
       "sha256": {
-        "experiments/site/site-ouroboros.json": "fb679205b139dd7ed718d007f6d1dabe556608a5f14c573beb8ec2b98a35f928",
+        "experiments/site/site-ouroboros.json": "e6316e52f1d13c3b98d4cb19218b0f06f438b3a3a1a78b6abe41e7072e3cf90d",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "c9429708b863df7eaef6edbbfa4ace583868ea09ae871ced3c4007ee8a12b696",
+        "template": "908c0ec799813b002da3771e752e6d4b33baf42fbffdd9f7dd62310802d1f917",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -13233,7 +14216,7 @@
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "d4f77bc78b9dd72c0505c32f98741847374f0ad35b12e8e500ecf6de099aafd6",
+        "template": "401e9a8a232f8d0538638450c90cc7714fc2022550ebee17311b34be6fa031a5",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -21054,7 +22037,7 @@
           "level": "parts",
           "rank": "card",
           "title": "Can a creature learn to notice?",
-          "blurb": "Grow a tiny observer. Let it follow two trails and discover when it needs to remember the difference.",
+          "blurb": "Grow a tiny observer. Move a memory between pupils and ask again after another edit.",
           "card": "style/cards/ouroboros.svg",
           "lab": "argiope/site-ouroboros.html"
         }
@@ -21072,10 +22055,10 @@
         "ouroboros/view.js": "48ac1d78345762a073ccfae8c244334ff5375e74a9543195873439cd4e90c855",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "fb679205b139dd7ed718d007f6d1dabe556608a5f14c573beb8ec2b98a35f928",
-      "instrument_sha256": "c9429708b863df7eaef6edbbfa4ace583868ea09ae871ced3c4007ee8a12b696",
+      "genome_sha256": "e6316e52f1d13c3b98d4cb19218b0f06f438b3a3a1a78b6abe41e7072e3cf90d",
+      "instrument_sha256": "908c0ec799813b002da3771e752e6d4b33baf42fbffdd9f7dd62310802d1f917",
       "study": "site-ouroboros",
-      "output_sha256": "88dcbf84ddf5d5933e5a53f1ca8df0e519c5cf0347687c53c5686a8b51d34b30"
+      "output_sha256": "874856858893fecf8b2848327c8ca6b8f8f50904b69832e513bd1b33661b87ea"
     },
     {
       "id": "site-ouroboros-metabolism",
@@ -23198,9 +24181,9 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
       "genome_sha256": "17a7c7f723796f8da12bebaebc5accb4caedf823f1b4e232f48c6d2994766850",
-      "instrument_sha256": "d4f77bc78b9dd72c0505c32f98741847374f0ad35b12e8e500ecf6de099aafd6",
+      "instrument_sha256": "401e9a8a232f8d0538638450c90cc7714fc2022550ebee17311b34be6fa031a5",
       "study": "site-density",
-      "output_sha256": "12fde20b2ff5ecf38e55cec8d7eadd146dc8431ad752256f4c4e9befd0fd5982"
+      "output_sha256": "f0cdef04e9851aea5bc759f2318101e14fe0b5967500ce939f110a28b310c284"
     },
     {
       "id": "site-method",
@@ -23287,8 +24270,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "d6594bf0a5a5b93a7279f386ffbe26d9febac8bb0c5eaf859833c736063d1bbc",
-      "output_sha256": "d1956ded5e024d06dc33bd74df61e6622024013f9cba65a7645142a8b948e09d"
+      "instrument_sha256": "627cd64a3c4fa724c3725efbc958eceaa4034f6817f3401b93805451935546fd",
+      "output_sha256": "758df1228b7e765c04a574ded7136a50d4b639b72fe8e78af87a77f5a06319fc"
     },
     {
       "id": "site-choosing",
@@ -25084,7 +26067,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "5040b9486bec37538df5f9e6eff51aa16f56f33744b4bbc52b2a72fda6a8517b"
+      "output_sha256": "087a21367a53bda714bca3857a58dda14838643568d3d9e5bd74da011bd3a9c4"
     },
     {
       "id": "site-material-local-arms",

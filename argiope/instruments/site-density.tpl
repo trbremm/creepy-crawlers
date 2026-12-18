@@ -186,7 +186,7 @@ much farther for their food, which is not explained yet.</li>
 Across 6 clouds &times; 6 worlds the cloud sets the food (cloud means 0 to 12.2), the world hardly does. Without any jitter, just turning where the 8 points sit on the ring
 moves the food from 4 to 14 (at 1&times; every turn eats 11&ndash;12). Bad samples walk slower, turn less for the same steer, pull to one side, or lift their legs too little or too much.
 One good turn eats 14.0 / 14.9 on fresh worlds (bugs A / C), more than at 1&times;. So &frac12;&times; is not beyond this leg: below 1&times; it stops behaving like its field
-and starts behaving like its particular sample, and most samples are bad. <a href="../../log/2026-12-13/1038-why-the-field-leg-fails-at-half-density-inside.md">Log</a>.</li>
+and starts behaving like its particular sample, and most samples are bad. <a href="https://github.com/trbremm/creepy-crawlers/blob/550ecb5cb28acad7a628f1be423c45f1d7ea7c06/log/2026-12-13/1038-why-the-field-leg-fails-at-half-density-inside.md">Log</a>.</li>
 <li class="fail">The field <b>seek</b> loses in the body too (&frac12;&times; 10.4 / 8.8 / 5.9 against 9.8 / 10.1 / 8.9).</li>
 <li class="mix"><b>Swapped into the toy (lead):</b> the field relay (cord) and the field angle (twist), baked at 1&times; for the browser. On 10 held-out worlds the
 bugs eat the same at 1&times; (14.2 / 12.3 / 9.5 against 13.8 / 13.2 / 8.8), and with those modules at &frac12;&times;&ndash;3&times; they eat 12.5&ndash;15.4 / 12.3&ndash;13.0 / 9.3&ndash;9.6

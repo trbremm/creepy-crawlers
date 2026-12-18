@@ -92,6 +92,19 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-research-bridges">
+<h2>Did asking change the answer?</h2>
+<p><a href="../argiope/play.research-body.html">Send a pulse through the library</a> and cut the comparison about the last picture. Five studies go quiet. Repair the link and try the question about reading an edit. This time only two go quiet. <a href="../argiope/seam-reread.html">Meet the twins</a> who answered three times or waited in silence.</p>
+</article>
+
+<article class="day" id="d2026-12-18-research-help">
+<h2>18 December 2026 · The words that led Pandora astray</h2>
+<p>A question asked the investigator to ignore symmetry. A familiar phrase led straight to the symmetry test. <a href="../argiope/2026-12-18-1219-does-hive-teaching-reduce-pandora-research.html">Did teaching Pandora save work?</a></p>
+</article>
+<article class="day" id="d2026-12-18-hive-growth">
+<h2>18 December 2026 · A second way to find a study</h2>
+<p>A new task used different words for a familiar problem. After one reviewed example Pandora found the earlier control. <a href="../argiope/2026-12-18-1207-hive-work-teaches-pandora-through-shared.html">See what happened when one word was missing.</a></p>
+</article>
 <article class="day" id="d2026-12-18-artists">
 <h2>A drawing travels with its experiment</h2>
 <p>Count the red cells in <a href="../argiope/slow-link.html">the clock illustration</a>. Open the checkerboard, add a delay and watch when the spark comes home. DaVinci places the parts and Escher draws them from the study’s starting settings. The drawing stays at the start while you play.</p>
