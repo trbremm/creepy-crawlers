@@ -17,6 +17,12 @@ class Research(unittest.TestCase):
         for arm in report["summary"].values():
             self.assertEqual(arm["final_passes"], 18)
 
+    def test_changed_catalog_rejected_before_trials(self):
+        from unittest.mock import patch
+        with patch("pandora.research_trial.gzip.decompress", return_value=b"{}"):
+            with self.assertRaisesRegex(ValueError, "Unexpected trial catalog"):
+                run()
+
     def test_grade_rejects_bad_count_or_method(self):
         outputs = json.loads((HERE/"trial_answers.json").read_text())
         outputs["public"][0][1][-1] += 1

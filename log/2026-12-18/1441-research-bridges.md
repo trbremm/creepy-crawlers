@@ -53,3 +53,20 @@ authored records have distinct destinations under the new contract.
 Check the independent f9f8c683 scene pipeline against the card renderer
 before combining assets. 3a8f4205 needs a reproducible synthetic request
 fixture before importing the Genesis run. No verdict on those results.
+
+## Shallow replay and downstream controls
+
+CI at cefcdfe8 exposed three missed dependencies. The four-arm trial
+read a commit unavailable to a shallow clone. Bundle its original
+public catalog as gzip (0640d9f5, 80045 bytes compressed). Check the
+uncompressed digest and both dated logs before use. Reject a changed
+snapshot. All four arms reproduce the same answers and grades.
+
+Voice also enters Spark II and Lumen source fingerprints. Before
+changing the pins, run each module's study(GOAL, fresh_directory).
+Compare every generated JSON with frankenbolt-spark-ii/paired and
+frankenbolt-lumen respectively, excluding only request.source. All
+18 paired and 27 transfer rows, 112 lives, summaries, genomes and
+internal restart checks matched. Only then change the two source
+digests. Recheck with the tests and the normal verify entry points.
+A green test of just the touched modules would have missed these.

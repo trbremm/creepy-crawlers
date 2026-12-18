@@ -1,5 +1,7 @@
 """Offline research bench. Only three named functions may run on invented tables."""
 from collections import defaultdict
+import gzip
+import hashlib
 import json
 from pathlib import Path
 import os
@@ -12,7 +14,8 @@ from unittest.mock import patch
 from . import growth, exchange
 from .catalog import ROOT
 
-BASE = "0640d9f5fa975abff9952a13d2457af5b1485c61"
+# gzip -n snapshot of 0640d9f5fa975abff9952a13d2457af5b1485c61:docs/argiope/catalog.json
+CATALOG_SHA256 = "22655a18dc4841d89bebc79f01f6e42a3794cde461888dcb9e0db6adf2152247"
 LESSONS = {
     "swap": ("2026-12-17-2113-can-highlife-infer-which-sensors-can-trade",
              "channel symmetry under pairwise exchange"),
@@ -95,8 +98,10 @@ def worker(action, arm, folder):
 
 def run():
     result = {}
-    catalog = subprocess.check_output(["git", "--no-lazy-fetch", "show",
-                                       BASE+":docs/argiope/catalog.json"], cwd=ROOT)
+    catalog = gzip.decompress(Path(__file__).with_name("trial_catalog.json.gz").read_bytes())
+    if hashlib.sha256(catalog).hexdigest() != CATALOG_SHA256:
+        raise ValueError("Unexpected trial catalog")
+    studies = {row["genome"]["id"]: row for row in json.loads(catalog)["experiments"]}
     for arm in ARMS:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -104,11 +109,16 @@ def run():
             path.parent.mkdir(parents=True)
             path.write_bytes(catalog)
             for record, _ in LESSONS.values():
-                item = next(r for r in json.loads(catalog)["experiments"] if r["genome"]["id"] == record)
+                item = studies[record]
                 source = item["genome"]["sources"][0]
-                (root/source).parent.mkdir(parents=True, exist_ok=True)
-                (root/source).write_bytes(subprocess.check_output(
-                    ["git", "--no-lazy-fetch", "show", BASE+":"+source], cwd=ROOT))
+                # Exchange checks only dated log sources. Other records stay
+                # unchecked, exactly as they did in the historical checkout.
+                if source.startswith("log/"):
+                    raw = (ROOT/source).read_bytes().replace(b"\r\n", b"\n")
+                    if hashlib.sha256(raw).hexdigest() != item["sha256"][source]:
+                        raise ValueError("Trial source changed " + source)
+                    (root/source).parent.mkdir(parents=True, exist_ok=True)
+                    (root/source).write_bytes(raw)
             for action in (["teach", "test"] if arm in ("taught", "rotated") else ["test"]):
                 out = subprocess.check_output([sys.executable, "-B", "-m", "pandora.research_trial",
                                                action, arm, tmp], cwd=ROOT, timeout=60)

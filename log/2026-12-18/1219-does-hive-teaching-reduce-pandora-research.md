@@ -41,10 +41,12 @@ No Council-wide trend or general research autonomy follows.
 
 Frozen d964606d. First attempts saved at d14230e7 before writing rescues.
 Run python -B -m unittest pandora.test_research_trial with NumPy, Python
-3.12+ and base commit 0640d9f5 available locally. Run python -B -m
+3.12+ and the bundled snapshot from 0640d9f5. Run python -B -m
 pandora.research_rescue on one line to print the full score. No downloads.
-The local loader extracts the frozen public catalog and three first sources
-into a temporary checkout. It tests a fixed catalog even after publication.
+The original loader used Git history. For shallow checkouts the loader
+now verifies pandora/trial_catalog.json.gz against the original catalog
+digest and copies the two checked log sources into a temporary directory.
+The non-log source stays unchecked as before. No newer results enter.
 
 | Condition | Exact | Wrong | Abstained | Tasks needing GPT help | Exact after help |
 |---|---:|---:|---:|---:|---:|
