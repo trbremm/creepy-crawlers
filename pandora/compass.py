@@ -80,12 +80,12 @@ class Arena:
                     command=applied)
 
 
-def practice(board):
+def practice(board,body=None):
     """Unlabelled headings. Only speed response and elapsed ticks reach inquiry."""
     rng=random.Random(3109)
     histories=[]
     for seed in range(96):
-        arena=Arena(('yin','yang')[seed%2],seed)
+        arena=Arena(body or ('yin','yang')[seed%2],seed)
         rows=[]
         for tick in range(0,120,6):
             heading=rng.uniform(-math.pi,math.pi)

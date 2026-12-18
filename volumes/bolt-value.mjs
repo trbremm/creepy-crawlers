@@ -22,7 +22,7 @@ export function create(board,experience,saved,cut={}){
   const ears=board.ears&&motion(board.ears,board.leaf,saved?.ears,cut);
   const paint=board.ink&&ink(board.ink,cut,saved?.ink);
   const local=structuredClone(saved?.local??{last:null,quiet:0,onset:null,peak:0});
-  function step(sample){
+  function* cycle(sample){
     if(sample.reconnected){
       // The locator restarts at zero. Never reward a cross-link displacement.
       local.onset=null;
@@ -55,7 +55,9 @@ export function create(board,experience,saved,cut={}){
     }else if(query){
       const choice=organ.choose((feedback?.doubt??0)+(heard?.trace.doubt??0),paint?.feedback());
       if(paint)paint.listen(choice.drive);
-      action=choice.action;
+      // A paired body can present both proposals before committing either.
+      // The ordinary driver resumes immediately with the original choice.
+      action=(yield choice)??choice.action;
       if(action==='ask'&&g.last!==null&&t>g.last)action='wait';
       if(action==='ask'){
         organ.spend();
@@ -72,7 +74,11 @@ export function create(board,experience,saved,cut={}){
             ...(paint?{ink:paint.mark(ears.taps(board.ink.taps),impulse.save().v,ears.heading(),sample.light)}:{}),
             ...(feedback?{impulse:feedback}:{}),...(heard?{chorus:heard.trace}:{})}};
   }
-  return {step,save:()=>({local:structuredClone(local),organ:organ.save(),
+  function step(sample){
+    const turn=cycle(sample),first=turn.next();
+    return first.done?first.value:turn.next().value;
+  }
+  return {step,cycle,save:()=>({local:structuredClone(local),organ:organ.save(),
                           ...(impulse?{impulse:impulse.save()}:{}),...(ears?{ears:ears.save()}:{}),
                           ...(paint?{ink:paint.save()}:{} )})};
 }
