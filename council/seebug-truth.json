@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "goal": "Next frontier. Teach Seebug to distinguish familiarity from truth and recognize when something it remembers confidently and consistently is wrong.",
+  "body": "Seebug",
+  "test": "seebug_truth",
+  "pair": {
+    "theory": "Turing",
+    "integration": "Mendel",
+    "focus": "adaptive memory"
+  },
+  "checks": {
+    "baseline": "Familiarity 80b8fa88",
+    "prediction": "Repeated disconfirmation can teach local correction",
+    "intervention": "Block commitment and hold back feedback",
+    "retention": "Probe both cues and walk after restart",
+    "next_question": "What if the feedback is systematically misleading?"
+  },
+  "reuse": [
+    {
+      "goal": "Learn when to weaken a Seebug cue from paired future consequences",
+      "tried": "Supply a pressure threshold",
+      "scaffold": "Explore one cap against no cap in matched practice forks",
+      "replacement": "Use the seebug_learned route. Transfer the volume's paired reward differences to another frozen starting reader.",
+      "test": "test_transfer_law",
+      "control": "test_reverse_law",
+      "limit": "Four local outcomes and two possible interventions are supplied. The paired school costs extra practice.",
+      "matched": [
+        "from",
+        "seebug",
+        "when"
+      ]
+    },
+    {
+      "goal": "Use a one-bit consequence to teach a question that changes Seebug's steering",
+      "tried": "Show each event a meaning label",
+      "scaffold": "Supply a match class during practice",
+      "replacement": "Run python -B -m pandora.bug_play --cue K and change K to M.",
+      "test": "test_bug_consequence",
+      "control": "test_bug_cuts",
+      "limit": "Two tactile cues, trained event reader and supplied side wiring. Compare the shuffled school and the saved failures.",
+      "matched": [
+        "seebug",
+        "teach"
+      ]
+    },
+    {
+      "goal": "Recognize improving and deteriorating memory in Seebug",
+      "tried": "Pool the recent confident misses",
+      "scaffold": "Hold strength and total evidence in bins, supply two local time windows",
+      "replacement": "Use seebug_trend. Pool or reverse signed bins with retrofit.direction_control. Test on a changing convention.",
+      "test": "test_trend_order",
+      "control": "test_trend_missing",
+      "limit": "Scores are observed misses. Inspect unseen bins and count repeated switching.",
+      "matched": [
+        "recognize",
+        "seebug"
+      ]
+    }
+  ],
+  "measures": [
+    "retained tasks and failures",
+    "capacity and work per successful task",
+    "distinct brains tested",
+    "research and runtime assistance"
+  ],
+  "route": [
+    "python",
+    "-B",
+    "-m",
+    "pandora",
+    "grow",
+    "Next frontier. Teach Seebug to distinguish familiarity from truth and recognize when something it remembers confidently and consistently is wrong.",
+    "--body",
+    "Seebug",
+    "--test",
+    "seebug_truth",
+    "--out",
+    "FRESH_RUN"
+  ]
+}

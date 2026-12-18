@@ -43,6 +43,7 @@ ROUTES["seebug_recovery"] = SEEBUG
 ROUTES["seebug_learned"] = SEEBUG
 ROUTES["seebug_trend"] = SEEBUG
 ROUTES["seebug_difficulty"] = SEEBUG
+ROUTES["seebug_truth"] = SEEBUG
 BODIES = (FRANKENBOLT, LAB, SEEBUG)
 
 
