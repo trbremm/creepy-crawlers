@@ -7,7 +7,8 @@ import subprocess
 import sys
 
 from . import __version__
-from .catalog import ROOT, KINDS, brief, catalog, doctor, preview, reply, search
+from .catalog import ROOT, KINDS, brief, catalog, doctor, preview, search
+from . import growth
 from .registry import LAYERS, bind, handoff
 from .routes import BODIES, ROUTES, accepts, module as route_module
 
@@ -16,12 +17,25 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    sub.add_parser("growth", help="Inspect local practice or teach a reviewed correction")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
+    from insight import arguments as insight_arguments
+    insight_arguments(sub.add_parser("insight", help="Audit experiment descriptions and recursive reuse locally"))
+    eat = sub.add_parser("eat", help="Digest explicit category statements and test twin transfer")
+    eat.add_argument("source", help="wordnet, shelf, or a local UTF-8 text file")
+    eat.add_argument("--inspect", action="store_true", help="read partial meals without development")
+    eat.add_argument("--out", help="fresh private JSON file including vocabulary and genome")
+    lab = sub.add_parser("investigate", help="Replay the recursive Aurora and Genesis laboratory")
+    lab.add_argument("folder", help="fresh local output directory or previously recorded run")
+    lab.add_argument("--verify", action="store_true", help="check the archive and needs memory")
+    lab.add_argument("--draw", action="store_true", help="draw a measured Escher plate on first run")
     ship = sub.add_parser("ship", help="Deliver experiment genomes to Argiope locally")
     ship.add_argument("mode", choices=["new", "capture", "build", "check"], default="build", nargs="?")
     ship.add_argument("source", nargs="?")
     ship.add_argument("--title")
+    from .dream_dna import arguments
+    arguments(sub.add_parser("dream", help="Design offline Dreamscape lessons for one rolling brain"))
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
@@ -95,6 +109,13 @@ def parser(commands=None):
     web.add_argument("--t1-control",action="store_true",help="Allow T1 control for everyone on this viewer")
     web.add_argument("--lan", metavar="IP/PREFIX", help="HTTPS viewer open to everyone on the specified private subnet")
     web.add_argument("--bolt-trace", help="Open Frankenbolt and follow one local deploy JSONL file")
+    from . import speech
+    speech.arguments(sub)
+    conversation = sub.add_parser("conversation", help="Local text and voice page")
+    conversation.add_argument("--port", type=int, default=0)
+    conversation.add_argument("--no-browser", action="store_true")
+    ear = sub.add_parser("ear", help="Teach local microphone phrases without desktop dictation")
+    ear.add_argument("--quiet", action="store_true", help="No spoken replies")
     terminal = sub.add_parser("chat", help="use chat in the terminal")
     terminal.add_argument("--save-routes", metavar="NEW_FILE",
                           help="save loaded routes and new /teach corrections on quit or EOF")
@@ -171,6 +192,7 @@ def chat(entries, save_routes=None):
     print("Pandora · offline search. Type help or quit.")
     while True:
         try:
+            parts = []
             line = input("> ").strip()
             if line.lower() in ("exit", "quit"):
                 break
@@ -179,12 +201,13 @@ def chat(entries, save_routes=None):
                 if not missed or len(parts) != 2:
                     raise ValueError("After a missed question, type /teach OPERATION.")
                 update = replay(entries, [[missed, parts[1]]])
+                growth.note("review", growth.address(missed), "session")
                 entries.routes = {**getattr(entries, "routes", {}), **update}
                 changed = True
                 line = missed
                 print(f"Learned {line!r} for this session.")
             missed = None
-            answer, previous = reply(entries, line or "help", previous)
+            answer, previous = growth.interact(entries, line or "help", previous)
             print(answer)
             from .needs import observe_search
             observe_search(line,answer)
@@ -196,6 +219,8 @@ def chat(entries, save_routes=None):
         except EOFError:
             break
         except (ValueError, OSError) as exc:
+            if parts and parts[0] == "/teach":
+                growth.note("review", "session", "rejected")
             print(exc)
     if changed and save_routes:
         save(entries.routes, save_routes)
@@ -203,13 +228,51 @@ def chat(entries, save_routes=None):
 
 
 def main():
-    p = parser()
+    if sys.argv[1:2] == ["growth"]:
+        return growth.run("growth", lambda: growth.main(sys.argv[2:]))
+    try:
+        p = parser()
+    except ModuleNotFoundError:
+        growth.note("command", "startup", "error")
+        print("Missing module. Check git sparse-checkout list. "
+              "You can still run python -m pandora growth.", file=sys.stderr)
+        raise
     args = sys.argv[1:] or ["ui"]
     if not args[0].startswith("-") and (len(args[0].split()) > 1 or
             args[0].lower() in {"how", "what", "which", "who", "where", "why", "could", "please",
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
-    opts = p.parse_args(args)
+    try:
+        opts = p.parse_args(args)
+    except SystemExit as exc:
+        growth.note("command", "parser", "error" if exc.code else "completed")
+        raise
+    return growth.run(opts.action, lambda: dispatch(p, opts))
+
+
+def dispatch(p, opts):
+    if opts.action == "insight":
+        from insight import command
+        return command(opts)
+    if opts.action == "eat":
+        from .eat import meal
+        try:
+            meal(opts.source, opts.out, opts.inspect)
+        except (OSError, ValueError) as exc:
+            p.error(str(exc))
+        return
+    if opts.action == "investigate":
+        from .recursive_lab import report
+        if opts.draw and opts.verify:
+            p.error("Drawing needs a fresh output directory")
+        evidence = report(opts.folder, opts.verify)
+        if opts.draw:
+            from .lesson_plate import render
+            render(opts.folder, evidence)
+        return
+    if opts.action == "dream":
+        from .dream_dna import run
+        return run(opts)
     if opts.action == "maintenance":
         from .maintenance import maintain
         try:
@@ -410,7 +473,7 @@ def main():
         from .steampunk import SearchIndex
         entries.search_index = SearchIndex(entries)
     if opts.action == "ask":
-        answer, choices = reply(entries, " ".join(opts.question))
+        answer, choices = growth.interact(entries, " ".join(opts.question))
         from .needs import observe_search
         observe_search(" ".join(opts.question),answer)
         if opts.json:
@@ -447,6 +510,15 @@ def main():
     if opts.action == "ui":
         from .server import serve
         return serve(entries, opts.port, opts.no_browser, opts.bolt_trace, opts.lan, getattr(opts,'t1_control',False))
+    if opts.action == "conversation":
+        from .conversation import serve
+        return serve(entries, opts)
+    if opts.action == "ear":
+        from . import local_ear
+        return local_ear.run(entries, opts)
+    if opts.action == "speech":
+        from . import speech
+        return speech.run(entries, opts)
     if opts.action == "chat":
         return chat(entries, opts.save_routes)
     if opts.action == "doctor":

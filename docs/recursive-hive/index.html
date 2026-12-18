@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What moves with the shield? · Recursive Hive</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+#home{padding:12px 18px;font:1.04rem/1.5 Georgia,serif}
+#lesson{border-left:3px solid var(--acc);padding-left:12px}
+#panel label{display:block}
+#panel .cc-row{margin:.5em 0}
+#panel input[type=range]{width:100%;margin:.5rem 0}
+#panel input[type=file]{max-width:100%}
+#tree{font: .85rem/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#panel h2{margin:.2em 0;font:1.35rem Georgia,serif}
+#panel button{cursor:pointer}
+#panel button:disabled{opacity:.55;cursor:default}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script defer src="../style/site.js"></script>
+</head><body><main class="cc-wide">
+<p class="cc-kicker">Recursive Hive · Transfer lab</p>
+<h1 class="cc-title">What moves with the shield?</h1>
+<p class="cc-lede">A red mark could be painted on the shield or projected onto it. One view fits both stories. Try a mystery recording. Can the hive explain it without being told how the mark moves?</p>
+<div class="cc-toy">
+<section class="cc-stage">
+<canvas id="board" width="960" height="760" aria-label="Rotating shield, two possible mark locations and the selected tool's observation"></canvas>
+<output id="home" aria-live="polite"></output>
+</section>
+<section class="cc-side" id="panel">
+<div class="cc-controls">
+<h2>1 · Discover the motion</h2>
+<div class="cc-row"><button type="button" class="cc-btn primary" id="counter">Discover a rule</button>
+<label><input type="checkbox" id="limit"> Allow one probe only</label></div>
+<details><summary>Change the recording</summary>
+<label>Mark positions for rim positions 0 through 11
+<input id="recording" style="width:95%;padding:.4em;font-size:1rem" value="2 1 0 11 10 9 8 7 6 5 4 3"></label>
+<p>Enter twelve numbers from 0 to 11. The reader starts with three views. Positions 5, 7, 9 and 11 stay sealed for the test.</p></details>
+<p id="trace" role="status"></p>
+<p id="lesson"></p>
+<div class="cc-row"><button class="cc-btn" id="paint">Painted on</button><button class="cc-btn" id="light">Projected</button>
+<button class="cc-btn" id="clear">Forget</button></div>
+<label for="turn">Turn the shield <strong id="degrees"></strong></label>
+<input id="turn" type="range" min="0" max="11" value="3">
+<h2>2 · Move the lesson</h2>
+<div class="cc-row" id="choose"><button class="cc-btn" data-tool="draw@1">Drawing</button><button class="cc-btn" data-tool="life@1">HighLife</button><button class="cc-btn" data-tool="interval@1">Interval</button></div>
+<p id="why"></p>
+<label><input id="both" type="checkbox"> Change both copies of the mark</label>
+<div class="cc-row"><button class="cc-btn" id="save">Save lesson</button></div>
+<label>Replay a saved lesson <input type="file" id="open" accept=".json"></label>
+<p id="receipt" role="status"></p>
+<h2>3 · Feed the mark back</h2>
+<p>Use the mark as the next rim position. Another reader sees only the start and end. What rule will it find?</p>
+<div class="cc-row"><button id="twice" class="cc-btn">Two passes</button>
+<button id="thrice" class="cc-btn">Three passes</button></div>
+<p id="relay" role="status"></p>
+</div>
+<details open><summary>Inside the description</summary>
+<pre id="tree"></pre>
+<p>One rim and one mark definition are reused twice. The blue copy is mirrored. Changing one use preserves the other. The shared edit affects both.</p></details>
+<details><summary>What does this show?</summary>
+<p>The same rule places a pointer, starts a moving group of cells or classifies a single interval from C. All use twelve positions. The interval view is silent. The grid evolves by the HighLife rule for twelve ticks. The coloured shield is a guide. Only the small black and white drawing is used to read a position.</p>
+<p>The manual lesson compares two supplied rules. Discovery starts with the input, 0 and 1, then builds expressions with addition and multiplication on the twelve-position dial. It keeps one expression per distinct behaviour and asks where the remaining predictions disagree most. A unique answer holds only inside this arithmetic language.</p>
+<p>This browser uses arithmetic search. The separate Python experiment in the Recursive Hive guide learns which positions can coexist, then sends twelve pulses through a volume. Try holding one question in mind until its answer is complete.</p>
+<p>See <a href="../pattern-garden/">Escher’s pattern garden</a> for a reader that recovers drawing instructions from ink.</p></details>
+</section></div></main>
+<script src="../style/pyro.js"></script><script src="../two-rings/rings.js"></script>
+<script src="discover.js"></script><script src="core.js"></script><script src="tools.js"></script><script src="lab.js"></script>
+<script src="../style/pin.js" data-pin=".cc-stage"></script>
+</body></html>

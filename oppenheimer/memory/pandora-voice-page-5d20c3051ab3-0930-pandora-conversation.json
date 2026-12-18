@@ -1,0 +1,13 @@
+{
+  "topic": "pandora-voice-page",
+  "intent": "Type or speak to Pandora offline in one local page.",
+  "intervention": "Send synthetic speech through the browser worklet, review the draft, compare the typed catalog result and ask for the first choice.",
+  "observation": "Guided tools matched typing after Send. No early turn. Discard, silence and denial kept the draft. Muted playback advanced.",
+  "interpretation": "The same catalog and prior choices support both input modes.",
+  "uncertainty": "Synthetic English and muted Edge only. No human microphone or room test.",
+  "next_test": "Try a real question in room noise and check the draft before sending.",
+  "audience": "Pandora and Mozart",
+  "outcome": "supports",
+  "source": "log/2026-12-18/0930-pandora-conversation.md",
+  "revision": "5d20c3051ab3e17e6e0adf92132914e6527351ce"
+}

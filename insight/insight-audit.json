@@ -1,0 +1,1074 @@
+{
+  "recurring_parts": {
+    "Aurora": 2,
+    "Colony": 3,
+    "Dreamscape": 2,
+    "Escher": 2,
+    "Fatigue": 2,
+    "Meadow": 2,
+    "Nine sensors": 2,
+    "Oppenheimer": 2,
+    "Rest memory": 2
+  },
+  "shared_recipes": {
+    "assemble": 2,
+    "fit": 2,
+    "instrument": 2,
+    "page": 2,
+    "patches": 2,
+    "render": 2,
+    "swap": 2,
+    "validate": 2
+  },
+  "total": 21,
+  "described": 21,
+  "mapped": 5,
+  "review": 20,
+  "studies": [
+    {
+      "path": "experiments/2026-12-17-2002-ship-the-whole-site-through-argiope-without.json",
+      "id": "2026-12-17-2002-ship-the-whole-site-through-argiope-without",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "mapped",
+        "order": [
+          {
+            "recipe": "validate",
+            "operation": "mendel/experiment.py",
+            "source": "mendel/experiment.py",
+            "provides": "validated-description",
+            "requires": {}
+          },
+          {
+            "recipe": "page",
+            "operation": "mendel/page.py",
+            "source": "mendel/page.py",
+            "provides": "page-validation",
+            "requires": {
+              "validate": "validated-description"
+            }
+          },
+          {
+            "recipe": "instrument",
+            "operation": "argiope/site.py",
+            "source": "argiope/site.py",
+            "provides": "page-expression",
+            "requires": {
+              "page": "page-validation"
+            }
+          },
+          {
+            "recipe": "render",
+            "operation": "argiope/render.py",
+            "source": "argiope/render.py",
+            "provides": "experiment-views",
+            "requires": {}
+          },
+          {
+            "recipe": "assemble",
+            "operation": "pandora/ship.py",
+            "source": "pandora/ship.py",
+            "provides": "delivery",
+            "requires": {
+              "validate": "validated-description",
+              "render": "experiment-views",
+              "instrument": "page-expression"
+            }
+          }
+        ],
+        "gaps": []
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.json",
+      "id": "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Nine sensors"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Colony"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Delayed links"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Linear reader"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.json",
+      "id": "2026-12-17-2113-can-highlife-infer-which-sensors-can-trade",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "mapped",
+        "order": [
+          {
+            "recipe": "fit",
+            "operation": "playground/highlife/readout.py",
+            "source": "playground/highlife/readout.py",
+            "provides": "linear-reader",
+            "requires": {}
+          },
+          {
+            "recipe": "patches",
+            "operation": "playground/highlife/train.py",
+            "source": "playground/highlife/train.py",
+            "provides": "teacher-examples",
+            "requires": {
+              "fit": "linear-reader"
+            }
+          },
+          {
+            "recipe": "swap",
+            "operation": "playground/highlife/swaps.py",
+            "source": "playground/highlife/swaps.py",
+            "provides": "sensor-swaps",
+            "requires": {
+              "patches": "teacher-examples"
+            }
+          }
+        ],
+        "gaps": []
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2222-escher-wording.json",
+      "id": "2026-12-17-2222-escher-wording",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Escher"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Chatter"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.json",
+      "id": "2026-12-17-2232-project-erasure-highlife-without-a-handwritten",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Nine sensors"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Learned weights"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Colony"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Reader"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2250-pandora-storage-maintenance.json",
+      "id": "2026-12-17-2250-pandora-storage-maintenance",
+      "phase": "draft",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Pandora"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Project IT"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.json",
+      "id": "2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Meadow"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Rhythm flight"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Saved flight"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.json",
+      "id": "2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Fatigue"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Mirrored comparator"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Rest memory"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.json",
+      "id": "2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Hunger"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Rhythm evidence"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Colony"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Flight muscles"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2339-erasure-fly-steering-and-altitude-school.json",
+      "id": "2026-12-17-2339-erasure-fly-steering-and-altitude-school",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Pursuit"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Motor colony"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Drift memory"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.json",
+      "id": "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Fatigue"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Comparator"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Rest memory"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2340-erasure-second-pass-live-controls-audit.json",
+      "id": "2026-12-17-2340-erasure-second-pass-live-controls-audit",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Meadow"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Flight"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Offline copy"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-17-2345-when-does-the-address-disappear.json",
+      "id": "2026-12-17-2345-when-does-the-address-disappear",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "HighLife"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Turing"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Chomsky"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Oppenheimer"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-18-0006-replaying-a-trace-before-trusting-its-label.json",
+      "id": "2026-12-18-0006-replaying-a-trace-before-trusting-its-label",
+      "phase": "draft",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Escher"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Oppenheimer"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-18-0742-aurora.json",
+      "id": "2026-12-18-0742-aurora",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Aurora"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Frankenbolt"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Lumen"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Dreamscape"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/2026-12-18-0758-hive-school.json",
+      "id": "2026-12-18-0758-hive-school",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Aurora"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Recursive hive"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Dreamscape"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/first-heading.json",
+      "id": "first-heading",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Spring cloud"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Directed readout"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Arrow network"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Fading trace"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/genesis-address.json",
+      "id": "genesis-address",
+      "phase": "draft",
+      "description": {},
+      "reuse": {
+        "status": "mapped",
+        "order": [
+          {
+            "recipe": "voice-card",
+            "operation": "mendel/voice.py",
+            "source": "mendel/voice.py",
+            "provides": "voice-genome",
+            "requires": {}
+          },
+          {
+            "recipe": "canonical",
+            "operation": "mendel/cajal.py",
+            "source": "mendel/cajal.py",
+            "provides": "mesh-check",
+            "requires": {}
+          },
+          {
+            "recipe": "contacts",
+            "operation": "mendel/genesis.py",
+            "source": "mendel/genesis.py",
+            "provides": "noun-mesh",
+            "requires": {
+              "voice-card": "voice-genome",
+              "canonical": "mesh-check"
+            }
+          },
+          {
+            "recipe": "tissue",
+            "operation": "volumes/voice.mjs",
+            "source": "volumes/voice.mjs",
+            "provides": "pulse",
+            "requires": {}
+          },
+          {
+            "recipe": "family",
+            "operation": "volumes/genesis.mjs",
+            "source": "volumes/genesis.mjs",
+            "provides": "family-reader",
+            "requires": {
+              "tissue": "pulse"
+            }
+          },
+          {
+            "recipe": "recruit",
+            "operation": "volumes/lesson_growth.mjs",
+            "source": "volumes/lesson_growth.mjs",
+            "provides": "learner",
+            "requires": {
+              "family": "family-reader",
+              "tissue": "pulse"
+            }
+          },
+          {
+            "recipe": "practice",
+            "operation": "pandora/lesson_growth.mjs",
+            "source": "pandora/lesson_growth.mjs",
+            "provides": "arm-results",
+            "requires": {
+              "recruit": "learner"
+            }
+          },
+          {
+            "recipe": "trial",
+            "operation": "pandora/lesson_growth.py",
+            "source": "pandora/lesson_growth.py",
+            "provides": "trial-runner",
+            "requires": {
+              "practice": "arm-results",
+              "contacts": "noun-mesh"
+            }
+          },
+          {
+            "recipe": "address",
+            "operation": "pandora/lesson_address.py",
+            "source": "pandora/lesson_address.py",
+            "provides": "address-report",
+            "requires": {
+              "trial": "trial-runner",
+              "contacts": "noun-mesh",
+              "tissue": "pulse"
+            }
+          }
+        ],
+        "gaps": []
+      },
+      "reader": {
+        "source": "genesis/lesson-address.json",
+        "coarse": {
+          "keys": [
+            "tick",
+            "distinct"
+          ],
+          "pairs": 21,
+          "lost": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        },
+        "refined": {
+          "keys": [
+            "tick",
+            "distinct",
+            "name"
+          ],
+          "pairs": 12,
+          "lost": []
+        },
+        "target": "uniqueSingle",
+        "witness": [
+          {
+            "tick": 5,
+            "distinct": 24,
+            "name": "lexical",
+            "uniqueSingle": 0
+          },
+          {
+            "tick": 5,
+            "distinct": 24,
+            "name": "ordinary",
+            "uniqueSingle": 24
+          }
+        ],
+        "status": "separated"
+      },
+      "review": false
+    },
+    {
+      "path": "experiments/one-description.json",
+      "id": "one-description",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "mapped",
+        "order": [
+          {
+            "recipe": "validate",
+            "operation": "mendel/experiment.py",
+            "source": "mendel/experiment.py",
+            "provides": "validated-description",
+            "requires": {}
+          },
+          {
+            "recipe": "render",
+            "operation": "argiope/render.py",
+            "source": "argiope/render.py",
+            "provides": "experiment-views",
+            "requires": {}
+          },
+          {
+            "recipe": "page",
+            "operation": "mendel/page.py",
+            "source": "mendel/page.py",
+            "provides": "page-validation",
+            "requires": {
+              "validate": "validated-description"
+            }
+          },
+          {
+            "recipe": "instrument",
+            "operation": "argiope/site.py",
+            "source": "argiope/site.py",
+            "provides": "page-expression",
+            "requires": {
+              "page": "page-validation"
+            }
+          },
+          {
+            "recipe": "assemble",
+            "operation": "pandora/ship.py",
+            "source": "pandora/ship.py",
+            "provides": "delivery",
+            "requires": {
+              "validate": "validated-description",
+              "render": "experiment-views",
+              "instrument": "page-expression"
+            }
+          },
+          {
+            "recipe": "delivery-test",
+            "operation": "argiope/test_ship.py",
+            "source": "argiope/test_ship.py",
+            "provides": "delivery-check",
+            "requires": {
+              "assemble": "delivery"
+            }
+          }
+        ],
+        "gaps": []
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/reading-the-swap.json",
+      "id": "reading-the-swap",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "mapped",
+        "order": [
+          {
+            "recipe": "fit",
+            "operation": "playground/highlife/readout.py",
+            "source": "playground/highlife/readout.py",
+            "provides": "linear-reader",
+            "requires": {}
+          },
+          {
+            "recipe": "patches",
+            "operation": "playground/highlife/train.py",
+            "source": "playground/highlife/train.py",
+            "provides": "teacher-examples",
+            "requires": {
+              "fit": "linear-reader"
+            }
+          },
+          {
+            "recipe": "swap",
+            "operation": "playground/highlife/swaps.py",
+            "source": "playground/highlife/swaps.py",
+            "provides": "sensor-swaps",
+            "requires": {
+              "patches": "teacher-examples"
+            }
+          },
+          {
+            "recipe": "witness",
+            "operation": "playground/highlife/test_witness.py",
+            "source": "playground/highlife/test_witness.py",
+            "provides": "hidden-exception",
+            "requires": {
+              "swap": "sensor-swaps"
+            }
+          },
+          {
+            "recipe": "gauss",
+            "operation": "pandora/gauss_calibration.py",
+            "source": "pandora/gauss_calibration.py",
+            "provides": "instrument-calibration",
+            "requires": {}
+          },
+          {
+            "recipe": "turing",
+            "operation": "pandora/turing_school.py",
+            "source": "pandora/turing_school.py",
+            "provides": "machine-probe",
+            "requires": {}
+          }
+        ],
+        "gaps": []
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    },
+    {
+      "path": "experiments/slow-link.json",
+      "id": "slow-link",
+      "phase": "ship",
+      "description": {},
+      "reuse": {
+        "status": "unmapped",
+        "order": [],
+        "gaps": [
+          {
+            "path": [
+              "Square grid"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Ring of cells"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Delayed link"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Flash detector"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          },
+          {
+            "path": [
+              "Spark"
+            ],
+            "question": "Which recipe and output supply this part?",
+            "unbound": true
+          }
+        ]
+      },
+      "reader": {
+        "status": "unmapped",
+        "question": "Which recorded inputs, intervention and outcome can test what the reader recovers?"
+      },
+      "review": true
+    }
+  ]
+}

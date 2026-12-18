@@ -1,0 +1,905 @@
+{
+  "digest": "36c695ba149a346e2b43c62dedd10dcd7f2e0833f3e2b74e2bf690242af5944c",
+  "files": {
+    "autobrain/dna/parity.py": "36d6953c950a61049594d4cdf0eeb8e9d5008dd91e03acfa444ba0d407611c3f",
+    "docs/fly/fly_field.js": "1d302e6c800bdf197cfdb9fb84d3c3f7f78c6d48b430d72eb5d49381bb8016e4",
+    "docs/fly/fly_parts.js": "83b655e13ef009091cd2aaede751a31adf8a8a900cc6c5b07aa1cd55f51229ee",
+    "docs/memory/parts.js": "0fa275ecbc7ebed791c33df3fa947367c4c68a5166561ab0394ef148740a40ac",
+    "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+    "erasure/evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7",
+    "erasure/examples.json": "61133e2fa510f227886396710de824aaecfbb104d236d2ad0541df7c383a158a",
+    "erasure/freeze.py": "d8aa5c12681131cc5fe0fc35fe530be5d546e3c10c6678b5055169c53f17528b",
+    "erasure/projection.py": "de3caba38061194881fd4c44e792ce30ada95a9a205ceb2b826b635f93cd01f5",
+    "erasure/rest/school.py": "abe4a1c9dca2a7a7d399f8ce070f484ca6fb297875b6be38e2b7f1d8dcc62fab",
+    "experiments/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.json": "aa27579d78bd55b16c2ed6def1a84f91eb883ad20caf93ea94841c1bba53126e",
+    "experiments/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.json": "1d60c03120234824de955f6877a7992af5342c9ee0f0e0211717fe1eae0318e8",
+    "experiments/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.json": "92fe8f8692dd39e0d90bf9795b29587707001bbf6e805e2bdc226aa552366b9a",
+    "experiments/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.json": "3da01a81b3e977f786f3fd1b0258a38f3b4ffe319688f5dd9ead582b9eadd7d9",
+    "experiments/first-heading.json": "61f702d669f8cfc40b8081ab9767077cd7bf2f55a3ef7fc7548d0ac5ecab70c3",
+    "experiments/slow-link.json": "291f1e23eb5e074e4412cd6a20369b2d2b761f551776ed3e0b27f8d2d61abeaf",
+    "genome/curious-t1.json": "03517b68b4b655f54717e16c55cb665cb5e3e5b8c252a207a96f2ca7013d5e70",
+    "genome/whole-t1.json": "d6eee54cf71eec03f419b737d473189d49a1652a9a0b2c9670d2348a86b8205c",
+    "insight/__init__.py": "b550d40a3690c5a27a55a80371f05b83ad7b574cd1340876df710076c39a4b9c",
+    "insight/growth.py": "aa4e7d624e86cb98a0d6fecac61dc0dbe06d19f7a16bcce79aafcfd7d9cf3f3e",
+    "insight/investigate.cjs": "de03206879e739b3efd5e5eb6e72345525c2e01cc94a4f683e31223c0e0eea51",
+    "insight/player.cjs": "3ee50984fe8b5aa7c6cad6cb10edc4216f7ae28899fae6f915db11b003e56857",
+    "insight/questions.py": "81fdcde22368401182212a4ab515cb28ac526b7d8fcc807d43f88c7c9606a07b",
+    "insight/shelf.json": "9a91e7753ca6fa960f484d21a10557a262abb5217521a2633ab45475ff6a2249",
+    "insight/suppliers.py": "cda41052c997e6e45d3e275f6beba7bf674556392e3dd14938e771a94dad2842",
+    "insight/transfer.py": "e1563f0f027fce732b4175f0282c0e7270bd0bfae624ca952b68ae4fadd85584",
+    "mendel/heading.py": "9531ce238db9cae5cf79c9320805d991b8b245824dab888164df8c8838270023",
+    "mendel/material.py": "37f8256c38d848171b2cc7695d46dde3d99c4fe75d98e05e41abf74f1af3bbdb",
+    "mendel/rings.py": "f9b2e6ed2722addc7596b650d5e6a01868f8b14bc42a087d0c8c8b9f3a4c8411",
+    "mendel/whole.py": "8bbf575d95cbf087f52a33af3b47557e6ae5d50e417bb9b8c050475c8dffb9f5",
+    "pandora/primitive_search.py": "d9996737393b5ba0e7e2be9cd9dc1058fc797d4c5d03b9ef2693b6d7360b8466",
+    "pandora/question_choice.cjs": "13f944fd8032804a200670b337b33b762cc24d72bb6d7ec7ca5be902d2d8cf81",
+    "pandora/recipe_hive.py": "136c6b56a66c5cf5b2f398c43ec2e63677d61e05a48177b1ab40979c9bc9ef9a",
+    "playground/highlife/bench.cjs": "0e1b9b31106849765b3f72713a05fb0e090bc278f2bec2d1a299d513cfd65a08",
+    "playground/highlife/brain.js": "e1365ed8033958fb8c8f4c621758f1c73cfd2b9212617ef5339ab041d3db7ee7",
+    "playground/highlife/readout.py": "3cccac35a0271cbfcc40ad9b04ea32f99241ffd39c4e48525b3605708a55cbd5",
+    "playground/highlife/swaps.py": "f7c71f4d45f22387e079a04ba297ea977db4ab5f71e5fad1ae4de856ca97c3ff",
+    "playground/highlife/train.py": "108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680",
+    "volumes/artifacts.py": "0695d639cabf42b75d00977714588621878043327187e4338dae8dca12e04bc8",
+    "volumes/engine.py": "b74eec36441ecd8dbcb82e7ad7894862a091e9ea67b41d0e176b7c2e5789e99a",
+    "volumes/field_board.py": "c59e83827cda1d4a4af4363f474c7ce8ea0cee1e5a57bc56ce6e7c3098a7fded",
+    "volumes/genome.py": "0018ad06c67f156c81abbb18ef0ae3276f13c1c630bbb19a6bd676490dee8001",
+    "volumes/genome_colonies.cjs": "764b28844ff4dd99953c4915e3336cff1e93c8d8ed32696f77a70291b064eeeb",
+    "volumes/genome_foragers.cjs": "6f4a3f0f7d072621d811120f4e594be24a3eefdd2940ff8d81a6c876209130cb",
+    "volumes/hive_ca/brains.json": "d79a91236510b9701071fc1ea4c360d4df07d102b7f4d864c4a7664fca578981",
+    "volumes/results/genome_colonies.json": "ea8de54a608d901386b0c0eef54c94f9d31330b6efffa01cfc199ebbbc15efe6",
+    "volumes/t1_geometry.json": "88ce441b69363be3b9d0fc1a73123ee85ef09f93da04b53956690b02d062ed9a"
+  },
+  "proofs": {
+    "gaps": {
+      "alternative": {
+        "control": {
+          "cut_only_initial": 5,
+          "periods": {
+            "10-0": 10,
+            "10-1": 11,
+            "12-0": 12,
+            "12-1": 13,
+            "14-0": 14,
+            "14-1": 15,
+            "4-0": 4,
+            "4-1": 5,
+            "6-0": 6,
+            "6-1": 7
+          }
+        },
+        "hive": {
+          "ask": null,
+          "candidates": [
+            "lattice/fold/lag/pulse/pair/spacing"
+          ],
+          "examples": [
+            {
+              "input": "8-1",
+              "observed": 9
+            }
+          ],
+          "status": "resolved"
+        },
+        "predictions": {
+          "lattice/fold/lag/pulse/pair/spacing": {
+            "8-0": 8,
+            "8-1": 9
+          },
+          "lattice/fold/unit/pulse/pair/spacing": {
+            "8-0": 8,
+            "8-1": 8
+          }
+        },
+        "recipe": "grown-spacing",
+        "truth": {
+          "8-0": 8,
+          "8-1": 9
+        }
+      },
+      "control": {
+        "cut_only_initial": 5,
+        "periods": {
+          "10-0": 10,
+          "10-1": 11,
+          "12-0": 12,
+          "12-1": 13,
+          "14-0": 14,
+          "14-1": 15,
+          "4-0": 4,
+          "4-1": 5,
+          "6-0": 6,
+          "6-1": 7
+        }
+      },
+      "hive": {
+        "ask": null,
+        "candidates": [
+          "lattice/fold/lag/pulse/intervals"
+        ],
+        "examples": [
+          {
+            "input": "8-1",
+            "observed": 9
+          }
+        ],
+        "status": "resolved"
+      },
+      "predictions": {
+        "lattice/fold/lag/pulse/intervals": {
+          "8-0": 8,
+          "8-1": 9
+        },
+        "lattice/fold/unit/pulse/intervals": {
+          "8-0": 8,
+          "8-1": 8
+        }
+      },
+      "studies": [
+        "slow-link"
+      ],
+      "truth": {
+        "8-0": 8,
+        "8-1": 9
+      }
+    },
+    "heading": {
+      "control": {
+        "angles": 144,
+        "cases": 12,
+        "clouds": [
+          2,
+          3
+        ],
+        "tolerance_degrees": 1e-07
+      },
+      "discovery": {
+        "clock": {
+          "questions": [
+            {
+              "input": "1",
+              "observed": 8
+            }
+          ],
+          "rows": [
+            [
+              [
+                8,
+                16
+              ],
+              8
+            ],
+            [
+              [
+                0,
+                8
+              ],
+              8
+            ],
+            [
+              [
+                16,
+                24
+              ],
+              8
+            ],
+            [
+              [
+                0,
+                9
+              ],
+              9
+            ],
+            [
+              [
+                9,
+                18
+              ],
+              9
+            ]
+          ],
+          "search": 248,
+          "seeded": 6,
+          "status": "ambiguous",
+          "survivors": [
+            [
+              "add",
+              1,
+              [
+                "neg",
+                0
+              ]
+            ],
+            [
+              "abs",
+              [
+                "add",
+                0,
+                [
+                  "neg",
+                  1
+                ]
+              ]
+            ],
+            [
+              "add",
+              1,
+              [
+                "neg",
+                [
+                  "abs",
+                  0
+                ]
+              ]
+            ],
+            [
+              "add",
+              [
+                "neg",
+                0
+              ],
+              [
+                "abs",
+                1
+              ]
+            ]
+          ]
+        },
+        "joint": {
+          "questions": [
+            {
+              "input": "1",
+              "observed": -0.2933154049
+            }
+          ],
+          "rows": [
+            [
+              [
+                0.5604656934738159,
+                1.6487517356872559,
+                1.1383835388599575
+              ],
+              0.9559924270367718
+            ],
+            [
+              [
+                -0.46275320649147034,
+                -0.7966586351394653,
+                1.1383835388599575
+              ],
+              -0.29331540491387204
+            ],
+            [
+              [
+                -0.44482943415641785,
+                -0.4524278938770294,
+                1.1383835388599575
+              ],
+              -0.006674780037860619
+            ],
+            [
+              [
+                0.5604656934738159,
+                1.6445136070251465,
+                1.1091769565623653
+              ],
+              0.977344423842958
+            ],
+            [
+              [
+                -0.46275320649147034,
+                -0.4530104696750641,
+                1.1091769565623653
+              ],
+              0.008783753357626168
+            ],
+            [
+              [
+                -0.44482943415641785,
+                -0.6793901324272156,
+                1.1091769565623653
+              ],
+              -0.2114727473222702
+            ],
+            [
+              [
+                0.5043768286705017,
+                1.6445136070251465,
+                1.1519034246129303
+              ],
+              0.9897850409966101
+            ],
+            [
+              [
+                -0.34807851910591125,
+                -0.4530104696750641,
+                1.1519034246129303
+              ],
+              -0.09109439934551172
+            ],
+            [
+              [
+                -0.5530615448951721,
+                -0.6793901324272156,
+                1.1519034246129303
+              ],
+              -0.10966942612788322
+            ],
+            [
+              [
+                0.5043768286705017,
+                1.5924766063690186,
+                1.1318422023917456
+              ],
+              0.9613528947756191
+            ],
+            [
+              [
+                -0.34807851910591125,
+                -0.1834351271390915,
+                1.1318422023917456
+              ],
+              0.14546496995685845
+            ],
+            [
+              [
+                -0.5530615448951721,
+                -0.8176332712173462,
+                1.1318422023917456
+              ],
+              -0.23375319082739265
+            ]
+          ],
+          "search": 463,
+          "seeded": 4,
+          "status": "resolved",
+          "survivors": [
+            {
+              "child": [
+                "div",
+                [
+                  "prior",
+                  0,
+                  1
+                ],
+                2
+              ],
+              "parent": [
+                "add",
+                1,
+                [
+                  "neg",
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "route": {
+          "status": "resolved",
+          "steps": [
+            {
+              "answer": -0.2933154049,
+              "left": 1,
+              "plan": {
+                "remaining": 4,
+                "scores": [
+                  {
+                    "index": 0,
+                    "inputs": [
+                      -1,
+                      -1
+                    ],
+                    "port": "equal",
+                    "study": "experiments/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.json",
+                    "worst": 2
+                  },
+                  {
+                    "index": 1,
+                    "inputs": [
+                      -1,
+                      1
+                    ],
+                    "port": "equal",
+                    "study": "experiments/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.json",
+                    "worst": 3
+                  },
+                  {
+                    "index": 2,
+                    "inputs": [
+                      1,
+                      -1
+                    ],
+                    "port": "equal",
+                    "study": "experiments/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.json",
+                    "worst": 3
+                  },
+                  {
+                    "index": 3,
+                    "inputs": [
+                      1,
+                      1
+                    ],
+                    "port": "equal",
+                    "study": "experiments/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.json",
+                    "worst": 4
+                  },
+                  {
+                    "index": 0,
+                    "inputs": [
+                      0,
+                      1
+                    ],
+                    "port": "transition",
+                    "study": "experiments/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.json",
+                    "worst": 4
+                  },
+                  {
+                    "index": 1,
+                    "inputs": [
+                      1,
+                      0
+                    ],
+                    "port": "transition",
+                    "study": "experiments/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.json",
+                    "worst": 3
+                  },
+                  {
+                    "index": 0,
+                    "inputs": [
+                      0.5604656934738159,
+                      1.6487517356872559,
+                      1.1383835388599575
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 4
+                  },
+                  {
+                    "index": 1,
+                    "inputs": [
+                      -0.46275320649147034,
+                      -0.7966586351394653,
+                      1.1383835388599575
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 1
+                  },
+                  {
+                    "index": 2,
+                    "inputs": [
+                      -0.44482943415641785,
+                      -0.4524278938770294,
+                      1.1383835388599575
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 1
+                  },
+                  {
+                    "index": 3,
+                    "inputs": [
+                      0.5604656934738159,
+                      1.6445136070251465,
+                      1.1091769565623653
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 4
+                  },
+                  {
+                    "index": 4,
+                    "inputs": [
+                      -0.46275320649147034,
+                      -0.4530104696750641,
+                      1.1091769565623653
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 2
+                  },
+                  {
+                    "index": 5,
+                    "inputs": [
+                      -0.44482943415641785,
+                      -0.6793901324272156,
+                      1.1091769565623653
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 1
+                  },
+                  {
+                    "index": 6,
+                    "inputs": [
+                      0.5043768286705017,
+                      1.6445136070251465,
+                      1.1519034246129303
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 4
+                  },
+                  {
+                    "index": 7,
+                    "inputs": [
+                      -0.34807851910591125,
+                      -0.4530104696750641,
+                      1.1519034246129303
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 1
+                  },
+                  {
+                    "index": 8,
+                    "inputs": [
+                      -0.5530615448951721,
+                      -0.6793901324272156,
+                      1.1519034246129303
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 1
+                  },
+                  {
+                    "index": 9,
+                    "inputs": [
+                      0.5043768286705017,
+                      1.5924766063690186,
+                      1.1318422023917456
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 4
+                  },
+                  {
+                    "index": 10,
+                    "inputs": [
+                      -0.34807851910591125,
+                      -0.1834351271390915,
+                      1.1318422023917456
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 2
+                  },
+                  {
+                    "index": 11,
+                    "inputs": [
+                      -0.5530615448951721,
+                      -0.8176332712173462,
+                      1.1318422023917456
+                    ],
+                    "port": "component",
+                    "study": "experiments/first-heading.json",
+                    "worst": 1
+                  }
+                ],
+                "selected": {
+                  "index": 1,
+                  "inputs": [
+                    -0.46275320649147034,
+                    -0.7966586351394653,
+                    1.1383835388599575
+                  ],
+                  "port": "component",
+                  "study": "experiments/first-heading.json"
+                }
+              }
+            }
+          ],
+          "survivors": [
+            [
+              "add",
+              1,
+              [
+                "neg",
+                0
+              ]
+            ]
+          ]
+        },
+        "selected": {
+          "child": [
+            "div",
+            [
+              "prior",
+              0,
+              1
+            ],
+            2
+          ],
+          "parent": [
+            "add",
+            1,
+            [
+              "neg",
+              0
+            ]
+          ]
+        },
+        "without_parent": "missing"
+      },
+      "hive": {
+        "ask": null,
+        "candidates": [
+          "cloud/pair/scaled/arrows/fade/network"
+        ],
+        "examples": [
+          {
+            "input": "during",
+            "observed": 212.3823097
+          }
+        ],
+        "status": "resolved"
+      },
+      "predictions": {
+        "cloud/pair/scaled/arrows/fade/network": {
+          "during": 212.3823097
+        },
+        "cloud/pair/scaled/unsigned/fade/network": {
+          "during": 310.6940336
+        }
+      },
+      "studies": [
+        "first-heading"
+      ],
+      "truth": {
+        "during": 212.3823097
+      }
+    },
+    "player": {
+      "control": {
+        "errors": {
+          "cut": 170,
+          "read": 0,
+          "sever": 173
+        },
+        "fresh_ticks": 24,
+        "labelled": 510,
+        "seed": 12871,
+        "writer_equal": true
+      },
+      "hive": {
+        "ask": null,
+        "candidates": [
+          "fit/sensors/develop/trace/projection/player"
+        ],
+        "examples": [
+          {
+            "input": "cut",
+            "observed": 170
+          }
+        ],
+        "status": "resolved"
+      },
+      "predictions": {
+        "fit/sensors/develop/trace/projection/player": {
+          "cut": 170,
+          "intact": 0
+        },
+        "fit/sensors/develop/trace/supervised/player": {
+          "cut": 171,
+          "intact": 0
+        }
+      },
+      "studies": [
+        "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live",
+        "2026-12-17-2232-project-erasure-highlife-without-a-handwritten"
+      ],
+      "truth": {
+        "cut": 170,
+        "intact": 0
+      }
+    }
+  },
+  "recipes": {
+    "grown-arrows": {
+      "operation": "insight/transfer.py",
+      "provides": "axes",
+      "requires": {
+        "grown-cloud": "cloud",
+        "grown-scaled": "scaled"
+      }
+    },
+    "grown-cloud": {
+      "operation": "mendel/heading.py",
+      "provides": "cloud",
+      "requires": {}
+    },
+    "grown-develop": {
+      "operation": "playground/highlife/bench.cjs",
+      "provides": "colony",
+      "requires": {
+        "grown-sensors": "bits"
+      }
+    },
+    "grown-fade": {
+      "operation": "insight/transfer.py",
+      "provides": "trace",
+      "requires": {
+        "grown-arrows": "axes",
+        "grown-cloud": "cloud"
+      }
+    },
+    "grown-fold": {
+      "operation": "volumes/genome.py",
+      "provides": "ring",
+      "requires": {
+        "grown-lattice": "grid"
+      }
+    },
+    "grown-intervals": {
+      "operation": "autobrain/dna/parity.py",
+      "provides": "gaps",
+      "requires": {
+        "grown-pulse": "hits"
+      }
+    },
+    "grown-lag": {
+      "operation": "autobrain/dna/parity.py",
+      "provides": "circuit",
+      "requires": {
+        "grown-fold": "ring"
+      }
+    },
+    "grown-lattice": {
+      "operation": "volumes/genome.py",
+      "provides": "grid",
+      "requires": {}
+    },
+    "grown-network": {
+      "operation": "insight/transfer.py",
+      "provides": "heading",
+      "requires": {
+        "grown-arrows": "axes",
+        "grown-cloud": "cloud",
+        "grown-fade": "trace"
+      }
+    },
+    "grown-pair": {
+      "operation": "pandora/primitive_search.py",
+      "provides": "pair",
+      "requires": {}
+    },
+    "grown-player": {
+      "operation": "erasure/freeze.py",
+      "provides": "player",
+      "requires": {
+        "fit": "linear-reader",
+        "grown-develop": "colony",
+        "grown-projection": "labels",
+        "grown-trace": "history"
+      }
+    },
+    "grown-projection": {
+      "operation": "erasure/projection.py",
+      "provides": "labels",
+      "requires": {
+        "grown-sensors": "bits"
+      }
+    },
+    "grown-pulse": {
+      "operation": "volumes/engine.py",
+      "provides": "hits",
+      "requires": {
+        "grown-lag": "circuit"
+      }
+    },
+    "grown-scaled": {
+      "operation": "pandora/primitive_search.py",
+      "provides": "scaled",
+      "requires": {
+        "grown-pair": "pair"
+      }
+    },
+    "grown-sensors": {
+      "operation": "playground/highlife/train.py",
+      "provides": "bits",
+      "requires": {}
+    },
+    "grown-spacing": {
+      "operation": "insight/transfer.py",
+      "provides": "gaps",
+      "requires": {
+        "grown-pair": "pair",
+        "grown-pulse": "hits"
+      }
+    },
+    "grown-trace": {
+      "operation": "playground/highlife/brain.js",
+      "provides": "history",
+      "requires": {
+        "grown-develop": "colony",
+        "grown-sensors": "bits"
+      }
+    }
+  },
+  "studies": {
+    "2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live": {
+      "parts": {
+        "Colony": [
+          "grown-develop",
+          "colony"
+        ],
+        "Delayed links": [
+          "grown-trace",
+          "history"
+        ],
+        "Linear reader": [
+          "grown-player",
+          "player"
+        ],
+        "Nine sensors": [
+          "grown-sensors",
+          "bits"
+        ]
+      }
+    },
+    "2026-12-17-2232-project-erasure-highlife-without-a-handwritten": {
+      "parts": {
+        "Colony": [
+          "grown-develop",
+          "colony"
+        ],
+        "Learned weights": [
+          "grown-projection",
+          "labels"
+        ],
+        "Nine sensors": [
+          "grown-sensors",
+          "bits"
+        ],
+        "Reader": [
+          "grown-player",
+          "player"
+        ]
+      }
+    },
+    "first-heading": {
+      "parts": {
+        "Arrow network": [
+          "grown-network",
+          "heading"
+        ],
+        "Directed readout": [
+          "grown-arrows",
+          "axes"
+        ],
+        "Fading trace": [
+          "grown-fade",
+          "trace"
+        ],
+        "Spring cloud": [
+          "grown-cloud",
+          "cloud"
+        ]
+      }
+    },
+    "slow-link": {
+      "parts": {
+        "Delayed link": [
+          "grown-lag",
+          "circuit"
+        ],
+        "Flash detector": [
+          "grown-intervals",
+          "gaps"
+        ],
+        "Ring of cells": [
+          "grown-fold",
+          "ring"
+        ],
+        "Spark": [
+          "grown-pulse",
+          "hits"
+        ],
+        "Square grid": [
+          "grown-lattice",
+          "grid"
+        ]
+      }
+    }
+  }
+}

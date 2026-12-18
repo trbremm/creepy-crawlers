@@ -106,7 +106,7 @@ function describe(text) {
   return {scene,mode,sun};
 }
 
-function drawDescription(plan,ctx,time,sun) {
+function drawDescription(plan,ctx,time,sun,layer=null) {
   const tau=Math.PI*2,ink='#4d2c1b',cream='#ffedc5';
   const unit=a=>[Math.cos(a),Math.sin(a)];
   const add=([x,y],[u,v],r)=>[x+r*u,y+r*v];
@@ -137,7 +137,7 @@ function drawDescription(plan,ctx,time,sun) {
     }else ellipse(p,r,/oval|ellipse/.test(kind)?r*.63:r,angle,paint);
   }
   ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
-  Pyro.kit(ctx).ground(1200,780);
+  if(!layer) Pyro.kit(ctx).ground(1200,780);
   const roots=plan.scene.filter(o=>!o.anchor);
   let index=0,previous;
   for(const o of plan.scene) {
@@ -215,6 +215,7 @@ function drawDescription(plan,ctx,time,sun) {
       sample=t=>({p:[x,y+radius*(1-2*t)],r:radius,a:angle,v:[1,0]});
     }
     previous=[sample(0).p,sample(1).p];
+    if(layer) layer.push({origin:[x,y],base:previous[0],tip:previous[1]});
     for(const m of o.marks){
       const sides=['both','each'].includes(m.side)?[-1,1]:[m.side==='right'?1:['middle','center'].includes(m.side)?0:-1];
       const petals=/petal/.test(m.name);

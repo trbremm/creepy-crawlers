@@ -62,7 +62,7 @@
    "level": "creatures",
    "rank": "feature",
    "title": "Frankenbolt",
-   "blurb": "Change the beacon’s rhythm. Watch a rolling ball grow two cells and tuck them away again.",
+   "blurb": "Change the beacon’s rhythm. Watch a ball grow two cells. Explore how a slippery floor changed its next roll.",
    "card": "style/cards/frankenbolt.svg",
    "question": "Can a ball refold its clock without missing a step?"
   },
@@ -361,6 +361,24 @@
    "rank": "sub",
    "parent": "babel/",
    "title": "Will the keeper ask again?"
+  },
+  {
+   "path": "recursive-hive/",
+   "level": "parts",
+   "rank": "feature",
+   "title": "The recursive hive",
+   "blurb": "Turn a shield. Teach a mark to follow it and test the same relationship in three tools.",
+   "card": "style/cards/recursive-hive.svg",
+   "question": "Can another tool use what a drawing taught us?"
+  },
+  {
+   "path": "pattern-garden/",
+   "level": "parts",
+   "rank": "feature",
+   "title": "Escher’s pattern garden",
+   "blurb": "Name a pattern, grow a drawing from words and ask the pen to describe its own ink.",
+   "card": "style/cards/pattern-garden.svg",
+   "question": "Can the same drawing procedure help read a picture?"
   },
   {
    "path": "two-rings/",
@@ -1567,6 +1585,13 @@
    "parent": "argiope/"
   },
   {
+   "path": "argiope/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html",
+   "title": "Can Pandora remember a choice when the list moves? · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/"
+  },
+  {
    "path": "argiope/first-heading.html",
    "title": "Where does a newborn want to go? · Lab",
    "generator": "argiope",
@@ -1593,6 +1618,20 @@
    "generator": "argiope",
    "rank": "sub",
    "parent": "volume/checkerboard.html"
+  },
+  {
+   "path": "argiope/thiago-pilot.html",
+   "title": "When should a hint stay quiet? · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/"
+  },
+  {
+   "path": "argiope/thiago-retention.html",
+   "title": "When an old choice returns · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/"
   }
  ]
 }

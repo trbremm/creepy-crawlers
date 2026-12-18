@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "site-recursive-hive",
+  "routes": [
+    {
+      "path": "recursive-hive/",
+      "level": "parts",
+      "rank": "feature",
+      "title": "The recursive hive",
+      "blurb": "Turn a shield. Teach a mark to follow it and test the same relationship in three tools.",
+      "card": "style/cards/recursive-hive.svg",
+      "question": "Can another tool use what a drawing taught us?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../two-rings/rings.js",
+    "discover.js",
+    "core.js",
+    "tools.js",
+    "lab.js",
+    "../style/pin.js"
+  ],
+  "initial": {
+    "turn": "3"
+  },
+  "fields": {
+    "title": "What moves with the shield? · Recursive Hive",
+    "p": "Recursive Hive · Transfer lab",
+    "h1": "What moves with the shield?",
+    "p-2": "A red mark could be painted on the shield or projected onto it. One view fits both stories. Try a mystery recording. Can the hive explain it without being told how the mark moves?",
+    "h2": "1 · Discover the motion",
+    "button": "Discover a rule",
+    "summary": "Change the recording",
+    "label": "Mark positions for rim positions 0 through 11",
+    "p-3": "Enter twelve numbers from 0 to 11. The reader starts with three views. Positions 5, 7, 9 and 11 stay sealed for the test.",
+    "button-2": "Painted on",
+    "button-3": "Projected",
+    "button-4": "Forget",
+    "label-2": "Turn the shield",
+    "h2-2": "2 · Move the lesson",
+    "button-5": "Drawing",
+    "button-6": "HighLife",
+    "button-7": "Interval",
+    "button-8": "Save lesson",
+    "label-3": "Replay a saved lesson",
+    "h2-3": "3 · Feed the mark back",
+    "p-4": "Use the mark as the next rim position. Another reader sees only the start and end. What rule will it find?",
+    "button-9": "Two passes",
+    "button-10": "Three passes",
+    "summary-2": "Inside the description",
+    "p-5": "One rim and one mark definition are reused twice. The blue copy is mirrored. Changing one use preserves the other. The shared edit affects both.",
+    "summary-3": "What does this show?",
+    "p-6": "The same rule places a pointer, starts a moving group of cells or classifies a single interval from C. All use twelve positions. The interval view is silent. The grid evolves by the HighLife rule for twelve ticks. The coloured shield is a guide. Only the small black and white drawing is used to read a position.",
+    "p-7": "The manual lesson compares two supplied rules. Discovery starts with the input, 0 and 1, then builds expressions with addition and multiplication on the twelve-position dial. It keeps one expression per distinct behaviour and asks where the remaining predictions disagree most. A unique answer holds only inside this arithmetic language.",
+    "p-8": "This browser uses arithmetic search. The separate Python experiment in the Recursive Hive guide learns which positions can coexist, then sends twelve pulses through a volume. Try holding one question in mind until its answer is complete.",
+    "p-9": "See"
+  }
+}

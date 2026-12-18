@@ -1,0 +1,53 @@
+{
+  "same": {
+    "firstTwo": [
+      {
+        "exact": null,
+        "shared": "explore",
+        "adaptive": null,
+        "actual": "explore"
+      },
+      {
+        "exact": "explore",
+        "shared": "explore",
+        "adaptive": null,
+        "actual": "explore"
+      }
+    ],
+    "restored": "explore"
+  },
+  "changed": {
+    "firstTwo": [
+      {
+        "exact": null,
+        "shared": "explore",
+        "adaptive": null,
+        "actual": "challenge"
+      },
+      {
+        "exact": "challenge",
+        "shared": "challenge",
+        "adaptive": null,
+        "actual": "challenge"
+      }
+    ],
+    "restored": "explore"
+  },
+  "missing": {
+    "firstTwo": [
+      {
+        "exact": null,
+        "shared": null,
+        "adaptive": null,
+        "actual": "challenge"
+      },
+      {
+        "exact": "challenge",
+        "shared": "challenge",
+        "adaptive": null,
+        "actual": "challenge"
+      }
+    ],
+    "restored": "explore"
+  }
+}

@@ -1,5 +1,70 @@
 # Dreamscape
 
+## Dream DNA for one brain
+
+Give Pandora the name of a rolling individual. It grows the existing Mendel
+board and designs a practice world for a private copy. Try one lesson, check
+the result from a cold start, then continue the same individual overnight.
+
+~~~powershell
+python -m pandora dream yang spawn/local/my-yang --seed 6141
+python -m pandora dream yang spawn/local/my-yang --seed 6141 --verify
+python -m pandora dream yang spawn/local/my-yang --seed 6141 --hours 8
+~~~
+
+To start from one member of a saved Dreamscape population, use a **new**
+destination. For example, after the two shared rounds described below, run
+
+~~~powershell
+python -m pandora dream lumen_peer spawn/local/solo --from spawn/local/trio/latest.json --seed 6141
+python -m pandora dream lumen_peer spawn/local/solo --seed 6141 --rounds 2
+~~~
+
+The source stays unchanged. Each lesson resets the physical body at rest.
+Memory and clock carry over. The individual dreams alone, with dark IR and
+no peer or telemetry link. Board identity, seed and selection mode must
+match on resume. Ordinary Dreamscape saves lack a board hash. Use the same
+genome revision and a completed room. The worker checks restoration.
+Use --help for the supported rolling boards. The special growing readers,
+pillbugs and krakens retain their original Dreamscape routes.
+
+Read Dreamscape.md inside the run folder. Each dna-NNNNN.json records the
+seed, parent tissue digest, planner question, three recipes, actual exposure,
+scores, choice and independent test. latest.json keeps the last start and
+finish for verification. Keep these files private. STOP, RUNNING and the
+battery pause operate at lesson boundaries. A timed run finishes its current
+lesson. Use --fixed in a separate folder to force the full lesson while
+running the same comparisons.
+
+### How the choice works
+
+1. Give the same brain a full lesson and a level nursery on separate copies.
+   The [recursive school](../frankenbolt-aurora/SCHOOL.md) uses places and
+   powered stalls to propose a third combination. Its nine hypotheses and
+   cutoffs are supplied. A disagreement suggests a question, not a diagnosis.
+2. Dream DNA describes relief, patchy grip, moving light, start and two
+   translations. The variation shifts terrain from the last selected offset
+   using this individual's coverage and stalls. Above 12 stalls it starts in
+   a corner. If no slipping occurred, put a low-grip patch at the start.
+   Check actual slope, slip and light variation. These are physical exposure
+   checks. They do not prove the animal interpreted the cues.
+3. Each practice lasts 180 steps with its native rest if available. Compare
+   disposable copies on **two** shifted 60-step futures. For an Aster forecast
+   port, the full lesson's copy drives a common packet tape for each future.
+   Lower RMS wins. Otherwise let each move freely. Count distinct 16 mm cells,
+   breaking ties by fewer powered steps under 0.4 mm. These comparisons
+   measure mobility and include passive drift. No score enters the animal.
+4. Only an exposed alternative beating full on both screens can replace it.
+   The first screen ranks qualifiers, with nursery first on a tie. Otherwise
+   retain full, even if it missed a factor. Carry only the selected practice
+   state. A third fresh shift checks the decision after selection. No test
+   state trains the animal. This is a bounded local search over simulated
+   experiences. It leaves brain genomes and internal sleep rules alone.
+
+[Initial failures, controls and measurements](../log/2026-12-18/0902-dream-dna.md)
+
+## Original population rotation
+
 For the separate offline [recursive school](../frankenbolt-aurora/SCHOOL.md), the hive selects a room between lessons.
 
 The regular overnight rotation has twelve simulated individuals. No connection to

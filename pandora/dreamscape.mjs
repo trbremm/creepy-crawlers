@@ -19,14 +19,14 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
   const phase = seed * 2.39996323;
   const room = rooms[index % rooms.length];
   if(terrain && !board)throw Error('terrain requires audited packets');
-  if(prior && Boolean(prior.sample.imu)!==terrain)throw Error('sensor profile changed');
+  if(prior && !lesson && Boolean(prior.sample.imu)!==terrain)throw Error('sensor profile changed');
   if(lesson)assert(terrain&&!telemetry&&!start,'independent terrain lesson required');
   const options={seed, parameters:{width:.30,height:.23,observeEvery:20,
     motorTau:.14+.035*(seed%5),rollingDrag:.15+.1*(seed%4),restitution:.15+.1*(seed%6)},
-    start:prior?.sample.position ?? start ?? [.15+.09*cos(phase),.115+.063*sin(phase)],
-    velocity:prior?.sample.velocity};
+    start:prior?.sample?.position ?? start ?? [.15+.09*cos(phase),.115+.063*sin(phase)],
+    velocity:prior?.sample?.velocity};
   const received={messages:0,impacts:0};
-  if(prior&&Boolean(prior.sample.telemetry)!==telemetry)throw Error('telemetry profile changed');
+  if(prior&&!lesson&&Boolean(prior.sample.telemetry)!==telemetry)throw Error('telemetry profile changed');
   // A new class starts the body at rest. Only the animal's own tissue and clock carry.
   if(lesson){
     options.start=lesson.position.slice();

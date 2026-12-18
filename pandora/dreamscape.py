@@ -66,11 +66,12 @@ def worker_command(boards, probe=False):
         src += f"import {{develop as {key}}} from './volumes/{name}.mjs';\n"
     cmd[2:2] = ["--allow-fs-read="+p for p in (
         "volumes", "docs", "walk/web", "water/web", "kraken", "autobrain/bodies",
-        "pandora/dreamscape_together.mjs", "pandora/prism_arena.mjs",
+        "pandora/dreamscape_school.mjs", "pandora/dreamscape_together.mjs", "pandora/prism_arena.mjs",
         "pandora/dreamscape.mjs", "pandora/dreamscape_health.mjs", "pandora/dreamscape_telemetry.mjs", "pandora/dreamscape_terrain.mjs")]
     module = "dreamscape"
     if probe:
         module = {
+            "dna": "dream_dna",
             "school": "dreamscape_school",
             "yang_fixed": "dreamscape_yang_fixed",
             "aurora_fresh": "aurora_fresh", "aurora": "aurora", "link": "dreamscape_link",

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "site-pattern-garden",
+  "routes": [
+    {
+      "path": "pattern-garden/",
+      "level": "parts",
+      "rank": "feature",
+      "title": "Escher’s pattern garden",
+      "blurb": "Name a pattern, grow a drawing from words and ask the pen to describe its own ink.",
+      "card": "style/cards/pattern-garden.svg",
+      "question": "Can the same drawing procedure help read a picture?"
+    }
+  ],
+  "scripts": [
+    "../style/site.js",
+    "../style/pyro.js",
+    "../escher/description.js",
+    "print.js",
+    "patterns.js",
+    "inverse.js",
+    "garden.js",
+    "../style/pin.js"
+  ],
+  "initial": {},
+  "fields": {
+    "title": "Escher’s pattern garden · Creepy crawlers",
+    "p": "Escher · Drawing lab",
+    "h1": "The pattern garden",
+    "p-2": "Give a drawing a name. Build a larger drawing from it. Change one word and see which strokes follow.",
+    "label": "Try a study",
+    "option": "Lantern grove",
+    "option-2": "Sea fans",
+    "option-3": "Feelings and names",
+    "option-4": "Spare space",
+    "label-2": "Drawing instructions",
+    "button": "Draw",
+    "button-2": "Save ink",
+    "button-3": "Hear words",
+    "button-4": "Describe ink",
+    "button-5": "Draw description",
+    "summary": "What can it read?",
+    "p-3": "The reader tries to recreate the paper from pixels alone. It knows one to four separated, unscaled motifs, including simple coloured shapes, flowers with 3–12 petals, straight stems with 3–8 leaves, and right-curling tentacles with 3–8 left suckers. A stem with left leaves can carry a gold eight-petal flower. Mirroring is allowed. Try a saved Garden PNG.",
+    "label-3": "Memory",
+    "option-5": "24 fixed names",
+    "option-6": "One name",
+    "summary-2": "Follow the names",
+    "summary-3": "Write your own",
+    "p-4": "Give a pattern one new word. Try “A plume is a purple feather with eight barbs on the left.” Then “A pair is a plume beside a mirrored plume.” Finish with “Draw a pair beside a tilted plume.”",
+    "p-5": "Use small, large, tilted, mirrored or a colour before a name. Attach a flower or star to a stem using “with a … at its tip”. Edit the first through eighth occurrence with “Make the second plume red” or “Give the first plume 4 barbs”. Use “Wait.” to add a quiet interval in live mode.",
+    "p-6": "For a feeling, write “A plume feels light.” Then “Draw the light one.” These are your associations. Use one feeling per link and define each name once.",
+    "p-7": "Run",
+    "shared": "Shared stem puzzle"
+  }
+}

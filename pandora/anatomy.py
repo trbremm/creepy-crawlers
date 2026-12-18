@@ -89,7 +89,17 @@ def inventory():
             "partner_atlas_memory.py", "partner_thump_memory.py", "yang_dream_shift.py",
             "yang_lamp_replay.py", "yang_lamp_worlds.mjs", "yang_lamp_worlds.py",
             "yang_retention.mjs", "yang_retention.py"))
-    for name in ("aurora_fresh", "dreamscape_school", "dreamscape_yang_fixed",
+    rows["interface"]["files"].extend(
+        "pandora/" + name for name in (
+            "growth.py", "conversation.py", "speech.py", "ear.py", "local_ear.py",
+            "ear_trial.py", "desktop_speech.ps1", "conversation_ui/index.html",
+            "conversation_ui/mic.js", "conversation_ui/page.js", "conversation_ui/page.css"))
+    rows["field_studies"]["files"].append("pandora/question_choice.cjs")
+    for name in ("genesis", "genesis_sleep", "genesis_worker", "dream_dna", "eat",
+                 "lesson_address", "lesson_exchange", "lesson_exchange_check", "lesson_growth",
+                 "lesson_passive", "lesson_plate", "lesson_trace", "recursive_lab",
+                 "recipe_hive", "primitive_search", "early_rings", "escher_patterns",
+                 "discovery_volume", "hive_arrow", "aurora_fresh", "dreamscape_school", "dreamscape_yang_fixed",
                  "hive_school", "hive_school_exposure", "hive_school_forks",
                  "hive_school_rebuild", "hive_school_report",
                  "dreamscape", "dreamscape_audit", "dreamscape_compare", "dreamscape_corner",

@@ -1,0 +1,186 @@
+{
+  "main": {
+    "history": [
+      {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            3,
+            11
+          ]
+        ],
+        "count": 18,
+        "query": 1,
+        "worst": 3
+      },
+      {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "count": 3,
+        "query": 2,
+        "worst": 1
+      },
+      {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "count": 1,
+        "query": null,
+        "worst": 1
+      }
+    ],
+    "questions": [
+      1,
+      2
+    ],
+    "frozen": [
+      "x",
+      "x",
+      "+",
+      "x",
+      "+",
+      1,
+      1,
+      "+",
+      "+",
+      "x",
+      "x",
+      "+",
+      "x",
+      "+",
+      1,
+      "x",
+      "+",
+      "+",
+      "*"
+    ],
+    "outputs": [
+      {
+        "parent": 4,
+        "actual": 10,
+        "draw@1": 10,
+        "life@1": 10,
+        "interval@1": 10
+      },
+      {
+        "parent": 5,
+        "actual": 9,
+        "draw@1": 9,
+        "life@1": 9,
+        "interval@1": 9
+      },
+      {
+        "parent": 7,
+        "actual": 7,
+        "draw@1": 7,
+        "life@1": 7,
+        "interval@1": 7
+      },
+      {
+        "parent": 8,
+        "actual": 6,
+        "draw@1": 6,
+        "life@1": 6,
+        "interval@1": 6
+      },
+      {
+        "parent": 9,
+        "actual": 5,
+        "draw@1": 5,
+        "life@1": 5,
+        "interval@1": 5
+      },
+      {
+        "parent": 10,
+        "actual": 4,
+        "draw@1": 4,
+        "life@1": 4,
+        "interval@1": 4
+      },
+      {
+        "parent": 11,
+        "actual": 3,
+        "draw@1": 3,
+        "life@1": 3,
+        "interval@1": 3
+      }
+    ],
+    "addresses": {
+      "before": [
+        1375,
+        322,
+        436,
+        441
+      ],
+      "after": [
+        1375,
+        322
+      ],
+      "swapped": [
+        1375,
+        436
+      ]
+    }
+  },
+  "composition": {
+    "ordered": 2985984,
+    "distinct": 1728,
+    "sameOrder": 89112,
+    "selfIdentity": 24
+  },
+  "worlds": 1728,
+  "correct": 6912,
+  "misses": 0,
+  "histogram": {
+    "2": 1728
+  },
+  "test": [
+    5,
+    7,
+    9,
+    11
+  ],
+  "transcript": "b248150e87ef7029d0fe564a4bbb2a90e2f22b5489995dd96a3741c33c63e0da"
+}

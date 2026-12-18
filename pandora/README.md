@@ -1,5 +1,15 @@
 # Pandora
 
+**[Insight](../insight/README.md)** reviews descriptions, reader evidence and recursive reuse. Run `python -B -m pandora insight` to audit, add `--grow` to compose and test local recipes with the recursive hive, use `--verify` to replay, or inspect a single study with `python -B -m insight experiments/genesis-address.json`.
+
+**[Feed Pandora](EAT.md)** Try `python -B -m pandora eat shelf` to grow paired Voice volumes from short category statements and change two relations.
+
+**[Which distinction was lost?](DISTINCTION.md)** Search the shared dictionary with `python -m pandora list "what distinction was lost"`. Compare Aurora, Genesis and the hive with `python -B -m pandora investigate FRESH_FOLDER`.
+
+Open [Conversation.cmd](Conversation.cmd) for a local text and voice page. [Talk to Pandora](SPEECH.md) on Windows with local English dictation or teach your own small phrase ear with TeachEar.cmd.
+
+[Local practice](GROWTH.md) remembers selections and reviewed corrections. Run `python -m pandora growth` to see recurring obstacles.
+
 **[Argiope](../argiope/README.md)** turns validated experiment genomes into the local website. Run `python -m pandora ship build` or use `python -m pandora ship check` to verify without writing.
 
 **[Chomsky](../chomsky/README.md)** drives a parser with learned actions. Try `python -m pandora chomsky "a | b & c" --compare "(a | b) & c"` or inspect a custom grammar with `--grammar chomsky/messages.json --analyze`.

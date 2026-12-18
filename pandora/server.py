@@ -12,7 +12,8 @@ import json
 from pathlib import Path
 import webbrowser
 
-from .catalog import ROOT, reply
+from .catalog import ROOT
+from . import growth
 from . import needs, workbench
 from . import knock
 
@@ -180,6 +181,8 @@ class Handler(BaseHTTPRequestHandler):
                 result = needs.report(db,key if action == "show" else None)
         except (ValueError,TypeError,OSError,RuntimeError,sqlite3.Error,subprocess.SubprocessError) as exc:
             result = {"error":str(exc)}
+        if data:
+            growth.note("web", "needs", "error" if "error" in result else "completed")
         self.send(json.dumps(result).encode(),"application/json")
 
     def do_POST(self):
@@ -228,7 +231,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.backlog(data)
             if self.path == "/bolt/build":
                 from .bolt import compile_goal
-                return self.send(json.dumps(compile_goal(data)).encode(), "application/json")
+                return growth.run("bolt-build", lambda: self.send(
+                    json.dumps(compile_goal(data)).encode(), "application/json"))
             message, previous = data["message"], data.get("previous", [])
             if (not isinstance(message, str) or not 0 < len(message) <= 4000
                     or not isinstance(previous, list) or len(previous) > 8
@@ -237,7 +241,7 @@ class Handler(BaseHTTPRequestHandler):
         except (KeyError, TypeError, ValueError, RecursionError):
             return self.send_error(400)
         try:
-            answer, choices = reply(self.server.entries, message, previous)
+            answer, choices = growth.interact(self.server.entries, message, previous)
         except (ValueError, OSError) as exc:
             answer, choices = str(exc), []
         key = needs.observe_search(message,answer)

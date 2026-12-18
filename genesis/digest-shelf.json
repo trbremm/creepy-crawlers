@@ -1,0 +1,2152 @@
+{
+ "reading": {
+  "groups": {
+   "intervention": [
+    "frozen fork",
+    "grip shift",
+    "motor clamp",
+    "sensory cut",
+    "shuffled address",
+    "trail swap"
+   ],
+   "measurement": [
+    "command hash",
+    "contact count",
+    "coverage count",
+    "escape time",
+    "slip count",
+    "stall count"
+   ],
+   "record": [
+    "audit report",
+    "checkpoint",
+    "comparison table",
+    "exposure trace",
+    "handoff",
+    "prediction log"
+   ],
+   "sensor": [
+    "accelerometer",
+    "gyroscope",
+    "microphone",
+    "photodiode",
+    "pressure gauge",
+    "thermometer"
+   ]
+  },
+  "conflicts": [],
+  "nested": [],
+  "skipped": [],
+  "ready": true,
+  "facts": [
+   {
+    "child": "accelerometer",
+    "parent": "sensor",
+    "lines": [
+     20
+    ]
+   },
+   {
+    "child": "audit report",
+    "parent": "record",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "child": "checkpoint",
+    "parent": "record",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "child": "command hash",
+    "parent": "measurement",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "child": "comparison table",
+    "parent": "record",
+    "lines": [
+     18
+    ]
+   },
+   {
+    "child": "contact count",
+    "parent": "measurement",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "child": "coverage count",
+    "parent": "measurement",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "child": "escape time",
+    "parent": "measurement",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "child": "exposure trace",
+    "parent": "record",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "child": "frozen fork",
+    "parent": "intervention",
+    "lines": [
+     1
+    ]
+   },
+   {
+    "child": "grip shift",
+    "parent": "intervention",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "child": "gyroscope",
+    "parent": "sensor",
+    "lines": [
+     19
+    ]
+   },
+   {
+    "child": "handoff",
+    "parent": "record",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "child": "microphone",
+    "parent": "sensor",
+    "lines": [
+     22
+    ]
+   },
+   {
+    "child": "motor clamp",
+    "parent": "intervention",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "child": "photodiode",
+    "parent": "sensor",
+    "lines": [
+     21
+    ]
+   },
+   {
+    "child": "prediction log",
+    "parent": "record",
+    "lines": [
+     14
+    ]
+   },
+   {
+    "child": "pressure gauge",
+    "parent": "sensor",
+    "lines": [
+     24
+    ]
+   },
+   {
+    "child": "sensory cut",
+    "parent": "intervention",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "child": "shuffled address",
+    "parent": "intervention",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "child": "slip count",
+    "parent": "measurement",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "child": "stall count",
+    "parent": "measurement",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "child": "thermometer",
+    "parent": "sensor",
+    "lines": [
+     23
+    ]
+   },
+   {
+    "child": "trail swap",
+    "parent": "intervention",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "sha256": "494a289e6d1e92d7972e554be6ec9276cceed4588ea2e493b876d8b835d68ba7"
+ },
+ "trials": [
+  {
+   "seed": 127,
+   "ports": {
+    "sensory cut": 1,
+    "grip shift": 19,
+    "motor clamp": 18,
+    "shuffled address": 21,
+    "trail swap": 3,
+    "frozen fork": 0,
+    "slip count": 20,
+    "command hash": 8,
+    "coverage count": 6,
+    "escape time": 15,
+    "stall count": 22,
+    "contact count": 4,
+    "comparison table": 10,
+    "handoff": 11,
+    "audit report": 12,
+    "checkpoint": 14,
+    "exposure trace": 17,
+    "prediction log": 2,
+    "microphone": 16,
+    "photodiode": 9,
+    "gyroscope": 7,
+    "thermometer": 23,
+    "accelerometer": 13,
+    "pressure gauge": 5
+   },
+   "genome": {
+    "format": "noun-contacts-v1",
+    "mesh": {
+     "format": "ear-voice-v1",
+     "founder": "spark",
+     "shape": [
+      5,
+      5,
+      7
+     ],
+     "substeps": 3,
+     "lateral": 0.075,
+     "axial": 0.29,
+     "damping": 0.87,
+     "restore": 0.025,
+     "plasticity": 0.045,
+     "fatigue": 6.0,
+     "coupling": 0.65,
+     "copy": 0.45,
+     "ears": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "taps": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "contacts": [
+     73,
+     73,
+     61,
+     73,
+     68,
+     50,
+     68,
+     50,
+     68,
+     50,
+     61,
+     61,
+     61,
+     50,
+     61,
+     68,
+     50,
+     61,
+     73,
+     73,
+     68,
+     73,
+     68,
+     50
+    ]
+   },
+   "scrambled": [
+    73,
+    73,
+    50,
+    50,
+    73,
+    68,
+    73,
+    68,
+    61,
+    61,
+    61,
+    68,
+    61,
+    61,
+    73,
+    50,
+    50,
+    68,
+    50,
+    50,
+    68,
+    73,
+    68,
+    61
+   ],
+   "exam": [
+    17,
+    5,
+    22,
+    4,
+    0,
+    11,
+    19,
+    9,
+    7,
+    18,
+    21,
+    12,
+    14,
+    6,
+    3,
+    2,
+    23,
+    15,
+    13,
+    8
+   ],
+   "worlds": [
+    {
+     "practice": [
+      [
+       16,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       20,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       10,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        1,
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      3,
+      3,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "practice": [
+      [
+       16,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       20,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       10,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      0,
+      0,
+      3,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      0,
+      3
+     ]
+    }
+   ],
+   "results": {
+    "intact": [
+     {
+      "answers": [
+       3,
+       3,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       3,
+       3,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0
+      ]
+     },
+     {
+      "answers": [
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3
+      ]
+     }
+    ],
+    "cut": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "cold": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "scrambled": [
+     {
+      "answers": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "correct": 10,
+      "silent": 0,
+      "graph": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "answers": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "correct": 10,
+      "silent": 0,
+      "graph": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "restart": true,
+   "exchange": {
+    "selected": [
+     17,
+     22
+    ],
+    "changed": [
+     [
+      17,
+      22
+     ],
+     [
+      17,
+      22
+     ]
+    ],
+    "changedGenome": [
+     73,
+     73,
+     61,
+     73,
+     68,
+     50,
+     68,
+     50,
+     68,
+     50,
+     61,
+     61,
+     61,
+     50,
+     61,
+     68,
+     50,
+     68,
+     73,
+     73,
+     68,
+     73,
+     61,
+     50
+    ],
+    "editedTerms": [
+     "exposure trace",
+     "stall count"
+    ]
+   }
+  },
+  {
+   "seed": 131,
+   "ports": {
+    "trail swap": 10,
+    "sensory cut": 11,
+    "frozen fork": 16,
+    "shuffled address": 2,
+    "grip shift": 12,
+    "motor clamp": 9,
+    "escape time": 0,
+    "command hash": 19,
+    "contact count": 3,
+    "slip count": 5,
+    "coverage count": 18,
+    "stall count": 13,
+    "handoff": 1,
+    "comparison table": 20,
+    "audit report": 15,
+    "prediction log": 8,
+    "checkpoint": 7,
+    "exposure trace": 21,
+    "gyroscope": 14,
+    "pressure gauge": 22,
+    "photodiode": 4,
+    "thermometer": 23,
+    "accelerometer": 17,
+    "microphone": 6
+   },
+   "genome": {
+    "format": "noun-contacts-v1",
+    "mesh": {
+     "format": "ear-voice-v1",
+     "founder": "spark",
+     "shape": [
+      5,
+      5,
+      7
+     ],
+     "substeps": 3,
+     "lateral": 0.075,
+     "axial": 0.29,
+     "damping": 0.87,
+     "restore": 0.025,
+     "plasticity": 0.045,
+     "fatigue": 6.0,
+     "coupling": 0.65,
+     "copy": 0.45,
+     "ears": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "taps": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "contacts": [
+     73,
+     68,
+     64,
+     73,
+     56,
+     73,
+     56,
+     68,
+     68,
+     64,
+     64,
+     64,
+     64,
+     73,
+     56,
+     68,
+     64,
+     56,
+     73,
+     73,
+     68,
+     68,
+     56,
+     56
+    ]
+   },
+   "scrambled": [
+    73,
+    68,
+    64,
+    68,
+    73,
+    56,
+    64,
+    68,
+    56,
+    56,
+    64,
+    73,
+    68,
+    73,
+    56,
+    64,
+    73,
+    68,
+    56,
+    73,
+    64,
+    64,
+    68,
+    56
+   ],
+   "exam": [
+    15,
+    6,
+    20,
+    17,
+    9,
+    4,
+    22,
+    3,
+    12,
+    18,
+    5,
+    16,
+    8,
+    19,
+    2,
+    7,
+    23,
+    11,
+    13,
+    21
+   ],
+   "worlds": [
+    {
+     "practice": [
+      [
+       10,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       14,
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      0,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "practice": [
+      [
+       10,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       14,
+       [
+        1,
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0,
+      3,
+      3
+     ]
+    }
+   ],
+   "results": {
+    "intact": [
+     {
+      "answers": [
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0
+      ]
+     },
+     {
+      "answers": [
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3
+      ]
+     }
+    ],
+    "cut": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "cold": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "scrambled": [
+     {
+      "answers": [
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3
+      ],
+      "correct": 8,
+      "silent": 0,
+      "graph": [
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3
+      ]
+     },
+     {
+      "answers": [
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0
+      ],
+      "correct": 8,
+      "silent": 0,
+      "graph": [
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0
+      ]
+     }
+    ]
+   },
+   "restart": true,
+   "exchange": {
+    "selected": [
+     15,
+     6
+    ],
+    "changed": [
+     [
+      15,
+      6
+     ],
+     [
+      15,
+      6
+     ]
+    ],
+    "changedGenome": [
+     73,
+     68,
+     64,
+     73,
+     56,
+     73,
+     68,
+     68,
+     68,
+     64,
+     64,
+     64,
+     64,
+     73,
+     56,
+     56,
+     64,
+     56,
+     73,
+     73,
+     68,
+     68,
+     56,
+     56
+    ],
+    "editedTerms": [
+     "audit report",
+     "microphone"
+    ]
+   }
+  },
+  {
+   "seed": 137,
+   "ports": {
+    "sensory cut": 2,
+    "trail swap": 5,
+    "motor clamp": 13,
+    "grip shift": 10,
+    "frozen fork": 6,
+    "shuffled address": 7,
+    "coverage count": 15,
+    "command hash": 11,
+    "stall count": 0,
+    "escape time": 21,
+    "slip count": 19,
+    "contact count": 8,
+    "audit report": 22,
+    "handoff": 14,
+    "comparison table": 12,
+    "exposure trace": 18,
+    "checkpoint": 23,
+    "prediction log": 3,
+    "gyroscope": 4,
+    "pressure gauge": 16,
+    "accelerometer": 9,
+    "thermometer": 17,
+    "photodiode": 20,
+    "microphone": 1
+   },
+   "genome": {
+    "format": "noun-contacts-v1",
+    "mesh": {
+     "format": "ear-voice-v1",
+     "founder": "spark",
+     "shape": [
+      5,
+      5,
+      7
+     ],
+     "substeps": 3,
+     "lateral": 0.075,
+     "axial": 0.29,
+     "damping": 0.87,
+     "restore": 0.025,
+     "plasticity": 0.045,
+     "fatigue": 6.0,
+     "coupling": 0.65,
+     "copy": 0.45,
+     "ears": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "taps": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "contacts": [
+     61,
+     57,
+     65,
+     55,
+     57,
+     65,
+     65,
+     65,
+     61,
+     57,
+     65,
+     61,
+     55,
+     65,
+     55,
+     61,
+     57,
+     57,
+     55,
+     61,
+     57,
+     61,
+     55,
+     55
+    ]
+   },
+   "scrambled": [
+    61,
+    65,
+    65,
+    57,
+    57,
+    61,
+    55,
+    55,
+    61,
+    65,
+    61,
+    65,
+    55,
+    57,
+    55,
+    61,
+    65,
+    55,
+    57,
+    57,
+    65,
+    57,
+    55,
+    61
+   ],
+   "exam": [
+    11,
+    5,
+    10,
+    19,
+    23,
+    13,
+    18,
+    1,
+    9,
+    16,
+    17,
+    6,
+    0,
+    12,
+    8,
+    7,
+    3,
+    20,
+    21,
+    14
+   ],
+   "worlds": [
+    {
+     "practice": [
+      [
+       22,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       4,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       15,
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
+      3,
+      0,
+      3,
+      0,
+      3,
+      3
+     ]
+    },
+    {
+     "practice": [
+      [
+       22,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       4,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       15,
+       [
+        1,
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      0,
+      0
+     ]
+    }
+   ],
+   "results": {
+    "intact": [
+     {
+      "answers": [
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3
+      ]
+     },
+     {
+      "answers": [
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0
+      ]
+     }
+    ],
+    "cut": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "cold": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "scrambled": [
+     {
+      "answers": [
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       3
+      ],
+      "correct": 10,
+      "silent": 0,
+      "graph": [
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       3
+      ]
+     },
+     {
+      "answers": [
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0
+      ],
+      "correct": 10,
+      "silent": 0,
+      "graph": [
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0
+      ]
+     }
+    ]
+   },
+   "restart": true,
+   "exchange": {
+    "selected": [
+     11,
+     5
+    ],
+    "changed": [
+     [
+      11,
+      5
+     ],
+     [
+      11,
+      5
+     ]
+    ],
+    "changedGenome": [
+     61,
+     57,
+     65,
+     55,
+     57,
+     61,
+     65,
+     65,
+     61,
+     57,
+     65,
+     65,
+     55,
+     65,
+     55,
+     61,
+     57,
+     57,
+     55,
+     61,
+     57,
+     61,
+     55,
+     55
+    ],
+    "editedTerms": [
+     "command hash",
+     "trail swap"
+    ]
+   }
+  }
+ ],
+ "scores": {
+  "intact": 120,
+  "cut": 0,
+  "cold": 0,
+  "scrambled": 56,
+  "graph": 120
+ },
+ "total": 120
+}

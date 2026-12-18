@@ -1,0 +1,99 @@
+{
+  "original": "A reed is a green straight stem with five leaves on the left.\nA sun is a gold flower with eight petals.\nA lantern is a reed with a sun at its tip.\nA gate is a lantern beside a mirrored lantern.\nDraw a gate beside a lantern.\nGive the second reed 3 leaves.",
+  "recovered": "A luma is a green straight stem with 5 leaves on the left.\nA dawn is a gold flower with 8 petals.\nA lumabud is a luma with a dawn at its tip.\nA mora is a green straight stem with 3 leaves on the left.\nA dusk is a gold flower with 8 petals.\nA morabud is a mora with a dusk at its tip.\nDraw a lumabud beside a mirrored morabud beside a lumabud.",
+  "main_probe": {
+    "predictions": {
+      "original": {
+        "unchanged": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          7176,
+          0,
+          7176
+        ],
+        "colour": [
+          12129,
+          8096,
+          12129
+        ]
+      },
+      "recovered": {
+        "unchanged": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          7176,
+          0,
+          7176
+        ],
+        "colour": [
+          12129,
+          0,
+          12129
+        ]
+      }
+    },
+    "control": {
+      "status": "ambiguous",
+      "candidates": [
+        "original",
+        "recovered"
+      ],
+      "ask": null
+    },
+    "question": {
+      "status": "ask",
+      "candidates": [
+        "original",
+        "recovered"
+      ],
+      "ask": "colour"
+    },
+    "reversed": {
+      "status": "ask",
+      "candidates": [
+        "recovered",
+        "original"
+      ],
+      "ask": "colour"
+    },
+    "conflict": {
+      "status": "conflict",
+      "candidates": [],
+      "ask": null
+    },
+    "answers": [
+      {
+        "status": "resolved",
+        "candidates": [
+          "original"
+        ],
+        "ask": null
+      },
+      {
+        "status": "resolved",
+        "candidates": [
+          "recovered"
+        ],
+        "ask": null
+      }
+    ],
+    "heldOut": [
+      [
+        12094,
+        8072,
+        12094
+      ],
+      [
+        12094,
+        0,
+        12094
+      ]
+    ]
+  }
+}
