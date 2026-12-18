@@ -102,6 +102,14 @@ export function develop(board,saved,opts={}){
       divide(i,depth%4,depth<4?.5:1.5);
     }
   }
+  // Genesis #347 comparison only. Prewire a breadth-first tree at birth.
+  // Dormant sites are absent from geometric routing until their donor tick.
+  if(opts.dormant && !saved){
+    if(opts.fixed || opts.root || opts.schedule || opts.dormant.length>c.forks)
+      throw Error('incompatible dormant comparison');
+    state.reserve=Array.from({length:c.forks},(_,i)=>[
+      bud(i,1,nodes[0].weights),bud(i,-1,nodes[0].weights)]);
+  }
   let sham=g.seed;
   function grow(i){
     const n=nodes[i];
@@ -113,6 +121,23 @@ export function develop(board,saved,opts={}){
       n.m2[k]+=d*(v-n.mean[k]);
     });
     if(opts.root || state.births.length>=c.forks) return;
+    if(opts.dormant){
+      const j=state.births.length;
+      if(state.steps!==opts.dormant[j]) return;
+      const parent=nodes[j], depth=Math.floor(Math.log2(j+1));
+      parent.axis=depth%4;
+      parent.threshold=depth<4?.5:1.5;
+      parent.children=[nodes.length,nodes.length+1];
+      for(const child of state.reserve[j]){
+        child.weights=parent.weights.slice();
+        nodes.push(child);
+      }
+      state.reserve[j]=null;
+      state.births.push([state.steps,j,parent.axis,parent.threshold]);
+      episodes.push(lesson);
+      links=null;
+      return;
+    }
     if(opts.schedule){
       while((opts.byLesson?lesson:state.steps)===opts.schedule[state.births.length]){
         const tips=nodes.map((v,j)=>v.children?-1:j).filter(j=>j>=0 && j!==i);
