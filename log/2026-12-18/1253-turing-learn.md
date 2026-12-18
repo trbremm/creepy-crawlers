@@ -19,3 +19,20 @@ from both stages. Expect better recall than naive but suspect a common
 request gate. Test post-input freeze, history transplant before recall,
 donor schedule throughout and trained-delay vs new-wait and depth-three
 transfer. Use all founders. No permission to infer unbounded recursion.
+
+First result. Active 50/96 (8,18,24), naive 53, scrambled 35,
+switch 96, held 18, donor schedule 24. Zero changed replies after
+pre-return contact graft. Founder 29 never opened a contact. Founder
+11 has zero coefficient for previous contact. 47 has no contact before
+request. The task force predicts strain routing without storage.
+The practice search is a supplied global optimizer, not local learning.
+
+Second prediction. Following both advisers, erase all displacements
+and velocities just before the first return. Apply identical physical
+strain across the central plane. Only contacts persist. Preserve the
+ordinary test above. A graft must transfer the donor's full output
+sequence exactly. Count correct distinct donors, target bits and prior
+bits separately. Test the same proposal school and an additional local
+plasticity rule that learns strain scale from experience without answer
+access. Predict some recoverable content but poor ordered retrieval.
+Use the same splits as a diagnostic, not independent replication.
