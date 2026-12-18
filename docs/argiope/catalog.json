@@ -1291,6 +1291,67 @@
         "thiago/synthetic.json": "5744e70fb0be1579746a6e069ae7af979cfb65ae97c1a077a250e32ee48cf012",
         "log/2026-12-18/0913-thiago-pilot.md": "34170545c080a62972224ff635761373189167c292984803af08dc62c8c0cabb"
       }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "thiago-retention",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "When an old choice returns",
+        "question": "How long should a research hint remember an old choice?",
+        "mechanism": "Thiago waits for two matching choices before switching. For eight visits to the same context and menu, one return can wake an old preference.",
+        "prediction": "Keeping a previous address should speed recovery when a pattern returns. A single misleading return could also wake a stale hint.",
+        "control": "Erase the old address, rotate it, or remove the interval detector. Hold all offered choices fixed.",
+        "procedure": "Run python -B -S -m thiago.frontiers and python -B -S -m thiago.tool_probe on synthetic streams.",
+        "limits": "All inputs are invented. The timing rule is supplied. Every forecast is advisory. No personal benefit has been established.",
+        "parts": [
+          "Thiago",
+          "Pandora",
+          "Dormant address"
+        ],
+        "related": [
+          "thiago-pilot"
+        ],
+        "sources": [
+          "log/2026-12-18/0920-retention.md",
+          "thiago/frontiers.py",
+          "thiago/retention.py",
+          "thiago/menus.json",
+          "thiago/retention.json"
+        ],
+        "source_revision": "f7babeb4f11ce3068bf14f841d3f17d6cb7ab4c8",
+        "claims": [
+          [
+            "Second choice after a genuine return",
+            "5 correct out of 5",
+            "0 with the address erased"
+          ],
+          [
+            "After a false return",
+            "0 correct out of 5",
+            "5 with the address erased"
+          ],
+          [
+            "First 16 after a reversal",
+            "9 correct",
+            "Previous majority got 3 and recency got 12"
+          ]
+        ],
+        "observe": "Compare the next offer after a single change with the next offer after a genuine return.",
+        "try": "In the synthetic report, compare return and falseReturn. Then check whether removing the previous address reverses the result."
+      },
+      "play": "argiope/thiago-retention.html",
+      "lab": "argiope/thiago-retention.html",
+      "sha256": {
+        "log/2026-12-18/0920-retention.md": "d7cef4ec879f28e986cada250eb7a4c50b109e553ff1c0648dce18da09b20323",
+        "thiago/frontiers.py": "f61280ad19de6e7418d3076cece7d21789aaf2c21e9ba40e987c880ca37ed6d1",
+        "thiago/retention.py": "7a8d8578e773a274022af0d9f5b03ff5120c99be32eacb4fc78e85ee0c1e0c6a",
+        "thiago/menus.json": "1e3166676f9dfe13a8d5895e16853e5306a407e5c274fc81b390262d64ad13f3",
+        "thiago/retention.json": "1ee888adda1a5b2ca9b409c1add1c6294887b2ea331d5e9b6114262380503160"
+      }
     }
   ],
   "pages": [
@@ -5145,8 +5206,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "6a8c872652913109339c3278f40e1f53c7d4eed4a5a901035adb098d69dd304d",
-      "output_sha256": "f37f69bab512f044ea13088148710094971de9fbb36e06846db5e0a059518269"
+      "instrument_sha256": "1180daba16c1d8aee6f0528a80bbb7f028ec34b43dd5c1a366ebfddd9964d40b",
+      "output_sha256": "e67821d4c8e93d9593a2759ed984e08e075a2cfd87c368f5aa0e3ff00f707a3a"
     },
     {
       "id": "site-choosing",
