@@ -43,15 +43,21 @@ def experience(board,pattern="intermittent"):
 
 
 @contextmanager
-def controller(pattern="intermittent", *, live=False, cancel=None, gland=False, chorus=False):
+def controller(pattern="intermittent", *, live=False, cancel=None, gland=False, chorus=False, cord=False):
+    chorus=chorus or cord
     gland=gland or chorus
     if gland and not live:
         raise ValueError('The gland requires the live body interface')
     body='bolt-compass' if chorus else 'bolt-gland' if gland else 'bolt-live' if live else 'bolt'
-    board=value.grow(value.write(body))
+    if cord:
+        from .cord import study
+        card=study()
+    else:
+        board=value.grow(value.write(body))
+        card=dict(board=board,experience=experience(board,pattern))
     with TemporaryDirectory() as d:
         path=Path(d)/'card.json'
-        path.write_text(json.dumps(dict(board=board,experience=experience(board,pattern))),encoding='utf8')
+        path.write_text(json.dumps(card),encoding='utf8')
         env=dict(os.environ,CHRONOS_TRIAL=str(path))
         with hardware.worker(str(ROOT/'sphero/value-trial.mjs'),'value',cancel=cancel,env=env) as step:
             yield step
@@ -98,7 +104,8 @@ def physical(address):
     return run_selected(matches[0])
 
 
-def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,chorus=False,relink=None,peer=None):
+def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,chorus=False,cord=False,relink=None,peer=None):
+    chorus=chorus or cord
     from sphero.compass_light import Lamps
     cancelled=stop.is_set if stop else lambda:False
     out=Path(os.environ['LOCALAPPDATA'])/'CreepyCrawlers'/'chronos-trials'
@@ -106,8 +113,8 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
     from uuid import uuid4
     path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'-'+uuid4().hex[:10]+'.jsonl')
     print('Local recording',path,flush=True)
-    with controller(live=True,cancel=cancelled,gland=gland,chorus=chorus) as step,path.open('x',encoding='utf8') as trace:
-        protocol='chorus-ink' if chorus else 'gland-1' if gland else 'value-live'
+    with controller(live=True,cancel=cancelled,gland=gland,chorus=chorus,cord=cord) as step,path.open('x',encoding='utf8') as trace:
+        protocol='compass-cord-1-reverse' if cord else 'chorus-ink' if chorus else 'gland-1' if gland else 'value-live'
         hardware.emit(trace,dict(event='session',protocol=protocol,seconds=None,budget=None))
         print('Starting BOLT. Ctrl+C to stop.',flush=True)
         try:
@@ -137,6 +144,7 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
                 row['sample'].update(accelerometer=raw['accelerometer'],attitude=raw['attitude'])
                 if lamps:
                     row['sample']['light']=dict(panel=hasattr(lamps.toy,'draw_compressed_frame_player_line'),
+                        displayed=(lamps.applied or {}).get('line'),
                         ack=(lamps.applied or {}).get('id'),own=(lamps.applied or {}).get('rgb'),
                         peer=peer() if peer else None)
                 if chorus:

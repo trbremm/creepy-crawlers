@@ -47,13 +47,13 @@ export function ink(board,cut={},saved){
     s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;
     return s.seed/2147483648-1;
   }
-  function credit(id){
+  function credit(id,displayed){
     if(!id||id<=s.last)return;
     const e=s.eligibility.find(t=>t.id===id);
     s.last=id;
     s.eligibility=s.eligibility.filter(t=>t.id>id);
     if(!e||cut.gland)return;
-    const score=align(e.line,e.angle+(cut.rotate??0));
+    const score=align(displayed??e.line,e.angle+(cut.rotate??0));
     const change=score-s.baseline;
     s.baseline+=.08*change;
     s.reward=score;
@@ -61,7 +61,7 @@ export function ink(board,cut={},saved){
   }
   function mark(taps,v,angle,packet={}){
     const {panel,ack,peer}=packet;
-    if(panel)credit(ack);
+    if(panel)credit(ack,packet.displayed);
     const noise=board.motors.map(i=>panel&&!cut.freeze&&i>=6&&i<10?random():0);
     const input=[...taps,v[0],v[3],Math.cos(angle),Math.sin(angle),...s.drive];
     const other=peer&&!cut.deaf?peer.map(q=>q/255):[0,0,0,0,0,0];

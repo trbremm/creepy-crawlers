@@ -79,6 +79,7 @@ class Session:
     def __init__(self,gland=False,chorus=False):
         self.gland=gland or chorus
         self.chorus=chorus
+        self.cord=False
         self.lock=Lock()
         self.stop=Event()
         self.busy=False
@@ -103,7 +104,7 @@ class Session:
             status=self.status
             if status=='Running' and time.monotonic()-self.updated>2:
                 status='Waiting for telemetry'
-            brain='chorus' if self.chorus else 'gland' if self.gland else 'original'
+            brain='cord' if self.cord else 'chorus' if self.chorus else 'gland' if self.gland else 'original'
             return dict(busy=self.busy,status=status,mode=self.mode,rows=self.rows[:],level=self.level,brain=brain,
                         file=self.file,devices={k:f'{v.name} / {v.address}' for k,v in self.devices.items()})
 
@@ -127,8 +128,9 @@ class Session:
                 return
             if self.busy:
                 raise ValueError('Another operation is in progress.')
-            if action in ('brain=original','brain=gland','brain=chorus'):
-                self.chorus=action=='brain=chorus'
+            if action in ('brain=original','brain=gland','brain=chorus','brain=cord'):
+                self.cord=action=='brain=cord'
+                self.chorus=self.cord or action=='brain=chorus'
                 self.gland=action!='brain=original'
                 self.rows=[]
                 self.file=None
@@ -167,7 +169,7 @@ class Session:
                     toy=self.devices[action]
                 try:
                     result=trial.run_selected(toy,self.stop,self.add,lambda:self.level,
-                                              gland=self.gland,chorus=self.chorus,relink=self.reconnect,
+                                              gland=self.gland,chorus=self.chorus,cord=self.cord,relink=self.reconnect,
                                               peer=self.partner.signal if self.partner else None)
                 except TimeoutError as exc:
                     if self.stop.is_set():

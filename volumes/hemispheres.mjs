@@ -66,7 +66,16 @@ export function pair(g,practice,cut={},saved){
     }
     if(commands[0].speed!==commands[1].speed)throw Error('Unshared pulse');
     const wave=spine?.advance(commands,first.map(r=>r.done?[0,0,0]:r.value.drive));
-    return {speed:commands[0].speed,heading:s.heading,vote,wave};
+    const out={speed:commands[0].speed,heading:s.heading,vote,wave};
+    if(cut.express){
+      const [a,b]=commands.map(c=>c.mind);
+      // One shared luminous surface. Both hands receive its actual line
+      // on acknowledgement, with eligibility retained for their own stroke.
+      const mix=k=>a.ink[k].map((v,i)=>Math.round((v+b.ink[k][i])/2));
+      const ink={...a.ink,rgb:mix('rgb'),line:mix('line'),color:mix('color')};
+      out.mind={...a,ink,vote,wave,other:b,firstInk:a.ink};
+    }
+    return out;
   }
   return {step,save:()=>({state:structuredClone(s),brains:brains.map(b=>b.save()),cord:spine?.save()})};
 }
