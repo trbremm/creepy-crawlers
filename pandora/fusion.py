@@ -22,23 +22,33 @@ def study(request, out, replay=False):
                 raise ValueError("Changed "+name)
         else:
             path.write_text(json.dumps(value, indent=2, allow_nan=False)+"\n", encoding="utf8")
-    card = fusion.write()
     record("request", dict(operation="pandora/fusion.py", request=request, followup=BOUNDARY))
-    record("genome", card)
-    stages = fusion.grow(card)
     def worker(**opts):
         cmd = ["node", "--permission", "--allow-fs-read=pandora/fusion.mjs",
                "--allow-fs-read=volumes/voice.mjs", "pandora/fusion.mjs"]
         return json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=100,
             input=json.dumps(dict(stages=stages, **opts), allow_nan=False).encode()))
     summary = {}
-    for seed in (11, 29, 47):
-        run = worker(seed=seed)
-        rows = run["results"]
-        if rows[-1] != worker(resume=run["state"]):
-            raise ValueError("Restart drift")
-        record(str(seed), rows)
-        summary[str(seed)] = [r["distant"]["best"]["hits"] for r in rows]
+    for face in ("square", "ring"):
+        card = fusion.write(face)
+        stages = fusion.grow(card)
+        record(face, card)
+        clock = {}
+        for seed in (11, 29, 47):
+            run = worker(seed=seed, clock=clock)
+            rows = run["results"]
+            if rows[-1] != worker(resume=run["state"], clock=run["clock"]):
+                raise ValueError("Restart drift")
+            if seed == 11:
+                clock = run["clock"]
+                clock["4"] = rows[-1]["clock"]
+                clock.update({"wait"+str(x["wait"]):x["tick"] for x in rows[-1]["settle"]})
+            elif (any(r["clock"] != clock[str(r["n"])] for r in rows) or
+                  any(x["tick"] != clock["wait"+str(x["wait"])] for x in rows[-1]["settle"])):
+                raise ValueError("Clock drift")
+            name = face+str(seed)
+            record(name, rows)
+            summary[name] = [r["matched"] for r in rows]
     return summary
 
 
