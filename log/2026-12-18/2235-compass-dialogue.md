@@ -60,3 +60,17 @@ Yin rejoined with the same worker. Yang encountered Windows HRESULT
 retryable connection errors while the operator still requests play.
 The fixture exercises that exact code and Stop. A radio outage can
 still interrupt movement. The observation does not identify its cause.
+
+## Integration exceptions
+
+The full run passed 36 of 37 checks. One asynchronous paired fixture
+missed the initial zero-degree roll at full level. Later headings were
+sent. A focused repeat failed too, then a trace-enabled replay passed
+without changing the assertion. Timing is a possible explanation,
+not established from the failed traces. The separate cancellation test
+passed. Keep the first-command check.
+
+The final relay build recovered Yang after both HRESULT and cancelled
+future errors. It received 52 distinct lamp acknowledgments before the
+next dropout. Both devices subsequently disappeared from discovery.
+The isolated exchange test remains separate from live paired evidence.
