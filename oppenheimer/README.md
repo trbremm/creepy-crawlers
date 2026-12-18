@@ -26,6 +26,7 @@ When two explanations fit the same observations, ask the Council's
 [curiosity specialist](../PROJECT_SPECIALISTS.md#asking-a-useful-question)
 what to try next. Run `python -m oppenheimer toddler` for the Genesis
 example or pass a [local observation file](../toddler/README.md).
+For a priced sequence, run `python -m oppenheimer toddler toddler/switches.json --budget 2`.
 The command proposes a question. It never conducts an experiment or contacts a teacher.
 
 ## Track Council dependence

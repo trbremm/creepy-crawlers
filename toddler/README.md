@@ -19,6 +19,49 @@ An answer of 3 leaves the start rule. An answer of 0 leaves the direction
 rule. An answer of 9 rules out both. These replies are alternatives to try,
 not measurements. The two lookups can miss a physical rotation rule.
 
+## When the best first question costs too much
+
+There are two hidden switches. For two credits you can check whether they
+differ. That leaves two possibilities and no money. Toddler can instead
+inspect the left switch for one credit, then the right for one more.
+Try a [four-candidate problem](switches.json).
+
+~~~console
+python -m oppenheimer toddler toddler/switches.json
+python -m toddler toddler/switches.json --budget 1 --answer 1
+python -m toddler toddler/switches.json --answer 1 --answer 0
+~~~
+
+The first answer narrows the possibilities to 10 and 11. The second
+identifies 10. An unexpected observation such as 9 rejects every explanation.
+
+For inferred questions, pass an explicit list of interventions your apparatus
+permits. Run this from the repository root in Python.
+
+~~~python
+from toddler import ask, demo
+p = demo()
+p["available"] = [{"when": {"start": "3", "direction": "clockwise"}, "cost": 2}]
+print(ask(p)["question"])
+print(ask(dict(p, budget=1))["status"])      # unaffordable
+print(ask(dict(p, available=[]))["status"])  # indistinguishable
+~~~
+
+Only listed, unobserved combinations are considered. They need a known
+value for each fitted rule. For explicit predictions, omit impossible rows
+and give each unanswered row its own optional `cost`.
+
+Setting `budget`, `--budget` or a probe cost enables exact planning on
+up to ten remaining candidates and 32 available questions. Each probe costs
+a positive integer, default one. The initial budget is a nonnegative integer
+or, if omitted, enough to ask everything. The planner minimizes the largest
+number of hypotheses left after any consistent sequence of answers, then
+the largest total cost. Ties follow row order. It may stop early if the
+worst case cannot improve. The next question depends on the reply.
+`answer` freezes the inferred forecasts, keeps the original observations
+and carries forward only the unspent part of the promised worst-case cost.
+The experimenter supplies feasibility, prices and answers.
+
 ## Bring a problem
 
 Save an object like this in a UTF-8 file and run
@@ -49,8 +92,8 @@ to record evidence. Leave it out for available experiments.
 }
 ~~~
 
-Toddler rules out candidates that disagree with any answer. Among equally
-priced probes it minimizes the largest group that could survive a reply.
+Toddler rules out candidates that disagree with any answer. In legacy mode without costs or budget
+it minimizes the largest group that could survive a reply.
 Ties follow case order, then field and value order alphabetically in inference
 mode. It stops with one remaining candidate, no fit, or no available
 disagreement. A lone survivor can still be wrong. Use small deterministic

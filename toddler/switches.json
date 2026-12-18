@@ -1,0 +1,12 @@
+{
+  "target": "the reading",
+  "budget": 2,
+  "cases": [
+    {"when": {"sensor": "difference"}, "cost": 2,
+     "predictions": {"00": "0", "01": "1", "10": "1", "11": "0"}},
+    {"when": {"sensor": "left"}, "cost": 1,
+     "predictions": {"00": "0", "01": "0", "10": "1", "11": "1"}},
+    {"when": {"sensor": "right"}, "cost": 1,
+     "predictions": {"00": "0", "01": "1", "10": "0", "11": "1"}}
+  ]
+}

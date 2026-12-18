@@ -10,12 +10,17 @@ from . import answer, ask, demo
 def configure(parser):
     parser.add_argument("problem", type=Path, nargs="?", help="JSON file (default Genesis)")
     parser.add_argument("--answer", action="append", default=[], help="reply to the next question, repeatable")
+    parser.add_argument("--budget", type=int, help="override initial plan budget in whole units")
     parser.add_argument("--json", action="store_true", help="print the decision as JSON")
 
 
 def run(args):
     try:
         problem = demo() if args.problem is None else json.loads(args.problem.read_text(encoding="utf-8-sig"))
+        if args.budget is not None:
+            if not isinstance(problem, dict):
+                raise ValueError("Expected a JSON object.")
+            problem["budget"] = args.budget
         for value in args.answer:
             problem = answer(problem, value)
         result = ask(problem)
