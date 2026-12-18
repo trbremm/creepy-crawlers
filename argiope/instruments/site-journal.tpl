@@ -107,6 +107,11 @@ A new six-question game asks which room to try again after a prediction fails. M
 and try the same change at the tip joint. A demonstration with supplied movement.</p>
 </article>
 
+<article class="day" id="d2026-12-19-pebble">
+<h2>A little rock in two lights</h2>
+<p>After two tilt lessons the pupil shaded a supplied stone. <a href="../argiope/play.escher-paper.html#pebble">Cut the mesh</a> and watch both faces flatten.</p>
+</article>
+
 <article class="day" id="d2026-12-18-ink">
 <h2>How much fits on a wing?</h2>
 <p><a href="../argiope/play.escher-wings.html#atlas">Bend one vein on Comet</a> and watch its neighbours grow a new pattern. Switch off colour to compare the ink masks alone. Try the same growth rule on Reed.</p>

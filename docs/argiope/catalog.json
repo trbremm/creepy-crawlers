@@ -2990,7 +2990,14 @@
           "pandora/escher_paper.mjs",
           "volumes/escher.mjs",
           "volumes/voice.mjs",
-          "escher/paper.js"
+          "escher/paper.js",
+          "escher/pebble.js",
+          "escher/pebble/stone.json",
+          "escher/pebble/scores.json",
+          "volumes/artist_pair.mjs",
+          "mendel/artist_pair.py",
+          "pandora/pebble.py",
+          "log/2026-12-19/0048-a-little-rock.md"
         ],
         "related": [
           "escher-wings",
@@ -3005,6 +3012,11 @@
           "Voice"
         ],
         "claims": [
+          [
+            "A little rock",
+            "182 of 221 pixels changed tone",
+            "Two learned tilt responses shade a supplied relief. Disconnecting the mesh made both views flat."
+          ],
           [
             "Ink and tip",
             "12 of 12 exact",
@@ -3058,6 +3070,13 @@
         "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
         "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
         "escher/paper.js": "005a522f7c00d6b9aef3a375ac4afa29da86a3a9e1facd3032bc9096668d1ba3",
+        "escher/pebble.js": "a3e8c24ddae00c8c232dc21b6d8b2d4a7230e26ccbaa7de5e89b65336e7a10a2",
+        "escher/pebble/stone.json": "7c797d3d1ec29033184657d5086fe72f059c65e7b8d17b74b7da251e37cbaccc",
+        "escher/pebble/scores.json": "2bd18c78716dda0d65bbaac4ae18d891314a25d238366af506e43ddf51785a72",
+        "volumes/artist_pair.mjs": "61ab55c5ef248d789149adb7f213d16df16ae39182ff856ce4a5f95dfcb03f7d",
+        "mendel/artist_pair.py": "37fb82b76a10077c7bb9bac211d58c1ef512b1960b826295b470fb61ac246d2b",
+        "pandora/pebble.py": "e4cce0b0f4c6b1b20445260c7892c65b586796806d4040527e08cc310d1d7c42",
+        "log/2026-12-19/0048-a-little-rock.md": "faecc2ddcaf412c731b105eb28e16e2475684839f7e8d71139219a25a942c324",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
       },
       "illustration": {
@@ -3319,7 +3338,7 @@
         "escher/atlas.js": "6e4d431ae3278f38ac929a0ca4a4d8306b42e9aaa8b956287146730dc730bce0",
         "escher/atlas/scores.json": "a29d950e9d9aded2ad1d82b2b52ccbc2977fb5ebe915d1f1836ee4bc77199d53",
         "pandora/tide_test.mjs": "ae61ff1c6f1aa4954f2ad67ffa9b52289eb781545e334c0931576baf4f2f8f6a",
-        "log/2026-12-18/2336-territories-in-print.md": "5905a4e829c78015ecf6faa0d9136adb527d19b3c65abd145d40429a884677a8",
+        "log/2026-12-18/2336-territories-in-print.md": "72cfbfc6c4719ae1ba0c7c55ed805f40c176c90ee57b102a2f73ed785b3d8f8b",
         "escher/territory.js": "430fbd0217812313b2df257f774fcaeb9976a9d954191f2d903846ee48a0c361",
         "escher/territory.mjs": "c3e856dbd6cff0c560327f5b52569ce1fbf43e5ea9b5c9b2422e06f7bfa2ad15",
         "escher/ink/calibrated/Reed-47.json": "3d61149e2b6b4da3942e12ca09a544a2b6092e9bd3f1b3c67675ebbfa3d8cf3f",
@@ -25202,8 +25221,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "0f04c1956f540aca73d099afa9b15791b757e1502377e359453c9a328a36faa5",
-      "output_sha256": "77334f0a77d4666921445f8603fab7625bbc2b8842f16195768f8d207250c049"
+      "instrument_sha256": "e28ed3c8e5b18686d033781ae40124324849d31b146fc03b1ef4a17f1a2c1d53",
+      "output_sha256": "df2dfdc3e133cc70519b755ac12c4235cde9d7c40fb6821d79c2432415b3c171"
     },
     {
       "id": "site-choosing",
@@ -26999,7 +27018,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "71df8e69748941ffd87f672dda4d2abf38e57d008912106acbf74af40fea7485"
+      "output_sha256": "125ca4510d6ff499644e1668ca47e9a47ecce7d809e86eb41852b7786185a355"
     },
     {
       "id": "site-material-local-arms",

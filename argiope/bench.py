@@ -65,6 +65,10 @@ def payload(root, g):
     if kind == "paper":
         from mendel import escher
         data = load(root/"escher/paper/11-memory.json")
+        from mendel import artist_pair
+        stone=load(root/"escher/pebble/stone.json")
+        data["stone"]=dict(board=artist_pair.grow(artist_pair.write(11)),
+                           **{key:stone[key] for key in ("ids","signals","frozen","birth")})
         data["board"] = escher.grow(data.pop("gene"))
     if kind == "mosaic":
         from mendel import escher
@@ -164,6 +168,8 @@ def draw(root, g, style):
         else:
             source += module(f"pandora/escher_{name}.mjs")+"\n"
         source += module(f"escher/{name}.js")
+        if name=="paper":
+            source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/pebble.js")+"\n})();\n"
         if name=="wings":
             source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/duet.js")+"\n"+module("escher/butterfly.js")+"\n})();\n"
             source += "(()=>{\n"+module("pandora/escher_time.mjs")+"\n"+module("escher/time.js")+"\n})();\n"
