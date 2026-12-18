@@ -142,5 +142,14 @@
     "test": "test_semantic_update",
     "control": "test_semantic_controls",
     "limit": "Four supervised relations, newest match order and polarity symmetry supplied. See pandora.test_meaning for live checks."
+  },
+  {
+    "goal": "Use a one-bit consequence to teach a question that changes Seebug's steering",
+    "tried": "Show each event a meaning label",
+    "scaffold": "Supply a match class during practice",
+    "replacement": "Run python -B -m pandora.bug_play --cue K and change K to M.",
+    "test": "test_bug_consequence",
+    "control": "test_bug_cuts",
+    "limit": "Two tactile cues, trained event reader and supplied side wiring. Compare the shuffled school and the saved failures."
   }
 ]

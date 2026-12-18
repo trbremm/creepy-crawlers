@@ -786,3 +786,5 @@ writes physical commands or changes the CLI evidence.
 [Ask for one earlier edit](../ouroboros/rail/README.md) using the same motor tissue at every depth.
 
 [Recall an event by a learned cue](../ouroboros/meaning/README.md) without supplying its position.
+
+[Steer Seebug from a recalled event](../ouroboros/bug-consequence/README.md) with one-bit training feedback.

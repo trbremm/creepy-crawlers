@@ -36,6 +36,24 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def _bug_trials(self):
+        path=ROOT/"ouroboros/bug-consequence/live/traces.json"
+        return [r["arms"] for r in json.loads(path.read_bytes()) if r["lesson"]!="shuffled"]
+
+    def test_bug_consequence(self):
+        trials=self._bug_trials()
+        self.assertEqual(len(trials),24)
+        for t in trials:
+            live=t["live"]
+            self.assertTrue(live["correct"] and live["hit"])
+            self.assertLess(live["changed"]["requested"],live["changed"]["eye"])
+
+    def test_bug_cuts(self):
+        for t in self._bug_trials():
+            for arm in ("original","cross","memoryCut","outputCut","motorCut"):
+                self.assertFalse(t[arm]["hit"])
+            self.assertEqual(t["memoryCut"]["digest"],t["original"]["digest"])
+
     def test_semantic_update(self):
         r=json.loads(self.cli("seam","--reader","meaning","--audit"))
         b=r["report"]["balanced"]

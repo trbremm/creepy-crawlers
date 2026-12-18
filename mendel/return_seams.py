@@ -65,6 +65,19 @@ def associative(seed, basis="full"):
     return dict(selective(seed), association=dict(basis=basis, cues=["K","M","P","R"]))
 
 
+def seebug(seed, mirror=True, rate=.04, bounded=False):
+    """No trained cue, target or initial choice in the developmental description."""
+    if type(mirror) is not bool or rate not in (.04,.16):
+        raise ValueError("invalid tactile organ")
+    if type(bounded) is not bool:
+        raise ValueError("invalid budget")
+    gene = dict(associative(seed,"even"), association=dict(basis="even",cues=["K","M"]),
+                insect=dict(kind="A",segments=4,plasticity=rate,gain=.75,mirror=mirror))
+    if bounded:
+        gene["insect"]["budget"]=1
+    return gene
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
@@ -80,6 +93,8 @@ def grow(gene):
         clean = selective(gene["seed"])
     if "association" in gene:
         clean = associative(gene["seed"],gene["association"]["basis"])
+    if 'insect' in gene:
+        clean = seebug(gene['seed'],gene['insect']['mirror'],gene['insect']['plasticity'],'budget' in gene['insect'])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))

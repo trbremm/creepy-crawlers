@@ -126,12 +126,18 @@ export function selective(board,saved){
   // Context in the wave immediately ahead is the outcome of this edit.
   // At the newest boundary the fast receptors carry the present observation.
   const spec=gene.association
-  function features(v){
+  function products(v){
     const out=[1]
     if(spec.basis!=="even")out.push(...v)
     if(spec.basis!=="linear")
       for(let i=0;i<v.length;i++)for(let j=0;j<i;j++)out.push(v[i]*v[j])
     return out
+  }
+  function features(v){
+    const raw=products(v)
+    if(!gene.insect?.mirror)return raw
+    const twin=products([v[1],v[0],-v[2],v[4],v[3]])
+    return raw.map((x,j)=>(x+twin[j])/2)
   }
   if(spec && reader?.keys && (!Array.isArray(reader.keys) ||
      reader.keys.length!==spec.cues.length ||
@@ -163,7 +169,39 @@ export function selective(board,saved){
     }
     return match?emit(match,cut):[null,null,null]
   }
+  // One choice, then a single environmental consequence. The eligibility
+  // vector accumulates local stop/pass decisions without retaining events.
+  let pending,randomState=saved?.randomState??gene.seed
+  if(gene.insect && reader)reader.keys??=spec.cues.map(()=>zeros(features(zeros(5)).length))
+  function attempt(cue){
+    const k=spec.cues.indexOf(cue)
+    if(!gene.insect || pending || k<0)throw Error("bad practice request")
+    const w=reader.keys[k], trace=zeros(w.length)
+    pending={k,trace}
+    for(const {drive,x} of scan()){
+      const z=w.reduce((s,v,j)=>s+v*x[j],0)
+      const p=1/(1+Math.exp(-z))
+      randomState=(Math.imul(1664525,randomState)+1013904223)>>>0
+      const accept=randomState/4294967296<p
+      for(let j=0;j<w.length;j++)trace[j]+=(Number(accept)-p)*x[j]
+      if(accept)return emit(drive)
+    }
+    return [null,null,null]
+  }
+  function outcome(bit){
+    if(!pending || (bit!==0 && bit!==1))throw Error("expected one consequence bit")
+    const {k,trace}=pending
+    const w=reader.keys[k]
+    for(let i=0;i<w.length;i++)w[i]+=gene.insect.plasticity*(2*bit-1)*trace[i]
+    if(gene.insect.budget){
+      const size=Math.hypot(...w)
+      if(size>gene.insect.budget)
+        for(let i=0;i<w.length;i++)w[i]*=gene.insect.budget/size
+    }
+    pending=undefined
+  }
   function ground(lessons){
+    if(gene.insect)throw Error("no labeled practice on this port")
     const n=features(zeros(5)).length
     const G=range(n).map((_,i)=>range(n).map(j=>i===j?gene.ridge*lessons.length:0))
     const B=spec.cues.map(()=>zeros(n))
@@ -181,7 +219,12 @@ export function selective(board,saved){
     reader.keys=B.map(b=>settle(G,b,[],0,"dense").links.map(e=>e.weight))
     reset()
   }
-  function save(){return {gene,reader:structuredClone(reader),tiles:structuredClone(tiles)}}
+  function save(){
+    if(pending)throw Error("finish the choice before saving")
+    const state={gene,reader:structuredClone(reader),tiles:structuredClone(tiles)}
+    if(gene.insect)state.randomState=randomState
+    return state
+  }
   function teach(lessons,protect){
     // Compare local transport laws by their fit to supervised queries.
     // All candidates see identical presentations. Missing pulses pay full cost.
@@ -230,5 +273,5 @@ export function selective(board,saved){
     reset()
     return candidates.map(({hop,loss})=>({hop,loss}))
   }
-  return {observe,ask,save,reset,teach,ground,associate}
+  return {observe,ask,save,reset,teach,ground,associate,attempt,outcome}
 }
