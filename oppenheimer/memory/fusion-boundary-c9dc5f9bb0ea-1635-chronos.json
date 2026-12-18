@@ -1,0 +1,13 @@
+{
+  "topic": "fusion-boundary",
+  "intent": "Separate contacts from ringing in joined tissue without timing labels",
+  "intervention": "Compare prediction across rates with matched phase admissions and vary receiver history at attachment.",
+  "observation": "429/456 contacts with 26 extras. Phase rescue 437 versus shuffled 436.94. All 101 training extras per reconstruction preceded first impact.",
+  "interpretation": "Check the join itself before attributing early activity to external events.",
+  "uncertainty": "Synthetic fixed traces with inherited landmarks. No selective phase benefit established.",
+  "next_test": "Grow the reader before the join and compare silent with immediate-contact joins without muting.",
+  "source": "log/2026-12-18/1635-chronos.md",
+  "revision": "c9dc5f9bb0ea7f328e11241944a48b1528d00e93",
+  "outcome": "supports",
+  "audience": "Fusion, Ouroboros, Erasure, Council and BOLT"
+}
