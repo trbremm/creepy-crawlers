@@ -17,6 +17,7 @@ def animal_arguments(parser):
     from pathlib import Path
     parser.add_argument("output", type=Path, help="fresh lesson folder or fresh replay PNG")
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--description", help="use WordNet for a species proxy, preserving the original request")
     mode.add_argument("--request", help="local hive request, e.g. Draw a dog.")
     mode.add_argument("--intake", type=Path, help="repeat a recorded selection without any model")
     mode.add_argument("--replay", type=Path, help="draw from a pupil alone with no reference or model")
@@ -27,6 +28,13 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    from pathlib import Path
+    reader = sub.add_parser("descriptions", help="Inspect grounded animal meanings and source sentences")
+    read = reader.add_mutually_exclusive_group(required=True)
+    read.add_argument("--search", help="rank supporting descriptions without selecting a reference")
+    read.add_argument("--read", help="word or short description")
+    read.add_argument("--archive", type=Path, help="audit the digest against WordNet 3.0")
+    read.add_argument("--study", action="store_true", help="repeat the recorded controls")
     animal_arguments(sub.add_parser("animal-school", help="Teach Escher from a local visual reference"))
     from .curiosity_lab import arguments as curiosity_arguments
     curiosity_arguments(sub.add_parser("curiosity", help="Decide when another observation is worth its cost"))
@@ -247,6 +255,9 @@ def main():
     except SystemExit as exc:
         growth.note("command", "parser", "error" if exc.code else "completed")
         raise
+    if opts.action == "descriptions":
+        from .descriptions import main as describe
+        return describe(opts)
     if opts.action == "animal-school":
         from .animal_school import main as animal_main
         return animal_main(opts)

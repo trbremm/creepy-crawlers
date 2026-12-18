@@ -204,3 +204,18 @@ class Practice(unittest.TestCase):
             self.assertEqual(ground("Draw a kitten.")["choice"], "NONE")
         with patch.object(hive, "consult", return_value="CAT"):
             self.assertEqual(ground("Draw a dog.")["choice"], "NONE")
+
+    def test_description_evidence(self):
+        from .descriptions import load
+        reader = load()
+        for word, species in zip(("puppy", "kitten", "foal", "lamb"), ("DOG", "CAT", "HORSE", "SHEEP")):
+            reply = reader.read(word)
+            self.assertEqual(reply["choice"], species)
+            self.assertIn(species.lower(), reply["evidence"][0]["description"])
+
+    def test_missing_reference(self):
+        from .descriptions import load
+        reader = load()
+        self.assertEqual(reader.read("duckling")["species"], "duck")
+        for word in ("duckling", "gosling", "calf", "cub"):
+            self.assertEqual(reader.read(word)["choice"], "NONE")

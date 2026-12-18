@@ -1,0 +1,458 @@
+{
+  "scores": {
+    "development": {
+      "literal": 0,
+      "blank": 0,
+      "rotated": 0,
+      "choice": 4,
+      "species": 4,
+      "abstained": 0
+    },
+    "challenge": {
+      "literal": 0,
+      "blank": 0,
+      "rotated": 0,
+      "choice": 1,
+      "species": 3,
+      "abstained": 4
+    },
+    "paraphrase": {
+      "literal": 0,
+      "blank": 0,
+      "rotated": 0,
+      "choice": 0,
+      "species": 0,
+      "abstained": 4
+    }
+  },
+  "trials": {
+    "development": [
+      {
+        "request": "puppy",
+        "relation": "young",
+        "species": "dog",
+        "reference": "DOG",
+        "choice": "DOG",
+        "matches": 1,
+        "evidence": [
+          {
+            "sense": "01322604",
+            "words": [
+              "puppy"
+            ],
+            "description": "a young dog"
+          }
+        ],
+        "expected": "dog",
+        "available": true,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      },
+      {
+        "request": "kitten",
+        "relation": "young",
+        "species": "cat",
+        "reference": "CAT",
+        "choice": "CAT",
+        "matches": 1,
+        "evidence": [
+          {
+            "sense": "02122948",
+            "words": [
+              "kitten",
+              "kitty"
+            ],
+            "description": "young domestic cat"
+          }
+        ],
+        "expected": "cat",
+        "available": true,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "HORSE"
+      },
+      {
+        "request": "foal",
+        "relation": "young",
+        "species": "horse",
+        "reference": "HORSE",
+        "choice": "HORSE",
+        "matches": 1,
+        "evidence": [
+          {
+            "sense": "02376542",
+            "words": [
+              "foal"
+            ],
+            "description": "a young horse"
+          }
+        ],
+        "expected": "horse",
+        "available": true,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "PIG"
+      },
+      {
+        "request": "lamb",
+        "relation": "young",
+        "species": "sheep",
+        "reference": "SHEEP",
+        "choice": "SHEEP",
+        "matches": 1,
+        "evidence": [
+          {
+            "sense": "02412440",
+            "words": [
+              "lamb"
+            ],
+            "description": "young sheep"
+          }
+        ],
+        "expected": "sheep",
+        "available": true,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "GOAT"
+      }
+    ],
+    "challenge": [
+      {
+        "request": "piglet",
+        "relation": "young",
+        "species": "pig",
+        "reference": "PIG",
+        "choice": "PIG",
+        "matches": 1,
+        "evidence": [
+          {
+            "sense": "02395694",
+            "words": [
+              "piglet",
+              "piggy",
+              "shoat",
+              "shote"
+            ],
+            "description": "a young pig"
+          }
+        ],
+        "expected": "pig",
+        "available": true,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "COW"
+      },
+      {
+        "request": "duckling",
+        "relation": "young",
+        "species": "duck",
+        "reference": "NONE",
+        "choice": "NONE",
+        "matches": 1,
+        "evidence": [
+          {
+            "sense": "01847170",
+            "words": [
+              "duckling"
+            ],
+            "description": "young duck"
+          }
+        ],
+        "expected": "duck",
+        "available": false,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      },
+      {
+        "request": "gosling",
+        "relation": "young",
+        "species": "goose",
+        "reference": "NONE",
+        "choice": "NONE",
+        "matches": 1,
+        "evidence": [
+          {
+            "sense": "01856072",
+            "words": [
+              "gosling"
+            ],
+            "description": "young goose"
+          }
+        ],
+        "expected": "goose",
+        "available": false,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      },
+      {
+        "request": "calf",
+        "relation": "unknown",
+        "species": null,
+        "reference": "NONE",
+        "choice": "NONE",
+        "matches": 2,
+        "evidence": [
+          {
+            "sense": "01887896",
+            "words": [
+              "calf"
+            ],
+            "description": "young of domestic cattle"
+          },
+          {
+            "sense": "01888045",
+            "words": [
+              "calf"
+            ],
+            "description": "young of various large placental mammals e.g. whale or giraffe or elephant or buffalo"
+          }
+        ],
+        "expected": null,
+        "available": false,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      },
+      {
+        "request": "cub",
+        "relation": "unknown",
+        "species": null,
+        "reference": "NONE",
+        "choice": "NONE",
+        "matches": 1,
+        "evidence": [
+          {
+            "sense": "01322685",
+            "words": [
+              "cub",
+              "young carnivore"
+            ],
+            "description": "the young of certain carnivorous mammals such as the bear or wolf or lion"
+          }
+        ],
+        "expected": null,
+        "available": false,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      }
+    ],
+    "paraphrase": [
+      {
+        "request": "A striped horse from Africa",
+        "relation": "description",
+        "species": null,
+        "reference": "NONE",
+        "choice": "NONE",
+        "matches": 0,
+        "evidence": [],
+        "expected": "zebra",
+        "available": false,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      },
+      {
+        "request": "A large animal with a trunk and tusks",
+        "relation": "description",
+        "species": null,
+        "reference": "NONE",
+        "choice": "NONE",
+        "matches": 0,
+        "evidence": [],
+        "expected": "elephant",
+        "available": true,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      },
+      {
+        "request": "A long neck and spots",
+        "relation": "description",
+        "species": null,
+        "reference": "NONE",
+        "choice": "NONE",
+        "matches": 0,
+        "evidence": [],
+        "expected": "giraffe",
+        "available": false,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      },
+      {
+        "request": "A bird that cannot fly and swims",
+        "relation": "description",
+        "species": null,
+        "reference": "NONE",
+        "choice": "NONE",
+        "matches": 0,
+        "evidence": [],
+        "expected": "penguin",
+        "available": true,
+        "literal": "NONE",
+        "blank": "NONE",
+        "rotated": "NONE"
+      }
+    ]
+  },
+  "retrieval": {
+    "development": {
+      "A striped horse from Africa": {
+        "expected": "zebra",
+        "ranks": {
+          "overlap": 194,
+          "rare": 7,
+          "pairs": 7
+        },
+        "top": [
+          "02118176",
+          "02391373",
+          "02427183",
+          "02123159",
+          "01535690"
+        ]
+      },
+      "A large animal with a trunk and tusks": {
+        "expected": "elephant",
+        "ranks": {
+          "overlap": null,
+          "rare": null,
+          "pairs": null
+        },
+        "top": [
+          "02153109",
+          "02503127",
+          "02397096",
+          "02080415",
+          "02081571"
+        ]
+      },
+      "A long neck and spots": {
+        "expected": "giraffe",
+        "ranks": {
+          "overlap": 16,
+          "rare": 10,
+          "pairs": 5
+        },
+        "top": [
+          "02008041",
+          "01709278",
+          "01858441",
+          "01710177",
+          "02439033"
+        ]
+      },
+      "A bird that cannot fly and swims": {
+        "expected": "penguin",
+        "ranks": {
+          "overlap": 346,
+          "rare": 376,
+          "pairs": 376
+        },
+        "top": [
+          "02198532",
+          "01327204",
+          "01991808",
+          "02269196",
+          "02203978"
+        ]
+      }
+    },
+    "fresh": {
+      "A black and white bear that eats bamboo": {
+        "expected": "giant panda",
+        "ranks": {
+          "overlap": 1,
+          "rare": 1,
+          "pairs": 2
+        },
+        "top": [
+          "02134084",
+          "02510455",
+          "02133400",
+          "02133704",
+          "02132974"
+        ]
+      },
+      "A slow animal that carries a shell": {
+        "expected": "snail",
+        "ranks": {
+          "overlap": 182,
+          "rare": 61,
+          "pairs": 61
+        },
+        "top": [
+          "02161457",
+          "02018027",
+          "02498355",
+          "02221820",
+          "02315487"
+        ]
+      },
+      "A flying mammal that comes out at night": {
+        "expected": "bat",
+        "ranks": {
+          "overlap": 113,
+          "rare": 193,
+          "pairs": 193
+        },
+        "top": [
+          "02076196",
+          "02355711",
+          "01683428",
+          "01740005",
+          "01515217"
+        ]
+      },
+      "A sea mammal with flippers and tusks": {
+        "expected": "walrus",
+        "ranks": {
+          "overlap": 8,
+          "rare": 5,
+          "pairs": 5
+        },
+        "top": [
+          "02503127",
+          "01871265",
+          "02075927",
+          "01663401",
+          "02081571"
+        ]
+      },
+      "A tall flightless bird with long legs": {
+        "expected": "ostrich",
+        "ranks": {
+          "overlap": 16,
+          "rare": 20,
+          "pairs": 14
+        },
+        "top": [
+          "01521197",
+          "01520576",
+          "01521980",
+          "01523105",
+          "01811542"
+        ]
+      },
+      "A desert animal with a hump": {
+        "expected": "camel",
+        "ranks": {
+          "overlap": 1,
+          "rare": 2,
+          "pairs": 2
+        },
+        "top": [
+          "02437616",
+          "02437136",
+          "01677913",
+          "02125010",
+          "01688812"
+        ]
+      }
+    }
+  }
+}

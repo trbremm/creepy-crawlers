@@ -61,5 +61,14 @@
     "test": "test_child_question",
     "control": "test_conflicting_animals",
     "limit": "One catalog animal. Agreement can still be wrong. Local exemplars supply anatomy."
+  },
+  {
+    "goal": "Digest English descriptions to ground young animal requests",
+    "tried": "A second model question left all four terms unresolved",
+    "scaffold": "Supply a table of expected answers",
+    "replacement": "Use descriptions --read to inspect a species proxy, its WordNet sense and available drawing reference",
+    "test": "test_description_evidence",
+    "control": "test_missing_reference",
+    "limit": "Animal senses only. An adult reference does not preserve age. Longer descriptions are search hints."
   }
 ]

@@ -151,13 +151,23 @@ def main(opts):
         print(replay(opts.replay, opts.output))
         return
     opts.output.mkdir(parents=True)
-    if opts.intake:
+    from .descriptions import load, SHA, HOME
+    if opts.description:
+        data = dict(source=SHA, selections=[load().read(opts.description)])
+    elif opts.intake:
         data = json.loads(opts.intake.read_bytes())
-        name = data["selections"][0]["choice"]
-        dump(opts.output/"intake.json", data)
     else:
         from .animal_hive import intake
-        name = intake(opts.request, opts.output, opts.controls)
+        first = intake(opts.request, opts.output, opts.controls)
+        data = json.loads((opts.output/"intake.json").read_bytes())
+        if first == "NONE":
+            record = load().read(opts.request)
+            if record["relation"] == "young":
+                data = dict(source=SHA, selections=[record], hive=data)
+    if data.get("source") == SHA:
+        (opts.output/"LICENSE").write_bytes((HOME/"LICENSE").read_bytes())
+    dump(opts.output/"intake.json", data)
+    name = data["selections"][0]["choice"]
     if name == "NONE":
         raise ValueError("No matching visual reference. Saved the unresolved request.")
     run(opts.output, name)

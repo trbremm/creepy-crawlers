@@ -1,0 +1,35 @@
+{
+  "source": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+  "selections": [
+    {
+      "request": "Draw a puppy.",
+      "relation": "young",
+      "species": "dog",
+      "reference": "DOG",
+      "choice": "DOG",
+      "matches": 1,
+      "evidence": [
+        {
+          "sense": "01322604",
+          "words": [
+            "puppy"
+          ],
+          "description": "a young dog"
+        }
+      ]
+    }
+  ],
+  "hive": {
+    "model": "Qwen3-1.7B Q8 local",
+    "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "selections": [
+      {
+        "request": "Draw a puppy.",
+        "first": "NONE",
+        "literal": [],
+        "follow": "NONE",
+        "choice": "NONE"
+      }
+    ]
+  }
+}
