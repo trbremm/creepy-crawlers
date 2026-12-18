@@ -34,9 +34,11 @@ class Reader(unittest.TestCase):
     def test_prediction_before_reveal(self):
         for n in range(3):
             self.send(start(n, "Explore this!"), finish(n))
+            o.edit(self.state, n+1, "explore")
         pending = list(self.state["pending"].values())[0]
         self.assertEqual(pending["guesses"]["model"], "explore")
         self.send(start(4, "Challenge this."))
+        o.edit(self.state, 4, "challenge")
         self.assertEqual(o.summary(self.state)["scores"]["model"],
                          dict(correct=0, answered=1, eligible=3))
         self.assertFalse(o.consume(self.state, start(4, "Show me")))
@@ -47,7 +49,9 @@ class Reader(unittest.TestCase):
         self.assertEqual(o.summary(self.state)["labeled"], 4)
 
     def test_unplug_and_isolation(self):
-        self.send(start(1, "Show me"), finish(1), start(1, "Explore", "second"))
+        self.send(start(1, "Show me"), finish(1))
+        o.edit(self.state, 1, "demonstrate")
+        self.send(start(1, "Explore", "second"))
         self.assertNotIn("context", self.state["rows"][-1])
         self.send(start(2, "Explore", "second"))
         self.assertFalse(o.consume(self.state, finish(1, "second")))
@@ -75,6 +79,7 @@ class Reader(unittest.TestCase):
     def test_correct_then_forget(self):
         for n in range(5):
             self.send(start(n, "Explore"), finish(n))
+            o.edit(self.state, n+1, "explore")
         o.edit(self.state, 2, "challenge")
         self.assertEqual(self.state["rows"][2]["context"], "challenge")
         self.assertFalse(self.state["pending"])
@@ -135,6 +140,7 @@ class Windows(unittest.TestCase):
         for i in range(4):
             self.run_app(start(i, "show me"))
             self.run_app(finish(i))
+            o.control(self.root, ["correct", str(i+1), "demonstrate"])
         summary = o.control(self.root, ["status"])
         self.assertEqual(summary["scores"]["model"]["correct"], 1)
         self.assertNotIn(b"demonstrate", self.path.read_bytes())

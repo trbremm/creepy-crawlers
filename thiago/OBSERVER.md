@@ -26,25 +26,60 @@ Never offer its private data to a coding agent.
    `python -B -S -m thiago.install_observer remove` from the same revision
    using the same interpreter. Uninstall alone preserves the profile.
 
+## Upgrading from the fixed vocabulary
+
+Run `python -B -S -m thiago.install_observer upgrade` from the checkout
+with the same Python as the original installation. Close the private
+launcher first. Restart Codex and review the two changed commands yourself.
+The upgrade preserves the enable switch and leaves the previous archive
+on disk. Old observations are marked legacy and excluded from new training
+and scores. Pending forecasts are discarded. No past prompts are imported.
+
+## Teach your own wording
+
+In the enabled private launcher enter `teach demonstrate`. At the hidden
+prompt type a short phrase. Repeat once per example. For a synthetic trial,
+teach these three phrases the same label.
+
+- let me see the map
+- let me see the trail
+- could we watch the map
+
+Enter `try` and type “could we watch the trail” without quotes. This tests
+a reading without saving a turn. The two beginnings and two endings form
+four combinations. Three reviewed combinations support the fourth when
+all supporting examples agree. A single example only covers that exact
+wording. Conflicts give no suggestion. An exact lesson takes precedence,
+including `teach other` for exceptions. A plausible combination can still
+mean something different. The four available intentions are `explore`,
+`challenge`, `consolidate` and `demonstrate`. There are no built-in phrases.
+
+Use `examples` for lesson numbers, labels and source IDs, `relabel 2 explore`
+to change lesson 2 alone and `unlearn 2` to remove it. Up to 256 lessons
+persist until removed, even after the corresponding observation expires.
+Wording is limited to 512 characters and 24 tokens. Case, spaces and final
+periods or exclamation marks are normalized. Question marks count.
+
+### Optional review of future messages
+
+Enter `buffer on` to keep keyed token sequences for eligible messages among
+the last 24 submissions across projects. This starts off. Use `recent` for
+the last ten observations. Only use `learn 12 challenge` if you recognize
+teachable observation 12. It teaches the wording and confirms that action.
+No text is shown. If unsure, use `teach` separately. Both `buffer off` and
+`disable` clear the buffer. Saved lessons remain. Treat these sequences as
+sensitive. They reveal repetition and someone with the key can test guesses.
+
 ## What counts
 
-Every accepted submission gets a local number and a coarse category.
-Only these exact requests (case and spacing normalized, final periods and
-exclamation points optional) supply action labels automatically.
-
-| Label | Direct requests |
-|---|---|
-| explore | Explore, Explore this, Explore it |
-| challenge | Challenge, Challenge this, Challenge it, Challenge the assumptions |
-| consolidate | Consolidate, Consolidate this, Consolidate the findings |
-| demonstrate | Demonstrate, Show me, Show me this, Show me how it works |
-
-Everything else is a question ending in ? or other. These categories
-inform a separate prediction of message form. They never imply approval.
-Use `correct 12 challenge` to label or change observation 12, `correct 12 other`
-to withdraw an action label, or `forget 12` to delete it. Edits cancel pending
-forecasts, invalidate affected scores and rebuild future forecasts from
-remaining labels. You cannot retroactively earn correct guesses.
+Only message form (question or other) is automatic. A reading on a new
+submission is a private suggestion with evidence IDs. It never labels an
+observation, trains the predictor, runs a command or grants permission.
+Use `correct 12 challenge` to label an observation, `correct 12 other` to
+withdraw an action or `forget 12` to delete it. Corrections update linked
+lessons and forgetting deletes them. A first label on the newest turn keeps
+the prediction already made for it. Later edits invalidate affected scores
+and cancel pending forecasts.
 
 On Stop, the model forecasts the next request in that session. It shares
 category transitions across local sessions and projects. It never uses the
@@ -78,4 +113,4 @@ subagent markers, repeats within the window, payloads over 4 MiB, lock
 timeouts and invalid input can drop observations. A missing Stop means
 no forecast. Consecutive submissions are separate only with distinct turn
 IDs. The hooks fail silently. Test the isolated package with
-`python -B -S -m unittest thiago.test_observer` on Windows.
+`python -B -S -m unittest thiago.test_observer thiago.test_wording` on Windows.

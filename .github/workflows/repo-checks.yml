@@ -19,7 +19,7 @@ jobs:
       - name: Offline Pandora growth and scaffold checks
         run: python -B -S -m pandora growth check
       - name: Synthetic Thiago turn controls
-        run: python -B -S -m unittest thiago.test_observer.Reader
+        run: python -B -S -m unittest thiago.test_observer.Reader thiago.test_wording.Wording
       - name: Debt channel parses
         run: python debt/show.py
       - name: Verification pool (verdicts independent; new ready parts need a verified lead)

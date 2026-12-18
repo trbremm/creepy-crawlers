@@ -1,4 +1,4 @@
-"""Silent Codex event consumer. Only category IDs leave the transient parser."""
+"""Silent Codex event consumer. Only explicit review can teach a private example."""
 import contextlib
 import ctypes
 import hashlib
@@ -10,25 +10,15 @@ import secrets
 import sys
 import tempfile
 
-from . import ACTIONS, Companion
+from . import ACTIONS, Companion, wording
 
 LIMIT = 1500
 EVENTS = ("UserPromptSubmit", "Stop")
-PHRASES = {
-    "explore": ("explore", "explore this", "explore it"),
-    "challenge": ("challenge", "challenge this", "challenge it", "challenge the assumptions"),
-    "consolidate": ("consolidate", "consolidate this", "consolidate the findings"),
-    "demonstrate": ("demonstrate", "show me", "show me this", "show me how it works"),
-}
 
 
 def category(prompt):
-    """Only direct requests in a closed vocabulary supply action labels."""
-    key = " ".join(prompt.casefold().split()).rstrip(".!")
-    for action, phrases in PHRASES.items():
-        if key in phrases:
-            return action
-    return "question" if key.endswith("?") else "other"
+    """Unreviewed wording supplies form only. Never promote a guess into a choice."""
+    return "question" if prompt.rstrip().endswith("?") else "other"
 
 
 def protect(data, decrypt=False):
@@ -107,7 +97,7 @@ def save(path, state):
 
 
 def fresh():
-    return dict(version=1, key=secrets.token_hex(32), enabled=False, seq=0, rows=[], pending={})
+    return dict(version=2, key=secrets.token_hex(32), enabled=False, seq=0, rows=[], pending={})
 
 
 def load(path):
@@ -116,7 +106,14 @@ def load(path):
     if not path.exists():
         return fresh()
     state = json.loads(protect(path.read_bytes(), True))
-    if state["version"] != 1:
+    if state["version"] == 1:
+        # The old observer cannot distinguish explicit labels from phrase hits.
+        state.update(version=2, buffer=False, pending={})
+        for row in state["rows"]:
+            row["legacy"] = True
+            if not row["finished"]:
+                row["cancelled"] = True
+    if state["version"] != 2:
         raise ValueError("Unknown format")
     return state
 
@@ -133,6 +130,8 @@ def forecast(rows, context):
     # Questions and unclassified text never count as preferences.
     kinds = []
     for row in rows:
+        if row.get("legacy"):
+            continue
         if row.get("context") == context:
             kinds.append(row["label"])
         if row.get("context") and row["label"] in ACTIONS:
@@ -166,6 +165,7 @@ def consume(state, event):
         state["seq"] += 1
         rows.append(dict(id=state["seq"], session=session, turn=turn, label=category(prompt),
                          finished=False, **previous))
+        wording.observe(state, rows[-1], prompt)
         if len(rows) > LIMIT:
             removed = rows.pop(0)
             if pending.get(removed["session"], {}).get("source") == removed["id"]:
@@ -185,12 +185,31 @@ def edit(state, number, replacement=None):
     row = next((r for r in rows if r["id"] == number), None)
     if row is None:
         raise ValueError("Unknown observation")
+    if row.get("legacy") and replacement is not None:
+        raise ValueError("Archived observation")
+    if replacement is not None and replacement not in (*ACTIONS, "other", "question"):
+        raise ValueError("Unknown category")
+    for example in list(state.get("examples", [])):
+        if example["source"] == number:
+            if replacement is None or replacement == "question":
+                wording.unlearn(state, example["id"])
+            elif replacement != example["label"]:
+                if not state["enabled"]:
+                    raise ValueError("Enable before changing a linked lesson")
+                wording.relabel(state, example["id"], replacement)
     if replacement is None:
         rows.remove(row)
-    elif replacement in (*ACTIONS, "other", "question"):
-        row["label"] = replacement
     else:
-        raise ValueError("Unknown category")
+        row["label"] = replacement
+        if not row.get("reviewed") and row is rows[-1]:
+            # First explicit reveal. Keep only the already committed incoming
+            # guess. A still-open next forecast can use this newly known label.
+            row["reviewed"] = True
+            pending = state["pending"].get(row["session"])
+            if pending and pending["source"] == number:
+                pending.update(context=replacement, guesses=forecast(rows, replacement))
+            return
+        row["reviewed"] = True
     # Do not backfill predictions with hindsight, or bridge across a deleted turn.
     state["pending"].clear()
     for r in rows:
@@ -206,7 +225,7 @@ def edit(state, number, replacement=None):
 
 
 def summary(state):
-    rows = state["rows"]
+    rows = [r for r in state["rows"] if not r.get("legacy")]
     judged = [r for r in rows if r["label"] in ACTIONS and "guesses" in r]
     scores = {}
     for model in ("model", "recent", "last", "kind"):
@@ -214,7 +233,8 @@ def summary(state):
         scores[model] = dict(correct=sum(r["guesses"][model] == r["label"] for r in sample),
                              answered=sum(r["guesses"][model] is not None for r in sample),
                              eligible=len(sample))
-    return dict(enabled=state["enabled"], retained=len(rows), completed=sum(r["finished"] for r in rows),
+    return dict(enabled=state["enabled"], examples=len(state.get("examples", [])),
+                buffer=state.get("buffer", False), legacy=len(state["rows"])-len(rows), retained=len(rows), completed=sum(r["finished"] for r in rows),
                 labeled=sum(r["label"] in ACTIONS for r in rows), scores=scores)
 
 
@@ -236,7 +256,7 @@ def hook(root, stream):
         return
 
 
-def control(root, args):
+def control(root, args, phrase=None):
     path = root / "state.dpapi"
     with locked(root):
         if args == ["erase", "ALL"]:
@@ -248,14 +268,50 @@ def control(root, args):
                 state["enabled"] = True
             case ["disable"]:
                 state["enabled"] = False
+                state["buffer"] = False
+                wording.clear_buffer(state)
                 state["pending"].clear()
                 for r in state["rows"]:
                     if not r["finished"]:
                         r["cancelled"] = True
             case ["status"]:
                 return summary(state)
-            case ["inspect"]:
-                return [{k: v for k, v in r.items() if k not in ("turn", "session")} for r in state["rows"]]
+            case ["inspect"] | ["recent"]:
+                rows = state["rows"] if args == ["inspect"] else state["rows"][-10:]
+                return [dict({k: v for k, v in r.items() if k not in ("turn", "session", "codes")},
+                             teachable="codes" in r) for r in rows]
+            case ["buffer", flag] if flag in ("on", "off"):
+                if flag == "on" and not state["enabled"]:
+                    raise ValueError("Enable first")
+                state["buffer"] = flag == "on"
+                if not state["buffer"]:
+                    wording.clear_buffer(state)
+            case ["examples"]:
+                return [{k: v for k, v in r.items() if k != "codes"}
+                        for r in state.get("examples", [])]
+            case ["try"]:
+                if not state["enabled"]:
+                    raise ValueError("Enable first")
+                return wording.read(state, wording.encode(state, phrase)) or "No supported reading."
+            case ["teach", label]:
+                number = wording.teach(state, wording.encode(state, phrase), label)
+                save(path, state)
+                return f"Saved example {number}."
+            case ["learn", number, label]:
+                item = next((r for r in state["rows"] if r["id"] == int(number)), None)
+                if not item or not item.get("codes") or not state.get("buffer"):
+                    raise ValueError("No buffered wording")
+                codes = item.pop("codes")
+                edit(state, int(number), label)
+                example = wording.teach(state, codes, label, int(number))
+                save(path, state)
+                return f"Saved example {example} and confirmed observation {number}."
+            case ["relabel", number, label]:
+                if not state["enabled"]:
+                    raise ValueError("Enable first")
+                wording.relabel(state, int(number), label)
+            case ["unlearn", number]:
+                wording.unlearn(state, int(number))
             case ["correct", number, label]:
                 edit(state, int(number), label)
             case ["forget", number]:
@@ -270,8 +326,10 @@ def main():
     if sys.argv[1:] == ["hook"]:
         hook(folder(), sys.stdin.buffer)
         return
-    print("Thiago private observer | enable, disable, status, inspect, correct ID LABEL, "
+    print("Thiago private observer | enable, disable, status, recent, inspect, correct ID LABEL, "
           "forget ID, erase ALL, quit")
+    print("Wording | teach LABEL, try, examples, relabel EXAMPLE LABEL, unlearn EXAMPLE, learn ID LABEL")
+    print("Optional buffer on/off stores keyed word patterns for 24 turns across projects.")
     print("Labels:", *ACTIONS, "question other")
     print("Enable only on your own account. Covers all local Codex projects with trusted hooks.")
     while True:
@@ -279,12 +337,20 @@ def main():
             args = input("thiago> ").split()
             if args == ["quit"]:
                 return
-            result = control(folder(), args)
+            phrase = None
+            if args == ["try"] or (len(args) == 2 and args[0] == "teach"):
+                if sys.stdin.isatty():
+                    from getpass import getpass
+                    phrase = getpass("Private phrase (hidden)> ")
+                else:
+                    phrase = input()
+            result = control(folder(), args, phrase)
+            del phrase
             print(result if isinstance(result, str) else json.dumps(result, indent=2))
         except (EOFError, KeyboardInterrupt):
             return
         except (ValueError, KeyError, OSError):
-            print("Check command, ID, permissions and local encryption. No plaintext fallback.")
+            print("Check enable, label, duplicate, buffer, length, ID or storage. No plaintext fallback.")
 
 
 if __name__ == "__main__":

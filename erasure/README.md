@@ -14,6 +14,7 @@ disconnected. Keep reference implementations available for comparison.
 | 21 · fly pursuit · replaced in the rhythm flight | [The colony](../fly/rhythm_handoff/pursuit/pilot.cjs) blends chase and hover from hunger and cue strength. The [old pilot](../fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) remains the reference. | [Live check](../fly/rhythm_handoff/pursuit/live.json) passed 36 visual flights. Probe the seven near-threshold differences in [fixed.json](../fly/rhythm_handoff/pursuit/fixed.json). |
 | 264 - rest calibration | [The school](rest/school.py) fits both levels from transitions and gain from measured differences. The comparator and zero start stay fixed. | [Refit and change the teacher](rest/test_school.py). Test smaller differences before claiming exact recovery. |
 | 263 - steering and altitude | [Five learned outputs](../fly/rhythm_handoff/flight_school/train.py) drive the pilot and update two memory channels. | Disconnect climb and displace the body. A lamp catch alone misses lost height control. |
+| 294 · Thiago wording | [Reviewed phrases](../thiago/wording.py) replace the [fixed list](../thiago/reference_words.py) in the observer package. Labels remain fixed. | [Remove one example](../thiago/test_wording.py) and challenge a combination with an exception. Synthetic evidence only. |
 
 ## How to work a case
 
