@@ -16,13 +16,19 @@ def bundle():
             "window.picture={terms,open:()=>develop(board,weights)};\n})();\n")
 
 
-def developmental_bundle():
+def developmental_bundle(competition=False):
     import base64
     state = json.loads((ROOT/"escher/development/pupil.json").read_bytes())
     board = dna.grow(state["gene"])
     code = bundle().split("const [board,weights,terms]=")[0]
     extra = (ROOT/"volumes/development.mjs").read_text().split("export function germinate")[1]
     puppy = base64.b64encode((LAB/"WhitePuppy.gif").read_bytes()).decode()
+    if competition:
+        boards = {arm:dna.grow(dna.developmental(11,arm)) for arm in
+                  ("peak","predict","agreement","average")}
+        data = json.dumps([boards,puppy],separators=(",",":"))
+        return (code+"function germinate"+extra+"\nconst [boards,puppy]="+data+";\n"+
+                "window.contest={puppy,open:arm=>germinate(boards[arm])};\n})();\n")
     data = json.dumps([board,state["saved"],[ANIMALS,FRAMES,DOTS],puppy],separators=(",",":"))
     return (code+"function germinate"+extra+"\nconst [board,state,terms,puppy]="+data+";\n"+
             "window.organism={terms,puppy,open:(saved=state)=>germinate(board,saved)};\n})();\n")
@@ -31,3 +37,4 @@ def developmental_bundle():
 if __name__=="__main__":
     (ROOT/"docs/shared-picture/brain.js").write_text(bundle(),encoding="utf8",newline="\n")
     (ROOT/"docs/picture-growth/brain.js").write_text(developmental_bundle(),encoding="utf8",newline="\n")
+    (ROOT/"docs/picture-noise/brain.js").write_text(developmental_bundle(True),encoding="utf8",newline="\n")

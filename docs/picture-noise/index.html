@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which detail deserves a cell? · Creepy Crawlers</title>
+<style>
+#plate{width:100%;height:auto;display:block}
+#panel,.cc-side,.cc-row{min-width:0}
+#panel select{box-sizing:border-box;min-width:0;max-width:100%;background:transparent;color:inherit;font:inherit;border:1px solid currentColor;border-radius:.32rem;padding:.38rem}
+#verdict{padding:.75rem 1rem;line-height:1.55;min-height:3em}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+<p class="cc-kicker">Escher · Competition for space</p>
+<h1 class="cc-title">Which detail deserves a cell?</h1>
+<p class="cc-lede">Two newborn pupils have room to enlarge 600 regions each. Will they spend it on the puppy or the checkers?</p>
+<div class="cc-toy">
+<div class="cc-stage">
+<canvas id="plate" width="920" height="600" aria-label="Two recovered drawings and the number of divided checkerboard regions"></canvas>
+<div id="verdict" aria-live="polite">Ready for a lesson.</div>
+</div>
+<div class="cc-side">
+<div class="cc-controls" id="panel">
+<div class="cc-row"><label for="noise">Checkers</label><select id="noise">
+<option value="linked">Follow the animal</option>
+<option value="fixed">Stay still</option>
+<option value="flicker">Flicker at random</option>
+</select></div>
+<div class="cc-row"><label for="view">Second look</label><select id="view">
+<option value="fresh">New flicker</option>
+<option value="repeat">Identical view</option>
+<option value="moving">The picture moves too</option>
+</select></div>
+<div class="cc-row"><label for="rule">Right pupil</label><select id="rule">
+<option value="agreement">Penalize changing detail</option>
+<option value="average">Average both views</option>
+<option value="predict">Use just the first view</option>
+</select></div>
+<div class="cc-row"><button type="button" class="cc-btn on" id="train">Teach both again</button></div>
+</div>
+<p>The left pupil chooses the strongest contrast. The right asks which details the words help predict. Both learn to draw from the first view alone.</p>
+<p>Try an identical second view. Then change just the flicker. How much does a new look buy?</p>
+<div class="cc-note">Each trial starts over. The gray test patches have the same average brightness as the missing checkers. Only the examiner knows where they are. Font and camera differences can change the drawings.</div>
+<details class="cc-more-text"><summary>About this school</summary>
+<p>Each pupil sees 24 examples. The plain puppy is kept back. The bars count how many of 360 checker regions grew. Shorter is better here.</p>
+<p>The study uses <a href="https://commons.wikimedia.org/wiki/File:WhitePuppy.gif">Orangemonster2k1’s public-domain puppy</a> and three animal symbols from the local browser. <a href="../argiope/picture-noise.html">Inspect the recorded comparison</a> or <a href="../picture-growth/">raise a pupil over time</a>.</p></details>
+</div></div></main>
+<script src="../style/pyro.js"></script>
+<script src="brain.js"></script>
+<script src="../picture-growth/exposure.js"></script>
+<script src="toy.js"></script>
+<script src="../style/pin.js" data-pin=".cc-stage"></script>
+</body></html>

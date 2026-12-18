@@ -29,6 +29,7 @@ def parser(commands=None):
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
     from pathlib import Path
+    sub.add_parser("noise-report", help="Audit saved picture competition trials")
     life = sub.add_parser("picture-growth", help="Raise or resume a disconnected drawing pupil")
     life.add_argument("folder", type=Path, help="fresh output directory")
     life.add_argument("--resume", type=Path, help="prior developmental pupil.json")
@@ -266,6 +267,9 @@ def main():
     except SystemExit as exc:
         growth.note("command", "parser", "error" if exc.code else "completed")
         raise
+    if opts.action == "noise-report":
+        from .noise_report import report
+        return report()
     if opts.action == "picture-growth":
         from .picture_growth import raise_pupil
         return raise_pupil(opts)

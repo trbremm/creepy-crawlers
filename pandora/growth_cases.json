@@ -88,5 +88,14 @@
     "test": "test_picture_growth_route",
     "control": "test_picture_growth_missing_input",
     "limit": "Learned contacts share a supplied two-scale mesh. Use pandora.test_picture_growth for causal controls."
+  },
+  {
+    "goal": "Audit which picture regions grow under distracting texture",
+    "tried": "Choose high contrast",
+    "scaffold": "Give the pupil a checker mask",
+    "replacement": "Use noise-report to compare repeated and changed views at equal capacity.",
+    "test": "test_changed_view",
+    "control": "test_unchanged_view",
+    "limit": "Recorded fixed camera trials. Run pandora.test_picture_noise for a live intervention."
   }
 ]

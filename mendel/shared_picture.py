@@ -16,6 +16,10 @@ def write(seed, interleaved=True, background=False):
 
 def developmental(seed, arm="adaptive"):
     """Inherited rules only. No spatial map, stimulus sequence or target size."""
+    if arm in ("peak","predict","scrambled","informed","agreement","average"):
+        card = developmental(seed)
+        card["development"].update(arm=arm,capacity=600)
+        return card
     if arm not in ("adaptive","small","full","retain","displaced","unprotected"):
         raise ValueError("Invalid school arm")
     return dict(write(seed), format="developing-picture-v1", development=dict(

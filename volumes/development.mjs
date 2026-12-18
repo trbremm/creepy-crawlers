@@ -59,9 +59,46 @@ export function germinate(board, saved, mode="live"){
     return {patches:mesh.count,sites:mesh.count*c*depth,contacts:mesh.count*stride,
             spatialEdges:mesh.pairs.length*c*depth};
   }
+  // Local leave-one-out squared-error savings. Score signed detail relative
+  // to the patch mean, independently of the caption and drawing readouts.
+  function savings(rows,indices){
+    const s=new Float64Array(roots), values=new Float64Array(rows.length);
+    for(let slot=0;slot<g.slots.length;slot++){
+      const group=indices.map(i=>rows[i].ports[slot]);
+      const count=Array(g.slots[slot]).fill(0);
+      for(const id of group)count[id]++;
+      const sums=new Float64Array(count.length);
+      for(let r=0;r<roots;r++){
+        let delta=0;
+        for(let k=0;k<c;k++)for(let j=0;j<area;j++){
+          sums.fill(0);
+          let total=0;
+          for(let i=0;i<rows.length;i++){
+            const rgb=rows[i].rgb;
+            let mean=0;
+            for(let u=0;u<area;u++)mean+=rgb[pixel(r,u)*c+k]/area;
+            const v=rgb[pixel(r,j)*c+k]-mean;
+            values[i]=v;
+            sums[group[i]]+=v;
+            total+=v;
+          }
+          for(let i=0;i<rows.length;i++){
+            const id=group[i], v=values[i];
+            if(count[id]<2)continue;
+            const base=(total-v)/(rows.length-1);
+            const conditional=(sums[id]-v)/(count[id]-1);
+            delta+=(v-base)**2-(v-conditional)**2;
+          }
+        }
+        s[r]=Math.max(s[r],delta);
+      }
+    }
+    return s;
+  }
   function practice(experience){
     const displaced=d.arm==="displaced";
-    const rows=displaced?experience.rows:experience;
+    const paired=d.arm==="agreement"||d.arm==="average";
+    const rows=(displaced||d.arm==="informed"||paired)?experience.rows:experience;
     if(!Array.isArray(rows)||rows.length!==d.interval)throw Error("one complete exposure interval required");
     // Disagreement among receptors sharing a site. No access to cue meanings,
     // exam labels, the phase name or a desired number of cells.
@@ -81,12 +118,16 @@ export function germinate(board, saved, mode="live"){
     const weights=new Float32Array(Uint8Array.from(atob(pupil.save()),x=>x.charCodeAt(0)).buffer);
     const forced=displaced?array(experience.control,1):null;
     let protectedCount=0, splits=0, merges=0;
+    const eligible=[];
     for(let r=0;r<roots;r++){
       quiet[r]=peak[r]<d.quiet?Math.min(d.patience,quiet[r]+1):0;
       if(displaced)next[r]=forced[(r+roots/2)%roots];
       else if(d.arm!=="full" && d.arm!=="small"){
-        if(peak[r]>d.divide)next[r]=1;
-        if(leaves[r] && (d.arm==="adaptive" || d.arm==="unprotected") && quiet[r]===d.patience){
+        if(peak[r]>d.divide){
+          if(d.capacity && !leaves[r])eligible.push(r);
+          else next[r]=1;
+        }
+        if(leaves[r] && (d.capacity || d.arm==="adaptive" || d.arm==="unprotected") && quiet[r]===d.patience){
           let disagreement=0;
           for(let t=0;t<stride;t++){
             const start=mesh.start[r]*stride+t;
@@ -100,6 +141,50 @@ export function germinate(board, saved, mode="live"){
       }
       if(next[r]>leaves[r])splits++;
       if(next[r]<leaves[r])merges++;
+    }
+    if(d.capacity){
+      // Quiet and contact protection are unchanged. Only vacancies are
+      // contested. The examiner's mask exists exclusively in the control.
+      const blocked=d.arm==="informed"?array(experience.blocked,1):null;
+      const ids=rows.map((_,i)=>i);
+      if(d.arm==="scrambled"){
+        let seed=g.founder.seed;
+        for(let i=ids.length-1;i>0;i--){
+          seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+          const j=seed%(i+1);
+          [ids[i],ids[j]]=[ids[j],ids[i]];
+        }
+      }
+      let score=new Float64Array(roots);
+      if(paired){
+        const views=experience.views;
+        if(!Array.isArray(views)||views.length!==rows.length||
+           !views.every(v=>Array.isArray(v)&&v.length===w*h*c&&
+             v.every(x=>Number.isInteger(x)&&x>=0&&x<=255)))throw Error("bad second exposure");
+        if(d.arm==="average"){
+          const means=rows.map(({ports,rgb},i)=>({ports,rgb:rgb.map((v,j)=>(v+views[i][j])/2)}));
+          score=savings(means,ids);
+        }else{
+          score=savings(rows,ids);
+          for(let r=0;r<roots;r++)for(let i=0;i<rows.length;i++)for(let k=0;k<c;k++){
+            let sum=0,squares=0;
+            for(let j=0;j<area;j++){
+              const p=pixel(r,j)*c+k;
+              const diff=rows[i].rgb[p]-views[i][p];
+              sum+=diff;squares+=diff*diff;
+            }
+            score[r]-=squares-sum*sum/area;
+          }
+        }
+      }else if(d.arm==="predict"||d.arm==="scrambled")score=savings(rows,ids);
+      eligible.sort((a,b)=>score[b]-score[a]||peak[b]-peak[a]||a-b);
+      let free=d.capacity-next.reduce((a,b)=>a+b,0);
+      if(free<0)throw Error("over capacity");
+      for(const r of eligible){
+        if(!free)break;
+        if(blocked?.[r])continue;
+        next[r]=1;splits++;free--;
+      }
     }
     if(splits||merges){
       const enlarged=layout(next), inherited=new Float32Array(enlarged.count*stride);

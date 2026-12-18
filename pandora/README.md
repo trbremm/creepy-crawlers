@@ -777,3 +777,4 @@ process. Persistent high errors with little progress open a local need.
 The browser uses the reviewed plan and its own working memory. It never
 writes physical commands or changes the CLI evidence.
 
+[Which detail deserves a cell?](../escher/noise/README.md) Compare changed views with `python -B -S -m pandora noise-report`.

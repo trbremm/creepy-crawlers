@@ -18,6 +18,12 @@ from .catalog import ROOT
 class Practice(unittest.TestCase):
     phrase = "teach yourself a question"
 
+    def test_changed_view(self):
+        self.assertIn("fresh-agreement | [4, 5, 6]", self.cli("noise-report"))
+
+    def test_unchanged_view(self):
+        self.assertIn("repeat-agreement | [360, 360, 360]", self.cli("noise-report"))
+
     @classmethod
     def setUpClass(cls):
         cls.entries = g.catalog()
