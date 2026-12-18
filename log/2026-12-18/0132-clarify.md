@@ -19,3 +19,21 @@ address, coherent substitution, and compare the prior fixed port. Retain
 failures. A finite harness can stop a pending dialogue but cannot supply an
 answer. A consistent alternative is observationally indistinguishable
 without a separate check. Test that boundary explicitly.
+
+Team challenges. Blind signal adviser predicted a fixed disagreement
+detector could mimic learning. Project reviewer proposed matched changes in
+cost and weight transplant. Their objections to each other add shuffled
+reference, matched request count and identical practice streams. Add a
+third passage with a public alternating clock reference for a coherent
+pair substitution. It is an extra measurement of the same symbol at a
+different time and shares physical risks. No privileged correct bit.
+
+Development failure. On seed 77 the first hop recovered 432/432 single
+faults, but the next receiver made 3447 requests on 1728 damaged positions
+and recovered zero after one exchange. In the two-rail practice pilot
+some values of accepting a clean sign were near .90, the same as the
+utility of asking at cost .10. Recheck lookup's local drift warning.
+For the follow-up set a common .15 cost, separating practice estimates
+of clean and uncertain future agreement. No per-seed tuning. Test on
+new worlds and clouds 81-83. Also shift the third passage cyclically to
+separate physical column damage from a coherent semantic substitution.
