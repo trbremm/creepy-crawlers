@@ -1,0 +1,13 @@
+{
+  "topic": "ouro-cells",
+  "intent": "Test local language absorption using Voronoi phrase examples.",
+  "intervention": "Add part and type examples to a token edit distance reader and restart Ouroboros from contacts only.",
+  "observation": "Two-hop recall 0, 17, 72 of 72. Removing silent boundaries drops 72 to 12. Never includes misread as includes.",
+  "interpretation": "A correction can introduce a new tie. Check downstream recovery and earlier meanings before adopting it.",
+  "uncertainty": "Synthetic controlled English and supplied labels. No automatic ingestion.",
+  "next_test": "Hold negation out across verbs and replay approved pairs.",
+  "audience": "Pandora and Ouroboros",
+  "outcome": "supports",
+  "source": "log/2026-12-18/2323-ouro-cells.md",
+  "revision": "c307ac86bbca0fb58bb7ac968de8601ae9267d77"
+}
