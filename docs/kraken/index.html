@@ -18,7 +18,7 @@
 <main class="cc-wide">
 <p class="cc-kicker">Creature · simulated water · experimental brain</p>
 <h1 class="cc-title">The kraken</h1>
-<p class="cc-lede">Give him a morsel between two arms. The jet is off. Each arm pushes against the water as it sweeps sideways. Watch the small ring marking the centre of mass. Eight <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
+<p class="cc-lede">Choose Pulse choices to test a learned signal, or give him a morsel between two arms. The jet is off. Each arm pushes against the water as it sweeps sideways. Watch the small ring marking the centre of mass. Eight <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
 <div class="cc-toy">
 <div class="cc-stage"><canvas id="stage" width="900" height="740" aria-label="Eight jointed tentacles on a floating mantle. Drag an arm to pull it."></canvas></div>
 <div class="cc-side" id="play">
@@ -27,6 +27,25 @@
 <button type="button" class="cc-btn on" data-tool="pull">Pull</button>
 <button type="button" class="cc-btn" data-tool="food">Drop food</button>
 <button type="button" class="cc-btn" data-tool="shadow">Cast shadow</button>
+</div>
+<div id="routePanel" hidden>
+<p>Four flashes teach the swimmer. Then two morsels appear together. Move one pulse and watch which morsel he touches first.</p>
+<label>Test <select id="series" class="cc-btn"><option value="pair">Move one pulse</option><option value="three">Combine three clues</option></select></label>
+<div id="blocks" hidden>
+<p>Each clue lasts 480 ms. A middle pulse comes after 120 or 220 ms. Try changing the odd clue, then change one of the other two.</p>
+<label>Shift the first clue <select class="cc-btn" id="mistime"><option value="0">On time</option><option value="-1">20 ms early</option><option value="1">20 ms late</option><option value="2">40 ms late</option></select></label>
+<label><input id="beat" type="checkbox"> Use the slower difference signal</label>
+<label>First <select class="cc-btn" id="clue0"><option value="1">120 ms</option><option value="0">220 ms</option></select></label>
+<label>Second <select class="cc-btn" id="clue1"><option value="1">120 ms</option><option value="0">220 ms</option></select></label>
+<label>Third <select class="cc-btn" id="clue2"><option value="0">220 ms</option><option value="1">120 ms</option></select></label>
+</div>
+<label id="singleTiming">Second pulse <select id="timing" class="cc-btn"><option value="6">120 ms</option><option value="11">220 ms</option></select></label>
+<label><input type="checkbox" id="flipSchool"> Reverse the four lessons</label>
+<label><input type="checkbox" id="flipOutlet"> Cross the outlets after training</label>
+<p id="routeStage"></p>
+<canvas id="pulseLine" width="600" height="130" style="width:100%" aria-label="Test pulse times and transmission through the upper and lower routes"></canvas>
+<p id="routeFirst"></p>
+<p>Each change starts the same swimmer again. <a href="../journal/index.html#kraken-routes">See the timing tests</a>.</p>
 </div>
 <div id="materialPanel" hidden>
 <label>Rebirth with <select id="substance" class="cc-btn"><option value="full">Elasticity and plasticity</option><option value="elastic">Elasticity only</option><option value="rigid">Both off</option></select></label>
@@ -37,7 +56,7 @@
 <div id="rhythmPanel" hidden>
 <label><input id="noCredit" type="checkbox"> Restart with exploration only</label>
 <p id="size"></p>
-<p>Each cell can adjust how it responds to its own last three signals. Compare the number at the limit after 30 seconds. <a href="../journal/index.html#kraken-rhythm">What did Cajal see?</a> Then explore <a href="../journal/index.html#kraken-trace">how long a touch stays visible</a>.</p>
+<p>Each cell can adjust how it responds to its own last three signals. Compare the number at the limit after 30 seconds. <a href="../journal/index.html#kraken-rhythm">What did Cajal see?</a> Then explore <a href="../journal/index.html#kraken-touch-map">how long a touch stays visible</a>.</p>
 </div>
 <p>Watch the lower map with <a href="../journal/index.html#kraken-material">Cajal</a>. Try a new birth with elasticity alone.</p>
 </div>
@@ -65,7 +84,7 @@
 <label>Base curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
 </div>
 <div class="cc-row"><label for="brain">Brain at rebirth</label>
-<select id="brain" class="cc-btn"><option value="rhythm">Learn from strain</option><option value="material">Elastic and plastic brain</option><option value="active">Evolved reach</option><option value="curious">Curiosity gland</option><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
+<select id="brain" class="cc-btn"><option value="routes">Pulse choices</option><option value="rhythm">Learn from strain</option><option value="material">Elastic and plastic brain</option><option value="active">Evolved reach</option><option value="curious">Curiosity gland</option><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
 <div id="interest" hidden>
 <p><b>What is getting easier to predict?</b> Each arm compares its forecast with repeating the last sensation. When that advantage grows, the lobe becomes more sensitive to surprise.</p>
 <canvas id="curves" width="600" height="196" style="width:100%;height:auto" aria-label="Curiosity levels in the eight arm lobes"></canvas>

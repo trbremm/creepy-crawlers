@@ -1,3 +1,4 @@
+import {channel,advance} from './routes.js';
 import {grow as growRhythm,echo,credit} from './rhythm.js';
 import {tissue as materialTissue,deform,transmit} from './material.js';
 import {growMantle,mantle} from './mantle.js';
@@ -36,6 +37,7 @@ export class Cortex {
     if(plasticity)for(const l of this.lobes){
       if(this.reward)l.contacts=contacts(nodes);
       if(plasticity.curiosity)l.interest={fast:0,slow:0,level:0};
+      if(plasticity.routes)l.channel=channel(plasticity.routes);
       if(plasticity.rhythm)l.rhythm=Array.from({length:32},(_,j)=>growRhythm(plasticity.rhythm.seed,32*this.lobes.indexOf(l)+j));
       if(plasticity.material)l.material=materialTissue();
       if(plasticity.mantle)l.mantle=growMantle();
@@ -83,7 +85,14 @@ export class Cortex {
     next.forEach((v,i)=>{const h=this.lobes[i].history; h.pop(); h.unshift(v);});
     if(this.plasticity?.mantle){
       const g=this.plasticity.material;
-      const out=mantle(this.lobes,s,this.plasticity.mantle,this.cut,g);
+      const route=this.plasticity.routes;
+      const illumination=route?.coupled?s.eye.reduce((a,b)=>a+b,0)/8:0;
+      let eyes=s.eye;
+      if(route){
+        const flow=s.eye.map((v,i)=>advance(this.lobes[i].channel,route,s.pulse??0,v,this.cut,illumination));
+        eyes=s.eye.map((v,i)=>v*flow[this.cut.reverseValve?7-i:i]);
+      }
+      const out=mantle(this.lobes,route?{...s,eye:eyes}:s,this.plasticity.mantle,this.cut,g);
       if(g&&!this.cut.rigid&&!this.cut.holdMaterial)this.lobes.forEach(l=>{
         l.material.forEach((m,j)=>{
           const x=l.history[0][j];

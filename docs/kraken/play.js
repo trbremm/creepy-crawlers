@@ -1,3 +1,4 @@
+import {begin} from './lesson.js';
 import {sensitivity} from './curiosity.js';
 import {effective} from './reward.js';
 import load from '../tentacle/mujoco.js';
@@ -16,14 +17,17 @@ async function play(){
   const [genes,glands,reward,satisfaction,curiosity]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json'),json('curiosity.json')]);
   const mantle=await json('active.json'), material=await json('material.json');
   const rhythm=await json('rhythm.json');
+  const config=await json('routes.json');
   const selector=el('brain');
   const requested=new URLSearchParams(location.search).get('brain');
-  selector.value=['original','forecast','glands','reward','satisfaction','curious','active','material','rhythm'].includes(requested)?requested:'active';
+  selector.value=['original','forecast','glands','reward','satisfaction','curious','active','material','rhythm','routes'].includes(requested)?requested:'active';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const drive=el('drive');
   const requestedDrive=new URLSearchParams(location.search).get('drive');
   drive.value=['jet','off'].includes(requestedDrive)?requestedDrive:'arms';
-  let origin,contactTime=0;
+  let origin,contactTime=0,lesson=null,pulse=0;
+  const sense=sea.sense.bind(sea);
+  sea.sense=()=>lesson?{...sense(),pulse}:sense();
   function offer(i,delta,r){
     const [x,z]=sea.center,a=sea.d.qpos[2]+angles[i]+delta;
     sea.place(0,[x+r*Math.cos(a),z+r*Math.sin(a)]);
@@ -34,8 +38,11 @@ async function play(){
   el('south').onclick=()=>offer(2,.16,1.53);
   const recent=[];
   function rebirth(){
+    const triple=el('series').value==='three';
+    const routes=triple&&el('beat').checked?{...config.routes,orders:[1,2],beat:true}:config.routes;
     sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
       reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction},
+      routes:{...genes,glands,reward,satisfaction,curiosity,mantle,material,rhythm,routes},
       rhythm:{...genes,glands,reward,satisfaction,curiosity,mantle,material,rhythm},
       material:{...genes,glands,reward,satisfaction,curiosity,mantle,material},
       active:{...genes,glands,reward,satisfaction,curiosity,mantle},
@@ -57,12 +64,19 @@ async function play(){
     const soft=selector.value==='material'||learner;
     el('rhythmPanel').hidden=!learner;
     el('materialPanel').hidden=!soft;
-    drive.disabled=active||soft;
+    const routed=selector.value==='routes';
+    el('routePanel').hidden=!routed;
+    drive.disabled=active||soft||routed;
+    if(routed)drive.value='arms';
     if(soft)drive.value='arms';
     if(active)drive.value='arms';
     sea.drive=drive.value;
     sea.foodCount=active?1:8;
     sea.reset();
+    el('blocks').hidden=!triple;
+    el('singleTiming').style.display=triple?'none':'';
+    lesson=routed?begin(sea,config,{jitter:Number(el('mistime').value),blocks:triple?[0,1,2].map(j=>Number(el('clue'+j).value)):null,world:el('flipSchool').checked?-1:1,second:Number(el('timing').value),swap:el('flipOutlet').checked}):null;
+    if(routed)el('routeFirst').textContent='Waiting for first contact';
     if(learner)sea.brain.cut.noCredit=el('noCredit').checked;
     if(soft){
       sea.brain.cut.elasticOnly=el('substance').value==='elastic';
@@ -85,7 +99,26 @@ async function play(){
     sea.brain.cut.freeze=el('freeze').checked;
     sea.brain.cut.mute=el('mute').checked;
     const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
+    pulse=lesson?lesson.before():0;
     sea.step();
+    if(lesson){
+      const first=lesson.after();
+      const elapsed=sea.t-1-lesson.start;
+      el('routeStage').textContent=elapsed<0?'Learning four pulse pairs':sea.t<=lesson.release?('Listening to '+lesson.train.length+' pulses'):'Two morsels offered';
+      el('routeFirst').textContent=first?first+' touched first':'Waiting for first contact';
+      const ctx=el('pulseLine').getContext('2d');
+      ctx.clearRect(0,0,600,130);
+      lesson.train.forEach((v,j)=>{
+        ctx.fillStyle=elapsed<v?'#cbbca5':j===1?'#ba5821':'#23616a';
+        ctx.fillRect(8+v*568/lesson.train.at(-1),5,12,31);
+      });
+      ctx.font='23px sans-serif';
+      for(const [i,k] of [6,1].entries()){
+        ctx.fillStyle='#774525';ctx.fillText(i?'Lower':'Upper',5,74+42*i);
+        ctx.fillStyle='#266679';
+        ctx.fillRect(96,55+42*i,490*sea.brain.lobes[sea.brain.cut.reverseValve?7-k:k].channel.flow,21);
+      }
+    }
     if(selector.value==='active'){
       const ids=sea.last.touch.flatMap((row,i)=>row.some(Boolean)?[i+1]:[]);
       contactTime=ids.length?contactTime+1:0;
@@ -115,7 +148,8 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  el('noCredit').onchange=el('substance').onchange=el('reset').onclick=selector.onchange=drive.onchange=rebirth;
+  for(const key of ['beat','mistime','series','clue0','clue1','clue2'])el(key).onchange=rebirth;
+  el('timing').onchange=el('flipSchool').onchange=el('flipOutlet').onchange=el('noCredit').onchange=el('substance').onchange=el('reset').onclick=selector.onchange=drive.onchange=rebirth;
   rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{
     const v=e.target.value/100;
@@ -138,7 +172,7 @@ async function play(){
     cv.setPointerCapture(e.pointerId);
     move(e);
     const p=follow();
-    if(mode==='food'){
+    if(mode==='food'&&sea.foodCount){
       sea.place(cursor++%sea.foodCount,p);
       sea.mj.mj_forward(sea.m,sea.d);
       contactTime=0;

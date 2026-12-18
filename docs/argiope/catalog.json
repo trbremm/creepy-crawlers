@@ -6840,7 +6840,7 @@
         },
         "title": "The kraken",
         "question": "What happens when all eight tentacles share a moving body?",
-        "mechanism": "Explore how a swimming Kraken keeps a trace of a touch in eight arm lobes.",
+        "mechanism": "Move one pulse to change a reach. Try three conflicting clues and reverse the lessons.",
         "parts": [
           "Motion",
           "Creatures"
@@ -6860,7 +6860,7 @@
           ],
           [
             "Controls and labels",
-            "Pull · Drop food · Cast shadow · Rebirth with · Offer above · Offer below · Swimming · Pause",
+            "Pull · Drop food · Cast shadow · Test · Shift the first clue · First · Second · Third",
             "Instrument layout"
           ]
         ],
@@ -6909,16 +6909,16 @@
         }
       ],
       "sha256": {
-        "experiments/site/site-kraken.json": "e4c9770fa70a1eca84eea8540717b279319cd33fd4a3979574211d488ba9188a",
+        "experiments/site/site-kraken.json": "aa182d619ce42644cde1ea18db8b2e12741c6adbdf029491e975f15bef0b8bdd",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "bfc76ffbf50d0ba23898a43800b02015e695e7d5f6207b2a039c0ea8e18d85e8",
+        "template": "f671babefec262694173d004f83c5d61dc5008d553656c5acfe95ce7076303f1",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
           "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
-          "kraken/play.js": "c11bf07fde5c090cae673fa3296da8c715677855ab0131cde4940b9d882877d1"
+          "kraken/play.js": "cc7e58c5bfb070340de1e90738d69e390a551d301c64eb8504a2198d92883de3"
         },
         "settings": {
           "hunger": "45",
@@ -21106,7 +21106,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "The kraken",
-          "blurb": "Explore how a swimming Kraken keeps a trace of a touch in eight arm lobes.",
+          "blurb": "Move one pulse to change a reach. Try three conflicting clues and reverse the lessons.",
           "card": "style/cards/kraken.svg",
           "question": "What happens when all eight tentacles share a moving body?",
           "lab": "argiope/site-kraken.html"
@@ -21127,12 +21127,12 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
-        "kraken/play.js": "c11bf07fde5c090cae673fa3296da8c715677855ab0131cde4940b9d882877d1"
+        "kraken/play.js": "cc7e58c5bfb070340de1e90738d69e390a551d301c64eb8504a2198d92883de3"
       },
-      "genome_sha256": "e4c9770fa70a1eca84eea8540717b279319cd33fd4a3979574211d488ba9188a",
-      "instrument_sha256": "bfc76ffbf50d0ba23898a43800b02015e695e7d5f6207b2a039c0ea8e18d85e8",
+      "genome_sha256": "aa182d619ce42644cde1ea18db8b2e12741c6adbdf029491e975f15bef0b8bdd",
+      "instrument_sha256": "f671babefec262694173d004f83c5d61dc5008d553656c5acfe95ce7076303f1",
       "study": "site-kraken",
-      "output_sha256": "c1dafac7cfbd0cde3491ba981acdbab39151a297fc034c56f4038a4b41802324"
+      "output_sha256": "8395645480094bbe20be4079f238ddcc082e2d4a8578b31da913965cc7b0e53b"
     },
     {
       "id": "site-bodygen",
@@ -24269,9 +24269,9 @@
       "sha256": {
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
-      "genome_sha256": "7f446c4768b8268592f9a046339042bd1a9ff2b596caa85dcb7747581a3359fe",
-      "instrument_sha256": "f02d0ec81c0fcdc7a86d9a7d3879fdc37eccf2abd79cb6bde648baa0209c56ba",
-      "output_sha256": "963dcdeca6b0bfcdbbeb50aa776bf5810c4823bf9f6036f04e55188e72561488"
+      "genome_sha256": "6a7c964e4103944e8645887814c0ecdda41d8eed78f680c387eb421e4fa15009",
+      "instrument_sha256": "368e150f79c96aa6ea7b48437f1bbeec590913f5bbdcfbbd0c5251184400273f",
+      "output_sha256": "3fb13e6ed2dca17640c04fa426d1c3d458944fd589a3924792113586297d4536"
     },
     {
       "id": "site-choosing",
@@ -26067,7 +26067,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "f55ff641882176fd539ff1417db68aadd2f1761528e4c0e6e55603c296c1c9b8"
+      "output_sha256": "b18c0f00050c0a4e7a37d5cf0abaa9e71949639051d30ba25574b95195afcf2b"
     },
     {
       "id": "site-material-local-arms",
