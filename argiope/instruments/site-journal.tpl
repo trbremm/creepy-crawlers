@@ -129,6 +129,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <article class="day" id="d2026-12-18-aurora">
 <p>Can a ball remember a floor it crossed without power? After passive practice, changing the grip changed Aurora’s later commands in all three trials. In a separate school test, Aurora escaped 104 of 144 times with adaptive lessons and 112 with fixed lessons. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/DISTINCTION.md">Try the laboratory comparison</a>.</p>
 <h2>@@AG:fields:aurora-h2@@</h2>
+<h3 id="selfhood">@@AG:fields:selfhood-title@@</h3>
+<p>@@AG:fields:selfhood-body@@ <a href="../chatter/#selfhood">What happened when the old strength returned?</a> Independent verification is pending.</p>
 <h3>@@AG:fields:yang_title@@</h3>
 <p>@@AG:fields:yang_body@@ <a href="../frankenbolt/#yang-sleep">Explore Yang’s sleep</a>.</p>
 <h3>@@AG:fields:school-title@@</h3>
