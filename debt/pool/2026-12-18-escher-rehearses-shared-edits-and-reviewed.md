@@ -33,3 +33,8 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 08:20 · codex:escher · submit
+### 2026-12-18 codex:escher follow-up
+
+Main 44a2a385 selector chose colour in both orders. Count alone left
+two candidates. Same rerun, held-back blue changed 8072 versus zero
+middle pixels. See log/2026-12-18/0856-escher-main-probe.md. Supplied alternatives only.

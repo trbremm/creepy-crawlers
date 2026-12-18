@@ -77,6 +77,21 @@ def garden(page, dest, results, record):
     print(ascii(inverse), flush=True)
     assert inverse["error"] and "lantern" not in inverse["text"]
     results["inverse"] = inverse
+    for script in ("discover", "core"):
+        reader.add_script_tag(path=str(docs/f"recursive-hive/{script}.js"))
+    probe = reader.evaluate((ROOT/"escher/probe_check.js").read_text("utf8"),
+                            dict(original=initial, recovered=inverse["text"]))
+    results["main_probe"] = probe
+    print(probe, flush=True)
+    assert probe["control"]["status"] == "ambiguous"
+    assert probe["question"]["ask"] == probe["reversed"]["ask"] == "colour"
+    assert probe["conflict"]["status"] == "conflict"
+    for i, name in enumerate(("original", "recovered")):
+        row = probe["predictions"][name]
+        assert row["unchanged"] == [0,0,0] and row["count"] == changes
+        assert probe["answers"][i]["candidates"] == [name]
+        blue = probe["heldOut"][i]
+        assert blue[0] and blue[2] and bool(blue[1]) == (name == "original")
     reader.close()
     # Same ink admits distinct dependencies. Replace the first stem colour in each recipe.
     for key, words in [("original",initial), ("recovered",inverse["text"])]:

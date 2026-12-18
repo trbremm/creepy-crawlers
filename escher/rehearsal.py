@@ -13,7 +13,7 @@ import zipfile
 from pandora.escher_hive import studio
 
 ROOT = Path(__file__).resolve().parents[1]
-MAIN = "4406d7fd67d02ba73208907f779e6e90f103a507"
+MAIN = "44a2a38514b280f4ea5a3203dfc24237864f489c"
 COUNCIL = "0153bc94fe51291133d9a3d4065cb18f0d57819c"
 LAYOUT = "argiope/instruments/site-escher.tpl"
 GENOME = "experiments/site/site-escher.json"
@@ -33,7 +33,8 @@ def insert(text, marker, content):
 
 
 def build(dest):
-    unpack(dest, MAIN, LAYOUT, GENOME, "docs/escher", "escher/ears/exam.json",
+    unpack(dest, MAIN, LAYOUT, GENOME, "docs/recursive-hive/core.js",
+           "docs/recursive-hive/discover.js", "docs/escher", "escher/ears/exam.json",
            "argiope/site.py", "argiope/capture.py", "argiope/render.py",
            "mendel/page.py", "mendel/experiment.py", "pandora/ship.py")
     unpack(dest, COUNCIL, "docs/pattern-garden/patterns.js", "docs/pattern-garden/inverse.js",

@@ -33,7 +33,7 @@ test and translation is replaced by a failing stub. No personal shelf is used.
 
 ## Integration order
 
-- Main 4406d7fd owns the page instrument, page genome, reader UI and weights.
+- Main 44a2a385 (previously 4406d7fd) owns the page instrument, page genome, reader UI and weights.
   Compare the candidate argiope/instruments/site-escher.tpl and
   experiments/site/site-escher.json against current main. Apply the panel,
   local shelf fragment and ordered scripts there. Regenerate through Argiope.
@@ -55,3 +55,13 @@ No new live behaviour is claimed. The Garden uses an explicit capacity of 24
 at every step, a handwritten compiler, geometric rendering and inverse search.
 Genesis runs from saved observations. Reader equality checks preserve all
 previous mistakes. Independent review remains open in the verification pool.
+
+## Which question helps?
+
+The rehearsal now checks main's Hive.investigate in an isolated page.
+See main_probe in checks.json. Given two candidate recipes and two possible
+edits, the selector skips leaf count and selects colour. The human question
+would be "If the first stem turns red, should the middle one change too?"
+Both answers are simulated. The test does not enable automatic prompting or
+modify the shelf. The selector came from Council 0153bc94 via main, where
+Aurora uses it outside the live animal. Garden still comes from Council.

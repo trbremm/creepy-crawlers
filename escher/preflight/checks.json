@@ -16,6 +16,101 @@
     "attempts": 12,
     "error": "I cannot reconstruct motif 1 exactly. Try an unscaled study or a supported shape."
   },
+  "main_probe": {
+    "predictions": {
+      "original": {
+        "unchanged": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          7176,
+          0,
+          7176
+        ],
+        "colour": [
+          12129,
+          8096,
+          12129
+        ]
+      },
+      "recovered": {
+        "unchanged": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          7176,
+          0,
+          7176
+        ],
+        "colour": [
+          12129,
+          0,
+          12129
+        ]
+      }
+    },
+    "control": {
+      "status": "ambiguous",
+      "candidates": [
+        "original",
+        "recovered"
+      ],
+      "ask": null
+    },
+    "question": {
+      "status": "ask",
+      "candidates": [
+        "original",
+        "recovered"
+      ],
+      "ask": "colour"
+    },
+    "reversed": {
+      "status": "ask",
+      "candidates": [
+        "recovered",
+        "original"
+      ],
+      "ask": "colour"
+    },
+    "conflict": {
+      "status": "conflict",
+      "candidates": [],
+      "ask": null
+    },
+    "answers": [
+      {
+        "status": "resolved",
+        "candidates": [
+          "original"
+        ],
+        "ask": null
+      },
+      {
+        "status": "resolved",
+        "candidates": [
+          "recovered"
+        ],
+        "ask": null
+      }
+    ],
+    "heldOut": [
+      [
+        12094,
+        8072,
+        12094
+      ],
+      [
+        12094,
+        0,
+        12094
+      ]
+    ]
+  },
   "original_recolour": [
     12129,
     8096,
