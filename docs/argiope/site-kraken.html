@@ -17,8 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>hunger = 45, energy = 86, curiosity = 55</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Pull · Drop food · Cast shadow · Test · Shift the first clue · First · Second · Third</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion · Creatures</p>
-<p>Move one pulse to change a reach. Try three conflicting clues and challenge a timing shortcut.</p><p><a href="../tentacle/index.html">Ink tentacle</a> · <a href="../bend/index.html">Turning by bending</a> · <a href="../tentacle-skin/index.html">A skin for the tentacle</a> · <a href="../material-local/arms.html">Ink tentacle</a> · <a href="../water/index.html">Water creatures</a> · <a href="../vivarium/index.html">Vivarium</a> · <a href="../kraken/phase.html">Between beats and information rivers</a> · <a href="../kraken/lab.html">Kraken comparison</a> · <a href="../argiope/play.kraken-spread.html">What if the gaps point the other way?</a></p>
-<h2>Questions to try across studies</h2><p><b>When does a bend move the tip rather than the whole body?</b> Compare a bend near the base with one near the tip and watch the endpoint.</p><p><a href="../argiope/site-tentacle.html">Ink tentacle</a> · <a href="../argiope/site-bend.html">Turning by bending</a> · <a href="../argiope/site-tentacle-skin.html">A skin for the tentacle</a> · <a href="../argiope/site-material-local-arms.html">Ink tentacle</a></p><p><b>Can two movements cancel each other in water?</b> Change the timing of one stroke and compare travel over a complete cycle.</p><p><a href="../argiope/site-water.html">Water creatures</a> · <a href="../argiope/site-vivarium.html">Vivarium</a> · <a href="../argiope/site-kraken-phase.html">Between beats and information rivers</a> · <a href="../argiope/site-kraken-lab.html">Kraken comparison</a></p><p><b>Which changes in timing survive at the motor output?</b> Exchange the positions of two gaps at fixed total duration. Compare the valve response and the first contact.</p><p><a href="../argiope/kraken-spread.html">What if the gaps point the other way?</a> · <a href="../argiope/site-kraken-phase.html">Between beats and information rivers</a></p>
+<p>Move one pulse to change a reach. Challenge a timing shortcut and price another clue.</p><p><a href="../tentacle/index.html">Ink tentacle</a> · <a href="../bend/index.html">Turning by bending</a> · <a href="../tentacle-skin/index.html">A skin for the tentacle</a> · <a href="../material-local/arms.html">Ink tentacle</a> · <a href="../water/index.html">Water creatures</a> · <a href="../vivarium/index.html">Vivarium</a> · <a href="../kraken/phase.html">Between beats and information rivers</a> · <a href="../kraken/lab.html">Kraken comparison</a> · <a href="../argiope/play.kraken-spread.html">What if the gaps point the other way?</a> · <a href="../argiope/play.kraken-earned.html">When should Kraken listen again?</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a bend move the tip rather than the whole body?</b> Compare a bend near the base with one near the tip and watch the endpoint.</p><p><a href="../argiope/site-tentacle.html">Ink tentacle</a> · <a href="../argiope/site-bend.html">Turning by bending</a> · <a href="../argiope/site-tentacle-skin.html">A skin for the tentacle</a> · <a href="../argiope/site-material-local-arms.html">Ink tentacle</a></p><p><b>Can two movements cancel each other in water?</b> Change the timing of one stroke and compare travel over a complete cycle.</p><p><a href="../argiope/site-water.html">Water creatures</a> · <a href="../argiope/site-vivarium.html">Vivarium</a> · <a href="../argiope/site-kraken-phase.html">Between beats and information rivers</a> · <a href="../argiope/site-kraken-lab.html">Kraken comparison</a></p><p><b>Which changes in timing survive at the motor output?</b> Exchange the positions of two gaps at fixed total duration. Compare the valve response and the first contact.</p><p><a href="../argiope/kraken-spread.html">What if the gaps point the other way?</a> · <a href="../argiope/site-kraken-phase.html">Between beats and information rivers</a></p><p><b>Does another pressure sample change the reach?</b> Compare equal durations and opposite pressure returns at one price.</p><p><a href="../argiope/kraken-earned.html">When should Kraken listen again?</a> · <a href="../argiope/kraken-spread.html">What if the gaps point the other way?</a></p>
 <h2>Repeat the experiment</h2><p>Pull one tentacle and compare the nearby and distant lobes. Start again with hunger = 45, energy = 86, curiosity = 55.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-kraken.json">experiments/site/site-kraken.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -33,7 +33,7 @@
     },
     &quot;title&quot;: &quot;The kraken&quot;,
     &quot;question&quot;: &quot;What happens when all eight tentacles share a moving body?&quot;,
-    &quot;mechanism&quot;: &quot;Move one pulse to change a reach. Try three conflicting clues and challenge a timing shortcut.&quot;,
+    &quot;mechanism&quot;: &quot;Move one pulse to change a reach. Challenge a timing shortcut and price another clue.&quot;,
     &quot;parts&quot;: [
       &quot;Motion&quot;,
       &quot;Creatures&quot;
@@ -71,7 +71,8 @@
       &quot;site-vivarium&quot;,
       &quot;site-kraken-phase&quot;,
       &quot;site-kraken-lab&quot;,
-      &quot;kraken-spread&quot;
+      &quot;kraken-spread&quot;,
+      &quot;kraken-earned&quot;
     ]
   },
   &quot;play&quot;: &quot;kraken/index.html&quot;,
@@ -110,14 +111,24 @@
       ],
       &quot;question&quot;: &quot;Which changes in timing survive at the motor output?&quot;,
       &quot;check&quot;: &quot;Exchange the positions of two gaps at fixed total duration. Compare the valve response and the first contact.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;kraken-paid-pressure&quot;,
+      &quot;members&quot;: [
+        &quot;kraken-earned&quot;,
+        &quot;kraken-spread&quot;,
+        &quot;site-kraken&quot;
+      ],
+      &quot;question&quot;: &quot;Does another pressure sample change the reach?&quot;,
+      &quot;check&quot;: &quot;Compare equal durations and opposite pressure returns at one price.&quot;
     }
   ],
   &quot;sha256&quot;: {
-    &quot;experiments/site/site-kraken.json&quot;: &quot;d37883f335fb693b26816e3480560eb382411d355255bfe263094c13878a3de5&quot;,
+    &quot;experiments/site/site-kraken.json&quot;: &quot;a1c8250034e431b96bcd7f90af149d04db7c729ae4250a745ea3bbe3cb47a59a&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;
   },
   &quot;instrument&quot;: {
-    &quot;template&quot;: &quot;b1d9251abe368ee4b08d8e83499db99cdb85b259a64bde158b433b41ac28812a&quot;,
+    &quot;template&quot;: &quot;0ad2aaa1d0e6b5025e88619231769c17df187fec1a00fff9842a2b3d657fd88b&quot;,
     &quot;scripts&quot;: {
       &quot;style/site.js&quot;: &quot;911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35&quot;,
       &quot;style/pyro.js&quot;: &quot;493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67&quot;,

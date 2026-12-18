@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "kraken-earned",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "graphics": {
+    "subject": "waves",
+    "relation": "connect",
+    "partner": "cell",
+    "alt": "Two pressure waves enter one contact."
+  },
+  "title": "When should Kraken listen again?",
+  "question": "Can an animal learn which rhythm to keep and when another clue is worth its price?",
+  "mechanism": "Two loops return every five and seven ticks. A contact grows on the rhythm most closely associated with light. A second tissue learns from what the arms reach after paying for another pressure sample or waiting.",
+  "prediction": "If the animal uses its experience, a useful clue should attract more purchases than a scrambled one. Moving its purchases to other trials should hurt.",
+  "control": "Swap the rhythm between pupils. Replace a purchased pulse or move the same spending to other trials. Compare with buying every cheap clue.",
+  "procedure": "Grow the same timing contacts under three pulse languages. Charge 0.05 or 0.65 per look and one point for failing to hold the correct side for 25 ticks. Lower loss wins.",
+  "limits": "Three simulated backgrounds. The frequencies, prices and opportunity to listen were supplied. A preallocated bank tied the grown contacts. The timing advantage changed with the test.",
+  "parts": [
+    "Kraken",
+    "Mendel",
+    "Pandora",
+    "Cajal"
+  ],
+  "related": [
+    "kraken-spread",
+    "genesis-address"
+  ],
+  "sources": [
+    "log/2026-12-18/2202-kraken-earned-look.md",
+    "kraken/results/earned-v1/summary.json",
+    "kraken/results/earned-v1/slow/summary.json",
+    "kraken/results/earned-v1/transfer.json",
+    "kraken/earned.mjs",
+    "kraken/earned_check.py",
+    "pandora/kraken_earned.py",
+    "docs/kraken/sprout.js"
+  ],
+  "source_revision": "0c99a98f056ae9b5ef4fc5925b23017f0f34bdd6",
+  "claims": [
+    [
+      "All clues",
+      "24 of 24",
+      "Swapping all eight addresses at equal strength dropped correct holds to 16."
+    ],
+    [
+      "First school",
+      "15.6 loss",
+      "Moving purchases cost 22.6. Buying every cheap clue did better at 14.4."
+    ],
+    [
+      "Shifted timing",
+      "19.4 loss",
+      "After averaging learned contacts on replay, buying every cheap sample cost 20.4 on this shift."
+    ],
+    [
+      "Opposite shift",
+      "0 of 96",
+      "Without averaging, no first reach changed when the extra sample was switched on."
+    ]
+  ],
+  "observe": "The same second look can be worth paying for in one rhythm and useless in another.",
+  "try": "Count a missed hold as one point. Would six extra correct holds pay for twelve expensive looks if each costs 0.65?"
+}

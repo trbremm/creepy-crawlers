@@ -656,6 +656,16 @@
       ],
       "question": "Which changes in timing survive at the motor output?",
       "check": "Exchange the positions of two gaps at fixed total duration. Compare the valve response and the first contact."
+    },
+    {
+      "id": "kraken-paid-pressure",
+      "members": [
+        "kraken-earned",
+        "kraken-spread",
+        "site-kraken"
+      ],
+      "question": "Does another pressure sample change the reach?",
+      "check": "Compare equal durations and opposite pressure returns at one price."
     }
   ]
 }

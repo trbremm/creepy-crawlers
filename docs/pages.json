@@ -245,7 +245,7 @@
    "level": "creatures",
    "rank": "card",
    "title": "The kraken",
-   "blurb": "Move one pulse to change a reach. Try three conflicting clues and challenge a timing shortcut.",
+   "blurb": "Move one pulse to change a reach. Challenge a timing shortcut and price another clue.",
    "card": "style/cards/kraken.svg",
    "question": "What happens when all eight tentacles share a moving body?",
    "lab": "argiope/site-kraken.html"
@@ -1866,6 +1866,20 @@
    "generator": "argiope",
    "rank": "sub",
    "parent": "argiope/play.genesis-address.html"
+  },
+  {
+   "path": "argiope/play.kraken-earned.html",
+   "title": "When should Kraken listen again?",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/"
+  },
+  {
+   "path": "argiope/kraken-earned.html",
+   "title": "When should Kraken listen again? · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/play.kraken-earned.html"
   },
   {
    "path": "argiope/play.kraken-spread.html",
