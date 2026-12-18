@@ -63,6 +63,7 @@
 </details>
 <a href="lab.html">Open the lab to cut a thread or remove the observer</a>
 <a href="metabolism.html">Ouroboros II · Can curiosity pay for itself?</a>
+<a href="../argiope/return-seams.html">Can a memory undo an edit and forget who changed?</a>
 </aside>
 </div>
 </main>
