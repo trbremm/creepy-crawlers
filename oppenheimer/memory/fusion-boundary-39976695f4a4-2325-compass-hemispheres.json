@@ -1,0 +1,13 @@
+{
+  "topic": "fusion-boundary",
+  "intent": "Can both halves influence a shared motor decision?",
+  "intervention": "Swap two Compass copies, remove gain differences and retain unexpressed displacement at the next vote.",
+  "observation": "Across six simulations the second history won 8 of 270 disputes without residuals and 32 of 243 with them. Removing residuals changed 19 immediate decisions. Swapping sides swapped dominance.",
+  "interpretation": "An unmet bid can matter at a later decision even when shared travel feedback has little effect.",
+  "uncertainty": "Synthetic histories, one geometry. Near cancellation still produces full motor pulses.",
+  "next_test": "Let both hemispheres sense the resultant magnitude and revise their bids.",
+  "source": "log/2026-12-18/2325-compass-hemispheres.md",
+  "revision": "39976695f4a4a2815d3fb4a8814330f68c2c84a3",
+  "outcome": "supports",
+  "audience": "Chronos, Fusion and Council"
+}
