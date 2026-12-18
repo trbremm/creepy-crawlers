@@ -112,6 +112,12 @@ support attachment if an unmodelled mark moves backwards. The original hand-supp
 
 ## Pack, encode and follow the signal
 
+Owner working principle — **compression is intelligence**. Ask how much
+less we can carry while still predicting, explaining and acting on the
+next change. Count the decoder and shared bank, report reuse, and test
+what disappeared. An endpoint can compress away the very distinction
+the next question needs.
+
 For each new Hive job name the state, relation, address and clock. Trace a
 state through a relation, then let a fresh observer induce a relation from
 the emitted states. Keep an intermediate tap. Two changes can cancel.
