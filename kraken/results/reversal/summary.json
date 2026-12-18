@@ -1,0 +1,368 @@
+{
+  "series": [
+    {
+      "lesson": 1,
+      "preflash": 3,
+      "both": 6,
+      "signs": 13
+    },
+    {
+      "lesson": 2,
+      "preflash": 3,
+      "both": 6,
+      "signs": 18
+    },
+    {
+      "lesson": 3,
+      "preflash": 6,
+      "both": 6,
+      "signs": 20
+    },
+    {
+      "lesson": 4,
+      "preflash": 6,
+      "both": 6,
+      "signs": 23
+    },
+    {
+      "lesson": 5,
+      "preflash": 0,
+      "both": 0,
+      "signs": 3
+    },
+    {
+      "lesson": 6,
+      "preflash": 0,
+      "both": 0,
+      "signs": 7
+    },
+    {
+      "lesson": 7,
+      "preflash": 2,
+      "both": 1,
+      "signs": 12
+    },
+    {
+      "lesson": 8,
+      "preflash": 2,
+      "both": 6,
+      "signs": 12
+    },
+    {
+      "lesson": 9,
+      "preflash": 3,
+      "both": 6,
+      "signs": 17
+    },
+    {
+      "lesson": 10,
+      "preflash": 4,
+      "both": 6,
+      "signs": 17
+    },
+    {
+      "lesson": 11,
+      "preflash": 6,
+      "both": 6,
+      "signs": 22
+    },
+    {
+      "lesson": 12,
+      "preflash": 6,
+      "both": 6,
+      "signs": 23
+    },
+    {
+      "lesson": 13,
+      "preflash": 0,
+      "both": 0,
+      "signs": 4
+    },
+    {
+      "lesson": 14,
+      "preflash": 0,
+      "both": 0,
+      "signs": 7
+    },
+    {
+      "lesson": 15,
+      "preflash": 1,
+      "both": 1,
+      "signs": 10
+    },
+    {
+      "lesson": 16,
+      "preflash": 3,
+      "both": 2,
+      "signs": 13
+    },
+    {
+      "lesson": 17,
+      "preflash": 3,
+      "both": 6,
+      "signs": 13
+    },
+    {
+      "lesson": 18,
+      "preflash": 5,
+      "both": 6,
+      "signs": 18
+    },
+    {
+      "lesson": 19,
+      "preflash": 5,
+      "both": 6,
+      "signs": 19
+    },
+    {
+      "lesson": 20,
+      "preflash": 6,
+      "both": 6,
+      "signs": 22
+    }
+  ],
+  "switches": {
+    "four": [
+      4,
+      4,
+      3,
+      4,
+      4,
+      4
+    ],
+    "back": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      3
+    ],
+    "twelve": [
+      12,
+      12,
+      14,
+      14,
+      15,
+      11
+    ],
+    "lateFour": [
+      4,
+      5,
+      6,
+      5,
+      4,
+      4
+    ],
+    "subtracted": [
+      5,
+      5,
+      4,
+      5,
+      5,
+      4
+    ]
+  },
+  "contacts": {
+    "original": {
+      "4": {
+        "live": {
+          "n": 24,
+          "first": 24,
+          "held": 24,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 24
+        }
+      },
+      "8": {
+        "live": {
+          "n": 24,
+          "first": 12,
+          "held": 12,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 12
+        }
+      },
+      "12": {
+        "live": {
+          "n": 24,
+          "first": 23,
+          "held": 0,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 23
+        },
+        "prior": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 0
+        }
+      },
+      "16": {
+        "live": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 24,
+          "overlap": 0,
+          "valve": 12
+        }
+      },
+      "20": {
+        "live": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 24,
+          "overlap": 0,
+          "valve": 24
+        },
+        "prior": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 24,
+          "overlap": 0,
+          "valve": 1
+        }
+      },
+      "wait": {
+        "live": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 24,
+          "overlap": 0,
+          "valve": 22
+        },
+        "prior": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 24,
+          "overlap": 0,
+          "valve": 0
+        }
+      }
+    },
+    "extended": {
+      "12": {
+        "live": {
+          "n": 24,
+          "first": 23,
+          "held": 23,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 23
+        },
+        "prior": {
+          "n": 24,
+          "first": 2,
+          "held": 2,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 0
+        },
+        "supported": {
+          "n": 24,
+          "first": 23,
+          "held": 23,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 23
+        },
+        "energy": [
+          0.02592158476955318,
+          0.02860665143639089
+        ]
+      },
+      "16": {
+        "live": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 24,
+          "overlap": 0,
+          "valve": 12
+        },
+        "supported": {
+          "n": 24,
+          "first": 12,
+          "held": 12,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 12
+        },
+        "energy": [
+          0.003094980545536016,
+          0.0041808155280794925
+        ]
+      },
+      "20": {
+        "live": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 24,
+          "overlap": 0,
+          "valve": 24
+        },
+        "prior": {
+          "n": 24,
+          "first": 2,
+          "held": 2,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 1
+        },
+        "supported": {
+          "n": 24,
+          "first": 24,
+          "held": 24,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 24
+        },
+        "energy": [
+          0,
+          0
+        ]
+      },
+      "wait": {
+        "live": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 24,
+          "overlap": 0,
+          "valve": 22
+        },
+        "prior": {
+          "n": 24,
+          "first": 0,
+          "held": 0,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 0
+        },
+        "supported": {
+          "n": 24,
+          "first": 22,
+          "held": 22,
+          "misses": 0,
+          "overlap": 0,
+          "valve": 22
+        },
+        "energy": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

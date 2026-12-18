@@ -82,7 +82,7 @@ async function play(){
     el('blocks').hidden=!triple;
     el('singleTiming').style.display=triple||adaptive||tide?'none':'';
     lesson=routed?begin(sea,config,tide?{spacing:1,odd:'last',
-      tide:{delay:el('delayTide').checked?15:14,convention:el('reverseTide').checked?-1:1,mute:el('muteTide').checked},
+      tide:{count:Number(el('lifeStage').value),fuel:el('fuelTest').checked,delay:el('delayTide').checked?15:14,convention:el('reverseTide').checked?-1:1,mute:el('muteTide').checked},
       world:el('flipSchool').checked?-1:1,swap:el('flipOutlet').checked}:{odd:el('odd').value,keep:el('keepTrace').checked,spacing:adaptive?Number(el('spacing').value):0,equal:el('equalMix').checked,jitter:Number(el('mistime').value),blocks:triple?[0,1,2].map(j=>Number(el('clue'+j).value)):null,world:el('flipSchool').checked?-1:1,second:Number(el('timing').value),swap:el('flipOutlet').checked}):null;
     if(routed)el('routeFirst').textContent='Waiting for first contact';
     if(learner)sea.brain.cut.noCredit=el('noCredit').checked;
@@ -114,7 +114,7 @@ async function play(){
       const elapsed=sea.t-1-lesson.start;
       el('routeStage').textContent=elapsed<0?(lesson.spacing?'Learning twelve pulse pairs':'Learning four pulse pairs'):sea.t<=lesson.release?('Listening to '+lesson.train.length+' pulses'):'Two morsels offered';
       if(lesson.tide&&sea.t>lesson.maturation){
-        if(elapsed<0)el('routeStage').textContent='Learning how long to remember';
+        if(elapsed<0)el('routeStage').textContent='Learning how long to remember · '+Math.min(lesson.tide.count,Math.ceil((sea.t-lesson.maturation)/131))+' / '+lesson.tide.count;
         if(sea.t<=lesson.release){
           const level=sea.brain.lobes[0].retention.level;
           el('secretion').textContent='Signal left after 40 ticks · '+(100*level**40).toFixed(1)+'%';
@@ -173,7 +173,7 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  for(const key of ['delayTide','reverseTide','muteTide','odd','keepTrace','spacing','equalMix','beat','mistime','series','clue0','clue1','clue2'])el(key).onchange=rebirth;
+  for(const key of ['lifeStage','fuelTest','delayTide','reverseTide','muteTide','odd','keepTrace','spacing','equalMix','beat','mistime','series','clue0','clue1','clue2'])el(key).onchange=rebirth;
   el('timing').onchange=el('flipSchool').onchange=el('flipOutlet').onchange=el('noCredit').onchange=el('substance').onchange=el('reset').onclick=selector.onchange=drive.onchange=rebirth;
   rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{

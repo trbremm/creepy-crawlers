@@ -18,7 +18,9 @@ export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter
   }
   const maturation=time;
   if(tide){
-    for(const bits of [3,3,4,4]){
+    for(let n=1;n<=(tide.count??4);n++){
+      const bits=[3,3,4,4][(n-1)%4];
+      const rule=(n>4&&n<=12?-1:1)*tide.convention;
       const age=time-maturation;
       pulses.add(time);
       for(let j=0;j<3;j++){
@@ -26,7 +28,7 @@ export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter
         time+=40;
         pulses.add(time);
       }
-      flashes.set(time+4,(bits===3?1:-1)*world*tide.convention*(age%2?-1:1));
+      flashes.set(time+4,(bits===3?1:-1)*world*rule*(age%2?-1:1));
       time+=11;
     }
     time+=tide.delay;
@@ -65,6 +67,7 @@ export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter
         sea.foodCount=0;
         sea.place(0,[20,20]);
       }else if(t===release){
+        if(tide?.fuel)sea.energy=Math.min(1,sea.energy+.25);
         sea.foodCount=2;
         const a=blocks||spacing?1.14:1.115,r=blocks||spacing?1.53:1.51;
         place(0,-a,r);place(1,a,r);

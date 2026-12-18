@@ -297,5 +297,9 @@ if(['tide','pulseSurvey','phaseTest','tideFilm'].includes(job)){
   const {run}=await import('./retention.mjs');
   run({id,school,sea,trial,folder,job,offer});
 }
+if(['reverse','dose','fuel'].includes(job)){
+  const {run}=await import('./reversal.mjs');
+  run({id,school,sea,trial,folder,offer,job});
+}
 sea.close();
 assert.equal(attempts,0);

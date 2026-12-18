@@ -16,7 +16,7 @@ export function run({id,school,sea,trial,folder,job,offer}){
   writeFileSync(folder+'/survey'+id+'.json',JSON.stringify(rows)+'\n');
 }
 
-function word(bits,rate,noise){
+export function word(bits,rate,noise){
   const onsets=[0];
   for(let j=0;j<3;j++){
     const d=(bits>>j)&1?14:19;

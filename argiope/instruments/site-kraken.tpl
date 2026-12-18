@@ -34,14 +34,19 @@
 <div id="tide" hidden>
 <p>@@AG:fields:p-4@@</p>
 <label><input id="delayTide" type="checkbox"> Begin 20 ms later</label>
-<label><input id="reverseTide" type="checkbox"> Reverse the four gland lessons</label>
+<label><input id="reverseTide" type="checkbox"> Reverse the starting rule</label>
 <label><input id="muteTide" type="checkbox"> Disconnect the pulse at test</label>
+<label>@@AG:fields:label-2@@ <select id="lifeStage" class="cc-btn">
+<option value="4">@@AG:fields:option-5@@</option><option value="8">@@AG:fields:option-6@@</option>
+<option value="12">@@AG:fields:option-7@@</option><option value="20">@@AG:fields:option-8@@</option>
+</select></label>
+<label><input id="fuelTest" type="checkbox"> Add one meal of energy at the offer</label>
 <p id="secretion"></p>
 </div>
 <div id="spectrum" hidden>
 <p>@@AG:fields:p-5@@</p>
-<label>@@AG:fields:label-2@@ <select class="cc-btn" id="spacing"><option value="1">@@AG:fields:option-5@@</option><option value="2">@@AG:fields:option-6@@</option><option value="3">@@AG:fields:option-7@@</option></select></label>
-<label>@@AG:fields:label-3@@ <select class="cc-btn" id="odd"><option value="middle">@@AG:fields:option-8@@</option><option value="last">@@AG:fields:option-9@@</option><option value="first">@@AG:fields:option-10@@</option></select></label>
+<label>@@AG:fields:label-3@@ <select class="cc-btn" id="spacing"><option value="1">@@AG:fields:option-9@@</option><option value="2">@@AG:fields:option-10@@</option><option value="3">@@AG:fields:option-11@@</option></select></label>
+<label>@@AG:fields:label-4@@ <select class="cc-btn" id="odd"><option value="middle">@@AG:fields:option-12@@</option><option value="last">@@AG:fields:option-13@@</option><option value="first">@@AG:fields:option-14@@</option></select></label>
 <p>@@AG:fields:p-6@@</p>
 <label><input type="checkbox" id="keepTrace"> Stop fading during the test</label>
 <label><input type="checkbox" id="equalMix"> Give all beats equal influence</label>
@@ -49,13 +54,13 @@
 </div>
 <div id="blocks" hidden>
 <p>@@AG:fields:p-7@@</p>
-<label>@@AG:fields:label-4@@ <select class="cc-btn" id="mistime"><option value="0">@@AG:fields:option-11@@</option><option value="-1">@@AG:fields:option-12@@</option><option value="1">@@AG:fields:option-13@@</option><option value="2">@@AG:fields:option-14@@</option></select></label>
+<label>@@AG:fields:label-5@@ <select class="cc-btn" id="mistime"><option value="0">@@AG:fields:option-15@@</option><option value="-1">@@AG:fields:option-16@@</option><option value="1">@@AG:fields:option-17@@</option><option value="2">@@AG:fields:option-18@@</option></select></label>
 <label><input id="beat" type="checkbox"> Use the slower difference signal</label>
-<label>@@AG:fields:label-5@@ <select class="cc-btn" id="clue0"><option value="1">@@AG:fields:option-15@@</option><option value="0">@@AG:fields:option-16@@</option></select></label>
-<label>@@AG:fields:label-6@@ <select class="cc-btn" id="clue1"><option value="1">@@AG:fields:option-17@@</option><option value="0">@@AG:fields:option-18@@</option></select></label>
-<label>@@AG:fields:label-7@@ <select class="cc-btn" id="clue2"><option value="0">@@AG:fields:option-19@@</option><option value="1">@@AG:fields:option-20@@</option></select></label>
+<label>@@AG:fields:label-6@@ <select class="cc-btn" id="clue0"><option value="1">@@AG:fields:option-19@@</option><option value="0">@@AG:fields:option-20@@</option></select></label>
+<label>@@AG:fields:label-7@@ <select class="cc-btn" id="clue1"><option value="1">@@AG:fields:option-21@@</option><option value="0">@@AG:fields:option-22@@</option></select></label>
+<label>@@AG:fields:label-8@@ <select class="cc-btn" id="clue2"><option value="0">@@AG:fields:option-23@@</option><option value="1">@@AG:fields:option-24@@</option></select></label>
 </div>
-<label id="singleTiming">@@AG:fields:label-8@@ <select id="timing" class="cc-btn"><option value="6">@@AG:fields:option-21@@</option><option value="11">@@AG:fields:option-22@@</option></select></label>
+<label id="singleTiming">@@AG:fields:label-9@@ <select id="timing" class="cc-btn"><option value="6">@@AG:fields:option-25@@</option><option value="11">@@AG:fields:option-26@@</option></select></label>
 <label><input type="checkbox" id="flipSchool"> Reverse the lessons</label>
 <label><input type="checkbox" id="flipOutlet"> Cross the outlets after training</label>
 <p id="routeStage"></p>
@@ -64,7 +69,7 @@
 <p>@@AG:fields:p-8@@ <a href="../journal/index.html#kraken-routes">See the timing tests</a>.</p>
 </div>
 <div id="materialPanel" hidden>
-<label>@@AG:fields:label-9@@ <select id="substance" class="cc-btn"><option value="full">@@AG:fields:option-23@@</option><option value="elastic">@@AG:fields:option-24@@</option><option value="rigid">@@AG:fields:option-25@@</option></select></label>
+<label>@@AG:fields:label-10@@ <select id="substance" class="cc-btn"><option value="full">@@AG:fields:option-27@@</option><option value="elastic">@@AG:fields:option-28@@</option><option value="rigid">@@AG:fields:option-29@@</option></select></label>
 <p>@@AG:fields:p-9@@</p>
 <canvas id="bends" width="640" height="360" style="width:100%" aria-label="Current elastic and plastic changes by cell"></canvas>
 <p id="limit"></p>
@@ -83,10 +88,10 @@
 <label><input id="blind" type="checkbox"> Cover the new visual inputs</label>
 <p>@@AG:fields:p-13@@</p>
 </div>
-<label>@@AG:fields:label-10@@ <select class="cc-btn" id="drive">
-<option value="arms">@@AG:fields:option-26@@</option>
-<option value="off">@@AG:fields:option-27@@</option>
-<option value="jet">@@AG:fields:option-28@@</option>
+<label>@@AG:fields:label-11@@ <select class="cc-btn" id="drive">
+<option value="arms">@@AG:fields:option-30@@</option>
+<option value="off">@@AG:fields:option-31@@</option>
+<option value="jet">@@AG:fields:option-32@@</option>
 </select></label>
 <p id="travel"></p>
 <p id="hint">@@AG:fields:p-14@@</p>
@@ -95,12 +100,12 @@
 <button type="button" class="cc-btn" id="slow">@@AG:fields:button-7@@</button>
 <button type="button" class="cc-btn" id="reset">@@AG:fields:button-8@@</button>
 </div>
-<label>@@AG:fields:label-11@@ <input id="hunger" type="range" min="0" max="100" value="@@AG:initial:hunger@@"></label>
-<label>@@AG:fields:label-12@@ <input id="energy" type="range" min="0" max="100" value="@@AG:initial:energy@@"></label>
-<label>@@AG:fields:label-13@@ <input id="curiosity" type="range" min="0" max="100" value="@@AG:initial:curiosity@@"></label>
+<label>@@AG:fields:label-12@@ <input id="hunger" type="range" min="0" max="100" value="@@AG:initial:hunger@@"></label>
+<label>@@AG:fields:label-13@@ <input id="energy" type="range" min="0" max="100" value="@@AG:initial:energy@@"></label>
+<label>@@AG:fields:label-14@@ <input id="curiosity" type="range" min="0" max="100" value="@@AG:initial:curiosity@@"></label>
 </div>
-<div class="cc-row"><label for="brain">@@AG:fields:label-14@@</label>
-<select id="brain" class="cc-btn"><option value="routes">@@AG:fields:option-29@@</option><option value="rhythm">@@AG:fields:option-30@@</option><option value="material">@@AG:fields:option-31@@</option><option value="active">@@AG:fields:option-32@@</option><option value="curious">@@AG:fields:option-33@@</option><option value="satisfaction">@@AG:fields:option-34@@</option><option value="reward">@@AG:fields:option-35@@</option><option value="original">@@AG:fields:option-36@@</option><option value="forecast">@@AG:fields:option-37@@</option><option value="glands">@@AG:fields:option-38@@</option></select></div>
+<div class="cc-row"><label for="brain">@@AG:fields:label-15@@</label>
+<select id="brain" class="cc-btn"><option value="routes">@@AG:fields:option-33@@</option><option value="rhythm">@@AG:fields:option-34@@</option><option value="material">@@AG:fields:option-35@@</option><option value="active">@@AG:fields:option-36@@</option><option value="curious">@@AG:fields:option-37@@</option><option value="satisfaction">@@AG:fields:option-38@@</option><option value="reward">@@AG:fields:option-39@@</option><option value="original">@@AG:fields:option-40@@</option><option value="forecast">@@AG:fields:option-41@@</option><option value="glands">@@AG:fields:option-42@@</option></select></div>
 <div id="interest" hidden>
 <p><b>What is getting easier to predict?</b> Each arm compares its forecast with repeating the last sensation. When that advantage grows, the lobe becomes more sensitive to surprise.</p>
 <canvas id="curves" width="600" height="196" style="width:100%;height:auto" aria-label="Curiosity levels in the eight arm lobes"></canvas>
@@ -109,10 +114,10 @@
 <p>@@AG:fields:p-15@@ <a href="../journal/index.html#kraken-curiosity">nine trials</a> the gland changed motion but did not increase average travel. <a href="phase.html#lag">Test Cajal with two signals</a>.</p>
 </div>
 <div id="swimOrgan" hidden>
-<label>@@AG:fields:label-15@@ <meter id="rewardLevel" min="0" max="1" value="0"></meter></label>
+<label>@@AG:fields:label-16@@ <meter id="rewardLevel" min="0" max="1" value="0"></meter></label>
 <div id="adaptation" hidden>
-<label>@@AG:fields:label-16@@ <meter id="slowLevel" min="0" max="1" value="0"></meter></label>
-<label>@@AG:fields:label-17@@ <meter id="doseLevel" min="0" max="1" value="0"></meter></label>
+<label>@@AG:fields:label-17@@ <meter id="slowLevel" min="0" max="1" value="0"></meter></label>
+<label>@@AG:fields:label-18@@ <meter id="doseLevel" min="0" max="1" value="0"></meter></label>
 <p id="doseReadout"></p>
 <label><input type="checkbox" id="bypass"> Bypass satisfaction</label>
 <p>@@AG:fields:p-16@@ <a href="../journal/index.html#kraken-satisfaction">nine swims</a> this left more connections below their limits without improving average travel.</p>
