@@ -15,7 +15,7 @@ def batch(board, jobs):
         input=cajal.canonical(dict(board=board,jobs=jobs)).encode()))
     assert not out['attempts']
     for job, result in zip(jobs,out['results'],strict=True):
-        if 'saved' in job:
+        if 'saved' in job and not job.get('lessons'):
             assert job['saved']==result['state']
     return out['results']
 

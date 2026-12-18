@@ -83,6 +83,7 @@ export function develop(board,saved,opts={}){
   }
   if(!saved) nodes.push(bud(-1,0));
   const crossing=c.crossing ? makeCrossing(c,opts) : null;
+  const regulator=c.gland?regulate(state,c.gland,opts):null;
   let cue=-1;
   let lesson=0;
   const episodes=state.episodes??[];
@@ -153,7 +154,8 @@ export function develop(board,saved,opts={}){
       if(!crossing || last || cue!==-1) throw Error('unexpected observation');
       cue=port;
       const v=receptors.map(()=>0);
-      v[port]=1+crossing(port,before,after);
+      const raw=crossing(port,before,after);
+      v[port]=1+(regulator?regulator.read(port,raw):raw);
       held[port]=aff.pulse(receptors,v,sites)[port]/(mesh.damping*mesh.axial**4);
     },
     choose(allowed,teach){
@@ -162,6 +164,7 @@ export function develop(board,saved,opts={}){
       let action=allowed.reduce((a,b)=>loads[a]>=loads[b]?a:b);
       if(teach && last) update(loads[action]-last.price);
       if(teach && draw()<g.exploration) action=allowed[Math.floor(draw()*allowed.length)];
+      if(regulator && !last) regulator.tag(action);
       last={i,a:action,load:loads[action]};
       if(teach){state.steps++; grow(i);}
       return {action};
@@ -173,7 +176,10 @@ export function develop(board,saved,opts={}){
       last.price=price;
     },
     finish(reward,teach){
-      if(teach){update(reward); lesson++;}
+      if(teach){
+        if(regulator) regulator.release(reward);
+        update(reward); lesson++;
+      }
       held.fill(0); last=null; cue=-1;
     },
     save(){return structuredClone({...state,episodes});}
@@ -199,5 +205,49 @@ function makeCrossing(c,opts){
     if(c.crossing==='direct') return (1+Math.cos(b-a))/2;
     const u=x*Math.cos(a)+y*Math.cos(b),v=x*Math.sin(a)+y*Math.sin(b);
     return (u*u+v*v)/4;
+  };
+}
+
+// Local outcome estimates are attached to a receptor and the attempted motor.
+// Only the final payment returns. The field has no access to the useful move.
+function regulate(state,g,opts){
+  const cells=state.cells??=Array.from({length:4},()=>({
+    fluid:0,open:false,visits:0,exposure:0,changes:[],motors:{}
+  }));
+  let port,bin,action,gain;
+  return {
+    read(k,x){
+      port=k; bin=Number(x>.5);
+      const source=cells[opts.cross?k^2:k];
+      gain=opts.gain??Number(source.open);
+      return .5+gain*(x-.5);
+    },
+    tag(a){ action=a; },
+    release(reward){
+      const cell=cells[port];
+      cell.visits++; cell.exposure+=gain;
+      const m=cell.motors[action]??={mean:[.5,.5],n:[0,0]};
+      m.n[bin]++;
+      m.mean[bin]+=g.rate*(reward-m.mean[bin]);
+      const estimates=Object.values(cell.motors).filter(v=>Math.min(...v.n)>=g.warm);
+      if(!estimates.length) return;
+      const signal=estimates.reduce((s,v)=>s+Math.abs(v.mean[0]-v.mean[1]),0)/estimates.length;
+      let level;
+      if(opts.opponent){
+        // Two local rectified traces. Their sum obeys the single-field recurrence.
+        const traces=cell.traces??=[0,0];
+        for(let i=0;i<2;i++){
+          const drive=estimates.reduce((s,v)=>s+Math.max(0,v.mean[i]-v.mean[1-i]),0)/estimates.length;
+          traces[i]+=g.decay*(drive-traces[i]);
+        }
+        level=traces[0]+traces[1];
+      }else{
+        cell.fluid+=(opts.instant?1:g.decay)*(signal-cell.fluid);
+        level=cell.fluid;
+      }
+      const next=level>(cell.open?g.low:g.high);
+      if(next!==cell.open) cell.changes.push([cell.visits,Number(next)]);
+      cell.open=next;
+    }
   };
 }

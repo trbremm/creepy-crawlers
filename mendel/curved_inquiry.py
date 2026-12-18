@@ -22,9 +22,14 @@ def crossed(seed, mode='pair'):
     return dict(reader(seed,'pair'), crossing=mode)
 
 
+def sensitive(seed):
+    return dict(crossed(seed), gland=dict(rate=.025, decay=.04, high=.24, low=.12, warm=24))
+
+
 def grow(card):
     seed = card['parent']['seed']
-    expected = (crossed(seed, card['crossing']) if 'crossing' in card else
+    expected = (sensitive(seed) if 'gland' in card else
+                crossed(seed, card['crossing']) if 'crossing' in card else
                 reader(seed, card['reader']) if 'reader' in card
                 else write(seed, card['cone'], card['forks']))
     if card != expected:
