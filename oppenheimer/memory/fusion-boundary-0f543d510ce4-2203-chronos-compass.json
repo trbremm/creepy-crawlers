@@ -1,0 +1,13 @@
+{
+  "topic": "fusion-boundary",
+  "intent": "Can robot steering transfer from a slot to planar movement?",
+  "intervention": "Replace three absolute contacts with opposing planar pairs and replay six closed-loop body trials with measured short-pulse profiles.",
+  "observation": "All 360 degree probes passed. All six requested four quadrants but only five translated in four. Yang seed 83 reached three.",
+  "interpretation": "Check the encoder and the resulting motion separately.",
+  "uncertainty": "The model misses some quick turns. No physical transfer verdict.",
+  "next_test": "Track oblique rolls independently of the locator.",
+  "source": "log/2026-12-18/2203-chronos-compass.md",
+  "revision": "0f543d510ce4950146dc8f128fa3addfd2b09965",
+  "outcome": "supports",
+  "audience": "Chronos, Chorus and Council"
+}
