@@ -11,6 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 DICTIONARY = {
+    "pandora/EAT.md": "Eat knowledge, digest dictionary relations and context into a Genesis genome.",
     "pandora/DISTINCTION.md": (
         "What distinction was lost? Aurora grip exposure, Genesis replay addresses, "
         "hive lesson choices, compression collision and receiver observations."

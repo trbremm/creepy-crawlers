@@ -18,6 +18,10 @@ def parser(commands=None):
     sub = p.add_subparsers(dest="action")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
+    eat = sub.add_parser("eat", help="Digest explicit category statements and test twin transfer")
+    eat.add_argument("source", help="wordnet, shelf, or a local UTF-8 text file")
+    eat.add_argument("--inspect", action="store_true", help="read partial meals without development")
+    eat.add_argument("--out", help="fresh private JSON file including vocabulary and genome")
     lab = sub.add_parser("investigate", help="Replay the recursive Aurora and Genesis laboratory")
     lab.add_argument("folder", help="fresh local output directory or previously recorded run")
     lab.add_argument("--verify", action="store_true", help="check the archive and needs memory")
@@ -214,6 +218,13 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "eat":
+        from .eat import meal
+        try:
+            meal(opts.source, opts.out, opts.inspect)
+        except (OSError, ValueError) as exc:
+            p.error(str(exc))
+        return
     if opts.action == "investigate":
         from .recursive_lab import report
         if opts.draw and opts.verify:

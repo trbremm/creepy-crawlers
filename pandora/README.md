@@ -1,5 +1,7 @@
 # Pandora
 
+**[Feed Pandora](EAT.md)** Try `python -B -m pandora eat shelf` to grow paired Voice volumes from short category statements and change two relations.
+
 **[Which distinction was lost?](DISTINCTION.md)** Search the shared dictionary with `python -m pandora list "what distinction was lost"`. Compare Aurora, Genesis and the hive with `python -B -m pandora investigate FRESH_FOLDER`.
 
 **[Argiope](../argiope/README.md)** turns validated experiment genomes into the local website. Run `python -m pandora ship build` or use `python -m pandora ship check` to verify without writing.
