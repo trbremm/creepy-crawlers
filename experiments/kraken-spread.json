@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "kraken-spread",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "graphics": {
+    "subject": "waves",
+    "relation": "connect",
+    "partner": "cell",
+    "alt": "Two returning waves meet at a cell."
+  },
+  "title": "What if the gaps point the other way?",
+  "question": "Could Kraken simply prefer more uneven gaps between pulses?",
+  "mechanism": "Two loops return a signal every five and seven ticks. A delay of 35 ticks brings both back to the same phase.",
+  "prediction": "Moving that delay across a pulse should preserve the reach even when a shortcut based on uneven gaps predicts the other side.",
+  "control": "Compare the original pattern, reversed pairs and two equally long patterns. Add the delay to the first gap of every pair or to the second.",
+  "procedure": "Replay every pattern with opposite teaching histories on three body backgrounds. Check that pose and speed match at the food offer. Count a sustained contact after 25 ticks.",
+  "limits": "Exploratory lead. The same eight pulse patterns were reused. The two loop periods were supplied. Other shortcuts remain possible.",
+  "parts": [
+    "Kraken",
+    "Mendel",
+    "Pandora"
+  ],
+  "related": [
+    "genesis-address"
+  ],
+  "sources": [
+    "log/2026-12-18/2148-kraken-spread.md",
+    "log/2026-12-18/2148-kraken-spread.json",
+    "kraken/routes.mjs",
+    "pandora/kraken_spread.py",
+    "docs/kraken/routes.js"
+  ],
+  "source_revision": "df53a30b371305978831c9888b1c5ae37ce65de4",
+  "claims": [
+    [
+      "Original",
+      "48 of 48",
+      "The uneven gap shortcut matched every reach."
+    ],
+    [
+      "Delay the first gap",
+      "48 of 48",
+      "The shortcut now missed every reach."
+    ],
+    [
+      "Delay the second gap",
+      "48 of 48",
+      "The shortcut matched every reach again."
+    ]
+  ],
+  "observe": "Moving the delay changed how much the valves opened. The first contact still happened on the same tick.",
+  "try": "Compare gaps of 41 and 18 with gaps of 6 and 53. Both sums are 59. Which pair is more uneven?"
+}

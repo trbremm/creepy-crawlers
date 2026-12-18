@@ -17,8 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>lagShift = 6</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Sender starts · Experiment · Measure · Show · Feedback · Signals</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion</p>
-<p>Shift the fifth lobe in time. How much does a small signal change the sixth lobe’s next move?</p><p><a href="../water/index.html">Water creatures</a> · <a href="../kraken/index.html">The kraken</a> · <a href="../vivarium/index.html">Vivarium</a> · <a href="../kraken/lab.html">Kraken comparison</a></p>
-<h2>Questions to try across studies</h2><p><b>Can two movements cancel each other in water?</b> Change the timing of one stroke and compare travel over a complete cycle.</p><p><a href="../argiope/site-water.html">Water creatures</a> · <a href="../argiope/site-kraken.html">The kraken</a> · <a href="../argiope/site-vivarium.html">Vivarium</a> · <a href="../argiope/site-kraken-lab.html">Kraken comparison</a></p>
+<p>Shift the fifth lobe in time. How much does a small signal change the sixth lobe’s next move?</p><p><a href="../water/index.html">Water creatures</a> · <a href="../kraken/index.html">The kraken</a> · <a href="../vivarium/index.html">Vivarium</a> · <a href="../kraken/lab.html">Kraken comparison</a> · <a href="../argiope/play.kraken-spread.html">What if the gaps point the other way?</a></p>
+<h2>Questions to try across studies</h2><p><b>Can two movements cancel each other in water?</b> Change the timing of one stroke and compare travel over a complete cycle.</p><p><a href="../argiope/site-water.html">Water creatures</a> · <a href="../argiope/site-kraken.html">The kraken</a> · <a href="../argiope/site-vivarium.html">Vivarium</a> · <a href="../argiope/site-kraken-lab.html">Kraken comparison</a></p><p><b>Which changes in timing survive at the motor output?</b> Exchange the positions of two gaps at fixed total duration. Compare the valve response and the first contact.</p><p><a href="../argiope/kraken-spread.html">What if the gaps point the other way?</a> · <a href="../argiope/site-kraken.html">The kraken</a></p>
 <h2>Repeat the experiment</h2><p>Compare the same arm at two phases of the recorded run. Start again with lagShift = 6.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-kraken-phase.json">experiments/site/site-kraken-phase.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -65,7 +65,8 @@
       &quot;site-water&quot;,
       &quot;site-kraken&quot;,
       &quot;site-vivarium&quot;,
-      &quot;site-kraken-lab&quot;
+      &quot;site-kraken-lab&quot;,
+      &quot;kraken-spread&quot;
     ]
   },
   &quot;play&quot;: &quot;kraken/phase.html&quot;,
@@ -82,6 +83,16 @@
       ],
       &quot;question&quot;: &quot;Can two movements cancel each other in water?&quot;,
       &quot;check&quot;: &quot;Change the timing of one stroke and compare travel over a complete cycle.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;period-and-spread&quot;,
+      &quot;members&quot;: [
+        &quot;kraken-spread&quot;,
+        &quot;site-kraken&quot;,
+        &quot;site-kraken-phase&quot;
+      ],
+      &quot;question&quot;: &quot;Which changes in timing survive at the motor output?&quot;,
+      &quot;check&quot;: &quot;Exchange the positions of two gaps at fixed total duration. Compare the valve response and the first contact.&quot;
     }
   ],
   &quot;sha256&quot;: {

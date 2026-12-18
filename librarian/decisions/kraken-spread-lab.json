@@ -1,0 +1,28 @@
+{
+  "kind": "compare",
+  "target": "site-kraken-phase",
+  "because": "Valve flow changes can disappear at the first contact.",
+  "check": "Compare matched contact times and remove the period-and-spread join to isolate the study.",
+  "paths": [
+    "argiope/instruments/site-journal.tpl",
+    "argiope/instruments/site-kraken.tpl",
+    "argiope/research-body.json",
+    "docs/argiope/catalog.json",
+    "docs/argiope/illustrations/kraken-spread.svg",
+    "docs/argiope/index.html",
+    "docs/argiope/kraken-spread.html",
+    "docs/argiope/play.kraken-spread.html",
+    "docs/argiope/play.research-body.html",
+    "docs/argiope/research-body.html",
+    "docs/argiope/site-kraken-phase.html",
+    "docs/argiope/site-kraken.html",
+    "docs/index.html",
+    "docs/journal/index.html",
+    "docs/kraken/index.html",
+    "docs/pages.json",
+    "docs/style/pages.js",
+    "experiments/kraken-spread.json",
+    "experiments/site/site-kraken.json",
+    "oppenheimer/memory/kraken-spread-df53a30b3713-2148-kraken-spread.json"
+  ]
+}
