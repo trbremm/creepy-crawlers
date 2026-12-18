@@ -1,5 +1,16 @@
 # A pressure brain that can ask for another look
 
+### Cross two pressure patterns
+
+[See the moiré measurement](../log/2026-12-18/2333-voronoi-moire.md). Try seven stripes against eight and then ten. In the first two commands each point starts at rest. The third keeps the same junction moving. The last redraws the plot with Playwright and local Edge.
+
+~~~powershell
+python -m gauss.moire
+python -m gauss.moire --cycles 10 --amp .055
+node gauss/moire_flow.mjs
+python -m gauss.moire_plot
+~~~
+
 ### Try a Voronoi junction
 
 [See the moving walls and results](../log/2026-12-18/2327-voronoi.md). Slide the junction right. The receiver loses contact area with the right cell. The first command makes the frozen pupil miss a useful second look. The second matches each wall’s mobility to its resting length.
