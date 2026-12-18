@@ -2,7 +2,7 @@ import {sensitivity} from './curiosity.js';
 import {effective} from './reward.js';
 import load from '../tentacle/mujoco.js';
 import {rates} from './forecast.js';
-import {Sea} from './free.js';
+import {Sea,angles} from './free.js';
 const el=id=>document.getElementById(id);
 const cv=el('stage'), P=Pyro.kit(cv.getContext('2d')), scale=149;
 const hints={
@@ -14,18 +14,28 @@ async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
   const [genes,glands,reward,satisfaction,curiosity]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json'),json('curiosity.json')]);
+  const mantle=await json('active.json');
   const selector=el('brain');
   const requested=new URLSearchParams(location.search).get('brain');
-  selector.value=['original','forecast','glands','reward','satisfaction','curious'].includes(requested)?requested:'curious';
+  selector.value=['original','forecast','glands','reward','satisfaction','curious','active'].includes(requested)?requested:'active';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const drive=el('drive');
   const requestedDrive=new URLSearchParams(location.search).get('drive');
   drive.value=['jet','off'].includes(requestedDrive)?requestedDrive:'arms';
-  let origin;
+  let origin,contactTime=0;
+  function offer(i,delta,r){
+    const [x,z]=sea.center,a=sea.d.qpos[2]+angles[i]+delta;
+    sea.place(0,[x+r*Math.cos(a),z+r*Math.sin(a)]);
+    sea.mj.mj_forward(sea.m,sea.d);
+    contactTime=0;
+  }
+  el('north').onclick=()=>offer(5,-.17,1.46);
+  el('south').onclick=()=>offer(2,.16,1.53);
   const recent=[];
   function rebirth(){
     sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
       reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction},
+      active:{...genes,glands,reward,satisfaction,curiosity,mantle},
       curious:{...genes,glands,reward,satisfaction,curiosity}})[selector.value];
     el('interest').hidden=!sea.plasticity?.curiosity;
     el('noInterest').checked=false;
@@ -37,12 +47,25 @@ async function play(){
     el('clamp').checked=false;
     el('school').hidden=!sea.plasticity;
     el('freeze').checked=false;el('mute').checked=false;
-    sea.drive=drive.value;sea.reset();origin=sea.massCenter;trail=[];cursor=0;pointer=null;recent.length=0;
+    const active=selector.value==='active';
+    el('reach').hidden=!active;
+    el('blind').checked=false;
+    drive.disabled=active;
+    if(active)drive.value='arms';
+    sea.drive=drive.value;
+    sea.foodCount=active?1:8;
+    sea.reset();
+    if(active){
+      for(let i=1;i<8;i++)sea.place(i,[20+i,20]);
+      offer(1,.14,1.34);
+    }
+    origin=sea.massCenter;trail=[];cursor=0;pointer=null;recent.length=0;
     el('accuracy').textContent='Waiting for the first two samples.';
   }
   function advance(){
     if(!sea.plasticity){sea.step();return;}
     sea.brain.cut.rates=el('clamp').checked?Array(8).fill(genes.rate):null;
+    sea.brain.cut.blind=el('blind').checked;
     sea.brain.cut.noInterest=el('noInterest').checked;
     sea.brain.cut.bypass=el('bypass').checked;
     sea.brain.cut.blockReward=el('blockReward').checked;
@@ -50,6 +73,12 @@ async function play(){
     sea.brain.cut.mute=el('mute').checked;
     const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
     sea.step();
+    if(sea.plasticity.mantle){
+      const ids=sea.last.touch.flatMap((row,i)=>row.some(Boolean)?[i+1]:[]);
+      contactTime=ids.length?contactTime+1:0;
+      el('catch').textContent=!ids.length?'No contact':
+        (ids.length===1?'Arm ':'Arms ')+ids.join(' + ')+' in contact / '+(.02*contactTime).toFixed(2)+' s';
+    }
     if(sea.t<2)return;
     const squared=[0,0,0];
     prior.forEach((row,i)=>row.forEach((values,j)=>values.forEach((v,k)=>{
@@ -96,7 +125,11 @@ async function play(){
     cv.setPointerCapture(e.pointerId);
     move(e);
     const p=follow();
-    if(mode==='food')sea.place(cursor++%8,p);
+    if(mode==='food'){
+      sea.place(cursor++%sea.foodCount,p);
+      sea.mj.mj_forward(sea.m,sea.d);
+      contactTime=0;
+    }
     if(mode!=='pull')return;
     let best=.32;
     sea.arms.forEach((arm,i)=>arm.forEach(([x,z],k)=>{

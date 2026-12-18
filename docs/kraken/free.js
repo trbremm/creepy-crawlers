@@ -1,3 +1,4 @@
+import {growMantle,mantle} from './mantle.js';
 import {progress,sensitivity} from './curiosity.js';
 import {organ,sample,contacts,reinforce,effective,acclimate} from './reward.js';
 import {tissue,update} from './forecast.js';
@@ -33,6 +34,7 @@ export class Cortex {
     if(plasticity)for(const l of this.lobes){
       if(this.reward)l.contacts=contacts(nodes);
       if(plasticity.curiosity)l.interest={fast:0,slow:0,level:0};
+      if(plasticity.mantle)l.mantle=growMantle();
       l.learn=tissue(plasticity.depth);
       if(plasticity.glands)l.fluid={fast:0,slow:0};
     }
@@ -73,6 +75,7 @@ export class Cortex {
       this.lobes.forEach((l,i)=>reinforce(l,this.nodes,next[i],this.plasticity.reward,level,this.cut.freeze));
     }
     next.forEach((v,i)=>{const h=this.lobes[i].history; h.pop(); h.unshift(v);});
+    if(this.plasticity?.mantle)return mantle(this.lobes,s,this.plasticity.mantle,this.cut);
     // Fixed readout. Opposing motor terminals and left/right funnel fibres.
     const mean = f=>next.reduce((sum,v,i)=>sum+f(v,i),0)/8;
     return {
@@ -141,7 +144,7 @@ export class Sea {
   point(b) {return [this.d.xpos[3*b],this.d.xpos[3*b+2]];}
   get massCenter(){return [this.d.subtree_com[3],this.d.subtree_com[5]];}
   get center() {return this.point(1);}
-  get food() {return angles.map((_,i)=>Array.from(this.d.qpos.slice(67+i*2,69+i*2)));}
+  get food() {return angles.slice(0,this.foodCount??8).map((_,i)=>Array.from(this.d.qpos.slice(67+i*2,69+i*2)));}
   get arms() {
     return this.ids.map(ids=>{
       const p=ids.map(b=>this.point(b)), b=ids[7], r=this.d.xmat;
@@ -237,6 +240,7 @@ export class Sea {
     const {t,energy,gut,curiosity,effort,meals,hand,shadow}=this;
     const d=this.d;
     return structuredClone({...(this.drive==='jet'?{}:{drive:this.drive}),...(this.plasticity?{version:2,plasticity:this.plasticity}:{version:1}),t,energy,gut,curiosity,effort,meals,hand,shadow,
+      ...(this.foodCount===undefined?{}:{foodCount:this.foodCount}),
       ...(this.brain.reward?{swimReward:this.brain.reward}:{}),
       lobes:this.brain.lobes,q:[...d.qpos],v:[...d.qvel],warm:[...d.qacc_warmstart],ctrl:[...d.ctrl]});
   }
@@ -245,6 +249,7 @@ export class Sea {
       JSON.stringify(snapshot.plasticity)!==JSON.stringify(this.plasticity))throw Error('Unknown birth');
     const {lobes,q,v,warm,ctrl,version,plasticity,swimReward,...state}=structuredClone(snapshot);
     this.reset();
+    this.foodCount=snapshot.foodCount;
     this.drive=snapshot.drive??'jet';
     Object.assign(this,state);
     if(this.brain.reward)this.brain.reward=swimReward;

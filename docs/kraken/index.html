@@ -18,7 +18,7 @@
 <main class="cc-wide">
 <p class="cc-kicker">Creature · simulated water · experimental brain</p>
 <h1 class="cc-title">The kraken</h1>
-<p class="cc-lede">At birth the jet is off. Each arm pushes against the water as it sweeps sideways. Watch the small ring marking the centre of mass. Eight <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
+<p class="cc-lede">Give him a morsel between two arms. The jet is off. Each arm pushes against the water as it sweeps sideways. Watch the small ring marking the centre of mass. Eight <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
 <div class="cc-toy">
 <div class="cc-stage"><canvas id="stage" width="900" height="740" aria-label="Eight jointed tentacles on a floating mantle. Drag an arm to pull it."></canvas></div>
 <div class="cc-side" id="play">
@@ -27,6 +27,13 @@
 <button type="button" class="cc-btn on" data-tool="pull">Pull</button>
 <button type="button" class="cc-btn" data-tool="food">Drop food</button>
 <button type="button" class="cc-btn" data-tool="shadow">Cast shadow</button>
+</div>
+<div id="reach" hidden>
+<div class="cc-row"><button type="button" class="cc-btn" id="north">Offer above</button>
+<button type="button" class="cc-btn" id="south">Offer below</button></div>
+<p id="catch">No contact</p>
+<label><input id="blind" type="checkbox"> Cover the new visual inputs</label>
+<p>Move the same morsel across his body. Watch which arm makes contact. The clock counts uninterrupted touch across all arms.</p>
 </div>
 <label>Swimming <select class="cc-btn" id="drive">
 <option value="arms">Arms only</option>
@@ -45,7 +52,7 @@
 <label>Base curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
 </div>
 <div class="cc-row"><label for="brain">Brain at rebirth</label>
-<select id="brain" class="cc-btn"><option value="curious">Curiosity gland</option><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
+<select id="brain" class="cc-btn"><option value="active">Evolved reach</option><option value="curious">Curiosity gland</option><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
 <div id="interest" hidden>
 <p><b>What is getting easier to predict?</b> Each arm compares its forecast with repeating the last sensation. When that advantage grows, the lobe becomes more sensitive to surprise.</p>
 <canvas id="curves" width="600" height="196" style="width:100%;height:auto" aria-label="Curiosity levels in the eight arm lobes"></canvas>
@@ -91,6 +98,7 @@
 <p>The same <a href="../journal/index.html#kraken-nudge">sideways nudge</a> changed the jet more halfway through a beat than at its start.</p>
 </details>
 <details><summary>What drives the arms?</summary>
+<p><a href="../journal/index.html#kraken-active">Evolved reach</a> adds 192 cells in three layers. The first takes in light. The next compares neighbouring arms. The last combines that signal with touch and drives the joints. Try moving the food after a hold, then cover the new light inputs and try again.</p>
 <p>Eight connected groups of 32 cells send torque, suction and jet signals. Only the original jet setting connects the funnel to the body. Each cell remembers a running estimate of its input. The optional forecasting brain also learns a correction for the next change. Curiosity changes how strongly a surprise affects the cell. The wiring comes from a colony grown for a different task. We supplied the senses, local learning rule and motor connections.</p>
 <p>The arms move in a plane. They can cross each other. Food collides with the capsules and suction works through contact. Water drag is simplified. Food far outside the view returns around the swimmer.</p>
 <p><a href="https://github.com/trbremm/creepy-crawlers/blob/codex/kraken-moving-arms/kraken/results/space-time.mp4">Watch all 256 cells during a free swim</a>. At eight seconds, watch two signals meet in cell 25.</p>
