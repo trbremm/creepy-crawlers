@@ -21,8 +21,9 @@ beekeeper became two flowers. None recovered the contact on inspection.
 The saved clause reader for the folded bird route rejected all eight
 descriptions before drawing. The handwritten studio accepted all four
 shape plans supplied by Codex. Its placement and ornament rules produced
-the images. No learning, tracing or manual editing. The artwork was
-viewed in the conversation and is not included in the repository.
+the images. No learning, tracing or manual editing. The artist later supplied permission to archive the
+[original drawing by trbremm](../../escher/swarm/original.jpg) with the
+benchmark. The original trial used text alone.
 
 Guided by the first three sketches, Codex chained nine forms in the
 fourth. Their overlap approximates touch. Change bending left to bending

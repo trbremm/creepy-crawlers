@@ -7,6 +7,13 @@ supplied this photograph for [Escher's first tree lesson](tree_school/README.md)
 Follow the painting from the first camera failure to the pupil's own pigment
 choices. The study keeps the artist's work and the learner's attempts separate.
 
+## The beekeeper and the swarm
+
+[![A figure made of bees reaches toward a beekeeper’s veil](swarm/original.jpg)](swarm/README.md)
+
+*Original drawing by trbremm, creator of Creepy Crawlers.* [See how much
+of the encounter Escher could draw from words](swarm/README.md).
+
 ## A creature from parts
 
 [Six pixel creatures](parts_lab/gallery.png) · [Move the wings](parts_lab/move.png) · [Watch the pigment spread](parts_lab/comet/growth.png) · [Results](../log/2026-12-17/2107-escher-parts.md)
