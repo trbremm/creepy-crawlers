@@ -1,6 +1,8 @@
 # Dreamscape
 
-An overnight rotation of twelve simulated individuals. No connection to
+For the separate offline [recursive school](../frankenbolt-aurora/SCHOOL.md), the hive selects a room between lessons.
+
+The regular overnight rotation has twelve simulated individuals. No connection to
 the robots, live console memories, model services or hive. From the repository
 root with the lab Python environment and Node 22.17:
 

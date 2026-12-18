@@ -67,6 +67,7 @@ def worker_command(boards, probe=False):
     module = "dreamscape"
     if probe:
         module = {
+            "school": "dreamscape_school",
             "aurora_fresh": "aurora_fresh", "aurora": "aurora", "link": "dreamscape_link",
             "dusk": "dreamscape_dusk", "sleep": "dreamscape_sleep", "reads": "dreamscape_reads"
         }.get(probe, "dreamscape_replay")

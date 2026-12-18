@@ -11,7 +11,7 @@ const floors = ['smooth','mixed','gravel','hills','ramp','stones'];
 const rooms = ['still','sand','crosswind','checker','gusts','dusk'];
 const {cos,sin,hypot,PI} = Math;
 
-function* life(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180, telemetry=false, start=null) {
+function* life(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180, telemetry=false, start=null, lesson=null) {
   const before=board?brain.save():null;
   if(board&&prior)assert.deepEqual(before,prior.memory,'rolling memory not restored');
   let tx=prior?.tx??null,effortWrites=0,returns=0,emissions=0;
@@ -20,14 +20,21 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
   const room = rooms[index % rooms.length];
   if(terrain && !board)throw Error('terrain requires audited packets');
   if(prior && Boolean(prior.sample.imu)!==terrain)throw Error('sensor profile changed');
+  if(lesson)assert(terrain&&!telemetry&&!start,'independent terrain lesson required');
   const options={seed, parameters:{width:.30,height:.23,observeEvery:20,
     motorTau:.14+.035*(seed%5),rollingDrag:.15+.1*(seed%4),restitution:.15+.1*(seed%6)},
     start:prior?.sample.position ?? start ?? [.15+.09*cos(phase),.115+.063*sin(phase)],
     velocity:prior?.sample.velocity};
   const received={messages:0,impacts:0};
   if(prior&&Boolean(prior.sample.telemetry)!==telemetry)throw Error('telemetry profile changed');
-  const world=terrain?terrainTwin(options,prior?.sample,{telemetry}):createTwin(options);
+  // A new class starts the body at rest. Only the animal's own tissue and clock carry.
+  if(lesson){
+    options.start=lesson.position.slice();
+    options.velocity=[0,0];
+  }
+  const world=terrain?terrainTwin(options,lesson?null:prior?.sample,{telemetry,...lesson?.surface}):createTwin(options);
   let sample = prior?.sample ?? world.observe(), applied = prior?.applied ?? [0,0];
+  if(lesson){sample=world.observe();applied=[0,0];tx=null;}
   let tick = prior?.tick ?? 0, distance=0, stalled=0, error=0, baseline=0, scores=0;
   const cells=new Set();
   for(let k=0;k<steps;k++,tick++){
