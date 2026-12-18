@@ -1,0 +1,32 @@
+# Round one dispatch
+
+All five pairs started 18 December 2026. All five existing theory threads
+returned predictions. Integration workers claimed #345–349 in separate
+worktrees. These are prospective tests. Queue claims do not certify a result.
+
+| Queue | Pair | Discriminating check | First supplier |
+|---|---|---|---|
+| #345 | Einstein and Cajal | Charge even a failed movement. Exchange schedules and sever return. Check first-choice identity before experience. | Seebug #338 independent view before commitment |
+| #346 | Turing and Mendel | Hold familiar failures fixed and vary the alternative's consequences. Preserve the unaffected cue. | Seebug reliability contact for revision |
+| #347 | BrownianMotion and Oppenheimer | Compare equally provisioned dormant capacity. Test timing, location and sensory gain separately. | Cajal #343 at 125a13a3 |
+| #348 | Chomsky and Mozart | Exchange sensed and inferred patches at equal amplitude and arrival time. Reverse pathways. | Escher mosaic at a1d13267 |
+| #349 | Gauss and Darwin | Replay the same displacement without the command, block motion, then shift command timing. | Fusion ab24e4ba and Chronos |
+
+Priority goes to #345. Share only the independent observation interface
+with #346. Keep both worlds hidden from the animal. Ask #349 to distinguish
+a failed movement from an uninformative view before interpreting a refusal
+to pay. Keep #348 provenance out of the action selector. Require #347 to
+show that adding tissue contributes beyond access to existing information.
+
+At dispatch, the frozen 20:18 ledger still counts six tasks, one planning
+pass and five pending, all with GPT involvement including coordination.
+One local audit, five unreported runtimes, no recorded turn counts or
+outside assistance estimates. No independent integration rows. Review
+the results against [v1](README.md) before changing any outcome.
+
+At the first interim review #347 also has local runtime evidence.
+The first limited-volume check leaves the conflict comparison pending.
+Four runtime records remain unknown. Cajal repeated the passive witness
+and started the voluntary view intervention. Mendel separated the
+alternative contact. Mozart's Escher route needs a supplier. Darwin
+is checking command timing. Keep all five outcomes pending until review.
