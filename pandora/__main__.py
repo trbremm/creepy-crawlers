@@ -18,6 +18,10 @@ def parser(commands=None):
     sub = p.add_subparsers(dest="action")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
+    lab = sub.add_parser("investigate", help="Replay the recursive Aurora and Genesis laboratory")
+    lab.add_argument("folder", help="fresh local output directory or previously recorded run")
+    lab.add_argument("--verify", action="store_true", help="check the archive and needs memory")
+    lab.add_argument("--draw", action="store_true", help="draw a measured Escher plate on first run")
     ship = sub.add_parser("ship", help="Deliver experiment genomes to Argiope locally")
     ship.add_argument("mode", choices=["new", "capture", "build", "check"], default="build", nargs="?")
     ship.add_argument("source", nargs="?")
@@ -210,6 +214,15 @@ def main():
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
     opts = p.parse_args(args)
+    if opts.action == "investigate":
+        from .recursive_lab import report
+        if opts.draw and opts.verify:
+            p.error("Drawing needs a fresh output directory")
+        evidence = report(opts.folder, opts.verify)
+        if opts.draw:
+            from .lesson_plate import render
+            render(opts.folder, evidence)
+        return
     if opts.action == "maintenance":
         from .maintenance import maintain
         try:

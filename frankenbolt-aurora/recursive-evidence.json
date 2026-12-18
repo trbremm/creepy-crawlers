@@ -1,0 +1,2037 @@
+{
+  "goal": "Which distinction survives from an experience to a later action?",
+  "sources": {
+    "frankenbolt-aurora/school.json": "02b0a856f6d247e1fdff406e2851687f1dcbca1fd8761a9ba9c4f0a3041a0f22",
+    "frankenbolt-aurora/exposure.json": "894d2a42c0967da84168f92b27c36afb32d52d66c6867346aa3cf516a14e86e0",
+    "genesis/night/summary.json": "e55449dce52533e6496c6526727a38c54d5a024565420b9972431747b4ce2af4",
+    "frankenbolt-aurora/lesson-exchange.json": "cfdaf097e7b26bd68b3eb509ff0fb8ac7a87f95be65702a76f08aedc429d1eb0",
+    "frankenbolt-aurora/lesson-trace.json": "05c44f82da6bf50aab9f0dcc406b7caf4d4617c4410de5875e8985fd7f9e101d",
+    "genesis/lesson-growth.json": "9f93e5d9e41bfe0e74c1cbe986bfa90296993abc12e50dd19ae69bfcbad58e60",
+    "frankenbolt-aurora/lesson-passive.json": "aa48577855dd63130918a8c38870738c249ec7062ffb0a39d33654dae4f70508",
+    "genesis/lesson-address.json": "343eb4ca3e588910ecc89d7253bec4ef0f48bbe5618f052374ebf56d10353757"
+  },
+  "probes": [
+    [
+      {
+        "status": "ask",
+        "candidates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "ask": 7,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ask": 6,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "ask": 5,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          1,
+          5
+        ],
+        "ask": 1,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "resolved",
+        "candidates": [
+          5
+        ],
+        "ask": null,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      }
+    ],
+    [
+      {
+        "status": "ask",
+        "candidates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "ask": 7,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ask": 6,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "ask": 5,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          1,
+          5
+        ],
+        "ask": 1,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "resolved",
+        "candidates": [
+          1
+        ],
+        "ask": null,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      }
+    ],
+    [
+      {
+        "status": "ask",
+        "candidates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "ask": 7,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ask": 6,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "ask": 5,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "ask",
+        "candidates": [
+          1,
+          5
+        ],
+        "ask": 1,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      },
+      {
+        "status": "resolved",
+        "candidates": [
+          1
+        ],
+        "ask": null,
+        "next": null,
+        "path": [],
+        "reason": "review"
+      }
+    ]
+  ],
+  "challenges": {
+    "grip": {
+      "rows": [
+        {
+          "seed": 5121,
+          "room": 7,
+          "shifted": 0,
+          "slipped": false
+        },
+        {
+          "seed": 5121,
+          "room": 7,
+          "shifted": 1,
+          "slipped": true
+        },
+        {
+          "seed": 5122,
+          "room": 7,
+          "shifted": 0,
+          "slipped": false
+        },
+        {
+          "seed": 5122,
+          "room": 7,
+          "shifted": 1,
+          "slipped": true
+        },
+        {
+          "seed": 5123,
+          "room": 7,
+          "shifted": 0,
+          "slipped": false
+        },
+        {
+          "seed": 5123,
+          "room": 7,
+          "shifted": 1,
+          "slipped": true
+        }
+      ],
+      "observation": "slipped",
+      "coarse": {
+        "keys": [
+          "room"
+        ],
+        "pairs": 15,
+        "lost": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "refined": {
+        "keys": [
+          "room",
+          "shifted"
+        ],
+        "pairs": 6,
+        "lost": []
+      },
+      "status": "collision"
+    },
+    "replay": {
+      "rows": [
+        {
+          "seed": 11,
+          "twin": "A",
+          "events": 128,
+          "arm": "dream",
+          "changed": true
+        },
+        {
+          "seed": 11,
+          "twin": "A",
+          "events": 0,
+          "arm": "quiet",
+          "changed": false
+        },
+        {
+          "seed": 11,
+          "twin": "A",
+          "events": 128,
+          "arm": "frozen",
+          "changed": false
+        },
+        {
+          "seed": 11,
+          "twin": "A",
+          "events": 128,
+          "arm": "open",
+          "changed": true
+        },
+        {
+          "seed": 11,
+          "twin": "A",
+          "events": 128,
+          "arm": "cut",
+          "changed": false
+        },
+        {
+          "seed": 11,
+          "twin": "A",
+          "events": 0,
+          "arm": "awake",
+          "changed": true
+        },
+        {
+          "seed": 11,
+          "twin": "B",
+          "events": 128,
+          "arm": "dream",
+          "changed": true
+        },
+        {
+          "seed": 11,
+          "twin": "B",
+          "events": 0,
+          "arm": "quiet",
+          "changed": false
+        },
+        {
+          "seed": 11,
+          "twin": "B",
+          "events": 128,
+          "arm": "frozen",
+          "changed": false
+        },
+        {
+          "seed": 11,
+          "twin": "B",
+          "events": 128,
+          "arm": "open",
+          "changed": true
+        },
+        {
+          "seed": 11,
+          "twin": "B",
+          "events": 128,
+          "arm": "cut",
+          "changed": false
+        },
+        {
+          "seed": 11,
+          "twin": "B",
+          "events": 0,
+          "arm": "awake",
+          "changed": true
+        },
+        {
+          "seed": 29,
+          "twin": "A",
+          "events": 128,
+          "arm": "dream",
+          "changed": true
+        },
+        {
+          "seed": 29,
+          "twin": "A",
+          "events": 0,
+          "arm": "quiet",
+          "changed": false
+        },
+        {
+          "seed": 29,
+          "twin": "A",
+          "events": 128,
+          "arm": "frozen",
+          "changed": false
+        },
+        {
+          "seed": 29,
+          "twin": "A",
+          "events": 128,
+          "arm": "open",
+          "changed": true
+        },
+        {
+          "seed": 29,
+          "twin": "A",
+          "events": 128,
+          "arm": "cut",
+          "changed": false
+        },
+        {
+          "seed": 29,
+          "twin": "A",
+          "events": 0,
+          "arm": "awake",
+          "changed": true
+        },
+        {
+          "seed": 29,
+          "twin": "B",
+          "events": 128,
+          "arm": "dream",
+          "changed": true
+        },
+        {
+          "seed": 29,
+          "twin": "B",
+          "events": 0,
+          "arm": "quiet",
+          "changed": false
+        },
+        {
+          "seed": 29,
+          "twin": "B",
+          "events": 128,
+          "arm": "frozen",
+          "changed": false
+        },
+        {
+          "seed": 29,
+          "twin": "B",
+          "events": 128,
+          "arm": "open",
+          "changed": true
+        },
+        {
+          "seed": 29,
+          "twin": "B",
+          "events": 128,
+          "arm": "cut",
+          "changed": false
+        },
+        {
+          "seed": 29,
+          "twin": "B",
+          "events": 0,
+          "arm": "awake",
+          "changed": true
+        },
+        {
+          "seed": 47,
+          "twin": "A",
+          "events": 128,
+          "arm": "dream",
+          "changed": true
+        },
+        {
+          "seed": 47,
+          "twin": "A",
+          "events": 0,
+          "arm": "quiet",
+          "changed": false
+        },
+        {
+          "seed": 47,
+          "twin": "A",
+          "events": 128,
+          "arm": "frozen",
+          "changed": false
+        },
+        {
+          "seed": 47,
+          "twin": "A",
+          "events": 128,
+          "arm": "open",
+          "changed": true
+        },
+        {
+          "seed": 47,
+          "twin": "A",
+          "events": 128,
+          "arm": "cut",
+          "changed": false
+        },
+        {
+          "seed": 47,
+          "twin": "A",
+          "events": 0,
+          "arm": "awake",
+          "changed": true
+        },
+        {
+          "seed": 47,
+          "twin": "B",
+          "events": 128,
+          "arm": "dream",
+          "changed": true
+        },
+        {
+          "seed": 47,
+          "twin": "B",
+          "events": 0,
+          "arm": "quiet",
+          "changed": false
+        },
+        {
+          "seed": 47,
+          "twin": "B",
+          "events": 128,
+          "arm": "frozen",
+          "changed": false
+        },
+        {
+          "seed": 47,
+          "twin": "B",
+          "events": 128,
+          "arm": "open",
+          "changed": true
+        },
+        {
+          "seed": 47,
+          "twin": "B",
+          "events": 128,
+          "arm": "cut",
+          "changed": false
+        },
+        {
+          "seed": 47,
+          "twin": "B",
+          "events": 0,
+          "arm": "awake",
+          "changed": true
+        }
+      ],
+      "observation": "changed",
+      "coarse": {
+        "keys": [
+          "events"
+        ],
+        "pairs": 342,
+        "lost": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            0,
+            34
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            33
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            3,
+            20
+          ],
+          [
+            3,
+            22
+          ],
+          [
+            3,
+            26
+          ],
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            32
+          ],
+          [
+            3,
+            34
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            21
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            4,
+            27
+          ],
+          [
+            4,
+            30
+          ],
+          [
+            4,
+            33
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            16
+          ],
+          [
+            6,
+            20
+          ],
+          [
+            6,
+            22
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            28
+          ],
+          [
+            6,
+            32
+          ],
+          [
+            6,
+            34
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            21
+          ],
+          [
+            8,
+            24
+          ],
+          [
+            8,
+            27
+          ],
+          [
+            8,
+            30
+          ],
+          [
+            8,
+            33
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            26
+          ],
+          [
+            9,
+            28
+          ],
+          [
+            9,
+            32
+          ],
+          [
+            9,
+            34
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            10,
+            21
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            10,
+            30
+          ],
+          [
+            10,
+            33
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            12,
+            28
+          ],
+          [
+            12,
+            32
+          ],
+          [
+            12,
+            34
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            14,
+            21
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            27
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            14,
+            33
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            15,
+            20
+          ],
+          [
+            15,
+            22
+          ],
+          [
+            15,
+            26
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            32
+          ],
+          [
+            15,
+            34
+          ],
+          [
+            16,
+            18
+          ],
+          [
+            16,
+            21
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            16,
+            30
+          ],
+          [
+            16,
+            33
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            32
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            27
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            21,
+            26
+          ],
+          [
+            21,
+            28
+          ],
+          [
+            21,
+            32
+          ],
+          [
+            21,
+            34
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            27
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            33
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            24,
+            34
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            26,
+            33
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            27,
+            32
+          ],
+          [
+            27,
+            34
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            33
+          ],
+          [
+            30,
+            32
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            1,
+            17
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            1,
+            29
+          ],
+          [
+            1,
+            35
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            19
+          ],
+          [
+            5,
+            25
+          ],
+          [
+            5,
+            31
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            7,
+            23
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            35
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            11,
+            25
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            13,
+            29
+          ],
+          [
+            13,
+            35
+          ],
+          [
+            17,
+            19
+          ],
+          [
+            17,
+            25
+          ],
+          [
+            17,
+            31
+          ],
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            35
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            31
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            25,
+            35
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            31,
+            35
+          ]
+        ]
+      },
+      "refined": {
+        "keys": [
+          "events",
+          "arm"
+        ],
+        "pairs": 90,
+        "lost": []
+      },
+      "status": "collision"
+    },
+    "teaching": {
+      "rows": [
+        {
+          "cause": 1,
+          "practice": 1,
+          "sequence": "0,1,5,7,7,7"
+        },
+        {
+          "cause": 2,
+          "practice": 2,
+          "sequence": "0,2,6,7,7,7"
+        },
+        {
+          "cause": 3,
+          "practice": 3,
+          "sequence": "0,1,3,7,7,7"
+        },
+        {
+          "cause": 4,
+          "practice": 4,
+          "sequence": "0,4,6,7,7,7"
+        },
+        {
+          "cause": 5,
+          "practice": 5,
+          "sequence": "0,1,5,7,7,7"
+        },
+        {
+          "cause": 6,
+          "practice": 6,
+          "sequence": "0,2,6,7,7,7"
+        },
+        {
+          "cause": 7,
+          "practice": 7,
+          "sequence": "0,1,3,7,7,7"
+        }
+      ],
+      "observation": "cause",
+      "coarse": {
+        "keys": [
+          "sequence"
+        ],
+        "pairs": 3,
+        "lost": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "refined": {
+        "keys": [
+          "sequence",
+          "practice"
+        ],
+        "pairs": 0,
+        "lost": []
+      },
+      "status": "collision"
+    }
+  },
+  "dream": {
+    "trials": [
+      {
+        "seed": 5121,
+        "errors": [
+          8,
+          0,
+          8,
+          4,
+          8,
+          4,
+          8,
+          6,
+          8
+        ],
+        "winner": 1,
+        "proposed": {
+          "combine": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "retrieve": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "shuffle": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "actual": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "correct": {
+          "combine": 6,
+          "retrieve": 6,
+          "shuffle": 2
+        }
+      },
+      {
+        "seed": 5122,
+        "errors": [
+          10,
+          2,
+          8,
+          4,
+          6,
+          2,
+          6,
+          4,
+          6
+        ],
+        "winner": 1,
+        "proposed": {
+          "combine": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "retrieve": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
+          ],
+          "shuffle": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ]
+        },
+        "actual": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "correct": {
+          "combine": 8,
+          "retrieve": 6,
+          "shuffle": 4
+        }
+      },
+      {
+        "seed": 5123,
+        "errors": [
+          10,
+          2,
+          8,
+          4,
+          6,
+          2,
+          6,
+          4,
+          6
+        ],
+        "winner": 1,
+        "proposed": {
+          "combine": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "retrieve": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "shuffle": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "actual": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "correct": {
+          "combine": 8,
+          "retrieve": 8,
+          "shuffle": 8
+        }
+      }
+    ],
+    "correct": {
+      "combine": 22,
+      "retrieve": 20,
+      "shuffle": 14
+    },
+    "total": 24
+  },
+  "results": {
+    "trace": {
+      "sensorChanged": 3,
+      "memoryChanged": 3,
+      "movementChanged": 3,
+      "cutMatched": 3,
+      "restartMatched": 3,
+      "exposed": 3
+    },
+    "growth": {
+      "cut/common": {
+        "contacts": 0,
+        "correct": 72,
+        "total": 72,
+        "bytes": 1926,
+        "cutCorrect": 72
+      },
+      "cut/conflict": {
+        "contacts": 0,
+        "correct": 48,
+        "total": 72,
+        "bytes": 1974,
+        "cutCorrect": 48
+      },
+      "cut/redundant": {
+        "contacts": 0,
+        "correct": 60,
+        "total": 72,
+        "bytes": 2046,
+        "cutCorrect": 60
+      },
+      "fixed/common": {
+        "contacts": 0,
+        "correct": 72,
+        "total": 72,
+        "bytes": 1926,
+        "cutCorrect": 72
+      },
+      "fixed/conflict": {
+        "contacts": 0,
+        "correct": 48,
+        "total": 72,
+        "bytes": 1974,
+        "cutCorrect": 48
+      },
+      "fixed/redundant": {
+        "contacts": 0,
+        "correct": 60,
+        "total": 72,
+        "bytes": 2046,
+        "cutCorrect": 60
+      },
+      "recruit/common": {
+        "contacts": 0,
+        "correct": 72,
+        "total": 72,
+        "bytes": 1926,
+        "cutCorrect": 72
+      },
+      "recruit/conflict": {
+        "contacts": 24,
+        "correct": 72,
+        "total": 72,
+        "bytes": 3051,
+        "cutCorrect": 48
+      },
+      "recruit/redundant": {
+        "contacts": 12,
+        "correct": 72,
+        "total": 72,
+        "bytes": 2631,
+        "cutCorrect": 60
+      },
+      "shuffled/common": {
+        "contacts": 0,
+        "correct": 72,
+        "total": 72,
+        "bytes": 1926,
+        "cutCorrect": 72
+      },
+      "shuffled/conflict": {
+        "contacts": 42,
+        "correct": 38,
+        "total": 72,
+        "bytes": 3693,
+        "cutCorrect": 48
+      },
+      "shuffled/redundant": {
+        "contacts": 24,
+        "correct": 56,
+        "total": 72,
+        "bytes": 2995,
+        "cutCorrect": 60
+      },
+      "spare/common": {
+        "contacts": 75,
+        "correct": 72,
+        "total": 72,
+        "bytes": 5259,
+        "cutCorrect": 72
+      },
+      "spare/conflict": {
+        "contacts": 75,
+        "correct": 72,
+        "total": 72,
+        "bytes": 6027,
+        "cutCorrect": 48
+      },
+      "spare/redundant": {
+        "contacts": 75,
+        "correct": 72,
+        "total": 72,
+        "bytes": 6195,
+        "cutCorrect": 60
+      }
+    },
+    "school": {
+      "summary": {
+        "adaptive": {
+          "escapes": 104,
+          "places": 832,
+          "effort": 172659,
+          "stalls": 492
+        },
+        "exchanged": {
+          "escapes": 106,
+          "places": 840,
+          "effort": 172650,
+          "stalls": 569
+        },
+        "fixed": {
+          "escapes": 112,
+          "places": 873,
+          "effort": 172679,
+          "stalls": 489
+        },
+        "newborn": {
+          "escapes": 83,
+          "places": 696,
+          "effort": 172579,
+          "stalls": 786
+        },
+        "passive": {
+          "escapes": 46,
+          "places": 388,
+          "effort": 0,
+          "stalls": 0
+        }
+      },
+      "intervals": {
+        "fixed": [
+          -0.1111111111111111,
+          0.0
+        ],
+        "exchanged": [
+          -0.05555555555555555,
+          0.020833333333333332
+        ]
+      },
+      "distinct": 4,
+      "passed": false,
+      "deliveries": 0
+    },
+    "passive": {
+      "shifted": {
+        "hash": 3,
+        "first": 3
+      },
+      "tick1": {
+        "hash": 0,
+        "first": 0
+      },
+      "allImu": {
+        "hash": 3,
+        "first": 0
+      }
+    },
+    "address": {
+      "identity": [
+        24,
+        24,
+        24
+      ],
+      "stable": [
+        24,
+        24,
+        24
+      ],
+      "examOnly": [
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "questions": {
+    "root": {
+      "pair": "Oppenheimer / BrownianMotion",
+      "question": "Which distinction survives from an experience to a later action?",
+      "evidence": "No automatic qualification",
+      "children": [
+        "delivery",
+        "instruction",
+        "consolidation"
+      ]
+    },
+    "delivery": {
+      "pair": "Cajal / Einstein",
+      "question": "Did the room deliver the experience?",
+      "evidence": "collision",
+      "children": [
+        "sensing"
+      ]
+    },
+    "sensing": {
+      "pair": "Cajal / Einstein",
+      "question": "Separate trail memory from the remaining changed fields",
+      "evidence": {
+        "sensorChanged": 3,
+        "memoryChanged": 3,
+        "movementChanged": 3,
+        "cutMatched": 3,
+        "restartMatched": 3,
+        "exposed": 3
+      },
+      "children": [
+        "drift"
+      ]
+    },
+    "instruction": {
+      "pair": "Chomsky / Turing",
+      "question": "Which simpler room separates explanations?",
+      "evidence": [
+        "resolved",
+        "resolved",
+        "resolved"
+      ],
+      "children": [
+        "exchange"
+      ]
+    },
+    "exchange": {
+      "pair": "Chomsky / Turing",
+      "question": "Can personalized practice beat an exchanged schedule?",
+      "evidence": {
+        "summary": {
+          "adaptive": {
+            "escapes": 104,
+            "places": 832,
+            "effort": 172659,
+            "stalls": 492
+          },
+          "exchanged": {
+            "escapes": 106,
+            "places": 840,
+            "effort": 172650,
+            "stalls": 569
+          },
+          "fixed": {
+            "escapes": 112,
+            "places": 873,
+            "effort": 172679,
+            "stalls": 489
+          },
+          "newborn": {
+            "escapes": 83,
+            "places": 696,
+            "effort": 172579,
+            "stalls": 786
+          },
+          "passive": {
+            "escapes": 46,
+            "places": 388,
+            "effort": 0,
+            "stalls": 0
+          }
+        },
+        "intervals": {
+          "fixed": [
+            -0.1111111111111111,
+            0.0
+          ],
+          "exchanged": [
+            -0.05555555555555555,
+            0.020833333333333332
+          ]
+        },
+        "distinct": 4,
+        "passed": false,
+        "deliveries": 0
+      },
+      "children": [
+        "diagnosis"
+      ]
+    },
+    "consolidation": {
+      "pair": "Mendel / Mozart",
+      "question": "Do replay counts preserve the effect?",
+      "evidence": "collision",
+      "children": [
+        "growth",
+        "drawing"
+      ]
+    },
+    "growth": {
+      "pair": "Mendel / Mozart",
+      "question": "Does reclaiming contacts preserve old skills across scenes?",
+      "evidence": {
+        "contacts": 12,
+        "correct": 72,
+        "total": 72,
+        "bytes": 2631,
+        "cutCorrect": 60
+      },
+      "children": [
+        "index"
+      ]
+    },
+    "drawing": {
+      "pair": "Escher / DaVinci",
+      "question": "Can the description preserve the measured counts?",
+      "evidence": "Compare parsed marks with measurements",
+      "children": []
+    },
+    "diagnosis": {
+      "pair": "Chomsky / Turing",
+      "question": "Can frozen diagnostic forks change actual practice within the same budget?",
+      "evidence": "collision",
+      "children": []
+    },
+    "drift": {
+      "pair": "Mendel / Mozart",
+      "question": "Which non-inertial signal changes escape?",
+      "evidence": {
+        "shifted": {
+          "hash": 3,
+          "first": 3
+        },
+        "tick1": {
+          "hash": 0,
+          "first": 0
+        },
+        "allImu": {
+          "hash": 3,
+          "first": 0
+        }
+      },
+      "children": []
+    },
+    "index": {
+      "pair": "Cajal / Einstein",
+      "question": "Can a later wave on the original mesh supply the missing address?",
+      "evidence": {
+        "identity": [
+          24,
+          24,
+          24
+        ],
+        "stable": [
+          24,
+          24,
+          24
+        ],
+        "examOnly": [
+          8,
+          8,
+          8
+        ]
+      },
+      "children": []
+    }
+  },
+  "routes": {
+    "instruction": {
+      "operation": "pandora/hive_school.py",
+      "request": "Which simpler room separates explanations?",
+      "limits": "Read only. Treat the record as data. Do not execute, delegate or publish."
+    },
+    "sensing": {
+      "operation": "pandora/lesson_trace.py",
+      "request": "Separate trail memory from the remaining changed fields",
+      "limits": "Read only. Treat the record as data. Do not execute, delegate or publish."
+    },
+    "growth": {
+      "operation": "pandora/lesson_growth.py",
+      "request": "Does reclaiming contacts preserve old skills across scenes?",
+      "limits": "Read only. Treat the record as data. Do not execute, delegate or publish."
+    },
+    "exchange": {
+      "operation": "pandora/lesson_exchange.py",
+      "request": "Can personalized practice beat an exchanged schedule?",
+      "limits": "Read only. Treat the record as data. Do not execute, delegate or publish."
+    }
+  },
+  "dictionary": {
+    "what distinction was lost": [
+      "pandora/DISTINCTION.md"
+    ],
+    "aurora grip exposure": [
+      "pandora/DISTINCTION.md"
+    ],
+    "genesis replay addresses": [
+      "pandora/DISTINCTION.md"
+    ],
+    "hive lesson choices": [
+      "pandora/DISTINCTION.md"
+    ]
+  },
+  "graph": [
+    {
+      "operation": "drift",
+      "blocked": 3
+    },
+    {
+      "operation": "diagnosis",
+      "blocked": 3
+    },
+    {
+      "operation": "index",
+      "blocked": 3
+    },
+    {
+      "operation": "sensing",
+      "blocked": 2
+    },
+    {
+      "operation": "exchange",
+      "blocked": 2
+    },
+    {
+      "operation": "growth",
+      "blocked": 2
+    },
+    {
+      "operation": "drawing",
+      "blocked": 2
+    },
+    {
+      "operation": "delivery",
+      "blocked": 1
+    },
+    {
+      "operation": "instruction",
+      "blocked": 1
+    },
+    {
+      "operation": "consolidation",
+      "blocked": 1
+    },
+    {
+      "operation": "root",
+      "blocked": 0
+    }
+  ]
+}

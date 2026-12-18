@@ -10,6 +10,12 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+DICTIONARY = {
+    "pandora/DISTINCTION.md": (
+        "What distinction was lost? Aurora grip exposure, Genesis replay addresses, "
+        "hive lesson choices, compression collision and receiver observations."
+    ),
+}
 FLOWS = {
     "SPAWN": ("SPAWN.md", "Direct an investigation or build something locally."),
     "PROJECT": ("PROJECT.md", "Use or create a project and reuse or build Pandora capabilities."),
@@ -123,6 +129,9 @@ def catalog(root=ROOT):
         if file.name == "__main__.py" and file.parent.parts:
             name = ".".join(file.parent.parts)
             entries[name] = Entry(name, "module", path, "Python package entry point")
+    for path, terms in DICTIONARY.items():
+        if path in entries:
+            entries[path] = Entry(path, "guide", path, terms)
     for name, (path, description) in FLOWS.items():
         if path in entries:
             entries[name] = Entry(name, "workflow", path, description)

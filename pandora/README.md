@@ -1,5 +1,7 @@
 # Pandora
 
+**[Which distinction was lost?](DISTINCTION.md)** Search the shared dictionary with `python -m pandora list "what distinction was lost"`. Compare Aurora, Genesis and the hive with `python -B -m pandora investigate FRESH_FOLDER`.
+
 **[Argiope](../argiope/README.md)** turns validated experiment genomes into the local website. Run `python -m pandora ship build` or use `python -m pandora ship check` to verify without writing.
 
 **[Chomsky](../chomsky/README.md)** drives a parser with learned actions. Try `python -m pandora chomsky "a | b & c" --compare "(a | b) & c"` or inspect a custom grammar with `--grammar chomsky/messages.json --analyze`.

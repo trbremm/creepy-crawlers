@@ -56,6 +56,7 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <p>@@AG:fields:p-4@@</p>
 <p><a href="../volume/genome.html">Grow a clock from scratch</a></p></details>
 <details id="school"><summary>@@AG:fields:school-title@@</summary>
+<p>Can a ball remember a floor it crossed without power? After passive practice, changing the grip changed Aurora’s later commands in all three trials. In a separate school test, Aurora escaped 104 of 144 times with adaptive lessons and 112 with fixed lessons. <a href="https://github.com/trbremm/creepy-crawlers/blob/codex/genesis-recursive-lab/pandora/DISTINCTION.md">Try the laboratory comparison</a>.</p>
 <p>@@AG:fields:school-note@@ <a href="../argiope/2026-12-18-0758-hive-school.html">Check the experiments</a>.</p></details>
 <details id="aurora"><summary>@@AG:fields:summary-2@@</summary>
 <p>@@AG:fields:p-5@@</p>
