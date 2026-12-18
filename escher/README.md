@@ -1,4 +1,13 @@
-# A creature from parts
+# Escher's drawing school
+
+[![Original painting by trbremm](tree_school/original.jpg)](tree_school/README.md)
+
+*Original painting by trbremm, the creator of Creepy Crawlers.* The artist
+supplied this photograph for [Escher's first tree lesson](tree_school/README.md).
+Follow the painting from the first camera failure to the pupil's own pigment
+choices. The study keeps the artist's work and the learner's attempts separate.
+
+## A creature from parts
 
 [Six pixel creatures](parts_lab/gallery.png) · [Move the wings](parts_lab/move.png) · [Watch the pigment spread](parts_lab/comet/growth.png) · [Results](../log/2026-12-17/2107-escher-parts.md)
 

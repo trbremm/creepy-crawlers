@@ -1,0 +1,136 @@
+{
+  "train": 2464,
+  "held": 608,
+  "flat": {
+    "correct": 162,
+    "mae": 23.832
+  },
+  "runs": [
+    {
+      "mode": "recall",
+      "seed": 11,
+      "trained": {
+        "correct": 178,
+        "mae": 20.313
+      },
+      "naive": {
+        "correct": 27,
+        "mae": 41.286
+      },
+      "shuffled": {
+        "correct": 68,
+        "mae": 35.083
+      },
+      "split": {
+        "correct": 43,
+        "mae": 32.041
+      },
+      "restart": true
+    },
+    {
+      "mode": "recall",
+      "seed": 29,
+      "trained": {
+        "correct": 152,
+        "mae": 24.746
+      },
+      "naive": {
+        "correct": 21,
+        "mae": 57.338
+      },
+      "shuffled": {
+        "correct": 70,
+        "mae": 25.41
+      },
+      "split": {
+        "correct": 60,
+        "mae": 31.834
+      },
+      "restart": true
+    },
+    {
+      "mode": "recall",
+      "seed": 47,
+      "trained": {
+        "correct": 162,
+        "mae": 22.632
+      },
+      "naive": {
+        "correct": 26,
+        "mae": 34.463
+      },
+      "shuffled": {
+        "correct": 32,
+        "mae": 32.413
+      },
+      "split": {
+        "correct": 47,
+        "mae": 37.648
+      },
+      "restart": true
+    },
+    {
+      "mode": "gray",
+      "seed": 11,
+      "trained": {
+        "correct": 84,
+        "mae": 23.164
+      },
+      "naive": {
+        "correct": 12,
+        "mae": 44.535
+      },
+      "shuffled": {
+        "correct": 22,
+        "mae": 34.661
+      },
+      "split": {
+        "correct": 47,
+        "mae": 39.302
+      },
+      "restart": true
+    },
+    {
+      "mode": "gray",
+      "seed": 29,
+      "trained": {
+        "correct": 96,
+        "mae": 22.136
+      },
+      "naive": {
+        "correct": 21,
+        "mae": 57.338
+      },
+      "shuffled": {
+        "correct": 62,
+        "mae": 31.86
+      },
+      "split": {
+        "correct": 21,
+        "mae": 56.038
+      },
+      "restart": true
+    },
+    {
+      "mode": "gray",
+      "seed": 47,
+      "trained": {
+        "correct": 182,
+        "mae": 22.788
+      },
+      "naive": {
+        "correct": 22,
+        "mae": 33.857
+      },
+      "shuffled": {
+        "correct": 29,
+        "mae": 37.175
+      },
+      "split": {
+        "correct": 21,
+        "mae": 56.038
+      },
+      "restart": true
+    }
+  ]
+}
