@@ -36,6 +36,16 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_crossed_retrofit(self):
+        from .retrofit import crossed_effects
+        self.assertEqual(crossed_effects(90, 84, 65, 50),
+                         dict(load=[-6,-15], damage=[-25,-34], interaction=-9))
+
+    def test_crossed_missing(self):
+        from .retrofit import crossed_effects
+        with self.assertRaises(ValueError):
+            crossed_effects(90, 84, None, 50)
+
     def test_trend_order(self):
         from .retrofit import direction_control
         law = dict(gain=[-2, 0, 3, 5, 1, -3], samples=[1, 0, 2, 1, 1, 1])

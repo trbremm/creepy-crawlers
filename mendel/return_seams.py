@@ -94,6 +94,17 @@ def learned(seed, school=False, context=None, priced=False):
     return dict(seebug(seed), regulation_school=spec)
 
 
+def familiarity(seed, mode="use", graded=False):
+    """Keep local feature probes separate from the recall output."""
+    if mode not in ("collect", "pair", "use", "cut"):
+        raise ValueError("unknown familiarity treatment")
+    check = dict(mode=mode, capacity=12)
+    if graded:
+        check["graded"] = True
+    return dict(learned(seed, school=mode=="pair", context="trend", priced=mode!="pair"),
+                familiarity=check)
+
+
 def recovery(seed, mode="adaptive"):
     """Local error field and hysteresis. No cue identity, date or action table."""
     if mode not in ("adaptive","severed","yoked","latched","calibrate","pilot"):
@@ -124,6 +135,8 @@ def grow(gene):
     if 'regulation_school' in gene:
         clean = learned(gene["seed"],gene["regulation_school"]["school"],
                         gene["regulation_school"].get("context"), "cost" in gene["regulation_school"])
+    if "familiarity" in gene:
+        clean = familiarity(gene["seed"], gene["familiarity"]["mode"], "graded" in gene["familiarity"])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))

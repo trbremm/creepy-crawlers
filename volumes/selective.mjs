@@ -187,6 +187,35 @@ export function selective(board,saved){
      law.recent.some(a=>!Array.isArray(a)||a.length>school.span||a.some(b=>!Number.isFinite(b)||b<0||b>1))||
      !Array.isArray(law.active)||law.active.length!==spec.cues.length||
      law.active.some(b=>typeof b!=="boolean")))throw Error("bad local regulation memory")
+  const familiar=gene.familiarity
+  const groups=familiar?.graded?3:2
+  const checks=familiar && structuredClone(saved?.checks??{
+    probes:spec.cues.map(()=>[]),gain:zeros(groups),samples:zeros(groups),
+    ...(familiar.graded?{peak:zeros(spec.cues.length),depth:zeros(spec.cues.length)}:{})})
+  if(familiar && (!row(checks.gain,groups)||!row(checks.samples,groups)||
+     (familiar.graded&&(!row(checks.peak,spec.cues.length)||checks.peak.some(p=>p<0||p>1)||
+       !row(checks.depth,spec.cues.length)||checks.depth.some(d=>!Number.isSafeInteger(d)||d<0)))||
+     checks.samples.some((n,i)=>!Number.isSafeInteger(n)||n<0||
+       !Number.isSafeInteger(checks.gain[i])||Math.abs(checks.gain[i])>school.horizon*n)||
+     !Array.isArray(checks.probes)||checks.probes.length!==spec.cues.length||
+     checks.probes.some(a=>!Array.isArray(a)||a.length>familiar.capacity||
+       (!a.length&&familiar.mode!=="collect")||
+       a.some(p=>!row(p.x,features(zeros(5)).length)||typeof p.stop!=="boolean"))))
+    throw Error("invalid familiarity probes")
+  function disagreement(k,w){
+    return checks.probes[k].reduce((n,p)=>{
+      const stop=w.reduce((s,v,j)=>s+v*p.x[j],0)>0
+      return n+Number(stop!==p.stop)
+    },0)
+  }
+  function risk(k,w){
+    const probes=checks.probes[k]
+    if(!probes.length)return 0
+    return probes.reduce((sum,p)=>{
+      const z=w.reduce((s,v,j)=>s+v*p.x[j],0)
+      return sum+1/(1+Math.exp(p.stop?z:-z))
+    },0)/probes.length
+  }
   const regulation=gene.recovery
   const gauge=regulation && structuredClone(saved?.gauge??{peak:0,mean:0,count:0,confidence:0})
   if(regulation && (!Number.isSafeInteger(gauge.count)||gauge.count<0||
@@ -205,12 +234,15 @@ export function selective(board,saved){
     const k=spec.cues.indexOf(cue)
     if(!gene.insect || pending || k<0)throw Error("bad practice request")
     const w=reader.keys[k], trace=zeros(w.length)
-    pending={k,trace,confidence:1}
+    pending={k,trace,confidence:1,depth:0}
     for(const {drive,x} of scan()){
       const z=w.reduce((s,v,j)=>s+v*x[j],0)
       const p=1/(1+Math.exp(-z))
       randomState=(Math.imul(1664525,randomState)+1013904223)>>>0
       const accept=randomState/4294967296<p
+      if(familiar?.mode==="collect"&&!pending.probe)
+        pending.probe={x,stop:z>0}
+      pending.depth++
       pending.confidence*=accept?p:1-p
       for(let j=0;j<w.length;j++)trace[j]+=(Number(accept)-p)*x[j]
       if(accept)return emit(drive)
@@ -221,6 +253,17 @@ export function selective(board,saved){
     if(!pending || (bit!==0 && bit!==1))throw Error("expected one consequence bit")
     const {k,trace}=pending
     const w=reader.keys[k]
+    const lost=familiar?disagreement(k,w):0
+    const uncertainty=familiar?.graded?risk(k,w):0
+    if(familiar?.graded&&familiar.mode==="collect"){
+      checks.peak[k]=Math.max(checks.peak[k],uncertainty)
+      if(bit)checks.depth[k]=Math.max(checks.depth[k],pending.depth)
+    }
+    if(familiar?.mode==="collect"&&bit&&pending.probe){
+      const a=checks.probes[k]
+      if(a.length<familiar.capacity &&
+         !a.some(p=>p.x.every((v,i)=>pending.probe.x[i]===v)))a.push(pending.probe)
+    }
     for(let i=0;i<w.length;i++)w[i]+=gene.insect.plasticity*(2*bit-1)*trace[i]
     let limit=gene.insect.budget, measure
     if(school){
@@ -236,11 +279,19 @@ export function selective(board,saved){
       const delta=directional && group!==null?
         (recent[2]+recent[3])-(recent[0]+recent[1]):0
       const bin=directional && group!==null?3*group+1+Math.sign(delta):group
-      const active=school.school?probe:bin!==null && law.gain[bin]>(school.cost??0)*law.samples[bin]
+      const proposed=bin!==null && law.gain[bin]>(school.cost??0)*law.samples[bin]
+      const condition=familiar?.graded?
+        (lost?2:Number(uncertainty>checks.peak[k])):Number(lost>0)
+      const active=school.school?probe:proposed &&
+        (!familiar||familiar.mode==="cut"||
+          (familiar.mode==="use"&&checks.gain[condition]>0))
       law.active[k]=active
       if(active)limit=school.limit
       measure={k,before,active,bin,size:Math.hypot(...w)}
       if(directional)Object.assign(measure,{delta,group,bit,confidence:pending.confidence})
+      if(familiar)Object.assign(measure,{lost,proposed,condition})
+      if(familiar?.graded)Object.assign(measure,{uncertainty,depth:pending.depth,
+        longSearch:pending.depth>checks.depth[k]})
     }
     if(regulation){
       const {retention,margin,mode}=regulation
@@ -298,6 +349,7 @@ export function selective(board,saved){
     if(pending)throw Error("finish the choice before saving")
     const state={gene,reader:structuredClone(reader),tiles:structuredClone(tiles)}
     if(school)state.law=structuredClone(law)
+    if(familiar)state.checks=structuredClone(checks)
     if(gene.insect)state.randomState=randomState
     if(regulation)Object.assign(state,structuredClone({regulators,gauge}))
     return state
@@ -357,8 +409,22 @@ export function selective(board,saved){
        !Array.isArray(returns)||returns.length!==2||
        returns.some(a=>!row(a,school.horizon)||a.some(b=>b!==0&&b!==1)))
       throw Error("invalid paired rehearsal")
+    if(familiar){
+      if(familiar.mode!=="pair"||bin>=groups)throw Error("bad rehearsal group")
+      checks.samples[bin]++
+      checks.gain[bin]+=returns[1].reduce((s,b,i)=>s+b-returns[0][i],0)
+      return
+    }
     law.samples[bin]++
     law.gain[bin]+=returns[1].reduce((s,b,i)=>s+b-returns[0][i],0)
   }
-  return {consolidate,observe,ask,save,reset,teach,ground,associate,attempt,outcome}
+  function inspectCue(cue){
+    const k=spec.cues.indexOf(cue)
+    if(!familiar||k<0)throw Error("no familiar cue")
+    const w=reader.keys[k]
+    if(!familiar.graded)return disagreement(k,w)
+    return {lost:disagreement(k,w),risk:risk(k,w),peak:checks.peak[k],
+      depth:pending?.depth,usual:checks.depth[k]}
+  }
+  return {inspectCue,consolidate,observe,ask,save,reset,teach,ground,associate,attempt,outcome}
 }

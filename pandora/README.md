@@ -1,5 +1,7 @@
 # Pandora
 
+[Memory or question difficulty?](../ouroboros/seebug-difficulty/README.md) Try Seebug's familiar decisions and frozen search probes.
+
 [Which way is recall changing?](../ouroboros/seebug-trend/README.md) Reverse Seebug's reading of recent mistakes.
 
 [Can a bug learn when to weaken a memory?](../ouroboros/seebug-learned/README.md) Try paired rehearsal and transfer.

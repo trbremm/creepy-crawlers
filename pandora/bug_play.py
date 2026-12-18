@@ -32,6 +32,13 @@ SWITCH={**{k.replace("trend-", "switch-"):v for k,v in TREND.items()}, "switch-t
 PRICE={"price-weak":11, "price-healthy":29, "price-reserved":29, "price-final":11}
 
 
+DIFFICULTY={"difficulty-"+k:v for k,v in (("weak",11), ("other",11), ("easy",29),
+                                           ("hard",29), ("damage",29), ("both",29))}
+
+
+GRADED={"graded-stable":29, "graded-partial":29, "graded-severe":29}
+
+
 def play(lesson,seed,cue,edits):
     path=LAB/f"{seed}-{lesson}.json"
     if lesson in RECOVERED:
@@ -52,6 +59,12 @@ def play(lesson,seed,cue,edits):
     if lesson in PRICE:
         seed=PRICE[lesson]
         path=LAB.parent/"seebug-trend/price"/(lesson.split("-")[1]+".json")
+    if lesson in DIFFICULTY:
+        seed=DIFFICULTY[lesson]
+        path=LAB.parent/"seebug-difficulty"/(lesson.split("-")[1]+".json")
+    if lesson in GRADED:
+        seed=GRADED[lesson]
+        path=LAB.parent/"seebug-difficulty/graded"/(lesson.split("-")[1]+".json")
     if lesson in SUSTAINED:
         seed=SUSTAINED[lesson]
         path=LAB.parent/"seebug-learned/context/sustained.json"
@@ -67,7 +80,7 @@ def play(lesson,seed,cue,edits):
         stream=edit_stream("00",edits)
         stream[0]*=2
         scene.update(stream=stream,ticks=len(stream)+100)
-    reverse=lesson in ("reverse","budget","temporary") or lesson.split("-")[-1] in ("weak","healthy","stable")
+    reverse=lesson in GRADED or lesson in DIFFICULTY or lesson in ("reverse","budget","temporary") or lesson.split("-")[-1] in ("weak","healthy","stable")
     want=targets(scene["stream"],cue,reverse)[0]
     with worker(state) as c:
         base=c(arena=dict(scene,arm="original",cue=None))["trace"]
@@ -81,7 +94,7 @@ def play(lesson,seed,cue,edits):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--lesson",choices=("ordinary","reverse","shuffled","budget","temporary",*RECOVERED,*LEARNED,*CONTEXT,*RELEASE,*SUSTAINED,*TREND,*SWITCH,*PRICE),default="ordinary")
+    p.add_argument("--lesson",choices=("ordinary","reverse","shuffled","budget","temporary",*RECOVERED,*LEARNED,*CONTEXT,*RELEASE,*SUSTAINED,*TREND,*SWITCH,*PRICE,*DIFFICULTY,*GRADED),default="ordinary")
     p.add_argument("--seed",type=int,choices=(11,29,47),default=11)
     p.add_argument("--cue",choices=("K","M"),default="K")
     p.add_argument("--edits",choices=("E0","W0","E1","W1"),nargs="+")

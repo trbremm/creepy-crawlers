@@ -32,13 +32,20 @@ for await(const line of lines){
     const n=returns[0].length
     const events=twins.map((t,i)=>t.outcome(q.bits[i],i===1&&(n===span-1||(sustain&&n>=span))))
     if(n<span && q.bits[0]!==q.bits[1])throw Error("unmatched prefix")
-    if(n===span-1)bin=events[0].bin
+    if(n===span-1)bin=events[0].condition??events[0].bin
     returns.forEach((a,i)=>a.push(q.bits[i]))
     if(n+1===span+horizon){
       brain.consolidate(bin,returns.map(a=>a.slice(span)))
       twins=undefined
     }
     send("ok")
+  }else if(q.survey){
+    const state=brain.save()
+    send(q.survey.map(({stream,cue},i)=>{
+      const copy=selective(board,{...state,randomState:(state.randomState+Math.imul(i+1,2654435761))>>>0})
+      stream.forEach(copy.observe)
+      return {reply:copy.attempt(cue),lost:copy.inspectCue(cue)}
+    }))
   }else if(q.arena){
     const {run}=await import("./bug_arena.mjs")
     brain.reset()

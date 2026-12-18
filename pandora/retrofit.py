@@ -38,6 +38,14 @@ def transfer_law(memory, cues, *, exchange=False):
                 recent=[[] for _ in range(cues)], active=[False]*cues)
 
 
+def crossed_effects(baseline, load, damage, both):
+    """Report each intervention at both levels of the other one."""
+    if any(type(x) not in (int,float) for x in (baseline,load,damage,both)):
+        raise ValueError("need four numeric measurements")
+    return dict(load=[load-baseline,both-damage], damage=[damage-baseline,both-load],
+                interaction=(both-damage)-(load-baseline))
+
+
 def direction_control(law, mode):
     """Pool or mirror consecutive improving, level and deteriorating bins."""
     if mode not in ("trend", "pooled", "reverse"):

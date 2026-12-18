@@ -178,5 +178,14 @@
     "test": "test_trend_order",
     "control": "test_trend_missing",
     "limit": "Scores are observed misses. Inspect unseen bins and count repeated switching."
+  },
+  {
+    "goal": "Separate deteriorating memory from increasing question difficulty in Seebug",
+    "tried": "Infer damage from a recent error trend alone",
+    "scaffold": "Save local decisions after successful recall and compare on matched probes",
+    "replacement": "Use seebug_difficulty and retrofit.crossed_effects to compare damage with ordinary and deeper searches.",
+    "test": "test_crossed_retrofit",
+    "control": "test_crossed_missing",
+    "limit": "Agreement measures stability on familiar features. It cannot certify correctness."
   }
 ]
