@@ -8,6 +8,12 @@
   ],
   "groups": [
     {
+      "id": "wing-frames",
+      "members": ["wing-modes", "escher-wings"],
+      "question": "Which part of the wing owns the change?",
+      "check": "Keep the inner part fixed and edit the outer part. Then move both together."
+    },
+    {
       "id": "ink-across-scales",
       "members": [
         "escher-wings",

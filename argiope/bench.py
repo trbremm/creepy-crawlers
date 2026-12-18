@@ -18,6 +18,7 @@ LIVE = {
 }
 
 TOOLS = {
+    "wing-modes": "modes",
     "escher-wings": "wings",
     "escher-mosaic": "mosaic",
     "escher-paper": "paper",
@@ -82,6 +83,9 @@ def payload(root, g):
         data["memory"]["bridge"] = old["ink"]
         data["pictures"] = load(root/"escher/wings/specimens.json")
         data["branches"] = [c["frame"] for c in load(root/"escher/wings/mixed.json")]
+    if kind == "modes":
+        data = dict(trials=load(root/"escher/wing_modes.json"),
+                    pictures=load(root/"escher/wings/specimens.json"))
     if kind == "match":
         data = g["claims"]
     return dict(kind=kind, data=data)
@@ -93,6 +97,8 @@ def draw(root, g, style):
     body = json.dumps(spec, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
     scripts = SCRIPTS["record"]
     inline = ""
+    if spec["kind"] == "modes":
+        scripts = ["style/pyro.js","argiope/wing-modes.js"]
     if spec["kind"] in ("paper","mosaic","wings"):
         name = spec["kind"]
         # Bundle the same three modules for file:// play. Only reviewed

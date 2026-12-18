@@ -94,6 +94,8 @@ def deliver(root=ROOT):
             scripts = dict.fromkeys([*scripts, *render.BRAIN_FILES])
         if key in ("escher-paper","escher-mosaic","escher-wings"):
             scripts = ["style/pyro.js"]
+        if key == "wing-modes":
+            scripts = ["style/pyro.js","argiope/wing-modes.js"]
         for script in scripts:
             source = render.BRAIN_FILES.get(script, "docs/"+script)
             deps.append(source)

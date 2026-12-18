@@ -92,6 +92,13 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-wing-modes">
+<h2>Two movements at the same speed</h2>
+<p>A wing sweeps while its tip bends. Can we remove one extra ripple?
+<a href="../argiope/play.wing-modes.html">Match the ripple to the shoulder</a>
+and try the same change at the tip joint. A demonstration with supplied movement.</p>
+</article>
+
 <article class="day" id="d2026-12-18-escher-wings">
 <h2>A wing from a single row</h2>
 <p>A surviving row can tell DaVinci which way a wing faces. A symmetric row
