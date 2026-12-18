@@ -1,5 +1,9 @@
 # The kraken
 
+[Internal pressure and eight communicating lobes](../log/2026-12-19/0051-kraken-pressure.md) · [Watch a missing taste travel across the ring](results/pressure-v1/wave.png)
+
+Run the pressure swimmer offline from the repository root with `python -m pandora.kraken_pressure NEW 13` in a fresh directory. Version 12 uses pressure stimulation alone. Version 13 also moderates recurrent input. Both start from the three archived omission swimmers, refill energy once and run free swimming and feeding comparisons. The browser toy retains its previous default.
+
 [What happens when a meal never arrives?](../log/2026-12-18/2332-kraken-omission.md) Compare learned timing with the same swimmer reaching through untouchable food.
 
 [Can he change his mind before he runs out of energy?](../log/2026-12-18/2316-kraken-abandon.md) Follow the light gates, grips and reserve through a food reversal.

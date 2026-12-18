@@ -1,3 +1,4 @@
+import {stimulate} from './pressure.js';
 import {regulate,launch} from './retention.js';
 import {channel,advance} from './routes.js';
 import {grow as growRhythm,echo,credit} from './rhythm.js';
@@ -51,6 +52,8 @@ export class Cortex {
   step(s) {
     const inputsByLobe=angles.map((_,i)=>[...s.touch[i], ...s.angle[i], ...s.speed[i],
         s.eye[i], s.turn, s.hunger, s.effort, s.depletion, s.curiosity, s.pressure[i], s.shadow[i]]);
+    const internal=this.plasticity?.pressureOrgan?
+      stimulate(this.lobes,this.plasticity.pressureOrgan,this.cut):null;
     const organGene=this.plasticity?.curiosity;
     const attention=this.lobes.map((l,i)=>{
       if(!organGene)return s.curiosity;
@@ -61,6 +64,9 @@ export class Cortex {
     const prediction=this.plasticity?update(this.lobes,inputsByLobe,this.plasticity,this.cut):null;
     const next = this.lobes.map(({history,expected},i)=>{
       const raw=inputsByLobe[i];
+      const shunt=this.plasticity?.pressureOrgan?.shunt;
+      const conductance=!shunt||this.cut.noPressure||this.cut.noShunt?0:
+        (this.cut.tonic?.[i]??shunt*Math.abs(this.lobes[i].cavity.gauge));
       const neighbour = j=>this.lobes[(i+j+8)%8].history[0];
       return this.nodes.map(({id,hold,sense,gain,inputs})=>{
         const error = raw[id]-expected[id];
@@ -74,8 +80,8 @@ export class Cortex {
         const lateral = .09*(neighbour(-1)[id]+neighbour(1)[id]);
         const rhythm=this.plasticity?.rhythm;
         const extra=rhythm?echo(this.lobes[i].rhythm[id],history,id,rhythm,this.cut):0;
-        return Math.tanh(hold*history[0][id]+gain*sum+lateral+extra+
-          sense*(.45*raw[id]+attention[i]*(prediction?error-prediction[i][id]:error)));
+        return Math.tanh(hold*history[0][id]+gain*sum/(1+conductance)+lateral+extra+
+          sense*((internal?.[i]??0)+.45*raw[id]+attention[i]*(prediction?error-prediction[i][id]:error)));
       });
     });
     if(this.reward){

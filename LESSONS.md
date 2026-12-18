@@ -89,7 +89,9 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L147** A cost moves a choice only through a sense of its cause, and is learned right only if that cause is sensed: a pillbug learning costs from its tiredness blamed start-up and slope on the floor (hills 0/18) until it felt tilt. **Do:** measure a card's costs; put lethal ones in the genome. ([log](log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md)) · fires on: `pillbug/*` `energy/*` `autobrain/gaits.py`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
-- **L231** Test [sign][krs][pull][kra][P][krh][mass][krm][out][kre][t][krt][R][krl][loop][krp][B][krr][2][krn][0][kro][taps][krtp][RMS][krmt][lag][krarr][F][krfc][G][krgs][src][krsource][maps][krmaps][rock][krrock][dose][krdose][lags][krlags][arm][krreach][rest][krmat][beat][krb][ID][krid][sign][krpo][vote][kv][mix][ks5][fade][kf][keep][kg][flip][kx][e][ke][s][kaw][miss](log/2026-12-18/2332-kraken-omission.md). · fires on: `kraken/*` `docs/kraken/*`
+- **L231** A missing taste changed Kraken torque one tick later. Compare the [moving junction](log/2026-12-19/0051-kraken-pressure.md) with added single inputs before assigning a behavioural gain to mixing. Replay the same drives and cut the lateral path. · fires on: `kraken/*` `docs/kraken/*`
+
+Earlier Kraken controls — [sign][krs][pull][kra][P][krh][mass][krm][out][kre][t][krt][R][krl][loop][krp][B][krr][2][krn][0][kro][taps][krtp][RMS][krmt][lag][krarr][F][krfc][G][krgs][src][krsource][maps][krmaps][rock][krrock][dose][krdose][lags][krlags][arm][krreach][rest][krmat][beat][krb][ID][krid][sign][krpo][vote][kv][mix][ks5][fade][kf][keep][kg][flip][kx][e][ke][s][kaw][miss][kom]
 
 ## Evidence and verification
 
@@ -287,3 +289,4 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 [ke]: log/2026-12-18/2247-kraken-forage.md
 [kaw]: log/2026-12-18/2316-kraken-abandon.md
+[kom]: log/2026-12-18/2332-kraken-omission.md
