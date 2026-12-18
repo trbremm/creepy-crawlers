@@ -56,3 +56,39 @@ The forecast is committed before the CLI requests any further input.
 
 [Measurements](synthetic.json) and [limits](../log/2026-12-18/0913-thiago-pilot.md)
 cover invented streams only. No personal benefit has been established.
+
+## Experimental retention
+
+In the same private terminal use `adaptive n3 c1` instead of `forecast n3 c1`
+for one experimental forecast. Available actions and consent, inspection,
+correction, deletion and disabling controls are unchanged. The original
+forecast remains the default. Neither model can execute a suggestion.
+
+This reader replays only choices made with exactly the same context and
+set of options. Menu order does not matter. One contradiction grows a
+candidate. A second consecutive match moves it into the active position.
+The old address survives for eight further comparable choices, so a return
+can restore it after one confirmation. This also makes false returns costly.
+Unrelated visits do not age it. Four equally spaced exceptions at intervals
+of 2–12 visits can predict the next exception. Two missed occurrences retire
+that pattern. Changing the incumbent clears it.
+
+The display shows active traces, the pending alternative, the dormant
+address, remaining comparable visits, the detected interval and recent
+counts over at most 40 observations. Support is descriptive. All state is
+rebuilt from explicit choices in reveal order. Shrinking a trace only
+reduces influence. Use `forget` or `erase ALL` for actual deletion.
+
+To reproduce the synthetic pilots without opening a profile:
+
+~~~text
+python -B -S -m thiago.frontiers
+python -B -S -m thiago.tool_probe
+python -B -S -m unittest thiago.test_retention
+~~~
+
+[Candidate research questions](retention.json) are sorted by missed correct
+answers against a simpler alternative. They come from supplied scenario
+questions and can include appropriate abstentions. The [tool comparison](menus.json)
+uses invented menus and a temporary Pandora database. No live routing
+change follows from either report. [Interpretation](../log/2026-12-18/0920-retention.md).

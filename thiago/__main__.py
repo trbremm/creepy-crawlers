@@ -9,6 +9,7 @@ HELP = """Thiago | Local suggestion only. Nothing here authorizes action.
 Use opaque IDs only. Do not enter personal text or share this screen.
 enable   disable   inspect   erase ALL   quit
 forecast n1 c1 [two or more actions]
+adaptive n2 c1 [two or more actions]  (experimental, one forecast)
 choose n1 ACTION   correct n1 ACTION   forget n1
 Available actions: """ + " ".join(ACTIONS)
 

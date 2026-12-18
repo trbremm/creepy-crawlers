@@ -7,6 +7,7 @@ import re
 import sqlite3
 
 from . import ACTIONS, Companion
+from .retention import Adaptive
 
 
 def local_path():
@@ -38,7 +39,7 @@ def check_id(value, prefix):
 def request(path, cmd, *args):
     """One local transaction per explicit request. No implicit consent."""
     guard(path)
-    if cmd not in {"forecast", "choose", "correct", "forget", "enable",
+    if cmd not in {"forecast", "adaptive", "choose", "correct", "forget", "enable",
                    "disable", "inspect", "erase"}:
         raise ValueError("Unknown command")
     if cmd == "erase" and args != ("ALL",):
@@ -86,17 +87,20 @@ def request(path, cmd, *args):
         key = args[0]
         check_id(key, "n")
         row = db.execute("SELECT * FROM offers WHERE id=?", (key,)).fetchone()
-        if cmd == "forecast":
+        if cmd in {"forecast", "adaptive"}:
             if row or len(args) < 2:
                 raise ValueError("Duplicate ID or missing context")
             context = args[1]
             check_id(context, "c")
             options = args[2:] or ACTIONS
-            model = Companion()
-            for item in db.execute("""SELECT context, choice FROM offers
+            model = Adaptive() if cmd == "adaptive" else Companion()
+            for item in db.execute("""SELECT context, choice, menu FROM offers
                     WHERE choice IS NOT NULL AND context=? ORDER BY revealed""", (context,)):
-                model.observe(*item)
-            prediction = model.explain(context, options)
+                if cmd == "adaptive":
+                    model.observe(context, item["choice"], json.loads(item["menu"]))
+                else:
+                    model.observe(context, item["choice"])
+            prediction = dict(model.explain(context, options), reader=cmd)
             db.execute("INSERT INTO offers VALUES(?,?,?,?,NULL,NULL)",
                        (key, context, json.dumps(options), json.dumps(prediction)))
             return dict(id=key, **prediction)
