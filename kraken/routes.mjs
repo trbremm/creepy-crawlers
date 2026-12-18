@@ -65,7 +65,7 @@ function trial(w,gap,options={}){
   let before;
   let first=0,at=-1,flow,held=0,streak=[0,0];
   const onset=gap+lag;
-  for(let t=0;t<onset+80;t++){
+  for(let t=0;t<onset+80+(options.completeHold?24:0);t++){
     pulse=Number(options.onsets?options.onsets.includes(t):t===0||t===gap);
     if(t===onset){
       if(options.audit)before=[...sea.d.qpos,...sea.d.qvel];
@@ -285,6 +285,10 @@ if(job==='jitter'||tuned){
   }
   console.log(job,id,rows.filter(r=>r.target===r.first).length);
   writeFileSync(folder+'/'+job+id+'.json',JSON.stringify(rows)+'\n');
+}
+if(job==='birth'){
+  const {study}=await import('./birth.mjs');
+  study({sea,trial,reset,offer,id,folder,school});
 }
 if(job==='earned'){
   const {study}=await import('./earned.mjs');
