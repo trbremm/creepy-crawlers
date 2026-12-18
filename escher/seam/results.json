@@ -1,0 +1,1487 @@
+{
+  "per_group": 80,
+  "reference": {
+    "line": {
+      "first_correct": 80,
+      "correct": 80,
+      "ink": 80,
+      "requests": 80,
+      "samples": 80,
+      "unresolved": 0
+    },
+    "twin": {
+      "first_correct": 80,
+      "correct": 80,
+      "ink": 0,
+      "requests": 80,
+      "samples": 80,
+      "unresolved": 0
+    },
+    "offset": {
+      "first_correct": 80,
+      "correct": 80,
+      "ink": 0,
+      "requests": 0,
+      "samples": 0,
+      "unresolved": 0
+    },
+    "short": {
+      "first_correct": 80,
+      "correct": 80,
+      "ink": 0,
+      "requests": 0,
+      "samples": 0,
+      "unresolved": 0
+    },
+    "reverse": {
+      "first_correct": 80,
+      "correct": 80,
+      "ink": 0,
+      "requests": 0,
+      "samples": 0,
+      "unresolved": 0
+    }
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "blind": {
+        "line": {
+          "first_correct": 0,
+          "correct": 33,
+          "ink": 33,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 0,
+          "correct": 47,
+          "ink": 33,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "intact": {
+        "line": {
+          "first_correct": 33,
+          "correct": 33,
+          "ink": 33,
+          "requests": 33,
+          "samples": 33,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 33,
+          "correct": 80,
+          "ink": 0,
+          "requests": 33,
+          "samples": 33,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 73,
+          "correct": 80,
+          "ink": 0,
+          "requests": 7,
+          "samples": 7,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "denied": {
+        "line": {
+          "first_correct": 33,
+          "correct": 0,
+          "ink": 0,
+          "requests": 33,
+          "samples": 0,
+          "unresolved": 33
+        },
+        "twin": {
+          "first_correct": 33,
+          "correct": 47,
+          "ink": 0,
+          "requests": 33,
+          "samples": 0,
+          "unresolved": 33
+        },
+        "offset": {
+          "first_correct": 73,
+          "correct": 73,
+          "ink": 0,
+          "requests": 7,
+          "samples": 0,
+          "unresolved": 7
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "leftCut": {
+        "line": {
+          "first_correct": 48,
+          "correct": 48,
+          "ink": 48,
+          "requests": 48,
+          "samples": 48,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 48,
+          "correct": 80,
+          "ink": 0,
+          "requests": 48,
+          "samples": 48,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 33,
+          "correct": 80,
+          "ink": 0,
+          "requests": 47,
+          "samples": 47,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 32,
+          "correct": 80,
+          "ink": 0,
+          "requests": 48,
+          "samples": 48,
+          "unresolved": 0
+        }
+      },
+      "rightCut": {
+        "line": {
+          "first_correct": 49,
+          "correct": 49,
+          "ink": 49,
+          "requests": 49,
+          "samples": 49,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 49,
+          "correct": 80,
+          "ink": 0,
+          "requests": 49,
+          "samples": 49,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 31,
+          "correct": 80,
+          "ink": 0,
+          "requests": 49,
+          "samples": 49,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 31,
+          "correct": 80,
+          "ink": 0,
+          "requests": 49,
+          "samples": 49,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "swap": {
+        "line": {
+          "first_correct": 33,
+          "correct": 33,
+          "ink": 33,
+          "requests": 33,
+          "samples": 33,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 33,
+          "correct": 80,
+          "ink": 0,
+          "requests": 33,
+          "samples": 33,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "stale": {
+        "line": {
+          "first_correct": 8,
+          "correct": 8,
+          "ink": 8,
+          "requests": 12,
+          "samples": 12,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 6,
+          "correct": 80,
+          "ink": 0,
+          "requests": 7,
+          "samples": 7,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 73,
+          "correct": 80,
+          "ink": 0,
+          "requests": 7,
+          "samples": 7,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 71,
+          "correct": 80,
+          "ink": 0,
+          "requests": 9,
+          "samples": 9,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "wrongAddress": {
+        "line": {
+          "first_correct": 0,
+          "correct": 0,
+          "ink": 0,
+          "requests": 5,
+          "samples": 5,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 0,
+          "correct": 80,
+          "ink": 0,
+          "requests": 5,
+          "samples": 5,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "invert": {
+        "line": {
+          "first_correct": 33,
+          "correct": 0,
+          "ink": 0,
+          "requests": 33,
+          "samples": 33,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 33,
+          "correct": 47,
+          "ink": 33,
+          "requests": 33,
+          "samples": 33,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 73,
+          "correct": 73,
+          "ink": 7,
+          "requests": 7,
+          "samples": 7,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "split": {
+        "line": {
+          "first_correct": 0,
+          "correct": 0,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 0,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "ideal": {
+        "line": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 80,
+          "requests": 80,
+          "samples": 80,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 80,
+          "samples": 80,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 64,
+          "correct": 80,
+          "ink": 0,
+          "requests": 16,
+          "samples": 16,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "sender_correct": 547
+    },
+    {
+      "seed": 29,
+      "blind": {
+        "line": {
+          "first_correct": 0,
+          "correct": 35,
+          "ink": 35,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 0,
+          "correct": 45,
+          "ink": 35,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "intact": {
+        "line": {
+          "first_correct": 35,
+          "correct": 35,
+          "ink": 35,
+          "requests": 35,
+          "samples": 35,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 35,
+          "correct": 80,
+          "ink": 0,
+          "requests": 35,
+          "samples": 35,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "denied": {
+        "line": {
+          "first_correct": 35,
+          "correct": 0,
+          "ink": 0,
+          "requests": 35,
+          "samples": 0,
+          "unresolved": 35
+        },
+        "twin": {
+          "first_correct": 35,
+          "correct": 45,
+          "ink": 0,
+          "requests": 35,
+          "samples": 0,
+          "unresolved": 35
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "leftCut": {
+        "line": {
+          "first_correct": 44,
+          "correct": 44,
+          "ink": 44,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 44,
+          "correct": 80,
+          "ink": 0,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 35,
+          "correct": 80,
+          "ink": 0,
+          "requests": 45,
+          "samples": 45,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 36,
+          "correct": 80,
+          "ink": 0,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        }
+      },
+      "rightCut": {
+        "line": {
+          "first_correct": 51,
+          "correct": 51,
+          "ink": 51,
+          "requests": 51,
+          "samples": 51,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 51,
+          "correct": 80,
+          "ink": 0,
+          "requests": 51,
+          "samples": 51,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 29,
+          "correct": 80,
+          "ink": 0,
+          "requests": 51,
+          "samples": 51,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 29,
+          "correct": 80,
+          "ink": 0,
+          "requests": 51,
+          "samples": 51,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "swap": {
+        "line": {
+          "first_correct": 35,
+          "correct": 35,
+          "ink": 35,
+          "requests": 35,
+          "samples": 35,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 35,
+          "correct": 80,
+          "ink": 0,
+          "requests": 35,
+          "samples": 35,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "stale": {
+        "line": {
+          "first_correct": 8,
+          "correct": 8,
+          "ink": 8,
+          "requests": 8,
+          "samples": 8,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 5,
+          "correct": 80,
+          "ink": 0,
+          "requests": 5,
+          "samples": 5,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 72,
+          "correct": 80,
+          "ink": 0,
+          "requests": 8,
+          "samples": 8,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 72,
+          "correct": 80,
+          "ink": 0,
+          "requests": 8,
+          "samples": 8,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "wrongAddress": {
+        "line": {
+          "first_correct": 0,
+          "correct": 0,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 0,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "invert": {
+        "line": {
+          "first_correct": 35,
+          "correct": 0,
+          "ink": 0,
+          "requests": 35,
+          "samples": 35,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 35,
+          "correct": 45,
+          "ink": 35,
+          "requests": 35,
+          "samples": 35,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "split": {
+        "line": {
+          "first_correct": 0,
+          "correct": 0,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 0,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "ideal": {
+        "line": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 80,
+          "requests": 80,
+          "samples": 80,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 80,
+          "samples": 80,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "sender_correct": 541
+    },
+    {
+      "seed": 47,
+      "blind": {
+        "line": {
+          "first_correct": 0,
+          "correct": 44,
+          "ink": 44,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 0,
+          "correct": 36,
+          "ink": 44,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "intact": {
+        "line": {
+          "first_correct": 44,
+          "correct": 44,
+          "ink": 44,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 44,
+          "correct": 80,
+          "ink": 0,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 67,
+          "correct": 80,
+          "ink": 0,
+          "requests": 13,
+          "samples": 13,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "denied": {
+        "line": {
+          "first_correct": 44,
+          "correct": 0,
+          "ink": 0,
+          "requests": 44,
+          "samples": 0,
+          "unresolved": 44
+        },
+        "twin": {
+          "first_correct": 44,
+          "correct": 36,
+          "ink": 0,
+          "requests": 44,
+          "samples": 0,
+          "unresolved": 44
+        },
+        "offset": {
+          "first_correct": 67,
+          "correct": 67,
+          "ink": 0,
+          "requests": 13,
+          "samples": 0,
+          "unresolved": 13
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "leftCut": {
+        "line": {
+          "first_correct": 54,
+          "correct": 54,
+          "ink": 54,
+          "requests": 54,
+          "samples": 54,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 54,
+          "correct": 80,
+          "ink": 0,
+          "requests": 54,
+          "samples": 54,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 22,
+          "correct": 80,
+          "ink": 0,
+          "requests": 58,
+          "samples": 58,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 26,
+          "correct": 80,
+          "ink": 0,
+          "requests": 54,
+          "samples": 54,
+          "unresolved": 0
+        }
+      },
+      "rightCut": {
+        "line": {
+          "first_correct": 47,
+          "correct": 47,
+          "ink": 47,
+          "requests": 47,
+          "samples": 47,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 47,
+          "correct": 80,
+          "ink": 0,
+          "requests": 47,
+          "samples": 47,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 33,
+          "correct": 80,
+          "ink": 0,
+          "requests": 47,
+          "samples": 47,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 33,
+          "correct": 80,
+          "ink": 0,
+          "requests": 47,
+          "samples": 47,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "swap": {
+        "line": {
+          "first_correct": 44,
+          "correct": 44,
+          "ink": 44,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 44,
+          "correct": 80,
+          "ink": 0,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "stale": {
+        "line": {
+          "first_correct": 15,
+          "correct": 15,
+          "ink": 15,
+          "requests": 15,
+          "samples": 15,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 6,
+          "correct": 80,
+          "ink": 0,
+          "requests": 6,
+          "samples": 6,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 65,
+          "correct": 80,
+          "ink": 0,
+          "requests": 15,
+          "samples": 15,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 70,
+          "correct": 80,
+          "ink": 0,
+          "requests": 10,
+          "samples": 10,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "wrongAddress": {
+        "line": {
+          "first_correct": 13,
+          "correct": 13,
+          "ink": 13,
+          "requests": 13,
+          "samples": 13,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 13,
+          "correct": 80,
+          "ink": 0,
+          "requests": 13,
+          "samples": 13,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "invert": {
+        "line": {
+          "first_correct": 44,
+          "correct": 0,
+          "ink": 0,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 44,
+          "correct": 36,
+          "ink": 44,
+          "requests": 44,
+          "samples": 44,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 67,
+          "correct": 67,
+          "ink": 13,
+          "requests": 13,
+          "samples": 13,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "split": {
+        "line": {
+          "first_correct": 0,
+          "correct": 0,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 0,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "ideal": {
+        "line": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 80,
+          "requests": 80,
+          "samples": 80,
+          "unresolved": 0
+        },
+        "twin": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 80,
+          "samples": 80,
+          "unresolved": 0
+        },
+        "offset": {
+          "first_correct": 64,
+          "correct": 80,
+          "ink": 0,
+          "requests": 16,
+          "samples": 16,
+          "unresolved": 0
+        },
+        "short": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        },
+        "reverse": {
+          "first_correct": 80,
+          "correct": 80,
+          "ink": 0,
+          "requests": 0,
+          "samples": 0,
+          "unresolved": 0
+        }
+      },
+      "sender_correct": 616
+    }
+  ],
+  "one_end": {
+    "line": {
+      "first_correct": 80,
+      "correct": 80,
+      "ink": 80,
+      "requests": 80,
+      "samples": 80,
+      "unresolved": 0
+    },
+    "twin": {
+      "first_correct": 80,
+      "correct": 80,
+      "ink": 0,
+      "requests": 80,
+      "samples": 80,
+      "unresolved": 0
+    },
+    "offset": {
+      "first_correct": 0,
+      "correct": 80,
+      "ink": 0,
+      "requests": 80,
+      "samples": 80,
+      "unresolved": 0
+    },
+    "short": {
+      "first_correct": 0,
+      "correct": 80,
+      "ink": 0,
+      "requests": 80,
+      "samples": 80,
+      "unresolved": 0
+    },
+    "reverse": {
+      "first_correct": 80,
+      "correct": 80,
+      "ink": 0,
+      "requests": 0,
+      "samples": 0,
+      "unresolved": 0
+    }
+  }
+}

@@ -74,3 +74,5 @@ python -c "from pandora.escher_retention import *; s=json.loads(Path('escher/fin
 The painting is excluded from that command. The new memory is a costly
 way to store an image. Evidence for completing hidden connections or
 drawing the same subject in a different pose remains open.
+
+[Next experiment: when should Escher look again?](../seam/README.md)
