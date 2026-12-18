@@ -95,6 +95,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 - **L209** A single nearby phrase suggested a local tool on all four unsupported remote requests. **Do:** test an unfamiliar substitution alongside each new combination and check that a failed part leaves the editor unchanged. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`
 
+- **L366** [Delayed wave boundaries](log/2026-12-19/0054-voronoi.md) lost early births but gained at capacity. Compare equal site masks before saturation. · fires on: `volumes/somatic_buds.py` `pandora/voronoi_growth.py`
 - **L208** A walking toddler bypassed its intended brain. **Do:** swap the hive choice, cut communication in the developed genome and disconnect the field. Check delivered motor forces and pose before crediting those suppliers. Score walking separately. ([toddler](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)) · fires on: `pandora/*` `biped/toddler_*`
 
 - **L80** Perfect knowledge separates body from mind: given its true sideways drift during the hold, the kneeling toddler's third lift passed 19/20 fresh starts (clocks 6/20); upright toddler 144/144 with true COM, 0/144 without velocity. **Do:** try a new body skill with an oracle first: pass = school a sense. ([oracle](log/2026-12-13/1217-biped-mechanics-or-cognition-perfect-knowledge.md)) · fires on: `biped/*` `~oracle`
