@@ -7,7 +7,7 @@ from .bolt_trial import experience
 from .chronos import ROOT
 
 
-def bench(paths=()):
+def bench(paths=(), *, rotation=False):
     board=value.grow(value.write('bolt-gland'))
     traces={}
     for i,path in enumerate(paths):
@@ -15,12 +15,21 @@ def bench(paths=()):
             traces[str(i)]=[r['sample'] for line in f if line.endswith('\n')
                             for r in [json.loads(line)] if r['event']=='sample']
     data=dict(board=board,experience=experience(board),traces=traces)
+    script='chronos_rotation.mjs' if rotation else 'chronos_gland.mjs'
     return json.loads(subprocess.check_output(
-        ['node',str(ROOT/'pandora/chronos_gland.mjs')],input=json.dumps(data).encode()))
+        ['node',str(ROOT/'pandora'/script)],input=json.dumps(data).encode()))
 
 
 if __name__=='__main__':
-    import sys
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--rotation',action='store_true')
+    parser.add_argument('paths',nargs='*',type=Path)
+    args=parser.parse_args()
+    result=bench(args.paths,rotation=args.rotation)
+    if args.rotation:
+        print(json.dumps(result))
+        raise SystemExit
     print('Each triplet gives ask count, second ask frame and action differences from live')
-    for name,row in bench(map(Path,sys.argv[1:])).items():
+    for name,row in result.items():
         print(name,round(row['gain'],4),{k:list(v.values()) for k,v in row['metrics'].items()})
