@@ -3,6 +3,7 @@ import asyncio
 import json
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import secrets
+import time
 from threading import Event,Lock,Thread
 from . import bolt_trial as trial
 from .chronos import ROOT
@@ -17,13 +18,18 @@ class Connection:
         self.client=BleakClient(device,timeout=90.,winrt={'use_cached_services':False})
         self.thread.start()
         try:
-            self.execute(self.client.connect())
+            self.execute(self.client.connect(),timeout=100)
         except BaseException:
             self.close()
             raise
 
-    def execute(self,operation):
-        return asyncio.run_coroutine_threadsafe(operation,self.loop).result()
+    def execute(self,operation,timeout=10):
+        future=asyncio.run_coroutine_threadsafe(operation,self.loop)
+        try:
+            return future.result(timeout)
+        except TimeoutError:
+            future.cancel()
+            raise
 
     def set_callback(self,uuid,callback):
         self.execute(self.client.start_notify(uuid,callback))
@@ -34,11 +40,12 @@ class Connection:
     def close(self):
         try:
             if self.client.is_connected:
-                self.execute(self.client.disconnect())
+                self.execute(self.client.disconnect(),timeout=5)
         finally:
             self.loop.call_soon_threadsafe(self.loop.stop)
-            self.thread.join()
-            self.loop.close()
+            self.thread.join(2)
+            if not self.thread.is_alive():
+                self.loop.close()
 
 
 def scan():
@@ -70,20 +77,26 @@ class Session:
         self.devices={}
         self.level=255
         self.status='Ready'
+        self.updated=0.
         self.mode=''
         self.rows=[]
         self.file=None
 
     def snapshot(self):
         with self.lock:
-            return dict(busy=self.busy,status=self.status,mode=self.mode,rows=self.rows[:],level=self.level,
+            status=self.status
+            if status=='Running' and time.monotonic()-self.updated>2:
+                status='Waiting for telemetry'
+            return dict(busy=self.busy,status=status,mode=self.mode,rows=self.rows[:],level=self.level,
                         file=self.file,devices={k:f'{v.name} / {v.address}' for k,v in self.devices.items()})
 
     def add(self,row):
         with self.lock:
             self.rows.append(row)
             del self.rows[:-600]
-            self.status='Running'
+            self.updated=time.monotonic()
+            if not self.stop.is_set():
+                self.status='Running'
 
     def start(self,action):
         with self.lock:
@@ -114,7 +127,13 @@ class Session:
                 with self.lock:
                     self.status='Connecting'
                     toy=self.devices[action]
-                result=trial.run_selected(toy,self.stop,self.add,lambda:self.level)
+                try:
+                    result=trial.run_selected(toy,self.stop,self.add,lambda:self.level)
+                except TimeoutError as exc:
+                    if self.stop.is_set():
+                        status='Stop unconfirmed / Bluetooth timeout'
+                        return
+                    raise TimeoutError('No Bluetooth reply') from exc
                 if result:
                     with self.lock:
                         self.file=result['recording']

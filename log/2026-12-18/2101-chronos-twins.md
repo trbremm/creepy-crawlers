@@ -25,3 +25,13 @@ with the final adapter remains unverified. Keep traces and device IDs local.
 
 The two brains share a design and synthetic practice, not state or a
 coordinate system. Test timing transfer separately on the two bodies.
+
+Follow-up. One live stream later timed out and the other froze while
+its panel still showed Running. The latter stayed in Stopping even
+after the device advertised again. A new individual run on the first
+body lasted over 110 seconds before manual stop. Bound the wait on
+Bluetooth writes and teardown, flag a stale stream after two seconds
+and distinguish an unconfirmed stop. This does not establish the
+underlying cause of either link failure. The first stalled connection
+needed a server restart. The fixture stalls an asynchronous operation
+and checks the status before and after fresh telemetry.

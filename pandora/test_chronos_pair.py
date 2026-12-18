@@ -27,6 +27,14 @@ def pair():
 
 
 class Both(unittest.TestCase):
+    def test_stalled_stream(self):
+        s=c.Session()
+        s.add({'frame':1})
+        with patch.object(c.time,'monotonic',return_value=s.updated+3):
+            self.assertEqual(s.snapshot()['status'],'Waiting for telemetry')
+        s.add({'frame':2})
+        self.assertEqual(s.snapshot()['status'],'Running')
+
     def test_connection(self):
         events=[]
         class Fake:
@@ -46,6 +54,8 @@ class Both(unittest.TestCase):
             try:
                 link.set_callback('read',events.append)
                 link.write('motor',b'')
+                with self.assertRaises(TimeoutError):
+                    link.execute(c.asyncio.sleep(60),timeout=.03)
             finally:
                 link.close()
         self.assertEqual(events,[('fixture',90.),'connect','read',('motor',b'',True),'close'])
