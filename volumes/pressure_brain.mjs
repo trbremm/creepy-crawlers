@@ -1,3 +1,4 @@
+import {chambers} from './power_cells.mjs';
 import {tissue} from './voice.mjs';
 import {develop} from './cajal_stop.mjs';
 
@@ -12,11 +13,12 @@ export function expose({gene:g,tissue:mesh}, stimuli, cut={}) {
     return {organ:tissue(local,s),local,time};
   });
   const volume=[1,1,1], readings=[];
+  const cells=cut.geometry ? chambers(cut.geometry,cut.lock ? 0 : g.mobility) : null;
   for(let t=0;t<=g.ticks.at(-1);t++){
     // The central gauge reads its own wall position, before this tick's update.
     if(g.ticks.includes(t)){
       readings.push(cut.mute===t ? 0 : g.gauge*(1-volume[2]));
-      if(cut.reset && t===g.ticks[0]) volume.fill(1);
+      if(cut.reset && t===g.ticks[0]) { volume.fill(1); cells?.reset(); }
     }
     if(t===g.ticks.at(-1)) break;
     const pressure=lobes.map(({organ,time},i)=>{
@@ -24,8 +26,9 @@ export function expose({gene:g,tissue:mesh}, stimuli, cut={}) {
       return 1+g.swelling*power/(power+g.half_power)-volume[i];
     });
     const center=1-volume[2];
+    if(cells) volume.splice(0,3,...cells.step([...pressure,center]));
     lobes.forEach(({organ,time,local},i)=>{
-      const move=cut.lock ? 0 : g.mobility*(pressure[i]-center);
+      const move=(cells || cut.lock) ? 0 : g.mobility*(pressure[i]-center);
       volume[i]+=move;
       volume[2]-=move;
       local.damping=Math.min(.98,mesh.damping*Math.exp(-pressure[i]));

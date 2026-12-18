@@ -9,7 +9,7 @@ import tempfile
 from mendel import pressure_brain as mendel
 from .cajal_school import ROOT, WORKER, FILES, SEEDS, digest
 
-SOURCES = ["pandora/pressure_brain.mjs", "volumes/pressure_brain.mjs",
+SOURCES = ["pandora/pressure_brain.mjs", "volumes/power_cells.mjs", "volumes/pressure_brain.mjs",
            "volumes/cajal_stop.mjs", "volumes/voice.mjs"]
 PRICE = .16
 LESSONS = 1600

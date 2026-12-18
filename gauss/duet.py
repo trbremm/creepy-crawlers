@@ -29,12 +29,19 @@ if __name__ == "__main__":
     p.add_argument("--gap", type=int, choices=range(9), default=8)
     p.add_argument("--lock", action="store_true")
     p.add_argument("--stale", action="store_true")
+    p.add_argument("--walls",choices=["original","straight","junction","local","raw"],default="original")
+    p.add_argument("--offset",type=float,default=0)
     a = p.parse_args()
+    if not -.4<=a.offset<=.4 or (a.offset and a.walls in ("straight","original")):
+        p.error("Use an offset between -.4 and .4 with junction, local or raw walls")
     view = a.second if a.view is None else a.view
     if not all(abs(v)<=3 for v in (a.first, a.second, view)):
         p.error("Use finite pulse amplitudes from -3 to 3")
     world = specimen(a.first, a.second, view, a.gap)
-    row = inspect(a.seed,[world],a.school,cut=dict(lock=a.lock,replay=a.stale))[0]
+    cut = dict(lock=a.lock,replay=a.stale)
+    if a.walls!="original":
+        cut["geometry"] = dict(kind=a.walls,offset=a.offset)
+    row = inspect(a.seed,[world],a.school,cut=cut)[0]
     for i,step in enumerate(row["trace"],1):
         print(f"Look {i}   wall readings", *(f"{v:.3f}" for v in step["field"]))
         for k in step["allowed"]:

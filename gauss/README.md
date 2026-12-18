@@ -1,5 +1,20 @@
 # A pressure brain that can ask for another look
 
+### Try a Voronoi junction
+
+[See the moving walls and results](../log/2026-12-18/2327-voronoi.md). Slide the junction right. The receiver loses contact area with the right cell. The first command makes the frozen pupil miss a useful second look. The second matches each wall’s mobility to its resting length.
+
+~~~powershell
+python -m gauss.duet --walls junction --offset .4 --view .64
+python -m gauss.duet --walls local --offset .4 --view .64
+node gauss/voronoi.mjs
+python -m gauss.voronoi
+~~~
+
+Change the offset from −0.4 to 0.4. Use `--walls straight` without offset to reproduce the original. The Node check runs the geometry assertions and redraws the SVG.
+
+### Try different schools
+
 Try the same two pulses with two learning histories. One pupil learned that a second exposure clears up a fuzzy reading. For the other pupil, the second exposure came from a random trial. Their first readings match. Which one pays to try again?
 
 Run locally from the repository root with Python 3.13 and Node 22.17. No model service is required.
