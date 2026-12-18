@@ -43,3 +43,41 @@ above twice, once in each mode. Record counts of exact first transcripts,
 corrections, correct replies and audible answers separately. Stay silent
 for one turn and check that no answer follows. Try one unfamiliar question.
 Report counts only. Avoid saving recordings or personal transcripts.
+
+## Teach a small ear without desktop recognition
+
+Double-click **TeachEar.cmd** or run `python -B -S -m pandora ear` in the
+checkout. This separate Windows prototype starts empty. It uses the default
+microphone and Python's standard library to compare sound patterns. The
+optional spoken reply still uses the default Windows desktop voice.
+Use `python -B -S -m pandora ear --quiet` to skip Windows speech entirely.
+Use Talk.cmd for the earlier free dictation comparison.
+
+1. Type `/teach`, type **tools**, then type **yes**. When listening starts,
+   say “tools” once. The capture lasts four seconds. Use a quiet room.
+2. Repeat for **show the first one**. You can also associate any spoken
+   phrase with a different typed catalog question.
+3. Press Enter at the main prompt, say “tools”, and wait for the possible
+   question. Type **yes** to ask, type a replacement to ask that instead,
+   or press Enter to discard. Try the follow-up. Corrections at this
+   prompt last one turn. No proposed question runs commands.
+4. Type `/reject` and confirm recording to teach a sound to ignore. Try
+   “do not show the first one”. Test both phrases again. Repeating an
+   enrollment adds a second example. Close with `/quit` and restart.
+
+Use `/list` to inspect labels and IDs, `/fix ID` to relabel an example or
+mark it as a rejection, `/forget ID` to remove one, or `/erase` then
+`ERASE` to remove the bank. Run one instance at a time. Use ordinary
+chat or Talk.cmd to leave this bank disabled. It is never consulted there.
+
+Only explicit enrollments store labels and sequences of derived spectral
+features, in plain JSON under `%LOCALAPPDATA%\Pandora\ear-v1.json`.
+Treat this file as sensitive voice data. Keep it private and outside
+Git. The app does not save raw audio. Confirmed ear requests bypass
+practice and Needs history. The launcher also disables command counters.
+Typed text and predictions appear in your terminal. Neither these features
+nor voice matches identify a speaker securely. Never use them for access.
+
+For a synthetic comparison without opening the microphone or speakers,
+run `python -B -S -m pandora.ear_trial`. It uses Windows David and Zira
+to generate fixtures only. No personal examples are read or written.

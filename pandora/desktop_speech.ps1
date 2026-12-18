@@ -7,6 +7,22 @@ $rec = $null
 $synth = $null
 $buffer = $null
 try {
+    if ($job.mode -eq 'fixtures') {
+        $synth = [System.Speech.Synthesis.SpeechSynthesizer]::new()
+        $format = [System.Speech.AudioFormat.SpeechAudioFormatInfo]::new(16000,16,1)
+        $rows = foreach ($sample in $job.samples) {
+            $synth.SelectVoice($sample.voice)
+            $synth.Rate = $sample.rate
+            $buffer = [IO.MemoryStream]::new()
+            $synth.SetOutputToAudioStream($buffer,$format)
+            $synth.Speak($sample.text)
+            $synth.SetOutputToNull()
+            [Convert]::ToBase64String($buffer.ToArray())
+            $buffer.Dispose()
+        }
+        ConvertTo-Json -InputObject @($rows) -Compress
+        return
+    }
     if ($job.mode -eq 'devices') {
         $synth = [System.Speech.Synthesis.SpeechSynthesizer]::new()
         $voices = @($synth.GetInstalledVoices() | Where-Object Enabled | ForEach-Object { $_.VoiceInfo.Name })

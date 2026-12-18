@@ -34,5 +34,14 @@
     "test": "test_speech",
     "control": "test_speech_control",
     "limit": "Simulated I/O in CI. Use speech --check for Windows voices. Human audio remains unverified."
+  },
+  {
+    "goal": "Recognize taught microphone phrases locally without desktop dictation",
+    "tried": "Windows speech mistakes find fly for fine flight",
+    "scaffold": "Confirm or retype a desktop transcript",
+    "replacement": "Compare timed spectral examples and allow explicit rejection examples in an opt-in private bank",
+    "test": "test_local_ear",
+    "control": "test_local_ear_disabled",
+    "limit": "Whole phrases only. Synthetic speech and simulated microphone. Windows voice optional."
   }
 ]

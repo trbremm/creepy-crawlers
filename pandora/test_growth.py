@@ -181,3 +181,39 @@ class Practice(unittest.TestCase):
             speech.conversation(self.entries, opts, lambda _:next(prompts), audio)
             chat.assert_called_once_with(self.entries,"hello",[])
         self.assertNotIn(b"fine flight", self.path.read_bytes())
+
+    def test_local_ear(self):
+        import array
+        from . import local_ear as ear
+        bank = self.path.with_suffix(".json")
+        pcm = array.array('h', [900, 600, -800, -700] * 2000).tobytes()
+        def visit(*answers):
+            with patch('builtins.print'), patch('pandora.speech.bridge', side_effect=AssertionError):
+                stream = iter(answers + ('/quit',))
+                ear.session(self.entries, bank, True, lambda _:next(stream), lambda:pcm)
+        visit('/teach','tools','yes')
+        row, = json.loads(bank.read_bytes())
+        with patch.object(g,'reply',wraps=g.reply) as reply:
+            visit('', 'yes')
+            reply.assert_called_once_with(self.entries,'tools',[])
+        visit('/fix '+row['id'],'hello')
+        with patch.object(g,'reply',wraps=g.reply) as reply:
+            visit('', 'yes')
+            reply.assert_called_once_with(self.entries,'hello',[])
+        visit('/fix '+row['id'],'/reject')
+        with patch.object(g,'reply',side_effect=AssertionError):
+            visit('', 'yes')
+        visit('/forget '+row['id'])
+        self.assertFalse(bank.exists())
+
+    def test_local_ear_disabled(self):
+        from . import local_ear as ear
+        from .ear import features, match
+        bank = self.path.with_suffix(".json")
+        answers = iter(['/teach','tools','no','','/quit'])
+        with patch('builtins.print'), patch.object(g,'reply',side_effect=AssertionError):
+            ear.session(self.entries,bank,True,lambda _:next(answers),lambda:self.fail('capture'))
+        self.assertFalse(bank.exists())
+        self.assertIsNone(match([], [[1.0]]))
+        self.assertEqual(features(bytes(32000)), [])
+        self.assertIsNone(match([dict(text=x,frames=[[1.]]) for x in ('a','b')], [[1.]]))

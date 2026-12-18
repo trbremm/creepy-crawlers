@@ -1,6 +1,6 @@
 # Pandora
 
-[Talk to Pandora](SPEECH.md) on Windows with local English dictation and spoken catalog replies.
+[Talk to Pandora](SPEECH.md) on Windows with local English dictation or teach your own small phrase ear with TeachEar.cmd.
 
 [Local practice](GROWTH.md) remembers selections and reviewed corrections. Run `python -m pandora growth` to see recurring obstacles.
 
