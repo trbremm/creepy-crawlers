@@ -46,7 +46,12 @@ export function tissue(g,saved){
     step({},cut);
     return outputs.map(site=>s.x[site]);
   }
-  return {step,pulse,save:()=>structuredClone(s)};
+  // Add simultaneous sensory impulses before the next physical tick.
+  function excite(site,amount=1){
+    if(!Number.isInteger(site)||site<0||site>=n||!Number.isFinite(amount))throw Error('invalid impulse');
+    s.v[site]+=amount;
+  }
+  return {step,pulse,excite,displacement:sites=>sites.map(i=>s.x[i]),save:()=>structuredClone(s)};
 }
 
 export function develop(board,saved,body){
