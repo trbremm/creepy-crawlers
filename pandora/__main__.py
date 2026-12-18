@@ -19,6 +19,7 @@ def parser(commands=None):
     sub = p.add_subparsers(dest="action")
     study = sub.add_parser("cognition", help="Probe what Pandora's own recall operations preserve")
     study.add_argument("folder", help="fresh report directory, or prior report for verification")
+    study.add_argument("--recovery", action="store_true", help="challenge cancellation and alternate routes")
     mode = study.add_mutually_exclusive_group()
     mode.add_argument("--verify", action="store_true")
     mode.add_argument("--try", dest="probe", nargs=2, metavar=("PORT", "MASK"))
@@ -234,7 +235,10 @@ def main():
         growth.note("command", "parser", "error" if exc.code else "completed")
         raise
     if opts.action == "cognition":
-        from .self_study import run, try_case
+        if opts.recovery:
+            from .recovery_lab import run, try_case
+        else:
+            from .self_study import run, try_case
         if opts.probe:
             try_case(opts.folder, opts.probe[0], int(opts.probe[1]))
         else:

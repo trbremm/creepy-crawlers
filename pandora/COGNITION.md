@@ -66,3 +66,41 @@ still be factually wrong. This is a research capability, without authority
 to change live routes, install a supplier or repair an animal.
 
 [Recorded runs](cognition-study.json) · [Prediction and results](../log/2026-12-18/0939-cognition.md)
+
+## Can two changes restore a lost answer?
+
+Run a new investigation with the same CLI. Keep this study separate
+from the older one. The second command replays all measurements and
+checks a third vocabulary after restart.
+
+~~~powershell
+python -B -S -m pandora cognition ../my-recovery --recovery
+python -B -S -m pandora cognition ../my-recovery --recovery --verify
+python -B -S -m pandora cognition ../my-recovery --recovery --try pair 3
+python -B -S -m pandora cognition ../my-recovery --recovery --try decoy 3
+~~~
+
+Try **1, 3 and 7** on the pair study. The first three bits replace
+the first three words respectively. Add 8 to use capitals or 16 to
+widen spaces. A paired substitution is another reviewed phrase for
+the same tool. A third changed word breaks that match. The decoy returns
+a different tool. The triple study needs all three substitutions.
+The single study has just the original route. Phrase, menu and analogy
+remain available with the earlier meanings of their flags.
+
+The new reader searches for the fewest input coordinates that still
+distinguish every success from every failure so far. It probes combinations
+of those coordinates even when individual changes already failed. It
+then changes all omitted coordinates together and looks for disagreement.
+These checks cannot establish that an omitted coordinate is always harmless.
+The reader records untested cases. A fixed synthetic exception in the
+report shows a missed recovery and the extra questions needed after the
+exception is revealed. A changed answer at the same address calls for
+a supplier check before any new claim.
+
+In a disposable copy the interactive test always checks the actual
+destination before suggesting an undo. A mismatch asks to reopen the
+case. It never writes new routes to your own workbench. The original
+study remains the default so you can compare both assumptions.
+
+[Measurements](recovery-study.json) · [Costs and limitations](../log/2026-12-18/0958-recovery.md)
