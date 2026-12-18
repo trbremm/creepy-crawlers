@@ -21,7 +21,7 @@ def study(tmp, worker_name="river.mjs"):
                  "volumes/return_seams.mjs", "volumes/voice.mjs"):
         (tmp / Path(file).name).write_bytes(subprocess.check_output(
             ["git", "show", SOURCE + ":" + file], cwd=ROOT))
-    if worker_name in ("sync.mjs", "adaptive.mjs"):
+    if worker_name in ("sync.mjs", "adaptive.mjs", "order.mjs"):
         (tmp / "sync.mjs").write_bytes((ROOT / "ouroboros/sync.mjs").read_bytes())
         # Instrument the pinned Voice copy. Only source gain varies in weak-pulse
         # tests. A narrow read port avoids cloning the entire mesh on every tick.
@@ -47,13 +47,21 @@ def study(tmp, worker_name="river.mjs"):
     gate = importlib.import_module("mendel.turing_gate")
     worker = tmp / worker_name
     worker.write_bytes((ROOT / "ouroboros" / worker_name).read_bytes())
+    extra = {}
+    if worker_name == "order.mjs":
+        from mendel.ouro_temporal import grow, write
+        extra["sheet"] = grow(write())
+        # Keep the sheet and the Turing river on their respective Voice revisions.
+        for name in ("voice.mjs", "ouro_temporal.mjs", "event_sheet.mjs"):
+            (tmp / "local").mkdir(exist_ok=True)
+            (tmp / "local" / name).write_bytes((ROOT / "volumes" / name).read_bytes())
     for seed in (11, 29, 47):
         packet = dict(**birth(seed), planes=4, indexed=True)
         path = ROOT / "ouroboros/english.mjs"
         packet.update(run(path, packet, "train"))
         examples = run(path, packet, "stream")
         board = gate.grow(gate.interrupted(seed))
-        print(json.dumps(dict(seed=seed, results=run(worker, dict(board=board, examples=examples)))))
+        print(json.dumps(dict(seed=seed, results=run(worker, dict(board=board, examples=examples, **extra)))))
 
 
 if __name__ == "__main__":

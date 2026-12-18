@@ -1,7 +1,7 @@
 import {tissue} from './voice.mjs'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const {board,examples}=JSON.parse(readFileSync(0,'utf8'))
+const {board,examples,sheet}=JSON.parse(readFileSync(0,'utf8'))
 const {contact:g}=board.gene
 const ports=board.brain.inputs.flatMap((site,i)=>site>=27?[i]:[]).slice(0,4)
 const alphabet=[...examples.find(e=>e.exam).signals,2,3]
@@ -42,7 +42,7 @@ function fit(clips,depth,project=x=>x){
   }
   return classes.map(k=>zeros(rows[0].length).map((_,i)=>rows.reduce((s,x,j)=>s+x[i]*gram[j][n+k],0)))
 }
-function receiver(weights,saved){
+export function receiver(weights,saved){
   let history=saved?.history??zeros(weights[0].length),high=saved?.high??false
   function step(frame){
     history=frame.concat(history.slice(0,-54))
@@ -80,7 +80,7 @@ export function trial(dynamic,study){
   for(const [a,b,d] of practice)for(const text of words)
     Array.from(stream(text,[0,4+a,8+a+b],12+a+b+d))
   learn=false
-  if(study)return study({stream,fit,zeros,dot})
+  if(study)return study({stream,fit,zeros,dot,sheet})
   const clips=[... '01'].map((x,i)=>Array.from(stream(x,[2+3*i],42)))
   const w=fit(clips,4),single=fit(clips,1)
   function read(frames,weights=w,restart=false){

@@ -4,21 +4,31 @@
 import {tissue} from './voice.mjs'
 
 export function temporal(board,saved,arm='local'){
+  const sensor=tissue(board.mesh,saved?.sensor)
+  const plane=predictionSheet(board,saved?.sheet,arm)
+  function step(ports,cut={}){
+    plane.forecast(cut)
+    sensor.step(ports)
+    return plane.sense(sensor.displacement(board.sites),cut)
+  }
+  return {step,save:()=>({sensor:sensor.save(),sheet:plane.save()})}
+}
+
+export function predictionSheet(board,saved,arm='local'){
   const {mesh,sites,edges,gene:g}=board,n=sites.length
-  const sensor=tissue(mesh,saved?.sensor)
   const zeros=m=>Array(m).fill(0)
   const near=sites.map((_,i)=>[i])
   for(const [a,b] of edges){near[a].push(b);near[b].push(a)}
   const candidates=near.map((row,i)=>Array.from({length:g.depth},(_,lag)=>
     (arm==='self'?[i]:row).map(source=>({lag,source}))).flat())
-  const state=saved?structuredClone(saved.sheet):{
+  const state=saved?structuredClone(saved):{
     traces:Array.from({length:g.depth},()=>zeros(n)),x:zeros(n),v:zeros(n),
     cells:candidates.map(row=>({credit:zeros(row.length),active:arm==='dense'?
       row.map((_,id)=>({id,w:0,age:0})):[],previous:0}))
   }
   const features=candidates.map(row=>zeros(row.length))
   const predict=zeros(n),err=zeros(n),force=zeros(n)
-  function step(ports,cut={}){
+  function forecast(cut={}){
     // Commit the forecast before the new stimulus reaches the sensor.
     for(let i=0;i<n;i++){
       const row=candidates[i],u=features[i]
@@ -27,8 +37,9 @@ export function temporal(board,saved,arm='local'){
       if(!cut.disconnect)for(const e of state.cells[i].active)y+=e.w*u[e.id]
       predict[i]=y
     }
-    sensor.step(ports)
-    const input=sensor.displacement(sites)
+    return predict.slice()
+  }
+  function sense(input,cut={}){
     const born=[],lost=[]
     for(let i=0;i<n;i++){
       const cell=state.cells[i],u=features[i]
@@ -73,6 +84,5 @@ export function temporal(board,saved,arm='local'){
     state.traces.unshift(input)
     return {input,prediction:predict.slice(),residual:err.slice(),motion:state.x.slice(),born,lost}
   }
-  const save=()=>({sensor:sensor.save(),sheet:structuredClone(state)})
-  return {step,save}
+  return {forecast,sense,save:()=>structuredClone(state)}
 }
