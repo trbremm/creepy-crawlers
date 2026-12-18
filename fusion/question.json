@@ -1,0 +1,12 @@
+{
+  "target": "Recover the location through four volumes at the original sensitivity",
+  "budget": 2,
+  "cases": [
+    {"when":{"clock":"later","access":"matched"},"cost":1,
+     "predictions":{"clock":"yes","attenuation":"no","missing access":"yes"}},
+    {"when":{"clock":"early","access":"matched"},"cost":1,
+     "predictions":{"clock":"no","attenuation":"no","missing access":"yes"}},
+    {"when":{"clock":"early","access":"coarse"},"cost":1,
+     "predictions":{"clock":"no","attenuation":"no","missing access":"no"}}
+  ]
+}
