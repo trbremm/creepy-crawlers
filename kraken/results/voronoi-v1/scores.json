@@ -1,0 +1,2768 @@
+[
+  {
+    "ms": 20,
+    "held": 0,
+    "overall": {
+      "n": 3360,
+      "before": 2819,
+      "targeted": {
+        "correct": 3003.0,
+        "rescued": 203.0,
+        "spoiled": 19.0,
+        "net": 184.0
+      },
+      "random": {
+        "correct": 2979.0,
+        "rescued": 181.0,
+        "spoiled": 21.0,
+        "net": 160.0
+      },
+      "strong": {
+        "correct": 2991.0,
+        "rescued": 198.0,
+        "spoiled": 26.0,
+        "net": 172.0
+      },
+      "fixed": {
+        "correct": 2994.0,
+        "rescued": 188.0,
+        "spoiled": 13.0,
+        "net": 175.0
+      },
+      "sham": {
+        "correct": 1953.0,
+        "rescued": 122.25,
+        "spoiled": 988.25,
+        "net": -866.0
+      },
+      "all": {
+        "correct": 3030.0,
+        "rescued": 225.0,
+        "spoiled": 14.0,
+        "net": 211.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 512,
+        "targeted": {
+          "correct": 660.0,
+          "rescued": 167.0,
+          "spoiled": 19.0,
+          "net": 148.0
+        },
+        "random": {
+          "correct": 643.0,
+          "rescued": 151.0,
+          "spoiled": 20.0,
+          "net": 131.0
+        },
+        "strong": {
+          "correct": 653.0,
+          "rescued": 165.0,
+          "spoiled": 24.0,
+          "net": 141.0
+        },
+        "fixed": {
+          "correct": 660.0,
+          "rescued": 161.0,
+          "spoiled": 13.0,
+          "net": 148.0
+        },
+        "sham": {
+          "correct": 366.25,
+          "rescued": 91.75,
+          "spoiled": 237.5,
+          "net": -145.75
+        },
+        "all": {
+          "correct": 686.0,
+          "rescued": 186.0,
+          "spoiled": 12.0,
+          "net": 174.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 697,
+        "targeted": {
+          "correct": 733.0,
+          "rescued": 36.0,
+          "spoiled": 0.0,
+          "net": 36.0
+        },
+        "random": {
+          "correct": 726.0,
+          "rescued": 30.0,
+          "spoiled": 1.0,
+          "net": 29.0
+        },
+        "strong": {
+          "correct": 728.0,
+          "rescued": 33.0,
+          "spoiled": 2.0,
+          "net": 31.0
+        },
+        "fixed": {
+          "correct": 724.0,
+          "rescued": 27.0,
+          "spoiled": 0.0,
+          "net": 27.0
+        },
+        "sham": {
+          "correct": 425.25,
+          "rescued": 26.75,
+          "spoiled": 298.5,
+          "net": -271.75
+        },
+        "all": {
+          "correct": 734.0,
+          "rescued": 39.0,
+          "spoiled": 2.0,
+          "net": 37.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 770,
+        "targeted": {
+          "correct": 770.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "random": {
+          "correct": 770.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "strong": {
+          "correct": 770.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "fixed": {
+          "correct": 770.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "sham": {
+          "correct": 513.75,
+          "rescued": 3.75,
+          "spoiled": 260.0,
+          "net": -256.25
+        },
+        "all": {
+          "correct": 770.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 840,
+        "targeted": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "random": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "strong": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "fixed": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "sham": {
+          "correct": 647.75,
+          "rescued": 0.0,
+          "spoiled": 192.25,
+          "net": -192.25
+        },
+        "all": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        }
+      }
+    ],
+    "wait": [
+      {
+        "group": "near",
+        "at": 20,
+        "n": 840,
+        "net": 148,
+        "rescued": 167,
+        "spoiled": 19
+      },
+      {
+        "group": "far",
+        "at": 20,
+        "n": 840,
+        "net": 0,
+        "rescued": 0,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 20,
+        "n": 3360,
+        "net": 184,
+        "rescued": 203,
+        "spoiled": 19
+      },
+      {
+        "group": "near",
+        "at": 40,
+        "n": 840,
+        "net": 88,
+        "rescued": 139,
+        "spoiled": 51
+      },
+      {
+        "group": "far",
+        "at": 40,
+        "n": 840,
+        "net": 0,
+        "rescued": 0,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 40,
+        "n": 3360,
+        "net": 127,
+        "rescued": 180,
+        "spoiled": 53
+      },
+      {
+        "group": "near",
+        "at": 80,
+        "n": 840,
+        "net": 118,
+        "rescued": 163,
+        "spoiled": 45
+      },
+      {
+        "group": "far",
+        "at": 80,
+        "n": 840,
+        "net": 0,
+        "rescued": 0,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 80,
+        "n": 3360,
+        "net": 203,
+        "rescued": 271,
+        "spoiled": 68
+      },
+      {
+        "group": "near",
+        "at": 160,
+        "n": 840,
+        "net": 67,
+        "rescued": 150,
+        "spoiled": 83
+      },
+      {
+        "group": "far",
+        "at": 160,
+        "n": 840,
+        "net": -26,
+        "rescued": 0,
+        "spoiled": 26
+      },
+      {
+        "group": "all",
+        "at": 160,
+        "n": 3360,
+        "net": 61,
+        "rescued": 257,
+        "spoiled": 196
+      }
+    ]
+  },
+  {
+    "ms": 20,
+    "held": 1,
+    "overall": {
+      "n": 3360,
+      "before": 2739,
+      "targeted": {
+        "correct": 2828.0,
+        "rescued": 166.0,
+        "spoiled": 77.0,
+        "net": 89.0
+      },
+      "random": {
+        "correct": 2839.5,
+        "rescued": 164.5,
+        "spoiled": 64.0,
+        "net": 100.5
+      },
+      "strong": {
+        "correct": 2833.0,
+        "rescued": 176.0,
+        "spoiled": 82.0,
+        "net": 94.0
+      },
+      "fixed": {
+        "correct": 2862.0,
+        "rescued": 180.0,
+        "spoiled": 57.0,
+        "net": 123.0
+      },
+      "sham": {
+        "correct": 1830.0,
+        "rescued": 147.5,
+        "spoiled": 1056.5,
+        "net": -909.0
+      },
+      "all": {
+        "correct": 2862.0,
+        "rescued": 199.0,
+        "spoiled": 76.0,
+        "net": 123.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 426,
+        "targeted": {
+          "correct": 485.0,
+          "rescued": 117.0,
+          "spoiled": 58.0,
+          "net": 59.0
+        },
+        "random": {
+          "correct": 494.0,
+          "rescued": 118.0,
+          "spoiled": 50.0,
+          "net": 68.0
+        },
+        "strong": {
+          "correct": 491.0,
+          "rescued": 125.0,
+          "spoiled": 60.0,
+          "net": 65.0
+        },
+        "fixed": {
+          "correct": 503.0,
+          "rescued": 126.0,
+          "spoiled": 49.0,
+          "net": 77.0
+        },
+        "sham": {
+          "correct": 322.75,
+          "rescued": 112.25,
+          "spoiled": 215.5,
+          "net": -103.25
+        },
+        "all": {
+          "correct": 497.0,
+          "rescued": 135.0,
+          "spoiled": 64.0,
+          "net": 71.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 657,
+        "targeted": {
+          "correct": 682.0,
+          "rescued": 41.0,
+          "spoiled": 16.0,
+          "net": 25.0
+        },
+        "random": {
+          "correct": 681.5,
+          "rescued": 37.0,
+          "spoiled": 12.5,
+          "net": 24.5
+        },
+        "strong": {
+          "correct": 679.0,
+          "rescued": 41.0,
+          "spoiled": 19.0,
+          "net": 22.0
+        },
+        "fixed": {
+          "correct": 690.0,
+          "rescued": 41.0,
+          "spoiled": 8.0,
+          "net": 33.0
+        },
+        "sham": {
+          "correct": 387.5,
+          "rescued": 33.0,
+          "spoiled": 302.5,
+          "net": -269.5
+        },
+        "all": {
+          "correct": 696.0,
+          "rescued": 47.0,
+          "spoiled": 8.0,
+          "net": 39.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 821,
+        "targeted": {
+          "correct": 822.0,
+          "rescued": 4.0,
+          "spoiled": 3.0,
+          "net": 1.0
+        },
+        "random": {
+          "correct": 826.0,
+          "rescued": 6.5,
+          "spoiled": 1.5,
+          "net": 5.0
+        },
+        "strong": {
+          "correct": 824.0,
+          "rescued": 6.0,
+          "spoiled": 3.0,
+          "net": 3.0
+        },
+        "fixed": {
+          "correct": 830.0,
+          "rescued": 9.0,
+          "spoiled": 0.0,
+          "net": 9.0
+        },
+        "sham": {
+          "correct": 529.0,
+          "rescued": 1.25,
+          "spoiled": 293.25,
+          "net": -292.0
+        },
+        "all": {
+          "correct": 832.0,
+          "rescued": 12.0,
+          "spoiled": 1.0,
+          "net": 11.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 835,
+        "targeted": {
+          "correct": 839.0,
+          "rescued": 4.0,
+          "spoiled": 0.0,
+          "net": 4.0
+        },
+        "random": {
+          "correct": 838.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        },
+        "strong": {
+          "correct": 839.0,
+          "rescued": 4.0,
+          "spoiled": 0.0,
+          "net": 4.0
+        },
+        "fixed": {
+          "correct": 839.0,
+          "rescued": 4.0,
+          "spoiled": 0.0,
+          "net": 4.0
+        },
+        "sham": {
+          "correct": 590.75,
+          "rescued": 1.0,
+          "spoiled": 245.25,
+          "net": -244.25
+        },
+        "all": {
+          "correct": 837.0,
+          "rescued": 5.0,
+          "spoiled": 3.0,
+          "net": 2.0
+        }
+      }
+    ],
+    "wait": [
+      {
+        "group": "near",
+        "at": 20,
+        "n": 840,
+        "net": 59,
+        "rescued": 117,
+        "spoiled": 58
+      },
+      {
+        "group": "far",
+        "at": 20,
+        "n": 840,
+        "net": 4,
+        "rescued": 4,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 20,
+        "n": 3360,
+        "net": 89,
+        "rescued": 166,
+        "spoiled": 77
+      },
+      {
+        "group": "near",
+        "at": 40,
+        "n": 840,
+        "net": 130,
+        "rescued": 211,
+        "spoiled": 81
+      },
+      {
+        "group": "far",
+        "at": 40,
+        "n": 840,
+        "net": 3,
+        "rescued": 4,
+        "spoiled": 1
+      },
+      {
+        "group": "all",
+        "at": 40,
+        "n": 3360,
+        "net": 156,
+        "rescued": 262,
+        "spoiled": 106
+      },
+      {
+        "group": "near",
+        "at": 80,
+        "n": 840,
+        "net": 189,
+        "rescued": 287,
+        "spoiled": 98
+      },
+      {
+        "group": "far",
+        "at": 80,
+        "n": 840,
+        "net": 5,
+        "rescued": 5,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 80,
+        "n": 3360,
+        "net": 313,
+        "rescued": 418,
+        "spoiled": 105
+      },
+      {
+        "group": "near",
+        "at": 160,
+        "n": 840,
+        "net": 196,
+        "rescued": 260,
+        "spoiled": 64
+      },
+      {
+        "group": "far",
+        "at": 160,
+        "n": 840,
+        "net": 4,
+        "rescued": 4,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 160,
+        "n": 3360,
+        "net": 287,
+        "rescued": 372,
+        "spoiled": 85
+      }
+    ]
+  },
+  {
+    "ms": 20,
+    "held": 2,
+    "overall": {
+      "n": 3360,
+      "before": 2902,
+      "targeted": {
+        "correct": 3022.0,
+        "rescued": 158.0,
+        "spoiled": 38.0,
+        "net": 120.0
+      },
+      "random": {
+        "correct": 3019.5,
+        "rescued": 155.0,
+        "spoiled": 37.5,
+        "net": 117.5
+      },
+      "strong": {
+        "correct": 3010.0,
+        "rescued": 162.0,
+        "spoiled": 54.0,
+        "net": 108.0
+      },
+      "fixed": {
+        "correct": 3019.0,
+        "rescued": 154.0,
+        "spoiled": 37.0,
+        "net": 117.0
+      },
+      "sham": {
+        "correct": 1954.25,
+        "rescued": 108.0,
+        "spoiled": 1055.75,
+        "net": -947.75
+      },
+      "all": {
+        "correct": 3066.0,
+        "rescued": 194.0,
+        "spoiled": 30.0,
+        "net": 164.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 558,
+        "targeted": {
+          "correct": 650.0,
+          "rescued": 127.0,
+          "spoiled": 35.0,
+          "net": 92.0
+        },
+        "random": {
+          "correct": 651.0,
+          "rescued": 127.5,
+          "spoiled": 34.5,
+          "net": 93.0
+        },
+        "strong": {
+          "correct": 642.0,
+          "rescued": 133.0,
+          "spoiled": 49.0,
+          "net": 84.0
+        },
+        "fixed": {
+          "correct": 649.0,
+          "rescued": 127.0,
+          "spoiled": 36.0,
+          "net": 91.0
+        },
+        "sham": {
+          "correct": 353.5,
+          "rescued": 79.5,
+          "spoiled": 284.0,
+          "net": -204.5
+        },
+        "all": {
+          "correct": 694.0,
+          "rescued": 162.0,
+          "spoiled": 26.0,
+          "net": 136.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 702,
+        "targeted": {
+          "correct": 721.0,
+          "rescued": 22.0,
+          "spoiled": 3.0,
+          "net": 19.0
+        },
+        "random": {
+          "correct": 717.5,
+          "rescued": 18.5,
+          "spoiled": 3.0,
+          "net": 15.5
+        },
+        "strong": {
+          "correct": 717.0,
+          "rescued": 20.0,
+          "spoiled": 5.0,
+          "net": 15.0
+        },
+        "fixed": {
+          "correct": 719.0,
+          "rescued": 18.0,
+          "spoiled": 1.0,
+          "net": 17.0
+        },
+        "sham": {
+          "correct": 415.0,
+          "rescued": 24.0,
+          "spoiled": 311.0,
+          "net": -287.0
+        },
+        "all": {
+          "correct": 721.0,
+          "rescued": 23.0,
+          "spoiled": 4.0,
+          "net": 19.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 809,
+        "targeted": {
+          "correct": 812.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        },
+        "random": {
+          "correct": 812.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        },
+        "strong": {
+          "correct": 812.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        },
+        "fixed": {
+          "correct": 812.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        },
+        "sham": {
+          "correct": 542.0,
+          "rescued": 3.0,
+          "spoiled": 270.0,
+          "net": -267.0
+        },
+        "all": {
+          "correct": 812.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 833,
+        "targeted": {
+          "correct": 839.0,
+          "rescued": 6.0,
+          "spoiled": 0.0,
+          "net": 6.0
+        },
+        "random": {
+          "correct": 839.0,
+          "rescued": 6.0,
+          "spoiled": 0.0,
+          "net": 6.0
+        },
+        "strong": {
+          "correct": 839.0,
+          "rescued": 6.0,
+          "spoiled": 0.0,
+          "net": 6.0
+        },
+        "fixed": {
+          "correct": 839.0,
+          "rescued": 6.0,
+          "spoiled": 0.0,
+          "net": 6.0
+        },
+        "sham": {
+          "correct": 643.75,
+          "rescued": 1.5,
+          "spoiled": 190.75,
+          "net": -189.25
+        },
+        "all": {
+          "correct": 839.0,
+          "rescued": 6.0,
+          "spoiled": 0.0,
+          "net": 6.0
+        }
+      }
+    ],
+    "wait": [
+      {
+        "group": "near",
+        "at": 20,
+        "n": 840,
+        "net": 92,
+        "rescued": 127,
+        "spoiled": 35
+      },
+      {
+        "group": "far",
+        "at": 20,
+        "n": 840,
+        "net": 6,
+        "rescued": 6,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 20,
+        "n": 3360,
+        "net": 120,
+        "rescued": 158,
+        "spoiled": 38
+      },
+      {
+        "group": "near",
+        "at": 40,
+        "n": 840,
+        "net": 105,
+        "rescued": 160,
+        "spoiled": 55
+      },
+      {
+        "group": "far",
+        "at": 40,
+        "n": 840,
+        "net": 6,
+        "rescued": 6,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 40,
+        "n": 3360,
+        "net": 196,
+        "rescued": 262,
+        "spoiled": 66
+      },
+      {
+        "group": "near",
+        "at": 80,
+        "n": 840,
+        "net": 100,
+        "rescued": 163,
+        "spoiled": 63
+      },
+      {
+        "group": "far",
+        "at": 80,
+        "n": 840,
+        "net": 3,
+        "rescued": 3,
+        "spoiled": 0
+      },
+      {
+        "group": "all",
+        "at": 80,
+        "n": 3360,
+        "net": 196,
+        "rescued": 267,
+        "spoiled": 71
+      },
+      {
+        "group": "near",
+        "at": 160,
+        "n": 840,
+        "net": 72,
+        "rescued": 153,
+        "spoiled": 81
+      },
+      {
+        "group": "far",
+        "at": 160,
+        "n": 840,
+        "net": -27,
+        "rescued": 0,
+        "spoiled": 27
+      },
+      {
+        "group": "all",
+        "at": 160,
+        "n": 3360,
+        "net": 88,
+        "rescued": 250,
+        "spoiled": 162
+      }
+    ]
+  },
+  {
+    "ms": 40,
+    "held": 0,
+    "overall": {
+      "n": 3360,
+      "before": 2665,
+      "targeted": {
+        "correct": 2841.0,
+        "rescued": 264.0,
+        "spoiled": 88.0,
+        "net": 176.0
+      },
+      "random": {
+        "correct": 2812.5,
+        "rescued": 231.0,
+        "spoiled": 83.5,
+        "net": 147.5
+      },
+      "strong": {
+        "correct": 2814.0,
+        "rescued": 253.0,
+        "spoiled": 104.0,
+        "net": 149.0
+      },
+      "fixed": {
+        "correct": 2815.0,
+        "rescued": 237.0,
+        "spoiled": 87.0,
+        "net": 150.0
+      },
+      "sham": {
+        "correct": 1916.25,
+        "rescued": 189.25,
+        "spoiled": 938.0,
+        "net": -748.75
+      },
+      "all": {
+        "correct": 2850.0,
+        "rescued": 287.0,
+        "spoiled": 102.0,
+        "net": 185.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 435,
+        "targeted": {
+          "correct": 554.0,
+          "rescued": 188.0,
+          "spoiled": 69.0,
+          "net": 119.0
+        },
+        "random": {
+          "correct": 535.0,
+          "rescued": 167.5,
+          "spoiled": 67.5,
+          "net": 100.0
+        },
+        "strong": {
+          "correct": 534.0,
+          "rescued": 177.0,
+          "spoiled": 78.0,
+          "net": 99.0
+        },
+        "fixed": {
+          "correct": 540.0,
+          "rescued": 174.0,
+          "spoiled": 69.0,
+          "net": 105.0
+        },
+        "sham": {
+          "correct": 341.0,
+          "rescued": 130.25,
+          "spoiled": 224.25,
+          "net": -94.0
+        },
+        "all": {
+          "correct": 556.0,
+          "rescued": 198.0,
+          "spoiled": 77.0,
+          "net": 121.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 604,
+        "targeted": {
+          "correct": 644.0,
+          "rescued": 59.0,
+          "spoiled": 19.0,
+          "net": 40.0
+        },
+        "random": {
+          "correct": 637.5,
+          "rescued": 49.5,
+          "spoiled": 16.0,
+          "net": 33.5
+        },
+        "strong": {
+          "correct": 634.0,
+          "rescued": 56.0,
+          "spoiled": 26.0,
+          "net": 30.0
+        },
+        "fixed": {
+          "correct": 637.0,
+          "rescued": 51.0,
+          "spoiled": 18.0,
+          "net": 33.0
+        },
+        "sham": {
+          "correct": 386.25,
+          "rescued": 46.75,
+          "spoiled": 264.5,
+          "net": -217.75
+        },
+        "all": {
+          "correct": 653.0,
+          "rescued": 69.0,
+          "spoiled": 20.0,
+          "net": 49.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 786,
+        "targeted": {
+          "correct": 803.0,
+          "rescued": 17.0,
+          "spoiled": 0.0,
+          "net": 17.0
+        },
+        "random": {
+          "correct": 800.0,
+          "rescued": 14.0,
+          "spoiled": 0.0,
+          "net": 14.0
+        },
+        "strong": {
+          "correct": 806.0,
+          "rescued": 20.0,
+          "spoiled": 0.0,
+          "net": 20.0
+        },
+        "fixed": {
+          "correct": 798.0,
+          "rescued": 12.0,
+          "spoiled": 0.0,
+          "net": 12.0
+        },
+        "sham": {
+          "correct": 510.75,
+          "rescued": 12.25,
+          "spoiled": 287.5,
+          "net": -275.25
+        },
+        "all": {
+          "correct": 802.0,
+          "rescued": 20.0,
+          "spoiled": 4.0,
+          "net": 16.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 840,
+        "targeted": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "random": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "strong": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "fixed": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "sham": {
+          "correct": 678.25,
+          "rescued": 0.0,
+          "spoiled": 161.75,
+          "net": -161.75
+        },
+        "all": {
+          "correct": 839.0,
+          "rescued": 0.0,
+          "spoiled": 1.0,
+          "net": -1.0
+        }
+      }
+    ]
+  },
+  {
+    "ms": 40,
+    "held": 1,
+    "overall": {
+      "n": 3360,
+      "before": 2832,
+      "targeted": {
+        "correct": 2904.0,
+        "rescued": 224.0,
+        "spoiled": 152.0,
+        "net": 72.0
+      },
+      "random": {
+        "correct": 2923.5,
+        "rescued": 205.0,
+        "spoiled": 113.5,
+        "net": 91.5
+      },
+      "strong": {
+        "correct": 2917.0,
+        "rescued": 213.0,
+        "spoiled": 128.0,
+        "net": 85.0
+      },
+      "fixed": {
+        "correct": 2955.0,
+        "rescued": 232.0,
+        "spoiled": 109.0,
+        "net": 123.0
+      },
+      "sham": {
+        "correct": 1906.5,
+        "rescued": 138.0,
+        "spoiled": 1063.5,
+        "net": -925.5
+      },
+      "all": {
+        "correct": 3018.0,
+        "rescued": 296.0,
+        "spoiled": 110.0,
+        "net": 186.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 480,
+        "targeted": {
+          "correct": 539.0,
+          "rescued": 168.0,
+          "spoiled": 109.0,
+          "net": 59.0
+        },
+        "random": {
+          "correct": 546.5,
+          "rescued": 153.0,
+          "spoiled": 86.5,
+          "net": 66.5
+        },
+        "strong": {
+          "correct": 540.0,
+          "rescued": 155.0,
+          "spoiled": 95.0,
+          "net": 60.0
+        },
+        "fixed": {
+          "correct": 555.0,
+          "rescued": 163.0,
+          "spoiled": 88.0,
+          "net": 75.0
+        },
+        "sham": {
+          "correct": 316.75,
+          "rescued": 106.5,
+          "spoiled": 269.75,
+          "net": -163.25
+        },
+        "all": {
+          "correct": 614.0,
+          "rescued": 210.0,
+          "spoiled": 76.0,
+          "net": 134.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 700,
+        "targeted": {
+          "correct": 705.0,
+          "rescued": 44.0,
+          "spoiled": 39.0,
+          "net": 5.0
+        },
+        "random": {
+          "correct": 714.0,
+          "rescued": 38.0,
+          "spoiled": 24.0,
+          "net": 14.0
+        },
+        "strong": {
+          "correct": 716.0,
+          "rescued": 43.0,
+          "spoiled": 27.0,
+          "net": 16.0
+        },
+        "fixed": {
+          "correct": 728.0,
+          "rescued": 49.0,
+          "spoiled": 21.0,
+          "net": 28.0
+        },
+        "sham": {
+          "correct": 416.0,
+          "rescued": 28.5,
+          "spoiled": 312.5,
+          "net": -284.0
+        },
+        "all": {
+          "correct": 728.0,
+          "rescued": 61.0,
+          "spoiled": 33.0,
+          "net": 28.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 827,
+        "targeted": {
+          "correct": 829.0,
+          "rescued": 5.0,
+          "spoiled": 3.0,
+          "net": 2.0
+        },
+        "random": {
+          "correct": 831.0,
+          "rescued": 5.5,
+          "spoiled": 1.5,
+          "net": 4.0
+        },
+        "strong": {
+          "correct": 831.0,
+          "rescued": 7.0,
+          "spoiled": 3.0,
+          "net": 4.0
+        },
+        "fixed": {
+          "correct": 834.0,
+          "rescued": 7.0,
+          "spoiled": 0.0,
+          "net": 7.0
+        },
+        "sham": {
+          "correct": 554.0,
+          "rescued": 1.25,
+          "spoiled": 274.25,
+          "net": -273.0
+        },
+        "all": {
+          "correct": 836.0,
+          "rescued": 10.0,
+          "spoiled": 1.0,
+          "net": 9.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 825,
+        "targeted": {
+          "correct": 831.0,
+          "rescued": 7.0,
+          "spoiled": 1.0,
+          "net": 6.0
+        },
+        "random": {
+          "correct": 832.0,
+          "rescued": 8.5,
+          "spoiled": 1.5,
+          "net": 7.0
+        },
+        "strong": {
+          "correct": 830.0,
+          "rescued": 8.0,
+          "spoiled": 3.0,
+          "net": 5.0
+        },
+        "fixed": {
+          "correct": 838.0,
+          "rescued": 13.0,
+          "spoiled": 0.0,
+          "net": 13.0
+        },
+        "sham": {
+          "correct": 619.75,
+          "rescued": 1.75,
+          "spoiled": 207.0,
+          "net": -205.25
+        },
+        "all": {
+          "correct": 840.0,
+          "rescued": 15.0,
+          "spoiled": 0.0,
+          "net": 15.0
+        }
+      }
+    ]
+  },
+  {
+    "ms": 40,
+    "held": 2,
+    "overall": {
+      "n": 3360,
+      "before": 2933,
+      "targeted": {
+        "correct": 3119.0,
+        "rescued": 235.0,
+        "spoiled": 49.0,
+        "net": 186.0
+      },
+      "random": {
+        "correct": 3096.0,
+        "rescued": 217.0,
+        "spoiled": 54.0,
+        "net": 163.0
+      },
+      "strong": {
+        "correct": 3098.0,
+        "rescued": 227.0,
+        "spoiled": 62.0,
+        "net": 165.0
+      },
+      "fixed": {
+        "correct": 3130.0,
+        "rescued": 229.0,
+        "spoiled": 32.0,
+        "net": 197.0
+      },
+      "sham": {
+        "correct": 1992.0,
+        "rescued": 123.25,
+        "spoiled": 1064.25,
+        "net": -941.0
+      },
+      "all": {
+        "correct": 3180.0,
+        "rescued": 284.0,
+        "spoiled": 37.0,
+        "net": 247.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 557,
+        "targeted": {
+          "correct": 684.0,
+          "rescued": 172.0,
+          "spoiled": 45.0,
+          "net": 127.0
+        },
+        "random": {
+          "correct": 673.5,
+          "rescued": 162.5,
+          "spoiled": 46.0,
+          "net": 116.5
+        },
+        "strong": {
+          "correct": 675.0,
+          "rescued": 168.0,
+          "spoiled": 50.0,
+          "net": 118.0
+        },
+        "fixed": {
+          "correct": 694.0,
+          "rescued": 168.0,
+          "spoiled": 31.0,
+          "net": 137.0
+        },
+        "sham": {
+          "correct": 346.5,
+          "rescued": 89.0,
+          "spoiled": 299.5,
+          "net": -210.5
+        },
+        "all": {
+          "correct": 734.0,
+          "rescued": 210.0,
+          "spoiled": 33.0,
+          "net": 177.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 764,
+        "targeted": {
+          "correct": 802.0,
+          "rescued": 42.0,
+          "spoiled": 4.0,
+          "net": 38.0
+        },
+        "random": {
+          "correct": 793.5,
+          "rescued": 36.0,
+          "spoiled": 6.5,
+          "net": 29.5
+        },
+        "strong": {
+          "correct": 793.0,
+          "rescued": 38.0,
+          "spoiled": 9.0,
+          "net": 29.0
+        },
+        "fixed": {
+          "correct": 804.0,
+          "rescued": 41.0,
+          "spoiled": 1.0,
+          "net": 40.0
+        },
+        "sham": {
+          "correct": 454.5,
+          "rescued": 19.5,
+          "spoiled": 329.0,
+          "net": -309.5
+        },
+        "all": {
+          "correct": 812.0,
+          "rescued": 52.0,
+          "spoiled": 4.0,
+          "net": 48.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 782,
+        "targeted": {
+          "correct": 794.0,
+          "rescued": 12.0,
+          "spoiled": 0.0,
+          "net": 12.0
+        },
+        "random": {
+          "correct": 793.5,
+          "rescued": 11.5,
+          "spoiled": 0.0,
+          "net": 11.5
+        },
+        "strong": {
+          "correct": 794.0,
+          "rescued": 12.0,
+          "spoiled": 0.0,
+          "net": 12.0
+        },
+        "fixed": {
+          "correct": 793.0,
+          "rescued": 11.0,
+          "spoiled": 0.0,
+          "net": 11.0
+        },
+        "sham": {
+          "correct": 530.25,
+          "rescued": 12.5,
+          "spoiled": 264.25,
+          "net": -251.75
+        },
+        "all": {
+          "correct": 794.0,
+          "rescued": 12.0,
+          "spoiled": 0.0,
+          "net": 12.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 830,
+        "targeted": {
+          "correct": 839.0,
+          "rescued": 9.0,
+          "spoiled": 0.0,
+          "net": 9.0
+        },
+        "random": {
+          "correct": 835.5,
+          "rescued": 7.0,
+          "spoiled": 1.5,
+          "net": 5.5
+        },
+        "strong": {
+          "correct": 836.0,
+          "rescued": 9.0,
+          "spoiled": 3.0,
+          "net": 6.0
+        },
+        "fixed": {
+          "correct": 839.0,
+          "rescued": 9.0,
+          "spoiled": 0.0,
+          "net": 9.0
+        },
+        "sham": {
+          "correct": 660.75,
+          "rescued": 2.25,
+          "spoiled": 171.5,
+          "net": -169.25
+        },
+        "all": {
+          "correct": 840.0,
+          "rescued": 10.0,
+          "spoiled": 0.0,
+          "net": 10.0
+        }
+      }
+    ]
+  },
+  {
+    "ms": 80,
+    "held": 0,
+    "overall": {
+      "n": 3360,
+      "before": 2761,
+      "targeted": {
+        "correct": 3096.0,
+        "rescued": 398.0,
+        "spoiled": 63.0,
+        "net": 335.0
+      },
+      "random": {
+        "correct": 3037.5,
+        "rescued": 346.5,
+        "spoiled": 70.0,
+        "net": 276.5
+      },
+      "strong": {
+        "correct": 3039.0,
+        "rescued": 349.0,
+        "spoiled": 71.0,
+        "net": 278.0
+      },
+      "fixed": {
+        "correct": 3037.0,
+        "rescued": 355.0,
+        "spoiled": 79.0,
+        "net": 276.0
+      },
+      "sham": {
+        "correct": 2041.0,
+        "rescued": 202.5,
+        "spoiled": 922.5,
+        "net": -720.0
+      },
+      "all": {
+        "correct": 3066.0,
+        "rescued": 394.0,
+        "spoiled": 89.0,
+        "net": 305.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 533,
+        "targeted": {
+          "correct": 733.0,
+          "rescued": 251.0,
+          "spoiled": 51.0,
+          "net": 200.0
+        },
+        "random": {
+          "correct": 705.0,
+          "rescued": 228.0,
+          "spoiled": 56.0,
+          "net": 172.0
+        },
+        "strong": {
+          "correct": 701.0,
+          "rescued": 226.0,
+          "spoiled": 58.0,
+          "net": 168.0
+        },
+        "fixed": {
+          "correct": 697.0,
+          "rescued": 227.0,
+          "spoiled": 63.0,
+          "net": 164.0
+        },
+        "sham": {
+          "correct": 391.5,
+          "rescued": 118.25,
+          "spoiled": 259.75,
+          "net": -141.5
+        },
+        "all": {
+          "correct": 747.0,
+          "rescued": 263.0,
+          "spoiled": 49.0,
+          "net": 214.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 635,
+        "targeted": {
+          "correct": 761.0,
+          "rescued": 138.0,
+          "spoiled": 12.0,
+          "net": 126.0
+        },
+        "random": {
+          "correct": 731.0,
+          "rescued": 109.0,
+          "spoiled": 13.0,
+          "net": 96.0
+        },
+        "strong": {
+          "correct": 737.0,
+          "rescued": 113.0,
+          "spoiled": 11.0,
+          "net": 102.0
+        },
+        "fixed": {
+          "correct": 737.0,
+          "rescued": 118.0,
+          "spoiled": 16.0,
+          "net": 102.0
+        },
+        "sham": {
+          "correct": 446.5,
+          "rescued": 68.75,
+          "spoiled": 257.25,
+          "net": -188.5
+        },
+        "all": {
+          "correct": 722.0,
+          "rescued": 121.0,
+          "spoiled": 34.0,
+          "net": 87.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 753,
+        "targeted": {
+          "correct": 762.0,
+          "rescued": 9.0,
+          "spoiled": 0.0,
+          "net": 9.0
+        },
+        "random": {
+          "correct": 761.5,
+          "rescued": 9.5,
+          "spoiled": 1.0,
+          "net": 8.5
+        },
+        "strong": {
+          "correct": 761.0,
+          "rescued": 10.0,
+          "spoiled": 2.0,
+          "net": 8.0
+        },
+        "fixed": {
+          "correct": 763.0,
+          "rescued": 10.0,
+          "spoiled": 0.0,
+          "net": 10.0
+        },
+        "sham": {
+          "correct": 511.5,
+          "rescued": 15.5,
+          "spoiled": 257.0,
+          "net": -241.5
+        },
+        "all": {
+          "correct": 759.0,
+          "rescued": 10.0,
+          "spoiled": 4.0,
+          "net": 6.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 840,
+        "targeted": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "random": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "strong": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "fixed": {
+          "correct": 840.0,
+          "rescued": 0.0,
+          "spoiled": 0.0,
+          "net": 0.0
+        },
+        "sham": {
+          "correct": 691.5,
+          "rescued": 0.0,
+          "spoiled": 148.5,
+          "net": -148.5
+        },
+        "all": {
+          "correct": 838.0,
+          "rescued": 0.0,
+          "spoiled": 2.0,
+          "net": -2.0
+        }
+      }
+    ]
+  },
+  {
+    "ms": 80,
+    "held": 1,
+    "overall": {
+      "n": 3360,
+      "before": 2889,
+      "targeted": {
+        "correct": 3149.0,
+        "rescued": 315.0,
+        "spoiled": 55.0,
+        "net": 260.0
+      },
+      "random": {
+        "correct": 3117.0,
+        "rescued": 279.0,
+        "spoiled": 51.0,
+        "net": 228.0
+      },
+      "strong": {
+        "correct": 3112.0,
+        "rescued": 274.0,
+        "spoiled": 51.0,
+        "net": 223.0
+      },
+      "fixed": {
+        "correct": 3131.0,
+        "rescued": 288.0,
+        "spoiled": 46.0,
+        "net": 242.0
+      },
+      "sham": {
+        "correct": 2014.0,
+        "rescued": 155.5,
+        "spoiled": 1030.5,
+        "net": -875.0
+      },
+      "all": {
+        "correct": 3192.0,
+        "rescued": 344.0,
+        "spoiled": 41.0,
+        "net": 303.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 520,
+        "targeted": {
+          "correct": 698.0,
+          "rescued": 223.0,
+          "spoiled": 45.0,
+          "net": 178.0
+        },
+        "random": {
+          "correct": 686.0,
+          "rescued": 203.5,
+          "spoiled": 37.5,
+          "net": 166.0
+        },
+        "strong": {
+          "correct": 685.0,
+          "rescued": 196.0,
+          "spoiled": 31.0,
+          "net": 165.0
+        },
+        "fixed": {
+          "correct": 689.0,
+          "rescued": 208.0,
+          "spoiled": 39.0,
+          "net": 169.0
+        },
+        "sham": {
+          "correct": 360.0,
+          "rescued": 113.5,
+          "spoiled": 273.5,
+          "net": -160.0
+        },
+        "all": {
+          "correct": 740.0,
+          "rescued": 246.0,
+          "spoiled": 26.0,
+          "net": 220.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 718,
+        "targeted": {
+          "correct": 785.0,
+          "rescued": 76.0,
+          "spoiled": 9.0,
+          "net": 67.0
+        },
+        "random": {
+          "correct": 768.5,
+          "rescued": 62.5,
+          "spoiled": 12.0,
+          "net": 50.5
+        },
+        "strong": {
+          "correct": 765.0,
+          "rescued": 64.0,
+          "spoiled": 17.0,
+          "net": 47.0
+        },
+        "fixed": {
+          "correct": 775.0,
+          "rescued": 64.0,
+          "spoiled": 7.0,
+          "net": 57.0
+        },
+        "sham": {
+          "correct": 461.25,
+          "rescued": 34.25,
+          "spoiled": 291.0,
+          "net": -256.75
+        },
+        "all": {
+          "correct": 785.0,
+          "rescued": 82.0,
+          "spoiled": 15.0,
+          "net": 67.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 814,
+        "targeted": {
+          "correct": 826.0,
+          "rescued": 13.0,
+          "spoiled": 1.0,
+          "net": 12.0
+        },
+        "random": {
+          "correct": 824.0,
+          "rescued": 11.5,
+          "spoiled": 1.5,
+          "net": 10.0
+        },
+        "strong": {
+          "correct": 824.0,
+          "rescued": 13.0,
+          "spoiled": 3.0,
+          "net": 10.0
+        },
+        "fixed": {
+          "correct": 827.0,
+          "rescued": 13.0,
+          "spoiled": 0.0,
+          "net": 13.0
+        },
+        "sham": {
+          "correct": 549.5,
+          "rescued": 7.0,
+          "spoiled": 271.5,
+          "net": -264.5
+        },
+        "all": {
+          "correct": 827.0,
+          "rescued": 13.0,
+          "spoiled": 0.0,
+          "net": 13.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 837,
+        "targeted": {
+          "correct": 840.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        },
+        "random": {
+          "correct": 838.5,
+          "rescued": 1.5,
+          "spoiled": 0.0,
+          "net": 1.5
+        },
+        "strong": {
+          "correct": 838.0,
+          "rescued": 1.0,
+          "spoiled": 0.0,
+          "net": 1.0
+        },
+        "fixed": {
+          "correct": 840.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        },
+        "sham": {
+          "correct": 643.25,
+          "rescued": 0.75,
+          "spoiled": 194.5,
+          "net": -193.75
+        },
+        "all": {
+          "correct": 840.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        }
+      }
+    ]
+  },
+  {
+    "ms": 80,
+    "held": 2,
+    "overall": {
+      "n": 3360,
+      "before": 2745,
+      "targeted": {
+        "correct": 3077.0,
+        "rescued": 394.0,
+        "spoiled": 62.0,
+        "net": 332.0
+      },
+      "random": {
+        "correct": 3025.5,
+        "rescued": 348.0,
+        "spoiled": 67.5,
+        "net": 280.5
+      },
+      "strong": {
+        "correct": 3051.0,
+        "rescued": 381.0,
+        "spoiled": 75.0,
+        "net": 306.0
+      },
+      "fixed": {
+        "correct": 3065.0,
+        "rescued": 380.0,
+        "spoiled": 60.0,
+        "net": 320.0
+      },
+      "sham": {
+        "correct": 2029.0,
+        "rescued": 196.5,
+        "spoiled": 912.5,
+        "net": -716.0
+      },
+      "all": {
+        "correct": 3114.0,
+        "rescued": 437.0,
+        "spoiled": 68.0,
+        "net": 369.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 507,
+        "targeted": {
+          "correct": 690.0,
+          "rescued": 233.0,
+          "spoiled": 50.0,
+          "net": 183.0
+        },
+        "random": {
+          "correct": 667.5,
+          "rescued": 215.0,
+          "spoiled": 54.5,
+          "net": 160.5
+        },
+        "strong": {
+          "correct": 686.0,
+          "rescued": 235.0,
+          "spoiled": 56.0,
+          "net": 179.0
+        },
+        "fixed": {
+          "correct": 685.0,
+          "rescued": 229.0,
+          "spoiled": 51.0,
+          "net": 178.0
+        },
+        "sham": {
+          "correct": 378.25,
+          "rescued": 117.0,
+          "spoiled": 245.75,
+          "net": -128.75
+        },
+        "all": {
+          "correct": 725.0,
+          "rescued": 268.0,
+          "spoiled": 50.0,
+          "net": 218.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 665,
+        "targeted": {
+          "correct": 768.0,
+          "rescued": 112.0,
+          "spoiled": 9.0,
+          "net": 103.0
+        },
+        "random": {
+          "correct": 748.0,
+          "rescued": 91.5,
+          "spoiled": 8.5,
+          "net": 83.0
+        },
+        "strong": {
+          "correct": 759.0,
+          "rescued": 104.0,
+          "spoiled": 10.0,
+          "net": 94.0
+        },
+        "fixed": {
+          "correct": 754.0,
+          "rescued": 96.0,
+          "spoiled": 7.0,
+          "net": 89.0
+        },
+        "sham": {
+          "correct": 460.5,
+          "rescued": 55.0,
+          "spoiled": 259.5,
+          "net": -204.5
+        },
+        "all": {
+          "correct": 771.0,
+          "rescued": 119.0,
+          "spoiled": 13.0,
+          "net": 106.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 757,
+        "targeted": {
+          "correct": 798.0,
+          "rescued": 44.0,
+          "spoiled": 3.0,
+          "net": 41.0
+        },
+        "random": {
+          "correct": 789.5,
+          "rescued": 35.5,
+          "spoiled": 3.0,
+          "net": 32.5
+        },
+        "strong": {
+          "correct": 786.0,
+          "rescued": 35.0,
+          "spoiled": 6.0,
+          "net": 29.0
+        },
+        "fixed": {
+          "correct": 799.0,
+          "rescued": 44.0,
+          "spoiled": 2.0,
+          "net": 42.0
+        },
+        "sham": {
+          "correct": 527.25,
+          "rescued": 21.25,
+          "spoiled": 251.0,
+          "net": -229.75
+        },
+        "all": {
+          "correct": 794.0,
+          "rescued": 40.0,
+          "spoiled": 3.0,
+          "net": 37.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 816,
+        "targeted": {
+          "correct": 821.0,
+          "rescued": 5.0,
+          "spoiled": 0.0,
+          "net": 5.0
+        },
+        "random": {
+          "correct": 820.5,
+          "rescued": 6.0,
+          "spoiled": 1.5,
+          "net": 4.5
+        },
+        "strong": {
+          "correct": 820.0,
+          "rescued": 7.0,
+          "spoiled": 3.0,
+          "net": 4.0
+        },
+        "fixed": {
+          "correct": 827.0,
+          "rescued": 11.0,
+          "spoiled": 0.0,
+          "net": 11.0
+        },
+        "sham": {
+          "correct": 663.0,
+          "rescued": 3.25,
+          "spoiled": 156.25,
+          "net": -153.0
+        },
+        "all": {
+          "correct": 824.0,
+          "rescued": 10.0,
+          "spoiled": 2.0,
+          "net": 8.0
+        }
+      }
+    ]
+  },
+  {
+    "ms": 160,
+    "held": 0,
+    "overall": {
+      "n": 3360,
+      "before": 2107,
+      "targeted": {
+        "correct": 2298.0,
+        "rescued": 447.0,
+        "spoiled": 256.0,
+        "net": 191.0
+      },
+      "random": {
+        "correct": 2265.0,
+        "rescued": 366.5,
+        "spoiled": 208.5,
+        "net": 158.0
+      },
+      "strong": {
+        "correct": 2221.0,
+        "rescued": 434.0,
+        "spoiled": 320.0,
+        "net": 114.0
+      },
+      "fixed": {
+        "correct": 2217.0,
+        "rescued": 396.0,
+        "spoiled": 286.0,
+        "net": 110.0
+      },
+      "sham": {
+        "correct": 1659.25,
+        "rescued": 306.5,
+        "spoiled": 754.25,
+        "net": -447.75
+      },
+      "all": {
+        "correct": 2382.0,
+        "rescued": 554.0,
+        "spoiled": 279.0,
+        "net": 275.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 394,
+        "targeted": {
+          "correct": 557.0,
+          "rescued": 232.0,
+          "spoiled": 69.0,
+          "net": 163.0
+        },
+        "random": {
+          "correct": 507.0,
+          "rescued": 190.5,
+          "spoiled": 77.5,
+          "net": 113.0
+        },
+        "strong": {
+          "correct": 516.0,
+          "rescued": 213.0,
+          "spoiled": 91.0,
+          "net": 122.0
+        },
+        "fixed": {
+          "correct": 499.0,
+          "rescued": 203.0,
+          "spoiled": 98.0,
+          "net": 105.0
+        },
+        "sham": {
+          "correct": 352.75,
+          "rescued": 147.0,
+          "spoiled": 188.25,
+          "net": -41.25
+        },
+        "all": {
+          "correct": 579.0,
+          "rescued": 260.0,
+          "spoiled": 75.0,
+          "net": 185.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 449,
+        "targeted": {
+          "correct": 544.0,
+          "rescued": 138.0,
+          "spoiled": 43.0,
+          "net": 95.0
+        },
+        "random": {
+          "correct": 523.5,
+          "rescued": 112.0,
+          "spoiled": 37.5,
+          "net": 74.5
+        },
+        "strong": {
+          "correct": 536.0,
+          "rescued": 141.0,
+          "spoiled": 54.0,
+          "net": 87.0
+        },
+        "fixed": {
+          "correct": 517.0,
+          "rescued": 121.0,
+          "spoiled": 53.0,
+          "net": 68.0
+        },
+        "sham": {
+          "correct": 358.5,
+          "rescued": 101.75,
+          "spoiled": 192.25,
+          "net": -90.5
+        },
+        "all": {
+          "correct": 576.0,
+          "rescued": 177.0,
+          "spoiled": 50.0,
+          "net": 127.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 568,
+        "targeted": {
+          "correct": 588.0,
+          "rescued": 64.0,
+          "spoiled": 44.0,
+          "net": 20.0
+        },
+        "random": {
+          "correct": 582.0,
+          "rescued": 48.5,
+          "spoiled": 34.5,
+          "net": 14.0
+        },
+        "strong": {
+          "correct": 564.0,
+          "rescued": 60.0,
+          "spoiled": 64.0,
+          "net": -4.0
+        },
+        "fixed": {
+          "correct": 580.0,
+          "rescued": 54.0,
+          "spoiled": 42.0,
+          "net": 12.0
+        },
+        "sham": {
+          "correct": 420.25,
+          "rescued": 47.5,
+          "spoiled": 195.25,
+          "net": -147.75
+        },
+        "all": {
+          "correct": 601.0,
+          "rescued": 88.0,
+          "spoiled": 55.0,
+          "net": 33.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 696,
+        "targeted": {
+          "correct": 609.0,
+          "rescued": 13.0,
+          "spoiled": 100.0,
+          "net": -87.0
+        },
+        "random": {
+          "correct": 652.5,
+          "rescued": 15.5,
+          "spoiled": 59.0,
+          "net": -43.5
+        },
+        "strong": {
+          "correct": 605.0,
+          "rescued": 20.0,
+          "spoiled": 111.0,
+          "net": -91.0
+        },
+        "fixed": {
+          "correct": 621.0,
+          "rescued": 18.0,
+          "spoiled": 93.0,
+          "net": -75.0
+        },
+        "sham": {
+          "correct": 527.75,
+          "rescued": 10.25,
+          "spoiled": 178.5,
+          "net": -168.25
+        },
+        "all": {
+          "correct": 626.0,
+          "rescued": 29.0,
+          "spoiled": 99.0,
+          "net": -70.0
+        }
+      }
+    ]
+  },
+  {
+    "ms": 160,
+    "held": 1,
+    "overall": {
+      "n": 3360,
+      "before": 2524,
+      "targeted": {
+        "correct": 2775.0,
+        "rescued": 404.0,
+        "spoiled": 153.0,
+        "net": 251.0
+      },
+      "random": {
+        "correct": 2758.5,
+        "rescued": 366.0,
+        "spoiled": 131.5,
+        "net": 234.5
+      },
+      "strong": {
+        "correct": 2732.0,
+        "rescued": 352.0,
+        "spoiled": 144.0,
+        "net": 208.0
+      },
+      "fixed": {
+        "correct": 2787.0,
+        "rescued": 384.0,
+        "spoiled": 121.0,
+        "net": 263.0
+      },
+      "sham": {
+        "correct": 1919.5,
+        "rescued": 245.0,
+        "spoiled": 849.5,
+        "net": -604.5
+      },
+      "all": {
+        "correct": 2820.0,
+        "rescued": 469.0,
+        "spoiled": 173.0,
+        "net": 296.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 466,
+        "targeted": {
+          "correct": 621.0,
+          "rescued": 247.0,
+          "spoiled": 92.0,
+          "net": 155.0
+        },
+        "random": {
+          "correct": 608.0,
+          "rescued": 222.0,
+          "spoiled": 80.0,
+          "net": 142.0
+        },
+        "strong": {
+          "correct": 589.0,
+          "rescued": 211.0,
+          "spoiled": 88.0,
+          "net": 123.0
+        },
+        "fixed": {
+          "correct": 629.0,
+          "rescued": 236.0,
+          "spoiled": 73.0,
+          "net": 163.0
+        },
+        "sham": {
+          "correct": 378.75,
+          "rescued": 138.75,
+          "spoiled": 226.0,
+          "net": -87.25
+        },
+        "all": {
+          "correct": 635.0,
+          "rescued": 259.0,
+          "spoiled": 90.0,
+          "net": 169.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 523,
+        "targeted": {
+          "correct": 612.0,
+          "rescued": 129.0,
+          "spoiled": 40.0,
+          "net": 89.0
+        },
+        "random": {
+          "correct": 606.0,
+          "rescued": 121.0,
+          "spoiled": 38.0,
+          "net": 83.0
+        },
+        "strong": {
+          "correct": 614.0,
+          "rescued": 125.0,
+          "spoiled": 34.0,
+          "net": 91.0
+        },
+        "fixed": {
+          "correct": 610.0,
+          "rescued": 124.0,
+          "spoiled": 37.0,
+          "net": 87.0
+        },
+        "sham": {
+          "correct": 389.0,
+          "rescued": 84.75,
+          "spoiled": 218.75,
+          "net": -134.0
+        },
+        "all": {
+          "correct": 624.0,
+          "rescued": 157.0,
+          "spoiled": 56.0,
+          "net": 101.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 705,
+        "targeted": {
+          "correct": 710.0,
+          "rescued": 26.0,
+          "spoiled": 21.0,
+          "net": 5.0
+        },
+        "random": {
+          "correct": 713.0,
+          "rescued": 21.5,
+          "spoiled": 13.5,
+          "net": 8.0
+        },
+        "strong": {
+          "correct": 698.0,
+          "rescued": 15.0,
+          "spoiled": 22.0,
+          "net": -7.0
+        },
+        "fixed": {
+          "correct": 717.0,
+          "rescued": 23.0,
+          "spoiled": 11.0,
+          "net": 12.0
+        },
+        "sham": {
+          "correct": 490.25,
+          "rescued": 19.5,
+          "spoiled": 234.25,
+          "net": -214.75
+        },
+        "all": {
+          "correct": 728.0,
+          "rescued": 50.0,
+          "spoiled": 27.0,
+          "net": 23.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 830,
+        "targeted": {
+          "correct": 832.0,
+          "rescued": 2.0,
+          "spoiled": 0.0,
+          "net": 2.0
+        },
+        "random": {
+          "correct": 831.5,
+          "rescued": 1.5,
+          "spoiled": 0.0,
+          "net": 1.5
+        },
+        "strong": {
+          "correct": 831.0,
+          "rescued": 1.0,
+          "spoiled": 0.0,
+          "net": 1.0
+        },
+        "fixed": {
+          "correct": 831.0,
+          "rescued": 1.0,
+          "spoiled": 0.0,
+          "net": 1.0
+        },
+        "sham": {
+          "correct": 661.5,
+          "rescued": 2.0,
+          "spoiled": 170.5,
+          "net": -168.5
+        },
+        "all": {
+          "correct": 833.0,
+          "rescued": 3.0,
+          "spoiled": 0.0,
+          "net": 3.0
+        }
+      }
+    ]
+  },
+  {
+    "ms": 160,
+    "held": 2,
+    "overall": {
+      "n": 3360,
+      "before": 2097,
+      "targeted": {
+        "correct": 2314.0,
+        "rescued": 480.0,
+        "spoiled": 263.0,
+        "net": 217.0
+      },
+      "random": {
+        "correct": 2287.5,
+        "rescued": 384.5,
+        "spoiled": 194.0,
+        "net": 190.5
+      },
+      "strong": {
+        "correct": 2189.0,
+        "rescued": 443.0,
+        "spoiled": 351.0,
+        "net": 92.0
+      },
+      "fixed": {
+        "correct": 2338.0,
+        "rescued": 430.0,
+        "spoiled": 189.0,
+        "net": 241.0
+      },
+      "sham": {
+        "correct": 1614.0,
+        "rescued": 330.5,
+        "spoiled": 813.5,
+        "net": -483.0
+      },
+      "all": {
+        "correct": 2418.0,
+        "rescued": 597.0,
+        "spoiled": 276.0,
+        "net": 321.0
+      }
+    },
+    "quartiles": [
+      {
+        "n": 840,
+        "before": 375,
+        "targeted": {
+          "correct": 565.0,
+          "rescued": 242.0,
+          "spoiled": 52.0,
+          "net": 190.0
+        },
+        "random": {
+          "correct": 514.5,
+          "rescued": 197.5,
+          "spoiled": 58.0,
+          "net": 139.5
+        },
+        "strong": {
+          "correct": 493.0,
+          "rescued": 209.0,
+          "spoiled": 91.0,
+          "net": 118.0
+        },
+        "fixed": {
+          "correct": 547.0,
+          "rescued": 216.0,
+          "spoiled": 44.0,
+          "net": 172.0
+        },
+        "sham": {
+          "correct": 348.25,
+          "rescued": 160.5,
+          "spoiled": 187.25,
+          "net": -26.75
+        },
+        "all": {
+          "correct": 587.0,
+          "rescued": 270.0,
+          "spoiled": 58.0,
+          "net": 212.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 463,
+        "targeted": {
+          "correct": 547.0,
+          "rescued": 142.0,
+          "spoiled": 58.0,
+          "net": 84.0
+        },
+        "random": {
+          "correct": 525.5,
+          "rescued": 108.0,
+          "spoiled": 45.5,
+          "net": 62.5
+        },
+        "strong": {
+          "correct": 515.0,
+          "rescued": 135.0,
+          "spoiled": 83.0,
+          "net": 52.0
+        },
+        "fixed": {
+          "correct": 542.0,
+          "rescued": 122.0,
+          "spoiled": 43.0,
+          "net": 79.0
+        },
+        "sham": {
+          "correct": 358.75,
+          "rescued": 110.5,
+          "spoiled": 214.75,
+          "net": -104.25
+        },
+        "all": {
+          "correct": 574.0,
+          "rescued": 179.0,
+          "spoiled": 68.0,
+          "net": 111.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 591,
+        "targeted": {
+          "correct": 561.0,
+          "rescued": 63.0,
+          "spoiled": 93.0,
+          "net": -30.0
+        },
+        "random": {
+          "correct": 590.0,
+          "rescued": 53.0,
+          "spoiled": 54.0,
+          "net": -1.0
+        },
+        "strong": {
+          "correct": 553.0,
+          "rescued": 67.0,
+          "spoiled": 105.0,
+          "net": -38.0
+        },
+        "fixed": {
+          "correct": 589.0,
+          "rescued": 60.0,
+          "spoiled": 62.0,
+          "net": -2.0
+        },
+        "sham": {
+          "correct": 390.5,
+          "rescued": 43.25,
+          "spoiled": 243.75,
+          "net": -200.5
+        },
+        "all": {
+          "correct": 602.0,
+          "rescued": 99.0,
+          "spoiled": 88.0,
+          "net": 11.0
+        }
+      },
+      {
+        "n": 840,
+        "before": 668,
+        "targeted": {
+          "correct": 641.0,
+          "rescued": 33.0,
+          "spoiled": 60.0,
+          "net": -27.0
+        },
+        "random": {
+          "correct": 657.5,
+          "rescued": 26.0,
+          "spoiled": 36.5,
+          "net": -10.5
+        },
+        "strong": {
+          "correct": 628.0,
+          "rescued": 32.0,
+          "spoiled": 72.0,
+          "net": -40.0
+        },
+        "fixed": {
+          "correct": 660.0,
+          "rescued": 32.0,
+          "spoiled": 40.0,
+          "net": -8.0
+        },
+        "sham": {
+          "correct": 516.5,
+          "rescued": 16.25,
+          "spoiled": 167.75,
+          "net": -151.5
+        },
+        "all": {
+          "correct": 655.0,
+          "rescued": 49.0,
+          "spoiled": 62.0,
+          "net": -13.0
+        }
+      }
+    ]
+  }
+]
