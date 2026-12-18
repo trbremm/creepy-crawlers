@@ -178,5 +178,14 @@
     "test": "test_transfer_warning",
     "control": "test_transfer_control",
     "limit": "Cannot detect negation or establish that a method applies"
+  },
+  {
+    "goal": "Recover early historian milestones during homeostasis review",
+    "tried": "Inspect topic flags for handoff cards",
+    "scaffold": "Read daily logs and compare coverage controls manually",
+    "replacement": "Join reviewed comparisons to checked archival and current Git blobs",
+    "test": "test_historian_review",
+    "control": "test_historian_control",
+    "limit": "Editorial links only. Title matches cannot establish support."
   }
 ]

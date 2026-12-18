@@ -77,3 +77,28 @@ and `python -B -S -m pandora growth check`. A fixed-time test cuts the
 storage contact without changing free space. Another preserves the prior
 checkpoint under a forced verification failure. Changing the body can make
 an old cut redundant. Recheck the actual contact before interpreting it.
+
+## Historian during handoff review
+
+Run `python -B -S -m pandora homeostasis review` from the checkout root.
+It reads the last fetched origin/main locally. Add `--at HEAD` for this
+branch. This calls the same handoffs function as the tick without running
+maintenance. Updated installations store the result under
+`results.handoffs.historian` in status.json. Existing pinned installations
+stay unchanged. Set `PANDORA_HISTORIAN=0` in the reviewing process to skip
+the addition. No new task, cadence, promotion or decision power.
+
+Read reviewed links by looking up earlier and later in sources and
+milestones. Dates refer to the log entries. Revision is an archive snapshot,
+not a claim about first authorship. Compare both tree entries to the pinned
+Git blob. A changed, absent or unavailable pin withholds its comparisons.
+A shallow clone may also lack cards required by the underlying handoff job.
+No inferred rename or merge history.
+
+The first collection covers Life and HighLife. Each review scans committed
+log names for new entries beginning with highlife, lwss or glider after
+the time. Up to twenty newest candidates appear separately. A title never
+supplies a verdict. To expand the collection, check the original public
+research and its strongest control, add a path, archive blob and anchor to
+`pandora/historian.py`, record the claim and counterexample, and extend
+the [paired replay](../log/2026-12-18/2105-historian-review.md). Keep private or blind material out.

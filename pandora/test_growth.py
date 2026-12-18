@@ -29,6 +29,19 @@ class Practice(unittest.TestCase):
         self.enterContext(patch.object(os, "environ", os.environ.copy()))
         self.enterContext(patch.dict(os.environ, PANDORA_NEEDS_DB=str(self.path), PANDORA_GROWTH="1"))
 
+    def test_historian_review(self):
+        from . import historian
+        pins = {path: blob for path, blob, _ in historian.SOURCES.values()}
+        report = historian.compare("fixture", pins, pins)
+        self.assertIn(("soup", "raw"), [(x["earlier"], x["later"]) for x in report["reviewed"]])
+
+    def test_historian_control(self):
+        from . import historian
+        pins = {path: blob for path, blob, _ in historian.SOURCES.values()}
+        report = historian.compare("fixture", dict(pins, **{historian.SOURCES["soup"][0]: "edited"}), pins)
+        self.assertIn("soup", report["gaps"])
+        self.assertNotIn("raw", [x["later"] for x in report["reviewed"]])
+
     def pressure(self, free, cut=None):
         from datetime import datetime
         from librarian.homeostasis import regulate, GIB

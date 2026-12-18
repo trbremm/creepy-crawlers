@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import io
 import json
 from pathlib import Path
+import os
 import posixpath
 import re
 import subprocess
@@ -16,7 +17,8 @@ from oppenheimer.flags import summarize
 
 def git(repo, *args, data=None):
     cmd = ["git", "--no-optional-locks", "-c", "core.fsmonitor=false", *args]
-    return subprocess.run(cmd, input=data, capture_output=True, check=True, timeout=100, cwd=repo).stdout
+    return subprocess.run(cmd, input=data, capture_output=True, check=True, timeout=100, cwd=repo,
+                          env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1")).stdout
 
 
 def blobs(repo, revision, paths):
@@ -125,8 +127,10 @@ def handoffs(repo, rev):
         if " blob " not in old:
             raise ValueError("Missing historical evidence")
         groups[c["topic"]].append(dict(outcome=c["outcome"], evidence=old.split()[0], stale=old!=current))
-    return dict(cards=len(cards), topics=len(groups),
+    from pandora.historian import attach
+    report = dict(cards=len(cards), topics=len(groups),
                 review={r["topic"]:r["flags"] for r in summarize(groups) if r["flags"]})
+    return attach(report, repo, rev)
 
 
 class Links(HTMLParser):

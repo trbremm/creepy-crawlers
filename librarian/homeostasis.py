@@ -242,8 +242,15 @@ def tick(repo, home, config, *, now=None, once=False):
 
 def control(argv):
     parser = argparse.ArgumentParser(prog="python -m pandora homeostasis")
-    parser.add_argument("action", choices=["status","pause","resume","pause-dream","resume-dream"])
+    parser.add_argument("action", choices=["review","status","pause","resume","pause-dream","resume-dream"])
+    parser.add_argument("--at", default="refs/remotes/origin/main", help="Review a local commit")
     args = parser.parse_args(argv)
+    if args.action == "review":
+        repo = Path.cwd()
+        rev = health.git(repo, "rev-parse", "--verify", "--end-of-options",
+                         args.at + "^{commit}").decode().strip()
+        print(json.dumps(health.handoffs(repo, rev), indent=2))
+        return 0
     home = folder()
     if args.action=="status":
         report = home/"status.json"
