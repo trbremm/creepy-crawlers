@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>ns = 12, sp = 3</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>head first · tail first · A · B · C · new world</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Joints · Creatures</p>
-<p>A bend starts at the head and travels down the body as the bug walks.</p><p></p>
+<p>A bend starts at the head and travels down the body as the bug walks.</p><p><a href="../tentacle/index.html">Ink tentacle</a> · <a href="../kraken/index.html">The kraken</a> · <a href="../tentacle-skin/index.html">A skin for the tentacle</a> · <a href="../material-local/arms.html">Ink tentacle</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a bend move the tip rather than the whole body?</b> Compare a bend near the base with one near the tip and watch the endpoint.</p><p><a href="../argiope/site-tentacle.html">Ink tentacle</a> · <a href="../argiope/site-kraken.html">The kraken</a> · <a href="../argiope/site-tentacle-skin.html">A skin for the tentacle</a> · <a href="../argiope/site-material-local-arms.html">Ink tentacle</a></p>
 <h2>Repeat the experiment</h2><p>Follow the same bend from the head to the last joint. Start again with ns = 12, sp = 3.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-bend.json">experiments/site/site-bend.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-tentacle&quot;,
+      &quot;site-kraken&quot;,
+      &quot;site-tentacle-skin&quot;,
+      &quot;site-material-local-arms&quot;
+    ]
   },
   &quot;play&quot;: &quot;bend/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-bend.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;bending&quot;,
+      &quot;members&quot;: [
+        &quot;site-tentacle&quot;,
+        &quot;site-kraken&quot;,
+        &quot;site-bend&quot;,
+        &quot;site-tentacle-skin&quot;,
+        &quot;site-material-local-arms&quot;
+      ],
+      &quot;question&quot;: &quot;When does a bend move the tip rather than the whole body?&quot;,
+      &quot;check&quot;: &quot;Compare a bend near the base with one near the tip and watch the endpoint.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-bend.json&quot;: &quot;a7aa003253a5145c4d7d81fa4d8d66ce13d6d9f57785cdba063f5c87fb78d3a6&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

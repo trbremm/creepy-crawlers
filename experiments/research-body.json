@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "research-body",
+  "title": "A body of research",
+  "question": "Can one question connect two islands of experiments?",
+  "phase": "ship",
+  "instrument": "research",
+  "initial": {},
+  "status": "demonstration",
+  "mechanism": "One strand runs through each study. A second layer of strands runs across them, one per comparison. The strands cross without touching until a contact in the middle layer joins them. A pulse spreads one neighbour at a time.",
+  "parts": [
+    "Librarian",
+    "Experiment genome",
+    "Local propagation"
+  ],
+  "try": "Start at the feeler toy. Cut the side push question, then reconnect it.",
+  "observe": "Which studies fall silent when you remove a question?",
+  "prediction": "If the side push is the only bridge, cutting it should isolate the balance studies. A question with another route should behave differently.",
+  "control": "Reconnect the side push and check the count. Then cut a different question. A study with another route can still light up.",
+  "procedure": "Send the pulse from the same study before and after each cut. For an offline check run python -m pandora librarian pulse site-antennae --cut side-pressure.",
+  "limits": "These are proposed comparisons. Reach shows where a question could travel. It cannot establish that two experiments agree or that a transfer works.",
+  "claims": [
+    [
+      "Side push removed",
+      "Nine balance studies lost contact in the first layout",
+      "Starting from the feeler toy on 18 December 2026"
+    ],
+    [
+      "Restored",
+      "All 190 studies reached",
+      "Initial layout including this demonstration"
+    ]
+  ],
+  "sources": [
+    "log/2026-12-18/1307-librarian-research-body.md",
+    "argiope/research-body.json",
+    "mendel/research.py",
+    "librarian/relations.py"
+  ],
+  "related": [
+    "one-description"
+  ],
+  "source_revision": "main"
+}

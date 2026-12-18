@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>post = 5</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Post · Pull · Release</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion</p>
-<p>Pull a point and release it. Watch how the neighbouring shapes respond.</p><p></p>
+<p>Pull a point and release it. Watch how the neighbouring shapes respond.</p><p><a href="../vivarium/index.html">Vivarium</a> · <a href="../water/index.html">Water creatures</a></p>
+<h2>Questions to try across studies</h2><p><b>What does adding a moving body change in the scene?</b> Follow one disturbance with and without a nearby moving neighbour.</p><p><a href="../argiope/site-vivarium.html">Vivarium</a> · <a href="../argiope/site-water.html">Water creatures</a></p>
 <h2>Repeat the experiment</h2><p>Pull a point and release it. Watch how the neighbouring shapes respond. Start again with post = 5.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-vivarium-sketch.json">experiments/site/site-vivarium-sketch.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,25 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-vivarium&quot;,
+      &quot;site-water&quot;
+    ]
   },
   &quot;play&quot;: &quot;vivarium/sketch.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-vivarium-sketch.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;neighbour&quot;,
+      &quot;members&quot;: [
+        &quot;site-vivarium-sketch&quot;,
+        &quot;site-vivarium&quot;,
+        &quot;site-water&quot;
+      ],
+      &quot;question&quot;: &quot;What does adding a moving body change in the scene?&quot;,
+      &quot;check&quot;: &quot;Follow one disturbance with and without a nearby moving neighbour.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-vivarium-sketch.json&quot;: &quot;07595d43e918c15ddcd63eca3302b7d253150669f363b6135e452ae5df233261&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

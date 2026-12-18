@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Back · Play all · Next · Volume · Bits · New numbers · Test 100 sums · No seams</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Wiring · Volume</p>
-<p>Twist one join of a trained loop and it computes something else. No retraining.</p><p></p>
+<p>Twist one join of a trained loop and it computes something else. No retraining.</p><p><a href="../reverse/index.html">Backing out</a> · <a href="../pillbug/index.html">Pillbug</a> · <a href="../tentacle/index.html">Ink tentacle</a> · <a href="../graft/index.html">Two rings teach a language model a beat</a> · <a href="../volume/colonies.html">The dividing ear</a> · <a href="../transplant/index.html">Which box will it open?</a> · <a href="../scavenger/index.html">Which question splits the pair?</a></p>
+<h2>Questions to try across studies</h2><p><b>What changes sign when the sides trade places?</b> Reverse the sides while keeping the source fixed and compare direction and magnitude separately.</p><p><a href="../argiope/site-reverse.html">Backing out</a> · <a href="../argiope/site-pillbug.html">Pillbug</a> · <a href="../argiope/site-tentacle.html">Ink tentacle</a></p><p><b>Which connections survive a change of neighbours?</b> Keep the part fixed and move its attachment to a different neighbour before replay.</p><p><a href="../argiope/site-graft.html">Two rings teach a language model a beat</a> · <a href="../argiope/site-volume-colonies.html">The dividing ear</a> · <a href="../argiope/site-transplant.html">Which box will it open?</a> · <a href="../argiope/site-scavenger.html">Which question splits the pair?</a></p>
 <h2>Repeat the experiment</h2><p>Twist a single join and compare the loop’s output. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-seams.json">experiments/site/site-volume-seams.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,43 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-reverse&quot;,
+      &quot;site-pillbug&quot;,
+      &quot;site-tentacle&quot;,
+      &quot;site-graft&quot;,
+      &quot;site-volume-colonies&quot;,
+      &quot;site-transplant&quot;,
+      &quot;site-scavenger&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/seams.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-seams.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;mirror&quot;,
+      &quot;members&quot;: [
+        &quot;site-reverse&quot;,
+        &quot;site-pillbug&quot;,
+        &quot;site-tentacle&quot;,
+        &quot;site-volume-seams&quot;
+      ],
+      &quot;question&quot;: &quot;What changes sign when the sides trade places?&quot;,
+      &quot;check&quot;: &quot;Reverse the sides while keeping the source fixed and compare direction and magnitude separately.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;graft&quot;,
+      &quot;members&quot;: [
+        &quot;site-graft&quot;,
+        &quot;site-volume-colonies&quot;,
+        &quot;site-volume-seams&quot;,
+        &quot;site-transplant&quot;,
+        &quot;site-scavenger&quot;
+      ],
+      &quot;question&quot;: &quot;Which connections survive a change of neighbours?&quot;,
+      &quot;check&quot;: &quot;Keep the part fixed and move its attachment to a different neighbour before replay.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-seams.json&quot;: &quot;c3e41c9d0bc1a2b5ebaf8785930a42e7cb6055d34dc9dfca567768ae6999a5ec&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

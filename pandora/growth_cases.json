@@ -97,5 +97,14 @@
     "test": "test_ship_binding",
     "control": "test_ship_wrong_target",
     "limit": "An instrument binding cannot establish a scientific result or qualify a controller."
+  },
+  {
+    "goal": "Check integration through the Librarian research body",
+    "tried": "Give each experiment one neighbour",
+    "scaffold": "Manually chosen comparison questions and interventions",
+    "replacement": "Send a pulse through study strands and comparison contacts and check reach in both directions",
+    "test": "test_research_body",
+    "control": "test_research_cut",
+    "limit": "Reach tests connectivity only. A new route can make an old bridge redundant."
   }
 ]

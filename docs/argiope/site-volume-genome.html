@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Flash every · Grow again · Pause · Step · Send pulse · Open tip · Glow · Run 8 periods</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Genome · Volume</p>
-<p>Ask for a beat and watch a chain fold into a clock. Open the tip to catch the pulse.</p><p></p>
+<p>Ask for a beat and watch a chain fold into a clock. Open the tip to catch the pulse.</p><p><a href="../joint/index.html">A sentence becomes a fish</a> · <a href="../grammar/index.html">What can grow here?</a> · <a href="../autobrain/chain.html">The body read backwards</a> · <a href="../autobrain/index.html">A brain from a body</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a small description specify the same wiring twice?</b> Repeat the build with one changed instruction and trace its effect on the connections.</p><p><a href="../argiope/site-joint.html">A sentence becomes a fish</a> · <a href="../argiope/site-grammar.html">What can grow here?</a> · <a href="../argiope/site-autobrain-chain.html">The body read backwards</a> · <a href="../argiope/site-autobrain.html">A brain from a body</a></p>
 <h2>Repeat the experiment</h2><p>Change the beat and inspect where the chain folds. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-genome.json">experiments/site/site-volume-genome.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-joint&quot;,
+      &quot;site-grammar&quot;,
+      &quot;site-autobrain-chain&quot;,
+      &quot;site-autobrain&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/genome.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-genome.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;wiring&quot;,
+      &quot;members&quot;: [
+        &quot;site-joint&quot;,
+        &quot;site-grammar&quot;,
+        &quot;site-autobrain-chain&quot;,
+        &quot;site-autobrain&quot;,
+        &quot;site-volume-genome&quot;
+      ],
+      &quot;question&quot;: &quot;Can a small description specify the same wiring twice?&quot;,
+      &quot;check&quot;: &quot;Repeat the build with one changed instruction and trace its effect on the connections.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-genome.json&quot;: &quot;abeb529f8714299e0481f40a995cc0d0a7f8c60f24a42bb3b05b5118e273727b&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

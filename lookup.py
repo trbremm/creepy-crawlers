@@ -389,6 +389,9 @@ def pr_body(base='origin/main'):
     out += ['', 'TODO: shelf parts reused (`python lookup.py <operation>`), or "nothing relevant".', '',
             '## Lesson for the next worker', '']
     out += [f'- {re.sub(r" · fires on: .*$", "", l)[:200]}' for l in new_lessons] or ['TODO: a LESSONS.md line, or "none".']
+    decisions = sorted(p for p in paths if p.startswith("librarian/decisions/") and p.endswith(".json"))
+    out += ["", "## Librarian", ""]
+    out += [f"- [{p}]({p})" for p in decisions] or ["TODO: run python -m pandora librarian record --help before opening the PR."]
     out += ['', '## Site', '']
     journal = 'docs/journal/index.html' in paths
     out += [f'Journal line: {"yes" if journal else "TODO: none (say why)"}. Pages: {", ".join(site) if site else "none"}.']

@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>gap = 65</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Pause · Fly again · Reset · Lamp A · Lamp B · Take turns · Dark · Flight speed</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Hearing · Creatures</p>
-<p>Two lamps pass a rhythm between them. Can a stranger steal the fly’s attention?</p><p></p>
+<p>Two lamps pass a rhythm between them. Can a stranger steal the fly’s attention?</p><p><a href="../fly/rhythm.html">A bright light and a full stomach</a> · <a href="../fly/index.html">A fruit fly</a> · <a href="../decide/index.html">Choosing</a> · <a href="../fly/rhythm-lab.html">The rhythm lab</a> · <a href="../godot-fly/index.html">Godot fly</a> · <a href="../arena/index.html">Evolution arena</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a timing change alter pursuit?</b> Move one cue later while keeping its location fixed and follow the first turn.</p><p><a href="../argiope/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.html">A bright light and a full stomach</a> · <a href="../argiope/site-fly.html">A fruit fly</a> · <a href="../argiope/site-decide.html">Choosing</a> · <a href="../argiope/site-fly-rhythm-lab.html">The rhythm lab</a></p><p><b>Which feature of a chase depends on the world?</b> Compare the first approach with the same target direction in two different settings.</p><p><a href="../argiope/site-godot-fly.html">Godot fly</a> · <a href="../argiope/site-fly.html">A fruit fly</a> · <a href="../argiope/site-arena.html">Evolution arena</a></p>
 <h2>Repeat the experiment</h2><p>Switch which lamp carries the rhythm and follow the fly’s next turn. Start again with gap = 65.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-fly-rhythm.json">experiments/site/site-fly-rhythm.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,42 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+      &quot;site-fly&quot;,
+      &quot;site-decide&quot;,
+      &quot;site-fly-rhythm-lab&quot;,
+      &quot;site-godot-fly&quot;,
+      &quot;site-arena&quot;
+    ]
   },
   &quot;play&quot;: &quot;fly/rhythm.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-fly-rhythm.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;pursuit&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+        &quot;site-fly&quot;,
+        &quot;site-fly-rhythm&quot;,
+        &quot;site-decide&quot;,
+        &quot;site-fly-rhythm-lab&quot;
+      ],
+      &quot;question&quot;: &quot;Can a timing change alter pursuit?&quot;,
+      &quot;check&quot;: &quot;Move one cue later while keeping its location fixed and follow the first turn.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;chase&quot;,
+      &quot;members&quot;: [
+        &quot;site-godot-fly&quot;,
+        &quot;site-fly&quot;,
+        &quot;site-fly-rhythm&quot;,
+        &quot;site-arena&quot;
+      ],
+      &quot;question&quot;: &quot;Which feature of a chase depends on the world?&quot;,
+      &quot;check&quot;: &quot;Compare the first approach with the same target direction in two different settings.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-fly-rhythm.json&quot;: &quot;ec0ecfc9dd49a4deaa8fe9d738dcaa385317e552992f4d0ad077add2baaa5a4b&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

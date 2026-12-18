@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>zt = 18</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Touch place · 1.25 cm · 2.5 cm (trained) · 5 cm · 8 · 12 · 16 · 24</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Touch · Creatures</p>
-<p>Touch cells with their own spacing: one skin fits every arm size.</p><p></p>
+<p>Touch cells with their own spacing: one skin fits every arm size.</p><p><a href="../tentacle/index.html">Ink tentacle</a> · <a href="../kraken/index.html">The kraken</a> · <a href="../bend/index.html">Turning by bending</a> · <a href="../material-local/arms.html">Ink tentacle</a> · <a href="../tentacle/sensory-capacitor.html">Touch and joint load</a> · <a href="../tentacle/contact-integration.html">Live contact integration</a> · <a href="../tentacle/sheared-skin.html">Sensory volumes on shearing capsules</a> · <a href="../tentacle/lab.html">Tentacle lab</a> · <a href="../tentacle/capsule-shear.html">Capsule shear</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a bend move the tip rather than the whole body?</b> Compare a bend near the base with one near the tip and watch the endpoint.</p><p><a href="../argiope/site-tentacle.html">Ink tentacle</a> · <a href="../argiope/site-kraken.html">The kraken</a> · <a href="../argiope/site-bend.html">Turning by bending</a> · <a href="../argiope/site-material-local-arms.html">Ink tentacle</a></p><p><b>Does the order of contacts survive in the skin?</b> Reverse two touches while keeping their positions fixed and compare the next reading.</p><p><a href="../argiope/site-tentacle-sensory-capacitor.html">Touch and joint load</a> · <a href="../argiope/site-tentacle-contact-integration.html">Live contact integration</a> · <a href="../argiope/site-tentacle-sheared-skin.html">Sensory volumes on shearing capsules</a> · <a href="../argiope/site-tentacle-lab.html">Tentacle lab</a> · <a href="../argiope/site-tentacle-capsule-shear.html">Capsule shear</a></p>
 <h2>Repeat the experiment</h2><p>Compare the touch spacing on two arm lengths. Start again with zt = 18.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-tentacle-skin.json">experiments/site/site-tentacle-skin.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,47 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-tentacle&quot;,
+      &quot;site-kraken&quot;,
+      &quot;site-bend&quot;,
+      &quot;site-material-local-arms&quot;,
+      &quot;site-tentacle-sensory-capacitor&quot;,
+      &quot;site-tentacle-contact-integration&quot;,
+      &quot;site-tentacle-sheared-skin&quot;,
+      &quot;site-tentacle-lab&quot;,
+      &quot;site-tentacle-capsule-shear&quot;
+    ]
   },
   &quot;play&quot;: &quot;tentacle-skin/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-tentacle-skin.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;bending&quot;,
+      &quot;members&quot;: [
+        &quot;site-tentacle&quot;,
+        &quot;site-kraken&quot;,
+        &quot;site-bend&quot;,
+        &quot;site-tentacle-skin&quot;,
+        &quot;site-material-local-arms&quot;
+      ],
+      &quot;question&quot;: &quot;When does a bend move the tip rather than the whole body?&quot;,
+      &quot;check&quot;: &quot;Compare a bend near the base with one near the tip and watch the endpoint.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;skin&quot;,
+      &quot;members&quot;: [
+        &quot;site-tentacle-sensory-capacitor&quot;,
+        &quot;site-tentacle-contact-integration&quot;,
+        &quot;site-tentacle-sheared-skin&quot;,
+        &quot;site-tentacle-lab&quot;,
+        &quot;site-tentacle-capsule-shear&quot;,
+        &quot;site-tentacle-skin&quot;
+      ],
+      &quot;question&quot;: &quot;Does the order of contacts survive in the skin?&quot;,
+      &quot;check&quot;: &quot;Reverse two touches while keeping their positions fixed and compare the next reading.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-tentacle-skin.json&quot;: &quot;f8c804cabb19935fe9ff1e4108e8514366fe344553bc2f60bed277a072c10c63&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

@@ -29,6 +29,25 @@ class Practice(unittest.TestCase):
         self.enterContext(patch.object(os, "environ", os.environ.copy()))
         self.enterContext(patch.dict(os.environ, PANDORA_NEEDS_DB=str(self.path), PANDORA_GROWTH="1"))
 
+    def test_research_body(self):
+        from librarian.relations import pulse
+        from mendel.experiment import load
+        body = load(ROOT/"argiope/research-body.json")
+        reached = pulse(body, "site-antennae")
+        self.assertIn("site-biped", reached)
+        self.assertEqual(reached, pulse(body, "site-antennae", "second-question"))
+
+    def test_research_cut(self):
+        from librarian.relations import pulse
+        from mendel.experiment import load
+        body = load(ROOT/"argiope/research-body.json")
+        # Freeze the original bridge locally. Later comparisons may bypass it.
+        body["groups"] = [g for g in body["groups"] if g["id"] in {"blocked", "support", "side-pressure"}]
+        left = pulse(body, "site-antennae", "side-pressure")
+        right = pulse(body, "site-biped", "side-pressure")
+        self.assertFalse(left & right)
+        self.assertEqual(left | right, pulse(body, "site-biped"))
+
     def smooth_study(self, path):
         from mendel.experiment import load
         from argiope.retrofit import adapt

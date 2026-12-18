@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>a = 0.5, b = 0.5, chevron-tick = 12, t-tick = 6, funnel-tick = 431</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>a · b · Shelf adder · Next pass · Reset tiles · Input condition · Target · Wiring</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Choice · Volume</p>
-<p>Greater than, equal to, and a chain of local swaps.</p><p></p>
+<p>Greater than, equal to, and a chain of local swaps.</p><p><a href="../neurons/index.html">A chooser</a> · <a href="../decide/index.html">Choosing</a> · <a href="../choosing/index.html">Finding is not choosing</a> · <a href="../volume/branch.html">Which question next?</a> · <a href="../volume/router.html">A tree that routes</a> · <a href="../volume/relations.html">The hidden crossing</a> · <a href="../volume/couriers.html">Two couriers</a> · <a href="../volume/passes.html">Clustering passes</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a small difference change a choice?</b> Balance two inputs and then disturb just one side to test the tie.</p><p><a href="../argiope/site-neurons.html">A chooser</a> · <a href="../argiope/site-decide.html">Choosing</a> · <a href="../argiope/site-choosing.html">Finding is not choosing</a> · <a href="../argiope/site-volume-branch.html">Which question next?</a></p><p><b>What reaches a second route after the first path changes?</b> Hold the source fixed and compare the two destinations after changing one route.</p><p><a href="../argiope/site-volume-router.html">A tree that routes</a> · <a href="../argiope/site-volume-relations.html">The hidden crossing</a> · <a href="../argiope/site-volume-couriers.html">Two couriers</a> · <a href="../argiope/site-volume-passes.html">Clustering passes</a></p>
 <h2>Repeat the experiment</h2><p>Exchange two unequal inputs and watch the order of the output. Start again with a = 0.5, b = 0.5, chevron-tick = 12, t-tick = 6, funnel-tick = 431.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-comparison.json">experiments/site/site-volume-comparison.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-neurons&quot;,
+      &quot;site-decide&quot;,
+      &quot;site-choosing&quot;,
+      &quot;site-volume-branch&quot;,
+      &quot;site-volume-router&quot;,
+      &quot;site-volume-relations&quot;,
+      &quot;site-volume-couriers&quot;,
+      &quot;site-volume-passes&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/comparison.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-comparison.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;choice&quot;,
+      &quot;members&quot;: [
+        &quot;site-neurons&quot;,
+        &quot;site-decide&quot;,
+        &quot;site-choosing&quot;,
+        &quot;site-volume-branch&quot;,
+        &quot;site-volume-comparison&quot;
+      ],
+      &quot;question&quot;: &quot;When does a small difference change a choice?&quot;,
+      &quot;check&quot;: &quot;Balance two inputs and then disturb just one side to test the tie.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;route&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-router&quot;,
+        &quot;site-volume-comparison&quot;,
+        &quot;site-volume-relations&quot;,
+        &quot;site-volume-couriers&quot;,
+        &quot;site-volume-passes&quot;
+      ],
+      &quot;question&quot;: &quot;What reaches a second route after the first path changes?&quot;,
+      &quot;check&quot;: &quot;Hold the source fixed and compare the two destinations after changing one route.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-comparison.json&quot;: &quot;f988039f711821e731efca5e345938d6155c6f57bbaf3fc51f108d99f6b06743&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

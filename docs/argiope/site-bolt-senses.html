@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>time = 85, range = 0, range-2 = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Trial · Play · Received through · Recording · Recorded tick · Recorded floor and drive · Recorded frame</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion</p>
-<p>Run the same push on normal and slippery floors. Watch what the motor encoders report and compare it with the movement inferred from the accelerometer and gyro.</p><p></p>
+<p>Run the same push on normal and slippery floors. Watch what the motor encoders report and compare it with the movement inferred from the accelerometer and gyro.</p><p><a href="../pillbug/index.html">Pillbug</a> · <a href="../spider/index.html">The web spinner</a> · <a href="../hopper/index.html">A peering grasshopper</a> · <a href="../antennae/index.html">Antennae that scan</a> · <a href="../calib/index.html">The sleep probe</a> · <a href="../sphero/impacts.html">Impact diagnostics</a> · <a href="../sphero/index.html">Sphero twin · Creepy Crawlers</a> · <a href="../bolt/index.html">BOLT</a></p>
+<h2>Questions to try across studies</h2><p><b>What does a blocked movement tell a body?</b> Compare movement in open space and against an obstacle with the same initial drive.</p><p><a href="../argiope/site-pillbug.html">Pillbug</a> · <a href="../argiope/site-spider.html">The web spinner</a> · <a href="../argiope/site-hopper.html">A peering grasshopper</a> · <a href="../argiope/site-antennae.html">Antennae that scan</a></p><p><b>How far does the measured movement differ from the command?</b> Change launch speed and compare the intended motion with the next measured displacement.</p><p><a href="../argiope/site-calib.html">The sleep probe</a> · <a href="../argiope/site-sphero-impacts.html">Impact diagnostics</a> · <a href="../argiope/site-sphero.html">Sphero twin · Creepy Crawlers</a> · <a href="../argiope/site-bolt.html">BOLT</a></p>
 <h2>Repeat the experiment</h2><p>Repeat one push on the normal and slippery floors. Start again with time = 85, range = 0, range-2 = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-bolt-senses.json">experiments/site/site-bolt-senses.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-pillbug&quot;,
+      &quot;site-spider&quot;,
+      &quot;site-hopper&quot;,
+      &quot;site-antennae&quot;,
+      &quot;site-calib&quot;,
+      &quot;site-sphero-impacts&quot;,
+      &quot;site-sphero&quot;,
+      &quot;site-bolt&quot;
+    ]
   },
   &quot;play&quot;: &quot;bolt/senses.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-bolt-senses.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;blocked&quot;,
+      &quot;members&quot;: [
+        &quot;site-pillbug&quot;,
+        &quot;site-spider&quot;,
+        &quot;site-hopper&quot;,
+        &quot;site-antennae&quot;,
+        &quot;site-bolt-senses&quot;
+      ],
+      &quot;question&quot;: &quot;What does a blocked movement tell a body?&quot;,
+      &quot;check&quot;: &quot;Compare movement in open space and against an obstacle with the same initial drive.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;impact&quot;,
+      &quot;members&quot;: [
+        &quot;site-calib&quot;,
+        &quot;site-bolt-senses&quot;,
+        &quot;site-sphero-impacts&quot;,
+        &quot;site-sphero&quot;,
+        &quot;site-bolt&quot;
+      ],
+      &quot;question&quot;: &quot;How far does the measured movement differ from the command?&quot;,
+      &quot;check&quot;: &quot;Change launch speed and compare the intended motion with the next measured displacement.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-bolt-senses.json&quot;: &quot;7025ffb4ad2a816ef6ad504bbd380419f3768768321548a089f469841e122df2&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

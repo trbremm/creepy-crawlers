@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>step = 0, drift = 12, level = 50</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Pause · Restart · Room · Memory and correction · Highlight a zeta level · Heading drift per 10 m · · Next room · False match</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory</p>
-<p>Three lamps, one light sensor. BOLT remembers a first walk through the room. Can a familiar sequence of bright and dim patches help it recover its bearings?</p><p></p>
+<p>Three lamps, one light sensor. BOLT remembers a first walk through the room. Can a familiar sequence of bright and dim patches help it recover its bearings?</p><p><a href="../bolt/light.html">Light and direction</a> · <a href="../bolt/moving-eye.html">The moving eye</a> · <a href="../bolt/place-memory.html">Place memory</a> · <a href="../bolt/recall.html">Memory arena</a> · <a href="../bolt/habit.html">A change underfoot</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a turn outlast the light that started it?</b> Move the light to the opposite side and compare the turn before and after it disappears.</p><p><a href="../argiope/site-bolt-light.html">Light and direction</a> · <a href="../argiope/site-bolt-moving-eye.html">The moving eye</a> · <a href="../argiope/site-bolt-place-memory.html">Place memory</a> · <a href="../argiope/site-bolt-recall.html">Memory arena</a> · <a href="../argiope/site-bolt-habit.html">A change underfoot</a></p>
 <h2>Repeat the experiment</h2><p>Take a second walk among the same lamps and compare the turns. Start again with step = 0, drift = 12, level = 50.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-bolt-light-loop.json">experiments/site/site-bolt-light-loop.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-bolt-light&quot;,
+      &quot;site-bolt-moving-eye&quot;,
+      &quot;site-bolt-place-memory&quot;,
+      &quot;site-bolt-recall&quot;,
+      &quot;site-bolt-habit&quot;
+    ]
   },
   &quot;play&quot;: &quot;bolt/light-loop.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-bolt-light-loop.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;light&quot;,
+      &quot;members&quot;: [
+        &quot;site-bolt-light-loop&quot;,
+        &quot;site-bolt-light&quot;,
+        &quot;site-bolt-moving-eye&quot;,
+        &quot;site-bolt-place-memory&quot;,
+        &quot;site-bolt-recall&quot;,
+        &quot;site-bolt-habit&quot;
+      ],
+      &quot;question&quot;: &quot;Can a turn outlast the light that started it?&quot;,
+      &quot;check&quot;: &quot;Move the light to the opposite side and compare the turn before and after it disappears.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-bolt-light-loop.json&quot;: &quot;cf1860106f083523f71d6ebdab08cf5f0d5b740bd76e4a4234c009adf8ecf600&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

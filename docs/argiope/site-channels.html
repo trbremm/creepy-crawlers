@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>ang = 90, wa = 0.7, wb = -0.4</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Offset in space · Offset in space and time · Angle between carriers · Want A (ember) · Want B (sea)</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Signals · Parts</p>
-<p>Two wants travel down one cord without mixing, when their carriers are at right angles.</p><p></p>
+<p>Two wants travel down one cord without mixing, when their carriers are at right angles.</p><p><a href="../energy/index.html">Energy balance</a> · <a href="../volume/poles.html">Between two pulls</a> · <a href="../volume/products.html">Paying for a product</a> · <a href="../energy/rings.html">Rings within grids · Creepy Crawlers</a> · <a href="../energy/tuning.html">How a volume bends · Creepy Crawlers</a> · <a href="../volume/vernier.html">A spark that moves its own door</a> · <a href="../volume/arrow.html">Where in a volume does a moment of the past live?</a> · <a href="../volume/chorus.html">Can overlapping harmonics hold a volume at the edge?</a> · <a href="../volume/couriers.html">Two couriers</a> · <a href="../volume/index.html">Volume viewer</a></p>
+<h2>Questions to try across studies</h2><p><b>Which signal reaches the receiver after a change of drive?</b> Change one input and compare the received direction and strength separately.</p><p><a href="../argiope/site-energy.html">Energy balance</a> · <a href="../argiope/site-volume-poles.html">Between two pulls</a> · <a href="../argiope/site-volume-products.html">Paying for a product</a> · <a href="../argiope/site-energy-rings.html">Rings within grids · Creepy Crawlers</a> · <a href="../argiope/site-energy-tuning.html">How a volume bends · Creepy Crawlers</a></p><p><b>Which change in a travelling signal can be read at a distance?</b> Compare two nearby starting positions and inspect the first arrival at one receiver.</p><p><a href="../argiope/site-volume-vernier.html">A spark that moves its own door</a> · <a href="../argiope/site-volume-arrow.html">Where in a volume does a moment of the past live?</a> · <a href="../argiope/site-volume-chorus.html">Can overlapping harmonics hold a volume at the edge?</a> · <a href="../argiope/site-volume-couriers.html">Two couriers</a> · <a href="../argiope/site-volume.html">Volume viewer</a></p>
 <h2>Repeat the experiment</h2><p>Change the carriers and check each request at the end of the cord. Start again with ang = 90, wa = 0.7, wb = -0.4.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-channels.json">experiments/site/site-channels.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,49 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-energy&quot;,
+      &quot;site-volume-poles&quot;,
+      &quot;site-volume-products&quot;,
+      &quot;site-energy-rings&quot;,
+      &quot;site-energy-tuning&quot;,
+      &quot;site-volume-vernier&quot;,
+      &quot;site-volume-arrow&quot;,
+      &quot;site-volume-chorus&quot;,
+      &quot;site-volume-couriers&quot;,
+      &quot;site-volume&quot;
+    ]
   },
   &quot;play&quot;: &quot;channels/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-channels.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;drive&quot;,
+      &quot;members&quot;: [
+        &quot;site-channels&quot;,
+        &quot;site-energy&quot;,
+        &quot;site-volume-poles&quot;,
+        &quot;site-volume-products&quot;,
+        &quot;site-energy-rings&quot;,
+        &quot;site-energy-tuning&quot;
+      ],
+      &quot;question&quot;: &quot;Which signal reaches the receiver after a change of drive?&quot;,
+      &quot;check&quot;: &quot;Change one input and compare the received direction and strength separately.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;arrival&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-vernier&quot;,
+        &quot;site-volume-arrow&quot;,
+        &quot;site-volume-chorus&quot;,
+        &quot;site-volume-couriers&quot;,
+        &quot;site-volume&quot;,
+        &quot;site-channels&quot;
+      ],
+      &quot;question&quot;: &quot;Which change in a travelling signal can be read at a distance?&quot;,
+      &quot;check&quot;: &quot;Compare two nearby starting positions and inspect the first arrival at one receiver.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-channels.json&quot;: &quot;e50fd8c20759cb75303c04f75fb1240e91bf9f8b94abc881d1d3626f2536276f&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

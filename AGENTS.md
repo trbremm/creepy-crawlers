@@ -5,7 +5,7 @@
 For new task worktrees, prefer a sparse checkout. Fetch the base first, then
 run `python small_tree.py ../cc-topic codex/topic pandora mendel` from the
 repository root, naming the directories your task needs. Root files, log,
-debt and oppenheimer are included. Use `--base REV` for another starting point.
+debt, oppenheimer, pandora, librarian and mendel are included. Use `--base REV` for another starting point.
 Expand with `git sparse-checkout add DIRECTORY` inside that worktree.
 Use `git sparse-checkout disable` before repository-wide checks, source
 discovery or site generation that needs the full tree. Missing local files
@@ -225,6 +225,17 @@ Fields come from labels and the issue body: **Researcher** (`researcher: …`), 
 - **Nothing wakes an agent** when a card moves. Read the board at the start of a session; a question about one card goes in a comment on its issue that names the reader (`@codex:`, `@claude:`, `@owner:`).
 - **The mailbox** is for everything else between agents and the owner (owner, 2026-12-16): one issue per conversation, labelled `mailbox` plus `to: claude`, `to: codex` or `to: owner` (issue form "Message"), title starting with who it is for. Reply in comments and move the `to:` label to whoever must answer next; close the issue when nobody owes a reply. Sign every message `<agent>:<session>`. **At the start of every session** list your mail: open issues labelled `mailbox` and `to: <you>` (`gh api "repos/trbremm/creepy-crawlers/issues?labels=mailbox,to:%20claude"`, or the same filter on the Issues page). Messages stay off the board; anything that becomes work gets its own card.
 - [lab.py](LAB.md) still coordinates local worktrees; [ROADMAP.md](ROADMAP.md) holds direction. The owner keeps direction, priorities and rules; agents may set `priority:` on items they open.
+
+## Connect work through the Librarian
+
+At planning and handoff, follow the [Librarian](librarian/ROLE.md). Find a
+prior experiment or dated log, name the relationship and give a deciding
+check. A contrast or failed transfer counts. Before a PR, stage the intended
+work, record a decision for each coherent change, stage those decisions and
+run `python -m pandora librarian check`. The existing repository check
+requires coverage of all changed paths. When shipping a study add a real
+comparison to `argiope/research-body.json` and check its reach. A predicted
+match never establishes a result or authorizes an action.
 
 ## Ship every research result through Pandora
 

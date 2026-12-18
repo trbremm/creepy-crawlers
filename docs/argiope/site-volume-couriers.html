@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Start again · Swim · Step · New trail</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Signals · Volume</p>
-<p>Move the food. Watch two cells spend their last messages on a swimming stroke.</p><p></p>
+<p>Move the food. Watch two cells spend their last messages on a swimming stroke.</p><p><a href="../volume/vernier.html">A spark that moves its own door</a> · <a href="../volume/arrow.html">Where in a volume does a moment of the past live?</a> · <a href="../volume/chorus.html">Can overlapping harmonics hold a volume at the edge?</a> · <a href="../volume/index.html">Volume viewer</a> · <a href="../channels/index.html">Two messages, one path</a> · <a href="../volume/router.html">A tree that routes</a> · <a href="../volume/comparison.html">Comparing</a> · <a href="../volume/relations.html">The hidden crossing</a> · <a href="../volume/passes.html">Clustering passes</a></p>
+<h2>Questions to try across studies</h2><p><b>Which change in a travelling signal can be read at a distance?</b> Compare two nearby starting positions and inspect the first arrival at one receiver.</p><p><a href="../argiope/site-volume-vernier.html">A spark that moves its own door</a> · <a href="../argiope/site-volume-arrow.html">Where in a volume does a moment of the past live?</a> · <a href="../argiope/site-volume-chorus.html">Can overlapping harmonics hold a volume at the edge?</a> · <a href="../argiope/site-volume.html">Volume viewer</a> · <a href="../argiope/site-channels.html">Two messages, one path</a></p><p><b>What reaches a second route after the first path changes?</b> Hold the source fixed and compare the two destinations after changing one route.</p><p><a href="../argiope/site-volume-router.html">A tree that routes</a> · <a href="../argiope/site-volume-comparison.html">Comparing</a> · <a href="../argiope/site-volume-relations.html">The hidden crossing</a> · <a href="../argiope/site-volume-passes.html">Clustering passes</a></p>
 <h2>Repeat the experiment</h2><p>Move the food and follow the messages sent by the two cells. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-couriers.json">experiments/site/site-volume-couriers.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,47 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-vernier&quot;,
+      &quot;site-volume-arrow&quot;,
+      &quot;site-volume-chorus&quot;,
+      &quot;site-volume&quot;,
+      &quot;site-channels&quot;,
+      &quot;site-volume-router&quot;,
+      &quot;site-volume-comparison&quot;,
+      &quot;site-volume-relations&quot;,
+      &quot;site-volume-passes&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/couriers.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-couriers.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;arrival&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-vernier&quot;,
+        &quot;site-volume-arrow&quot;,
+        &quot;site-volume-chorus&quot;,
+        &quot;site-volume-couriers&quot;,
+        &quot;site-volume&quot;,
+        &quot;site-channels&quot;
+      ],
+      &quot;question&quot;: &quot;Which change in a travelling signal can be read at a distance?&quot;,
+      &quot;check&quot;: &quot;Compare two nearby starting positions and inspect the first arrival at one receiver.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;route&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-router&quot;,
+        &quot;site-volume-comparison&quot;,
+        &quot;site-volume-relations&quot;,
+        &quot;site-volume-couriers&quot;,
+        &quot;site-volume-passes&quot;
+      ],
+      &quot;question&quot;: &quot;What reaches a second route after the first path changes?&quot;,
+      &quot;check&quot;: &quot;Hold the source fixed and compare the two destinations after changing one route.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-couriers.json&quot;: &quot;0a5c16058915d80bf201a57273180e1941ecca44e39a376bbdf49edc545aecd1&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

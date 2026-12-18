@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>range = 240</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Play at half speed · Second lift</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Balance</p>
-<p>Simulated toddler · Moving arm in amber · Joint landmarks viewed from the front</p><p></p>
+<p>Simulated toddler · Moving arm in amber · Joint landmarks viewed from the front</p><p><a href="../material-local/toddler_long_return.html">A later fall</a> · <a href="../material-local/toddler_return_reference.html">One hand up, four supports back</a> · <a href="../material-local/toddler_second_lift.html">Left hand, then right</a> · <a href="../biped/index.html">A walker with arms</a></p>
+<h2>Questions to try across studies</h2><p><b>Does the first lean predict the return to balance?</b> Compare the largest displacement with the position after the next recovery.</p><p><a href="../argiope/site-material-local-toddler-long-return.html">A later fall</a> · <a href="../argiope/site-material-local-toddler-return-reference.html">One hand up, four supports back</a> · <a href="../argiope/site-material-local-toddler-second-lift.html">Left hand, then right</a> · <a href="../argiope/site-biped.html">A walker with arms</a></p>
 <h2>Repeat the experiment</h2><p>Compare the first hand offset with the next supporting pose. Start again with range = 240.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-material-local-toddler-first-offset.json">experiments/site/site-material-local-toddler-first-offset.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-material-local-toddler-long-return&quot;,
+      &quot;site-material-local-toddler-return-reference&quot;,
+      &quot;site-material-local-toddler-second-lift&quot;,
+      &quot;site-biped&quot;
+    ]
   },
   &quot;play&quot;: &quot;material-local/toddler_first_offset.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-material-local-toddler-first-offset.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;recovery&quot;,
+      &quot;members&quot;: [
+        &quot;site-material-local-toddler-first-offset&quot;,
+        &quot;site-material-local-toddler-long-return&quot;,
+        &quot;site-material-local-toddler-return-reference&quot;,
+        &quot;site-material-local-toddler-second-lift&quot;,
+        &quot;site-biped&quot;
+      ],
+      &quot;question&quot;: &quot;Does the first lean predict the return to balance?&quot;,
+      &quot;check&quot;: &quot;Compare the largest displacement with the position after the next recovery.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-material-local-toddler-first-offset.json&quot;: &quot;338a74417bb63f511dbea2f23b7e35a74f3ba1cc2209275796e7594930d84a51&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

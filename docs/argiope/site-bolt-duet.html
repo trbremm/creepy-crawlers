@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Pause · Replay · New starts · Rhythm · Transmission · First caller · Try the false meeting</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Hearing</p>
-<p>Can BOLT and SPRK+ find each other by knocking? Each hears a rhythm and a strength. Neither knows where the other is.</p><p></p>
+<p>Can BOLT and SPRK+ find each other by knocking? Each hears a rhythm and a strength. Neither knows where the other is.</p><p><a href="../chatter/index.html">Talking through one air</a> · <a href="../bolt/echo.html">Knock twice</a> · <a href="../bolt/taps.html">The little sandworm</a> · <a href="../bolt/habit.html">A change underfoot</a></p>
+<h2>Questions to try across studies</h2><p><b>Which repeated signal can change a later response?</b> Send a second tap sooner and compare the two reactions before resetting.</p><p><a href="../argiope/site-chatter.html">Talking through one air</a> · <a href="../argiope/site-bolt-echo.html">Knock twice</a> · <a href="../argiope/site-bolt-taps.html">The little sandworm</a> · <a href="../argiope/site-bolt-habit.html">A change underfoot</a></p>
 <h2>Repeat the experiment</h2><p>Compare the two shells’ estimates of the same knock. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-bolt-duet.json">experiments/site/site-bolt-duet.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -55,10 +56,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-chatter&quot;,
+      &quot;site-bolt-echo&quot;,
+      &quot;site-bolt-taps&quot;,
+      &quot;site-bolt-habit&quot;
+    ]
   },
   &quot;play&quot;: &quot;bolt/duet.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-bolt-duet.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;repeat&quot;,
+      &quot;members&quot;: [
+        &quot;site-chatter&quot;,
+        &quot;site-bolt-echo&quot;,
+        &quot;site-bolt-taps&quot;,
+        &quot;site-bolt-duet&quot;,
+        &quot;site-bolt-habit&quot;
+      ],
+      &quot;question&quot;: &quot;Which repeated signal can change a later response?&quot;,
+      &quot;check&quot;: &quot;Send a second tap sooner and compare the two reactions before resetting.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-bolt-duet.json&quot;: &quot;9e8bb5f887ef1b9864878950706cae64731373f200a7a654319cddeae5d10818&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

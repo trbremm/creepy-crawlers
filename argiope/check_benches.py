@@ -5,6 +5,8 @@ import sys
 from playwright.sync_api import sync_playwright
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(DOCS.parent))
 
 
 def check(browser, width, base):
@@ -57,6 +59,40 @@ def check(browser, width, base):
     page.close()
 
 
+def check_body(browser, width, base):
+    page = browser.new_page(viewport={"width":width, "height":900})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base+"argiope/play.research-body.html")
+    if errors:
+        raise AssertionError(errors)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    from librarian.relations import pulse
+    body = json.loads((DOCS.parent/"argiope/research-body.json").read_bytes())
+    def reached(cut=None):
+        expected = len(pulse(body, "site-antennae", cut))
+        assert page.inner_text("#reading").startswith(f"{expected} of "), page.inner_text("#reading")
+        return expected
+    total = reached()
+    page.check("#cut")
+    reached("side-pressure")
+    page.click("#restore")
+    assert reached() == total
+    page.select_option("#question", "second-question")
+    page.check("#cut")
+    assert reached("second-question") == total
+    page.locator("#step").press("Home")
+    assert page.inner_text("#reading").startswith("1 of ")
+    page.select_option("#source", "site-biped")
+    page.select_option("#question", "side-pressure")
+    reverse = len(pulse(body,"site-biped","side-pressure"))
+    assert page.inner_text("#reading").startswith(f"{reverse} of ")
+    page.locator("#destinations a").first.click()
+    assert page.url.endswith("site-biped.html") and not errors
+    print(width, "research body cut, repair, alternate, restart and reverse OK")
+    page.close()
+
+
 def impacts(browser, base):
     page = browser.new_page(viewport={"width":390, "height":860})
     errors = []
@@ -104,5 +140,6 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(args=["--disable-accelerated-2d-canvas"], channel="msedge" if sys.platform=="win32" else None)
         for width in (1240,390):
             check(browser, width, DOCS.as_uri()+"/")
+            check_body(browser, width, DOCS.as_uri()+"/")
         check_impacts(browser)
         browser.close()

@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Arc · Placement · Socket · Wait · Seed</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory · Volume</p>
-<p>Compare read sockets, leakage, and recall on three loops traced by the zeta function.</p><p></p>
+<p>Compare read sockets, leakage, and recall on three loops traced by the zeta function.</p><p><a href="../volume/smooth.html">When a line remembers</a> · <a href="../basis/index.html">Which thread remembers?</a> · <a href="../habit/index.html">Getting used to it</a> · <a href="../argiope/play.2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a> · <a href="../volume/memory-tiers.html">Fast, delay and hold memory</a> · <a href="../memory/index.html">Memory rings</a> · <a href="../tm/index.html">An imprecise Turing machine</a> · <a href="../volume/reread.html">A sentence takes root</a> · <a href="../volume/tensors.html">Can a volume do what a tensor does?</a> · <a href="../density/index.html">Parts as fields</a> · <a href="../zeta/index.html">Zeta functions</a> · <a href="../volume/lattice.html">Early lattice volumes</a></p>
+<h2>Questions to try across studies</h2><p><b>When does feedback keep a signal alive?</b> Remove the input after the same pulse and compare decay with persistence.</p><p><a href="../argiope/site-volume-smooth.html">When a line remembers</a> · <a href="../argiope/site-basis.html">Which thread remembers?</a> · <a href="../argiope/site-habit.html">Getting used to it</a> · <a href="../argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a></p><p><b>How long can a reader recover a past event?</b> Insert a quiet interval and check the earliest point at which the readings agree.</p><p><a href="../argiope/site-volume-memory-tiers.html">Fast, delay and hold memory</a> · <a href="../argiope/site-memory.html">Memory rings</a> · <a href="../argiope/site-tm.html">An imprecise Turing machine</a> · <a href="../argiope/site-volume-reread.html">A sentence takes root</a></p><p><b>What changes when points are packed closer together?</b> Compare the same-sized region at two spacings and track the size of its response.</p><p><a href="../argiope/site-volume-tensors.html">Can a volume do what a tensor does?</a> · <a href="../argiope/site-density.html">Parts as fields</a> · <a href="../argiope/site-zeta.html">Zeta functions</a> · <a href="../argiope/site-volume-lattice.html">Early lattice volumes</a></p>
 <h2>Repeat the experiment</h2><p>Compare leakage and recall on the same loop using two read sockets. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-zeta.json">experiments/site/site-volume-zeta.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,61 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-smooth&quot;,
+      &quot;site-basis&quot;,
+      &quot;site-habit&quot;,
+      &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;,
+      &quot;site-volume-memory-tiers&quot;,
+      &quot;site-memory&quot;,
+      &quot;site-tm&quot;,
+      &quot;site-volume-reread&quot;,
+      &quot;site-volume-tensors&quot;,
+      &quot;site-density&quot;,
+      &quot;site-zeta&quot;,
+      &quot;site-volume-lattice&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/zeta.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-zeta.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;feedback&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-smooth&quot;,
+        &quot;site-basis&quot;,
+        &quot;site-habit&quot;,
+        &quot;site-volume-zeta&quot;,
+        &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;
+      ],
+      &quot;question&quot;: &quot;When does feedback keep a signal alive?&quot;,
+      &quot;check&quot;: &quot;Remove the input after the same pulse and compare decay with persistence.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;retention&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-zeta&quot;,
+        &quot;site-volume-memory-tiers&quot;,
+        &quot;site-memory&quot;,
+        &quot;site-tm&quot;,
+        &quot;site-volume-reread&quot;
+      ],
+      &quot;question&quot;: &quot;How long can a reader recover a past event?&quot;,
+      &quot;check&quot;: &quot;Insert a quiet interval and check the earliest point at which the readings agree.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;density&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-tensors&quot;,
+        &quot;site-density&quot;,
+        &quot;site-zeta&quot;,
+        &quot;site-volume-lattice&quot;,
+        &quot;site-volume-zeta&quot;
+      ],
+      &quot;question&quot;: &quot;What changes when points are packed closer together?&quot;,
+      &quot;check&quot;: &quot;Compare the same-sized region at two spacings and track the size of its response.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-zeta.json&quot;: &quot;7b43a92dfa5a8137cbe7e388aa0904f85c47cc8c797ce87f0b656b12c0fac006&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

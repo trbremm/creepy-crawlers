@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Positions exchanged</td><td>Centre weight followed the input</td><td>One reorder</td></tr><tr><td>Fresh splits</td><td>Five misses for each school</td><td>Five splits across three colonies</td></tr><tr><td>Hidden exception</td><td>Missed until revealed</td><td>Pattern 60</td></tr><tr><td>Board</td><td>200 exact generations</td><td>One starting board</td></tr></tbody></table><p>Both schools made five mistakes across the same 1,920 fresh decisions. These repeat examples across three colonies. Training still uses examples and a supplied family of weighted sums.</p><h2>Parts and connections</h2><p>Nine sensors · Learned weights · Colony · Reader</p>
-<p>The old teacher tried swapping cells and accepted a swap after sixteen matches without a contradiction. The new teacher searches for two weighted sums that sort examples by outcome. It gives each cell a weight of minus one, zero or one. It can count, but we leave it to find the cells worth counting.</p><p>The teacher grouped the eight outer positions and kept the centre separate. It labelled 126 extra patterns and left two unanswered. A reader learned from those examples and the original 384. Only the colony and reader play the game.</p><p><a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">HighLife from nine cells</a></p>
+<p>The old teacher tried swapping cells and accepted a swap after sixteen matches without a contradiction. The new teacher searches for two weighted sums that sort examples by outcome. It gives each cell a weight of minus one, zero or one. It can count, but we leave it to find the cells worth counting.</p><p>The teacher grouped the eight outer positions and kept the centre separate. It labelled 126 extra patterns and left two unanswered. A reader learned from those examples and the original 384. Only the colony and reader play the game.</p><p><a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">HighLife from nine cells</a> · <a href="../argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">Which sensors can trade places?</a> · <a href="../argiope/play.reading-the-swap.html">Reading the swap</a> · <a href="../argiope/play.research-body.html">A body of research</a></p>
+<h2>Questions to try across studies</h2><p><b>Which connections can trade places without changing an answer?</b> Keep the signals fixed and exchange just two addresses. Compare the first differing output.</p><p><a href="../argiope/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html">HighLife from nine cells</a> · <a href="../argiope/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.html">Which sensors can trade places?</a> · <a href="../argiope/reading-the-swap.html">Reading the swap</a> · <a href="../argiope/research-body.html">A body of research</a></p>
 <h2>Repeat the experiment</h2><p>Run python -m unittest erasure.test_erasure for the isolated rebuild. Run python -m erasure.trial for all 11 splits and python -m playground.highlife.check --erasure for live replay.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md">log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/README.md">erasure/README.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/projection.py">erasure/projection.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/freeze.py">erasure/freeze.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/trial.py">erasure/trial.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/results.json">erasure/results.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/test_erasure.py">erasure/test_erasure.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/af2ccc95bd49d633691e12510ce372463862b797/erasure/evidence.json">erasure/evidence.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -50,7 +51,10 @@
       &quot;erasure/evidence.json&quot;
     ],
     &quot;related&quot;: [
-      &quot;2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live&quot;
+      &quot;2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live&quot;,
+      &quot;2026-12-17-2113-can-highlife-infer-which-sensors-can-trade&quot;,
+      &quot;reading-the-swap&quot;,
+      &quot;research-body&quot;
     ],
     &quot;parts&quot;: [
       &quot;Nine sensors&quot;,
@@ -83,6 +87,20 @@
   },
   &quot;play&quot;: &quot;argiope/play.2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html&quot;,
   &quot;lab&quot;: &quot;argiope/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;switches&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live&quot;,
+        &quot;2026-12-17-2113-can-highlife-infer-which-sensors-can-trade&quot;,
+        &quot;2026-12-17-2232-project-erasure-highlife-without-a-handwritten&quot;,
+        &quot;reading-the-swap&quot;,
+        &quot;research-body&quot;
+      ],
+      &quot;question&quot;: &quot;Which connections can trade places without changing an answer?&quot;,
+      &quot;check&quot;: &quot;Keep the signals fixed and exchange just two addresses. Compare the first differing output.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-17/2232-project-erasure-highlife-without-a-handwritten.md&quot;: &quot;a4771948d1326133ebc265e76d71ec4c2707a9a88e03ff05efb7c236fada54a0&quot;,
     &quot;erasure/README.md&quot;: &quot;8ca4eff7981df58032951affcc25a2621be45e0f672f08452cb3a96ec7e47d3a&quot;,

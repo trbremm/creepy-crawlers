@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Analogy predictions</td><td>11 then 32 correct out of 32</td><td>Test combinations after single changes</td></tr><tr><td>Restored responses</td><td>75 of 75</td><td>Fixed order restored 37 at the same cost</td></tr><tr><td>After restart</td><td>All three operations matched</td><td>Third vocabulary</td></tr></tbody></table><p>Five supplied changes, equal costs and deterministic effects. Changes that cancel each other can break the rule. The list producer was supplied. No live route was edited.</p><h2>Parts and connections</h2><p>Pandora · Recursive hive · Recall</p>
-<p>The recursive hive picks probes that separate explanations of three local memory operations. Pandora tries joint changes and tests the cheapest predicted repair on disposable copies.</p><p></p>
+<p>The recursive hive picks probes that separate explanations of three local memory operations. Pandora tries joint changes and tests the cheapest predicted repair on disposable copies.</p><p><a href="../argiope/play.2026-12-18-0758-hive-school.html">Can the hive design a childhood?</a> · <a href="../argiope/play.2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html">Can Pandora remember a choice when the list moves?</a> · <a href="../argiope/play.pandora-counterexamples.html">Two changes can restore an answer</a> · <a href="../librarian/index.html">Which question goes first?</a> · <a href="../recursive-hive/index.html">The recursive hive</a> · <a href="../argiope/play.thiago-pilot.html">When should a hint stay quiet?</a> · <a href="../argiope/play.thiago-retention.html">When an old choice returns</a></p>
+<h2>Questions to try across studies</h2><p><b>Which correction changes the next answer?</b> Undo a single correction and repeat the original question before testing another one.</p><p><a href="../argiope/2026-12-18-0758-hive-school.html">Can the hive design a childhood?</a> · <a href="../argiope/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html">Can Pandora remember a choice when the list moves?</a> · <a href="../argiope/pandora-counterexamples.html">Two changes can restore an answer</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a> · <a href="../argiope/site-recursive-hive.html">The recursive hive</a></p><p><b>Does a remembered exception survive a conflicting example?</b> Use synthetic examples and compare the first answer before and after the conflict.</p><p><a href="../argiope/thiago-pilot.html">When should a hint stay quiet?</a> · <a href="../argiope/thiago-retention.html">When an old choice returns</a></p>
 <h2>Repeat the experiment</h2><p>Run python -B -S -m pandora cognition FRESH_FOLDER then repeat with --verify. Python and Node run locally.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/2e7b3466ddf0b046cebb2d7074ead1aab9fd41a0/log/2026-12-18/0939-cognition.md">log/2026-12-18/0939-cognition.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/2e7b3466ddf0b046cebb2d7074ead1aab9fd41a0/pandora/cognition.py">pandora/cognition.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/2e7b3466ddf0b046cebb2d7074ead1aab9fd41a0/pandora/self_study.py">pandora/self_study.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/2e7b3466ddf0b046cebb2d7074ead1aab9fd41a0/pandora/cognition-study.json">pandora/cognition-study.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -41,7 +42,15 @@
       &quot;Recursive hive&quot;,
       &quot;Recall&quot;
     ],
-    &quot;related&quot;: [],
+    &quot;related&quot;: [
+      &quot;2026-12-18-0758-hive-school&quot;,
+      &quot;2026-12-18-0846-pandora-remembers-local-obstacles-and-replays&quot;,
+      &quot;pandora-counterexamples&quot;,
+      &quot;site-librarian&quot;,
+      &quot;site-recursive-hive&quot;,
+      &quot;thiago-pilot&quot;,
+      &quot;thiago-retention&quot;
+    ],
     &quot;sources&quot;: [
       &quot;log/2026-12-18/0939-cognition.md&quot;,
       &quot;pandora/cognition.py&quot;,
@@ -71,6 +80,31 @@
   },
   &quot;play&quot;: &quot;argiope/play.pandora-cognition.html&quot;,
   &quot;lab&quot;: &quot;argiope/pandora-cognition.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;correction&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-18-0758-hive-school&quot;,
+        &quot;2026-12-18-0846-pandora-remembers-local-obstacles-and-replays&quot;,
+        &quot;pandora-cognition&quot;,
+        &quot;pandora-counterexamples&quot;,
+        &quot;site-librarian&quot;,
+        &quot;site-recursive-hive&quot;
+      ],
+      &quot;question&quot;: &quot;Which correction changes the next answer?&quot;,
+      &quot;check&quot;: &quot;Undo a single correction and repeat the original question before testing another one.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;exceptions&quot;,
+      &quot;members&quot;: [
+        &quot;thiago-pilot&quot;,
+        &quot;thiago-retention&quot;,
+        &quot;pandora-cognition&quot;
+      ],
+      &quot;question&quot;: &quot;Does a remembered exception survive a conflicting example?&quot;,
+      &quot;check&quot;: &quot;Use synthetic examples and compare the first answer before and after the conflict.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-18/0939-cognition.md&quot;: &quot;864112e2315cb87f3ce7d57a6b20fa3f8403feeae9494e38ff23273614ac9563&quot;,
     &quot;pandora/cognition.py&quot;: &quot;2784c672732b3ea5e5a7a3512bf5e972a240345a104474ee5ac58bb7477ea62e&quot;,

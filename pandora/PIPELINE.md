@@ -66,7 +66,7 @@ different question.
 |---|---|---|
 | G · Ground the body | Pandora and hive tooling | A body card with measured and assumed channels kept apart. Declare units, reference frames, delay, missing data and limits. Keep simulator truth private. |
 | H · Hand back the meaning | Hive translator, checked by Pandora | A wants sheet without implementation names. Reuse the existing language ladder. Each line identifies senses, needs, effect, consumer and a case that exposes a wrong reading. |
-| I · Inspect the shelf | Pandora with the Librarian | Search by operation. Check a real input, swapped input and disconnected path. A named module remains on the shelf until a downstream result changes. |
+| I · Inspect the shelf | Pandora with the Librarian | Use the [Librarian](../librarian/ROLE.md) to name the earlier study, relationship and deciding check. Search by operation. Check a real input, swapped input and disconnected path. A named module remains on the shelf until a downstream result changes. |
 | J · Join the parts on paper | Pandora | A capability plan bound to the exact sheet. Mark each supplier as demonstrated geometry, learned volume, provisional reference or open gap. Check sign, range, timing, density and readout. |
 | K · Keep the smallest question | Pandora | Choose the first uncertain edge whose answer would change the next experiment. Stop with an observation if that satisfies the request. |
 | L · Locate the missing supplier | Pandora | Reuse a working part. Ask the hive for an instrument or translation if evidence is missing. Request a school for a missing learned operation. Ask Mendel for a genome operation only where development is necessary. |

@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Left · 0 · Right · 1 · Start over · Feedback after each turn · Scout · Practice doors, oldest first</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory</p>
-<p>Hide a seed behind a door. The keeper can buy one extra signal from the scout. What happens when only paying customers find out if they were right?</p><p></p>
+<p>Hide a seed behind a door. The keeper can buy one extra signal from the scout. What happens when only paying customers find out if they were right?</p><p><a href="../hybrid/index.html">Where was the food last time?</a> · <a href="../babel/index.html">The first word</a> · <a href="../librarian/index.html">Which question goes first?</a> · <a href="../dreamwalker/index.html">Can darkness ring a bell?</a> · <a href="../ouroboros/index.html">Can a creature learn to notice?</a></p>
+<h2>Questions to try across studies</h2><p><b>When can an old answer help with a new request?</b> Change the request while holding the available memories fixed and inspect which one is used.</p><p><a href="../argiope/site-hybrid.html">Where was the food last time?</a> · <a href="../argiope/site-babel.html">The first word</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a> · <a href="../argiope/site-dreamwalker.html">Can darkness ring a bell?</a> · <a href="../argiope/site-ouroboros.html">Can a creature learn to notice?</a></p>
 <h2>Repeat the experiment</h2><p>Hide a seed and compare what the keeper asks with the second signal available and absent. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-babel-keeper.json">experiments/site/site-babel-keeper.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -55,10 +56,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-hybrid&quot;,
+      &quot;site-babel&quot;,
+      &quot;site-librarian&quot;,
+      &quot;site-dreamwalker&quot;,
+      &quot;site-ouroboros&quot;
+    ]
   },
   &quot;play&quot;: &quot;babel/keeper.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-babel-keeper.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;memory&quot;,
+      &quot;members&quot;: [
+        &quot;site-hybrid&quot;,
+        &quot;site-babel-keeper&quot;,
+        &quot;site-babel&quot;,
+        &quot;site-librarian&quot;,
+        &quot;site-dreamwalker&quot;,
+        &quot;site-ouroboros&quot;
+      ],
+      &quot;question&quot;: &quot;When can an old answer help with a new request?&quot;,
+      &quot;check&quot;: &quot;Change the request while holding the available memories fixed and inspect which one is used.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-babel-keeper.json&quot;: &quot;ee3548a8ff409f6d40ddceb2d810ad60355cd4d8b71828f5a998cbc46490a88a&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

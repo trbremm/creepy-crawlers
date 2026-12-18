@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>time = 2</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Play · Back · Step · Rewind · My guess · Light · Dark · Watch</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory</p>
-<p>Hold the stored lamp dark. Watch the two rows of flags, then restore the memory.</p><p></p>
+<p>Hold the stored lamp dark. Watch the two rows of flags, then restore the memory.</p><p><a href="../dreamwalker/index.html">Can darkness ring a bell?</a> · <a href="../dreamwalker/wheels.html">Which wheel slipped?</a> · <a href="../transplant/index.html">Which box will it open?</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a remembered route survive a change of body?</b> Keep the destination fixed and change the way a movement is expressed.</p><p><a href="../argiope/site-dreamwalker.html">Can darkness ring a bell?</a> · <a href="../argiope/site-dreamwalker-wheels.html">Which wheel slipped?</a> · <a href="../argiope/site-transplant.html">Which box will it open?</a></p>
 <h2>Repeat the experiment</h2><p>Compare the same alarm before and after forgetting. Start again with time = 2.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-dreamwalker-lab.json">experiments/site/site-dreamwalker-lab.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,27 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-dreamwalker&quot;,
+      &quot;site-dreamwalker-wheels&quot;,
+      &quot;site-transplant&quot;
+    ]
   },
   &quot;play&quot;: &quot;dreamwalker/lab.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-dreamwalker-lab.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;transfer&quot;,
+      &quot;members&quot;: [
+        &quot;site-dreamwalker&quot;,
+        &quot;site-dreamwalker-wheels&quot;,
+        &quot;site-dreamwalker-lab&quot;,
+        &quot;site-transplant&quot;
+      ],
+      &quot;question&quot;: &quot;Can a remembered route survive a change of body?&quot;,
+      &quot;check&quot;: &quot;Keep the destination fixed and change the way a movement is expressed.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-dreamwalker-lab.json&quot;: &quot;d3fa5de683e42d1383cb3169cc5a0c8f54e71a2e3d7fa81ee419669db3d03958&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

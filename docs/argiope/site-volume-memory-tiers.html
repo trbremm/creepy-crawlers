@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Density · Delay lengths · Relay · Cue</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory · Volume</p>
-<p>Follow one cue change through a fast bit, three delay rings and a gated bit.</p><p></p>
+<p>Follow one cue change through a fast bit, three delay rings and a gated bit.</p><p><a href="../volume/zeta.html">Zeta loops and hold arms</a> · <a href="../memory/index.html">Memory rings</a> · <a href="../tm/index.html">An imprecise Turing machine</a> · <a href="../volume/reread.html">A sentence takes root</a></p>
+<h2>Questions to try across studies</h2><p><b>How long can a reader recover a past event?</b> Insert a quiet interval and check the earliest point at which the readings agree.</p><p><a href="../argiope/site-volume-zeta.html">Zeta loops and hold arms</a> · <a href="../argiope/site-memory.html">Memory rings</a> · <a href="../argiope/site-tm.html">An imprecise Turing machine</a> · <a href="../argiope/site-volume-reread.html">A sentence takes root</a></p>
 <h2>Repeat the experiment</h2><p>Change one cue and compare when each memory tier notices. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-memory-tiers.json">experiments/site/site-volume-memory-tiers.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-zeta&quot;,
+      &quot;site-memory&quot;,
+      &quot;site-tm&quot;,
+      &quot;site-volume-reread&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/memory-tiers.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-memory-tiers.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;retention&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-zeta&quot;,
+        &quot;site-volume-memory-tiers&quot;,
+        &quot;site-memory&quot;,
+        &quot;site-tm&quot;,
+        &quot;site-volume-reread&quot;
+      ],
+      &quot;question&quot;: &quot;How long can a reader recover a past event?&quot;,
+      &quot;check&quot;: &quot;Insert a quiet interval and check the earliest point at which the readings agree.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-memory-tiers.json&quot;: &quot;f8139393fb75b75169229d454711c57e7465c0510c5c47c9edbf7fb3bfd71f8b&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

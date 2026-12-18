@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>pieces = 12, plen = 0.25, fin = 3, head = 0.5</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Body · fish, alive · pillbug, plan only · Pieces · Piece length · Tail fin · Head · Joints</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Genome · Creatures</p>
-<p>A fish whose body and brain grow from one description. Stretch it, mirror its joints, and let it try its own tail before it hunts.</p><p></p>
+<p>A fish whose body and brain grow from one description. Stretch it, mirror its joints, and let it try its own tail before it hunts.</p><p><a href="../joint/index.html">A sentence becomes a fish</a> · <a href="../bolt/bodycard.html">Meet a new ball</a> · <a href="../bestiary/genomes.html">The bestiary as genomes</a> · <a href="../genome/index.html">The genome language</a></p>
+<h2>Questions to try across studies</h2><p><b>Which body details survive translation from a genome?</b> Change one joint or connection and inspect the first part of the body that changes.</p><p><a href="../argiope/site-joint.html">A sentence becomes a fish</a> · <a href="../argiope/site-bolt-bodycard.html">Meet a new ball</a> · <a href="../argiope/site-bestiary-genomes.html">The bestiary as genomes</a> · <a href="../argiope/site-genome.html">The genome language</a></p>
 <h2>Repeat the experiment</h2><p>Stretch the fish and check which connections follow its body. Start again with pieces = 12, plen = 0.25, fin = 3, head = 0.5.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-bodygen.json">experiments/site/site-bodygen.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-joint&quot;,
+      &quot;site-bolt-bodycard&quot;,
+      &quot;site-bestiary-genomes&quot;,
+      &quot;site-genome&quot;
+    ]
   },
   &quot;play&quot;: &quot;bodygen/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-bodygen.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;plan&quot;,
+      &quot;members&quot;: [
+        &quot;site-bodygen&quot;,
+        &quot;site-joint&quot;,
+        &quot;site-bolt-bodycard&quot;,
+        &quot;site-bestiary-genomes&quot;,
+        &quot;site-genome&quot;
+      ],
+      &quot;question&quot;: &quot;Which body details survive translation from a genome?&quot;,
+      &quot;check&quot;: &quot;Change one joint or connection and inspect the first part of the body that changes.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-bodygen.json&quot;: &quot;660477cc7a991c3bc1fd4b1a80ed0ce95fda0013d3d702cc8189ce45d4e7200e&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

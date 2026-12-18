@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>From the original page</td><td>An idea tested honestly: counting the shelf like primes. Mostly negative.</td><td>Author description</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Density · Archive</p>
-<p>An idea tested honestly: counting the shelf like primes. Mostly negative.</p><p></p>
+<p>An idea tested honestly: counting the shelf like primes. Mostly negative.</p><p><a href="../volume/tensors.html">Can a volume do what a tensor does?</a> · <a href="../density/index.html">Parts as fields</a> · <a href="../volume/lattice.html">Early lattice volumes</a> · <a href="../volume/zeta.html">Zeta loops and hold arms</a></p>
+<h2>Questions to try across studies</h2><p><b>What changes when points are packed closer together?</b> Compare the same-sized region at two spacings and track the size of its response.</p><p><a href="../argiope/site-volume-tensors.html">Can a volume do what a tensor does?</a> · <a href="../argiope/site-density.html">Parts as fields</a> · <a href="../argiope/site-volume-lattice.html">Early lattice volumes</a> · <a href="../argiope/site-volume-zeta.html">Zeta loops and hold arms</a></p>
 <h2>Repeat the experiment</h2><p>Compare the shelf count with the prime count over the same interval. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-zeta.json">experiments/site/site-zeta.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-tensors&quot;,
+      &quot;site-density&quot;,
+      &quot;site-volume-lattice&quot;,
+      &quot;site-volume-zeta&quot;
+    ]
   },
   &quot;play&quot;: &quot;zeta/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-zeta.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;density&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-tensors&quot;,
+        &quot;site-density&quot;,
+        &quot;site-zeta&quot;,
+        &quot;site-volume-lattice&quot;,
+        &quot;site-volume-zeta&quot;
+      ],
+      &quot;question&quot;: &quot;What changes when points are packed closer together?&quot;,
+      &quot;check&quot;: &quot;Compare the same-sized region at two spacings and track the size of its response.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-zeta.json&quot;: &quot;5858a40fbea6863028eb3942b174f04f905d17eb7695d27348cd6dd6becc5fb4&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

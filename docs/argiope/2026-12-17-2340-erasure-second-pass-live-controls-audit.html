@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Dark flight</td><td>Two height corrections</td><td>Site and saved copy</td></tr><tr><td>Meadow</td><td>Six probes passed</td><td>Two boards and three eye seeds</td></tr></tbody></table><p>Two lamp positions and one browser body. The meadow checks use fixed inputs. The earlier rules taught both schools offline.</p><h2>Parts and connections</h2><p>Meadow · Flight · Offline copy</p>
-<p>We disconnected one command at a time in the running flight. In the meadow we disabled the old rest limits and checked both directions of the switch.</p><p><a href="../argiope/play.2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a> · <a href="../fly/rhythm.html">Can a fly learn to steer and climb?</a></p>
+<p>We disconnected one command at a time in the running flight. In the meadow we disabled the old rest limits and checked both directions of the switch.</p><p><a href="../argiope/play.2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a> · <a href="../fly/rhythm.html">Can a fly learn to steer and climb?</a> · <a href="../fly/rhythm.html">Which part made the decision?</a> · <a href="../decide/index.html">When does a tired bug rest?</a> · <a href="../fly/rhythm.html">A bright light and a full stomach</a></p>
+<h2>Questions to try across studies</h2><p><b>Where does a measured reaction become a movement?</b> Hold the stimulus fixed and compare the intermediate response with the final movement.</p><p><a href="../argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html">Which part made the decision?</a> · <a href="../argiope/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.html">When does a tired bug rest?</a> · <a href="../argiope/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.html">A bright light and a full stomach</a> · <a href="../argiope/2026-12-17-2339-erasure-fly-steering-and-altitude-school.html">Can a fly learn to steer and climb?</a> · <a href="../argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a></p>
 <h2>Repeat the experiment</h2><p>Run python erasure/consumers.py with Playwright. Compare the site with the saved flight.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/log/2026-12-17/2340-erasure-second-pass-live-controls-audit.md">log/2026-12-17/2340-erasure-second-pass-live-controls-audit.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/erasure/consumers.py">erasure/consumers.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/erasure/second.json">erasure/second.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/erasure/export_rest.py">erasure/export_rest.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/rationality/build_flight.py">rationality/build_flight.py</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -48,7 +49,10 @@
     ],
     &quot;related&quot;: [
       &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;,
-      &quot;2026-12-17-2339-erasure-fly-steering-and-altitude-school&quot;
+      &quot;2026-12-17-2339-erasure-fly-steering-and-altitude-school&quot;,
+      &quot;2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers&quot;,
+      &quot;2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset&quot;,
+      &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;
     ],
     &quot;parts&quot;: [
       &quot;Meadow&quot;,
@@ -70,6 +74,21 @@
   },
   &quot;play&quot;: &quot;fly/rhythm.html&quot;,
   &quot;lab&quot;: &quot;argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;reaction&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers&quot;,
+        &quot;2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset&quot;,
+        &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+        &quot;2026-12-17-2339-erasure-fly-steering-and-altitude-school&quot;,
+        &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;,
+        &quot;2026-12-17-2340-erasure-second-pass-live-controls-audit&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a measured reaction become a movement?&quot;,
+      &quot;check&quot;: &quot;Hold the stimulus fixed and compare the intermediate response with the final movement.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-17/2340-erasure-second-pass-live-controls-audit.md&quot;: &quot;86bbc009ef6081c788207fbfdbab3167638474ece92a6cfd6f5874a39a3f7764&quot;,
     &quot;erasure/consumers.py&quot;: &quot;0ab368954a425601707d97e833ff286b0381a929fa1a2eb28b97a6c593b3fa10&quot;,

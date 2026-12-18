@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>tau = 0.8, n = 13</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>How close the candidates are · Judge looks at · 1 world · 2 · 4 · 8 · Candidates · Draw a set</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Choice · Method</p>
-<p>Why the designers tried the best recipe and kept a worse one: a noisy judge among close candidates. Slide and watch the pick.</p><p></p>
+<p>Why the designers tried the best recipe and kept a worse one: a noisy judge among close candidates. Slide and watch the pick.</p><p><a href="../ouroboros/index.html">Can a creature learn to notice?</a> · <a href="../ouroboros/metabolism.html">Can curiosity pay for itself?</a> · <a href="../ouroboros/dial.html">When can a question be skipped?</a> · <a href="../ouroboros/lab.html">Take away the observer</a> · <a href="../neurons/index.html">A chooser</a> · <a href="../decide/index.html">Choosing</a> · <a href="../volume/branch.html">Which question next?</a> · <a href="../volume/comparison.html">Comparing</a></p>
+<h2>Questions to try across studies</h2><p><b>Can the cost of checking change the best choice?</b> Hold the choices fixed and increase the cost of asking for more evidence.</p><p><a href="../argiope/site-ouroboros.html">Can a creature learn to notice?</a> · <a href="../argiope/site-ouroboros-metabolism.html">Can curiosity pay for itself?</a> · <a href="../argiope/site-ouroboros-dial.html">When can a question be skipped?</a> · <a href="../argiope/site-ouroboros-lab.html">Take away the observer</a></p><p><b>When does a small difference change a choice?</b> Balance two inputs and then disturb just one side to test the tie.</p><p><a href="../argiope/site-neurons.html">A chooser</a> · <a href="../argiope/site-decide.html">Choosing</a> · <a href="../argiope/site-volume-branch.html">Which question next?</a> · <a href="../argiope/site-volume-comparison.html">Comparing</a></p>
 <h2>Repeat the experiment</h2><p>Compare two recipes on the same task and check where their results disagree. Start again with tau = 0.8, n = 13.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-choosing.json">experiments/site/site-choosing.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-ouroboros&quot;,
+      &quot;site-ouroboros-metabolism&quot;,
+      &quot;site-ouroboros-dial&quot;,
+      &quot;site-ouroboros-lab&quot;,
+      &quot;site-neurons&quot;,
+      &quot;site-decide&quot;,
+      &quot;site-volume-branch&quot;,
+      &quot;site-volume-comparison&quot;
+    ]
   },
   &quot;play&quot;: &quot;choosing/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-choosing.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;cost&quot;,
+      &quot;members&quot;: [
+        &quot;site-ouroboros&quot;,
+        &quot;site-ouroboros-metabolism&quot;,
+        &quot;site-ouroboros-dial&quot;,
+        &quot;site-ouroboros-lab&quot;,
+        &quot;site-choosing&quot;
+      ],
+      &quot;question&quot;: &quot;Can the cost of checking change the best choice?&quot;,
+      &quot;check&quot;: &quot;Hold the choices fixed and increase the cost of asking for more evidence.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;choice&quot;,
+      &quot;members&quot;: [
+        &quot;site-neurons&quot;,
+        &quot;site-decide&quot;,
+        &quot;site-choosing&quot;,
+        &quot;site-volume-branch&quot;,
+        &quot;site-volume-comparison&quot;
+      ],
+      &quot;question&quot;: &quot;When does a small difference change a choice?&quot;,
+      &quot;check&quot;: &quot;Balance two inputs and then disturb just one side to test the tie.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-choosing.json&quot;: &quot;b0fcab856447f0037293c02d34a96e7d8ada0e5eca479f4a030dba48276ba371&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

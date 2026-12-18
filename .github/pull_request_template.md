@@ -12,6 +12,10 @@
 
 <!-- One line added to LESSONS.md with its evidence, or "none". Retire a lesson this PR showed wrong (`wrong:` + evidence). -->
 
+## Librarian
+
+<!-- Link the committed decision, prior study and deciding check. -->
+
 ## Site
 
 <!-- Journal line and page updated (docs/), or why not. -->

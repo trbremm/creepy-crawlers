@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Local replay</td><td>10 tests passed</td><td>Three recorded improvements</td></tr><tr><td>Existing behaviour</td><td>33 tests passed</td><td>Workbench, phrase learning and needs</td></tr></tbody></table><p>Choice frequency cannot establish correctness. The tests cover three local improvements. They do not measure a change in GPT or the intelligence of a creature.</p><h2>Parts and connections</h2><p>Local catalog · Practice memory · Needs</p>
-<p>Pandora counts choices by the identity of each tool in a set. For unanswered questions, an explicitly taught phrase can point to a local supplier. Pandora checks the supplier again before using it.</p><p></p>
+<p>Pandora counts choices by the identity of each tool in a set. For unanswered questions, an explicitly taught phrase can point to a local supplier. Pandora checks the supplier again before using it.</p><p><a href="../argiope/play.2026-12-18-0758-hive-school.html">Can the hive design a childhood?</a> · <a href="../argiope/play.pandora-cognition.html">Pandora studies her own tools</a> · <a href="../argiope/play.pandora-counterexamples.html">Two changes can restore an answer</a> · <a href="../librarian/index.html">Which question goes first?</a> · <a href="../recursive-hive/index.html">The recursive hive</a></p>
+<h2>Questions to try across studies</h2><p><b>Which correction changes the next answer?</b> Undo a single correction and repeat the original question before testing another one.</p><p><a href="../argiope/2026-12-18-0758-hive-school.html">Can the hive design a childhood?</a> · <a href="../argiope/pandora-cognition.html">Pandora studies her own tools</a> · <a href="../argiope/pandora-counterexamples.html">Two changes can restore an answer</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a> · <a href="../argiope/site-recursive-hive.html">The recursive hive</a></p>
 <h2>Repeat the experiment</h2><p>From the repository run python -B -S -m pandora growth check. The checks use temporary databases and fresh processes.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/cb567a903c228a74c18f387a341030f2c97bf5de/log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md">log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/cb567a903c228a74c18f387a341030f2c97bf5de/pandora/growth.py">pandora/growth.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/cb567a903c228a74c18f387a341030f2c97bf5de/pandora/test_growth.py">pandora/test_growth.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/cb567a903c228a74c18f387a341030f2c97bf5de/pandora/growth_cases.json">pandora/growth_cases.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/cb567a903c228a74c18f387a341030f2c97bf5de/pandora/GROWTH.md">pandora/GROWTH.md</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -46,7 +47,13 @@
       &quot;pandora/growth_cases.json&quot;,
       &quot;pandora/GROWTH.md&quot;
     ],
-    &quot;related&quot;: [],
+    &quot;related&quot;: [
+      &quot;2026-12-18-0758-hive-school&quot;,
+      &quot;pandora-cognition&quot;,
+      &quot;pandora-counterexamples&quot;,
+      &quot;site-librarian&quot;,
+      &quot;site-recursive-hive&quot;
+    ],
     &quot;parts&quot;: [
       &quot;Local catalog&quot;,
       &quot;Practice memory&quot;,
@@ -67,11 +74,26 @@
   },
   &quot;play&quot;: &quot;argiope/play.2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html&quot;,
   &quot;lab&quot;: &quot;argiope/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;correction&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-18-0758-hive-school&quot;,
+        &quot;2026-12-18-0846-pandora-remembers-local-obstacles-and-replays&quot;,
+        &quot;pandora-cognition&quot;,
+        &quot;pandora-counterexamples&quot;,
+        &quot;site-librarian&quot;,
+        &quot;site-recursive-hive&quot;
+      ],
+      &quot;question&quot;: &quot;Which correction changes the next answer?&quot;,
+      &quot;check&quot;: &quot;Undo a single correction and repeat the original question before testing another one.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md&quot;: &quot;33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867&quot;,
     &quot;pandora/growth.py&quot;: &quot;b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600&quot;,
-    &quot;pandora/test_growth.py&quot;: &quot;73a90686016389526506239e4a30fde685c21ab8717e07c2fe3dbccf623d95c5&quot;,
-    &quot;pandora/growth_cases.json&quot;: &quot;3595630af21cb48960f4b575b2456452e9a2d8adde443beb345ead70c20078b8&quot;,
+    &quot;pandora/test_growth.py&quot;: &quot;509315a26b94ced9864eb2d6ec7cd398fcddb36a06528285add19c29453987b9&quot;,
+    &quot;pandora/growth_cases.json&quot;: &quot;9a525cd3691f14dc8b5c2cde582782a13743fd1c11ff7942ce5da74f30ed7a39&quot;,
     &quot;pandora/GROWTH.md&quot;: &quot;57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f&quot;,
     &quot;docs/style/pyro.js&quot;: &quot;493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67&quot;,
     &quot;docs/recursive-hive/discover.js&quot;: &quot;0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691&quot;,

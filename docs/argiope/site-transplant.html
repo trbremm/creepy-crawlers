@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>World · Reader · Goal · Swap positions · Cross wire · Repair · Replay the needless question · Try two readers that agree</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Translation · Method</p>
-<p>Move one reader between two language models. Cover a bit and predict whether it asks or guesses.</p><p></p>
+<p>Move one reader between two language models. Cover a bit and predict whether it asks or guesses.</p><p><a href="../dreamwalker/index.html">Can darkness ring a bell?</a> · <a href="../dreamwalker/wheels.html">Which wheel slipped?</a> · <a href="../dreamwalker/lab.html">What changes when it forgets?</a> · <a href="../graft/index.html">Two rings teach a language model a beat</a> · <a href="../volume/colonies.html">The dividing ear</a> · <a href="../volume/seams.html">How seams work</a> · <a href="../scavenger/index.html">Which question splits the pair?</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a remembered route survive a change of body?</b> Keep the destination fixed and change the way a movement is expressed.</p><p><a href="../argiope/site-dreamwalker.html">Can darkness ring a bell?</a> · <a href="../argiope/site-dreamwalker-wheels.html">Which wheel slipped?</a> · <a href="../argiope/site-dreamwalker-lab.html">What changes when it forgets?</a></p><p><b>Which connections survive a change of neighbours?</b> Keep the part fixed and move its attachment to a different neighbour before replay.</p><p><a href="../argiope/site-graft.html">Two rings teach a language model a beat</a> · <a href="../argiope/site-volume-colonies.html">The dividing ear</a> · <a href="../argiope/site-volume-seams.html">How seams work</a> · <a href="../argiope/site-scavenger.html">Which question splits the pair?</a></p>
 <h2>Repeat the experiment</h2><p>Cover a bit and compare the same reader in each model. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-transplant.json">experiments/site/site-transplant.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,43 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-dreamwalker&quot;,
+      &quot;site-dreamwalker-wheels&quot;,
+      &quot;site-dreamwalker-lab&quot;,
+      &quot;site-graft&quot;,
+      &quot;site-volume-colonies&quot;,
+      &quot;site-volume-seams&quot;,
+      &quot;site-scavenger&quot;
+    ]
   },
   &quot;play&quot;: &quot;transplant/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-transplant.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;transfer&quot;,
+      &quot;members&quot;: [
+        &quot;site-dreamwalker&quot;,
+        &quot;site-dreamwalker-wheels&quot;,
+        &quot;site-dreamwalker-lab&quot;,
+        &quot;site-transplant&quot;
+      ],
+      &quot;question&quot;: &quot;Can a remembered route survive a change of body?&quot;,
+      &quot;check&quot;: &quot;Keep the destination fixed and change the way a movement is expressed.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;graft&quot;,
+      &quot;members&quot;: [
+        &quot;site-graft&quot;,
+        &quot;site-volume-colonies&quot;,
+        &quot;site-volume-seams&quot;,
+        &quot;site-transplant&quot;,
+        &quot;site-scavenger&quot;
+      ],
+      &quot;question&quot;: &quot;Which connections survive a change of neighbours?&quot;,
+      &quot;check&quot;: &quot;Keep the part fixed and move its attachment to a different neighbour before replay.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-transplant.json&quot;: &quot;79b8493bdbbead25f5241752f5a3159c89853cf957e126ed12430c136e858b47&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

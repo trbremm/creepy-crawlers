@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>cap = 800</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Run · Step · Retry round · Reset · Next round limit · Price of a reading · Cost of a mistake · Free corrections</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Choice</p>
-<p>One of two familiar patterns returns. Turn up the cost of a mistake and watch the creature decide how much of its memory to consult.</p><p></p>
+<p>One of two familiar patterns returns. Turn up the cost of a mistake and watch the creature decide how much of its memory to consult.</p><p><a href="../material-local/context.html">What did the reader hear?</a> · <a href="../material-local/dial-001.html">How much thought can one round afford?</a> · <a href="../material-local/tape.html">Learning to count · Plastic Turing machine</a> · <a href="../memory/index.html">Memory rings</a></p>
+<h2>Questions to try across studies</h2><p><b>Can the same input mean different things after a different history?</b> Repeat the last input after two different beginnings and compare the next reading.</p><p><a href="../argiope/site-material-local-context.html">What did the reader hear?</a> · <a href="../argiope/site-material-local-dial-001.html">How much thought can one round afford?</a> · <a href="../argiope/site-material-local-tape.html">Learning to count · Plastic Turing machine</a> · <a href="../argiope/site-memory.html">Memory rings</a></p>
 <h2>Repeat the experiment</h2><p>Change the cost of another question and check when it gets skipped. Start again with cap = 800.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-material-local-dial-002.json">experiments/site/site-material-local-dial-002.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-material-local-context&quot;,
+      &quot;site-material-local-dial-001&quot;,
+      &quot;site-material-local-tape&quot;,
+      &quot;site-memory&quot;
+    ]
   },
   &quot;play&quot;: &quot;material-local/dial-002.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-material-local-dial-002.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;history&quot;,
+      &quot;members&quot;: [
+        &quot;site-material-local-context&quot;,
+        &quot;site-material-local-dial-001&quot;,
+        &quot;site-material-local-dial-002&quot;,
+        &quot;site-material-local-tape&quot;,
+        &quot;site-memory&quot;
+      ],
+      &quot;question&quot;: &quot;Can the same input mean different things after a different history?&quot;,
+      &quot;check&quot;: &quot;Repeat the last input after two different beginnings and compare the next reading.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-material-local-dial-002.json&quot;: &quot;8b22b996ca3c1e3bc14e2c85864d25caf715dd5a46c4e1efb1bd0326210263f6&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

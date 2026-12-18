@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>puff · prod · keep tapping · tap once · new place · fresh ring · short · medium</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Feedback · Parts</p>
-<p>A link that tires of its own traffic: the ring stops startling at a repeated touch, not at a new one.</p><p></p>
+<p>A link that tires of its own traffic: the ring stops startling at a repeated touch, not at a new one.</p><p><a href="../volume/smooth.html">When a line remembers</a> · <a href="../basis/index.html">Which thread remembers?</a> · <a href="../volume/zeta.html">Zeta loops and hold arms</a> · <a href="../argiope/play.2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a></p>
+<h2>Questions to try across studies</h2><p><b>When does feedback keep a signal alive?</b> Remove the input after the same pulse and compare decay with persistence.</p><p><a href="../argiope/site-volume-smooth.html">When a line remembers</a> · <a href="../argiope/site-basis.html">Which thread remembers?</a> · <a href="../argiope/site-volume-zeta.html">Zeta loops and hold arms</a> · <a href="../argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a></p>
 <h2>Repeat the experiment</h2><p>Repeat a signal and compare the first and last response. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-habit.json">experiments/site/site-habit.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-smooth&quot;,
+      &quot;site-basis&quot;,
+      &quot;site-volume-zeta&quot;,
+      &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;
+    ]
   },
   &quot;play&quot;: &quot;habit/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-habit.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;feedback&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-smooth&quot;,
+        &quot;site-basis&quot;,
+        &quot;site-habit&quot;,
+        &quot;site-volume-zeta&quot;,
+        &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;
+      ],
+      &quot;question&quot;: &quot;When does feedback keep a signal alive?&quot;,
+      &quot;check&quot;: &quot;Remove the input after the same pulse and compare decay with persistence.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-habit.json&quot;: &quot;a6c8ef60265c8056aace83704a3acf92b0a14160418ea3a3cd3780b4929f9163&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

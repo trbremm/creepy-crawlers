@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>gap = 800, width = 101</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Alternating · Grouped · Scrambled · Pause · Next flash · Silence · Clock · Long gap</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Memory</p>
-<p>Each flash moves the dark bead. The two large knots mark the places seed 1 learned to open the gate. The bars show its response at each arrival. Playback slows the fly clock fivefold. Silence advances the reader by 320 ms of fly time.</p><p></p>
+<p>Each flash moves the dark bead. The two large knots mark the places seed 1 learned to open the gate. The bars show its response at each arrival. Playback slows the fly clock fivefold. Silence advances the reader by 320 ms of fly time.</p><p><a href="../volume/checkerboard.html">A clock on a checkerboard</a> · <a href="../two-rings/index.html">Two rings of memory</a> · <a href="../volume/learnbeat.html">A clock that learns your beat</a> · <a href="../energy/rings.html">Rings within grids · Creepy Crawlers</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a delay change the rhythm?</b> Add a delay on one route and count ticks until the same event returns.</p><p><a href="../argiope/slow-link.html">A clock on a checkerboard</a> · <a href="../argiope/site-two-rings.html">Two rings of memory</a> · <a href="../argiope/site-volume-learnbeat.html">A clock that learns your beat</a> · <a href="../argiope/site-energy-rings.html">Rings within grids · Creepy Crawlers</a></p>
 <h2>Repeat the experiment</h2><p>Compare the three gaps and see which one changes the next response. Start again with gap = 800, width = 101.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-rhythm.json">experiments/site/site-volume-rhythm.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;slow-link&quot;,
+      &quot;site-two-rings&quot;,
+      &quot;site-volume-learnbeat&quot;,
+      &quot;site-energy-rings&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/rhythm.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-rhythm.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;rhythm&quot;,
+      &quot;members&quot;: [
+        &quot;slow-link&quot;,
+        &quot;site-two-rings&quot;,
+        &quot;site-volume-learnbeat&quot;,
+        &quot;site-volume-rhythm&quot;,
+        &quot;site-energy-rings&quot;
+      ],
+      &quot;question&quot;: &quot;When does a delay change the rhythm?&quot;,
+      &quot;check&quot;: &quot;Add a delay on one route and count ticks until the same event returns.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-rhythm.json&quot;: &quot;45030999b67e646cddbc6f7e249d323f6038d57a6ed00fc094ff8c7ea87d0f7e&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

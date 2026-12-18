@@ -25,6 +25,7 @@ def main():
     mode = ["--detach"] if args.branch == "-" else ["-b", args.branch]
     git("worktree", "add", "--no-checkout", *mode, "--", target, args.base)
     git("sparse-checkout", "set", "--cone", "--", "log", "debt", "oppenheimer",
+        "librarian", "mendel", "pandora",
         *args.folders, cwd=target)
     git("read-tree", "-mu", "HEAD", cwd=target)
     print(f"Created {target}. Expand there with git sparse-checkout add DIRECTORY.")

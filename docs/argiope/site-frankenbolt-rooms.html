@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>scrub = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Pause · Step · Lamp brightness · Mirror room · Clear floor · Undo · Save room · Start shadow</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Light · Creatures</p>
-<p>Drag a lamp, paint shade and ice, then move FrankenBOLT into another room. Watch what its memory gets wrong.</p><p></p>
+<p>Drag a lamp, paint shade and ice, then move FrankenBOLT into another room. Watch what its memory gets wrong.</p><p><a href="../frankenbolt/index.html">Frankenbolt</a> · <a href="../brain-garden/index.html">Tidepool</a> · <a href="../frankenbolt/molt.html">Frankenbolt · First molt</a> · <a href="../frankenbolt/shadow.html">Frankenbolt · Two childhoods</a></p>
+<h2>Questions to try across studies</h2><p><b>How much of a response survives growth?</b> Hold the scene fixed and compare the first response before and after changing the body.</p><p><a href="../argiope/site-frankenbolt.html">Frankenbolt</a> · <a href="../argiope/site-brain-garden.html">Tidepool</a> · <a href="../argiope/site-frankenbolt-molt.html">Frankenbolt · First molt</a> · <a href="../argiope/site-frankenbolt-shadow.html">Frankenbolt · Two childhoods</a></p>
 <h2>Repeat the experiment</h2><p>Move the lamp between rooms while keeping the floor the same. Start again with scrub = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-frankenbolt-rooms.json">experiments/site/site-frankenbolt-rooms.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-frankenbolt&quot;,
+      &quot;site-brain-garden&quot;,
+      &quot;site-frankenbolt-molt&quot;,
+      &quot;site-frankenbolt-shadow&quot;
+    ]
   },
   &quot;play&quot;: &quot;frankenbolt/rooms.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-frankenbolt-rooms.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;growth&quot;,
+      &quot;members&quot;: [
+        &quot;site-frankenbolt&quot;,
+        &quot;site-brain-garden&quot;,
+        &quot;site-frankenbolt-rooms&quot;,
+        &quot;site-frankenbolt-molt&quot;,
+        &quot;site-frankenbolt-shadow&quot;
+      ],
+      &quot;question&quot;: &quot;How much of a response survives growth?&quot;,
+      &quot;check&quot;: &quot;Hold the scene fixed and compare the first response before and after changing the body.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-frankenbolt-rooms.json&quot;: &quot;7694f180f9fcfda2175de9181985fe9bd06fefc73fde0ec3dc66677622f8754b&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

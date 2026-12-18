@@ -29,6 +29,15 @@ jobs:
         run: |
           git fetch --quiet --depth=1 origin "${{ github.base_ref }}"
           python lookup.py --diff FETCH_HEAD || true
+      - name: Librarian comparison and disconnected path tests
+        run: python -B -S -m unittest librarian.test_relations
+      - name: Librarian checks project changes against the PR baseline
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE_SHA"
+          python -B -S -m pandora librarian check --base "$BASE_SHA"
       - name: PR body names what it reused (report only; owner 2026-12-13, AGENTS.md "Before you build")
         if: github.event_name == 'pull_request'
         run: python lookup.py --pr-report "$GITHUB_EVENT_PATH" || true

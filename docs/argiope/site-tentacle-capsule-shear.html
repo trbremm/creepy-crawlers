@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>platen-x = 8, platen-y = 5</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>X paddle (mm) · Y paddle (mm) · Hold for 24 ticks · Wait 40 ticks · Release both paddles</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Touch</p>
-<p>Move the paddles to push the distal end sideways. The bands are material cross-sections of the same capsule. The band at the clamp stays fixed.</p><p></p>
+<p>Move the paddles to push the distal end sideways. The bands are material cross-sections of the same capsule. The band at the clamp stays fixed.</p><p><a href="../tentacle/sensory-capacitor.html">Touch and joint load</a> · <a href="../tentacle/contact-integration.html">Live contact integration</a> · <a href="../tentacle/sheared-skin.html">Sensory volumes on shearing capsules</a> · <a href="../tentacle/lab.html">Tentacle lab</a> · <a href="../tentacle-skin/index.html">A skin for the tentacle</a></p>
+<h2>Questions to try across studies</h2><p><b>Does the order of contacts survive in the skin?</b> Reverse two touches while keeping their positions fixed and compare the next reading.</p><p><a href="../argiope/site-tentacle-sensory-capacitor.html">Touch and joint load</a> · <a href="../argiope/site-tentacle-contact-integration.html">Live contact integration</a> · <a href="../argiope/site-tentacle-sheared-skin.html">Sensory volumes on shearing capsules</a> · <a href="../argiope/site-tentacle-lab.html">Tentacle lab</a> · <a href="../argiope/site-tentacle-skin.html">A skin for the tentacle</a></p>
 <h2>Repeat the experiment</h2><p>Push the far end sideways and follow a band along the arm. Start again with platen-x = 8, platen-y = 5.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-tentacle-capsule-shear.json">experiments/site/site-tentacle-capsule-shear.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-tentacle-sensory-capacitor&quot;,
+      &quot;site-tentacle-contact-integration&quot;,
+      &quot;site-tentacle-sheared-skin&quot;,
+      &quot;site-tentacle-lab&quot;,
+      &quot;site-tentacle-skin&quot;
+    ]
   },
   &quot;play&quot;: &quot;tentacle/capsule-shear.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-tentacle-capsule-shear.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;skin&quot;,
+      &quot;members&quot;: [
+        &quot;site-tentacle-sensory-capacitor&quot;,
+        &quot;site-tentacle-contact-integration&quot;,
+        &quot;site-tentacle-sheared-skin&quot;,
+        &quot;site-tentacle-lab&quot;,
+        &quot;site-tentacle-capsule-shear&quot;,
+        &quot;site-tentacle-skin&quot;
+      ],
+      &quot;question&quot;: &quot;Does the order of contacts survive in the skin?&quot;,
+      &quot;check&quot;: &quot;Reverse two touches while keeping their positions fixed and compare the next reading.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-tentacle-capsule-shear.json&quot;: &quot;b272cabe11c57e9bd450acd0b1b42ab953e4936efb9c283efdf8f7a00fface91&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

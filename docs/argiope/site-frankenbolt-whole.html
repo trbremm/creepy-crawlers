@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>self = 2</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Listening · Plain · Shut the ear · Remember the push · Listen, then push · Across the push · Numb body · Beat</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Hearing · Creatures</p>
-<p>Its own push is seven times louder than a knock. Change how Frankenbolt listens, change the beat, then knock Stop and Here.</p><p></p>
+<p>Its own push is seven times louder than a knock. Change how Frankenbolt listens, change the beat, then knock Stop and Here.</p><p><a href="../frankenbolt/index.html">Frankenbolt</a> · <a href="../frankenbolt/compiled.html">Listening Frankenbolt</a> · <a href="../frankenbolt/loops.html">Who gets trusted?</a> · <a href="../frankenbolt/motion.html">After the knock</a> · <a href="../frankenbolt/ear.html">The missing knock</a></p>
+<h2>Questions to try across studies</h2><p><b>Where does a sound start to change movement?</b> Repeat a sound at rest and in motion and compare the first diverging response.</p><p><a href="../argiope/site-frankenbolt.html">Frankenbolt</a> · <a href="../argiope/site-frankenbolt-compiled.html">Listening Frankenbolt</a> · <a href="../argiope/site-frankenbolt-loops.html">Who gets trusted?</a> · <a href="../argiope/site-frankenbolt-motion.html">After the knock</a> · <a href="../argiope/site-frankenbolt-ear.html">The missing knock</a></p>
 <h2>Repeat the experiment</h2><p>Compare an external knock with the signal from the ball’s own push. Start again with self = 2.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-frankenbolt-whole.json">experiments/site/site-frankenbolt-whole.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,31 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-frankenbolt&quot;,
+      &quot;site-frankenbolt-compiled&quot;,
+      &quot;site-frankenbolt-loops&quot;,
+      &quot;site-frankenbolt-motion&quot;,
+      &quot;site-frankenbolt-ear&quot;
+    ]
   },
   &quot;play&quot;: &quot;frankenbolt/whole.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-frankenbolt-whole.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;ear-to-motor&quot;,
+      &quot;members&quot;: [
+        &quot;site-frankenbolt&quot;,
+        &quot;site-frankenbolt-compiled&quot;,
+        &quot;site-frankenbolt-whole&quot;,
+        &quot;site-frankenbolt-loops&quot;,
+        &quot;site-frankenbolt-motion&quot;,
+        &quot;site-frankenbolt-ear&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a sound start to change movement?&quot;,
+      &quot;check&quot;: &quot;Repeat a sound at rest and in motion and compare the first diverging response.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-frankenbolt-whole.json&quot;: &quot;a78daa631e541bd4603c2a4cd67ebf695e30b90982900765f4e90c141486f03f&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

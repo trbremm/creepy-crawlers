@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>price = 1</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Message price · False offer first · Keep bonds</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Cooperation</p>
-<p>Two neighbours offer the same service. One always says yes. How much is it worth spending to catch the mistake?</p><p></p>
+<p>Two neighbours offer the same service. One always says yes. How much is it worth spending to catch the mistake?</p><p><a href="../colony/questions.html">Which question comes next?</a> · <a href="../colony/index.html">Who can turn a bit over?</a> · <a href="../symbiont/index.html">Which pocket?</a> · <a href="../librarian/index.html">Which question goes first?</a></p>
+<h2>Questions to try across studies</h2><p><b>Does a second observer add a new distinction?</b> Compare two copies of one observation with two observations that disagree on one case.</p><p><a href="../argiope/site-colony-questions.html">Which question comes next?</a> · <a href="../argiope/site-colony.html">Who can turn a bit over?</a> · <a href="../argiope/site-symbiont.html">Which pocket?</a> · <a href="../argiope/site-librarian.html">Which question goes first?</a></p>
 <h2>Repeat the experiment</h2><p>Compare the replies of two neighbours to the same offer. Start again with price = 1.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-colony-lab.json">experiments/site/site-colony-lab.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-colony-questions&quot;,
+      &quot;site-colony&quot;,
+      &quot;site-symbiont&quot;,
+      &quot;site-librarian&quot;
+    ]
   },
   &quot;play&quot;: &quot;colony/lab.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-colony-lab.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;observer&quot;,
+      &quot;members&quot;: [
+        &quot;site-colony-questions&quot;,
+        &quot;site-colony&quot;,
+        &quot;site-colony-lab&quot;,
+        &quot;site-symbiont&quot;,
+        &quot;site-librarian&quot;
+      ],
+      &quot;question&quot;: &quot;Does a second observer add a new distinction?&quot;,
+      &quot;check&quot;: &quot;Compare two copies of one observation with two observations that disagree on one case.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-colony-lab.json&quot;: &quot;b414bcd2178c13d29941e5453d4d0c2d175375bb5513339b31b6dbb0f55efd1b&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

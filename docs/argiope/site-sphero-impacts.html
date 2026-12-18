@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>speed = 0.62, angle = 0, bounce = 0.48, time = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Still · Approaching · Receding · Drive speed · Launch angle · Restitution · Play · Reset time</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Motion</p>
-<p>Compare matched simulated impacts and inspect hardware recordings.</p><p></p>
+<p>Compare matched simulated impacts and inspect hardware recordings.</p><p><a href="../calib/index.html">The sleep probe</a> · <a href="../bolt/senses.html">Senses</a> · <a href="../sphero/index.html">Sphero twin · Creepy Crawlers</a> · <a href="../bolt/index.html">BOLT</a></p>
+<h2>Questions to try across studies</h2><p><b>How far does the measured movement differ from the command?</b> Change launch speed and compare the intended motion with the next measured displacement.</p><p><a href="../argiope/site-calib.html">The sleep probe</a> · <a href="../argiope/site-bolt-senses.html">Senses</a> · <a href="../argiope/site-sphero.html">Sphero twin · Creepy Crawlers</a> · <a href="../argiope/site-bolt.html">BOLT</a></p>
 <h2>Repeat the experiment</h2><p>Compare simulated and recorded impacts at the same time after contact. Start again with speed = 0.62, angle = 0, bounce = 0.48, time = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-sphero-impacts.json">experiments/site/site-sphero-impacts.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -60,10 +61,29 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-calib&quot;,
+      &quot;site-bolt-senses&quot;,
+      &quot;site-sphero&quot;,
+      &quot;site-bolt&quot;
+    ]
   },
   &quot;play&quot;: &quot;sphero/impacts.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-sphero-impacts.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;impact&quot;,
+      &quot;members&quot;: [
+        &quot;site-calib&quot;,
+        &quot;site-bolt-senses&quot;,
+        &quot;site-sphero-impacts&quot;,
+        &quot;site-sphero&quot;,
+        &quot;site-bolt&quot;
+      ],
+      &quot;question&quot;: &quot;How far does the measured movement differ from the command?&quot;,
+      &quot;check&quot;: &quot;Change launch speed and compare the intended motion with the next measured displacement.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-sphero-impacts.json&quot;: &quot;038f9bff37ca34868614310801c255a845acba35cb16ade02d31042ec2d659e7&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

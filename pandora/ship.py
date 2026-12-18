@@ -43,8 +43,6 @@ def deliver(root=ROOT):
         require(g["instrument"] != "site", "site studies are generated from registered page genomes")
         if g["phase"] == "ship":
             genes[path.stem] = g
-    for g in genes.values():
-        require(set(g["related"]) <= genes.keys(), f"{g['id']}: dangling or draft relation")
     from argiope.site import collection, directory, public_route
     from argiope.inspector import inspect_studies
     from argiope.retrofit import adapt
@@ -54,6 +52,11 @@ def deliver(root=ROOT):
     adapted = adapt(root, records)
     require(not genes.keys() & adapted.keys(), "two studies own the same id")
     genes.update(adapted)
+    for g in genes.values():
+        require(set(g["related"]) <= genes.keys(), f"{g['id']}: dangling or draft relation")
+    from librarian.relations import connect
+    body = load(root/"argiope/research-body.json")
+    links = connect(genes, body)
     reviews = inspect_studies(root, genes)
     by_id = {r["id"]:r for r in records}
     for key in adapted:
@@ -92,7 +95,7 @@ def deliver(root=ROOT):
             deps.append(source)
             if script in render.BRAIN_FILES:
                 files[script] = (root/source).read_text(encoding="utf8")
-        receipt = dict(genome=g, play=toy, lab=lab, sha256={s:digest(root/s) for s in deps})
+        receipt = dict(genome=g, play=toy, lab=lab, comparisons=links[key], sha256={s:digest(root/s) for s in deps})
         if key in adapted:
             record = by_id[key]
             receipt["instrument"] = dict(template=record["instrument_sha256"], scripts=record["sha256"],
@@ -115,7 +118,8 @@ def deliver(root=ROOT):
                 receipt["delivery"] = render.bench.TOOLS.get(key,"match")
                 files[toy] = render.bench.draw(root, g, style)
             else:
-                files[toy] = render.playground(g, style)
+                files[toy] = (render.research(g, style, genes, body) if g["instrument"] == "research"
+                              else render.playground(g, style))
         add(lab, g["title"]+" · Lab", rank="sub", parent=public_route(by_id[key])["path"] if key in adapted else ("argiope/" if shared else toy))
         files[lab] = render.report(g, style, genes, receipt)
     for receipt in catalogue:

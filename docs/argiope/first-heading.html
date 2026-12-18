@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Input heading = direction of Σ a (with the ring contact)</td><td>within 0.00004°</td><td>20 bodies × 20 births</td></tr><tr><td>Command heading, part included</td><td>within 0.00001°</td><td>same</td></tr><tr><td>Heading while rolling and fading back (exact form)</td><td>within 0.00001°</td><td>3 clouds × 8 directions</td></tr><tr><td>Written heading, decided before birth</td><td>12 of 12 within 0.00003°</td><td>12 bodies × 50 fresh births</td></tr><tr><td>Balanced bodies scatter (predicted)</td><td>no: 2 of 3 never moved</td><td>3 bodies × 50 births</td></tr></tbody></table><p>This is a calculation for a still body. The roll control uses a simplified history with ring memory disconnected. It does not drive hardware.</p><h2>Parts and connections</h2><p>Spring cloud · Directed readout · Arrow network · Fading trace</p>
-<p>The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain&#x27;s readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).</p><p>S can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.</p><p>How strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn&#x27;s heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.</p><p><a href="../volume/checkerboard.html">A clock on a checkerboard</a></p>
+<p>The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain&#x27;s readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).</p><p>S can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.</p><p>How strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn&#x27;s heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.</p><p><a href="../volume/checkerboard.html">A clock on a checkerboard</a> · <a href="../argiope/play.2026-12-18-0742-aurora.html">Aurora remembers recent ground</a> · <a href="../bolt/index.html">BOLT</a> · <a href="../frankenbolt/index.html">Frankenbolt</a> · <a href="../frankenbolt/dents.html">How long does a dent last?</a></p>
+<h2>Questions to try across studies</h2><p><b>Which starting bias survives the first roll?</b> Change the starting direction and compare the first motion with the later heading.</p><p><a href="../argiope/2026-12-18-0742-aurora.html">Aurora remembers recent ground</a> · <a href="../argiope/site-bolt.html">BOLT</a> · <a href="../argiope/site-frankenbolt.html">Frankenbolt</a> · <a href="../argiope/site-frankenbolt-dents.html">How long does a dent last?</a></p>
 <h2>Repeat the experiment</h2><p>Choose cloud 1 and read by number. Record its heading, then balance the arrows. Restore the original reading. Run node docs/frankenbolt/heading-check.cjs to compare the browser law with the Python reference.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/c1da37ff5e92fb0e43663fd47522d0f878086cde/log/2026-12-16/2128-a-newborn-s-heading-is-the-sum-of-its-numbered.md">log/2026-12-16/2128-a-newborn-s-heading-is-the-sum-of-its-numbered.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/c1da37ff5e92fb0e43663fd47522d0f878086cde/mendel/heading.py">mendel/heading.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/c1da37ff5e92fb0e43663fd47522d0f878086cde/frankenbolt-heading/fresh.json">frankenbolt-heading/fresh.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/c1da37ff5e92fb0e43663fd47522d0f878086cde/frankenbolt-heading/README.md">frankenbolt-heading/README.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/c1da37ff5e92fb0e43663fd47522d0f878086cde/frankenbolt-births/README.md">frankenbolt-births/README.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/c1da37ff5e92fb0e43663fd47522d0f878086cde/docs/frankenbolt/heading-check.cjs">docs/frankenbolt/heading-check.cjs</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -52,7 +53,11 @@
       &quot;docs/frankenbolt/heading-check.cjs&quot;
     ],
     &quot;related&quot;: [
-      &quot;slow-link&quot;
+      &quot;slow-link&quot;,
+      &quot;2026-12-18-0742-aurora&quot;,
+      &quot;site-bolt&quot;,
+      &quot;site-frankenbolt&quot;,
+      &quot;site-frankenbolt-dents&quot;
     ],
     &quot;parts&quot;: [
       &quot;Spring cloud&quot;,
@@ -91,6 +96,20 @@
   },
   &quot;play&quot;: &quot;frankenbolt/heading.html&quot;,
   &quot;lab&quot;: &quot;argiope/first-heading.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;heading&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-18-0742-aurora&quot;,
+        &quot;first-heading&quot;,
+        &quot;site-bolt&quot;,
+        &quot;site-frankenbolt&quot;,
+        &quot;site-frankenbolt-dents&quot;
+      ],
+      &quot;question&quot;: &quot;Which starting bias survives the first roll?&quot;,
+      &quot;check&quot;: &quot;Change the starting direction and compare the first motion with the later heading.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-16/2128-a-newborn-s-heading-is-the-sum-of-its-numbered.md&quot;: &quot;9d772b13987bbbf3021c4235403ea1fb311c711be7f0a2ea97a2410293ec19aa&quot;,
     &quot;mendel/heading.py&quot;: &quot;9531ce238db9cae5cf79c9320805d991b8b245824dab888164df8c8838270023&quot;,

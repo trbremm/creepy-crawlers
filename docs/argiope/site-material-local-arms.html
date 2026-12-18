@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Live training · Fast ×8 · Forget training · Solid arm (no passing through itself) · Shake · Reset · Slow motion</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Joints</p>
-<p>Loading the physics engine (MuJoCo, about 6 MB)…</p><p></p>
+<p>Loading the physics engine (MuJoCo, about 6 MB)…</p><p><a href="../tentacle/index.html">Ink tentacle</a> · <a href="../kraken/index.html">The kraken</a> · <a href="../bend/index.html">Turning by bending</a> · <a href="../tentacle-skin/index.html">A skin for the tentacle</a> · <a href="../energy/contact.html">A bend that remembers · Creepy Crawlers</a> · <a href="../material-local/carry.html">Passing the carry</a> · <a href="../material-local/join.html">Sixteen numbers · Creepy Crawlers</a> · <a href="../joint/index.html">A sentence becomes a fish</a></p>
+<h2>Questions to try across studies</h2><p><b>When does a bend move the tip rather than the whole body?</b> Compare a bend near the base with one near the tip and watch the endpoint.</p><p><a href="../argiope/site-tentacle.html">Ink tentacle</a> · <a href="../argiope/site-kraken.html">The kraken</a> · <a href="../argiope/site-bend.html">Turning by bending</a> · <a href="../argiope/site-tentacle-skin.html">A skin for the tentacle</a></p><p><b>What crosses a joint when an arm moves?</b> Change the load on one side and inspect the response on the other side.</p><p><a href="../argiope/site-energy-contact.html">A bend that remembers · Creepy Crawlers</a> · <a href="../argiope/site-material-local-carry.html">Passing the carry</a> · <a href="../argiope/site-material-local-join.html">Sixteen numbers · Creepy Crawlers</a> · <a href="../argiope/site-joint.html">A sentence becomes a fish</a></p>
 <h2>Repeat the experiment</h2><p>Compare the motion of the two arms from the same starting pose. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-material-local-arms.json">experiments/site/site-material-local-arms.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -55,10 +56,45 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-tentacle&quot;,
+      &quot;site-kraken&quot;,
+      &quot;site-bend&quot;,
+      &quot;site-tentacle-skin&quot;,
+      &quot;site-energy-contact&quot;,
+      &quot;site-material-local-carry&quot;,
+      &quot;site-material-local-join&quot;,
+      &quot;site-joint&quot;
+    ]
   },
   &quot;play&quot;: &quot;material-local/arms.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-material-local-arms.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;bending&quot;,
+      &quot;members&quot;: [
+        &quot;site-tentacle&quot;,
+        &quot;site-kraken&quot;,
+        &quot;site-bend&quot;,
+        &quot;site-tentacle-skin&quot;,
+        &quot;site-material-local-arms&quot;
+      ],
+      &quot;question&quot;: &quot;When does a bend move the tip rather than the whole body?&quot;,
+      &quot;check&quot;: &quot;Compare a bend near the base with one near the tip and watch the endpoint.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;load&quot;,
+      &quot;members&quot;: [
+        &quot;site-energy-contact&quot;,
+        &quot;site-material-local-arms&quot;,
+        &quot;site-material-local-carry&quot;,
+        &quot;site-material-local-join&quot;,
+        &quot;site-joint&quot;
+      ],
+      &quot;question&quot;: &quot;What crosses a joint when an arm moves?&quot;,
+      &quot;check&quot;: &quot;Change the load on one side and inspect the response on the other side.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-material-local-arms.json&quot;: &quot;6e4072c37675ec028fdd382fdf116bdb546eed25c9166a72ac0b63b8de8db0f8&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

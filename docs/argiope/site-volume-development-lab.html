@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Lineage · Play · Step · From birth · Flip far food · At maturity · Nutrient supply</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Growth · Volume</p>
-<p>Grow two feelers as you drift. Can a new organ remember the taste of the first berry?</p><p></p>
+<p>Grow two feelers as you drift. Can a new organ remember the taste of the first berry?</p><p><a href="../volume/growing.html">A brain that grows</a> · <a href="../volume/fringe-life.html">Life in the fringes</a> · <a href="../volume/organ-lab.html">Change an organ mid-stride</a> · <a href="../volume/lifecycle-lab.html">A nose for life · DrFrankenstein</a> · <a href="../brain-garden/index.html">Tidepool</a> · <a href="../volume/inheritance.html">Two speeds of forgetting</a> · <a href="../volume/habitats.html">The reach of a sense</a> · <a href="../volume/feeding.html">A meal on the current</a> · <a href="../volume/tide.html">The quiet tide pool</a> · <a href="../volume/bodies.html">Five little nervous systems</a></p>
+<h2>Questions to try across studies</h2><p><b>Where does a new part first become useful?</b> Compare the same input before and after growth and trace the first changed response.</p><p><a href="../argiope/site-volume-growing.html">A brain that grows</a> · <a href="../argiope/site-volume-fringe-life.html">Life in the fringes</a> · <a href="../argiope/site-volume-organ-lab.html">Change an organ mid-stride</a> · <a href="../argiope/site-volume-lifecycle-lab.html">A nose for life · DrFrankenstein</a> · <a href="../argiope/site-brain-garden.html">Tidepool</a></p><p><b>Which part of an inherited response depends on the surroundings?</b> Change the environment while keeping the starting body fixed and follow its first movement.</p><p><a href="../argiope/site-volume-inheritance.html">Two speeds of forgetting</a> · <a href="../argiope/site-volume-habitats.html">The reach of a sense</a> · <a href="../argiope/site-volume-feeding.html">A meal on the current</a> · <a href="../argiope/site-volume-tide.html">The quiet tide pool</a> · <a href="../argiope/site-volume-bodies.html">Five little nervous systems</a></p>
 <h2>Repeat the experiment</h2><p>Grow two feelers and compare their responses to a familiar taste. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-development-lab.json">experiments/site/site-volume-development-lab.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,49 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-growing&quot;,
+      &quot;site-volume-fringe-life&quot;,
+      &quot;site-volume-organ-lab&quot;,
+      &quot;site-volume-lifecycle-lab&quot;,
+      &quot;site-brain-garden&quot;,
+      &quot;site-volume-inheritance&quot;,
+      &quot;site-volume-habitats&quot;,
+      &quot;site-volume-feeding&quot;,
+      &quot;site-volume-tide&quot;,
+      &quot;site-volume-bodies&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/development-lab.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-development-lab.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;development&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-growing&quot;,
+        &quot;site-volume-fringe-life&quot;,
+        &quot;site-volume-development-lab&quot;,
+        &quot;site-volume-organ-lab&quot;,
+        &quot;site-volume-lifecycle-lab&quot;,
+        &quot;site-brain-garden&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a new part first become useful?&quot;,
+      &quot;check&quot;: &quot;Compare the same input before and after growth and trace the first changed response.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;environment&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-inheritance&quot;,
+        &quot;site-volume-habitats&quot;,
+        &quot;site-volume-feeding&quot;,
+        &quot;site-volume-tide&quot;,
+        &quot;site-volume-bodies&quot;,
+        &quot;site-volume-development-lab&quot;
+      ],
+      &quot;question&quot;: &quot;Which part of an inherited response depends on the surroundings?&quot;,
+      &quot;check&quot;: &quot;Change the environment while keeping the starting body fixed and follow its first movement.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-development-lab.json&quot;: &quot;74736aebac71cfd65581df601a0acd75544af8dfbda351beae6f9b82952a830d&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

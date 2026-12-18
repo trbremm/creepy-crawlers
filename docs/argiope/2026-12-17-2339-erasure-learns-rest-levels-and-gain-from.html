@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Meadow</td><td>No differences in held state</td><td>Eight worlds, two boards and four densities, including ticks after death</td></tr><tr><td>Switches</td><td>256 complete writes</td><td>First 32 float32 values past each boundary at four densities</td></tr></tbody></table><p>One comparator copied human preferences. The starting state and feedback wiring are supplied. Of 180 training probes, 44 lacked a usable difference. Rounding can hide small changes.</p><h2>Parts and connections</h2><p>Fatigue · Comparator · Rest memory</p>
-<p>We showed the school what happened to an awake bug and a sleeping bug at the same fatigue. It fitted two boundaries and measured how much to amplify the comparator signal to switch the memory.</p><p><a href="../fly/rhythm.html">Can a fly learn to steer and climb?</a> · <a href="../fly/rhythm.html">What can a catch hide?</a></p>
+<p>We showed the school what happened to an awake bug and a sleeping bug at the same fatigue. It fitted two boundaries and measured how much to amplify the comparator signal to switch the memory.</p><p><a href="../fly/rhythm.html">Can a fly learn to steer and climb?</a> · <a href="../fly/rhythm.html">What can a catch hide?</a> · <a href="../fly/rhythm.html">Which part made the decision?</a> · <a href="../decide/index.html">When does a tired bug rest?</a> · <a href="../fly/rhythm.html">A bright light and a full stomach</a> · <a href="../volume/smooth.html">When a line remembers</a> · <a href="../basis/index.html">Which thread remembers?</a> · <a href="../habit/index.html">Getting used to it</a> · <a href="../volume/zeta.html">Zeta loops and hold arms</a></p>
+<h2>Questions to try across studies</h2><p><b>Where does a measured reaction become a movement?</b> Hold the stimulus fixed and compare the intermediate response with the final movement.</p><p><a href="../argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html">Which part made the decision?</a> · <a href="../argiope/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.html">When does a tired bug rest?</a> · <a href="../argiope/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.html">A bright light and a full stomach</a> · <a href="../argiope/2026-12-17-2339-erasure-fly-steering-and-altitude-school.html">Can a fly learn to steer and climb?</a> · <a href="../argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html">What can a catch hide?</a></p><p><b>When does feedback keep a signal alive?</b> Remove the input after the same pulse and compare decay with persistence.</p><p><a href="../argiope/site-volume-smooth.html">When a line remembers</a> · <a href="../argiope/site-basis.html">Which thread remembers?</a> · <a href="../argiope/site-habit.html">Getting used to it</a> · <a href="../argiope/site-volume-zeta.html">Zeta loops and hold arms</a></p>
 <h2>Repeat the experiment</h2><p>Run python -m unittest erasure.rest.test_school and python -m erasure.rest.probe. Run python -m erasure.rest.live hand and repeat with dial.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md">log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/erasure/rest/school.py">erasure/rest/school.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/erasure/rest/readout.json">erasure/rest/readout.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/erasure/rest/probe.json">erasure/rest/probe.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/erasure/rest/hand.json">erasure/rest/hand.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/erasure/rest/dial.json">erasure/rest/dial.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/f0f0ff1e7746a348a027e23886931d846fb58813/decide/choose.py">decide/choose.py</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -50,7 +51,14 @@
     ],
     &quot;related&quot;: [
       &quot;2026-12-17-2339-erasure-fly-steering-and-altitude-school&quot;,
-      &quot;2026-12-17-2340-erasure-second-pass-live-controls-audit&quot;
+      &quot;2026-12-17-2340-erasure-second-pass-live-controls-audit&quot;,
+      &quot;2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers&quot;,
+      &quot;2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset&quot;,
+      &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+      &quot;site-volume-smooth&quot;,
+      &quot;site-basis&quot;,
+      &quot;site-habit&quot;,
+      &quot;site-volume-zeta&quot;
     ],
     &quot;parts&quot;: [
       &quot;Fatigue&quot;,
@@ -72,6 +80,33 @@
   },
   &quot;play&quot;: &quot;argiope/play.2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html&quot;,
   &quot;lab&quot;: &quot;argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;reaction&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers&quot;,
+        &quot;2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset&quot;,
+        &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+        &quot;2026-12-17-2339-erasure-fly-steering-and-altitude-school&quot;,
+        &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;,
+        &quot;2026-12-17-2340-erasure-second-pass-live-controls-audit&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a measured reaction become a movement?&quot;,
+      &quot;check&quot;: &quot;Hold the stimulus fixed and compare the intermediate response with the final movement.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;feedback&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-smooth&quot;,
+        &quot;site-basis&quot;,
+        &quot;site-habit&quot;,
+        &quot;site-volume-zeta&quot;,
+        &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;
+      ],
+      &quot;question&quot;: &quot;When does feedback keep a signal alive?&quot;,
+      &quot;check&quot;: &quot;Remove the input after the same pulse and compare decay with persistence.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-17/2339-erasure-learns-rest-levels-and-gain-from.md&quot;: &quot;6063c84e1fdde967cb75a0ec16293f2e48e5d4e11640b343ab6705c0d4cc453f&quot;,
     &quot;erasure/rest/school.py&quot;: &quot;abe4a1c9dca2a7a7d399f8ce070f484ca6fb297875b6be38e2b7f1d8dcc62fab&quot;,

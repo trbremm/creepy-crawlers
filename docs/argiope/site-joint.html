@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>What it wants · Its nerves · &quot;Away&quot; is built as · a half turn · nothing (wired straight) · hunter eye cut · Speed · slow</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Genome · Creatures</p>
-<p>Two sentences, six genes, one card, one fish. See which of your words reach the animal and which fall out on the way.</p><p></p>
+<p>Two sentences, six genes, one card, one fish. See which of your words reach the animal and which fall out on the way.</p><p><a href="../bodygen/index.html">Grow a body</a> · <a href="../bolt/bodycard.html">Meet a new ball</a> · <a href="../bestiary/genomes.html">The bestiary as genomes</a> · <a href="../genome/index.html">The genome language</a> · <a href="../grammar/index.html">What can grow here?</a> · <a href="../autobrain/chain.html">The body read backwards</a> · <a href="../autobrain/index.html">A brain from a body</a> · <a href="../volume/genome.html">Grow a pulse</a> · <a href="../energy/contact.html">A bend that remembers · Creepy Crawlers</a> · <a href="../material-local/arms.html">Ink tentacle</a> · <a href="../material-local/carry.html">Passing the carry</a> · <a href="../material-local/join.html">Sixteen numbers · Creepy Crawlers</a></p>
+<h2>Questions to try across studies</h2><p><b>Which body details survive translation from a genome?</b> Change one joint or connection and inspect the first part of the body that changes.</p><p><a href="../argiope/site-bodygen.html">Grow a body</a> · <a href="../argiope/site-bolt-bodycard.html">Meet a new ball</a> · <a href="../argiope/site-bestiary-genomes.html">The bestiary as genomes</a> · <a href="../argiope/site-genome.html">The genome language</a></p><p><b>Can a small description specify the same wiring twice?</b> Repeat the build with one changed instruction and trace its effect on the connections.</p><p><a href="../argiope/site-grammar.html">What can grow here?</a> · <a href="../argiope/site-autobrain-chain.html">The body read backwards</a> · <a href="../argiope/site-autobrain.html">A brain from a body</a> · <a href="../argiope/site-volume-genome.html">Grow a pulse</a></p><p><b>What crosses a joint when an arm moves?</b> Change the load on one side and inspect the response on the other side.</p><p><a href="../argiope/site-energy-contact.html">A bend that remembers · Creepy Crawlers</a> · <a href="../argiope/site-material-local-arms.html">Ink tentacle</a> · <a href="../argiope/site-material-local-carry.html">Passing the carry</a> · <a href="../argiope/site-material-local-join.html">Sixteen numbers · Creepy Crawlers</a></p>
 <h2>Repeat the experiment</h2><p>Change one word and trace it through the genes to the fish. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-joint.json">experiments/site/site-joint.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,61 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-bodygen&quot;,
+      &quot;site-bolt-bodycard&quot;,
+      &quot;site-bestiary-genomes&quot;,
+      &quot;site-genome&quot;,
+      &quot;site-grammar&quot;,
+      &quot;site-autobrain-chain&quot;,
+      &quot;site-autobrain&quot;,
+      &quot;site-volume-genome&quot;,
+      &quot;site-energy-contact&quot;,
+      &quot;site-material-local-arms&quot;,
+      &quot;site-material-local-carry&quot;,
+      &quot;site-material-local-join&quot;
+    ]
   },
   &quot;play&quot;: &quot;joint/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-joint.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;plan&quot;,
+      &quot;members&quot;: [
+        &quot;site-bodygen&quot;,
+        &quot;site-joint&quot;,
+        &quot;site-bolt-bodycard&quot;,
+        &quot;site-bestiary-genomes&quot;,
+        &quot;site-genome&quot;
+      ],
+      &quot;question&quot;: &quot;Which body details survive translation from a genome?&quot;,
+      &quot;check&quot;: &quot;Change one joint or connection and inspect the first part of the body that changes.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;wiring&quot;,
+      &quot;members&quot;: [
+        &quot;site-joint&quot;,
+        &quot;site-grammar&quot;,
+        &quot;site-autobrain-chain&quot;,
+        &quot;site-autobrain&quot;,
+        &quot;site-volume-genome&quot;
+      ],
+      &quot;question&quot;: &quot;Can a small description specify the same wiring twice?&quot;,
+      &quot;check&quot;: &quot;Repeat the build with one changed instruction and trace its effect on the connections.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;load&quot;,
+      &quot;members&quot;: [
+        &quot;site-energy-contact&quot;,
+        &quot;site-material-local-arms&quot;,
+        &quot;site-material-local-carry&quot;,
+        &quot;site-material-local-join&quot;,
+        &quot;site-joint&quot;
+      ],
+      &quot;question&quot;: &quot;What crosses a joint when an arm moves?&quot;,
+      &quot;check&quot;: &quot;Change the load on one side and inspect the response on the other side.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-joint.json&quot;: &quot;efa11d06b4ce2386b2b55585aaf91fdc648e6fa9209b275db32a0d9a714ab299&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

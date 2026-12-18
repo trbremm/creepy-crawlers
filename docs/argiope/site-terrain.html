@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Controls and labels</td><td>Pause · 1× · 4× · 16× · Max · Finish season · Danger eye · Bugs</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Vision · Archive</p>
-<p>A valley with a river and bridges; an eye made of shelf parts keeps bugs out of the water.</p><p></p>
+<p>A valley with a river and bridges; an eye made of shelf parts keeps bugs out of the water.</p><p><a href="../volume/moire.html">The listening tree</a> · <a href="../volume/windows.html">The light trap · Creepy Crawlers</a> · <a href="../flyvision/index.html">Seeing what you cause</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a shift of the sampling window hide a visible pattern?</b> Keep the pattern fixed and shift the view by one small step.</p><p><a href="../argiope/site-volume-moire.html">The listening tree</a> · <a href="../argiope/site-volume-windows.html">The light trap · Creepy Crawlers</a> · <a href="../argiope/site-flyvision.html">Seeing what you cause</a></p>
 <h2>Repeat the experiment</h2><p>Compare what the eye sees near a bridge and near the river. Return to the opening view before repeating the comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-terrain.json">experiments/site/site-terrain.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -56,10 +57,27 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-volume-moire&quot;,
+      &quot;site-volume-windows&quot;,
+      &quot;site-flyvision&quot;
+    ]
   },
   &quot;play&quot;: &quot;terrain/index.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-terrain.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;window&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-moire&quot;,
+        &quot;site-terrain&quot;,
+        &quot;site-volume-windows&quot;,
+        &quot;site-flyvision&quot;
+      ],
+      &quot;question&quot;: &quot;Can a shift of the sampling window hide a visible pattern?&quot;,
+      &quot;check&quot;: &quot;Keep the pattern fixed and shift the view by one small step.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-terrain.json&quot;: &quot;2c344840b9bddbd98417d09279840634b180d5b08f4d65b48df8773161a83096&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

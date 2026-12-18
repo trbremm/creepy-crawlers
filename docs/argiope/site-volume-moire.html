@@ -17,7 +17,8 @@
 <h2>What the instrument supplies</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Setting or description</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Starting settings</td><td>phase = 0, drift = 0</td><td>Page genome</td></tr><tr><td>Controls and labels</td><td>Play · One tick · Reset · Cycles per 128 ticks · Shift both waves · Shift only the second</td><td>Instrument layout</td></tr></tbody></table><p>This guide describes the original instrument. Its settings do not establish a new result.</p><h2>Parts and connections</h2><p>Vision · Volume</p>
-<p>Move a firefly among 128 leaves. Two rhythms scan the rim and find it.</p><p></p>
+<p>Move a firefly among 128 leaves. Two rhythms scan the rim and find it.</p><p><a href="../terrain/index.html">Terrain arena</a> · <a href="../volume/windows.html">The light trap · Creepy Crawlers</a> · <a href="../flyvision/index.html">Seeing what you cause</a></p>
+<h2>Questions to try across studies</h2><p><b>Can a shift of the sampling window hide a visible pattern?</b> Keep the pattern fixed and shift the view by one small step.</p><p><a href="../argiope/site-terrain.html">Terrain arena</a> · <a href="../argiope/site-volume-windows.html">The light trap · Creepy Crawlers</a> · <a href="../argiope/site-flyvision.html">Seeing what you cause</a></p>
 <h2>Repeat the experiment</h2><p>Move the firefly and compare the two scans of the rim. Start again with phase = 0, drift = 0.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/experiments/site/site-volume-moire.json">experiments/site/site-volume-moire.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/argiope/studies.json">argiope/studies.json</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -61,10 +62,27 @@
       &quot;argiope/studies.json&quot;
     ],
     &quot;source_revision&quot;: &quot;main&quot;,
-    &quot;related&quot;: []
+    &quot;related&quot;: [
+      &quot;site-terrain&quot;,
+      &quot;site-volume-windows&quot;,
+      &quot;site-flyvision&quot;
+    ]
   },
   &quot;play&quot;: &quot;volume/moire.html&quot;,
   &quot;lab&quot;: &quot;argiope/site-volume-moire.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;window&quot;,
+      &quot;members&quot;: [
+        &quot;site-volume-moire&quot;,
+        &quot;site-terrain&quot;,
+        &quot;site-volume-windows&quot;,
+        &quot;site-flyvision&quot;
+      ],
+      &quot;question&quot;: &quot;Can a shift of the sampling window hide a visible pattern?&quot;,
+      &quot;check&quot;: &quot;Keep the pattern fixed and shift the view by one small step.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;experiments/site/site-volume-moire.json&quot;: &quot;9d9835f1feaadf3b55d7168f64987d9c703665e0d3af5cbe2f66906c31256f2b&quot;,
     &quot;argiope/studies.json&quot;: &quot;84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1&quot;

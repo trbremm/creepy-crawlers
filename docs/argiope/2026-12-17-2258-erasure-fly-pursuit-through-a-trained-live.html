@@ -17,7 +17,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Visual trials</td><td>36 of 36 per colony within flight limits</td><td>Same fresh set across three colonies</td></tr><tr><td>Cut the drive</td><td>0 of 12 captures</td><td>Colony 11</td></tr><tr><td>Fixed hungry inputs</td><td>7 differences in 14,143</td><td>Strength 0.1001 to 0.1007</td></tr></tbody></table><p>Colony 11 differed from the old decision on seven hungry inputs near 0.1. Cue magnitude, steering gains, hover bias, altitude correction and clamps are supplied. Learning happens offline.</p><h2>Parts and connections</h2><p>Hunger · Rhythm evidence · Colony · Flight muscles</p>
-<p>A 32-site colony receives hunger and cue strength. A trained reader turns twelve pulses into a drive between zero and one. The drive blends pursuit and hovering. The original decision supplied training examples.</p><p><a href="../decide/index.html">When does a tired bug rest?</a> · <a href="../fly/rhythm.html">Which part made the decision?</a></p>
+<p>A 32-site colony receives hunger and cue strength. A trained reader turns twelve pulses into a drive between zero and one. The drive blends pursuit and hovering. The original decision supplied training examples.</p><p><a href="../decide/index.html">When does a tired bug rest?</a> · <a href="../fly/rhythm.html">Which part made the decision?</a> · <a href="../fly/rhythm.html">Can a fly learn to steer and climb?</a> · <a href="../argiope/play.2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a> · <a href="../fly/rhythm.html">What can a catch hide?</a> · <a href="../fly/index.html">A fruit fly</a> · <a href="../fly/rhythm.html">Who gets the next flash?</a> · <a href="../decide/index.html">Choosing</a> · <a href="../fly/rhythm-lab.html">The rhythm lab</a></p>
+<h2>Questions to try across studies</h2><p><b>Where does a measured reaction become a movement?</b> Hold the stimulus fixed and compare the intermediate response with the final movement.</p><p><a href="../argiope/2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers.html">Which part made the decision?</a> · <a href="../argiope/2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset.html">When does a tired bug rest?</a> · <a href="../argiope/2026-12-17-2339-erasure-fly-steering-and-altitude-school.html">Can a fly learn to steer and climb?</a> · <a href="../argiope/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.html">When does the bug need a rest?</a> · <a href="../argiope/2026-12-17-2340-erasure-second-pass-live-controls-audit.html">What can a catch hide?</a></p><p><b>Can a timing change alter pursuit?</b> Move one cue later while keeping its location fixed and follow the first turn.</p><p><a href="../argiope/site-fly.html">A fruit fly</a> · <a href="../argiope/site-fly-rhythm.html">Who gets the next flash?</a> · <a href="../argiope/site-decide.html">Choosing</a> · <a href="../argiope/site-fly-rhythm-lab.html">The rhythm lab</a></p>
 <h2>Repeat the experiment</h2><p>Run python fly/rhythm_handoff/pursuit/run.py restart and node fly/rhythm_handoff/pursuit/fixed.cjs. Run the Python script without arguments for the full comparison.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/log/2026-12-17/2258-erasure-fly-pursuit-through-a-trained-live.md">log/2026-12-17/2258-erasure-fly-pursuit-through-a-trained-live.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/train.py">fly/rhythm_handoff/pursuit/train.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/pilot.cjs">fly/rhythm_handoff/pursuit/pilot.cjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/fixed.json">fly/rhythm_handoff/pursuit/fixed.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/live.json">fly/rhythm_handoff/pursuit/live.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/hand.json">fly/rhythm_handoff/pursuit/hand.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/cut.json">fly/rhythm_handoff/pursuit/cut.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/seed29.json">fly/rhythm_handoff/pursuit/seed29.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/seed47.json">fly/rhythm_handoff/pursuit/seed47.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/a35af6fd513619debf10a0e5619893291ee8024f/fly/rhythm_handoff/pursuit/run.py">fly/rhythm_handoff/pursuit/run.py</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -53,7 +54,14 @@
     ],
     &quot;related&quot;: [
       &quot;2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset&quot;,
-      &quot;2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers&quot;
+      &quot;2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers&quot;,
+      &quot;2026-12-17-2339-erasure-fly-steering-and-altitude-school&quot;,
+      &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;,
+      &quot;2026-12-17-2340-erasure-second-pass-live-controls-audit&quot;,
+      &quot;site-fly&quot;,
+      &quot;site-fly-rhythm&quot;,
+      &quot;site-decide&quot;,
+      &quot;site-fly-rhythm-lab&quot;
     ],
     &quot;parts&quot;: [
       &quot;Hunger&quot;,
@@ -81,6 +89,33 @@
   },
   &quot;play&quot;: &quot;fly/rhythm.html&quot;,
   &quot;lab&quot;: &quot;argiope/2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live.html&quot;,
+  &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;reaction&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers&quot;,
+        &quot;2026-12-17-2258-erasure-fatigue-latch-without-hidden-reset&quot;,
+        &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+        &quot;2026-12-17-2339-erasure-fly-steering-and-altitude-school&quot;,
+        &quot;2026-12-17-2339-erasure-learns-rest-levels-and-gain-from&quot;,
+        &quot;2026-12-17-2340-erasure-second-pass-live-controls-audit&quot;
+      ],
+      &quot;question&quot;: &quot;Where does a measured reaction become a movement?&quot;,
+      &quot;check&quot;: &quot;Hold the stimulus fixed and compare the intermediate response with the final movement.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;pursuit&quot;,
+      &quot;members&quot;: [
+        &quot;2026-12-17-2258-erasure-fly-pursuit-through-a-trained-live&quot;,
+        &quot;site-fly&quot;,
+        &quot;site-fly-rhythm&quot;,
+        &quot;site-decide&quot;,
+        &quot;site-fly-rhythm-lab&quot;
+      ],
+      &quot;question&quot;: &quot;Can a timing change alter pursuit?&quot;,
+      &quot;check&quot;: &quot;Move one cue later while keeping its location fixed and follow the first turn.&quot;
+    }
+  ],
   &quot;sha256&quot;: {
     &quot;log/2026-12-17/2258-erasure-fly-pursuit-through-a-trained-live.md&quot;: &quot;3e5422c67d7c96441a163acb90b6c44281556c5e6f9e4e1db50b654c5c7b0f58&quot;,
     &quot;fly/rhythm_handoff/pursuit/train.py&quot;: &quot;b0d297f7cc56d2d12d4f5ad776f1be1d4464145eaa0a4c64f4f55c2997e8e916&quot;,
