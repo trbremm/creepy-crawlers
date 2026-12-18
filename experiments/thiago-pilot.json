@@ -1,0 +1,41 @@
+{
+  "title": "When should a hint stay quiet?",
+  "question": "Can a recent majority adapt when invented choices reverse?",
+  "mechanism": "Thiago waits for two observations in a context, then looks for a strict majority among its last eight choices. Every forecast precedes the answer.",
+  "prediction": "The last choice should adapt faster than a majority immediately after reversal.",
+  "control": "Reverse the menu or disconnect learning. The menu order should have no effect. Disconnected learning should leave all offers unanswered.",
+  "procedure": "Run python -B -S -m thiago.bench. The kit uses seeds 11, 29 and 47. Seed 811 supplies the independent draws and reversal.",
+  "limits": "All decisions are invented. The pilot has no authority to act. Performance on these streams cannot establish a personal benefit.",
+  "status": "comparison",
+  "version": 1,
+  "id": "thiago-pilot",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "sources": [
+    "thiago/bench.py",
+    "thiago/synthetic.json",
+    "log/2026-12-18/0913-thiago-pilot.md"
+  ],
+  "related": [],
+  "parts": [
+    "Thiago",
+    "Context counter",
+    "Recent majority"
+  ],
+  "claims": [
+    [
+      "Independent noisy stream",
+      "156 correct, 204 answered of 240",
+      "Plain context counts got 179 correct"
+    ],
+    [
+      "First 16 after reversal",
+      "3 correct, 15 answered",
+      "The last choice in context got 12 correct"
+    ]
+  ],
+  "source_revision": "23ff8c91435662a7c8d45eb4bc44d63fe58b4198",
+  "try": "Compare the last choice with a recent majority. Switch from independent noisy choices to the sudden reversal in the synthetic replay.",
+  "observe": "Count abstentions as missed opportunities. Watch the first sixteen offers after the change."
+}

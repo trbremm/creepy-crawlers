@@ -1241,6 +1241,56 @@
         "autobrain/out/parity.json": "2539fe41dcd7d8dc7bc1046692f1bc7e23bf6326ac67c8c3a1d6586675beb25a",
         "docs/argiope/clock.js": "f2dfc97f76dc27f86409fe8d76e64985da25ef81466388ab4243cc335c1b58af"
       }
+    },
+    {
+      "genome": {
+        "title": "When should a hint stay quiet?",
+        "question": "Can a recent majority adapt when invented choices reverse?",
+        "mechanism": "Thiago waits for two observations in a context, then looks for a strict majority among its last eight choices. Every forecast precedes the answer.",
+        "prediction": "The last choice should adapt faster than a majority immediately after reversal.",
+        "control": "Reverse the menu or disconnect learning. The menu order should have no effect. Disconnected learning should leave all offers unanswered.",
+        "procedure": "Run python -B -S -m thiago.bench. The kit uses seeds 11, 29 and 47. Seed 811 supplies the independent draws and reversal.",
+        "limits": "All decisions are invented. The pilot has no authority to act. Performance on these streams cannot establish a personal benefit.",
+        "status": "comparison",
+        "version": 1,
+        "id": "thiago-pilot",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "sources": [
+          "thiago/bench.py",
+          "thiago/synthetic.json",
+          "log/2026-12-18/0913-thiago-pilot.md"
+        ],
+        "related": [],
+        "parts": [
+          "Thiago",
+          "Context counter",
+          "Recent majority"
+        ],
+        "claims": [
+          [
+            "Independent noisy stream",
+            "156 correct, 204 answered of 240",
+            "Plain context counts got 179 correct"
+          ],
+          [
+            "First 16 after reversal",
+            "3 correct, 15 answered",
+            "The last choice in context got 12 correct"
+          ]
+        ],
+        "source_revision": "23ff8c91435662a7c8d45eb4bc44d63fe58b4198",
+        "try": "Compare the last choice with a recent majority. Switch from independent noisy choices to the sudden reversal in the synthetic replay.",
+        "observe": "Count abstentions as missed opportunities. Watch the first sixteen offers after the change."
+      },
+      "play": "argiope/thiago-pilot.html",
+      "lab": "argiope/thiago-pilot.html",
+      "sha256": {
+        "thiago/bench.py": "41faef48bddf660199b11056c304709aceaa80b0d5b408320951c7f03e39a863",
+        "thiago/synthetic.json": "5744e70fb0be1579746a6e069ae7af979cfb65ae97c1a077a250e32ee48cf012",
+        "log/2026-12-18/0913-thiago-pilot.md": "34170545c080a62972224ff635761373189167c292984803af08dc62c8c0cabb"
+      }
     }
   ],
   "pages": [
@@ -5095,8 +5145,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "ffec9f1ff4b7b9b372ae1eea1cc80b013abedb7160eee7f7b6569a2e637f7ff2",
-      "output_sha256": "da9de72d3a0b1567ab03380b35737ecd4bde079d9c134f06ea02d0b1401df8fa"
+      "instrument_sha256": "6a8c872652913109339c3278f40e1f53c7d4eed4a5a901035adb098d69dd304d",
+      "output_sha256": "f37f69bab512f044ea13088148710094971de9fbb36e06846db5e0a059518269"
     },
     {
       "id": "site-choosing",
