@@ -93,7 +93,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Evidence and verification
 
-- **L210** Prism's first stress control also silenced hypercloud restoring force and changed a command before any memory returned. **Do:** check intervention names down the whole call path and require identical outputs before the first eligible event. ([Prism](log/2026-12-16/1933-prism.md)) [Hold the cut through the delay](log/2026-12-17/1930-dreamscape-telemetry.md). · fires on: `pandora/dreamscape*.mjs` `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py`
+- **L210** Prism's cut silenced cloud force. **Do:** match pre-cut commands, span delays, compare stripped parent. [Prism](log/2026-12-16/1933-prism.md) [Delay](log/2026-12-17/1930-dreamscape-telemetry.md) [Aurora](log/2026-12-18/0742-aurora.md) · fires on: `pandora/dreamscape*.mjs` `volumes/prism.mjs` `volumes/hypercloud.mjs` `pandora/test_prism.py` `volumes/aurora.mjs`
 
 - **L209** A single nearby phrase suggested a local tool on all four unsupported remote requests. **Do:** test an unfamiliar substitution alongside each new combination and check that a failed part leaves the editor unchanged. ([Pandora](log/2026-12-14/1654-pandora-phrase-combinations.md), [Monkeys](log/2026-12-14/1659-monkeys-reviewed-phrases.md)) · fires on: `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py`
 

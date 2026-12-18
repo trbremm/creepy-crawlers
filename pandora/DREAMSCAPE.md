@@ -8,6 +8,10 @@ root with the lab Python environment and Node 22.17:
 python -m pandora.dreamscape spawn/local/night --hours 8
 ~~~
 
+For [Aurora](../frankenbolt-aurora/README.md) alone use `--aurora`.
+Add `--lumen` for two independent boxes, or `--terrain` for relief.
+The pair has no peer or telemetry link.
+
 Use a fresh folder for a new population. The same folder continues from the
 last complete round for the requested additional hours. Use the same code
 and seed (default 171217). For a short run use --rounds 2. Open Dreamscape.md
