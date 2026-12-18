@@ -1,0 +1,130 @@
+// A paid seam is a signed contact from one displacement or velocity site
+// to one receptor on a second piece of Voice tissue. No history tape.
+import {tissue} from './voice.mjs'
+
+const zeros=n=>new Float64Array(n)
+const range=n=>Array.from({length:n},(_,i)=>i)
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0)
+
+// Invert the occupied principal block of a positive definite Gram matrix.
+function inverse(G,ids){
+  const n=ids.length
+  const rows=ids.map((i,k)=>Float64Array.from([...ids.map(j=>G[i][j]),
+    ...range(n).map(j=>+(j===k))]))
+  for(let i=0;i<n;i++){
+    const p=rows[i][i]
+    if(!(p>0))throw Error("singular contact fit")
+    for(let k=i;k<2*n;k++)rows[i][k]/=p
+    for(let j=0;j<n;j++)if(j!==i){
+      const a=rows[j][i]
+      for(let k=i;k<2*n;k++)rows[j][k]-=a*rows[i][k]
+    }
+  }
+  return rows.map(row=>row.slice(n))
+}
+
+// At an experience boundary, compare the residual improvement of each
+// vacant contact with its rent, and the cost of losing each occupied one.
+// Schur complements include refitting the other active contacts.
+function settle(G,b,old,rent,mode){
+  const ids=mode==="dense"?range(b.length):old.map(e=>e.source)
+  const changes=[]
+  for(let step=0;step<4*b.length;step++){
+    const inv=inverse(G,ids), rhs=ids.map(i=>b[i])
+    const w=inv.map(row=>dot(row,rhs))
+    let best=0, add=-1, drop=-1
+    if(mode==="live" || mode==="prune"){
+      for(let j=0;j<ids.length;j++){
+        const gain=rent-w[j]**2/inv[j][j]
+        if(gain>best){best=gain;drop=j}
+      }
+    }
+    if(mode==="live" || mode==="retain"){
+      const occupied=new Set(ids)
+      for(let i=0;i<b.length;i++)if(!occupied.has(i)){
+        const c=ids.map(j=>G[i][j])
+        const denom=G[i][i]-dot(c,inv.map(r=>dot(r,c)))
+        const gain=(b[i]-dot(c,w))**2/denom-rent
+        if(gain>best){best=gain;add=i;drop=-1}
+      }
+    }
+    if(best<1e-10)return {links:ids.map((source,j)=>({source,weight:w[j]})),changes}
+    if(drop>=0)changes.push({remove:ids.splice(drop,1)[0],gain:best})
+    else{ids.push(add);changes.push({add,gain:best})}
+  }
+  throw Error("unsettled contact competition")
+}
+
+export function develop(board,saved){
+  const {gene,brain,motor}=board
+  const n=2*brain.shape.reduce((a,b)=>a*b)
+  const taps=[0,12,24]
+  let field=tissue(brain,saved?.field), links=structuredClone(saved?.links??taps.map(()=>[]))
+  const voice=tissue(motor)
+  if(saved && JSON.stringify(saved.gene)!==JSON.stringify(gene))throw Error("wrong founder")
+  if(links.length!==gene.ports || links.some(row=>!Array.isArray(row)||
+    new Set(row.map(e=>e.source)).size!==row.length||row.some(({source,weight})=>
+      !Number.isInteger(source)||source<0||source>=n||!Number.isFinite(weight))))throw Error("bad seam")
+  let pending,stats
+  if(saved?.practice){
+    const {G,B,count}=saved.practice
+    const matrix=(a,height)=>{
+      if(!Array.isArray(a)||a.length!==height||a.some(row=>!Array.isArray(row)||
+         row.length!==n||!row.every(Number.isFinite)))throw Error("bad practice state")
+      return a.map(row=>Float64Array.from(row))
+    }
+    if(!Number.isInteger(count)||count<1||count>=gene.interval)throw Error("bad practice count")
+    stats={G:matrix(G,n),B:matrix(B,taps.length),count}
+  }
+  function reset(){
+    field=tissue(brain)
+    pending=undefined
+  }
+  function observe(symbol){
+    if(!Number.isInteger(symbol)||symbol<0||symbol>7)throw Error("bad sensory symbol")
+    pending=undefined
+    field.step({message:[symbol]})
+    for(let i=1;i<gene.dwell;i++)field.step({})
+  }
+  function wait(){
+    pending=undefined
+    field.step({})
+  }
+  function recall(cut=false){
+    field.step({},{split:gene.switch===true})
+    const {x,v}=field.save()
+    pending=x.concat(v)
+    const drive=links.map(row=>cut?0:row.reduce((s,e)=>s+pending[e.source]*e.weight,0))
+    const wave=voice.pulse(taps,drive,taps.map(i=>i+25))
+    return wave.map(y=>Math.abs(y)<1e-9?null:+(y>0))
+  }
+  function feedback(label,control={}){
+    if(!pending||label.length!==gene.ports||label.some(y=>y!==0&&y!==1))throw Error("bad feedback")
+    stats??={G:range(n).map(()=>zeros(n)),B:taps.map(()=>zeros(n)),count:0}
+    const {G,B}=stats
+    for(let i=0;i<n;i++){
+      for(let j=0;j<n;j++)G[i][j]+=pending[i]*pending[j]
+      for(let k=0;k<B.length;k++)B[k][i]+=pending[i]*(2*label[k]-1)
+    }
+    stats.count++
+    pending=undefined
+    if(stats.count===gene.interval)return adapt(control.price,control.mode)
+  }
+  function adapt(price=1,mode="live"){
+    if(!stats||!Number.isFinite(price)||price<0||
+       !["live","retain","fixed","dense","prune"].includes(mode))throw Error("bad adaptation")
+    const {G,B,count}=stats
+    for(let i=0;i<n;i++)G[i][i]+=gene.ridge*count
+    const fit=B.map((b,k)=>settle(G,b,links[k],price*gene.rate*count,mode))
+    links=fit.map(f=>f.links)
+    stats=undefined
+    return fit.map(f=>({size:f.links.length,changes:f.changes}))
+  }
+  function save(){
+    const state={gene,field:field.save(),links:structuredClone(links)}
+    if(stats)state.practice={count:stats.count,G:stats.G.map(row=>Array.from(row)),
+                            B:stats.B.map(row=>Array.from(row))}
+    return state
+  }
+  return {reset,observe,wait,recall,feedback,save}
+}

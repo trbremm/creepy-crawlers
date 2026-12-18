@@ -60,3 +60,5 @@ Then hide a detector for each of the 32 five-bit patterns. Only two respond, alm
 **Horizon control.** The same chooser found no separating six-bit word for silence versus depth six. Supplying a seventh tick exposed 1000000 as a split (128 more candidates, 5,376 simulated echo ticks). The host supplied the extension. **Resume** by removing the host decision. Can the investigator tell when to buy more time versus a new hypothesis, given a trigger outside the delay family?
 
 [What must a temporary connection remember?](../log/2026-12-18/1205-return-seams.md) Test nested returns with `node ouroboros/return-seams.mjs`.
+
+[Try the live return pupil](../ouroboros/seam-school/README.md) with `python -B -m pandora seam --stream 0 4 7`.

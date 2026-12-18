@@ -17,6 +17,8 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    from . import seam_port
+    seam_port.arguments(sub)
     study = sub.add_parser("cognition", help="Probe what Pandora's own recall operations preserve")
     study.add_argument("folder", help="fresh report directory, or prior report for verification")
     study.add_argument("--recovery", action="store_true", help="challenge cancellation and alternate routes")
@@ -267,6 +269,9 @@ def main():
 
 
 def dispatch(p, opts):
+    if opts.action == "seam":
+        from . import seam_port
+        return seam_port.run(opts)
     if opts.action == "insight":
         from insight import command
         return command(opts)

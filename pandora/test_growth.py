@@ -36,6 +36,14 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_return_memory(self):
+        report=json.loads(self.cli("seam","--audit"))
+        self.assertEqual(report["loss-again"]["whole"],16)
+
+    def test_disconnected_return(self):
+        report=json.loads(self.cli("seam","--audit"))
+        self.assertEqual(report["cut"]["pairs"],0)
+
     def test_restart(self):
         self.assertIn(g.NO_MATCH, self.cli("ask", self.phrase))
         self.cli("growth", "teach", self.phrase, "pandora.learn")

@@ -775,3 +775,4 @@ process. Persistent high errors with little progress open a local need.
 The browser uses the reviewed plan and its own working memory. It never
 writes physical commands or changes the CLI evidence.
 
+[Try the live return pupil](../ouroboros/seam-school/README.md) with `python -B -m pandora seam --stream 0 4 7`.

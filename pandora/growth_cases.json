@@ -88,5 +88,14 @@
     "test": "test_argiope_reader",
     "control": "test_argiope_missing_input",
     "limit": "Recorded pairs can share observations. An absent reader test leaves the question open."
+  },
+  {
+    "goal": "Inspect the return-memory pupil and challenge its links",
+    "tried": "Read only the current pair",
+    "scaffold": "Keep a separate stack of prior edits",
+    "replacement": "Use seam --audit for the comparison or seam --stream 0 4 7 for live replies.",
+    "test": "test_return_memory",
+    "control": "test_disconnected_return",
+    "limit": "Recorded depth-two school. Use pandora.test_seam_school for live checks and timing limits."
   }
 ]
