@@ -1,0 +1,78 @@
+{
+  "graphics": {
+    "subject": "fly",
+    "relation": "connect",
+    "partner": "fly",
+    "alt": "Two fireflies share a flash. Can one switch the other on?"
+  },
+  "title": "The fireflies that blinked together",
+  "question": "Which light changes the others? Watch Pandora tap four lights and predict what happens when two are held still.",
+  "mechanism": "Both rooms blink together at rest. The pupil picks a light to tap. It adjusts contacts from the difference between expected and observed changes. A second set tracks later arrivals. DaVinci and Escher draw the prediction before you reveal the outcome.",
+  "try": "Light A alone in both rooms at tick 3. Then hold B dark while A stays on. Compare C and D. Try Only watch.",
+  "observe": "In one room C needs B. In the other a slower connection from A reaches C at the same time. Holding B still exposes the difference.",
+  "prediction": "If the pupil uses the consequence of each tap, changing which tap it remembers should break its predictions.",
+  "control": "Compare watching alone, a stuck pad and working taps. The lab records separate tests that shuffled tap addresses and cut the tissue.",
+  "procedure": "Run the commands in escher/dream/README.md. Count an exact trajectory only when every free light at every tick is correct. Keep uncertain answers as misses.",
+  "limits": "Four sites with one incoming link per child, one or two ticks of delay and no noise. A fixed sequence of taps also works. The movements and drawing vocabulary are supplied. A separate test breaks the one-parent assumption.",
+  "status": "lead",
+  "version": 1,
+  "id": "causal-dream",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-18/1912-causal-dream.md",
+    "mendel/causal_dream.py",
+    "volumes/causal_dream.mjs",
+    "pandora/causal_dream.py",
+    "pandora/causal_dream.mjs",
+    "pandora/dream_arrivals.py",
+    "pandora/dream_pairs.py",
+    "pandora/check_causal_dream.py",
+    "escher/dream/scores.json",
+    "escher/dream/lag-scores.json",
+    "escher/dream/pairs.json",
+    "escher/dream/audit-11.json",
+    "escher/wings/11-memory.json",
+    "escher/mosaic/11-memory.json",
+    "escher/wings/specimens.json",
+    "pandora/escher_wings.mjs",
+    "volumes/escher.mjs",
+    "volumes/voice.mjs",
+    "escher/dream.js",
+    "escher/dream_plate.js"
+  ],
+  "related": [
+    "escher-wings",
+    "wing-modes"
+  ],
+  "parts": [
+    "Pandora",
+    "Escher",
+    "DaVinci",
+    "Voice"
+  ],
+  "claims": [
+    [
+      "Watch only",
+      "0 of 1,536 exact",
+      "Each forecast had unresolved lights."
+    ],
+    [
+      "Four taps",
+      "1,536 of 1,536 exact",
+      "Uniform delays. Shuffling addresses gave 512."
+    ],
+    [
+      "Two arrival times",
+      "1,536 of 1,536 exact",
+      "Eight taps. Overlapping pulses gave 768 of 768 per seed."
+    ],
+    [
+      "One paired tap",
+      "48 of 48 other pairs",
+      "Triple accuracy fell from 24 to 12 of 24."
+    ]
+  ]
+}

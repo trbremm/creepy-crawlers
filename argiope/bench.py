@@ -18,6 +18,7 @@ LIVE = {
 }
 
 TOOLS = {
+    "causal-dream": "dream",
     "wing-modes": "modes",
     "escher-wings": "wings",
     "escher-mosaic": "mosaic",
@@ -74,7 +75,7 @@ def payload(root, g):
         data["elbow"] = bend["ink"]
         rows = load(root/"escher/mosaic/cases.json")
         data["samples"] = [rows[i]["pixels"] for i in [2,269,1,261,16,0]]
-    if kind == "wings":
+    if kind in ("wings","dream"):
         from mendel import escher
         data = load(root/"escher/wings/11-memory.json")
         old = load(root/"escher/mosaic/11-memory.json")
@@ -82,7 +83,13 @@ def payload(root, g):
         data["board"] = escher.grow(data.pop("gene"))
         data["memory"]["bridge"] = old["ink"]
         data["pictures"] = load(root/"escher/wings/specimens.json")
-        data["branches"] = [c["frame"] for c in load(root/"escher/wings/mixed.json")]
+        if kind == "wings":
+            data["branches"] = [c["frame"] for c in load(root/"escher/wings/mixed.json")]
+        else:
+            from mendel import causal_dream
+            twins=load(root/"escher/dream/audit-11.json")["twins"]
+            data=dict(artists=data,board=causal_dream.grow(causal_dream.write(11,2)),
+                      rooms=twins["worlds"],rest=[r["base"] for r in twins["passive"]["log"]])
     if kind == "modes":
         data = dict(trials=load(root/"escher/wing_modes.json"),
                     pictures=load(root/"escher/wings/specimens.json"))
@@ -99,7 +106,7 @@ def draw(root, g, style):
     inline = ""
     if spec["kind"] == "modes":
         scripts = ["style/pyro.js","argiope/wing-modes.js"]
-    if spec["kind"] in ("paper","mosaic","wings"):
+    if spec["kind"] in ("paper","mosaic","wings","dream"):
         name = spec["kind"]
         # Bundle the same three modules for file:// play. Only reviewed
         # repository paths can supply code, never experiment data.
@@ -110,8 +117,16 @@ def draw(root, g, style):
                              (root/path).read_text(encoding="utf8").splitlines()
                              if not line.startswith("import "))
         source = ("const tissue=(()=>{\n"+module("volumes/voice.mjs")+"\nreturn tissue;})();\n"
-                  +module("volumes/escher.mjs")+"\n"+module(f"pandora/escher_{name}.mjs")
-                  +"\n"+module(f"escher/{name}.js"))
+                  +module("volumes/escher.mjs")+"\n")
+        if name == "dream":
+            source += ("const investigator=(()=>{\n"+module("volumes/causal_dream.mjs")
+                       +"\nreturn investigator;})();\nconst world=(()=>{\n"
+                       +module("pandora/causal_dream.mjs")+"\nreturn {tick,run};})();\n"
+                       +"const plate=(()=>{\n"+module("pandora/escher_wings.mjs")+"\n"
+                       +module("escher/dream_plate.js")+"\nreturn artist;})();\n")
+        else:
+            source += module(f"pandora/escher_{name}.mjs")+"\n"
+        source += module(f"escher/{name}.js")
         inline = "<script>(()=>{\n"+source+"\n})();</script>"
     return page(g["title"], f"""<main class="cc-wide">
 <p class="cc-kicker">Argiope · Experiment bench</p>

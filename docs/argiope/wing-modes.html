@@ -18,8 +18,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Five ripple cycles</td><td>0° error</td><td>Either filter</td></tr><tr><td>Ripple matches shoulder</td><td>19.80° whole, 0° joint</td><td>One cycle</td></tr><tr><td>Ripple matches bend</td><td>9.90° in both</td><td>Two cycles</td></tr></tbody></table><p>Supplied planar kinematics with a known hinge and ripple rate. The wings illustrate the same angles. No pupil was trained.</p><h2>Parts and connections</h2><p>Escher · DaVinci</p>
-<p>We supply a shoulder sweep, a bend and a ripple. Fourier analysis separates repeating movements by rate. One edit uses the whole outer angle. The other subtracts the shoulder before filtering and adds it back afterwards.</p><p><a href="../argiope/play.escher-wings.html">The surviving row</a></p>
-<h2>Questions to try across studies</h2><p><b>Which part of the wing owns the change?</b> Keep the inner part fixed and edit the outer part. Then move both together.</p><p><a href="../argiope/escher-wings.html">The surviving row</a></p>
+<p>We supply a shoulder sweep, a bend and a ripple. Fourier analysis separates repeating movements by rate. One edit uses the whole outer angle. The other subtracts the shoulder before filtering and adds it back afterwards.</p><p><a href="../argiope/play.escher-wings.html">The surviving row</a> · <a href="../argiope/play.causal-dream.html">The fireflies that blinked together</a></p>
+<h2>Questions to try across studies</h2><p><b>Can the same visible movement come from different causes?</b> Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation.</p><p><a href="../argiope/causal-dream.html">The fireflies that blinked together</a> · <a href="../argiope/escher-wings.html">The surviving row</a></p><p><b>Which part of the wing owns the change?</b> Keep the inner part fixed and edit the outer part. Then move both together.</p><p><a href="../argiope/escher-wings.html">The surviving row</a></p>
 <h2>Repeat the experiment</h2><p>Run python -m escher.wing_modes. Angles are in degrees. RMS is the root mean square of the angle errors over 64 samples.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-18/1854-wing-modes.md">log/2026-12-18/1854-wing-modes.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wing_modes.json">escher/wing_modes.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wing_modes.py">escher/wing_modes.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wings/specimens.json">escher/wings/specimens.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/docs/argiope/wing-modes.js">docs/argiope/wing-modes.js</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -55,7 +55,8 @@
       &quot;docs/argiope/wing-modes.js&quot;
     ],
     &quot;related&quot;: [
-      &quot;escher-wings&quot;
+      &quot;escher-wings&quot;,
+      &quot;causal-dream&quot;
     ],
     &quot;parts&quot;: [
       &quot;Escher&quot;,
@@ -82,6 +83,16 @@
   &quot;play&quot;: &quot;argiope/play.wing-modes.html&quot;,
   &quot;lab&quot;: &quot;argiope/wing-modes.html&quot;,
   &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;causal-intervention&quot;,
+      &quot;members&quot;: [
+        &quot;causal-dream&quot;,
+        &quot;wing-modes&quot;,
+        &quot;escher-wings&quot;
+      ],
+      &quot;question&quot;: &quot;Can the same visible movement come from different causes?&quot;,
+      &quot;check&quot;: &quot;Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation.&quot;
+    },
     {
       &quot;id&quot;: &quot;wing-frames&quot;,
       &quot;members&quot;: [

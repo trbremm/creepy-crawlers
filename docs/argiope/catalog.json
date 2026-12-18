@@ -2634,6 +2634,165 @@
     {
       "genome": {
         "graphics": {
+          "subject": "fly",
+          "relation": "connect",
+          "partner": "fly",
+          "alt": "Two fireflies share a flash. Can one switch the other on?"
+        },
+        "title": "The fireflies that blinked together",
+        "question": "Which light changes the others? Watch Pandora tap four lights and predict what happens when two are held still.",
+        "mechanism": "Both rooms blink together at rest. The pupil picks a light to tap. It adjusts contacts from the difference between expected and observed changes. A second set tracks later arrivals. DaVinci and Escher draw the prediction before you reveal the outcome.",
+        "try": "Light A alone in both rooms at tick 3. Then hold B dark while A stays on. Compare C and D. Try Only watch.",
+        "observe": "In one room C needs B. In the other a slower connection from A reaches C at the same time. Holding B still exposes the difference.",
+        "prediction": "If the pupil uses the consequence of each tap, changing which tap it remembers should break its predictions.",
+        "control": "Compare watching alone, a stuck pad and working taps. The lab records separate tests that shuffled tap addresses and cut the tissue.",
+        "procedure": "Run the commands in escher/dream/README.md. Count an exact trajectory only when every free light at every tick is correct. Keep uncertain answers as misses.",
+        "limits": "Four sites with one incoming link per child, one or two ticks of delay and no noise. A fixed sequence of taps also works. The movements and drawing vocabulary are supplied. A separate test breaks the one-parent assumption.",
+        "status": "lead",
+        "version": 1,
+        "id": "causal-dream",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "main",
+        "sources": [
+          "log/2026-12-18/1912-causal-dream.md",
+          "mendel/causal_dream.py",
+          "volumes/causal_dream.mjs",
+          "pandora/causal_dream.py",
+          "pandora/causal_dream.mjs",
+          "pandora/dream_arrivals.py",
+          "pandora/dream_pairs.py",
+          "pandora/check_causal_dream.py",
+          "escher/dream/scores.json",
+          "escher/dream/lag-scores.json",
+          "escher/dream/pairs.json",
+          "escher/dream/audit-11.json",
+          "escher/wings/11-memory.json",
+          "escher/mosaic/11-memory.json",
+          "escher/wings/specimens.json",
+          "pandora/escher_wings.mjs",
+          "volumes/escher.mjs",
+          "volumes/voice.mjs",
+          "escher/dream.js",
+          "escher/dream_plate.js"
+        ],
+        "related": [
+          "escher-wings",
+          "wing-modes"
+        ],
+        "parts": [
+          "Pandora",
+          "Escher",
+          "DaVinci",
+          "Voice"
+        ],
+        "claims": [
+          [
+            "Watch only",
+            "0 of 1,536 exact",
+            "Each forecast had unresolved lights."
+          ],
+          [
+            "Four taps",
+            "1,536 of 1,536 exact",
+            "Uniform delays. Shuffling addresses gave 512."
+          ],
+          [
+            "Two arrival times",
+            "1,536 of 1,536 exact",
+            "Eight taps. Overlapping pulses gave 768 of 768 per seed."
+          ],
+          [
+            "One paired tap",
+            "48 of 48 other pairs",
+            "Triple accuracy fell from 24 to 12 of 24."
+          ]
+        ]
+      },
+      "play": "argiope/play.causal-dream.html",
+      "lab": "argiope/causal-dream.html",
+      "comparisons": [
+        {
+          "id": "causal-intervention",
+          "members": [
+            "causal-dream",
+            "wing-modes",
+            "escher-wings"
+          ],
+          "question": "Can the same visible movement come from different causes?",
+          "check": "Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1912-causal-dream.md": "de01a6a1ad38b568d1d19b2bab4a695e7d4994db969e421a5a7f649aa7295320",
+        "mendel/causal_dream.py": "bab2c4046e3bbf382ab6b4263cdef39a34c37995a5af0b46983571bcbf24d270",
+        "volumes/causal_dream.mjs": "a499cab808649684e67b069ff1d48d08671cb4bb50a02fc66c34dc3cdc533003",
+        "pandora/causal_dream.py": "18e9f500dd6671b5c8fa12e9f3d4c15d4421d47c6ad7a867ef5c74e7e2acd201",
+        "pandora/causal_dream.mjs": "8108464f826f37301120d6bbafb9f397d7c3036ec7d09471c8f6abbb15b587a5",
+        "pandora/dream_arrivals.py": "b46b3e391b0773c1fc55cf974208eeda71fdf52df37deb84afc14c75e008be21",
+        "pandora/dream_pairs.py": "d82858108646d4662a879655d66b76cd0b11bd43433371e9e5e37e5797595391",
+        "pandora/check_causal_dream.py": "81e57f529c3d72a786fd91a64b93cfdb75e60c20390eca3950c55e9069ef7911",
+        "escher/dream/scores.json": "3bea6e0bcc3c9518a6b5120a08b3c5287c112b7ae5a9255c6686be708cf9415a",
+        "escher/dream/lag-scores.json": "2e54a86e78c9ddb50b9181abf8040a2e50b85a8e65f40434fdc381061b90ff6c",
+        "escher/dream/pairs.json": "5c7f639f7c18810e4cd71afec05272e0c08164267d2e9955152b16cfe6006ef0",
+        "escher/dream/audit-11.json": "a04b1bbcbe55170a6a838b6c55e2b7cba98f8f6b131039f26df62af15c33fd95",
+        "escher/wings/11-memory.json": "523455d69053cca54e7a77f02f81353bf448ca60c011b6e477805681839e1c9d",
+        "escher/mosaic/11-memory.json": "9965b62d47a52fbfbd59fbe5ada4df679999bb6409acf4e0c2794e3e17a133b2",
+        "escher/wings/specimens.json": "f7ffcd91b8a6a7fe74c1252d04202e322ae2903e5bd1d8cd8d97ed2f5ea30be6",
+        "pandora/escher_wings.mjs": "d07d59a2f01dfef80669561eff45b79b3bfa3ef44f1afa213ecf698b7a274d65",
+        "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
+        "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
+        "escher/dream.js": "5f1f2563d43ed4490db187f535e30ea151de52adb50541116f62a638070463ae",
+        "escher/dream_plate.js": "5b25d48559088b3c6225ca67a009f0670addeb07b42eb1a3d8a484cc9213e8d9",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/causal-dream.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "fly",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            },
+            {
+              "form": "fly",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.907,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "10766f0be78b34ea0e68ace9922ed31f458db0aec233d5b78998618077a451ed"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Pandora",
+          "Escher",
+          "DaVinci",
+          "Voice"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "dream"
+    },
+    {
+      "genome": {
+        "graphics": {
           "subject": "cells",
           "relation": "compare",
           "partner": "cell",
@@ -2964,6 +3123,7 @@
         ],
         "related": [
           "escher-mosaic",
+          "causal-dream",
           "wing-modes",
           "escher-paper"
         ],
@@ -2993,6 +3153,16 @@
       "play": "argiope/play.escher-wings.html",
       "lab": "argiope/escher-wings.html",
       "comparisons": [
+        {
+          "id": "causal-intervention",
+          "members": [
+            "causal-dream",
+            "wing-modes",
+            "escher-wings"
+          ],
+          "question": "Can the same visible movement come from different causes?",
+          "check": "Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation."
+        },
         {
           "id": "wing-frames",
           "members": [
@@ -4274,7 +4444,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "3f1da6083a3d230df4755b869e71c52de082e4beddbf6f6d686c4d647cac25fa",
+        "argiope/research-body.json": "d6d1258d71c75a1b079d0a9e931af5e7bfc49d00b8718b3f266b3a473206c7b1",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -5369,7 +5539,8 @@
           "docs/argiope/wing-modes.js"
         ],
         "related": [
-          "escher-wings"
+          "escher-wings",
+          "causal-dream"
         ],
         "parts": [
           "Escher",
@@ -5396,6 +5567,16 @@
       "play": "argiope/play.wing-modes.html",
       "lab": "argiope/wing-modes.html",
       "comparisons": [
+        {
+          "id": "causal-intervention",
+          "members": [
+            "causal-dream",
+            "wing-modes",
+            "escher-wings"
+          ],
+          "question": "Can the same visible movement come from different causes?",
+          "check": "Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation."
+        },
         {
           "id": "wing-frames",
           "members": [
@@ -24846,8 +25027,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "96ad203edad8f6583dab35cb9c9f7e70ab9ec83e42b74f2ae8da943211905ba9",
-      "output_sha256": "37e6f11d5fde4db67849dfe511f94cffb6fe04647c2ac43116ec68119e0198e5"
+      "instrument_sha256": "859fbb0c21a8a832acba2f3e004dda3030a490f38f6e68f42c2d2528d27da944",
+      "output_sha256": "27b60c59fa38b2dce89535e62a797a173d00905d4ca7a4d136e965fd0de11419"
     },
     {
       "id": "site-choosing",
@@ -26643,7 +26824,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "48bf798bd750fad92a59f1634e2f0f22cbe76c31c1faccbc42f9adf9468d060b"
+      "output_sha256": "7b4de6456c7790bee2db671b03c3800d1e072ad02ff7c5899e17e1cd5bc0e4c5"
     },
     {
       "id": "site-material-local-arms",

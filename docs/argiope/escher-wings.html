@@ -18,8 +18,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Original pen</td><td>84 of 108 whole strips</td><td>One seed failed on stretched lines.</td></tr><tr><td>Earlier contour pupil</td><td>108 of 108 whole strips</td><td>The ordering plan was unchanged.</td></tr><tr><td>Three levels</td><td>36 of 36 mixed panels</td><td>A single whole-panel decision got zero.</td></tr></tbody></table><p>Two supplied pixel drawings, known spans, two possible orders and repeated halving. The body and sampling geometry are supplied. A hand-coded solver tied on the structural checks. The browser uses seed 11.</p><h2>Parts and connections</h2><p>Escher · DaVinci · Voice</p>
-<p>DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.</p><p><a href="../argiope/play.escher-mosaic.html">One pixel changes the picture</a> · <a href="../argiope/play.wing-modes.html">The wing in three movements</a> · <a href="../argiope/play.escher-paper.html">The pen that sees its own ink</a></p>
-<h2>Questions to try across studies</h2><p><b>Which part of the wing owns the change?</b> Keep the inner part fixed and edit the outer part. Then move both together.</p><p><a href="../argiope/wing-modes.html">The wing in three movements</a></p><p><b>Can the same ink lesson work at a new size?</b> Double the span and silence only the contacts that join neighbouring marks.</p><p><a href="../argiope/escher-mosaic.html">One pixel changes the picture</a> · <a href="../argiope/escher-paper.html">The pen that sees its own ink</a></p>
+<p>DaVinci compares surviving marks in both directions. When neither fits, it can examine smaller parts. Escher uses the old contour pupil to join marks on a longer wing.</p><p><a href="../argiope/play.escher-mosaic.html">One pixel changes the picture</a> · <a href="../argiope/play.causal-dream.html">The fireflies that blinked together</a> · <a href="../argiope/play.wing-modes.html">The wing in three movements</a> · <a href="../argiope/play.escher-paper.html">The pen that sees its own ink</a></p>
+<h2>Questions to try across studies</h2><p><b>Can the same visible movement come from different causes?</b> Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation.</p><p><a href="../argiope/causal-dream.html">The fireflies that blinked together</a> · <a href="../argiope/wing-modes.html">The wing in three movements</a></p><p><b>Which part of the wing owns the change?</b> Keep the inner part fixed and edit the outer part. Then move both together.</p><p><a href="../argiope/wing-modes.html">The wing in three movements</a></p><p><b>Can the same ink lesson work at a new size?</b> Double the span and silence only the contacts that join neighbouring marks.</p><p><a href="../argiope/escher-mosaic.html">One pixel changes the picture</a> · <a href="../argiope/escher-paper.html">The pen that sees its own ink</a></p>
 <h2>Repeat the experiment</h2><p>Run the four offline commands in escher/wings/README.md. Compare paired orders, joint locations and cuts across seeds 11, 29 and 47.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-18/1838-escher-wings.md">log/2026-12-18/1838-escher-wings.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wings/specimens.json">escher/wings/specimens.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wings/11-memory.json">escher/wings/11-memory.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/mosaic/11-memory.json">escher/mosaic/11-memory.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wings/mixed.json">escher/wings/mixed.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wings/branches.json">escher/wings/branches.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wings/scores.json">escher/wings/scores.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/escher_wings.py">pandora/escher_wings.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/escher_branches.py">pandora/escher_branches.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/check_escher_wings.py">pandora/check_escher_wings.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/escher_feathers.py">pandora/escher_feathers.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/escher_wings.mjs">pandora/escher_wings.mjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/volumes/escher.mjs">volumes/escher.mjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/volumes/voice.mjs">volumes/voice.mjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/main/escher/wings.js">escher/wings.js</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -66,6 +66,7 @@
     ],
     &quot;related&quot;: [
       &quot;escher-mosaic&quot;,
+      &quot;causal-dream&quot;,
       &quot;wing-modes&quot;,
       &quot;escher-paper&quot;
     ],
@@ -95,6 +96,16 @@
   &quot;play&quot;: &quot;argiope/play.escher-wings.html&quot;,
   &quot;lab&quot;: &quot;argiope/escher-wings.html&quot;,
   &quot;comparisons&quot;: [
+    {
+      &quot;id&quot;: &quot;causal-intervention&quot;,
+      &quot;members&quot;: [
+        &quot;causal-dream&quot;,
+        &quot;wing-modes&quot;,
+        &quot;escher-wings&quot;
+      ],
+      &quot;question&quot;: &quot;Can the same visible movement come from different causes?&quot;,
+      &quot;check&quot;: &quot;Hold the middle part still and see if the last part changes. Compare the prediction before revealing the observation.&quot;
+    },
     {
       &quot;id&quot;: &quot;wing-frames&quot;,
       &quot;members&quot;: [
