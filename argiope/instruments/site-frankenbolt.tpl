@@ -55,6 +55,8 @@ li b{min-width:34px;color:#8a3b1e;font-variant-numeric:tabular-nums}
 <p>@@AG:fields:p-3@@</p>
 <p>@@AG:fields:p-4@@</p>
 <p><a href="../volume/genome.html">Grow a clock from scratch</a></p></details>
+<details id="school"><summary>@@AG:fields:school-title@@</summary>
+<p>@@AG:fields:school-note@@ <a href="../argiope/2026-12-18-0758-hive-school.html">Check the experiments</a>.</p></details>
 <details id="aurora"><summary>@@AG:fields:summary-2@@</summary>
 <p>@@AG:fields:p-5@@</p>
 <p>@@AG:fields:p-6@@ <a href="https://github.com/trbremm/creepy-crawlers/blob/codex/frankenbolt-aurora/frankenbolt-aurora/README.md">Give Aurora a life in Dreamscape</a>.</p></details>

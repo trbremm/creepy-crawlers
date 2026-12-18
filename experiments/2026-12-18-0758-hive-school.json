@@ -1,0 +1,49 @@
+{
+  "title": "Can the hive design a childhood?",
+  "question": "When Aurora struggles, which simpler room should come next?",
+  "mechanism": "The hive removes one condition at a time from a difficult room. Dreamscape tests the explanation on copies of one saved pupil.",
+  "parts": [
+    "Aurora",
+    "Recursive hive",
+    "Dreamscape"
+  ],
+  "observe": "Check coverage and escapes separately. Look for actual slip in the full room.",
+  "prediction": "A school built from smaller questions should help exploration without costing escapes.",
+  "control": "Compare six fixed lessons, a newborn and a motor-off copy. Repeat the test from identical nursery memories.",
+  "procedure": "Follow frankenbolt-aurora/SCHOOL.md with seeds 5121 through 5123. Change the observed cell count from seven to eight.",
+  "limits": "Every pupil followed the same order. Only one corner and three seeds were tested. Slip counts describe contact with the floor.",
+  "status": "lead",
+  "version": 1,
+  "id": "2026-12-18-0758-hive-school",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "dc02df6a23287010c9be4a08748a94fa26ca5002",
+  "sources": [
+    "log/2026-12-18/0758-hive-school.md",
+    "frankenbolt-aurora/SCHOOL.md",
+    "frankenbolt-aurora/school.json",
+    "frankenbolt-aurora/exposure.json"
+  ],
+  "related": [
+    "2026-12-18-0742-aurora"
+  ],
+  "claims": [
+    [
+      "First unseen rooms",
+      "68 cells versus 60 for fixed lessons",
+      "Two escapes versus three"
+    ],
+    [
+      "Corner practice",
+      "Three escapes in both groups",
+      "Six tests per group"
+    ],
+    [
+      "Shift grip alone",
+      "434, 593 and 443 slipping steps",
+      "Zero in all three original rooms"
+    ]
+  ],
+  "try": "Change the coverage observation in the linked school example and watch the next room change."
+}
