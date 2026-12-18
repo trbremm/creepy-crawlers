@@ -16,6 +16,8 @@ jobs:
           python-version: '3.12'
       - name: Log entry names and UTF-8 text files
         run: python log/check.py
+      - name: Offline Pandora growth and scaffold checks
+        run: python -B -S -m pandora growth check
       - name: Debt channel parses
         run: python debt/show.py
       - name: Verification pool (verdicts independent; new ready parts need a verified lead)

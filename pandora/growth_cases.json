@@ -1,0 +1,29 @@
+[
+  {
+    "goal": "Recover a local supplier after a missed question",
+    "tried": "Replay reviewed registry routes in a new terminal",
+    "scaffold": "Repeat the correction or load a route file on every launch",
+    "replacement": "Local exact correction revalidated against the catalog",
+    "test": "test_restart",
+    "control": "test_forget_and_change",
+    "limit": "Requires a reviewed phrase and a supplier in this checkout"
+  },
+  {
+    "goal": "Find a preferred result again after renumbering",
+    "tried": "Compare result lists and immediate selections",
+    "scaffold": "Remember a display position by hand",
+    "replacement": "Count selected entries by identity within the same result set",
+    "test": "test_reorder",
+    "control": "test_split_and_tie",
+    "limit": "Preference is shared locally and never evidence of correctness"
+  },
+  {
+    "goal": "Investigate failures without the full workbench",
+    "tried": "Start Pandora in a sparse checkout missing volumes",
+    "scaffold": "Expand the checkout just to inspect previous failures",
+    "replacement": "Start the growth report before importing the full command parser",
+    "test": "test_sparse",
+    "control": "test_failure",
+    "limit": "The full workbench still needs its dependencies"
+  }
+]

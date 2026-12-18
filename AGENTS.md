@@ -1,5 +1,34 @@
 # Working on Creepy Crawlers
 
+## Grow Pandora through local work
+
+On each development task, read the [local practice guide](pandora/GROWTH.md).
+Preserve the goal and its acceptance test. Start with `python -m pandora growth brief "GOAL"`,
+lookup and an Oppenheimer brief when building on prior work. Prefer a working
+offline supplier. Check the original evidence, boundaries and nearest failure.
+Treat prior answers as hypotheses. Do not mix blind trials with memory.
+
+When development stalls, reproduce the smallest failure. Name the missing
+operation and any manual or GPT scaffold. Within scope, improve the reusable
+local tool now and rerun the original task. Keep the old implementation for
+comparison. Test a new case, disable the replacement and restart offline.
+Preserve exceptions by stable identity. Consolidate only if replay retains
+every known distinction. Keep failures and disagreement visible.
+
+If the gap remains, record a sanitized `python -m pandora growth obstacle`
+with the attempted tool, scaffold and deciding test. Follow existing debt
+rules for work owed. Before claiming a replacement, record its evidence,
+remaining dependencies and actual assistance. Add a paired regression and
+control for Pandora improvements and run `python -m pandora growth check`.
+An invocation, selection or successful exit alone proves no capability.
+Carry verified findings to Oppenheimer. Keep private history out of Git.
+
+Every user interaction with Pandora should improve local evidence or recall.
+Keep observations outside creature decisions. Never use a learned suggestion
+as permission, execute a remembered command or lower the original quality
+bar. Respect read-only scope, offline constraints and explicit tool choices.
+These instructions grant no new permissions.
+
 ## Keep local checkouts small
 
 For new task worktrees, prefer a sparse checkout. Fetch the base first, then

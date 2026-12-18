@@ -7,7 +7,8 @@ import subprocess
 import sys
 
 from . import __version__
-from .catalog import ROOT, KINDS, brief, catalog, doctor, preview, reply, search
+from .catalog import ROOT, KINDS, brief, catalog, doctor, preview, search
+from . import growth
 from .registry import LAYERS, bind, handoff
 from .routes import BODIES, ROUTES, accepts, module as route_module
 
@@ -16,6 +17,7 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    sub.add_parser("growth", help="Inspect local practice or teach a reviewed correction")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
     ship = sub.add_parser("ship", help="Deliver experiment genomes to Argiope locally")
@@ -171,6 +173,7 @@ def chat(entries, save_routes=None):
     print("Pandora · offline search. Type help or quit.")
     while True:
         try:
+            parts = []
             line = input("> ").strip()
             if line.lower() in ("exit", "quit"):
                 break
@@ -179,12 +182,13 @@ def chat(entries, save_routes=None):
                 if not missed or len(parts) != 2:
                     raise ValueError("After a missed question, type /teach OPERATION.")
                 update = replay(entries, [[missed, parts[1]]])
+                growth.note("review", growth.address(missed), "session")
                 entries.routes = {**getattr(entries, "routes", {}), **update}
                 changed = True
                 line = missed
                 print(f"Learned {line!r} for this session.")
             missed = None
-            answer, previous = reply(entries, line or "help", previous)
+            answer, previous = growth.interact(entries, line or "help", previous)
             print(answer)
             from .needs import observe_search
             observe_search(line,answer)
@@ -196,6 +200,8 @@ def chat(entries, save_routes=None):
         except EOFError:
             break
         except (ValueError, OSError) as exc:
+            if parts and parts[0] == "/teach":
+                growth.note("review", "session", "rejected")
             print(exc)
     if changed and save_routes:
         save(entries.routes, save_routes)
@@ -203,13 +209,29 @@ def chat(entries, save_routes=None):
 
 
 def main():
-    p = parser()
+    if sys.argv[1:2] == ["growth"]:
+        return growth.run("growth", lambda: growth.main(sys.argv[2:]))
+    try:
+        p = parser()
+    except ModuleNotFoundError:
+        growth.note("command", "startup", "error")
+        print("Missing module. Check git sparse-checkout list. "
+              "You can still run python -m pandora growth.", file=sys.stderr)
+        raise
     args = sys.argv[1:] or ["ui"]
     if not args[0].startswith("-") and (len(args[0].split()) > 1 or
             args[0].lower() in {"how", "what", "which", "who", "where", "why", "could", "please",
                                 "explain", "find", "can", "draft", "trace", "replay", "describe"}):
         args = ["ask", *args]
-    opts = p.parse_args(args)
+    try:
+        opts = p.parse_args(args)
+    except SystemExit as exc:
+        growth.note("command", "parser", "error" if exc.code else "completed")
+        raise
+    return growth.run(opts.action, lambda: dispatch(p, opts))
+
+
+def dispatch(p, opts):
     if opts.action == "maintenance":
         from .maintenance import maintain
         try:
@@ -410,7 +432,7 @@ def main():
         from .steampunk import SearchIndex
         entries.search_index = SearchIndex(entries)
     if opts.action == "ask":
-        answer, choices = reply(entries, " ".join(opts.question))
+        answer, choices = growth.interact(entries, " ".join(opts.question))
         from .needs import observe_search
         observe_search(" ".join(opts.question),answer)
         if opts.json:
