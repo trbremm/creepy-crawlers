@@ -1,0 +1,13 @@
+{
+  "topic": "gauss-voronoi-moire",
+  "intent": "Determine whether pressure geometry mixes two imposed drives before readout.",
+  "intervention": "Compare a three-way junction to straight walls and additive singles. Reverse phase and detune.",
+  "observation": "Spatial difference amplitude 0.005489. Continuous 7 and 8 give 0.001603 at one cycle. Changing 8 to 10 moves the beat to three. Straight below 1e-10.",
+  "interpretation": "An insulated moving intersection can supply a difference component before neural thresholding.",
+  "uncertainty": "The additive control also gives strong fringes in binary choices. No learned benefit established.",
+  "next_test": "Remove only the difference component on held-out noisy drives and compare payoff.",
+  "source": "log/2026-12-18/2333-voronoi-moire.md",
+  "revision": "93386a5bb872dbe8b9deb74dd6a289aae4f8ec67",
+  "outcome": "supports",
+  "audience": "Gauss, volume builders, Pandora"
+}
