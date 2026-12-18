@@ -31,4 +31,3 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 12:49 · codex:turing-stress · submit
-
