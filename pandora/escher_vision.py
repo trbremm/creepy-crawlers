@@ -24,7 +24,7 @@ def camera(path):
 
 
 def session(board,jobs):
-    if escher.say_back(board)["format"] not in ("escher-retina-v1","escher-contrast-v1","escher-reader-v1"):
+    if escher.say_back(board)["format"] not in ("escher-retina-v1","escher-contrast-v1","escher-reader-v1","escher-extension-v1"):
         raise ValueError("Wrong pupil")
     script = WORKER.replace("pandora/cajal_school.mjs", FILES[0])
     cmd = ["node","--permission",*["--allow-fs-read="+f for f in FILES],

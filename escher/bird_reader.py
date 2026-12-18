@@ -6,13 +6,13 @@ from playwright.sync_api import sync_playwright
 from pandora.escher_requests import HOME, ROOT, read
 
 
-def draw(saved, prompts, out, before=None):
+def draw(saved, prompts, out, before=None, labels=('Before','After')):
     outputs = read(json.loads(saved.read_bytes()), prompts)
     panels = list(zip(prompts,outputs))
     if before:
         previous = read(json.loads(before.read_bytes()),prompts)
         panels = [(label+prompt,plan) for prompt,old,new in zip(prompts,previous,outputs)
-                  for label,plan in [('Before · ',old),('After · ',new)]]
+                  for label,plan in [(labels[0]+' · ',old),(labels[1]+' · ',new)]]
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='msedge')
         studio = browser.new_page(offline=True, reduced_motion='reduce')
@@ -51,6 +51,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--saved',type=Path,default=HOME/'learning/11.json')
     parser.add_argument('--before',type=Path)
+    parser.add_argument('--labels',nargs=2,default=['Before','After'])
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('requests',nargs='*')
     args=parser.parse_args()
@@ -60,4 +61,4 @@ if __name__=='__main__':
         'Draw a bird with star eyes and ring wings.',
         'Draw a bird with star eyes and star wings.',
         'Draw a bird with dot eyes and star wings.',
-        'Draw a bird with star eyes and striped wings.'],args.out,args.before)
+        'Draw a bird with star eyes and striped wings.'],args.out,args.before,args.labels)

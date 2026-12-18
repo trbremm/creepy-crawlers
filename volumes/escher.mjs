@@ -39,6 +39,7 @@ export function develop({gene:g,tissue:mesh,receptors,sites,motors}, saved) {
     if (!freeze && loads[teacher]-loads[other]<g.margin) {
       const rate=g.rate/x.reduce((s,v)=>s+v*v,0);
       x.forEach((v,i)=>{
+        if (g.window && (i<g.window[0] || i>=g.window[1])) return;
         memory.weights[teacher][i]+=rate*v;
         memory.weights[other][i]-=rate*v;
       });

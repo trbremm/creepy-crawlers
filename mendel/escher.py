@@ -35,7 +35,22 @@ def reader(seed, change):
     return dict(contrast(seed), format='escher-reader-v1', **change)
 
 
+def extension(seed, start, stop):
+    """Bound plasticity to a contiguous bank of input contacts."""
+    if type(start) is not int or type(stop) is not int or not 0 <= start < stop <= 25:
+        raise ValueError('Invalid contact window')
+    return dict(contrast(seed),format='escher-extension-v1',window=[start,stop])
+
+
 def grow(card):
+    if card.get("format") == "escher-extension-v1":
+        span = card.get('window')
+        if type(span) is not list or len(span)!=2:
+            raise ValueError('Missing contact window')
+        gene = extension(card['seed'],*span)
+        if cajal.canonical(card) != cajal.canonical(gene):
+            raise ValueError('Invalid extension genome')
+        return dict(grow(contrast(card['seed'])),gene=gene)
     if card.get("format") == "escher-reader-v1":
         base = contrast(card["seed"])
         change = {k: card.get(k) for k in ('rate','margin') if card.get(k)!=base[k]}
