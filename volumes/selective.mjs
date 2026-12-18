@@ -1,0 +1,146 @@
+// A tile grows three local pulse positions. The output organ is shared.
+import {tissue} from "./voice.mjs"
+import {contactMaterial,settle} from "./return_seams.mjs"
+
+const range=n=>Array.from({length:n},(_,i)=>i)
+const zeros=n=>Array(n).fill(0)
+const row=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite)
+
+export function selective(board,saved){
+  const {gene,motor}=board
+  const g=contactMaterial(board), {width,strides}=gene.strip
+  const voice=tissue(motor), taps=[0,12,24]
+  const axial=g.edges.flatMap(([a,b,axis],i)=>axis?[i]:[])
+  const unit=Array(27).fill(1)
+  let reader=saved?.reader, tiles=[], head
+  if(saved){
+    if(JSON.stringify(saved.gene)!==JSON.stringify(gene) ||
+       !row(reader?.hop,2) || reader.hop.some(h=>!strides.includes(h)) ||
+       !Array.isArray(reader.probes)||reader.probes.length!==width||
+       !reader.probes.every(v=>row(v,27))||typeof reader.protect!=="boolean")
+      throw Error("invalid selective pupil")
+    reader=structuredClone(reader)
+  }
+  function reset(){tiles=[];head=undefined}
+  function grow(){
+    const tile={strength:Array(27).fill(.5),size:0}
+    tiles.push(tile)
+    return tile
+  }
+  function extend(tile){
+    // Within a tile, a pulse arriving from the newer side starts at phase zero.
+    let cell=head
+    for(let i=0;i<tile.size;i++)cell=cell.older
+    tile.size++
+    for(let i=tile.size-1;i>=0;i--)cell={tile,phase:i,older:cell}
+    head=cell
+  }
+  if(saved){
+    if(!Array.isArray(saved.tiles))throw Error("bad strip")
+    for(const [j,{size,strength}] of saved.tiles.entries()){
+      if(!Number.isInteger(size)||size<0||size>width||
+         (j<saved.tiles.length-1 ? size!==width : size===width)||
+         !row(strength,27)||strength.some(w=>w<0||w>1||
+           Math.abs((2*w-1)*g.precision-Math.round((2*w-1)*g.precision))>1e-8))
+        throw Error("invalid tile")
+      const tile=grow()
+      tile.strength=strength.slice()
+      for(let k=0;k<size;k++)extend(tile)
+    }
+  }
+  function pulse(tile,drive,request,hold){
+    const s={x:zeros(81),v:zeros(81),load:zeros(g.edges.length)}
+    for(const k of axial){
+      const a=g.edges[k][0], w=tile.strength[a%27]
+      s.load[k]=a<27?w:1-w
+    }
+    g.face.forEach(([i],j)=>{s.x[27+i]=drive[j]})
+    const t=tissue(g,s)
+    t.step({},{request,hold})
+    const {x,load}=t.save()
+    if(!hold)for(const k of axial){
+      const a=g.edges[k][0]
+      if(a<27)tile.strength[a]=load[k]
+    }
+    // Only the complementary springs persist. The wave lives for one step.
+    return g.face.map(([i])=>x[i]-x[54+i])
+  }
+  function observe(symbol){
+    if(!Number.isInteger(symbol)||symbol<0||symbol>7)throw Error("bad observation")
+    const first=!tiles.length
+    const tile=first?grow():tiles.at(-1)
+    const drive=g.face.map(([,sign],j)=>sign*((symbol>>(j%3))&1?1:-1)/Math.sqrt(27))
+    pulse(tile,drive,false,false)
+    if(first)return
+    extend(tile)
+    // The boundary observation excites the new material too. No replay buffer.
+    if(tile.size===width)pulse(grow(),drive,false,false)
+  }
+  function route(cue,hop){
+    let cell=head
+    for(const token of cue){
+      if(token!=="A"&&token!=="B")throw Error("bad cue")
+      for(let t=0;t<hop[+(token==="B")]&&cell;t++)cell=cell.older
+    }
+    return cell
+  }
+  function ask(cue,{cut=false,swap=false,erode=false}={}){
+    const cell=route(cue,swap?reader.hop.slice().reverse():reader.hop)
+    if(!cell)return [null,null,null]
+    const wave=pulse(cell.tile,reader.probes[cell.phase],true,reader.protect&&!erode)
+    // The same three spatial sums and same motor taps for all questions.
+    const drive=zeros(3)
+    if(!cut)wave.forEach((v,j)=>{drive[2-j%3]+=v})
+    return voice.pulse(taps,drive,taps.map(i=>i+25)).map(y=>Math.abs(y)<1e-9?null:+(y>0))
+  }
+  function save(){return {gene,reader:structuredClone(reader),tiles:structuredClone(tiles)}}
+  function teach(lessons,protect){
+    // Compare local transport laws by their fit to supervised queries.
+    // All candidates see identical presentations. Missing pulses pay full cost.
+    const candidates=strides.flatMap(a=>strides.map(b=>({hop:[a,b],rows:[]})))
+    for(const {stream,questions} of lessons){
+      reset()
+      stream.forEach(observe)
+      const features=new Map()
+      for(const {cue,label} of questions){
+        if(!row(label,3)||label.some(y=>y!==0&&y!==1))throw Error("bad feedback")
+        for(const c of candidates){
+          const hit=route(cue,c.hop)
+          if(hit&&!features.has(hit.tile))
+            features.set(hit.tile,pulse(hit.tile,unit,true,true))
+          c.rows.push({phase:hit?.phase,x:features.get(hit?.tile),label})
+        }
+      }
+    }
+    for(const c of candidates){
+      c.loss=3*c.rows.filter(r=>!r.x).length
+      c.probes=range(width).map(phase=>{
+        const strengths=zeros(27)
+        const rows=c.rows.filter(r=>r.phase===phase)
+        for(let bit=0;bit<3;bit++){
+          const ids=range(9).map(i=>3*i+bit)
+          const G=range(9).map((_,i)=>range(9).map(j=>i===j?gene.ridge*Math.max(1,rows.length):0))
+          const b=zeros(9)
+          for(const {x,label} of rows){
+            for(let i=0;i<9;i++){
+              b[i]+=x[ids[i]]*(2*label[2-bit]-1)
+              for(let j=0;j<9;j++)G[i][j]+=x[ids[i]]*x[ids[j]]
+            }
+          }
+          for(const {source,weight} of settle(G,b,[],0,"dense").links)
+            strengths[ids[source]]=weight
+          for(const {x,label} of rows){
+            const y=ids.reduce((sum,i)=>sum+x[i]*strengths[i],0)
+            c.loss+=(y-(2*label[2-bit]-1))**2
+          }
+        }
+        return strengths
+      })
+    }
+    const best=candidates.reduce((a,b)=>a.loss<=b.loss?a:b)
+    reader={hop:best.hop,probes:best.probes,protect}
+    reset()
+    return candidates.map(({hop,loss})=>({hop,loss}))
+  }
+  return {observe,ask,save,reset,teach}
+}

@@ -20,7 +20,9 @@ def edit_stream(start,edits):
 def arguments(sub):
     p=sub.add_parser("seam",help="Resume or challenge an offline return-memory pupil")
     p.add_argument("--seed",type=int,choices=(11,29,47,101,103,107),default=11)
-    p.add_argument("--reader",choices=("strain","switch","hybrid","long-switch","long-strain","memory","varied","reread"),help="choose a saved pupil")
+    p.add_argument("--reader",choices=("strain","switch","hybrid","long-switch","long-strain","memory","varied","reread","select","reverse"),help="choose a saved pupil")
+    p.add_argument("--cue",nargs="+",help="NOW or a sequence of A and B impulses per request")
+    p.add_argument("--append",nargs="+",type=int,help="additional packed observations for a saved strip")
     p.add_argument("--gaps",type=int,nargs="+",help="idle ticks before each observation and each reply")
     p.add_argument("--donor",type=Path,help="contact-only diagnostic with a saved donor")
     p.add_argument("--bank",choices=("all","facts","side"))
@@ -50,6 +52,9 @@ def audit(seed):
 def run(args):
     if args.state and args.reader:
         raise ValueError("use a checkpoint or a named reader")
+    if args.reader in ("select","reverse") or args.cue or args.append:
+        from .selective import query
+        return query(args)
     if args.initial and not args.edits:
         raise ValueError("--initial needs edits")
     if args.edits:

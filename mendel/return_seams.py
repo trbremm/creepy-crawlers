@@ -52,6 +52,11 @@ def reread(seed, bank="nine"):
     return dict(memory(seed, "grid"), parallel=bank, ports=9, interval=192)
 
 
+def selective(seed):
+    """Repeat one three-event contact tile, with a single three-port motor."""
+    return dict(memory(seed, "grid"), strip=dict(width=3, strides=[0,1,2]))
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
@@ -63,6 +68,8 @@ def grow(gene):
         clean = memory(gene["seed"],gene["contact"]["arm"])
     if "parallel" in gene:
         clean = reread(gene["seed"],gene["parallel"])
+    if "strip" in gene:
+        clean = selective(gene["seed"])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))
@@ -100,7 +107,7 @@ def grow(gene):
             rates=(.1,.5,.9)
             for j,(i,_) in enumerate(brain["face"]):
                 brain["rates"][i]=[rates[j//9],rates[(j//3)%3]]
-        if clean.get("parallel") == "nine":
+        if clean.get("parallel") == "nine" or "strip" in clean:
             for j,(i,_) in enumerate(brain["face"]):
                 brain["rates"][i][0]=(j//3+1)/10
         for e in edges:

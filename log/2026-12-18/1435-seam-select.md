@@ -19,3 +19,9 @@ reading or silence and shift every rank one further back. Require
 correct replies on both sides, unchanged traces, restart, and a
 failure when the cue meaning is exchanged. Count contact and motor
 cost separately. No finite run establishes unlimited recall.
+
+The software pointer reference passed 9792/9792 before and shifted
+queries jointly. This is a scaffold. Next replace the pointer with
+an ideal nearest-neighbour Voice strip, send each learned cue as
+a duration of propagation and test the same presentations. Predict
+a severed strip will favor the newest event. Preserve all trials.
