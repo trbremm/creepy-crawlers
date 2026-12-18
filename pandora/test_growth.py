@@ -18,6 +18,12 @@ from .catalog import ROOT
 class Practice(unittest.TestCase):
     phrase = "teach yourself a question"
 
+    def test_selective_camera(self):
+        self.assertIn("fresh | live | 8.67", self.cli("look-report"))
+
+    def test_cut_camera(self):
+        self.assertIn("fresh | cut | 0", self.cli("look-report"))
+
     def test_changed_view(self):
         self.assertIn("fresh-agreement | [4, 5, 6]", self.cli("noise-report"))
 

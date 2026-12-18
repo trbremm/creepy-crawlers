@@ -25,7 +25,7 @@ def developmental_bundle(competition=False):
     puppy = base64.b64encode((LAB/"WhitePuppy.gif").read_bytes()).decode()
     if competition:
         boards = {arm:dna.grow(dna.developmental(11,arm)) for arm in
-                  ("peak","predict","agreement","average")}
+                  ("peak","predict","agreement","average","ask")}
         data = json.dumps([boards,puppy],separators=(",",":"))
         return (code+"function germinate"+extra+"\nconst [boards,puppy]="+data+";\n"+
                 "window.contest={puppy,open:arm=>germinate(boards[arm])};\n})();\n")

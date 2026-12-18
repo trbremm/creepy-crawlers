@@ -95,9 +95,30 @@ export function germinate(board, saved, mode="live"){
     }
     return s;
   }
+  // The mean-color receptor alone is blind to equal-mean textures.
+  // Route range through the same depth and spatial links before division.
+  function request(rows,price,split=false){
+    if(d.arm!=="ask"||!Number.isFinite(price)||price<0||
+       !Array.isArray(rows)||rows.length!==d.interval)throw Error("bad request");
+    const inputs=rows.map(({rgb})=>{
+      pool(rgb); // validate first exposure
+      const x=new Float64Array(mesh.count*c);
+      for(let r=0;r<roots;r++)for(let k=0;k<c;k++){
+        let lo=255,hi=0;
+        for(let j=0;j<area;j++){
+          const v=rgb[pixel(r,j)*c+k];
+          lo=Math.min(lo,v);hi=Math.max(hi,v);
+        }
+        // Only unsplit regions compete for new tissue.
+        if(!leaves[r])x[mesh.start[r]*c+k]=(hi-lo)/255;
+      }
+      return x;
+    });
+    return pupil.compete(inputs,price,split);
+  }
   function practice(experience){
     const displaced=d.arm==="displaced";
-    const paired=d.arm==="agreement"||d.arm==="average";
+    const paired=d.arm==="ask"||d.arm==="agreement"||d.arm==="average";
     const rows=(displaced||d.arm==="informed"||paired)?experience.rows:experience;
     if(!Array.isArray(rows)||rows.length!==d.interval)throw Error("one complete exposure interval required");
     // Disagreement among receptors sharing a site. No access to cue meanings,
@@ -159,7 +180,7 @@ export function germinate(board, saved, mode="live"){
       if(paired){
         const views=experience.views;
         if(!Array.isArray(views)||views.length!==rows.length||
-           !views.every(v=>Array.isArray(v)&&v.length===w*h*c&&
+           !views.every(v=>(d.arm==="ask" && v===null)||Array.isArray(v)&&v.length===w*h*c&&
              v.every(x=>Number.isInteger(x)&&x>=0&&x<=255)))throw Error("bad second exposure");
         if(d.arm==="average"){
           const means=rows.map(({ports,rgb},i)=>({ports,rgb:rgb.map((v,j)=>(v+views[i][j])/2)}));
@@ -167,6 +188,7 @@ export function germinate(board, saved, mode="live"){
         }else{
           score=savings(rows,ids);
           for(let r=0;r<roots;r++)for(let i=0;i<rows.length;i++)for(let k=0;k<c;k++){
+            if(views[i]===null)continue;
             let sum=0,squares=0;
             for(let j=0;j<area;j++){
               const p=pixel(r,j)*c+k;
@@ -203,5 +225,5 @@ export function germinate(board, saved, mode="live"){
     return {age,before,after:counts(),splits,merges,protectedCount,leaves:leaves.slice()};
   }
   function save(){return {age,leaves:leaves.slice(),quiet:quiet.slice(),weights:pupil.save()};}
-  return {practice,save,draw,describe,exchange:(a,b)=>pupil.exchange(a,b)};
+  return {request,practice,save,draw,describe,exchange:(a,b)=>pupil.exchange(a,b)};
 }

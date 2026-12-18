@@ -129,5 +129,16 @@ export function develop({gene:g,material:m}, saved, mode="live", spatial=null) {
     for(const b of new Uint8Array(W.buffer))bytes+=String.fromCharCode(b);
     return btoa(bytes);
   }
-  return {practice,draw,describe,exchange,save};
+  function compete(inputs,price,split){
+    const traces=inputs.map(v=>travel(v,true,split));
+    const baseline=zeros(n);
+    for(const trace of traces)for(let i=0;i<n;i++)baseline[i]+=trace[i]/traces.length;
+    const scores=traces.map(trace=>{
+      let votes=0;
+      for(let i=0;i<n;i++)votes+=Math.max(0,trace[i]-baseline[i]);
+      return votes/n;
+    });
+    return {scores,ids:range(scores.length).filter(i=>scores[i]>price)};
+  }
+  return {practice,draw,describe,exchange,save,compete};
 }

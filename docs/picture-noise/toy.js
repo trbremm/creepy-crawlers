@@ -25,14 +25,21 @@
     [locations[i],locations[j]]=[locations[j],locations[i]];
   }
   const mask=locations.slice(0,360), signs=mask.map(()=>+(rng()<.5));
-  function camera(rows,noise,move=false,seed=2011){
+  function camera(rows,noise,move=false,seed=2011,requested=null){
     const random=stream(seed);
-    return rows.map(({ports,rgb})=>{
+    return rows.map(({ports,rgb},index)=>{
+      if(requested && !requested.has(index)){
+        // Keep a given exposure's flicker identical at every price.
+        if(noise==="flicker")for(let s=0;s<mask.length;s++)random();
+        return null;
+      }
+      const gray=noise==="neutral" || (noise==="mixed" && ports[0]!==0) ||
+        (noise==="flicker" && el("noise").value==="mixed" && ports[0]!==0);
       const image=move?rgb.map((v,i)=>i%240<3?255:rgb[i-3]):rgb.slice();
       mask.forEach((r,s)=>{
         const flip=noise==="flicker"?+(random()<.5):noise==="linked"?ports[0]%2:0;
         indices(r).forEach((i,j)=>{
-          const v=noise==="neutral"?127:254*(signs[s]^flip^+(j===1||j===2));
+          const v=gray?127:254*(signs[s]^flip^+(j===1||j===2));
           image.fill(v,3*i,3*i+3);
         });
       });
@@ -40,8 +47,7 @@
     });
   }
   const target=camera([exposure(0,0,0,false)],"neutral")[0].rgb;
-  function paint(x,title,arm,rows,views){
-    const pupil=contest.open(arm);
+  function paint(x,title,pupil,rows,views){
     const update=pupil.practice(views?{rows,views}:rows);
     const used=mask.reduce((sum,r)=>sum+update.leaves[r],0);
     const drawing=pupil.draw([0,0,0]);
@@ -66,15 +72,38 @@
   function trial(){
     const rule=el("rule").value, view=el("view").value;
     const rows=camera(train,el("noise").value);
-    const other=view==="repeat"?rows:camera(train,"flicker",view==="moving",6011);
+    const pupil=contest.open(rule);
+    const price=Number(el("price").value);
+    const requested=rule==="ask"?new Set(pupil.request(rows,price).ids):null;
+    function replies(ids){
+      if(rule==="predict")return null;
+      return view==="repeat"
+        ?rows.map((row,i)=>!ids || ids.has(i)?row.rgb:null)
+        :camera(train,"flicker",view==="moving",6011,ids).map(row=>row?.rgb??null);
+    }
+    const views=replies(requested);
     kit.ground(920,600);
-    const left=paint(32,"Strongest contrast","peak",rows);
-    const title={agreement:"Check for change",average:"Average both",predict:"One view"}[rule];
-    const right=paint(488,title,rule,rows,rule==="predict"?null:other.map(r=>r.rgb));
-    el("verdict").textContent="Puppy drawing error · "+left+" on the left and "+right+" on the right. Lower is better.";
+    let left;
+    if(requested){
+      const ids=rows.map((_,i)=>i), random=stream(5011);
+      for(let i=ids.length-1;i>0;i--){
+        const j=Math.floor(random()*(i+1));
+        [ids[i],ids[j]]=[ids[j],ids[i]];
+      }
+      const control=new Set(ids.slice(0,requested.size));
+      left=paint(32,"Random timing",contest.open("ask"),rows,replies(control));
+    }else{
+      left=paint(32,"Strongest contrast",contest.open("peak"),rows);
+    }
+    el("comparison").hidden=!!requested;
+    const title={agreement:"Check for change",average:"Average both",predict:"One view",ask:"Ask for a look"}[rule];
+    const right=paint(488,title,pupil,rows,views);
+    const bill=requested?" Paid looks each · "+requested.size+" of "+rows.length+". Total cost · "+(price*requested.size).toFixed(2)+".":"";
+    el("verdict").textContent="Puppy drawing error · "+left+" on the left and "+right+" on the right. Lower is better."+bill;
   }
   function run(){
-    const panel=document.querySelectorAll("#panel select,#panel button");
+    el("pricing").hidden=el("rule").value!=="ask";
+    const panel=document.querySelectorAll("#panel select,#panel button,#price");
     panel.forEach(e=>e.disabled=true);
     el("verdict").textContent="Teaching two newborn pupils…";
     setTimeout(()=>{
@@ -86,6 +115,7 @@
     },45);
   }
   el("train").onclick=run;
-  for(const name of ["noise","view","rule"])el(name).onchange=run;
+  el("price").oninput=()=>el("amount").value=Number(el("price").value).toFixed(2);
+  for(const name of ["noise","view","rule","price"])el(name).onchange=run;
   run();
 })();

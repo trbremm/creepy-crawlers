@@ -97,5 +97,14 @@
     "test": "test_changed_view",
     "control": "test_unchanged_view",
     "limit": "Recorded fixed camera trials. Run pandora.test_picture_noise for a live intervention."
+  },
+  {
+    "goal": "Audit when a pupil pays for a second view",
+    "tried": "Reveal all second observations",
+    "scaffold": "Give extra looks on known interference",
+    "replacement": "Use look-report to compare selected and randomized timing at equal price.",
+    "test": "test_selective_camera",
+    "control": "test_cut_camera",
+    "limit": "Recorded trials with supplied cost and contrast channel. Run pandora.test_picture_look for live requests."
   }
 ]

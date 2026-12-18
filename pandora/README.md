@@ -778,3 +778,5 @@ The browser uses the reviewed plan and its own working memory. It never
 writes physical commands or changes the CLI evidence.
 
 [Which detail deserves a cell?](../escher/noise/README.md) Compare changed views with `python -B -S -m pandora noise-report`.
+
+[When is another look worth paying for?](../escher/look/README.md) Audit the camera with `python -B -S -m pandora look-report`.

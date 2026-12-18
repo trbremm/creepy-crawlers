@@ -14,6 +14,8 @@ let result;
 if(op==="school"){
   pupil.practice(items);
   result=pupil.save();
+}else if(op==="request" && growing){
+  result=pupil.request(items.rows,items.price,split);
 }else if(op==="life" && growing){
   result=items.map(experience=>pupil.practice(experience));
   result={events:result,saved:pupil.save()};
