@@ -1,0 +1,13 @@
+{
+  "topic": "dream-search",
+  "intent": "Test if prediction errors change the next question under a six-probe budget.",
+  "intervention": "Rotate probe sequences across rooms, silence surprise, remove future returns and shift contradictions to later inputs.",
+  "observation": "Early panels gave 57/256 exact per seed vs 25 to 30 for rotated replay and 36 best fixed. One-step tied exact but lost 41 individual predictions. Late panels gave 4 vs 16 depth. Updating the rate pupil on actual probes raised 4/232 to 14/232.",
+  "interpretation": "A learned address for surprise helps allocate follow-up experiments when mismatch recurs early.",
+  "uncertainty": "Seed 11 replay tied individual adapted late accuracy. Supplied symmetric keys, persistent forecasts and bounded within-room recursion.",
+  "next_test": "Introduce identity-sensitive drivers and distinguish a failed rule from a single wrong bit.",
+  "source": "log/2026-12-18/1937-dreamscape-adaptive-experiments.md",
+  "revision": "a773d7a18c3d49be66caffa3c17ccb8e80e67982",
+  "outcome": "supports",
+  "audience": "Oppenheimer, Mendel and Pandora"
+}
