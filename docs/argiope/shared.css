@@ -19,3 +19,24 @@
 .cc-cards .cc-card[hidden]{display:none}
 .cc-claims{table-layout:fixed}
 @media(max-width:540px){.cc-side .cc-seg .cc-btn{padding:7px 10px}.cc-side .cc-row{min-width:0}.cc-side .cc-controls{min-width:0}}
+
+.ag-actions{margin-top:1rem}
+.ag-actions p{margin:0}
+.cc-card small{margin-top:auto;padding:8px 4px 0;color:var(--acc)}
+#desk{margin-top:1.6rem;border-block:1px solid var(--line);padding-block:1rem}
+.ag-ask{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.ag-ask p{margin:0}
+#prompt{font:600 1.15rem/1.5 var(--serif)}
+#desk button:disabled{opacity:.5;cursor:default}
+#study-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:1rem}
+#study-pair article{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin-top:1rem;overflow-wrap:anywhere}
+#study-pair select{display:block;width:100%;margin-top:.4rem;padding:.5rem;border-radius:8px;color:var(--ink);border:1px solid var(--line);background:var(--paper);font:inherit}
+#study-pair p{margin:.65rem 0}
+.ag-reader{border-block:1px solid var(--line);margin:1rem 0}
+.ag-reader label{display:block;padding:.75rem;background:var(--panel);cursor:pointer}
+.ag-reader input{accent-color:var(--acc)}
+.ag-reader:has(input:checked) span:first-child,.ag-reader:not(:has(input:checked)) span:last-child{display:none}
+.ag-plan code{overflow-wrap:anywhere}
+#study-pair details{margin:.8rem 0}
+#study-pair summary{cursor:pointer;font-weight:600}
+#desk{scroll-margin-top:5rem}

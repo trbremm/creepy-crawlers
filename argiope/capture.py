@@ -69,6 +69,7 @@ def capture(key, source, routes, root=ROOT):
     require(SLUG.fullmatch(key) and source.strip(), 'invalid instrument')
     require('@@AG:' not in source, 'reserved template token')
     if routes[0]['path'] == '':
+        source = re.sub(r'<!-- ag:library -->.*?<!-- /ag:library -->', '<!-- ag:library -->', source, flags=re.S)
         source = re.sub(r'(<!-- cc:cards \w+ -->).*?(<!-- /cc:cards \w+ -->)', r'\1\2', source, flags=re.S)
     w = Writer(source)
     genome = dict(version=1, id=key, routes=routes, scripts=w.scripts, initial=w.initial, fields=w.fields)

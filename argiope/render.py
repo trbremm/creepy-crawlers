@@ -80,6 +80,7 @@ def playground(g, style):
 
 
 def report(g, style, all_genes, receipt):
+    from .inspector import panel
     rows = "".join("<tr>" + "".join(f"<td>{h(cell)}</td>" for cell in row) + "</tr>"
                    for row in g["claims"])
     evidence = "".join(f'<li><a href="https://github.com/trbremm/creepy-crawlers/blob/{g["source_revision"]}/{quote(s)}">'
@@ -108,6 +109,7 @@ def report(g, style, all_genes, receipt):
 <p class="cc-lede">{h(g["prediction"])}</p>
 <h2>Change one thing</h2><p>{h(g["try"])}</p><p>{h(g["observe"])}</p>
 <div class="cc-note"><b>Control</b> {h(g["control"])}</div>
+{panel(receipt.get("insight"))}
 {sections}
 <h2>Repeat the experiment</h2><p>{h(g["procedure"])}</p>
 <ul>{evidence}</ul>
@@ -117,23 +119,45 @@ def report(g, style, all_genes, receipt):
 
 
 def library(genes, style, docs, directory=""):
+    return page(style["title"], library_body(genes, style, docs, directory),
+                ["style/pyro.js", "recursive-hive/discover.js", "recursive-hive/core.js",
+                 "argiope/library.js", "argiope/weaver.js"])
+
+
+def library_body(genes, style, docs, directory, prefix="../"):
+    tour = '' if prefix else '<p><a href="#tour">Take the guided tour</a></p>'
     entries = []
+    studies = []
     for g in genes.values():
         toy, lab = paths(g)
         art = (docs / "style/cards" / (ART[g["instrument"]]+".svg")).read_text(encoding="utf8")
         terms = " ".join([g["title"], g["question"], *g["parts"], g["status"]])
-        entries.append(f'''<a class="cc-card" href="../{toy}" data-terms="{h(terms)}" data-parts="{len(g["parts"])}">
+        studies.append(dict(id=g["id"], title=g["title"], question=g["question"],
+                            parts=g["parts"], status=g["status"], related=g["related"],
+                            action=g["try"], control=g["control"], limits=g["limits"], finding=g["claims"][0],
+                            lab=prefix+lab, toy=prefix+toy))
+        entries.append(f'''<a class="cc-card" href="{prefix}{toy}" data-study="{g['id']}" data-terms="{h(terms)}" data-parts="{len(g["parts"])}">
 {art}<b>{h(g["title"])}</b><span>{h(g["question"])}</span>
-<span>{" · ".join(map(h,g["parts"]))}</span></a>''')
-    return page(style["title"], f'''<main class="cc-wide">
+<span>{" · ".join(map(h,g["parts"]))}</span><small>{h(g["status"].capitalize())}</small></a>''')
+    # The guide is usable from file:// and only receives shipped public fields.
+    payload = json.dumps(studies, ensure_ascii=False).replace("<", "\\u003c")
+    return f'''<main class="cc-wide">
 <header class="ag-top"><div><p class="cc-kicker">{h(style["library"])}</p>
 <h1 class="cc-title">{h(style["title"])}</h1>
 <p class="cc-lede">{h(style["intro"])}</p>
 <div class="cc-row"><label for="find">Find an experiment or part</label>
 <input id="find" type="search" placeholder="Try spring or spark">
-<output id="count" aria-live="polite"></output></div></div>
+<output id="count" aria-live="polite"></output></div>
+<div class="cc-row ag-actions"><button type="button" class="cc-btn primary" id="guide" aria-expanded="false" aria-controls="desk" hidden>Explore studies</button>{tour}</div></div>
 <figure><canvas id="weaver" width="840" height="380" aria-label="An orb weaver on its web"></canvas>
 <figcaption>Focus a card to light its parts or numeric settings.</figcaption></figure></header>
+<section id="desk" hidden aria-label="Pandora study guide">
+<div class="ag-ask"><div><p class="cc-kicker">Pandora · Narrow the search</p>
+<p id="prompt" aria-live="polite"></p></div>
+<div class="cc-row"><button id="yes" class="cc-btn">Yes</button><button id="no" class="cc-btn">No</button>
+<button id="skip" class="cc-btn">Skip</button><button id="undo" class="cc-btn">Back</button><button id="clear" class="cc-btn">Reset</button></div></div>
+<div id="study-pair"></div></section>
+<script id="studies" type="application/json">{payload}</script>
 <section class="cc-cards feature" aria-label="Experiments">{"".join(entries)}</section>
 <section class="cc-cards" aria-label="Site collection">{directory}</section>
-<p>{link("argiope/catalog.json","Download the experiment catalogue")}</p></main>''', ["style/pyro.js", "argiope/library.js", "argiope/weaver.js"])
+<p><a href="{prefix}argiope/catalog.json">Download the experiment catalogue</a></p></main>'''

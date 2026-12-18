@@ -79,5 +79,14 @@
     "test": "test_challenge_supersets",
     "control": "test_unstable_evidence",
     "limit": "Unprobed exceptions remain possible. Reopen on disagreement."
+  },
+  {
+    "goal": "Compare what an Argiope reader can recover before and after restoring a field",
+    "tried": "Read the experiment title and count different signals",
+    "scaffold": "Copy the comparison counts by hand",
+    "replacement": "Use Insight to measure conflicts on the cited observations while building the library",
+    "test": "test_argiope_reader",
+    "control": "test_argiope_missing_input",
+    "limit": "Recorded pairs can share observations. An absent reader test leaves the question open."
   }
 ]

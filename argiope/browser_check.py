@@ -18,7 +18,50 @@ def check(browser, width):
         if "--shots" in sys.argv:
             page.screenshot(path=f"{Path(path).stem}-{width}.png")
 
+    # The basic index must survive removal of the question chooser.
+    page.route("**/recursive-hive/core.js", lambda route: route.abort())
+    visit("index.html")
+    assert page.locator("#guide").is_hidden()
+    page.fill("#find", "contact genome")
+    assert page.locator("[data-terms]:visible").count() == 1
+    page.unroute("**/recursive-hive/core.js")
+    page.reload()
+    page.fill("#find", "")
+    page.wait_for_selector("#guide")
+    home = page.locator("[data-terms]").evaluate_all("links => links.map(a => a.href)")
+    assert home and page.locator("#weaver").is_visible()
+    page.click("#guide")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    n = page.locator("[data-study]:visible").count()
+    prompt = page.inner_text("#prompt")
+    page.click("#yes")
+    yes = page.locator("[data-study]:visible").count()
+    assert 0 < yes < n
+    page.click("#undo")
+    page.click("#no")
+    assert page.locator("[data-study]:visible").count() == n - yes
+    page.click("#clear")
+    page.click("#skip")
+    assert page.inner_text("#prompt") != prompt
+    page.fill("#find", "contact genome")
+    assert page.locator("[data-study]:visible").count() == 1
+    page.locator("#study-pair select").last.select_option("slow-link")
+    assert "checkerboard" in page.locator("#study-pair article").last.inner_text().lower()
+    page.locator("#study-pair summary").first.click()
+    assert "0 versus 24" in page.locator("#study-pair details").first.inner_text()
+    page.locator("#study-pair a").first.click()
+    assert page.url.endswith("argiope/genesis-address.html")
+    assert "9 of 21" in page.inner_text(".ag-reader")
+    page.check(".ag-reader input")
+    assert "0 of 12" in page.inner_text(".ag-reader") and "9 of 21" not in page.inner_text(".ag-reader")
+    visit("index.html")
+    page.click('a[href="#tour"]')
+    page.wait_for_function("document.querySelector('#guided').open && document.querySelector('#hero').width > 0")
+    page.goto((DOCS / "index.html").as_uri() + "#parts")
+    page.wait_for_function("document.querySelector('#parts').getBoundingClientRect().top < innerHeight && document.querySelector('#parts').offsetWidth > 0")
     visit("argiope/index.html")
+    assert page.locator("[data-terms]").evaluate_all("links => links.map(a => a.href)") == home
+    visit("index.html")
     ink = page.locator("#weaver").evaluate("c => c.toDataURL()")
     page.fill("#find", "checkerboard delayed link")
     assert ink != page.locator("#weaver").evaluate("c => c.toDataURL()")
@@ -45,7 +88,9 @@ def check(browser, width):
     page.click('a[href$="first-heading.html"]')
     assert page.locator("tbody tr").count() == 5
     visit("argiope/first-heading.html")
-    page.click("article details summary")
+    page.click(".ag-plan summary")
+    assert "mendel/heading.py" in page.inner_text(".ag-plan")
+    page.get_by_text("Genome and source fingerprints", exact=True).click()
     assert "sha256" in page.inner_text(".cc-pre")
     visit("volume/checkerboard.html")
     page.wait_for_function("document.querySelector('#check')?.innerText.includes('6 of 6')")

@@ -170,6 +170,23 @@ class Practice(unittest.TestCase):
         self.assertEqual(hit["control"], "test_failure")
         self.assertEqual(g.brief("zzzzzzzzzz"), [])
 
+    def test_argiope_reader(self):
+        from argiope.inspector import inspect_studies
+        name = "genesis-address"
+        gene = json.loads((ROOT/"experiments/genesis-address.json").read_bytes())
+        review = inspect_studies(ROOT, {name: gene})[name]
+        self.assertEqual(review["reader"], "separated")
+        self.assertEqual([(r["conflicts"], r["pairs"]) for r in review["comparison"]],
+                         [(9, 21), (0, 12)])
+
+    def test_argiope_missing_input(self):
+        from argiope.inspector import inspect_studies
+        name = "genesis-address"
+        gene = json.loads((ROOT/"experiments/genesis-address.json").read_bytes())
+        review = inspect_studies(ROOT, {name: dict(gene, sources=[])})[name]
+        self.assertEqual(review["reader"], "invalid")
+        self.assertNotIn("comparison", review)
+
     def test_gate(self):
         cases = json.loads(Path(g.__file__).with_name("growth_cases.json").read_text(encoding="utf8"))
         for bad in ({"control":cases[0]["test"]}, {"test":"test_invented"}, {"tried":""}):

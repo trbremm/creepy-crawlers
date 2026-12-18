@@ -13,6 +13,7 @@
 <p class="cc-lede">If the teacher learns which positions matter, changing the order of the inputs should move the weights with them.</p>
 <h2>Change one thing</h2><p>Open HighLife below and follow the link to its lab. Test colony 11 with learned weights and again with inferred swaps. Compare the cuts.</p><p>Move the centre input to the first position and the teacher follows it. A single hidden exception still fools it.</p>
 <div class="cc-note"><b>Control</b> Compare both readers on identical boards, remove the old teacher during training and cut the links between groups at play time.</div>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>playground/highlife/train.py</code> → bits</li><li><code>erasure/projection.py</code> → labels</li><li><code>playground/highlife/bench.cjs</code> → colony</li><li><code>playground/highlife/readout.py</code> → linear-reader</li><li><code>playground/highlife/brain.js</code> → history</li><li><code>erasure/freeze.py</code> → player</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Positions exchanged</td><td>Centre weight followed the input</td><td>One reorder</td></tr><tr><td>Fresh splits</td><td>Five misses for each school</td><td>Five splits across three colonies</td></tr><tr><td>Hidden exception</td><td>Missed until revealed</td><td>Pattern 60</td></tr><tr><td>Board</td><td>200 exact generations</td><td>One starting board</td></tr></tbody></table><p>Both schools made five mistakes across the same 1,920 fresh decisions. These repeat examples across three colonies. Training still uses examples and a supplied family of weighted sums.</p><h2>Parts and connections</h2><p>Nine sensors · Learned weights · Colony · Reader</p>
@@ -91,6 +92,37 @@
     &quot;erasure/results.json&quot;: &quot;d5dd15bd81038d504aaab06a49f42f28016e63a19d69636d688964fdccf5d626&quot;,
     &quot;erasure/test_erasure.py&quot;: &quot;5f67ddd89ce1352e2273b026302713853a5564cd16c224e8a1ed15651c84bd40&quot;,
     &quot;erasure/evidence.json&quot;: &quot;faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7&quot;
+  },
+  &quot;insight&quot;: {
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;playground/highlife/train.py&quot;,
+        &quot;output&quot;: &quot;bits&quot;
+      },
+      {
+        &quot;source&quot;: &quot;erasure/projection.py&quot;,
+        &quot;output&quot;: &quot;labels&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/bench.cjs&quot;,
+        &quot;output&quot;: &quot;colony&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/readout.py&quot;,
+        &quot;output&quot;: &quot;linear-reader&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/brain.js&quot;,
+        &quot;output&quot;: &quot;history&quot;
+      },
+      {
+        &quot;source&quot;: &quot;erasure/freeze.py&quot;,
+        &quot;output&quot;: &quot;player&quot;
+      }
+    ],
+    &quot;missing&quot;: [],
+    &quot;reader&quot;: &quot;unmapped&quot;
   }
 }</pre></details>
 </article>

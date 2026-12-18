@@ -7,7 +7,6 @@ from pathlib import Path
 
 from . import needs
 from .catalog import ROOT, catalog, search
-from .hive_school import SEEDS, plan
 from .registry import bind
 
 SCHOOL = "frankenbolt-aurora/school.json"
@@ -43,6 +42,7 @@ def challenge(rows, kept, intervention, target):
 
 
 def archives(school, exposure, night):
+    from .hive_school import SEEDS
     forks = {x["seed"]: x["rows"] for x in school["forks"]}
     if sorted(forks) != list(SEEDS) or [r["seed"] for r in exposure] != list(SEEDS):
         raise ValueError("Missing or repeated nursery")
@@ -98,6 +98,7 @@ def dream(forks):
 
 
 def investigate(rows):
+    from .hive_school import plan
     # No held-out scores, hidden answers or action channel reach the planner.
     left = {r["mask"]: r for r in rows}
     seen, steps = [], []
@@ -137,6 +138,7 @@ def record(db, goal, questions):
 
 
 def assess(trace, growth, exchange):
+    from .hive_school import SEEDS
     results = {}
     if trace:
         rows = trace["rows"]
@@ -170,6 +172,7 @@ def assess(trace, growth, exchange):
 
 
 def questions(results, challenges, probes):
+    from .hive_school import SEEDS
     q = {}
 
     def add(name, pair, question, evidence, children=()):
@@ -221,6 +224,7 @@ def questions(results, challenges, probes):
 
 
 def report(folder, verify=False):
+    from .hive_school import SEEDS
     folder = Path(folder)
     path = folder / "evidence.json"
     if not verify:

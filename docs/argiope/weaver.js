@@ -47,6 +47,6 @@
   for (const card of cards) {
     for(const event of ['focus','mouseenter']) card.addEventListener(event,()=>draw(card));
   }
-  document.getElementById('find').addEventListener('input',()=>draw(cards.find(c=>!c.hidden)));
+  document.getElementById('find').addEventListener('filtered',()=>draw(cards.find(c=>!c.hidden)));
   draw(cards.find(c=>!c.hidden));
 })();

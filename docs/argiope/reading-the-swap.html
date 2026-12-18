@@ -13,6 +13,7 @@
 <p class="cc-lede">A single hidden exception should let seven bad exchanges pass.</p>
 <h2>Change one thing</h2><p>Run the same Gauss case twice. On the second run, give it the old instrument readings.</p><p>Compare the first instrument selected. Then look for the observation that changes the set of permitted exchanges.</p>
 <div class="cc-note"><b>Control</b> Hide the blank patch instead. Exchanging any two cells leaves it blank, so no exchange can supply its answer.</div>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>playground/highlife/readout.py</code> → linear-reader</li><li><code>playground/highlife/train.py</code> → teacher-examples</li><li><code>playground/highlife/swaps.py</code> → sensor-swaps</li><li><code>playground/highlife/test_witness.py</code> → hidden-exception</li><li><code>pandora/gauss_calibration.py</code> → instrument-calibration</li><li><code>pandora/turing_school.py</code> → machine-probe</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>One exceptional neighbour</td><td>28 swaps before revealing it, 21 after</td><td>Eight separate hiding places</td></tr><tr><td>Gauss</td><td>960 of 960 with current readings, 480 with stale readings</td><td>Each of three founders on six known layouts</td></tr><tr><td>Turing</td><td>Capacity and stuck close give the same probe replies</td><td>Swapping the gauges adds no information</td></tr></tbody></table><p>The exception is supplied by hand. This comparison tests a possible mistake in inference. The ordinary HighLife rule stays unchanged. The two faults are indistinguishable only under the probes tried.</p><h2>Parts and connections</h2><p>HighLife · Gauss · Turing</p>
@@ -75,6 +76,37 @@
     &quot;pandora/gauss_calibration.py&quot;: &quot;dc72b97def6dae20353344409e0022d51c71a22a5eff998eaefb0b6377e3a766&quot;,
     &quot;pandora/turing_school.py&quot;: &quot;7fcee869f9eeb7a5a020bc0775e14558a744e908cee9684112c59cc8857bc69c&quot;,
     &quot;log/2026-12-17/2157-swap-witness.md&quot;: &quot;d8cc5d49bbc2896cecadc4175a612fdf274e6669428db8e8dbf09f44135edf2f&quot;
+  },
+  &quot;insight&quot;: {
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;playground/highlife/readout.py&quot;,
+        &quot;output&quot;: &quot;linear-reader&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/train.py&quot;,
+        &quot;output&quot;: &quot;teacher-examples&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/swaps.py&quot;,
+        &quot;output&quot;: &quot;sensor-swaps&quot;
+      },
+      {
+        &quot;source&quot;: &quot;playground/highlife/test_witness.py&quot;,
+        &quot;output&quot;: &quot;hidden-exception&quot;
+      },
+      {
+        &quot;source&quot;: &quot;pandora/gauss_calibration.py&quot;,
+        &quot;output&quot;: &quot;instrument-calibration&quot;
+      },
+      {
+        &quot;source&quot;: &quot;pandora/turing_school.py&quot;,
+        &quot;output&quot;: &quot;machine-probe&quot;
+      }
+    ],
+    &quot;missing&quot;: [],
+    &quot;reader&quot;: &quot;unmapped&quot;
   }
 }</pre></details>
 </article>

@@ -13,6 +13,7 @@
 <p class="cc-lede">Reversing the direction in which springs are read should turn the arrow without moving the points.</p>
 <h2>Change one thing</h2><p>Click a spring to reverse its arrow, or turn the dial. Balance the springs and see whether the body still wants to move.</p><p>The long arrow shows the direction a newborn would take. Its springs stay in place.</p>
 <div class="cc-note"><b>Control</b> Balance the arrows on cloud 1. The original prediction was scattered departures. Instead the command fell below the movement threshold.</div>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>mendel/heading.py</code> → cloud</li><li><code>pandora/primitive_search.py</code> → pair</li><li><code>pandora/primitive_search.py</code> → scaled</li><li><code>insight/transfer.py</code> → axes</li><li><code>insight/transfer.py</code> → trace</li><li><code>insight/transfer.py</code> → heading</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Input heading = direction of Σ a (with the ring contact)</td><td>within 0.00004°</td><td>20 bodies × 20 births</td></tr><tr><td>Command heading, part included</td><td>within 0.00001°</td><td>same</td></tr><tr><td>Heading while rolling and fading back (exact form)</td><td>within 0.00001°</td><td>3 clouds × 8 directions</td></tr><tr><td>Written heading, decided before birth</td><td>12 of 12 within 0.00003°</td><td>12 bodies × 50 fresh births</td></tr><tr><td>Balanced bodies scatter (predicted)</td><td>no: 2 of 3 never moved</td><td>3 bodies × 50 births</td></tr></tbody></table><p>This is a calculation for a still body. The roll control uses a simplified history with ring memory disconnected. It does not drive hardware.</p><h2>Parts and connections</h2><p>Spring cloud · Directed readout · Arrow network · Fading trace</p>
@@ -100,6 +101,37 @@
     &quot;docs/frankenbolt/heading-data.js&quot;: &quot;b17f58e67387287f66a52548db0596d615c588762ccfa5afe614045413dea5d0&quot;,
     &quot;docs/frankenbolt/heading-law.js&quot;: &quot;ed303404121cb60966cf0ed3d05961b9641706e0cd87e14a3acd16cf557bd788&quot;,
     &quot;docs/argiope/heading.js&quot;: &quot;c5ccea3bf25a650c589e1f1a2f41613deea74e244c3dba339a30ef4b5d66b142&quot;
+  },
+  &quot;insight&quot;: {
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;mendel/heading.py&quot;,
+        &quot;output&quot;: &quot;cloud&quot;
+      },
+      {
+        &quot;source&quot;: &quot;pandora/primitive_search.py&quot;,
+        &quot;output&quot;: &quot;pair&quot;
+      },
+      {
+        &quot;source&quot;: &quot;pandora/primitive_search.py&quot;,
+        &quot;output&quot;: &quot;scaled&quot;
+      },
+      {
+        &quot;source&quot;: &quot;insight/transfer.py&quot;,
+        &quot;output&quot;: &quot;axes&quot;
+      },
+      {
+        &quot;source&quot;: &quot;insight/transfer.py&quot;,
+        &quot;output&quot;: &quot;trace&quot;
+      },
+      {
+        &quot;source&quot;: &quot;insight/transfer.py&quot;,
+        &quot;output&quot;: &quot;heading&quot;
+      }
+    ],
+    &quot;missing&quot;: [],
+    &quot;reader&quot;: &quot;unmapped&quot;
   }
 }</pre></details>
 </article>
