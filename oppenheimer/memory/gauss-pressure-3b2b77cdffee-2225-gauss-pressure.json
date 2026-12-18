@@ -1,0 +1,13 @@
+{
+  "topic": "gauss-pressure",
+  "intent": "Separate neighbourhood pressure from signal leakage.",
+  "intervention": "Apply a nearby pulse and reset only shared wall positions before probing the receiver.",
+  "observation": "At delay 2 the distal peak fell 11.8 percent. At 16 it rose 1.13 percent. Resetting walls reduced this to minus 0.03 percent.",
+  "interpretation": "Partition position can retain a short trace independent of direct signed coupling.",
+  "uncertainty": "The swelling and damping laws were supplied. No learned benefit or independent verification.",
+  "next_test": "Match total activity and compare simultaneous and staggered neighbours.",
+  "source": "log/2026-12-18/2225-gauss-pressure.md",
+  "revision": "3b2b77cdffeef46c1a60b540e9d43f7918b07842",
+  "outcome": "supports",
+  "audience": "Gauss, Pandora, volume builders"
+}
