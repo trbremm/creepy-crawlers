@@ -1,5 +1,9 @@
 # The kraken
 
+**[Latest evidence across eight Kraken branches](../log/2026-12-18/2310-kraken-consolidation.md)** includes the arm-only swim, timing controls, feeding trials and replay checks.
+
+## Original jet swimmer
+
 [Toy](../docs/kraken/index.html) · [Predictions](../log/2026-12-16/2217-prediction-the-kraken-eight-arms-and-a-jet-in.md) · [Results](../log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md) · [Pandora route](../pandora/kraken.py) · [Mendel reader](../mendel/kraken.py)
 
 Owner, 2026-12-16: "let's try approaching the tentacle again with the state of the art of the project? let's call it the kraken. It will have a full body and 8 tentacles and live in simple water simulation" and "you better be using pandora, I want to stress test and improve it as we go".
