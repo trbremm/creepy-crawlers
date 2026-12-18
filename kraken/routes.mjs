@@ -309,6 +309,10 @@ if(job==='billReplay'){
   const {replay}=await import('../cajal/bill_replay.mjs');
   replay({id,school,sea,folder});
 }
+if(['omission','silentLong','missingGrip','ghost'].includes(job)){
+  const {run}=await import('../cajal/omission.mjs');
+  run({id,school,sea,folder,job});
+}
 if(job==='abandon'){
   const {run}=await import('../cajal/abandon.mjs');
   run({id,school,sea,folder});

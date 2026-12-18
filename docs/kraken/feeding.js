@@ -10,7 +10,7 @@ function contacts(sea){
   }
   return found;
 }
-export function tank(sea,{rate=1,calories=.25,rounds=24,period=8,orientation=1}={}){
+export function tank(sea,{rate=1,calories=.25,rounds=24,period=8,orientation=1,withhold=0}={}){
   const start=sea.t,initial=sea.energy,life=241;
   const gene=sea.plasticity.routes.retention.taste;
   const timeline=[];
@@ -67,7 +67,10 @@ export function tank(sea,{rate=1,calories=.25,rounds=24,period=8,orientation=1}=
       streak=active.map((v,i)=>v?streak[i]+1:0);
       if(active.some(Boolean)&&row.touch===undefined)row.touch=t-124;
       const hits=streak.flatMap((v,i)=>v>=gene.grip?[i]:[]);
-      if(hits.length){
+      if(row.k<withhold){
+        if(hits.length&&row.at===undefined){row.at=t-124;row.hits=hits;}
+        if(t>=229)clear();
+      }else if(hits.length){
         row.at=t-124;
         row.hits=hits;
         const upper=hits.some(i=>i>=8),lower=hits.some(i=>i<8);

@@ -1,4 +1,4 @@
-import {regulate} from './retention.js';
+import {regulate,launch} from './retention.js';
 import {channel,advance} from './routes.js';
 import {grow as growRhythm,echo,credit} from './rhythm.js';
 import {tissue as materialTissue,deform,transmit} from './material.js';
@@ -92,6 +92,9 @@ export class Cortex {
       if(route){
         const decay=route.retention&&!this.cut.immature?regulate(this.lobes,route,s,illumination,this.cut):null;
         const flow=s.eye.map((v,i)=>advance(this.lobes[i].channel,route,s.pulse??0,v,this.cut.transplant?{...this.cut,gains:this.cut.transplant[i]}:this.cut,illumination,decay));
+        if(route.retention?.expect)this.lobes.forEach(({retention:c},i)=>{
+          if(c?.launch)launch(c,route.retention.expect,flow[i]);
+        });
         eyes=s.eye.map((v,i)=>v*flow[this.cut.reverseValve?7-i:i]);
       }
       const out=mantle(this.lobes,route?{...s,eye:eyes}:s,this.plasticity.mantle,this.cut,g);

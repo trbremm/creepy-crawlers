@@ -7,6 +7,9 @@ export function regulate(lobes,g,s,mean,cut){
   const pulse=s.pulse??0,light=mean>.001;
   for(const l of lobes)l.retention??={w:Array(32).fill(0),active:false,level:g.persist};
   const cells=lobes.map(l=>l.retention);
+  if(gene.expect)for(const [i,c] of cells.entries()){
+    if(c.forecast)predict(c, gene.expect, s.taste?.[i]??0, cut);
+  }
   if(gene.taste&&s.taste){
     for(const [i,c] of cells.entries()){
       if(!cut.noGlandLearning&&c.phase){
@@ -51,9 +54,30 @@ export function regulate(lobes,g,s,mean,cut){
       const credit=(s.eye[i]-mean)*slope;
       if(gene.taste)c.eligible=slope;
       else if(!cut.noGlandLearning)c.w=c.w.map((v,j)=>Math.max(-2,Math.min(2,v+gene.learning*credit*c.phase[j])));
+      if(gene.expect)c.launch=true;
       c.active=false;
       delete c.fast;delete c.slow;
     }
   }
   return cells[0].level;
+}
+
+// A single travelling pulse addresses successive synapses. Weight changes
+// are read only at the next pressure onset. The lab never supplies a lag.
+export function launch(c,g,flow){
+  c.launch=false;
+  c.forecast??=Array(g.sites).fill(0);
+  c.wave={site:0,flow,phase:c.phase,eligible:c.eligible};
+}
+export function predict(c,g,taste,cut){
+  const u=c.wave;
+  c.error=c.predicted=c.credit=0;
+  if(!u||u.site>=g.sites)return;
+  const j=u.site++;
+  c.predicted=u.flow*c.forecast[j];
+  c.error=Math.max(0,taste)-c.predicted;
+  if(!cut.freezeForecast)c.forecast[j]+=g.rate*u.flow*c.error;
+  if(cut.blockError||cut.noGlandLearning)return;
+  c.credit=g.gain*u.flow*c.error*u.eligible;
+  if(c.credit)c.w=c.w.map((v,k)=>Math.max(-2,Math.min(2,v+c.credit*u.phase[k])));
 }

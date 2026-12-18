@@ -1,5 +1,7 @@
 # The kraken
 
+[What happens when a meal never arrives?](../log/2026-12-18/2332-kraken-omission.md) Compare learned timing with the same swimmer reaching through untouchable food.
+
 [Can he change his mind before he runs out of energy?](../log/2026-12-18/2316-kraken-abandon.md) Follow the light gates, grips and reserve through a food reversal.
 
 **[Latest evidence across eight Kraken branches](../log/2026-12-18/2310-kraken-consolidation.md)** includes the arm-only swim, timing controls, feeding trials and replay checks.
