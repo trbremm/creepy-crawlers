@@ -68,7 +68,7 @@ export function tissue(g,saved){
     step({},cut);
     return outputs.map(site=>s.x[site]);
   }
-  return {step,pulse,save:()=>structuredClone(s)};
+  return {step,pulse,displacement:sites=>sites.map(i=>s.x[i]),save:()=>structuredClone(s)};
 }
 
 export function develop(board,saved,body){
