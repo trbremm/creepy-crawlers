@@ -11,8 +11,9 @@ globalThis.fetch=globalThis.WebSocket=Socket.prototype.connect=function denied()
 const json=p=>JSON.parse(readFileSync(p));
 const folder=process.argv[2],job=process.argv[3],id=Number(process.argv[4]??0);
 const genome=json(folder+'/genome.json');
+const spread=['reversePair','extendFirst','extendSecond'].includes(job);
 const tuned=['beat','stress','wider'].includes(job);
-const {nodes,plasticity}=mendel.read(tuned?{...genome,orders:[1,2],version:3}:['school','film','late','fresh','valve','show','majority','lastBlock','jitter'].includes(job)?{...genome,version:2}:genome);
+const {nodes,plasticity}=mendel.read(tuned?{...genome,orders:[1,2],version:3}:spread||['school','film','late','fresh','valve','show','majority','lastBlock','jitter'].includes(job)?{...genome,version:2}:genome);
 assert.throws(()=>mendel.read({...genome,answer:1}));
 if(job==='show'){
   const config=json('docs/kraken/routes.json');
@@ -239,18 +240,24 @@ if(job==='fresh'||job==='valve'||job==='show'){
   console.log(job,id,rows.filter(r=>r.target===r.first).length,rows.filter(r=>r.held>=25).length);
   writeFileSync(folder+'/'+job+id+'.json',JSON.stringify(rows)+'\n');
 }
-if(job==='majority'||job==='lastBlock'){
+if(spread||job==='majority'||job==='lastBlock'){
   const rows=[];
   for(const world of [1,-1]){
     const born=school(world);
     const group=[];
     for(let bits=0;bits<8;bits++){
       const blocks=[0,1,2].map(j=>(bits>>j)&1);
-      const pattern=blocks.flatMap(b=>b?[6,18]:[11,13]);
+      const pattern=blocks.flatMap(b=>{
+        const [a,z]=b?[6,18]:[11,13];
+        if(job==='reversePair')return [z,a];
+        if(job==='extendFirst')return [a+35,z];
+        if(job==='extendSecond')return [a,z+35];
+        return [a,z];
+      });
       const onsets=[0];
       for(const dt of pattern)onsets.push(onsets.at(-1)+dt);
       const vote=Math.sign(blocks.reduce((sum,b)=>sum+2*b-1,0));
-      const record=trial(null,72,{onsets,school:born,lag:4,angle:1.14,r:1.53,
+      const record=trial(null,onsets.at(-1),{onsets,school:born,lag:4,angle:1.14,r:1.53,
         audit:true,cut:{recent:job==='lastBlock'}});
       group.push(record.before);
       rows.push({pattern,world,bits,target:vote*world,...record});
