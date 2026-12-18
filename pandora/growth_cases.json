@@ -79,5 +79,14 @@
     "test": "test_puppy_age_port",
     "control": "test_no_caption_from_missing_evidence",
     "limit": "One exemplar per animal. Run pandora.test_shared_picture for the causal tests. No general age transformation."
+  },
+  {
+    "goal": "Grow and shrink the puppy hypervolume through experience",
+    "tried": "Always allocate one site per channel per position and depth",
+    "scaffold": "Change mesh size at fixed lesson numbers",
+    "replacement": "Use picture-growth with clear or blurry lessons. Inspect regional changes, saved contacts and a cold restart.",
+    "test": "test_picture_growth_route",
+    "control": "test_picture_growth_missing_input",
+    "limit": "Learned contacts share a supplied two-scale mesh. Use pandora.test_picture_growth for causal controls."
   }
 ]

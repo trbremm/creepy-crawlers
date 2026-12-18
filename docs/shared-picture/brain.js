@@ -51,7 +51,7 @@ function tissue(g,saved){
   return {step,pulse,save:()=>structuredClone(s)};
 }
 
-function develop({gene:g,material:m}, saved, mode="live") {
+function develop({gene:g,material:m}, saved, mode="live", spatial=null) {
   const [nx,ny,nc,depth]=g.shape, n=nx*ny*nc, h=g.contacts;
   const zeros=k=>new Float64Array(k), range=k=>Array.from({length:k},(_,i)=>i);
   const front=range(n), back=front.map(i=>i+n*(depth-1));
@@ -60,10 +60,14 @@ function develop({gene:g,material:m}, saved, mode="live") {
   for(let i=0;i<n*depth;i++) {
     let stride=1;
     axes.forEach((width,d)=>{
-      if(Math.floor(i/stride)%width<width-1 && (mode!=="axial" || d===3))
+      if(!(spatial && (d===1 || d===2)) && Math.floor(i/stride)%width<width-1 && (mode!=="axial" || d===3))
         edges.push([i,i+stride,+(d===3),+(d===3 && i<n)]);
       stride*=width;
     });
+  }
+  if(spatial && mode!=="axial"){
+    for(const [a,b] of spatial)for(let z=0;z<depth;z++)for(let c=0;c<nc;c++)
+      edges.push([z*n+a*nc+c,z*n+b*nc+c,0,0]);
   }
   const graph=tissue({...m,shape:[nx,ny,nc*depth],edges,ports:[],substeps:g.ticks});
   // Normalize against a uniform wave. Geometry and gain have no label input.
@@ -104,6 +108,7 @@ function develop({gene:g,material:m}, saved, mode="live") {
     if(!W.every(v=>Number.isFinite(v)&&Math.abs(v)<8))throw Error("bad contact");
   }
   function practice(rows){
+    gram=undefined;
     const examples=rows.map(({ports,rgb})=>[encode(ports),travel(ink(rgb),true)]);
     let seed=g.founder.seed;
     for(let pass=0;pass<g.passes;pass++){
@@ -116,7 +121,7 @@ function develop({gene:g,material:m}, saved, mode="live") {
         const a=i*h;
         let error=y[i];
         for(let j=0;j<h;j++)error-=W[a+j]*x[j];
-        const change=.24*error;
+        const change=(g.development?.rate ?? .24)*error;
         for(let j=0;j<h;j++)W[a+j]+=change*x[j];
       }
     }
@@ -167,7 +172,12 @@ function develop({gene:g,material:m}, saved, mode="live") {
     }
     gram=undefined;
   }
-  function save(){return Buffer.from(W.buffer).toString("base64");}
+  function save(){
+    if(typeof Buffer!=="undefined")return Buffer.from(W.buffer).toString("base64");
+    let bytes="";
+    for(const b of new Uint8Array(W.buffer))bytes+=String.fromCharCode(b);
+    return btoa(bytes);
+  }
   return {practice,draw,describe,exchange,save};
 }
 

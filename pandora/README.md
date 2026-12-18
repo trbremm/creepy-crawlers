@@ -1,5 +1,7 @@
 # Pandora
 
+[Develop a shared picture brain](../escher/development/README.md) with `python -B -m pandora picture-growth new-pupil --lessons clear blurry blurry clear`.
+
 [One memory for drawing and description](../escher/shared/README.md) runs offline with `python -B -m pandora shared-picture --draw "Draw a puppy." --output puppy.png`.
 
 [Read descriptions](../escher/descriptions/README.md) with `python -B -S -m pandora descriptions --read puppy` to see which words support a lesson.

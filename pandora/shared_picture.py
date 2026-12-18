@@ -20,7 +20,8 @@ def session(gene, op, items, saved=None, mode="live", split=False, exchange=Fals
     from mendel import shared_picture as dna
     from .escher_school import node_env
     board = dna.grow(gene)
-    cmd = ["node","--permission",*["--allow-fs-read="+f for f in FILES],FILES[0]]
+    files = FILES + (["volumes/development.mjs"] if "development" in gene else [])
+    cmd = ["node","--permission",*["--allow-fs-read="+f for f in files],FILES[0]]
     packet = dict(board=board, op=op, items=items, saved=saved, mode=mode,
                   split=split, exchange=exchange)
     return json.loads(subprocess.check_output(cmd, cwd=ROOT, env=node_env(),

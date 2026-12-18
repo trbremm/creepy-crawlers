@@ -14,10 +14,22 @@ def write(seed, interleaved=True, background=False):
     return card
 
 
+def developmental(seed, arm="adaptive"):
+    """Inherited rules only. No spatial map, stimulus sequence or target size."""
+    if arm not in ("adaptive","small","full","retain","displaced","unprotected"):
+        raise ValueError("Invalid school arm")
+    return dict(write(seed), format="developing-picture-v1", development=dict(
+        span=2, interval=24, divide=.12, quiet=.04, patience=2, protect=.025,
+        rate=.24, arm=arm))
+
+
 def grow(card):
     import json
     seed = card["founder"]["seed"]
-    clean = write(seed, "interleaved" in card, card.get("slots")==[5,3,3,2])
+    if card.get("format")=="developing-picture-v1":
+        clean = developmental(seed,card["development"]["arm"])
+    else:
+        clean = write(seed, "interleaved" in card, card.get("slots")==[5,3,3,2])
     if json.dumps(clean,sort_keys=True) != json.dumps(card,sort_keys=True,allow_nan=False):
         raise ValueError("Unvalidated picture genome")
     mesh = escher.grow(clean["founder"])["tissue"]

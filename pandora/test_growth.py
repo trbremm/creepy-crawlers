@@ -233,3 +233,14 @@ class Practice(unittest.TestCase):
         self.assertEqual(caption([None, 2, 1]), "Unresolved.")
         with self.assertRaises(ValueError):
             parse("A puppy smiling under the stars.")
+
+    def test_picture_growth_route(self):
+        from .__main__ import parser
+        args = parser().parse_args(["picture-growth", "lesson", "--lessons","blurry","clear"])
+        self.assertEqual(args.lessons, ["blurry", "clear"])
+        self.assertIsNone(args.resume)
+
+    def test_picture_growth_missing_input(self):
+        from .__main__ import parser
+        with patch("sys.stderr"), self.assertRaises(SystemExit):
+            parser().parse_args(["picture-growth","lesson","--lessons","grow"])

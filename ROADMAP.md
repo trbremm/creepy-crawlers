@@ -2,6 +2,11 @@
 
 The [foundational principles](PRINCIPLES.md) describe what should survive changes in architecture, research direction and experimental results.
 
+2026-12-18 · [A changing shared field](escher/development/README.md).
+Mendel and Escher now share an adjustable mesh. Test a rare example
+before and after retirement against equal-count shuffled survival.
+Next separate spatial detail from semantic value across novel poses.
+
 2026-12-18 · [A shared hypervolume for every front](escher/shared/README.md#council-work).
 For each new capability, identify its input and output on the shared field,
 which contacts experience changes, and the intervention that would show

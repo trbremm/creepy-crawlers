@@ -29,6 +29,10 @@ def parser(commands=None):
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
     from pathlib import Path
+    life = sub.add_parser("picture-growth", help="Raise or resume a disconnected drawing pupil")
+    life.add_argument("folder", type=Path, help="fresh output directory")
+    life.add_argument("--resume", type=Path, help="prior developmental pupil.json")
+    life.add_argument("--lessons", nargs="+", choices=("clear","blurry"), required=True)
     shared = sub.add_parser("shared-picture", help="School one reciprocal drawing and description field")
     shared.add_argument("--pupil", type=Path, default=ROOT/"escher/shared/connected/pupil.json")
     shared.add_argument("--output", type=Path, help="fresh PNG for --draw")
@@ -262,6 +266,9 @@ def main():
     except SystemExit as exc:
         growth.note("command", "parser", "error" if exc.code else "completed")
         raise
+    if opts.action == "picture-growth":
+        from .picture_growth import raise_pupil
+        return raise_pupil(opts)
     if opts.action == "shared-picture":
         from .shared_picture import main as shared_main
         return shared_main(opts)
