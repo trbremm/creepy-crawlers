@@ -1,0 +1,990 @@
+{
+  "exam": [
+    {
+      "name": "near",
+      "text": "Draw a bird. Near the wings, make the eyes sparkling and near the eyes, make the wings circular.",
+      "links": [
+        [
+          9,
+          8
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "expected": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+    },
+    {
+      "name": "near",
+      "text": "Draw a bird. Near the wings, make the eyes circular and near the eyes, make the wings sparkling.",
+      "links": [
+        [
+          9,
+          8
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "expected": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+    },
+    {
+      "name": "near",
+      "text": "Draw a bird. Near the eyes, make the wings sparkling and near the wings, make the eyes circular.",
+      "links": [
+        [
+          9,
+          8
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "expected": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+    },
+    {
+      "name": "near",
+      "text": "Draw a bird. Near the eyes, make the wings circular and near the wings, make the eyes sparkling.",
+      "links": [
+        [
+          9,
+          8
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "expected": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+    },
+    {
+      "name": "beside",
+      "text": "Draw a bird. Beside the wings, make the eyes sparkling and beside the eyes, make the wings circular.",
+      "links": [
+        [
+          9,
+          8
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "expected": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+    },
+    {
+      "name": "beside",
+      "text": "Draw a bird. Beside the wings, make the eyes circular and beside the eyes, make the wings sparkling.",
+      "links": [
+        [
+          9,
+          8
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "expected": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+    },
+    {
+      "name": "beside",
+      "text": "Draw a bird. Beside the eyes, make the wings sparkling and beside the wings, make the eyes circular.",
+      "links": [
+        [
+          9,
+          8
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "expected": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+    },
+    {
+      "name": "beside",
+      "text": "Draw a bird. Beside the eyes, make the wings circular and beside the wings, make the eyes sparkling.",
+      "links": [
+        [
+          9,
+          8
+        ],
+        [
+          17,
+          16
+        ]
+      ],
+      "expected": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+    }
+  ],
+  "results": [
+    {
+      "seed": 11,
+      "mode": "learned",
+      "totals": {
+        "near": [
+          4,
+          4
+        ],
+        "beside": [
+          4,
+          4
+        ]
+      },
+      "trial": [
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "mode": "nearest",
+      "totals": {
+        "near": [
+          4,
+          4
+        ],
+        "beside": [
+          4,
+          4
+        ]
+      },
+      "trial": [
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "mode": "adjacent",
+      "totals": {
+        "near": [
+          0,
+          2
+        ],
+        "beside": [
+          0,
+          2
+        ]
+      },
+      "trial": [
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "mode": "learned",
+      "totals": {
+        "near": [
+          4,
+          4
+        ],
+        "beside": [
+          4,
+          4
+        ]
+      },
+      "trial": [
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "mode": "nearest",
+      "totals": {
+        "near": [
+          4,
+          4
+        ],
+        "beside": [
+          4,
+          4
+        ]
+      },
+      "trial": [
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "mode": "adjacent",
+      "totals": {
+        "near": [
+          0,
+          2
+        ],
+        "beside": [
+          0,
+          2
+        ]
+      },
+      "trial": [
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "mode": "learned",
+      "totals": {
+        "near": [
+          4,
+          4
+        ],
+        "beside": [
+          4,
+          4
+        ]
+      },
+      "trial": [
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "mode": "nearest",
+      "totals": {
+        "near": [
+          4,
+          4
+        ],
+        "beside": [
+          4,
+          4
+        ]
+      },
+      "trial": [
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [
+            [
+              9,
+              8
+            ],
+            [
+              17,
+              16
+            ]
+          ],
+          "output": "large brown circle middle. teal oval middle with five gold rings both. brown circle top with one large white star both. small gold leaf at its base."
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "mode": "adjacent",
+      "totals": {
+        "near": [
+          0,
+          2
+        ],
+        "beside": [
+          0,
+          2
+        ]
+      },
+      "trial": [
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        },
+        {
+          "hits": [],
+          "output": "large brown circle middle. teal oval middle with five gold stars both. brown circle top with one large white ring both. small gold leaf at its base."
+        }
+      ]
+    }
+  ]
+}

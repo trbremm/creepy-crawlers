@@ -69,6 +69,13 @@ def study(rows, seed, width, freeze=False, mask=False, rounds=24, stable=False, 
 
 def read(model, prompts, cut=None):
     probes = [pixels(t,model['grid'],model['width']) for t in prompts]
+    if 'binding' in model:
+        from .escher_binding import transmit
+        probes, _ = transmit(model, prompts)
+    return read_packets(model, probes, cut)
+
+
+def read_packets(model, probes, cut=None):
     heads = model['heads']
     jobs = [dict(saved=h['state'], probes=probes, cut=cut or {}) for h in heads]
     results = session(escher.grow(model['gene']), jobs)
