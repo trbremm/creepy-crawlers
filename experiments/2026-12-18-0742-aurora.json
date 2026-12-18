@@ -1,0 +1,49 @@
+{
+  "title": "Aurora remembers recent ground",
+  "question": "Can a fading memory help a ball explore without trapping it?",
+  "mechanism": "Twelve directional cells read recent visits from a second field and inhibit turns toward familiar ground.",
+  "try": "Run Aurora beside Lumen with and without terrain.",
+  "observe": "Compare visited cells and powered stalls. Check seed 4904 for a reversal.",
+  "prediction": "The trail should increase coverage without losing corner escapes.",
+  "control": "Compare Lumen, faster release alone and motor-off drift. Mute the trail on identical packets.",
+  "procedure": "Run python -m pandora verify frankenbolt-aurora and python -m pandora.aurora_fresh using the recorded revision.",
+  "limits": "The terrain advantage over faster release was only one cell with five more stalls. The supplied decay law is fixed. These are simulation results.",
+  "status": "lead",
+  "version": 1,
+  "id": "2026-12-18-0742-aurora",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "53a9b7c0aed5843c92a271afcc4e660a5f4f3fb0",
+  "sources": [
+    "log/2026-12-18/0742-aurora.md",
+    "frankenbolt-aurora/README.md",
+    "frankenbolt-aurora/trials.json",
+    "frankenbolt-aurora/fresh.json",
+    "volumes/aurora.mjs"
+  ],
+  "related": [],
+  "parts": [
+    "Aurora",
+    "Frankenbolt",
+    "Lumen",
+    "Dreamscape"
+  ],
+  "claims": [
+    [
+      "Fresh coverage",
+      "191 cells versus 173 and 184",
+      "Totals over twelve starts"
+    ],
+    [
+      "Level corner escapes",
+      "10 of 12 for all powered arms",
+      "Zero passive"
+    ],
+    [
+      "Uneven corner escapes",
+      "6 of 12 for all arms",
+      "Passive drift tied"
+    ]
+  ]
+}

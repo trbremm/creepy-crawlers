@@ -1,12 +1,18 @@
 # Dreamscape
 
-An overnight rotation of twelve simulated individuals. No connection to
+For the separate offline [recursive school](../frankenbolt-aurora/SCHOOL.md), the hive selects a room between lessons.
+
+The regular overnight rotation has twelve simulated individuals. No connection to
 the robots, live console memories, model services or hive. From the repository
 root with the lab Python environment and Node 22.17:
 
 ~~~powershell
 python -m pandora.dreamscape spawn/local/night --hours 8
 ~~~
+
+For [Aurora](../frankenbolt-aurora/README.md) alone use `--aurora`.
+Add `--lumen` for two independent boxes, or `--terrain` for relief.
+The pair has no peer or telemetry link.
 
 Use a fresh folder for a new population. The same folder continues from the
 last complete round for the requested additional hours. Use the same code
@@ -18,6 +24,41 @@ On Windows the process requests system wakefulness while running, allows
 screen sleep and stops at a round boundary on battery. Leave the lid open.
 One worker starts at most once a minute in timed runs. A round already
 running at the deadline can finish.
+
+## Yang's two-phase rest
+
+To compare the cycle with no rest, uniform replay and priority replay,
+run `python -m pandora.dreamscape_yang_fixed`. Each still-room checkpoint
+faces the same 180 future packets in each arm. The no-rest copy drives the
+reference path. The cycle increased whole-room forecast error on all six
+sand and crosswind streams in the [integration test](../log/2026-12-18/0809-yang-replay.md).
+
+Paired Yang has a separate genome and a 64-transition window. Run
+`python -m pandora grow "Do that, and add that as a regular part of Dreamscape" --body Frankenbolt --test yang_dream --out fresh-cycle`
+and `python -m pandora.yang_dream_shift fresh-cycle`. The default starts
+a new brain. To reproduce a paired history, set `YANG_DREAM_CHECKPOINT`
+to a validated local Yang thump checkpoint before both commands and
+verification. The request records the start type and state digest.
+Keep that file and the paired records private. No device is needed.
+
+The regular roster now gives Yang one rest after each 180-sample room.
+No flag is needed. Look for **sleep cycle** on Yang's line in the input
+and memory check. **Deep** rehearses four evenly spaced moments from
+the current room after reserving the four largest motion prediction
+misses. **REM-like** then rehearses those four misses. These names
+describe replay order. The simulator schedules rest and Yang selects
+the experiences. He learns without rolling or advancing his sensor clock.
+
+The checkpoint carries the prediction weights and cycle count. Under
+Yang's latest audit, `cycle.deep` and `cycle.rem` show the selected ticks.
+Resuming a pre-cycle sensor run starts the counter at the next complete
+room. Archived planar runs keep the original behaviour. Growth and
+three-Lumen rosters have no Yang. No physical device is involved.
+
+Run `python -m unittest pandora.test_dreamscape_yang` for paired rooms
+with and without rehearsal. Moving farther can also reflect wind or
+slip. [The first comparison](../log/2026-12-18/0011-dreamscape-cycle.md)
+found mixed effects on stalls and prediction.
 
 ## Checking senses and memory
 

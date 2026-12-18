@@ -2,6 +2,10 @@
 
 [Project Erasure](erasure/README.md) tracks handwritten decisions, their current suppliers and the tests for retiring them.
 
+## Yang in Dreamscape
+
+[Mixed sleep](log/2026-12-18/0809-yang-replay.md) raised full-room error on six matched streams. Keep no rest and uniform replay as controls. Repeat from independent still-room exits, then cross the source of the future packets between the waking and sleeping bodies. Check closed-loop stalls separately before changing the default.
+
 ## From a recovery to a reusable part
 
 The [two-lamp flight](log/2026-12-13/0820-live-rhythm-fly-follows-a-stolen-beat-and.md) exposed two different questions. Can the owner change the animal's experience? Can the animal tell which experience belongs to which lamp?
