@@ -31,11 +31,12 @@ problem, constraints and evidence budget. Record any unequal access.
 
 ## Starting briefs
 
-Both entries are unassessed. Their linked examples motivate questions.
+These entries are unassessed. Their linked examples motivate questions.
 They do not certify a specialist.
 
 | Internal specialty | Question to bring | Evidence and known trap | Next challenge |
 | --- | --- | --- | --- |
+| [Toddler, curiosity](toddler/README.md) | What could we change to make two explanations give different answers? | [Council intake](log/2026-12-18/0830-toddler.md). Every explanation can share the same blind spot. | Ask for a feasible observation and name which decision it changes. Check whether a new example contradicts every candidate. |
 | Delayed information | Can a reader recover a distinction after timing changes? | [Pulse study](agent_shelf/CRITICALITY.md). A stale reader hid recoverable information. | [Frozen replay](agent_shelf/GROWTH.md) separated timing and storage. [Future answer rows](agent_shelf/PRIMITIVES.md) distinguish missing memory from missing gates. [Frozen state maps](agent_shelf/EMERGENCE.md) found unsafe averages. [Clock phases](agent_shelf/PATHS.md) changed which paths worked. Check whether a neutral event costs a deadline. |
 | Language and composition | Which observation would separate two readings of the same request? | [Leaf study](agent_shelf/LEAVES.md). Seeing every world still leaves owner preference uncertain. | Find a request that needs a third action and test a question that can reveal it. |
 
@@ -82,6 +83,15 @@ receiver can decide, mistakes, discoveries and cost. Preserve a cheaper win.
 Record whether retrospective explanations survive this test.
 
 ### Asking a useful question
+
+**Toddler's brief.** Take one puzzling observation and the decision it affects.
+Ask what else could have caused it. Bring the smallest concrete question you
+can justify, show the competing predictions and say how to obtain independent
+evidence. Call out impossible combinations. If nothing distinguishes the
+explanations, say what is missing. Keep a surprising answer even when it
+eliminates every candidate. Leave the choice to run a test with the researcher.
+Use [the local tool](toddler/README.md) for discrete observations. Its
+assumptions and the specialist's additional judgement should be visible separately.
 
 [First investigation](log/2026-12-13/2357-can-a-genome-grow-a-hive-that-asks-a-useful.md) and [text board](agent_shelf/curiosity.board). Both briefs remain unassessed. Use separate contexts for independent predictions.
 

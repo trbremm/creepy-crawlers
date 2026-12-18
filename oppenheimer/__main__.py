@@ -31,7 +31,17 @@ def main():
     metric = commands.add_parser("dependence", help="report Council GPT dependence")
     metric.add_argument("--current", type=Path)
     metric.add_argument("--baseline", type=Path)
+    curiosity = commands.add_parser("toddler", help="ask which observation separates explanations")
+    # Keep the other commands available in sparse checkouts.
+    if (HOME.parent / "toddler" / "__main__.py").is_file():
+        from toddler.__main__ import configure, run as ask_toddler
+        configure(curiosity)
+        curiosity.set_defaults(ask_toddler=ask_toddler)
     args = parser.parse_args()
+    if args.action == "toddler":
+        if not hasattr(args, "ask_toddler"):
+            parser.error("Include toddler/ in this checkout.")
+        raise SystemExit(args.ask_toddler(args))
     if args.action == "dependence":
         from .dependence import run
         print(json.dumps(run(args.current, args.baseline), indent=2))

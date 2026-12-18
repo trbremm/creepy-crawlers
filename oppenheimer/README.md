@@ -20,6 +20,14 @@ questions asked of evidence. No agents, models or network calls are started.
 
 Try the [hidden fault experiment](https://github.com/trbremm/creepy-crawlers/blob/8e4b43ed/oppenheimer/faults/README.md) to check when an earlier diagnosis fails.
 
+## Ask Toddler
+
+When two explanations fit the same observations, ask the Council's
+[curiosity specialist](../PROJECT_SPECIALISTS.md#asking-a-useful-question)
+what to try next. Run `python -m oppenheimer toddler` for the Genesis
+example or pass a [local observation file](../toddler/README.md).
+The command proposes a question. It never conducts an experiment or contacts a teacher.
+
 ## Track Council dependence
 
 Run `python -m oppenheimer dependence` for the latest [Council GPT ledger](DEPENDENCE.md).

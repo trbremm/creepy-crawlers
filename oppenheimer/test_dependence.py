@@ -1,6 +1,6 @@
 import unittest
 
-from .dependence import report, run, MEMBERS, FOUNDING_MEMBERS, DIRECTORY
+from .dependence import report, run, roster_for, MEMBERS, FOUNDING_MEMBERS, DIRECTORY
 
 
 def task(**changes):
@@ -22,19 +22,29 @@ class Dependence(unittest.TestCase):
     def test_roster_change(self):
         old = DIRECTORY / "2026-12-17-2150.json"
         self.assertEqual(len(run(old)["members"]), 9)
-        self.assertEqual(len(MEMBERS), 10)
+        self.assertEqual(len(MEMBERS), 11)
         r = run(DIRECTORY / "2026-12-17-2154.json", old)
         self.assertIn("BrownianMotion", r["members"])
         self.assertEqual(r["comparison"]["status"], "different slate or quality gate")
         with self.assertRaises(ValueError):
             report([task(member="BrownianMotion")], roster=FOUNDING_MEMBERS)
 
+    def test_toddler_intake(self):
+        prior = DIRECTORY / "2026-12-17-2353.json"
+        self.assertEqual(len(run(prior)["members"]), 10)
+        # Genesis sleep was recorded on a separate branch before this intake.
+        with self.assertRaises(ValueError):
+            report([task(member="Toddler")], roster=roster_for("2026-12-18-0324.json"))
+        row = run(DIRECTORY / "2026-12-18-0830.json", prior)
+        self.assertEqual(row["members"]["Toddler"]["assignments"], 1)
+        self.assertEqual(row["comparison"]["status"], "different slate or quality gate")
+
     def test_denominator(self):
         r = report([task(), task(task="failed", result="fail"),
                     task(task="open", result="pending", gpt="unknown", gpt_turns=None),
                     task(task="other", other_help="used", runtime="other_remote"),
                     task(task="codex", gpt="used", gpt_turns=2)])
-        self.assertEqual(len(r["missing_members"]), 9)
+        self.assertEqual(len(r["missing_members"]), 10)
         self.assertEqual(r["council"]["gpt_free_pass_pct"], 40)
         self.assertEqual(r["council"]["local_unassisted_passes"], 1)
         self.assertEqual(r["council"]["unknown_gpt"], 1)
