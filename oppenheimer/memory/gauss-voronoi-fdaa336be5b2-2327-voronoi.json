@@ -1,0 +1,13 @@
+{
+  "topic": "gauss-voronoi",
+  "intent": "Test pressure transfer when shared face areas change.",
+  "intervention": "Shift a three-cell junction within the box and scale weight updates by distance over face area.",
+  "observation": "Local scaling restored 160/160 on both offsets for all three frozen pupils. Global scaling gave 106 to 138 correct.",
+  "interpretation": "Resting face area affects the evidence available to the receiver.",
+  "uncertainty": "The adjustment was supplied in a unit-depth geometry. No learning or site birth tested.",
+  "next_test": "Split a cell and recalibrate only its incident faces.",
+  "source": "log/2026-12-18/2327-voronoi.md",
+  "revision": "fdaa336be5b28bfd8a1ff4df516885106c214036",
+  "outcome": "supports",
+  "audience": "Gauss, volume builders, Pandora"
+}
