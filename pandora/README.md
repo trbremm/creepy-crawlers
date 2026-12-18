@@ -1,5 +1,7 @@
 # Pandora
 
+[Talk to Pandora](SPEECH.md) on Windows with local English dictation and spoken catalog replies.
+
 [Local practice](GROWTH.md) remembers selections and reviewed corrections. Run `python -m pandora growth` to see recurring obstacles.
 
 **[Argiope](../argiope/README.md)** turns validated experiment genomes into the local website. Run `python -m pandora ship build` or use `python -m pandora ship check` to verify without writing.

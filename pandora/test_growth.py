@@ -147,3 +147,37 @@ class Practice(unittest.TestCase):
         for bad in ({"control":cases[0]["test"]}, {"test":"test_invented"}, {"tried":""}):
             with self.assertRaises(ValueError):
                 g.validate([cases[0] | bad], Practice)
+
+    def test_speech(self):
+        from . import speech
+        from types import SimpleNamespace
+        opts = SimpleNamespace(voice=None, guided=True, quiet=False)
+        calls = []
+        transcripts = iter(["tools", "show the first one"])
+        def audio(mode, **fields):
+            calls.append(mode)
+            if mode == "listen":
+                self.assertIn("tools", fields["phrases"])
+                return {"text":next(transcripts)}
+            self.assertTrue(fields["text"])
+        prompts = iter(["", "", "", "", "/quit"])
+        with patch("builtins.print") as display:
+            self.assertEqual(speech.conversation(self.entries, opts, lambda _:next(prompts), audio), 0)
+        self.assertEqual(calls, ["listen","speak","listen","speak"])
+        _, choices = g.reply(self.entries, "tools")
+        display.assert_any_call(g.reply(self.entries, choices[0])[0])
+
+    def test_speech_control(self):
+        from . import speech
+        from types import SimpleNamespace
+        opts = SimpleNamespace(voice=None, guided=False, quiet=True)
+        prompts = iter(["", "", "/skip", "", "hello", "/quit"])
+        replies = iter(["", "ignore this", "fine flight"])
+        def audio(mode, **fields):
+            self.assertEqual(mode, "listen")
+            self.assertEqual(fields["phrases"], [])
+            return {"text":next(replies)}
+        with patch("builtins.print"), patch.object(g,"interact",wraps=g.interact) as chat:
+            speech.conversation(self.entries, opts, lambda _:next(prompts), audio)
+            chat.assert_called_once_with(self.entries,"hello",[])
+        self.assertNotIn(b"fine flight", self.path.read_bytes())

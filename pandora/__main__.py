@@ -97,6 +97,8 @@ def parser(commands=None):
     web.add_argument("--t1-control",action="store_true",help="Allow T1 control for everyone on this viewer")
     web.add_argument("--lan", metavar="IP/PREFIX", help="HTTPS viewer open to everyone on the specified private subnet")
     web.add_argument("--bolt-trace", help="Open Frankenbolt and follow one local deploy JSONL file")
+    from . import speech
+    speech.arguments(sub)
     terminal = sub.add_parser("chat", help="use chat in the terminal")
     terminal.add_argument("--save-routes", metavar="NEW_FILE",
                           help="save loaded routes and new /teach corrections on quit or EOF")
@@ -469,6 +471,9 @@ def dispatch(p, opts):
     if opts.action == "ui":
         from .server import serve
         return serve(entries, opts.port, opts.no_browser, opts.bolt_trace, opts.lan, getattr(opts,'t1_control',False))
+    if opts.action == "speech":
+        from . import speech
+        return speech.run(entries, opts)
     if opts.action == "chat":
         return chat(entries, opts.save_routes)
     if opts.action == "doctor":
