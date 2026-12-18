@@ -92,6 +92,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="curved-time">
+<h2>18 December 2026 &middot; What arrived with the pulse?</h2>
+<p>Try <a href="../volume/arrow.html">one pulse in four slices</a>. In a separate test, the last slice still carried a clue about where a number started. A reader there could barely tell which side it would land on next. Bending the distances between cells did not improve the late forecast. <a href="../argiope/2026-12-18-1946-curved-time.html">See the timing test</a>.</p>
+</article>
+
 <article class="day" id="d2026-12-18-eraser-events">
 <h2>When a repeat is the message</h2>
 <p><a href="../argiope/play.eraser-events.html">Send twelve pulses</a>. A learned contact protects a cue from one colour and lets the other colour through. Swap it and try both games. A new trained output could use the difference that the original predictor often missed.</p>

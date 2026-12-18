@@ -19,6 +19,7 @@ LIVE = {
 
 TOOLS = {
     "eraser-events": "events",
+    "2026-12-18-1946-curved-time": "forecast",
     "2026-12-17-2222-escher-wording": "verb",
     "2026-12-17-2250-pandora-storage-maintenance": "bytes",
     "2026-12-17-2339-erasure-learns-rest-levels-and-gain-from": "rest",
@@ -31,7 +32,7 @@ TOOLS = {
     "thiago-pilot": "recent", "thiago-retention": "return",
 }
 
-INPUTS = dict(events="erasure/events/results.json", rest="erasure/rest/readout.json", trail="frankenbolt-aurora/fresh.json",
+INPUTS = dict(events="erasure/events/results.json", forecast="einstein/forecast/pupil.json", rest="erasure/rest/readout.json", trail="frankenbolt-aurora/fresh.json",
               waves="genesis/lesson-address.json", recall="pandora/cognition-study.json",
               repair="pandora/recovery-study.json", **{"return": "thiago/retention.json"})
 
@@ -46,6 +47,8 @@ def payload(root, g):
         if kind == "events":
             from mendel.event_contact import grow
             data = [grow(row["genome"]) for row in src[:2]]
+        if kind == "forecast":
+            data = src
         if kind == "rest":
             data = {k: src[k] for k in ("on","off")}
         if kind == "waves":
