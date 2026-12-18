@@ -48,3 +48,21 @@ is checking command timing. Keep all five outcomes pending until review.
 Both checks ran locally with GPT-assisted research. Three experimental
 runtimes remain unrecorded at this review. A resolved supplier check
 cannot by itself pass the parent task. Leave the five gates pending.
+
+## Remaining pairs at launch review
+
+* #346 at dc6a3038, log/2026-12-18/2033-genesis-meaning.md. A synthetic
+  confirmation channel changed transfer from 4/8 to 8/8. Cutting M
+  returned it to 4/8. Only one founder with correlated probes. Test an
+  actual observation in #350. Preserve missing and negative separately.
+* #348 at 02b7fed8, log/2026-12-18/2033-genesis-imagination.md. All
+  906 paired responses matched across visible and reconstructed copies
+  of identical pixels. Muting the pen changed all 724 altered sheets'
+  reader loads. Source disappears before the eye. No new fixation action.
+* #349 Darwin reports local simulation and restart in progress. Hold
+  interpretation for the reviewed record and the shifted timing control.
+
+All six records now report local execution. Five scientific gates remain
+open including #347 where the measured action criterion failed. The
+planning pass is the sole accepted task. No GPT-free passes or established
+improvement. Assistance beyond GPT and turn counts remain unknown.
