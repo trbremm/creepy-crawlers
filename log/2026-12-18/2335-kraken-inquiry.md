@@ -242,3 +242,6 @@ Compact stays at -0.1, skips and reports the leader. A question can
 matter even when it cannot distinguish the two leading answers.
 Next examine a conditional third contact in the live school. This
 counterexample establishes possibility only.
+
+Archive note. A predates the episodes field. A new process reproduced
+all three decoded records with only the added episodes=false metadata.
