@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "genesis-capacity",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Better answers, worse questions",
+  "question": "Does a growing brain choose a more useful question?",
+  "mechanism": "Cajal can follow a lead or try the other entrance. New branches grow where signals vary. The brain then reports what it found.",
+  "prediction": "After 128 lessons, tissue waiting from birth might do as well as tissue grown along the way.",
+  "control": "Wake a waiting tree on the same ticks. Try a single root, shuffled branches and a cut between the root and every new branch.",
+  "procedure": "Train three founders with the useful cue on either side. Move the starting phase a little. Score where each pupil looks before scoring its answer.",
+  "limits": "Eight splits per case. The waiting tree uses fixed partitions. No travel or new task. None of the pupils switched its look when the opening cue changed.",
+  "parts": [
+    "Cajal",
+    "Voice tissue",
+    "Mendel",
+    "Pandora"
+  ],
+  "related": [
+    "genesis-address",
+    "return-seams"
+  ],
+  "sources": [
+    "log/2026-12-18/2031-genesis-capacity.md",
+    "log/2026-12-18/2031-genesis-capacity.json",
+    "mendel/curved_inquiry.py",
+    "volumes/curved_inquiry.mjs",
+    "pandora/genesis_capacity.py"
+  ],
+  "source_revision": "fe54d88a32feb0eb5f00481effb1c8e388bb9ddb",
+  "claims": [
+    [
+      "Correct reports",
+      "464 of 768",
+      "The waiting tree and single root each scored 384."
+    ],
+    [
+      "Useful looks",
+      "256 of 768",
+      "The root made 448 useful looks with a fixed preference."
+    ],
+    [
+      "Disconnected branches",
+      "384 correct reports",
+      "Restoring the original state restored the answers."
+    ]
+  ],
+  "observe": "A good final answer can hide a poor choice of where to look.",
+  "try": "Compare the first two counts with the root. Which pupil would you pick for the next search?",
+  "graphics": {
+    "subject": "waves",
+    "relation": "connect",
+    "partner": "cell",
+    "alt": "A signal reaches a newly active cell."
+  }
+}

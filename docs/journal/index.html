@@ -92,6 +92,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-genesis-capacity"><h2>18 December 2026. Better answers, worse questions</h2><p>Cajal grew eight branches and got more answers right. <a href="../argiope/genesis-capacity.html">Where did the pupil look first?</a></p></article>
+
 <article class="day" id="d2026-12-18-research-bridges">
 <h2>Did asking change the answer?</h2>
 <p><a href="../argiope/play.research-body.html">Send a pulse through the library</a> and cut the comparison about the last picture. Five studies go quiet. Repair the link and try the question about reading an edit. This time only two go quiet. <a href="../argiope/seam-reread.html">Meet the twins</a> who answered three times or waited in silence.</p>

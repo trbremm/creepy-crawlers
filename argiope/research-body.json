@@ -646,6 +646,15 @@
       ],
       "question": "When does a familiar phrase lead to the wrong study?",
       "check": "Remove the reviewed example and try a question that asks you to ignore the familiar cue."
+    },
+    {
+      "id": "signal-to-choice",
+      "members": [
+        "genesis-address",
+        "genesis-capacity"
+      ],
+      "question": "Does a difference in a signal reach the next choice?",
+      "check": "Exchange the incoming cues and compare the first action before grading the final answer."
     }
   ]
 }

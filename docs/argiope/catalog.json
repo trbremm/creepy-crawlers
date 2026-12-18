@@ -2834,7 +2834,8 @@
           "2026-12-17-2345-when-does-the-address-disappear",
           "reading-the-swap",
           "site-librarian",
-          "site-two-rings"
+          "site-two-rings",
+          "genesis-capacity"
         ],
         "claims": [
           [
@@ -2858,6 +2859,15 @@
           ],
           "question": "Can a reader distinguish a change of order from a change of meaning?",
           "check": "Swap the order of two inputs and count the distinctions the reader can still make."
+        },
+        {
+          "id": "signal-to-choice",
+          "members": [
+            "genesis-address",
+            "genesis-capacity"
+          ],
+          "question": "Does a difference in a signal reach the next choice?",
+          "check": "Exchange the incoming cues and compare the first action before grading the final answer."
         }
       ],
       "sha256": {
@@ -2965,6 +2975,132 @@
         "target": "uniqueSingle"
       },
       "delivery": "waves"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "genesis-capacity",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Better answers, worse questions",
+        "question": "Does a growing brain choose a more useful question?",
+        "mechanism": "Cajal can follow a lead or try the other entrance. New branches grow where signals vary. The brain then reports what it found.",
+        "prediction": "After 128 lessons, tissue waiting from birth might do as well as tissue grown along the way.",
+        "control": "Wake a waiting tree on the same ticks. Try a single root, shuffled branches and a cut between the root and every new branch.",
+        "procedure": "Train three founders with the useful cue on either side. Move the starting phase a little. Score where each pupil looks before scoring its answer.",
+        "limits": "Eight splits per case. The waiting tree uses fixed partitions. No travel or new task. None of the pupils switched its look when the opening cue changed.",
+        "parts": [
+          "Cajal",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "genesis-address",
+          "return-seams"
+        ],
+        "sources": [
+          "log/2026-12-18/2031-genesis-capacity.md",
+          "log/2026-12-18/2031-genesis-capacity.json",
+          "mendel/curved_inquiry.py",
+          "volumes/curved_inquiry.mjs",
+          "pandora/genesis_capacity.py"
+        ],
+        "source_revision": "fe54d88a32feb0eb5f00481effb1c8e388bb9ddb",
+        "claims": [
+          [
+            "Correct reports",
+            "464 of 768",
+            "The waiting tree and single root each scored 384."
+          ],
+          [
+            "Useful looks",
+            "256 of 768",
+            "The root made 448 useful looks with a fixed preference."
+          ],
+          [
+            "Disconnected branches",
+            "384 correct reports",
+            "Restoring the original state restored the answers."
+          ]
+        ],
+        "observe": "A good final answer can hide a poor choice of where to look.",
+        "try": "Compare the first two counts with the root. Which pupil would you pick for the next search?",
+        "graphics": {
+          "subject": "waves",
+          "relation": "connect",
+          "partner": "cell",
+          "alt": "A signal reaches a newly active cell."
+        }
+      },
+      "play": "argiope/play.genesis-capacity.html",
+      "lab": "argiope/genesis-capacity.html",
+      "comparisons": [
+        {
+          "id": "signal-to-choice",
+          "members": [
+            "genesis-address",
+            "genesis-capacity"
+          ],
+          "question": "Does a difference in a signal reach the next choice?",
+          "check": "Exchange the incoming cues and compare the first action before grading the final answer."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/2031-genesis-capacity.md": "6feb9cdd0efc0d6956ec33bdb08a299ab98b42154fe4a6bc7553fd4286eb28dd",
+        "log/2026-12-18/2031-genesis-capacity.json": "677375202dac93b3443c3cfb2f6e50e8ddb1799bc2c7378f0ce240998978bb83",
+        "mendel/curved_inquiry.py": "e092648d87529d98d2311d616f65d771a633752b3c58da6472076062be9516d9",
+        "volumes/curved_inquiry.mjs": "f5fea237c1396804a71d44dbff04784f9ebc984b3a1762ae66100d49ee8a20cd",
+        "pandora/genesis_capacity.py": "7be024e11b1ba47f6642b5b3698ce066f33f21659d7c49d79af4dd72b87c0a49",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "a055bed5e3731aba28b45ae7bb5d57f2b58e67b84e52c68daf22f23d85d51ce8"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/genesis-capacity.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "waves",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "fab6666ddd1e37843c57be85e1ca533bccbbdd8d34c65f9f1e7177d0880d40c4"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Cajal",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
     },
     {
       "genome": {
@@ -3824,7 +3960,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "301f7931787c5cd2678373506a3d8c10daa2e3e3b33eae77ff86b8a5732b7db0",
+        "argiope/research-body.json": "8bf48c8b9ea7a04559b27bb8fa892e2a4af8634fea2614a6581cd8332d45992e",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -24270,8 +24406,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "627cd64a3c4fa724c3725efbc958eceaa4034f6817f3401b93805451935546fd",
-      "output_sha256": "758df1228b7e765c04a574ded7136a50d4b639b72fe8e78af87a77f5a06319fc"
+      "instrument_sha256": "02a61416199d779d4b8506a29536059f625e7f4d1dc8c209f59a8864da9b91d5",
+      "output_sha256": "48229ab973717a8d13f60420bd7b1da7c78051ef4938f50f02b5310ba413a7a4"
     },
     {
       "id": "site-choosing",
@@ -26067,7 +26203,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "087a21367a53bda714bca3857a58dda14838643568d3d9e5bd74da011bd3a9c4"
+      "output_sha256": "880c802d4f51d003c00261beb5804407b1953291e1810a3d80128615d287bc45"
     },
     {
       "id": "site-material-local-arms",
