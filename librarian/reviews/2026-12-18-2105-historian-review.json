@@ -1,0 +1,40 @@
+{
+  "title": "Historian retrieves the controls behind a milestone",
+  "responses": [
+    {
+      "lead": {
+        "source": "log/2026-12-14/1340-historian-checks-a-librarian-lead-across.md",
+        "pin": "08f055749eb1c45878853b5b75fb52d0768a7469",
+        "reason": "historical reader",
+        "finding": "The same path was absent at HEAD and present at the receipt revision.",
+        "control": "Distinguish a missing revision from a missing file and check changed content."
+      },
+      "decision": "reuse",
+      "why": "Retrospective review of the original reader that separated missing files from changed sources.",
+      "test": "Delete a file while keeping the archived revision readable and check withdrawal."
+    },
+    {
+      "lead": {
+        "source": "2026-12-17-2258-erasure-audit-of-the-meadow-and-flight-consumers",
+        "pin": "eb924223a79991a1149578fbb8ef313709935ccd6c3ece389f86fdfd3a7a08a9",
+        "reason": "candidate: controls",
+        "question": "Did the trained parts reach the controls we actually play with?",
+        "finding": "The fly started chasing when hunger returned. The meadow held its state at both limits.",
+        "status": "comparison",
+        "sources": [
+          "log/2026-12-17/2258-erasure-audit-of-the-meadow-and-flight-consumers.md",
+          "erasure/README.md",
+          "erasure/consumers.py",
+          "docs/decide/brain.js",
+          "docs/fly/rhythm-world.js",
+          "rationality/build_flight.py"
+        ],
+        "control": "A zero comparator output prevented rest activation. The fly stayed within 1.3 millimetres of its start while sated despite strong light evidence.",
+        "uncertainty": "These are browser checks at the usual density. The linked experiments cover the live comparisons. Neither animal has learned every decision."
+      },
+      "decision": "contrast",
+      "why": "Retrospective review finds that fly rest activation concerns a physical controller, not archived evidence.",
+      "test": "Compare a zero hit in retrieval with an unavailable archive before reporting absence."
+    }
+  ]
+}

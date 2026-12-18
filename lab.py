@@ -57,6 +57,7 @@ def arguments():
             sub.add_argument('--worker', required=name == 'claim', type=nonempty)
         if name == 'claim':
             sub.add_argument('--worktree', default='.')
+            sub.add_argument('--history', help='Completed Pandora history review for the queue title')
         if name == 'resolve':
             sub.add_argument('--evidence', required=True, type=nonempty)
         if name in ('release', 'defer'):
@@ -149,9 +150,11 @@ def change(db, a, common):
         tree = git_path('--show-toplevel', a.worktree)
         if git_path('--git-common-dir', tree) != common:
             raise ValueError('Worktree belongs to a different repository')
+        from pandora.intake import read_review, digest
+        review = read_review(tree, row['title'], a.history)
         db.execute("UPDATE item SET state='claimed', worker=?, worktree=? WHERE id=?",
                    (a.worker, str(tree), item))
-        detail = f'{a.worker} in {tree}'
+        detail = f'{a.worker} in {tree} history {digest(review)}'
     elif a.cmd in ('resolve', 'release'):
         if a.worker:
             if a.worker != row['worker']:

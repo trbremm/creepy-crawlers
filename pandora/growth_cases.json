@@ -187,5 +187,14 @@
     "test": "test_historian_review",
     "control": "test_historian_control",
     "limit": "Editorial links only. Title matches cannot establish support."
+  },
+  {
+    "goal": "Require an answer to prior research before starting each effort",
+    "tried": "Present optional Historian findings during handoff review",
+    "scaffold": "Ask a reviewer to notice missing or stale comparisons",
+    "replacement": "Validate effort, source pin, decision, reason and control before entry and in staged review",
+    "test": "test_history_challenge",
+    "control": "test_history_changed_control",
+    "limit": "Records a response. Cannot prove comprehension or prevent independent scripts."
   }
 ]

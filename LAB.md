@@ -2,6 +2,8 @@
 
 Use this for new coordinated assignments and deferred replacements. Keep sketches in the notebook, strategy in [ROADMAP.md](ROADMAP.md), and results in the experiment logs. Shared claims for [debt and verification](debt/README.md) still follow their own rules. The [research backlog](BACKLOG.md), [compiler plan](volumes/BACKLOG.md) and [rationality questions](rationality/BACKLOG.md) stay in place. Bring an idea into the queue when it needs coordination.
 
+Claiming requires a [history review](librarian/INTAKE.md) for the exact public queue title.
+
 ## Look around
 
 From any linked worktree with Python 3.10+ and Git, run
@@ -144,7 +146,9 @@ Check existing keys and the scope of prior results first. Use one stable key per
 python lab.py add cue-timing --title "Can the sensor preserve cue timing?" --creatures fly,bolt --port "pulse time in ticks" --observation "The steering gate reads a threshold detector. See the trial log." --test "Replay paired bright and dim cues" --retirement "Recover every held-out onset within one tick with the threshold disconnected"
 python lab.py add flight-swap --title "Does timing transfer to flight?" --creatures fly --needs cue-timing --observation "Replay leaves feedback untested" --test "Swap only the detector in live flight" --retirement "Preserve all reference captures and rejections on fresh trials"
 python lab.py depends-on cue-timing
-python lab.py claim cue-timing --worker fly-03
+python -m pandora history prepare "Can the sensor preserve cue timing?" --out "$env:TEMP/cue.json"
+# Fill the responses before claiming. See librarian/INTAKE.md.
+python lab.py claim cue-timing --worker fly-03 --history "$env:TEMP/cue.json"
 python lab.py show cue-timing
 python lab.py resolve cue-timing --evidence log/2026-12-13/cue-result.md
 ```

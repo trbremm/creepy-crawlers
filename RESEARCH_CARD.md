@@ -1,6 +1,6 @@
 # Research card
 
-At planning and handoff, follow the [Librarian](librarian/ROLE.md). Carry the earlier comparison and its deciding control outside any blind brief.
+Before starting each effort, [answer Historian](librarian/INTAKE.md) outside any blind packet. At planning and handoff, follow the [Librarian](librarian/ROLE.md). Carry the earlier comparison and its deciding control outside any blind brief.
 
 **In force since 2026-12-14 for every agent (owner's decision): this is the procedure behind `RESEARCH:`.** It replaces [Research Manager](RESEARCH_MANAGER.md), which stays as history. Start with `RESEARCH: Can a creature keep a bearing through an occlusion?`, optionally with a limit or stopping point. The prefix authorizes scoped delegation to fresh readers and specialist advisers unless the owner limits it; it also authorizes the [results branch push](#push-the-results) and grants no other publication or merge permissions. Working alone is fine: say which judgments came from one agent. Evidence and the comparison with the old procedure: [docs/workflow/](docs/workflow/index.html#card), [results](log/2026-12-14/0835-prediction-a-research-run-that-must-say-its.md).
 
@@ -8,7 +8,7 @@ A research run is built like the project's creatures. It is grown from a short c
 
 ## The run
 
-1. **Write the card.** `python research.py start "<the owner's words>" --by <agent>:<session>` opens the prediction entry with the owner's words split into clauses. Give each clause a kind and never reword it: **need** (what the owner wants to know or have), **use** (a source to draw on), **keep** (a limit), **stop**. A clause this run will not serve is marked `not taken up: why` at the start, not discovered missing at the end. Then say your reading back in one sentence and name the nearest other reading that would change the first experiment. Start on the likelier one without waiting; the other stays in the entry as an address.
+1. **Write the card.** `python research.py start "<the owner's words>" --title "Public effort title" --history FILE --by <agent>:<session>` opens the prediction entry with the owner's words split into clauses. Give each clause a kind and never reword it: **need** (what the owner wants to know or have), **use** (a source to draw on), **keep** (a limit), **stop**. A clause this run will not serve is marked `not taken up: why` at the start, not discovered missing at the end. Then say your reading back in one sentence and name the nearest other reading that would change the first experiment. Start on the likelier one without waiting; the other stays in the entry as an address.
 
 2. **Generate wide.** Collect at least three rivals (readings, explanations, designs) from different places: `python lookup.py <words>` and the newest matching log entry, read outward from now, first match first; the shelf; a reader who has not seen the project, when delegation is allowed ([domain brief](SPECIALIST_COORDINATOR.md#briefs-to-copy)). Nothing is cut for sounding too big. Rivals you do not test stay in the entry as seeds for the next run.
 

@@ -1,0 +1,36 @@
+{
+  "title": "Historian research intake",
+  "responses": [
+    {
+      "lead": {
+        "source": "log/2026-12-14/1340-historian-checks-a-librarian-lead-across.md",
+        "pin": "08f055749eb1c45878853b5b75fb52d0768a7469",
+        "reason": "historical reader",
+        "finding": "The same path was absent at HEAD and present at the receipt revision.",
+        "control": "Distinguish a missing revision from a missing file and check changed content."
+      },
+      "decision": "reuse",
+      "why": "A changed revision can silently invalidate yesterday's reason for starting work.",
+      "test": "Hold the title fixed and edit the pinned control before claiming."
+    },
+    {
+      "lead": {
+        "source": "site-librarian",
+        "pin": "8146a84bf8ed4ba52f4887c55ff861d8dfb787989be650c92f41a63cfe42bfa1",
+        "reason": "no overlap: contrast only",
+        "question": "Which question goes first?",
+        "finding": "Look for the first difference between the two views.",
+        "status": "demonstration",
+        "sources": [
+          "experiments/site/site-librarian.json",
+          "argiope/studies.json"
+        ],
+        "control": "Return to the opening view before repeating the comparison. Keep the other settings fixed.",
+        "uncertainty": "This guide describes the original instrument. Its settings do not establish a new result."
+      },
+      "decision": "contrast",
+      "why": "The opening view fixes a demonstration but cannot enforce what a researcher considered.",
+      "test": "Keep the settings fixed and remove only the written decision."
+    }
+  ]
+}

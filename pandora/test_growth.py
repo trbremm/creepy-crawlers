@@ -29,6 +29,29 @@ class Practice(unittest.TestCase):
         self.enterContext(patch.object(os, "environ", os.environ.copy()))
         self.enterContext(patch.dict(os.environ, PANDORA_NEEDS_DB=str(self.path), PANDORA_GROWTH="1"))
 
+    def intake_fixture(self):
+        from .intake import prepare
+        study = dict(id="echo", title="Echo", parts=[], question="Echo?", limits="One pulse",
+                     control="Cut the delayed pulse")
+        review = prepare(".", ("fixture", [study]), "Echo timing")
+        review["responses"][0].update(decision="challenge", why="The pulse may outlast one observation",
+                                      test="Measure a second interval after cutting feedback")
+        return review, study
+
+    def test_history_challenge(self):
+        from .intake import prepare, validate
+        review, study = self.intake_fixture()
+        expected = prepare(".", ("fixture", [study]), review["title"])
+        self.assertEqual(validate(review, review["title"], expected), review)
+
+    def test_history_changed_control(self):
+        from .intake import prepare, validate
+        review, study = self.intake_fixture()
+        study["control"] = "Hold the delayed pulse"
+        expected = prepare(".", ("fixture", [study]), review["title"])
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            validate(review, review["title"], expected)
+
     def test_historian_review(self):
         from . import historian
         pins = {path: blob for path, blob, _ in historian.SOURCES.values()}

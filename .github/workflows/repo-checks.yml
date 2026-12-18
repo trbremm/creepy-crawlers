@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Research intake regression and controls
+        run: python -B -S -m unittest pandora.test_intake test_lab
       - name: Log entry names and UTF-8 text files
         run: python log/check.py
       - name: Debt channel parses
@@ -37,6 +39,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git fetch --quiet --depth=1 origin "$BASE_SHA"
+          python -B -S -m pandora history check --base "$BASE_SHA"
           python -B -S -m pandora librarian check --base "$BASE_SHA"
       - name: PR body names what it reused (report only; owner 2026-12-13, AGENTS.md "Before you build")
         if: github.event_name == 'pull_request'

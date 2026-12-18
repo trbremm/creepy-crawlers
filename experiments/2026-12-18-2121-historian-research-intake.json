@@ -1,0 +1,30 @@
+{
+  "title": "Historian research intake",
+  "question": "Can a researcher start without addressing a prior control?",
+  "mechanism": "Check an effort-specific response before claiming, opening a log and accepting a new entry.",
+  "try": "",
+  "observe": "A missing review leaves the queue item available.",
+  "prediction": "Removing the review should stop both claim and log creation.",
+  "control": "Keep the response fixed and change only the earlier control.",
+  "procedure": "Run python -B -S -m unittest pandora.test_intake test_lab",
+  "limits": "A written answer cannot prove understanding.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-18-2121-historian-research-intake",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "",
+    "relation": "",
+    "partner": "",
+    "alt": ""
+  },
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-18/2121-historian-research-intake.md"
+  ],
+  "related": [],
+  "parts": [],
+  "claims": []
+}

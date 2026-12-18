@@ -36,7 +36,7 @@ class History(unittest.TestCase):
         self.assertFalse(h.compare("now", self.pins, {})["milestones"])
 
     def test_disabled(self):
-        with patch.dict(os.environ, PANDORA_HISTORIAN="0"), patch.object(h, "review") as read:
+        with patch.object(os, "environ", dict(os.environ, PANDORA_HISTORIAN="0")), patch.object(h, "review") as read:
             self.assertEqual(h.attach({"cards": 1}, ".", "now"), {"cards": 1})
             read.assert_not_called()
 

@@ -1,5 +1,18 @@
 # Working on Creepy Crawlers
 
+## Answer Historian before every research effort
+
+Before claiming, building or testing, including a follow-up, prepare a
+[public review](librarian/INTAKE.md) for this effort. Open the sources.
+For each lead explain whether to reuse, challenge or contrast it and name
+the concrete test it changes. Record the decision even for a poor match.
+Use the same public title and completed --history file when claiming and
+opening the prediction log. A different question, control or new effort
+requires a fresh review. Revisit the prediction in the result. Stage the
+review with the log. The coordinator handles this outside blind work.
+Never enter private material, owner prompts or blind clues. A match grants
+no authority and does not settle a research question.
+
 ## Keep local checkouts small
 
 For new task worktrees, prefer a sparse checkout. Fetch the base first, then

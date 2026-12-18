@@ -2,7 +2,7 @@
 
 The procedure behind RESEARCH: for every agent since 2026-12-14 (owner's decision); it replaced RESEARCH_MANAGER.md.
 
-   python research.py start "<the owner's words>" [--by claude:abc123] [--title "Short title"]
+   python research.py start "<the owner's words>" --history FILE [--by claude:abc123] --title "Short title"
         -> a new prediction entry (log/new.py) holding the card: the owner's words split into clauses,
            each to be given a kind (need / use / keep / stop) or listed as not taken up. Prints the path.
    python research.py close <card entry> [<result entry>]
@@ -72,12 +72,18 @@ def opt(args, name, default=None):
 
 
 def start(args):
+    history = opt(args, '--history')
     by = opt(args, '--by', ''); title = opt(args, '--title')
     words = ' '.join(args).strip()
     if not words: sys.exit(__doc__)
     title = title or 'Research card: ' + ' '.join(words.split()[:8])
-    path = subprocess.run([sys.executable, os.path.join(ROOT, 'log', 'new.py'), title], capture_output=True, text=True,
-                          cwd=ROOT).stdout.strip().splitlines()[-1]
+    command = [sys.executable, os.path.join(ROOT, 'log', 'new.py'), title]
+    if history:
+        command.extend(['--history', os.path.abspath(history)])
+    result = subprocess.run(command, capture_output=True, text=True, cwd=ROOT)
+    if result.returncode:
+        sys.exit(result.stderr.strip())
+    path = result.stdout.strip().splitlines()[-1]
     rows = '\n'.join(f'| {i} | {guess(c)} | {c} |' for i, c in enumerate(split(words), 1))
     body = f"""Owner: `RESEARCH: {words}`{(' Signed ' + by + '.') if by else ''}
 
