@@ -1180,8 +1180,8 @@
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
         "pandora/growth.py": "b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600",
-        "pandora/test_growth.py": "47ea408940ed0bf2883b42ab1d71b3d24a54361410f9e3d804183edcf9e57a3c",
-        "pandora/growth_cases.json": "754e535a21f447be1bc9c4abe234c1edfb3f7a252d98f611177b3804532a3703",
+        "pandora/test_growth.py": "3a41366afe1ab342ea117ccd84b9f4fbadb209e3b70aa96c64360e15b5af6e82",
+        "pandora/growth_cases.json": "83a5012b2ef09f4ddf84d988833db774bd8e887135d968cc1f6022e726754c3e",
         "pandora/GROWTH.md": "57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f"
       },
       "insight": {
@@ -1191,6 +1191,99 @@
           "Local catalog",
           "Practice memory",
           "Needs"
+        ],
+        "reader": "unmapped"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "bug-consequence",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "A question turns a walking bug",
+        "question": "Can one bit of feedback teach a question that changes where a bug walks?",
+        "mechanism": "Seebug tries a memory and hears only whether it worked. The next time a question arrives, a wave visits the stored contacts. A recalled side feeds the steering cord that already drives eight legs.",
+        "prediction": "Teach two bugs opposite meanings for the same cue. They should approach different food sources in the same scene.",
+        "control": "Shuffle the feedback, disconnect recall or cross the steering connection. Compare the next eye signal as well as the turn.",
+        "procedure": "Practice with several touches per question. Freeze learning. Put two equal food sources in sight and ask about an earlier touch. Resume a walk from a checkpoint.",
+        "limits": "Three founders, six simulated layouts and two questions. The earlier reader had supervised training. We supplied the senses, search order, cue timing and connection to steering. The temporary weight limit was tested on one pupil.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "seam-meaning-query",
+          "seam-select",
+          "seam-reread"
+        ],
+        "sources": [
+          "log/2026-12-18/1511-bug-consequence.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "volumes/recalling_bug.mjs",
+          "walk/web/seebug.js",
+          "pandora/bug_consequence.py",
+          "pandora/bug_consequence.mjs",
+          "pandora/bug_arena.mjs",
+          "pandora/bug_continuation.py",
+          "ouroboros/bug-consequence/README.md",
+          "ouroboros/bug-consequence/school.json",
+          "ouroboros/bug-consequence/live/traces.json",
+          "ouroboros/bug-consequence/temporary.json"
+        ],
+        "source_revision": "88757fb6205e82b7ce0b935f6bcc22bb644ae1ab",
+        "claims": [
+          [
+            "One-bit feedback taught the new cues.",
+            "567 of 576 correct replies. Shuffled feedback gave 118 of 288.",
+            "Frozen recall"
+          ],
+          [
+            "Recall changed which food the bug approached.",
+            "24 of 24 requested sources. All 24 crossed connections reached the opposite source.",
+            "Six paired simulated layouts"
+          ],
+          [
+            "A brief limit helped one struggling pupil.",
+            "96 of 96 at length 33 against 86 of 96 with ordinary continuation.",
+            "One exploratory follow-up"
+          ]
+        ],
+        "observe": "The cord changes the legs, the legs move the head and the next eye signal changes.",
+        "try": "Run the two bug_play commands in the school instructions. Keep the scene fixed and switch K to M, then reverse the lessons."
+      },
+      "play": "argiope/bug-consequence.html",
+      "lab": "argiope/bug-consequence.html",
+      "sha256": {
+        "log/2026-12-18/1511-bug-consequence.md": "723cef504fd159d8efac6a36ac40e602f5e4117959f4292b7fe3991da8cfaaa7",
+        "mendel/return_seams.py": "053e73fa20cb769308fd5890d8527199337620bb9af6da716efeade914526205",
+        "volumes/selective.mjs": "34ac1591ed1afbc651bc65bc09c8a14e17edd6592aa67369b6799f6bc9fd2609",
+        "volumes/recalling_bug.mjs": "3d43eb171fae526ebcd7b7f38b9ffeb0486e20658ee8e5421edafca8d9b4fe45",
+        "walk/web/seebug.js": "da3f7a9f46a07039c442144a77a4c89924a4e8c53b4f02d87eef400124448b70",
+        "pandora/bug_consequence.py": "83f5dff8677b2eb733fb98d3b23c0119c3ce7e40f9824ac07b1391521b8326ec",
+        "pandora/bug_consequence.mjs": "de8624d35ffd2e603c2bac895d6f0b855b548a315def918970a460bfec21c6fd",
+        "pandora/bug_arena.mjs": "dcd6ef7d305c6ffb62b26b8a539ed44b3742f8aecd307fec74d6b65d550ab0f2",
+        "pandora/bug_continuation.py": "15427687a43dcc145c66050eff4eab467e41e3727c69146cf163032387d7ae7d",
+        "ouroboros/bug-consequence/README.md": "4074968891655d315b0999508008c4e36ae87a7b9b23a56ae9e789a18a48cc7e",
+        "ouroboros/bug-consequence/school.json": "448685da7e23a83efe5fb575ecb11bd70621ab9094cd2fadc3604383cb1f1f2e",
+        "ouroboros/bug-consequence/live/traces.json": "9628871b776ca498b0e1ba74b3bbe720a49846867fa6e44ee03a1ec06df9660c",
+        "ouroboros/bug-consequence/temporary.json": "5fb44799b40c4a489a72f39ac88164b38c1ee4d8f4ad8612c2c4c88cda88424e"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
         ],
         "reader": "unmapped"
       }
@@ -1636,7 +1729,7 @@
       "lab": "argiope/pandora-convergence.html",
       "sha256": {
         "log/2026-12-18/1247-pandora-convergence.md": "15b8c457ec90cb8cd64d671659a19456164bf93c64394730535fcc36de84081d",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "mendel/return_seams.py": "053e73fa20cb769308fd5890d8527199337620bb9af6da716efeade914526205",
         "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/convergence_trial.py": "0f30b4c7872a40ecc31a6046774d3f63aa7bb7042e4e75e0a27ee5e754917098",
         "pandora/convergence_length.py": "1ac99d342713078084764f5481c8dbcb17c3023e54a6f19c001460abac0f74f5",
@@ -1946,8 +2039,8 @@
       "lab": "argiope/seam-meaning-query.html",
       "sha256": {
         "log/2026-12-18/1449-seam-meaning-query.md": "b0d11a795dfce92ef5aa5f3cb01ecda319d96cc5ef622e52a35802933dd5ef6b",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
-        "volumes/selective.mjs": "dae02ac44cfe661aa31d0045f3e24aa488299132c0a5f62e28efb607c30c8ee6",
+        "mendel/return_seams.py": "053e73fa20cb769308fd5890d8527199337620bb9af6da716efeade914526205",
+        "volumes/selective.mjs": "34ac1591ed1afbc651bc65bc09c8a14e17edd6592aa67369b6799f6bc9fd2609",
         "pandora/meaning.py": "daad3f3bb02207f0f130f088c3d8a5a5a6913aa3605b660296fc38a958e39021",
         "pandora/meaning_rank.py": "54ab44757f211b3deafccf2c4ec748c5c4b28c98a5154e94d1c8f86e7a80d311",
         "pandora/selective.mjs": "17253d9bae831a07bec7bb6fe732b97af75730882558c842fb6982dc0d14cbe6",
@@ -2033,7 +2126,7 @@
       "lab": "argiope/seam-meaning.html",
       "sha256": {
         "log/2026-12-18/1354-seam-meaning.md": "fa21d3adcc0daea235616fc251cb7806fa025a4c8278c0dd0fe03038708e9d06",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "mendel/return_seams.py": "053e73fa20cb769308fd5890d8527199337620bb9af6da716efeade914526205",
         "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/contact_lab.py": "2a9ab6a5020419deda4cde393e9e22b094d38fa0be2e38d0c12a5909a43c6bd6",
         "pandora/contact_lab.mjs": "4e1b279c45b50607fdeb673e98df9e3c6cf489aa8bab9e0a1077f92644b2292d",
@@ -2116,7 +2209,7 @@
       "lab": "argiope/seam-reread.html",
       "sha256": {
         "log/2026-12-18/1421-seam-reread.md": "657456ecf2acdc0f0461d6974820cd88aa0d193929adbfa0c08f87c4dacd64cf",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "mendel/return_seams.py": "053e73fa20cb769308fd5890d8527199337620bb9af6da716efeade914526205",
         "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/reread.py": "f017e82ff4245445f04cb4634bba462d1c999eb2dbbad3811ee193b320b24f12",
         "pandora/reread.mjs": "a4723a3fca9a8f838f3db2b254cf3f2dc86000e8ec4f330122143d66fc29f20a",
@@ -2199,7 +2292,7 @@
       "lab": "argiope/seam-school.html",
       "sha256": {
         "log/2026-12-18/1220-seam-school.md": "f2fe85513273e1fd035912713ebcbc809fcbb847eac7a91bed39819bd1014c3d",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "mendel/return_seams.py": "053e73fa20cb769308fd5890d8527199337620bb9af6da716efeade914526205",
         "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/seam_school.py": "c6050b94fae05c7cf817fef38c4f66e8ee55c398c4976633095e8f5835f800d8",
         "pandora/seam_joint.py": "4d80e5a25ac8939e68f2c9e5e729a65742191ed10ca10d6834e846b945090951",
@@ -2285,8 +2378,8 @@
       "lab": "argiope/seam-select.html",
       "sha256": {
         "log/2026-12-18/1435-seam-select.md": "21de66489bb63c6c29423485896dc00da737f590e174921dc1d89c1383cb2c7d",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
-        "volumes/selective.mjs": "dae02ac44cfe661aa31d0045f3e24aa488299132c0a5f62e28efb607c30c8ee6",
+        "mendel/return_seams.py": "053e73fa20cb769308fd5890d8527199337620bb9af6da716efeade914526205",
+        "volumes/selective.mjs": "34ac1591ed1afbc651bc65bc09c8a14e17edd6592aa67369b6799f6bc9fd2609",
         "pandora/selective.py": "0eed3330a91e1cd46d4d19b2ce214888feccfc2df4b3a9b3bb03ab5bdec10a77",
         "pandora/selective.mjs": "17253d9bae831a07bec7bb6fe732b97af75730882558c842fb6982dc0d14cbe6",
         "pandora/select_distance.py": "b883aefadd6b0bf79af3ed22b1cde3d11bcb206a18d0053492c7e91e82a0bf86",
@@ -4268,7 +4361,7 @@
           "level": "parts",
           "rank": "card",
           "title": "Can a creature learn to notice?",
-          "blurb": "Grow a tiny observer. Ask which touch changed something without saying when it happened.",
+          "blurb": "Grow a tiny observer. Teach a question through feedback and see which way Seebug turns.",
           "card": "style/cards/ouroboros.svg"
         }
       ],
@@ -4285,9 +4378,9 @@
         "ouroboros/view.js": "48ac1d78345762a073ccfae8c244334ff5375e74a9543195873439cd4e90c855",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "699f7971e989b164219d9b7b8169c13fac206fc1a51791b1c7ae897265e43945",
-      "instrument_sha256": "dec31a950736c4e34c7dc1542ad9fa6d2568155160c0b11601f432ceef6340b5",
-      "output_sha256": "d93395b2f61cac409ef16e59485758be6baefab0dbc54e226c7a968b7083dbf4"
+      "genome_sha256": "efc0601d8317ec06da43cfba6103516614bf16d012334c62341c65ad91ccea33",
+      "instrument_sha256": "8925da6b54d6f3093ef6b57188dce59416ae62e4767478849f334abe9356e7fe",
+      "output_sha256": "1aaad7187d5d7bbf48c5a14c7e10ef846468bbefdd4c5f005ad2d59122b8c068"
     },
     {
       "id": "site-ouroboros-metabolism",
@@ -6393,8 +6486,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "3ac73344eb8ea534434138265110c6a50cacf3156e9bbeb380fc989397bf7c4d",
-      "output_sha256": "6b4da6f0732a85fb0fd5b147132b3b2417df8c04f82871f25b78ad58512ff79d"
+      "instrument_sha256": "f76cacc6224549061ce9adfeda2997e3d2e301981d2790c82738cd9a6838baef",
+      "output_sha256": "44e868f037da44cccfc7bc342a9dcbe573c4fddd04a73870109373d692b4cac0"
     },
     {
       "id": "site-choosing",
@@ -8097,7 +8190,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "f8df51622bfd56c423d3a8e566ee90535439a71cabdeb5e336680ad2af2106ad"
+      "output_sha256": "947b13389fe6d1f2a586f0ae4bf0f462e75cab56362ade1776bdeccc7f8dddb9"
     },
     {
       "id": "site-material-local-arms",

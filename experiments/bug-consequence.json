@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "bug-consequence",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "A question turns a walking bug",
+  "question": "Can one bit of feedback teach a question that changes where a bug walks?",
+  "mechanism": "Seebug tries a memory and hears only whether it worked. The next time a question arrives, a wave visits the stored contacts. A recalled side feeds the steering cord that already drives eight legs.",
+  "prediction": "Teach two bugs opposite meanings for the same cue. They should approach different food sources in the same scene.",
+  "control": "Shuffle the feedback, disconnect recall or cross the steering connection. Compare the next eye signal as well as the turn.",
+  "procedure": "Practice with several touches per question. Freeze learning. Put two equal food sources in sight and ask about an earlier touch. Resume a walk from a checkpoint.",
+  "limits": "Three founders, six simulated layouts and two questions. The earlier reader had supervised training. We supplied the senses, search order, cue timing and connection to steering. The temporary weight limit was tested on one pupil.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora",
+    "Seebug"
+  ],
+  "related": [
+    "seam-meaning-query",
+    "seam-select",
+    "seam-reread"
+  ],
+  "sources": [
+    "log/2026-12-18/1511-bug-consequence.md",
+    "mendel/return_seams.py",
+    "volumes/selective.mjs",
+    "volumes/recalling_bug.mjs",
+    "walk/web/seebug.js",
+    "pandora/bug_consequence.py",
+    "pandora/bug_consequence.mjs",
+    "pandora/bug_arena.mjs",
+    "pandora/bug_continuation.py",
+    "ouroboros/bug-consequence/README.md",
+    "ouroboros/bug-consequence/school.json",
+    "ouroboros/bug-consequence/live/traces.json",
+    "ouroboros/bug-consequence/temporary.json"
+  ],
+  "source_revision": "88757fb6205e82b7ce0b935f6bcc22bb644ae1ab",
+  "claims": [
+    [
+      "One-bit feedback taught the new cues.",
+      "567 of 576 correct replies. Shuffled feedback gave 118 of 288.",
+      "Frozen recall"
+    ],
+    [
+      "Recall changed which food the bug approached.",
+      "24 of 24 requested sources. All 24 crossed connections reached the opposite source.",
+      "Six paired simulated layouts"
+    ],
+    [
+      "A brief limit helped one struggling pupil.",
+      "96 of 96 at length 33 against 86 of 96 with ordinary continuation.",
+      "One exploratory follow-up"
+    ]
+  ],
+  "observe": "The cord changes the legs, the legs move the head and the next eye signal changes.",
+  "try": "Run the two bug_play commands in the school instructions. Keep the scene fixed and switch K to M, then reverse the lessons."
+}
