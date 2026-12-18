@@ -1060,6 +1060,67 @@
     {
       "genome": {
         "version": 1,
+        "id": "pandora-animal-school",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Escher draws a dog from memory",
+        "question": "Can Escher draw again after Pandora puts away the picture?",
+        "mechanism": "The local hive picks an animal from a catalog. Pandora samples the installed font and trains two sets of small Escher volumes. The winner chooses pigments on a blank grid using position alone.",
+        "prediction": "The learned contacts should remember more of the picture than pupils taught the same colours in the wrong places.",
+        "control": "Shuffle the lessons, shift the learned tiles or use the nearest practice colour. Keep separate blocks for selection and the final exam.",
+        "procedure": "From the repository run python -B -m pandora animal-school dog.png --replay escher/dog/pupil.json.",
+        "limits": "One Segoe UI Emoji dog supplied the pose and anatomy. A nearest sample won two of three comparisons. The hive missed all four young animal names.",
+        "parts": [
+          "Pandora",
+          "Escher",
+          "Mendel"
+        ],
+        "related": [
+          "pandora-curiosity"
+        ],
+        "sources": [
+          "log/2026-12-18/1038-dog.md",
+          "pandora/animal_school.py",
+          "pandora/animal_hive.py",
+          "escher/dog/scores.json",
+          "escher/dog/README.md"
+        ],
+        "source_revision": "2d7c3c1d824a319985e1984f0e8bdfeb8c48f248",
+        "claims": [
+          [
+            "Drawing after restart",
+            "Same actions in three runs",
+            "No picture or model at recall"
+          ],
+          [
+            "Hidden colour error",
+            "11.13 versus 19.85 shuffled",
+            "First seed, lower is better"
+          ],
+          [
+            "Other requests",
+            "Four abstentions",
+            "One avoided a wrong species"
+          ]
+        ],
+        "observe": "The same pose returns after restart. Shift the tile addresses and the colours land in different places.",
+        "try": "With the local dish installed, run python -B -m pandora animal-school cat-run --request \"Draw a cat.\" and inspect selected.png."
+      },
+      "play": "argiope/pandora-animal-school.html",
+      "lab": "argiope/pandora-animal-school.html",
+      "sha256": {
+        "log/2026-12-18/1038-dog.md": "c58ee917f2416b7ab3c1bffd30dbc313496f48526de352e2e68cd7d1ce8611f6",
+        "pandora/animal_school.py": "47757c461b8a6218ee6552d92a411441c006419d9ba24f0e6d8a432edaf0095a",
+        "pandora/animal_hive.py": "81d9217deb988e759f47e47a1993b32f70e677e5e2efea714d12812811fcdb6a",
+        "escher/dog/scores.json": "81280e2b9d8158fbf3023765764cda3facf7d8b198501ed2b8faf546cba931e0",
+        "escher/dog/README.md": "c28db9aa6edbf813e8ddc399e0b8f8afbf756551b1931a21b41b4f45ca04d32c"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
         "id": "pandora-cognition",
         "phase": "ship",
         "instrument": "record",
@@ -5219,8 +5280,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "4168cdede30673e357e0fa5630dcab088429b8f09485b8e8d67bcbbf80a1d3ad",
-      "output_sha256": "6c708e4989625ea86128246978a22cec136b95c4e3977a5429bcdb4626117efc"
+      "instrument_sha256": "d700e684f2f907e48931ac051d6a72561b5d3d61b5ea6287f6be3c71382ba268",
+      "output_sha256": "2d0dd14f3fd40a4b887ef817877135888a3e8832125fa74896ff311689fb1e59"
     },
     {
       "id": "site-choosing",

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "pandora-animal-school",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Escher draws a dog from memory",
+  "question": "Can Escher draw again after Pandora puts away the picture?",
+  "mechanism": "The local hive picks an animal from a catalog. Pandora samples the installed font and trains two sets of small Escher volumes. The winner chooses pigments on a blank grid using position alone.",
+  "prediction": "The learned contacts should remember more of the picture than pupils taught the same colours in the wrong places.",
+  "control": "Shuffle the lessons, shift the learned tiles or use the nearest practice colour. Keep separate blocks for selection and the final exam.",
+  "procedure": "From the repository run python -B -m pandora animal-school dog.png --replay escher/dog/pupil.json.",
+  "limits": "One Segoe UI Emoji dog supplied the pose and anatomy. A nearest sample won two of three comparisons. The hive missed all four young animal names.",
+  "parts": [
+    "Pandora",
+    "Escher",
+    "Mendel"
+  ],
+  "related": [
+    "pandora-curiosity"
+  ],
+  "sources": [
+    "log/2026-12-18/1038-dog.md",
+    "pandora/animal_school.py",
+    "pandora/animal_hive.py",
+    "escher/dog/scores.json",
+    "escher/dog/README.md"
+  ],
+  "source_revision": "2d7c3c1d824a319985e1984f0e8bdfeb8c48f248",
+  "claims": [
+    [
+      "Drawing after restart",
+      "Same actions in three runs",
+      "No picture or model at recall"
+    ],
+    [
+      "Hidden colour error",
+      "11.13 versus 19.85 shuffled",
+      "First seed, lower is better"
+    ],
+    [
+      "Other requests",
+      "Four abstentions",
+      "One avoided a wrong species"
+    ]
+  ],
+  "observe": "The same pose returns after restart. Shift the tile addresses and the colours land in different places.",
+  "try": "With the local dish installed, run python -B -m pandora animal-school cat-run --request \"Draw a cat.\" and inspect selected.png."
+}
