@@ -744,3 +744,6 @@ process. Persistent high errors with little progress open a local need.
 The browser uses the reviewed plan and its own working memory. It never
 writes physical commands or changes the CLI evidence.
 
+## Recursive Hive research
+
+[Architecture and extension guide](RECURSIVE_HIVE.md) and [local transfer lab](../docs/recursive-hive/index.html). This experiment runs independently of the current planning and creature routes.
