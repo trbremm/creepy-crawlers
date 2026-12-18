@@ -112,7 +112,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L227** A judge with noise σ keeps τ/√(τ²+σ²) of its contenders' spread τ, so good search makes choice a coin, in memory too (own-life judge split in time lost 1.91 vs 1.01 mm/s²). **Do:** report found vs chosen; re-judge finalists on more evidence; split judge and exam in time. ([hive 3.0](log/2026-12-16/2206-hive-3-0-menu-test-results-and-a-correction.md)) · fires on: `frankenbolt-horizon/*` `pandora/*design*` `choosing/*`
 - **L228** A lamp-blind rhythm memory hands its evidence to any new emitter: a second lamp continuing the beat took over 108/108, a blank memory at the switch cost 371 ms, the wrong order got 0/108. **Do:** reset the memory at the switch and try a rejected rhythm before crediting the new source. ([log](log/2026-12-16/2224-two-lamp-rhythm-fly-handoff-verified-on-fresh.md)) · fires on: `fly/rhythm_handoff/*` `docs/fly/rhythm-*.js`
 - **L233** [4 slices](chorus-arrow/README.md) 26 vs 17. **Do:** [pulses](log/2026-12-17/0824-pulse-axis.md) halve fast, check leak at 32. Leads: [swap](log/2026-12-17/0849-outer-seams.md) helps fast, hurts pulse 6/6. [Return](log/2026-12-17/0910-seam-return.md) try .5 too. [Tempo](log/2026-12-17/1108-seam-rhythm.md) refit. [Irregular](log/2026-12-17/1152-chorus-echo.md) vary spacing. · fires on: `volumes/chorus*` `mendel/chorus.py` `pandora/chorus*` `~criticalit|lyapunov|harmonic|level|horizon|timescale`
-- **L237** Zeta misses one-way transfer. **Do:** test [re-entry][cr1], [delay][cr2], [pairs][cr3], [composition][cr4], [growth][bud233]. [Fork][ouFork], [mask][ouFar], count [extras][ouEx] and [switch cost][ouCost]. [Lock wiring, refit weights](log/2026-12-18/1402-ouro-local.md). · fires on: `ouroboros/*` `volumes/ouro_*.mjs` `volumes/chorus_*.py` `volumes/branch_field.py` `volumes/*buds.py` `pandora/valve_*.py` `pandora/*repair*.py` `pandora/resonance_school.py` `~zeta|valve|slow.tissue|patience`
+- **L237** Zeta misses one-way transfer. **Do:** test [re-entry][cr1], [delay][cr2], [pairs][cr3], [composition][cr4], [growth][bud233]. Check [bud hops][bud329]. [Fork][ouFork], [mask][ouFar], count [extras][ouEx] and [switch cost][ouCost]. [Lock wiring, refit weights](log/2026-12-18/1402-ouro-local.md). · fires on: `ouroboros/*` `volumes/ouro_*.mjs` `volumes/chorus_*.py` `volumes/branch_field.py` `volumes/*buds.py` `pandora/valve_*.py` `pandora/*repair*.py` `pandora/resonance_school.py` `~zeta|valve|slow.tissue|patience`
 
 ## Compiler, CI and tooling
 
@@ -236,6 +236,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [bud229]: log/2026-12-17/2027-pressure-offspring.md
 [pref230]: log/2026-12-17/2042-inherited-skill.md
 [bud225]: log/2026-12-17/2012-council-harmonics.md
+[bud329]: log/2026-12-18/1713-inside-out.md
 [bud233]: log/2026-12-17/2110-reversible-buds.md
 [cr1]: chorus-slow/README.md
 [cr2]: log/2026-12-17/1413-mozart-receiver.md
