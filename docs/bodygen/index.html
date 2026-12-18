@@ -27,6 +27,11 @@
         <div class="cc-row"><label>Body</label>
           <span class="cc-seg" id="who"><button class="cc-btn on" type="button" data-v="fish">fish, alive</button><button class="cc-btn" type="button" data-v="pillbug">pillbug, plan only</button></span></div>
         <div class="cc-row"><label for="drawing">Drawing</label><select id="drawing"><option value="wood">Pyrography</option><option value="pen">Leonardo · pen study</option><option value="facets">Faceted</option></select></div>
+        <div id="lighting" hidden>
+          <div class="cc-row"><label><input id="lit" type="checkbox" checked> Escher’s lamp</label></div>
+          <div class="cc-row bg-row"><label for="lamp">Angle</label><input id="lamp" type="range" min="0" max="360" step="5" value="225"><output id="angle" for="lamp"></output></div>
+          <p>Turn the lamp around the body. Try 90° for light from below and 270° for light from above. Switch it off for the original colours.</p>
+        </div>
         <div id="fishctl">
         <div class="cc-row bg-row"><label for="pieces">Pieces</label><input id="pieces" type="range" min="6" max="24" step="1" value="12"><output id="o_pieces"></output></div>
         <div class="cc-row bg-row"><label for="plen">Piece length</label><input id="plen" type="range" min="0.15" max="0.4" step="0.01" value="0.25"><output id="o_plen"></output></div>
@@ -64,6 +69,8 @@
 <script src="davinci.js"></script>
 <script src="leonardo.js"></script>
 <script src="facets.js"></script>
+<script src="sun.js"></script>
+<script src="light.js"></script>
 <script src="brain.js"></script>
 <script>
 (function () {
@@ -103,10 +110,22 @@ function tick() {
 const K = 30; let cam = [0, 0];
 const sc = p => [W / 2 + 60 + K * (p[0] - cam[0]), H / 2 - K * (p[1] - cam[1])];
 const drawing = document.getElementById('drawing');
+const lamp = document.getElementById('lamp'), lit = document.getElementById('lit');
+let pupil, shade;
+function relight() {
+  const active = drawing.value === 'facets';
+  document.getElementById('lighting').hidden = !active;
+  document.getElementById('angle').value = lamp.value + '°';
+  lamp.disabled = !lit.checked;
+  shade = active && lit.checked ? DaVinci.lightField(pupil ||= DaVinci.makeSun(), +lamp.value) : null;
+}
+drawing.addEventListener('change', relight);
+lamp.oninput = lit.onchange = relight;
+relight();
 function drawFish() {
   if (drawing.value !== 'wood') {
     const render = drawing.value === 'pen' ? DaVinci.study : DaVinci.portrait;
-    return render(P, plan, { bends: body.bends[0].map((v, i) => v * plan.joints[i].axis) });
+    return render(P, plan, { bends: body.bends[0].map((v, i) => v * plan.joints[i].axis) }, shade);
   }
   if (ticks < 2) cam = [body.x, body.y];
   cam = [cam[0] + 0.08 * (body.x - cam[0]), cam[1] + 0.08 * (body.y - cam[1])];
@@ -128,7 +147,7 @@ function drawPill() {
   if (!pill) pill = DaVinci.build(G.pillbug);
   const t = performance.now() / 1000, legs = pill.limbs.map((L, i) => 0.45 * Math.sin(2 * Math.PI * t / 1.6 - Math.floor(i / 2) * 0.9 + (i % 2) * Math.PI));
   if (drawing.value === 'pen') return DaVinci.study(P, pill, { legs });
-  if (drawing.value === 'facets') return DaVinci.portrait(P, pill, { legs });
+  if (drawing.value === 'facets') return DaVinci.portrait(P, pill, { legs }, shade);
   BodyDraw.drawPlan(P, pill, { x: W * 0.3, y: H / 2, th: 0, legs }, { scale: 36, ports: true, seed: 21 });
   P.label('pillbug, grown from its card: 7 segments, 14 legs, 4 whiskers, 2 feeler tips', W / 2, 34, { size: 17, align: 'center' });
   P.label('hips equal the hand-made walker exactly; legs swing here for show, no brain runs', W / 2, H - 26, { size: 14, align: 'center' });
@@ -163,7 +182,10 @@ if (R) { const s = R.summary, f = a => s[a].mean.toFixed(1), n = R.bodies.length
   document.getElementById('found').innerHTML = `<table class="cc-claims"><tr><th>Steering strength set by</th><th>Food per day</th><th>Bodies at least as good as typed</th></tr>` +
     [['typed', 'typed on the card (0.12)'], ['rule', 'rule: 0.12 × 12 ÷ pieces'], ['rate', 'birth trial, same turn per second'], ['curve', 'birth trial, same bend per metre'], ['shuffled', 'another body\'s trial (control)'], ['tuned', 'best of 8 strengths by food (tuned)'], ['mirror_typed', 'mirrored joints, typed'], ['mirror_curve', 'mirrored joints, birth trial']]
       .map(([a, t]) => `<tr><td>${t}</td><td>${f(a)}</td><td>${s[a].bodies_at_least_typed} of ${n}</td></tr>`).join('') + `</table><p>Food eaten in a 60-second day, mean over ${n} grown bodies (6 to 24 pieces), 3 brain mixes and 8 fresh ponds each. The strength typed for one body lost only about 6% against the best we found, so the size of the number is forgiving. The sign is not: a body built mirrored ate 0.3 a day until it tried itself. The rule that seemed obvious (more joints, less bend each) made long fish worse; long bodies needed more steering, not less. Five of our eight predictions held. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/2259-procedural-bodies-the-sign-is-the-port-s.md">Read the entry</a>.</p>`; }
-window.BODYGEN_TEST = { S, regrow, tick, get state() { return { eaten, ticks, gain, effect, REF }; } };
+window.BODYGEN_TEST = { S, regrow, tick,
+  paint() { if (S.who === 'fish') drawFish(); else drawPill(); },
+  get pose() { return [body.x, body.y, body.th, ...body.bends[0]]; },
+  get state() { return { eaten, ticks, gain, effect, REF }; } };
 frame();
 })();
 </script>

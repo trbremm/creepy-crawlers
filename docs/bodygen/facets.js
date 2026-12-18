@@ -22,16 +22,36 @@
     });
   }
 
-  function facets(P) {
+  function facets(P, shade, neck) {
     const g = P.ctx;
     const face = (colour, ...points) => polygon(g, colour, points);
+    // The local outward side follows each bent joint pair.
+    function sideAngle(a,b,c,d) {
+      return Math.atan2(a[1]-b[1]+c[1]-d[1],a[0]-b[0]+c[0]-d[0]);
+    }
     function tube(points, radii) {
       const edges = sections(points, radii);
+      // Bridge the oblique first cross section to the head centre, under the skull.
+      if (shade && neck) {
+        const [a,b]=edges[0], n=Math.atan2(a[1]-b[1],a[0]-b[0]);
+        face(shade(n),a,neck,points[0]);
+        face(shade(n+Math.PI),points[0],neck,b);
+      }
       // A solid underlay keeps the background out of antialiased triangle joins.
       polygon(g, dark, edges.map(e => e[0]).concat(edges.map(e => e[1]).reverse()));
       for (let i=1; i<edges.length; i++) {
         const [a,b] = edges[i-1], [c,d] = edges[i];
         const p = mix(a,b,0.42), q = mix(c,d,0.37);
+        if (shade) {
+          const n=sideAngle(a,b,c,d);
+          face(shade(n,1),a,c,q,p);
+          face(shade(n-.38),a,c,p);
+          face(shade(n+Math.PI),p,q,d,b);
+          face(shade(n+Math.PI+.38,1),b,p,d);
+          face(shade(n+Math.PI,-1),b,mix(b,p,.24),d);
+          face(shade(n,-1),a,mix(a,c,.88),mix(a,p,.28));
+          continue;
+        }
         face(i%2 ? blue : light, a,c,q,p);
         face(light, a,c,p);
         face(i%3 ? mid : low, p,q,d,b);
@@ -45,6 +65,12 @@
       const edges = sections(points, radii);
       for (let i=1; i<points.length; i++) {
         const [a,b] = edges[i-1], [c,d] = edges[i];
+        if (shade) {
+          const n=sideAngle(a,b,c,d);
+          face(shade(n+Math.PI,1),a,b,d,c);
+          face(shade(n),a,mix(a,b,.65),c);
+          continue;
+        }
         face(dark,a,b,d,c);
         face(i===1 ? blue : mid,a,mix(a,b,0.55),c);
       }
@@ -58,6 +84,18 @@
         e=[0.91,0.42], f=[0.38,0.92], h=[-0.57,1], j=[-1,0.49],
         p=[-0.53,-0.26], q=[0.36,0.1];
       face(dark,a,b,c,d,e,f,h,j);
+      if (shade) {
+        // Use the rotated ellipse gradient so a stretched plate catches light correctly.
+        const rim=[a,b,c,d,e,f,h,j], centre=[-.12,.06];
+        rim.forEach((v,i)=>{
+          const w=rim[(i+1)%rim.length];
+          const n=rot+Math.atan2((v[1]+w[1])/ry,(v[0]+w[0])/rx);
+          face(shade(n),v,w,centre);
+          face(shade(n+.25,-1),v,w,mix(v,centre,.38));
+        });
+        g.restore();
+        return;
+      }
       face(light,a,b,c,p);
       face(glint,a,b,mix(b,c,0.62),p);
       face(blue,p,c,d,q);
@@ -78,6 +116,13 @@
       if (!o.close) return line(points,o);
       const [a,b,c] = points;
       const notch = mix(a,mix(b,c,0.5),0.73);
+      if (shade) {
+        const n=Math.atan2(b[1]-c[1],b[0]-c[0]);
+        face(shade(n,1,true),a,b,notch,c);
+        face(shade(n,0,true),a,b,notch);
+        face(shade(n+Math.PI,0,true),a,c,notch);
+        return;
+      }
       face(red,a,b,notch,c);
       face(orange,a,b,mix(b,notch,0.63));
       face(orange,a,c,mix(c,notch,0.42));
@@ -109,8 +154,8 @@
   }
 
   // A close-up of the current pose. Only the display camera changes.
-  function portrait(P,plan,pose) {
-    const g=P.ctx, kit=facets(P), fish=plan.locomotion==='undulate';
+  function portrait(P,plan,pose,shade) {
+    const g=P.ctx, fish=plan.locomotion==='undulate';
     g.save();
     backdrop(g,fish);
     let x=450,y=325,scale=112;
@@ -125,6 +170,7 @@
       x-=scale*(left+right)/2;
       y+=scale*(top+bottom)/2;
     }
+    const kit=facets(P,shade,fish ? [x,y] : null);
     root.BodyDraw.drawPlan(kit,plan,{...pose,x,y,th:0},{scale,eyes:true});
     if (!fish) {
       const nose = x + plan.nose[0] * scale;
