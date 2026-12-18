@@ -17,6 +17,7 @@ class Field:
     def __init__(self, tissue):
         self.links = tissue
         self.n = len(tissue)
+        self.lock = None
         self.live = np.ones((self.n, self.n), bool)
 
     def focus(self, allowed=None):
@@ -36,9 +37,10 @@ class Field:
 
     def tick(self, sender=None, pulse=None):
         # Shared wiring: bisect the strongest active row. No timing side channel.
-        x = self.focus()
+        x = self.focus() if self.lock is None else self.lock
         if x is None:
             return False
+        self.lock = x
         group = self.live[x]
         upper = group.cumsum() > group.sum() // 2
         if sender is not None:
@@ -46,6 +48,7 @@ class Field:
         group &= upper == pulse
         if group.sum() == 1:
             self.observe(x, group.argmax())
+            self.lock = None
         return pulse
 
     def emit(self, width=12):

@@ -47,11 +47,17 @@ def run(seed):
     def encode(fields):
         return np.array([f.emit() if f.focus() is None and (f.live.sum(1)==1).all()
                          else np.zeros(12, bool) for f in fields])
-    def decode(bits):
-        return [Field(links).receive(b) for b in bits]
+    middle, final = develop(train[96:]), develop(train[:-96])
+    def decode(bits, tissue=middle):
+        return [Field(tissue).receive(b) for b in bits]
     packet = encode(source)
     out["mystery_bits"] = packet[0].astype(int).tolist()
     out["distinct"] = len(np.unique(packet, axis=0))
+    out["regrown_contacts"] = [int(a.sum()) for a in (middle, final)]
+    out["independent_halves"] = score(decode(packet, develop(train[648:])), truth)
+    out["disjoint_school"] = score(decode(encode([
+        examine(develop_half, row.__getitem__)[0] for develop_half in [develop(train[:648])]
+        for row in truth]), develop(train[648:])), truth)
     out["short"] = score(decode(packet[:, :10]), truth)
     out["direct"] = score(decode(packet), truth)
     wire = Wire(chorus.grow(chorus.write(points=600, seed=seed, arms=["fixed"])))
@@ -65,9 +71,32 @@ def run(seed):
     relay = decode(first)
     out["first"] = score(relay, truth)
     second = wire.send(encode(relay), 2)
-    end = decode(second)
+    end = decode(second, final)
+    out["swap_second"] = score(decode(wire.send(encode(swap), 2), final),
+                               np.roll(truth, 1, axis=0))["exact"]
+    out["cut_second"] = score(decode(wire.send(encode(relay), 2, cut=True), final), truth)["exact"]
+    # Restart at tick six from receiver activity and attention alone.
+    def restore(bits, tissue):
+        f = Field(tissue).receive(bits[:6])
+        state = np.packbits(f.live).tobytes(), f.lock
+        del f
+        g = Field(tissue)
+        g.live[:] = np.unpackbits(np.frombuffer(state[0], dtype=np.uint8)).reshape(g.live.shape)
+        g.lock = state[1]
+        return g.receive(bits[6:])
+    out["restart"] = score([restore(b, final) for b in second], truth)["exact"]
+    out["first_suffix"] = None
+    for i in range(1,len(packet)):
+        j = np.flatnonzero((packet[:i,:6] == packet[i,:6]).all(1) & (truth[:i,5] != truth[i,5]))
+        if len(j):
+            b = np.r_[first[i,:6], first[j[0],6:]]
+            out["first_suffix"] = [int(truth[i,5]),int(truth[j[0],5]),int(restore(b,middle).read()[5])]
+            break
     out["second"] = score(end, truth)
     out["bit_errors"] = [int((first != packet).sum()), int((second != encode(relay)).sum())]
+    out["preserved"] = int(sum(np.array_equal(a.read(), row) and np.array_equal(b.read(), row)
+                               and np.array_equal(c.read(), row)
+                               for a,b,c,row in zip(source,relay,end,truth)))
     return out
 
 

@@ -24,3 +24,12 @@ errors, yet direct decoding gave zero exact. The strongest row changed
 after every half split. The first 12 ticks split 12 different rows without
 finishing even one. Keep the failed results. Next hold attention until
 the selected row resolves and then release it. Compare at the same width.
+
+Hold focus. All 1296 trials passed both hops with overlapping training.
+Direct random disjoint half schools gave only 1045/1296. School inspection
+shows missing contacts. A greedy training-only selection by new contacts
+covered all 11088 contacts separately three times on 71-73. Predict that
+three disjoint schools chosen this way restore all trials. Freeze new
+seeds 74-76, shuffled input and output labels, separate second wire and
+a matched random curriculum control. Keep the four reserved physical inputs
+unseen. A missing indistinguishable input class could require more probes.
