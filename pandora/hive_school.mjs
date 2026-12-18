@@ -15,6 +15,13 @@ export function plan(rows,review=false){
       places>=1&&places<=180&&stalls>=0&&stalls<=180);
     return {input:mask,observed:places<8||stalls>12};
   });
+  return investigateRooms(examples,review);
+}
+
+export function investigateRooms(examples,review=false){
+  assert(examples.length<=(review?8:6));
+  for(const {input,observed} of examples)
+    assert(Number.isInteger(input)&&input>=0&&input<8&&typeof observed==='boolean');
   const seen=new Map(examples.map(e=>[e.input,e.observed]));
   const paths=new Map();
   // Descend through observed weak prerequisites before asking about siblings.
@@ -31,7 +38,7 @@ export function plan(rows,review=false){
   for(const m of [1,2,4,3,5,6])if(!seen.has(m)&&!paths.has(m))paths.set(m,[7,m]);
   const answer=Hive.investigate({models,examples,probes:[...paths.keys()],predict});
   if(review)return {...answer,next:null,path:[],reason:'review'};
-  const n=rows.length;
+  const n=examples.length;
   const fixed=n===0?0:n===1||n===5?7:n===6?null:undefined;
   const next=fixed===undefined?(answer.ask??paths.keys().next().value??7):fixed;
   return {...answer,next,path:next===null?[]:paths.get(next)??[next],
@@ -55,5 +62,5 @@ export function rebuild(rows){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
 {
   const rows=JSON.parse(readFileSync(0,'utf8'));
-  console.log(JSON.stringify(process.argv[2]==='rebuild'?rebuild(rows):plan(rows,process.argv[2]==='review')));
+  console.log(JSON.stringify(process.argv[2]==='guest'?investigateRooms(rows):process.argv[2]==='rebuild'?rebuild(rows):plan(rows,process.argv[2]==='review')));
 }

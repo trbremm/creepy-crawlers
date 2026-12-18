@@ -1,0 +1,1314 @@
+[
+  {
+    "mirror": 0,
+    "hive": {
+      "links": [
+        -0.972319359375,
+        0.972319359375
+      ],
+      "lessons": [
+        {
+          "plan": {
+            "status": "ask",
+            "next": 0,
+            "path": [
+              0
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            -0.45,
+            0.45
+          ],
+          "rows": [
+            {
+              "mask": 0,
+              "real": true,
+              "turned": 4,
+              "pass": false,
+              "mm": 0
+            },
+            {
+              "mask": 0,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "resolved",
+            "next": 7,
+            "path": [
+              7
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            -0.6975,
+            0.6975
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 1,
+            "path": [
+              7,
+              1
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            -0.8336250000000001,
+            0.8336250000000001
+          ],
+          "rows": [
+            {
+              "mask": 1,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2.1
+            },
+            {
+              "mask": 1,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 7.9
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 2,
+            "path": [
+              7,
+              2
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            -0.90849375,
+            0.90849375
+          ],
+          "rows": [
+            {
+              "mask": 2,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 2,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 4,
+            "path": [
+              7,
+              4
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            -0.9496715625,
+            0.9496715625
+          ],
+          "rows": [
+            {
+              "mask": 4,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            },
+            {
+              "mask": 4,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 7,
+            "path": [
+              7
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            -0.972319359375,
+            0.972319359375
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8.1
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -1.9
+            }
+          ]
+        }
+      ]
+    },
+    "fixed": {
+      "links": [
+        -0.972319359375,
+        0.972319359375
+      ],
+      "lessons": [
+        {
+          "plan": {
+            "next": 0
+          },
+          "links": [
+            -0.45,
+            0.45
+          ],
+          "rows": [
+            {
+              "mask": 0,
+              "real": true,
+              "turned": 4,
+              "pass": false,
+              "mm": 0
+            },
+            {
+              "mask": 0,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 1
+          },
+          "links": [
+            -0.6975,
+            0.6975
+          ],
+          "rows": [
+            {
+              "mask": 1,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 1,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -1.9
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 2
+          },
+          "links": [
+            -0.8336250000000001,
+            0.8336250000000001
+          ],
+          "rows": [
+            {
+              "mask": 2,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            },
+            {
+              "mask": 2,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 3
+          },
+          "links": [
+            -0.90849375,
+            0.90849375
+          ],
+          "rows": [
+            {
+              "mask": 3,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 3,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 7
+          },
+          "links": [
+            -0.9496715625,
+            0.9496715625
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            },
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 7
+          },
+          "links": [
+            -0.972319359375,
+            0.972319359375
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8.1
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -1.9
+            }
+          ]
+        }
+      ]
+    },
+    "reversal": {
+      "links": [
+        0.9454049366154104,
+        -0.9454049366154104
+      ],
+      "lessons": [
+        {
+          "plan": {
+            "status": "ask",
+            "next": 0,
+            "path": [
+              0
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            -0.0847756476562499,
+            0.0847756476562499
+          ],
+          "rows": [
+            {
+              "mask": 0,
+              "real": true,
+              "turned": 7,
+              "pass": false,
+              "mm": 6
+            },
+            {
+              "mask": 0,
+              "real": false,
+              "turned": 2,
+              "pass": false,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "resolved",
+            "next": 7,
+            "path": [
+              7
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            0.4033733937890626,
+            -0.4033733937890626
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": 3,
+              "pass": false,
+              "mm": -1.9
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 4,
+              "pass": false,
+              "mm": 0.1
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "resolved",
+            "next": 6,
+            "path": [
+              7,
+              6
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            0.6718553665839844,
+            -0.6718553665839844
+          ],
+          "rows": [
+            {
+              "mask": 6,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            },
+            {
+              "mask": 6,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 5,
+            "path": [
+              7,
+              5
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            0.8195204516211914,
+            -0.8195204516211914
+          ],
+          "rows": [
+            {
+              "mask": 5,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 5,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 3,
+            "path": [
+              7,
+              3
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            0.9007362483916552,
+            -0.9007362483916552
+          ],
+          "rows": [
+            {
+              "mask": 3,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2.1
+            },
+            {
+              "mask": 3,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 7.9
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 7,
+            "path": [
+              7
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            0.9454049366154104,
+            -0.9454049366154104
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "hive": {
+        "stay": 48,
+        "switch": 48,
+        "by_strength": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          2,
+          3
+        ]
+      },
+      "fixed": {
+        "stay": 48,
+        "switch": 48,
+        "by_strength": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          2,
+          3
+        ]
+      },
+      "naive": {
+        "stay": 24,
+        "switch": 24,
+        "by_strength": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          3,
+          4,
+          5
+        ]
+      },
+      "blind": {
+        "stay": 24,
+        "switch": 24,
+        "by_strength": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          3,
+          4,
+          5
+        ]
+      },
+      "swap": {
+        "stay": 0,
+        "switch": 0,
+        "by_strength": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "retreat_ticks": [
+          7,
+          8,
+          9
+        ]
+      },
+      "relearn": {
+        "stay": 48,
+        "switch": 48,
+        "by_strength": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "mirror": 1,
+    "hive": {
+      "links": [
+        0.972319359375,
+        -0.972319359375
+      ],
+      "lessons": [
+        {
+          "plan": {
+            "status": "ask",
+            "next": 0,
+            "path": [
+              0
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            0.45,
+            -0.45
+          ],
+          "rows": [
+            {
+              "mask": 0,
+              "real": true,
+              "turned": 4,
+              "pass": false,
+              "mm": 0
+            },
+            {
+              "mask": 0,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "resolved",
+            "next": 7,
+            "path": [
+              7
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            0.6975,
+            -0.6975
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 1,
+            "path": [
+              7,
+              1
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            0.8336250000000001,
+            -0.8336250000000001
+          ],
+          "rows": [
+            {
+              "mask": 1,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2.1
+            },
+            {
+              "mask": 1,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 7.9
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 2,
+            "path": [
+              7,
+              2
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            0.90849375,
+            -0.90849375
+          ],
+          "rows": [
+            {
+              "mask": 2,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 2,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 4,
+            "path": [
+              7,
+              4
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            0.9496715625,
+            -0.9496715625
+          ],
+          "rows": [
+            {
+              "mask": 4,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            },
+            {
+              "mask": 4,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 7,
+            "path": [
+              7
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            0.972319359375,
+            -0.972319359375
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8.1
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -1.9
+            }
+          ]
+        }
+      ]
+    },
+    "fixed": {
+      "links": [
+        0.972319359375,
+        -0.972319359375
+      ],
+      "lessons": [
+        {
+          "plan": {
+            "next": 0
+          },
+          "links": [
+            0.45,
+            -0.45
+          ],
+          "rows": [
+            {
+              "mask": 0,
+              "real": true,
+              "turned": 4,
+              "pass": false,
+              "mm": 0
+            },
+            {
+              "mask": 0,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 1
+          },
+          "links": [
+            0.6975,
+            -0.6975
+          ],
+          "rows": [
+            {
+              "mask": 1,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 1,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -1.9
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 2
+          },
+          "links": [
+            0.8336250000000001,
+            -0.8336250000000001
+          ],
+          "rows": [
+            {
+              "mask": 2,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            },
+            {
+              "mask": 2,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 3
+          },
+          "links": [
+            0.90849375,
+            -0.90849375
+          ],
+          "rows": [
+            {
+              "mask": 3,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 3,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 7
+          },
+          "links": [
+            0.9496715625,
+            -0.9496715625
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            },
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "next": 7
+          },
+          "links": [
+            0.972319359375,
+            -0.972319359375
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8.1
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -1.9
+            }
+          ]
+        }
+      ]
+    },
+    "reversal": {
+      "links": [
+        -0.9454049366154104,
+        0.9454049366154104
+      ],
+      "lessons": [
+        {
+          "plan": {
+            "status": "ask",
+            "next": 0,
+            "path": [
+              0
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            0.0847756476562499,
+            -0.0847756476562499
+          ],
+          "rows": [
+            {
+              "mask": 0,
+              "real": true,
+              "turned": 7,
+              "pass": false,
+              "mm": 6
+            },
+            {
+              "mask": 0,
+              "real": false,
+              "turned": 2,
+              "pass": false,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "resolved",
+            "next": 7,
+            "path": [
+              7
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            -0.4033733937890626,
+            0.4033733937890626
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": 3,
+              "pass": false,
+              "mm": -1.9
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 4,
+              "pass": false,
+              "mm": 0.1
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "resolved",
+            "next": 6,
+            "path": [
+              7,
+              6
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            -0.6718553665839844,
+            0.6718553665839844
+          ],
+          "rows": [
+            {
+              "mask": 6,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            },
+            {
+              "mask": 6,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 5,
+            "path": [
+              7,
+              5
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            -0.8195204516211914,
+            0.8195204516211914
+          ],
+          "rows": [
+            {
+              "mask": 5,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 5,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 3,
+            "path": [
+              7,
+              3
+            ],
+            "reason": "coverage"
+          },
+          "links": [
+            -0.9007362483916552,
+            0.9007362483916552
+          ],
+          "rows": [
+            {
+              "mask": 3,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2.1
+            },
+            {
+              "mask": 3,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 7.9
+            }
+          ]
+        },
+        {
+          "plan": {
+            "status": "conflict",
+            "next": 7,
+            "path": [
+              7
+            ],
+            "reason": "schedule"
+          },
+          "links": [
+            -0.9454049366154104,
+            0.9454049366154104
+          ],
+          "rows": [
+            {
+              "mask": 7,
+              "real": false,
+              "turned": null,
+              "pass": true,
+              "mm": 8
+            },
+            {
+              "mask": 7,
+              "real": true,
+              "turned": 3,
+              "pass": true,
+              "mm": -2
+            }
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "hive": {
+        "stay": 48,
+        "switch": 48,
+        "by_strength": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          2,
+          3
+        ]
+      },
+      "fixed": {
+        "stay": 48,
+        "switch": 48,
+        "by_strength": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          2,
+          3
+        ]
+      },
+      "naive": {
+        "stay": 24,
+        "switch": 24,
+        "by_strength": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          3,
+          4,
+          5
+        ]
+      },
+      "blind": {
+        "stay": 24,
+        "switch": 24,
+        "by_strength": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          3,
+          4,
+          5
+        ]
+      },
+      "swap": {
+        "stay": 0,
+        "switch": 0,
+        "by_strength": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "retreat_ticks": [
+          7,
+          8,
+          9
+        ]
+      },
+      "relearn": {
+        "stay": 48,
+        "switch": 48,
+        "by_strength": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ]
+        ],
+        "retreat_ticks": [
+          2,
+          3
+        ]
+      }
+    }
+  }
+]

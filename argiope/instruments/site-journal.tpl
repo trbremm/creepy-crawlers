@@ -92,6 +92,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-quill">
+<h2>How soon does a bug change its mind?</h2>
+<p>In <a href="../critters/">Ink Critters</a>, watch the three strongest drives. Switch from Quill to Classic, then back. On three short starts Quill made fewer brief choices. A spider still caught two bugs with each brain. Turn off recent outcomes to see how much the fading traces alone can do.</p>
+</article>
+
 <article class="day" id="curved-time">
 <h2>18 December 2026 &middot; What arrived with the pulse?</h2>
 <p>Try <a href="../volume/arrow.html">one pulse in four slices</a>. In a separate test, the last slice still carried a clue about where a number started. A reader there could barely tell which side it would land on next. Bending the distances between cells did not improve the late forecast. <a href="../argiope/2026-12-18-1946-curved-time.html">See the timing test</a>.</p>

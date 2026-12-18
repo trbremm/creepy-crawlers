@@ -63,7 +63,7 @@ def inventory():
     # Route modules listed in pandora/routes.py need no line here: each joins the
     # experiment card of its kind unless a card above already owns it.
     from pathlib import Path
-    from .routes import FRANKENBOLT, LAB, files
+    from .routes import FRANKENBOLT, LAB, INK, files
     owned = {path for row in rows.values() for path in row["files"]}
     rows["cajal"]["files"].extend(["pandora/cajal_river.py", "pandora/cajal_swim.py"])
     rows["field_studies"]["files"].extend(
@@ -135,7 +135,7 @@ def inventory():
         "pandora/chorus_" + name + ".py" for name in (
             "local", "phase", "phase_fork", "echo", "irregular", "irregular_report", "outer", "pulse_axis",
             "return", "rhythm", "rhythm_report"))
-    for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon")):
+    for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon"), (INK, "field_studies")):
         rows[card]["files"] += [path for path in files(Path(__file__).resolve().parents[1]).get(kind, [])
                                 if path not in owned]
     return rows
