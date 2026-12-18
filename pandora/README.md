@@ -1,6 +1,6 @@
 # Pandora
 
-**[Insight](../insight/README.md)** reviews descriptions, reader evidence and recursive reuse. Run `python -B -m pandora insight` or inspect a single study with `python -B -m insight experiments/genesis-address.json`.
+**[Insight](../insight/README.md)** reviews descriptions, reader evidence and recursive reuse. Run `python -B -m pandora insight` to audit, add `--grow` to compose and test local recipes with the recursive hive, use `--verify` to replay, or inspect a single study with `python -B -m insight experiments/genesis-address.json`.
 
 **[Which distinction was lost?](DISTINCTION.md)** Search the shared dictionary with `python -m pandora list "what distinction was lost"`. Compare Aurora, Genesis and the hive with `python -B -m pandora investigate FRESH_FOLDER`.
 

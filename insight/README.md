@@ -1,8 +1,8 @@
 # Insight
 
 Run from the checkout root. Insight reads Argiope experiment genomes and
-Pandora's live local catalog. It never runs the cited experiments, modifies
-the needs ledger, promotes a part or writes a page. No model or network
+Pandora's live local catalog. The default audit runs no experiments. Growth runs
+only trusted local suppliers and their controls. No language model or network
 is needed. Use a full checkout so absent files are meaningful.
 
     python -B -m insight
@@ -16,6 +16,57 @@ Select another directory containing just definitions to review it separately.
 Paths are relative to the checkout. Normal reports exit 0 even with findings.
 Use --check for exit 1 if any review is open. An invalid shelf or missing
 scan path is a tool error. --shelf accepts another checkout-local bindings file.
+
+## Grow and replay the shelf
+
+Use a full checkout with Python, NumPy and Node (tested with Node 22).
+
+    python -B -m pandora insight --base
+    python -B -m pandora insight --grow
+    python -B -m insight --verify
+    python -B -m insight experiments/slow-link.json
+
+The first command disables generated recipes. The second searches the
+whole corpus and saves [the derived shelf](grown.json) only after a fresh
+Python process reconstructs the same result. The third rebuilds and compares
+without writing. Both commands also support --json. The last command prints
+the resulting dependencies in build order. --check still asks about reader
+evidence and can fail even after a successful rebuild.
+
+1. Insight checks the description, cited sources and requested part names
+   against the supported [domain contracts](growth.py). A new ID can reuse
+   the same contract. Existing manual studies keep their bindings.
+2. [Pandora](../pandora/recipe_hive.py) works backwards from an output.
+   It composes alternative providers for each required input, shares a
+   dependency across branches and rejects cycles and inconsistent producers.
+   Insight reuses identical contracts from [the original shelf](shelf.json)
+   and checks every candidate against the local registry.
+3. [The recursive hive](../docs/recursive-hive/core.js) asks for an
+   observation where candidates differ. Try removing the cut observation
+   from the two player predictions. Intact accuracy alone leaves a tie.
+   Every available observation must agree, even after only one candidate
+   remains. Ambiguity and contradictions stop the write.
+4. Insight serializes the selected graph, reconstructs the operations from
+   the trusted supplier list and runs separate controls. It checks other
+   ring sizes and a severed loop, or a fresh HighLife board, a second cut
+   and agreement with the original writer. Only the tested graph is saved.
+   See the [experiment log](../log/2026-12-18/0908-insight-growth.md).
+
+The generated file extends the original shelf during ordinary scans.
+Fingerprints detect changes to the recorded inputs and implementation
+files. They do not authenticate a checkout. If stale, use --base to inspect
+the original audit, review the change and run --grow to test again.
+Growth refuses to drop previous entries or change a binding silently.
+Keep manual work in shelf.json. A custom --shelf is read alone.
+
+To support another family, add small trusted operations in
+[suppliers.py](suppliers.py), declare the evidence and part vocabulary
+in DOMAINS and provide distinguishing probes plus an independent control
+in growth.py. Add tests for a successful rebuild and a broken input.
+No study procedure, inferred import or remembered command is executable
+authority. The search covers combinations of supplied operations.
+It cannot invent a new numerical primitive. These controls cover specific
+outputs and do not qualify a new creature capability.
 
 ## Three independent questions
 
@@ -86,4 +137,4 @@ dynamic calls, foreign runtimes and data dependencies. Declare those joins
 explicitly where relevant. Candidate lists never authorize execution.
 
 Run the cut, restart and delivery checks with
-`python -B -m unittest insight.test_insight pandora.test_recursive_lab argiope.test_ship`.
+`python -B -m unittest insight.test_growth insight.test_insight pandora.test_recursive_lab argiope.test_ship`.

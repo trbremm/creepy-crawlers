@@ -201,7 +201,7 @@ class Shelf:
         return dict(status=status,order=order,gaps=gaps)
 
 
-def scan(root=ROOT, target="experiments", shelf="insight/shelf.json"):
+def scan(root=ROOT, target="experiments", shelf="insight/shelf.json", *, base_only=False):
     root = Path(root).resolve()
     location = (root/target).resolve()
     book = (root/shelf).resolve()
@@ -212,7 +212,12 @@ def scan(root=ROOT, target="experiments", shelf="insight/shelf.json"):
         if not p.is_relative_to(root/"experiments/site") and p.is_file())
     if not paths:
         raise ValueError("No experiment definitions found")
-    knowledge = Shelf(catalog(root),load(book))
+    contents = load(book)
+    grown = root/"insight/grown.json"
+    if not base_only and book == root/"insight/shelf.json" and grown.is_file():
+        from .growth import combine
+        contents = combine(root, contents, load(grown))
+    knowledge = Shelf(catalog(root),contents)
     studies = []
     cache = {}
     ids = Counter(p.stem for p in paths)
@@ -265,13 +270,30 @@ def scan(root=ROOT, target="experiments", shelf="insight/shelf.json"):
 def arguments(parser):
     parser.add_argument("target",nargs="?",default="experiments",help="experiment file or directory under the checkout")
     parser.add_argument("--shelf",default="insight/shelf.json")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--grow", action="store_true", help="build, test and save derived recipes")
+    mode.add_argument("--verify", action="store_true", help="rebuild and compare without writing")
+    mode.add_argument("--base", action="store_true", help="disable derived recipes")
     parser.add_argument("--json",action="store_true",help="print machine-readable findings")
     parser.add_argument("--check",action="store_true",help="exit 1 for any open review question")
     parser.add_argument("--details",action="store_true",help="show questions, suggestions and dependency order")
 
 
 def command(opts):
-    report = scan(ROOT,opts.target,opts.shelf)
+    growth = None
+    if opts.grow or opts.verify:
+        if opts.target != "experiments" or opts.shelf != "insight/shelf.json":
+            raise ValueError("Growth and replay use the full local corpus and default shelf")
+        from .growth import run
+        growth = run(opts.verify)
+    report = scan(ROOT,opts.target,opts.shelf,base_only=opts.base)
+    if growth:
+        report["growth"] = growth
+        if not opts.json:
+            print("Insight", growth["action"], growth["recipes"], "derived recipes for",
+                  len(growth["studies"]), "studies")
+            for goal, proof in growth["proofs"].items():
+                print(" ", goal, proof["hive"]["examples"], proof["control"])
     if opts.json:
         print(json.dumps(report,indent=2,allow_nan=False))
     else:
