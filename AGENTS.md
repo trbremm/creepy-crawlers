@@ -12,6 +12,15 @@ discovery or site generation that needs the full tree. Missing local files
 can be omitted by sparsity. Check `git ls-tree HEAD` before assuming deletion.
 Keep dedicated orphan and subtree procedures where required.
 
+## Council theory and integration pairs
+
+Use the [Council method](council/README.md) for Council research going
+forward. Start retrofits in Pandora, preserve the current creature as
+a comparison and return a reusable tool or a concrete missing supplier.
+Use `python -B -S -m pandora retrofit` for current pairs. Test the
+prediction, intervention, retention and cold replay. Feed the first
+unexplained result back to theory. This workflow grants no permissions.
+
 ## Council research metric
 
 For Council work, register the assignment and quality check before testing. At handoff

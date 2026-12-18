@@ -173,32 +173,74 @@ export function selective(board,saved){
   // vector accumulates local stop/pass decisions without retaining events.
   let pending,randomState=saved?.randomState??gene.seed
   if(gene.insect && reader)reader.keys??=spec.cues.map(()=>zeros(features(zeros(5)).length))
+  const regulation=gene.recovery
+  const gauge=regulation && structuredClone(saved?.gauge??{peak:0,mean:0,count:0,confidence:0})
+  if(regulation && (!Number.isSafeInteger(gauge.count)||gauge.count<0||
+     !Number.isFinite(gauge.confidence)||gauge.confidence<0||gauge.confidence>1||
+     !Number.isFinite(gauge.peak)||!Number.isFinite(gauge.mean)||gauge.mean<0||
+     gauge.mean>gauge.peak||gauge.peak>1/(1-regulation.retention)))
+    throw Error("invalid calibration")
+  if(regulation && !["calibrate","pilot"].includes(regulation.mode) && !gauge.count)
+    throw Error("missing calibration")
+  const regulators=regulation && (structuredClone(saved?.regulators) ??
+    spec.cues.map(()=>({pressure:0,active:false})))
+  if(regulation && (!Array.isArray(regulators)||regulators.length!==spec.cues.length||
+    regulators.some(r=>!Number.isFinite(r.pressure)||r.pressure<0||typeof r.active!=="boolean")))
+    throw Error("invalid recovery state")
   function attempt(cue){
     const k=spec.cues.indexOf(cue)
     if(!gene.insect || pending || k<0)throw Error("bad practice request")
     const w=reader.keys[k], trace=zeros(w.length)
-    pending={k,trace}
+    pending={k,trace,confidence:1}
     for(const {drive,x} of scan()){
       const z=w.reduce((s,v,j)=>s+v*x[j],0)
       const p=1/(1+Math.exp(-z))
       randomState=(Math.imul(1664525,randomState)+1013904223)>>>0
       const accept=randomState/4294967296<p
+      pending.confidence*=accept?p:1-p
       for(let j=0;j<w.length;j++)trace[j]+=(Number(accept)-p)*x[j]
       if(accept)return emit(drive)
     }
     return [null,null,null]
   }
-  function outcome(bit){
+  function outcome(bit,probe){
     if(!pending || (bit!==0 && bit!==1))throw Error("expected one consequence bit")
     const {k,trace}=pending
     const w=reader.keys[k]
     for(let i=0;i<w.length;i++)w[i]+=gene.insect.plasticity*(2*bit-1)*trace[i]
-    if(gene.insect.budget){
+    let limit=gene.insect.budget, measure
+    if(regulation){
+      const {retention,margin,mode}=regulation
+      const high=mode==="pilot"?regulation.high:gauge.peak+1
+      const low=mode==="pilot"?regulation.low:gauge.mean
+      const cell=regulators[k], before=cell.active
+      // A local leaky estimate of how much the sampled path probability
+      // exceeds the experienced success rate. Only the queried row learns.
+      const error=pending.confidence-bit
+      const evidence=mode==="calibrate" || mode==="pilot" || pending.confidence>=gauge.confidence
+        ? error : Math.min(0,error)
+      cell.pressure=Math.max(0,retention*cell.pressure+evidence-margin)
+      if(mode==="calibrate"){
+        gauge.peak=Math.max(gauge.peak,cell.pressure)
+        gauge.mean+=(cell.pressure-gauge.mean)/++gauge.count
+        gauge.confidence+=(pending.confidence-gauge.confidence)/gauge.count
+      }else if(mode==="yoked"){
+        if(typeof probe!=="boolean")throw Error("missing intervention")
+        cell.active=probe
+      }else if(mode!=="severed"){
+        if(cell.pressure>=high)cell.active=true
+        else if(cell.pressure<=low && mode!=="latched")cell.active=false
+      }
+      if(cell.active)limit=regulation.limit
+      measure={k,before,...cell,confidence:pending.confidence,size:Math.hypot(...w)}
+    }
+    if(limit){
       const size=Math.hypot(...w)
-      if(size>gene.insect.budget)
-        for(let i=0;i<w.length;i++)w[i]*=gene.insect.budget/size
+      if(size>limit)
+        for(let i=0;i<w.length;i++)w[i]*=limit/size
     }
     pending=undefined
+    if(measure)return {...measure,after:Math.hypot(...w)}
   }
   function ground(lessons){
     if(gene.insect)throw Error("no labeled practice on this port")
@@ -223,6 +265,7 @@ export function selective(board,saved){
     if(pending)throw Error("finish the choice before saving")
     const state={gene,reader:structuredClone(reader),tiles:structuredClone(tiles)}
     if(gene.insect)state.randomState=randomState
+    if(regulation)Object.assign(state,structuredClone({regulators,gauge}))
     return state
   }
   function teach(lessons,protect){

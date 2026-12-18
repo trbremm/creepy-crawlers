@@ -36,6 +36,19 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_paired_retrofit(self):
+        plan=json.loads(self.cli("retrofit","A new test","--body","Seebug","--test","seebug_recovery",
+            "--owner","Mendel","--baseline","prior reader","--prediction","recover M",
+            "--intervention","sever","--retention","keep K","--next-question","another bug"))
+        self.assertEqual(plan["pair"]["theory"],"Turing")
+        self.assertIn("seebug_recovery",plan["route"])
+
+    def test_wrong_retrofit(self):
+        from .retrofit import plan,compare,FIELDS
+        with self.assertRaises(ValueError):
+            plan("a","Lab","seebug_recovery","Mendel",dict.fromkeys(FIELDS,"recorded"))
+        self.assertEqual(compare({"a":True,"b":False},{"a":False,"b":True})["lost"],["a"])
+
     def _bug_trials(self):
         path=ROOT/"ouroboros/bug-consequence/live/traces.json"
         return [r["arms"] for r in json.loads(path.read_bytes()) if r["lesson"]!="shuffled"]

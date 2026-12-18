@@ -1,5 +1,7 @@
 # Pandora
 
+[Council retrofits](../council/README.md) pair theory with integration. Run `python -B -S -m pandora retrofit` to see the pairs.
+
 **[Cognition](COGNITION.md)** Ask Pandora to discover why a response disappears, predict a minimal repair and check it on an isolated copy with `python -B -S -m pandora cognition FRESH_FOLDER`.
 
 **[Insight](../insight/README.md)** reviews descriptions, reader evidence and recursive reuse. Run `python -B -m pandora insight` to audit, add `--grow` to compose and test local recipes with the recursive hive, use `--verify` to replay, or inspect a single study with `python -B -m insight experiments/genesis-address.json`.

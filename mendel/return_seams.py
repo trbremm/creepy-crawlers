@@ -78,6 +78,14 @@ def seebug(seed, mirror=True, rate=.04, bounded=False):
     return gene
 
 
+def recovery(seed, mode="adaptive"):
+    """Local error field and hysteresis. No cue identity, date or action table."""
+    if mode not in ("adaptive","severed","yoked","latched","calibrate","pilot"):
+        raise ValueError("unknown recovery treatment")
+    return dict(seebug(seed), recovery=dict(mode=mode,retention=.97,margin=.04,
+                                            high=2.5,low=.5,limit=1))
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
@@ -95,6 +103,8 @@ def grow(gene):
         clean = associative(gene["seed"],gene["association"]["basis"])
     if 'insect' in gene:
         clean = seebug(gene['seed'],gene['insect']['mirror'],gene['insect']['plasticity'],'budget' in gene['insect'])
+    if 'recovery' in gene:
+        clean = recovery(gene['seed'],gene['recovery']['mode'])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))

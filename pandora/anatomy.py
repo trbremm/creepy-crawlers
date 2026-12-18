@@ -135,7 +135,7 @@ def inventory():
         "pandora/chorus_" + name + ".py" for name in (
             "local", "phase", "phase_fork", "echo", "irregular", "irregular_report", "outer", "pulse_axis",
             "return", "rhythm", "rhythm_report"))
-    rows["field_studies"]["files"].extend(["pandora/bug_arena.mjs", "pandora/bug_continuation.py", "pandora/bug_play.py"])
+    rows["field_studies"]["files"].extend(["pandora/recovery_followup.py", "pandora/retrofit.py", "pandora/bug_arena.mjs", "pandora/bug_continuation.py", "pandora/bug_play.py"])
     for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon"), (SEEBUG, "field_studies")):
         rows[card]["files"] += [path for path in files(Path(__file__).resolve().parents[1]).get(kind, [])
                                 if path not in owned]
