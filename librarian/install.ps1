@@ -21,8 +21,11 @@ if (!(Test-Path -LiteralPath $folder)) {
     $parts = @(
         'librarian/*.py','pandora/*.py','pandora/*.mjs','mendel/*.py','sphero/*.py',
         'volumes/*.py','volumes/*.mjs','oppenheimer/flags.py','debt/_common.py',
+        'genome/whole-t1.json','genome/curious-t1.json','genome/frankenbolt.json','genome/words.json',
+        'docs/fly/fly_field.js','docs/fly/fly_parts.js','volumes/t1_geometry.json','docs/memory/parts.js',
         'docs/recursive-hive/*.js','docs/pillbug/*.mjs','docs/sphero/*.mjs',
         'docs/frankenbolt/tissue.mjs','docs/memory/engine.js','docs/bolt/recall/motor-energy.js',
+        'docs/bolt/tapear.js','docs/bolt/tapear-weights.js',
         'docs/kraken/kraken.js','kraken/lab.cjs','kraken/kraken.shape.json','kraken/genome.json',
         'kraken/grown/clock16/descriptor.json','autobrain/bodies/kraken.body.json',
         'walk/web/*.js','walk/web/*parts.json','water/web/*.js','water/web/*parts.json'
