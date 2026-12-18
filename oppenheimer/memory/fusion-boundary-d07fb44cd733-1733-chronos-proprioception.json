@@ -1,0 +1,13 @@
+{
+  "topic": "fusion-boundary",
+  "intent": "Distinguish blocked pushes replaced by external taps",
+  "intervention": "Compare command and delivered impulse forecasts with matched physical motion, pickup placement and delay controls.",
+  "observation": "Fresh hidden panel 48/48 without extras. Downstream pickup missed all. Delay flagged all 96 genuine pushes. Quarter replacements missed.",
+  "interpretation": "An isolated actuator measurement breaks the matched-command ambiguity when timely.",
+  "uncertainty": "The sensor timing and coincidence rule are supplied. No hardware evidence.",
+  "next_test": "Test delay estimation and loss detection before attributing mismatches to outside contacts.",
+  "source": "log/2026-12-18/1733-chronos-proprioception.md",
+  "revision": "d07fb44cd7339e06cea4a552ea11c7c06264c800",
+  "outcome": "supports",
+  "audience": "Fusion, Council and BOLT"
+}
