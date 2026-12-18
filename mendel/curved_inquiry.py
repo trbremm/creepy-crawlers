@@ -1,0 +1,24 @@
+"""Mendel card for a branching Cajal volume with locally dividing contacts."""
+from . import cajal
+
+
+def write(seed, cone=25, forks=31):
+    if forks not in (31, 80) or cone not in (25, 50):
+        raise ValueError("unapproved cone")
+    return dict(format='curved-inquiry-v1', parent=cajal.branching(seed),
+                cone=cone, forks=forks, yield_count=12, spread=.07, load=.09, step=1.,
+                angle=.7, reach=.5, radius=.8, rebuild=128)
+
+
+def grow(card):
+    if card != write(card['parent']['seed'], card['cone'], card['forks']):
+        raise ValueError('unknown developmental card')
+    board = cajal.grow(card['parent'])
+    cajal.say_back(board)
+    del board['centres']
+    return dict(board, growth=card)
+
+
+def validate(board):
+    if board != grow(board['growth']):
+        raise ValueError('altered tree board')

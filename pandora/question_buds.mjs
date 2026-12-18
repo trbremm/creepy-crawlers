@@ -1,8 +1,10 @@
 // Only the specimen has the codebook. The volume sees one displacement per touch.
 import {develop} from '../volumes/cajal_stop.mjs';
 
-export function run({board, book, lessons=0, saved, repeat=false, schedules, noise=0, cut={}}) {
-  const pupil=develop(board,saved), teach=lessons>0;
+export function run(job){return bench(develop,job);}
+
+export function bench(factory,{board, book, lessons=0, saved, repeat=false, schedules, noise=0, cut={}, opts={}}) {
+  const pupil=factory(board,saved,opts), teach=lessons>0;
   if (teach && (saved || schedules || noise || Object.keys(cut).length))
     throw Error('interventions at exam only');
   let rng=board.gene.seed+71;

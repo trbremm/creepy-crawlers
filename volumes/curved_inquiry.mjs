@@ -1,0 +1,149 @@
+// Hyperboloid frame (point, forward, sideways). A fork rotates the frame,
+// then translates one geodesic unit. Its emitters stay in the parent frame.
+import {tissue} from './voice.mjs';
+
+const mix=(a,b,x,y)=>a.map((v,i)=>x*v+y*b[i]);
+function move([p,f,s],theta,d,flat){
+  const u=mix(f,s,Math.cos(theta),Math.sin(theta));
+  const v=mix(s,f,Math.cos(theta),-Math.sin(theta));
+  if(flat) return [mix(p,u,1,d),u,v];
+  return [mix(p,u,Math.cosh(d),Math.sinh(d)),mix(p,u,Math.sinh(d),Math.cosh(d)),v];
+}
+function distance(a,b,flat){
+  return flat ? Math.hypot(a[1]-b[1],a[2]-b[2])
+    : Math.acosh(Math.max(1,a[0]*b[0]-a[1]*b[1]-a[2]*b[2]));
+}
+
+// The emitter has no child address. Every grown nonroot site can receive.
+// The structural parent is used to position tissue, never to deliver a pulse.
+export function geometry(nodes,c,cut={}){
+  const frames=[[[1,0,0],[0,1,0],[0,0,1]]], links=[];
+  const flat=!!cut.flat;
+  for(let i=1;i<nodes.length;i++){
+    const {parent,side}=nodes[i], b=cut.straight?0:nodes[parent].angle;
+    frames.push(move(frames[parent],side*c.angle+b,c.step,flat));
+  }
+  for(const [i,n] of nodes.entries()){
+    if(!n.children) continue;
+    links[i]=[1,-1].map(side=>{
+      const socket=move(frames[i],side*c.angle,c.reach,flat)[0];
+      // Forward cone excludes the emitting parent and backward receivers.
+      const tip=move(frames[i],side*c.angle,c.reach+.12,flat)[0];
+      let best=c.radius, target=-1;
+      for(let j=1;j<nodes.length;j++){
+        if(j===i) continue;
+        const d=distance(socket,frames[j][0],flat);
+        if(d>=best) continue;
+        const t=distance(tip,frames[j][0],flat);
+        const cosine=flat ? (d*d+.12**2-t*t)/(.24*d)
+          : (Math.cosh(d)*Math.cosh(.12)-Math.cosh(t))/(Math.sinh(d)*Math.sinh(.12));
+        if(cosine>=Math.cos(c.cone*Math.PI/180)){best=d; target=j;}
+      }
+      return target;
+    });
+  }
+  return links;
+}
+
+export function develop(board,saved,opts={}){
+  const {gene:g,tissue:mesh,sites,receptors,motors,growth:c}=board;
+  const aff=tissue({...mesh,substeps:g.clock}), eff=tissue({...mesh,substeps:g.output_ticks});
+  const drive=motors.map(i=>100+i), exits=motors.map(i=>150+i);
+  const state=saved?structuredClone(saved):{rng:g.seed,nodes:[],births:[],steps:0};
+  const nodes=state.nodes;
+  function draw(){
+    state.rng=(Math.imul(state.rng,1664525)+1013904223)>>>0;
+    return state.rng/4294967296;
+  }
+  function bud(parent,side,weights){
+    return {parent,side,angle:0,rest:0,count:0,mean:[0,0,0,0],m2:[0,0,0,0],
+      weights:weights?.slice()??motors.map((_,k)=>(k<4?g.initial_probe:g.initial_report)+g.initial*(2*draw()-1))};
+  }
+  if(!saved) nodes.push(bud(-1,0));
+  let lesson=0;
+  const episodes=state.episodes??[];
+  let links, last=null, held=receptors.map(()=>0);
+  function divide(i,k,threshold){
+    const n=nodes[i];
+    n.axis=k; n.threshold=threshold; n.children=[nodes.length,nodes.length+1];
+    nodes.push(bud(i,1,n.weights),bud(i,-1,n.weights));
+    episodes.push(lesson);
+    state.births.push([state.steps,i,k,threshold]);
+    links=null;
+  }
+  if(opts.fixed && !saved){
+    for(let i=0;i<c.forks;i++){
+      const depth=Math.floor(Math.log2(i+1));
+      divide(i,depth%4,depth<4?.5:1.5);
+    }
+  }
+  let sham=g.seed;
+  function grow(i){
+    const n=nodes[i];
+    n.count++;
+    held.forEach((v,k)=>{
+      const d=v-n.mean[k];
+      n.mean[k]+=d/n.count;
+      n.m2[k]+=d*(v-n.mean[k]);
+    });
+    if(opts.root || state.births.length>=c.forks) return;
+    if(opts.schedule){
+      while((opts.byLesson?lesson:state.steps)===opts.schedule[state.births.length]){
+        const tips=nodes.map((v,j)=>v.children?-1:j).filter(j=>j>=0 && j!==i);
+        sham=(Math.imul(sham,1664525)+1013904223)>>>0;
+        const j=tips.length?tips[sham%tips.length]:i;
+        const [, ,k,t]=opts.donors[state.births.length];
+        divide(j,k,t);
+      }
+    }else if(!n.children && n.count>=c.yield_count){
+      const max=Math.max(...n.m2);
+      if(max/n.count>=c.spread) divide(i,n.m2.indexOf(max),n.mean[n.m2.indexOf(max)]);
+    }
+  }
+  function route(teach){
+    if(!links || (teach && state.steps%c.rebuild===0)) links=geometry(nodes,c,opts);
+    let i=0;
+    for(let t=0;t<nodes.length;t++){
+      const n=nodes[i];
+      if(!n.children) break;
+      const side=Number(held[n.axis]>=n.threshold);
+      const next=links[i][side];
+      if(teach && !opts.straight){
+        const torque=next<0?0:1-2*side;
+        n.angle+=.45*(n.rest+c.load*torque-n.angle);
+        const strain=n.angle-n.rest;
+        n.rest=Math.max(-.24,Math.min(.24,n.rest+.055*Math.sign(strain)*Math.max(0,Math.abs(strain)-.02)));
+      }
+      if(next<0) break;
+      i=next;
+    }
+    return i;
+  }
+  function update(target){
+    const {i,a,load}=last;
+    nodes[i].weights[a]+=(a<4?g.probe_rate:g.verdict_rate)*(target-load);
+  }
+  return {
+    choose(allowed,teach){
+      const i=route(teach);
+      const loads=eff.pulse(drive,nodes[i].weights,exits).map(x=>x/(mesh.damping*mesh.axial**2));
+      let action=allowed.reduce((a,b)=>loads[a]>=loads[b]?a:b);
+      if(teach && last) update(loads[action]-last.price);
+      if(teach && draw()<g.exploration) action=allowed[Math.floor(draw()*allowed.length)];
+      last={i,a:action,load:loads[action]};
+      if(teach){state.steps++; grow(i);}
+      return {action};
+    },
+    sense(value,price,cut){
+      const v=receptors.map(()=>0);
+      v[last.a]=cut.deaf?0:1+value;
+      held[last.a]=aff.pulse(receptors,v,sites)[last.a]/(mesh.damping*mesh.axial**4);
+      last.price=price;
+    },
+    finish(reward,teach){
+      if(teach){update(reward); lesson++;}
+      held.fill(0); last=null;
+    },
+    save(){return structuredClone({...state,episodes});}
+  };
+}
