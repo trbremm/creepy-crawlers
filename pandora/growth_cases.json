@@ -43,5 +43,14 @@
     "test": "test_repeat_gap",
     "control": "test_privacy",
     "limit": "A repeated lookup indicates a search gap only"
+  },
+  {
+    "goal": "Notice when only a transfer cue qualified a research result",
+    "tried": "Select the first reviewed method",
+    "scaffold": "Compare public and taught wording by hand",
+    "replacement": "Mark transfer-only hits and request a measurement check",
+    "test": "test_transfer_warning",
+    "control": "test_transfer_control",
+    "limit": "Cannot detect negation or establish that a method applies"
   }
 ]

@@ -182,6 +182,18 @@ class Practice(unittest.TestCase):
         self.assertIn("Replay", found["next_check"])
         self.assertNotIn(b"zirconium", self.path.read_bytes())
 
+    def test_transfer_warning(self):
+        from . import exchange
+        self.fixture()
+        key = exchange.recall("violet widgets")[0]["key"]
+        exchange.review(key, "assisted", "plasma density")
+        hit = exchange.recall("Exclude plasma density and measure pressure")[0]
+        self.assertTrue(hit["transfer_only"])
+        self.assertIn("requested measurement", hit["next_check"])
+        self.assertFalse(exchange.recall("plasma density violet widgets")[0]["transfer_only"])
+        with patch.dict(os.environ, PANDORA_GROWTH="0"):
+            self.assertEqual(exchange.recall("plasma density"), [])
+
     def test_share(self):
         from . import exchange
         path, source = self.fixture()

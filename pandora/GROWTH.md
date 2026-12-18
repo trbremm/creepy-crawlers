@@ -33,6 +33,9 @@ are hashed individually and vulnerable to guessing. Never supply secrets.
 Two matching terms from one review let a later brief recover the same
 method despite new language. A single term can still search the public
 title, question, ID and mechanism. At most four results are shown.
+A transfer_only flag means the review qualified a result that the public
+words would have missed. Check what the task asks to measure. A request
+can name a method to exclude it. Never choose by rank alone.
 
 The common hive consultation records only answered, timeout or error.
 Those counts describe availability. Practice does not change model prompts

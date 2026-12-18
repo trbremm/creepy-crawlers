@@ -125,7 +125,12 @@ def recall(question):
             check = "Repeat with assistance removed."
         else:
             check = "Replay locally against the original control."
-        hits.append(dict(card, key=key, matched=matched, outcomes=outcomes,
+        # A reviewed cue can be mentioned only to exclude it. Preserve the lead
+        # but tell consumers when public wording alone would have abstained.
+        transfer_only = bool(outcomes) and len(matched) < 2
+        if transfer_only:
+            check = "Only the reviewed cue qualifies. Check the requested measurement. " + check
+        hits.append(dict(card, key=key, matched=matched, outcomes=outcomes, transfer_only=transfer_only,
                          in_checkout=key in here, first_source=source, next_check=check))
     hits.sort(key=lambda r: (not r["outcomes"], -len(r["matched"]), not r["in_checkout"], r["key"]))
     return hits[:4]
