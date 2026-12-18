@@ -13,10 +13,21 @@ from .registry import LAYERS, bind, handoff
 from .routes import BODIES, ROUTES, accepts, module as route_module
 
 
+def animal_arguments(parser):
+    from pathlib import Path
+    parser.add_argument("output", type=Path, help="fresh lesson folder or fresh replay PNG")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--request", help="local hive request, e.g. Draw a dog.")
+    mode.add_argument("--intake", type=Path, help="repeat a recorded selection without any model")
+    mode.add_argument("--replay", type=Path, help="draw from a pupil alone with no reference or model")
+    parser.add_argument("--controls", action="store_true", help="include four young animal intake checks")
+
+
 def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    animal_arguments(sub.add_parser("animal-school", help="Teach Escher from a local visual reference"))
     from .curiosity_lab import arguments as curiosity_arguments
     curiosity_arguments(sub.add_parser("curiosity", help="Decide when another observation is worth its cost"))
     study = sub.add_parser("cognition", help="Probe what Pandora's own recall operations preserve")
@@ -236,6 +247,9 @@ def main():
     except SystemExit as exc:
         growth.note("command", "parser", "error" if exc.code else "completed")
         raise
+    if opts.action == "animal-school":
+        from .animal_school import main as animal_main
+        return animal_main(opts)
     if opts.action == "curiosity":
         from .curiosity_lab import main as curiosity_main
         return curiosity_main(opts)

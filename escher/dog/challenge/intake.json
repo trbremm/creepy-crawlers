@@ -1,0 +1,43 @@
+{
+  "model": "Qwen3-1.7B Q8 local",
+  "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "selections": [
+    {
+      "request": "Draw a dog.",
+      "first": "DOG",
+      "literal": [
+        "DOG"
+      ],
+      "follow": null,
+      "choice": "DOG"
+    },
+    {
+      "request": "Draw a puppy.",
+      "first": "NONE",
+      "literal": [],
+      "follow": "NONE",
+      "choice": "NONE"
+    },
+    {
+      "request": "Draw a kitten.",
+      "first": "KOALA",
+      "literal": [],
+      "follow": "NONE",
+      "choice": "NONE"
+    },
+    {
+      "request": "Draw a foal.",
+      "first": "NONE",
+      "literal": [],
+      "follow": "FOAL",
+      "choice": "NONE"
+    },
+    {
+      "request": "Draw a lamb.",
+      "first": "NONE",
+      "literal": [],
+      "follow": "LAMB",
+      "choice": "NONE"
+    }
+  ]
+}

@@ -20,8 +20,17 @@ def ground(request):
     name = hive.consult(ROLE, request, 24, grammar=GRAMMAR).strip()
     if name not in NAMES and name != "NONE":
         raise ValueError("Unknown reference")
-    return dict(request=request, choice=name,
-                literal=[n for n in NAMES if n in request.upper().strip(".?!").split()])
+    literal = [n for n in NAMES if n in request.upper().strip(".?!").split()]
+    follow = None
+    if literal:
+        choice = name if literal == [name] else "NONE"
+    else:
+        follow = hive.consult(
+            "What animal is the subject? Give the common English name for the adult "
+            "species as one noun, no punctuation. If unrelated say NONE.",
+            request, 12).strip().upper()
+        choice = follow if follow in NAMES and name in (follow, "NONE") else "NONE"
+    return dict(request=request, first=name, literal=literal, follow=follow, choice=choice)
 
 
 def intake(request, folder, controls=False):
@@ -34,7 +43,7 @@ def intake(request, folder, controls=False):
     with (words.HOME / ".venv/models/qwen.gguf").open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     data = dict(model=hive.MODEL, sha256=digest, selections=[])
-    for text in [request] + (["Draw a puppy.", "Draw a kitten."] if controls else []):
+    for text in [request] + (["Draw a puppy.", "Draw a kitten.", "Draw a foal.", "Draw a lamb."] if controls else []):
         data["selections"].append(ground(text))
         (folder/"intake.json").write_text(json.dumps(data, indent=2)+"\n", encoding="utf8")
     return data["selections"][0]["choice"]

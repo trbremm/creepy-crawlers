@@ -188,3 +188,19 @@ class Practice(unittest.TestCase):
 
     def test_expensive_question(self):
         self.assertEqual(self.joint_value(20).decide({}, 3)["action"], "abstain")
+
+    def test_child_question(self):
+        from .animal_hive import ground, hive
+        with patch.object(hive, "consult", side_effect=["NONE", "horse"]) as consult:
+            self.assertEqual(ground("Draw a foal.")["choice"], "HORSE")
+            self.assertEqual(consult.call_count, 2)
+        with patch.object(hive, "consult", return_value="HORSE") as consult:
+            self.assertEqual(ground("Draw a horse.")["choice"], "HORSE")
+            self.assertEqual(consult.call_count, 1)
+
+    def test_conflicting_animals(self):
+        from .animal_hive import ground, hive
+        with patch.object(hive, "consult", side_effect=["KOALA", "cat"]):
+            self.assertEqual(ground("Draw a kitten.")["choice"], "NONE")
+        with patch.object(hive, "consult", return_value="CAT"):
+            self.assertEqual(ground("Draw a dog.")["choice"], "NONE")

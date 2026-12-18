@@ -52,5 +52,14 @@
     "test": "test_joint_value",
     "control": "test_expensive_question",
     "limit": "Boolean questions over a small prior. Unrepresented cases can fool the planner."
+  },
+  {
+    "goal": "Teach Escher an animal from a local reference",
+    "tried": "Trust one constrained catalog selection",
+    "scaffold": "Provide the visual reference by hand",
+    "replacement": "Use animal-school and ask for an adult species when no literal name anchors the request",
+    "test": "test_child_question",
+    "control": "test_conflicting_animals",
+    "limit": "One catalog animal. Agreement can still be wrong. Local exemplars supply anatomy."
   }
 ]

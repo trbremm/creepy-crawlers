@@ -1,5 +1,7 @@
 # Pandora
 
+[Animal school](../escher/dog/README.md) teaches Escher from a local reference. Draw from memory with `python -B -m pandora animal-school dog.png --replay escher/dog/pupil.json`.
+
 [Curiosity](CURIOSITY.md) lets Pandora weigh the cost of asking again. Try `python -B -S -m pandora curiosity --target 34 --reserve` and repeat with `--example`.
 
 **[Cognition](COGNITION.md)** Ask Pandora to discover why a response disappears, predict a minimal repair and check it on an isolated copy with `python -B -S -m pandora cognition FRESH_FOLDER`.
