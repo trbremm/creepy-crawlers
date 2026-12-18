@@ -970,9 +970,9 @@
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
         "pandora/growth.py": "39f08790e1e02337932d7cdaa1f19e3389b9bdf4ea423f80d89e9a60549cd7cc",
-        "pandora/test_growth.py": "937823e43837a08af2231d0abbfe1c9c1a31b03f5d8e033afe7be167d597b1b1",
-        "pandora/growth_cases.json": "d7a0a00432c87928c9026969a61c2141e7f5c3242fb437e7cc06fb9c825397c0",
-        "pandora/GROWTH.md": "d1c8812bc326c46d3d1e835f7a4a961c8a3169da5ef83acfc192523c02409e3e"
+        "pandora/test_growth.py": "cdf1e0168709e2de5a2dd4f225604405aa4a70480b270bb777083d376ddfd5b2",
+        "pandora/growth_cases.json": "c6ab02999d64341bca2b971f3743a8e640eb31a6e7412a6e62bdf50ca10f282d",
+        "pandora/GROWTH.md": "944e6bb35646bbb6aa565df1008fdeab621474b61809319322413b6b2dad2ca9"
       }
     },
     {
@@ -1125,9 +1125,69 @@
       "lab": "argiope/2026-12-18-1207-hive-work-teaches-pandora-through-shared.html",
       "sha256": {
         "log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md": "45651031cafb2d81fb302a4d14a32a058673a5f67c79392d3beed76fadb75635",
-        "pandora/exchange.py": "439db6c8bc34fc8b1ba0f12ce794822a314f03eddfaadebff20351824ec42e51",
-        "pandora/test_growth.py": "937823e43837a08af2231d0abbfe1c9c1a31b03f5d8e033afe7be167d597b1b1",
-        "pandora/GROWTH.md": "d1c8812bc326c46d3d1e835f7a4a961c8a3169da5ef83acfc192523c02409e3e"
+        "pandora/exchange.py": "a487e03863ecb5a40d6a2635c351a47bc0bb7fdd42626469d6c084eeb8bba06f",
+        "pandora/test_growth.py": "cdf1e0168709e2de5a2dd4f225604405aa4a70480b270bb777083d376ddfd5b2",
+        "pandora/GROWTH.md": "944e6bb35646bbb6aa565df1008fdeab621474b61809319322413b6b2dad2ca9"
+      }
+    },
+    {
+      "genome": {
+        "title": "Did teaching Pandora save work?",
+        "question": "Can three reviewed examples reduce how many unfamiliar questions need help?",
+        "mechanism": "A fixed bench offers three measurements. Pandora points to a study and the bench runs its measurement on three new tables. Every count must agree with a separate check.",
+        "try": "Compare questions 7 and 13. Both mention channel symmetry. Which one asks the investigator to ignore it?",
+        "observe": "Teaching lifted exact answers from seven to nine out of eighteen. Five answers were wrong. Before teaching the bench left eleven blank and gave no wrong answers.",
+        "prediction": "Shared words should help choose a measurement. Misleading words could pull the bench toward the wrong study.",
+        "control": "A simple word lookup matched the taught results exactly. Rotating the links left only three correct answers.",
+        "procedure": "With NumPy and the base revision available locally, run python -B -m unittest pandora.test_research_trial.",
+        "limits": "Codex supplied the trial, training cues and corrections. Nine questions needed help after teaching and eleven before. Charging one correction per teaching example makes the first batch cost twelve instead of eleven. Actual time and token savings remain unknown.",
+        "status": "lead",
+        "version": 1,
+        "id": "2026-12-18-1219-does-hive-teaching-reduce-pandora-research",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "2679bfcc707867fcb7bc4e87248ccc47144074ab",
+        "sources": [
+          "log/2026-12-18/1219-does-hive-teaching-reduce-pandora-research.md",
+          "pandora/research_tasks.py",
+          "pandora/research_trial.py",
+          "pandora/research_grade.py",
+          "pandora/research_rescue.py",
+          "pandora/trial_answers.json",
+          "pandora/trial_results.json",
+          "pandora/test_research_trial.py"
+        ],
+        "related": [],
+        "parts": [
+          "Public experiment catalog",
+          "Reviewed wording",
+          "Exact count checks"
+        ],
+        "claims": [
+          [
+            "18 prompts",
+            "Five gains and three lost passes",
+            "One shared set of synthetic worlds"
+          ],
+          [
+            "After help",
+            "All four conditions reached eighteen",
+            "Interventions were shared across conditions"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-18-1219-does-hive-teaching-reduce-pandora-research.html",
+      "lab": "argiope/2026-12-18-1219-does-hive-teaching-reduce-pandora-research.html",
+      "sha256": {
+        "log/2026-12-18/1219-does-hive-teaching-reduce-pandora-research.md": "4a56cdec6d3143df74fd8a3d961fbc17968986ce79f1e00ef766ac0f252b4d6e",
+        "pandora/research_tasks.py": "c64195e3e4df14f85adc422ac340010509d8769bec96016bff924e05919171e5",
+        "pandora/research_trial.py": "a2ad374100893f8459be39262cd55dd6836a3b480dfcf5fa62e761ae5da34239",
+        "pandora/research_grade.py": "74524592ad00117176f205d7ccfbfd11e2429f078c458fd272777df3edfec5ff",
+        "pandora/research_rescue.py": "0fc60dff2a785ae42eb735475b8a53d96ec8b574b827320b36f1394b1af31d59",
+        "pandora/trial_answers.json": "40d89762ca8a63d6e234889a24f83f465f66bbf2618cacf2fc394ff2a88e667b",
+        "pandora/trial_results.json": "2392c5522643e05100d186b0c69308b768ada7d82acb47dade0e3facefbff095",
+        "pandora/test_research_trial.py": "d89e250719de3783d455fd7cd3b076eef27d691c3cf7c70db45eaf75bf576bbb"
       }
     },
     {
@@ -5300,8 +5360,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "b5eb3e5c761ccc30080fe760800381a985ce538fa6ea4edcc674f627e9c9dd90",
-      "output_sha256": "3574109c97b5300de323198e10df05d450892cde58f50211a08c7245615ce6a8"
+      "instrument_sha256": "1e38db0c48195bc94abf8c7ac4c9730d8f1b9d99b6a59a00a3b67401caff75c8",
+      "output_sha256": "76b97927117b5d74aa87c018c9d20e1fe89db88bbf840094bc0867345a2184ee"
     },
     {
       "id": "site-choosing",

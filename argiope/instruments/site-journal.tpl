@@ -90,6 +90,10 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-research-help">
+<h2>18 December 2026 · The words that led Pandora astray</h2>
+<p>A question asked the investigator to ignore symmetry. A familiar phrase led straight to the symmetry test. <a href="../argiope/2026-12-18-1219-does-hive-teaching-reduce-pandora-research.html">Did teaching Pandora save work?</a></p>
+</article>
 <article class="day" id="d2026-12-18-hive-growth">
 <h2>18 December 2026 · A second way to find a study</h2>
 <p>A new task used different words for a familiar problem. After one reviewed example Pandora found the earlier control. <a href="../argiope/2026-12-18-1207-hive-work-teaches-pandora-through-shared.html">See what happened when one word was missing.</a></p>
