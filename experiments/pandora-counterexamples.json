@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "pandora-counterexamples",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Two changes can restore an answer",
+  "question": "Can Pandora recognize a working alternate route?",
+  "mechanism": "Pandora finds a small set of changes that separates observed replies. She tests combinations that an earlier explanation ruled out and checks the destination before attempting any undo.",
+  "prediction": "Two or three changed words together can reach the same operation even when each change alone loses it.",
+  "control": "Route the second phrase to a different tool. Compare numeric order and a smaller budget. Hide an artificial exception.",
+  "procedure": "Run python -B -S -m pandora cognition FRESH_FOLDER --recovery and repeat with --verify.",
+  "limits": "Finite deterministic cases. The smaller budget tied the main comparison. One hidden exception required measuring all 32 cases for complete recovery.",
+  "parts": [
+    "Pandora",
+    "Alternate route",
+    "Combination test"
+  ],
+  "related": [
+    "pandora-cognition"
+  ],
+  "sources": [
+    "log/2026-12-18/0958-recovery.md",
+    "pandora/recovery.py",
+    "pandora/recovery_lab.py",
+    "pandora/recovery-study.json"
+  ],
+  "source_revision": "e43fe86999d697e05441dc3964c18a67483c251c",
+  "claims": [
+    [
+      "Unnecessary edits",
+      "Eight before and zero after",
+      "Seven operations with 32 cases each"
+    ],
+    [
+      "Working replies",
+      "45 preserved",
+      "179 other replies restored on disposable copies"
+    ],
+    [
+      "Hidden exception",
+      "13 extra probes",
+      "Artificial example"
+    ]
+  ],
+  "observe": "With both replacements the pair reaches the intended tool. The decoy reaches a different one.",
+  "try": "Append --try pair 3 to the command using the same folder. Repeat with --try decoy 3."
+}

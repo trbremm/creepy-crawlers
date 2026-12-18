@@ -1116,6 +1116,65 @@
     },
     {
       "genome": {
+        "version": 1,
+        "id": "pandora-counterexamples",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Two changes can restore an answer",
+        "question": "Can Pandora recognize a working alternate route?",
+        "mechanism": "Pandora finds a small set of changes that separates observed replies. She tests combinations that an earlier explanation ruled out and checks the destination before attempting any undo.",
+        "prediction": "Two or three changed words together can reach the same operation even when each change alone loses it.",
+        "control": "Route the second phrase to a different tool. Compare numeric order and a smaller budget. Hide an artificial exception.",
+        "procedure": "Run python -B -S -m pandora cognition FRESH_FOLDER --recovery and repeat with --verify.",
+        "limits": "Finite deterministic cases. The smaller budget tied the main comparison. One hidden exception required measuring all 32 cases for complete recovery.",
+        "parts": [
+          "Pandora",
+          "Alternate route",
+          "Combination test"
+        ],
+        "related": [
+          "pandora-cognition"
+        ],
+        "sources": [
+          "log/2026-12-18/0958-recovery.md",
+          "pandora/recovery.py",
+          "pandora/recovery_lab.py",
+          "pandora/recovery-study.json"
+        ],
+        "source_revision": "e43fe86999d697e05441dc3964c18a67483c251c",
+        "claims": [
+          [
+            "Unnecessary edits",
+            "Eight before and zero after",
+            "Seven operations with 32 cases each"
+          ],
+          [
+            "Working replies",
+            "45 preserved",
+            "179 other replies restored on disposable copies"
+          ],
+          [
+            "Hidden exception",
+            "13 extra probes",
+            "Artificial example"
+          ]
+        ],
+        "observe": "With both replacements the pair reaches the intended tool. The decoy reaches a different one.",
+        "try": "Append --try pair 3 to the command using the same folder. Repeat with --try decoy 3."
+      },
+      "play": "argiope/pandora-counterexamples.html",
+      "lab": "argiope/pandora-counterexamples.html",
+      "sha256": {
+        "log/2026-12-18/0958-recovery.md": "7ff984cad68ecebb94e466f10364f3ea1caeb0285205bf4077e043ba900981ac",
+        "pandora/recovery.py": "b07511514ca2e212209f49499a3d171076376f8ee21b3fd961fa1c3fb5cf9ff2",
+        "pandora/recovery_lab.py": "fdb6e05e37023984a01b855797503a03c90cd1087b1df7fda92be2729721571e",
+        "pandora/recovery-study.json": "c8d53e38a0630751985bcb87ede491c5cde9085bfc9f4528f26d00edc467032b"
+      }
+    },
+    {
+      "genome": {
         "title": "Reading the swap",
         "question": "Can one missing answer make two rules look identical?",
         "mechanism": "HighLife tries exchanging two cells in a patch. Gauss checks which instrument is connected. Turing probes a faulty machine. In each case we can ask which observation would separate two explanations.",
@@ -5098,8 +5157,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "ed82335679fcaa543e56a76fe553f3d8f62bd5f40b78c694f487781480e30fc8",
-      "output_sha256": "ba5d8fc4878f361af46f97a3978e2167f6a482b58933cc107f2a8abafb4cab3e"
+      "instrument_sha256": "da6039a040b9e1171df338de9336b55be3d70ef80a2636359b02ca6f723caa15",
+      "output_sha256": "05d21a8f787fc01237afdc7b59af339ed157d278a987b955cc22a3aa150a4f4f"
     },
     {
       "id": "site-choosing",
