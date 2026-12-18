@@ -1,0 +1,13 @@
+{
+  "topic": "pandora-cognition",
+  "intent": "Can Pandora explain why an answer disappeared?",
+  "intervention": "Undo the same number of changes in fixed order. Withhold all examples. Repeat the test on fresh words after a restart.",
+  "observation": "The analogy forecast rose from 11/32 to 32/32 after paired challenges. Three isolated recall operations recovered 75/75 responses versus 37 in fixed order.",
+  "interpretation": "Challenge combinations even when no individual withdrawal matters. Independent repair checks can distinguish a useful explanation from a plausible one.",
+  "uncertainty": "Five supplied changes, equal costs and deterministic effects. Changes that cancel each other can break the rule. The list producer was supplied. No live route was edited.",
+  "next_test": "Find a low-cost cancellation test before trusting a failure rule across more tools.",
+  "source": "log/2026-12-18/0939-cognition.md",
+  "revision": "2e7b3466ddf0b046cebb2d7074ead1aab9fd41a0",
+  "outcome": "supports",
+  "audience": "Pandora, Insight and recursive hive"
+}

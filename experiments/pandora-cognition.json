@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "pandora-cognition",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Pandora studies her own tools",
+  "question": "Can Pandora explain why an answer disappeared?",
+  "mechanism": "The recursive hive picks probes that separate explanations of three local memory operations. Pandora tries joint changes and tests the cheapest predicted repair on disposable copies.",
+  "prediction": "Changing word order should lose a taught phrase. Changing menu order should preserve a selected tool.",
+  "control": "Undo the same number of changes in fixed order. Withhold all examples. Repeat the test on fresh words after a restart.",
+  "procedure": "Run python -B -S -m pandora cognition FRESH_FOLDER then repeat with --verify. Python and Node run locally.",
+  "limits": "Five supplied changes, equal costs and deterministic effects. Changes that cancel each other can break the rule. The list producer was supplied. No live route was edited.",
+  "parts": [
+    "Pandora",
+    "Recursive hive",
+    "Recall"
+  ],
+  "related": [],
+  "sources": [
+    "log/2026-12-18/0939-cognition.md",
+    "pandora/cognition.py",
+    "pandora/self_study.py",
+    "pandora/cognition-study.json"
+  ],
+  "source_revision": "2e7b3466ddf0b046cebb2d7074ead1aab9fd41a0",
+  "claims": [
+    [
+      "Analogy predictions",
+      "11 then 32 correct out of 32",
+      "Test combinations after single changes"
+    ],
+    [
+      "Restored responses",
+      "75 of 75",
+      "Fixed order restored 37 at the same cost"
+    ],
+    [
+      "After restart",
+      "All three operations matched",
+      "Third vocabulary"
+    ]
+  ],
+  "observe": "Restoring the fourth example alone can be enough, even though removing that example alone had no effect.",
+  "try": "Append --try analogy 15 to the command using the same folder. Then change 15 to 7 to keep the fourth example."
+}

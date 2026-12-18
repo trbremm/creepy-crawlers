@@ -90,6 +90,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-cognition">
+<h2>Pandora investigates a missing answer</h2>
+<p>Removing one example left the suggestion intact. Removing two could silence it. Pandora tried combinations and found six pairs that mattered. <a href="../argiope/pandora-cognition.html">Try the repair.</a></p>
+</article>
+
 <article class="day" id="d2026-12-18-aurora">
 <h2>@@AG:fields:aurora-h2@@</h2>
 <h3>@@AG:fields:yang_title@@</h3>
