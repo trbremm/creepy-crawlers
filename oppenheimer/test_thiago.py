@@ -32,6 +32,13 @@ class TestKit(unittest.TestCase):
         with self.assertRaises(ValueError):
             trial(Outside, 73)
 
+    def test_changed_preferences(self):
+        from .thiago import Recent, reversal
+        counter, recent = reversal(CounterModel), reversal(Recent)
+        self.assertEqual(counter[0], recent[0])
+        self.assertLess(counter[1]["correct"], recent[1]["correct"])
+        self.assertEqual(recent[1]["answered"], 48)
+
     def test_restart(self):
         output = subprocess.check_output([sys.executable, "-B", "-S", "-m",
                                           "oppenheimer", "thiago"])

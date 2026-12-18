@@ -69,6 +69,42 @@ def evaluate(factory):
     return rows
 
 
+class Recent:
+    """Keep only the most recent explicit outcome per context."""
+    def __init__(self):
+        self.last = {}
+
+    def predict(self, context, options):
+        guess = self.last.get(context)
+        return guess if guess in options else None
+
+    def observe(self, context, choice):
+        self.last[context] = choice
+
+
+def reversal(factory, seed=83):
+    """Independent contexts with a midpoint label swap. Count abstentions as misses."""
+    rng = Random(seed)
+    labels = rng.sample(ACTIONS, len(ACTIONS))
+    model = factory()
+    rows = []
+    for phase in range(2):
+        correct = answered = 0
+        for _ in range(48):
+            i = rng.randrange(len(CONTEXTS))
+            options = tuple(rng.sample(ACTIONS, len(ACTIONS)))
+            guess = model.predict(CONTEXTS[i], options)
+            if guess is not None and guess not in options:
+                raise ValueError("Prediction outside offered options")
+            actual = labels[(i + 2 * phase) % len(labels)]
+            answered += guess is not None
+            correct += guess == actual
+            model.observe(CONTEXTS[i], actual)
+        rows.append(dict(correct=correct, answered=answered, total=48))
+    return rows
+
+
 def rehearsal():
     return dict(scope="invented choices only, no owner data or authority",
-                supplier="context counter scaffold", trials=evaluate(CounterModel))
+                supplier="context counter scaffold", trials=evaluate(CounterModel),
+                reversal_seed_83=dict(counter=reversal(CounterModel), recent=reversal(Recent)))

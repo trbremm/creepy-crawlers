@@ -54,3 +54,7 @@ Each synthetic world repeats four contexts six times. The label mapping
 varies by seed. The test measures retention of practiced distinctions.
 It cannot measure a person's thinking or generalization to real projects.
 Keep runtime suppliers distinct from GPT assistance during development.
+
+The Council challenge uses `reversal(factory, seed=83)` and `Recent`.
+Compare accuracy and coverage before and after the midpoint change.
+Any claim for long memory needs a condition in which recency loses too.
