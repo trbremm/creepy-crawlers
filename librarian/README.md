@@ -1,5 +1,10 @@
 # Librarian · which question is new?
 
+[Unmapped studies](UNMAPPED.md) lists one comparison route to a verified
+reader for each unmapped study at the recorded snapshot. Run
+`python -m librarian.routes HEAD` for the current committed catalog.
+Follow the questions to plan a test. No skill is reassigned.
+
 [Local homeostasis](HOMEOSTASIS.md) schedules the research body and isolated Dreamscape.
 
 The [project Librarian](ROLE.md) checks relationships and runs the
