@@ -42,7 +42,7 @@ and food. No capture, ingestion or full articulated walking was measured.
 ## Result per mirror world
 
 Three held-out starts 7011, 7022 and 7033 crossed eight masks and two signal
-strengths. Each cell has 48 cases. See [checkpoints and counts](1915-quill-evidence.json).
+strengths. Each cell has 48 cases. See [checkpoints and counts](../../results/2026-12-18/1915-quill-evidence.json).
 
 | Frozen arm | Hold | Switch |
 |---|---:|---:|

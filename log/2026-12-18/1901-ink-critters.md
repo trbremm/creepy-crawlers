@@ -14,7 +14,7 @@ supplied. A change in the winner does not prove a new motor skill.
 ## First comparison
 
 Run python argiope/quill_trial.py with Playwright and local Chrome (159 here).
-See [per-start counts](1901-quill-results.json). Seeded starts 11, 23 and 37
+See [per-start counts](../../results/2026-12-18/1901-quill-results.json). Seeded starts 11, 23 and 37
 matched eight bodies and their initial positions. Later random draws may
 diverge. Each run advances the live arena 1000 steps at 50 Hz with rendering
 and frame-based practice suspended. Count changes of the dispatched skill,

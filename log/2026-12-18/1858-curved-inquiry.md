@@ -100,7 +100,7 @@ the control change. The 31-fork repeats matched original live digests.
 |50|80|63,63,63|64,64,64|8,8,8|1,1,1|
 
 Run python -m pandora.curved_contexts to reconstruct the count from
-[the frozen observations](1858-curved-inquiry.json). Enumerating every
+[the frozen observations](../../results/2026-12-18/1858-curved-inquiry.json). Enumerating every
 subset of available readings across the eight cases gives exactly 64
 possible noiseless held vectors. None is given to the growing volume as
 a destination. The audit uses structural links only when the physical

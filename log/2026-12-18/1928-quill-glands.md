@@ -24,7 +24,7 @@ choice changes, retain the failure. No gain tuning.
 
 Run python -m pandora grow "Probe expected needs" --body InkCritters
 --test quill_glands --out spawn/local/gland-probe then python -m pandora
-verify spawn/local/gland-probe. [Trace](1928-gland-probes.json) uses side 0
+verify spawn/local/gland-probe. [Trace](../../results/2026-12-18/1928-gland-probes.json) uses side 0
 for food and 1 for warmth. Samples give tick, seek, trail and warm readouts.
 
 ## What was injected

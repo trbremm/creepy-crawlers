@@ -31,7 +31,7 @@ Check intermediate relative offsets for binary versus gradual changes.
 
 From the repository root run python -m pandora.breadth_phase with Python
 and Node 22. Optional positional seeds default to 11 29 47. See the
-[measured rows](1939-breadth-phase.json). Reuses the lab 340 read head in
+[measured rows](../../results/2026-12-18/1939-breadth-phase.json). Reuses the lab 340 read head in
 every arm. These new phase signals describe the scene, separate from the
 head that aligns bending branches.
 

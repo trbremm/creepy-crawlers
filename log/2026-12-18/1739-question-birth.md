@@ -134,4 +134,4 @@ sensor twin and the third-touch substitution.
 
 Original twelve runs reproduced including checkpoints and rows. Pandora
 growth check passed 43 tests. The experiment is a lead pending independent
-verification. See [measurements](1739-question-birth.json).
+verification. See [measurements](../../results/2026-12-18/1739-question-birth.json).

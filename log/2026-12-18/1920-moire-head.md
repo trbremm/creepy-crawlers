@@ -15,7 +15,7 @@ degrees, the 80-fork budget, all seeds, questions and prices unchanged.
 ## Result
 
 Run python -m pandora.test_moire_head and python -m pandora.moire_head
-with Python and Node 22. [Raw exams](1920-moire-head.json) include
+with Python and Node 22. [Raw exams](../../results/2026-12-18/1920-moire-head.json) include
 checkpoint digests, routes and eight reports per arm. The original
 curved inquiry regression suite also passed. Baseline and task details
 are in [lab 339](1858-curved-inquiry.md).

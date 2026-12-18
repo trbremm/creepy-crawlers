@@ -78,8 +78,10 @@ class Delivery(unittest.TestCase):
         config["order"] = ["", "volume/smooth.html", *[row["path"] for row in config["native"]]]
         from argiope.bench import LIVE
         # A small checkout keeps the dependent toys registered, just as a full build does.
+        related = {ref for p in (self.root/"experiments").glob("*.json")
+                   for ref in load(p).get("related", [])}
         for key, path in load(ROOT/"argiope/site.json")["instruments"].items():
-            if path in LIVE.values() and key not in config["instruments"]:
+            if (path in LIVE.values() or key in related) and key not in config["instruments"]:
                 config["instruments"][key] = path
                 genome = load(ROOT/f"experiments/site/{key}.json")
                 config["order"].extend(row["path"] for row in genome["routes"])

@@ -25,5 +25,5 @@ def reachable(trial):
 if __name__ == '__main__':
     import json
     from .cajal_school import ROOT
-    for row in json.loads((ROOT/'log/2026-12-18/1858-curved-inquiry.json').read_text()):
+    for row in json.loads((ROOT/'results/2026-12-18/1858-curved-inquiry.json').read_text()):
         print(row['cone'], row['capacity'], row['seed'], reachable(row))

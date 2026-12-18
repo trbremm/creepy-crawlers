@@ -30,7 +30,7 @@ class TestCurved(unittest.TestCase):
             run(board, [])
 
     def test_legacy(self):
-        original = json.loads((ROOT/'log/2026-12-18/1739-question-birth.json').read_text())
+        original = json.loads((ROOT/'results/2026-12-18/1739-question-birth.json').read_text())
         self.assertEqual(school(11, 0, True), next(x for x in original
             if x['seed']==11 and x['shift']==0 and x['revisit']))
 

@@ -22,7 +22,7 @@ if the lane actually requires the action. Keep the original deadline.
 
 ## Reproduce and inspect
 
-Use the [Dreamscape commands](../../pandora/DREAMSCAPE.md). The [record](1934-quill-results.json)
+Use the [Dreamscape commands](../../pandora/DREAMSCAPE.md). The [record](../../results/2026-12-18/1934-quill-results.json)
 keeps the developmental card, lessons, checkpoints and all test traces.
 Verify recomputes every result. A serialized copy at tick 4 matched each
 intact trip. Changing only the hidden outcome reproduced every pre-change
