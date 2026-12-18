@@ -1,0 +1,13 @@
+{
+  "topic": "pandora-local-ear",
+  "intent": "Recognize taught phrases without a desktop recognizer.",
+  "intervention": "Cross two synthetic voices with enrollment of negative examples at fixed thresholds and held rate.",
+  "observation": "16/16 positives in both two-voice arms. Reject examples reduced false matches from 6/8 to 0/8. Both synthetic we questions matched I.",
+  "interpretation": "Store explicit negative examples and require review. See pandora/SPEECH.md.",
+  "uncertainty": "Synthetic only. No human enrollment or general dictation evidence. Windows supplies optional spoken replies.",
+  "next_test": "Hold out unfamiliar speakers and matched pronoun pairs using public synthetic audio.",
+  "source": "log/2026-12-18/0917-local-ear.md",
+  "revision": "06cb106273da86f04b0dbc3886d26b0050dacc44",
+  "outcome": "supports",
+  "audience": "Pandora and Mozart"
+}
