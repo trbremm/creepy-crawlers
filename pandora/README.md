@@ -1,5 +1,7 @@
 # Pandora
 
+[Curiosity](CURIOSITY.md) lets Pandora weigh the cost of asking again. Try `python -B -S -m pandora curiosity --target 34 --reserve` and repeat with `--example`.
+
 **[Cognition](COGNITION.md)** Ask Pandora to discover why a response disappears, predict a minimal repair and check it on an isolated copy with `python -B -S -m pandora cognition FRESH_FOLDER`.
 
 [Local practice](GROWTH.md) remembers selections and reviewed corrections. Run `python -m pandora growth` to see recurring obstacles.

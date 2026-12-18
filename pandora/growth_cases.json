@@ -43,5 +43,14 @@
     "test": "test_challenge_supersets",
     "control": "test_unstable_evidence",
     "limit": "Unprobed exceptions remain possible. Reopen on disagreement."
+  },
+  {
+    "goal": "Decide when another question is worth its cost",
+    "tried": "Score only the immediate answer",
+    "scaffold": "Ask every available question up to a fixed budget",
+    "replacement": "Use curiosity to compare future losses with answering or abstaining now",
+    "test": "test_joint_value",
+    "control": "test_expensive_question",
+    "limit": "Boolean questions over a small prior. Unrepresented cases can fool the planner."
   }
 ]

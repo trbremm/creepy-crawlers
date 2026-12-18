@@ -17,6 +17,8 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    from .curiosity_lab import arguments as curiosity_arguments
+    curiosity_arguments(sub.add_parser("curiosity", help="Decide when another observation is worth its cost"))
     study = sub.add_parser("cognition", help="Probe what Pandora's own recall operations preserve")
     study.add_argument("folder", help="fresh report directory, or prior report for verification")
     study.add_argument("--recovery", action="store_true", help="challenge cancellation and alternate routes")
@@ -234,6 +236,9 @@ def main():
     except SystemExit as exc:
         growth.note("command", "parser", "error" if exc.code else "completed")
         raise
+    if opts.action == "curiosity":
+        from .curiosity_lab import main as curiosity_main
+        return curiosity_main(opts)
     if opts.action == "cognition":
         if opts.recovery:
             from .recovery_lab import run, try_case

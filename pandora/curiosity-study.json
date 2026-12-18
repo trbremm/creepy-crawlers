@@ -1,0 +1,1075 @@
+{
+ "prior": [
+  {
+   "12": true,
+   "13": true,
+   "14": false,
+   "15": false,
+   "16": false,
+   "23": true,
+   "24": false,
+   "25": false,
+   "26": false,
+   "34": false,
+   "35": false,
+   "36": false,
+   "45": true,
+   "46": true,
+   "56": true
+  },
+  {
+   "12": true,
+   "13": false,
+   "14": true,
+   "15": false,
+   "16": false,
+   "23": false,
+   "24": true,
+   "25": false,
+   "26": false,
+   "34": false,
+   "35": true,
+   "36": true,
+   "45": false,
+   "46": false,
+   "56": true
+  },
+  {
+   "12": true,
+   "13": false,
+   "14": false,
+   "15": true,
+   "16": false,
+   "23": false,
+   "24": false,
+   "25": true,
+   "26": false,
+   "34": true,
+   "35": false,
+   "36": true,
+   "45": false,
+   "46": true,
+   "56": false
+  },
+  {
+   "12": true,
+   "13": false,
+   "14": false,
+   "15": false,
+   "16": true,
+   "23": false,
+   "24": false,
+   "25": false,
+   "26": true,
+   "34": true,
+   "35": true,
+   "36": false,
+   "45": true,
+   "46": false,
+   "56": false
+  },
+  {
+   "12": false,
+   "13": true,
+   "14": true,
+   "15": false,
+   "16": false,
+   "23": false,
+   "24": false,
+   "25": true,
+   "26": true,
+   "34": true,
+   "35": false,
+   "36": false,
+   "45": false,
+   "46": false,
+   "56": true
+  },
+  {
+   "12": false,
+   "13": true,
+   "14": false,
+   "15": true,
+   "16": false,
+   "23": false,
+   "24": true,
+   "25": false,
+   "26": true,
+   "34": false,
+   "35": true,
+   "36": false,
+   "45": false,
+   "46": true,
+   "56": false
+  },
+  {
+   "12": false,
+   "13": true,
+   "14": false,
+   "15": false,
+   "16": true,
+   "23": false,
+   "24": true,
+   "25": true,
+   "26": false,
+   "34": false,
+   "35": false,
+   "36": true,
+   "45": true,
+   "46": false,
+   "56": false
+  },
+  {
+   "12": false,
+   "13": false,
+   "14": true,
+   "15": true,
+   "16": false,
+   "23": true,
+   "24": false,
+   "25": false,
+   "26": true,
+   "34": false,
+   "35": false,
+   "36": true,
+   "45": true,
+   "46": false,
+   "56": false
+  },
+  {
+   "12": false,
+   "13": false,
+   "14": true,
+   "15": false,
+   "16": true,
+   "23": true,
+   "24": false,
+   "25": true,
+   "26": false,
+   "34": false,
+   "35": true,
+   "36": false,
+   "45": false,
+   "46": true,
+   "56": false
+  },
+  {
+   "12": false,
+   "13": false,
+   "14": false,
+   "15": true,
+   "16": true,
+   "23": true,
+   "24": true,
+   "25": false,
+   "26": false,
+   "34": true,
+   "35": false,
+   "36": false,
+   "45": false,
+   "46": false,
+   "56": true
+  }
+ ],
+ "scores": {
+  "0": {
+   "plan": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 426,
+    "histogram": [
+     0,
+     0,
+     24,
+     126
+    ],
+    "unsupported": 0,
+    "loss": 0
+   },
+   "never": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "always": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 0
+   },
+   "ordered": {
+    "total": 150,
+    "correct": 84,
+    "wrong": 0,
+    "abstained": 66,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 2310
+   },
+   "one": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 0
+   },
+   "unseen": {
+    "total": 150,
+    "correct": 40,
+    "wrong": 110,
+    "abstained": 0,
+    "probes": 386,
+    "histogram": [
+     0,
+     9,
+     46,
+     95
+    ],
+    "unsupported": 0,
+    "loss": 11000
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 40,
+    "wrong": 110,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 11000
+   }
+  },
+  "5": {
+   "plan": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 1500
+   },
+   "never": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "always": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 2250
+   },
+   "ordered": {
+    "total": 150,
+    "correct": 84,
+    "wrong": 0,
+    "abstained": 66,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 4560
+   },
+   "one": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "unseen": {
+    "total": 150,
+    "correct": 78,
+    "wrong": 72,
+    "abstained": 0,
+    "probes": 240,
+    "histogram": [
+     0,
+     60,
+     90,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 8400
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 90,
+    "wrong": 60,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 7500
+   }
+  },
+  "12": {
+   "plan": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 3600
+   },
+   "never": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "always": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 5400
+   },
+   "ordered": {
+    "total": 150,
+    "correct": 84,
+    "wrong": 0,
+    "abstained": 66,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 7710
+   },
+   "one": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "unseen": {
+    "total": 150,
+    "correct": 78,
+    "wrong": 72,
+    "abstained": 0,
+    "probes": 240,
+    "histogram": [
+     0,
+     60,
+     90,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 10080
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 90,
+    "wrong": 60,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 9600
+   }
+  },
+  "20": {
+   "plan": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "never": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "always": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 9000
+   },
+   "ordered": {
+    "total": 150,
+    "correct": 84,
+    "wrong": 0,
+    "abstained": 66,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 11310
+   },
+   "one": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "unseen": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 60,
+    "abstained": 90,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 9150
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   }
+  },
+  "40": {
+   "plan": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "never": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "always": {
+    "total": 150,
+    "correct": 84,
+    "wrong": 0,
+    "abstained": 66,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 20310
+   },
+   "ordered": {
+    "total": 150,
+    "correct": 84,
+    "wrong": 0,
+    "abstained": 66,
+    "probes": 450,
+    "histogram": [
+     0,
+     0,
+     0,
+     150
+    ],
+    "unsupported": 0,
+    "loss": 20310
+   },
+   "one": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   },
+   "unseen": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 60,
+    "abstained": 90,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 9150
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 0,
+    "wrong": 0,
+    "abstained": 150,
+    "probes": 0,
+    "histogram": [
+     150,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 5250
+   }
+  }
+ },
+ "examples": {
+  "0/0": {
+   "answer": true,
+   "stop": {
+    "action": "answer",
+    "answer": true,
+    "ask": null,
+    "support": 1,
+    "yes": 1,
+    "stop": 0.0,
+    "expected": 0.0
+   },
+   "log": [
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "13",
+      "support": 10,
+      "yes": 4,
+      "stop": 35.0,
+      "expected": 0.0
+     },
+     "asked": "13",
+     "price": 0,
+     "observed": true
+    },
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "14",
+      "support": 4,
+      "yes": 1,
+      "stop": 25.0,
+      "expected": 0.0
+     },
+     "asked": "14",
+     "price": 0,
+     "observed": false
+    },
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "23",
+      "support": 3,
+      "yes": 1,
+      "stop": 33.333333333333336,
+      "expected": 0.0
+     },
+     "asked": "23",
+     "price": 0,
+     "observed": true
+    }
+   ],
+   "spent": 0,
+   "actual": true,
+   "loss": 0
+  },
+  "0/9": {
+   "answer": false,
+   "stop": {
+    "action": "answer",
+    "answer": false,
+    "ask": null,
+    "support": 1,
+    "yes": 0,
+    "stop": 0.0,
+    "expected": 0.0
+   },
+   "log": [
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "13",
+      "support": 10,
+      "yes": 4,
+      "stop": 35.0,
+      "expected": 0.0
+     },
+     "asked": "13",
+     "price": 0,
+     "observed": false
+    },
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "14",
+      "support": 6,
+      "yes": 3,
+      "stop": 35.0,
+      "expected": 0.0
+     },
+     "asked": "14",
+     "price": 0,
+     "observed": false
+    },
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "23",
+      "support": 3,
+      "yes": 2,
+      "stop": 33.333333333333336,
+      "expected": 0.0
+     },
+     "asked": "23",
+     "price": 0,
+     "observed": true
+    }
+   ],
+   "spent": 0,
+   "actual": false,
+   "loss": 0
+  },
+  "5/0": {
+   "answer": true,
+   "stop": {
+    "action": "answer",
+    "answer": true,
+    "ask": null,
+    "support": 1,
+    "yes": 1,
+    "stop": 0.0,
+    "expected": 0.0
+   },
+   "log": [
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "13",
+      "support": 10,
+      "yes": 4,
+      "stop": 35.0,
+      "expected": 10.0
+     },
+     "asked": "13",
+     "price": 5,
+     "observed": true
+    },
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "23",
+      "support": 4,
+      "yes": 1,
+      "stop": 25.0,
+      "expected": 5.0
+     },
+     "asked": "23",
+     "price": 5,
+     "observed": true
+    }
+   ],
+   "spent": 10,
+   "actual": true,
+   "loss": 10
+  },
+  "5/9": {
+   "answer": false,
+   "stop": {
+    "action": "answer",
+    "answer": false,
+    "ask": null,
+    "support": 3,
+    "yes": 0,
+    "stop": 0.0,
+    "expected": 0.0
+   },
+   "log": [
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "13",
+      "support": 10,
+      "yes": 4,
+      "stop": 35.0,
+      "expected": 10.0
+     },
+     "asked": "13",
+     "price": 5,
+     "observed": false
+    },
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "23",
+      "support": 6,
+      "yes": 3,
+      "stop": 35.0,
+      "expected": 5.0
+     },
+     "asked": "23",
+     "price": 5,
+     "observed": true
+    }
+   ],
+   "spent": 10,
+   "actual": false,
+   "loss": 10
+  },
+  "12/0": {
+   "answer": true,
+   "stop": {
+    "action": "answer",
+    "answer": true,
+    "ask": null,
+    "support": 1,
+    "yes": 1,
+    "stop": 0.0,
+    "expected": 0.0
+   },
+   "log": [
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "13",
+      "support": 10,
+      "yes": 4,
+      "stop": 35.0,
+      "expected": 24.0
+     },
+     "asked": "13",
+     "price": 12,
+     "observed": true
+    },
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "23",
+      "support": 4,
+      "yes": 1,
+      "stop": 25.0,
+      "expected": 12.0
+     },
+     "asked": "23",
+     "price": 12,
+     "observed": true
+    }
+   ],
+   "spent": 24,
+   "actual": true,
+   "loss": 24
+  },
+  "12/9": {
+   "answer": false,
+   "stop": {
+    "action": "answer",
+    "answer": false,
+    "ask": null,
+    "support": 3,
+    "yes": 0,
+    "stop": 0.0,
+    "expected": 0.0
+   },
+   "log": [
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "13",
+      "support": 10,
+      "yes": 4,
+      "stop": 35.0,
+      "expected": 24.0
+     },
+     "asked": "13",
+     "price": 12,
+     "observed": false
+    },
+    {
+     "decision": {
+      "action": "ask",
+      "answer": null,
+      "ask": "23",
+      "support": 6,
+      "yes": 3,
+      "stop": 35.0,
+      "expected": 12.0
+     },
+     "asked": "23",
+     "price": 12,
+     "observed": true
+    }
+   ],
+   "spent": 24,
+   "actual": false,
+   "loss": 24
+  },
+  "20/0": {
+   "answer": null,
+   "stop": {
+    "action": "abstain",
+    "answer": null,
+    "ask": null,
+    "support": 10,
+    "yes": 4,
+    "stop": 35.0,
+    "expected": 35.0
+   },
+   "log": [],
+   "spent": 0,
+   "actual": true,
+   "loss": 35
+  },
+  "20/9": {
+   "answer": null,
+   "stop": {
+    "action": "abstain",
+    "answer": null,
+    "ask": null,
+    "support": 10,
+    "yes": 4,
+    "stop": 35.0,
+    "expected": 35.0
+   },
+   "log": [],
+   "spent": 0,
+   "actual": false,
+   "loss": 35
+  },
+  "40/0": {
+   "answer": null,
+   "stop": {
+    "action": "abstain",
+    "answer": null,
+    "ask": null,
+    "support": 10,
+    "yes": 4,
+    "stop": 35.0,
+    "expected": 35.0
+   },
+   "log": [],
+   "spent": 0,
+   "actual": true,
+   "loss": 35
+  },
+  "40/9": {
+   "answer": null,
+   "stop": {
+    "action": "abstain",
+    "answer": null,
+    "ask": null,
+    "support": 10,
+    "yes": 4,
+    "stop": 35.0,
+    "expected": 35.0
+   },
+   "log": [],
+   "spent": 0,
+   "actual": false,
+   "loss": 35
+  }
+ }
+}

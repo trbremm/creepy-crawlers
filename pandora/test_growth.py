@@ -175,3 +175,16 @@ class Practice(unittest.TestCase):
         for bad in ({"control":cases[0]["test"]}, {"test":"test_invented"}, {"tried":""}):
             with self.assertRaises(ValueError):
                 g.validate([cases[0] | bad], Practice)
+
+    def joint_value(self, price):
+        from .curiosity import Planner
+        rows = [dict(a=a, b=b, t=a != b) for a in (True, False) for b in (True, False)]
+        return Planner(rows, "t", dict(a=price, b=price))
+
+    def test_joint_value(self):
+        plan = self.joint_value(5)
+        self.assertEqual(plan.decide({}, 1)["action"], "abstain")
+        self.assertEqual(plan.decide({}, 2)["expected"], 10)
+
+    def test_expensive_question(self):
+        self.assertEqual(self.joint_value(20).decide({}, 3)["action"], "abstain")

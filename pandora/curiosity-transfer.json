@@ -1,0 +1,335 @@
+{
+ "added": {
+  "12": true,
+  "13": true,
+  "14": true,
+  "15": true,
+  "16": true,
+  "23": true,
+  "24": true,
+  "25": true,
+  "26": true,
+  "34": true,
+  "35": true,
+  "36": true,
+  "45": true,
+  "46": true,
+  "56": true
+ },
+ "scores": {
+  "original": {
+   "ordinary": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 1500
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 90,
+    "wrong": 60,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 7500
+   }
+  },
+  "duplicate": {
+   "ordinary": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 1500
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 90,
+    "wrong": 60,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 7500
+   }
+  },
+  "expanded": {
+   "ordinary": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 1500
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 1500
+   }
+  },
+  "short": {
+   "ordinary": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 1500
+   },
+   "reserve": {
+    "total": 150,
+    "correct": 150,
+    "wrong": 0,
+    "abstained": 0,
+    "probes": 300,
+    "histogram": [
+     0,
+     0,
+     150,
+     0
+    ],
+    "unsupported": 0,
+    "loss": 1500
+   }
+  }
+ },
+ "examples": {
+  "ordinary": [
+   {
+    "answer": true,
+    "stop": {
+     "action": "answer",
+     "answer": true,
+     "ask": null,
+     "support": 2,
+     "yes": 2,
+     "stop": 0.0,
+     "expected": 0.0
+    },
+    "log": [
+     {
+      "decision": {
+       "action": "ask",
+       "answer": null,
+       "ask": "13",
+       "support": 11,
+       "yes": 5,
+       "stop": 35.0,
+       "expected": 10.0
+      },
+      "asked": "13",
+      "price": 5,
+      "observed": true
+     },
+     {
+      "decision": {
+       "action": "ask",
+       "answer": null,
+       "ask": "23",
+       "support": 5,
+       "yes": 2,
+       "stop": 35.0,
+       "expected": 5.0
+      },
+      "asked": "23",
+      "price": 5,
+      "observed": true
+     }
+    ],
+    "spent": 10,
+    "actual": true,
+    "loss": 10
+   },
+   {
+    "answer": true,
+    "stop": {
+     "action": "answer",
+     "answer": true,
+     "ask": null,
+     "support": 3,
+     "yes": 3,
+     "stop": 0.0,
+     "expected": 0.0
+    },
+    "log": [
+     {
+      "decision": {
+       "action": "ask",
+       "answer": null,
+       "ask": "13",
+       "support": 11,
+       "yes": 5,
+       "stop": 35.0,
+       "expected": 10.0
+      },
+      "asked": "13",
+      "price": 5,
+      "observed": false
+     },
+     {
+      "decision": {
+       "action": "ask",
+       "answer": null,
+       "ask": "23",
+       "support": 6,
+       "yes": 3,
+       "stop": 35.0,
+       "expected": 5.0
+      },
+      "asked": "23",
+      "price": 5,
+      "observed": false
+     }
+    ],
+    "spent": 10,
+    "actual": true,
+    "loss": 10
+   }
+  ],
+  "reserve": [
+   {
+    "answer": true,
+    "stop": {
+     "action": "answer",
+     "answer": true,
+     "ask": null,
+     "support": 2,
+     "yes": 2,
+     "stop": 0.0,
+     "expected": 0.0
+    },
+    "log": [
+     {
+      "decision": {
+       "action": "ask",
+       "answer": null,
+       "ask": "13",
+       "support": 11,
+       "yes": 5,
+       "stop": 35.0,
+       "expected": 10.0
+      },
+      "asked": "13",
+      "price": 5,
+      "observed": true
+     },
+     {
+      "decision": {
+       "action": "ask",
+       "answer": null,
+       "ask": "23",
+       "support": 5,
+       "yes": 2,
+       "stop": 35.0,
+       "expected": 5.0
+      },
+      "asked": "23",
+      "price": 5,
+      "observed": true
+     }
+    ],
+    "spent": 10,
+    "actual": true,
+    "loss": 10
+   },
+   {
+    "answer": true,
+    "stop": {
+     "action": "answer",
+     "answer": true,
+     "ask": null,
+     "support": 2,
+     "yes": 2,
+     "stop": 0.0,
+     "expected": 0.0
+    },
+    "log": [
+     {
+      "decision": {
+       "action": "ask",
+       "answer": null,
+       "ask": "13",
+       "support": 11,
+       "yes": 5,
+       "stop": 35.0,
+       "expected": 10.0
+      },
+      "asked": "13",
+      "price": 5,
+      "observed": true
+     },
+     {
+      "decision": {
+       "action": "ask",
+       "answer": null,
+       "ask": "23",
+       "support": 5,
+       "yes": 2,
+       "stop": 35.0,
+       "expected": 5.0
+      },
+      "asked": "23",
+      "price": 5,
+      "observed": true
+     }
+    ],
+    "spent": 10,
+    "actual": true,
+    "loss": 10
+   }
+  ]
+ }
+}
