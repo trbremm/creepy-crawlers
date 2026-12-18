@@ -92,3 +92,26 @@ answers against a simpler alternative. They come from supplied scenario
 questions and can include appropriate abstentions. The [tool comparison](menus.json)
 uses invented menus and a temporary Pandora database. No live routing
 change follows from either report. [Interpretation](../log/2026-12-18/0920-retention.md).
+
+## Practice with research dilemmas
+
+In a private Windows session double-click **Teach Thiago.cmd** in the checkout
+root, or run `python -B -S -m thiago.practice` with Python 3.11+ and Tk.
+Practice starts disabled. Enable it yourself only if you want to save answers.
+Choose what you would try first. No answer is required. Skipped cards return
+on the next round. Closing mid-card preserves a pending hidden forecast.
+
+The 16 cards cross four subjects with four situations. Before each choice
+the pilot records a forecast from earlier answers in that situation. It needs
+at least two answers and a strict majority. After choosing, inspect the guess
+and alternative. Use **Ask by subject** or **Ask by situation** for a suggestion
+without saving another example. The two views may disagree. They have no
+authority. Wording and groups are supplied and the tool does not read free text.
+
+Use **Review answers** to correct or forget one. Corrections invalidate older
+forecasts for that situation. Subject hints are recomputed. Disable cancels
+pending offers. Erase deletes the practice records and disables practice.
+This separate unencrypted file, `practice-v1.sqlite3`, sits beside the manual
+pilot file and follows the same local storage cautions. The two stores have
+separate consent, disable and deletion controls. No observer integration.
+See the [invented trials](../log/2026-12-18/1011-thiago-practice.md).
