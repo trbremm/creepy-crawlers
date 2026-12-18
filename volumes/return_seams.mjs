@@ -90,8 +90,8 @@ export function develop(board,saved){
     pending=undefined
     field.step({})
   }
-  function recall(cut=false){
-    field.step({},{split:gene.switch===true})
+  function recall(cut=false,hold=false){
+    field.step({},{split:gene.switch===true,request:true,hold})
     const {x,v}=field.save()
     pending=x.concat(v)
     const drive=links.map(row=>cut?0:row.reduce((s,e)=>s+pending[e.source]*e.weight,0))

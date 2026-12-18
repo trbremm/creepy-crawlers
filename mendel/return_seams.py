@@ -16,9 +16,17 @@ def write(seed=11, switched=False):
     return gene
 
 
+def strain(seed=11, sensitive=True):
+    if type(sensitive) is not bool:
+        raise ValueError("invalid strain receptor")
+    return dict(write(seed), strain=dict(on=.12, off=.045, request=.06 if sensitive else .12))
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
+    if "strain" in gene:
+        clean = strain(gene["seed"],gene["strain"]["request"] == .06)
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))
@@ -36,5 +44,7 @@ def grow(gene):
     brain = dict(material,shape=[3,3,9],edges=edges,ports=[],substeps=clean["steps"],
                  inputs=random.Random(clean["seed"]).sample(range(size),8),
                  fatigue=0,plasticity=0)
+    if "strain" in clean:
+        brain.update(strain=clean["strain"])
     motor = dict(material,substeps=2,ports=[])
     return dict(gene=clean,brain=brain,motor=motor)

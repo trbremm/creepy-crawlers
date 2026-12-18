@@ -7,7 +7,7 @@ globalThis.fetch=net.Socket.prototype.connect=()=>{attempts++;throw Error("offli
 const {board,saved,episodes,mode,price,cut}=JSON.parse(readFileSync(0,'utf8'))
 const brain=develop(board,saved)
 const results=[],changes=[]
-for(const {reset,observations,count,labels,delay=0} of episodes){
+for(const {reset,observations,count,labels,delay=0,hold=false} of episodes){
   if(!Number.isSafeInteger(count)||count<0||count>1000||
      (labels&&labels.length!==count))throw Error("bad return count")
   if(reset)brain.reset()
@@ -16,7 +16,7 @@ for(const {reset,observations,count,labels,delay=0} of episodes){
   for(let i=0;i<delay;i++)brain.wait()
   const replies=[]
   for(let i=0;i<count;i++){
-    replies.push(brain.recall(cut))
+    replies.push(brain.recall(cut,hold))
     if(labels){
       const update=brain.feedback(labels[i],{mode,price})
       if(update)changes.push(update)

@@ -8,6 +8,8 @@ export function tissue(g,saved){
     if(!Array.isArray(s?.[key])||s[key].length!==m||
        !s[key].every(x=>Number.isFinite(x)&&(key!=='load'||x>=0)))
       throw Error('bad voice checkpoint');
+  if(g.strain && s.load.some((v,i)=>v!==0 && (v!==1 || !g.edges[i][3])))
+    throw Error('bad strain seam');
   function channel(fields,count){
     if(fields===undefined)return null;
     if(!Array.isArray(fields)||fields.length!==count||!Number.isInteger(fields[0])||
@@ -26,7 +28,18 @@ export function tissue(g,saved){
         const [a,b,axial,middle]=g.edges[k];
         if(middle&&cut.split)continue;
         const d=s.x[b]-s.x[a];
-        const pull=(axial?g.axial:g.lateral)*d/(1+g.fatigue*s.load[k]);
+        // For strain founders only, load is a contact bit. A permanent
+        // half-spring remains when the parallel half is absent.
+        let strength=1;
+        if(g.strain && middle){
+          if(!cut.hold){
+            const r=g.strain;
+            const threshold=s.load[k]?r.off:(cut.request?r.request:r.on);
+            s.load[k]=+(Math.abs(d)>=threshold);
+          }
+          strength=(1+s.load[k])/2;
+        }
+        const pull=strength*(axial?g.axial:g.lateral)*d/(1+g.fatigue*s.load[k]);
         f[a]+=pull;
         f[b]-=pull;
         if(!cut.freeze&&!cut.noWrite)s.load[k]+=g.plasticity*(d*d-s.load[k]);
