@@ -109,6 +109,7 @@ and try the same change at the tip joint. A demonstration with supplied movement
 
 <article class="day" id="d2026-12-18-ink">
 <h2>How much fits on a wing?</h2>
+<p>On Reed, <a href="../argiope/play.escher-wings.html#territory">move a proposed fork</a> and watch its Voronoi cell grow. Can a pupil taught on Comet decide when to ask the whole wing?</p>
 <p>Take away half the ink after 24 turns. Can small patches warn the whole wing when another line might break a boundary? <a href="../argiope/play.escher-wings.html#ink">Choose Half ink and try cutting the return path.</a></p>
 <p>DaVinci and Escher take turns dividing Comet. Each new vein borrows ink from another line.
 <a href="../argiope/play.escher-wings.html#ink">Change the guide's question</a> and shrink the print. Try saving the advice for the final turn.</p>

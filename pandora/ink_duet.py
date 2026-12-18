@@ -12,13 +12,19 @@ from .artist_pair import ROOT, WORKER, SEEDS, mendel, cajal, node_env, save
 MODES=("soloD","soloE","neither","DtoE","EtoD","shift","both")
 
 
-def play(seed,shape,modes,revision=1):
-    rows=json.loads((ROOT/"escher/wings/specimens.json").read_bytes())[shape]
+def play(seed,shape,modes,revision=1,settings=None):
+    rows=json.loads((ROOT/"escher/wings/specimens.json").read_bytes())[shape.removesuffix("-T")]
+    if shape.endswith("-T"):
+        rows=["".join(row) for row in zip(*rows)]
     graph=decompose(rows)
     saved=json.loads((ROOT/f"escher/duet/{seed}-contacts.json").read_bytes())
     board=mendel.grow(mendel.write(seed))
-    jobs=[dict(saved=saved,graph=graph,mode=mode,seed=seed,revision=revision) for mode in modes]
-    files=["pandora/ink_duet.mjs","davinci/paper_graph.mjs","volumes/artist_pair.mjs","volumes/voice.mjs","pandora/wing_inquiry.mjs"]
+    jobs=[dict(saved=saved,graph=graph,mode=mode,seed=seed,revision=revision,**(settings or {}).get(mode,{})) for mode in modes]
+    if revision>=13:
+        routing=mendel.grow(mendel.write(seed,routing=True))
+        for job in jobs:
+            job["routing"]=routing
+    files=["pandora/ink_duet.mjs","davinci/paper_graph.mjs","volumes/artist_pair.mjs","volumes/voice.mjs","pandora/wing_inquiry.mjs","escher/territory.mjs"]
     script=WORKER.replace("pandora/cajal_school.mjs",files[0])
     cmd=["node","--permission",*["--allow-fs-read="+f for f in files],
          "--input-type=module","-e",script]

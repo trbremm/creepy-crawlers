@@ -9,8 +9,8 @@ from escher.ink_modes import targets, pair, transform
 from .causal_dream import WORKER, ROOT, SEEDS, node_env, save
 
 
-def offline(seed,jobs):
-    board=mendel.grow(mendel.write(seed))
+def offline(seed,jobs,*,routing=False):
+    board=mendel.grow(mendel.write(seed,routing=routing))
     files=["volumes/artist_pair.mjs","volumes/voice.mjs"]
     script=WORKER.replace("pandora/cajal_school.mjs",files[0])
     cmd=["node","--permission",*["--allow-fs-read="+f for f in files],

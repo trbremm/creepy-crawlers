@@ -1,3 +1,4 @@
+import {territory} from '../escher/territory.mjs';
 import {ask,turns,select} from './wing_inquiry.mjs';
 import {artist} from '../volumes/artist_pair.mjs';
 import {propose} from '../davinci/paper_graph.mjs';
@@ -20,6 +21,7 @@ function raster(w,h){
     let t=4095;
     while(t>0&&hist[t]<budget)budget-=hist[t--];
     if(!t)throw Error("paper exhausted");
+    print.threshold=t;
     const ink=new Uint8Array(n);
     for(let i=0;i<n;i++)if(field[i]>t||field[i]===t&&budget-->0)ink[i]=1;
     return ink;
@@ -128,9 +130,10 @@ function forecast(mode,t,steps){
   };
 }
 
-export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
+export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1,router,schedule,routing}){
   const pupil=artist(board,saved,{power:true});
   const hand=pupil.pair;
+  const gate=router?artist(routing??board,router,{raw:true,equal:revision===12,motor:mode==="motor",split:mode==="split"}):null;
   const w=(Math.max(...graph.xy.map(p=>p[0]))+3)*scale;
   const h=(Math.max(...graph.xy.map(p=>p[1]))+3)*scale;
   const {dab,print}=raster(w,h);
@@ -171,14 +174,53 @@ export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
       record(24.5);
     }
     const proof=shock?options=>{
+      let route,signals,reading,local;
+      const school=revision>=12&&mode==="school";
+      if(revision>=12){
+        local=options.reduce((a,b)=>a.cost<=b.cost?a:b);
+        const area=territory(impression,w,local.x,local.y);
+        signals={area,span:Math.min(...local.rays)};
+        if(revision>=13){
+          signals.pressure=print.threshold;
+        }
+        if(!school&&revision>=13){
+          if(schedule)route=schedule[t-25];
+          else {
+            const key=mode==="span"?"span":"area";
+            const scale=(name,raw)=>revision===13?raw:(signals[name]-router.units[name][0])/router.units[name][1];
+            const x=scale(key,key==="span"?signals.span/16:area/256);
+            const [drawDrive]=gate.pair(scale("pressure",(4095-signals.pressure)/512),1);
+            const [consult]=gate.pair(x,1,1,2);
+            reading=[drawDrive,consult];
+            route=drawDrive<=0?"rest":consult>0?"up":"local";
+          }
+          if(route!=="up")return {...local,signals,reading,route,rest:route==="rest"};
+        }else if(!school){
+          reading=gate?.pair(mode==="span"?signals.span/16:area/256,1);
+          if(schedule)route=schedule[t-25];
+          else {
+            const [here,up]=reading;
+            route=Math.max(here,up)<=0?"rest":here>=up?"local":"up";
+          }
+          if(route!=="up")return {...local,signals,reading,route,rest:route==="rest"};
+        }
+      }
+      const samples=[];
       const before=turns(impression,w);
       const answers=options.map(op=>{
         const field=all.slice();
         draw(op,field);
         const mask=print(field,budget);
         exchange(tileQuestion(mask,w,false,true),mask,field,pins,w);
-        return ask(before,turns(mask,w),t===25);
+        if(school)samples.push(pack(mask));
+        return ask(before,turns(mask,w),revision<12&&t===25);
       });
+      if(revision>=12){
+        if(mode==="misdirect")answers.push(...answers.splice(0,4));
+        const {pick}=select(options,answers,"flat");
+        if(school)return {...local,signals,examples:[pack(impression),samples[options.indexOf(local)],samples[pick]]};
+        return {...options[pick],signals,reading,route,pick};
+      }
       const {pick,scores}=select(options,answers,mode);
       // A ninth candidate leaves the current impression untouched.
       // Cut receives no evidence against the hand's usual proposal.
@@ -205,6 +247,11 @@ export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
       if(send)dab(partner,mode==="shift"?w-1-px:px,py,size);
     }
     }
+    }
+    if(revision>=13&&q.rest){
+      log.push(q);
+      if(t===32||t===steps)record(t);
+      continue;
     }
     if(!q.rest)draw(q,all);
     // The active artist changes pressure, leaving the underlying

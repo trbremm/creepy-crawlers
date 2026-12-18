@@ -2,13 +2,13 @@
 from . import causal_dream, cajal
 
 
-def write(seed):
+def write(seed, *, routing=False):
     return dict(format="artist-contact-v1",body=causal_dream.write(seed),
-                widths=[[1,1],[1,2],[3,4]],gain=.75)
+                widths=[[1,1],[1,2],[3,4]],gain=.025 if routing else .75)
 
 
 def grow(g):
-    if cajal.canonical(write(g["body"]["seed"]))!=cajal.canonical(g):
+    if all(cajal.canonical(write(g["body"]["seed"],routing=r))!=cajal.canonical(g) for r in (False,True)):
         raise ValueError("unapproved artist gene")
     return dict(causal_dream.grow(g["body"]),artist=g)
 

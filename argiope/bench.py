@@ -103,6 +103,15 @@ def payload(root, g):
                     plates={key:{k:v[k] for k in ("w","h","snap")} for key,v in trials.items()},
                     scores={key:v["frames"] for key,v in metrics.items()},
                     rests={key:sum(bool(q.get("rest")) for q in v["log"]) for key,v in trials.items()})
+            territory=root/"escher/ink/calibrated"
+            trial=load(territory/"Reed-47.json")["area"]
+            data["patch"]=dict(board=artist_pair.grow(artist_pair.write(47,routing=True)),
+                               brain=load(territory/"47.json")["brains"]["area"],
+                               w=trial["w"],h=trial["h"],frames=[])
+            for j,t in ((3,24),(4,32)):
+                q=trial["log"][t]
+                data["patch"]["frames"].append(dict(ink=trial["snap"][j]["ink"],
+                    x=q["x"],y=q["y"],pressure=q["signals"]["pressure"]))
             data["regions"]=load(root/"escher/butterfly/regions.json")
             data["butterfly"]=load(root/"escher/butterfly/plate.json")
             data["rank"]=load(root/"escher/time/11-rank.json")
@@ -156,6 +165,7 @@ def draw(root, g, style):
             source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/duet.js")+"\n"+module("escher/butterfly.js")+"\n})();\n"
             source += "(()=>{\n"+module("pandora/escher_time.mjs")+"\n"+module("escher/time.js")+"\n})();\n"
             source += module("escher/ink.js")+"\n"
+            source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/territory.mjs")+"\n"+module("escher/territory.js")+"\n})();\n"
         inline = "<script>(()=>{\n"+source+"\n})();</script>"
     return page(g["title"], f"""<main class="cc-wide">
 <p class="cc-kicker">Argiope · Experiment bench</p>
