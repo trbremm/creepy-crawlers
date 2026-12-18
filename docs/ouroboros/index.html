@@ -75,6 +75,7 @@
 <a href="../argiope/seebug-learned.html">When a useful lesson backfires</a>
 <a href="../argiope/seebug-trend.html">Which way is recall changing?</a>
 <a href="../argiope/seebug-difficulty.html">A harder question or a fading memory</a>
+<a href="../argiope/seebug-truth.html">When a familiar answer fails</a>
 </aside>
 </div>
 </main>

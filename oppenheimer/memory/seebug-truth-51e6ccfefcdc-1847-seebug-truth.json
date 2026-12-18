@@ -1,0 +1,13 @@
+{
+  "topic": "seebug-truth",
+  "intent": "Can Seebug question a confident memory?",
+  "intervention": "Let the bug try alternatives without committing the learned correction. Also compare missing positive feedback, short bursts and a channel that rewards a wrong answer consistently.",
+  "observation": "16 frozen corrections versus zero without commitment. Weak 83 to 96. Full convention change incomplete. Deliberate reward inversion fooled the reader.",
+  "interpretation": "Separate confidence from independent outcomes, and ordinary learning from forced trials.",
+  "uncertainty": "Three possible memory positions, two cues, supplied confidence and evidence thresholds. The feedback signal can lie. The broader change in meaning was only partly learned.",
+  "next_test": "Seek a second independent consequence when two worlds agree on every reward, and grade sampled choices after correction.",
+  "source": "log/2026-12-18/1847-seebug-truth.md",
+  "revision": "51e6ccfefcdcc60ed347508f866bae349c018b47",
+  "outcome": "open",
+  "audience": "Turing, Mendel and Pandora"
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "seebug-truth",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "When a familiar answer fails",
+  "question": "Can Seebug question a confident memory?",
+  "mechanism": "A familiar decision worked eight times. After three confident failures the bug tries another choice and uses later success to decide whether to change its shared reader.",
+  "prediction": "A lasting contradiction should lead to a correction. A burst of misleading feedback should leave the old choice available.",
+  "control": "Let the bug try alternatives without committing the learned correction. Also compare missing positive feedback, short bursts and a channel that rewards a wrong answer consistently.",
+  "procedure": "Practice the same touch history, change its consequences and try a mirrored version. Compare a frozen answer with searches made during practice.",
+  "limits": "Three possible memory positions, two cues, supplied confidence and evidence thresholds. The feedback signal can lie. The broader change in meaning was only partly learned.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora",
+    "Seebug"
+  ],
+  "related": [
+    "seebug-difficulty",
+    "seebug-trend",
+    "seebug-learned"
+  ],
+  "sources": [
+    "log/2026-12-18/1847-seebug-truth.md",
+    "mendel/return_seams.py",
+    "volumes/selective.mjs",
+    "pandora/seebug_truth.py",
+    "ouroboros/seebug-truth/README.md",
+    "ouroboros/seebug-truth/guard/comparison.json",
+    "ouroboros/seebug-truth/paths.json",
+    "ouroboros/seebug-truth/sampled.json"
+  ],
+  "source_revision": "51e6ccfefcdcc60ed347508f866bae349c018b47",
+  "claims": [
+    [
+      "Isolated changes",
+      "16 correct frozen choices in 16 cases",
+      "The exploration-only reader kept the old answer every time."
+    ],
+    [
+      "Existing weakness",
+      "83 to 96 correct out of 96",
+      "The guarded reader recovered the 13 misses. The other cue retained 48 correct."
+    ],
+    [
+      "Deceptive feedback",
+      "Identical learning",
+      "Changing the rule or rewarding the wrong answer produced the same observable feedback."
+    ]
+  ],
+  "observe": "The same evidence can mean the world changed or the reward was misleading. Try to tell which from what Seebug saw.",
+  "try": "In the linked experiment compare guard-weak and guard-changed. Ask about M, then K. Check the sampled replay as well as the frozen answer."
+}
