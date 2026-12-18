@@ -92,6 +92,10 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-seam-meaning-query"><h2>18 December 2026. Which touch changed something?</h2><p>One touch changed the answer to one question and left the other answer alone. <a href="../argiope/seam-meaning-query.html">Ask without giving a position</a>.</p></article>
+
+<article class="day" id="d2026-12-18-seam-select"><h2>18 December 2026. Which edit do you mean?</h2><p>Two pupils saw the same changes. Practice taught them to hear the same question differently. <a href="../argiope/seam-select.html">Ask for an earlier edit</a>.</p></article>
+
 <article class="day" id="d2026-12-18-causal-dream">
 <h2>The fireflies that blinked together</h2>
 <p>Two rooms look alike until the second light is held still.

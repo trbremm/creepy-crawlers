@@ -178,5 +178,23 @@
     "test": "test_transfer_warning",
     "control": "test_transfer_control",
     "limit": "Cannot detect negation or establish that a method applies"
+  },
+  {
+    "goal": "Ask about an earlier edit through one set of motor outputs",
+    "tried": "Add a new group of outputs for every edit",
+    "scaffold": "Walk an explicit pointer along the stored events",
+    "replacement": "Use seam --reader select --edits E1 W1 E0 --cue A B NOW and repeat with --reader reverse.",
+    "test": "test_selective_shift",
+    "control": "test_selective_disconnect",
+    "limit": "Relative positions, supplied growth schedule and ideal Voice transmission. Extra storage grows with experience."
+  },
+  {
+    "goal": "Ask about a change without supplying a rank",
+    "tried": "Give each token a fixed distance",
+    "scaffold": "Use a supplied match predicate",
+    "replacement": "Use seam --reader meaning --edits E1 W1 E1 --cue K M and repeat with --reader opposite.",
+    "test": "test_semantic_update",
+    "control": "test_semantic_controls",
+    "limit": "Four supervised relations, newest match order and polarity symmetry supplied. See pandora.test_meaning for live checks."
   }
 ]

@@ -26,7 +26,7 @@ function inverse(G,ids){
 // At an experience boundary, compare the residual improvement of each
 // vacant contact with its rent, and the cost of losing each occupied one.
 // Schur complements include refitting the other active contacts.
-function settle(G,b,old,rent,mode){
+export function settle(G,b,old,rent,mode){
   const ids=mode==="dense"?range(b.length):old.map(e=>e.source)
   const changes=[]
   for(let step=0;step<4*b.length;step++){
@@ -55,8 +55,7 @@ function settle(G,b,old,rent,mode){
   throw Error("unsettled contact competition")
 }
 
-export function develop(board,saved){
-  const {gene,motor}=board
+export function contactMaterial(board){
   const brain={...board.brain}
   if(brain.precision){
     // Local leaky traces. Opposing extensions leave the pair sum fixed.
@@ -71,6 +70,13 @@ export function develop(board,saved){
       return (1+Math.sign(next)*Math.round(Math.min(q,Math.abs(next)))/q)/2
     }
   }
+  return brain
+}
+
+export function develop(board,saved){
+  const {gene,motor}=board
+  if(gene.strip)throw Error("use the selective strip")
+  const brain=contactMaterial(board)
   const n=2*brain.shape.reduce((a,b)=>a*b)
   const taps=[0,12,24]
   function neutral(){

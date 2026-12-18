@@ -782,3 +782,7 @@ writes physical commands or changes the CLI evidence.
 [Move a memory between two silent volumes](../ouroboros/contact-memory/README.md) and test which earlier touch follows the contacts.
 
 [Read the same three edits twice](../ouroboros/reread/README.md) with a learned probe setting.
+
+[Ask for one earlier edit](../ouroboros/rail/README.md) using the same motor tissue at every depth.
+
+[Recall an event by a learned cue](../ouroboros/meaning/README.md) without supplying its position.

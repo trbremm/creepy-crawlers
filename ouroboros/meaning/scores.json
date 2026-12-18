@@ -1,0 +1,938 @@
+{
+  "11-ordinary": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 60,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 10,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 17,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "11-reverse": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 60,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 10,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 17,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "29-ordinary": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 1,
+        "silent": 1,
+        "latest_only": 61,
+        "oldest": 31,
+        "cut_hits": 0,
+        "opposite": 4,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 20,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "29-reverse": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 1,
+        "silent": 1,
+        "latest_only": 61,
+        "oldest": 31,
+        "cut_hits": 0,
+        "opposite": 4,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 20,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "47-ordinary": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 60,
+        "oldest": 22,
+        "cut_hits": 0,
+        "opposite": 6,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 23,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "47-reverse": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 60,
+        "oldest": 22,
+        "cut_hits": 0,
+        "opposite": 6,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 23,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "101-ordinary": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 1,
+        "silent": 1,
+        "latest_only": 61,
+        "oldest": 26,
+        "cut_hits": 0,
+        "opposite": 4,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 18,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "101-reverse": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 1,
+        "silent": 1,
+        "latest_only": 61,
+        "oldest": 26,
+        "cut_hits": 0,
+        "opposite": 4,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 18,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "103-ordinary": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 60,
+        "oldest": 25,
+        "cut_hits": 0,
+        "opposite": 12,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 17,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "103-reverse": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 60,
+        "oldest": 25,
+        "cut_hits": 0,
+        "opposite": 12,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 17,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "107-ordinary": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 60,
+        "oldest": 20,
+        "cut_hits": 0,
+        "opposite": 6,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 19,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  },
+  "107-reverse": {
+    "singles": {
+      "linear": [
+        36,
+        0
+      ],
+      "full": [
+        48,
+        12
+      ],
+      "even": [
+        48,
+        16
+      ]
+    },
+    "report": {
+      "random": {
+        "trials": 30,
+        "queries": 120,
+        "hits": 120,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 60,
+        "oldest": 20,
+        "cut_hits": 0,
+        "opposite": 6,
+        "after": 120,
+        "restart": 120,
+        "joint": 30,
+        "intact": 30
+      },
+      "balanced": {
+        "trials": 48,
+        "queries": 96,
+        "hits": 96,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 48,
+        "oldest": 19,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 96,
+        "restart": 96,
+        "joint": 48,
+        "intact": 48
+      },
+      "suffix": {
+        "trials": 8,
+        "queries": 16,
+        "hits": 16,
+        "missing": 0,
+        "silent": 0,
+        "latest_only": 8,
+        "oldest": 16,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 8,
+        "intact": 8
+      },
+      "absent": {
+        "trials": 4,
+        "queries": 16,
+        "hits": 16,
+        "missing": 8,
+        "silent": 8,
+        "latest_only": 16,
+        "oldest": 8,
+        "cut_hits": 0,
+        "opposite": 0,
+        "after": 16,
+        "restart": 16,
+        "joint": 4,
+        "intact": 4
+      }
+    }
+  }
+}
