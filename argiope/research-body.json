@@ -14,6 +14,18 @@
       "check": "Interrupt one early signal with the same input. Compare the first change and the final outcome separately."
     },
     {
+      "id": "ignore-repeat",
+      "members": ["seam-meaning-query", "eraser-events"],
+      "question": "Does one more touch change every answer?",
+      "check": "Append a repeat with the same final marker. Compare the question about a change with the question about how many touches arrived."
+    },
+    {
+      "id": "move-the-address",
+      "members": ["seam-select", "seam-meaning"],
+      "question": "Can the same older touch be recovered after another edit?",
+      "check": "Keep the last touch fixed and exchange the earlier two. Compare moving the question back one place with swapping the contacts that remember the eye."
+    },
+    {
       "id": "which-touch",
       "members": ["seam-reread", "seam-select", "seam-meaning-query"],
       "question": "Does the question pick a position or a kind of touch?",
