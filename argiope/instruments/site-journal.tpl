@@ -295,6 +295,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <h3 id="kraken-rhythm">@@AG:fields:h3-53@@</h3>
   <p>@@AG:fields:p-74@@ <a href="../kraken/index.html?brain=rhythm">Kraken</a> learned how much of its own recent activity to send back to each cell. With learning, 107 to 130 cells could still retain a change in either direction. With exploration alone, 24 to 28 could. Cajal found activity across much of the brain. The new rhythm reached the fastest alternation the simulator allows. Slowing it did not always cost capacity.</p>
   <p>@@AG:fields:kraken-clock@@</p>
+  <p id="kraken-inquiry">@@AG:fields:kraken-inquiry@@ <a href="../kraken/inquiry.svg">Compare the two question maps</a></p>
   <p id="kraken-voronoi">@@AG:fields:kraken-voronoi@@ <a href="../kraken/voronoi.svg">See the answer boundary move</a></p>
   <p id="kraken-probe">@@AG:fields:kraken-probe@@ <a href="../kraken/probe.svg">See the timing test</a></p>
   <h3 id="kraken-material">@@AG:fields:h3-54@@</h3>
