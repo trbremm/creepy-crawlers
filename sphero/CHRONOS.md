@@ -6,6 +6,9 @@ the devices if several appear, then press Start both or start either
 one independently. Each has a separate Chronos worker and recording.
 Stop affects its own panel. Stop both or Esc ends both sessions.
 Closing the tab leaves the host running. Reopen the link to reconnect.
+Restart server ends both sessions and cancels retries, then opens a
+fresh server on the same port. The page reloads automatically. Scan
+again to select devices. The startup brains and motor defaults return.
 Each locator has its own origin and heading. The paths cannot measure
 distance between the balls.
 

@@ -1,6 +1,6 @@
 const byId=id=>document.getElementById(id);
 const token=document.querySelector('[name=token]').content;
-let seq=0,scanning=false;
+let seq=0,scanning=false,restarting=false;
 function board(key){
 const $=id=>byId(key).querySelector('[data-id="'+id+'"]');
 const send=action=>request(key+':'+action);
@@ -118,6 +118,7 @@ function sync(){
   byId('scan').disabled=scanning;
 }
 async function request(action){
+  if(restarting)return;
   const n=++seq;
   try{
     const r=await fetch(action?'/action':'/state',action?{method:'POST',headers:{'X-Chronos':token},body:action}:{});
@@ -130,6 +131,32 @@ async function request(action){
     yin.render(s.yin);yang.render(s.yang);sync();
   }catch(e){if(n===seq)byId('notice').textContent=e.message;}
 }
+byId('restart').onclick=async()=>{
+  if(restarting)return;
+  restarting=true;++seq;
+  byId('restart').disabled=true;
+  byId('notice').textContent='Stopping both and restarting…';
+  try{
+    const r=await fetch('/action',{method:'POST',headers:{'X-Chronos':token},body:'restart'});
+    if(!r.ok){
+      restarting=false;byId('restart').disabled=false;
+      if(r.status===403)location.reload();
+      else byId('notice').textContent=(await r.json()).error||'Restart failed';
+      return;
+    }
+  }catch{} // The old process might already have closed its socket.
+  const start=Date.now();
+  for(;;){
+    await new Promise(resolve=>setTimeout(resolve,750));
+    try{
+      const page=await fetch('/',{cache:'no-store',signal:AbortSignal.timeout(3000)});
+      if(page.ok&&!(await page.text()).includes(token)){location.reload();return;}
+    }catch{}
+    if(Date.now()-start>30000){
+      byId('notice').textContent='Waiting for server. If it stays offline, open Chronos-Page.cmd.';
+    }
+  }
+};
 byId('scan').onclick=()=>request('scan');
 byId('both').onclick=()=>request('both:'+yin.selected()+':'+yang.selected());
 byId('halt').onclick=()=>request('stop');

@@ -199,10 +199,11 @@ class Twins:
         a.partner,b.partner=b,a
         self.scanning=False
         self.error=''
+        self.restarting=False
 
     def snapshot(self):
         with self.lock:
-            return dict(scanning=self.scanning,error=self.error,
+            return dict(scanning=self.scanning,error=self.error,restarting=self.restarting,
                         **{key:s.snapshot() for key,s in self.balls.items()})
 
     def discover(self):
@@ -225,7 +226,13 @@ class Twins:
     def start(self,action):
         with self.lock:
             key,_,command=action.partition(':')
-            if action=='scan':
+            if self.restarting and action!='stop':
+                raise ValueError('Restart in progress')
+            if action=='restart':
+                self.restarting=True
+                for s in self.balls.values():
+                    s.start('stop')
+            elif action=='scan':
                 if not self.scanning:
                     self.scanning=True
                     self.error=''
@@ -291,14 +298,24 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get('Content-Length','0'))
             if not 0<length<80:
                 raise ValueError('Bad request')
-            self.server.session.start(self.rfile.read(length).decode('ascii'))
+            action=self.rfile.read(length).decode('ascii')
+            if action=='restart' and not self.server.supervised:
+                raise ValueError('Restart requires the dashboard launcher')
+            self.server.session.start(action)
         except ValueError as exc:
             return self.reply(409,dict(error=str(exc)))
+        if action=='restart':
+            try:
+                self.reply(202,{'restarting':True})
+            finally:
+                self.server.shutdown()
+            return
         self.reply(200,self.server.session.snapshot())
 
 
-def serve(port=8735,*,gland=False,chorus=False):
+def serve(port=8735,*,gland=False,chorus=False,supervised=False):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    server.supervised=supervised
     server.host=f'127.0.0.1:{server.server_port}'
     server.session=Twins(gland,chorus)
     server.token=secrets.token_hex(24)
@@ -306,11 +323,25 @@ def serve(port=8735,*,gland=False,chorus=False):
 
 
 if __name__=='__main__':
-    import argparse
+    import argparse,os,subprocess,sys
     parser=argparse.ArgumentParser()
     parser.add_argument('--gland',action='store_true',help='Use gland-modulated acceleration on both boards')
     parser.add_argument('--chorus',action='store_true',help='Use six Chorus ears, curved memory and gland')
+    parser.add_argument('--port',type=int,default=8735)
+    parser.add_argument('--worker',action='store_true',help=argparse.SUPPRESS)
     args=parser.parse_args()
-    with serve(gland=args.gland,chorus=args.chorus) as server:
+    if not args.worker:
+        # A separate process releases WinRT handles even if an SDK thread hangs.
+        command=[sys.executable,'-B','-u','-m','pandora.bolt_console','--worker',*sys.argv[1:]]
+        while True:
+            result=subprocess.run(command)
+            if result.returncode!=75:
+                raise SystemExit(result.returncode)
+    with serve(args.port,gland=args.gland,chorus=args.chorus,supervised=True) as server:
         print('http://'+server.host+'/',flush=True)
         server.serve_forever()
+    if server.session.restarting:
+        deadline=time.monotonic()+12
+        while any(s.busy for s in server.session.balls.values()) and time.monotonic()<deadline:
+            time.sleep(.05)
+        os._exit(75)

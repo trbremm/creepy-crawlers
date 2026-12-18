@@ -27,6 +27,32 @@ def pair():
 
 
 class Both(unittest.TestCase):
+    def test_restart(self):
+        from urllib.request import Request,urlopen
+        from urllib.error import HTTPError
+        with c.serve(0,chorus=True,supervised=True) as server:
+            hub=server.session
+            a,b=hub.balls.values()
+            a.busy=b.busy=True
+            a.status,b.status='Running','Reconnecting'
+            thread=Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            base='http://'+server.host
+            def post(token):
+                req=Request(base+'/action',b'restart',{'Origin':base,'X-Chronos':token})
+                with urlopen(req,timeout=10) as response:
+                    return response.status
+            with self.assertRaises(HTTPError) as err:
+                post('stale')
+            self.assertEqual(err.exception.code,403)
+            self.assertFalse(a.stop.is_set() or b.stop.is_set())
+            self.assertEqual(post(server.token),202)
+            thread.join(5)
+            self.assertFalse(thread.is_alive())
+            self.assertTrue(a.stop.is_set() and b.stop.is_set())
+            with self.assertRaises(ValueError):
+                hub.start('scan')
+
     def test_reconnect_same_device_and_stop(self):
         s=c.Session(chorus=True)
         old=pair()['yin'][0]
