@@ -36,3 +36,10 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 21:46 · codex:chronos-confluence · submit
+
+### 2026-12-18 22:05 · codex:chronos-compass · note
+The original slot remains a memory fixture under --slot-fixture. Its
+three headings excluded backward travel. [Compass](../../log/2026-12-18/2203-chronos-compass.md)
+passes 360 encoder probes. Five of six simulated runs crossed four motion
+quadrants. Yang seed 83 crossed three. Rerun python -m pandora.chronos_confluence.
+Independent physical transfer, drift and turn calibration remain open.

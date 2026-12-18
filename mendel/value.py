@@ -4,6 +4,12 @@ from . import inquiry
 
 
 def write(body="fusion"):
+    if body=="bolt-compass":
+        card=write("bolt-chorus")
+        card["body"]=body
+        card["ears"]["motor"]=dict(sites=[0,4,2,6],offset=25,travel=.06,
+                                   rate=.45,spin=2.38,recall=1.3,seed=[1.,0.])
+        return card
     if body=="bolt-chorus":
         from . import chorus
         return dict(write("bolt-gland"),body=body,
@@ -30,7 +36,7 @@ def grow(card):
     if json.dumps(card,sort_keys=True,allow_nan=False)!=json.dumps(write(card["body"]),sort_keys=True):
         raise ValueError("Invalid question genome")
     board=inquiry.grow(card['parent'])
-    if card['body']=='bolt-chorus':
+    if card['body'] in ('bolt-chorus','bolt-compass'):
         from .chorus_motion import develop
         board=grow(write("bolt-gland"))
         board['ears']=develop(card['ears'])

@@ -8,15 +8,17 @@ export function motion(g,leaf,saved,cut={}){
   const n=g.inp.length,zero=()=>Array(n).fill(0);
   const field=tissue({...leaf,ports:[]});
   const sites=g.motor.sites.map(i=>leaf.inputs[i]),out=sites.map(i=>i+g.motor.offset);
+  const vector=!!g.motor.seed;
   // Matched delay-line comparison only. The live reader has no sample tape.
   const tape=cut.tape?Array.from({length:6},()=>Array(g.delay).fill(0)):null;
   const s=saved?structuredClone(saved):{
     clouds:Array.from({length:12},zero),integral:Array(6).fill(0),slow:Array(6).fill(0),
-    pending:null,heading:0,
+    pending:null,heading:0,...(vector?{phase:g.motor.seed.slice()}:{}),
     cells:Array.from({length:16},()=>({last:null,change:0,visits:0,
-      conductance:g.motor.angles.map(()=>1)}))
+      conductance:sites.map(()=>vector?0:1)}))
   };
-  if(s.clouds.length!==12||s.clouds.some(x=>x.length!==n||!x.every(Number.isFinite))||
+  if((vector&&(s.phase?.length!==2||!s.phase.every(Number.isFinite)))||
+    s.clouds.length!==12||s.clouds.some(x=>x.length!==n||!x.every(Number.isFinite))||
     s.integral.length!==6||!s.integral.every(Number.isFinite)||s.cells.length!==16||
     s.slow?.length!==6||!s.slow.every(Number.isFinite)||
     s.cells.some(c=>c.conductance.length!==sites.length||
@@ -104,6 +106,17 @@ export function motion(g,leaf,saved,cut={}){
   function ask(leaf,position){
     const address=cut.swap&&leaf!==null?leaf^12:leaf;
     const weights=cut.read?null:s.cells[address]?.conductance;
+    if(vector){
+      // Opposed x and y impulses. No angular bins or winning contact.
+      const [x,y]=s.phase;
+      const inputs=[x,-x,y,-y].map((v,i)=>v+g.motor.recall*(weights?.[i]??0));
+      field.pulse(sites,inputs,out);
+      field.step({});
+      const [a,b,c,d]=field.displacement(out);
+      if(Math.hypot(a-b,c-d)>1e-12)s.heading=Math.atan2(c-d,a-b);
+      s.pending={leaf,position:position?.slice()??null};
+      return;
+    }
     field.pulse(sites,weights??sites.map(()=>1),out);
     field.step({});
     const drive=field.displacement(out);
@@ -116,10 +129,24 @@ export function motion(g,leaf,saved,cut={}){
     s.pending=null;
     if(!pending)return;
     const cell=s.cells[pending.leaf];
-    if(!cell||cut.write)return;
-    if(position&&pending.position){
-      const progress=Math.hypot(...position.map((x,j)=>x-pending.position[j]));
+    if(vector){
+      const [x,y]=[Math.cos(s.heading),Math.sin(s.heading)];
+      const [dx,dy]=position&&pending.position?
+        position.map((v,j)=>v-pending.position[j]):[0,0];
+      const gain=Math.min(1,Math.max(0,(dx*x+dy*y)/g.motor.travel));
+      // Less progress leaves more rotation in the next motor impulse.
+      const turn=g.motor.spin*(1-.86*gain);
+      s.phase=[x*Math.cos(turn)-y*Math.sin(turn),x*Math.sin(turn)+y*Math.cos(turn)];
+      if(!cell||cut.write||!position||!pending.position)return;
+      const length=Math.max(g.motor.travel,Math.hypot(dx,dy));
+      [dx,-dx,dy,-dy].forEach((v,i)=>{
+        cell.conductance[i]+=g.motor.rate*(gain*Math.max(0,v)/length-cell.conductance[i]);
+      });
+    }else if(!cell||cut.write)return;
+    else if(position&&pending.position){
       const i=pending.i;
+      const [dx,dy]=position.map((x,j)=>x-pending.position[j]);
+      const progress=Math.hypot(dx,dy);
       if(Number.isFinite(progress)){
         const target=Math.min(1,progress/g.motor.travel);
         cell.conductance[i]+=g.motor.rate*(target-cell.conductance[i]);

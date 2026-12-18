@@ -13,8 +13,8 @@ Motor sets the strength of the next pulse from 0 to 255.
 The initial setting is 255. Moving the slider to zero leaves the
 volume running. The volume can listen, wait or reuse a previous
 observation between pulses. Its receptor still waits for quiet before
-asking again. The practice data comes from low-speed simulations.
-Check whether the same timing still makes sense at higher settings.
+asking again. Compass practices across the full motor range using
+separate short-pulse response models for each body.
 
 The square marks the locator origin, orange marks requests and green
 marks the latest position. The trail includes the last 600 samples.
@@ -27,7 +27,7 @@ alone cannot distinguish a shove from delivered motor effort.
 Launch the local server with `.\Chronos-Page.cmd --gland` for both
 boards. The display adds gland gain and a signed, short-memory estimate
 of forward velocity change in m/s. It does not replace the locator.
-The plain launcher retains the original reader. Run
+The plain launcher selects Compass under Chorus. Run
 `python -B -m pandora.chronos_gland` for offline comparisons.
 
 ## Chorus experiment
@@ -42,10 +42,14 @@ Chorus adds three gyro traces, a memory address and the number of earlier
 outcomes at that address. The gyro display assumes degrees per second.
 Confirm units and signs independently on each device. Incomplete IMU
 means the reader lacks a full packet or a continuous sampling interval.
-The motor field can choose forward, left or right. Heading is relative
-to the SDK origin. The locator trail remains an estimate.
+Chorus 2 (Compass) reads a continuous vector from opposing x and y
+contacts. Only the SDK adapter rounds to whole degrees. Travel along
+the requested direction reinforces memory of the measured displacement.
+The locator trail remains an estimate. The three-contact Chorus 1
+genome remains available as `bolt-chorus` for the original study.
 
-Use `python -B -m pandora.chronos_confluence` to run the synthetic
+Use `python -B -m pandora.compass` for the two-dimensional Compass trials.
+Use `python -B -m pandora.chronos_confluence --slot-fixture` only for the historical synthetic
 [paired study](../log/2026-12-18/2147-chronos-confluence.md).
 
 ## BOLT command line

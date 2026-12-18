@@ -2,6 +2,11 @@
 
 ## BOLT project directive
 
+Robotic simulations must approximate reality. Preserve the hardware's
+action space, coordinate frames, timing and feedback. Check motion against
+physical observations and report uncalibrated assumptions. Keep simplified
+component tests separate from claims about how the robot moves.
+
 Physical BOLT play runs until the owner stops it. Expose the full 0-255
 roll range by default. Do not add host speed ceilings, drive windows,
 movement quotas, mandatory rehearsals or confirmation prompts. Keep Stop

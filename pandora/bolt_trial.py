@@ -16,6 +16,9 @@ from .chronos import ROOT
 
 def experience(board,pattern="intermittent"):
     """Synthetic practice. Observe repeated short roll responses at varied gaps."""
+    if 'seed' in board.get('ears',{}).get('motor',{}):
+        from .compass import practice
+        return practice(board)
     rng=random.Random(3109)
     histories=[]
     for _ in range(96):
@@ -43,7 +46,7 @@ def controller(pattern="intermittent", *, live=False, cancel=None, gland=False, 
     gland=gland or chorus
     if gland and not live:
         raise ValueError('The gland requires the live body interface')
-    body='bolt-chorus' if chorus else 'bolt-gland' if gland else 'bolt-live' if live else 'bolt'
+    body='bolt-compass' if chorus else 'bolt-gland' if gland else 'bolt-live' if live else 'bolt'
     board=value.grow(value.write(body))
     with TemporaryDirectory() as d:
         path=Path(d)/'card.json'
@@ -102,7 +105,7 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
     path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'-'+uuid4().hex[:10]+'.jsonl')
     print('Local recording',path,flush=True)
     with controller(live=True,cancel=cancelled,gland=gland,chorus=chorus) as step,path.open('x',encoding='utf8') as trace:
-        protocol='chorus-1' if chorus else 'gland-1' if gland else 'value-live'
+        protocol='chorus-2' if chorus else 'gland-1' if gland else 'value-live'
         hardware.emit(trace,dict(event='session',protocol=protocol,seconds=None,budget=None))
         print('Starting BOLT. Ctrl+C to stop.',flush=True)
         try:
