@@ -1,0 +1,13 @@
+{
+  "topic": "voronoi-questions",
+  "intent": "Do distances to answer boundaries reveal when and where to take another reading?",
+  "intervention": "Hold out a layout, mask sensors, choose an extra channel by boundary contrast, vary the reply time with initial observations and question fixed.",
+  "observation": "At 20 ms the closest quarter contained 1024 errors vs 12 in the farthest. Net corrections near the boundary were 299 immediate vs 407 at 80 ms. A fixed variance choice gave 316 immediate.",
+  "interpretation": "Distance to a competing answer concentrated the benefit of asking. Choosing the most contrasting sensor did not consistently win.",
+  "uncertainty": "External replay of 48 positive trials with reused masks and paired baselines. Timing follow-up on the same corpus. No live question selection.",
+  "next_test": "Replace the paired baseline with an internal forecast. Compare a local competition to matched sensing budgets at fixed deadlines in fresh worlds.",
+  "source": "log/2026-12-18/2325-voronoi-questions.md",
+  "revision": "2edb2faa25d73584592fbf6394b9efd75f1fb7e0",
+  "outcome": "supports",
+  "audience": "Oppenheimer, Kraken, Seebug and inquiry researchers"
+}
