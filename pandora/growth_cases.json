@@ -25,5 +25,14 @@
     "test": "test_sparse",
     "control": "test_failure",
     "limit": "The full workbench still needs its dependencies"
+  },
+  {
+    "goal": "Diagnose a lost tool response after combined changes",
+    "tried": "Test each change alone",
+    "scaffold": "Guess which examples must be restored",
+    "replacement": "Use cognition to challenge combinations and try a minimum undo",
+    "test": "test_joint_repair",
+    "control": "test_restoring_interaction",
+    "limit": "Up to five binary changes, monotone failures and unit cost"
   }
 ]

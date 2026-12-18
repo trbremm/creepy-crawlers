@@ -137,6 +137,19 @@ class Practice(unittest.TestCase):
                 server.shutdown()
                 worker.join()
 
+    def test_joint_repair(self):
+        from .cognition import compress, undo
+        rows = [dict(input=i, observed=not (i & 3 and i & 12)) for i in range(16)]
+        rule = compress(rows)
+        self.assertEqual(rule, [5, 6, 9, 10])
+        self.assertEqual(undo(rule, 7), 4)
+
+    def test_restoring_interaction(self):
+        from .cognition import compress, undo
+        rows = [dict(input=i, observed=i in (0, 3)) for i in range(4)]
+        self.assertIsNone(compress(rows))
+        self.assertIsNone(undo(None, 3))
+
     def test_lookup(self):
         hit = g.brief("sparse checkout startup")[0]
         self.assertEqual(hit["control"], "test_failure")

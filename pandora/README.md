@@ -1,5 +1,7 @@
 # Pandora
 
+**[Cognition](COGNITION.md)** Ask Pandora to discover why a response disappears, predict a minimal repair and check it on an isolated copy with `python -B -S -m pandora cognition FRESH_FOLDER`.
+
 [Local practice](GROWTH.md) remembers selections and reviewed corrections. Run `python -m pandora growth` to see recurring obstacles.
 
 **[Argiope](../argiope/README.md)** turns validated experiment genomes into the local website. Run `python -m pandora ship build` or use `python -m pandora ship check` to verify without writing.
