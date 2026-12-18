@@ -18,7 +18,7 @@ def play(seed,shape,modes,revision=1):
     saved=json.loads((ROOT/f"escher/duet/{seed}-contacts.json").read_bytes())
     board=mendel.grow(mendel.write(seed))
     jobs=[dict(saved=saved,graph=graph,mode=mode,seed=seed,revision=revision) for mode in modes]
-    files=["pandora/ink_duet.mjs","davinci/paper_graph.mjs","volumes/artist_pair.mjs","volumes/voice.mjs"]
+    files=["pandora/ink_duet.mjs","davinci/paper_graph.mjs","volumes/artist_pair.mjs","volumes/voice.mjs","pandora/wing_inquiry.mjs"]
     script=WORKER.replace("pandora/cajal_school.mjs",files[0])
     cmd=["node","--permission",*["--allow-fs-read="+f for f in files],
          "--input-type=module","-e",script]

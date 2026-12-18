@@ -95,6 +95,14 @@ def payload(root, g):
                 data["studies"][study]=dict(
                     plates={key:{k:v[k] for k in ("w","h","snap")} for key,v in trials.items()},
                     scores=load(folder/"scores.json")["Comet"]["11"])
+            for study in ("inquiry","rest"):
+                folder=root/"escher/ink"/study
+                trials=load(folder/"plates.json")
+                metrics=load(folder/"scores.json")["Comet"]["11"]
+                data["studies"][study]=dict(
+                    plates={key:{k:v[k] for k in ("w","h","snap")} for key,v in trials.items()},
+                    scores={key:v["frames"] for key,v in metrics.items()},
+                    rests={key:sum(bool(q.get("rest")) for q in v["log"]) for key,v in trials.items()})
             data["regions"]=load(root/"escher/butterfly/regions.json")
             data["butterfly"]=load(root/"escher/butterfly/plate.json")
             data["rank"]=load(root/"escher/time/11-rank.json")

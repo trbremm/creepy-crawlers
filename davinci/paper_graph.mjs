@@ -26,7 +26,7 @@ export function clearance(ink,w){
   return d;
 }
 
-export function propose(ink,w,role,phase,contact,fork=false,guide=null){
+export function propose(ink,w,role,phase,contact,fork=false,guide=null,thin=false){
   const cells=pockets(ink,w),d=clearance(ink,w);
   let value=-Infinity,at,region;
   for(const {ids,x,y} of cells){
@@ -43,9 +43,17 @@ export function propose(ink,w,role,phase,contact,fork=false,guide=null){
   const x=at%w,y=Math.floor(at/w);
   function ray(angle,sign){
     const u=Math.cos(angle)*sign,v=Math.sin(angle)*sign;
-    for(let t=1;t<w;t++){
+    let previous=y*w+x;
+    for(let t=1;t<(thin?ink.length/w+w:w);t++){
       const i=Math.round(y+t*v)*w+Math.round(x+t*u);
       if(ink[i])return t;
+      // A diagonal step across a four-connected paper pocket must
+      // test the two edge neighbours before leaving its component.
+      if(thin&&Math.abs(i-previous)>1&&Math.abs(i-previous)!==w){
+        const dx=i%w-previous%w;
+        if(ink[previous+dx]||ink[i-dx])return t;
+      }
+      previous=i;
     }
     throw Error("escaped contour");
   }

@@ -93,3 +93,68 @@ predicted child clearance. Wrong rotates the forecasts by four choices.
 The improvement depends on print registration. Origin shifts and seeds
 share the same specimens. These exploratory comparisons do not establish
 statistical significance, general transfer or a need for a recursive guide.
+
+## Half the ink disappears
+
+In the same viewer choose Half ink. Compare the upward cut on the
+left with the recursive rule, flat sum or scrambled advice. Use the
+turn menu to step across the cut. Native masks appear by default.
+The tiny quarter print often loses almost every enclosure.
+
+```
+python -m pandora.wing_inquiry
+python -m pandora.wing_inquiry rest
+node pandora/check_wing_inquiry.mjs
+python -m pandora.check_wing_inquiry
+python -m pandora ship build
+python -m pandora.check_ink_duet
+```
+
+All arms begin with the old separation policy. After turn 24 the
+press takes half the ink away, leaving 7,504 on Comet and 6,984 on
+Reed. The cut print is recorded at 24.5. Eight same-cost candidate
+proofs per turn follow, including in the controls. This matches the
+number of previews and decision opportunities, not processor time or
+the number of executed marks when rests are enabled.
+
+DaVinci and Escher still supply the proposed forks. The studio renders
+each possible result with the same press. The inquiry mechanism divides
+the wing into four regions recursively until each is at most eight
+print pixels on each side. Each address compares its portion of the
+two impressions. Four neighbouring dark or light tiles give a signed
+corner contribution to the change in loops minus isolated ink components.
+This local proxy shares the third-scale print grid with the evaluator.
+It never receives the evaluator's connected component sizes.
+
+Each parent sums its children's changes. Its loss is the negative
+part of this net change plus half the sum of child losses. Thus a
+gain across the wing cannot fully cancel a loss nearby. The artist
+ranks by net change minus loss minus 0.002 times its fork cost. The
+flat control sums the identical corner evidence without the loss term.
+Scrambling rotates the eight answers by four before ranking. Cutting
+the return path retains only the original hand cost. Every arm still
+uses the previous separation correction. The first decision log
+includes the full question tree. Subsequent logs keep summaries.
+
+The second study adds the choice to rest when the best informed score
+is nonpositive. With the return path cut there is no warning and the
+hand keeps drawing. Clock simply follows that hand through 32 and
+then stops. This time was chosen after seeing Comet decline.
+
+| Six panel means | Third | All nine origins | Missing original pins | Rests |
+|---|---:|---:|---:|---:|
+| Cut | 60.83 | 56.39 | 255 | 0 |
+| Flat, forced | 65.33 | 55.48 | 256.83 | 0 |
+| Scrambled, forced | 54.83 | 52.35 | 272.67 | 0 |
+| Recursive, forced | 64.67 | 54.89 | 264.17 | 0 |
+| Stop at 32 | 71.67 | 71.61 | 0 | 16 |
+| Flat with rests | 75.67 | 73.48 | 0 | 15.50 |
+| Scrambled with rests | 73.33 | 73.65 | 0 | 15 |
+| Recursive with rests | 73.83 | 71.93 | 0.33 | 16.33 |
+
+The recursive summary changes actions. It did not beat flat pooling.
+A fixed stopping time nearly tied it across origins. Two original
+pins disappeared on Reed seed 11 even with recursive rests. The
+hierarchy is a supplied studio computation, with recursive inquiry
+and a single hand choosing the next action. No independently trained
+triads inside the volume are claimed.

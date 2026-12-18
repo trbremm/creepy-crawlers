@@ -1,3 +1,4 @@
+import {ask,turns,select} from './wing_inquiry.mjs';
 import {artist} from '../volumes/artist_pair.mjs';
 import {propose} from '../davinci/paper_graph.mjs';
 import {deflateSync} from 'node:zlib';
@@ -145,14 +146,15 @@ export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
       pins[Math.round(b)*w+Math.round(a)]=1;
     }
   }
-  const budget=base.reduce((s,v)=>s+Number(v>0),0);
+  let budget=base.reduce((s,v)=>s+Number(v>0),0);
   if(revision>=5)for(let i=0;i<base.length;i++)if(base[i])base[i]=Math.max(base[i],floor[i]);
+  const initial=budget;
   const D=base.slice(),E=base.slice(),all=base.slice(),snap=[],log=[];
   const pack=x=>deflateSync(x).toString("base64");
   let impression=print(all,budget);
   function record(t){
     const mask=impression;
-    snap.push({t,ink:pack(mask)});
+    snap.push({t,ink:pack(mask),...(revision>=10?{budget}:{})});
   }
   record(0);
   let state=seed;
@@ -162,7 +164,29 @@ export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
     const own=role==="D"?D:E,partner=role==="D"?E:D;
     const guided=revision===6&&!mode.startsWith("free");
     const weak=guided?question(impression,w,mode==="wrong"):null;
-    const q=propose(revision>=6?impression:print(own,budget),w,role,phase,hand,revision>=3,revision===9?forecast(mode,t,steps):null);
+    const shock=revision>=10&&t>24;
+    if(shock&&t===25){
+      budget=Math.floor(initial/2);
+      impression=print(all,budget);
+      record(24.5);
+    }
+    const proof=shock?options=>{
+      const before=turns(impression,w);
+      const answers=options.map(op=>{
+        const field=all.slice();
+        draw(op,field);
+        const mask=print(field,budget);
+        exchange(tileQuestion(mask,w,false,true),mask,field,pins,w);
+        return ask(before,turns(mask,w),t===25);
+      });
+      const {pick,scores}=select(options,answers,mode);
+      // A ninth candidate leaves the current impression untouched.
+      // Cut receives no evidence against the hand's usual proposal.
+      const rest=revision===11&&(mode==="clock"?t>32:mode!=="cut"&&scores[pick]<=0);
+      return {...options[pick],pick,scores,answers,...(revision===11?{rest}:{})};
+    }:null;
+    const q=propose(revision>=6?impression:print(own,budget),w,role,phase,hand,revision>=3,revision===9?forecast(mode,t,steps):proof,shock);
+    function draw(q,field){
     const branches=q.rays?q.rays.map((r,j)=>({...q,a:q.a+j*2*Math.PI/3,l:0,r})):[q];
     for(const branch of branches){
     const {x,y,a,l,r}=branch,L=l+r;
@@ -175,10 +199,14 @@ export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
       const bow=Math.sin(Math.PI*s)*Math.min(4,L*.07)*(role==="D"?1:-1);
       const px=x+cos*dx-sin*bow,py=y+sin*dx+cos*bow;
       const size=revision===4?radius:radius*(.86+.25*Math.sin(Math.PI*s));
-      dab(own,px,py,size);dab(all,px,py,size);
+      dab(field,px,py,size);
+      if(revision>=10)continue;
+      dab(own,px,py,size);
       if(send)dab(partner,mode==="shift"?w-1-px:px,py,size);
     }
     }
+    }
+    if(!q.rest)draw(q,all);
     // The active artist changes pressure, leaving the underlying
     // stroke locations intact. Recompute from scratch to avoid buildup.
     if(guided){
@@ -187,12 +215,13 @@ export function run({board,saved,graph,mode,seed,steps=48,scale=16,revision=1}){
         pressure[i]=Math.min(4095,pressure[i]+weak[i]*160);
       impression=print(pressure,budget);
     }else impression=print(all,budget);
-    if(revision>=7&&revision<=8&&!mode.startsWith("free")&&(mode!=="last"||t===steps)){
-      const message=tileQuestion(impression,w,mode==="wrong",revision===8);
+    if(revision>=10||revision>=7&&revision<=8&&!mode.startsWith("free")&&(mode!=="last"||t===steps)){
+      const message=tileQuestion(impression,w,mode==="wrong",revision===8||revision>=10);
       q.transfers=exchange(message,impression,all,pins,w);
     }
+    if(revision>=10&&impression.reduce((s,p)=>s+p,0)!==budget)throw Error("budget drift");
     log.push(q);
-    if([8,24,steps].includes(t))record(t);
+    if((revision>=10&&t===32)||[8,24,steps].includes(t))record(t);
   }
   return {w,h,budget,pins:pack(pins),snap,log};
 }

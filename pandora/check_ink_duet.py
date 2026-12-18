@@ -29,9 +29,22 @@ def check(browser,width):
     page.select_option("#exchange","both4")
     assert small!=frame("relation-both4-3-1-4")
     page.select_option("#study","future")
+    page.select_option("#exchange","both4")
+    page.select_option("#reference",index=1)
     frame("future-both4-3-1-4")
     page.select_option("#turns","24")
     frame("future-both4-2-1-4")
+    page.uncheck("#smallPrint")
+    page.select_option("#study","inquiry")
+    fixed=frame("inquiry-tree-5-1-1","forced")
+    page.select_option("#study","rest")
+    tree=frame("rest-tree-5-1-1","recursive")
+    assert fixed!=tree
+    for mode in ("flat","cut","scramble","clock"):
+        page.select_option("#exchange",mode)
+        assert tree!=frame(f"rest-{mode}-5-1-1","flat" if mode=="flat" else None)
+    page.select_option("#turns","Ink cut")
+    frame("rest-clock-3-1-1")
     page.reload()
     assert original==frame("relation-both-3-0-1") and not errors,errors
     page.close()
