@@ -30,7 +30,7 @@ jobs:
           git fetch --quiet --depth=1 origin "${{ github.base_ref }}"
           python lookup.py --diff FETCH_HEAD || true
       - name: Librarian comparison and disconnected path tests
-        run: python -B -S -m unittest librarian.test_relations
+        run: python -B -S -m unittest librarian.test_relations librarian.test_homeostasis
       - name: Librarian checks project changes against the PR baseline
         if: github.event_name == 'pull_request'
         env:

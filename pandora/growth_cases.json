@@ -106,5 +106,14 @@
     "test": "test_research_body",
     "control": "test_research_cut",
     "limit": "Reach tests connectivity only. A new route can make an old bridge redundant."
+  },
+  {
+    "goal": "Route local storage pressure through the research body",
+    "tried": "Use a wall clock to trigger every job",
+    "scaffold": "Supplied disk thresholds, task addresses and bounded work budgets",
+    "replacement": "Recruit storage on low space only through a connected research body port",
+    "test": "test_storage_pressure",
+    "control": "test_storage_disconnected",
+    "limit": "A routed request alone proves neither saved space nor improved Dreamscape behavior."
   }
 ]

@@ -1,0 +1,75 @@
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from . import homeostasis as h
+from . import health
+from mendel.experiment import ROOT, load
+
+NOW = datetime(2026,12,19,23,0)
+
+
+class Rest(unittest.TestCase):
+    def setUp(self):
+        self.body = load(ROOT/"argiope/research-body.json")
+        self.state = dict(ids=list({k for g in self.body["groups"] for k in g["members"]}))
+
+    def due(self, when=NOW, free=60, ac=True, **kw):
+        return h.regulate(self.body,self.state,when,free*h.GIB,ac,**kw)["due"]
+
+    def test_calendar(self):
+        self.assertIn("dream",self.due())
+        self.assertNotIn("dream",self.due(first_night="2026-12-20"))
+        self.assertNotIn("dream",self.due(stopped=True))
+        self.state["night"]="2026-12-19"
+        self.assertNotIn("dream",self.due(NOW+timedelta(hours=3)))
+        self.assertNotIn("dream",self.due(NOW+timedelta(hours=7)))
+        self.assertIn("dream",self.due(NOW+timedelta(days=1)))
+        self.assertEqual(self.due(ac=False),[])
+
+    def test_route_pressure_and_disabled(self):
+        self.assertNotIn("dream",self.due(free=10))
+        self.assertNotIn("dream",self.due(cut="heading"))
+        day = NOW-timedelta(hours=8)
+        self.assertIn("storage",self.due(day,free=10))
+        self.assertNotIn("storage",self.due(day,free=10,cut="round-trip"))
+        self.assertNotIn("storage",self.due(day,free=60))
+        self.state["last"] = {k:day.timestamp() for k in h.PERIOD}
+        self.assertEqual(self.due(day),[])
+        self.assertEqual(self.due(day+timedelta(hours=2)),["library"])
+        self.state["retry"]={"library":(day+timedelta(hours=3)).timestamp()}
+        self.assertEqual(self.due(day+timedelta(hours=2)),[])
+
+    def test_no_promotion_on_failed_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"dream").mkdir()
+            latest=root/"dream/verified.json"
+            h.write(latest,dict(night="2026-12-18",checkpoint={"index":1}))
+            before=latest.read_bytes()
+            with patch.object(h.subprocess,"run",side_effect=[None,ValueError("replay")]) as run:
+                with self.assertRaisesRegex(ValueError,"replay"):
+                    h.dream(root,"2026-12-19")
+                self.assertEqual(run.call_args.args[0][-1],"--verify")
+            self.assertEqual(before,latest.read_bytes())
+
+    def test_stop_and_lock(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home=Path(tmp)
+            (home/"STOP").touch()
+            self.assertEqual(h.tick(None,home,{}),0)
+            self.assertFalse((home/"status.json").exists())
+            with h.lock(home):
+                with self.assertRaises(OSError), h.lock(home):
+                    pass
+            with h.lock(home):
+                pass
+
+    def test_flags(self):
+        rows=[dict(evidence="a",outcome="supports",stale=False),
+              dict(evidence="a",outcome="challenges",stale=True)]
+        self.assertEqual(health.summarize({"pressure":rows})[0]["flags"],
+                         ["repeated source","conflict","source changed"])

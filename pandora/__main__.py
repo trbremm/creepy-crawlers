@@ -23,6 +23,7 @@ def parser(commands=None):
     mode = study.add_mutually_exclusive_group()
     mode.add_argument("--verify", action="store_true")
     mode.add_argument("--try", dest="probe", nargs=2, metavar=("PORT", "MASK"))
+    sub.add_parser("homeostasis", help="Inspect or pause the optional local research body task")
     sub.add_parser("librarian", help="Find comparisons, trace the body or check a change")
     sub.add_parser("growth", help="Inspect local practice or teach a reviewed correction")
     from agent_shelf.communication.runner import arguments as communication_arguments
@@ -235,6 +236,9 @@ def chat(entries, save_routes=None):
 
 
 def main():
+    if sys.argv[1:2] == ["homeostasis"]:
+        from librarian.homeostasis import control
+        return control(sys.argv[2:])
     if sys.argv[1:2] == ["librarian"]:
         from librarian.relations import main as librarian
         return librarian(sys.argv[2:])

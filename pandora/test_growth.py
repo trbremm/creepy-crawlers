@@ -29,6 +29,22 @@ class Practice(unittest.TestCase):
         self.enterContext(patch.object(os, "environ", os.environ.copy()))
         self.enterContext(patch.dict(os.environ, PANDORA_NEEDS_DB=str(self.path), PANDORA_GROWTH="1"))
 
+    def pressure(self, free, cut=None):
+        from datetime import datetime
+        from librarian.homeostasis import regulate, GIB
+        from mendel.experiment import load
+        body = load(ROOT/"argiope/research-body.json")
+        ids = {k for g in body["groups"] for k in g["members"]}
+        return regulate(body,dict(ids=ids),datetime(2026,12,19,14),free*GIB,True,cut=cut)
+
+    def test_storage_pressure(self):
+        self.assertIn("storage",self.pressure(10)["due"])
+        self.assertNotIn("storage",self.pressure(60)["due"])
+
+    def test_storage_disconnected(self):
+        self.assertIn("storage",self.pressure(10,"round-trip")["disconnected"])
+        self.assertNotIn("storage",self.pressure(10,"round-trip")["due"])
+
     def test_research_body(self):
         from librarian.relations import pulse
         from mendel.experiment import load

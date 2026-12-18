@@ -1,0 +1,50 @@
+# Run in a trusted, committed checkout. Keep scheduled code outside mutable worktrees.
+param(
+    [datetime]$FirstNight = (Get-Date).Date,
+    [switch]$StageOnly
+)
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
+$python = (Get-Command python.exe).Source
+$pythonw = Join-Path (Split-Path -Parent $python) 'pythonw.exe'
+$git = (Get-Command git.exe).Source
+$node = (Get-Command node.exe).Source
+$repo = Split-Path -Parent (git rev-parse --path-format=absolute --git-common-dir)
+$revision = git rev-parse --verify HEAD
+if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $pythonw)) { throw 'Need Git and pythonw' }
+$homeDir = Join-Path $env:LOCALAPPDATA 'Pandora\ResearchBody'
+$folder = Join-Path $homeDir "versions\$revision"
+$name = 'Pandora-Research-Homeostasis'
+if (!(Test-Path -LiteralPath $folder)) {
+    $null = New-Item -ItemType Directory -Path $folder -Force
+    $archive = Join-Path $folder 'local.zip'
+    $parts = @(
+        'librarian/*.py','pandora/*.py','pandora/*.mjs','mendel/*.py','sphero/*.py',
+        'volumes/*.py','volumes/*.mjs','oppenheimer/flags.py','debt/_common.py',
+        'docs/recursive-hive/*.js','docs/pillbug/*.mjs','docs/sphero/*.mjs',
+        'docs/frankenbolt/tissue.mjs','docs/memory/engine.js','docs/bolt/recall/motor-energy.js',
+        'docs/kraken/kraken.js','kraken/lab.cjs','kraken/kraken.shape.json','kraken/genome.json',
+        'kraken/grown/clock16/descriptor.json','autobrain/bodies/kraken.body.json',
+        'walk/web/*.js','walk/web/*parts.json','water/web/*.js','water/web/*parts.json'
+    )
+    git archive --format=zip --output=$archive $revision -- @parts
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot export committed runtime' }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory($archive,$folder)
+    Remove-Item -LiteralPath $archive
+}
+$config = @{revision=$revision;repo=$repo;first_night=$FirstNight.ToString('yyyy-MM-dd')
+    tools=@((Split-Path -Parent $node),(Split-Path -Parent $git))}
+[IO.File]::WriteAllText((Join-Path $folder 'installation.json'),($config|ConvertTo-Json),[Text.UTF8Encoding]::new($false))
+$scriptFile = Join-Path $folder 'librarian\wake.py'
+if (!(Test-Path -LiteralPath $scriptFile)) { throw 'Incomplete installation' }
+if ($StageOnly) { Write-Output $scriptFile; return }
+$action = New-ScheduledTaskAction -Execute $pythonw -WorkingDirectory $folder -Argument ('-I -B -S "' + $scriptFile + '"')
+$trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(30) -RepetitionInterval (New-TimeSpan -Minutes 30)
+$settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 20)
+$principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
+$description = 'Pandora local research body. Public Git checks, verified storage maintenance and isolated Dreamscape.'
+$previous = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+if ($previous -and ($previous.Description -ne $description -or $previous.State -eq 'Running')) {throw 'Task name busy'}
+Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description $description -Force
+Start-ScheduledTask -TaskName $name

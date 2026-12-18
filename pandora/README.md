@@ -701,7 +701,7 @@ The agent must load [AGENTS.md](../AGENTS.md) and the selected guide. Review the
 Run local storage maintenance from the checkout you want to shrink.
 Preview with `python -m pandora maintenance --dry-run`, then run
 `python -m pandora maintenance`. Doctor only points to the preview.
-There is no background job. On a volume without NTFS compression only
+The optional [research body task](../librarian/HOMEOSTASIS.md) can schedule local work. On a volume without NTFS compression only
 the preview is supported.
 
 Pandora uses Windows compact.exe on individual tracked JSON and JSONL
