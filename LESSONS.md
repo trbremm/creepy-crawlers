@@ -89,7 +89,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L147** A cost moves a choice only through a sense of its cause, and is learned right only if that cause is sensed: a pillbug learning costs from its tiredness blamed start-up and slope on the floor (hills 0/18) until it felt tilt. **Do:** measure a card's costs; put lethal ones in the genome. ([log](log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md)) · fires on: `pillbug/*` `energy/*` `autobrain/gaits.py`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
-- **L231** Test [sign][krs] [pull][kra] [phase][krh] [mass][krm] [out][kre] [time][krt] [reply][krl] [cycles][krp] [base][krr] [pairs][krn] [reset][kro] [taps][krtp] [RMS][krmt] [lag][k13] [pull][krfc] [glands][krgs] [sources][k16] [maps][k17] [rock][k18] [dose][k19] [lags][k20] [reach][k21] [rest][k22] [beat][krb] [polarity][krcj] [echo][k25] [test body shortcuts](log/2026-12-18/2143-kraken-arrivals.md). · fires on: `kraken/*` `docs/kraken/*`
+- **L231** Test [sign][krs] [pull][kra] [phase][krh] [mass][krm] [out][kre] [time][krt] [reply][krl] [cycles][krp] [base][krr] [pairs][krn] [reset][kro] [taps][krtp] [RMS][krmt] [lag][k13] [pull][krfc] [glands][krgs] [sources][k16] [maps][k17] [rock][k18] [dose][k19] [lags][k20] [reach][k21] [rest][k22] [beat][krb] [sign][krcj] [echo][k25] [body][k26] [align copies](log/2026-12-18/2208-einstein-probe.md). · fires on: `kraken/*` `docs/kraken/*`
 
 ## Evidence and verification
 
@@ -224,6 +224,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [k20]: log/2026-12-17/1435-kraken-curiosity.md
 [k21]: log/2026-12-18/1848-kraken-active.md
 [k22]: log/2026-12-18/2031-kraken-material.md
+[k26]: log/2026-12-18/2143-kraken-arrivals.md
 [k25]: log/2026-12-18/2116-kraken-clock.md
 [krcj]: log/2026-12-17/1234-cajal-kraken.md
 [krb]: log/2026-12-18/2049-kraken-rhythm.md
