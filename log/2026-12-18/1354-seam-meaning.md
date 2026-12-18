@@ -117,3 +117,23 @@ of roles or general creature memory is established.
 Codex-assisted coordination, implementation and Turing advice. Turn
 count unknown. Local execution. The metric pass covers the experiment,
 including the failed depth challenge.
+
+## Follow-up on the extra edit
+
+An exact collision at the end of writing would force some errors even
+with an ideal decoder. Each founder produced 256 different strength
+vectors for all 256 three-edit histories before the first read.
+This rules out exact collisions there. It leaves separability, noise
+sensitivity and loss during subsequent probes open. Count distinct
+required remaining answers per trace after each probe before spending
+more contacts. Run from the repository root with Python.
+
+```python
+from pandora.contact_lab import LAB, SEEDS, cases, codes
+import json
+rows = [dict(r, observations=[2*r["start"], *r["observations"][1:]]) for r in cases(3)]
+for s in SEEDS:
+    gene = json.loads((LAB/f"{s}-grid-pupil.json").read_bytes())["gene"]
+    loads = codes(gene, rows, s+10000)
+    print(s, len(rows), len(set(map(tuple, loads))))
+```
