@@ -28,6 +28,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L08** One shelf part per board join adds a tick of lag; a chain at 1 tick per join was too slow for a steering loop. **Do:** count the loop's lag budget and run fast chains in sub-ticks. ([SCHOOLS failures](SCHOOLS.md#failures-that-teach-keep-them-in-mind)) · fires on: `decide/*` `volumes/assemblies/*`
 - **L09** Exact controls isolate missing skills (leak 17.2 vs delay 13.7 food). **Do:** test ideal parts and [indistinguishable faults](log/2026-12-17/2124-turing-school.md) before attributing a failure. ([SCHOOLS 15](SCHOOLS.md#15-follow-a-control-told-us-which-skill-and-the-bar-had-to-be-the-chain)) · fires on: `*school*.py` `library/bendsteer.py`
 - **L10** Before tuning, run `python lookup.py` on the missing operation. [Reuse](log/2026-12-18/0853-insight.md), [cut](log/2026-12-18/0908-insight-growth.md), [rank probes blind](log/2026-12-18/0936-insight-questions.md) and [score opposite turns together](log/2026-12-18/1000-paired-turns.md). [Check evidence before binding][ih323]. · fires on: `escher/probe_check.js` `insight/*` `experiments/*` `toddler/*` `*school*.py` `insight/harvest.py`
+- **L10** Before tuning, run `python lookup.py` on the missing operation. [Reuse](log/2026-12-18/0853-insight.md), [cut](log/2026-12-18/0908-insight-growth.md), [check cone][q339] and [head][q340], [vary payoff][q341], [swap follow-ups][q331], [rank probes blind](log/2026-12-18/0936-insight-questions.md) and [score opposite turns together](log/2026-12-18/1000-paired-turns.md). · fires on: `*curved_inquiry.*` `pandora/question_buds.*` `escher/probe_check.js` `insight/*` `experiments/*` `toddler/*` `*school*.py`
 - **L50** A chooser only pays if cases need incompatible actions: per-start best choices gave the third palm lift no more than the best fixed clock (8/12); BOLT's brake forecast matched always braking early (38/46). **Do:** compare the per-case best with the best fixed rule before schooling a selector. ([easing](log/2026-12-13/0951-does-graded-easing-help-with-the-stronger.md)) · fires on: `biped/toddler_*` `volumes/bolt_pascal/*` `~select|chooser|policy`
 
 ## Schools and curricula
@@ -112,7 +113,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L227** A judge with noise σ keeps τ/√(τ²+σ²) of its contenders' spread τ, so good search makes choice a coin, in memory too (own-life judge split in time lost 1.91 vs 1.01 mm/s²). **Do:** report found vs chosen; re-judge finalists on more evidence; split judge and exam in time. ([hive 3.0](log/2026-12-16/2206-hive-3-0-menu-test-results-and-a-correction.md)) · fires on: `frankenbolt-horizon/*` `pandora/*design*` `choosing/*`
 - **L228** A lamp-blind rhythm memory hands its evidence to any new emitter: a second lamp continuing the beat took over 108/108, a blank memory at the switch cost 371 ms, the wrong order got 0/108. **Do:** reset the memory at the switch and try a rejected rhythm before crediting the new source. ([log](log/2026-12-16/2224-two-lamp-rhythm-fly-handoff-verified-on-fresh.md)) · fires on: `fly/rhythm_handoff/*` `docs/fly/rhythm-*.js`
 - **L233** [4 slices](chorus-arrow/README.md) 26 vs 17. **Do:** [pulses](log/2026-12-17/0824-pulse-axis.md) halve fast, check leak at 32. Leads: [swap](log/2026-12-17/0849-outer-seams.md) helps fast, hurts pulse 6/6. [Return](log/2026-12-17/0910-seam-return.md) try .5 too. [Tempo](log/2026-12-17/1108-seam-rhythm.md) refit. [Irregular](log/2026-12-17/1152-chorus-echo.md) vary spacing. · fires on: `volumes/chorus*` `mendel/chorus.py` `pandora/chorus*` `~criticalit|lyapunov|harmonic|level|horizon|timescale`
-- **L237** Zeta misses one-way transfer. **Do:** test [re-entry][cr1], [delay][cr2], [pairs][cr3], [composition][cr4], [growth][bud233]. [Fork][ouFork], [mask][ouFar], count [extras][ouEx] and [switch cost][ouCost]. [Lock wiring, refit weights](log/2026-12-18/1402-ouro-local.md). · fires on: `ouroboros/*` `volumes/ouro_*.mjs` `volumes/chorus_*.py` `volumes/branch_field.py` `volumes/*buds.py` `pandora/valve_*.py` `pandora/*repair*.py` `pandora/resonance_school.py` `~zeta|valve|slow.tissue|patience`
+- **L237** Zeta misses one-way transfer. **Do:** test [re-entry][cr1], [delay][cr2], [pairs][cr3], [composition][cr4], [growth][bud233]. Check [bud hops][bud329]. [Fork][ouFork], [mask][ouFar], count [extras][ouEx] and [switch cost][ouCost]. [Lock wiring, refit weights](log/2026-12-18/1402-ouro-local.md). · fires on: `ouroboros/*` `volumes/ouro_*.mjs` `volumes/chorus_*.py` `volumes/branch_field.py` `volumes/*buds.py` `pandora/valve_*.py` `pandora/*repair*.py` `pandora/resonance_school.py` `~zeta|valve|slow.tissue|patience`
 
 ## Compiler, CI and tooling
 
@@ -236,6 +237,11 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [bud229]: log/2026-12-17/2027-pressure-offspring.md
 [pref230]: log/2026-12-17/2042-inherited-skill.md
 [bud225]: log/2026-12-17/2012-council-harmonics.md
+[q341]: log/2026-12-18/1939-breadth-phase.md
+[q340]: log/2026-12-18/1920-moire-head.md
+[q339]: log/2026-12-18/1858-curved-inquiry.md
+[q331]: log/2026-12-18/1739-question-birth.md
+[bud329]: log/2026-12-18/1713-inside-out.md
 [bud233]: log/2026-12-17/2110-reversible-buds.md
 [cr1]: chorus-slow/README.md
 [cr2]: log/2026-12-17/1413-mozart-receiver.md
