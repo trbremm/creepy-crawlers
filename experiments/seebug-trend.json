@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "seebug-trend",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Which way is recall changing?",
+  "question": "Can Seebug tell when memory is improving?",
+  "mechanism": "For each question the bug compares the newest two attempts with the two before. A confident mistake counts more than a guess. Paired practice teaches when weakening the connection pays.",
+  "prediction": "A falling burden of mistakes should favor letting the connection recover.",
+  "control": "Keep strength and mistakes fixed. Exchange only the learned returns for improving and deteriorating histories. Also pool the two directions with level histories.",
+  "procedure": "Compare a school with one convention per episode and a school in which it can change. Try the weak bug on question seven, then follow its answer into a walk.",
+  "limits": "Two recipient founders, one donor and a four-attempt estimate of a trend. The school supplies the actions, evidence windows and feedback. The bug still switches too often in some conditions.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora",
+    "Seebug"
+  ],
+  "related": [
+    "seebug-learned",
+    "seebug-recovery",
+    "bug-consequence"
+  ],
+  "sources": [
+    "log/2026-12-18/1801-seebug-trend.md",
+    "mendel/return_seams.py",
+    "volumes/selective.mjs",
+    "pandora/seebug_trend.py",
+    "ouroboros/seebug-trend/README.md",
+    "ouroboros/seebug-trend/transitions/comparison.json",
+    "ouroboros/seebug-trend/price/comparison.json"
+  ],
+  "source_revision": "765c6bf9bbf56bd4ad96390e147177d298076e6b",
+  "claims": [
+    [
+      "Question seven",
+      "Strength 4.547 versus 1",
+      "Only the direction mapping changed."
+    ],
+    [
+      "Weak pupil",
+      "96 correct out of 96 but 304 switches",
+      "143 of 152 releases followed improvement."
+    ],
+    [
+      "Charging for contraction",
+      "Weak recall held at 96 of 96 while switches fell to 28.",
+      "More than one expected extra success required before weakening a connection."
+    ]
+  ],
+  "observe": "At question 15 the last answer was wrong. The bug still released the limit as the recent mistakes were getting less severe.",
+  "try": "In the linked experiment run the inspection command. Compare normal and reversed decisions for M. Try a walk with switch-weak and switch-test."
+}
