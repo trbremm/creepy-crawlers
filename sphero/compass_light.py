@@ -30,11 +30,13 @@ def write(toy,ink):
         if any(color):
             for cmd,data in strokes(line,color):
                 send(cmd,Processors.SECONDARY,data)
+            if ink.get('id') and line[:2]!=line[2:]:
+                send(45,Processors.SECONDARY,[*line[2:],*rgb[:3]])
         return ink
     from spherov2.commands.sphero import Sphero
     for cmd,data in ((32,rgb[:3]),(33,rgb[5:])):
         toy._execute(Sphero._encode(toy,cmd,None,data)).check_error()
-    return dict(rgb=[*rgb[:3],0,0,rgb[5]])
+    return dict(id=ink.get('id'),rgb=[*rgb[:3],0,0,rgb[5]])
 
 
 class Lamps:
@@ -59,7 +61,7 @@ class Lamps:
         now=time.monotonic()
         if not moving and not self.job and ink!=self.request and now>=self.next:
             self.job=self.pool.submit(write,self.toy,ink)
-            self.next=now+.65
+            self.next=now+.36
             self.request=ink
         return dict(applied=self.applied,error=self.error)
 

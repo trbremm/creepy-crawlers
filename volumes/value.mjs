@@ -29,9 +29,9 @@ export function develop({value:g,leaf},cells,saved){
     const row=s.last===null?[1,2]:cells[+s.last][bin(g,s.age)];
     return [(s.left===null||s.left>0)&&!s.pending?g.cost:1,Math.min(1,row[0]/row[1]+doubt),g.unknown];
   }
-  function choose(doubt=0){
+  function choose(doubt=0,returning){
     const loss=losses(doubt);
-    field.pulse(sites,loss.map(l=>1-l),outputs);
+    field.pulse(sites,loss.map((l,i)=>1-l+(returning?.[i]??0)),outputs);
     field.step({});
     const drive=field.displacement(outputs);
     const i=drive.indexOf(Math.max(...drive));

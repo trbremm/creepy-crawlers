@@ -1,5 +1,6 @@
 """One local dashboard, two independent Chronos controllers."""
 import asyncio
+from concurrent.futures import CancelledError
 import json
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import secrets
@@ -27,6 +28,8 @@ class Connection:
         future=asyncio.run_coroutine_threadsafe(operation,self.loop)
         try:
             return future.result(timeout)
+        except CancelledError as exc:
+            raise ConnectionError('Windows canceled Bluetooth operation') from exc
         except TimeoutError:
             future.cancel()
             raise
@@ -86,6 +89,14 @@ class Session:
         self.mode=''
         self.rows=[]
         self.file=None
+        self.partner=None
+
+    def signal(self):
+        with self.lock:
+            if self.busy and self.status=='Running' and self.rows and time.monotonic()-self.updated<1:
+                lamp=self.rows[-1].get('lamp',{})
+                if not lamp.get('error') and lamp.get('applied'):
+                    return lamp['applied']['rgb'][:]
 
     def snapshot(self):
         with self.lock:
@@ -156,7 +167,8 @@ class Session:
                     toy=self.devices[action]
                 try:
                     result=trial.run_selected(toy,self.stop,self.add,lambda:self.level,
-                                              gland=self.gland,chorus=self.chorus,relink=self.reconnect)
+                                              gland=self.gland,chorus=self.chorus,relink=self.reconnect,
+                                              peer=self.partner.signal if self.partner else None)
                 except TimeoutError as exc:
                     if self.stop.is_set():
                         status='Stop unconfirmed / Bluetooth timeout'
@@ -183,6 +195,8 @@ class Twins:
     def __init__(self,gland=False,chorus=False):
         self.lock=Lock()
         self.balls={key:Session(gland,chorus) for key in ('yin','yang')}
+        a,b=self.balls.values()
+        a.partner,b.partner=b,a
         self.scanning=False
         self.error=''
 

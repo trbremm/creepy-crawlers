@@ -40,6 +40,10 @@ class Both(unittest.TestCase):
                 seen.append(toy)
                 if len(seen)==1:
                     raise TimeoutError('lost command')
+                if len(seen)==2:
+                    error=OSError('Windows canceled connection')
+                    error.winerror=-2147023673
+                    raise error
                 s.start('stop')
         with TemporaryDirectory() as d,patch.dict(os.environ,LOCALAPPDATA=d),patch.object(
                 c,'scan',return_value={'yin':[wrong,fresh]}),patch.object(
@@ -47,7 +51,7 @@ class Both(unittest.TestCase):
                 c.trial.hardware,'run_body',side_effect=drop),patch.object(
                 c.trial,'controller',return_value=old.open()):
             s.work('one')
-            self.assertEqual(seen,[old.toy,fresh.toy])
+            self.assertEqual(seen,[old.toy,fresh.toy,fresh.toy])
             self.assertEqual(s.status,'Stopped')
             self.assertIs(s.reconnect(old),old)
 
@@ -107,6 +111,10 @@ class Both(unittest.TestCase):
                 link.write('motor',b'')
                 with self.assertRaises(TimeoutError):
                     link.execute(c.asyncio.sleep(60),timeout=.03)
+                async def canceled():
+                    raise c.asyncio.CancelledError
+                with self.assertRaises(ConnectionError):
+                    link.execute(canceled())
             finally:
                 link.close()
         self.assertEqual(events,[('fixture',90.),'connect','read',('motor',b'',True),'close'])

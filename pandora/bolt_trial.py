@@ -98,7 +98,7 @@ def physical(address):
     return run_selected(matches[0])
 
 
-def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,chorus=False,relink=None):
+def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,chorus=False,relink=None,peer=None):
     from sphero.compass_light import Lamps
     cancelled=stop.is_set if stop else lambda:False
     out=Path(os.environ['LOCALAPPDATA'])/'CreepyCrawlers'/'chronos-trials'
@@ -135,6 +135,10 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
                     row['sample']['reconnected']=True
                 raw=row['raw']
                 row['sample'].update(accelerometer=raw['accelerometer'],attitude=raw['attitude'])
+                if lamps:
+                    row['sample']['light']=dict(panel=hasattr(lamps.toy,'draw_compressed_frame_player_line'),
+                        ack=(lamps.applied or {}).get('id'),own=(lamps.applied or {}).get('rgb'),
+                        peer=peer() if peer else None)
                 if chorus:
                     gyro=raw.get('gyroscope')
                     if isinstance(gyro,dict) and all(type(gyro.get(k)) in (int,float)
@@ -169,7 +173,7 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
                     break
                 except Exception as exc:
                     if not relink or not (isinstance(exc,(TimeoutError,ConnectionError))
-                                          or getattr(exc,'winerror',None) in (21,31,1167,121,995)
+                                          or (getattr(exc,'winerror',0) or 0)&0xffff in (21,31,1167,121,995,1223)
                                           or type(exc).__module__.startswith('bleak')):
                         raise
                     hardware.emit(trace,dict(event='relink',reason=type(exc).__name__,

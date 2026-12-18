@@ -157,5 +157,11 @@ export function motion(g,leaf,saved,cut={}){
     cell.last=answer;
     cell.visits++;
   }
-  return {step,hear,ask,discard:()=>{s.pending=null;},heading:()=>s.heading,save:()=>structuredClone(s)};
+  function taps(ids){
+    return ids.map((site,i)=>{
+      const k=2*(i%6);
+      return s.clouds[k][site]-s.clouds[k+1][site];
+    });
+  }
+  return {step,hear,ask,taps,discard:()=>{s.pending=null;},heading:()=>s.heading,save:()=>structuredClone(s)};
 }

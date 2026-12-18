@@ -8,7 +8,8 @@ def write(body="fusion"):
         from . import escher
         card=write("bolt-chorus")
         card["body"]=body
-        card["ink"]=escher.contrast()
+        card["ink"]=dict(sheet=escher.contrast(),rate=.00045,taps=[(i*37+3)%128 for i in range(18)],
+                         plasticity=.18,return_gain=.09)
         card["ears"]["motor"]=dict(sites=[0,4,2,6],offset=25,travel=.06,
                                    rate=.45,spin=2.38,recall=1.3,seed=[1.,0.])
         return card
@@ -44,7 +45,9 @@ def grow(card):
         board['ears']=develop(card['ears'])
         if 'ink' in card:
             from . import escher
-            board['ink']=escher.grow(card['ink'])
+            board['ink']=dict(escher.grow(card['ink']['sheet']),rate=card['ink']['rate'],
+                              plasticity=card['ink']['plasticity'],return_gain=card['ink']['return_gain'],
+                              taps=card['ink']['taps'])
         return board
     if card['body']=='bolt-gland':
         board=grow(write("bolt-live"))

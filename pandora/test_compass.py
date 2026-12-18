@@ -82,9 +82,35 @@ class Compass(unittest.TestCase):
         self.assertIsNone(after['ears']['pending'])
         self.assertEqual(before['ears']['cells'],after['ears']['cells'])
         a,b=self.replay(rows),self.replay(rows,dark=True)
-        self.assertEqual(a['state'],b['state'])
+        for key in ('local','ears','organ','impulse'):
+            self.assertEqual(a['state'][key],b['state'][key])
         ink=[s['mind']['ink'] for s in a['steps']]
         for key in ('rgb','line','color'):
             self.assertGreater(len({tuple(i[key]) for i in ink}),3)
             self.assertTrue(all(0<=v<=(7 if key=='line' else 255) for i in ink for v in i[key]))
         self.assertTrue(all(not any(s['mind']['ink']['rgb']) for s in b['steps']))
+
+    def test_dialogue(self):
+        study=json.loads(subprocess.check_output(['node','pandora/compass_dialogue.mjs'],
+                         cwd=ROOT,input=json.dumps(self.board['ink']).encode()))
+        self.assertGreater(study['live']['mean'],study['muted']['mean'])
+        self.assertGreater(study['strong']['mean'],study['live']['mean'])
+        self.assertLess(study['timed'],study['shifted'])
+        self.assertLess(study['timed'],study['frozen'])
+        self.assertLess(study['reverse']['mean'],-.8)
+        self.assertEqual(study['muted']['updates'],0)
+        self.assertLess(study['muted']['mean'],0)
+        self.assertEqual(*study['deaf'])
+        for key in ('reply','back'):
+            self.assertNotEqual(*(r[key] for r in study['linked']))
+
+    def test_return(self):
+        rows=[old.sample(i) for i in range(120)]
+        for i,r in enumerate(rows):
+            r['light']=dict(peer=([255,0,180,0,0,0] if (i//4)%2 else [0,220,0,0,0,255]),
+                            own=[10]*6,panel=True,ack=max(0,i-1))
+        a=self.replay(rows)
+        b=self.replay(rows,isolate=True)
+        self.assertNotEqual(a['state']['ink']['state']['drive'],b['state']['ink']['state']['drive'])
+        first=self.replay(rows[:55])
+        self.assertEqual(self.replay(rows[55:],first['state'])['state'],a['state'])

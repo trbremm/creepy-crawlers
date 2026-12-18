@@ -46,5 +46,22 @@ export function develop({gene:g,tissue:mesh,receptors,sites,motors}, saved) {
     memory.lessons++;
     return action;
   }
-  return {look,practice,save:()=>structuredClone(memory)};
+  // Signed electrodes on the same two sheets. This port has no pen labels.
+  function express(input,perturb,cut={}){
+    const field=visual.pulse(receptors,input,sites);
+    const x=field.map(q=>q/(mesh.damping*mesh.axial**4));
+    const norm=Math.max(1,Math.hypot(...x));
+    for(let i=0;i<x.length;i++)x[i]/=norm;
+    const currents=memory.weights.map((row,i)=>perturb[i]+x.reduce((s,v,j)=>s+row[j]*v,0));
+    const loads=hand.pulse(drive,cut.dark?currents.map(()=>0):currents,tips)
+      .map(q=>q/(mesh.damping*mesh.axial**2));
+    return {loads,x};
+  }
+  function reinforce({x,noise},gain){
+    memory.weights.forEach((row,i)=>{
+      if(noise[i])x.forEach((v,j)=>row[j]=Math.max(-1,Math.min(1,row[j]+gain*noise[i]*v)));
+    });
+    memory.lessons++;
+  }
+  return {look,practice,express,reinforce,save:()=>structuredClone(memory)};
 }

@@ -48,12 +48,20 @@ the requested direction reinforces memory of the measured displacement.
 The locator trail remains an estimate. The three-contact Chorus 1
 genome remains available as `bolt-chorus` for the original study.
 
-Compass now grows an Escher sheet and pen motors. Accumulated acceleration,
-spin, memory activity, commanded heading and sensed impulse feed its
-contacts. Yin has front and rear RGB lamps and an 8 by 8 line between
-the heading and impulse tips. Yang has a main RGB lamp and rear blue
-lamp. The colours and line are expressive signals. They are neither
-calibrated gauges nor evidence of communication. In each trace,
+Compass grows an Escher sheet and pen motors. Chorus displacements,
+integrator sites, inquiry activity and heading enter the sheet alongside
+its own previous activity. The host relays the other ball's acknowledged
+lamp values. This is a local digital link. Neither ball needs line of sight.
+The relay enters expression only. Each brain projects its own activity
+to colour through seeded contacts without a colour legend.
+
+Yin's 8 by 8 display shows a stroke with its second tip in the front
+lamp colour. A reward gland changes only the four pen outputs after
+acknowledgment. It compares the direction of that stroke with the
+requested heading at drawing time. Top of the grid means forward,
+left means left. This is an internal reference, independent of magnetic
+north. Yang has a main RGB lamp and blue rear lamp. There is no evidence
+yet of learned shared meanings. In each trace,
 `mind.ink` is requested and `mind.lamp.applied` is the latest complete
 device acknowledgment. A partial write can change the LEDs before
 acknowledgment. Stop requests a blank display.

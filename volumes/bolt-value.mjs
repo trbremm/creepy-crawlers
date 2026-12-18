@@ -20,7 +20,7 @@ export function create(board,experience,saved,cut={}){
   const impulse=board.integration&&integrator(board.integration,saved?.impulse,cut);
   if(board.ears&&saved&&!saved.ears)throw Error('Missing Chorus state');
   const ears=board.ears&&motion(board.ears,board.leaf,saved?.ears,cut);
-  const paint=board.ink&&ink(board.ink,cut);
+  const paint=board.ink&&ink(board.ink,cut,saved?.ink);
   const local=structuredClone(saved?.local??{last:null,quiet:0,onset:null,peak:0});
   function step(sample){
     if(sample.reconnected){
@@ -30,6 +30,7 @@ export function create(board,experience,saved,cut={}){
       local.peak=0;
       ears?.discard();
       organ.discard();
+      paint?.gap();
     }
     const t=sample.t,speed=Math.hypot(...sample.velocity);
     if(!Number.isFinite(t+speed)||t<0||local.last!==null&&
@@ -52,7 +53,8 @@ export function create(board,experience,saved,cut={}){
         action='observed';
       }else action='listen';
     }else if(query){
-      const choice=organ.choose((feedback?.doubt??0)+(heard?.trace.doubt??0));
+      const choice=organ.choose((feedback?.doubt??0)+(heard?.trace.doubt??0),paint?.feedback());
+      if(paint)paint.listen(choice.drive);
       action=choice.action;
       if(action==='ask'&&g.last!==null&&t>g.last)action='wait';
       if(action==='ask'){
@@ -67,9 +69,10 @@ export function create(board,experience,saved,cut={}){
     const moving=local.onset!==null&&t-local.onset<g.width;
     return {speed:moving?g.speed:0,heading:ears?.heading()??0,
       mind:{action,answer,peak:local.peak,left:memory.left,last:memory.last,age:memory.age,
-            ...(paint?{ink:paint(ears.heading(),moving,feedback,heard.trace,memory)}:{}),
+            ...(paint?{ink:paint.mark(ears.taps(board.ink.taps),impulse.save().v,ears.heading(),sample.light)}:{}),
             ...(feedback?{impulse:feedback}:{}),...(heard?{chorus:heard.trace}:{})}};
   }
   return {step,save:()=>({local:structuredClone(local),organ:organ.save(),
-                          ...(impulse?{impulse:impulse.save()}:{}),...(ears?{ears:ears.save()}:{})})};
+                          ...(impulse?{impulse:impulse.save()}:{}),...(ears?{ears:ears.save()}:{}),
+                          ...(paint?{ink:paint.save()}:{} )})};
 }
