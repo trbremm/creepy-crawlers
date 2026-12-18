@@ -15,7 +15,7 @@ def run(path, payload, *args):
         ["node", str(path), *args], input=json.dumps(payload).encode(), cwd=ROOT))
 
 
-def study(tmp, worker_name="river.mjs"):
+def study(tmp, worker_name="river.mjs", *, sheet=None):
     # Isolate the exact companion implementation without changing either checkout.
     for file in ("mendel/return_seams.py", "mendel/turing_gate.py",
                  "volumes/return_seams.mjs", "volumes/voice.mjs"):
@@ -50,7 +50,7 @@ def study(tmp, worker_name="river.mjs"):
     extra = {}
     if worker_name == "order.mjs":
         from mendel.ouro_temporal import grow, write
-        extra["sheet"] = grow(write())
+        extra["sheet"] = grow(write()) if sheet is None else sheet
         # Keep the sheet and the Turing river on their respective Voice revisions.
         for name in ("voice.mjs", "ouro_temporal.mjs", "event_sheet.mjs"):
             (tmp / "local").mkdir(exist_ok=True)

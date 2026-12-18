@@ -34,6 +34,14 @@ def check(browser, width, base):
         select.select_option(index=0 if old else 1)
         after = state()
         assert after[1] != before[1], (kind, before[0], after[0])
+        if kind == "events":
+            assert before[0].startswith("1 of 12") and after[0].startswith("1 of 1")
+            fields = page.locator("#settings select")
+            select.select_option(index=11)
+            fields.nth(1).select_option(index=1)
+            assert "Expected many. Match." in state()[0]
+            fields.nth(3).select_option(index=2)
+            assert "Expected many. Miss." in state()[0]
         if kind == "waves":
             assert before[0].startswith("0 unique") and after[0].startswith("24 unique")
         if kind == "swap":

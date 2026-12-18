@@ -181,6 +181,50 @@
       };
       break;
     }
+    case 'events': {
+      explain('Try one pulse, then twelve. Switch from echoing the cue to reporting one or many. Swap the contact to see what the sheet loses.', 'Live sheet · trained binary output');
+      choose('Pulses',Array.from({length:12},(_,i)=>i+1),11);
+      choose('Question',['Echo the cue','One or many?']);
+      choose('Cue',['Zero','One'],1);
+      choose('Contact',['Trained','Disconnected','Swapped']);
+      choose('School',['Copper echoes','Gold echoes']);
+      run=(n,task,cue,contact,school)=>{
+        const board=structuredClone(data[school]);
+        if(contact===1)delete board.inhibition;
+        if(contact===2)board.inhibition=board.inhibition.map(i=>5-i);
+        const b=window.makeEventSheet(board,'selected');
+        const filler=2+(school^task),count=n+1;
+        const tokens=[cue,...Array(count).fill(filler),5-filler];
+        const names=['0','1','C','G'];
+        const heard=[];
+        pen.label('Arrivals',40,56,{size:31,bold:true});
+        pen.label('Admitted',99,204,{size:31,bold:true});
+        let passed=0;
+        tokens.forEach((s,i)=>{
+          const x=58+i*60,ok=b.arrival(s);
+          if(ok){heard.push(s);if(i>0&&i<=count)passed++;}
+          if(ok)pen.line([[x,130],[x,229]],{a:.45,w:2,seed:i});
+          for(const y of ok?[105,256]:[105]){
+            pen.ball(x,y,24,{wash:Pyro.tint(s===2?'ember':'ochre',s < 2 ? .13 : .49)});
+            pen.label(names[s],x,y+9,{size:24,align:'center',bold:true});
+          }
+          if(!ok)pen.circle(x,256,7,{a:.42});
+        });
+        const answer=b.motor(),expected=task?Number(n>0):cue;
+        const label=x=>x===null?'quiet':task?['one','many'][x]:String(x);
+        pen.label('Last three',40,353,{size:29,bold:true});
+        heard.slice(-3).forEach((s,i)=>{
+          const x=85+105*i;
+          pen.ball(x,421,36,{wash:Pyro.tint(s===2?'ember':'ochre',.38)});
+          pen.label(names[s],x,432,{size:32,align:'center',bold:true});
+        });
+        pen.line([[365,421],[505,421]],{w:4});
+        pen.label('Sheet says',553,353,{size:29,bold:true});
+        pen.label(label(answer),557,447,{size:64,bold:true});
+        id('reading').textContent=passed+' of '+count+' pulses admitted. Expected '+label(expected)+'. '+(answer===expected?'Match.':'Miss.')+' C is copper and G is gold. The other colour ends the run.';
+      };
+      break;
+    }
     case 'match':
       explain('Reconstruct a recorded comparison. Pick the outcome that belongs with the observation. This puzzle checks the record only.','Evidence puzzle');
       choose('Observation',data.map(r=>r[0]));

@@ -84,5 +84,5 @@ export function predictionSheet(board,saved,arm='local'){
     state.traces.unshift(input)
     return {input,prediction:predict.slice(),residual:err.slice(),motion:state.x.slice(),born,lost}
   }
-  return {forecast,sense,save:()=>structuredClone(state)}
+  return {forecast,sense,trace:(site,lag=0)=>state.traces[lag][site],save:()=>structuredClone(state)}
 }
