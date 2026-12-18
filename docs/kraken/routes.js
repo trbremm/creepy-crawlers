@@ -1,7 +1,8 @@
+import {bud,grow} from './sprout.js';
 // The same two pressure waveguides and light-sensitive contacts in each lobe.
 // No access to arm number, trial time, gap, expected choice or food coordinates.
 export function channel(g){
-  return {rings:g.periods.map(n=>Array(n).fill(0)),hold:Array(8).fill(0),
+  return {...(g.sprout?bud():{}),rings:g.periods.map(n=>Array(n).fill(0)),hold:Array(8).fill(0),
     weights:Array(8).fill(0),last:0,drive:0,flow:.5};
 }
 function project(ring,h){
@@ -35,6 +36,7 @@ export function advance(r,g,pulse,light,cut={},illumination=0){
     return cut.drop===i?[0,0]:xy;
   });
   const [[a,b],[c,d]]=wave;
+  if(g.sprout)return grow(r,g,pulse,light,illumination,exposed,a*c+b*d,b*c-a*d,cut);
   // Quadrature product with conjugation keeps only difference phase.
   const joint=cut.linear?[0,0,0,0]:g.beat?[a*c+b*d,b*c-a*d,0,0]:[a*c,a*d,b*c,b*d];
   const input=(cut.joint||g.coupled)?[0,0,0,0,...joint]:[a,b,c,d,...joint];

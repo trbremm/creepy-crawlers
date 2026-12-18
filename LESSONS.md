@@ -89,7 +89,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L147** A cost moves a choice only through a sense of its cause, and is learned right only if that cause is sensed: a pillbug learning costs from its tiredness blamed start-up and slope on the floor (hills 0/18) until it felt tilt. **Do:** measure a card's costs; put lethal ones in the genome. ([log](log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md)) · fires on: `pillbug/*` `energy/*` `autobrain/gaits.py`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
-- **L231** Test [sign][krs] [pull][kra] [phase][krh] [mass][krm] [out][kre] [time][krt] [reply][krl] [loop][krp] [base][krr] [pairs][krn] [reset][kro] [taps][krtp] [RMS][krmt] [lag][krarr] [pull][krfc] [gland][krgs] [src][krsource] [maps][krmaps] [rock][krrock] [dose][krdose] [lags][krlags] [reach][krreach] [rest][krmat] [beat][krb] [ID][krid] [sign][krpo] [vote][kvote] [spread](log/2026-12-18/2148-kraken-spread.md). · fires on: `kraken/*` `docs/kraken/*`
+- **L231** Test [sign][za] [pull][zb] [phase][zc] [mass][zd] [out][ze] [time][zf] [reply][zg] [loop][zh] [base][zi] [pairs][zj] [reset][zk] [taps][zl] [RMS][zm] [lag][zn] [pull][zo] [gland][zp] [src][zq] [maps][zr] [rock][zs] [dose][zt] [lags][zu] [reach][zv] [rest][zw] [beat][zx] [ID][zy] [sign][zz] [vote][kzv] [spread][krsp] [earn](log/2026-12-18/2202-kraken-earned-look.md). · fires on: `kraken/*` `docs/kraken/*`
 
 ## Evidence and verification
 
@@ -200,33 +200,33 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [quorum165]: log/2026-12-14/0404-reset-lessons-for-a-silent-quorum.md
 [relay153]: log/2026-12-14/0250-how-much-history-does-a-relay-reader-need.md
 
-[krt]: log/2026-12-17/0323-kraken-touch.md
-[krm]: log/2026-12-17/0122-kraken-stroke.md
-[krl]: log/2026-12-17/0431-kraken-lateral.md
-[krh]: log/2026-12-17/0112-kraken-pulse.md
-[krp]: log/2026-12-17/0534-kraken-phase.md
-[kre]: log/2026-12-17/0226-kraken-effort.md
-[krr]: log/2026-12-17/0629-kraken-return.md
-[kra]: log/2026-12-17/0057-kraken-moving-arms.md
-[krn]: log/2026-12-17/0807-kraken-nudge.md
-[krgs]: log/2026-12-17/1216-kraken-glands.md
-[krfc]: log/2026-12-17/1205-kraken-forecast.md
-[krarr]: log/2026-12-17/1140-kraken-recovery.md
-[krmt]: log/2026-12-17/1116-kraken-cell-trace.md
-[krtp]: log/2026-12-17/0844-kraken-two-tips.md
-[kro]: log/2026-12-17/0816-kraken-relative-phase.md
-[krs]: log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md
+[zf]: log/2026-12-17/0323-kraken-touch.md
+[zd]: log/2026-12-17/0122-kraken-stroke.md
+[zg]: log/2026-12-17/0431-kraken-lateral.md
+[zc]: log/2026-12-17/0112-kraken-pulse.md
+[zh]: log/2026-12-17/0534-kraken-phase.md
+[ze]: log/2026-12-17/0226-kraken-effort.md
+[zi]: log/2026-12-17/0629-kraken-return.md
+[zb]: log/2026-12-17/0057-kraken-moving-arms.md
+[zj]: log/2026-12-17/0807-kraken-nudge.md
+[zp]: log/2026-12-17/1216-kraken-glands.md
+[zo]: log/2026-12-17/1205-kraken-forecast.md
+[zn]: log/2026-12-17/1140-kraken-recovery.md
+[zm]: log/2026-12-17/1116-kraken-cell-trace.md
+[zl]: log/2026-12-17/0844-kraken-two-tips.md
+[zk]: log/2026-12-17/0816-kraken-relative-phase.md
+[za]: log/2026-12-16/2235-the-kraken-through-pandora-its-own-balance.md
 
-[krsource]: log/2026-12-17/1224-kraken-river.md
-[krmaps]: log/2026-12-17/1244-cajal-swim.md
-[krrock]: log/2026-12-17/1415-kraken-reward.md
-[krdose]: log/2026-12-17/1425-kraken-satisfaction.md
-[krlags]: log/2026-12-17/1435-kraken-curiosity.md
-[krreach]: log/2026-12-18/1848-kraken-active.md
-[krmat]: log/2026-12-18/2031-kraken-material.md
-[krb]: log/2026-12-18/2049-kraken-rhythm.md
-[krid]: log/2026-12-18/2115-kraken-touch-memory.md
-[krpo]: log/2026-12-17/1234-cajal-kraken.md
+[zq]: log/2026-12-17/1224-kraken-river.md
+[zr]: log/2026-12-17/1244-cajal-swim.md
+[zs]: log/2026-12-17/1415-kraken-reward.md
+[zt]: log/2026-12-17/1425-kraken-satisfaction.md
+[zu]: log/2026-12-17/1435-kraken-curiosity.md
+[zv]: log/2026-12-18/1848-kraken-active.md
+[zw]: log/2026-12-18/2031-kraken-material.md
+[zx]: log/2026-12-18/2049-kraken-rhythm.md
+[zy]: log/2026-12-18/2115-kraken-touch-memory.md
+[zz]: log/2026-12-17/1234-cajal-kraken.md
 [eswords]: log/2026-12-17/2222-escher-wording.md
 [es]: log/2026-12-17/1953-escher.md
 [n2es]: log/2026-12-12/2106-toy-bot-commit-broke-the-compiler-fly-replay.md
@@ -280,4 +280,6 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [h1207]: log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md
 [r1441]: log/2026-12-18/1441-research-bridges.md
 
-[kvote]: log/2026-12-18/2125-kraken-routes.md
+[kzv]: log/2026-12-18/2125-kraken-routes.md
+
+[krsp]: log/2026-12-18/2148-kraken-spread.md

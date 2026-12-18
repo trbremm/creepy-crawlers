@@ -13,7 +13,7 @@ const folder=process.argv[2],job=process.argv[3],id=Number(process.argv[4]??0);
 const genome=json(folder+'/genome.json');
 const spread=['reversePair','extendFirst','extendSecond'].includes(job);
 const tuned=['beat','stress','wider'].includes(job);
-const {nodes,plasticity}=mendel.read(tuned?{...genome,orders:[1,2],version:3}:spread||['school','film','late','fresh','valve','show','majority','lastBlock','jitter'].includes(job)?{...genome,version:2}:genome);
+const {nodes,plasticity}=mendel.read(job==='earned'?{...genome,version:6,orders:[2,3]}:tuned?{...genome,orders:[1,2],version:3}:spread||['school','film','late','fresh','valve','show','majority','lastBlock','jitter'].includes(job)?{...genome,version:2}:genome);
 assert.throws(()=>mendel.read({...genome,answer:1}));
 if(job==='show'){
   const config=json('docs/kraken/routes.json');
@@ -153,16 +153,16 @@ if(job==='stack'||job==='movie'){
   }
   writeFileSync(folder+'/'+job+id+'.json',JSON.stringify(rows)+'\n');
 }
-function school(world){
+function school(world,lessons=[gaps]){
   reset(null);
   sea.brain.cut.readOnly=false;
   const sense=sea.sense.bind(sea);
   let pulse=0;
   sea.sense=()=>({...sense(),pulse});
   const order=[[0,1,2,3],[2,0,3,1],[3,2,1,0]][id];
-  for(const k of order){
-    for(let t=0;t<=gaps[k]+3;t++){
-      pulse=Number(t===0||t===gaps[k]);
+  for(const lesson of lessons)for(const k of order){
+    for(let t=0;t<=lesson[k]+3;t++){
+      pulse=Number(t===0||t===lesson[k]);
       sea.step();
     }
     sea.foodCount=1;
@@ -285,6 +285,10 @@ if(job==='jitter'||tuned){
   }
   console.log(job,id,rows.filter(r=>r.target===r.first).length);
   writeFileSync(folder+'/'+job+id+'.json',JSON.stringify(rows)+'\n');
+}
+if(job==='earned'){
+  const {study}=await import('./earned.mjs');
+  await study({sea,trial,school,id,folder});
 }
 sea.close();
 assert.equal(attempts,0);
