@@ -263,3 +263,41 @@ class Practice(unittest.TestCase):
             with patch.object(local_ear, "location", return_value=self.path.with_suffix(".missing")):
                 self.assertEqual(post("/hear", mode="taught", pcm="AAAA"*1200), (200, {"text":""}))
             self.assertEqual(post("/ask", text="tools")[0], 200)
+
+    def test_phone_pair(self):
+        from . import conversation as c
+        with c.build(self.entries) as server:
+            server.network = c.ipaddress.ip_network("127.0.0.0/8")
+            server.code, server.auth = b"01234567", b"Bearer test"
+            server.attempt, server.retry = threading.Lock(), 0
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                def post(path, origin=server.origin, token="", **data):
+                    conn = http.client.HTTPConnection(server.host, timeout=10)
+                    try:
+                        conn.request("POST", path, json.dumps(data), {"Origin":origin,
+                                     "Content-Type":"application/json", "Authorization":token})
+                        result = conn.getresponse()
+                        return result.status, json.loads(result.read())
+                    finally:
+                        conn.close()
+                ok, result = post("/pair", code="01234567")
+                self.assertEqual(ok, 200)
+                token = result["auth"]
+                self.assertTrue(post("/ask", token=token, text="tools")[1]["choices"])
+                self.assertEqual(post("/hear", token=token, mode="taught")[0], 403)
+                self.assertEqual(post("/ask", token=token, origin="https://example.com", text="tools")[0], 403)
+                server.auth = b"Bearer rotated"
+                self.assertEqual(post("/ask", token=token, text="tools")[0], 403)
+                self.assertEqual(post("/pair", code="wrong")[0], 403)
+                self.assertEqual(post("/pair", code="01234567")[0], 429)
+            finally:
+                server.shutdown()
+
+    def test_phone_control(self):
+        from . import conversation as c
+        with self.assertRaises(ValueError):
+            c.build({}, lan="0.0.0.0/0")
+        with c.build({}) as server:
+            server.network = c.ipaddress.ip_network("192.168.10.0/24")
+            self.assertFalse(server.verify_request(server.socket, ("192.168.11.1", 1)))

@@ -4,18 +4,33 @@ from playwright.sync_api import sync_playwright
 from . import conversation, growth, speech
 
 
-def check():
+def check(lan=None):
     sample = speech.bridge("fixtures", samples=[
         dict(voice="Microsoft Zira Desktop", text="tools", rate=0)])[0]
-    with conversation.build(growth.catalog()) as server, sync_playwright() as pw:
+    with conversation.build(growth.catalog(), lan=lan) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(channel="msedge", args=["--mute-audio", "--use-fake-device-for-media-stream"])
-        page = browser.new_page()
+        page = browser.new_page(ignore_https_errors=bool(lan), viewport=dict(width=390, height=844))
         page.set_default_timeout(12000)
         calls, errors = [], []
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.on("request", lambda r: calls.append(r.url.split("/")[-1]))
-        page.goto("http://"+server.host+"/")
+        page.goto(server.origin+"/")
+
+        def pair():
+            if lan:
+                page.fill("#code", server.code.decode())
+                page.click("#unlock button")
+                page.wait_for_selector("#pair", state="hidden")
+
+        if lan:
+            def post(path, **job):
+                return page.request.post(server.origin+path, data=job, headers={"Origin":server.origin})
+            assert post("/ask", text="tools").status == 403
+            assert post("/pair", code="wrong").status == 403
+            assert post("/pair", code=server.code.decode()).status == 429
+            page.wait_for_timeout(2100)
+        pair()
         page.evaluate("""sample => {
           navigator.mediaDevices.getUserMedia = async () => {
             if (window.deny) throw Error("denied");
@@ -76,6 +91,7 @@ def check():
         assert "unavailable" in page.inner_text("#status")
         assert page.input_value("#draft") == "keep" and calls.count("ask") == 3
         page.reload()
+        pair()
         assert not page.input_value("#draft") and not page.inner_text("#history")
         page.set_viewport_size(dict(width=390, height=844))
         page.click("[data-q=recent]")
@@ -88,4 +104,5 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    import sys
+    check(*sys.argv[1:])

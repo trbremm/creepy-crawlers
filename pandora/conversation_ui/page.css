@@ -73,3 +73,7 @@ select{display:block;width:100%;background:var(--paper);padding:11px;border-radi
 article .listen{margin-top:8px;color:var(--rust);padding:0 6px}
 article .pick{text-align:left;overflow-wrap:anywhere;max-width:100%}
 main{justify-content:safe center}
+#pair{max-width:min(410px,92vw);overflow-wrap:anywhere}
+#pair input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:20px;letter-spacing:4px}
+#pair button{width:100%;background:var(--rust);color:white}
+#error{color:var(--rust)}

@@ -108,3 +108,20 @@ nor voice matches identify a speaker securely. Never use them for access.
 For a synthetic comparison without opening the microphone or speakers,
 run `python -B -S -m pandora.ear_trial`. It uses Windows David and Zira
 to generate fixtures only. No personal examples are read or written.
+
+## Phone on the same Wi-Fi
+
+Run `python -B -S -m pandora conversation --lan 192.168.1.20/24 --port 9443`
+with your own private IPv4 address and prefix. The PC opens a loopback
+page with the phone URL, certificate fingerprint and eight-digit code.
+Use the phone browser on the same subnet. The certificate is self-signed
+and valid for one day. Verify its SHA-256 fingerprint on the PC before
+pairing. If you cannot verify it, stay on the PC. Some phone browsers
+require a trusted certificate for microphone access. No trust store or
+firewall changes are made. No port forwarding is needed.
+
+The PC handles speech and catalog lookup. Private taught phrases stay
+disabled on LAN. Anyone with the code on the subnet can pair until you
+stop the server. Keep the PC page private. Reloading requires the code
+again. Restart to replace the certificate, pairing code and access token.
+Ctrl+C stops both listeners in the terminal.

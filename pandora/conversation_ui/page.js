@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const draft = $("draft"), record = $("record"), log = $("history");
 const icon = record.innerHTML;
+let auth = "";
 let prior = [], session = 0, asking = false, capture, playback;
 function status(message) { $("status").textContent = message; }
 function update() {
@@ -13,7 +14,7 @@ function update() {
   draft.style.height = Math.min(150, draft.scrollHeight) + "px";
 }
 async function request(path, data) {
-  const result = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"},
+  const result = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json", ...(auth ? {Authorization:auth} : {})},
     body:JSON.stringify(data)});
   if (!result.ok) throw Error((await result.json()).error || "Please reopen Pandora.");
   return path === "/say" ? result.blob() : result.json();
@@ -120,6 +121,10 @@ async function finish(item) {
 }
 record.onclick = async () => {
   if (capture) return finish(capture);
+  if (!navigator.mediaDevices?.getUserMedia || !window.isSecureContext) {
+    status("This browser requires a trusted HTTPS connection for the microphone. Typing still works.");
+    return;
+  }
   stop();
   const item = capture = {mode:$("mode").value, buffer:new Int16Array(192000), length:0};
   status("Waiting for microphone access…");
@@ -191,3 +196,22 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { stop(); if (capture) discard(); }
 });
 reset();
+
+if (location.protocol === "https:") {
+  document.querySelector(".local").textContent = "Wi-Fi";
+  document.querySelector("footer").lastChild.textContent = "Private Wi-Fi · Chat clears on reload";
+  $("options").querySelector("p:last-of-type").textContent =
+    "Tap the mic twice to start and finish. Audio goes to your PC for transcription. Review the text before sending.";
+  $("mode").querySelector("[value=taught]").remove();
+  $("pc").textContent = "http://127.0.0.1:" + (location.port || "443");
+  $("pair").oncancel = event => event.preventDefault();
+  $("pair").showModal();
+  $("unlock").onsubmit = async event => {
+    event.preventDefault();
+    try {
+      auth = (await request("/pair", {code:$("code").value})).auth;
+      $("code").value = "";
+      $("pair").close();
+    } catch (e) { $("error").textContent = e.message; }
+  };
+}

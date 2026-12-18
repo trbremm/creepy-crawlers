@@ -52,5 +52,14 @@
     "test": "test_conversation_page",
     "control": "test_conversation_control",
     "limit": "Windows speech or taught examples. Optional Edge replay uses synthetic audio."
+  },
+  {
+    "goal": "Reach the text and voice page from a phone on the LAN",
+    "tried": "The local page only listens on loopback",
+    "scaffold": "Use the PC microphone directly",
+    "replacement": "Private subnet HTTPS with a PC pairing code and temporary browser authorization",
+    "test": "test_phone_pair",
+    "control": "test_phone_control",
+    "limit": "Protocol tests use loopback. Phone microphone depends on browser trust."
   }
 ]

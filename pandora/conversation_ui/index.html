@@ -34,4 +34,12 @@
 <label>Speaking voice<select id="voice"><option>Microsoft Zira Desktop</option><option>Microsoft David Desktop</option><option value="">Windows default</option></select></label>
 <p>Tap the mic to start, then tap again to finish. Review the text before sending. Audio stays in memory on this PC.</p>
 <button id="done">Done</button></dialog>
+<dialog id="pair" aria-labelledby="pairtitle">
+<h2 id="pairtitle">Connect to Pandora</h2>
+<p>On the PC running Pandora, open <strong id="pc"></strong> for your pairing code. Check the certificate fingerprint before entering it here.</p>
+<form id="unlock" autocomplete="off">
+<label>Pairing code<input id="code" type="password" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required></label>
+<p id="error" role="alert"></p>
+<button type="submit">Connect</button>
+</form></dialog>
 </body></html>

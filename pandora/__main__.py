@@ -100,6 +100,7 @@ def parser(commands=None):
     from . import speech
     speech.arguments(sub)
     conversation = sub.add_parser("conversation", help="Local text and voice page")
+    conversation.add_argument("--lan", metavar="IP/PREFIX", help="Pair a phone over private Wi-Fi using HTTPS")
     conversation.add_argument("--port", type=int, default=0)
     conversation.add_argument("--no-browser", action="store_true")
     ear = sub.add_parser("ear", help="Teach local microphone phrases without desktop dictation")
