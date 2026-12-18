@@ -21,7 +21,8 @@ def study(tmp, worker_name="river.mjs"):
                  "volumes/return_seams.mjs", "volumes/voice.mjs"):
         (tmp / Path(file).name).write_bytes(subprocess.check_output(
             ["git", "show", SOURCE + ":" + file], cwd=ROOT))
-    if worker_name == "sync.mjs":
+    if worker_name in ("sync.mjs", "adaptive.mjs"):
+        (tmp / "sync.mjs").write_bytes((ROOT / "ouroboros/sync.mjs").read_bytes())
         # Instrument the pinned Voice copy. Only source gain varies in weak-pulse
         # tests. A narrow read port avoids cloning the entire mesh on every tick.
         path = tmp / "voice.mjs"

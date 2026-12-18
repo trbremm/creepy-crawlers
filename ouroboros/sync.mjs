@@ -16,16 +16,16 @@ const outside=[[3,0,1],[0,3,2],[4,2,0],[2,4,3],[1,0,6],[0,1,6]]
 
 // Signed read contacts. Learn a pulse at the field's own energy maximum.
 // The dual ridge solve sees only distant samples and one final label per clip.
-function fit(clips,depth){
-  const rows=[],targets=[],classes=clips.map((_,i)=>i)
+function fit(clips,depth,project=x=>x){
+  const width=clips[0][0].length,rows=[],targets=[],classes=clips.map((_,i)=>i)
   for(const [label,frames] of clips.entries()){
     const energy=frames.map(x=>dot(x,x))
     const peak=energy.indexOf(Math.max(...energy))
-    let delay=zeros(54*depth)
+    let delay=zeros(width*depth)
     frames.forEach((frame,i)=>{
-      delay=frame.concat(delay.slice(0,-54))
+      delay=frame.concat(delay.slice(0,-width))
       if(dot(delay,delay)>0){
-        rows.push(delay)
+        rows.push(project(delay))
         targets.push(classes.map(k=>+(i===peak&&k===label)))
       }
     })
@@ -40,7 +40,7 @@ function fit(clips,depth){
       for(let k=i;k<n+classes.length;k++)gram[j][k]-=a*gram[i][k]
     }
   }
-  return classes.map(k=>zeros(depth*54).map((_,i)=>rows.reduce((s,x,j)=>s+x[i]*gram[j][n+k],0)))
+  return classes.map(k=>zeros(rows[0].length).map((_,i)=>rows.reduce((s,x,j)=>s+x[i]*gram[j][n+k],0)))
 }
 function receiver(weights,saved){
   let history=saved?.history??zeros(weights[0].length),high=saved?.high??false
@@ -56,7 +56,7 @@ function receiver(weights,saved){
   return {step,save:()=>({history,high})}
 }
 
-function trial(dynamic){
+export function trial(dynamic,study){
   const scales=board.brain.edges.map(()=>g.initial_scale)
   let learn=true
   function contact(d,old,request,k){
@@ -80,6 +80,7 @@ function trial(dynamic){
   for(const [a,b,d] of practice)for(const text of words)
     Array.from(stream(text,[0,4+a,8+a+b],12+a+b+d))
   learn=false
+  if(study)return study({stream,fit,zeros,dot})
   const clips=[... '01'].map((x,i)=>Array.from(stream(x,[2+3*i],42)))
   const w=fit(clips,4),single=fit(clips,1)
   function read(frames,weights=w,restart=false){
@@ -209,4 +210,5 @@ function trial(dynamic){
   report.fresh=fresh
   return report
 }
-console.log(JSON.stringify({fixed:trial(false),dynamic:trial(true)}))
+if(process.argv[1].endsWith('sync.mjs'))
+  console.log(JSON.stringify({fixed:trial(false),dynamic:trial(true)}))
