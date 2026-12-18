@@ -40,6 +40,7 @@ _ORDER = (
 ROUTES = {name: (LAB if name in _LAB else FRANKENBOLT) for name in _ORDER}
 ROUTES["bug_consequence"] = SEEBUG
 ROUTES["seebug_recovery"] = SEEBUG
+ROUTES["seebug_learned"] = SEEBUG
 BODIES = (FRANKENBOLT, LAB, SEEBUG)
 
 

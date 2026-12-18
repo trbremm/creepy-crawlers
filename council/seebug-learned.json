@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "goal": "Do that",
+  "body": "Seebug",
+  "test": "seebug_learned",
+  "pair": {
+    "theory": "Turing",
+    "integration": "Mendel",
+    "focus": "adaptive memory"
+  },
+  "checks": {
+    "baseline": "77bec66b fixed pressure rule",
+    "prediction": "Paired future consequences can teach when to cap a cue",
+    "intervention": "Exchange returns and erase learned differences",
+    "retention": "Healthy questions and walks, cold replay",
+    "next_question": "Does it transfer to fresh switching times?"
+  },
+  "reuse": [
+    {
+      "goal": "Use a one-bit consequence to teach a question that changes Seebug's steering",
+      "tried": "Show each event a meaning label",
+      "scaffold": "Supply a match class during practice",
+      "replacement": "Run python -B -m pandora.bug_play --cue K and change K to M.",
+      "test": "test_bug_consequence",
+      "control": "test_bug_cuts",
+      "limit": "Two tactile cues, trained event reader and supplied side wiring. Compare the shuffled school and the saved failures.",
+      "matched": [
+        "that"
+      ]
+    }
+  ],
+  "measures": [
+    "retained tasks and failures",
+    "capacity and work per successful task",
+    "distinct brains tested",
+    "research and runtime assistance"
+  ],
+  "route": [
+    "python",
+    "-B",
+    "-m",
+    "pandora",
+    "grow",
+    "Do that",
+    "--body",
+    "Seebug",
+    "--test",
+    "seebug_learned",
+    "--out",
+    "FRESH_RUN"
+  ]
+}
