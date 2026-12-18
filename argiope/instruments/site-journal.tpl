@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-gauss-pressure"><h2>18 December 2026. Can a wall remember?</h2><p>Two ticks after a pulse next door, a spring cluster’s response was 11.8% weaker. Sixteen ticks after the pulse it was 1.1% stronger. Returning the walls to their starting positions removed the boost. <a href="../chatter/#gauss-pressure">Try the local experiment</a>. This is a lead from a supplied model.</p></article>
 <article class="day" id="d2026-12-18-early-signal"><h2>18 December 2026. Did the first response change?</h2><p>Quill could still reach food after losing its head start. Compare <a href="../argiope/2026-12-18-1901-ink-critters.html">the first turn</a> with <a href="../argiope/2026-12-18-1946-curved-time.html">a missed crossing</a>. When does the last frame hide a difference?</p></article>
 
 <article class="day" id="d2026-12-18-seam-meaning-query"><h2>18 December 2026. Which touch changed something?</h2><p>One touch changed the answer to one question and left the other answer alone. <a href="../argiope/seam-meaning-query.html">Ask without giving a position</a>.</p></article>
