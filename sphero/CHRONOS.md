@@ -58,3 +58,11 @@ physical result open until independent motion and matched controls agree.
 The controls in [the research entry](../log/2026-12-18/1810-chronos-value.md)
 include a reversal of the practice distribution. There is no server
 restart, connection to Yang or permanent change to the control page.
+
+## Local page
+
+Run `.\Chronos-Page.cmd` from the checkout and open http://127.0.0.1:8735/
+on this computer. Keep the launcher running. Rolling and Stationary
+simulate feedback without Bluetooth. For a physical trial choose Scan for
+BOLT, select the device, confirm placement and start. Stop or Esc requests
+a stop through the host. Closing the tab does not send Stop.

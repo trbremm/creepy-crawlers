@@ -98,6 +98,10 @@ def physical(address):
         print('Found',matches[0].name,matches[0].address)
         if input('If this is your BOLT and the area is clear, type GO to start: ').strip()!='GO':
             raise SystemExit('No connection made.')
+    return run_selected(matches[0])
+
+
+def run_selected(toy,stop=None,observe=None):
     out=Path(os.environ['LOCALAPPDATA'])/'CreepyCrawlers'/'chronos-trials'
     out.mkdir(parents=True,exist_ok=True)
     path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.jsonl')
@@ -106,12 +110,23 @@ def physical(address):
         hardware.emit(trace,dict(event='session',protocol='value-1',seconds=5.,budget=3))
         print('Starting five-second BOLT trial. Ctrl+C to stop.',flush=True)
         try:
-            hardware.run_body(hardware.connected(matches[0]),host_args(),trace,step)
+            def port(sample,frame):
+                command=step(sample,frame)
+                if observe:
+                    observe(dict(frame=frame,t=sample['t'],velocity=math.hypot(*sample['velocity']),
+                                 motor=round(command['speed']*200),**command['mind']))
+                if stop and stop.is_set():
+                    return hardware.STOP
+                return command
+            if stop and stop.is_set():
+                return None
+            hardware.run_body(hardware.connected(toy),host_args(),trace,port,
+                              finished=stop.is_set if stop else None)
         except BaseException as exc:
             hardware.emit(trace,dict(event='failure',error=type(exc).__name__))
             raise
         hardware.emit(trace,dict(event='finished'))
-    return review(path)
+    return dict(review(path),recording=path.name)
 
 
 def review(path,centers=None):
