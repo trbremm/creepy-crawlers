@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "return-seams",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Which eye did you edit?",
+  "question": "Can a brain undo every change and still forget which eye you touched?",
+  "mechanism": "A learned circuit tracks two eyes. A supplied memory stores which earlier state led here. A second version also keeps the identity of the edited eye.",
+  "prediction": "Remembering the old state will restore the picture but lose the identity of an edit that changed nothing.",
+  "control": "Swap the changed side, reverse the return order or keep only displaced values. Ask about each past state and each edit separately.",
+  "procedure": "Run node ouroboros/return-seams.mjs and compare the six depths with ouroboros/return-seams.json.",
+  "limits": "Two binary eyes, known depth and supplied return memory. No spontaneous growth or language understanding tested.",
+  "parts": [
+    "Ouroboros",
+    "Recursive hive",
+    "Memory"
+  ],
+  "related": [],
+  "sources": [
+    "log/2026-12-18/1205-return-seams.md",
+    "ouroboros/context.mjs",
+    "ouroboros/return-seams.mjs",
+    "ouroboros/return-seams.json"
+  ],
+  "source_revision": "c51506836c7c0e8d9432d236a2a6c8a0afa10d31",
+  "claims": [
+    [
+      "All prior states restored",
+      "16,384 of 16,384",
+      "Six temporary writes"
+    ],
+    [
+      "All edit targets identified",
+      "At most 2,916 of 16,384",
+      "Even with all the states available"
+    ],
+    [
+      "All edit targets identified",
+      "16,384 of 16,384",
+      "Keep the target with the prior state"
+    ]
+  ],
+  "observe": "Restoring the picture can leave the question of which eye was touched unanswered.",
+  "try": "Start with both eyes at zero. Set one to zero again. Can you tell from the picture which one you touched?"
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "seam-reread",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "Ask twice, then change something",
+  "question": "Can a pupil learn to read a memory without changing it?",
+  "mechanism": "One wave drives three learned answers. In practice the pupil tries two settings and keeps the one that makes the next answer more accurate.",
+  "prediction": "Protecting the contacts should leave a pupil able to remember a new edit just as well as a twin that rested.",
+  "control": "Ask one twin three times while the other waits. Give both the same edit. Reverse the feedback in practice and see which setting wins.",
+  "procedure": "Compare every contact before and after the edit. Read the history again after a pause and restart the volume.",
+  "limits": "Three edits of two binary eyes. We supplied two possible gate settings, a practice routine and three groups of outputs. All six pupils drew from the same 256 histories.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora"
+  ],
+  "related": [
+    "seam-meaning",
+    "pandora-convergence",
+    "seam-school"
+  ],
+  "sources": [
+    "log/2026-12-18/1421-seam-reread.md",
+    "mendel/return_seams.py",
+    "volumes/return_seams.mjs",
+    "pandora/reread.py",
+    "pandora/reread.mjs",
+    "pandora/read_gate.py",
+    "ouroboros/reread/README.md",
+    "ouroboros/reread/gate.json",
+    "ouroboros/reread/report.json",
+    "ouroboros/reread-damage.json"
+  ],
+  "source_revision": "774c4e6ff5de0e5bba5dcabefa135b98f1a60b91",
+  "claims": [
+    [
+      "The learned gate kept all contacts intact.",
+      "384 of 384 held trials with correct repeated answers.",
+      "Six pupils"
+    ],
+    [
+      "Feedback changed the gate.",
+      "Six of six chose the other setting after reversed feedback.",
+      "24 practice histories per pupil"
+    ],
+    [
+      "Changing a trace need not erase a distinction.",
+      "All 256 histories stayed distinct after three older probes.",
+      "Earlier reader"
+    ]
+  ],
+  "observe": "Even a wrong answer can come from a distinct memory. Check the contacts as well as the reply.",
+  "try": "Follow the reread instructions to change the first touch, pause and ask again. Cut the motor connections and compare."
+}

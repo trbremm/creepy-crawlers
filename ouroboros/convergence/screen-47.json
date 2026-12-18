@@ -1,0 +1,176 @@
+{
+  "switch-legacy": [
+    {
+      "trials": 32,
+      "whole": 24,
+      "returns": 64,
+      "pairs": 56,
+      "events": 64,
+      "unchanged": 32,
+      "unchanged_hits": 32,
+      "by_return": [
+        32,
+        24
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 229,
+      "returns": 768,
+      "pairs": 747,
+      "events": 762,
+      "unchanged": 392,
+      "unchanged_hits": 387,
+      "by_return": [
+        256,
+        234,
+        251
+      ]
+    }
+  ],
+  "switch-same": [
+    {
+      "trials": 32,
+      "whole": 32,
+      "returns": 64,
+      "pairs": 64,
+      "events": 64,
+      "unchanged": 32,
+      "unchanged_hits": 32,
+      "by_return": [
+        32,
+        32
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 245,
+      "returns": 768,
+      "pairs": 764,
+      "events": 761,
+      "unchanged": 392,
+      "unchanged_hits": 387,
+      "by_return": [
+        255,
+        251,
+        251
+      ]
+    }
+  ],
+  "switch-bits": [
+    {
+      "trials": 32,
+      "whole": 32,
+      "returns": 64,
+      "pairs": 64,
+      "events": 64,
+      "unchanged": 32,
+      "unchanged_hits": 32,
+      "by_return": [
+        32,
+        32
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 255,
+      "returns": 768,
+      "pairs": 767,
+      "events": 768,
+      "unchanged": 392,
+      "unchanged_hits": 392,
+      "by_return": [
+        256,
+        256,
+        255
+      ]
+    }
+  ],
+  "strain-legacy": [
+    {
+      "trials": 32,
+      "whole": 10,
+      "returns": 64,
+      "pairs": 43,
+      "events": 57,
+      "unchanged": 32,
+      "unchanged_hits": 28,
+      "by_return": [
+        27,
+        11
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 45,
+      "returns": 768,
+      "pairs": 577,
+      "events": 623,
+      "unchanged": 392,
+      "unchanged_hits": 313,
+      "by_return": [
+        177,
+        130,
+        159
+      ]
+    }
+  ],
+  "strain-same": [
+    {
+      "trials": 32,
+      "whole": 11,
+      "returns": 64,
+      "pairs": 49,
+      "events": 56,
+      "unchanged": 32,
+      "unchanged_hits": 28,
+      "by_return": [
+        27,
+        15
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 52,
+      "returns": 768,
+      "pairs": 593,
+      "events": 617,
+      "unchanged": 392,
+      "unchanged_hits": 318,
+      "by_return": [
+        179,
+        142,
+        156
+      ]
+    }
+  ],
+  "strain-bits": [
+    {
+      "trials": 32,
+      "whole": 22,
+      "returns": 64,
+      "pairs": 58,
+      "events": 58,
+      "unchanged": 32,
+      "unchanged_hits": 30,
+      "by_return": [
+        31,
+        23
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 106,
+      "returns": 768,
+      "pairs": 652,
+      "events": 669,
+      "unchanged": 392,
+      "unchanged_hits": 347,
+      "by_return": [
+        210,
+        167,
+        196
+      ]
+    }
+  ]
+}

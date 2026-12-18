@@ -1,0 +1,118 @@
+{
+  "quiet": [
+    {
+      "trials": 32,
+      "whole": 32,
+      "returns": 64,
+      "pairs": 64,
+      "events": 64,
+      "unchanged": 32,
+      "unchanged_hits": 32,
+      "by_return": [
+        32,
+        32
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 251,
+      "returns": 768,
+      "pairs": 761,
+      "events": 764,
+      "unchanged": 392,
+      "unchanged_hits": 391,
+      "by_return": [
+        254,
+        254,
+        251
+      ]
+    }
+  ],
+  "deaf": [
+    {
+      "trials": 32,
+      "whole": 16,
+      "returns": 64,
+      "pairs": 56,
+      "events": 55,
+      "unchanged": 32,
+      "unchanged_hits": 26,
+      "by_return": [
+        28,
+        19
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 97,
+      "returns": 768,
+      "pairs": 640,
+      "events": 632,
+      "unchanged": 392,
+      "unchanged_hits": 321,
+      "by_return": [
+        212,
+        172,
+        161
+      ]
+    }
+  ],
+  "quiet_hybrid": [
+    {
+      "trials": 32,
+      "whole": 32,
+      "returns": 64,
+      "pairs": 64,
+      "events": 64,
+      "unchanged": 32,
+      "unchanged_hits": 32,
+      "by_return": [
+        32,
+        32
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 254,
+      "returns": 768,
+      "pairs": 764,
+      "events": 766,
+      "unchanged": 392,
+      "unchanged_hits": 392,
+      "by_return": [
+        254,
+        254,
+        255
+      ]
+    }
+  ],
+  "deaf_hybrid": [
+    {
+      "trials": 32,
+      "whole": 32,
+      "returns": 64,
+      "pairs": 64,
+      "events": 64,
+      "unchanged": 32,
+      "unchanged_hits": 32,
+      "by_return": [
+        32,
+        32
+      ]
+    },
+    {
+      "trials": 256,
+      "whole": 254,
+      "returns": 768,
+      "pairs": 763,
+      "events": 767,
+      "unchanged": 392,
+      "unchanged_hits": 392,
+      "by_return": [
+        255,
+        254,
+        254
+      ]
+    }
+  ]
+}

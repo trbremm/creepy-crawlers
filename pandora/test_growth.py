@@ -88,6 +88,41 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_repeated_history(self):
+        r=json.loads(self.cli("seam","--reader","reread","--audit"))
+        self.assertTrue(r["forward"]["protect"])
+        self.assertEqual(r["scores"]["protected"]["complete"],64)
+
+    def test_probe_reversal(self):
+        r=json.loads(self.cli("seam","--reader","reread","--audit"))
+        self.assertFalse(r["reverse"]["protect"])
+        self.assertEqual(r["scores"]["erode"]["intact"],0)
+
+    def test_contact_reader(self):
+        r=json.loads(self.cli("seam","--reader","memory","--audit"))
+        self.assertEqual(r["directed"]["older"],2*r["strict"])
+        self.assertGreater(r["strict"],0)
+
+    def test_rotated_contacts(self):
+        r=json.loads(self.cli("seam","--reader","memory","--audit"))
+        self.assertLess(r["rotate"],r["live"])
+
+    def test_mixed_reader(self):
+        for report in json.loads(self.cli("seam","--reader","strain","--audit")):
+            self.assertGreater(report["two"]+report["three"],report["insensitive"])
+
+    def test_frozen_reader(self):
+        for report in json.loads(self.cli("seam","--reader","strain","--audit")):
+            self.assertLess(report["frozen"],report["two"]+report["three"])
+
+    def test_return_memory(self):
+        report=json.loads(self.cli("seam","--audit"))
+        self.assertEqual(report["loss-again"]["whole"],16)
+
+    def test_disconnected_return(self):
+        report=json.loads(self.cli("seam","--audit"))
+        self.assertEqual(report["cut"]["pairs"],0)
+
     def test_restart(self):
         self.assertIn(g.NO_MATCH, self.cli("ask", self.phrase))
         self.cli("growth", "teach", self.phrase, "pandora.learn")
