@@ -11,7 +11,7 @@ const floors = ['smooth','mixed','gravel','hills','ramp','stones'];
 const rooms = ['still','sand','crosswind','checker','gusts','dusk'];
 const {cos,sin,hypot,PI} = Math;
 
-function* life(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180, telemetry=false, start=null) {
+function* life(brain, prior, seed, index, board=null, terrain=false, observe=null, steps=180, telemetry=false, start=null, lesson=null) {
   const before=board?brain.save():null;
   if(board&&prior)assert.deepEqual(before,prior.memory,'rolling memory not restored');
   let tx=prior?.tx??null,effortWrites=0,returns=0,emissions=0;
@@ -20,14 +20,21 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
   const room = rooms[index % rooms.length];
   if(terrain && !board)throw Error('terrain requires audited packets');
   if(prior && Boolean(prior.sample.imu)!==terrain)throw Error('sensor profile changed');
+  if(lesson)assert(terrain&&!telemetry&&!start,'independent terrain lesson required');
   const options={seed, parameters:{width:.30,height:.23,observeEvery:20,
     motorTau:.14+.035*(seed%5),rollingDrag:.15+.1*(seed%4),restitution:.15+.1*(seed%6)},
     start:prior?.sample.position ?? start ?? [.15+.09*cos(phase),.115+.063*sin(phase)],
     velocity:prior?.sample.velocity};
   const received={messages:0,impacts:0};
   if(prior&&Boolean(prior.sample.telemetry)!==telemetry)throw Error('telemetry profile changed');
-  const world=terrain?terrainTwin(options,prior?.sample,{telemetry}):createTwin(options);
+  // A new class starts the body at rest. Only the animal's own tissue and clock carry.
+  if(lesson){
+    options.start=lesson.position.slice();
+    options.velocity=[0,0];
+  }
+  const world=terrain?terrainTwin(options,lesson?null:prior?.sample,{telemetry,...lesson?.surface}):createTwin(options);
   let sample = prior?.sample ?? world.observe(), applied = prior?.applied ?? [0,0];
+  if(lesson){sample=world.observe();applied=[0,0];tx=null;}
   let tick = prior?.tick ?? 0, distance=0, stalled=0, error=0, baseline=0, scores=0;
   const cells=new Set();
   for(let k=0;k<steps;k++,tick++){
@@ -89,6 +96,21 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
       ...rollingMemory(board,before,memory,tick)};
     if(telemetry)audit.telemetry={...received,volts:sample.telemetry.voltage[0]};
     if(terrain)audit.terrain=world.metrics;
+    if(board.sleep){
+      const ids=brain.dream('cycle'), after=brain.save();
+      assert.equal(ids.length,board.sleep.budget);
+      assert.equal(new Set(ids).size,ids.length);
+      assert.equal(after.sleep.rests,memory.sleep.rests+1);
+      assert.equal(after.sleep.events.length,0);
+      assert.equal(after.sleep.ticks,tick);
+      const {even,odd}=after.aster;
+      assert.deepEqual(after,{...memory,sleep:after.sleep,aster:{...memory.aster,even,odd}});
+      const changed=even.some((row,i)=>row.some((v,j)=>v!==memory.aster.even[i][j]||
+        odd[i][j]!==memory.aster.odd[i][j]));
+      const split=Math.ceil(ids.length/2);
+      audit.cycle={deep:ids.slice(0,split),rem:ids.slice(split),rests:after.sleep.rests,changed};
+      memory=after;
+    }
     if(board.delay){
       const slept=rest(brain,memory);
       memory=slept.after;
@@ -152,6 +174,12 @@ export function round(grow,{boards,states,index,seed,legacy=false,terrain=false,
   if(telemetry)assert(terrain&&!legacy&&boards.lumen?.voice&&boards.lumen_peer?.voice);
   for(const [id,board] of Object.entries(boards)){
     if(index>0&&!states[id]?.memory)throw Error('missing rolling memory '+id);
+    if(board.sleep&&states[id]&&!Object.hasOwn(states[id].memory,'sleep')){
+      // Upgrade a pre-cycle room at a complete checkpoint without inventing past episodes.
+      const prior=states[id];
+      states={...states,[id]:{...prior,memory:{...prior.memory,
+        sleep:{events:[],ticks:prior.tick,rests:0}}}};
+    }
     const brain=grow(id,board,states[id]?.memory);
     if(!telemetry)keep(id,roll(brain,states[id],seed,index,legacy?null:board,terrain));
     else lives[id]=life(brain,states[id],id==='lumen_peer'?seed+17:seed,index,board,true,null,180,true);

@@ -7,6 +7,20 @@ READERS = {m.__name__.split(".")[-1]: m for m in
 LIMIT = 131072
 
 
+def yang_card():
+    from . import partners
+    return dict(format="dreamscape-yang-v1", parent=partners.write_yang(),
+                sleep=dict(capacity=180, budget=8))
+
+
+def grow_yang(card):
+    import json
+    from . import partners
+    if json.dumps(card, sort_keys=True, allow_nan=False) != json.dumps(yang_card(), sort_keys=True):
+        raise ValueError("Invalid Dreamscape Yang genome")
+    return dict(partners.yang(card["parent"]), sleep=dict(card["sleep"]))
+
+
 def write(name):
     return dict(format="dreamscape-memory-v1", reader=name,
                 parent=READERS[name].write(), capacity=LIMIT)

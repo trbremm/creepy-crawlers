@@ -118,6 +118,11 @@ export function rollingMemory(board,before,m,tick){
     details.delaySamples=sheet.count[0];
     details.motionWrites=m.motionAtlas.sites[0].old.support;
   }
+  if(board.trail){
+    assert.equal(m.trail.ticks,tick);
+    assert(Object.values(m.trail.sites).some(c=>c.tick===tick),'missing recent trail');
+    paths.push('trail.sites','trail.wave');
+  }
   const changed=changes(before,m,paths);
   return {changed,...details};
 }
@@ -130,6 +135,7 @@ export function rest(brain,memory){
   assert.equal(after.adaptive.sheet.rests,memory.adaptive.sheet.rests+1,'forecast rest');
   assert.equal(after.alignment.pending.length,0);
   assert.deepEqual(after.recoil,memory.recoil);
+  if(memory.trail)assert.deepEqual(after.trail,memory.trail);
   return {after,stats:{replayed,lossChanged:!same(after.adaptive.sheet.loss,memory.adaptive.sheet.loss),
     mapChanged:!same(after.inquiry.sites,memory.inquiry.sites)}};
 }
