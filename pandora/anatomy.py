@@ -91,6 +91,7 @@ def inventory():
             "yang_retention.mjs", "yang_retention.py"))
     rows["interface"]["files"].extend(
         "pandora/" + name for name in (
+            "cognition.py", "cognition.cjs", "self_study.py", "recovery.py", "recovery_lab.py",
             "growth.py", "conversation.py", "speech.py", "ear.py", "local_ear.py",
             "ear_trial.py", "desktop_speech.ps1", "conversation_ui/index.html",
             "conversation_ui/mic.js", "conversation_ui/page.js", "conversation_ui/page.css"))

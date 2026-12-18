@@ -61,5 +61,23 @@
     "test": "test_conversation_page",
     "control": "test_conversation_control",
     "limit": "Windows speech or taught examples. Optional Edge replay uses synthetic audio."
+  },
+  {
+    "goal": "Diagnose a lost tool response after combined changes",
+    "tried": "Test each change alone",
+    "scaffold": "Guess which examples must be restored",
+    "replacement": "Use cognition to challenge combinations and try a minimum undo",
+    "test": "test_joint_repair",
+    "control": "test_restoring_interaction",
+    "limit": "Up to five binary changes, monotone failures and unit cost"
+  },
+  {
+    "goal": "Challenge cancellation before undoing a working combination",
+    "tried": "Stop after finding an individual failure",
+    "scaffold": "List all combinations by hand",
+    "replacement": "Use cognition --recovery to retest combinations of apparently blocking changes",
+    "test": "test_challenge_supersets",
+    "control": "test_unstable_evidence",
+    "limit": "Unprobed exceptions remain possible. Reopen on disagreement."
   }
 ]

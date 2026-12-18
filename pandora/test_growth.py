@@ -137,6 +137,34 @@ class Practice(unittest.TestCase):
                 server.shutdown()
                 worker.join()
 
+    def test_joint_repair(self):
+        from .cognition import compress, undo
+        rows = [dict(input=i, observed=not (i & 3 and i & 12)) for i in range(16)]
+        rule = compress(rows)
+        self.assertEqual(rule, [5, 6, 9, 10])
+        self.assertEqual(undo(rule, 7), 4)
+
+    def test_restoring_interaction(self):
+        from .cognition import compress, undo
+        rows = [dict(input=i, observed=i in (0, 3)) for i in range(4)]
+        self.assertIsNone(compress(rows))
+        self.assertIsNone(undo(None, 3))
+
+    def test_challenge_supersets(self):
+        from .recovery import reopen, repair
+        study = dict(history=[dict(input=x, observed=x == 0) for x in range(3)],
+                     forecast=[True, False, False, False], rule=[1, 2])
+        result = reopen(study, lambda x: x == 3)
+        table = result["model"]["forecast"]
+        self.assertEqual(table, [True, False, False, True])
+        self.assertEqual(repair(table, 3), 0)
+
+    def test_unstable_evidence(self):
+        from .recovery import remember, repair
+        with self.assertRaises(ValueError):
+            remember({1: True}, 1, False)
+        self.assertIsNone(repair([True, None], 1))
+
     def test_lookup(self):
         hit = g.brief("sparse checkout startup")[0]
         self.assertEqual(hit["control"], "test_failure")

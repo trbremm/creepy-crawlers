@@ -31,6 +31,7 @@ SELF = {
     "ear": "Opt-in microphone examples -> local phrase matching",
     "conversation": "Typed or reviewed speech draft -> local catalog reply",
     "speech": "Windows speech turn -> catalog response",
+    "cognition": "Isolated recall trials -> tested repairs and exceptions",
     "growth": "Local corrections and recurring obstacles -> reviewed practice",
     "insight": "Experiment definitions -> description, receiver and recursive supplier review",
     "organs": "Living capabilities and their supplied infrastructure",

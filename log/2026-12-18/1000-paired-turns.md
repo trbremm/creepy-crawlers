@@ -53,3 +53,22 @@ See [the verification lead](../../debt/pool/2026-12-18-dreaming-genesis-chose-th
 * Local practice (86e727b0), speech (dadcf4cc) and Thiago (f8a255ec)
   were checked with synthetic cases and a simulated microphone. No personal
   observer records, real microphone trials or full painting editor included.
+
+## Combined edits in Pandora
+
+Followed L209 from the practice controls to [cognition](0939-cognition.md)
+and [recovery](0958-recovery.md) at fb7d226a. Kept the existing local
+practice card and the dream, ear and conversation tests alongside these
+additional cases. Ran `python -B -S -m pandora cognition FRESH_FOLDER`
+with and without `--recovery`, using separate folders. Both parsed reports
+matched the archived JSON. Testing combinations saved eight needless
+edits across the pair and triple tasks. Numeric order tied on the new
+studies. One hidden exception took 13 more questions to settle. Keep
+the destination check before suggesting any edit.
+
+For a separate pass, 77e8a7e5 needs the full Escher studio and hidden
+seam controls. Check the original renderer and off switch before including
+eb9109c6 (default renderer equality unresolved). Keep 7b517de7 behind
+real phone checks and separate the wording test fad1b446 from the optional
+observer 2d49cdfb before adopting it. This batch keeps the loopback page
+and synthetic local pilot.

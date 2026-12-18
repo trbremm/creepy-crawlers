@@ -90,6 +90,16 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-counterexamples">
+<h2>Two wrong turns can lead back</h2>
+<p>Changing one word lost a route. Changing two brought it back. Pandora avoided eight unnecessary repairs by checking the combination. <a href="../argiope/pandora-counterexamples.html">Compare the alternate route with a decoy.</a></p>
+</article>
+
+<article class="day" id="d2026-12-18-cognition">
+<h2>Pandora investigates a missing answer</h2>
+<p>Removing one example left the suggestion intact. Removing two could silence it. Pandora tried combinations and found six pairs that mattered. <a href="../argiope/pandora-cognition.html">Try the repair.</a></p>
+</article>
+
 <article class="day" id="d2026-12-18-twins">
 <h2>Two drawings, one question</h2>
 <p>In <a href="../pattern-garden/">Pattern Garden</a>, choose Shared stem puzzle. Describe the ink and redraw it. Now try changing the first green to red. Why does the middle stem behave differently? <a href="../recursive-hive/">Try the same idea with a turning shield</a>.</p>

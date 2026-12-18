@@ -17,6 +17,12 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    study = sub.add_parser("cognition", help="Probe what Pandora's own recall operations preserve")
+    study.add_argument("folder", help="fresh report directory, or prior report for verification")
+    study.add_argument("--recovery", action="store_true", help="challenge cancellation and alternate routes")
+    mode = study.add_mutually_exclusive_group()
+    mode.add_argument("--verify", action="store_true")
+    mode.add_argument("--try", dest="probe", nargs=2, metavar=("PORT", "MASK"))
     sub.add_parser("growth", help="Inspect local practice or teach a reviewed correction")
     from agent_shelf.communication.runner import arguments as communication_arguments
     communication_arguments(sub.add_parser("communication", help="Run the local hive communication school or shadow cycle"))
@@ -247,6 +253,16 @@ def main():
     except SystemExit as exc:
         growth.note("command", "parser", "error" if exc.code else "completed")
         raise
+    if opts.action == "cognition":
+        if opts.recovery:
+            from .recovery_lab import run, try_case
+        else:
+            from .self_study import run, try_case
+        if opts.probe:
+            try_case(opts.folder, opts.probe[0], int(opts.probe[1]))
+        else:
+            run(opts.folder, opts.verify)
+        return
     return growth.run(opts.action, lambda: dispatch(p, opts))
 
 
