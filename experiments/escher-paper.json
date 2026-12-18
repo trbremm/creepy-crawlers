@@ -1,0 +1,56 @@
+{
+  "graphics": {
+    "subject": "sphere",
+    "relation": "connect",
+    "partner": "cells",
+    "alt": "A pen tip connects to a grid of ink marks."
+  },
+  "title": "The pen that sees its own ink",
+  "question": "Can Escher draw on blank paper and decide when to stop?",
+  "mechanism": "One pupil sees the cue, tip and ink. A second pupil sees only the finished cells. Both use a small spring lattice and trained contacts.",
+  "try": "Hide the ink. Then restore it and erase the second cell of the top row of the square. Draw a cup and fill the third cell of its top row.",
+  "observe": "The reader gets the same picture from two different drawings.",
+  "prediction": "If ink carries history, a pen returning to its starting point needs that ink to stop.",
+  "control": "Keep the cue and tip. Hide the ink or cut the middle of the tissue.",
+  "procedure": "Run python -m pandora.escher_paper fresh-paper. Compare three seeds and every single-cell change.",
+  "limits": "Four rehearsed figures on a four by four grid. Two different origins can give identical edited pictures.",
+  "status": "lead",
+  "version": 1,
+  "id": "escher-paper",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-18/1809-escher-paper.md",
+    "escher/paper/scores.json",
+    "escher/paper/11-memory.json",
+    "pandora/escher_paper.py",
+    "pandora/escher_paper.mjs",
+    "volumes/escher.mjs",
+    "volumes/voice.mjs",
+    "escher/paper.js"
+  ],
+  "related": [],
+  "parts": [
+    "Escher",
+    "Voice"
+  ],
+  "claims": [
+    [
+      "Ink and tip",
+      "12 of 12 exact",
+      "Four rehearsed paths across three seeds"
+    ],
+    [
+      "Tip alone",
+      "0 of 12 exact",
+      "The command stays visible"
+    ],
+    [
+      "One changed cell",
+      "185 of 192 identified",
+      "A nearest pattern tied on 12 and got 180 right"
+    ]
+  ]
+}

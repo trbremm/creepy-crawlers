@@ -36,10 +36,10 @@ def deliver(root=ROOT):
             and type(style["version"]) is int and style["version"] == 1 and all(string(v) for k,v in style.items() if k != "version"),
             "invalid Argiope genome")
     docs = root / "docs"
-    genes = {}
+    genes, lessons = {}, {}
     for path in sorted((root / "experiments").glob("*.json")):
         try:
-            g = validate(load(path), path.stem, root)
+            g = validate(load(path), path.stem, root, lessons=lessons)
         except ValueError as exc:
             raise ValueError(f"{path.name}: {exc}") from exc
         require(g["instrument"] != "site", "site studies are generated from registered page genomes")
@@ -92,6 +92,10 @@ def deliver(root=ROOT):
         scripts = () if key in adapted or shared else render.SCRIPTS[g["instrument"]]
         if g["instrument"] == "highlife":
             scripts = dict.fromkeys([*scripts, *render.BRAIN_FILES])
+        if key in ("escher-paper","escher-mosaic","escher-wings","causal-dream"):
+            scripts = ["style/pyro.js"]
+        if key == "wing-modes":
+            scripts = ["style/pyro.js","argiope/wing-modes.js"]
         for script in scripts:
             source = render.BRAIN_FILES.get(script, "docs/"+script)
             deps.append(source)
@@ -105,6 +109,8 @@ def deliver(root=ROOT):
             files[art] = svg
             receipt["illustration"] = dict(path=art, plan=plan, layout="DaVinci", pen="Escher",
                                             sha256=sha256(svg.encode()).hexdigest())
+            if key in lessons:
+                receipt["illustration"]["examples"] = lessons[key]
         if key in adapted:
             record = by_id[key]
             receipt["instrument"] = dict(template=record["instrument_sha256"], scripts=record["sha256"],
@@ -216,6 +222,15 @@ def write_pages(outputs, root=ROOT):
 def command(opts):
     import subprocess
     import sys
+    if opts.mode == "describe":
+        from bodygen.brief import describe
+        require(opts.source and not opts.title, "describe takes a caption or - for a JSON object on stdin")
+        from mendel.experiment import unique
+        requests = json.load(sys.stdin, object_pairs_hook=unique) if opts.source == "-" else {"card":opts.source}
+        require(isinstance(requests, dict) and requests, "expected named captions")
+        result = describe(ROOT, requests)
+        print(encode(result))
+        return int(bool(result["questions"]))
     if opts.mode == "inventory":
         from argiope.retrofit import inventory
         print(encode(inventory(ROOT)))

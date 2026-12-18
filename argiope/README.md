@@ -74,6 +74,24 @@ heading dial. Other compositions illustrate the idea. They do not
 predict or measure an outcome. A missing form needs a reviewed pen
 and bounds before shipping. Keep the study in draft in the meantime.
 
+Alternatively use `"graphics": {"sentence": "A spider is approached by a fish."}`.
+The caption doubles as alt text. Preview the binding offline with
+`python -m pandora ship describe "A spider is approached by a fish."`.
+For several briefs use `python -m pandora ship describe -` with a JSON
+object mapping unique card IDs to captions on standard input. Unresolved
+phrases return one question with all affected IDs and a nonzero exit.
+Use public synthetic captions only for shared examples.
+
+To teach a phrase, add a unique ID to [phrases.json](phrases.json).
+Give it a shipped study ID in `study` and a reviewed `sentence` naming
+its two distinct forms. For example, the passive fly lesson puts the
+lamp first. The reader infers which noun takes which role from the
+study's explicit graphics. Captions cannot teach from other captions.
+Only the intervening words generalize, with optional English articles,
+case and a final period. Keep conflicting examples visible for review.
+Use the explicit four-field brief for exceptions. Check the credited
+examples under `illustration.examples` in the generated catalog.
+
 [DaVinci](../bodygen/davinci.py) lays out the pieces and
 [Escher](../escher/illustrate.py) draws with the local SVG pens.
 These are procedural adapters. No model service, browser or creature
@@ -202,3 +220,17 @@ preserving the shipped runtime. Change instrument code in the reviewed layout
 when the runtime itself changes. Review data destined for rich HTML as code.
 The material collection rebuilds from the saved genomes by default. Its
 optional --recapture-archives mode needs the original local project folders.
+
+### Practise a stroke independently
+
+DaVinci's [caption reader](../bodygen/brief.py) binds roles. Its
+[composition](../bodygen/davinci.py) supplies the divider and approach
+paths. Escher's [practice strips](../escher/linework.py) supply the
+width and repeated lengths of ink and paper. Try changing both trail
+rows to `###..###..###` and rebuilding locally. The trail gets denser.
+Restore the original strips before checking the reference.
+
+Run `python -m escher.check_linework` with Playwright for the independent
+diagonal test and the [reversed captions](../escher/roles.png).
+The strips are synthetic, aligned and uniform. A run counter extracts
+the pattern. The browser handles direction, curvature and rasterization.

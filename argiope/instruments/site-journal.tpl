@@ -92,6 +92,44 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-causal-dream">
+<h2>The fireflies that blinked together</h2>
+<p>Two rooms look alike until the second light is held still.
+<a href="../argiope/play.causal-dream.html">Let Pandora investigate</a>.
+DaVinci and Escher draw what the pupil expects before you reveal what happened.
+A new six-question game asks which room to try again after a prediction fails. Move the fault to see when she misses it.</p>
+</article>
+
+<article class="day" id="d2026-12-18-wing-modes">
+<h2>Two movements at the same speed</h2>
+<p>A wing sweeps while its tip bends. Can we remove one extra ripple?
+<a href="../argiope/play.wing-modes.html">Match the ripple to the shoulder</a>
+and try the same change at the tip joint. A demonstration with supplied movement.</p>
+</article>
+
+<article class="day" id="d2026-12-18-escher-wings">
+<h2>A wing from a single row</h2>
+<p>A surviving row can tell DaVinci which way a wing faces. A symmetric row
+leaves two possibilities. Escher uses the old pixel lesson between marks.
+<a href="../argiope/play.escher-wings.html">Try row 20 of Comet</a>, then
+give it another row. An early lead on two supplied patterns.</p>
+</article>
+
+<article class="day" id="d2026-12-18-escher-mosaic">
+<h2>One missing pixel can change a name</h2>
+<p>Escher practised on square frames. A gap in a wider frame fooled the reader
+until a local pen filled it. A simple neighbour rule did just as well.
+<a href="../argiope/play.escher-mosaic.html">Erase a corner or draw a gap</a> and
+see where the two lessons disagree. A first lead.</p>
+</article>
+
+<article class="day" id="d2026-12-18-escher-paper">
+<h2>How does a square know when to stop?</h2>
+<p>Escher returns to the corner where the pen began. Hide its own ink and try again.
+A second pupil sees only the finished marks. <a href="../argiope/play.escher-paper.html">Change a single cell</a>
+to make a cup and a square look alike. A first lead on four practised drawings.</p>
+</article>
+
 <article class="day" id="d2026-12-18-quill">
 <h2>How soon does a bug change its mind?</h2>
 <p>In <a href="../critters/">Ink Critters</a>, watch the three strongest drives. Switch from Quill to Classic, then back. On three short starts Quill made fewer brief choices. A spider still caught two bugs with each brain. Turn off recent outcomes to see how much the fading traces alone can do.</p>

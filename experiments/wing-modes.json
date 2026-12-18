@@ -1,0 +1,55 @@
+{
+  "graphics": {
+    "subject": "waves",
+    "relation": "connect",
+    "partner": "fly",
+    "alt": "A repeating movement reaches a wing."
+  },
+  "title": "The wing in three movements",
+  "question": "Can we take a ripple out of a wing without losing its sweep?",
+  "mechanism": "We supply a shoulder sweep, a bend and a ripple. Fourier analysis separates repeating movements by rate. One edit uses the whole outer angle. The other subtracts the shoulder before filtering and adds it back afterwards.",
+  "try": "Match the ripple to the sweep. Slide through one cycle. Then match it to the bend.",
+  "observe": "The joint protects the shoulder. It cannot separate two movements at the same rate inside the same joint.",
+  "prediction": "If the two movements share a frequency, removing that frequency from the whole angle removes both.",
+  "control": "Compare with the desired pose, the unfiltered angle and a locked joint. Test two starting phases.",
+  "procedure": "Run python -m escher.wing_modes. Angles are in degrees. RMS is the root mean square of the angle errors over 64 samples.",
+  "limits": "Supplied planar kinematics with a known hinge and ripple rate. The wings illustrate the same angles. No pupil was trained.",
+  "status": "demonstration",
+  "version": 1,
+  "id": "wing-modes",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-18/1854-wing-modes.md",
+    "escher/wing_modes.json",
+    "escher/wing_modes.py",
+    "escher/wings/specimens.json",
+    "docs/argiope/wing-modes.js"
+  ],
+  "related": [
+    "escher-wings"
+  ],
+  "parts": [
+    "Escher",
+    "DaVinci"
+  ],
+  "claims": [
+    [
+      "Five ripple cycles",
+      "0° error",
+      "Either filter"
+    ],
+    [
+      "Ripple matches shoulder",
+      "19.80° whole, 0° joint",
+      "One cycle"
+    ],
+    [
+      "Ripple matches bend",
+      "9.90° in both",
+      "Two cycles"
+    ]
+  ]
+}
