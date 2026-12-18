@@ -22,7 +22,9 @@ class Dependence(unittest.TestCase):
     def test_roster_change(self):
         old = DIRECTORY / "2026-12-17-2150.json"
         self.assertEqual(len(run(old)["members"]), 9)
-        self.assertEqual(len(MEMBERS), 12)
+        self.assertEqual(len(MEMBERS), 13)
+        self.assertNotIn("Historian", roster_for("2026-12-18-1421.json"))
+        self.assertIn("Historian", roster_for("2026-12-18-2059.json"))
         self.assertIn("Thiago", MEMBERS)
         self.assertNotIn("Thiago", run(DIRECTORY / "2026-12-17-2353.json")["members"])
         self.assertIn("Thiago", run(DIRECTORY / "2026-12-18-0909.json")["members"])

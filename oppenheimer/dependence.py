@@ -6,7 +6,8 @@ FOUNDING_MEMBERS = ("Cajal", "Chomsky", "Darwin", "Einstein", "Gauss", "Mendel",
            "Mozart", "Oppenheimer", "Turing")
 BEFORE_TODDLER = (*FOUNDING_MEMBERS, "BrownianMotion")
 BEFORE_THIAGO = (*BEFORE_TODDLER, "Toddler")
-MEMBERS = (*BEFORE_THIAGO, "Thiago")
+BEFORE_HISTORIAN = (*BEFORE_THIAGO, "Thiago")
+MEMBERS = (*BEFORE_HISTORIAN, "Historian")
 THIAGO_INTAKE = "2026-12-18-0909.json"
 TODDLER_INTAKE = "2026-12-18-0830.json"
 # A later addition cannot be absent from a round held before it joined.
@@ -112,6 +113,8 @@ def roster_for(name):
         return BEFORE_TODDLER
     if name[:4].isdigit() and name < THIAGO_INTAKE:
         return BEFORE_THIAGO
+    if name[:4].isdigit() and name < "2026-12-18-2059.json":
+        return BEFORE_HISTORIAN
     return MEMBERS
 
 
