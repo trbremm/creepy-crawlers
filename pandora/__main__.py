@@ -24,6 +24,8 @@ def parser(commands=None):
     ship.add_argument("mode", choices=["new", "capture", "build", "check"], default="build", nargs="?")
     ship.add_argument("source", nargs="?")
     ship.add_argument("--title")
+    from .dream_dna import arguments
+    arguments(sub.add_parser("dream", help="Design offline Dreamscape lessons for one rolling brain"))
     cajal = sub.add_parser("cajal", help="trace one ear impulse to the voice taps offline")
     cajal.add_argument("founder", choices=["spark", "yang"])
     cajal.add_argument("channel", type=int, choices=range(8))
@@ -232,6 +234,9 @@ def main():
 
 
 def dispatch(p, opts):
+    if opts.action == "dream":
+        from .dream_dna import run
+        return run(opts)
     if opts.action == "maintenance":
         from .maintenance import maintain
         try:
