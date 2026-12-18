@@ -1,3 +1,4 @@
+import {tank} from './feeding.js';
 import {begin} from './lesson.js';
 import {sensitivity} from './curiosity.js';
 import {effective} from './reward.js';
@@ -27,7 +28,7 @@ async function play(){
   drive.value=['jet','off'].includes(requestedDrive)?requestedDrive:'arms';
   let origin,contactTime=0,lesson=null,pulse=0;
   const sense=sea.sense.bind(sea);
-  sea.sense=()=>lesson?{...sense(),pulse}:sense();
+  let garden=null;
   function offer(i,delta,r){
     const [x,z]=sea.center,a=sea.d.qpos[2]+angles[i]+delta;
     sea.place(0,[x+r*Math.cos(a),z+r*Math.sin(a)]);
@@ -38,6 +39,15 @@ async function play(){
   el('south').onclick=()=>offer(2,.16,1.53);
   const recent=[];
   function rebirth(){
+    garden=null;
+    sea.sense=()=>lesson?{...sense(),pulse}:sense();
+    const feeding=el('series').value==='feed'&&selector.value==='routes';
+    el('feeding').hidden=!feeding;
+    el('diet').textContent='';
+    el('energy').disabled=feeding;
+    el('flipSchool').parentElement.hidden=feeding;
+    el('flipOutlet').parentElement.hidden=feeding;
+    el('pulseLine').hidden=feeding;
     const triple=el('series').value==='three';
     const tide=el('series').value==='tide';
     el('tide').hidden=!tide;
@@ -45,7 +55,8 @@ async function play(){
     const adaptive=el('series').value==='spectrum';
     el('spectrum').hidden=!adaptive;
     el('dominant').textContent='';
-    const routes=tide||adaptive?{...config.routes,orders:[2,3],rate:.25,spectrum:true,untapered:true,...(tide?{retention:{short:.92,learning:1,slope:40}}:{})}:triple&&el('beat').checked?{...config.routes,orders:[1,2],beat:true}:config.routes;
+    const routes=tide||adaptive||feeding?{...config.routes,orders:[2,3],rate:.25,spectrum:true,untapered:true,...(tide?{retention:{short:.92,learning:1,slope:40}}:{})}:triple&&el('beat').checked?{...config.routes,orders:[1,2],beat:true}:config.routes;
+    if(feeding)routes.retention={short:.92,learning:1,slope:40,taste:{rate:.15,turnover:.25,grip:5}};
     sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
       reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction},
       routes:{...genes,glands,reward,satisfaction,curiosity,mantle,material,rhythm,routes},
@@ -80,10 +91,11 @@ async function play(){
     sea.foodCount=active?1:8;
     sea.reset();
     el('blocks').hidden=!triple;
-    el('singleTiming').style.display=triple||adaptive||tide?'none':'';
-    lesson=routed?begin(sea,config,tide?{spacing:1,odd:'last',
+    el('singleTiming').style.display=triple||adaptive||tide||feeding?'none':'';
+    lesson=routed?begin(sea,config,feeding?{spacing:1}:tide?{spacing:1,odd:'last',
       tide:{count:Number(el('lifeStage').value),fuel:el('fuelTest').checked,delay:el('delayTide').checked?15:14,convention:el('reverseTide').checked?-1:1,mute:el('muteTide').checked},
       world:el('flipSchool').checked?-1:1,swap:el('flipOutlet').checked}:{odd:el('odd').value,keep:el('keepTrace').checked,spacing:adaptive?Number(el('spacing').value):0,equal:el('equalMix').checked,jitter:Number(el('mistime').value),blocks:triple?[0,1,2].map(j=>Number(el('clue'+j).value)):null,world:el('flipSchool').checked?-1:1,second:Number(el('timing').value),swap:el('flipOutlet').checked}):null;
+    if(feeding)sea.brain.cut.immature=true;
     if(routed)el('routeFirst').textContent='Waiting for first contact';
     if(learner)sea.brain.cut.noCredit=el('noCredit').checked;
     if(soft){
@@ -106,6 +118,19 @@ async function play(){
     sea.brain.cut.blockReward=el('blockReward').checked;
     sea.brain.cut.freeze=el('freeze').checked;
     sea.brain.cut.mute=el('mute').checked;
+    if(lesson&&sea.plasticity.routes?.retention?.taste&&sea.t>=lesson.maturation){
+      if(!garden){
+        Object.assign(sea.brain.cut,{immature:false,lock:true,noGlandLearning:el('stopTaste').checked});
+        sea.sense=sense;
+        garden=tank(sea,{period:Number(el('season').value)});
+      }
+      garden.step();
+      const {timeline,meals}=garden.result(),r=timeline.at(-1);
+      el('routeStage').textContent=garden.done()?(sea.energy<=0?'Energy exhausted':'24 offers completed'):'Offer '+(r.k+1)+' of 24';
+      el('routeFirst').textContent=timeline.map(x=>({'+':'●',x:'×','=':'=', '-':'·'})[x.result]).join(' ');
+      el('diet').textContent=meals+(meals===1?' meal · ':' meals · ')+Math.round(sea.energy*100)+'% energy · ● food / × bitter / · no grip yet';
+      return;
+    }
     const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
     pulse=lesson?lesson.before():0;
     sea.step();
@@ -173,7 +198,7 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  for(const key of ['lifeStage','fuelTest','delayTide','reverseTide','muteTide','odd','keepTrace','spacing','equalMix','beat','mistime','series','clue0','clue1','clue2'])el(key).onchange=rebirth;
+  for(const key of ['season','stopTaste','lifeStage','fuelTest','delayTide','reverseTide','muteTide','odd','keepTrace','spacing','equalMix','beat','mistime','series','clue0','clue1','clue2'])el(key).onchange=rebirth;
   el('timing').onchange=el('flipSchool').onchange=el('flipOutlet').onchange=el('noCredit').onchange=el('substance').onchange=el('reset').onclick=selector.onchange=drive.onchange=rebirth;
   rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{

@@ -247,7 +247,7 @@ export class Sea {
     this.energy=Math.max(0,this.energy-.00003-.00007*this.effort);
     this.gut=Math.max(0,this.gut-.0003);
     const [x,z]=this.center;
-    this.food.forEach(([u,v],i)=>{
+    if(!this.plasticity?.routes?.retention?.taste)this.food.forEach(([u,v],i)=>{
       // A moving window of drifting food. Recycle only outside the viewport.
       const distance=Math.hypot(u-x,v-z);
       if(distance>5){

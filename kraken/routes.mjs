@@ -301,5 +301,9 @@ if(['reverse','dose','fuel'].includes(job)){
   const {run}=await import('./reversal.mjs');
   run({id,school,sea,trial,folder,offer,job});
 }
+if(['mouth','feed','filmFeed','lean','longFeed'].includes(job)){
+  const {run}=await import('./forage.mjs');
+  run({id,school,sea,folder,offer,job});
+}
 sea.close();
 assert.equal(attempts,0);

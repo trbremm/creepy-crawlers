@@ -7,6 +7,15 @@ export function regulate(lobes,g,s,mean,cut){
   const pulse=s.pulse??0,light=mean>.001;
   for(const l of lobes)l.retention??={w:Array(32).fill(0),active:false,level:g.persist};
   const cells=lobes.map(l=>l.retention);
+  if(gene.taste&&s.taste){
+    for(const [i,c] of cells.entries()){
+      if(!cut.noGlandLearning&&c.phase){
+        const change=gene.taste.rate*s.taste[i]*(c.eligible??0);
+        c.w=c.w.map((v,j)=>Math.max(-2,Math.min(2,v*(1-gene.taste.turnover)+change*c.phase[j])));
+      }
+      c.eligible=0;
+    }
+  }
   if(pulse&&!cells[0].active){
     let norm=0;
     lobes.forEach(({history:h,channel},i)=>{
@@ -36,7 +45,8 @@ export function regulate(lobes,g,s,mean,cut){
     for(const [i,c] of cells.entries()){
       const slope=Math.tanh(c.slow.drive)-Math.tanh(c.fast.drive);
       const credit=(s.eye[i]-mean)*slope;
-      if(!cut.noGlandLearning)c.w=c.w.map((v,j)=>Math.max(-2,Math.min(2,v+gene.learning*credit*c.phase[j])));
+      if(gene.taste)c.eligible=slope;
+      else if(!cut.noGlandLearning)c.w=c.w.map((v,j)=>Math.max(-2,Math.min(2,v+gene.learning*credit*c.phase[j])));
       c.active=false;
       delete c.fast;delete c.slow;
     }
