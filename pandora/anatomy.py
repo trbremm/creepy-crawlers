@@ -84,7 +84,15 @@ def inventory():
             "angle_runs", "mozart_angles", "mozart_neighbors", "neighbor_starts",
             "association_pairs", "association_school", "contrast_school", "resonance_school",
             "lumen_release_report", "lumen_dreamscape_report"))
-    for name in ("dreamscape", "dreamscape_audit", "dreamscape_compare", "dreamscape_corner",
+    rows["partners"]["files"].extend(
+        "pandora/" + name for name in (
+            "partner_atlas_memory.py", "partner_thump_memory.py", "yang_dream_shift.py",
+            "yang_lamp_replay.py", "yang_lamp_worlds.mjs", "yang_lamp_worlds.py",
+            "yang_retention.mjs", "yang_retention.py"))
+    for name in ("aurora_fresh", "dreamscape_school", "dreamscape_yang_fixed",
+                 "hive_school", "hive_school_exposure", "hive_school_forks",
+                 "hive_school_rebuild", "hive_school_report",
+                 "dreamscape", "dreamscape_audit", "dreamscape_compare", "dreamscape_corner",
                  "dreamscape_dusk", "dreamscape_effort", "dreamscape_health", "dreamscape_link",
                  "dreamscape_reads", "dreamscape_replay", "dreamscape_siblings", "dreamscape_sleep",
                  "dreamscape_sleep_cut", "dreamscape_telemetry", "dreamscape_terrain", "dreamscape_together",
