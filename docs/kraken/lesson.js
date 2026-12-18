@@ -1,6 +1,6 @@
 // External tank stimuli only. The brain receives the pressure samples and
 // light from actual food. This module never selects an arm or motor.
-export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter=0,spacing=0,equal=false,odd='middle',keep=false}={}){
+export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter=0,spacing=0,equal=false,odd='middle',keep=false,tide=null}={}){
   sea.foodCount=0;
   for(let i=0;i<8;i++)sea.place(i,[20+i,20]);
   sea.mj.mj_forward(sea.m,sea.d);
@@ -16,6 +16,21 @@ export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter
     flashes.set(time+gap+4,world*direction);
     time+=gap+11;
   }
+  const maturation=time;
+  if(tide){
+    for(const bits of [3,3,4,4]){
+      const age=time-maturation;
+      pulses.add(time);
+      for(let j=0;j<3;j++){
+        pulses.add(time+((bits>>j)&1?14:19));
+        time+=40;
+        pulses.add(time);
+      }
+      flashes.set(time+4,(bits===3?1:-1)*world*tide.convention*(age%2?-1:1));
+      time+=11;
+    }
+    time+=tide.delay;
+  }
   const start=time;
   const word={first:[21,12,16],last:[16,12,21],middle:[16,17,16]}[odd];
   const gaps=spacing?word.flatMap(d=>[stretch(d),40-stretch(d)]):blocks?blocks.flatMap(b=>b?[6,18]:[11,13]):[second,24-second,6,18,11];
@@ -30,9 +45,14 @@ export function begin(sea,config,{world=1,second=6,swap=false,blocks=null,jitter
     sea.place(slot,[x+r*Math.cos(a),z+r*Math.sin(a)]);
   }
   let first=null;
-  return {start,release,train,spacing,
+  return {start,release,train,spacing,tide,maturation,
     before(){
       const t=sea.t;
+      if(tide){
+        sea.brain.cut.immature=t<maturation;
+        sea.brain.cut.lock=t>=maturation;
+        sea.brain.cut.noPulse=t>=start&&tide.mute;
+      }
       if(spacing&&t>=start){
         sea.brain.cut.equal=equal;
         sea.brain.cut.keepTrace=keep&&t<release;

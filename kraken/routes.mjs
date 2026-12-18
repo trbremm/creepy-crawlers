@@ -64,7 +64,7 @@ function trial(w,gap,options={}){
   let before;
   let first=0,at=-1,flow,held=0,streak=[0,0];
   const onset=gap+lag;
-  for(let t=0;t<onset+80;t++){
+  for(let t=0;t<onset+(options.window??80);t++){
     pulse=Number(options.onsets?options.onsets.includes(t):t===0||t===gap);
     if(t===onset){
       if(options.audit)before=[...sea.d.qpos,...sea.d.qvel];
@@ -156,6 +156,7 @@ if(job==='stack'||job==='movie'){
 function school(world,gapsForSchool=gaps,lessons=[gapsForSchool]){
   reset(null);
   sea.brain.cut.readOnly=false;
+  if(plasticity.routes.retention)sea.brain.cut.immature=true;
   const sense=sea.sense.bind(sea);
   let pulse=0;
   sea.sense=()=>({...sense(),pulse});
@@ -291,6 +292,10 @@ if(job==='spectrum'){
 if(job==='autopsy'){
   const {inspect}=await import('../cajal/spectrum.mjs');
   inspect({id,school,trial,folder,sea});
+}
+if(['tide','pulseSurvey','phaseTest','tideFilm'].includes(job)){
+  const {run}=await import('./retention.mjs');
+  run({id,school,sea,trial,folder,job,offer});
 }
 sea.close();
 assert.equal(attempts,0);

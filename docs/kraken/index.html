@@ -30,7 +30,14 @@
 </div>
 <div id="routePanel" hidden>
 <p>Flashes teach the swimmer. Then two morsels appear together. Move one pulse and watch which morsel he touches first.</p>
-<label>Test <select id="series" class="cc-btn"><option value="pair">Move one pulse</option><option value="three">Combine three clues</option><option value="spectrum">Learn the rhythm</option></select></label>
+<label>Test <select id="series" class="cc-btn"><option value="pair">Move one pulse</option><option value="three">Combine three clues</option><option value="spectrum">Learn the rhythm</option><option value="tide">When to forget</option></select></label>
+<div id="tide" hidden>
+<p>Two early clues point up. A late one points down. Four lessons teach a gland when to keep the early clues. Try shifting the start by one tick, then reverse the lessons.</p>
+<label><input id="delayTide" type="checkbox"> Begin 20 ms later</label>
+<label><input id="reverseTide" type="checkbox"> Reverse the four gland lessons</label>
+<label><input id="muteTide" type="checkbox"> Disconnect the pulse at test</label>
+<p id="secretion"></p>
+</div>
 <div id="spectrum" hidden>
 <p>Twelve flashes pair a rhythm with a side. Three clues follow with larger timing errors. Watch which of twelve beats grows strongest, then change the spacing and let him learn again.</p>
 <label>Pulse spacing <select class="cc-btn" id="spacing"><option value="1">A</option><option value="2">B</option><option value="3">C</option></select></label>

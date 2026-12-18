@@ -14,7 +14,7 @@ function project(ring,h){
   }
   return [x,y];
 }
-export function advance(r,g,pulse,light,cut={},illumination=0){
+export function advance(r,g,pulse,light,cut={},illumination=0,decay=null){
   // In the continuous variant a diffuse flash discharges the pressure
   // packets. The outgoing current decays independently of new plasticity.
   const exposed=g.coupled&&illumination>.001;
@@ -36,7 +36,7 @@ export function advance(r,g,pulse,light,cut={},illumination=0){
     return cut.drop===i?[0,0]:xy;
   });
   const [[a,b],[c,d]]=wave;
-  if(g.spectrum)return resonate(r,g,pulse,light,illumination,exposed,cut,a*c+b*d,b*c-a*d);
+  if(g.spectrum)return resonate(r,g,pulse,light,illumination,exposed,cut,a*c+b*d,b*c-a*d,decay);
   // Quadrature product with conjugation keeps only difference phase.
   const joint=cut.linear?[0,0,0,0]:g.beat?[a*c+b*d,b*c-a*d,0,0]:[a*c,a*d,b*c,b*d];
   const input=(cut.joint||g.coupled)?[0,0,0,0,...joint]:[a,b,c,d,...joint];
@@ -56,7 +56,7 @@ export function advance(r,g,pulse,light,cut={},illumination=0){
 // all non-aliased joint modes. Skip the modes visible on just one ring.
 const modes=Array.from({length:17},(_,j)=>j+1).filter(h=>h%5&&h%7);
 const taper=modes.map(h=>(1+Math.cos(2*Math.PI*h/35))/2);
-function resonate(r,g,pulse,light,mean,exposed,cut,x,y){
+function resonate(r,g,pulse,light,mean,exposed,cut,x,y,decay){
   let u=1,v=0,i=0,total=0,current=0;
   for(let h=1;h<=17;h++){
     [u,v]=[u*x-v*y,v*x+u*y];
@@ -71,7 +71,7 @@ function resonate(r,g,pulse,light,mean,exposed,cut,x,y){
         const change=g.rate*Math.sign(light-mean)*r.hold[k]*(g.untapered?1:taper[i]);
         r.weights[k]=Math.max(-8,Math.min(8,r.weights[k]+change));
       }
-      r.hold[k]=exposed?0:(cut.keepTrace?1:g.persist)*r.hold[k]+pulse*(k===j?u:v);
+      r.hold[k]=exposed?0:(decay??(cut.keepTrace?1:g.persist))*r.hold[k]+pulse*(k===j?u:v);
     }
     i++;
   }
