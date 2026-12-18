@@ -20,6 +20,15 @@ questions asked of evidence. No agents, models or network calls are started.
 
 Try the [hidden fault experiment](https://github.com/trbremm/creepy-crawlers/blob/8e4b43ed/oppenheimer/faults/README.md) to check when an earlier diagnosis fails.
 
+## Ask Toddler
+
+When two explanations fit the same observations, ask the Council's
+[curiosity specialist](../PROJECT_SPECIALISTS.md#asking-a-useful-question)
+what to try next. Run `python -m oppenheimer toddler` for the Genesis
+example or pass a [local observation file](../toddler/README.md).
+For a priced sequence, run `python -m oppenheimer toddler toddler/switches.json --budget 2`.
+The command proposes a question. It never conducts an experiment or contacts a teacher.
+
 ## Track Council dependence
 
 Run `python -m oppenheimer dependence` for the latest [Council GPT ledger](DEPENDENCE.md).
@@ -81,3 +90,9 @@ used six new questions, two excerpts per aided case and three readers.
 In the pilot checkout at 8e4b43ed run `python -m oppenheimer.score_decisions` to audit the recorded scores.
 
 Run `python -m unittest oppenheimer.test_oppenheimer agent_shelf.test_compose`.
+
+## Thiago intake
+
+[Thiago](../council/thiago/README.md) joins from the 2026-12-18-0909 round.
+Run `python -B -S -m oppenheimer thiago` for the synthetic baseline.
+Keep private forecasts and outcomes out of retrieval and the Council ledger.

@@ -100,3 +100,16 @@ have no assignment recorded in this new round yet. Do not copy previous
 passes or invent pending work. The 21:30 and 21:50 reports and audit v1
 keep their nine original members. Freeze closed rosters before adding
 future members. A round with a different slate cannot show a trend.
+
+## Toddler joins on 18 December 2026
+
+At the [08:30 intake](dependence/2026-12-18-0830.json) the Council gains
+its eleventh member. [Toddler](../toddler/README.md) asks what observation
+would distinguish competing explanations. Only Toddler has an assignment
+in this round. Earlier rounds retain their original membership, including
+research recorded on parallel branches. The founding audit stays fixed.
+## Thiago intake
+
+[Thiago](../council/thiago/README.md) joins from the 2026-12-18-0909 round.
+Run `python -B -S -m oppenheimer thiago` for the synthetic baseline.
+Keep private forecasts and outcomes out of retrieval and the Council ledger.

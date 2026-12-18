@@ -923,6 +923,60 @@
     },
     {
       "genome": {
+        "title": "Can Pandora remember a choice when the list moves?",
+        "question": "Can local practice help on the next visit without turning every guess into a rule?",
+        "mechanism": "Pandora counts choices by the identity of each tool in a set. For unanswered questions, an explicitly taught phrase can point to a local supplier. Pandora checks the supplier again before using it.",
+        "try": "Run python -m pandora chat. Enter tools and choose one item. Ask for tools again and look for the hint.",
+        "observe": "After we reversed the menu the hint followed the selected tool. After a restart a taught question led to the local phrase tool.",
+        "prediction": "Changing position should preserve a hint. Removing its evidence should erase it.",
+        "control": "A tie or a different set of choices removed the hint. A nearby question still missed. Removing the teaching restored the original miss.",
+        "procedure": "From the repository run python -B -S -m pandora growth check. The checks use temporary databases and fresh processes.",
+        "limits": "Choice frequency cannot establish correctness. The tests cover three local improvements. They do not measure a change in GPT or the intelligence of a creature.",
+        "status": "comparison",
+        "version": 1,
+        "id": "2026-12-18-0846-pandora-remembers-local-obstacles-and-replays",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "source_revision": "cb567a903c228a74c18f387a341030f2c97bf5de",
+        "sources": [
+          "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md",
+          "pandora/growth.py",
+          "pandora/test_growth.py",
+          "pandora/growth_cases.json",
+          "pandora/GROWTH.md"
+        ],
+        "related": [],
+        "parts": [
+          "Local catalog",
+          "Practice memory",
+          "Needs"
+        ],
+        "claims": [
+          [
+            "Local replay",
+            "10 tests passed",
+            "Three recorded improvements"
+          ],
+          [
+            "Existing behaviour",
+            "33 tests passed",
+            "Workbench, phrase learning and needs"
+          ]
+        ]
+      },
+      "play": "argiope/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html",
+      "lab": "argiope/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html",
+      "sha256": {
+        "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
+        "pandora/growth.py": "b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600",
+        "pandora/test_growth.py": "a67b7444f9cea77672bc0a7f703b5486165d4102ec6f22802c48392c19e87e09",
+        "pandora/growth_cases.json": "7297758fc90c6e57d42ee91bbbe9e29be505f667b80f311c38221e12b9dd4b86",
+        "pandora/GROWTH.md": "57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f"
+      }
+    },
+    {
+      "genome": {
         "title": "Where does a newborn want to go?",
         "question": "Can the same body start in a different direction?",
         "mechanism": "The tissue is 48 points (16 inner cells, two rows of 16 port points) joined by about 107 springs. A spring has no direction in the body. The brain's readout still turns each one into an arrow a from its lower-numbered point to its higher-numbered one, and adds the arrows weighted by how bent each spring is. A newborn sees nothing new, so every spring is pushed to the same bend. The sum is then just S = Σ a, and the heading is the direction of S. Nothing else in the genome moves it: recovery, diffusion and drive only change how fast it gets there (checked: 5 variants, input heading unchanged to 0.00002°).\n\nS can be written over points instead of springs: each point counts its springs to lower numbers minus its springs to higher numbers. High-numbered points pull, low-numbered points push. In cloud 1 the 16 inner cells are numbered roughly along the body, so 43 cell-to-cell springs carry 89% of S. Only 3% of random readings of the same springs give a sum that large.\n\nHow strongly it holds: tiny differences at birth (±0.000001) move the heading by about 0.00004°, in proportion to 1/|S|. Four seconds of rolling at 5 cm/s builds a memory vector 0.45 to 1.26 times as large as S, depending on the direction (above 1, experience outweighs birth). Stillness fades it with a 3-second time constant, so the newborn's heading is where the body returns to. The size of S is also the urge: below |S| ≈ 0.12 the arrow is too small to pass the motor threshold and the newborn stays still.",
@@ -1059,6 +1113,122 @@
     },
     {
       "genome": {
+        "version": 1,
+        "id": "pandora-cognition",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Pandora studies her own tools",
+        "question": "Can Pandora explain why an answer disappeared?",
+        "mechanism": "The recursive hive picks probes that separate explanations of three local memory operations. Pandora tries joint changes and tests the cheapest predicted repair on disposable copies.",
+        "prediction": "Changing word order should lose a taught phrase. Changing menu order should preserve a selected tool.",
+        "control": "Undo the same number of changes in fixed order. Withhold all examples. Repeat the test on fresh words after a restart.",
+        "procedure": "Run python -B -S -m pandora cognition FRESH_FOLDER then repeat with --verify. Python and Node run locally.",
+        "limits": "Five supplied changes, equal costs and deterministic effects. Changes that cancel each other can break the rule. The list producer was supplied. No live route was edited.",
+        "parts": [
+          "Pandora",
+          "Recursive hive",
+          "Recall"
+        ],
+        "related": [],
+        "sources": [
+          "log/2026-12-18/0939-cognition.md",
+          "pandora/cognition.py",
+          "pandora/self_study.py",
+          "pandora/cognition-study.json"
+        ],
+        "source_revision": "2e7b3466ddf0b046cebb2d7074ead1aab9fd41a0",
+        "claims": [
+          [
+            "Analogy predictions",
+            "11 then 32 correct out of 32",
+            "Test combinations after single changes"
+          ],
+          [
+            "Restored responses",
+            "75 of 75",
+            "Fixed order restored 37 at the same cost"
+          ],
+          [
+            "After restart",
+            "All three operations matched",
+            "Third vocabulary"
+          ]
+        ],
+        "observe": "Restoring the fourth example alone can be enough, even though removing that example alone had no effect.",
+        "try": "Append --try analogy 15 to the command using the same folder. Then change 15 to 7 to keep the fourth example."
+      },
+      "play": "argiope/pandora-cognition.html",
+      "lab": "argiope/pandora-cognition.html",
+      "sha256": {
+        "log/2026-12-18/0939-cognition.md": "864112e2315cb87f3ce7d57a6b20fa3f8403feeae9494e38ff23273614ac9563",
+        "pandora/cognition.py": "2784c672732b3ea5e5a7a3512bf5e972a240345a104474ee5ac58bb7477ea62e",
+        "pandora/self_study.py": "5fb3b1b6883e4371864ced317c0f271afa8d6996aa171df13583a600f17993ec",
+        "pandora/cognition-study.json": "b686e9d7154b2e774a5212f8cd41b00351bd3e1cf6ce6aa41b5c75c34e949280"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "pandora-counterexamples",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Two changes can restore an answer",
+        "question": "Can Pandora recognize a working alternate route?",
+        "mechanism": "Pandora finds a small set of changes that separates observed replies. She tests combinations that an earlier explanation ruled out and checks the destination before attempting any undo.",
+        "prediction": "Two or three changed words together can reach the same operation even when each change alone loses it.",
+        "control": "Route the second phrase to a different tool. Compare numeric order and a smaller budget. Hide an artificial exception.",
+        "procedure": "Run python -B -S -m pandora cognition FRESH_FOLDER --recovery and repeat with --verify.",
+        "limits": "Finite deterministic cases. The smaller budget tied the main comparison. One hidden exception required measuring all 32 cases for complete recovery.",
+        "parts": [
+          "Pandora",
+          "Alternate route",
+          "Combination test"
+        ],
+        "related": [
+          "pandora-cognition"
+        ],
+        "sources": [
+          "log/2026-12-18/0958-recovery.md",
+          "pandora/recovery.py",
+          "pandora/recovery_lab.py",
+          "pandora/recovery-study.json"
+        ],
+        "source_revision": "e43fe86999d697e05441dc3964c18a67483c251c",
+        "claims": [
+          [
+            "Unnecessary edits",
+            "Eight before and zero after",
+            "Seven operations with 32 cases each"
+          ],
+          [
+            "Working replies",
+            "45 preserved",
+            "179 other replies restored on disposable copies"
+          ],
+          [
+            "Hidden exception",
+            "13 extra probes",
+            "Artificial example"
+          ]
+        ],
+        "observe": "With both replacements the pair reaches the intended tool. The decoy reaches a different one.",
+        "try": "Append --try pair 3 to the command using the same folder. Repeat with --try decoy 3."
+      },
+      "play": "argiope/pandora-counterexamples.html",
+      "lab": "argiope/pandora-counterexamples.html",
+      "sha256": {
+        "log/2026-12-18/0958-recovery.md": "7ff984cad68ecebb94e466f10364f3ea1caeb0285205bf4077e043ba900981ac",
+        "pandora/recovery.py": "b07511514ca2e212209f49499a3d171076376f8ee21b3fd961fa1c3fb5cf9ff2",
+        "pandora/recovery_lab.py": "fdb6e05e37023984a01b855797503a03c90cd1087b1df7fda92be2729721571e",
+        "pandora/recovery-study.json": "c8d53e38a0630751985bcb87ede491c5cde9085bfc9f4528f26d00edc467032b"
+      }
+    },
+    {
+      "genome": {
         "title": "Reading the swap",
         "question": "Can one missing answer make two rules look identical?",
         "mechanism": "HighLife tries exchanging two cells in a patch. Gauss checks which instrument is connected. Turing probes a faulty machine. In each case we can ask which observation would separate two explanations.",
@@ -1187,6 +1357,117 @@
         "autobrain/out/parity.json": "2539fe41dcd7d8dc7bc1046692f1bc7e23bf6326ac67c8c3a1d6586675beb25a",
         "docs/argiope/clock.js": "f2dfc97f76dc27f86409fe8d76e64985da25ef81466388ab4243cc335c1b58af"
       }
+    },
+    {
+      "genome": {
+        "title": "When should a hint stay quiet?",
+        "question": "Can a recent majority adapt when invented choices reverse?",
+        "mechanism": "Thiago waits for two observations in a context, then looks for a strict majority among its last eight choices. Every forecast precedes the answer.",
+        "prediction": "The last choice should adapt faster than a majority immediately after reversal.",
+        "control": "Reverse the menu or disconnect learning. The menu order should have no effect. Disconnected learning should leave all offers unanswered.",
+        "procedure": "Run python -B -S -m thiago.bench. The kit uses seeds 11, 29 and 47. Seed 811 supplies the independent draws and reversal.",
+        "limits": "All decisions are invented. The pilot has no authority to act. Performance on these streams cannot establish a personal benefit.",
+        "status": "comparison",
+        "version": 1,
+        "id": "thiago-pilot",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "sources": [
+          "thiago/bench.py",
+          "thiago/synthetic.json",
+          "log/2026-12-18/0913-thiago-pilot.md"
+        ],
+        "related": [],
+        "parts": [
+          "Thiago",
+          "Context counter",
+          "Recent majority"
+        ],
+        "claims": [
+          [
+            "Independent noisy stream",
+            "156 correct, 204 answered of 240",
+            "Plain context counts got 179 correct"
+          ],
+          [
+            "First 16 after reversal",
+            "3 correct, 15 answered",
+            "The last choice in context got 12 correct"
+          ]
+        ],
+        "source_revision": "23ff8c91435662a7c8d45eb4bc44d63fe58b4198",
+        "try": "Compare the last choice with a recent majority. Switch from independent noisy choices to the sudden reversal in the synthetic replay.",
+        "observe": "Count abstentions as missed opportunities. Watch the first sixteen offers after the change."
+      },
+      "play": "argiope/thiago-pilot.html",
+      "lab": "argiope/thiago-pilot.html",
+      "sha256": {
+        "thiago/bench.py": "41faef48bddf660199b11056c304709aceaa80b0d5b408320951c7f03e39a863",
+        "thiago/synthetic.json": "5744e70fb0be1579746a6e069ae7af979cfb65ae97c1a077a250e32ee48cf012",
+        "log/2026-12-18/0913-thiago-pilot.md": "34170545c080a62972224ff635761373189167c292984803af08dc62c8c0cabb"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "thiago-retention",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "When an old choice returns",
+        "question": "How long should a research hint remember an old choice?",
+        "mechanism": "Thiago waits for two matching choices before switching. For eight visits to the same context and menu, one return can wake an old preference.",
+        "prediction": "Keeping a previous address should speed recovery when a pattern returns. A single misleading return could also wake a stale hint.",
+        "control": "Erase the old address, rotate it, or remove the interval detector. Hold all offered choices fixed.",
+        "procedure": "Run python -B -S -m thiago.frontiers and python -B -S -m thiago.tool_probe on synthetic streams.",
+        "limits": "All inputs are invented. The timing rule is supplied. Every forecast is advisory. No personal benefit has been established.",
+        "parts": [
+          "Thiago",
+          "Pandora",
+          "Dormant address"
+        ],
+        "related": [
+          "thiago-pilot"
+        ],
+        "sources": [
+          "log/2026-12-18/0920-retention.md",
+          "thiago/frontiers.py",
+          "thiago/retention.py",
+          "thiago/menus.json",
+          "thiago/retention.json"
+        ],
+        "source_revision": "f7babeb4f11ce3068bf14f841d3f17d6cb7ab4c8",
+        "claims": [
+          [
+            "Second choice after a genuine return",
+            "5 correct out of 5",
+            "0 with the address erased"
+          ],
+          [
+            "After a false return",
+            "0 correct out of 5",
+            "5 with the address erased"
+          ],
+          [
+            "First 16 after a reversal",
+            "9 correct",
+            "Previous majority got 3 and recency got 12"
+          ]
+        ],
+        "observe": "Compare the next offer after a single change with the next offer after a genuine return.",
+        "try": "In the synthetic report, compare return and falseReturn. Then check whether removing the previous address reverses the result."
+      },
+      "play": "argiope/thiago-retention.html",
+      "lab": "argiope/thiago-retention.html",
+      "sha256": {
+        "log/2026-12-18/0920-retention.md": "d7cef4ec879f28e986cada250eb7a4c50b109e553ff1c0648dce18da09b20323",
+        "thiago/frontiers.py": "f61280ad19de6e7418d3076cece7d21789aaf2c21e9ba40e987c880ca37ed6d1",
+        "thiago/retention.py": "7a8d8578e773a274022af0d9f5b03ff5120c99be32eacb4fc78e85ee0c1e0c6a",
+        "thiago/menus.json": "1e3166676f9dfe13a8d5895e16853e5306a407e5c274fc81b390262d64ad13f3",
+        "thiago/retention.json": "1ee888adda1a5b2ca9b409c1add1c6294887b2ea331d5e9b6114262380503160"
+      }
     }
   ],
   "pages": [
@@ -1305,7 +1586,7 @@
           "level": "creatures",
           "rank": "feature",
           "title": "Frankenbolt",
-          "blurb": "Change the beacon’s rhythm. Watch a rolling ball grow two cells and tuck them away again.",
+          "blurb": "Change the beacon’s rhythm. Watch a ball grow two cells. Explore how a slippery floor changed its next roll.",
           "card": "style/cards/frankenbolt.svg",
           "question": "Can a ball refold its clock without missing a step?"
         }
@@ -1331,9 +1612,9 @@
         "frankenbolt/view.js": "5839a0b57d9b282a92a705de221f4b5d24edd2f4558d097fa7c07e0ec5e368da",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "8bec314dfb415a84d44d40a7c8369358b03fdc70ac92146627286673d8a592a0",
-      "instrument_sha256": "297c2d832ce71885d8c1a8bfebb61b2f202c869af2aeaa2be9d741430b82b033",
-      "output_sha256": "03ab2b314c658c50a2d6c31b37d6b102113a2b4c9cdadff52f96147bde252aac"
+      "genome_sha256": "f58336f6a789aa4079533c4041fc64d3c2fc22d536d4161c05b41ad491a5585b",
+      "instrument_sha256": "593f03b2b10d229c96e99d992425f6a3cdcf07039e9c8a673d2caf220db46a8e",
+      "output_sha256": "0ad4bf4253e23d2db55768bbaca1514a15f08192884cfbc39e9f0fd49ac930d5"
     },
     {
       "id": "site-frankenbolt-compiled",
@@ -5041,8 +5322,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "ea3e392fa595b0c377d90c2a457b8c35ba8636512585b6be471889f298f3a310",
-      "output_sha256": "f35506b5f5af2a3d3d5fd4781ed55c50ca9e4ad987fdc3617c43a5b7d7b3fb26"
+      "instrument_sha256": "fdf15d673ad01ffa28fd7e4f95c5ce295c3dde1b39ff20145d8b909ceec73039",
+      "output_sha256": "f5d31948dfe8bbb4dc94e2d3de33545df475654e16b6ec58e7bf397d8bd11e8a"
     },
     {
       "id": "site-choosing",
@@ -6737,7 +7018,7 @@
       },
       "genome_sha256": "c5eaa1f298d339c87b9e7bf95647340b634bdb93ac29da25b707d875f03fcf9a",
       "instrument_sha256": "7c6cf4c8adbf4dfd260c00f29df2461bf0975673150a334412315c88f82fdc14",
-      "output_sha256": "9a010683fd59ed3248308520cb958365d9ac848be045450e620852b8121e4f22"
+      "output_sha256": "972a0796f453166a7d48d2538a63ae03545b2b0e39d4f0c35c67069054310c9b"
     },
     {
       "id": "site-material-local-arms",
@@ -7427,7 +7708,7 @@
         "escher/wave.js": "2512e630e8f8b79cd98de89ccb2408d8deada79718f374cb6c819eb2f3e70333",
         "escher/material.js": "ed5c23f0a0d1a14e0c3e8f1b5a4801a5bc47878d4bbac6f1b4033b343207bd7b",
         "escher/language.js": "f001cf32a8f2ed9c19e580f828f29e536bb7b2dcae22c307c2804c77c9e86558",
-        "escher/description.js": "f0c2a8fb1b8d754a18bc37f9c6c32967833ec5513649809bf9ac8adbb7094fec",
+        "escher/description.js": "71ddb44fae90f0d9a3f173b4f3af7e053c0246a6d1b5758701b48a4e6f43942a",
         "escher/play.js": "9b82ec6adf15dc16b9bfa376b1417ea700e988a66874532e4ad2c408bfdee0f6",
         "escher/requests.js": "1b8c1c615fa9f0bdb82b32a1bf2339badab370b1fb9aef3b28e7fd18ee0a30f9",
         "escher/ear-pupil.js": "2a266d8e49989cffa4b04447ff6551ec78840dc7442431ab34eb66d5284411d8",
@@ -7466,13 +7747,93 @@
       "sha256": {
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "two-rings/rings.js": "945289d97250f946dca5ddcee0fd4027f8c14992c6303466536ac31818756c0f",
-        "two-rings/lab.js": "c1f2ca773637e2902a686c310873f3fe30fa1a20f577c42fd436b1c6881596f2",
+        "two-rings/rings.js": "6e307847648a71433db5a7fe48208f23b0b9c31912b838d5f18977d24a2710b4",
+        "two-rings/lab.js": "e06d68b2b74f87cacd9cd41de3382dabc40f34dd14a67937b522556c776fb861",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "17e8291b94e2fea176f2630cd4dbe69f9877612209add6b05bd388691eb4976d",
-      "instrument_sha256": "eb64bf216f239b0ed2dcc24133e799db6d6d153fff5b2b2a8d5b1dad20ddb577",
-      "output_sha256": "d314b17f33d62393d6f2775d2a978e12be1195d3639db1a1f3e482cbed14c63e"
+      "genome_sha256": "bbb1df47b9fe9e4b0f4facf21e9c939bb6a202f8deadbeda3ead8e27ce12ed2e",
+      "instrument_sha256": "bbcd06c697647b0434ffd4574149c87212272204f1c89966f6734add942ca59a",
+      "output_sha256": "3a3ec4f6f9e120ddc9ff43ad473bc376b6cfcbbcaae160dfdbd41102ceafaa42"
+    },
+    {
+      "id": "site-recursive-hive",
+      "play": "recursive-hive/index.html",
+      "routes": [
+        {
+          "path": "recursive-hive/",
+          "level": "parts",
+          "rank": "feature",
+          "title": "The recursive hive",
+          "blurb": "Turn a shield. Teach a mark to follow it and test the same relationship in three tools.",
+          "card": "style/cards/recursive-hive.svg",
+          "question": "Can another tool use what a drawing taught us?"
+        }
+      ],
+      "initial": {
+        "turn": "3"
+      },
+      "scripts": [
+        "../style/site.js",
+        "../style/pyro.js",
+        "../two-rings/rings.js",
+        "discover.js",
+        "core.js",
+        "tools.js",
+        "lab.js",
+        "../style/pin.js"
+      ],
+      "sha256": {
+        "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
+        "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "two-rings/rings.js": "6e307847648a71433db5a7fe48208f23b0b9c31912b838d5f18977d24a2710b4",
+        "recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "recursive-hive/tools.js": "e765a1cd6690468d26a2bff7f5c9a93b6081ea9e765a54e43ea1d76cd6e8c753",
+        "recursive-hive/lab.js": "b78d2099f625f310fcff352cfa5b43b7241d502c563e6d24d3a57817a74f50e3",
+        "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
+      },
+      "genome_sha256": "af7cd669d940904ee73b602809636410b6dc1ca8f9dd735d9cf60cd72f772c4b",
+      "instrument_sha256": "44964eb6bf8fb74c6ff5b1d1c5b6f5fac2d34185a07f37be4b382444aa3fc327",
+      "output_sha256": "8ef5bd3eee91785f6af28b138b3ea1892848503bd9609176c9860a567a94fea4"
+    },
+    {
+      "id": "site-pattern-garden",
+      "play": "pattern-garden/index.html",
+      "routes": [
+        {
+          "path": "pattern-garden/",
+          "level": "parts",
+          "rank": "feature",
+          "title": "Escher’s pattern garden",
+          "blurb": "Name a pattern, grow a drawing from words and ask the pen to describe its own ink.",
+          "card": "style/cards/pattern-garden.svg",
+          "question": "Can the same drawing procedure help read a picture?"
+        }
+      ],
+      "initial": {},
+      "scripts": [
+        "../style/site.js",
+        "../style/pyro.js",
+        "../escher/description.js",
+        "print.js",
+        "patterns.js",
+        "inverse.js",
+        "garden.js",
+        "../style/pin.js"
+      ],
+      "sha256": {
+        "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1",
+        "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "escher/description.js": "71ddb44fae90f0d9a3f173b4f3af7e053c0246a6d1b5758701b48a4e6f43942a",
+        "pattern-garden/print.js": "4e0af4c4047ff1b45e4649fb5a4458732d872a18c506876578a384555cc7d4f4",
+        "pattern-garden/patterns.js": "53373a1fe8839d1efe516f67c66d0946b98c31e0a19c0d003d223c58114be375",
+        "pattern-garden/inverse.js": "ecd5a35bf92d0f3198831e09cb18c5808a769fc012611b28fc647947ceaf98cf",
+        "pattern-garden/garden.js": "f0a60c66edba58548f504cd701a2e2146bdb479a9f6c376380a25d1a74f85ee8",
+        "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
+      },
+      "genome_sha256": "e4a2f42644d33530bce0d1a9c4200d7fc59befa64ad19aee1dadb4d4f6b9946f",
+      "instrument_sha256": "91363642f4158f6640ebfb6edd3ec3dc7c5e440c1b0ec7d037776cc7e8cb2cdc",
+      "output_sha256": "a839e486d497a599026f0eeeaa79da7a23fb1de078beec2e8013b5a9d2ecfa7b"
     }
   ]
 }

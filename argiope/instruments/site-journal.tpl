@@ -90,7 +90,39 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-counterexamples">
+<h2>Two wrong turns can lead back</h2>
+<p>Changing one word lost a route. Changing two brought it back. Pandora avoided eight unnecessary repairs by checking the combination. <a href="../argiope/pandora-counterexamples.html">Compare the alternate route with a decoy.</a></p>
+</article>
+
+<article class="day" id="d2026-12-18-cognition">
+<h2>Pandora investigates a missing answer</h2>
+<p>Removing one example left the suggestion intact. Removing two could silence it. Pandora tried combinations and found six pairs that mattered. <a href="../argiope/pandora-cognition.html">Try the repair.</a></p>
+</article>
+
+<article class="day" id="d2026-12-18-twins">
+<h2>Two drawings, one question</h2>
+<p>In <a href="../pattern-garden/">Pattern Garden</a>, choose Shared stem puzzle. Describe the ink and redraw it. Now try changing the first green to red. Why does the middle stem behave differently? <a href="../recursive-hive/">Try the same idea with a turning shield</a>.</p>
+<p>The Genesis twins kept their familiar answers after a night of rehearsal. On 144 pairs of reversed turns each twin gave the same answer twice, even though the endpoints were opposite. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-18/1000-paired-turns.md">See both turns</a>.</p>
+<p>In Dreamscape, Yang predicted motion better after the first chosen lesson and worse after the third. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/DREAMSCAPE.md">Compare the lessons</a>. <a href="../two-rings/">Explore the two memory rings</a>.</p>
+</article>
+<article class="day" id="d2026-12-18-retention">
+<h2>When an old choice returns</h2>
+<p>Keeping a dormant memory helped Thiago recognize five genuine returns and misled it on five false alarms. <a href="../argiope/thiago-retention.html">Compare the invented cases.</a></p>
+</article>
+
+<article class="day" id="d2026-12-18-thiago">
+<h2>How long does an old habit last?</h2>
+<p>When invented choices reversed, a recent majority guessed three of the next sixteen. Remembering just the last choice in each context got twelve. <a href="../argiope/thiago-pilot.html">See the synthetic comparison.</a></p>
+</article>
+
+<article class="day" id="d2026-12-18-pandora">
+<h2>Can Pandora remember a choice when the list moves?</h2>
+<p>Choose a tool, then reverse the list. Pandora points to the same tool in its new place. Change the set of tools and the hint disappears. <a href="../argiope/2026-12-18-0846-pandora-remembers-local-obstacles-and-replays.html">Try the local memory checks.</a></p>
+</article>
+
 <article class="day" id="d2026-12-18-aurora">
+<p>Can a ball remember a floor it crossed without power? After passive practice, changing the grip changed Aurora’s later commands in all three trials. In a separate school test, Aurora escaped 104 of 144 times with adaptive lessons and 112 with fixed lessons. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/pandora/DISTINCTION.md">Try the laboratory comparison</a>.</p>
 <h2>@@AG:fields:aurora-h2@@</h2>
 <h3>@@AG:fields:yang_title@@</h3>
 <p>@@AG:fields:yang_body@@ <a href="../frankenbolt/#yang-sleep">Explore Yang’s sleep</a>.</p>

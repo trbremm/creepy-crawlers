@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escher’s pattern garden · Creepy crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+#words{box-sizing:border-box;width:100%;font:1rem/1.48 Georgia,serif;padding:.8em;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:transparent;resize:vertical}
+#status{padding:1em;font-size:1rem;display:block}
+#levels{padding:1em 1.25em;overflow-wrap:anywhere;border-top:1px solid var(--line);line-height:1.55}
+#levels canvas{display:inline-block;width:2em;vertical-align:middle;image-rendering:pixelated}
+#levels p{margin:0 0 .45rem} #levels b{font-weight:600}
+#steps{margin:0;padding-left:1.3em;font-size:.95rem;overflow-wrap:anywhere}
+#controls label{display:block}
+#controls select{font:inherit;max-width:100%}
+#status[data-error=yes]{font-weight:bold}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script defer src="../style/site.js"></script>
+</head><body><main class="cc-wide">
+<p class="cc-kicker">Escher · Drawing lab</p>
+<h1 class="cc-title">The pattern garden</h1>
+<p class="cc-lede">Give a drawing a name. Build a larger drawing from it. Change one word and see which strokes follow.</p>
+<div class="cc-toy">
+<section class="cc-stage">
+<canvas id="paper" width="1200" height="780" aria-label="Drawing made from your sentences"></canvas>
+<output id="status" aria-live="polite"></output>
+<div id="levels"></div>
+</section>
+<div class="cc-side">
+<div class="cc-controls" id="controls">
+<div class="cc-row"><label for="example">Try a study</label><select id="example"><option>Lantern grove</option><option>Sea fans</option><option>Feelings and names</option><option>Spare space</option><option>Shared stem puzzle</option></select></div>
+<label for="words">Drawing instructions</label>
+<textarea spellcheck="false" id="words" rows="10" maxlength="2400"></textarea>
+<div class="cc-row"><button type="button" class="cc-btn" id="run">Draw</button><button type="button" class="cc-btn" id="save">Save ink</button><button type="button" class="cc-btn" id="speak" disabled>Hear words</button></div>
+<div class="cc-row"><button type="button" class="cc-btn" id="read">Describe ink</button><button type="button" class="cc-btn" id="again" disabled>Draw description</button></div>
+<pre id="caption" style="white-space:pre-wrap;font:inherit"></pre>
+<details><summary>What can it read?</summary><p>The reader tries to recreate the paper from pixels alone. It knows one to four separated, unscaled motifs, including simple coloured shapes, flowers with 3–12 petals, straight stems with 3–8 leaves, and right-curling tentacles with 3–8 left suckers. A stem with left leaves can carry a gold eight-petal flower. Mirroring is allowed. Try a saved Garden PNG.</p>
+<input id="file" type="file" accept="image/png" style="max-width:100%"></details>
+<label><input id="print" type="checkbox" checked> Read printed letters from pixels</label>
+<label><input id="fit" type="checkbox" checked> Measure the draft and fit the ink</label>
+<div class="cc-row"><label for="memory">Memory</label><select id="memory"><option value="fixed">24 fixed names</option><option value="one">One name</option></select></div>
+</div>
+<p id="hint"></p>
+<details open><summary>Follow the names</summary><ol id="steps"></ol></details>
+<details><summary>Write your own</summary>
+<p>Give a pattern one new word. Try “A plume is a purple feather with eight barbs on the left.” Then “A pair is a plume beside a mirrored plume.” Finish with “Draw a pair beside a tilted plume.”</p>
+<p>Use small, large, tilted, mirrored or a colour before a name. Attach a flower or star to a stem using “with a … at its tip”. Edit the first through eighth occurrence with “Make the second plume red” or “Give the first plume 4 barbs”. Use “Wait.” to add a quiet interval in live mode.</p>
+<p>For a feeling, write “A plume feels light.” Then “Draw the light one.” These are your associations. Use one feeling per link and define each name once.</p></details>
+<div class="cc-note"><b>What supplies the drawing?</b> Escher draws with a small English grammar and geometric strokes. Printed glyphs use exact templates in one font. The speaker uses a local browser voice when available. This lab has no speech recogniser or subjective feelings. If a sentence fails, the last drawing stays.</div>
+<p>Run <code>python -m pandora.escher_patterns --play</code> locally to try live growth. The volume supplies space for names. Each Draw begins with fresh tissue. <a href="../two-rings/">Explore the growth experiment</a>.</p>
+</div></div></main>
+<script src="../style/pyro.js"></script>
+<script src="../escher/description.js"></script>
+<script src="print.js"></script><script src="patterns.js"></script><script src="inverse.js"></script><script src="garden.js"></script>
+<script src="../style/pin.js" data-pin=".cc-stage"></script>
+</body></html>

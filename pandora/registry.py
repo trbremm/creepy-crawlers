@@ -25,6 +25,15 @@ PLANNED = {
     "pandora.neural": "Request representation -> operation choice with abstention",
 }
 SELF = {
+    "dream": "Simulated rolling brain -> candidate lessons and held-out comparisons",
+    "investigate": "Recorded studies -> reproducible comparisons and local research needs",
+    "eat": "Explicit category statements -> paired transfer comparison",
+    "ear": "Opt-in microphone examples -> local phrase matching",
+    "conversation": "Typed or reviewed speech draft -> local catalog reply",
+    "speech": "Windows speech turn -> catalog response",
+    "cognition": "Isolated recall trials -> tested repairs and exceptions",
+    "growth": "Local corrections and recurring obstacles -> reviewed practice",
+    "insight": "Experiment definitions -> description, receiver and recursive supplier review",
     "organs": "Living capabilities and their supplied infrastructure",
     "shelf": "Specialists available on demand",
     "laboratory": "Research library and recorded comparisons",
@@ -52,6 +61,7 @@ SELF = {
     "doctor": "Checkout -> dependency and release report",
 }
 IMPLEMENTATION = {
+    "dream": "dream_dna", "investigate": "recursive_lab", "ear": "local_ear",
     "organs":"anatomy","shelf":"anatomy","laboratory":"anatomy",
     "grow": "hive", "verify": "hive",
     "ask": "language", "chat": "catalog", "ui": "server", "levels": "levels",
@@ -174,6 +184,8 @@ class Registry:
         if sub in self.commands and "pandora/__main__.py" in self.entries:
             command = ["python", "-m", "pandora", sub]
             implementation = "pandora/" + IMPLEMENTATION.get(sub, sub) + ".py"
+            if sub == "insight":
+                implementation = "insight/__init__.py"
             contract = SELF.get(sub, f"Pandora {sub} arguments -> command result")
             source = implementation if implementation in self.entries else "pandora/__main__.py"
             ports["computational"] = port(source, contract)

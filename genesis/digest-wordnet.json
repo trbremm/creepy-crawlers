@@ -1,0 +1,2152 @@
+{
+ "reading": {
+  "groups": {
+   "accelerator": [
+    "betatron",
+    "charge-exchange accelerator",
+    "cockcroft and walton accelerator",
+    "collider",
+    "cyclotron",
+    "linear accelerator"
+   ],
+   "acoustic device": [
+    "birdcall",
+    "hearing aid",
+    "megaphone",
+    "mouthpiece",
+    "mute",
+    "silencer"
+   ],
+   "adornment": [
+    "band",
+    "bangle",
+    "beauty spot",
+    "boutonniere",
+    "circlet",
+    "cordon"
+   ],
+   "airfoil": [
+    "aileron",
+    "elevator",
+    "flap",
+    "horizontal stabilizer",
+    "rotor blade",
+    "rudder"
+   ]
+  },
+  "conflicts": [],
+  "nested": [],
+  "skipped": [],
+  "ready": true,
+  "facts": [
+   {
+    "child": "aileron",
+    "parent": "airfoil",
+    "lines": [
+     19
+    ]
+   },
+   {
+    "child": "band",
+    "parent": "adornment",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "child": "bangle",
+    "parent": "adornment",
+    "lines": [
+     14
+    ]
+   },
+   {
+    "child": "beauty spot",
+    "parent": "adornment",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "child": "betatron",
+    "parent": "accelerator",
+    "lines": [
+     1
+    ]
+   },
+   {
+    "child": "birdcall",
+    "parent": "acoustic device",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "child": "boutonniere",
+    "parent": "adornment",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "child": "charge-exchange accelerator",
+    "parent": "accelerator",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "child": "circlet",
+    "parent": "adornment",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "child": "cockcroft and walton accelerator",
+    "parent": "accelerator",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "child": "collider",
+    "parent": "accelerator",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "child": "cordon",
+    "parent": "adornment",
+    "lines": [
+     18
+    ]
+   },
+   {
+    "child": "cyclotron",
+    "parent": "accelerator",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "child": "elevator",
+    "parent": "airfoil",
+    "lines": [
+     20
+    ]
+   },
+   {
+    "child": "flap",
+    "parent": "airfoil",
+    "lines": [
+     21
+    ]
+   },
+   {
+    "child": "hearing aid",
+    "parent": "acoustic device",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "child": "horizontal stabilizer",
+    "parent": "airfoil",
+    "lines": [
+     22
+    ]
+   },
+   {
+    "child": "linear accelerator",
+    "parent": "accelerator",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "child": "megaphone",
+    "parent": "acoustic device",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "child": "mouthpiece",
+    "parent": "acoustic device",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "child": "mute",
+    "parent": "acoustic device",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "child": "rotor blade",
+    "parent": "airfoil",
+    "lines": [
+     23
+    ]
+   },
+   {
+    "child": "rudder",
+    "parent": "airfoil",
+    "lines": [
+     24
+    ]
+   },
+   {
+    "child": "silencer",
+    "parent": "acoustic device",
+    "lines": [
+     12
+    ]
+   }
+  ],
+  "sha256": "cfae3df91829c32703c4470340f5b718e883fdb6f297b376f87003ea1d5d8481"
+ },
+ "trials": [
+  {
+   "seed": 127,
+   "ports": {
+    "collider": 1,
+    "charge-exchange accelerator": 19,
+    "cockcroft and walton accelerator": 18,
+    "cyclotron": 21,
+    "linear accelerator": 3,
+    "betatron": 0,
+    "mute": 20,
+    "birdcall": 8,
+    "megaphone": 6,
+    "mouthpiece": 15,
+    "silencer": 22,
+    "hearing aid": 4,
+    "beauty spot": 10,
+    "circlet": 11,
+    "band": 12,
+    "bangle": 14,
+    "boutonniere": 17,
+    "cordon": 2,
+    "flap": 16,
+    "horizontal stabilizer": 9,
+    "elevator": 7,
+    "rudder": 23,
+    "aileron": 13,
+    "rotor blade": 5
+   },
+   "genome": {
+    "format": "noun-contacts-v1",
+    "mesh": {
+     "format": "ear-voice-v1",
+     "founder": "spark",
+     "shape": [
+      5,
+      5,
+      7
+     ],
+     "substeps": 3,
+     "lateral": 0.075,
+     "axial": 0.29,
+     "damping": 0.87,
+     "restore": 0.025,
+     "plasticity": 0.045,
+     "fatigue": 6.0,
+     "coupling": 0.65,
+     "copy": 0.45,
+     "ears": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "taps": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "contacts": [
+     73,
+     73,
+     61,
+     73,
+     68,
+     50,
+     68,
+     50,
+     68,
+     50,
+     61,
+     61,
+     61,
+     50,
+     61,
+     68,
+     50,
+     61,
+     73,
+     73,
+     68,
+     73,
+     68,
+     50
+    ]
+   },
+   "scrambled": [
+    73,
+    73,
+    50,
+    50,
+    73,
+    68,
+    73,
+    68,
+    61,
+    61,
+    61,
+    68,
+    61,
+    61,
+    73,
+    50,
+    50,
+    68,
+    50,
+    50,
+    68,
+    73,
+    68,
+    61
+   ],
+   "exam": [
+    17,
+    5,
+    22,
+    4,
+    0,
+    11,
+    19,
+    9,
+    7,
+    18,
+    21,
+    12,
+    14,
+    6,
+    3,
+    2,
+    23,
+    15,
+    13,
+    8
+   ],
+   "worlds": [
+    {
+     "practice": [
+      [
+       16,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       20,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       10,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        1,
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      3,
+      3,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "practice": [
+      [
+       16,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       20,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       10,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      0,
+      0,
+      3,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      0,
+      3
+     ]
+    }
+   ],
+   "results": {
+    "intact": [
+     {
+      "answers": [
+       3,
+       3,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       3,
+       3,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0
+      ]
+     },
+     {
+      "answers": [
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3
+      ]
+     }
+    ],
+    "cut": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "cold": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "scrambled": [
+     {
+      "answers": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "correct": 10,
+      "silent": 0,
+      "graph": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "answers": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "correct": 10,
+      "silent": 0,
+      "graph": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "restart": true,
+   "exchange": {
+    "selected": [
+     17,
+     22
+    ],
+    "changed": [
+     [
+      17,
+      22
+     ],
+     [
+      17,
+      22
+     ]
+    ],
+    "changedGenome": [
+     73,
+     73,
+     61,
+     73,
+     68,
+     50,
+     68,
+     50,
+     68,
+     50,
+     61,
+     61,
+     61,
+     50,
+     61,
+     68,
+     50,
+     68,
+     73,
+     73,
+     68,
+     73,
+     61,
+     50
+    ],
+    "editedTerms": [
+     "boutonniere",
+     "silencer"
+    ]
+   }
+  },
+  {
+   "seed": 131,
+   "ports": {
+    "linear accelerator": 10,
+    "collider": 11,
+    "betatron": 16,
+    "cyclotron": 2,
+    "charge-exchange accelerator": 12,
+    "cockcroft and walton accelerator": 9,
+    "mouthpiece": 0,
+    "birdcall": 19,
+    "hearing aid": 3,
+    "mute": 5,
+    "megaphone": 18,
+    "silencer": 13,
+    "circlet": 1,
+    "beauty spot": 20,
+    "band": 15,
+    "cordon": 8,
+    "bangle": 7,
+    "boutonniere": 21,
+    "elevator": 14,
+    "rotor blade": 22,
+    "horizontal stabilizer": 4,
+    "rudder": 23,
+    "aileron": 17,
+    "flap": 6
+   },
+   "genome": {
+    "format": "noun-contacts-v1",
+    "mesh": {
+     "format": "ear-voice-v1",
+     "founder": "spark",
+     "shape": [
+      5,
+      5,
+      7
+     ],
+     "substeps": 3,
+     "lateral": 0.075,
+     "axial": 0.29,
+     "damping": 0.87,
+     "restore": 0.025,
+     "plasticity": 0.045,
+     "fatigue": 6.0,
+     "coupling": 0.65,
+     "copy": 0.45,
+     "ears": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "taps": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "contacts": [
+     73,
+     68,
+     64,
+     73,
+     56,
+     73,
+     56,
+     68,
+     68,
+     64,
+     64,
+     64,
+     64,
+     73,
+     56,
+     68,
+     64,
+     56,
+     73,
+     73,
+     68,
+     68,
+     56,
+     56
+    ]
+   },
+   "scrambled": [
+    73,
+    68,
+    64,
+    68,
+    73,
+    56,
+    64,
+    68,
+    56,
+    56,
+    64,
+    73,
+    68,
+    73,
+    56,
+    64,
+    73,
+    68,
+    56,
+    73,
+    64,
+    64,
+    68,
+    56
+   ],
+   "exam": [
+    15,
+    6,
+    20,
+    17,
+    9,
+    4,
+    22,
+    3,
+    12,
+    18,
+    5,
+    16,
+    8,
+    19,
+    2,
+    7,
+    23,
+    11,
+    13,
+    21
+   ],
+   "worlds": [
+    {
+     "practice": [
+      [
+       10,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       14,
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      0,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "practice": [
+      [
+       10,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       14,
+       [
+        1,
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0,
+      3,
+      3
+     ]
+    }
+   ],
+   "results": {
+    "intact": [
+     {
+      "answers": [
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       0
+      ]
+     },
+     {
+      "answers": [
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3,
+       3
+      ]
+     }
+    ],
+    "cut": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "cold": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "scrambled": [
+     {
+      "answers": [
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3
+      ],
+      "correct": 8,
+      "silent": 0,
+      "graph": [
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0,
+       3
+      ]
+     },
+     {
+      "answers": [
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0
+      ],
+      "correct": 8,
+      "silent": 0,
+      "graph": [
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3,
+       0
+      ]
+     }
+    ]
+   },
+   "restart": true,
+   "exchange": {
+    "selected": [
+     15,
+     6
+    ],
+    "changed": [
+     [
+      15,
+      6
+     ],
+     [
+      15,
+      6
+     ]
+    ],
+    "changedGenome": [
+     73,
+     68,
+     64,
+     73,
+     56,
+     73,
+     68,
+     68,
+     68,
+     64,
+     64,
+     64,
+     64,
+     73,
+     56,
+     56,
+     64,
+     56,
+     73,
+     73,
+     68,
+     68,
+     56,
+     56
+    ],
+    "editedTerms": [
+     "band",
+     "flap"
+    ]
+   }
+  },
+  {
+   "seed": 137,
+   "ports": {
+    "collider": 2,
+    "linear accelerator": 5,
+    "cockcroft and walton accelerator": 13,
+    "charge-exchange accelerator": 10,
+    "betatron": 6,
+    "cyclotron": 7,
+    "megaphone": 15,
+    "birdcall": 11,
+    "silencer": 0,
+    "mouthpiece": 21,
+    "mute": 19,
+    "hearing aid": 8,
+    "band": 22,
+    "circlet": 14,
+    "beauty spot": 12,
+    "boutonniere": 18,
+    "bangle": 23,
+    "cordon": 3,
+    "elevator": 4,
+    "rotor blade": 16,
+    "aileron": 9,
+    "rudder": 17,
+    "horizontal stabilizer": 20,
+    "flap": 1
+   },
+   "genome": {
+    "format": "noun-contacts-v1",
+    "mesh": {
+     "format": "ear-voice-v1",
+     "founder": "spark",
+     "shape": [
+      5,
+      5,
+      7
+     ],
+     "substeps": 3,
+     "lateral": 0.075,
+     "axial": 0.29,
+     "damping": 0.87,
+     "restore": 0.025,
+     "plasticity": 0.045,
+     "fatigue": 6.0,
+     "coupling": 0.65,
+     "copy": 0.45,
+     "ears": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "taps": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "contacts": [
+     61,
+     57,
+     65,
+     55,
+     57,
+     65,
+     65,
+     65,
+     61,
+     57,
+     65,
+     61,
+     55,
+     65,
+     55,
+     61,
+     57,
+     57,
+     55,
+     61,
+     57,
+     61,
+     55,
+     55
+    ]
+   },
+   "scrambled": [
+    61,
+    65,
+    65,
+    57,
+    57,
+    61,
+    55,
+    55,
+    61,
+    65,
+    61,
+    65,
+    55,
+    57,
+    55,
+    61,
+    65,
+    55,
+    57,
+    57,
+    65,
+    57,
+    55,
+    61
+   ],
+   "exam": [
+    11,
+    5,
+    10,
+    19,
+    23,
+    13,
+    18,
+    1,
+    9,
+    16,
+    17,
+    6,
+    0,
+    12,
+    8,
+    7,
+    3,
+    20,
+    21,
+    14
+   ],
+   "worlds": [
+    {
+     "practice": [
+      [
+       22,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       2,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       4,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       15,
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
+      3,
+      0,
+      3,
+      0,
+      3,
+      3
+     ]
+    },
+    {
+     "practice": [
+      [
+       22,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       4,
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       15,
+       [
+        1,
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      0,
+      3,
+      3,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      0,
+      0
+     ]
+    }
+   ],
+   "results": {
+    "intact": [
+     {
+      "answers": [
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       3,
+       0,
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       3,
+       3
+      ]
+     },
+     {
+      "answers": [
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0
+      ],
+      "correct": 20,
+      "silent": 0,
+      "graph": [
+       0,
+       3,
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       3,
+       0,
+       3,
+       0,
+       0
+      ]
+     }
+    ],
+    "cut": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "cold": [
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     },
+     {
+      "answers": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "correct": 0,
+      "silent": 20
+     }
+    ],
+    "scrambled": [
+     {
+      "answers": [
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       3
+      ],
+      "correct": 10,
+      "silent": 0,
+      "graph": [
+       0,
+       3,
+       3,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       3
+      ]
+     },
+     {
+      "answers": [
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0
+      ],
+      "correct": 10,
+      "silent": 0,
+      "graph": [
+       3,
+       0,
+       0,
+       3,
+       0,
+       3,
+       3,
+       3,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0
+      ]
+     }
+    ]
+   },
+   "restart": true,
+   "exchange": {
+    "selected": [
+     11,
+     5
+    ],
+    "changed": [
+     [
+      11,
+      5
+     ],
+     [
+      11,
+      5
+     ]
+    ],
+    "changedGenome": [
+     61,
+     57,
+     65,
+     55,
+     57,
+     61,
+     65,
+     65,
+     61,
+     57,
+     65,
+     65,
+     55,
+     65,
+     55,
+     61,
+     57,
+     57,
+     55,
+     61,
+     57,
+     61,
+     55,
+     55
+    ],
+    "editedTerms": [
+     "birdcall",
+     "linear accelerator"
+    ]
+   }
+  }
+ ],
+ "scores": {
+  "intact": 120,
+  "cut": 0,
+  "cold": 0,
+  "scrambled": 56,
+  "graph": 120
+ },
+ "total": 120
+}

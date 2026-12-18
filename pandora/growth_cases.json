@@ -1,0 +1,83 @@
+[
+  {
+    "goal": "Recover a local supplier after a missed question",
+    "tried": "Replay reviewed registry routes in a new terminal",
+    "scaffold": "Repeat the correction or load a route file on every launch",
+    "replacement": "Local exact correction revalidated against the catalog",
+    "test": "test_restart",
+    "control": "test_forget_and_change",
+    "limit": "Requires a reviewed phrase and a supplier in this checkout"
+  },
+  {
+    "goal": "Find a preferred result again after renumbering",
+    "tried": "Compare result lists and immediate selections",
+    "scaffold": "Remember a display position by hand",
+    "replacement": "Count selected entries by identity within the same result set",
+    "test": "test_reorder",
+    "control": "test_split_and_tie",
+    "limit": "Preference is shared locally and never evidence of correctness"
+  },
+  {
+    "goal": "Investigate failures without the full workbench",
+    "tried": "Start Pandora in a sparse checkout missing volumes",
+    "scaffold": "Expand the checkout just to inspect previous failures",
+    "replacement": "Start the growth report before importing the full command parser",
+    "test": "test_sparse",
+    "control": "test_failure",
+    "limit": "The full workbench still needs its dependencies"
+  },
+  {
+    "goal": "Design relevant Dreamscape dream DNA for an individual brain",
+    "tried": "Rotate the same rooms for everyone or select a lesson from one future",
+    "scaffold": "Manually pick a room and check whether slippery ground reached the body",
+    "replacement": "Generate a terrain variation from individual trials and require exposure and two screening wins",
+    "test": "test_dream_design",
+    "control": "test_dream_control",
+    "limit": "Bounded rolling worlds and supplied scores. Screening cannot guarantee transfer."
+  },
+  {
+    "goal": "Talk to Pandora offline using microphone speech recognition and speech output",
+    "tried": "Dictate find fly to the local Windows recognizer",
+    "scaffold": "Type catalog questions in chat",
+    "replacement": "Review one transcript, correct or skip, then speak the catalog reply with the microphone closed",
+    "test": "test_speech",
+    "control": "test_speech_control",
+    "limit": "Simulated I/O in CI. Use speech --check for Windows voices. Human audio remains unverified."
+  },
+  {
+    "goal": "Recognize taught microphone phrases locally without desktop dictation",
+    "tried": "Windows speech mistakes find fly for fine flight",
+    "scaffold": "Confirm or retype a desktop transcript",
+    "replacement": "Compare timed spectral examples and allow explicit rejection examples in an opt-in private bank",
+    "test": "test_local_ear",
+    "control": "test_local_ear_disabled",
+    "limit": "Whole phrases only. Synthetic speech and simulated microphone. Windows voice optional."
+  },
+  {
+    "goal": "Talk and type to the offline catalog in one local browser page",
+    "tried": "Separate desktop speech prompt and text console",
+    "scaffold": "Manually copy a transcript into a separate conversation",
+    "replacement": "Editable microphone draft and typed text share one catalog and choice list",
+    "test": "test_conversation_page",
+    "control": "test_conversation_control",
+    "limit": "Windows speech or taught examples. Optional Edge replay uses synthetic audio."
+  },
+  {
+    "goal": "Diagnose a lost tool response after combined changes",
+    "tried": "Test each change alone",
+    "scaffold": "Guess which examples must be restored",
+    "replacement": "Use cognition to challenge combinations and try a minimum undo",
+    "test": "test_joint_repair",
+    "control": "test_restoring_interaction",
+    "limit": "Up to five binary changes, monotone failures and unit cost"
+  },
+  {
+    "goal": "Challenge cancellation before undoing a working combination",
+    "tried": "Stop after finding an individual failure",
+    "scaffold": "List all combinations by hand",
+    "replacement": "Use cognition --recovery to retest combinations of apparently blocking changes",
+    "test": "test_challenge_supersets",
+    "control": "test_unstable_evidence",
+    "limit": "Unprobed exceptions remain possible. Reopen on disagreement."
+  }
+]

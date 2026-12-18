@@ -20,6 +20,9 @@ the control. Follow the connection to the newborn and reverse a spring.
 4. `python -m pandora ship check` checks without writing. CI uses the same
    delivery through `python docs/tools/site.py check`. No command deploys.
 
+Review an experiment before shipping with [Insight](../insight/README.md).
+Use `python -B -m insight experiments/one-description.json` for its dependency order and open questions.
+
 ## Experiment genome v1
 
 The filename stem is the stable id. Use lowercase letters, digits and hyphens.

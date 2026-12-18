@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "thiago-retention",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "When an old choice returns",
+  "question": "How long should a research hint remember an old choice?",
+  "mechanism": "Thiago waits for two matching choices before switching. For eight visits to the same context and menu, one return can wake an old preference.",
+  "prediction": "Keeping a previous address should speed recovery when a pattern returns. A single misleading return could also wake a stale hint.",
+  "control": "Erase the old address, rotate it, or remove the interval detector. Hold all offered choices fixed.",
+  "procedure": "Run python -B -S -m thiago.frontiers and python -B -S -m thiago.tool_probe on synthetic streams.",
+  "limits": "All inputs are invented. The timing rule is supplied. Every forecast is advisory. No personal benefit has been established.",
+  "parts": [
+    "Thiago",
+    "Pandora",
+    "Dormant address"
+  ],
+  "related": [
+    "thiago-pilot"
+  ],
+  "sources": [
+    "log/2026-12-18/0920-retention.md",
+    "thiago/frontiers.py",
+    "thiago/retention.py",
+    "thiago/menus.json",
+    "thiago/retention.json"
+  ],
+  "source_revision": "f7babeb4f11ce3068bf14f841d3f17d6cb7ab4c8",
+  "claims": [
+    [
+      "Second choice after a genuine return",
+      "5 correct out of 5",
+      "0 with the address erased"
+    ],
+    [
+      "After a false return",
+      "0 correct out of 5",
+      "5 with the address erased"
+    ],
+    [
+      "First 16 after a reversal",
+      "9 correct",
+      "Previous majority got 3 and recency got 12"
+    ]
+  ],
+  "observe": "Compare the next offer after a single change with the next offer after a genuine return.",
+  "try": "In the synthetic report, compare return and falseReturn. Then check whether removing the previous address reverses the result."
+}

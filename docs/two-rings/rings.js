@@ -54,6 +54,17 @@ const Rings = (() => {
   function display(answer,signal,present) {
     return "Reply "+answer+"  ·  "+(!present || signal===null?"First number unknown":signal===0?"Cue matches the first trace":"Cue differs from the first trace");
   }
-  return {blank,read,write,ask,advance,display};
+  // Anatomical socket. No buds means no context storage. An idle reopening
+  // has no access to the prior stimulus, including the displayed labels.
+  function socket(previous, counts, input=null) {
+    let grid=previous;
+    for(const n of counts){
+      if(!n) grid=null;
+      else if(!grid) grid=blank();
+    }
+    if(grid && input!==null) grid=write(input,0);
+    return grid;
+  }
+  return {blank,read,write,ask,advance,display,socket};
 })();
 if(typeof module!=="undefined") module.exports=Rings;

@@ -4,7 +4,11 @@ from pathlib import Path
 
 FOUNDING_MEMBERS = ("Cajal", "Chomsky", "Darwin", "Einstein", "Gauss", "Mendel",
            "Mozart", "Oppenheimer", "Turing")
-MEMBERS = (*FOUNDING_MEMBERS, "BrownianMotion")
+BEFORE_TODDLER = (*FOUNDING_MEMBERS, "BrownianMotion")
+BEFORE_THIAGO = (*BEFORE_TODDLER, "Toddler")
+MEMBERS = (*BEFORE_THIAGO, "Thiago")
+THIAGO_INTAKE = "2026-12-18-0909.json"
+TODDLER_INTAKE = "2026-12-18-0830.json"
 # A later addition cannot be absent from a round held before it joined.
 FROZEN_ROSTERS = {
     "2026-12-17-2130.json": FOUNDING_MEMBERS,
@@ -100,6 +104,17 @@ def read_round(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def roster_for(name):
+    # Closed rounds can arrive from another worktree after a member joins.
+    if name in FROZEN_ROSTERS:
+        return FROZEN_ROSTERS[name]
+    if name[:4].isdigit() and name < TODDLER_INTAKE:
+        return BEFORE_TODDLER
+    if name[:4].isdigit() and name < THIAGO_INTAKE:
+        return BEFORE_THIAGO
+    return MEMBERS
+
+
 def run(current=None, baseline=None):
     files = sorted(DIRECTORY.glob("*.json"))
     if current is None:
@@ -108,4 +123,4 @@ def run(current=None, baseline=None):
             baseline = files[-2]
     return dict(current=current.name, baseline=baseline.name if baseline else None,
                 **report(read_round(current), read_round(baseline) if baseline else None,
-                         roster=FROZEN_ROSTERS.get(current.name, MEMBERS)))
+                         roster=roster_for(current.name)))

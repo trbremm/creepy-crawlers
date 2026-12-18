@@ -1,0 +1,32 @@
+{
+  "teams": [
+    "Escher + DaVinci",
+    "Turing + BrownianMotion",
+    "Mendel + Brain",
+    "Einstein + Chorus",
+    "Cajal + Two touches",
+    "Chomsky + Live parsing",
+    "Mozart + Gauss",
+    "Darwin + Volume tuning",
+    "Dreamscape + Four-slice memory",
+    "Bot assembly + Pandora",
+    "Kraken + Seams",
+    "Fork calibration + Spark"
+  ],
+  "checks": {
+    "resolved": 6336,
+    "ambiguous": 576,
+    "constant": 3168,
+    "trial": {
+      "draw@1": 6336,
+      "life@1": 6336,
+      "interval@1": 6336
+    },
+    "reverse": {
+      "predicted": 5,
+      "observed": 11,
+      "status": "conflict",
+      "expandedSlope": -1
+    }
+  }
+}

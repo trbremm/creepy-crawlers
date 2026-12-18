@@ -1,0 +1,2188 @@
+{
+ "scope": "invented choices only",
+ "seeds": [
+  901,
+  907,
+  911,
+  919,
+  929
+ ],
+ "kit": [
+  {
+   "seed": 11,
+   "menu_invariant": true,
+   "intact": {
+    "correct": 16,
+    "answered": 16,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "pooled": {
+    "correct": 0,
+    "answered": 6,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "cut": {
+    "correct": 0,
+    "answered": 0,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "rotated": {
+    "correct": 0,
+    "answered": 18,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "relabeled": {
+    "correct": 16,
+    "answered": 16,
+    "total": 24,
+    "abstained_on_new": true
+   }
+  },
+  {
+   "seed": 29,
+   "menu_invariant": true,
+   "intact": {
+    "correct": 16,
+    "answered": 16,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "pooled": {
+    "correct": 0,
+    "answered": 6,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "cut": {
+    "correct": 0,
+    "answered": 0,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "rotated": {
+    "correct": 0,
+    "answered": 17,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "relabeled": {
+    "correct": 16,
+    "answered": 16,
+    "total": 24,
+    "abstained_on_new": true
+   }
+  },
+  {
+   "seed": 47,
+   "menu_invariant": true,
+   "intact": {
+    "correct": 16,
+    "answered": 16,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "pooled": {
+    "correct": 0,
+    "answered": 6,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "cut": {
+    "correct": 0,
+    "answered": 0,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "rotated": {
+    "correct": 0,
+    "answered": 19,
+    "total": 24,
+    "abstained_on_new": true
+   },
+   "relabeled": {
+    "correct": 16,
+    "answered": 16,
+    "total": 24,
+    "abstained_on_new": true
+   }
+  }
+ ],
+ "regression811": {
+  "pilot": [
+   {
+    "correct": 156,
+    "answered": 204,
+    "total": 240
+   },
+   {
+    "correct": 212,
+    "answered": 228,
+    "total": 240,
+    "first16AfterChange": {
+     "correct": 3,
+     "answered": 15,
+     "total": 16
+    }
+   }
+  ],
+  "pooled": [
+   {
+    "correct": 58,
+    "answered": 207,
+    "total": 240
+   },
+   {
+    "correct": 71,
+    "answered": 238,
+    "total": 240,
+    "first16AfterChange": {
+     "correct": 8,
+     "answered": 16,
+     "total": 16
+    }
+   }
+  ],
+  "count": [
+   {
+    "correct": 179,
+    "answered": 235,
+    "total": 240
+   },
+   {
+    "correct": 124,
+    "answered": 233,
+    "total": 240,
+    "first16AfterChange": {
+     "correct": 0,
+     "answered": 16,
+     "total": 16
+    }
+   }
+  ],
+  "recent": [
+   {
+    "correct": 157,
+    "answered": 236,
+    "total": 240
+   },
+   {
+    "correct": 232,
+    "answered": 236,
+    "total": 240,
+    "first16AfterChange": {
+     "correct": 12,
+     "answered": 16,
+     "total": 16
+    }
+   }
+  ],
+  "erase": [
+   {
+    "correct": 160,
+    "answered": 230,
+    "total": 240
+   },
+   {
+    "correct": 224,
+    "answered": 232,
+    "total": 240,
+    "first16AfterChange": {
+     "correct": 9,
+     "answered": 16,
+     "total": 16
+    }
+   }
+  ],
+  "rotate": [
+   {
+    "correct": 159,
+    "answered": 230,
+    "total": 240
+   },
+   {
+    "correct": 224,
+    "answered": 232,
+    "total": 240,
+    "first16AfterChange": {
+     "correct": 9,
+     "answered": 16,
+     "total": 16
+    }
+   }
+  ],
+  "noRhythm": [
+   {
+    "correct": 162,
+    "answered": 230,
+    "total": 240
+   },
+   {
+    "correct": 224,
+    "answered": 232,
+    "total": 240,
+    "first16AfterChange": {
+     "correct": 9,
+     "answered": 16,
+     "total": 16
+    }
+   }
+  ],
+  "adaptive": [
+   {
+    "correct": 162,
+    "answered": 230,
+    "total": 240
+   },
+   {
+    "correct": 224,
+    "answered": 232,
+    "total": 240,
+    "first16AfterChange": {
+     "correct": 9,
+     "answered": 16,
+     "total": 16
+    }
+   }
+  ]
+ },
+ "scores": {
+  "scattered": {
+   "pilot": {
+    "total": 300,
+    "correct": 260,
+    "answered": 290,
+    "wrong": 30,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 260,
+    "stableWrong": 0,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 30,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 265,
+    "answered": 295,
+    "wrong": 30,
+    "abstained": 5,
+    "stableTotal": 270,
+    "stableCorrect": 265,
+    "stableWrong": 0,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 30,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 265,
+    "answered": 295,
+    "wrong": 30,
+    "abstained": 5,
+    "stableTotal": 270,
+    "stableCorrect": 265,
+    "stableWrong": 0,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 30,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 235,
+    "answered": 295,
+    "wrong": 60,
+    "abstained": 5,
+    "stableTotal": 270,
+    "stableCorrect": 235,
+    "stableWrong": 30,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 30,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 260,
+    "answered": 290,
+    "wrong": 30,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 250,
+    "stableWrong": 10,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 10,
+    "exceptionWrong": 20,
+    "peak": 3
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 260,
+    "answered": 290,
+    "wrong": 30,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 250,
+    "stableWrong": 10,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 10,
+    "exceptionWrong": 20,
+    "peak": 3
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 260,
+    "answered": 290,
+    "wrong": 30,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 260,
+    "stableWrong": 0,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 30,
+    "peak": 2
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 260,
+    "answered": 290,
+    "wrong": 30,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 250,
+    "stableWrong": 10,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 10,
+    "exceptionWrong": 20,
+    "peak": 3
+   }
+  },
+  "run": {
+   "pilot": {
+    "total": 300,
+    "correct": 240,
+    "answered": 280,
+    "wrong": 40,
+    "abstained": 20,
+    "stableTotal": 270,
+    "stableCorrect": 235,
+    "stableWrong": 20,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 5,
+    "exceptionWrong": 20,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 265,
+    "answered": 295,
+    "wrong": 30,
+    "abstained": 5,
+    "stableTotal": 270,
+    "stableCorrect": 265,
+    "stableWrong": 0,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 30,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 265,
+    "answered": 295,
+    "wrong": 30,
+    "abstained": 5,
+    "stableTotal": 270,
+    "stableCorrect": 265,
+    "stableWrong": 0,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 30,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 285,
+    "answered": 295,
+    "wrong": 10,
+    "abstained": 5,
+    "stableTotal": 270,
+    "stableCorrect": 260,
+    "stableWrong": 5,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 25,
+    "exceptionWrong": 5,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 250,
+    "stableWrong": 10,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 20,
+    "exceptionWrong": 10,
+    "peak": 2
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 250,
+    "stableWrong": 10,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 20,
+    "exceptionWrong": 10,
+    "peak": 3
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 275,
+    "answered": 290,
+    "wrong": 15,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 255,
+    "stableWrong": 5,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 20,
+    "exceptionWrong": 10,
+    "peak": 2
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 275,
+    "answered": 290,
+    "wrong": 15,
+    "abstained": 10,
+    "stableTotal": 270,
+    "stableCorrect": 255,
+    "stableWrong": 5,
+    "exceptionTotal": 30,
+    "exceptionCorrect": 20,
+    "exceptionWrong": 10,
+    "peak": 2
+   }
+  },
+  "return": {
+   "pilot": {
+    "total": 300,
+    "correct": 240,
+    "answered": 280,
+    "wrong": 40,
+    "abstained": 20,
+    "stableTotal": 265,
+    "stableCorrect": 235,
+    "stableWrong": 15,
+    "changedTotal": 30,
+    "changedCorrect": 5,
+    "changedWrong": 20,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 265,
+    "answered": 295,
+    "wrong": 30,
+    "abstained": 5,
+    "stableTotal": 265,
+    "stableCorrect": 260,
+    "stableWrong": 0,
+    "changedTotal": 30,
+    "changedCorrect": 0,
+    "changedWrong": 30,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 265,
+    "answered": 295,
+    "wrong": 30,
+    "abstained": 5,
+    "stableTotal": 265,
+    "stableCorrect": 260,
+    "stableWrong": 0,
+    "changedTotal": 30,
+    "changedCorrect": 0,
+    "changedWrong": 30,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 285,
+    "answered": 295,
+    "wrong": 10,
+    "abstained": 5,
+    "stableTotal": 265,
+    "stableCorrect": 255,
+    "stableWrong": 5,
+    "changedTotal": 30,
+    "changedCorrect": 25,
+    "changedWrong": 5,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 265,
+    "stableCorrect": 250,
+    "stableWrong": 5,
+    "changedTotal": 30,
+    "changedCorrect": 20,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 2
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 265,
+    "stableCorrect": 250,
+    "stableWrong": 5,
+    "changedTotal": 30,
+    "changedCorrect": 20,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 3
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 275,
+    "answered": 290,
+    "wrong": 15,
+    "abstained": 10,
+    "stableTotal": 265,
+    "stableCorrect": 250,
+    "stableWrong": 5,
+    "changedTotal": 30,
+    "changedCorrect": 20,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 2
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 275,
+    "answered": 290,
+    "wrong": 15,
+    "abstained": 10,
+    "stableTotal": 265,
+    "stableCorrect": 250,
+    "stableWrong": 5,
+    "changedTotal": 30,
+    "changedCorrect": 20,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 2
+   }
+  },
+  "expired": {
+   "pilot": {
+    "total": 300,
+    "correct": 240,
+    "answered": 280,
+    "wrong": 40,
+    "abstained": 20,
+    "stableTotal": 195,
+    "stableCorrect": 165,
+    "stableWrong": 15,
+    "changedTotal": 100,
+    "changedCorrect": 75,
+    "changedWrong": 20,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 185,
+    "answered": 285,
+    "wrong": 100,
+    "abstained": 15,
+    "stableTotal": 195,
+    "stableCorrect": 150,
+    "stableWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 35,
+    "changedWrong": 60,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 185,
+    "answered": 285,
+    "wrong": 100,
+    "abstained": 15,
+    "stableTotal": 195,
+    "stableCorrect": 150,
+    "stableWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 35,
+    "changedWrong": 60,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 285,
+    "answered": 295,
+    "wrong": 10,
+    "abstained": 5,
+    "stableTotal": 195,
+    "stableCorrect": 185,
+    "stableWrong": 5,
+    "changedTotal": 100,
+    "changedCorrect": 95,
+    "changedWrong": 5,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 195,
+    "stableCorrect": 180,
+    "stableWrong": 5,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 2
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 195,
+    "stableCorrect": 180,
+    "stableWrong": 5,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 2
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 195,
+    "stableCorrect": 180,
+    "stableWrong": 5,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 2
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 195,
+    "stableCorrect": 180,
+    "stableWrong": 5,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 2
+   }
+  },
+  "falseReturn": {
+   "pilot": {
+    "total": 300,
+    "correct": 260,
+    "answered": 285,
+    "wrong": 25,
+    "abstained": 15,
+    "stableTotal": 65,
+    "stableCorrect": 50,
+    "stableWrong": 5,
+    "changedTotal": 230,
+    "changedCorrect": 205,
+    "changedWrong": 20,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 225,
+    "answered": 290,
+    "wrong": 65,
+    "abstained": 10,
+    "stableTotal": 65,
+    "stableCorrect": 60,
+    "stableWrong": 0,
+    "changedTotal": 230,
+    "changedCorrect": 165,
+    "changedWrong": 60,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 225,
+    "answered": 290,
+    "wrong": 65,
+    "abstained": 10,
+    "stableTotal": 65,
+    "stableCorrect": 60,
+    "stableWrong": 0,
+    "changedTotal": 230,
+    "changedCorrect": 165,
+    "changedWrong": 60,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 280,
+    "answered": 295,
+    "wrong": 15,
+    "abstained": 5,
+    "stableTotal": 65,
+    "stableCorrect": 55,
+    "stableWrong": 5,
+    "changedTotal": 230,
+    "changedCorrect": 225,
+    "changedWrong": 5,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 275,
+    "answered": 290,
+    "wrong": 15,
+    "abstained": 10,
+    "stableTotal": 65,
+    "stableCorrect": 50,
+    "stableWrong": 5,
+    "changedTotal": 230,
+    "changedCorrect": 220,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 2
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 275,
+    "answered": 290,
+    "wrong": 15,
+    "abstained": 10,
+    "stableTotal": 65,
+    "stableCorrect": 50,
+    "stableWrong": 5,
+    "changedTotal": 230,
+    "changedCorrect": 220,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 5,
+    "afterReturnWrong": 0,
+    "peak": 3
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 65,
+    "stableCorrect": 50,
+    "stableWrong": 5,
+    "changedTotal": 230,
+    "changedCorrect": 220,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 2
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 270,
+    "answered": 290,
+    "wrong": 20,
+    "abstained": 10,
+    "stableTotal": 65,
+    "stableCorrect": 50,
+    "stableWrong": 5,
+    "changedTotal": 230,
+    "changedCorrect": 220,
+    "changedWrong": 10,
+    "afterReturnTotal": 5,
+    "afterReturnCorrect": 0,
+    "afterReturnWrong": 5,
+    "peak": 2
+   }
+  },
+  "periodic": {
+   "pilot": {
+    "total": 300,
+    "correct": 230,
+    "answered": 275,
+    "wrong": 45,
+    "abstained": 25,
+    "stableTotal": 165,
+    "stableCorrect": 155,
+    "stableWrong": 0,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 75,
+    "changedWrong": 10,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 160,
+    "answered": 295,
+    "wrong": 135,
+    "abstained": 5,
+    "stableTotal": 165,
+    "stableCorrect": 160,
+    "stableWrong": 0,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 0,
+    "changedWrong": 100,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 160,
+    "answered": 295,
+    "wrong": 135,
+    "abstained": 5,
+    "stableTotal": 165,
+    "stableCorrect": 160,
+    "stableWrong": 0,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 0,
+    "changedWrong": 100,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 225,
+    "answered": 295,
+    "wrong": 70,
+    "abstained": 5,
+    "stableTotal": 165,
+    "stableCorrect": 130,
+    "stableWrong": 30,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 95,
+    "changedWrong": 5,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 255,
+    "answered": 290,
+    "wrong": 35,
+    "abstained": 10,
+    "stableTotal": 165,
+    "stableCorrect": 150,
+    "stableWrong": 5,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 15,
+    "exceptionWrong": 20,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "peak": 3
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 255,
+    "answered": 290,
+    "wrong": 35,
+    "abstained": 10,
+    "stableTotal": 165,
+    "stableCorrect": 150,
+    "stableWrong": 5,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 15,
+    "exceptionWrong": 20,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "peak": 3
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 245,
+    "answered": 290,
+    "wrong": 45,
+    "abstained": 10,
+    "stableTotal": 165,
+    "stableCorrect": 155,
+    "stableWrong": 0,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "peak": 2
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 255,
+    "answered": 290,
+    "wrong": 35,
+    "abstained": 10,
+    "stableTotal": 165,
+    "stableCorrect": 150,
+    "stableWrong": 5,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 15,
+    "exceptionWrong": 20,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "peak": 3
+   }
+  },
+  "shuffled": {
+   "pilot": {
+    "total": 300,
+    "correct": 230,
+    "answered": 280,
+    "wrong": 50,
+    "abstained": 20,
+    "stableTotal": 165,
+    "stableCorrect": 155,
+    "stableWrong": 0,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 75,
+    "changedWrong": 15,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 160,
+    "answered": 295,
+    "wrong": 135,
+    "abstained": 5,
+    "stableTotal": 165,
+    "stableCorrect": 160,
+    "stableWrong": 0,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 0,
+    "changedWrong": 100,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 160,
+    "answered": 295,
+    "wrong": 135,
+    "abstained": 5,
+    "stableTotal": 165,
+    "stableCorrect": 160,
+    "stableWrong": 0,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 0,
+    "changedWrong": 100,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 224,
+    "answered": 295,
+    "wrong": 71,
+    "abstained": 5,
+    "stableTotal": 165,
+    "stableCorrect": 127,
+    "stableWrong": 33,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 2,
+    "exceptionWrong": 33,
+    "changedTotal": 100,
+    "changedCorrect": 95,
+    "changedWrong": 5,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 242,
+    "answered": 290,
+    "wrong": 48,
+    "abstained": 10,
+    "stableTotal": 165,
+    "stableCorrect": 152,
+    "stableWrong": 3,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "peak": 2
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 242,
+    "answered": 290,
+    "wrong": 48,
+    "abstained": 10,
+    "stableTotal": 165,
+    "stableCorrect": 152,
+    "stableWrong": 3,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "peak": 3
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 243,
+    "answered": 290,
+    "wrong": 47,
+    "abstained": 10,
+    "stableTotal": 165,
+    "stableCorrect": 153,
+    "stableWrong": 2,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "peak": 3
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 243,
+    "answered": 290,
+    "wrong": 47,
+    "abstained": 10,
+    "stableTotal": 165,
+    "stableCorrect": 153,
+    "stableWrong": 2,
+    "exceptionTotal": 35,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 35,
+    "changedTotal": 100,
+    "changedCorrect": 90,
+    "changedWrong": 10,
+    "peak": 3
+   }
+  },
+  "menu": {
+   "pilot": {
+    "total": 300,
+    "correct": 240,
+    "answered": 240,
+    "wrong": 0,
+    "abstained": 60,
+    "stableTotal": 200,
+    "stableCorrect": 190,
+    "stableWrong": 0,
+    "restrictedTotal": 65,
+    "restrictedCorrect": 40,
+    "restrictedWrong": 0,
+    "newMenuTotal": 30,
+    "newMenuCorrect": 5,
+    "newMenuWrong": 0,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 290,
+    "answered": 290,
+    "wrong": 0,
+    "abstained": 10,
+    "stableTotal": 200,
+    "stableCorrect": 195,
+    "stableWrong": 0,
+    "restrictedTotal": 65,
+    "restrictedCorrect": 60,
+    "restrictedWrong": 0,
+    "newMenuTotal": 30,
+    "newMenuCorrect": 30,
+    "newMenuWrong": 0,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 290,
+    "answered": 290,
+    "wrong": 0,
+    "abstained": 10,
+    "stableTotal": 200,
+    "stableCorrect": 195,
+    "stableWrong": 0,
+    "restrictedTotal": 65,
+    "restrictedCorrect": 60,
+    "restrictedWrong": 0,
+    "newMenuTotal": 30,
+    "newMenuCorrect": 30,
+    "newMenuWrong": 0,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 285,
+    "answered": 285,
+    "wrong": 0,
+    "abstained": 15,
+    "stableTotal": 200,
+    "stableCorrect": 195,
+    "stableWrong": 0,
+    "restrictedTotal": 65,
+    "restrictedCorrect": 60,
+    "restrictedWrong": 0,
+    "newMenuTotal": 30,
+    "newMenuCorrect": 25,
+    "newMenuWrong": 0,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 270,
+    "answered": 270,
+    "wrong": 0,
+    "abstained": 30,
+    "stableTotal": 200,
+    "stableCorrect": 190,
+    "stableWrong": 0,
+    "restrictedTotal": 65,
+    "restrictedCorrect": 55,
+    "restrictedWrong": 0,
+    "newMenuTotal": 30,
+    "newMenuCorrect": 20,
+    "newMenuWrong": 0,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 1
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 270,
+    "answered": 270,
+    "wrong": 0,
+    "abstained": 30,
+    "stableTotal": 200,
+    "stableCorrect": 190,
+    "stableWrong": 0,
+    "restrictedTotal": 65,
+    "restrictedCorrect": 55,
+    "restrictedWrong": 0,
+    "newMenuTotal": 30,
+    "newMenuCorrect": 20,
+    "newMenuWrong": 0,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 1
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 270,
+    "answered": 270,
+    "wrong": 0,
+    "abstained": 30,
+    "stableTotal": 200,
+    "stableCorrect": 190,
+    "stableWrong": 0,
+    "restrictedTotal": 65,
+    "restrictedCorrect": 55,
+    "restrictedWrong": 0,
+    "newMenuTotal": 30,
+    "newMenuCorrect": 20,
+    "newMenuWrong": 0,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 1
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 270,
+    "answered": 270,
+    "wrong": 0,
+    "abstained": 30,
+    "stableTotal": 200,
+    "stableCorrect": 190,
+    "stableWrong": 0,
+    "restrictedTotal": 65,
+    "restrictedCorrect": 55,
+    "restrictedWrong": 0,
+    "newMenuTotal": 30,
+    "newMenuCorrect": 20,
+    "newMenuWrong": 0,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 1
+   }
+  },
+  "noise": {
+   "pilot": {
+    "total": 300,
+    "correct": 226,
+    "answered": 278,
+    "wrong": 52,
+    "abstained": 22,
+    "stableTotal": 248,
+    "stableCorrect": 226,
+    "stableWrong": 2,
+    "exceptionTotal": 52,
+    "exceptionCorrect": 0,
+    "exceptionWrong": 50,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 242,
+    "answered": 294,
+    "wrong": 52,
+    "abstained": 6,
+    "stableTotal": 248,
+    "stableCorrect": 241,
+    "stableWrong": 2,
+    "exceptionTotal": 52,
+    "exceptionCorrect": 1,
+    "exceptionWrong": 50,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 242,
+    "answered": 294,
+    "wrong": 52,
+    "abstained": 6,
+    "stableTotal": 248,
+    "stableCorrect": 241,
+    "stableWrong": 2,
+    "exceptionTotal": 52,
+    "exceptionCorrect": 1,
+    "exceptionWrong": 50,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 211,
+    "answered": 295,
+    "wrong": 84,
+    "abstained": 5,
+    "stableTotal": 248,
+    "stableCorrect": 206,
+    "stableWrong": 38,
+    "exceptionTotal": 52,
+    "exceptionCorrect": 5,
+    "exceptionWrong": 46,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 230,
+    "answered": 290,
+    "wrong": 60,
+    "abstained": 10,
+    "stableTotal": 248,
+    "stableCorrect": 229,
+    "stableWrong": 11,
+    "exceptionTotal": 52,
+    "exceptionCorrect": 1,
+    "exceptionWrong": 49,
+    "peak": 2
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 220,
+    "answered": 290,
+    "wrong": 70,
+    "abstained": 10,
+    "stableTotal": 248,
+    "stableCorrect": 219,
+    "stableWrong": 21,
+    "exceptionTotal": 52,
+    "exceptionCorrect": 1,
+    "exceptionWrong": 49,
+    "peak": 3
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 231,
+    "answered": 290,
+    "wrong": 59,
+    "abstained": 10,
+    "stableTotal": 248,
+    "stableCorrect": 230,
+    "stableWrong": 10,
+    "exceptionTotal": 52,
+    "exceptionCorrect": 1,
+    "exceptionWrong": 49,
+    "peak": 3
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 231,
+    "answered": 290,
+    "wrong": 59,
+    "abstained": 10,
+    "stableTotal": 248,
+    "stableCorrect": 230,
+    "stableWrong": 10,
+    "exceptionTotal": 52,
+    "exceptionCorrect": 1,
+    "exceptionWrong": 49,
+    "peak": 3
+   }
+  },
+  "rare": {
+   "pilot": {
+    "total": 300,
+    "correct": 255,
+    "answered": 275,
+    "wrong": 20,
+    "abstained": 25,
+    "stableTotal": 295,
+    "stableCorrect": 250,
+    "stableWrong": 20,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 0
+   },
+   "pooled": {
+    "total": 300,
+    "correct": 125,
+    "answered": 285,
+    "wrong": 160,
+    "abstained": 15,
+    "stableTotal": 295,
+    "stableCorrect": 125,
+    "stableWrong": 155,
+    "restoredTotal": 5,
+    "restoredCorrect": 0,
+    "restoredWrong": 5,
+    "peak": 0
+   },
+   "count": {
+    "total": 300,
+    "correct": 160,
+    "answered": 285,
+    "wrong": 125,
+    "abstained": 15,
+    "stableTotal": 295,
+    "stableCorrect": 155,
+    "stableWrong": 125,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 0
+   },
+   "recent": {
+    "total": 300,
+    "correct": 285,
+    "answered": 290,
+    "wrong": 5,
+    "abstained": 10,
+    "stableTotal": 295,
+    "stableCorrect": 280,
+    "stableWrong": 5,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 0
+   },
+   "erase": {
+    "total": 300,
+    "correct": 270,
+    "answered": 280,
+    "wrong": 10,
+    "abstained": 20,
+    "stableTotal": 295,
+    "stableCorrect": 265,
+    "stableWrong": 10,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 2
+   },
+   "rotate": {
+    "total": 300,
+    "correct": 270,
+    "answered": 280,
+    "wrong": 10,
+    "abstained": 20,
+    "stableTotal": 295,
+    "stableCorrect": 265,
+    "stableWrong": 10,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 2
+   },
+   "noRhythm": {
+    "total": 300,
+    "correct": 270,
+    "answered": 280,
+    "wrong": 10,
+    "abstained": 20,
+    "stableTotal": 295,
+    "stableCorrect": 265,
+    "stableWrong": 10,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 2
+   },
+   "adaptive": {
+    "total": 300,
+    "correct": 270,
+    "answered": 280,
+    "wrong": 10,
+    "abstained": 20,
+    "stableTotal": 295,
+    "stableCorrect": 265,
+    "stableWrong": 10,
+    "restoredTotal": 5,
+    "restoredCorrect": 5,
+    "restoredWrong": 0,
+    "peak": 2
+   }
+  }
+ },
+ "frontiers": [
+  {
+   "case": "menu",
+   "lost": 20,
+   "comparator": "pooled",
+   "question": "Can partial menu overlap transfer evidence without learning from a missing tool?"
+  },
+  {
+   "case": "expired",
+   "lost": 15,
+   "comparator": "recent",
+   "question": "Should an older route survive a long period of contrary evidence?"
+  },
+  {
+   "case": "rare",
+   "lost": 15,
+   "comparator": "recent",
+   "question": "Does unrelated activity displace the route of a rarely used tool?"
+  },
+  {
+   "case": "noise",
+   "lost": 11,
+   "comparator": "pooled",
+   "question": "Should the threshold for changing hints depend on observed inconsistency?"
+  },
+  {
+   "case": "falseReturn",
+   "lost": 10,
+   "comparator": "recent",
+   "question": "Can a single old selection revive a stale tool hint?"
+  },
+  {
+   "case": "return",
+   "lost": 10,
+   "comparator": "recent",
+   "question": "Can a suspended supplier regain its old hint after a restart?"
+  },
+  {
+   "case": "scattered",
+   "lost": 5,
+   "comparator": "pooled",
+   "question": "Does one unusual tool selection disturb the next ordinary selection?"
+  }
+ ],
+ "bySeed": {
+  "scattered": {
+   "pilot": [
+    52,
+    52,
+    52,
+    52,
+    52
+   ],
+   "pooled": [
+    53,
+    53,
+    53,
+    53,
+    53
+   ],
+   "count": [
+    53,
+    53,
+    53,
+    53,
+    53
+   ],
+   "recent": [
+    47,
+    47,
+    47,
+    47,
+    47
+   ],
+   "erase": [
+    52,
+    52,
+    52,
+    52,
+    52
+   ],
+   "rotate": [
+    52,
+    52,
+    52,
+    52,
+    52
+   ],
+   "noRhythm": [
+    52,
+    52,
+    52,
+    52,
+    52
+   ],
+   "adaptive": [
+    52,
+    52,
+    52,
+    52,
+    52
+   ]
+  },
+  "run": {
+   "pilot": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "pooled": [
+    53,
+    53,
+    53,
+    53,
+    53
+   ],
+   "count": [
+    53,
+    53,
+    53,
+    53,
+    53
+   ],
+   "recent": [
+    57,
+    57,
+    57,
+    57,
+    57
+   ],
+   "erase": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "rotate": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "noRhythm": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ],
+   "adaptive": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ]
+  },
+  "return": {
+   "pilot": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "pooled": [
+    53,
+    53,
+    53,
+    53,
+    53
+   ],
+   "count": [
+    53,
+    53,
+    53,
+    53,
+    53
+   ],
+   "recent": [
+    57,
+    57,
+    57,
+    57,
+    57
+   ],
+   "erase": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "rotate": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "noRhythm": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ],
+   "adaptive": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ]
+  },
+  "expired": {
+   "pilot": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "pooled": [
+    37,
+    37,
+    37,
+    37,
+    37
+   ],
+   "count": [
+    37,
+    37,
+    37,
+    37,
+    37
+   ],
+   "recent": [
+    57,
+    57,
+    57,
+    57,
+    57
+   ],
+   "erase": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "rotate": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "noRhythm": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "adaptive": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ]
+  },
+  "falseReturn": {
+   "pilot": [
+    52,
+    52,
+    52,
+    52,
+    52
+   ],
+   "pooled": [
+    45,
+    45,
+    45,
+    45,
+    45
+   ],
+   "count": [
+    45,
+    45,
+    45,
+    45,
+    45
+   ],
+   "recent": [
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "erase": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ],
+   "rotate": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ],
+   "noRhythm": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "adaptive": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ]
+  },
+  "periodic": {
+   "pilot": [
+    46,
+    46,
+    46,
+    46,
+    46
+   ],
+   "pooled": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "count": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "recent": [
+    45,
+    45,
+    45,
+    45,
+    45
+   ],
+   "erase": [
+    51,
+    51,
+    51,
+    51,
+    51
+   ],
+   "rotate": [
+    51,
+    51,
+    51,
+    51,
+    51
+   ],
+   "noRhythm": [
+    49,
+    49,
+    49,
+    49,
+    49
+   ],
+   "adaptive": [
+    51,
+    51,
+    51,
+    51,
+    51
+   ]
+  },
+  "shuffled": {
+   "pilot": [
+    46,
+    46,
+    46,
+    46,
+    46
+   ],
+   "pooled": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "count": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "recent": [
+    46,
+    46,
+    44,
+    44,
+    44
+   ],
+   "erase": [
+    47,
+    48,
+    49,
+    49,
+    49
+   ],
+   "rotate": [
+    47,
+    48,
+    49,
+    49,
+    49
+   ],
+   "noRhythm": [
+    48,
+    48,
+    49,
+    49,
+    49
+   ],
+   "adaptive": [
+    48,
+    48,
+    49,
+    49,
+    49
+   ]
+  },
+  "menu": {
+   "pilot": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "pooled": [
+    58,
+    58,
+    58,
+    58,
+    58
+   ],
+   "count": [
+    58,
+    58,
+    58,
+    58,
+    58
+   ],
+   "recent": [
+    57,
+    57,
+    57,
+    57,
+    57
+   ],
+   "erase": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "rotate": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "noRhythm": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "adaptive": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ]
+  },
+  "noise": {
+   "pilot": [
+    44,
+    40,
+    44,
+    46,
+    52
+   ],
+   "pooled": [
+    47,
+    45,
+    49,
+    48,
+    53
+   ],
+   "count": [
+    47,
+    45,
+    49,
+    48,
+    53
+   ],
+   "recent": [
+    39,
+    35,
+    43,
+    46,
+    48
+   ],
+   "erase": [
+    44,
+    44,
+    46,
+    44,
+    52
+   ],
+   "rotate": [
+    44,
+    44,
+    43,
+    37,
+    52
+   ],
+   "noRhythm": [
+    43,
+    44,
+    45,
+    47,
+    52
+   ],
+   "adaptive": [
+    43,
+    44,
+    45,
+    47,
+    52
+   ]
+  },
+  "rare": {
+   "pilot": [
+    51,
+    51,
+    51,
+    51,
+    51
+   ],
+   "pooled": [
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "count": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "recent": [
+    57,
+    57,
+    57,
+    57,
+    57
+   ],
+   "erase": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "rotate": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "noRhythm": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ],
+   "adaptive": [
+    54,
+    54,
+    54,
+    54,
+    54
+   ]
+  }
+ }
+}
