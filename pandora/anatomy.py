@@ -143,7 +143,7 @@ def inventory():
         "reread.mjs", "reread.py", "seam_cases.py", "seam_joint.py", "seam_port.py",
         "seam_school.mjs", "seam_school.py", "seam_timing.py", "selective.mjs", "selective.py",
         "select_distance.py", "select_tiles.py", "turing_stress.py",
-        "recovery_followup.py", "retrofit.py", "bug_arena.mjs", "bug_continuation.py", "bug_play.py"))
+        "recovery_followup.py", "retrofit.py", "regulation_context.py", "bug_arena.mjs", "bug_continuation.py", "bug_play.py"))
     for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon"), (SEEBUG, "field_studies")):
         rows[card]["files"] += [path for path in files(Path(__file__).resolve().parents[1]).get(kind, [])
                                 if path not in owned]

@@ -36,6 +36,16 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_transfer_law(self):
+        from .retrofit import transfer_law
+        law = dict(gain=[4, 2, 0, -5, -7], samples=[1]*5, recent=[[0]], active=[True])
+        self.assertEqual(transfer_law(law, 2), dict(law, recent=[[], []], active=[False]*2))
+
+    def test_reverse_law(self):
+        from .retrofit import transfer_law
+        law = dict(gain=[2, 1, 0, -1, -2], samples=[1]*5)
+        self.assertEqual(transfer_law(law, 2, exchange=True)["gain"], [-2, -1, 0, 1, 2])
+
     def test_paired_retrofit(self):
         plan=json.loads(self.cli("retrofit","A new test","--body","Seebug","--test","seebug_recovery",
             "--owner","Mendel","--baseline","prior reader","--prediction","recover M",

@@ -173,6 +173,19 @@ export function selective(board,saved){
   // vector accumulates local stop/pass decisions without retaining events.
   let pending,randomState=saved?.randomState??gene.seed
   if(gene.insect && reader)reader.keys??=spec.cues.map(()=>zeros(features(zeros(5)).length))
+  const school=gene.regulation_school
+  const slots=school && (school.span+1)*(school.context?3:1)
+  const law=school && structuredClone(saved?.law??{
+    gain:zeros(slots), samples:zeros(slots),
+    recent:spec.cues.map(()=>[]), active:spec.cues.map(()=>false)
+  })
+  if(school && (!row(law.gain,slots)||!row(law.samples,slots)||
+     law.samples.some((n,i)=>!Number.isSafeInteger(n)||n<0||
+       !Number.isSafeInteger(law.gain[i])||Math.abs(law.gain[i])>school.horizon*n)||
+     !Array.isArray(law.recent)||law.recent.length!==spec.cues.length||
+     law.recent.some(a=>!Array.isArray(a)||a.length>school.span||a.some(b=>!Number.isFinite(b)||b<0||b>1))||
+     !Array.isArray(law.active)||law.active.length!==spec.cues.length||
+     law.active.some(b=>typeof b!=="boolean")))throw Error("bad local regulation memory")
   const regulation=gene.recovery
   const gauge=regulation && structuredClone(saved?.gauge??{peak:0,mean:0,count:0,confidence:0})
   if(regulation && (!Number.isSafeInteger(gauge.count)||gauge.count<0||
@@ -209,6 +222,20 @@ export function selective(board,saved){
     const w=reader.keys[k]
     for(let i=0;i<w.length;i++)w[i]+=gene.insect.plasticity*(2*bit-1)*trace[i]
     let limit=gene.insect.budget, measure
+    if(school){
+      if(school.school!== (typeof probe==="boolean") || (!school.school && probe!==undefined))
+        throw Error("experiment intervention outside school")
+      const recent=law.recent[k], before=law.active[k]
+      recent.push(school.context==="confidence"?(1-bit)*pending.confidence:bit)
+      if(recent.length>school.span)recent.shift()
+      const band=school.context?Math.min(2,Math.floor(Math.log2(Math.max(1,Math.hypot(...w))))):0
+      const bin=recent.length===school.span?
+        band*(school.span+1)+Math.round(recent.reduce((a,b)=>a+b,0)):null
+      const active=school.school?probe:bin!==null && law.gain[bin]>0
+      law.active[k]=active
+      if(active)limit=school.limit
+      measure={k,before,active,bin,size:Math.hypot(...w)}
+    }
     if(regulation){
       const {retention,margin,mode}=regulation
       const high=mode==="pilot"?regulation.high:gauge.peak+1
@@ -264,6 +291,7 @@ export function selective(board,saved){
   function save(){
     if(pending)throw Error("finish the choice before saving")
     const state={gene,reader:structuredClone(reader),tiles:structuredClone(tiles)}
+    if(school)state.law=structuredClone(law)
     if(gene.insect)state.randomState=randomState
     if(regulation)Object.assign(state,structuredClone({regulators,gauge}))
     return state
@@ -316,5 +344,15 @@ export function selective(board,saved){
     reset()
     return candidates.map(({hop,loss})=>({hop,loss}))
   }
-  return {observe,ask,save,reset,teach,ground,associate,attempt,outcome}
+  // Both rehearsal copies send consequences only. Each slot estimates
+  // the extra future successes from one intervention in the same context.
+  function consolidate(bin,returns){
+    if(!school?.school||!Number.isInteger(bin)||bin<0||bin>=slots||
+       !Array.isArray(returns)||returns.length!==2||
+       returns.some(a=>!row(a,school.horizon)||a.some(b=>b!==0&&b!==1)))
+      throw Error("invalid paired rehearsal")
+    law.samples[bin]++
+    law.gain[bin]+=returns[1].reduce((s,b,i)=>s+b-returns[0][i],0)
+  }
+  return {consolidate,observe,ask,save,reset,teach,ground,associate,attempt,outcome}
 }

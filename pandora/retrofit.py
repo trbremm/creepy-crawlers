@@ -29,6 +29,15 @@ def plan(goal,body,test,owner,checks):
                 route=["python","-B","-m","pandora","grow",goal,"--body",body,"--test",test,"--out","FRESH_RUN"])
 
 
+def transfer_law(memory, cues, *, exchange=False):
+    """Transfer paired returns without copying the donor's current episode."""
+    if len(memory["gain"]) != len(memory["samples"]) or cues < 1:
+        raise ValueError("unpaired returns or no receiving cues")
+    sign = -1 if exchange else 1
+    return dict(gain=[sign*x for x in memory["gain"]], samples=list(memory["samples"]),
+                recent=[[] for _ in range(cues)], active=[False]*cues)
+
+
 def compare(before,after):
     """Keep regressions visible even when wins outnumber losses."""
     if not before or before.keys()!=after.keys():

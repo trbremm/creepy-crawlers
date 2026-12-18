@@ -78,6 +78,18 @@ def seebug(seed, mirror=True, rate=.04, bounded=False):
     return gene
 
 
+def learned(seed, school=False, context=None):
+    """Two possible strengths and a local memory of outcomes. No rule weights."""
+    if type(school) is not bool:
+        raise ValueError("invalid school flag")
+    spec = dict(school=school, span=4, horizon=24, limit=1)
+    if context is not None:
+        if context not in ("size", "confidence"):
+            raise ValueError("unknown local context")
+        spec["context"] = context
+    return dict(seebug(seed), regulation_school=spec)
+
+
 def recovery(seed, mode="adaptive"):
     """Local error field and hysteresis. No cue identity, date or action table."""
     if mode not in ("adaptive","severed","yoked","latched","calibrate","pilot"):
@@ -105,6 +117,9 @@ def grow(gene):
         clean = seebug(gene['seed'],gene['insect']['mirror'],gene['insect']['plasticity'],'budget' in gene['insect'])
     if 'recovery' in gene:
         clean = recovery(gene['seed'],gene['recovery']['mode'])
+    if 'regulation_school' in gene:
+        clean = learned(gene["seed"],gene["regulation_school"]["school"],
+                        gene["regulation_school"].get("context"))
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))

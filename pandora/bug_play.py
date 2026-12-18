@@ -8,18 +8,49 @@ from .seam_port import edit_stream
 RECOVERED={"weak":11,"stable":47,"reversal":47,"later":29,"continued":29}
 
 
+LEARNED={"learned-weak":11,"learned-healthy":29,"learned-late":29,"learned-fresh":11}
+
+
+CONTEXT={**{key.replace("learned-", "context-"): seed for key,seed in LEARNED.items()},
+         "context-hold":29}
+
+
+RELEASE={**{key.replace("context-", "release-"): seed for key,seed in CONTEXT.items()},
+         "release-final":29}
+
+
+SUSTAINED={**{key.replace("release-", "sustained-"): seed for key,seed in RELEASE.items()},
+           "sustained-test":11}
+
+
 def play(lesson,seed,cue,edits):
     path=LAB/f"{seed}-{lesson}.json"
     if lesson in RECOVERED:
         seed=RECOVERED[lesson]
         path=LAB.parent/"seebug-recovery"/f"{lesson}.json"
-    state=json.loads(path.read_bytes())
+    if lesson in LEARNED:
+        seed=LEARNED[lesson]
+        path=LAB.parent/"seebug-learned"/(lesson.split("-")[1]+".json")
+    if lesson in CONTEXT:
+        seed=CONTEXT[lesson]
+        path=LAB.parent/"seebug-learned/context"/(lesson.split("-")[1]+".json")
+    if lesson in SUSTAINED:
+        seed=SUSTAINED[lesson]
+        path=LAB.parent/"seebug-learned/context/sustained.json"
+        state=json.loads(path.read_bytes())["states"][lesson.split("-")[1]]
+    elif lesson in RELEASE:
+        seed=RELEASE[lesson]
+        path=LAB.parent/"seebug-learned/context/release.json"
+        state=json.loads(path.read_bytes())["states"][lesson.split("-")[1]]
+    else:
+        state=json.loads(path.read_bytes())
     scene=world(seed,8)
     if edits:
         stream=edit_stream("00",edits)
         stream[0]*=2
         scene.update(stream=stream,ticks=len(stream)+100)
-    want=targets(scene["stream"],cue,lesson in ("reverse","budget","temporary","weak","stable"))[0]
+    reverse=lesson in ("reverse","budget","temporary") or lesson.split("-")[-1] in ("weak","healthy","stable")
+    want=targets(scene["stream"],cue,reverse)[0]
     with worker(state) as c:
         base=c(arena=dict(scene,arm="original",cue=None))["trace"]
         print("Previous eyes and side requested",want)
@@ -32,7 +63,7 @@ def play(lesson,seed,cue,edits):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--lesson",choices=("ordinary","reverse","shuffled","budget","temporary",*RECOVERED),default="ordinary")
+    p.add_argument("--lesson",choices=("ordinary","reverse","shuffled","budget","temporary",*RECOVERED,*LEARNED,*CONTEXT,*RELEASE,*SUSTAINED),default="ordinary")
     p.add_argument("--seed",type=int,choices=(11,29,47),default=11)
     p.add_argument("--cue",choices=("K","M"),default="K")
     p.add_argument("--edits",choices=("E0","W0","E1","W1"),nargs="+")

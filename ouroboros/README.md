@@ -1,5 +1,7 @@
 # Ouroboros • the first circle
 
+[Can a bug learn when to weaken a memory?](../ouroboros/seebug-learned/README.md) Try paired rehearsal and transfer.
+
 [When Seebug lets go](seebug-recovery/README.md) compares feedback with a fixed schedule.
 
 [Ouroboros II · Metabolism](METABOLISM.md) · [Ouroboros III · Energy profiles](ENERGY.md)

@@ -1,5 +1,7 @@
 # Pandora
 
+[Can a bug learn when to weaken a memory?](../ouroboros/seebug-learned/README.md) Try paired rehearsal and transfer.
+
 [Council retrofits](../council/README.md) pair theory with integration. Run `python -B -S -m pandora retrofit` to see the pairs.
 
 **[Cognition](COGNITION.md)** Ask Pandora to discover why a response disappears, predict a minimal repair and check it on an isolated copy with `python -B -S -m pandora cognition FRESH_FOLDER`.
