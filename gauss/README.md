@@ -1,4 +1,32 @@
-# Gauss at a two-measurement bench
+# A pressure brain that can ask for another look
+
+Try the same two pulses with two learning histories. One pupil learned that a second exposure clears up a fuzzy reading. For the other pupil, the second exposure came from a random trial. Their first readings match. Which one pays to try again?
+
+Run locally from the repository root with Python 3.13 and Node 22.17. No model service is required.
+
+~~~powershell
+python -m gauss.duet --view .64
+python -m gauss.duet --view .64 --school poor
+python -m gauss.duet --view .64 --stale
+python -m gauss.duet --view .64 --lock
+~~~
+
+The > mark shows the motor that won. The numbers are tissue displacements, so they can exceed one. Try changing `--second 1.65` to `--second .22`. Leave `--view .64` in place to keep the first exposure identical. The change should only appear if the pupil looks again. Omit `--view` for a clear first look. Try a negative amplitude, a different `--seed` (11, 29 or 47), or shorten `--gap 8` to 7 to challenge the clock.
+
+[School, controls and failures](../log/2026-12-18/2243-pressure-brain.md) · [Frozen scores](pressure-value/scores.json) · [First wall experiment](../log/2026-12-18/2225-gauss-pressure.md)
+
+~~~powershell
+python -m unittest pandora.test_pressure_brain gauss.test_pressure pandora.test_routes pandora.test_cajal_stop
+python -m gauss.pressure_transfer
+python -m pandora verify gauss/pressure-value
+python -m pandora verify gauss/pressure-duet
+python -m pandora verify gauss/pressure-brain
+python -m pandora grow "Grow a local pressure brain that learns the value of a second look" --body Lab --test pressure_value --out gauss/new-value
+~~~
+
+The earlier routes are `pressure_brain` for simultaneous versus staggered timing and `pressure_duet` for strength comparison with the earlier learning rule. Each route starts fresh. The three schools share the same mechanical design. They have separate pupils. Hardware, free-running sensing and a general curiosity mechanism remain open.
+
+## Gauss at a two-measurement bench
 
 ## When should Gauss pay for a fresh calibration?
 

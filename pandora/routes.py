@@ -14,12 +14,12 @@ Kinds say what the experiment is about, not which code runs it:
 FRANKENBOLT = "Frankenbolt"
 LAB = "Lab"
 
-_LAB = ("curved_time", "darwin_school", "turing_school", "turing_compression", "chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "gauss", "gauss_calibration", "gauss_refresh", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
+_LAB = ("curved_time", "darwin_school", "turing_school", "turing_compression", "chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "gauss", "gauss_calibration", "gauss_refresh", "pressure_brain", "pressure_duet", "pressure_value", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
         "crossing", "recursive_cross")
 
 _ORDER = (
     "curved_time",
-    "darwin_school", "turing_school", "turing_compression", "chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "gauss", "gauss_calibration", "gauss_refresh",
+    "darwin_school", "turing_school", "turing_compression", "chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "gauss", "gauss_calibration", "gauss_refresh", "pressure_brain", "pressure_duet", "pressure_value",
     "shadow", "molt", "pressure", "critical", "surfaces", "opponent", "tips", "unary",
     "simmer", "somatic_buds", "curious", "whole", "roam", "births", "seam_births",
     "resistance", "drift", "hypercloud", "effort", "critical_stream", "octet_roll",

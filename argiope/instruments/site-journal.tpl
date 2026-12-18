@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-pressure-brain"><h2>18 December 2026. A second look through a wall</h2><p>One pupil paid for another look even after a school full of misleading repeats. We changed when it learned the value of looking. After waiting for the outcome, the new pupil skipped all 80 ambiguous repeats in that school and bought all 80 after reliable practice. <a href="../chatter/#pressure-brain">Try the two pupils</a>. A simulation lead awaiting independent checks.</p></article>
 <article class="day" id="d2026-12-18-gauss-pressure"><h2>18 December 2026. Can a wall remember?</h2><p>Two ticks after a pulse next door, a spring cluster’s response was 11.8% weaker. Sixteen ticks after the pulse it was 1.1% stronger. Returning the walls to their starting positions removed the boost. <a href="../chatter/#gauss-pressure">Try the local experiment</a>. This is a lead from a supplied model.</p></article>
 <article class="day" id="d2026-12-18-early-signal"><h2>18 December 2026. Did the first response change?</h2><p>Quill could still reach food after losing its head start. Compare <a href="../argiope/2026-12-18-1901-ink-critters.html">the first turn</a> with <a href="../argiope/2026-12-18-1946-curved-time.html">a missed crossing</a>. When does the last frame hide a difference?</p></article>
 

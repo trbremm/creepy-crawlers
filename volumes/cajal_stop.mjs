@@ -21,8 +21,9 @@ export function develop(board,saved) {
     throw Error('invalid branching checkpoint');
   const probes=board.probes??4;
   let held=receptors.map(()=>0), last=null;
-  function update(target) {
-    const {pattern,action,loads}=last;
+  let pending=null;
+  function update(target,choice=last) {
+    const {pattern,action,loads}=choice;
     const rate=action<probes ? g.probe_rate : g.verdict_rate;
     const error=target-loads[action];
     pattern.forEach((f,i)=>{state.weights[i][action]+=rate*f*error;});
@@ -47,10 +48,21 @@ export function develop(board,saved) {
       });
       const loads=efferent.pulse(drive,packet,exits).map(x=>x/(mesh.damping*mesh.axial**2));
       let action=allowed.reduce((a,b)=>loads[a]>=loads[b]?a:b);
-      if (teach && last) update(loads[action]-last.price);
+      if (teach && last) {
+        if (g.terminal_credit) {
+          if (pending) throw Error('single probe credit only');
+          pending=last;
+        } else update(loads[action]-last.price);
+      }
       if (teach && draw()<g.exploration) action=allowed[Math.floor(draw()*allowed.length)];
       last={action,pattern,loads};
       return {action,loads,field};
+    },
+    resample(inputs,price,cut={}) {
+      if (!last || last.action>=probes || inputs.length!==receptors.length)
+        throw Error('resample requires a probe');
+      held=afferent.pulse(receptors,inputs,sites,{split:cut.split});
+      last.price=price;
     },
     sense(value,price,cut={}) {
       const input=receptors.map(()=>0);
@@ -63,6 +75,10 @@ export function develop(board,saved) {
     finish(reward,teach) {
       if (!last || last.action<probes) throw Error('no report');
       if (teach) update(reward);
+      if (pending) {
+        update(reward-pending.price,pending);
+        pending=null;
+      }
       state.rounds++;
       held.fill(0); last=null;
     },
