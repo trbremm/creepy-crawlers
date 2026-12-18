@@ -37,6 +37,11 @@ export function recallingBug(B,board,checkpoint,old){
     const commands=bodyBrain.step(eye,a,h,join)
     return {commands,reply,join,steer:bodyBrain.s_prev[0],cord:bodyBrain.sseg[0]}
   }
-  return {step,eyes:(...args)=>bodyBrain.eyes(...args),
+  function preview(stream,cue){
+    memory.reset()
+    stream.forEach(memory.observe)
+    return memory.associate(cue)
+  }
+  return {step,preview,eyes:(...args)=>bodyBrain.eyes(...args),
           save:()=>({brain:tissueState(),memory:memory.save()})}
 }

@@ -57,6 +57,7 @@ export function develop(board,saved) {
       input[last.action]=cut.deaf ? 0 : 1+value;
       const response=afferent.pulse(receptors,input,sites,{split:cut.split});
       if (cut.erase) held.fill(0);
+      else if(board.retention!==undefined) held=held.map(x=>x*board.retention);
       held[last.action]=response[last.action];
       last.price=price;
     },
