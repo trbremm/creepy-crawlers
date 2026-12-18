@@ -3143,6 +3143,12 @@
           "escher/wings.js",
           "escher/time.js",
           "escher/ink.js",
+          "davinci/grounds.mjs",
+          "escher/tide.mjs",
+          "escher/atlas.js",
+          "escher/atlas/scores.json",
+          "pandora/tide_test.mjs",
+          "log/2026-12-18/2336-territories-in-print.md",
           "escher/territory.js",
           "escher/territory.mjs",
           "escher/ink/calibrated/Reed-47.json",
@@ -3210,6 +3216,11 @@
           "Voice"
         ],
         "claims": [
+          [
+            "Moving a vein",
+            "19 spaces before and after",
+            "On Comet the pigment changed inside two neighbouring spaces. Regrowing the print moved 14,610 interior ink pixels against 95 with the old field held still. The studio supplies the growth rule."
+          ],
           [
             "Equal ink",
             "15,008 pixels per Comet wing",
@@ -3303,13 +3314,19 @@
         "escher/wings.js": "a2f0692accdb0ad9a8449f0bc14d277190690039c8a5d59240c1449a45d42e87",
         "escher/time.js": "47af7b93511c60c00cfc0a58b213fcde7d2a25484e75f915094e9baba3a7ff25",
         "escher/ink.js": "501345fc96d01baab36df15ff97e0acf59de0908b2c7ddf157afcc031cfb9047",
+        "davinci/grounds.mjs": "acb4e675fe3f51ddd8ee76ed352fcf6a32257bd2b99ae52c8cf20cf947b9e7bf",
+        "escher/tide.mjs": "732b159d07bc3e1685ca09363bb20cc9fd372ca5155d43c98c6aab394b550751",
+        "escher/atlas.js": "6e4d431ae3278f38ac929a0ca4a4d8306b42e9aaa8b956287146730dc730bce0",
+        "escher/atlas/scores.json": "a29d950e9d9aded2ad1d82b2b52ccbc2977fb5ebe915d1f1836ee4bc77199d53",
+        "pandora/tide_test.mjs": "ae61ff1c6f1aa4954f2ad67ffa9b52289eb781545e334c0931576baf4f2f8f6a",
+        "log/2026-12-18/2336-territories-in-print.md": "5905a4e829c78015ecf6faa0d9136adb527d19b3c65abd145d40429a884677a8",
         "escher/territory.js": "430fbd0217812313b2df257f774fcaeb9976a9d954191f2d903846ee48a0c361",
         "escher/territory.mjs": "c3e856dbd6cff0c560327f5b52569ce1fbf43e5ea9b5c9b2422e06f7bfa2ad15",
         "escher/ink/calibrated/Reed-47.json": "3d61149e2b6b4da3942e12ca09a544a2b6092e9bd3f1b3c67675ebbfa3d8cf3f",
         "escher/ink/calibrated/47.json": "2889ce6a0b27a28389eba6b6ad6daf8abb5114abe4ee12ce8f5358a6226bd874",
         "pandora/wing_territory.py": "2eef265d1d213a4c50d88c8d6885ab86e6f0627025da7eab15607dc0a54440f3",
         "pandora/wing_pressure.py": "8721a763b16478311852a8c1d40a22d3af3c6d4b1a1b0b911982b8b2263863b9",
-        "log/2026-12-18/2321-comet-territory.md": "60b2453e9a2d283a447f01c935a155794555921ca3d251b21cfb531b09f86a4a",
+        "log/2026-12-18/2321-comet-territory.md": "bc558f67f6799574141fd09707a0ad58011c9e629d7417a2ec12fbdd38e81aba",
         "pandora/wing_inquiry.mjs": "50531be9f4d56f71d2f8ac9d474e9ce241cbd81487152a4906d8c4174b52d737",
         "pandora/wing_inquiry.py": "d954cdc685ff5934bede5cc45233cdde8b3145460fb4e1e81ce5da0bab33602a",
         "escher/ink/inquiry/plates.json": "bb92e6fb376abb71f5e902d11808dad26976a18eaa9ca4aa116a5d8862934c21",
@@ -25185,8 +25202,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "da7334de47ac4de0c6bb3f2a587cd9f46fce13dbc6187c7deaa00735c864a2ed",
-      "output_sha256": "146b2928b19f51d21f61a44dcc20166e11cd3d680fe4bc7639bcde526c3378a0"
+      "instrument_sha256": "0f04c1956f540aca73d099afa9b15791b757e1502377e359453c9a328a36faa5",
+      "output_sha256": "77334f0a77d4666921445f8603fab7625bbc2b8842f16195768f8d207250c049"
     },
     {
       "id": "site-choosing",
@@ -26982,7 +26999,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "c92b026c242c8da69065ec30a504335a175c9d538a1a76050c4cea44c5ce5355"
+      "output_sha256": "71df8e69748941ffd87f672dda4d2abf38e57d008912106acbf74af40fea7485"
     },
     {
       "id": "site-material-local-arms",

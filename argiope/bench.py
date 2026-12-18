@@ -104,7 +104,10 @@ def payload(root, g):
                     scores={key:v["frames"] for key,v in metrics.items()},
                     rests={key:sum(bool(q.get("rest")) for q in v["log"]) for key,v in trials.items()})
             territory=root/"escher/ink/calibrated"
-            trial=load(territory/"Reed-47.json")["area"]
+            reed=load(territory/"Reed-47.json")
+            data["reedPrints"]={k:dict(w=reed[k]["w"],h=reed[k]["h"],ink=reed[k]["snap"][-1]["ink"])
+                                for k in ("area","motor","sameTime")}
+            trial=reed["area"]
             data["patch"]=dict(board=artist_pair.grow(artist_pair.write(47,routing=True)),
                                brain=load(territory/"47.json")["brains"]["area"],
                                w=trial["w"],h=trial["h"],frames=[])
@@ -165,6 +168,7 @@ def draw(root, g, style):
             source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/duet.js")+"\n"+module("escher/butterfly.js")+"\n})();\n"
             source += "(()=>{\n"+module("pandora/escher_time.mjs")+"\n"+module("escher/time.js")+"\n})();\n"
             source += module("escher/ink.js")+"\n"
+            source += "(()=>{\n"+module("davinci/grounds.mjs")+"\n"+module("escher/tide.mjs")+"\n"+module("escher/atlas.js")+"\n})();\n"
             source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/territory.mjs")+"\n"+module("escher/territory.js")+"\n})();\n"
         inline = "<script>(()=>{\n"+source+"\n})();</script>"
     return page(g["title"], f"""<main class="cc-wide">
