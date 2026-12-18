@@ -90,6 +90,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="lede">@@AG:fields:p-2@@</p>
 <p class="small mute"><span class="k win">✓</span> worked &nbsp; <span class="k fail">✗</span> failed, and the failure taught something &nbsp; <span class="k mix">~</span> partly. For the same story told as chapters, read the <a href="../notes/">field notes</a>. The <a href="../method/">method page</a> sums it up.</p>
 
+<article class="day" id="d2026-12-18-seam-school"><h2>18 December 2026. A bridge that grows back</h2><p>When the teacher contradicted itself about which eye was touched, three pupils released every connection to that answer. Reliable practice brought them back. <a href="../argiope/seam-school.html">See where a third edit broke recall</a>.</p></article>
+
 <article class="day" id="d2026-12-18-return-seams"><h2>18 December 2026. Which eye did you touch?</h2><p>An edit can leave a picture unchanged. Even a perfect sequence of pictures then loses a piece of the story. <a href="../argiope/return-seams.html">Check which memories survived six edits</a>.</p></article>
 
 <article class="day" id="d2026-12-18-argiope-home">

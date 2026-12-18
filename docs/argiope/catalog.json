@@ -1180,8 +1180,8 @@
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
         "pandora/growth.py": "b2403a2d2e0871581347dc0e0bf3b27b6e65cd5b2b6c23471a5b15ad519ad600",
-        "pandora/test_growth.py": "bf8639e2c8019dca76d4feacc7c3f16b74b704f630a3bc808ce399fe3b1c5c9f",
-        "pandora/growth_cases.json": "0cb386d437d95b2aee6649a0bf4145fa1f087ebc252b99df6ad2ad2930b11c9c",
+        "pandora/test_growth.py": "0f3ab59c87991a14ac9f3c8b350f4a251177d86ded863f1172f6d65762039914",
+        "pandora/growth_cases.json": "0618b7b35c267af536d60c86886cfe3000e4cbd3c541c3eb49cf7e218ad83a80",
         "pandora/GROWTH.md": "57d792c370dcfaca2d129342ede5267895b0ac885c71370d546bf9892432db8f"
       },
       "insight": {
@@ -1792,6 +1792,89 @@
           "Ouroboros",
           "Recursive hive",
           "Memory"
+        ],
+        "reader": "unmapped"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seam-school",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Which links are worth keeping?",
+        "question": "Can a growing brain remember what was true and which eye someone touched?",
+        "mechanism": "A wave travels through a four-dimensional spring mesh. Each connection to the answering tissue costs something. After practice the pupil recruits or releases links according to their effect on prediction error.",
+        "prediction": "When a teacher gives contradictory answers about the eye, the pupil should release connections that used to predict it. Reliable answers should bring them back.",
+        "control": "Repeat the same examples with consistent feedback. Try an equally large rewired pupil, interrupt the links or compare a return request with silent waiting.",
+        "procedure": "Run python -B -m unittest pandora.test_seam_school and try python -B -m pandora seam --stream 0 4 7. Compare with 0 3 6.",
+        "limits": "Two binary eyes. Feedback and the growth rule are supplied. Only the links to the answer tissue grow. Unfamiliar delays and deeper sequences often fail.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
+        ],
+        "related": [
+          "return-seams"
+        ],
+        "sources": [
+          "log/2026-12-18/1220-seam-school.md",
+          "mendel/return_seams.py",
+          "volumes/return_seams.mjs",
+          "pandora/seam_school.py",
+          "pandora/seam_joint.py",
+          "ouroboros/seam-school/README.md",
+          "ouroboros/seam-school/timing.json",
+          "ouroboros/seam-school/joint/trial-11.json",
+          "ouroboros/seam-school/joint/trial-29.json",
+          "ouroboros/seam-school/joint/trial-47.json"
+        ],
+        "source_revision": "63eb155d03a8f81e734122d191fa151fb67de75f",
+        "claims": [
+          [
+            "Links to the edit answer",
+            "All released",
+            "Conflicting feedback at fixed price in three runs"
+          ],
+          [
+            "Two edits remembered after recovery",
+            "96 of 96",
+            "Three pupils and two practiced waits with a physical request signal"
+          ],
+          [
+            "Three edits remembered",
+            "5 of 768",
+            "Same pupils on a longer sequence"
+          ]
+        ],
+        "observe": "Changing the cost changes how many connections survive. A correct answer at a familiar time can also hide a timing shortcut.",
+        "try": "Reverse the order of the two edits. Compare the first answers. Try adding --wait 1 to the original pupil."
+      },
+      "play": "argiope/seam-school.html",
+      "lab": "argiope/seam-school.html",
+      "sha256": {
+        "log/2026-12-18/1220-seam-school.md": "f2fe85513273e1fd035912713ebcbc809fcbb847eac7a91bed39819bd1014c3d",
+        "mendel/return_seams.py": "48f44f5f73404b097eaba6c14dd0718579c365aded5eb8661bd072eac7ab6532",
+        "volumes/return_seams.mjs": "3743f9cf561d41c481dd986ec6be1baea2a4dc9cf1bec276116ffa1840477fbb",
+        "pandora/seam_school.py": "c6050b94fae05c7cf817fef38c4f66e8ee55c398c4976633095e8f5835f800d8",
+        "pandora/seam_joint.py": "4d80e5a25ac8939e68f2c9e5e729a65742191ed10ca10d6834e846b945090951",
+        "ouroboros/seam-school/README.md": "b9e72ec404e1da102523d97db134f67cd2ac8e374d86d661e651ba7bf5ffdee0",
+        "ouroboros/seam-school/timing.json": "4de8652bd5d68dada45d4f61049fa70a03ada421e33a93ed74f8ff2f2652270e",
+        "ouroboros/seam-school/joint/trial-11.json": "214b9eb8200d410fa8a545368f92417d081e4926c92587cd5cbf2c51d045392c",
+        "ouroboros/seam-school/joint/trial-29.json": "aaf6902a617199b2a3b938327ab1a85e52b9c940e6ee237e7a9cc1955b268fdd",
+        "ouroboros/seam-school/joint/trial-47.json": "7de4d7ee618e15a8424e681c8158ecb158ed0704ee384e04de1c49b387729eda"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora"
         ],
         "reader": "unmapped"
       }
@@ -3756,7 +3839,7 @@
           "level": "parts",
           "rank": "card",
           "title": "Can a creature learn to notice?",
-          "blurb": "Grow a tiny observer. Follow two trails and explore what survives when a picture changes back.",
+          "blurb": "Grow a tiny observer. Test what survives an edit and see which links a pupil grows back.",
           "card": "style/cards/ouroboros.svg"
         }
       ],
@@ -3773,9 +3856,9 @@
         "ouroboros/view.js": "48ac1d78345762a073ccfae8c244334ff5375e74a9543195873439cd4e90c855",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "ac7cbdc7f35e16fd99ba196858aafb3725fc8bf0cbdad51f9b41ce049d6b56fb",
-      "instrument_sha256": "b1cb45568b7e47134beb4c6630b76b70eb7208618788e2cee11696614b880f77",
-      "output_sha256": "08136699abe6fb0cff1f66b0cce2071b9e1f97966ca0d01110a38c820471d5ec"
+      "genome_sha256": "7a1bbfeee7b86d1c5f4970f3852a0232a32840b7725a65c961195068a8e8299d",
+      "instrument_sha256": "c8cba14d3e18db9a1ddbe58a4943b540a69a0bbaaf17cf186a05fc384c16b2a1",
+      "output_sha256": "ea5982ad744bcc776e535b2dbd4d02c3325f4359feefa02c98eb852c855b1835"
     },
     {
       "id": "site-ouroboros-metabolism",
@@ -5881,8 +5964,8 @@
         "style/site.js": "b1b4f014b158e0e1e05b6331770a06d945d2e390ded61de163e4b476881869e1"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "1b7a8c547fb93cf5cbc6ec27eb9a815e3fa6c405084028243cf2b6c5bcca50c4",
-      "output_sha256": "191d90da4b08252e67f79be8157d91805c7db80106fb74bd838ce25605012439"
+      "instrument_sha256": "0e62e0dc60c6d5a993da7f29b47f1c6492a9f28a8c8d355b5aa86c6c2cbe2018",
+      "output_sha256": "fe2f4d736e647da0587b44e4cf923af0cb6ea3af9e34a4dfec9bbb0f652fc071"
     },
     {
       "id": "site-choosing",
@@ -7585,7 +7668,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "d0eeeb4230421362426ceaef1b0819620d1cfd27961cfaec9ea40c9dbb872443"
+      "output_sha256": "9522cea81c21edfbcdc24188be93289f03448ca35577fe90203455d9ef514a22"
     },
     {
       "id": "site-material-local-arms",
