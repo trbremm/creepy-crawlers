@@ -98,7 +98,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L209** 4/4 near phrases failed. **Do:** test swaps, keep source, pass normalized spans and meaning. [Probe each property][prop209] [Swap][swap209] [Pandora][lp209] [Monkeys][lm209] [Sketch][sk209] [Keep source][keep209] [Probe](log/2026-12-18/0856-escher-main-probe.md) · fires on: `pandora/lexicon.py` `pandora/vocabulary.py` `docs/escher/consult.js` `pandora/learn.py` `pandora/catalog.py` `monkeys/*.py` `escher/*checks.py`
 
 - **L218** A plastic seam latches one contrast (own familiarity minus its neighbours'): 10 min of silence flipped 0 of 24 dents back, a push straight back 0-4 seams, a crossing push some every time (24/24). **Do:** erase or probe a dent by pushing across it; check a resistance genome's resting load against 0.0474. ([Dents](log/2026-12-16/2128-dent-memory-in-plastic-seams-what-the-math.md)) · fires on: `volumes/seams.mjs` `volumes/resistance.mjs` `frankenbolt-dents/*`
-- **L208** A toddler bypassed its brain. **Do:** swap hive choice, cut communication and disconnect the field. Check forces, pose and walking separately. [Restore sensors][eye208]. [Count memory][fine208] and [paid looks][seam208]. [Swap contacts][words208]. [Score links][bind208]. [Omit][nest208]. [Shift][bird208]. [Align][track208]. ([toddler](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)) · fires on: `pandora/*` `biped/toddler_*`
+- **L208** A toddler bypassed its brain. **Do:** swap hive choice, cut communication and disconnect the field. Check forces, pose and walking separately. [Restore sensors][eye208]. [Memory][fine208], [looks][seam208], [contacts][words208], [links][bind208]. [Cross pairs][topo208]. [Omit][nest208]. [Shift][bird208]. [Align][track208]. ([toddler](log/2026-12-14/1400-pandora-rejects-the-toddler-shortcuts.md)) · fires on: `pandora/*` `biped/toddler_*`
 
 - **L80** Perfect knowledge separates body from mind: given its true sideways drift during the hold, the kneeling toddler's third lift passed 19/20 fresh starts (clocks 6/20); upright toddler 144/144 with true COM, 0/144 without velocity. **Do:** try a new body skill with an oracle first: pass = school a sense. ([oracle](log/2026-12-13/1217-biped-mechanics-or-cognition-perfect-knowledge.md)) · fires on: `biped/*` `~oracle`
 - **L33** 7 [parses](log/2026-12-17/1140-chomsky-circuits.md), one held shift. [Escher][es] hid 1/20 effects. [Order][eswords] [sign][eseye] [pen][espen] [parts][espix] [tone][esflip] [hatch][esh] [gaps][esgap] [order][esrig] [locks][eslock] [IDs][esid] [nib][esn] [null][esnull]. **Do:** count choices once, log failures, 3 seeds/arm, hold out tests. ([log][eslab], [n = 2][n2es]) · fires on: `*school*.py` `debt/pool/*` `pandora/chomsky*` `escher/*`
@@ -246,6 +246,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [sk209]: log/2026-12-17/2347-escher-hive-translation.md
 [keep209]: log/2026-12-18/0812-escher-consolidation-rehearsal.md
 [prop209]: log/2026-12-18/0902-escher-blind-families.md
+[topo208]: log/2026-12-18/1202-topology-dreamscape.md
 [track208]: log/2026-12-18/1145-escher-tracks-moving-bird-attributes.md
 [bird208]: log/2026-12-18/1125-escher-clauses-meet-the-shared-picture-field.md
 [nest208]: log/2026-12-18/1114-escher-returns-from-nested-relative-clauses.md

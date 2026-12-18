@@ -17,6 +17,8 @@ def parser(commands=None):
     p = argparse.ArgumentParser(prog="python -m pandora", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action")
+    from .topology import arguments as topology_arguments
+    topology_arguments(sub.add_parser("topology", help="Run an offline topology Dreamscape"))
     words = sub.add_parser("words", help="review shared vocabulary or receive an agent turn")
     words.add_argument("--source", help="agent name for a read or proposal")
     words.add_argument("line", nargs="*")
@@ -250,6 +252,10 @@ def main():
     if opts.action == "cajal-bench":
         from .cajal_school import bench
         print(json.dumps(bench(opts.seed, opts.sockets, opts.cut, opts.newborn), indent=2))
+        return
+    if opts.action == "topology":
+        from .topology import run
+        print(json.dumps(run(opts), indent=2))
         return
     if opts.action == "cajal":
         from cajal import probe
