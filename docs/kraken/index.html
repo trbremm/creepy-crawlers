@@ -32,7 +32,13 @@
 <label>Rebirth with <select id="substance" class="cc-btn"><option value="full">Elasticity and plasticity</option><option value="elastic">Elasticity only</option><option value="rigid">Both off</option></select></label>
 <p>Temporary bend above, retained change below. Each row is one arm lobe. Each column is one of its 32 cells. Rust means positive and blue means negative.</p>
 <canvas id="bends" width="640" height="360" style="width:100%" aria-label="Current elastic and plastic changes by cell"></canvas>
+<p id="limit"></p>
 <p id="retained"></p>
+<div id="rhythmPanel" hidden>
+<label><input id="noCredit" type="checkbox"> Restart with exploration only</label>
+<p id="size"></p>
+<p>Each cell can adjust how it responds to its own last three signals. Compare the number at the limit after 30 seconds. <a href="../journal/index.html#kraken-rhythm">What did Cajal see?</a></p>
+</div>
 <p>Watch the lower map with <a href="../journal/index.html#kraken-material">Cajal</a>. Try a new birth with elasticity alone.</p>
 </div>
 <div id="reach" hidden>
@@ -59,7 +65,7 @@
 <label>Base curiosity <input id="curiosity" type="range" min="0" max="100" value="55"></label>
 </div>
 <div class="cc-row"><label for="brain">Brain at rebirth</label>
-<select id="brain" class="cc-btn"><option value="material">Elastic and plastic brain</option><option value="active">Evolved reach</option><option value="curious">Curiosity gland</option><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
+<select id="brain" class="cc-btn"><option value="rhythm">Learn from strain</option><option value="material">Elastic and plastic brain</option><option value="active">Evolved reach</option><option value="curious">Curiosity gland</option><option value="satisfaction">Reward with satisfaction</option><option value="reward">Swim reward</option><option value="original">Original</option><option value="forecast">Learn a forecast</option><option value="glands">Forecast with glands</option></select></div>
 <div id="interest" hidden>
 <p><b>What is getting easier to predict?</b> Each arm compares its forecast with repeating the last sensation. When that advantage grows, the lobe becomes more sensitive to surprise.</p>
 <canvas id="curves" width="600" height="196" style="width:100%;height:auto" aria-label="Curiosity levels in the eight arm lobes"></canvas>

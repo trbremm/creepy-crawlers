@@ -15,9 +15,10 @@ async function play(){
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
   const [genes,glands,reward,satisfaction,curiosity]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json'),json('curiosity.json')]);
   const mantle=await json('active.json'), material=await json('material.json');
+  const rhythm=await json('rhythm.json');
   const selector=el('brain');
   const requested=new URLSearchParams(location.search).get('brain');
-  selector.value=['original','forecast','glands','reward','satisfaction','curious','active','material'].includes(requested)?requested:'active';
+  selector.value=['original','forecast','glands','reward','satisfaction','curious','active','material','rhythm'].includes(requested)?requested:'active';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const drive=el('drive');
   const requestedDrive=new URLSearchParams(location.search).get('drive');
@@ -35,6 +36,7 @@ async function play(){
   function rebirth(){
     sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
       reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction},
+      rhythm:{...genes,glands,reward,satisfaction,curiosity,mantle,material,rhythm},
       material:{...genes,glands,reward,satisfaction,curiosity,mantle,material},
       active:{...genes,glands,reward,satisfaction,curiosity,mantle},
       curious:{...genes,glands,reward,satisfaction,curiosity}})[selector.value];
@@ -51,7 +53,9 @@ async function play(){
     const active=selector.value==='active';
     el('reach').hidden=!active;
     el('blind').checked=false;
-    const soft=selector.value==='material';
+    const learner=selector.value==='rhythm';
+    const soft=selector.value==='material'||learner;
+    el('rhythmPanel').hidden=!learner;
     el('materialPanel').hidden=!soft;
     drive.disabled=active||soft;
     if(soft)drive.value='arms';
@@ -59,6 +63,7 @@ async function play(){
     sea.drive=drive.value;
     sea.foodCount=active?1:8;
     sea.reset();
+    if(learner)sea.brain.cut.noCredit=el('noCredit').checked;
     if(soft){
       sea.brain.cut.elasticOnly=el('substance').value==='elastic';
       sea.brain.cut.rigid=el('substance').value==='rigid';
@@ -110,7 +115,7 @@ async function play(){
   };
   el('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Run':'Pause';};
   el('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-  el('substance').onchange=el('reset').onclick=selector.onchange=drive.onchange=rebirth;
+  el('noCredit').onchange=el('substance').onchange=el('reset').onclick=selector.onchange=drive.onchange=rebirth;
   rebirth();
   for(const key of ['hunger','energy','curiosity']) el(key).oninput=e=>{
     const v=e.target.value/100;
@@ -232,9 +237,10 @@ async function play(){
     if(sea.plasticity?.material){
       const ctx=el('bends').getContext('2d');
       ctx.clearRect(0,0,640,360);
-      let written=0;
+      let written=0,saturated=0;
       sea.brain.lobes.forEach((l,i)=>l.material.forEach(({bend,rest},j)=>{
         if(Math.abs(rest)>.001)written++;
+        if(Math.abs(rest)>=.34999)saturated++;
         for(const [row,x] of [[0,bend-rest],[1,rest]]){
           ctx.fillStyle=x<0?'#266679':'#9a441e';
           ctx.globalAlpha=Math.min(1,.08+Math.abs(x)*2.6);
@@ -242,6 +248,13 @@ async function play(){
         }
       }));
       ctx.globalAlpha=1;
+      if(sea.plasticity.rhythm){
+        let size=0;
+        for(const l of sea.brain.lobes)for(const c of l.rhythm)
+          for(const w of c.weights)size+=Math.abs(w);
+        el('size').textContent='Mean change per delayed contact '+(size/768).toFixed(3);
+      }
+      el('limit').textContent=saturated+' of 256 cells at the plastic limit';
       el('retained').textContent=written+' of 256 cells shifted their resting level by more than 0.001';
     }
     el('travel').textContent=(distance*100).toFixed(1)+' cm from birth / whole body';

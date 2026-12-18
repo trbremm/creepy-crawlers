@@ -1,3 +1,4 @@
+import {grow as growRhythm,echo,credit} from './rhythm.js';
 import {tissue as materialTissue,deform,transmit} from './material.js';
 import {growMantle,mantle} from './mantle.js';
 import {progress,sensitivity} from './curiosity.js';
@@ -35,6 +36,7 @@ export class Cortex {
     if(plasticity)for(const l of this.lobes){
       if(this.reward)l.contacts=contacts(nodes);
       if(plasticity.curiosity)l.interest={fast:0,slow:0,level:0};
+      if(plasticity.rhythm)l.rhythm=Array.from({length:32},(_,j)=>growRhythm(plasticity.rhythm.seed,32*this.lobes.indexOf(l)+j));
       if(plasticity.material)l.material=materialTissue();
       if(plasticity.mantle)l.mantle=growMantle();
       l.learn=tissue(plasticity.depth);
@@ -67,7 +69,9 @@ export class Cortex {
           sum+=weight*history[e.delay-1][e.from]*transmit(this.lobes[i],e.from,this.plasticity?.material,this.cut);
         }
         const lateral = .09*(neighbour(-1)[id]+neighbour(1)[id]);
-        return Math.tanh(hold*history[0][id]+gain*sum+lateral+
+        const rhythm=this.plasticity?.rhythm;
+        const extra=rhythm?echo(this.lobes[i].rhythm[id],history,id,rhythm,this.cut):0;
+        return Math.tanh(hold*history[0][id]+gain*sum+lateral+extra+
           sense*(.45*raw[id]+attention[i]*(prediction?error-prediction[i][id]:error)));
       });
     });
@@ -81,7 +85,11 @@ export class Cortex {
       const g=this.plasticity.material;
       const out=mantle(this.lobes,s,this.plasticity.mantle,this.cut,g);
       if(g&&!this.cut.rigid&&!this.cut.holdMaterial)this.lobes.forEach(l=>{
-        l.material.forEach((m,j)=>deform(m,l.history[0][j],!this.cut.elasticOnly));
+        l.material.forEach((m,j)=>{
+          const x=l.history[0][j];
+          deform(m,x,!this.cut.elasticOnly);
+          if(l.rhythm)credit(l.rhythm[j],x,m,this.plasticity.rhythm,this.cut);
+        });
       });
       return out;
     }
