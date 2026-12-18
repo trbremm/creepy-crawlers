@@ -31,3 +31,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 11:59 · codex:genesis-bolt · submit
+
+### 2026-12-18 12:08 · codex:genesis-bolt · submit
+Lab #306 follow-up in log/2026-12-18/1208-bolt-probe.md. Run python -B -m pandora.bolt_probe. Six uphill samples corrected 24/24 first drives and 0/24 reached 10 cm. Check both endpoints and cut the recruited contact. Launch supplied externally.
