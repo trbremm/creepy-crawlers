@@ -22,6 +22,10 @@ def address(value):
 def store():
     with needs.database() as db:
         db.executescript("""
+            CREATE TABLE IF NOT EXISTS research (
+                key TEXT PRIMARY KEY, card TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS transfers (
+                key TEXT, outcome TEXT, cues TEXT, PRIMARY KEY(key,outcome,cues));
             CREATE TABLE IF NOT EXISTS practice (
                 channel TEXT, subject TEXT, outcome TEXT, n INTEGER NOT NULL,
                 PRIMARY KEY(channel,subject,outcome));
@@ -136,6 +140,8 @@ def teach(entries, phrase, operation):
 def report():
     with store() as db:
         return dict(
+            indexed_revisions=db.execute("SELECT count(*) FROM research").fetchone()[0],
+            transfers=dict(db.execute("SELECT outcome,count(*) FROM transfers GROUP BY outcome")),
             totals=[dict(row) for row in db.execute("""
                 SELECT channel,outcome,sum(n) AS n FROM practice WHERE channel!='selection'
                 GROUP BY channel,outcome ORDER BY channel,outcome""")],
@@ -168,6 +174,26 @@ def brief(question):
         if overlap:
             ranked.append(dict(case, matched=overlap))
     return sorted(ranked, key=lambda row: -len(row["matched"]))[:3]
+
+
+def work_brief(question):
+    """Expose recurring gaps without storing the task text or claiming a success."""
+    from . import exchange
+    local, research = brief(question), exchange.recall(question)
+    result = dict(local_cases=local, research=research)
+    if enabled() and question.strip():
+        key = address(normalize(question))
+        with store() as db:
+            outcome = "candidate" if local or research else "no_match"
+            count(db, "brief", key, outcome)
+            misses = db.execute("SELECT n FROM practice WHERE channel='brief' AND "
+                                "subject=? AND outcome='no_match'", (key,)).fetchone()
+        result["search"] = dict(outcome=outcome, misses=misses[0] if misses else 0)
+        if misses and misses[0] >= 2:
+            result["search"]["next_check"] = (
+                "Replay the original task before crediting this candidate." if local or research else
+                "Repeated gap. Identify the missing operation and test a local replacement.")
+    return result
 
 
 def check():
@@ -204,7 +230,13 @@ def validate(cases, suite):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="python -m pandora growth", description=__doc__)
     sub = p.add_subparsers(dest="action")
+    from . import exchange
     sub.add_parser("report")
+    sub.add_parser("index", help="Share this public shipping catalog with local worktrees")
+    r = sub.add_parser("review", help="Report a tested transfer to another task")
+    r.add_argument("key")
+    r.add_argument("outcome", choices=exchange.OUTCOMES)
+    r.add_argument("task", help="Sanitized description of the new task")
     sub.add_parser("brief").add_argument("question")
     sub.add_parser("check", help="Replay documented local improvements and controls")
     t = sub.add_parser("teach")
@@ -220,7 +252,15 @@ def main(argv=None):
     if not enabled():
         p.error("Practice disabled by PANDORA_GROWTH=0")
     if args.action == "brief":
-        print(json.dumps(dict(local_cases=brief(args.question), practice=report()), indent=2))
+        result = work_brief(args.question)
+        print(json.dumps(dict(result, practice=report()), indent=2))
+    elif args.action == "index":
+        print(exchange.sync(), "public experiment revisions scanned")
+    elif args.action == "review":
+        try:
+            exchange.review(args.key, args.outcome, args.task)
+        except ValueError as exc:
+            p.error(str(exc))
     elif args.action == "teach":
         print(teach(catalog(), args.phrase, args.operation))
     elif args.action == "forget":

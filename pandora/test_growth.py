@@ -147,3 +147,99 @@ class Practice(unittest.TestCase):
         for bad in ({"control":cases[0]["test"]}, {"test":"test_invented"}, {"tried":""}):
             with self.assertRaises(ValueError):
                 g.validate([cases[0] | bad], Practice)
+
+    def fixture(self):
+        from . import exchange
+        root = self.path.parent
+        path = root / "docs/argiope/catalog.json"
+        path.parent.mkdir(parents=True)
+        source = "log/2026-12-18/0100-synthetic.md"
+        (root/source).parent.mkdir(parents=True)
+        (root/source).write_bytes(b"synthetic")
+        card = dict.fromkeys(exchange.FIELDS, "synthetic")
+        card.update(phase="ship", id="violet-widgets", sources=[source], control="cut one wire")
+        record = dict(genome=card, sha256={source: exchange.hashlib.sha256(b"synthetic").hexdigest()})
+        path.write_text(json.dumps(dict(experiments=[record])))
+        self.enterContext(patch.object(exchange, "ROOT", root))
+        return path, root/source
+
+    def test_repeat_gap(self):
+        from . import exchange
+        task = "zirconium sandstone"
+        with patch.dict(os.environ, PANDORA_GROWTH="0"):
+            self.assertNotIn("search", g.work_brief(task))
+            self.assertFalse(self.path.exists())
+        self.assertEqual(g.work_brief(task)["search"]["misses"], 1)
+        gap = json.loads(self.cli("growth", "brief", task.upper()+"?"))["search"]
+        self.assertIn("Repeated gap", gap["next_check"])
+        self.assertEqual(g.work_brief(task+" extra")["search"]["misses"], 1)
+        self.fixture()
+        key = exchange.recall("violet widgets")[0]["key"]
+        exchange.review(key, "local", task)
+        found = g.work_brief(task)["search"]
+        self.assertEqual(found["outcome"], "candidate")
+        self.assertEqual(found["misses"], 2)
+        self.assertIn("Replay", found["next_check"])
+        self.assertNotIn(b"zirconium", self.path.read_bytes())
+
+    def test_share(self):
+        from . import exchange
+        path, source = self.fixture()
+        exchange.after_build(0)
+        exchange.after_build(0)
+        self.assertEqual(g.report()["indexed_revisions"], 1)
+        key = exchange.recall("violet widgets")[0]["key"]
+        source.write_bytes(b"changed")
+        self.assertEqual(exchange.recall("violet widgets")[0]["first_source"], "changed")
+        path.unlink()
+        self.assertFalse(exchange.recall("violet widgets")[0]["in_checkout"])
+        task = "zirconium sandstone"
+        self.assertFalse(exchange.recall(task))
+        self.cli("growth", "review", key, "assisted", task)
+        hit = json.loads(self.cli("growth", "brief", task+" sorting"))["research"][0]
+        self.assertEqual(hit["key"], key)
+        self.assertEqual(hit["control"], "cut one wire")
+        self.assertEqual(hit["outcomes"], ["assisted"])
+        self.assertIn("Historical", hit["next_check"])
+        self.assertNotIn(b"zirconium", self.path.read_bytes())
+
+    def test_transfer_control(self):
+        from . import exchange
+        path, _ = self.fixture()
+        exchange.after_build(1)
+        self.assertFalse(self.path.exists())
+        key = exchange.recall("violet widgets")[0]["key"]
+        task = "zirconium sandstone"
+        with patch.dict(os.environ, PANDORA_GROWTH="0"):
+            self.assertFalse(exchange.recall("violet widgets"))
+            self.assertEqual(exchange.sync(), 0)
+            with self.assertRaises(ValueError):
+                exchange.review(key, "local", task)
+        for label in ("local", "local", "failed"):
+            exchange.review(key, label, task)
+        self.assertEqual(g.report()["transfers"], {"local":1, "failed":1})
+        self.assertFalse(exchange.recall("zirconium"))
+        self.assertIn("Challenge", exchange.recall(task)[0]["next_check"])
+        data = json.loads(path.read_text())
+        data["experiments"][0]["genome"]["control"] = "cut the other wire"
+        path.write_text(json.dumps(data))
+        hits = exchange.recall("violet widgets")
+        self.assertEqual(len(hits), 2)
+        self.assertNotEqual(hits[0]["key"], key)
+        self.assertFalse(exchange.recall(task)[0]["in_checkout"])
+        with self.assertRaises(ValueError):
+            exchange.review("absent", "local", task)
+
+    def test_consult(self):
+        from . import hive
+        with patch.object(hive, "_consult", side_effect=["private answer", TimeoutError, "paused"]):
+            self.assertEqual(hive.consult("secret role", "private prompt"), "private answer")
+            with self.assertRaises(TimeoutError):
+                hive.consult("secret role", "private prompt")
+            with patch.dict(os.environ, PANDORA_GROWTH="0"):
+                self.assertEqual(hive.consult("secret role", "private prompt"), "paused")
+        self.assertNotIn(b"private", self.path.read_bytes())
+        self.assertEqual([r["outcome"] for r in g.report()["totals"]], ["answered", "timeout"])
+        with patch.dict(os.environ, PANDORA_NEEDS_DB=str(self.path.parent)), patch("builtins.print"):
+            with patch.object(hive, "_consult", return_value="unchanged"):
+                self.assertEqual(hive.consult("secret role", "private prompt"), "unchanged")

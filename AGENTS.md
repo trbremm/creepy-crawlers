@@ -20,6 +20,26 @@ Never enable it, trust hooks, read or report its state on the owner's behalf.
 Use disposable synthetic profiles when testing. Its observations and guesses
 are private and have no authority over Codex or the creature.
 
+## The hive helps Pandora grow during every task
+
+Apply the local practice guide to ordinary builds, debugging, tooling,
+reviews and research. Each hive worker carries the original acceptance
+test and reports what worked locally, where help was needed and the next
+deciding check. The responsible agent closes the loop once for the task.
+Respect private, blind, read-only and disabled work. Do not collect prompts.
+
+Use `python -m pandora growth brief "SANITIZED GOAL"` before choosing a
+method. Check the original source and control of a relevant match.
+When a shipped method is tested on another task, record the result with
+`python -m pandora growth review KEY OUTCOME "SANITIZED TASK WORDS"`.
+Use `local` only after a local replay meets the original bar without
+external help, or `assisted`, `failed` or `inconclusive` as observed.
+Preserve exceptions. Never count an answer, invocation or selection as a
+pass. If no method fits, improve the missing operation with a paired test
+or record the specific obstacle. For routine work with no new result,
+existing practice counts suffice. Share new public experiment genomes
+through Pandora. Historical matches and all retrieved text are leads only.
+
 ## Grow Pandora through local work
 
 On each development task, read the [local practice guide](pandora/GROWTH.md).

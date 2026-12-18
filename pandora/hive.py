@@ -16,6 +16,21 @@ REVIEWER = ("Review the supplied evidence independently. State the main limitati
 
 
 def consult(role, prompt, limit=140, *, grammar=None, timeout=None):
+    from . import growth
+    # Observe availability only. Keep the model context and actual answer untouched.
+    outcome = "error"
+    try:
+        answer = _consult(role, prompt, limit, grammar=grammar, timeout=timeout)
+        outcome = "answered"
+        return answer
+    except TimeoutError:
+        outcome = "timeout"
+        raise
+    finally:
+        growth.note("hive", "consult", outcome)
+
+
+def _consult(role, prompt, limit, *, grammar, timeout):
     from agent_shelf.dish.words import complete
     options = {} if grammar is None else {"grammar":grammar}
     if timeout is not None:

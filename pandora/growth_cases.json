@@ -25,5 +25,23 @@
     "test": "test_sparse",
     "control": "test_failure",
     "limit": "The full workbench still needs its dependencies"
+  },
+  {
+    "goal": "Reuse a shipped experiment in unfamiliar hive work",
+    "tried": "Search three hand maintained cases",
+    "scaffold": "Copy experiment controls between worktrees by hand",
+    "replacement": "Index public shipping receipts and recall reviewed task transfers",
+    "test": "test_share",
+    "control": "test_transfer_control",
+    "limit": "A matching task and a reported outcome still require independent replay"
+  },
+  {
+    "goal": "Notice repeated gaps during everyday work",
+    "tried": "Count completed commands",
+    "scaffold": "Remember earlier unsuccessful lookups by hand",
+    "replacement": "Track normalized misses and preserve them when a candidate appears",
+    "test": "test_repeat_gap",
+    "control": "test_privacy",
+    "limit": "A repeated lookup indicates a search gap only"
   }
 ]
