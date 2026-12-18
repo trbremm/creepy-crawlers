@@ -30,6 +30,17 @@ if (!(Test-Path -LiteralPath $folder)) {
         'kraken/grown/clock16/descriptor.json','autobrain/bodies/kraken.body.json',
         'walk/web/*.js','walk/web/*parts.json','water/web/*.js','water/web/*parts.json'
     )
+    # Pin the tested implementations, controls and evidence. No live branch code.
+    $shelf = git show "${revision}:insight/grown.json" | Out-String | ConvertFrom-Json
+    $parts += @('insight/*.py','insight/*.cjs','insight/grown.json','insight/shelf.json',
+        'experiments/*.json','pandora/*.cjs','volumes/*.cjs','autobrain/dna/*.py',
+        'erasure/*.py','playground/highlife/*.py','argiope/*.py','argiope/site.json')
+    $parts += $shelf.files.PSObject.Properties.Name
+    foreach ($id in $shelf.studies.PSObject.Properties.Name) {
+        $study = git show "${revision}:experiments/$id.json" | Out-String | ConvertFrom-Json
+        $parts += $study.sources
+    }
+    $parts = @($parts | Sort-Object -Unique)
     git archive --format=zip --output=$archive $revision -- @parts
     if ($LASTEXITCODE -ne 0) { throw 'Cannot export committed runtime' }
     Add-Type -AssemblyName System.IO.Compression.FileSystem

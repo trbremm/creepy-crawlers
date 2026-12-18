@@ -1,11 +1,16 @@
 {
-  "digest": "bf99675c3684467a60d438119d105be2080d38f429768ffe3e4e22de32190bde",
+  "digest": "127a9d91bf93f664cd7c88522bfc9f06697c34ff665ea349d9c5a132a0bf6163",
   "files": {
     "autobrain/dna/parity.py": "36d6953c950a61049594d4cdf0eeb8e9d5008dd91e03acfa444ba0d407611c3f",
     "docs/fly/fly_field.js": "1d302e6c800bdf197cfdb9fb84d3c3f7f78c6d48b430d72eb5d49381bb8016e4",
     "docs/fly/fly_parts.js": "83b655e13ef009091cd2aaede751a31adf8a8a900cc6c5b07aa1cd55f51229ee",
     "docs/memory/parts.js": "0fa275ecbc7ebed791c33df3fa947367c4c68a5166561ab0394ef148740a40ac",
     "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+    "erasure/events/exam.mjs": "cff09125114d3dfd378c43054757b227500f3421e2c1ece326c98031dfa7c262",
+    "erasure/events/live.json": "3084dd63f0e667b1affeb90ec57621d9e31f9fb8c5caea19f425a9bf4439d561",
+    "erasure/events/live.py": "2cf97ad359f902ca098397b37f413848df4619f961ac50faaa7943ee4a726b18",
+    "erasure/events/results.json": "f5213d3bfa290c9215c5582a72ad9e647cebd7274fa998c24757db4ce6dac065",
+    "erasure/events/school.py": "749c0299364d61e6fc385119a349394b2e663c34f259ec64ec50fffdab628e05",
     "erasure/evidence.json": "faaf2ff02b27c76e802b8667db1fc3685098486c82c318df436d5a17cfd7b8f7",
     "erasure/examples.json": "61133e2fa510f227886396710de824aaecfbb104d236d2ad0541df7c383a158a",
     "erasure/freeze.py": "d8aa5c12681131cc5fe0fc35fe530be5d546e3c10c6678b5055169c53f17528b",
@@ -15,21 +20,26 @@
     "experiments/2026-12-17-2113-can-highlife-infer-which-sensors-can-trade.json": "6e1d2797b0b91a6356b867b8772d26f32919165bf6d953bcb24b4a4497cdfe52",
     "experiments/2026-12-17-2232-project-erasure-highlife-without-a-handwritten.json": "81ecdc6754b48c5414046abd3951c77ef1fc1adbe8bf77bf28dc14a96cfafbfd",
     "experiments/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.json": "498eb69424beb1d713f28dddfa9f27e1c4d78cea3f6835f29a72a4078baa3359",
+    "experiments/eraser-events.json": "acf38a6b614d5e154f7f4c99fcd31d709fa86af2fcb2c05020b208f79773b24c",
     "experiments/first-heading.json": "f753396b2d4bce8fc36535576209c610c6971c48babc6fd7d1e4897edf8489dc",
     "experiments/slow-link.json": "e12474e0df7e1ff2d9b9fa4f9a5dfe2d3be760cb6925e624615b733d4c24b44c",
     "genome/curious-t1.json": "03517b68b4b655f54717e16c55cb665cb5e3e5b8c252a207a96f2ca7013d5e70",
     "genome/whole-t1.json": "d6eee54cf71eec03f419b737d473189d49a1652a9a0b2c9670d2348a86b8205c",
     "insight/__init__.py": "b550d40a3690c5a27a55a80371f05b83ad7b574cd1340876df710076c39a4b9c",
-    "insight/growth.py": "aa4e7d624e86cb98a0d6fecac61dc0dbe06d19f7a16bcce79aafcfd7d9cf3f3e",
+    "insight/events.py": "85ac21bad16adddcd320916d14c15091212eeb39e6edecfee5ce54a187b9a2f9",
+    "insight/growth.py": "9262b18370542a9fa80680d5644c1b0098c25c261a457d2eda4e18532edaad0c",
     "insight/investigate.cjs": "de03206879e739b3efd5e5eb6e72345525c2e01cc94a4f683e31223c0e0eea51",
     "insight/player.cjs": "3ee50984fe8b5aa7c6cad6cb10edc4216f7ae28899fae6f915db11b003e56857",
     "insight/questions.py": "81fdcde22368401182212a4ab515cb28ac526b7d8fcc807d43f88c7c9606a07b",
     "insight/shelf.json": "9a91e7753ca6fa960f484d21a10557a262abb5217521a2633ab45475ff6a2249",
     "insight/suppliers.py": "cda41052c997e6e45d3e275f6beba7bf674556392e3dd14938e771a94dad2842",
     "insight/transfer.py": "e1563f0f027fce732b4175f0282c0e7270bd0bfae624ca952b68ae4fadd85584",
+    "mendel/event_contact.py": "5c456ed1ec0f5206363b9a531406357440e99197104939e793e6ff6b09a746a0",
     "mendel/heading.py": "9531ce238db9cae5cf79c9320805d991b8b245824dab888164df8c8838270023",
     "mendel/material.py": "37f8256c38d848171b2cc7695d46dde3d99c4fe75d98e05e41abf74f1af3bbdb",
+    "mendel/ouro_temporal.py": "1964962304cf6faf37fc0bd7e0eb42013b2ba3d435d50c1c2a190354b7ec1141",
     "mendel/rings.py": "f9b2e6ed2722addc7596b650d5e6a01868f8b14bc42a087d0c8c8b9f3a4c8411",
+    "mendel/voice.py": "3cfc15d6986a55b88ad889bb8707120e81a1fe5be8fd121cadcb96ee8281343c",
     "mendel/whole.py": "8bbf575d95cbf087f52a33af3b47557e6ae5d50e417bb9b8c050475c8dffb9f5",
     "pandora/primitive_search.py": "d9996737393b5ba0e7e2be9cd9dc1058fc797d4c5d03b9ef2693b6d7360b8466",
     "pandora/question_choice.cjs": "13f944fd8032804a200670b337b33b762cc24d72bb6d7ec7ca5be902d2d8cf81",
@@ -41,13 +51,16 @@
     "playground/highlife/train.py": "108b98442204b3e2a49cbb56d265129cdf6a9faa82786879ebaf5120a4521680",
     "volumes/artifacts.py": "0695d639cabf42b75d00977714588621878043327187e4338dae8dca12e04bc8",
     "volumes/engine.py": "b74eec36441ecd8dbcb82e7ad7894862a091e9ea67b41d0e176b7c2e5789e99a",
+    "volumes/event_sheet.mjs": "3ab31697fe5ba49522dc2536a47ce76ee9afc58fb2b94e78b83028c2c375a071",
     "volumes/field_board.py": "c59e83827cda1d4a4af4363f474c7ce8ea0cee1e5a57bc56ce6e7c3098a7fded",
     "volumes/genome.py": "0018ad06c67f156c81abbb18ef0ae3276f13c1c630bbb19a6bd676490dee8001",
     "volumes/genome_colonies.cjs": "764b28844ff4dd99953c4915e3336cff1e93c8d8ed32696f77a70291b064eeeb",
     "volumes/genome_foragers.cjs": "6f4a3f0f7d072621d811120f4e594be24a3eefdd2940ff8d81a6c876209130cb",
     "volumes/hive_ca/brains.json": "d79a91236510b9701071fc1ea4c360d4df07d102b7f4d864c4a7664fca578981",
+    "volumes/ouro_temporal.mjs": "e8686d2a8bdd227652f3c6a5b7e199ea763f0f31bd480a8fdeca6a3b14926eeb",
     "volumes/results/genome_colonies.json": "ea8de54a608d901386b0c0eef54c94f9d31330b6efffa01cfc199ebbbc15efe6",
-    "volumes/t1_geometry.json": "88ce441b69363be3b9d0fc1a73123ee85ef09f93da04b53956690b02d062ed9a"
+    "volumes/t1_geometry.json": "88ce441b69363be3b9d0fc1a73123ee85ef09f93da04b53956690b02d062ed9a",
+    "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5"
   },
   "proofs": {
     "gaps": {
@@ -649,6 +662,58 @@
         "during": 212.3823097
       }
     },
+    "paired-events": {
+      "control": {
+        "cut": 48,
+        "seeds": [
+          29,
+          47
+        ],
+        "selected": 64,
+        "silent": 0,
+        "swap": 16,
+        "untrained": 64
+      },
+      "hive": {
+        "ask": null,
+        "candidates": [
+          "event-pupils/event-genes/event-inhibit/event-replay"
+        ],
+        "examples": [
+          {
+            "input": "selected",
+            "observed": 32
+          }
+        ],
+        "status": "resolved"
+      },
+      "predictions": {
+        "event-pupils/event-genes/event-inhibit/event-replay": {
+          "cut": 24,
+          "selected": 32,
+          "silent": 0,
+          "swap": 8,
+          "untrained": 32
+        },
+        "event-pupils/event-genes/event-swap/event-replay": {
+          "cut": 24,
+          "selected": 8,
+          "silent": 0,
+          "swap": 32,
+          "untrained": 8
+        }
+      },
+      "studies": [
+        "eraser-events"
+      ],
+      "truth": {
+        "cut": 24,
+        "selected": 32,
+        "silent": 0,
+        "swap": 8,
+        "untrained": 32
+      }
+    },
     "player": {
       "control": {
         "errors": {
@@ -713,6 +778,32 @@
       "provides": "colony",
       "requires": {
         "grown-sensors": "bits"
+      }
+    },
+    "grown-event-genes": {
+      "operation": "mendel/event_contact.py",
+      "provides": "event-genes",
+      "requires": {
+        "grown-event-pupils": "event-pupils"
+      }
+    },
+    "grown-event-inhibit": {
+      "operation": "volumes/event_sheet.mjs",
+      "provides": "event-contact",
+      "requires": {
+        "grown-event-genes": "event-genes"
+      }
+    },
+    "grown-event-pupils": {
+      "operation": "erasure/events/school.py",
+      "provides": "event-pupils",
+      "requires": {}
+    },
+    "grown-event-replay": {
+      "operation": "erasure/events/live.py",
+      "provides": "paired-events",
+      "requires": {
+        "grown-event-inhibit": "event-contact"
       }
     },
     "grown-fade": {
@@ -854,6 +945,26 @@
         "Reader": [
           "grown-player",
           "player"
+        ]
+      }
+    },
+    "eraser-events": {
+      "parts": {
+        "Mendel": [
+          "grown-event-genes",
+          "event-genes"
+        ],
+        "Ouroboros": [
+          "grown-event-pupils",
+          "event-pupils"
+        ],
+        "Pandora": [
+          "grown-event-replay",
+          "paired-events"
+        ],
+        "Voice tissue": [
+          "grown-event-inhibit",
+          "event-contact"
         ]
       }
     },
