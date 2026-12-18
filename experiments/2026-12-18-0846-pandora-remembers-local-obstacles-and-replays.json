@@ -1,0 +1,43 @@
+{
+  "title": "Can Pandora remember a choice when the list moves?",
+  "question": "Can local practice help on the next visit without turning every guess into a rule?",
+  "mechanism": "Pandora counts choices by the identity of each tool in a set. For unanswered questions, an explicitly taught phrase can point to a local supplier. Pandora checks the supplier again before using it.",
+  "try": "Run python -m pandora chat. Enter tools and choose one item. Ask for tools again and look for the hint.",
+  "observe": "After we reversed the menu the hint followed the selected tool. After a restart a taught question led to the local phrase tool.",
+  "prediction": "Changing position should preserve a hint. Removing its evidence should erase it.",
+  "control": "A tie or a different set of choices removed the hint. A nearby question still missed. Removing the teaching restored the original miss.",
+  "procedure": "From the repository run python -B -S -m pandora growth check. The checks use temporary databases and fresh processes.",
+  "limits": "Choice frequency cannot establish correctness. The tests cover three local improvements. They do not measure a change in GPT or the intelligence of a creature.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-18-0846-pandora-remembers-local-obstacles-and-replays",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "source_revision": "cb567a903c228a74c18f387a341030f2c97bf5de",
+  "sources": [
+    "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md",
+    "pandora/growth.py",
+    "pandora/test_growth.py",
+    "pandora/growth_cases.json",
+    "pandora/GROWTH.md"
+  ],
+  "related": [],
+  "parts": [
+    "Local catalog",
+    "Practice memory",
+    "Needs"
+  ],
+  "claims": [
+    [
+      "Local replay",
+      "10 tests passed",
+      "Three recorded improvements"
+    ],
+    [
+      "Existing behaviour",
+      "33 tests passed",
+      "Workbench, phrase learning and needs"
+    ]
+  ]
+}
