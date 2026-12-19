@@ -1,0 +1,51 @@
+{
+  "title": "What does a reply buy at equal movement cost?",
+  "question": "How much does a probe reply help at the same movement cost?",
+  "mechanism": "A reverse pulse tests contact. The receiver can retain its reply for later decisions.",
+  "try": "Compare the switch with complete interception at the same probe budget.",
+  "observe": "Count wrong decisions, unanswered cases and movements separately.",
+  "prediction": "Reading replies should lower the cost when small probes still get through.",
+  "control": "Replay the same movements and withhold the reply from memory.",
+  "procedure": "Run python -B chronos_audit.py from the audit branch with f432d933 available locally.",
+  "limits": "Simulated archived histories only. The cut removes the reply from memory. No hardware evidence.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-19-0839-chronos-audit",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "cells",
+    "relation": "compare",
+    "partner": "cells",
+    "alt": "Two cell lattices receive the same pulse. Only one stores a reply."
+  },
+  "source_revision": "4ab0f71b05e82c61f5544d059f97d1c46c046135",
+  "sources": [
+    "chronos_audit.py",
+    "log/2026-12-19/0839-chronos-audit.md"
+  ],
+  "related": [],
+  "parts": [
+    "Voice",
+    "Chronos",
+    "Inquiry"
+  ],
+  "claims": [
+    [
+      "Switching cost with and without reply memory",
+      "57.36 vs 63.12 with 48 vs 0 errors",
+      "Stress seeds 907, 911 and 919, 12 probes per arm"
+    ],
+    [
+      "Complete interception cost",
+      "177.36 vs 63.12",
+      "Same probes and seeds"
+    ],
+    [
+      "Fixed input and restart",
+      "Spark II and Lumen matched before and after the added impulse port",
+      "20 synthetic packets per body, local worker"
+    ]
+  ]
+}
