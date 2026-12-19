@@ -8,7 +8,7 @@ const delta=([x,y],[a,b])=>[x-a,y-b];
 const avg=a=>a.reduce(([x,y],[u,v])=>[x+u/a.length,y+v/a.length],[0,0]);
 const edge=(from,gain,gate=-1)=>({from,gain,gate,sensitivity:1});
 
-function sensors(s){
+export function sensors(s){
   const a=s.accelerometer,w=s.gyroscope,r=s.attitude,c=s.command,l=s.light;
   const color=v=>(v??[0,0,0]).slice(0,3).map(u=>u/255);
   return [a.x,a.y,a.z-1,w.x/360,w.y/360,w.z/360,r.yaw/180,r.pitch/90,r.roll/90,

@@ -83,7 +83,8 @@ class Floor(Arena):
                     attitude=dict(yaw=math.degrees(self.yaw),pitch=0,roll=0),command=applied)
 
 
-def life(call,seed,frames,*,tide=False,model=Floor,cut=None,record=False,probes=None,states=None):
+def life(call,seed,frames,*,tide=False,model=Floor,cut=None,record=False,probes=None,states=None,
+         tail=20,traction=None,twins=None):
     # Independent sensor clocks and delayed light acknowledgements.
     worlds=[model(name,seed+100*i) for i,name in enumerate(NAMES)]
     rng=random.Random(seed)
@@ -103,8 +104,10 @@ def life(call,seed,frames,*,tide=False,model=Floor,cut=None,record=False,probes=
         t=due[i]
         tick=len(results[i])
         prev=a.hits
+        if twins is not None and tick==frames-tail:
+            twins[i]=(copy.deepcopy(a),copy.deepcopy(cmds[i]))
         if model is Floor:
-            a.traction=(1.,.51,1.14,1.)[int(4*tick/frames)]
+            a.traction=traction(tick) if traction else (1.,.51,1.14,1.)[int(4*tick/frames)]
         shadow=None
         if probes is not None and tick>=72 and tick%8==0:
             clone=copy.deepcopy(a)
@@ -121,7 +124,7 @@ def life(call,seed,frames,*,tide=False,model=Floor,cut=None,record=False,probes=
                              displayed=own.get('line'),peer=(lights[1-i] or {}).get('rgb'))
         if shadow:
             probes[i][tick]=dict(shadow,light=sample['light'])
-        if states is not None and tick==frames-20:
+        if states is not None and tick==frames-tail:
             states[i]=call(id=i,save=True)
         c=call(id=i,sample=sample)
         if record:
