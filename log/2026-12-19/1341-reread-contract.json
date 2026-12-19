@@ -1,0 +1,235 @@
+{
+  "11": {
+    "erosion": {
+      "complete": 0,
+      "correct_despite_drift": 0,
+      "cut_silent": 64,
+      "cut_stable": 0,
+      "first": 0,
+      "intact": 0,
+      "late_cut_silent": 64,
+      "prefix": 0,
+      "restart": 0,
+      "same": 0,
+      "silent": 64
+    },
+    "forward": {
+      "gate": {
+        "errors": [
+          111,
+          0
+        ],
+        "protect": true
+      },
+      "scores": {
+        "complete": 64,
+        "correct_despite_drift": 0,
+        "cut_silent": 64,
+        "cut_stable": 64,
+        "first": 64,
+        "intact": 64,
+        "late_cut_silent": 64,
+        "prefix": 64,
+        "restart": 64,
+        "same": 64,
+        "silent": 64
+      }
+    },
+    "held": 64,
+    "reverse": {
+      "gate": {
+        "errors": [
+          105,
+          216
+        ],
+        "protect": false
+      },
+      "scores": {
+        "complete": 0,
+        "correct_despite_drift": 0,
+        "cut_silent": 64,
+        "cut_stable": 0,
+        "first": 0,
+        "intact": 0,
+        "late_cut_silent": 64,
+        "prefix": 0,
+        "restart": 0,
+        "same": 0,
+        "silent": 0
+      }
+    },
+    "reverse_matches_erosion": 0
+  },
+  "29": {
+    "erosion": {
+      "complete": 0,
+      "correct_despite_drift": 0,
+      "cut_silent": 64,
+      "cut_stable": 0,
+      "first": 0,
+      "intact": 0,
+      "late_cut_silent": 64,
+      "prefix": 0,
+      "restart": 0,
+      "same": 0,
+      "silent": 64
+    },
+    "forward": {
+      "gate": {
+        "errors": [
+          108,
+          0
+        ],
+        "protect": true
+      },
+      "scores": {
+        "complete": 64,
+        "correct_despite_drift": 0,
+        "cut_silent": 64,
+        "cut_stable": 64,
+        "first": 64,
+        "intact": 64,
+        "late_cut_silent": 64,
+        "prefix": 64,
+        "restart": 64,
+        "same": 64,
+        "silent": 64
+      }
+    },
+    "held": 64,
+    "reverse": {
+      "gate": {
+        "errors": [
+          108,
+          216
+        ],
+        "protect": false
+      },
+      "scores": {
+        "complete": 0,
+        "correct_despite_drift": 0,
+        "cut_silent": 64,
+        "cut_stable": 0,
+        "first": 0,
+        "intact": 0,
+        "late_cut_silent": 64,
+        "prefix": 0,
+        "restart": 0,
+        "same": 0,
+        "silent": 0
+      }
+    },
+    "reverse_matches_erosion": 0
+  },
+  "47": {
+    "erosion": {
+      "complete": 0,
+      "correct_despite_drift": 0,
+      "cut_silent": 64,
+      "cut_stable": 0,
+      "first": 0,
+      "intact": 0,
+      "late_cut_silent": 64,
+      "prefix": 0,
+      "restart": 0,
+      "same": 0,
+      "silent": 64
+    },
+    "forward": {
+      "gate": {
+        "errors": [
+          106,
+          0
+        ],
+        "protect": true
+      },
+      "scores": {
+        "complete": 64,
+        "correct_despite_drift": 0,
+        "cut_silent": 64,
+        "cut_stable": 64,
+        "first": 64,
+        "intact": 64,
+        "late_cut_silent": 64,
+        "prefix": 64,
+        "restart": 64,
+        "same": 64,
+        "silent": 64
+      }
+    },
+    "held": 64,
+    "reverse": {
+      "gate": {
+        "errors": [
+          110,
+          216
+        ],
+        "protect": false
+      },
+      "scores": {
+        "complete": 0,
+        "correct_despite_drift": 0,
+        "cut_silent": 64,
+        "cut_stable": 0,
+        "first": 0,
+        "intact": 0,
+        "late_cut_silent": 64,
+        "prefix": 0,
+        "restart": 0,
+        "same": 0,
+        "silent": 0
+      }
+    },
+    "reverse_matches_erosion": 0
+  },
+  "candidate": {
+    "bindings": {
+      "Mendel": [
+        "grown-repeat-board",
+        "repeat-board"
+      ],
+      "Ouroboros": [
+        "grown-repeat-fit",
+        "repeat-fit"
+      ],
+      "Pandora": [
+        "grown-repeat-test",
+        "repeat-reply"
+      ],
+      "Voice tissue": [
+        "grown-repeat-gate",
+        "repeat-gate"
+      ]
+    },
+    "generated": 7,
+    "manual": 5,
+    "recipes": {
+      "grown-repeat-board": {
+        "operation": "mendel/return_seams.py",
+        "provides": "repeat-board",
+        "requires": {
+          "grown-repeat-fit": "repeat-fit"
+        }
+      },
+      "grown-repeat-fit": {
+        "operation": "pandora/reread.py",
+        "provides": "repeat-fit",
+        "requires": {}
+      },
+      "grown-repeat-gate": {
+        "operation": "pandora/read_gate.py",
+        "provides": "repeat-gate",
+        "requires": {
+          "grown-repeat-board": "repeat-board"
+        }
+      },
+      "grown-repeat-test": {
+        "operation": "insight/reread_twin.mjs",
+        "provides": "repeat-reply",
+        "requires": {
+          "grown-repeat-gate": "repeat-gate"
+        }
+      }
+    }
+  }
+}
