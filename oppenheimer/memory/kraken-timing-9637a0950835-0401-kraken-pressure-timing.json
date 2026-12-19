@@ -1,0 +1,13 @@
+{
+  "topic": "kraken-timing",
+  "intent": "Measure whether a one-tick timing change survives practice",
+  "intervention": "Shift selected near and far return writes by one tick either way on clean and corrupted teachers with compensation and native controls.",
+  "observation": "Early and late differed immediately on near writes in 12/12 corrupt worlds, later in 1/12. Both shifted forks in 204 agreed but differed from native on 12 later probes.",
+  "interpretation": "Pressure close to cancellation predicts immediate sensitivity. Persistence was rarer than predicted.",
+  "uncertainty": "Selected extrema in a designed binary circuit. Agreement of observed answers need not mean full erasure.",
+  "next_test": "Check for residual history under common challenges and probe post-contact coupling in the body.",
+  "source": "log/2026-12-19/0401-kraken-pressure-timing.md",
+  "revision": "9637a095083566d0350e8bce48237a3c2e51e20a",
+  "outcome": "supports",
+  "audience": "Kraken, Gauss and Cajal"
+}
