@@ -1,6 +1,6 @@
 const parent=require('./kraken_rhythm.cjs');
 function read(g){
-  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].includes(g?.version)||Object.keys(g).sort().join()!=='gain,orders,parent,periods,persist,rate,version'||
+  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].includes(g?.version)||Object.keys(g).sort().join()!=='gain,orders,parent,periods,persist,rate,version'||
     ![g.rate,g.persist,g.gain].every(Number.isFinite)||g.rate<=0||g.rate>1||
     g.persist<0||g.persist>1||g.gain<0||g.gain>200||
     ![g.periods,g.orders].every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isInteger))||
@@ -24,10 +24,31 @@ function read(g){
     const sheet=require('./pressure_grove.cjs').read({version:1,depth:g.version===14?6:4});
     tissue.grove={sheet,hold:.995,sensitivity:4};
   }
-  if(g.version===16){
+  if(g.version>=16){
     // Identical local pressure pairs at every segment. No target addresses.
     tissue.touchTrace={sites:[{leak:0,edges:[]},{leak:.95,edges:[]}],
       inhibition:8,threshold:.5};
+  }
+  if(g.version>=17)tissue.surf=require('./kraken_surf.cjs').grow();
+  if(g.version>=18){
+    tissue.touchTrace.residual=true;
+    tissue.surf.exchange=.08;
+  }
+  if(g.version>=19){
+    const skin=tissue.touchTrace;
+    skin.delays=[0];
+    for(let i=1;i<8;i++){
+      const from=skin.delays[i-1];
+      skin.delays.push(skin.sites.length);
+      skin.sites.push({leak:0,edges:[{from,gain:1,gate:-1}]});
+    }
+    skin.echo=skin.delays.map(()=>{
+      const index=skin.sites.length;
+      skin.sites.push({leak:.99,edges:[]});
+      return index;
+    });
+    if(g.version>=20)skin.pool={gain:.25,sensitivity:.8,balanced:g.version===21};
+    tissue.surf={...require('./kraken_surf.cjs').grow({channels:skin.pool?4:10,rate:.06}),exchange:.08};
   }
   return {nodes,plasticity:tissue};
 }

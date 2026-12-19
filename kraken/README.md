@@ -54,3 +54,9 @@ Pandora keeps the words, writes the wants sheet from the [body card](../autobrai
 ## What it found (30 days per arm)
 
 Its own balance organ reads the funnel's sign at birth: 30 of 30 on the plain and on the mirrored build, which then eat alike (2.17 and 2.13 shrimp a day); the plain sign typed into the mirrored body starves it (0.07). An elbow where two arm cords meet brings grips to the mouth (.83 eaten per grip) where a coiling arm does not (.48). Drag-only water flatters it (7.9 a day: no coasting through the open-fan refill). Approach is the weak link. Scaffolds: sucker reflex, elbow latch, the trial's arithmetic, the drive rule.
+
+## Pressure studies, 19 December 2026
+
+[Research map and the version 6 reader conflict](../log/2026-12-19/0843-kraken-crosscheck.md) · [How a touch between ticks reaches the brain](../log/2026-12-19/0818-kraken-pressure-touch.md) · [Cross-arm forecasts, physical controls and replay](../log/2026-12-19/0831-kraken-pressure-travel.md).
+
+The experimental v21 pupil learned where to expect the next touch from synthetic stimulation of one arm. The [receiving arm](results/surf-v5/transfer.png) and the [motor comparison](results/surf-v5/action.png) tell different parts of the story. These are exploratory simulation results. The default swimmer is unchanged.

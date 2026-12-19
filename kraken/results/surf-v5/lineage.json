@@ -1,0 +1,40 @@
+{
+  "c578109ba": {
+    "periods": [
+      5,
+      7
+    ],
+    "orders": [
+      2,
+      3
+    ],
+    "persist": 0.997,
+    "rate": 0.25,
+    "gain": 40,
+    "coupled": true,
+    "sprout": {
+      "floor": 2
+    }
+  },
+  "8e70d603e": {
+    "periods": [
+      5,
+      7
+    ],
+    "orders": [
+      2,
+      3
+    ],
+    "persist": 0.997,
+    "rate": 0.25,
+    "gain": 40,
+    "coupled": true,
+    "spectrum": true,
+    "untapered": true,
+    "retention": {
+      "short": 0.92,
+      "learning": 1,
+      "slope": 6
+    }
+  }
+}

@@ -329,6 +329,14 @@ if(job==='waveWindows'||job==='waveBalance'){
   const {run}=await import('../cajal/grove_windows.mjs');
   run({id,sea,folder,trial,balance:job==='waveBalance'});
 }
+if(['surfaceSchool','surfaceWake','surfaceMatch'].includes(job)){
+  const {run}=await import('../cajal/grove_wake.mjs');
+  run({sea,folder,job,id});
+}
+if(job==='surfBody'){
+  const {run}=await import('../cajal/grove_surf_body.mjs');
+  run({id,sea,folder,trial});
+}
 if(job==='skinRestart'){
   sea.restore(JSON.parse(readFileSync(0,'utf8')));
   Object.assign(sea.brain.cut,{lock:true,blindGrove:true});

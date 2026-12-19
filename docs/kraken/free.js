@@ -114,7 +114,10 @@ export class Cortex {
           eyes=s.eye.map((v,i)=>v*(1+Math.sign(angles[i])*opening)/2);
         }else eyes=s.eye.map((v,i)=>v*flow[this.cut.reverseValve?7-i:i]);
       }
-      const out=mantle(this.lobes,route?{...s,eye:eyes}:s,this.plasticity.mantle,this.cut,g);
+      const surf=this.plasticity.surf;
+      const touch=surf&&!this.cut.muteSurf?s.touch.map((v,i)=>v.map((x,j)=>
+        x+(this.lobes[i].surf?.[surf.bank[j].output]??0))):s.touch;
+      const out=mantle(this.lobes,route?{...s,eye:eyes,touch}:s,this.plasticity.mantle,this.cut,g);
       if(g&&!this.cut.rigid&&!this.cut.holdMaterial)this.lobes.forEach(l=>{
         l.material.forEach((m,j)=>{
           const x=l.history[0][j];
