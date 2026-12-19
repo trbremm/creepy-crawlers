@@ -51,9 +51,12 @@
     "kraken/k19_motion.mjs",
     "kraken/k19_motion.py",
     "log/2026-12-19/0440-kraken-review.md",
-    "kraken/k19_review.py"
+    "kraken/k19_review.py",
+    "log/2026-12-19/0510-kraken-challenge.md",
+    "kraken/k19_challenge.mjs",
+    "kraken/k19_challenge.py"
   ],
-  "source_revision": "208b667f11de258e73a8c6ee838fac3ff18659bd",
+  "source_revision": "21ffce1305045c115fa95edb0f20b371407387fe",
   "claims": [
     [
       "Direction",
@@ -99,6 +102,11 @@
       "Early catches",
       "11 versus 5",
       "At the center pose, two sensors gave 11 on-time holds. Keeping one at random gave an estimated five in replay. All six extra came when the signals cancelled. The advantage disappeared with longer follow-up."
+    ],
+    [
+      "Forced silence",
+      "26 early holds",
+      "Across 52 new trials, silence gave 26 correct holds by the deadline against 19 with both sensors. With more time the sensors reached 39. Silence stayed at 26."
     ]
   ],
   "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
