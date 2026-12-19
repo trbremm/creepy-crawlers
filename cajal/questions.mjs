@@ -3,6 +3,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import mendel from '../mendel/kraken_questions.cjs';
+import {join} from '../docs/kraken/questions.mjs';
 import {update,tissue} from '../docs/kraken/forecast.js';
 import {empty} from '../docs/kraken/nest.mjs';
 const parent=JSON.parse(readFileSync('kraken/results/childhood-v1/genome.json'));
@@ -62,8 +63,10 @@ const pattern=(i,k)=>((i*3+k*7)%5-2)*.2;
 const mix=born();
 for(let t=0;t<70;t++)tick(mix,t===1?1:0,t===9?pattern:0,{freeze:t>9});
 probe(mix,8).forEach((v,j)=>{
-  const power=genome.version===2?1+1/25:2;
+  const [a,b]=join(1,1,genome.depth);
+  const energy=genome.version===3?[1+a*a,b*b]:[genome.version===2?1+1/25:2];
+  const response=energy.reduce((s,v)=>s+v/(v+.01),0);
   const target=pattern(Math.floor(j/48),j%48);
-  assert.ok(Math.abs(v-Math.tanh(.45*target*power/(power+.01)))<1e-6,JSON.stringify({j,v,target,power}));
+  assert.ok(Math.abs(v-Math.tanh(.45*target*response))<1e-6,JSON.stringify({j,v,target,response}));
 });
 console.log('Mixed addresses passed');

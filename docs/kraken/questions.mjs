@@ -1,24 +1,39 @@
+// Two equal paths rotated by +/- theta meet in a sum and a quadrature
+// difference. The latter is demodulated by -i. Both outputs retain sign.
+export function join(x,gap,depth){
+  const theta=Math.PI/2*(1-(gap/depth)**2);
+  return [x*Math.cos(theta),x*Math.sin(theta)];
+}
+
 // Sparse activity, dense potential connectivity within each anatomical sector.
 // All changes at a given age share one address list. Credit uses the old list.
-export function project(l,g,values,errors,cut){
+export function project(l,g,values,errors,cut,tuning=null){
   const n=g.cortex+g.tree+g.head, width=values.length;
   if(errors.length!==n||width!==n+2)throw Error('Incomplete question plane');
+  const stride=g.phase?2*width:width;
   const state=l.questions??={last:values,frames:[],pending:0,
-    rows:Array.from({length:n},()=>Array(width*g.depth).fill(0))};
+    rows:Array.from({length:n},()=>Array(stride*g.depth).fill(0))};
   const {rows,frames}=state;
-  if(rows.length!==n||rows.some(w=>w.length!==width*g.depth))throw Error('Missing projection');
+  if(rows.length!==n||rows.some(w=>w.length!==stride*g.depth))throw Error('Missing projection');
   if(!cut.freeze&&!cut.noAssociation){
-    let energy=.01;
-    for(const frame of frames)for(let k=1;k<frame.length;k+=2)energy+=frame[k]**2;
+    const energies=[.01,.01];
+    for(const f of frames)for(let k=0;k<f.length;k+=2)energies[+(f[k]>=width)]+=f[k+1]**2;
+    if(g.phase&&cut.poolPhase)energies.fill(energies[0]+energies[1]-.01);
+    // Optional fixed-replay intervention. The animal uses its own energies.
+    if(g.phase&&tuning){
+      if(tuning.length!==2||!tuning.every(x=>Number.isFinite(x)&&x>=.01))throw Error('Invalid tuning');
+      energies[0]=tuning[0];energies[1]=tuning[1];
+    }
     for(let j=0;j<n;j++){
       if(cut.freezeNest&&j>=g.cortex&&j<n-g.head)continue;
-      const w=rows[j],gain=g.rate*errors[j]/energy;
-      if(!gain)continue;
+      const w=rows[j],error=g.rate*errors[j];
+      if(!error)continue;
+      const gain=error/energies[0],other=error/energies[1];
       for(let d=0;d<frames.length;d++){
         const f=frames[d];
         for(let k=0;k<f.length;k+=2){
-          const at=d*width+f[k];
-          w[at]=Math.max(-1,Math.min(1,w[at]+gain*f[k+1]));
+          const at=d*stride+f[k];
+          w[at]=Math.max(-1,Math.min(1,w[at]+(f[k]<width?gain:other)*f[k+1]));
         }
       }
     }
@@ -26,9 +41,19 @@ export function project(l,g,values,errors,cut){
   const fresh=[];
   const count=Array(width).fill(0);
   if(g.adapt)for(const f of frames)for(let k=0;k<f.length;k+=2)count[f[k]]++;
+  const gaps=Array(width).fill(g.depth);
+  if(g.phase)for(let d=frames.length-1;d>=0;d--){
+    const f=frames[d];
+    for(let k=0;k<f.length;k+=2)gaps[f[k]%width]=d+1;
+  }
   values.forEach((v,k)=>{
     const event=Math.tanh(8*v)-Math.tanh(8*state.last[k]);
-    if(Math.abs(event)>.18)fresh.push(k,event/(1+4*count[k]));
+    if(Math.abs(event)<=.18)return;
+    if(!g.phase){fresh.push(k,event/(1+4*count[k]));return}
+    const gap=cut.lockPhase?g.depth:gaps[cut.swapPhase?(k+1)%width:k];
+    const [sum,difference]=join(event,gap,g.depth);
+    if(sum)fresh.push(k,sum);
+    if(difference)fresh.push(k+width,difference);
   });
   state.last=values;
   frames.unshift(fresh);
@@ -38,7 +63,10 @@ export function project(l,g,values,errors,cut){
     let sum=0;
     for(let d=0;d<frames.length;d++){
       const f=frames[d];
-      for(let k=0;k<f.length;k+=2)sum+=w[d*width+f[k]]*f[k+1];
+      for(let k=0;k<f.length;k+=2){
+        if(g.phase&&cut.mutePort===(f[k]<width?0:1))continue;
+        sum+=w[d*stride+f[k]]*f[k+1];
+      }
     }
     return Math.tanh(sum);
   });

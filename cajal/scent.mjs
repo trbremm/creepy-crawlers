@@ -11,11 +11,11 @@ mkdirSync(out,{recursive:true});
 const id=Number(index),lag=(variant==='later'||variant.endsWith('24'))?24:12;
 import general from '../mendel/kraken_questions.cjs';
 import mendel from '../mendel/kraken_scent.cjs';
-assert.ok(['native','bridge','later','general','general24','generalAdapt','generalAdapt24'].includes(variant));
+assert.ok(['native','bridge','later','general','general24','generalAdapt','generalAdapt24','generalPhase','generalPhase24'].includes(variant));
 const seed=JSON.parse(readFileSync('docs/kraken/lagoon-birth.json'));
 if(variant!=='native'){
   const parent=JSON.parse(readFileSync('kraken/results/childhood-v1/genome.json'));
-  const {nodes,plasticity}= (variant.startsWith("general")?general:mendel).read({parent,version:variant.includes("Adapt")?2:1,depth:48,rate:.45});
+  const {nodes,plasticity}= (variant.startsWith("general")?general:mendel).read({parent,version:variant.includes("Phase")?3:variant.includes("Adapt")?2:1,depth:48,rate:.45});
   const {association,questions,...base}=plasticity;
   assert.deepEqual(base,seed.plasticity);
   assert.deepEqual(nodes,seed.nodes);
