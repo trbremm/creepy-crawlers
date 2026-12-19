@@ -74,11 +74,12 @@ def load(path,config,phase,number=None):
     return [d['bodies'][k] for k in NAMES]
 
 
-def day(call,seed,frames,observe=None,*,response=1.):
+def day(call,seed,frames,observe=None,*,response=1.,surface=None):
     arenas=[Arena(k,seed+100*i) for i,k in enumerate(NAMES)]
     # Change physical travel before generating any sensor observation.
     if not math.isfinite(response) or response<=0:
         raise ValueError('Invalid response')
+    kernels=[a.kernel[:] for a in arenas]
     for arena in arenas:
         arena.kernel=[v*response for v in arena.kernel]
     commands=[dict(speed=0.,heading=0.) for _ in NAMES]
@@ -101,6 +102,8 @@ def day(call,seed,frames,observe=None,*,response=1.):
             if due[i]!=t:
                 continue
             dt=t-a.t
+            if surface:
+                a.kernel=[v*surface(a.t) for v in kernels[i]]
             s=a.advance(commands[i],dt)
             due[i]=t+interval(i)
             stats[i]['travel']+=math.hypot(*a.v)*dt

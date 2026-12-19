@@ -1,3 +1,4 @@
+import {returns} from './cord-return.mjs';
 import {settle,remember,blank,apertures} from './cord-priority.mjs';
 import {step as pressure} from '../kraken/pressure_only.mjs';
 import {upward,route} from '../docs/bolt/recall/curved.js';
@@ -19,6 +20,7 @@ export function motion(g,leaf,saved,cut={}){
     cells:Array.from({length:16},()=>({last:null,change:0,visits:0,
       conductance:sites.map(()=>vector?0:1)}))
   };
+  const transfer=g.returns&&returns(g.returns,saved?.transfer);
   const plastic=g.night?.priority;
   if(plastic&&!saved)for(const c of s.cells)c.credit=blank();
   if(g.night){
@@ -54,6 +56,11 @@ export function motion(g,leaf,saved,cut={}){
     return [now,past];
   }
   function step(sample,dt,gap,query=true){
+    if(transfer&&s.pending){
+      const q=s.pending;
+      q.effort+=dt*sample.command.speed/1.275;
+      q.reach=Math.max(q.reach,Math.hypot(...sample.position.map((x,k)=>x-q.position[k])));
+    }
     const a=sample.accelerometer,r=sample.attitude,w=sample.gyroscope;
     const valid=dt>0&&dt<=gap;
     const accel=[a?.x,a?.y,a?.z,r?.pitch,r?.roll].every(Number.isFinite);
@@ -123,7 +130,7 @@ export function motion(g,leaf,saved,cut={}){
       field.step({});
       const [a,b,c,d]=field.displacement(out);
       if(Math.hypot(a-b,c-d)>1e-12)s.heading=Math.atan2(c-d,a-b);
-      s.pending={leaf,position:position?.slice()??null};
+      s.pending={leaf,position:position?.slice()??null,...(transfer?{reach:0,effort:0}:{})};
       return;
     }
     field.pulse(sites,weights??sites.map(()=>1),out);
@@ -167,6 +174,13 @@ export function motion(g,leaf,saved,cut={}){
           achieved.map((v,k)=>cell.conductance[k]+rate*(v-cell.conductance[k])));
         rate*=apertures(g.night,s.cells,'wake')[pending.leaf];
       }
+      if(transfer&&pending.effort>0){
+        const measured=pending.reach/pending.effort;
+        const {forecast,credit}=transfer.observe(measured);
+        const base=rate;
+        rate=Math.min(1,rate*(1+g.returns.depth*credit));
+        evidence.context={measured,forecast,credit,base,rate};
+      }
       achieved.forEach((value,i)=>{
         cell.conductance[i]+=rate*(value-cell.conductance[i]);
       });
@@ -192,5 +206,10 @@ export function motion(g,leaf,saved,cut={}){
       return s.clouds[k][site]-s.clouds[k+1][site];
     });
   }
-  return {step,hear,ask,taps,discard:()=>{s.pending=null;},heading:()=>s.heading,save:()=>structuredClone(s)};
+  function save(){
+    const state=structuredClone(s);
+    if(transfer)state.transfer=transfer.save();
+    return state;
+  }
+  return {step,hear,ask,taps,discard:()=>{s.pending=null;transfer?.gap();},heading:()=>s.heading,save};
 }

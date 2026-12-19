@@ -8,6 +8,24 @@ def write():
 
 
 def grow(card):
+    if card.get('format')=='compass-tide-1' and card==tide():
+        base=grow(card['parent'])
+        base['body']['ears']['returns'].update(card['read'])
+        return base
+    if card.get('format')=='compass-return-1' and card==returns():
+        base=grow(card['parent'])
+        base['body']['ears']['returns']=dict(card['read'],mesh=dict(base['bridge'],ports=[],substeps=2))
+        return base
+    if card.get('format')=='compass-change-1' and card==context():
+        base=grow(card['parent'])
+        # Signed deviations, delay, two coincidence contacts and tonic pore.
+        def link(source,gate=-1):
+            return {'from':source,'gate':gate,'gain':1.,'sensitivity':1.}
+        sites=[dict(leak=0.,edges=edges) for edges in
+               ([],[link(0)],[link(0,0)],[link(0,1)],[],[link(1,1)])]
+        base['body']['ears']['context']=dict(card['read'],sites=sites,
+            mesh=dict(base['bridge'],ports=[],substeps=2))
+        return base
     if card.get('format')=='compass-long-1' and card==prolonged():
         base=grow(card['parent'])
         base['body']['ears']['night']['long']=card['long']
@@ -63,3 +81,21 @@ def priority():
 def prolonged():
     return dict(format='compass-long-1',parent=priority(),
                 long=dict(period=40,ticks=18000,increment=.002,leak=.999985))
+
+
+def context():
+    return dict(format='compass-change-1',parent=priority(),
+                read=dict(scale=.045,learning=.12,base=.45,depth=.48,
+                          ports=[0,4,20,24]))
+
+
+def returns():
+    return dict(format='compass-return-1',parent=priority(),
+                read=dict(width=.012,pitch=.016,size=32,threshold=.01,leak=.998,
+                          regularizer=.0001,depth=.6))
+
+
+
+def tide():
+    return dict(format='compass-tide-1',parent=returns(),
+                read=dict(residual=True,width=.0092,pitch=.013,threshold=.07,leak=1.,prior=.1))

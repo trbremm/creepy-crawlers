@@ -98,6 +98,10 @@ export function lifetime(config,saved){
       after.brains.forEach((b,i)=>{
         const a=before.brains[i];
         b.ears.cells=a.ears.cells;
+        if(a.ears.transfer){
+          b.ears.transfer.sites=a.ears.transfer.sites;
+          b.ears.transfer.lessons=a.ears.transfer.lessons;
+        }
         b.ink.hand=a.ink.hand;
         b.ink.memory.w=a.ink.memory.w;
         b.ink.memory.updates=a.ink.memory.updates;
