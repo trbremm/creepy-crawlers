@@ -14,8 +14,32 @@ def space(seed):
                 gains=[[1,0],[1,.2],[.4,0],[.4,.2],[.05,0],[.05,.2]])
 
 
+def outline(seed):
+    a=space(seed)
+    return dict(a,format="sketch-outline-v1",
+                gains=a["gains"]+[[1,0,.1],[1,0,.35],[1,0,.6]])
+
+
+def join(seed):
+    a=outline(seed)
+    return dict(a,format="sketch-join-v1",gains=a["gains"]+
+                [[1,0,b,j] for b in (.1,.25,.35) for j in (.25,.45)])
+
+
+def tips(seed):
+    a=outline(seed)
+    return dict(a,format="sketch-tips-v1",gains=[[1,0]]+
+                [[1,0,b,.09,j] for b in (.1,.35) for j in (1,3,6)])
+
+
 def grow(gene):
     writer=space if gene.get("format")=="sketch-space-v1" else write
+    if gene.get("format")=="sketch-outline-v1":
+        writer=outline
+    if gene.get("format")=="sketch-join-v1":
+        writer=join
+    if gene.get("format")=="sketch-tips-v1":
+        writer=tips
     if cajal.canonical(gene)!=cajal.canonical(writer(gene["retina"]["seed"])):
         raise ValueError("unapproved sketch genome")
     return dict(gene=gene,organ=escher.grow(gene["retina"]))

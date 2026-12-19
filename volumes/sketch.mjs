@@ -55,11 +55,24 @@ export function sketch({gene:g,organ},saved){
   // Match a learned stroke field to unmet surface pressure.
   // For each starting site the strongest movement excites its motor.
   function move(target,paper,cut={},k=0){
+    const tipGain=g.gains?.[k]?.[4];
+    const around=new Uint8Array(n),ends=new Uint8Array(n);
     const x=pass(target.map((v,i)=>(cut.blind?0:v)-(cut.dry?0:paper[i])),true,cut);
     if(k){
-      const [power,inhibit]=g.gains[k];
+      const [power,inhibit,border,join=.09]=g.gains[k];
       const raw=pass(cut.blind?target.map(()=>0):target,true,cut);
       const ink=pass(cut.dry?paper.map(()=>0):paper,true,cut);
+      if(tipGain){
+        const offsets=[-W-1,-W,-W+1,-1,1,W-1,W,W+1];
+        for(let i=0;i<n;i++)if(ink[i]>0){
+          const adjacent=offsets.map(d=>i+d).filter(j=>j>=0&&j<n&&Math.abs(i%W-j%W)<=1);
+          const terminal=adjacent.filter(j=>ink[j]>0).length===1;
+          for(const j of adjacent)if(!ink[j]){
+            around[j]++;
+            if(terminal)ends[j]++;
+          }
+        }
+      }
       for(let i=0;i<n;i++){
         let near=0;
         for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){
@@ -67,6 +80,13 @@ export function sketch({gene:g,organ},saved){
           if(j>=0&&j<n&&i%W+a===j%W)near+=ink[j]/(1+a*a+b*b);
         }
         x[i]=Math.max(0,raw[i])**power-ink[i]-inhibit*near;
+        if(border!==undefined){
+          // Local contrast against the background, with a bias to join ink.
+          const rim=raw[i]>0 && [-1,1,-W,W].some(d=>
+            (Math.abs(d)===1 && Math.abs(i%W-(i+d)%W)>1)||!raw[i+d]);
+          const contact=g.gains[k].length===4?Math.min(near,2):near;
+          x[i]=(rim ? 1 : raw[i]>0 ? border : tipGain ? -.12 : -.7)-1.5*ink[i]+join*contact;
+        }
       }
     }
     const loads=new Float64Array(n),ids=new Int32Array(n);
@@ -79,6 +99,10 @@ export function sketch({gene:g,organ},saved){
         let excitation=0;
         for(const [w,b,c] of active[a]){
           if(u+b>=0&&u+b<W&&v+c>=0&&v+c<H)excitation+=w*(2*x[i+b+W*c]-w);
+        }
+        if(tipGain&&active[a].length===5){
+          const j=i+4*(dx+dy*W);
+          for(const p of [i,j])if(ends[p])excitation+=tipGain/(around[p]||1);
         }
         if(excitation>loads[i]){loads[i]=excitation;ids[i]=a;}
       }
