@@ -1,5 +1,7 @@
 # The kraken
 
+[Play the tidal garden](../docs/kraken/garden.html) · [Portable HTML](results/garden-v1/Tidal-Garden.html) · [Tour](results/garden-v1/garden.mp4) · [Build and controls](../log/2026-12-19/1228-kraken-habitat.md)
+
 [Childhood film](results/childhood-v1/childhood.mp4) - [Fork a saved childhood, grow siblings or reunite a separately trained head and arms](../log/2026-12-19/1153-kraken-childhood.md)
 
 [Eight arms, one swim](results/ring-v1/octopus.mp4) - [Two routes for a missing touch](../log/2026-12-19/0912-kraken-ring.md)

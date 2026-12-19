@@ -19,6 +19,7 @@
 <p class="cc-kicker">@@AG:fields:p@@</p>
 <h1 class="cc-title">@@AG:fields:h1@@</h1>
 <p class="cc-lede">@@AG:fields:p-2@@ <a href="../tentacle/">Ink tentacles</a> now share one moving body.</p>
+<p><a href="garden.html">Enter the tidal garden</a> to follow the growing arms and their senses.</p>
 <div class="cc-toy">
 <div class="cc-stage"><canvas id="stage" width="900" height="740" aria-label="Eight jointed tentacles on a floating mantle. Drag an arm to pull it."></canvas></div>
 <div class="cc-side" id="play">

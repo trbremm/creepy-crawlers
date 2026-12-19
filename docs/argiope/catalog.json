@@ -3824,7 +3824,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "301f7931787c5cd2678373506a3d8c10daa2e3e3b33eae77ff86b8a5732b7db0",
+        "argiope/research-body.json": "38ffcfa830171330f04819deb63754348909a90594fd8c283cf68200789cda1b",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -6877,7 +6877,8 @@
           "site-water",
           "site-vivarium",
           "site-kraken-phase",
-          "site-kraken-lab"
+          "site-kraken-lab",
+          "site-kraken-garden"
         ]
       },
       "play": "kraken/index.html",
@@ -6906,6 +6907,15 @@
           ],
           "question": "Can two movements cancel each other in water?",
           "check": "Change the timing of one stroke and compare travel over a complete cycle."
+        },
+        {
+          "id": "scent-and-contact",
+          "members": [
+            "site-kraken-garden",
+            "site-kraken"
+          ],
+          "question": "Can the arms respond before anything touches them?",
+          "check": "Release a scent without food in the garden and compare the time of the first bend with a reach for visible food in the earlier tank."
         }
       ],
       "sha256": {
@@ -6913,7 +6923,7 @@
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "47cdd4c831e6bba99af6276bff88037720684c5d3552dad0e439b6b235c76363",
+        "template": "6f930fa83e073f9593faa71ab0f73396fa747e0c3b4bdea3743d6c7033eba7dc",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -6931,6 +6941,88 @@
         "steps": [],
         "missing": [
           "Motion",
+          "Creatures"
+        ],
+        "reader": "unmapped"
+      }
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "site-kraken-garden",
+        "phase": "ship",
+        "instrument": "site",
+        "initial": {
+          "page": "kraken/garden.html"
+        },
+        "title": "The tidal garden",
+        "question": "Can a smell change how an arm moves?",
+        "mechanism": "Release a scent, pull an arm or split one swimming Kraken into two futures.",
+        "parts": [
+          "Creatures"
+        ],
+        "try": "Release a scent, pull an arm or split one swimming Kraken into two futures.",
+        "observe": "Look for the first difference between the two views.",
+        "prediction": "Before trying it, pick one feature you expect to change and one that should stay the same.",
+        "control": "Start again with current = 1, sun = 1. Keep the other settings fixed.",
+        "procedure": "Release a scent, pull an arm or split one swimming Kraken into two futures. Start again with current = 1, sun = 1.",
+        "limits": "This guide describes the original instrument. Its settings do not establish a new result.",
+        "status": "demonstration",
+        "claims": [
+          [
+            "Starting settings",
+            "current = 1, sun = 1",
+            "Page genome"
+          ],
+          [
+            "Controls and labels",
+            "Pause · Food · Scent · Pull · Move · Whole pool · Show scent · +20 ms",
+            "Instrument layout"
+          ]
+        ],
+        "sources": [
+          "experiments/site/site-kraken-garden.json",
+          "argiope/studies.json"
+        ],
+        "source_revision": "main",
+        "related": [
+          "site-kraken"
+        ]
+      },
+      "play": "kraken/garden.html",
+      "lab": "argiope/site-kraken-garden.html",
+      "comparisons": [
+        {
+          "id": "scent-and-contact",
+          "members": [
+            "site-kraken-garden",
+            "site-kraken"
+          ],
+          "question": "Can the arms respond before anything touches them?",
+          "check": "Release a scent without food in the garden and compare the time of the first bend with a reach for visible food in the earlier tank."
+        }
+      ],
+      "sha256": {
+        "experiments/site/site-kraken-garden.json": "1a12c81edd3ed2c03f3684bf05efb4be6e2e9d71b4957ce36f2c75e5d3251599",
+        "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
+      },
+      "instrument": {
+        "template": "3d7469e8ab0319d23bef7e4e4c6b3391f3014011417181b867b27a13d4d56ac0",
+        "scripts": {
+          "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
+          "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+          "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
+          "kraken/habitat.mjs": "e9c14f351b52af93f9a2d151467d3e6acf82875d981bd40fec2667a5eb70b42b"
+        },
+        "settings": {
+          "current": "1",
+          "sun": "1"
+        }
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
           "Creatures"
         ],
         "reader": "unmapped"
@@ -21130,9 +21222,45 @@
         "kraken/play.js": "b40bf9f20ef06be1058e39544186b7457cab04161021a46fb4819c9210930288"
       },
       "genome_sha256": "1a17ed8231ff2b5692aec5c0b142aecd62d9b4627401ab11c7ff93a80d33cd4a",
-      "instrument_sha256": "47cdd4c831e6bba99af6276bff88037720684c5d3552dad0e439b6b235c76363",
+      "instrument_sha256": "6f930fa83e073f9593faa71ab0f73396fa747e0c3b4bdea3743d6c7033eba7dc",
       "study": "site-kraken",
-      "output_sha256": "f55000ae82a954b27595de39dd3944937c339dc32b991ebd92dd5d72f7992cc3"
+      "output_sha256": "bbbc4ba65aacda7468cc203880f037c275028478565f2992125c519e6cb469e8"
+    },
+    {
+      "id": "site-kraken-garden",
+      "play": "kraken/garden.html",
+      "routes": [
+        {
+          "path": "kraken/garden.html",
+          "level": "creatures",
+          "rank": "card",
+          "title": "The tidal garden",
+          "blurb": "Release a scent, pull an arm or split one swimming Kraken into two futures.",
+          "card": "style/cards/kraken.svg",
+          "question": "Can a smell change how an arm moves?",
+          "lab": "argiope/site-kraken-garden.html"
+        }
+      ],
+      "initial": {
+        "current": "1",
+        "sun": "1"
+      },
+      "scripts": [
+        "../style/site.js",
+        "../style/pyro.js",
+        "../style/pin.js",
+        "habitat.mjs"
+      ],
+      "sha256": {
+        "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
+        "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
+        "kraken/habitat.mjs": "e9c14f351b52af93f9a2d151467d3e6acf82875d981bd40fec2667a5eb70b42b"
+      },
+      "genome_sha256": "1a12c81edd3ed2c03f3684bf05efb4be6e2e9d71b4957ce36f2c75e5d3251599",
+      "instrument_sha256": "3d7469e8ab0319d23bef7e4e4c6b3391f3014011417181b867b27a13d4d56ac0",
+      "study": "site-kraken-garden",
+      "output_sha256": "5566a741f49ae0e0d2b145b6e9712fa77145ca822128d0c7c0a612fac4ccb840"
     },
     {
       "id": "site-bodygen",
@@ -24270,8 +24398,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "f562676fe544378fa692f6bcdd1f52201f4fc3d95c0a981fcebc94358eef31a8",
-      "instrument_sha256": "4ae6b690b3d0dd4c96b5e804f7899b2db36b23c52a30de54a0e270421e2e3fa0",
-      "output_sha256": "e8e9219aeeba74af592aacae1fcba0ef8c00a5cd2435b35caf513343568708c6"
+      "instrument_sha256": "342509eafacae5bdfefe7868021a2b5b922e95874e7a9f6e16a8ff0a44b79dfe",
+      "output_sha256": "7d0de16acfaf17922c37854dffa73271257c2c47b2492a6a0be25af590803ad1"
     },
     {
       "id": "site-choosing",
@@ -26067,7 +26195,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "b18c0f00050c0a4e7a37d5cf0abaa9e71949639051d30ba25574b95195afcf2b"
+      "output_sha256": "b91addb26a73aa53e41dacc22befbd55e5921d3b227cffa922215b7cc5b2358e"
     },
     {
       "id": "site-material-local-arms",

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tidal garden · Creepy crawlers</title>
+<style>
+#reef{padding-top:12px}
+#reef h1{font-size:clamp(28px,4vw,48px);margin:2px 0}
+#reef .cc-lede{font-size:1.04em;margin:4px 0 14px}
+#reef .cc-toy{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:18px}
+#reef .cc-stage{top:8px;max-width:min(100%,89vh);margin:auto auto 0;align-self:start;margin-top:0;width:100%}
+#reef input{accent-color:var(--moss)}
+#nerves{cursor:pointer}
+#reef #board.cc-pinned{top:12px!important;bottom:auto!important}
+body:has(#reef) .cc-unpin{top:8px!important;bottom:auto!important}
+@media(min-width:851px){#reef #board.cc-pinned{right:auto!important;left:12px!important}body:has(#reef) .cc-unpin{left:10px!important;right:auto!important}}
+#view{touch-action:none;cursor:crosshair}
+#reef .cc-side{font-size:16px}
+#reef .cc-row{gap:7px}
+#reef .cc-controls{gap:11px;padding:13px}
+#reef .cc-btn{font-size:16px;padding:7px 11px;min-height:38px;cursor:pointer}
+#reef .cc-btn:disabled{opacity:.5;cursor:default}
+#reef label.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#reef input[type=range]{width:49%;min-width:80px}
+#reef select{max-width:65%}
+#reef fieldset{margin:0;padding:7px 0 0;border:0;border-top:1px solid var(--line);min-width:0}
+#reef legend,#reef summary{font-weight:bold;cursor:pointer}
+#reef #hint,#reef #note{line-height:1.32;margin:0;font-size:16px}
+#reef details>div{display:grid;gap:10px;padding-top:10px}
+#reef .bar{display:flex;justify-content:space-between;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+#reef .timeline{display:flex;gap:6px;flex-wrap:wrap}
+#reef .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#reef .tools .cc-btn{padding:5px 1px}
+#reef #clock{font-variant-numeric:tabular-nums}
+@media(max-width:850px){#reef .cc-toy{grid-template-columns:1fr;gap:10px}#reef .cc-stage{position:relative;max-width:min(100%,79vh)}#reef .cc-lede{font-size:16px}#reef .cc-btn{min-height:42px}}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main id="reef" class="cc-wide">
+<h1 class="cc-title">The tidal garden</h1>
+<p class="cc-lede">Tap the water to move a morsel. Follow its scent into eight arms and a shared brain.</p>
+<div class="cc-toy">
+<div class="cc-stage" id="board">
+<canvas id="view" width="900" height="624" aria-label="Live tidal pool. Place food, add a scent, pull an arm or move a shell."></canvas>
+<canvas id="nerves" width="900" height="336" aria-label="Activity for eight arms. Select a column to highlight that arm."></canvas>
+</div>
+<aside class="cc-side">
+<div class="cc-controls" id="actions" inert>
+<div class="bar"><strong id="phase">First light</strong><span id="clock">0.0 s</span><button class="cc-btn" id="pause">Pause</button></div>
+<div class="tools" id="tools">
+<button class="cc-btn" data-mode="food" aria-pressed="true">Food</button>
+<button class="cc-btn" data-mode="scent">Scent</button>
+<button class="cc-btn" data-mode="pull">Pull</button>
+<button class="cc-btn" data-mode="move">Move</button>
+</div>
+<p id="hint">Loading the water and the nervous system…</p>
+<div class="cc-row"><button id="zoom" class="cc-btn">Whole pool</button><button id="plume" class="cc-btn" aria-pressed="true">Show scent</button><button id="step" class="cc-btn">+20 ms</button></div>
+<div class="bar"><span id="vitals"></span><span id="meals"></span></div>
+<fieldset>
+<legend>Change the water</legend>
+<label class="line">Tide<select id="season" class="cc-btn"><option value="-1">Natural cycle</option><option value="0">First light</option><option value="1">Foraging tide</option><option value="2">Tangled stems</option><option value="3">Night water</option><option value="4">Turning tide</option></select></label>
+<label class="line">Current <output id="force"></output><input id="current" type="range" min="0" max="2" value="1" step=".1"></label>
+<label class="line">Light <output id="lamp"></output><input id="sun" type="range" min="0" max="2" value="1" step=".1"></label>
+<div class="cc-row"><label><input id="source" type="checkbox" checked> Scent release</label><label><input id="scarce" type="checkbox"> Slow regrowth</label></div>
+</fieldset>
+<fieldset><legend>Cajal’s notebook</legend>
+<p id="note">Watching for new cells, contact and pruning.</p>
+<div class="cc-row"><button id="mark" class="cc-btn">Save moment</button><button id="undo" class="cc-btn" disabled>Return</button><button id="fork" class="cc-btn">Fork</button></div>
+<div id="marks" class="timeline"></div><small id="status" role="status">A fork leaves an unedited twin swimming in outline.</small>
+</fieldset>
+<details id="lab"><summary>Lab · compare childhoods</summary><div>
+<label class="line">Start with<select id="start" class="cc-btn"><option value="joined">Reunited arms</option><option value="new">Newborn</option><option value="fixed">No new cells</option></select></label>
+<label class="line">Water<select class="cc-btn" id="kind"><option value="rich">Rich garden</option><option value="quiet">Quiet garden</option><option value="chaotic">Chaotic garden</option></select></label>
+<button class="cc-btn" id="reset">Begin a new life</button>
+<label class="line">Head scent<select id="smell" class="cc-btn"><option value="full">Full signal</option><option value="contrastOnly">Differences only</option><option value="meanOnly">Average only</option><option value="cutBulb">Off</option></select></label>
+<label><input type="checkbox" id="noRing"> Silence the nerve ring’s return</label>
+<label class="line">Playback<select id="speed" class="cc-btn"><option value="1">Real time</option><option value=".5">Half speed</option><option value=".2">One fifth</option></select></label>
+<button id="export" class="cc-btn">Download this moment</button>
+<label>Reopen a saved moment<input id="import" type="file" accept=".json,application/json"></label>
+</div></details>
+</div>
+<details class="cc-more-text"><summary>Read the pool and brain</summary>
+<p>Red morsels feed him at the mouth. Green tips spring back. Two can pull each other. Heavy shells resist motion. The shaded cove softens light and current. Night leaves smell and touch intact.</p>
+<p>The top bars show the senses. Each tree belongs to one arm. Gold dots mark added memory cells. Bend and grip show commands. Tap a tree to find its arm. An arm can touch food without eating it.</p>
+<p>Try a fork and choose Differences only. The twin keeps the previous water and brain settings. A gap shows that a change mattered. It cannot say which swim was better.</p>
+<p>Reunited arms carry five seconds of separate practice. The central tissue learned from a recorded swim. The arms move in a plane and can cross. Water uses simplified drag. Growth rules and seasons are supplied. Food is finite between tides. If energy runs out, move a morsel to the head.</p>
+<a href="index.html">Earlier Kraken experiments</a>
+</details>
+</aside></div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="../style/pin.js" data-pin="#board"></script>
+<script type="module" src="habitat.mjs"></script>
+</body></html>

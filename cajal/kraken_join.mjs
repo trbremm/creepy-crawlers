@@ -5,7 +5,7 @@ import {span} from '../kraken/garden.mjs';
 
 // The central field is trained in isolation from an existing sensory tape.
 // Reconstruct the very same field as the donor before transferring slow sites.
-function school(ring,tape,shift){
+export function school(ring,tape,shift){
   let p=ring.sites.map(()=>0);
   tape.forEach(({eye,field},t)=>{
     const up=tape[(t+shift)%tape.length].up;
@@ -15,7 +15,7 @@ function school(ring,tape,shift){
   return ring.sectors.map(a=>p[a.memory]);
 }
 // Keep the learned part of each address. Release motor and pressure transients.
-function graft(l,donor){
+export function graft(l,donor){
   donor.learn.forEach(({weights},i)=>l.learn[i].weights=weights.slice());
   donor.rhythm.forEach(({weights},i)=>l.rhythm[i].weights=weights.slice());
   donor.contacts.forEach((row,i)=>row.forEach(({change},j)=>l.contacts[i][j].change=change));

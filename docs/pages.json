@@ -251,6 +251,16 @@
    "lab": "argiope/site-kraken.html"
   },
   {
+   "path": "kraken/garden.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The tidal garden",
+   "blurb": "Release a scent, pull an arm or split one swimming Kraken into two futures.",
+   "card": "style/cards/kraken.svg",
+   "question": "Can a smell change how an arm moves?",
+   "lab": "argiope/site-kraken-garden.html"
+  },
+  {
    "path": "bodygen/",
    "level": "creatures",
    "rank": "card",
@@ -2174,6 +2184,13 @@
    "generator": "argiope",
    "rank": "sub",
    "parent": "kraken/"
+  },
+  {
+   "path": "argiope/site-kraken-garden.html",
+   "title": "The tidal garden · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "kraken/garden.html"
   },
   {
    "path": "argiope/site-bodygen.html",

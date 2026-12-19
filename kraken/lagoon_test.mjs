@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import load from '../docs/tentacle/mujoco.js';
+import {grow,save,restore,foods,anchors} from '../docs/kraken/lagoon.mjs';
+const seed=JSON.parse(readFileSync('docs/kraken/lagoon-birth.json'));
+const mj=await load(),a=grow(mj,seed),b=grow(mj,seed);
+const tick=(body,n)=>{for(let t=0;t<n;t++){
+  body.step();
+  assert.equal(body.cmd.jet,0);
+  assert(body.center.every(Number.isFinite));
+}};
+assert.equal(a.d.ncon,0);
+assert.equal(a.d.qpos.length,67+2*anchors.length);
+a.brain.lobes=structuredClone(seed.joined);
+tick(a,63);
+const start=save(a);
+restore(b,start);
+tick(a,28);tick(b,28);
+assert.deepEqual(save(a),save(b));
+const same=save(a);
+b.environment.settings.current=0;b.environment.settings.sun=0;
+tick(b,20);tick(a,20);
+assert.notDeepEqual(a.cmd.torque,b.cmd.torque);
+assert(b.last.eye.every(v=>v===0));
+restore(b,same);
+const e=b.energy;
+b.environment.feed(b,b.center);
+tick(b,1);
+assert(b.energy>e&&b.meals>same.body.meals);
+assert(b.environment.dwell[foods[0]]);
+tick(b,150);
+assert(!b.environment.dwell[foods[0]]);
+restore(a,start);restore(b,start);
+a.environment.scentDrops.push({p:a.center,life:9});
+tick(a,8);tick(b,8);
+assert.notDeepEqual(a.cmd.torque,b.cmd.torque);
+console.log('Twin replay, current and light fork, mouth and regrowth, isolated scent passed');
+for(const phase of [0,1,2,3,4]){
+  a.environment.settings.phase=phase;tick(a,80);
+  console.log(phase,a.t,a.energy,a.environment.current);
+}
+a.close();b.close();
