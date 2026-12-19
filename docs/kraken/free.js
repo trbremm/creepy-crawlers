@@ -1,3 +1,4 @@
+import {sampleSkin,readSkin} from './touch_trace.mjs';
 import {step as pressureStep} from './pressure_only.mjs';
 import {stimulate} from './pressure.js';
 import {regulate,launch} from './retention.js';
@@ -226,6 +227,8 @@ export class Sea {
   }
   step(silent=false) {
     const d=this.d, s=this.sense();
+    const skin=this.plasticity?.touchTrace;
+    if(skin)readSkin(this.brain,skin,s.touch);
     this.last=s;
     if(this.brain.reward&&(this.hand||this.drive==='jet'||silent))
       sample(this.brain.reward,this.plasticity.reward,null,false);
@@ -257,6 +260,7 @@ export class Sea {
         d.xfrc_applied[6*b+2]+=force[1]/Math.max(1,h.load);
       }
       this.mj.mj_step(this.m,d);
+      if(skin)sampleSkin(this.brain,skin,d,j);
       for(let k=3;k<67;k++) work+=Math.abs(d.qfrc_actuator[k]*d.qvel[k])*.002;
     }
     this.mj.mj_forward(this.m,d);

@@ -329,6 +329,21 @@ if(job==='waveWindows'||job==='waveBalance'){
   const {run}=await import('../cajal/grove_windows.mjs');
   run({id,sea,folder,trial,balance:job==='waveBalance'});
 }
+if(job==='skinRestart'){
+  sea.restore(JSON.parse(readFileSync(0,'utf8')));
+  Object.assign(sea.brain.cut,{lock:true,blindGrove:true});
+  const commands=[],tip=[];
+  for(let i=0;i<10;i++){
+    sea.step();
+    commands.push([...sea.d.ctrl]);
+    tip.push(sea.last.touch[1][7]);
+  }
+  console.log(JSON.stringify({commands,tip}));
+}
+if(job==='skin'){
+  const {run}=await import('../cajal/grove_skin.mjs');
+  run({id,sea,folder,trial,genome});
+}
 if(['waveMechanics','waveAngles','waveClock','waveBit'].includes(job)){
   const {run}=await import('../cajal/grove_mechanics.mjs');
   run({id,sea,folder,trial,fresh:job!=='waveMechanics',clock:job==='waveClock'||job==='waveBit',bit:job==='waveBit'});

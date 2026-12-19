@@ -1,6 +1,6 @@
 const parent=require('./kraken_rhythm.cjs');
 function read(g){
-  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].includes(g?.version)||Object.keys(g).sort().join()!=='gain,orders,parent,periods,persist,rate,version'||
+  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].includes(g?.version)||Object.keys(g).sort().join()!=='gain,orders,parent,periods,persist,rate,version'||
     ![g.rate,g.persist,g.gain].every(Number.isFinite)||g.rate<=0||g.rate>1||
     g.persist<0||g.persist>1||g.gain<0||g.gain>200||
     ![g.periods,g.orders].every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isInteger))||
@@ -23,6 +23,11 @@ function read(g){
   if(g.version>=14){
     const sheet=require('./pressure_grove.cjs').read({version:1,depth:g.version===14?6:4});
     tissue.grove={sheet,hold:.995,sensitivity:4};
+  }
+  if(g.version===16){
+    // Identical local pressure pairs at every segment. No target addresses.
+    tissue.touchTrace={sites:[{leak:0,edges:[]},{leak:.95,edges:[]}],
+      inhibition:8,threshold:.5};
   }
   return {nodes,plasticity:tissue};
 }
