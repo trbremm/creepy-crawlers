@@ -17,12 +17,17 @@ with sync_playwright() as pw:
         assert stamps==sorted(set(stamps))
         assert stamps[0]=='2026-11-30'
         assert p.evaluate("stops.every(([stamp],i)=>document.querySelectorAll('#dates button')[i].getAttribute('aria-label').includes(stamp.slice(0,4)))")
+        assert p.evaluate("stops.every(([,id])=>cavePlates[id]?.svg.includes('<svg'))")
+        assert p.evaluate("new Set(stops.map(([,id])=>cavePlates[id].svg)).size===stops.length")
+        p.evaluate("select(2);select(4);select(0)")
+        p.wait_for_function("rock.dataset.scene==='0'")
         count=p.locator('#dates button').count()
         assert count>=20
         seen=set()
         for i in range(count):
             p.locator('#dates button').nth(i).click()
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            p.wait_for_function("rock.dataset.scene===String(day)")
             seen.add(hashlib.sha256(p.evaluate("rock.toDataURL()").encode()).hexdigest())
             for link in p.locator('#visit,#source,#related a').all():
                 u=urlparse(link.get_attribute('href'))

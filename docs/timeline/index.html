@@ -75,10 +75,11 @@ nav button{font-size:16px}nav{margin:0 0 12px}p{font-size:18px}
 <div><p id="story"></p><p id="after"></p><a id="visit"></a><a id="source">Day’s journal ↗</a><div id="related"></div></div>
 </article>
 <div data-material="Light on stone">Hold the light still and drag it away. Warm marks show where the wall is still bent. Pause to freeze them.</div>
-<footer>Each painting marks a day in the notebook. The moth follows a simple steering rule drawn for this wall. The links lead to the experiments and their records.</footer>
+<footer>DaVinci arranged each scene. Escher drew it in ink. The moth follows a simple steering rule drawn for this wall. The links lead to the experiments and their records.</footer>
 </main>
 <script src="../style/hyper-slice.js"></script><script src="../style/hyper-bench.js"></script>
 <script src="../style/pyro.js"></script>
+<script src="art.js"></script>
 <script src="paint.js"></script>
 <script src="cave.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script>

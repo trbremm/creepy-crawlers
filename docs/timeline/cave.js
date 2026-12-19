@@ -222,7 +222,7 @@ function select(i,focus=false){
       more.append(a)
     }
   }
-  wall.setAttribute('aria-label',title+'. A painted cave wall with a moth following the light.')
+  wall.setAttribute('aria-label',title+'. '+cavePlates[scene].alt+' A moth follows the light.')
   buttons.forEach((b,j)=>{
     if(i===j)b.setAttribute('aria-current','date')
     else b.removeAttribute('aria-current')
@@ -238,11 +238,14 @@ function select(i,focus=false){
   if(location.hash!=='#'+stamp) history.replaceState(null,'','#'+stamp)
   repaint()
 }
-function repaint(){
+async function repaint(){
+  const requested=day
+  const image=await CaveArt.plate(requested)
+  if(requested!==day || !wall.clientWidth || !wall.clientHeight)return
   const density=Math.min(2,devicePixelRatio)
   rock.width=wall.width=Math.round(wall.clientWidth*density)
   rock.height=wall.height=Math.round(wall.clientHeight*density)
-  CaveArt.paint(rock,day)
+  CaveArt.paint(rock,day,image)
   draw(performance.now())
 }
 // An independent light-sensitive surface under the moving lamp.

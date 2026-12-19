@@ -140,7 +140,11 @@ def cave_gaps(journal, cave):
 
 def check():
     delivery(True)
+    from escher.cave import generate
     errs, warns = [], []
+    with open(os.path.join(DOCS, 'timeline', 'art.js'), encoding='utf8') as art:
+        if art.read() != generate():
+            errs.append('Stale cave illustrations. Run python -m escher.cave before shipping.')
     reg = load()
     seen = {}
     lv_ids = {lv['id'] for lv in reg['levels']}

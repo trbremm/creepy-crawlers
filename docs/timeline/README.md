@@ -17,8 +17,11 @@ uses the day itself. Link other turning points under related by painting
 number. For a reversal preserve the old observation and add what
 overturned it. Do not silently rewrite history.
 
-Add the drawing in [paint.js](paint.js) before the final branch. The
-first seven December links still accept their old numeric fragments.
+Add the matching scene number to [the artist briefs](../../escher/cave.py).
+DaVinci composes each pair and Escher draws it on a transparent ground.
+The browser layers that ink over the stone in [paint.js](paint.js).
+Edit the brief or pen, then regenerate art.js. Keep each description
+accurate for readers using the canvas label. The original December links still accept their old numeric fragments.
 Share new links by ISO date, such as [the first day](index.html#2026-11-30).
 Keep the index usable by keyboard and the text legible on the paper shell.
 
@@ -26,6 +29,7 @@ Edit the timeline and Journal templates under argiope/instruments.
 The landing card lives in experiments/site/site-timeline.json. Run
 
 ~~~sh
+python -B -S -m escher.cave
 python -B -S -m pandora ship build
 python -B -S -m pandora ship check
 python docs/tools/check_cave.py
