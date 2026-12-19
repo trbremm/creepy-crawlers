@@ -32,3 +32,4 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 ## Thread
 ### 2026-12-19 01:32 · codex:kraken-grove · submit
 Follow-up at log/2026-12-19/0202-kraken-pressure-cycles.md. Reversing the full extra practice sequence changed net repairs from 16 to 76 across 579 probes. Test block placement separately. The corrupted bridge persisted in every run.
+Order control in log/2026-12-19/0221-kraken-pressure-order.md. Forward blocks with crossings first fixed 155 net versus 16 with tree first. Seed 47 briefly corrected the bridge between checkpoints. Verify a common suffix and fresh seeds.

@@ -9,7 +9,7 @@ const write=(n,x)=>writeFileSync(folder+'/'+n+'.json',JSON.stringify(x)+'\n');
 const worlds=read('worlds');
 const output=[];
 for(const w of worlds){
-  if(job==='cycles'&&w.depth!==4)continue;
+  if(['cycles','blocks'].includes(job)&&w.depth!==4)continue;
   if(job==='order'&&![3,4].includes(w.depth))continue;
   if(['bridge','wide','leaves'].includes(job)&&w.depth!==6)continue;
   const g=read('genomes')[w.depth],s=mendel.read(g);
@@ -85,7 +85,7 @@ for(const w of worlds){
     console.log(name,actual.correct,blocked.correct,history.join(','));
     continue;
   }
-  if(job==='bridge'||job==='cycles'){
+  if(['bridge','cycles','blocks'].includes(job)){
     const base=read(name);
     // Pick the bridge with the most unseen cross-component probes.
     const options=w.pairs.map((edge,k)=>{
@@ -99,6 +99,29 @@ for(const w of worlds){
       return {k,edge,spans,size:w.test.filter(spans).length,group:[...group]};
     });
     const best=options.sort((a,b)=>b.size-a.size)[0];
+    if(job==='blocks'){
+      const {blocks}=await import('./grove_blocks.mjs');
+      output.push(...blocks({w,best,truth,exam,prior:read('cycles'),stores,
+        probe:(state,noBias)=>{
+          const carrier=s.sites[s.out].edges.find(e=>e.from===s.banks[0].root.carrier);
+          assert.equal(carrier.gain,.02);
+          p=state.slice();
+          if(noBias)carrier.gain=0;
+          try{return event(best.edge,false);}
+          finally{carrier.gain=.02;}
+        },
+        start:corrupt=>{
+          reverse=corrupt?best.edge:null;
+          school(w.pairs);
+          return p.slice();
+        },
+        replay:(state,keys)=>{
+          p=state.slice();
+          for(const k of keys)event(k,true);
+          return p.slice();
+        }}));
+      continue;
+    }
     if(job==='cycles'){
       const {cycles}=await import('./grove_cycles.mjs');
       const rows=cycles({w,best,base,truth,exam,train:(keys,corrupt)=>{
