@@ -84,6 +84,11 @@ header{height:52px}.tools{min-height:44px}.stage{height:calc(100dvh - 154px);min
 #center .meta{margin-top:-10px}#center .stats{order:3}#center .plot{height:220px;min-height:220px}
 header{position:sticky;top:0;z-index:5;background:#07121d}
 }
+[data-id=signals]{height:47px;flex:none;cursor:pointer;background:#081727;border-top:1px solid var(--line)}
+#pulses[aria-pressed=true]{color:var(--blue);border-color:#467386}
+@media(min-width:941px){.blueprint{min-height:0}}
+@media(max-width:1150px){.keys{display:none}}
+@media(max-width:500px){#layer{max-width:48px}#pulses{padding:0 6px}.tools .led{font-size:10px;letter-spacing:0}}
 </style></head>
 <body data-cc="bare" data-cc-more="off"><main>
 <header>
@@ -100,6 +105,7 @@ header{position:sticky;top:0;z-index:5;background:#07121d}
 <div id="notice" role="status"></div>
 <div class="tools"><span class="tiny">Network</span>
 <div class="switch" id="network"><button aria-pressed="true">Sensory</button><button aria-pressed="false">Choice</button><button aria-pressed="false">Motor</button><button aria-pressed="false" title="Left light organ">Light L</button><button aria-pressed="false" title="Right light organ">Light R</button></div>
+<button id="pulses" aria-pressed="true" title="Switch between radial pulses and the mesh">Pulses</button>
 <label>Slice <input id="layer" type="range" min="0" max="7" value="0"><output id="depth">All</output></label>
 <button class="square" data-icon="reset" id="reset" title="Reset rotation and slice" aria-label="Reset view"></button>
 <span class="spacer"></span><span class="keys">Drag to rotate · Point to inspect</span><span class="tiny led" id="mode">Connecting</span>
@@ -112,6 +118,7 @@ header{position:sticky;top:0;z-index:5;background:#07121d}
 <label>Device<select data-id="device" disabled></select></label>
 <label>Motor<input type="range" min="0" max="255" value="255" data-id="level"><output data-id="units">255</output></label></div>
 <div class="blueprint"><canvas data-id="mesh" tabindex="0"></canvas></div>
+<canvas data-id="signals" aria-label="Peak displacement in each network"></canvas>
 <div class="read"><b data-id="action">Waiting</b><span data-id="cell"></span></div>
 </article></template>
 <section id="center" class="panel">
@@ -122,7 +129,7 @@ header{position:sticky;top:0;z-index:5;background:#07121d}
 <canvas id="balance" aria-label="Private votes and combined decision, common and opposing motor waves"></canvas>
 <div id="tip">Point to a signal or a node for details.</div></div></section>
 </div>
-<div class="playback"><button id="pause" class="square" data-icon="pause" aria-label="Freeze display" title="Freeze display only"></button><output id="clock"></output>
+<div class="playback"><button id="pause" class="square" data-icon="pause" aria-label="Freeze display" title="Freeze display only"></button><output id="clock"></output><button id="rate" hidden title="Simulation playback speed" aria-label="Simulation playback speed">1×</button>
 <input id="time" type="range" min="0" max="1000" value="1000" aria-label="Review telemetry">
 <button id="edge" data-icon="edge">Latest</button><span id="caption"></span></div>
 </main><script src="/style/pyro.js"></script><script src="/style/site.js"></script><script src="/console.js"></script></body></html>
