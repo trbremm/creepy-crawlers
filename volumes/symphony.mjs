@@ -118,10 +118,16 @@ export function symphony(config,saved,cut={}){
     // through family stems and a central cube can bias each output.
     const senses=proposals[0].afferents.map((_,k)=>mean(proposals.map((p,i)=>
       cut.side===i?0:p.afferents[k])));
-    [...senses,...bids].forEach((v,k)=>tree.excite(8*k,Math.tanh(v)));
+    [...(cut.deafferent?senses.map(()=>0):senses),...bids].forEach((v,k)=>tree.excite(8*k,Math.tanh(v)));
     tree.step({},{split:cut.root});
     const returns=tree.displacement(bids.map((_,i)=>8*(i+senses.length)+4));
-    const [x,y,a,b,c,d,e,f,r]=bids.map((v,i)=>v+(cut.flat?0:g.branch*returns[i]));
+    const center=g.tree.shape[2]*4-8;
+    const root=tree.displacement(Array.from({length:8},(_,k)=>center+k));
+    const [x,y,a,b,c,d,e,f,r]=bids.map((v,i)=>{
+      const [plus,minus]=g.readout[i];
+      const shared=cut.localOnly?0:g.trunk*(root[plus]-root[minus]);
+      return v+(cut.flat?0:g.branch*returns[i]+shared);
+    });
     const mix={propulsion:sigmoid(g.drive*a),inhibition:sigmoid(g.drive*b),
       attention:sigmoid(c),memory:sigmoid(d),exploration:sigmoid(e),
       expression:Math.tanh(f),turn:Math.tanh(r)};

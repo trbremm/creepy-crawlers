@@ -46,7 +46,7 @@ def forks(run,state,rows,probes):
                     maxMix=round(max(abs(a['mix'][k]-b['mix'][k])
                                      for a,b in zip(base,other) for k in a['mix']),8))
     changes={k:difference(replay({k:True})) for k in
-             ('meanOnly','contrastOnly','unplug','flat','root','join')}
+             ('meanOnly','contrastOnly','unplug','flat','root','localOnly','deafferent','join')}
     changes['kick']=difference(replay(shove=True))
     gap=run(sample=dict(tape[-1][0],reconnected=True))
     assert gap['velocity']['expected']==[None]*3
@@ -64,11 +64,11 @@ def study(seed):
         states,probes=[None,None],[{},{}]
         rows,_=life(call,seed,frames,probes=probes,states=states)
         with worker(config) as run:
-            report('tree',rows,[dict(scores=forecasts(r,probes[i]),
+            report('trunk',rows,[dict(scores=forecasts(r,probes[i]),
                 cuts=forks(run,states[i],r,probes[i])) for i,r in enumerate(rows)])
         report('flat',life(call,seed,frames,cut={'flat':True})[0])
         report('tide',life(call,seed,frames,tide=True)[0])
-        if seed==137:
+        if seed==461:
             report('pulseArena',life(call,seed,140,model=Arena)[0])
 
 

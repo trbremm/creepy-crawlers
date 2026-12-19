@@ -126,7 +126,10 @@ def symphony():
                            speedScale=.32,velocityScale=.15,decay=.28,trust=.04,strain=.75,
                            families=[[0,1,2,3,13],[4,5,6,11,12],[7,8,9,10],
                                      [14,15,16],[17,18,19,20,25],[21,22,23,24]],
-                           branch=.28,contacts=[0,4,6,8,2,10,11,7,5],
+                           branch=.055,trunk=.46,
+                           # Opposed central sites, one pair for each output.
+                           readout=[[0,1],[2,3],[2,1],[1,2],[1,3],[3,0],[0,2],[3,1],[0,3]],
+                           contacts=[0,4,6,8,2,10,11,7,5],
                            coupling=.23,drive=2.4,turn=.85,write=.65,
                            attention=.6,forecast=.9,observation=.6))
 
@@ -144,7 +147,7 @@ def _tree(mesh,families):
     for j,family in enumerate(families):
         stem=8*(count+j)
         for corner,leaf in enumerate(family):
-            edges.append([8*leaf+4,stem+corner,1,0])
-        edges.append([stem+7,8*root+j,1,1])
+            edges.append([8*leaf,stem+corner,1,0])
+        edges.append([stem,8*root+j,1,1])
     return dict(mesh,shape=[2,2,2*(root+1)],edges=edges,substeps=5,
                 lateral=.11,axial=.21,restore=.095,damping=.76)

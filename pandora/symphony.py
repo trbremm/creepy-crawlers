@@ -146,6 +146,7 @@ def summary(rows):
     mix=[c['mix'] for s,c,h in rows if 'mix' in c]
     return dict(frames=len(rows),moving=len(moving),interior=sum(0<v<255 for v,a in motors),
         codes=len(set(v for v,a in motors)),motorSpan=[min(v for v,a in motors),max(v for v,a in motors)],
+        slew=round(sum(abs(math.remainder(motors[j][1]-motors[j-1][1],360)) for j in mid)/max(1,len(mid)),2),
         turns=sum(changed(j) for j in mid),
         simultaneous=sum(changed(j) and motors[j][0]!=motors[j-1][0] and
             rows[j][1]['ink']['rgb']!=rows[j-1][1]['ink']['rgb'] for j in mid),
