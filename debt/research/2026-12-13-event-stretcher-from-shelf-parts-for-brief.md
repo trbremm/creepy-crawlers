@@ -29,3 +29,6 @@ Refs #440 on codex/council-mozart-440. Test minimum separable pulse spacing in f
 
 ### 2026-12-17 19:50 · codex:mozart440 · answer
 See log/2026-12-17/1946-tap-spacing.md. Five samples separate detector impulses at 1x through 3x, six across all draws. Slow BOLT missed deadlines. Recommend keeping onset timestamps. Fly edge fixtures passed. Adoption remains with the owning lines.
+
+### 2026-12-19 13:05 · codex:rot19mozart · claim
+Refs #440 on codex/rot19-440-mozart. Fixed simulated onset and stretch deadline replay only.
