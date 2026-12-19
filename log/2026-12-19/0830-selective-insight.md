@@ -32,7 +32,7 @@ remain. No new relation or live-body transfer was tested.
 
 A fresh run of the homeostasis extractor against the pinned Git
 catalog preserved all prior generated proofs, recipes and bindings,
-plus all five manual IDs. The adjacent JSON lists 7 verified recipe
+plus all five manual IDs. The [original inventory](../../insight/results/0830-selective-insight.json) lists 7 verified recipe
 mappings, 5 manual and 202 unresolved out of 214, grouped by unmatched
 part sets. 29 derived recipes include eight new steps. No scheduled
 installation was changed. The separate generic observation-array
@@ -57,6 +57,6 @@ runs. The two deliberately wrong alternatives remain in grown.json.
     python -B -m pandora growth check
 
 The grow command independently rebuilds in a second process before
-publishing. Compare the inventory output as JSON with the adjacent
-file. The inventory reads Git objects at the pinned base. Re-run the
+publishing. Compare the inventory output as JSON with the original
+inventory. See [integration](1221-insight-promotion.md) for the new shelf digest. The inventory reads Git objects at the pinned base. Re-run the
 remaining comparisons before extending these bindings.
