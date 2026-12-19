@@ -1,0 +1,13 @@
+{
+  "topic": "choice-dial-reversal",
+  "intent": "Separate incoming history from dial position and density in the matched walks.",
+  "intervention": "Match front angle across densities then balance angle and outgoing direction within half density. Add starting strength separately.",
+  "observation": "15/486 half losses matched unit angle to 0.1 slice, with no unit losses. Continuing lost 0.843 more per thousand after position balancing. Adding strength excluded 710/978 loss events.",
+  "interpretation": "Measured position alone did not remove the excess in these walks.",
+  "uncertainty": "Repeated visits, sparse matched losses and no fresh validation. No repair.",
+  "next_test": "Construct equal-strength arrivals from both directions in bins lacking overlap.",
+  "source": "log/2026-12-19/1307-darwin435.md",
+  "revision": "22898cec0e633df46c82b90f9b5ce629e2da89ce",
+  "outcome": "challenges",
+  "audience": "Decision, density and Cajal"
+}
