@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-kraken-value"><h2>19 December 2026. Two clues can add up to silence</h2><p>Kraken opened two sensors 34 times. One always carried the right clue. In 17 cases the other cancelled it before the arms could use it. <a href="../argiope/kraken-moire.html">Compare listening at the same cost</a>.</p></article>
 <article class="day" id="d2026-12-19-kraken-join"><h2>19 December 2026. Can one rhythm do the job?</h2><p>Keeping the same sensors open cost Kraken eight correct answers in 96 trials. Giving it the right rhythm for each world let it change sensors exactly as before. We still need to learn whether growing a new contact helps it find that rhythm. <a href="../argiope/kraken-moire.html">Compare listening strategies</a>.</p></article>
 <article class="day" id="d2026-12-19-kraken-offsets"><h2>19 December 2026. A good catch can arrive late</h2><p>We turned both targets together. In one pose all 81 correct holds finished on time. In the other, only 29 of 83 did. The first target switched only when the pressure signals cancelled. <a href="../argiope/kraken-moire.html">Compare the two poses</a>.</p></article>
 <article class="day" id="d2026-12-19-kraken-boundary"><h2>19 December 2026. A different place to listen</h2><p>Six tissues passed, then none. <a href="../argiope/kraken-boundary.html">Move the receiver without changing a single branch.</a></p></article>
