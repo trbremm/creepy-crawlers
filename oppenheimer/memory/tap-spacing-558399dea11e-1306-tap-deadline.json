@@ -1,0 +1,13 @@
+{
+  "topic": "tap-spacing",
+  "intent": "Can a retained onset rescue the slow tap deadline?",
+  "intervention": "Fixed #440 replay with a delay-only fork, first and second high, one onset tag per qualified run and original scorer.",
+  "observation": "Hard ear on slow sensor scored 119/252 directly and zero after three samples of delay or stretch. Tags preserved 57 original successes plus 7 or 8 gains. Quiet 142/144.",
+  "interpretation": "Past event time and time available to act differ. Preserve the direct onset path.",
+  "uncertainty": "Same author, fixed synthetic inputs, external timestamp matching and no live adoption.",
+  "next_test": "Test direct onset alongside the held level at the consumer under its original deadline.",
+  "source": "log/2026-12-19/1306-tap-deadline.md",
+  "revision": "558399dea11ec1fb4ccd21b10b7e2933ee012b02",
+  "outcome": "challenges",
+  "audience": "BOLT and shelf event readers"
+}
