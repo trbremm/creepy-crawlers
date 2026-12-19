@@ -10,12 +10,13 @@ export function sketch({gene:g,organ},saved){
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const W=g.width,H=g.height,n=W*H;
   const arms=g.directions.flatMap(([dx,dy])=>g.pressures.map(pressure=>({dx,dy,pressure})));
+  const width=g.horizon+1,size=width*(g.gains?.length??1);
   const state=saved?structuredClone(saved):{
     seed,fields:arms.map(()=>Array.from({length:81},()=>.002*random())),
-    duration:Array.from({length:g.horizon+1},()=>.001*random()),trials:0};
+    duration:Array.from({length:size},()=>.001*random()),trials:0};
   if(state.seed!==g.retina.seed||state.fields.length!==arms.length||
      state.fields.some(a=>a.length!==81||a.some(v=>!Number.isFinite(v)||Math.abs(v)>1))||
-     state.duration.length!==g.horizon+1||state.duration.some(v=>!Number.isFinite(v)||Math.abs(v)>5))
+     state.duration.length!==size||state.duration.some(v=>!Number.isFinite(v)||Math.abs(v)>5))
     throw Error("invalid sketch contacts");
   function pass(data,sensory,cut={}){
     const packet=Array(25).fill(0),out=[];
@@ -41,15 +42,33 @@ export function sketch({gene:g,organ},saved){
     state.fields[a].forEach((w,i)=>state.fields[a][i]+=g.gain*(seen[i]-w));
   }
   // A contact for each possible movement duration learns its own net return.
-  function reinforce(t,reward){
+  function reinforce(t,reward,k=0){
+    t+=k*width;
     state.duration[t]+=g.gain*(reward-state.duration[t]);
     state.trials++;
   }
   function plan(cut){return cut.muteMotor?0:winner(state.duration);}
+  function intention(){
+    const a=plan({});
+    return {limit:a%width,k:Math.floor(a/width)};
+  }
   // Match a learned stroke field to unmet surface pressure.
   // For each starting site the strongest movement excites its motor.
-  function move(target,paper,cut={}){
+  function move(target,paper,cut={},k=0){
     const x=pass(target.map((v,i)=>(cut.blind?0:v)-(cut.dry?0:paper[i])),true,cut);
+    if(k){
+      const [power,inhibit]=g.gains[k];
+      const raw=pass(cut.blind?target.map(()=>0):target,true,cut);
+      const ink=pass(cut.dry?paper.map(()=>0):paper,true,cut);
+      for(let i=0;i<n;i++){
+        let near=0;
+        for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){
+          const j=i+b*W+a;
+          if(j>=0&&j<n&&i%W+a===j%W)near+=ink[j]/(1+a*a+b*b);
+        }
+        x[i]=Math.max(0,raw[i])**power-ink[i]-inhibit*near;
+      }
+    }
     const loads=new Float64Array(n),ids=new Int32Array(n);
     const active=state.fields.map(row=>row.map((v,j)=>[v,j%9-4,Math.floor(j/9)-4]).filter(([v])=>v>.005));
     for(let i=0;i<n;i++){
@@ -69,5 +88,5 @@ export function sketch({gene:g,organ},saved){
     if(signals[i]<=0)return null;
     return {i,...arms[ids[i]]};
   }
-  return {babble,observe,move,reinforce,plan,save:()=>structuredClone(state)};
+  return {intention,babble,observe,move,reinforce,plan,save:()=>structuredClone(state)};
 }

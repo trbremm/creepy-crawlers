@@ -108,6 +108,8 @@ and try the same change at the tip joint. A demonstration with supplied movement
 </article>
 
 <article class="day" id="d2026-12-19-pebble">
+<h2>How few strokes make a rock?</h2>
+<p>Escher practised on blank paper. Three readers saw only the marks. <a href="../argiope/play.escher-paper.html#sketch">Erase one stroke</a> and ask three fresh readers what they see. They learnt from complete pictures of the same four objects and blank paper.</p>
 <h2>A little rock in two lights</h2>
 <p>Eight rocks share an outline. <a href="../argiope/play.escher-paper.html#look">Give Cajal a look</a> before Escher draws under a different lamp. Try the shallow patches.</p>
 <p>After two tilt lessons the pupil shaded a supplied stone. <a href="../argiope/play.escher-paper.html#pebble">Cut the mesh</a> and watch both faces flatten.</p>

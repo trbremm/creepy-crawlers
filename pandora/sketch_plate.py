@@ -45,4 +45,11 @@ if __name__=="__main__":
         log=d["school"]["stages"][-1]["log"]
         assert replay(log,9)==d["test"]["exam"]["live"]["paper"]
         sheet(browser,[(f"{n} strokes",replay(log,n)) for n in (0,5,9,len(log)-1)],"first")
+        runs=[json.loads((HOME/f"space-{seed}.json").read_bytes())["test"] for seed in (29,47,11)]
+        log=runs[0]["exam"]["live"]["log"]
+        sheet(browser,[(f"{n} strokes",replay(log,n)) for n in (0,4,8,12)],"progress")
+        sheet(browser,[("Reference",json.loads((HOME/"references.json").read_bytes())[1])]+
+              [(str(r["limit"])+" strokes",r["exam"]["live"]["paper"]) for r in runs],"stops")
+        sheet(browser,[(title,item["paper"]) for title,item in
+              zip(["Rock","Ball","Block","Peak"],runs[0]["all"][1:])],"others")
         browser.close()

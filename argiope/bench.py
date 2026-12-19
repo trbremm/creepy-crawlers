@@ -65,6 +65,10 @@ def payload(root, g):
     if kind == "paper":
         from mendel import escher
         data = load(root/"escher/paper/11-memory.json")
+        pupil=load(root/"escher/sketch/space-29.json")
+        data["sketch"]=dict(log=pupil["test"]["exam"]["live"]["log"],
+                            eyes=[dict(organ=escher.grow(escher.retina(state["seed"])),state=state)
+                                  for state in pupil["audit"]])
         from mendel import artist_pair
         from mendel import cajal
         from pandora.rock_look import POINTS
@@ -174,6 +178,7 @@ def draw(root, g, style):
             source += module(f"pandora/escher_{name}.mjs")+"\n"
         source += module(f"escher/{name}.js")
         if name=="paper":
+            source += "(()=>{\n"+module("pandora/sketch.mjs")+"\n"+module("escher/sketch.js")+"\n})();\n"
             source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/pebble.js")+"\n})();\n"
             source += ("(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("volumes/cajal_stop.mjs")
                        +"\n(()=>{\n"+module("pandora/rock_look.mjs")+"\n"+module("escher/rock_look.js")+"\n})();})();\n")

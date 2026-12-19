@@ -2991,6 +2991,13 @@
           "volumes/escher.mjs",
           "volumes/voice.mjs",
           "escher/paper.js",
+          "escher/sketch.js",
+          "escher/sketch/space-29.json",
+          "pandora/sketch.mjs",
+          "volumes/sketch.mjs",
+          "mendel/sketch.py",
+          "pandora/sketch.py",
+          "pandora/sketch_space.py",
           "escher/pebble.js",
           "escher/rock_look.js",
           "escher/pebble/looking.json",
@@ -3018,6 +3025,11 @@
           "Voice"
         ],
         "claims": [
+          [
+            "From a blank sheet",
+            "12, 14 and 16 strokes",
+            "Three fresh readers accepted all three rocks. Removing a stroke gave 121 rock votes in 126 tries."
+          ],
           [
             "Moving the light",
             "8 of 8 strong, 6 of 8 shallow",
@@ -3081,6 +3093,13 @@
         "volumes/escher.mjs": "243ccdd09420d8ee70b322a82abc6caadd66d5641cb68537332d946d0461a909",
         "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
         "escher/paper.js": "005a522f7c00d6b9aef3a375ac4afa29da86a3a9e1facd3032bc9096668d1ba3",
+        "escher/sketch.js": "4f7695aa2523809a8d80b0fd087d14823ca123691f39bf4b9e7ecf21f36332d2",
+        "escher/sketch/space-29.json": "13b96dcd0982430c439768f8756821c9b1c647117a213c48beee1d52da291a70",
+        "pandora/sketch.mjs": "7c175232b7f5599d6eb080d468bf05b985149df6ddf692338d52c9a62da4b7a8",
+        "volumes/sketch.mjs": "95a31d9020a51407ec3bba509903f978a3945783cddd05ed895c111bf74ab726",
+        "mendel/sketch.py": "b251a31fa596e3438dd18819a4942aa42ed9b0f6d75374c7359e2547808c5931",
+        "pandora/sketch.py": "d071464d5167229bff0cc0f80c0872ada1c2c82f9d2a63b4882b02fca135e365",
+        "pandora/sketch_space.py": "0f622c8763641812f9dd339be1d9de096dfee864fcb2a9c6c26abd7e662add6a",
         "escher/pebble.js": "a3e8c24ddae00c8c232dc21b6d8b2d4a7230e26ccbaa7de5e89b65336e7a10a2",
         "escher/rock_look.js": "37a352b4cb9ac624b6e73c9a1f6f05c96d297fbbc47c57c43bc1d69dcb4a8a77",
         "escher/pebble/looking.json": "2ae31e314956dadd0de5ea056a2dd952f6cc05fe45ab34e67ce38a5b68e0813f",
@@ -25238,8 +25257,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "0883c9252ef6a235986adb1a99998bbd58dd7eb5e932fed001e5a3f550e1d38c",
-      "output_sha256": "558872a582e4566753b43f34c43bf7db2d5d09fe845677483e3e1984102df0c5"
+      "instrument_sha256": "c84e9d631568f4521341167cfef55baa359efed9dd58a2f1de39da6d4b47219e",
+      "output_sha256": "0f9c829c3e43cf85384c6cc354aa872834c9e952c43f2f442b4e1704c9248ad1"
     },
     {
       "id": "site-choosing",
@@ -27035,7 +27054,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "2535548764b4c816ecad5d065748c55b9a93a56bca2040da0485363b63aa54a9"
+      "output_sha256": "d5147659051126217c3f91d466aeec17b3cc88a9b0b0736d3161192e7bb7c928"
     },
     {
       "id": "site-material-local-arms",
