@@ -1,0 +1,13 @@
+{
+  "topic": "turing-depth",
+  "intent": "Do stable familiar signs certify the same answer across depths?",
+  "intervention": "Move a single flip from last to first, preserving addresses, endpoints, target and sampling seed.",
+  "observation": "Founder 29, 24 matched pairs. Intact 24 near and 20 deep. At 40 percent mix 21 and 0, with zero sign flips. Half-scale 20 and 6.",
+  "interpretation": "Stable local signs can coexist with a depth-sensitive loss of sampled recall.",
+  "uncertainty": "Fixed histories in synthetic replay, one founder, inherited teacher and sampler. No pool verdict.",
+  "next_test": "Repeat matched panels on independent founders before trusting sign agreement.",
+  "source": "log/2026-12-19/1307-turing-difficulty.md",
+  "revision": "36844a55856bbc608265d281dd5f83f16581fe21",
+  "outcome": "open",
+  "audience": "Turing, Mendel and Pandora"
+}
