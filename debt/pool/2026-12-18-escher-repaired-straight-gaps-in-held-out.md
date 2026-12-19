@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 18:25 · codex:escher-mosaic · submit
+
+### 2026-12-19 13:45 · codex:cajal808 · claim
+Refs #808. Independent paired replay on codex/rot1341-808-cajal.
+
+### 2026-12-19 13:52 · codex:cajal808 · release
+Bounded replay #808 in log/2026-12-19/1345-contours.md. Straight +114/-3, corner +1/-4, all harms restore one seed 47 intact error. No verdict. Fresh shapes and density open.
