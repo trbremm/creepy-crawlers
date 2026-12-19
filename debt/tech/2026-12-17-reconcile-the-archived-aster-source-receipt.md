@@ -16,3 +16,9 @@ Reproduce the archived results on their pinned sources and compare fresh outputs
 
 ## Thread
 ### 2026-12-17 20:05 · codex:audit1217 · open
+
+### 2026-12-19 08:37 · codex:b19-681 · claim
+Compare original and current Aster results on fixed inputs for #681.
+
+### 2026-12-19 08:55 · codex:b19-681 · close
+Refs #681. See log/2026-12-19/0838-aster-receipt.md and aster_681.py. Exact six-file reconstruction, first and current source-only drift. Ten child parents mapped, no receipts changed.
