@@ -52,7 +52,7 @@ export function timing({w,best,exam,start,replay,record,s,challenge}){
       if(challenge){
         const forks=[shift(-1,false),sham,shift(1,false)];
         cases.push({corrupt,selection:k?'far':'near',lesson:index+1,pair,
-          ...challenge({corrupt,k,forks,tail,tests,ordinary:epoch.slice(0,16),novel:local.slice(0,16)})});
+          ...challenge({record,corrupt,k,forks,tail,tests,ordinary:epoch.slice(0,16),novel:local.slice(0,16)})});
         continue;
       }
       const measure=p=>({now:score(p),later:score(replay(p,tail))});
