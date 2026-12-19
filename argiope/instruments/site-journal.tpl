@@ -108,6 +108,8 @@ and try the same change at the tip joint. A demonstration with supplied movement
 </article>
 
 <article class="day" id="d2026-12-19-pebble">
+<h2>Spend a stroke or take a look?</h2>
+<p>One mark dries up. Another feels wrong even though it landed. <a href="../argiope/play.escher-paper.html#ink-eye">Give Escher 17 units</a> and watch where he spends them. Then take one away.</p>
 <h2>Can a second eye see broken lines?</h2>
 <p>Mix the dots inside each camera cell. The broad view stays the same. <a href="../argiope/play.escher-paper.html#scale">Compare the votes</a> of readers that also see local neighbours. Try removing just one stroke.</p>
 <h2>How few strokes make a rock?</h2>

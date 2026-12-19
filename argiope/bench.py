@@ -66,6 +66,13 @@ def payload(root, g):
         from mendel import escher
         data = load(root/"escher/paper/11-memory.json")
         pupil=load(root/"escher/sketch/space-29.json")
+        from mendel import ink_eye
+        focus=load(root/"escher/sketch/focus-29.json")
+        rough=load(root/"escher/sketch/eye-29.json")
+        parent=load(root/"escher/sketch/piece-29.json")
+        data["inkEye"]=dict(board=ink_eye.grow(focus["gene"]),
+                            hand=parent["school"]["state"],saved=rough["state"],focus=focus["focus"],
+                            goal=load(root/"escher/sketch/references.json")[1])
         data["scale"]={}
         for variant in ("outline","join","tips","waves","late","piece"):
             record=load(root/f"escher/sketch/{variant}-29.json")
@@ -184,6 +191,13 @@ def draw(root, g, style):
             source += module(f"pandora/escher_{name}.mjs")+"\n"
         source += module(f"escher/{name}.js")
         if name=="paper":
+            source += ("(()=>{\nconst retina=develop;\n"
+                       +"const developEye=(()=>{\n"+module("volumes/cajal_stop.mjs")+"\nreturn develop;})();\n"
+                       +module("volumes/sketch.mjs")+"\n"
+                       +module("volumes/ink_eye.mjs").replace("eye=develop(","eye=developEye(")+"\n"
+                       +module("pandora/sketch.mjs").split("function draw(")[0]
+                       +module("pandora/outline.mjs").split("function frame(")[0]
+                       +module("pandora/ink_eye.mjs")+"\n"+module("escher/ink_eye.js")+"\n})();\n")
             source += ("(()=>{\n"+module("pandora/sketch.mjs")+"\n"
                        +module("pandora/outline.mjs").split("function frame(")[0]
                        +module("escher/sketch.js")+"\n})();\n")
