@@ -123,7 +123,8 @@ The rule was run on every word a program already read that the schema refused, a
 | --- | --- | --- |
 | `gaits`, `costs.*`, `economy` | trial | read, make a distinction, a rival was run (pillbug 3 lines without, 9 with; typed costs starve, measured costs arrive 18 of 18). One animal |
 | `arrive` | trial, typed as a sense | five animals write it and one means a sense. Four write a sentence, and on the grasshopper the designer turns the sentence into a port no body has |
-| `arousal`, `wave_amp`, `steer_gain`, `vigour`, `food_seen_level` | core in the schema, **trial** by the rule | only the fish uses them |
+| `arousal`, `wave_amp`, `steer_gain`, `vigour` | core in the schema, **trial** by the rule | only the fish uses them |
+| `food_seen_level` | trial | The designer sets a positive eye example for both needs. The joint fish uses a fixed 1/20 threshold. [Receiver check](../log/2026-12-19/0838-fish-eye-level.md) |
 | `mirror`, `moves_with` | trial, silent | no want line depends on them. Only the plan layer reads them, which the judge does not run yet |
 | `moved_by` (PR 393) | trial in its own dialect when merged | passes G2, G3, G5, G7, G9; fails G6 across six animals (37 lines no hand brain has, 0 on the fly) |
 | `keep ... at` (PR 393) | trial after a rename | `at` already means where a port sits: one name, two meanings |

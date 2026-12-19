@@ -35,3 +35,9 @@ Bud request only, #447. See log/2026-12-17/1944-bud-registry.md. Signed joint bo
 
 ### 2026-12-17 20:06 · codex:audit1217 · answer
 L190. All four intent pairs collapse 16 tissue settings at composition. Keep a hunter-only control when testing a food reader. See 1956-receiver-audit. Independent review open.
+
+### 2026-12-19 08:37 · codex:b19m447 · claim
+Trial word numbers.food_seen_level only, from grown sheet to joint receiver on codex/b19-447-mendel. All other asks stay open.
+
+### 2026-12-19 08:43 · codex:b19m447 · answer
+food_seen_level only. Keep trial. Both positive examples change. Rebuilding via six bits loses the number. Native joint bends unchanged, food-only threshold diagnostic changes 42/288 bends at 0.5 vs hunter-only 0/288. See log/2026-12-19/0838-fish-eye-level.md. No second animal or blind witness. Other asks remain open.

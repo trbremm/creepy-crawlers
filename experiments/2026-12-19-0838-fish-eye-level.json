@@ -1,0 +1,41 @@
+{
+  "title": "Does the fish eye level reach the swimmer?",
+  "question": "Does the fish eye level reach the swimmer?",
+  "mechanism": "Compare the positive example on two want lines with the held fish head used by the joint compiler.",
+  "try": "Compare hunter-only and food-only pulses at half intensity.",
+  "observe": "At half intensity only the private food threshold changes vigour and bends.",
+  "prediction": "The clash examples change while the native board stays fixed.",
+  "control": "Copy the head for the food eye alone and swap the two threshold settings. Present a hunter alone.",
+  "procedure": "Run python -B -m joint.food_level with the stock 011110 card and the same two side pulses.",
+  "limits": "One fish on fixed inputs. The private threshold is a supplied diagnostic.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-19-0838-fish-eye-level",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "fish",
+    "relation": "compare",
+    "partner": "fish",
+    "alt": "Two fish compare a shared head with an isolated food threshold."
+  },
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-19/0838-fish-eye-level.md",
+    "joint/food_level.py",
+    "joint/results/food_level.json"
+  ],
+  "related": [],
+  "parts": [
+    "Fish",
+    "Body card"
+  ],
+  "claims": [
+    [
+      "Food-only pulse at half intensity",
+      "0 versus 42 changed bends out of 288",
+      "Native versus private threshold on one compiled board design"
+    ]
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "roundtrip": [
+    {
+      "level": 0.3,
+      "examples": {
+        "eye": 0.3,
+        "hunter_eye": 0.3
+      },
+      "bits": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "standard_readback": null,
+      "lost": true,
+      "rebuilt": 0.3
+    },
+    {
+      "level": 0.7,
+      "examples": {
+        "eye": 0.7,
+        "hunter_eye": 0.7
+      },
+      "bits": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "standard_readback": null,
+      "lost": true,
+      "rebuilt": 0.3
+    }
+  ],
+  "arms": {
+    "native": {
+      "same_source": true,
+      "same_board": true,
+      "rows": {
+        "eye:0.02": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              0.4
+            ],
+            [
+              0.4
+            ]
+          ]
+        },
+        "eye:0.5": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        },
+        "eye:1.0": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        },
+        "hunter_eye:0.02": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              0.4
+            ],
+            [
+              0.4
+            ]
+          ]
+        },
+        "hunter_eye:0.5": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        },
+        "hunter_eye:1.0": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    "food": {
+      "same_source": false,
+      "same_board": false,
+      "rows": {
+        "eye:0.02": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              0.4
+            ],
+            [
+              0.4
+            ]
+          ]
+        },
+        "eye:0.5": {
+          "changed": {
+            "v": 24,
+            "s": 0,
+            "bends": 42
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              0.4
+            ]
+          ]
+        },
+        "eye:1.0": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        },
+        "hunter_eye:0.02": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              0.4
+            ],
+            [
+              0.4
+            ]
+          ]
+        },
+        "hunter_eye:0.5": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        },
+        "hunter_eye:1.0": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    "swap": {
+      "same_source": false,
+      "same_board": false,
+      "rows": {
+        "eye:0.02": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              0.4
+            ],
+            [
+              0.4
+            ]
+          ]
+        },
+        "eye:0.5": {
+          "changed": {
+            "v": 24,
+            "s": 0,
+            "bends": 42
+          },
+          "vigour": [
+            [
+              0.4
+            ],
+            [
+              1.0
+            ]
+          ]
+        },
+        "eye:1.0": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        },
+        "hunter_eye:0.02": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              0.4
+            ],
+            [
+              0.4
+            ]
+          ]
+        },
+        "hunter_eye:0.5": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        },
+        "hunter_eye:1.0": {
+          "changed": {
+            "v": 0,
+            "s": 0,
+            "bends": 0
+          },
+          "vigour": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
