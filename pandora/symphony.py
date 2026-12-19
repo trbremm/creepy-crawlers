@@ -17,8 +17,8 @@ def grow():
 
 
 @contextmanager
-def worker(config):
-    with subprocess.Popen(['node','pandora/symphony.mjs'],cwd=ROOT,
+def worker(config,module="pandora/symphony.mjs"):
+    with subprocess.Popen(['node',module],cwd=ROOT,
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE) as p:
         def call(**kw):
             p.stdin.write(encode(kw)+b'\n')
