@@ -14,7 +14,7 @@
 <figure class="ag-illustration"><a href="../argiope/illustrations/seam-select.svg"><img src="../argiope/illustrations/seam-select.svg" alt="A wave travels to one group of cells along the row." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Follow the rail instructions and ask A, B and NOW. Try AA in place of B, then switch dialects.</p><p>The same cue asks the two pupils about different events. Both use the same three outputs.</p>
 <div class="cc-note"><b>Control</b> Cut the path of the wave, exchange the meanings of the cues or silence the motor connections.</div>
-<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Ouroboros, Voice tissue, Mendel, Pandora.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>pandora/selective.py</code> → position-state</li><li><code>mendel/return_seams.py</code> → position-board</li><li><code>volumes/selective.mjs</code> → position-wave</li><li><code>pandora/selective.mjs</code> → position</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Replies followed the event after a new edit.</td><td>9792 of 9792 shifted questions matched the correct event.</td><td>Six lengths from 7 to 63</td></tr><tr><td>The path carried the question.</td><td>1696 of 9792 correct after severing the path.</td><td>Original questions</td></tr><tr><td>The wave reached the oldest edit.</td><td>Both pupils recovered it after 1024 edits.</td><td>One founder in two dialects</td></tr></tbody></table><p>Two binary eyes, ideal transmission and supplied growth every three edits. The reader stays the same size. Storage and travel cost grow. The long run sampled one founder.</p><h2>Parts and connections</h2><p>Ouroboros · Voice tissue · Mendel · Pandora</p>
@@ -174,14 +174,26 @@
     &quot;sha256&quot;: &quot;76af2bbf91c47b1b2faf304848f6b483d5488ea28bd1d9d0249262edd261dc36&quot;
   },
   &quot;insight&quot;: {
-    &quot;status&quot;: &quot;unmapped&quot;,
-    &quot;steps&quot;: [],
-    &quot;missing&quot;: [
-      &quot;Ouroboros&quot;,
-      &quot;Voice tissue&quot;,
-      &quot;Mendel&quot;,
-      &quot;Pandora&quot;
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;pandora/selective.py&quot;,
+        &quot;output&quot;: &quot;position-state&quot;
+      },
+      {
+        &quot;source&quot;: &quot;mendel/return_seams.py&quot;,
+        &quot;output&quot;: &quot;position-board&quot;
+      },
+      {
+        &quot;source&quot;: &quot;volumes/selective.mjs&quot;,
+        &quot;output&quot;: &quot;position-wave&quot;
+      },
+      {
+        &quot;source&quot;: &quot;pandora/selective.mjs&quot;,
+        &quot;output&quot;: &quot;position&quot;
+      }
     ],
+    &quot;missing&quot;: [],
     &quot;reader&quot;: &quot;unmapped&quot;
   },
   &quot;delivery&quot;: &quot;match&quot;

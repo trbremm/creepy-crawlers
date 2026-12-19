@@ -70,6 +70,26 @@ class Practice(unittest.TestCase):
         self.assertNotIn("examiner", out["studies"]["manual"])
         self.assertEqual(out["studies"]["one"]["status"], "unmapped")
 
+    def test_verified_recipe_keeps_only_its_matching_examiner(self):
+        for port, goal in (("position", "position"), ("event", "relation")):
+            pins = dict.fromkeys(pupils.evidence(port))
+            for actual, anchors, active in ((goal, list(pins), True),
+                                            ("other", list(pins), False),
+                                            (goal, [], False)):
+                row = dict(status="verified", kind="authored", goal=actual,
+                           bindings=dict.fromkeys(pupils.PARTS))
+                result = dict(studies={"study": row}, summary={})
+                lesson = dict(words={}, peers=[], anchors=anchors)
+                with patch.object(pupils, "learn", return_value={"rules": {}}):
+                    learning.consolidate(result, dict(epoch=2, pins=pins,
+                                                     studies={"study": lesson}))
+                stats = result["summary"]["learning"]
+                self.assertEqual(row.get("examiner"), port if active else None)
+                self.assertEqual(stats["examined"], 0)
+                self.assertEqual(stats["covered"], [])
+                self.assertEqual(stats["verified_with_examiner"], ["study"] if active else [])
+                self.assertEqual(result["learning"]["families"], [])
+
     def test_promotion_preserves_prior_rule_and_disables_stale_one(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp)/"latest.json"

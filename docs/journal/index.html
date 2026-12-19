@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-two-memories"><h2>19 December 2026. Which touch do you mean?</h2><p>Add a touch that changes a light. The touch that was newest moves one place back. The last touch that left a light unchanged stays the same. Pandora can now trace how two readers answer those questions. Try matching each observation to its result in the <a href="../argiope/play.seam-select.html">position game</a> and the <a href="../argiope/play.seam-meaning-query.html">event game</a>. Both use recorded trials.</p></article>
 <article class="day" id="d2026-12-18-seebug-arbitration"><h2>18 December 2026. What tips a second look?</h2><p>Two bugs see the same first clue. <a href="../argiope/seebug-arbitration.html">Which one spends a step checking its memory?</a></p></article>
 
 <article class="day" id="d2026-12-18-seebug-truth"><h2>18 December 2026. A familiar answer fails</h2><p>Seebug answered correctly eight times. Then the world changed. <a href="../argiope/seebug-truth.html">What convinced the bug to change its mind?</a></p></article>

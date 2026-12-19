@@ -170,3 +170,13 @@ directory. Its learning section stores the two cue tables, control counts,
 pinned hashes, inactive tables and review groups. The worker uses the
 installed version of the code. A new source family needs a reviewed
 contract and installation. Previously saved backfills remain dated.
+
+### Keeping recall after a recipe is verified
+
+The selective position and relation recipes have their own append, motor
+cut and restart checks. Verification removes a study from the unmapped
+queue. On every pass the worker still tests the matching position or
+event examiner against its separate evidence. See
+`learning.verified_with_examiner` in the summary. Missing or conflicting
+evidence disables recall even when the recipe is verified. The skills
+command shows both the recipe control and the learned rule when present.

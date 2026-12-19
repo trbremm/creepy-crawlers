@@ -5422,14 +5422,26 @@
         "sha256": "7352ab693267b703963da34d68fc34a633571587ae55700f615226fd78a25b12"
       },
       "insight": {
-        "status": "unmapped",
-        "steps": [],
-        "missing": [
-          "Ouroboros",
-          "Voice tissue",
-          "Mendel",
-          "Pandora"
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "pandora/meaning.py",
+            "output": "relation-state"
+          },
+          {
+            "source": "mendel/return_seams.py",
+            "output": "relation-board"
+          },
+          {
+            "source": "volumes/selective.mjs",
+            "output": "relation-wave"
+          },
+          {
+            "source": "pandora/selective.mjs",
+            "output": "relation"
+          }
         ],
+        "missing": [],
         "reader": "unmapped"
       },
       "delivery": "match"
@@ -6051,14 +6063,26 @@
         "sha256": "76af2bbf91c47b1b2faf304848f6b483d5488ea28bd1d9d0249262edd261dc36"
       },
       "insight": {
-        "status": "unmapped",
-        "steps": [],
-        "missing": [
-          "Ouroboros",
-          "Voice tissue",
-          "Mendel",
-          "Pandora"
+        "status": "mapped",
+        "steps": [
+          {
+            "source": "pandora/selective.py",
+            "output": "position-state"
+          },
+          {
+            "source": "mendel/return_seams.py",
+            "output": "position-board"
+          },
+          {
+            "source": "volumes/selective.mjs",
+            "output": "position-wave"
+          },
+          {
+            "source": "pandora/selective.mjs",
+            "output": "position"
+          }
         ],
+        "missing": [],
         "reader": "unmapped"
       },
       "delivery": "match"
@@ -26929,8 +26953,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "9220317956f391fcfd499d3d399e0013ecb96edd16784b2ff6a7ba34250f08c3",
-      "output_sha256": "7f75e08abfa2d693a02382ed64c41a62357cd55830f8ca53baaa10158012b2eb"
+      "instrument_sha256": "650549fe45ff95e74b4fe11f103f0e7579cc311c6c3f2c390732e41cea9a2c92",
+      "output_sha256": "c643491d9e47723113b42459c4a93367c8077ec30a2f8fac7b11f13ea52ad4c1"
     },
     {
       "id": "site-choosing",
