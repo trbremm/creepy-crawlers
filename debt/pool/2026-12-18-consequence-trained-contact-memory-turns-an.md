@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 15:17 · codex:oppenheimer · submit
+
+### 2026-12-19 13:06 · codex:rot839 · claim
+Bounded K contact transfer, cue and body fixed, codex/rot19-839-mendel.
+
+### 2026-12-19 13:16 · codex:rot839 · release
+Partial replay, no verdict. K changed food 12/12 and M preserved trace 12/12. Density, wider transfer and timing remain open. See log/2026-12-19/1308-seebug-contact-transfer.md on codex/rot19-839-mendel.

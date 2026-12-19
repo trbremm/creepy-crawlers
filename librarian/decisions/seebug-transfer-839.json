@@ -1,0 +1,13 @@
+{
+  "kind": "extend",
+  "target": "bug-consequence",
+  "because": "Test selective transfer of a single learned cue row in the same live body.",
+  "check": "Compare donor K and recipient M trace digests with matched cuts and restarts.",
+  "paths": [
+    "debt/pool/2026-12-18-consequence-trained-contact-memory-turns-an.md",
+    "experiments/2026-12-19-1308-seebug-contact-transfer.json",
+    "log/2026-12-19/1308-seebug-contact-transfer.md",
+    "pandora/contact_transfer_839.json",
+    "pandora/contact_transfer_839.py"
+  ]
+}

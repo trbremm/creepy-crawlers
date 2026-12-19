@@ -1,0 +1,46 @@
+{
+  "title": "Does one learned contact travel with the question?",
+  "question": "Can one cue change its meaning while another keeps its old response?",
+  "mechanism": "Copy the 11 learned K weights from a reverse pupil into its ordinary twin.",
+  "try": "Compare the K and M traces in the same scene before and after the transplant.",
+  "observe": "K changed destination in all 12 comparisons. M kept its original trajectory in all 12.",
+  "prediction": "K follows the donor trajectory while M keeps the recipient trajectory.",
+  "control": "Compare both twins, shuffled feedback, unprompted gait, crossed steering and cuts to recall, output and motors.",
+  "procedure": "Run python -B -m pandora.contact_transfer_839 from the project root.",
+  "limits": "Frozen pupils and paired simulated layouts with supplied cue timing and steering gain. No density sweep.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-19-1308-seebug-contact-transfer",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "bug",
+    "relation": "compare",
+    "partner": "bug",
+    "alt": "Two Seebug twins with different training histories."
+  },
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-19/1308-seebug-contact-transfer.md",
+    "pandora/contact_transfer_839.py",
+    "pandora/contact_transfer_839.json"
+  ],
+  "related": [],
+  "parts": [
+    "Seebug A",
+    "selective reader"
+  ],
+  "claims": [
+    [
+      "K trajectory",
+      "12/12 match donor",
+      "Matched placements"
+    ],
+    [
+      "M trajectory",
+      "12/12 match recipient",
+      "Matched placements"
+    ]
+  ]
+}
