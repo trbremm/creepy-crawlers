@@ -1,5 +1,7 @@
 # The kraken
 
+[Can pressure alone carry a learned choice?](../log/2026-12-19/0112-kraken-pressure-only.md) An isolated experiment with fixed connections, delayed outcomes and memory transplants.
+
 **Swimmer B on film** · [Free swim](results/pressure-v2/swim.mp4) · [Feeding](results/pressure-v2/feed.mp4) · [Pressure replay at 20x slower speed](results/pressure-v2/wave.mp4)
 
 The first two videos show separate v13 simulations from the same start. The moving grid tracks camera translation. The last shows the measured connected minus omitted response to one taste error with log brightness. To regenerate, copy results/pressure-v2/genome.json into a scratch directory NEW. From the repository root run `node kraken/routes.mjs NEW pressureFilm 1` then `python kraken/pressure_film.py NEW` with Pillow, imageio-ffmpeg and Windows Segoe UI. This reuses the forage film rendering method, checks the first four seconds of free-swim path and matches the archived feeding timeline.
