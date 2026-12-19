@@ -1,0 +1,35 @@
+{
+  "title": "Can the pupil distinguish phase sign?",
+  "question": "Can the pupil distinguish phase sign?",
+  "mechanism": "Two unit waves meet at one supplied power detector feeding a learned one-step choice.",
+  "try": "Compare a positive and negative one-third turn, then inspect the two pupil moves for each case.",
+  "observe": "Opposite signs changed 24 of 1152 moves at intermediate offsets. Rounding power erased every discrepancy.",
+  "prediction": "A half-turn should flip the move. Reversing the sign of an equal offset should preserve it.",
+  "control": "Round only detector power at exam while keeping the fitted state, input energy and geometry fixed.",
+  "procedure": "Run python -m pandora.phase_sign_818 and compare with the original three saved pupil digests.",
+  "limits": "Three seeds and one density in a fixed-input bench. The rounding control followed the first result.",
+  "status": "Independent replay with open verification gaps",
+  "version": 1,
+  "id": "2026-12-19-0855-phase-sign",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "waves",
+    "relation": "connect",
+    "partner": "cells",
+    "alt": "Two waves reach cells at a shared receptor."
+  },
+  "source_revision": "4ab0f71b05e82c61f5544d059f97d1c46c046135",
+  "sources": [
+    "log/2026-12-19/0855-phase-sign.md",
+    "pandora/phase_sign_818.py",
+    "results/2026-12-19/0855-phase-sign.jsonl"
+  ],
+  "related": [],
+  "parts": [
+    "curved inquiry",
+    "interference"
+  ],
+  "claims": []
+}
