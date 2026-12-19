@@ -3,17 +3,21 @@ import {Anticipation} from '../volumes/quill_anticipation.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
-const {card,weights,mirror,practice,seed,mask}=JSON.parse(readFileSync(0,'utf8'));
+const {card,weights,mirror,practice,seed,mask,shift=0}=JSON.parse(readFileSync(0,'utf8'));
+assert(shift===0 || (!practice && shift===12));
 const skills=new Set(['seek','warm','trail','avoid','flee']);
 const round=n=>Math.round(n*1e5)/1e5;
 function trip(initial,ear,rise,cut={},restart=false){
   let q=new Anticipation(card,initial,cut);
   const surface=landscape(seed,mask,[.04*Math.sin(seed),.03*Math.cos(seed)]);
-  const delay=(mask&4?18:13)+seed%3;
+  const original=(mask&4?18:13)+seed%3;
+  const delay=original+shift;
+  let atOriginal;
   const wall=7+seed%3;
   let position=0,lateral=0,meal=null,departure=null,before=null,escape=null;
   const actions=[], prefix=[], release=[];
   for(let t=-22;t<(practice?delay+1:120);t++){
+    if(t===original)atOriginal=round(position);
     if(t===delay)before=position;
     const x=Array(22).fill(0);
     if(t===0)x[16+ear]=1;
@@ -44,7 +48,7 @@ function trip(initial,ear,rise,cut={},restart=false){
   }
   if(!practice)assert.deepEqual(q.weights,initial);
   return {ear,rise,delay,departure,before:round(before),pass:rise?before>=3:before<=1,
-    meal,escape,actions,prefix,release,weights:q.weights};
+    meal,escape,actions,prefix,release,weights:q.weights,...(shift?{atOriginal}:{})};
 }
 
 if(practice){

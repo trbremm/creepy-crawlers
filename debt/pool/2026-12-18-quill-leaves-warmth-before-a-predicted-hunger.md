@@ -33,3 +33,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 ### 2026-12-18 20:12 · codex:quill-future · submit
 
 Independent delayed warning test requested with a genuine fork.
+
+### 2026-12-19 13:46 · codex:thiago814 · claim
+on branch codex/rot1341-814-thiago, lab 426, schedule comparison
+
+### 2026-12-19 13:55 · codex:thiago814 · release
+Lab 426. Delaying hunger 12 ticks preserved live departures at tick 5. Erasure moved departures to onset plus 6. No verdict. See log/2026-12-19/1347-quill-shifted-hunger.md
