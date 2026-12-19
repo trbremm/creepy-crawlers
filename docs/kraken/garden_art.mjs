@@ -20,8 +20,8 @@ export function artist(view,nerves){
   }
   function draw(sea,twin,ui){
     const w=sea.environment,arms=sea.arms,objs=w.points(sea),t=sea.t;
-    z=ui.wide?66:137;
-    [cx,cy]=ui.wide?[0,0]:sea.center;
+    z=ui.camera?.scale??(ui.wide?66:137);
+    [cx,cy]=ui.camera?.center??(ui.wide?[0,0]:sea.center);
     P.ground(900,624,7);
     const origin=xy([0,0]);
     shade(...origin,z*radius,'sea',.16);

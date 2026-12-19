@@ -1,3 +1,4 @@
+import {regulate} from './episodes.mjs';
 // Two equal paths rotated by +/- theta meet in a sum and a quadrature
 // difference. The latter is demodulated by -i. Both outputs retain sign.
 export function join(x,gap,depth){
@@ -19,10 +20,10 @@ export function project(l,g,values,errors,cut,tuning=null){
     const energies=[.01,.01];
     for(const f of frames)for(let k=0;k<f.length;k+=2)energies[+(f[k]>=width)]+=f[k+1]**2;
     if(g.phase&&cut.poolPhase)energies.fill(energies[0]+energies[1]-.01);
-    // Optional fixed-replay intervention. The animal uses its own energies.
+    // v4 supplies delayed head settings with a local floor. Replay can isolate tuning.
     if(g.phase&&tuning){
       if(tuning.length!==2||!tuning.every(x=>Number.isFinite(x)&&x>=.01))throw Error('Invalid tuning');
-      energies[0]=tuning[0];energies[1]=tuning[1];
+      for(let i=0;i<2;i++)energies[i]=g.episodes?Math.max(.5*energies[i],tuning[i]):tuning[i];
     }
     for(let j=0;j<n;j++){
       if(cut.freezeNest&&j>=g.cortex&&j<n-g.head)continue;
@@ -76,6 +77,7 @@ export function questions(lobes,raw,p,cut){
   const g=p.questions,field=lobes[0].field;
   if(!field||cut.detached||lobes.length!==p.ring.sectors.length||g.head!==1)
     throw Error('Questions require joined anatomy');
+  const tuning=g.episodes?regulate(lobes,g,cut):null;
   lobes.forEach((l,i)=>{
     const a=p.ring.sectors[i];
     if(l.learn.length!==g.cortex||l.tree.length!==g.tree)throw Error('Incomplete forecast anatomy');
@@ -85,7 +87,7 @@ export function questions(lobes,raw,p,cut){
     const values=[...raw[i],...l.tree.map(v=>v.x[0]),field[a.up],field[a.eye],Math.max(...l.odor.fast)];
     const errors=[...l.learn.map((v,k)=>v.last===null?0:raw[i][k]-v.forecast),
       ...l.tree.map(v=>v.error),field[a.up]-field[a.prediction]];
-    const y=project(l,g,values,errors,cut);
+    const y=project(l,g,values,errors,cut,tuning);
     l.questions.pending=y.at(-1);
     l.tree.forEach((v,k)=>v.forecast=Math.max(-1,Math.min(1,v.forecast+y[g.cortex+k])));
     l.questions.output=y;
