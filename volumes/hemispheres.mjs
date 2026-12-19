@@ -11,6 +11,8 @@ export function pair(g,practice,cut={},saved){
   });
   const bridge=tissue({...g.bridge,ports:[]});
   const spine=g.cord&&cord(g,saved?.cord,cut);
+  // Offline only. Drive shadow meshes with factual commands and bids.
+  const shadows=cut.audit?['split','still'].map(k=>cord(g,undefined,{...cut,[k]:true})):null;
   const inputs=[...g.ports,...g.ports.map(i=>150+i)],middle=g.ports.map(i=>75+i);
   const s=structuredClone(saved?.state??{gain:[1,1],pending:null,heading:0,
     residual:[[0,0,0],[0,0,0]]});
@@ -21,7 +23,7 @@ export function pair(g,practice,cut={},saved){
   }
   const winner=row=>['ask','reuse','wait'][row.indexOf(Math.max(...row))];
   function step(sample){
-    const turns=brains.map((b,i)=>b.cycle(sample,spine?.read(i)));
+    const turns=brains.map((b,i)=>b.cycle(sample,spine?.read(i),shadows?[undefined,...shadows.map(m=>m.read(i))]:undefined));
     const first=turns.map(t=>t.next());
     if(first[0].done!==first[1].done)throw Error('Decision clocks diverged');
     let vote=null,commands;
@@ -31,6 +33,11 @@ export function pair(g,practice,cut={},saved){
       const decide=gains=>winner(meet(rows,gains).slice(0,3));
       const joint=decide(s.gain);
       vote={private:first.map(t=>t.value.action),joint,gain:s.gain.slice(),equal:decide([1,1])};
+      if(shadows)vote.probes=first[0].value.probes.map((_,k)=>{
+        const alt=first.map(t=>t.value.probes[k]);
+        const vectors=alt.map(({drive},i)=>[...drive.map((v,j)=>v+s.residual[i][j]),0,0]);
+        return {private:alt.map(t=>t.action),joint:winner(meet(vectors,s.gain).slice(0,3))};
+      });
       if(cut.rebid){
         // An unexpressed excess can reach the same contact next time.
         // The middle plane feeds back the executed port, never a side ID.
@@ -66,6 +73,7 @@ export function pair(g,practice,cut={},saved){
     }
     if(commands[0].speed!==commands[1].speed)throw Error('Unshared pulse');
     const wave=spine?.advance(commands,first.map(r=>r.done?[0,0,0]:r.value.drive));
+    shadows?.forEach(m=>m.advance(commands,first.map(r=>r.done?[0,0,0]:r.value.drive)));
     const out={speed:commands[0].speed,heading:s.heading,vote,wave};
     if(cut.express){
       const [a,b]=commands.map(c=>c.mind);
