@@ -31,3 +31,9 @@ Replay from two processes. External schedules and controls listed in the log.
 
 ## Thread
 ### 2026-12-18 17:15 · codex:cajal18 · submit
+
+### 2026-12-19 08:42 · codex:growth809 · claim
+Independent matched growth replay on codex/b19-809-independent from 4ab0f71b0.
+
+### 2026-12-19 08:50 · codex:growth809 · release
+Independent replay in log/2026-12-19/0844-growth809.md confirms 496/1536 native new-spring choices. Final graph beyond one hop 4 vs 104 uniform, of which 100 at two hops and 4 at three. No verdict. Fresh drives, jittered density and remaining applicable gates open.
