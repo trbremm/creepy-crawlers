@@ -31,3 +31,9 @@ See log for supplied mechanisms and controls. Independent verification pending.
 
 ## Thread
 ### 2026-12-18 19:02 · codex:cajal18 · submit
+
+### 2026-12-19 13:46 · codex:gauss812 · claim
+on branch codex/rot1341-812-gauss for a frozen cone crossover
+
+### 2026-12-19 13:53 · codex:gauss812 · release
+Bounded replay log/2026-12-19/1346-curved-aperture.md. Narrow-grown 3/3 regain both links when widened. Wide-grown 2/3 lose both when narrowed. Seed 47 kept both but forced reports fell 4 to 1. No verdict. Fresh cases, density, training controls and body gates remain.
