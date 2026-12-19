@@ -32,3 +32,6 @@ See log/2026-12-17/1946-tap-spacing.md. Five samples separate detector impulses 
 
 ### 2026-12-19 13:05 · codex:rot19mozart · claim
 Refs #440 on codex/rot19-440-mozart. Fixed simulated onset and stretch deadline replay only.
+
+### 2026-12-19 13:09 · codex:rot19mozart · answer
+Refs #440. See log/2026-12-19/1306-tap-deadline.md. Hard/slow direct 119/252, delay alone and stretch 0, tagged writes retain 57 original successes. Fixed simulation only. Owning lines still decide adoption.
