@@ -1,3 +1,4 @@
+import {questions} from './questions.mjs';
 // One local prediction synapse per delay plus the two adjacent receptors.
 // Forecast a change, keeping the slower adapting level in the original cell.
 export function tissue(depth){
@@ -27,6 +28,7 @@ function secrete(lobes,raw,g){
 }
 export function update(lobes,raw,g,cut){
   // Read every prediction before writing new traces in any lobe.
+  if(g.questions)questions(lobes,raw,g,cut);
   const speed=g.glands?(cut.rates??rates(lobes,g)):null;
   if(g.glands)secrete(lobes,raw,g.glands);
   const change=lobes.map((l,i)=>l.learn.map((p,j)=>p.last===null?0:raw[i][j]-p.last));
@@ -43,6 +45,7 @@ export function update(lobes,raw,g,cut){
     x[g.depth+1]=g.ring?0:change[(i+1)%8][j];
     p.last=raw[i][j];
     p.forecast=p.last+x.reduce((s,v,k)=>s+v*w[k],0);
+    if(g.questions)p.forecast+=l.questions.output[j];
     if(g.association&&j===26){
       // A local delay line shares the existing cell's signed prediction error.
       const {depth,rate}=g.association;
