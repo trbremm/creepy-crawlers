@@ -284,8 +284,6 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid():
             return self.reply(403,{})
-        if not phone.allow_get(self):
-            return
         if self.path=='/example':
             data=(ROOT/'sphero/chronos-example.json.gz').read_bytes()
             self.send_response(200)
@@ -314,8 +312,6 @@ class Handler(BaseHTTPRequestHandler):
             import os
             if os.environ.get('COMPASS_TIDE'):
                 page=page.replace(b'Compass Cord',b'Compass Tide')
-            if hasattr(self.server,'pair_page'):
-                page=page.replace(b'<nav aria-label="Physical robots">',b'<nav aria-label="Physical robots"><a href="/phone" title="Pair phone" aria-label="Pair phone" style="color:#95aabf;display:flex"><svg width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="12" height="20" rx="3"/><path d="M8 18h4"/></svg></a>')
             return self.reply(200,page.replace(b'__TOKEN__',self.server.token.encode()),'text/html')
         assets={f'/style/{file}':ROOT/'docs/style'/file for file in
                 ('pyro.css','pyro.js','site.css','site.js','pin.js')}
@@ -326,7 +322,7 @@ class Handler(BaseHTTPRequestHandler):
                           'text/css' if self.path.endswith('.css') else 'text/javascript')
 
     def do_POST(self):
-        if (not self.valid() or not phone.paired(self) or self.path!='/action' or
+        if (not self.valid() or self.path!='/action' or
                 self.headers.get('Origin')!='http://'+self.server.host or
                 self.headers.get('X-Chronos')!=self.server.token):
             return self.reply(403,{})
