@@ -1,0 +1,13 @@
+{
+  "topic": "seebug-retinal-cut",
+  "intent": "Do different views change memory when body poses match?",
+  "intervention": "Replay unmarked incoming poses, vary marker side, use the original sham labels and cut the eye input.",
+  "observation": "At M onsets 3 and 48 eyes diverged at 1, steering at 2 and requests at 4. Steering differed in 2/2 informative pairs and 0/2 sham. Cut removed divergence. M stayed at 2/4 throughout.",
+  "interpretation": "Visual steering can precede command divergence without revising the memory read.",
+  "uncertainty": "Two physical views reused, one pose and checkpoint, supplied timing. Sham is label reassignment. No voluntary request or price.",
+  "next_test": "Test a precommit eye return to memory at identical poses. Cut the return alone and compare full replies.",
+  "source": "log/2026-12-19/1327-seebug-retinal-cut.md",
+  "revision": "b7b7d7a0eea2426e76610c9d40f921a605c042a8",
+  "outcome": "open",
+  "audience": "Pandora and Seebug researchers"
+}
