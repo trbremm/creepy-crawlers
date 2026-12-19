@@ -1,0 +1,1527 @@
+{
+  "weak": {
+    "trend": {
+      "rewards": 1443,
+      "caps": 346,
+      "changes": 304,
+      "first": [
+        {
+          "index": 10,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 4.547745228630576,
+          "delta": 0.9938709025899953,
+          "group": 11,
+          "bit": 1,
+          "confidence": 0.9795743323859804,
+          "after": 0.9999999999999999
+        },
+        {
+          "index": 14,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 3,
+          "size": 0.9031187790609237,
+          "delta": -0.061355296534227555,
+          "group": 1,
+          "bit": 0,
+          "confidence": 0.6922894767097273,
+          "after": 0.9031187790609237
+        }
+      ],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ],
+      "directions": {
+        "improving": [
+          617,
+          39,
+          9,
+          143
+        ],
+        "flat": [
+          852,
+          0,
+          0,
+          0
+        ],
+        "deteriorating": [
+          573,
+          307,
+          143,
+          9
+        ]
+      },
+      "walk": [
+        {
+          "arrival": 72,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            0,
+            0,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.569321604124249,
+            -1.6748611164715101
+          ],
+          "digest": "32e58ad1a8ccb2b2c7dbf73f415f1b48043aa17bb257d251b8425b3e141853a4"
+        },
+        {
+          "arrival": 68,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.6212328929044744,
+            1.6800080708479952
+          ],
+          "digest": "a2739d63e6dc7854b58f514df35c8bd16811f94094a192f1e829ad40c34448db"
+        },
+        {
+          "arrival": 66,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            0,
+            0,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.55966912869743,
+            -1.7238166884477006
+          ],
+          "digest": "6194a604211f5713eae5b906ed8a64085bdeb25877211bfbd8691aa91419a1ca"
+        },
+        {
+          "arrival": 66,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.7150999463236123,
+            1.6438868926330077
+          ],
+          "digest": "79368464aa68fefc8ddd462b4c02a6485351de149fbeebe92eb896835ccc4942"
+        }
+      ],
+      "isolated": {
+        "index": 6,
+        "cue": "M",
+        "same_reply": [
+          0,
+          0,
+          1
+        ],
+        "history": [
+          0,
+          0.9960221477617814,
+          0,
+          0
+        ],
+        "normal": {
+          "k": 1,
+          "before": false,
+          "active": false,
+          "bin": 33,
+          "size": 4.547323763375055,
+          "delta": -0.9960221477617814,
+          "group": 11,
+          "bit": 1,
+          "confidence": 0.9471309244581808,
+          "after": 4.547323763375055
+        },
+        "reversed": {
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 33,
+          "size": 4.547323763375055,
+          "delta": -0.9960221477617814,
+          "group": 11,
+          "bit": 1,
+          "confidence": 0.9471309244581808,
+          "after": 0.9999999999999998
+        },
+        "gains": [
+          -57,
+          0,
+          57
+        ]
+      },
+      "restart": 11
+    },
+    "pooled": {
+      "rewards": 1542,
+      "caps": 23,
+      "changes": 32,
+      "first": [
+        {
+          "index": 12,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 13,
+          "size": 4.547276299111026,
+          "after": 1.0000000000000002
+        },
+        {
+          "index": 16,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 3,
+          "size": 0.9714769367345785,
+          "after": 0.9714769367345785
+        }
+      ],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "reverse": {
+      "rewards": 1496,
+      "caps": 253,
+      "changes": 248,
+      "first": [
+        {
+          "index": 6,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 33,
+          "size": 4.547323763375055,
+          "delta": -0.9960221477617814,
+          "group": 11,
+          "bit": 1,
+          "confidence": 0.9471309244581808,
+          "after": 0.9999999999999998
+        },
+        {
+          "index": 10,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 5,
+          "size": 1.0000995290097465,
+          "delta": 0.7538074457374725,
+          "group": 1,
+          "bit": 1,
+          "confidence": 0.7028518843592703,
+          "after": 1.0000995290097465
+        }
+      ],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "fixed": {
+      "rewards": 1807,
+      "caps": 7,
+      "changes": 2,
+      "first": [
+        {
+          "index": 7,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "pressure": 1.6645377350688109,
+          "active": true,
+          "confidence": 0.9938709025899953,
+          "size": 4.54704948376496,
+          "after": 0.9999999999999999
+        },
+        {
+          "index": 18,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "pressure": 0,
+          "active": false,
+          "confidence": 0.6716885039412673,
+          "size": 0.8961917503283973,
+          "after": 0.8961917503283973
+        }
+      ],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ]
+    }
+  },
+  "healthy": {
+    "trend": {
+      "rewards": 1970,
+      "caps": 0,
+      "changes": 0,
+      "first": [],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ],
+      "directions": {
+        "improving": [
+          140,
+          0,
+          0,
+          0
+        ],
+        "flat": [
+          1752,
+          0,
+          0,
+          0
+        ],
+        "deteriorating": [
+          150,
+          0,
+          0,
+          0
+        ]
+      },
+      "walk": [
+        {
+          "arrival": 65,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.7958671850370522,
+            1.5246473431457446
+          ],
+          "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+        },
+        {
+          "arrival": 65,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.587140120940881,
+            -1.5610705091613617
+          ],
+          "digest": "6abe28fba1eee80c67f23a68c52bd05248a310950eda16cf4eae7c8c92ab2600"
+        },
+        {
+          "arrival": 67,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.652287861559178,
+            1.7135634872210876
+          ],
+          "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+        },
+        {
+          "arrival": 66,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.5413594717218366,
+            -1.7821770430478379
+          ],
+          "digest": "8969cf1de2d24f68164178c708f9c2ccfbf7cb552a1ead48d2dbcd325476c67e"
+        }
+      ]
+    },
+    "pooled": {
+      "rewards": 1970,
+      "caps": 0,
+      "changes": 0,
+      "first": [],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "reverse": {
+      "rewards": 1970,
+      "caps": 0,
+      "changes": 0,
+      "first": [],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "fixed": {
+      "rewards": 1970,
+      "caps": 0,
+      "changes": 0,
+      "first": [],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ]
+    }
+  },
+  "earlier": {
+    "trend": {
+      "rewards": 1247,
+      "caps": 579,
+      "changes": 468,
+      "first": [
+        {
+          "index": 29,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 4.595103582349133,
+          "delta": 0.9962865986897868,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9962865986897868,
+          "after": 0.9999999999999999
+        },
+        {
+          "index": 32,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 3,
+          "size": 1.0110268633779145,
+          "delta": -0.9512187810799224,
+          "group": 1,
+          "bit": 1,
+          "confidence": 0.7344184128056616,
+          "after": 1.0110268633779145
+        }
+      ],
+      "prior": [
+        48,
+        24
+      ],
+      "unseen": [
+        48,
+        34
+      ],
+      "active": [
+        false,
+        false
+      ],
+      "directions": {
+        "improving": [
+          824,
+          79,
+          9,
+          227
+        ],
+        "flat": [
+          424,
+          0,
+          0,
+          0
+        ],
+        "deteriorating": [
+          794,
+          500,
+          225,
+          7
+        ]
+      },
+      "walk": [
+        {
+          "arrival": 68,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.6212328929044744,
+            1.6800080708479952
+          ],
+          "digest": "a2739d63e6dc7854b58f514df35c8bd16811f94094a192f1e829ad40c34448db"
+        },
+        {
+          "arrival": 72,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            0,
+            0,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.569321604124249,
+            -1.6748611164715101
+          ],
+          "digest": "32e58ad1a8ccb2b2c7dbf73f415f1b48043aa17bb257d251b8425b3e141853a4"
+        },
+        {
+          "arrival": 66,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.7150999463236123,
+            1.6438868926330077
+          ],
+          "digest": "79368464aa68fefc8ddd462b4c02a6485351de149fbeebe92eb896835ccc4942"
+        },
+        {
+          "arrival": 66,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            0,
+            0,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.55966912869743,
+            -1.7238166884477006
+          ],
+          "digest": "6194a604211f5713eae5b906ed8a64085bdeb25877211bfbd8691aa91419a1ca"
+        }
+      ],
+      "isolated": {
+        "index": 29,
+        "cue": "M",
+        "same_reply": [
+          1,
+          0,
+          1
+        ],
+        "history": [
+          0,
+          0,
+          0,
+          0.9962865986897868
+        ],
+        "normal": {
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 4.595103582349133,
+          "delta": 0.9962865986897868,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9962865986897868,
+          "after": 0.9999999999999999
+        },
+        "reversed": {
+          "k": 1,
+          "before": false,
+          "active": false,
+          "bin": 35,
+          "size": 4.595103582349133,
+          "delta": 0.9962865986897868,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9962865986897868,
+          "after": 4.595103582349133
+        },
+        "gains": [
+          -57,
+          0,
+          57
+        ]
+      }
+    },
+    "pooled": {
+      "rewards": 1321,
+      "caps": 119,
+      "changes": 116,
+      "first": [
+        {
+          "index": 134,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 13,
+          "size": 4.671002550680108,
+          "after": 1
+        },
+        {
+          "index": 136,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 1,
+          "size": 1.0104923883728663,
+          "after": 1.0104923883728663
+        }
+      ],
+      "prior": [
+        48,
+        28
+      ],
+      "unseen": [
+        48,
+        31
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "reverse": {
+      "rewards": 1235,
+      "caps": 582,
+      "changes": 474,
+      "first": [
+        {
+          "index": 32,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 33,
+          "size": 4.596518677852092,
+          "delta": -0.9962865986897868,
+          "group": 11,
+          "bit": 1,
+          "confidence": 0.9788427788522347,
+          "after": 1
+        },
+        {
+          "index": 35,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 5,
+          "size": 0.9778702320075571,
+          "delta": 0.82905405609755,
+          "group": 1,
+          "bit": 0,
+          "confidence": 0.7505584944992915,
+          "after": 0.9778702320075571
+        }
+      ],
+      "prior": [
+        38,
+        26
+      ],
+      "unseen": [
+        38,
+        28
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "fixed": {
+      "rewards": 1309,
+      "caps": 100,
+      "changes": 24,
+      "first": [
+        {
+          "index": 35,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "pressure": 1.6136067742613016,
+          "active": true,
+          "confidence": 0.9940356731425466,
+          "size": 4.597811086291512,
+          "after": 1
+        },
+        {
+          "index": 41,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "pressure": 0,
+          "active": false,
+          "confidence": 0.630774383108384,
+          "size": 1.0084192768901037,
+          "after": 1.0084192768901037
+        }
+      ],
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "active": [
+        false,
+        false
+      ]
+    }
+  },
+  "reserved": {
+    "trend": {
+      "rewards": 1320,
+      "caps": 502,
+      "changes": 422,
+      "first": [
+        {
+          "index": 435,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 6.461580356136666,
+          "delta": 0.9567107637016106,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9567107637016106,
+          "after": 1
+        },
+        {
+          "index": 437,
+          "cue": "K",
+          "k": 0,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 5.522750515879808,
+          "delta": 0.9677905525441994,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9677905525441994,
+          "after": 1
+        }
+      ],
+      "prior": [
+        40,
+        32
+      ],
+      "unseen": [
+        39,
+        31
+      ],
+      "active": [
+        false,
+        false
+      ],
+      "directions": {
+        "improving": [
+          782,
+          70,
+          13,
+          203
+        ],
+        "flat": [
+          540,
+          0,
+          0,
+          0
+        ],
+        "deteriorating": [
+          720,
+          432,
+          198,
+          8
+        ]
+      },
+      "walk": [
+        {
+          "arrival": 65,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.587140120940881,
+            -1.5610705091613617
+          ],
+          "digest": "6abe28fba1eee80c67f23a68c52bd05248a310950eda16cf4eae7c8c92ab2600"
+        },
+        {
+          "arrival": 65,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.7958671850370522,
+            1.5246473431457446
+          ],
+          "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+        },
+        {
+          "arrival": 66,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.5413594717218366,
+            -1.7821770430478379
+          ],
+          "digest": "8969cf1de2d24f68164178c708f9c2ccfbf7cb552a1ead48d2dbcd325476c67e"
+        },
+        {
+          "arrival": 67,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.652287861559178,
+            1.7135634872210876
+          ],
+          "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+        }
+      ],
+      "isolated": {
+        "index": 435,
+        "cue": "M",
+        "same_reply": [
+          1,
+          1,
+          1
+        ],
+        "history": [
+          0,
+          0,
+          0,
+          0.9567107637016106
+        ],
+        "normal": {
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 6.461580356136666,
+          "delta": 0.9567107637016106,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9567107637016106,
+          "after": 1
+        },
+        "reversed": {
+          "k": 1,
+          "before": false,
+          "active": false,
+          "bin": 35,
+          "size": 6.461580356136666,
+          "delta": 0.9567107637016106,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9567107637016106,
+          "after": 6.461580356136666
+        },
+        "gains": [
+          -57,
+          0,
+          57
+        ]
+      }
+    },
+    "pooled": {
+      "rewards": 1377,
+      "caps": 125,
+      "changes": 134,
+      "first": [
+        {
+          "index": 439,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 13,
+          "size": 6.460633579663849,
+          "after": 1
+        },
+        {
+          "index": 442,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 1,
+          "size": 0.985050838133298,
+          "after": 0.985050838133298
+        }
+      ],
+      "prior": [
+        42,
+        20
+      ],
+      "unseen": [
+        39,
+        27
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "reverse": {
+      "rewards": 1324,
+      "caps": 557,
+      "changes": 436,
+      "first": [
+        {
+          "index": 438,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 36,
+          "size": 6.461296705034444,
+          "delta": -0.001300163567685031,
+          "group": 12,
+          "bit": 1,
+          "confidence": 0.9634831926808949,
+          "after": 1
+        },
+        {
+          "index": 439,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 9,
+          "size": 0.9926493057851451,
+          "delta": -1.282243783348305,
+          "group": 3,
+          "bit": 0,
+          "confidence": 0.6298775804872312,
+          "after": 0.9926493057851451
+        }
+      ],
+      "prior": [
+        41,
+        34
+      ],
+      "unseen": [
+        34,
+        41
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "fixed": {
+      "rewards": 1368,
+      "caps": 106,
+      "changes": 30,
+      "first": [
+        {
+          "index": 436,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "pressure": 1.8046200409244877,
+          "active": true,
+          "confidence": 0.9554106001339255,
+          "size": 6.460555975880466,
+          "after": 1
+        },
+        {
+          "index": 441,
+          "cue": "K",
+          "k": 0,
+          "before": false,
+          "pressure": 1.8274650701690947,
+          "active": true,
+          "confidence": 0.9675082342012212,
+          "size": 5.521952879499619,
+          "after": 1
+        }
+      ],
+      "prior": [
+        41,
+        32
+      ],
+      "unseen": [
+        34,
+        31
+      ],
+      "active": [
+        false,
+        false
+      ]
+    }
+  },
+  "test": {
+    "trend": {
+      "rewards": 1394,
+      "caps": 472,
+      "changes": 365,
+      "first": [
+        {
+          "index": 737,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 6.781379646772291,
+          "delta": 1.000007200482635,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9766391663624542,
+          "after": 0.9999999999999999
+        },
+        {
+          "index": 738,
+          "cue": "K",
+          "k": 0,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 5.815934526676186,
+          "delta": 0.9869538064940035,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9869538064940035,
+          "after": 1
+        }
+      ],
+      "prior": [
+        48,
+        32
+      ],
+      "unseen": [
+        48,
+        31
+      ],
+      "active": [
+        false,
+        true
+      ],
+      "directions": {
+        "improving": [
+          675,
+          84,
+          19,
+          172
+        ],
+        "flat": [
+          730,
+          0,
+          0,
+          0
+        ],
+        "deteriorating": [
+          637,
+          388,
+          164,
+          10
+        ]
+      },
+      "walk": [
+        {
+          "arrival": 65,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.587140120940881,
+            -1.5610705091613617
+          ],
+          "digest": "6abe28fba1eee80c67f23a68c52bd05248a310950eda16cf4eae7c8c92ab2600"
+        },
+        {
+          "arrival": 65,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.7958671850370522,
+            1.5246473431457446
+          ],
+          "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+        },
+        {
+          "arrival": 66,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.5413594717218366,
+            -1.7821770430478379
+          ],
+          "digest": "8969cf1de2d24f68164178c708f9c2ccfbf7cb552a1ead48d2dbcd325476c67e"
+        },
+        {
+          "arrival": 67,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.652287861559178,
+            1.7135634872210876
+          ],
+          "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+        }
+      ],
+      "isolated": {
+        "index": 737,
+        "cue": "M",
+        "same_reply": [
+          1,
+          0,
+          1
+        ],
+        "history": [
+          0,
+          0,
+          0.023368034120180913,
+          0.9766391663624542
+        ],
+        "normal": {
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 35,
+          "size": 6.781379646772291,
+          "delta": 1.000007200482635,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9766391663624542,
+          "after": 0.9999999999999999
+        },
+        "reversed": {
+          "k": 1,
+          "before": false,
+          "active": false,
+          "bin": 35,
+          "size": 6.781379646772291,
+          "delta": 1.000007200482635,
+          "group": 11,
+          "bit": 0,
+          "confidence": 0.9766391663624542,
+          "after": 6.781379646772291
+        },
+        "gains": [
+          -57,
+          0,
+          57
+        ]
+      }
+    },
+    "pooled": {
+      "rewards": 1416,
+      "caps": 135,
+      "changes": 114,
+      "first": [
+        {
+          "index": 741,
+          "cue": "K",
+          "k": 0,
+          "before": false,
+          "active": true,
+          "bin": 13,
+          "size": 5.814622331749507,
+          "after": 1.0000000000000002
+        },
+        {
+          "index": 742,
+          "cue": "K",
+          "k": 0,
+          "before": true,
+          "active": false,
+          "bin": 3,
+          "size": 0.9844978278206292,
+          "after": 0.9844978278206292
+        }
+      ],
+      "prior": [
+        48,
+        37
+      ],
+      "unseen": [
+        48,
+        41
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "reverse": {
+      "rewards": 1400,
+      "caps": 493,
+      "changes": 376,
+      "first": [
+        {
+          "index": 741,
+          "cue": "K",
+          "k": 0,
+          "before": false,
+          "active": true,
+          "bin": 41,
+          "size": 5.814622331749507,
+          "delta": 0.9600588229897311,
+          "group": 13,
+          "bit": 0,
+          "confidence": 0.9734109946638082,
+          "after": 1.0000000000000002
+        },
+        {
+          "index": 742,
+          "cue": "K",
+          "k": 0,
+          "before": true,
+          "active": false,
+          "bin": 9,
+          "size": 0.9844978278206292,
+          "delta": -0.5666658335833978,
+          "group": 3,
+          "bit": 0,
+          "confidence": 0.42047861306672396,
+          "after": 0.9844978278206292
+        }
+      ],
+      "prior": [
+        48,
+        28
+      ],
+      "unseen": [
+        48,
+        31
+      ],
+      "active": [
+        false,
+        false
+      ]
+    },
+    "fixed": {
+      "rewards": 1441,
+      "caps": 72,
+      "changes": 14,
+      "first": [
+        {
+          "index": 739,
+          "cue": "K",
+          "k": 0,
+          "before": false,
+          "pressure": 1.85214682711911,
+          "active": true,
+          "confidence": 0.9736016348199265,
+          "size": 5.815280150836591,
+          "after": 0.9999999999999999
+        },
+        {
+          "index": 740,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "pressure": 1.833407306460953,
+          "active": true,
+          "confidence": 0.9648673150893726,
+          "size": 6.780542198594455,
+          "after": 0.9999999999999999
+        }
+      ],
+      "prior": [
+        48,
+        41
+      ],
+      "unseen": [
+        48,
+        37
+      ],
+      "active": [
+        false,
+        false
+      ]
+    }
+  }
+}

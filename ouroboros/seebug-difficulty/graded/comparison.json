@@ -1,0 +1,1202 @@
+{
+  "stable": {
+    "use": {
+      "success": [
+        24,
+        23,
+        23,
+        21
+      ],
+      "drift": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rewards": 581,
+      "first": null,
+      "changes": 0,
+      "events": [],
+      "caps": 0,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        48
+      ],
+      "fresh": [
+        48,
+        48
+      ],
+      "states": [
+        608,
+        0,
+        0
+      ],
+      "survey": {
+        "success": [
+          23,
+          21,
+          20,
+          17
+        ],
+        "lost": [
+          0
+        ],
+        "before": [
+          48,
+          48
+        ],
+        "initial": {
+          "lost": 0,
+          "risk": 0.027642461935120478,
+          "peak": 0.03186345456874383,
+          "depth": 1,
+          "usual": 4
+        },
+        "longSearch": [
+          0,
+          22,
+          23,
+          23
+        ]
+      },
+      "walk": [
+        {
+          "arrival": 65,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.7958671850370522,
+            1.5246473431457446
+          ],
+          "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+        },
+        {
+          "arrival": 65,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.587140120940881,
+            -1.5610705091613617
+          ],
+          "digest": "6abe28fba1eee80c67f23a68c52bd05248a310950eda16cf4eae7c8c92ab2600"
+        },
+        {
+          "arrival": 67,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.652287861559178,
+            1.7135634872210876
+          ],
+          "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+        },
+        {
+          "arrival": 66,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.5413594717218366,
+            -1.7821770430478379
+          ],
+          "digest": "8969cf1de2d24f68164178c708f9c2ccfbf7cb552a1ead48d2dbcd325476c67e"
+        }
+      ]
+    },
+    "cut": {
+      "success": [
+        24,
+        23,
+        23,
+        21
+      ],
+      "drift": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rewards": 581,
+      "first": null,
+      "changes": 0,
+      "events": [],
+      "caps": 0,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        48
+      ],
+      "fresh": [
+        48,
+        48
+      ],
+      "states": [
+        608,
+        0,
+        0
+      ]
+    },
+    "blind": {
+      "success": [
+        24,
+        23,
+        23,
+        21
+      ],
+      "drift": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rewards": 581,
+      "first": null,
+      "changes": 0,
+      "events": [],
+      "caps": 0,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        48
+      ],
+      "fresh": [
+        48,
+        48
+      ],
+      "states": [
+        608,
+        0,
+        0
+      ]
+    },
+    "reverse": {
+      "success": [
+        24,
+        23,
+        23,
+        21
+      ],
+      "drift": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rewards": 581,
+      "first": null,
+      "changes": 0,
+      "events": [],
+      "caps": 0,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        48
+      ],
+      "fresh": [
+        48,
+        48
+      ],
+      "states": [
+        608,
+        0,
+        0
+      ]
+    }
+  },
+  "partial": {
+    "use": {
+      "success": [
+        18,
+        7,
+        11,
+        6
+      ],
+      "drift": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "rewards": 490,
+      "first": {
+        "index": 82,
+        "cue": "M",
+        "k": 1,
+        "before": false,
+        "active": false,
+        "bin": 20,
+        "size": 2.896778521045894,
+        "delta": 0.48103231019445275,
+        "group": 6,
+        "bit": 0,
+        "confidence": 0.24077552058241988,
+        "lost": 0,
+        "proposed": true,
+        "condition": 1,
+        "uncertainty": 0.22185602089196577,
+        "depth": 14,
+        "longSearch": true,
+        "after": 2.896778521045894
+      },
+      "changes": 0,
+      "events": [],
+      "caps": 0,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        48
+      ],
+      "fresh": [
+        48,
+        48
+      ],
+      "states": [
+        241,
+        366,
+        1
+      ],
+      "survey": {
+        "success": [
+          17,
+          4,
+          0,
+          0
+        ],
+        "lost": [
+          0
+        ],
+        "before": [
+          48,
+          48
+        ],
+        "initial": {
+          "lost": 0,
+          "risk": 0.2768467309477781,
+          "peak": 0.03186345456874383,
+          "depth": 4,
+          "usual": 4
+        },
+        "longSearch": [
+          0,
+          8,
+          3,
+          11
+        ]
+      },
+      "walk": [
+        {
+          "arrival": 65,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.7958671850370522,
+            1.5246473431457446
+          ],
+          "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+        },
+        {
+          "arrival": 65,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.587140120940881,
+            -1.5610705091613617
+          ],
+          "digest": "6abe28fba1eee80c67f23a68c52bd05248a310950eda16cf4eae7c8c92ab2600"
+        },
+        {
+          "arrival": 67,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.652287861559178,
+            1.7135634872210876
+          ],
+          "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+        },
+        {
+          "arrival": 66,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.5413594717218366,
+            -1.7821770430478379
+          ],
+          "digest": "8969cf1de2d24f68164178c708f9c2ccfbf7cb552a1ead48d2dbcd325476c67e"
+        }
+      ]
+    },
+    "cut": {
+      "success": [
+        18,
+        7,
+        11,
+        3
+      ],
+      "drift": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "rewards": 413,
+      "first": {
+        "index": 82,
+        "cue": "M",
+        "k": 1,
+        "before": false,
+        "active": true,
+        "bin": 20,
+        "size": 2.896778521045894,
+        "delta": 0.48103231019445275,
+        "group": 6,
+        "bit": 0,
+        "confidence": 0.24077552058241988,
+        "lost": 0,
+        "proposed": true,
+        "condition": 1,
+        "uncertainty": 0.22185602089196577,
+        "depth": 14,
+        "longSearch": true,
+        "after": 1
+      },
+      "changes": 8,
+      "events": [
+        {
+          "index": 82,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 20,
+          "size": 2.896778521045894,
+          "delta": 0.48103231019445275,
+          "group": 6,
+          "bit": 0,
+          "confidence": 0.24077552058241988,
+          "lost": 0,
+          "proposed": true,
+          "condition": 1,
+          "uncertainty": 0.22185602089196577,
+          "depth": 14,
+          "longSearch": true,
+          "after": 1
+        },
+        {
+          "index": 83,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 3,
+          "size": 0.9836204947635846,
+          "delta": -0.005007637973841739,
+          "group": 1,
+          "bit": 0,
+          "confidence": 0.0599756888868479,
+          "lost": 0,
+          "proposed": false,
+          "condition": 1,
+          "uncertainty": 0.3585545038152939,
+          "depth": 6,
+          "longSearch": true,
+          "after": 0.9836204947635846
+        },
+        {
+          "index": 268,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 20,
+          "size": 2.001115655463593,
+          "delta": 0.2762083280936767,
+          "group": 6,
+          "bit": 0,
+          "confidence": 0.22020847200056917,
+          "lost": 0,
+          "proposed": true,
+          "condition": 1,
+          "uncertainty": 0.2386646840250335,
+          "depth": 4,
+          "longSearch": false,
+          "after": 1
+        }
+      ],
+      "caps": 4,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        37
+      ],
+      "fresh": [
+        48,
+        36
+      ],
+      "states": [
+        241,
+        208,
+        159
+      ]
+    },
+    "blind": {
+      "success": [
+        18,
+        7,
+        11,
+        6
+      ],
+      "drift": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "rewards": 490,
+      "first": {
+        "index": 82,
+        "cue": "M",
+        "k": 1,
+        "before": false,
+        "active": false,
+        "bin": 20,
+        "size": 2.896778521045894,
+        "delta": 0.48103231019445275,
+        "group": 6,
+        "bit": 0,
+        "confidence": 0.24077552058241988,
+        "lost": 0,
+        "proposed": true,
+        "condition": 0,
+        "uncertainty": 0.22185602089196577,
+        "depth": 14,
+        "longSearch": true,
+        "after": 2.896778521045894
+      },
+      "changes": 0,
+      "events": [],
+      "caps": 0,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        48
+      ],
+      "fresh": [
+        48,
+        48
+      ],
+      "states": [
+        607,
+        0,
+        1
+      ]
+    },
+    "reverse": {
+      "success": [
+        18,
+        7,
+        11,
+        6
+      ],
+      "drift": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "rewards": 490,
+      "first": {
+        "index": 82,
+        "cue": "M",
+        "k": 1,
+        "before": false,
+        "active": false,
+        "bin": 20,
+        "size": 2.896778521045894,
+        "delta": 0.48103231019445275,
+        "group": 6,
+        "bit": 0,
+        "confidence": 0.24077552058241988,
+        "lost": 0,
+        "proposed": true,
+        "condition": 1,
+        "uncertainty": 0.22185602089196577,
+        "depth": 14,
+        "longSearch": true,
+        "after": 2.896778521045894
+      },
+      "changes": 0,
+      "events": [],
+      "caps": 0,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        48
+      ],
+      "fresh": [
+        48,
+        48
+      ],
+      "states": [
+        241,
+        366,
+        1
+      ]
+    }
+  },
+  "severe": {
+    "use": {
+      "success": [
+        13,
+        0,
+        0,
+        0
+      ],
+      "drift": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "rewards": 359,
+      "first": {
+        "index": 3,
+        "cue": "M",
+        "k": 1,
+        "before": false,
+        "active": true,
+        "bin": 20,
+        "size": 2.3464859610789683,
+        "delta": 0.6903307386236698,
+        "group": 6,
+        "bit": 0,
+        "confidence": 0.5097779809610234,
+        "lost": 7,
+        "proposed": true,
+        "condition": 2,
+        "uncertainty": 0.7967156783982121,
+        "depth": 3,
+        "longSearch": false,
+        "after": 0.9999999999999999
+      },
+      "changes": 70,
+      "events": [
+        {
+          "index": 3,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 20,
+          "size": 2.3464859610789683,
+          "delta": 0.6903307386236698,
+          "group": 6,
+          "bit": 0,
+          "confidence": 0.5097779809610234,
+          "lost": 7,
+          "proposed": true,
+          "condition": 2,
+          "uncertainty": 0.7967156783982121,
+          "depth": 3,
+          "longSearch": false,
+          "after": 0.9999999999999999
+        },
+        {
+          "index": 4,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 5,
+          "size": 0.9764911017074311,
+          "delta": 0.5862382648874874,
+          "group": 1,
+          "bit": 0,
+          "confidence": 0.25701304158911026,
+          "lost": 7,
+          "proposed": false,
+          "condition": 2,
+          "uncertainty": 0.6437542243806942,
+          "depth": 3,
+          "longSearch": false,
+          "after": 0.9764911017074311
+        },
+        {
+          "index": 24,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 8,
+          "size": 0.9277576809762034,
+          "delta": 0.6349879000635964,
+          "group": 2,
+          "bit": 0,
+          "confidence": 0.7779180936767965,
+          "lost": 7,
+          "proposed": true,
+          "condition": 2,
+          "uncertainty": 0.6289057599773861,
+          "depth": 1,
+          "longSearch": false,
+          "after": 0.9277576809762034
+        }
+      ],
+      "caps": 52,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        37
+      ],
+      "fresh": [
+        48,
+        36
+      ],
+      "states": [
+        241,
+        0,
+        367
+      ],
+      "survey": {
+        "success": [
+          13,
+          0,
+          0,
+          0
+        ],
+        "lost": [
+          7
+        ],
+        "before": [
+          48,
+          0
+        ],
+        "initial": {
+          "lost": 7,
+          "risk": 0.7947653121334785,
+          "peak": 0.03186345456874383,
+          "depth": 2,
+          "usual": 4
+        },
+        "longSearch": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "walk": [
+        {
+          "arrival": 65,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.7958671850370522,
+            1.5246473431457446
+          ],
+          "digest": "10bb193d14d47daa49ef126bbedddd79339a68a1c0a62d3ab01fd2128e98b0ea"
+        },
+        {
+          "arrival": 65,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 9,
+            "cord": 11,
+            "requested": 11,
+            "head": 11,
+            "eye": 12
+          },
+          "final": [
+            3.587140120940881,
+            -1.5610705091613617
+          ],
+          "digest": "6abe28fba1eee80c67f23a68c52bd05248a310950eda16cf4eae7c8c92ab2600"
+        },
+        {
+          "arrival": 67,
+          "source": 0,
+          "hit": true,
+          "recall": [
+            1,
+            0,
+            0
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.652287861559178,
+            1.7135634872210876
+          ],
+          "digest": "c300878fb03dc4b004664fa9aa84a2b0490105c7278f8ba7e6ff8e076aeb50c9"
+        },
+        {
+          "arrival": 66,
+          "source": 1,
+          "hit": true,
+          "recall": [
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "changed": {
+            "join": 13,
+            "cord": 15,
+            "requested": 15,
+            "head": 15,
+            "eye": 16
+          },
+          "final": [
+            3.5413594717218366,
+            -1.7821770430478379
+          ],
+          "digest": "8969cf1de2d24f68164178c708f9c2ccfbf7cb552a1ead48d2dbcd325476c67e"
+        }
+      ]
+    },
+    "cut": {
+      "success": [
+        13,
+        0,
+        0,
+        0
+      ],
+      "drift": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "rewards": 359,
+      "first": {
+        "index": 3,
+        "cue": "M",
+        "k": 1,
+        "before": false,
+        "active": true,
+        "bin": 20,
+        "size": 2.3464859610789683,
+        "delta": 0.6903307386236698,
+        "group": 6,
+        "bit": 0,
+        "confidence": 0.5097779809610234,
+        "lost": 7,
+        "proposed": true,
+        "condition": 2,
+        "uncertainty": 0.7967156783982121,
+        "depth": 3,
+        "longSearch": false,
+        "after": 0.9999999999999999
+      },
+      "changes": 70,
+      "events": [
+        {
+          "index": 3,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 20,
+          "size": 2.3464859610789683,
+          "delta": 0.6903307386236698,
+          "group": 6,
+          "bit": 0,
+          "confidence": 0.5097779809610234,
+          "lost": 7,
+          "proposed": true,
+          "condition": 2,
+          "uncertainty": 0.7967156783982121,
+          "depth": 3,
+          "longSearch": false,
+          "after": 0.9999999999999999
+        },
+        {
+          "index": 4,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 5,
+          "size": 0.9764911017074311,
+          "delta": 0.5862382648874874,
+          "group": 1,
+          "bit": 0,
+          "confidence": 0.25701304158911026,
+          "lost": 7,
+          "proposed": false,
+          "condition": 2,
+          "uncertainty": 0.6437542243806942,
+          "depth": 3,
+          "longSearch": false,
+          "after": 0.9764911017074311
+        },
+        {
+          "index": 24,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 8,
+          "size": 0.9277576809762034,
+          "delta": 0.6349879000635964,
+          "group": 2,
+          "bit": 0,
+          "confidence": 0.7779180936767965,
+          "lost": 7,
+          "proposed": true,
+          "condition": 2,
+          "uncertainty": 0.6289057599773861,
+          "depth": 1,
+          "longSearch": false,
+          "after": 0.9277576809762034
+        }
+      ],
+      "caps": 52,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        37
+      ],
+      "fresh": [
+        48,
+        36
+      ],
+      "states": [
+        241,
+        0,
+        367
+      ]
+    },
+    "blind": {
+      "success": [
+        13,
+        0,
+        0,
+        0
+      ],
+      "drift": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "rewards": 359,
+      "first": {
+        "index": 3,
+        "cue": "M",
+        "k": 1,
+        "before": false,
+        "active": true,
+        "bin": 20,
+        "size": 2.3464859610789683,
+        "delta": 0.6903307386236698,
+        "group": 6,
+        "bit": 0,
+        "confidence": 0.5097779809610234,
+        "lost": 7,
+        "proposed": true,
+        "condition": 2,
+        "uncertainty": 0.7967156783982121,
+        "depth": 3,
+        "longSearch": false,
+        "after": 0.9999999999999999
+      },
+      "changes": 70,
+      "events": [
+        {
+          "index": 3,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 20,
+          "size": 2.3464859610789683,
+          "delta": 0.6903307386236698,
+          "group": 6,
+          "bit": 0,
+          "confidence": 0.5097779809610234,
+          "lost": 7,
+          "proposed": true,
+          "condition": 2,
+          "uncertainty": 0.7967156783982121,
+          "depth": 3,
+          "longSearch": false,
+          "after": 0.9999999999999999
+        },
+        {
+          "index": 4,
+          "cue": "M",
+          "k": 1,
+          "before": true,
+          "active": false,
+          "bin": 5,
+          "size": 0.9764911017074311,
+          "delta": 0.5862382648874874,
+          "group": 1,
+          "bit": 0,
+          "confidence": 0.25701304158911026,
+          "lost": 7,
+          "proposed": false,
+          "condition": 2,
+          "uncertainty": 0.6437542243806942,
+          "depth": 3,
+          "longSearch": false,
+          "after": 0.9764911017074311
+        },
+        {
+          "index": 24,
+          "cue": "M",
+          "k": 1,
+          "before": false,
+          "active": true,
+          "bin": 8,
+          "size": 0.9277576809762034,
+          "delta": 0.6349879000635964,
+          "group": 2,
+          "bit": 0,
+          "confidence": 0.7779180936767965,
+          "lost": 7,
+          "proposed": true,
+          "condition": 2,
+          "uncertainty": 0.6289057599773861,
+          "depth": 1,
+          "longSearch": false,
+          "after": 0.9277576809762034
+        }
+      ],
+      "caps": 52,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        37
+      ],
+      "fresh": [
+        48,
+        36
+      ],
+      "states": [
+        241,
+        0,
+        367
+      ]
+    },
+    "reverse": {
+      "success": [
+        10,
+        0,
+        0,
+        0
+      ],
+      "drift": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "rewards": 325,
+      "first": {
+        "index": 3,
+        "cue": "M",
+        "k": 1,
+        "before": false,
+        "active": false,
+        "bin": 20,
+        "size": 2.3464859610789683,
+        "delta": 0.6903307386236698,
+        "group": 6,
+        "bit": 0,
+        "confidence": 0.5097779809610234,
+        "lost": 7,
+        "proposed": true,
+        "condition": 2,
+        "uncertainty": 0.7967156783982121,
+        "depth": 3,
+        "longSearch": false,
+        "after": 2.3464859610789683
+      },
+      "changes": 0,
+      "events": [],
+      "caps": 0,
+      "active": [
+        false,
+        false
+      ],
+      "recall": [
+        48,
+        28
+      ],
+      "fresh": [
+        48,
+        26
+      ],
+      "states": [
+        241,
+        0,
+        367
+      ]
+    }
+  }
+}

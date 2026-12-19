@@ -7,6 +7,39 @@
     "comparisons"
   ],
   "groups": [
+      {
+        "id": "memory-to-step",
+        "members": [
+          "seam-select",
+          "seam-meaning-query",
+          "bug-consequence",
+          "seebug-recovery"
+        ],
+        "question": "Does retrieving a different touch change the next step?",
+        "check": "Hold the view steady and change the question. Compare the remembered bit before looking at where the bug walks."
+      },
+      {
+        "id": "memory-repair",
+        "members": [
+          "seebug-recovery",
+          "seebug-learned",
+          "seebug-trend",
+          "seebug-difficulty",
+          "seebug-truth"
+        ],
+        "question": "When should a familiar answer be weakened?",
+        "check": "Replay a repeated mistake with reliable and misleading feedback. Count corrections and previously correct answers lost."
+      },
+      {
+        "id": "second-look",
+        "members": [
+          "seebug-truth",
+          "seebug-arbitration",
+          "causal-dream"
+        ],
+        "question": "When does another observation resolve a disagreement?",
+        "check": "Keep the first view fixed. Replace the second clue with an unrelated one and compare both the decision to look and the final answer."
+      },
     {
       "id": "early-signal",
       "members": ["eraser-events", "2026-12-18-1946-curved-time", "2026-12-18-1901-ink-critters", "causal-dream"],

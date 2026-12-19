@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "seebug-learned",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "title": "When a useful lesson backfires",
+  "question": "Can a bug learn when to weaken a memory?",
+  "mechanism": "Two copies of the same bug try the same questions. One weakens a connection once. Both count successes over the next 24 attempts. A new bug inherits the difference for each kind of recent experience.",
+  "prediction": "The intervention should pay after repeated mistakes and leave reliable memories alone.",
+  "control": "Erase the differences or reverse their sign. Keep an older pressure rule and compare on the same sequences.",
+  "procedure": "Practice in pairs on one founder. Transfer only the measured differences and counts to two others. Try the rule repeatedly and inspect individual questions as well as four walks.",
+  "limits": "The school supplies paired practice, the available change in connection strength, memory window and scoring horizon. Two other founders and one held switch time give limited evidence.",
+  "parts": [
+    "Ouroboros",
+    "Voice tissue",
+    "Mendel",
+    "Pandora",
+    "Seebug"
+  ],
+  "related": [
+    "seebug-recovery",
+    "bug-consequence",
+    "seam-meaning-query"
+  ],
+  "sources": [
+    "log/2026-12-18/1739-seebug-learns.md",
+    "mendel/return_seams.py",
+    "volumes/selective.mjs",
+    "pandora/seebug_learned.py",
+    "pandora/regulation_context.py",
+    "ouroboros/seebug-learned/README.md",
+    "ouroboros/seebug-learned/comparison.json",
+    "ouroboros/seebug-learned/context/comparison.json",
+    "ouroboros/seebug-learned/context/sustained.json"
+  ],
+  "source_revision": "eecb09db9e53f458c59ff5b4a186e89b280bae81",
+  "claims": [
+    [
+      "One intervention",
+      "53 extra successes over 29 pairs",
+      "Exactly two of four recent attempts worked."
+    ],
+    [
+      "Repeated use",
+      "Healthy recall fell from 96 to 58 of 96",
+      "The bug limited 1,031 updates."
+    ],
+    [
+      "Second school",
+      "Learned 65/96 against fixed 96/96 on the last switch.",
+      "Fresh switch after 611 practice questions."
+    ]
+  ],
+  "observe": "An intervention can make the next situation unlike anything in the school.",
+  "try": "In the linked experiment switch between learned-healthy and context-healthy. Ask about M and K.",
+  "graphics": {
+    "subject": "bug",
+    "relation": "connect",
+    "partner": "cell",
+    "alt": "A bug connects to one cell storing a memory."
+  }
+}

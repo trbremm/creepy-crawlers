@@ -63,7 +63,7 @@ def inventory():
     # Route modules listed in pandora/routes.py need no line here: each joins the
     # experiment card of its kind unless a card above already owns it.
     from pathlib import Path
-    from .routes import FRANKENBOLT, LAB, INK, files
+    from .routes import FRANKENBOLT, LAB, INK, SEEBUG, files
     owned = {path for row in rows.values() for path in row["files"]}
     rows["cajal"]["files"].extend(["pandora/cajal_river.py", "pandora/cajal_swim.py"])
     rows["field_studies"]["files"].extend(
@@ -95,6 +95,12 @@ def inventory():
             "growth.py", "exchange.py", "conversation.py", "speech.py", "ear.py", "local_ear.py",
             "ear_trial.py", "desktop_speech.ps1", "conversation_ui/index.html",
             "conversation_ui/mic.js", "conversation_ui/page.js", "conversation_ui/page.css"))
+    rows["field_studies"]["files"].extend("pandora/" + name for name in (
+        "arbitration.mjs", "arbitration_live.py", "arbitration_reversal.py",
+        "arbitration_school.py", "arbitration_score.py", "bug_arena.mjs",
+        "bug_continuation.py", "bug_play.py", "genesis_inquiry.py", "look_exam.py",
+        "look_scores.py", "look_state.py", "recovery_followup.py", "regulation_context.py",
+        "retrofit.py", "seebug_look.mjs", "seebug_look.py"))
     rows["field_studies"]["files"].append("pandora/question_choice.cjs")
     for name in ("genesis", "genesis_sleep", "genesis_worker", "dream_dna", "eat",
                  "lesson_address", "lesson_exchange", "lesson_exchange_check", "lesson_growth",
@@ -135,7 +141,7 @@ def inventory():
         "pandora/chorus_" + name + ".py" for name in (
             "local", "phase", "phase_fork", "echo", "irregular", "irregular_report", "outer", "pulse_axis",
             "return", "rhythm", "rhythm_report"))
-    for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon"), (INK, "field_studies")):
+    for kind, card in ((FRANKENBOLT, "field_studies"), (LAB, "horizon"), (INK, "field_studies"), (SEEBUG, "field_studies")):
         rows[card]["files"] += [path for path in files(Path(__file__).resolve().parents[1]).get(kind, [])
                                 if path not in owned]
     return rows

@@ -1,5 +1,15 @@
 # Ouroboros • the first circle
 
+[Can a familiar memory be false?](../ouroboros/seebug-truth/README.md) Try Seebug's alternative choices and deceptive feedback control.
+
+[Memory or question difficulty?](../ouroboros/seebug-difficulty/README.md) Try Seebug's familiar decisions and frozen search probes.
+
+[Which way is recall changing?](../ouroboros/seebug-trend/README.md) Reverse Seebug's reading of recent mistakes.
+
+[Can a bug learn when to weaken a memory?](../ouroboros/seebug-learned/README.md) Try paired rehearsal and transfer.
+
+[When Seebug lets go](seebug-recovery/README.md) compares feedback with a fixed schedule.
+
 [Ouroboros II · Metabolism](METABOLISM.md) · [Ouroboros III · Energy profiles](ENERGY.md)
 
 Can a distinction become an instrument for discovering another? **Yes, on a binary split decision.** A circuit rebuilt from answers replaced that decision during a new investigation. It identified a needed memory. That memory went into a second observer that chose when to spend a retry. The direct comparison was just as accurate and cheaper. This is a verification-pool lead.
@@ -72,3 +82,5 @@ Then hide a detector for each of the 32 five-bit patterns. Only two respond, alm
 [Ask for one earlier edit](../ouroboros/rail/README.md) using the same motor tissue at every depth.
 
 [Recall an event by a learned cue](../ouroboros/meaning/README.md) without supplying its position.
+
+[Steer Seebug from a recalled event](../ouroboros/bug-consequence/README.md) with one-bit training feedback.

@@ -2337,8 +2337,8 @@
       "sha256": {
         "log/2026-12-18/0846-pandora-remembers-local-obstacles-and-replays.md": "33789cb3f7a2967925175ebc08c2c8b6bb1962b16f220bc3cd095882c072e867",
         "pandora/growth.py": "39f08790e1e02337932d7cdaa1f19e3389b9bdf4ea423f80d89e9a60549cd7cc",
-        "pandora/test_growth.py": "8831607d351b86b977930a99fd66e5e0e3b1cab653be8b7d8274039f8426cf98",
-        "pandora/growth_cases.json": "da7ac0fde451961a59698c07f4d09be24af8cbb0888f237f4e1828d1284454d3",
+        "pandora/test_growth.py": "2183ab0b743465d172cae7ee92d915d14dfee295149ae9668255e5bbe7756f07",
+        "pandora/growth_cases.json": "868c23d4aac8be8e4daf296e8388055af16a9ac736cd45c5cff63c363f4d94f6",
         "pandora/GROWTH.md": "944e6bb35646bbb6aa565df1008fdeab621474b61809319322413b6b2dad2ca9",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
@@ -2456,7 +2456,7 @@
       "sha256": {
         "log/2026-12-18/1207-hive-work-teaches-pandora-through-shared.md": "45651031cafb2d81fb302a4d14a32a058673a5f67c79392d3beed76fadb75635",
         "pandora/exchange.py": "a487e03863ecb5a40d6a2635c351a47bc0bb7fdd42626469d6c084eeb8bba06f",
-        "pandora/test_growth.py": "8831607d351b86b977930a99fd66e5e0e3b1cab653be8b7d8274039f8426cf98",
+        "pandora/test_growth.py": "2183ab0b743465d172cae7ee92d915d14dfee295149ae9668255e5bbe7756f07",
         "pandora/GROWTH.md": "944e6bb35646bbb6aa565df1008fdeab621474b61809319322413b6b2dad2ca9",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
@@ -2910,6 +2910,154 @@
     },
     {
       "genome": {
+        "version": 1,
+        "id": "bug-consequence",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "A question turns a walking bug",
+        "question": "Can one bit of feedback teach a question that changes where a bug walks?",
+        "mechanism": "Seebug tries a memory and hears only whether it worked. The next time a question arrives, a wave visits the stored contacts. A recalled side feeds the steering cord that already drives eight legs.",
+        "prediction": "Teach two bugs opposite meanings for the same cue. They should approach different food sources in the same scene.",
+        "control": "Shuffle the feedback, disconnect recall or cross the steering connection. Compare the next eye signal as well as the turn.",
+        "procedure": "Practice with several touches per question. Freeze learning. Put two equal food sources in sight and ask about an earlier touch. Resume a walk from a checkpoint.",
+        "limits": "Three founders, six simulated layouts and two questions. The earlier reader had supervised training. We supplied the senses, search order, cue timing and connection to steering. The temporary weight limit was tested on one pupil.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "seam-meaning-query",
+          "seam-select",
+          "seam-reread",
+          "seebug-recovery"
+        ],
+        "sources": [
+          "log/2026-12-18/1511-bug-consequence.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "volumes/recalling_bug.mjs",
+          "walk/web/seebug.js",
+          "pandora/bug_consequence.py",
+          "pandora/bug_consequence.mjs",
+          "pandora/bug_arena.mjs",
+          "pandora/bug_continuation.py",
+          "ouroboros/bug-consequence/README.md",
+          "ouroboros/bug-consequence/school.json",
+          "ouroboros/bug-consequence/live/traces.json",
+          "ouroboros/bug-consequence/temporary.json"
+        ],
+        "source_revision": "88757fb6205e82b7ce0b935f6bcc22bb644ae1ab",
+        "claims": [
+          [
+            "One-bit feedback taught the new cues.",
+            "567 of 576 correct replies. Shuffled feedback gave 118 of 288.",
+            "Frozen recall"
+          ],
+          [
+            "Recall changed which food the bug approached.",
+            "24 of 24 requested sources. All 24 crossed connections reached the opposite source.",
+            "Six paired simulated layouts"
+          ],
+          [
+            "A brief limit helped one struggling pupil.",
+            "96 of 96 at length 33 against 86 of 96 with ordinary continuation.",
+            "One exploratory follow-up"
+          ]
+        ],
+        "observe": "The cord changes the legs, the legs move the head and the next eye signal changes.",
+        "try": "Run the two bug_play commands in the school instructions. Keep the scene fixed and switch K to M, then reverse the lessons.",
+        "graphics": {
+          "subject": "bug",
+          "relation": "approach",
+          "partner": "lamp",
+          "alt": "A bug moves toward a light after recalling a touch."
+        }
+      },
+      "play": "argiope/play.bug-consequence.html",
+      "lab": "argiope/bug-consequence.html",
+      "comparisons": [
+        {
+          "id": "memory-to-step",
+          "members": [
+            "seam-select",
+            "seam-meaning-query",
+            "bug-consequence",
+            "seebug-recovery"
+          ],
+          "question": "Does retrieving a different touch change the next step?",
+          "check": "Hold the view steady and change the question. Compare the remembered bit before looking at where the bug walks."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1511-bug-consequence.md": "723cef504fd159d8efac6a36ac40e602f5e4117959f4292b7fe3991da8cfaaa7",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
+        "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
+        "volumes/recalling_bug.mjs": "0defdbe609b1dabdcb4fb53066d5466df9da65ffdbe648135359900fd27476f2",
+        "walk/web/seebug.js": "da3f7a9f46a07039c442144a77a4c89924a4e8c53b4f02d87eef400124448b70",
+        "pandora/bug_consequence.py": "83f5dff8677b2eb733fb98d3b23c0119c3ce7e40f9824ac07b1391521b8326ec",
+        "pandora/bug_consequence.mjs": "2ee65e1326889c57bb2c228080713e9e5af5a3687e8f8cc58eed9ea99da0c722",
+        "pandora/bug_arena.mjs": "dcd6ef7d305c6ffb62b26b8a539ed44b3742f8aecd307fec74d6b65d550ab0f2",
+        "pandora/bug_continuation.py": "15427687a43dcc145c66050eff4eab467e41e3727c69146cf163032387d7ae7d",
+        "ouroboros/bug-consequence/README.md": "4074968891655d315b0999508008c4e36ae87a7b9b23a56ae9e789a18a48cc7e",
+        "ouroboros/bug-consequence/school.json": "448685da7e23a83efe5fb575ecb11bd70621ab9094cd2fadc3604383cb1f1f2e",
+        "ouroboros/bug-consequence/live/traces.json": "9628871b776ca498b0e1ba74b3bbe720a49846867fa6e44ee03a1ec06df9660c",
+        "ouroboros/bug-consequence/temporary.json": "5fb44799b40c4a489a72f39ac88164b38c1ee4d8f4ad8612c2c4c88cda88424e",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/bug-consequence.svg",
+        "plan": {
+          "relation": "approach",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                65,
+                68
+              ],
+              "scale": 0.752,
+              "angle": -14
+            },
+            {
+              "form": "lamp",
+              "at": [
+                186,
+                40
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "12152c363328af1f74f381a9121dc02ddecbbbfd62e4dbfc837ce78d97ccd9e2"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
         "graphics": {
           "subject": "fly",
           "relation": "connect",
@@ -2965,6 +3113,8 @@
         "related": [
           "escher-wings",
           "wing-modes",
+          "seebug-truth",
+          "seebug-arbitration",
           "eraser-events",
           "2026-12-18-1946-curved-time",
           "2026-12-18-1901-ink-critters"
@@ -3006,6 +3156,16 @@
       "play": "argiope/play.causal-dream.html",
       "lab": "argiope/causal-dream.html",
       "comparisons": [
+        {
+          "id": "second-look",
+          "members": [
+            "seebug-truth",
+            "seebug-arbitration",
+            "causal-dream"
+          ],
+          "question": "When does another observation resolve a disagreement?",
+          "check": "Keep the first view fixed. Replace the second clue with an unrelated one and compare both the decision to look and the final answer."
+        },
         {
           "id": "early-signal",
           "members": [
@@ -4489,7 +4649,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1247-pandora-convergence.md": "15b8c457ec90cb8cd64d671659a19456164bf93c64394730535fcc36de84081d",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
         "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/convergence_trial.py": "0f30b4c7872a40ecc31a6046774d3f63aa7bb7042e4e75e0a27ee5e754917098",
         "pandora/convergence_length.py": "1ac99d342713078084764f5481c8dbcb17c3023e54a6f19c001460abac0f74f5",
@@ -4943,7 +5103,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "7f480291b5f9cd1216b7a0a2f0c380efc22bc6718a8efdf25b3255f945469dfc",
+        "argiope/research-body.json": "99eaede015e3c79216911bbdfe5595d998315b593f59228270e0c510c4c8355d",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -5140,6 +5300,8 @@
           "seam-select",
           "seam-reread",
           "seam-meaning",
+          "bug-consequence",
+          "seebug-recovery",
           "eraser-events"
         ],
         "sources": [
@@ -5184,6 +5346,17 @@
       "lab": "argiope/seam-meaning-query.html",
       "comparisons": [
         {
+          "id": "memory-to-step",
+          "members": [
+            "seam-select",
+            "seam-meaning-query",
+            "bug-consequence",
+            "seebug-recovery"
+          ],
+          "question": "Does retrieving a different touch change the next step?",
+          "check": "Hold the view steady and change the question. Compare the remembered bit before looking at where the bug walks."
+        },
+        {
           "id": "ignore-repeat",
           "members": [
             "seam-meaning-query",
@@ -5205,8 +5378,8 @@
       ],
       "sha256": {
         "log/2026-12-18/1449-seam-meaning-query.md": "b0d11a795dfce92ef5aa5f3cb01ecda319d96cc5ef622e52a35802933dd5ef6b",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
-        "volumes/selective.mjs": "dae02ac44cfe661aa31d0045f3e24aa488299132c0a5f62e28efb607c30c8ee6",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
+        "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
         "pandora/meaning.py": "daad3f3bb02207f0f130f088c3d8a5a5a6913aa3605b660296fc38a958e39021",
         "pandora/meaning_rank.py": "54ab44757f211b3deafccf2c4ec748c5c4b28c98a5154e94d1c8f86e7a80d311",
         "pandora/selective.mjs": "17253d9bae831a07bec7bb6fe732b97af75730882558c842fb6982dc0d14cbe6",
@@ -5357,7 +5530,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1354-seam-meaning.md": "fa21d3adcc0daea235616fc251cb7806fa025a4c8278c0dd0fe03038708e9d06",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
         "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/contact_lab.py": "2a9ab6a5020419deda4cde393e9e22b094d38fa0be2e38d0c12a5909a43c6bd6",
         "pandora/contact_lab.mjs": "4e1b279c45b50607fdeb673e98df9e3c6cf489aa8bab9e0a1077f92644b2292d",
@@ -5518,7 +5691,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1421-seam-reread.md": "657456ecf2acdc0f0461d6974820cd88aa0d193929adbfa0c08f87c4dacd64cf",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
         "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/reread.py": "f017e82ff4245445f04cb4634bba462d1c999eb2dbbad3811ee193b320b24f12",
         "pandora/reread.mjs": "a4723a3fca9a8f838f3db2b254cf3f2dc86000e8ec4f330122143d66fc29f20a",
@@ -5670,7 +5843,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1220-seam-school.md": "f2fe85513273e1fd035912713ebcbc809fcbb847eac7a91bed39819bd1014c3d",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
         "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
         "pandora/seam_school.py": "c6050b94fae05c7cf817fef38c4f66e8ee55c398c4976633095e8f5835f800d8",
         "pandora/seam_joint.py": "4d80e5a25ac8939e68f2c9e5e729a65742191ed10ca10d6834e846b945090951",
@@ -5752,7 +5925,9 @@
           "seam-reread",
           "seam-meaning",
           "pandora-convergence",
-          "seam-meaning-query"
+          "seam-meaning-query",
+          "bug-consequence",
+          "seebug-recovery"
         ],
         "sources": [
           "log/2026-12-18/1435-seam-select.md",
@@ -5798,6 +5973,17 @@
       "lab": "argiope/seam-select.html",
       "comparisons": [
         {
+          "id": "memory-to-step",
+          "members": [
+            "seam-select",
+            "seam-meaning-query",
+            "bug-consequence",
+            "seebug-recovery"
+          ],
+          "question": "Does retrieving a different touch change the next step?",
+          "check": "Hold the view steady and change the question. Compare the remembered bit before looking at where the bug walks."
+        },
+        {
           "id": "move-the-address",
           "members": [
             "seam-select",
@@ -5819,8 +6005,8 @@
       ],
       "sha256": {
         "log/2026-12-18/1435-seam-select.md": "21de66489bb63c6c29423485896dc00da737f590e174921dc1d89c1383cb2c7d",
-        "mendel/return_seams.py": "412e638adc8b593aaa93c9cb2f09b974f86fedd9f854ed680a3f9d03a5f8c1b0",
-        "volumes/selective.mjs": "dae02ac44cfe661aa31d0045f3e24aa488299132c0a5f62e28efb607c30c8ee6",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
+        "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
         "pandora/selective.py": "0eed3330a91e1cd46d4d19b2ce214888feccfc2df4b3a9b3bb03ab5bdec10a77",
         "pandora/selective.mjs": "17253d9bae831a07bec7bb6fe732b97af75730882558c842fb6982dc0d14cbe6",
         "pandora/select_distance.py": "b883aefadd6b0bf79af3ed22b1cde3d11bcb206a18d0053492c7e91e82a0bf86",
@@ -5872,6 +6058,855 @@
           "Voice tissue",
           "Mendel",
           "Pandora"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seebug-arbitration",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "What tips a second look?",
+        "question": "Can experience change whether Seebug checks a memory?",
+        "mechanism": "A remembered bit, an early view and a price reach the same tissue. Taking one step may reveal another marker. The bug learns from the result of its report.",
+        "prediction": "After practice, a reliable glimpse should attract more looks than an unrelated one. Small disturbances should matter most near a tie.",
+        "control": "Exchange the learned connections for the step. Keep the report connections. In a separate replay, disturb the price signal on either side of a close decision.",
+        "procedure": "Compare three pairs of readers after 128 and 512 turns. Each pair shares the same body and initial views. In one world the second marker tells the truth. In the other it carries no useful information.",
+        "limits": "A single step, one memory bit, a supplied price signal and a fixed tie breaker. The reader can override a report. The stored memory remains intact. These are exploratory leads.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "seebug-truth",
+          "seebug-difficulty",
+          "causal-dream"
+        ],
+        "sources": [
+          "log/2026-12-18/2059-seebug-arbitration.md",
+          "results/2026-12-18/2059-seebug-arbitration.json",
+          "results/2026-12-18/2059-seebug-reversal.json",
+          "volumes/seebug_look.mjs",
+          "pandora/arbitration_school.py",
+          "pandora/arbitration_score.py"
+        ],
+        "source_revision": "83deb0e6785fe1770b60604a1481d00acafc6215",
+        "claims": [
+          [
+            "Cheap disagreement",
+            "96 looks versus zero",
+            "The informative view helped correct all 48 wrong memories in these trials."
+          ],
+          [
+            "Swap one set of connections",
+            "128 looks disappeared",
+            "The reverse swap restored 96. The competing report signals matter too."
+          ],
+          [
+            "Tiny disturbances",
+            "Nine constructed ties tipped",
+            "No ordinary look decision switched. A simple threshold predicted the nine switches."
+          ]
+        ],
+        "observe": "In the reliable world, look for the extra steps taken even when the first two clues agree.",
+        "try": "Compare the two directions of the swap. Now check the switch study and see how many useful looks returned when an unreliable view began telling the truth.",
+        "graphics": {
+          "subject": "bug",
+          "relation": "orient",
+          "partner": "lamp",
+          "alt": "A bug turns toward a light for another look."
+        }
+      },
+      "play": "argiope/play.seebug-arbitration.html",
+      "lab": "argiope/seebug-arbitration.html",
+      "comparisons": [
+        {
+          "id": "second-look",
+          "members": [
+            "seebug-truth",
+            "seebug-arbitration",
+            "causal-dream"
+          ],
+          "question": "When does another observation resolve a disagreement?",
+          "check": "Keep the first view fixed. Replace the second clue with an unrelated one and compare both the decision to look and the final answer."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/2059-seebug-arbitration.md": "3b6690115436926ca4e4af7825c2a2eb5c50018eff306f2602a317e890a9bd54",
+        "results/2026-12-18/2059-seebug-arbitration.json": "c1480568b3725e28704a613652acf7c105e035d4fc91bc4b98be7791cb67235f",
+        "results/2026-12-18/2059-seebug-reversal.json": "fad5982e578e33ff9afd49468f1037c8ec5b6b96db0d85342c8d9e32d0524787",
+        "volumes/seebug_look.mjs": "f8612bbe89d8f6b5beae59f3c330e4d3c3bf102ce921c3c05dac0a35d1f0ee18",
+        "pandora/arbitration_school.py": "f00dcdf33548829d87197bcf26bda5658a405c5dea1e0fdc71818d4e51518bbd",
+        "pandora/arbitration_score.py": "68302a69481c212fa344609b13ad9fde602d1a0e1aa67a49d227b29f9fd57ef5",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seebug-arbitration.svg",
+        "plan": {
+          "relation": "orient",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                120,
+                60
+              ],
+              "scale": 0.86,
+              "angle": 0
+            },
+            {
+              "form": "lamp",
+              "at": [
+                204.0,
+                60.0
+              ],
+              "scale": 0.53,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "6acf1b8f9e530a9a4e2e9a376a45a51e2c855e021e513cf380685d2c61f99e1b"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seebug-difficulty",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "A harder question or a fading memory",
+        "question": "Can Seebug tell why it missed a question?",
+        "mechanism": "The bug saves a few familiar decisions to stop or keep looking. When recall falters, it checks whether those choices or their confidence have changed. Paired practice teaches when to allow a limit on connection strength.",
+        "prediction": "Searching further back can cause mistakes even when familiar decisions are steady.",
+        "control": "Hold history length fixed and move the relevant touch further back. Separately interfere with one connection row. Disconnect the new check and exchange what it learned.",
+        "procedure": "Compare frozen readers with common random draws. Test the same cases during live learning, then try the resulting reader on a walk.",
+        "limits": "One teacher and two recipient founders. The calibration period, possible intervention and simulated damage were supplied. A familiar mistake may be protected. Confidence alone did not improve the final ordinary exam.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "seebug-trend",
+          "seebug-learned",
+          "seebug-recovery",
+          "seebug-truth"
+        ],
+        "sources": [
+          "log/2026-12-18/1832-seebug-difficulty.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "pandora/seebug_difficulty.py",
+          "ouroboros/seebug-difficulty/README.md",
+          "ouroboros/seebug-difficulty/graded/comparison.json",
+          "ouroboros/seebug-difficulty/graded/extended.json"
+        ],
+        "source_revision": "5cc33760b6229ad006a98eb2c17ac2f68638cd8c",
+        "claims": [
+          [
+            "Familiar choices",
+            "Seven stayed unchanged",
+            "Partial interference still reduced confidence."
+          ],
+          [
+            "Ordinary exam",
+            "96 of 96 versus 85 of 96",
+            "With the check versus disconnected."
+          ],
+          [
+            "Search exam",
+            "67 of 96 after practice",
+            "Same partial interference. Fresh questions and sampled recall."
+          ]
+        ],
+        "observe": "On question 83 the bug searched fourteen steps. Its familiar choices still agreed and the check vetoed contraction.",
+        "try": "In the linked experiment compare graded-partial and graded-severe. Change cue M to K.",
+        "graphics": {
+          "subject": "bug",
+          "relation": "compare",
+          "partner": "cells",
+          "alt": "A bug faces a cluster of cells holding possible answers."
+        }
+      },
+      "play": "argiope/play.seebug-difficulty.html",
+      "lab": "argiope/seebug-difficulty.html",
+      "comparisons": [
+        {
+          "id": "memory-repair",
+          "members": [
+            "seebug-recovery",
+            "seebug-learned",
+            "seebug-trend",
+            "seebug-difficulty",
+            "seebug-truth"
+          ],
+          "question": "When should a familiar answer be weakened?",
+          "check": "Replay a repeated mistake with reliable and misleading feedback. Count corrections and previously correct answers lost."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1832-seebug-difficulty.md": "a3ec3347b2ba4e931929376619838306ad7a20bad0300b21f795007a88b26d3c",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
+        "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
+        "pandora/seebug_difficulty.py": "66b1660b0f1bb91d52023ef65d9f4d49fddc6113604c4b9d26103937171e6538",
+        "ouroboros/seebug-difficulty/README.md": "50de1f5345f958ab08f7af0eace3c468cf2aa25be7e7c7a6f9f177a8a63afac7",
+        "ouroboros/seebug-difficulty/graded/comparison.json": "f21292bcee3f1f2a294a5a2c302becbe97c03c8af33e003a15c484ed307d7efd",
+        "ouroboros/seebug-difficulty/graded/extended.json": "80d7bc5b3be44e5c4cff576515095a46eae554eba2bf444b417e124dcc1fe252",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seebug-difficulty.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.824,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "5d3c529035a60e623b7450bf68e7a74e24d9691905ccb41a54970e04d6950d62"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seebug-learned",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "When a useful lesson backfires",
+        "question": "Can a bug learn when to weaken a memory?",
+        "mechanism": "Two copies of the same bug try the same questions. One weakens a connection once. Both count successes over the next 24 attempts. A new bug inherits the difference for each kind of recent experience.",
+        "prediction": "The intervention should pay after repeated mistakes and leave reliable memories alone.",
+        "control": "Erase the differences or reverse their sign. Keep an older pressure rule and compare on the same sequences.",
+        "procedure": "Practice in pairs on one founder. Transfer only the measured differences and counts to two others. Try the rule repeatedly and inspect individual questions as well as four walks.",
+        "limits": "The school supplies paired practice, the available change in connection strength, memory window and scoring horizon. Two other founders and one held switch time give limited evidence.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "seebug-recovery",
+          "bug-consequence",
+          "seam-meaning-query",
+          "seebug-trend",
+          "seebug-difficulty",
+          "seebug-truth"
+        ],
+        "sources": [
+          "log/2026-12-18/1739-seebug-learns.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "pandora/seebug_learned.py",
+          "pandora/regulation_context.py",
+          "ouroboros/seebug-learned/README.md",
+          "ouroboros/seebug-learned/comparison.json",
+          "ouroboros/seebug-learned/context/comparison.json",
+          "ouroboros/seebug-learned/context/sustained.json"
+        ],
+        "source_revision": "eecb09db9e53f458c59ff5b4a186e89b280bae81",
+        "claims": [
+          [
+            "One intervention",
+            "53 extra successes over 29 pairs",
+            "Exactly two of four recent attempts worked."
+          ],
+          [
+            "Repeated use",
+            "Healthy recall fell from 96 to 58 of 96",
+            "The bug limited 1,031 updates."
+          ],
+          [
+            "Second school",
+            "Learned 65/96 against fixed 96/96 on the last switch.",
+            "Fresh switch after 611 practice questions."
+          ]
+        ],
+        "observe": "An intervention can make the next situation unlike anything in the school.",
+        "try": "In the linked experiment switch between learned-healthy and context-healthy. Ask about M and K.",
+        "graphics": {
+          "subject": "bug",
+          "relation": "connect",
+          "partner": "cell",
+          "alt": "A bug connects to one cell storing a memory."
+        }
+      },
+      "play": "argiope/play.seebug-learned.html",
+      "lab": "argiope/seebug-learned.html",
+      "comparisons": [
+        {
+          "id": "memory-repair",
+          "members": [
+            "seebug-recovery",
+            "seebug-learned",
+            "seebug-trend",
+            "seebug-difficulty",
+            "seebug-truth"
+          ],
+          "question": "When should a familiar answer be weakened?",
+          "check": "Replay a repeated mistake with reliable and misleading feedback. Count corrections and previously correct answers lost."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1739-seebug-learns.md": "eec967f12da21009f0c6b8dd7467251b9fcb83b95ed08f7a9dfe5a38bd74f16c",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
+        "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
+        "pandora/seebug_learned.py": "38a1155253da14e913c024cff8d1a7661da3b4cff16fb9c944212d67cf9fa1e6",
+        "pandora/regulation_context.py": "72f2dc2cbc86c6698841d728c43155cb2a530b66bbc1ed25d9accc7ec0337baa",
+        "ouroboros/seebug-learned/README.md": "0059c4e6119287929233d0dc42ccb412338705b3045d243e057db41b385f70ca",
+        "ouroboros/seebug-learned/comparison.json": "6c0f789045dec8139eb67a0da955aee911f6dfd8a6c241054914db441c134c90",
+        "ouroboros/seebug-learned/context/comparison.json": "499d17308fb8e3acd7eafd7b0d5015f80bf024b15ae7fb0d31d81b8280e87dee",
+        "ouroboros/seebug-learned/context/sustained.json": "f9ad61f7454d981f9d9d2c66944ee51a68e107b827d987df59ab2802090f2a65",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seebug-learned.svg",
+        "plan": {
+          "relation": "connect",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                55,
+                62
+              ],
+              "scale": 0.795,
+              "angle": 0
+            },
+            {
+              "form": "cell",
+              "at": [
+                185,
+                62
+              ],
+              "scale": 0.91,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "074b6682b3f4c0fcee4381dca26687e2c4338d2062309ac581cd75148f7119f4"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seebug-recovery",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "When Seebug lets go",
+        "question": "Can a bug choose when to loosen a memory?",
+        "mechanism": "Confident mistakes build pressure on the connections for one question. When pressure crosses a threshold the bug limits their strength. As successes ease the pressure it releases the limit.",
+        "prediction": "A struggling reader should loosen its grip while a healthy one keeps practicing normally.",
+        "control": "Disconnect pressure, cap the first two questions, or move the same number of limits to other moments within each cue.",
+        "procedure": "Teach with success or failure alone. Change which memory earns success. Restart during contraction and check individual answers alongside live walks.",
+        "limits": "Three founders and two cues. We supplied the rule, healthy calibration exercise and feedback. The two cues share randomness. Only connection strengths contracted.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "bug-consequence",
+          "seam-meaning-query",
+          "seam-select",
+          "seebug-learned",
+          "seebug-trend",
+          "seebug-difficulty",
+          "seebug-truth"
+        ],
+        "sources": [
+          "log/2026-12-18/1610-seebug-recovery.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "pandora/seebug_recovery.py",
+          "pandora/recovery_followup.py",
+          "ouroboros/seebug-recovery/README.md",
+          "ouroboros/seebug-recovery/comparison.json",
+          "ouroboros/seebug-recovery/followup.json"
+        ],
+        "source_revision": "585f16be5b94c0536149c3a047ec9e3691df8ef8",
+        "claims": [
+          [
+            "Weak cue",
+            "89 to 96 correct out of 96",
+            "Shifting seven limits left 89. Two early limits also reached 96."
+          ],
+          [
+            "Late switch",
+            "80 of 96 despite four successful walks",
+            "Another 2048 questions restored the last 16 without further limits."
+          ]
+        ],
+        "observe": "Watch the eighth question and the nineteenth. The weaker cue contracts and then releases.",
+        "try": "In the linked lab, run bug_play with the later and continued pupils. Switch the cue from M to K.",
+        "graphics": {
+          "subject": "bug",
+          "relation": "exchange",
+          "partner": "cells",
+          "alt": "A bug exchanges signals with a group of memory cells."
+        }
+      },
+      "play": "argiope/play.seebug-recovery.html",
+      "lab": "argiope/seebug-recovery.html",
+      "comparisons": [
+        {
+          "id": "memory-to-step",
+          "members": [
+            "seam-select",
+            "seam-meaning-query",
+            "bug-consequence",
+            "seebug-recovery"
+          ],
+          "question": "Does retrieving a different touch change the next step?",
+          "check": "Hold the view steady and change the question. Compare the remembered bit before looking at where the bug walks."
+        },
+        {
+          "id": "memory-repair",
+          "members": [
+            "seebug-recovery",
+            "seebug-learned",
+            "seebug-trend",
+            "seebug-difficulty",
+            "seebug-truth"
+          ],
+          "question": "When should a familiar answer be weakened?",
+          "check": "Replay a repeated mistake with reliable and misleading feedback. Count corrections and previously correct answers lost."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1610-seebug-recovery.md": "6d8416d852b551a71896dfb14deac3d65c9005361644a34f7cbb9b0b57f7b1c3",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
+        "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
+        "pandora/seebug_recovery.py": "38bd7787c2f401bcfac4ba725c2ca15984af0ff9fe99c46ddf566d82dc6ec0d6",
+        "pandora/recovery_followup.py": "20747f94043e1b12d57bd593ed70c50e0b9302ed7554c1edd37f304fc1c23684",
+        "ouroboros/seebug-recovery/README.md": "40e387ba5435ce6e48ac0513110e4d19d7677a2a0a9922916be50fcd28f66cfd",
+        "ouroboros/seebug-recovery/comparison.json": "c4f1ffec57f89568768a2d5494ab43198d791f6430e5bf0571393db719ebfe17",
+        "ouroboros/seebug-recovery/followup.json": "4bf9a8739f63216c89bb2902a33ccb6006ca8f369fa6dc0c1db22e8d5c9b2505",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seebug-recovery.svg",
+        "plan": {
+          "relation": "exchange",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                58,
+                60
+              ],
+              "scale": 0.839,
+              "angle": 0
+            },
+            {
+              "form": "cells",
+              "at": [
+                182,
+                60
+              ],
+              "scale": 0.9,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "691e37076288ecd5ee8936cd056b4c3dce54fb5be0f1e84a20d37ba43c9ad8f8"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seebug-trend",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "Which way is recall changing?",
+        "question": "Can Seebug tell when memory is improving?",
+        "mechanism": "For each question the bug compares the newest two attempts with the two before. A confident mistake counts more than a guess. Paired practice teaches when weakening the connection pays.",
+        "prediction": "A falling burden of mistakes should favor letting the connection recover.",
+        "control": "Keep strength and mistakes fixed. Exchange only the learned returns for improving and deteriorating histories. Also pool the two directions with level histories.",
+        "procedure": "Compare a school with one convention per episode and a school in which it can change. Try the weak bug on question seven, then follow its answer into a walk.",
+        "limits": "Two recipient founders, one donor and a four-attempt estimate of a trend. The school supplies the actions, evidence windows and feedback. The bug still switches too often in some conditions.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "seebug-learned",
+          "seebug-recovery",
+          "bug-consequence",
+          "seebug-difficulty",
+          "seebug-truth"
+        ],
+        "sources": [
+          "log/2026-12-18/1801-seebug-trend.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "pandora/seebug_trend.py",
+          "ouroboros/seebug-trend/README.md",
+          "ouroboros/seebug-trend/transitions/comparison.json",
+          "ouroboros/seebug-trend/price/comparison.json"
+        ],
+        "source_revision": "765c6bf9bbf56bd4ad96390e147177d298076e6b",
+        "claims": [
+          [
+            "Question seven",
+            "Strength 4.547 versus 1",
+            "Only the direction mapping changed."
+          ],
+          [
+            "Weak pupil",
+            "96 correct out of 96 but 304 switches",
+            "143 of 152 releases followed improvement."
+          ],
+          [
+            "Charging for contraction",
+            "Weak recall held at 96 of 96 while switches fell to 28.",
+            "More than one expected extra success required before weakening a connection."
+          ]
+        ],
+        "observe": "At question 15 the last answer was wrong. The bug still released the limit as the recent mistakes were getting less severe.",
+        "try": "In the linked experiment run the inspection command. Compare normal and reversed decisions for M. Try a walk with switch-weak and switch-test.",
+        "graphics": {
+          "subject": "bug",
+          "relation": "compare",
+          "partner": "waves",
+          "alt": "A bug compares two waves of changing memory strength."
+        }
+      },
+      "play": "argiope/play.seebug-trend.html",
+      "lab": "argiope/seebug-trend.html",
+      "comparisons": [
+        {
+          "id": "memory-repair",
+          "members": [
+            "seebug-recovery",
+            "seebug-learned",
+            "seebug-trend",
+            "seebug-difficulty",
+            "seebug-truth"
+          ],
+          "question": "When should a familiar answer be weakened?",
+          "check": "Replay a repeated mistake with reliable and misleading feedback. Count corrections and previously correct answers lost."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1801-seebug-trend.md": "fd3d16e0c0614fec327269f6a330cd3a1616b46f46b208ea57902dd03afaf71c",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
+        "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
+        "pandora/seebug_trend.py": "b7d1183576918b7efc83ad89bd5aca0d50864753586cb9b2b0926f68d30ee636",
+        "ouroboros/seebug-trend/README.md": "a3ccd3c2f7796418f29c54855e743274f3d6e51488176eab6bef8d9610265509",
+        "ouroboros/seebug-trend/transitions/comparison.json": "120aed7f068f7299c15d437289c2ad8eeaf74f4a1d05e5f5332b5c3ed9051f4e",
+        "ouroboros/seebug-trend/price/comparison.json": "740a70113f486631398b94e68955d4f650d810feb467155eec28c0214d5c344c",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seebug-trend.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.824,
+              "angle": 0
+            },
+            {
+              "form": "waves",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "9a4814cf67dbe8d4d294a06d0326fbe38f51a9cecd3e4d0170080f9c25e6fc16"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "reader": "unmapped"
+      },
+      "delivery": "match"
+    },
+    {
+      "genome": {
+        "version": 1,
+        "id": "seebug-truth",
+        "phase": "ship",
+        "instrument": "record",
+        "initial": {},
+        "status": "comparison",
+        "title": "When a familiar answer fails",
+        "question": "Can Seebug question a confident memory?",
+        "mechanism": "A familiar decision worked eight times. After three confident failures the bug tries another choice and uses later success to decide whether to change its shared reader.",
+        "prediction": "A lasting contradiction should lead to a correction. A burst of misleading feedback should leave the old choice available.",
+        "control": "Let the bug try alternatives without committing the learned correction. Also compare missing positive feedback, short bursts and a channel that rewards a wrong answer consistently.",
+        "procedure": "Practice the same touch history, change its consequences and try a mirrored version. Compare a frozen answer with searches made during practice.",
+        "limits": "Three possible memory positions, two cues, supplied confidence and evidence thresholds. The feedback signal can lie. The broader change in meaning was only partly learned.",
+        "parts": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
+        ],
+        "related": [
+          "seebug-difficulty",
+          "seebug-trend",
+          "seebug-learned",
+          "seebug-recovery",
+          "seebug-arbitration",
+          "causal-dream"
+        ],
+        "sources": [
+          "log/2026-12-18/1847-seebug-truth.md",
+          "mendel/return_seams.py",
+          "volumes/selective.mjs",
+          "pandora/seebug_truth.py",
+          "ouroboros/seebug-truth/README.md",
+          "ouroboros/seebug-truth/guard/comparison.json",
+          "ouroboros/seebug-truth/paths.json",
+          "ouroboros/seebug-truth/sampled.json"
+        ],
+        "source_revision": "51e6ccfefcdcc60ed347508f866bae349c018b47",
+        "claims": [
+          [
+            "Isolated changes",
+            "16 correct frozen choices in 16 cases",
+            "The exploration-only reader kept the old answer every time."
+          ],
+          [
+            "Existing weakness",
+            "83 to 96 correct out of 96",
+            "The guarded reader recovered the 13 misses. The other cue retained 48 correct."
+          ],
+          [
+            "Deceptive feedback",
+            "Identical learning",
+            "Changing the rule or rewarding the wrong answer produced the same observable feedback."
+          ]
+        ],
+        "observe": "The same evidence can mean the world changed or the reward was misleading. Try to tell which from what Seebug saw.",
+        "try": "In the linked experiment compare guard-weak and guard-changed. Ask about M, then K. Check the sampled replay as well as the frozen answer.",
+        "graphics": {
+          "subject": "bug",
+          "relation": "compare",
+          "partner": "lamp",
+          "alt": "A bug checks a remembered answer against a visible light."
+        }
+      },
+      "play": "argiope/play.seebug-truth.html",
+      "lab": "argiope/seebug-truth.html",
+      "comparisons": [
+        {
+          "id": "memory-repair",
+          "members": [
+            "seebug-recovery",
+            "seebug-learned",
+            "seebug-trend",
+            "seebug-difficulty",
+            "seebug-truth"
+          ],
+          "question": "When should a familiar answer be weakened?",
+          "check": "Replay a repeated mistake with reliable and misleading feedback. Count corrections and previously correct answers lost."
+        },
+        {
+          "id": "second-look",
+          "members": [
+            "seebug-truth",
+            "seebug-arbitration",
+            "causal-dream"
+          ],
+          "question": "When does another observation resolve a disagreement?",
+          "check": "Keep the first view fixed. Replace the second clue with an unrelated one and compare both the decision to look and the final answer."
+        }
+      ],
+      "sha256": {
+        "log/2026-12-18/1847-seebug-truth.md": "05712b7495910654a1ac3ab7cef7e1e31f64d4c8d3cddc7b4fa032de78a7f2f3",
+        "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
+        "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
+        "pandora/seebug_truth.py": "1a02e1dc4af3ec29c426a5833bb22e517d013f6cff799c013439a8423ec527a2",
+        "ouroboros/seebug-truth/README.md": "bf6a29e32415e2c89f2d32569edba9d87215afcc9a96f6217143f7f925fdf5e4",
+        "ouroboros/seebug-truth/guard/comparison.json": "87e69f7b84743fe39dfd92df0b7324942cfe7842697b920452f7af3072900ccd",
+        "ouroboros/seebug-truth/paths.json": "32ec359b93306c572ed9a82da03f5945405948666a3a2ca6799c36e8e73de6cb",
+        "ouroboros/seebug-truth/sampled.json": "d612544883aaefbf35a544115f6051a31249acd97258e6e9c7207c78bc596f09",
+        "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
+        "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
+        "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
+        "docs/argiope/bench.js": "96a788e43e1e9b30fdef6697463da2c05ecc4173eae9a4a866940fde753ff2ee"
+      },
+      "illustration": {
+        "path": "argiope/illustrations/seebug-truth.svg",
+        "plan": {
+          "relation": "compare",
+          "pieces": [
+            {
+              "form": "bug",
+              "at": [
+                61,
+                63
+              ],
+              "scale": 0.824,
+              "angle": 0
+            },
+            {
+              "form": "lamp",
+              "at": [
+                179,
+                63
+              ],
+              "scale": 0.93,
+              "angle": 0
+            }
+          ],
+          "delay": false
+        },
+        "layout": "DaVinci",
+        "pen": "Escher",
+        "sha256": "ce3f8814820d57faf4ab5dadbcd0b3c2fba4cd18792058100ed917d6c2b66c13"
+      },
+      "insight": {
+        "status": "unmapped",
+        "steps": [],
+        "missing": [
+          "Ouroboros",
+          "Voice tissue",
+          "Mendel",
+          "Pandora",
+          "Seebug"
         ],
         "reader": "unmapped"
       },
@@ -8598,7 +9633,7 @@
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-          "bodygen/runtime.js": "f4c2b56bdcb364985c3bc8a018765c3feee59b8c62a69b8ad74395a02799ee8d",
+          "bodygen/runtime.js": "46db0db673c2d763a71f29e5438714a226d1fff6bbafa834b171cdb7f97a66ef",
           "bodygen/grow.js": "a1b0afc9a47cacbc7a5026ad9e2202852ec973fe38fc38a9aeb0fb08ae4055fd",
           "bodygen/brain.js": "c28dbbd034688237ecff99aca608e67673447780effbeecfc0f9aca70b0ee07d",
           "bodygen/draw.js": "2d74417ac31752a1e14dd9d835d92b991dadd4d7efec6e515345b9d3ebe822f7",
@@ -8720,7 +9755,7 @@
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-          "bodygen/runtime.js": "f4c2b56bdcb364985c3bc8a018765c3feee59b8c62a69b8ad74395a02799ee8d",
+          "bodygen/runtime.js": "46db0db673c2d763a71f29e5438714a226d1fff6bbafa834b171cdb7f97a66ef",
           "bodygen/grow.js": "a1b0afc9a47cacbc7a5026ad9e2202852ec973fe38fc38a9aeb0fb08ae4055fd",
           "bodygen/brain.js": "c28dbbd034688237ecff99aca608e67673447780effbeecfc0f9aca70b0ee07d",
           "bodygen/draw.js": "2d74417ac31752a1e14dd9d835d92b991dadd4d7efec6e515345b9d3ebe822f7",
@@ -10790,7 +11825,7 @@
         },
         "title": "Can a creature learn to notice?",
         "question": "Can a creature learn to notice?",
-        "mechanism": "Grow a tiny observer. Ask which touch changed something without saying when it happened.",
+        "mechanism": "Grow a tiny observer. Discover when Seebug takes a second look.",
         "parts": [
           "Memory",
           "Parts"
@@ -10893,11 +11928,11 @@
         }
       ],
       "sha256": {
-        "experiments/site/site-ouroboros.json": "699f7971e989b164219d9b7b8169c13fac206fc1a51791b1c7ae897265e43945",
+        "experiments/site/site-ouroboros.json": "543adf7e38476512b63595bf6b3d44ffc410a07dea0ca24fd192e451a30eb0ab",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "dec31a950736c4e34c7dc1542ad9fa6d2568155160c0b11601f432ceef6340b5",
+        "template": "253ee86ef27724eebc42bcd5365434f07a6e79a5659a82a3f4f237860ad8255a",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -18102,7 +19137,7 @@
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
           "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
-          "bodygen/runtime.js": "f4c2b56bdcb364985c3bc8a018765c3feee59b8c62a69b8ad74395a02799ee8d",
+          "bodygen/runtime.js": "46db0db673c2d763a71f29e5438714a226d1fff6bbafa834b171cdb7f97a66ef",
           "kraken/kraken.js": "1185a25f38a975a1409e12b96b66a01519f9d0f77390fb19ea11392cbee245dd",
           "kraken/genome.js": "8fdc1c80d274dd3620d0990f63bd62d948d598509eb9b84210964cef83bd2e94"
         },
@@ -22791,7 +23826,7 @@
       "sha256": {
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "bodygen/runtime.js": "f4c2b56bdcb364985c3bc8a018765c3feee59b8c62a69b8ad74395a02799ee8d",
+        "bodygen/runtime.js": "46db0db673c2d763a71f29e5438714a226d1fff6bbafa834b171cdb7f97a66ef",
         "bodygen/grow.js": "a1b0afc9a47cacbc7a5026ad9e2202852ec973fe38fc38a9aeb0fb08ae4055fd",
         "bodygen/brain.js": "c28dbbd034688237ecff99aca608e67673447780effbeecfc0f9aca70b0ee07d",
         "bodygen/draw.js": "2d74417ac31752a1e14dd9d835d92b991dadd4d7efec6e515345b9d3ebe822f7",
@@ -22831,7 +23866,7 @@
       "sha256": {
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
-        "bodygen/runtime.js": "f4c2b56bdcb364985c3bc8a018765c3feee59b8c62a69b8ad74395a02799ee8d",
+        "bodygen/runtime.js": "46db0db673c2d763a71f29e5438714a226d1fff6bbafa834b171cdb7f97a66ef",
         "bodygen/grow.js": "a1b0afc9a47cacbc7a5026ad9e2202852ec973fe38fc38a9aeb0fb08ae4055fd",
         "bodygen/brain.js": "c28dbbd034688237ecff99aca608e67673447780effbeecfc0f9aca70b0ee07d",
         "bodygen/draw.js": "2d74417ac31752a1e14dd9d835d92b991dadd4d7efec6e515345b9d3ebe822f7",
@@ -23661,7 +24696,7 @@
           "level": "parts",
           "rank": "card",
           "title": "Can a creature learn to notice?",
-          "blurb": "Grow a tiny observer. Ask which touch changed something without saying when it happened.",
+          "blurb": "Grow a tiny observer. Discover when Seebug takes a second look.",
           "card": "style/cards/ouroboros.svg",
           "lab": "argiope/site-ouroboros.html"
         }
@@ -23679,10 +24714,10 @@
         "ouroboros/view.js": "48ac1d78345762a073ccfae8c244334ff5375e74a9543195873439cd4e90c855",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a"
       },
-      "genome_sha256": "699f7971e989b164219d9b7b8169c13fac206fc1a51791b1c7ae897265e43945",
-      "instrument_sha256": "dec31a950736c4e34c7dc1542ad9fa6d2568155160c0b11601f432ceef6340b5",
+      "genome_sha256": "543adf7e38476512b63595bf6b3d44ffc410a07dea0ca24fd192e451a30eb0ab",
+      "instrument_sha256": "253ee86ef27724eebc42bcd5365434f07a6e79a5659a82a3f4f237860ad8255a",
       "study": "site-ouroboros",
-      "output_sha256": "d93395b2f61cac409ef16e59485758be6baefab0dbc54e226c7a968b7083dbf4"
+      "output_sha256": "e41cd56dbc66041ca24de9869a48539c6858bd368c86350f0b56a540d273d42a"
     },
     {
       "id": "site-ouroboros-metabolism",
@@ -25894,8 +26929,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "5743b9608a1e7034f402f36fa51dd03ac785c7ad2bfaee8f9265ca5a6a66c154",
-      "output_sha256": "407742cb2a8a424bd656b2428c3761dfed258220a463eb5dbf6cd8a981984a5c"
+      "instrument_sha256": "9220317956f391fcfd499d3d399e0013ecb96edd16784b2ff6a7ba34250f08c3",
+      "output_sha256": "7f75e08abfa2d693a02382ed64c41a62357cd55830f8ca53baaa10158012b2eb"
     },
     {
       "id": "site-choosing",
@@ -26873,7 +27908,7 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
-        "bodygen/runtime.js": "f4c2b56bdcb364985c3bc8a018765c3feee59b8c62a69b8ad74395a02799ee8d",
+        "bodygen/runtime.js": "46db0db673c2d763a71f29e5438714a226d1fff6bbafa834b171cdb7f97a66ef",
         "kraken/kraken.js": "1185a25f38a975a1409e12b96b66a01519f9d0f77390fb19ea11392cbee245dd",
         "kraken/genome.js": "8fdc1c80d274dd3620d0990f63bd62d948d598509eb9b84210964cef83bd2e94"
       },
@@ -27691,7 +28726,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "56ccbbb8b5dd66f700660549e218d425e5225233f49d5ebd7d9cb740ab98c1c7"
+      "output_sha256": "5bb98e543ca5339329415d7b4bdd96a88231d6aaa53d7275ced231cf962b6637"
     },
     {
       "id": "site-material-local-arms",

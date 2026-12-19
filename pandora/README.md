@@ -1,5 +1,15 @@
 # Pandora
 
+[Can a familiar memory be false?](../ouroboros/seebug-truth/README.md) Try Seebug's alternative choices and deceptive feedback control.
+
+[Memory or question difficulty?](../ouroboros/seebug-difficulty/README.md) Try Seebug's familiar decisions and frozen search probes.
+
+[Which way is recall changing?](../ouroboros/seebug-trend/README.md) Reverse Seebug's reading of recent mistakes.
+
+[Can a bug learn when to weaken a memory?](../ouroboros/seebug-learned/README.md) Try paired rehearsal and transfer.
+
+[Council retrofits](../council/README.md) pair theory with integration. Run `python -B -S -m pandora retrofit` to see the pairs.
+
 **[Cognition](COGNITION.md)** Ask Pandora to discover why a response disappears, predict a minimal repair and check it on an isolated copy with `python -B -S -m pandora cognition FRESH_FOLDER`.
 
 **[Insight](../insight/README.md)** reviews descriptions, reader evidence and recursive reuse. Run `python -B -m pandora insight` to audit, add `--grow` to compose and test local recipes with the recursive hive, use `--verify` to replay, or inspect a single study with `python -B -m insight experiments/genesis-address.json`.
@@ -786,3 +796,5 @@ writes physical commands or changes the CLI evidence.
 [Ask for one earlier edit](../ouroboros/rail/README.md) using the same motor tissue at every depth.
 
 [Recall an event by a learned cue](../ouroboros/meaning/README.md) without supplying its position.
+
+[Steer Seebug from a recalled event](../ouroboros/bug-consequence/README.md) with one-bit training feedback.

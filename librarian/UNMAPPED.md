@@ -1,6 +1,6 @@
 # From an unmapped study to a verified reader
 
-Snapshot `60c02bee13effcb1b0ef575b43e4a1b90024e58f` covers 207 studies. 5 have verified mappings, 5 have manual mappings and 197 are unmapped.
+Snapshot `31723bc7a53ad3b9b7e918c80df9bc44ad90f683` covers 214 studies. 5 have verified mappings, 5 have manual mappings and 204 are unmapped.
 
 Follow a row from left to right. Each arrow names a comparison in the table below. The last study has its own verified reader. A short route gives a place to investigate. It supplies no evidence that the reader transfers. Each study opens its public lab.
 
@@ -120,6 +120,12 @@ Unmapped study | Questions and studies along one shortest route
 [site-babel-keeper](https://trbremm.github.io/creepy-crawlers/argiope/site-babel-keeper.html) | [memory](#memory) → [site-ouroboros](https://trbremm.github.io/creepy-crawlers/argiope/site-ouroboros.html) [meaningful-repeat](#meaningful-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-dreamwalker](https://trbremm.github.io/creepy-crawlers/argiope/site-dreamwalker.html) | [memory](#memory) → [site-ouroboros](https://trbremm.github.io/creepy-crawlers/argiope/site-ouroboros.html) [meaningful-repeat](#meaningful-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-hybrid](https://trbremm.github.io/creepy-crawlers/argiope/site-hybrid.html) | [memory](#memory) → [site-ouroboros](https://trbremm.github.io/creepy-crawlers/argiope/site-ouroboros.html) [meaningful-repeat](#meaningful-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
+[seebug-difficulty](https://trbremm.github.io/creepy-crawlers/argiope/seebug-difficulty.html) | [memory-repair](#memory-repair) → [seebug-truth](https://trbremm.github.io/creepy-crawlers/argiope/seebug-truth.html) [second-look](#second-look) → [causal-dream](https://trbremm.github.io/creepy-crawlers/argiope/causal-dream.html) [early-signal](#early-signal) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
+[seebug-learned](https://trbremm.github.io/creepy-crawlers/argiope/seebug-learned.html) | [memory-repair](#memory-repair) → [seebug-truth](https://trbremm.github.io/creepy-crawlers/argiope/seebug-truth.html) [second-look](#second-look) → [causal-dream](https://trbremm.github.io/creepy-crawlers/argiope/causal-dream.html) [early-signal](#early-signal) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
+[seebug-trend](https://trbremm.github.io/creepy-crawlers/argiope/seebug-trend.html) | [memory-repair](#memory-repair) → [seebug-truth](https://trbremm.github.io/creepy-crawlers/argiope/seebug-truth.html) [second-look](#second-look) → [causal-dream](https://trbremm.github.io/creepy-crawlers/argiope/causal-dream.html) [early-signal](#early-signal) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
+[bug-consequence](https://trbremm.github.io/creepy-crawlers/argiope/bug-consequence.html) | [memory-to-step](#memory-to-step) → [seam-meaning-query](https://trbremm.github.io/creepy-crawlers/argiope/seam-meaning-query.html) [ignore-repeat](#ignore-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
+[seam-select](https://trbremm.github.io/creepy-crawlers/argiope/seam-select.html) | [memory-to-step](#memory-to-step) → [seam-meaning-query](https://trbremm.github.io/creepy-crawlers/argiope/seam-meaning-query.html) [ignore-repeat](#ignore-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
+[seebug-recovery](https://trbremm.github.io/creepy-crawlers/argiope/seebug-recovery.html) | [memory-to-step](#memory-to-step) → [seam-meaning-query](https://trbremm.github.io/creepy-crawlers/argiope/seam-meaning-query.html) [ignore-repeat](#ignore-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-reverse](https://trbremm.github.io/creepy-crawlers/argiope/site-reverse.html) | [mirror](#mirror) → [site-pillbug](https://trbremm.github.io/creepy-crawlers/argiope/site-pillbug.html) [blocked](#blocked) → [site-bolt-senses](https://trbremm.github.io/creepy-crawlers/argiope/site-bolt-senses.html) [impact](#impact) → [site-bolt](https://trbremm.github.io/creepy-crawlers/argiope/site-bolt.html) [heading](#heading) → [first-heading](https://trbremm.github.io/creepy-crawlers/argiope/first-heading.html)
 [site-tentacle](https://trbremm.github.io/creepy-crawlers/argiope/site-tentacle.html) | [mirror](#mirror) → [site-pillbug](https://trbremm.github.io/creepy-crawlers/argiope/site-pillbug.html) [blocked](#blocked) → [site-bolt-senses](https://trbremm.github.io/creepy-crawlers/argiope/site-bolt-senses.html) [impact](#impact) → [site-bolt](https://trbremm.github.io/creepy-crawlers/argiope/site-bolt.html) [heading](#heading) → [first-heading](https://trbremm.github.io/creepy-crawlers/argiope/first-heading.html)
 [site-vivarium-sketch](https://trbremm.github.io/creepy-crawlers/argiope/site-vivarium-sketch.html) | [neighbour](#neighbour) → [site-vivarium](https://trbremm.github.io/creepy-crawlers/argiope/site-vivarium.html) [stroke](#stroke) → [site-kraken](https://trbremm.github.io/creepy-crawlers/argiope/site-kraken.html) [bending](#bending) → [site-tentacle](https://trbremm.github.io/creepy-crawlers/argiope/site-tentacle.html) [mirror](#mirror) → [site-pillbug](https://trbremm.github.io/creepy-crawlers/argiope/site-pillbug.html) [blocked](#blocked) → [site-bolt-senses](https://trbremm.github.io/creepy-crawlers/argiope/site-bolt-senses.html) [impact](#impact) → [site-bolt](https://trbremm.github.io/creepy-crawlers/argiope/site-bolt.html) [heading](#heading) → [first-heading](https://trbremm.github.io/creepy-crawlers/argiope/first-heading.html)
@@ -166,6 +172,8 @@ Unmapped study | Questions and studies along one shortest route
 [site-volume-couriers](https://trbremm.github.io/creepy-crawlers/argiope/site-volume-couriers.html) | [route](#route) → [site-volume-relations](https://trbremm.github.io/creepy-crawlers/argiope/site-volume-relations.html) [contact](#contact) → [research-body](https://trbremm.github.io/creepy-crawlers/argiope/research-body.html) [switches](#switches) → [2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live](https://trbremm.github.io/creepy-crawlers/argiope/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html)
 [site-volume-passes](https://trbremm.github.io/creepy-crawlers/argiope/site-volume-passes.html) | [route](#route) → [site-volume-relations](https://trbremm.github.io/creepy-crawlers/argiope/site-volume-relations.html) [contact](#contact) → [research-body](https://trbremm.github.io/creepy-crawlers/argiope/research-body.html) [switches](#switches) → [2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live](https://trbremm.github.io/creepy-crawlers/argiope/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html)
 [site-volume-router](https://trbremm.github.io/creepy-crawlers/argiope/site-volume-router.html) | [route](#route) → [site-volume-relations](https://trbremm.github.io/creepy-crawlers/argiope/site-volume-relations.html) [contact](#contact) → [research-body](https://trbremm.github.io/creepy-crawlers/argiope/research-body.html) [switches](#switches) → [2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live](https://trbremm.github.io/creepy-crawlers/argiope/2026-12-17-2110-highlife-from-nine-raw-cells-through-a-live.html)
+[seebug-arbitration](https://trbremm.github.io/creepy-crawlers/argiope/seebug-arbitration.html) | [second-look](#second-look) → [causal-dream](https://trbremm.github.io/creepy-crawlers/argiope/causal-dream.html) [early-signal](#early-signal) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
+[seebug-truth](https://trbremm.github.io/creepy-crawlers/argiope/seebug-truth.html) | [second-look](#second-look) → [causal-dream](https://trbremm.github.io/creepy-crawlers/argiope/causal-dream.html) [early-signal](#early-signal) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-recursive-hive](https://trbremm.github.io/creepy-crawlers/argiope/site-recursive-hive.html) | [second-question](#second-question) → [site-ouroboros](https://trbremm.github.io/creepy-crawlers/argiope/site-ouroboros.html) [meaningful-repeat](#meaningful-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-bolt-ear](https://trbremm.github.io/creepy-crawlers/argiope/site-bolt-ear.html) | [self-noise](#self-noise) → [site-frankenbolt-ear](https://trbremm.github.io/creepy-crawlers/argiope/site-frankenbolt-ear.html) [ear-to-motor](#ear-to-motor) → [site-frankenbolt](https://trbremm.github.io/creepy-crawlers/argiope/site-frankenbolt.html) [heading](#heading) → [first-heading](https://trbremm.github.io/creepy-crawlers/argiope/first-heading.html)
 [site-bolt-listen-twice](https://trbremm.github.io/creepy-crawlers/argiope/site-bolt-listen-twice.html) | [self-noise](#self-noise) → [site-frankenbolt-ear](https://trbremm.github.io/creepy-crawlers/argiope/site-frankenbolt-ear.html) [ear-to-motor](#ear-to-motor) → [site-frankenbolt](https://trbremm.github.io/creepy-crawlers/argiope/site-frankenbolt.html) [heading](#heading) → [first-heading](https://trbremm.github.io/creepy-crawlers/argiope/first-heading.html)
@@ -197,7 +205,6 @@ Unmapped study | Questions and studies along one shortest route
 [site-dreamwalker-lab](https://trbremm.github.io/creepy-crawlers/argiope/site-dreamwalker-lab.html) | [transfer](#transfer) → [site-dreamwalker](https://trbremm.github.io/creepy-crawlers/argiope/site-dreamwalker.html) [memory](#memory) → [site-ouroboros](https://trbremm.github.io/creepy-crawlers/argiope/site-ouroboros.html) [meaningful-repeat](#meaningful-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-dreamwalker-wheels](https://trbremm.github.io/creepy-crawlers/argiope/site-dreamwalker-wheels.html) | [transfer](#transfer) → [site-dreamwalker](https://trbremm.github.io/creepy-crawlers/argiope/site-dreamwalker.html) [memory](#memory) → [site-ouroboros](https://trbremm.github.io/creepy-crawlers/argiope/site-ouroboros.html) [meaningful-repeat](#meaningful-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-transplant](https://trbremm.github.io/creepy-crawlers/argiope/site-transplant.html) | [transfer](#transfer) → [site-dreamwalker](https://trbremm.github.io/creepy-crawlers/argiope/site-dreamwalker.html) [memory](#memory) → [site-ouroboros](https://trbremm.github.io/creepy-crawlers/argiope/site-ouroboros.html) [meaningful-repeat](#meaningful-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
-[seam-select](https://trbremm.github.io/creepy-crawlers/argiope/seam-select.html) | [which-touch](#which-touch) → [seam-meaning-query](https://trbremm.github.io/creepy-crawlers/argiope/seam-meaning-query.html) [ignore-repeat](#ignore-repeat) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-terrain](https://trbremm.github.io/creepy-crawlers/argiope/site-terrain.html) | [window](#window) → [site-flyvision](https://trbremm.github.io/creepy-crawlers/argiope/site-flyvision.html) [sight](#sight) → [site-critters](https://trbremm.github.io/creepy-crawlers/argiope/site-critters.html) [quill-choices](#quill-choices) → [2026-12-18-1901-ink-critters](https://trbremm.github.io/creepy-crawlers/argiope/2026-12-18-1901-ink-critters.html) [early-signal](#early-signal) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-volume-moire](https://trbremm.github.io/creepy-crawlers/argiope/site-volume-moire.html) | [window](#window) → [site-flyvision](https://trbremm.github.io/creepy-crawlers/argiope/site-flyvision.html) [sight](#sight) → [site-critters](https://trbremm.github.io/creepy-crawlers/argiope/site-critters.html) [quill-choices](#quill-choices) → [2026-12-18-1901-ink-critters](https://trbremm.github.io/creepy-crawlers/argiope/2026-12-18-1901-ink-critters.html) [early-signal](#early-signal) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
 [site-volume-windows](https://trbremm.github.io/creepy-crawlers/argiope/site-volume-windows.html) | [window](#window) → [site-flyvision](https://trbremm.github.io/creepy-crawlers/argiope/site-flyvision.html) [sight](#sight) → [site-critters](https://trbremm.github.io/creepy-crawlers/argiope/site-critters.html) [quill-choices](#quill-choices) → [2026-12-18-1901-ink-critters](https://trbremm.github.io/creepy-crawlers/argiope/2026-12-18-1901-ink-critters.html) [early-signal](#early-signal) → [eraser-events](https://trbremm.github.io/creepy-crawlers/argiope/eraser-events.html)
@@ -336,6 +343,14 @@ Which repetitions should leave a memory alone? Exchange the two colours and comp
 
 When can an old answer help with a new request? Change the request while holding the available memories fixed and inspect which one is used.
 
+### memory-repair
+
+When should a familiar answer be weakened? Replay a repeated mistake with reliable and misleading feedback. Count corrections and previously correct answers lost.
+
+### memory-to-step
+
+Does retrieving a different touch change the next step? Hold the view steady and change the question. Compare the remembered bit before looking at where the bug walks.
+
 ### mirror
 
 What changes sign when the sides trade places? Reverse the sides while keeping the source fixed and compare direction and magnitude separately.
@@ -400,6 +415,10 @@ What survives a trip through storage? Change one value while keeping the name fi
 
 What reaches a second route after the first path changes? Hold the source fixed and compare the two destinations after changing one route.
 
+### second-look
+
+When does another observation resolve a disagreement? Keep the first view fixed. Replace the second clue with an unrelated one and compare both the decision to look and the final answer.
+
 ### second-question
 
 When is a second question worth asking? Compare asking again with stopping after one answer. Count how many distinct possibilities remain.
@@ -439,10 +458,6 @@ Which connections can trade places without changing an answer? Keep the signals 
 ### transfer
 
 Can a remembered route survive a change of body? Keep the destination fixed and change the way a movement is expressed.
-
-### which-touch
-
-Does the question pick a position or a kind of touch? Append a touch of the other kind. Ask again, then move the position back one place.
 
 ### window
 

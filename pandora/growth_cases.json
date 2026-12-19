@@ -196,5 +196,59 @@
     "test": "test_semantic_update",
     "control": "test_semantic_controls",
     "limit": "Four supervised relations, newest match order and polarity symmetry supplied. See pandora.test_meaning for live checks."
+  },
+  {
+    "goal": "Use a one-bit consequence to teach a question that changes Seebug's steering",
+    "tried": "Show each event a meaning label",
+    "scaffold": "Supply a match class during practice",
+    "replacement": "Run python -B -m pandora.bug_play --cue K and change K to M.",
+    "test": "test_bug_consequence",
+    "control": "test_bug_cuts",
+    "limit": "Two tactile cues, trained event reader and supplied side wiring. Compare the shuffled school and the saved failures."
+  },
+  {
+    "goal": "Pair Council theory with a Pandora retrofit of an existing creature",
+    "tried": "Choose a schedule outside the volume",
+    "scaffold": "Manually coordinate two separate comparisons",
+    "replacement": "Run python -B -S -m pandora retrofit then choose the registered body and test. Compare retained and lost tasks with retrofit.compare.",
+    "test": "test_paired_retrofit",
+    "control": "test_wrong_retrofit",
+    "limit": "Plans are inert. Verify actual behavior separately through grow and verify."
+  },
+  {
+    "goal": "Learn when to weaken a Seebug cue from paired future consequences",
+    "tried": "Supply a pressure threshold",
+    "scaffold": "Explore one cap against no cap in matched practice forks",
+    "replacement": "Use the seebug_learned route. Transfer the volume's paired reward differences to another frozen starting reader.",
+    "test": "test_transfer_law",
+    "control": "test_reverse_law",
+    "limit": "Four local outcomes and two possible interventions are supplied. The paired school costs extra practice."
+  },
+  {
+    "goal": "Recognize improving and deteriorating memory in Seebug",
+    "tried": "Pool the recent confident misses",
+    "scaffold": "Hold strength and total evidence in bins, supply two local time windows",
+    "replacement": "Use seebug_trend. Pool or reverse signed bins with retrofit.direction_control. Test on a changing convention.",
+    "test": "test_trend_order",
+    "control": "test_trend_missing",
+    "limit": "Scores are observed misses. Inspect unseen bins and count repeated switching."
+  },
+  {
+    "goal": "Separate deteriorating memory from increasing question difficulty in Seebug",
+    "tried": "Infer damage from a recent error trend alone",
+    "scaffold": "Save local decisions after successful recall and compare on matched probes",
+    "replacement": "Use seebug_difficulty and retrofit.crossed_effects to compare damage with ordinary and deeper searches.",
+    "test": "test_crossed_retrofit",
+    "control": "test_crossed_missing",
+    "limit": "Agreement measures stability on familiar features. It cannot certify correctness."
+  },
+  {
+    "goal": "Recognize a confidently repeated mistake despite familiarity",
+    "tried": "Protect any decision that agrees with familiar examples",
+    "scaffold": "Require repeated failures and try an alternative before changing a local preference",
+    "replacement": "Use seebug_truth and retrofit.outcome_twins to separate visible feedback from hidden grades.",
+    "test": "test_hidden_outcomes",
+    "control": "test_visible_outcomes",
+    "limit": "When the same outcomes reward two different truths the learner needs another independent observation."
   }
 ]
