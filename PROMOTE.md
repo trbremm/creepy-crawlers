@@ -42,6 +42,8 @@ check it. Keep one editor responsible for applying changes to shared files.
 
 ### Historian
 
+Historian writes and maintains [the painted cave](docs/timeline/README.md), the public timeline of the journey. Review new milestones and corrections alongside the Journal at each promotion. Keep the dated evidence and old links intact.
+
 Find the earlier expectation, the dated turning point and any later
 correction. Trace each to the original log and artifact. Give the journalist
 the timeline and the strongest surviving claim. Draft a Field notes passage

@@ -92,6 +92,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-cave"><h2>19 December 2026. A second way through</h2>
+<p>When we removed one link, all 214 studies could still reach each other. On a smaller map, the same cut separated a remembered touch from <a href="../argiope/seebug-arbitration.html">a second look</a>. Follow the route from the first experiments in <a href="../timeline/">the painted cave</a> or read <a href="https://github.com/trbremm/creepy-crawlers/blob/4ab0f71b05e82c61f5544d059f97d1c46c046135/log/2026-12-19/0139-seebug-consolidation.md">the comparison</a>.</p></article>
 <article class="day" id="d2026-12-18-seebug-arbitration"><h2>18 December 2026. What tips a second look?</h2><p>Two bugs see the same first clue. <a href="../argiope/seebug-arbitration.html">Which one spends a step checking its memory?</a></p></article>
 
 <article class="day" id="d2026-12-18-seebug-truth"><h2>18 December 2026. A familiar answer fails</h2><p>Seebug answered correctly eight times. Then the world changed. <a href="../argiope/seebug-truth.html">What convinced the bug to change its mind?</a></p></article>
@@ -486,7 +488,7 @@ to make a cup and a square look alike. A first lead on four practised drawings.<
 <p><a href="../ouroboros/lab.html#family">Who pays for the next search?</a> Nine children saved enough to begin again. They found the very rule they had inherited. Exchange two wires and try keeping the rule while searching only for where to use it.</p>
 <p>@@AG:fields:p-73@@ <a href="../brain-garden/">Tidepool</a> grew from eight regulators to eight plus 384 place memories each. Across three two-minute races they caught 89 fruit with the memories steering and 79 with their contribution muted. Reverse the tide to see yesterday’s map push them the wrong way.</p>
 <p>@@AG:fields:p-74@@ <a href="../bestiary/#fly">fruit fly’s five adders</a> join the bestiary. The original three seeds flew ten worlds at each of three densities without crashing. At half density two seeds crashed.</p>
-<p><a href="../timeline/">The painted cave.</a> Steer a moth through seven days of experiments and visit the notebook behind each picture.</p>
+<p><a href="../timeline/">The painted cave.</a> Steer a moth through the history of the lab and visit the notebook behind each picture.</p>
 <p>@@AG:fields:p-75@@ <a href="https://github.com/trbremm/creepy-crawlers/blob/main/descartes/DOUBT.md">Which memory answers me?</a> Switch the wires on trial zero. The reader reports left once more, falls silent for four ticks and then reports right. An exact copy still leaves ownership unresolved.</p>
 <p>@@AG:fields:p-76@@ <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-14/1129-two-perfect-single-window-genomes-and-no.md">A silent grating.</a> Two of 2,464 recipes recognized a single window perfectly. None solved the opposite pair. The winning pair recipe divided the light exactly evenly on all 256 inputs.</p>
 <p>@@AG:fields:p-77@@ <a href="../frankenbolt/rooms.html">Move the lamp.</a> Paint shade and ice, save the room, then move the ball into another one. The browser and the Python nursery agreed for 24 simulated frames.</p>

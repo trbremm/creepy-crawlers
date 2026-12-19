@@ -107,9 +107,116 @@ const CaveArt = (() => {
       stroke([[306+47*cos(a),-98+47*sin(a)],[306+65*cos(a),-98+65*sin(a)]],3,red)
     }
     shape(ring(306,-98,37,37),red)
-    for(let j=0;j<day;j++)stroke([[-245+j*9,151],[-241+j*9,128+rand(j)*7]],3,red)
+    for(let j=0;j<=day;j++)stroke([[-245+j*9,151],[-241+j*9,128+rand(j)*7]],3,red)
 
-    if(day===1){
+    // Motifs are keyed independently of dates, so old paintings can be revisited.
+    function orb(x,y,r){
+      shell(x,y,r,r)
+      for(const s of [-1,1])stroke(series(24,i=>[x+s*r*.47*sin(i*Math.PI/23),y+r*cos(i*Math.PI/23)]),3,red)
+      stroke(series(24,i=>[x+r*cos(i*Math.PI/23),y+r*.24*sin(i*Math.PI/23)]),3,chalk)
+      shell(x+r*.34,y-r*.39,r*.11,r*.11,red)
+    }
+    function track(points){
+      stroke(points,2,black)
+      points.forEach(([x,y],i)=>{if(i%3===0)pen.knot(x,y,3.8)})
+    }
+    function sun(x,y,r){
+      for(let j=0;j<16;j++){
+        const a=tau*j/16
+        stroke([r+7,r+15+j%3*4].map(t=>[x+t*cos(a),y+t*sin(a)]),3,red)
+      }
+      shell(x,y,r,r,chalk)
+    }
+    if(day===0 || day===17){
+      // A family of moving cells, then the nine sites seen by a reader.
+      for(let k=0;k<3;k++){
+        const x=-166+166*k,y=(k-1)*(day===0?48:0)
+        const pattern=(day===0?['15789','34689','12567']:['134689','1345689','1245789'])[k]
+        for(let i=0;i<9;i++){
+          const a=x+(i%3-1)*43,b=y+(Math.floor(i/3)-1)*43
+          if(pattern.includes(i+1))shell(a,b,18,18,i===4?chalk:red)
+          else pen.scribble(a,b,6,{w:2})
+        }
+        if(k<2)stroke([[x+75,y-9],[x+87,y],[x+75,y+9]],4)
+      }
+      if(day===17)stroke([[-68,-80],[0,-98],[68,-80]],4,red)
+    }else if(day===2){
+      shell(-206,55,14,14,red)
+      track(series(31,i=>[-188+i*10,55-125*sin(i*.107)]))
+      shape([[-94,109],[-52,-23],[-4,-3],[17,109]],red)
+      bug(166,12,.91,.7)
+    }else if(day===5 || day===6){
+      const quiet=day===5
+      for(let i=0;i<12;i++){
+        const a=tau*i/12,x=185*cos(a),y=119*sin(a)
+        const b=a+tau/12
+        stroke([[x,y],[185*cos(b),119*sin(b)]],3)
+        if(!quiet || i%3===0)stroke([[x,y],[x*.5,y*.5]],2,red)
+        shell(x,y,14,14,(quiet?i%3:i%2)?chalk:red)
+      }
+      if(quiet){
+        shape([[-59,13],[-25,-51],[58,-57],[23,18],[-38,39]],red)
+        stroke([[-79,66],[-42,12],[0,-14],[50,-50]],4,chalk)
+      }else bug(0,0,.84,-.35)
+    }else if(day===8){
+      const arm=series(59,i=>[-233+7*i+65*sin(i*.15),82*cos(i*.15)])
+      pen.tube(arm,arm.map((_,i)=>33-.42*i),{fill:'#be6235',w:3})
+      arm.forEach(([x,y],i)=>{if(i%4===0)shell(x,y,10-i*.1,9-i*.1)})
+      shape([[125,-91],[165,-115],[207,-101],[237,-122],[237,-75],[207,-94],[165,-80]],chalk)
+      pen.knot(148,-95,4)
+    }else if(day===10){
+      bug(-132,0,1.14,0)
+      for(const s of [-1,1]){
+        const line=series(35,i=>[-24+i*6,s*(30+43*sin(i*Math.PI/34))])
+        stroke(line,5,s<0?red:black)
+        const [x,y]=line[s<0?34:0]
+        stroke([[x+s*7,y-23],[x,y],[x+s*25,y+4]],5)
+      }
+      leg([[160,-97],[223,-53],[202,77],[144,110]])
+    }else if(day===11 || day===15){
+      const shade=day===15
+      if(shade){
+        sun(-183,-78,33)
+        shape([[26,-133],[232,-117],[246,122],[-113,105]],'#59301d')
+      }else{
+        stroke([[-234,-118],[233,-118],[233,118],[-234,118],[-234,-118]],5)
+      }
+      track(series(37,i=>[-208+7*i,48+38*sin(i*.19)]))
+      orb(100,0,76)
+    }else if(day===13){
+      for(const s of [-1,1]){
+        leg([[-20,0],[-100,s*86],[-198,s*43],[-216,s*103]])
+        leg([[15,0],[63,s*54],[55,s*92],[106,s*115]])
+        stroke([[90,0],[142,s*66],[233,s*105]],3)
+      }
+      shell(-36,0,122,32,red)
+      shell(74,0,49,46)
+      for(const s of [-1,1])shell(91,s*27,17,14,chalk)
+      for(let i=0;i<10;i++)shell(-94+22*i,-127+12*sin(i*.7),8,8,i===6?red:chalk)
+    }else if(day===16){
+      for(let j=-3;j<=3;j++){
+        const seam=series(35,i=>[i*13-221,j*30+61*Math.exp(-(((i-17)/5)**2))])
+        stroke(seam,4,j===0?red:black)
+        seam.forEach(([x,y],i)=>{if(i%4===1)pen.knot(x,y,4)})
+      }
+      orb(0,-82,51)
+    }else if(day===18){
+      for(const s of [-1,1]){
+        track(series(28,i=>[-48+i*8,s*98*sin(i*.055)]))
+        shell(194,s*97,27,25,s<0?red:chalk)
+      }
+      bug(-139,0,1.12,-.17)
+      stroke([[62,49],[109,113]],7,red)
+      stroke([[67,113],[109,49]],7,red)
+    }else if(day===19){
+      const nodes=series(12,i=>[192*cos(i*tau/12),118*sin(i*tau/12)])
+      nodes.forEach((v,i)=>{
+        stroke([v,nodes[(i+1)%12]],5,red)
+        if(i%2===0)pen.thread(v,nodes[(i+5)%12],{sag:16,w:2})
+      })
+      nodes.forEach(([x,y],i)=>shell(x,y,13,13,i%3?chalk:red))
+      bug(0,0,.62,-.52)
+    }else if(day===1){
       for(let i=0;i<13;i++){
         const x=i*33-195,y=sin(i*.55)*48
         for(const s of [-1,1])leg([[x,y],[x-8,y+39*s],[x-24,y+50*s],[x-46,y+76*s]])

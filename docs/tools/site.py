@@ -131,6 +131,13 @@ def target(rel_from, link):
     return t
 
 
+def cave_gaps(journal, cave):
+    """Report unpainted Journal dates without blocking other researchers."""
+    days = set(re.findall(r'<article\b[^>]*\bid="d(\d{4}-\d\d-\d\d)(?:-[^"]+)?"', journal))
+    painted = set(re.findall(r'^\s*\["(\d{4}-\d\d-\d\d)"\s*,', cave, re.M))
+    return sorted(days - painted)
+
+
 def check():
     delivery(True)
     errs, warns = [], []
@@ -231,6 +238,9 @@ def check():
     jpath = os.path.join(DOCS, 'journal', 'index.html')
     if os.path.exists(jpath):
         jt = open(jpath, encoding='utf-8').read()
+        with open(os.path.join(DOCS, 'timeline', 'cave.js'), encoding='utf-8') as file:
+            for stamp in cave_gaps(jt, file.read()):
+                warns.append('Historian: review the Journal for a cave milestone on ' + stamp)
         for day in re.findall(r'<article class="day" id="(d[\d-]+)">(.*?)</article>', jt, flags=re.S):
             if day[1].count('<h2') > 1:
                 errs.append('journal/index.html: day %s has %d headings (a union merge kept both sides; keep one)' % (day[0], day[1].count('<h2')))

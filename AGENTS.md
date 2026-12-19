@@ -1,5 +1,7 @@
 # Working on Creepy Crawlers
 
+Historian writes and maintains [the painted cave](docs/timeline/README.md), the public timeline of the journey. Review new milestones and corrections alongside the Journal at each promotion. Keep the dated evidence and old links intact.
+
 ## Keep local checkouts small
 
 For new task worktrees, prefer a sparse checkout. Fetch the base first, then
