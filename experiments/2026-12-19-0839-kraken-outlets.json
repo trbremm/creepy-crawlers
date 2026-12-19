@@ -1,0 +1,35 @@
+{
+  "title": "Can the outlet still steer a mistimed Kraken?",
+  "question": "When a pulse comes early or late, do the learned light paths still steer first contact?",
+  "mechanism": "Each lobe learns from flashes while supplied five- and seven-step rings carry the timing. Exchange the outlets feeding the motor mantle.",
+  "try": "Compare a single early or late pulse with the same word played on time, then cross only the outlets.",
+  "observe": "Crossing the outlets reversed 238 of 240 first contacts. Both exceptions involved simultaneous hits. All 12 intact failures came when an 11-tick pulse arrived two ticks early and the other clues conflicted.",
+  "prediction": "Crossing the outlets should reverse most first contacts even with a two-step timing error.",
+  "control": "Match the same cue, training history, pose, velocity and all eight valve conductances. Check each intact row against the archive.",
+  "procedure": "Run python kraken/replay_824.py with the b748fcc7 Git object available, Node 22 and Python 3.13. Compare both mirrored schools in three cortical backgrounds.",
+  "limits": "The designer selected the harmonic orders after seeing the one-step panel. The two-step panel was withheld from that choice. Background and perturbed block are coupled.",
+  "status": "Replay for integration review",
+  "version": 1,
+  "id": "2026-12-19-0839-kraken-outlets",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "octopus",
+    "relation": "approach",
+    "partner": "lamp",
+    "alt": "An octopus reaches toward a light."
+  },
+  "source_revision": "b748fcc7dfafafcc433d8f1c45b2fa05674b8f51",
+  "sources": [
+    "log/2026-12-19/0839-kraken-outlets.md",
+    "kraken/replay_824.py"
+  ],
+  "related": [],
+  "parts": [
+    "Kraken",
+    "timing",
+    "conductance"
+  ],
+  "claims": []
+}

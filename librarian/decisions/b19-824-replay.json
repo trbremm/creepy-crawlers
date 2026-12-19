@@ -1,0 +1,12 @@
+{
+  "kind": "extend",
+  "target": "site-kraken-phase",
+  "because": "A timing trace alone does not establish that the learned optical path steers a reach.",
+  "check": "Exchange the outlets at the same pose, velocity and valve conductances and count first-contact reversals.",
+  "paths": [
+    "experiments/2026-12-19-0839-kraken-outlets.json",
+    "kraken/replay_824.py",
+    "log/2026-12-19/0839-kraken-outlets.md",
+    "debt/pool/2026-12-19-kraken-crossed-outlets-disrupt-seven-pulse.md"
+  ]
+}
