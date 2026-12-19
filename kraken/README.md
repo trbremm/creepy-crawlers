@@ -1,5 +1,9 @@
 # The kraken
 
+**Swimmer B on film** · [Free swim](results/pressure-v2/swim.mp4) · [Feeding](results/pressure-v2/feed.mp4) · [Pressure replay at 20x slower speed](results/pressure-v2/wave.mp4)
+
+The first two videos show separate v13 simulations from the same start. The moving grid tracks camera translation. The last shows the measured connected minus omitted response to one taste error with log brightness. To regenerate, copy results/pressure-v2/genome.json into a scratch directory NEW. From the repository root run `node kraken/routes.mjs NEW pressureFilm 1` then `python kraken/pressure_film.py NEW` with Pillow, imageio-ffmpeg and Windows Segoe UI. This reuses the forage film rendering method, checks the first four seconds of free-swim path and matches the archived feeding timeline.
+
 [Internal pressure and eight communicating lobes](../log/2026-12-19/0051-kraken-pressure.md) · [Watch a missing taste travel across the ring](results/pressure-v1/wave.png)
 
 Run the pressure swimmer offline from the repository root with `python -m pandora.kraken_pressure NEW 13` in a fresh directory. Version 12 uses pressure stimulation alone. Version 13 also moderates recurrent input. Both start from the three archived omission swimmers, refill energy once and run free swimming and feeding comparisons. The browser toy retains its previous default.

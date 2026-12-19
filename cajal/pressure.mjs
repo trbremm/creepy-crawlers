@@ -37,7 +37,7 @@ function replay(frames,g){
   return {gauge:rms(gauge),interaction:rms(residual),straight:rms(straight)};
 }
 
-export function run({id,sea,folder}){
+export function run({id,sea,folder,job}){
   const src='kraken/results/omission-v1/';
   const snapshot=read(src+'start'+id+'.json');
   const {pressureOrgan:g,...parent}=sea.plasticity;
@@ -48,6 +48,34 @@ export function run({id,sea,folder}){
     sea.restore(from);
     Object.assign(sea.brain.cut,{lock:true},cut);
   };
+  if(job==='pressureFilm'){
+    const archive=read('kraken/results/pressure-v2/body'+id+'.json');
+    const capture=()=>({arms:sea.arms,center:sea.center,angle:sea.d.qpos[2],
+      energy:sea.energy,food:sea.food,signal:sea.brain.lobes.map(l=>l.cavity.signal)});
+    restore(body);
+    const swim=[];
+    let path=0,last;
+    for(let i=0;i<600;i++){
+      sea.step();
+      const p=sea.massCenter;
+      if(i&&i<200)path+=Math.hypot(p[0]-last[0],p[1]-last[1]);
+      last=p;
+      if(i%2===0)swim.push(capture());
+    }
+    assert.equal(path,archive.blank.path[0]);
+    restore(body);
+    const ref=archive.rows[0];
+    const lab=tank(sea,{rate:id+1,rounds:4,orientation:ref.timeline[0].rule,calories:.15,withhold:2});
+    const feed=[];
+    for(let i=0;!lab.done();i++){
+      lab.step();
+      if(i%2===0)feed.push(capture());
+    }
+    delete sea.sense;
+    assert.deepEqual(lab.result().timeline,ref.timeline);
+    writeFileSync(folder+'/frames.json',JSON.stringify({swim,feed,timeline:ref.timeline}));
+    return;
+  }
   const free=n=>Array.from({length:n},()=>{sea.step();return frame(sea);});
   restore(body);
   const first=free(100);

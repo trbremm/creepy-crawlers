@@ -313,7 +313,7 @@ if(['omission','silentLong','missingGrip','ghost'].includes(job)){
   const {run}=await import('../cajal/omission.mjs');
   run({id,school,sea,folder,job});
 }
-if(job==='pressure'){
+if(job==='pressure'||job==='pressureFilm'){
   const {run}=await import('../cajal/pressure.mjs');
   run({id,sea,folder,job});
 }
