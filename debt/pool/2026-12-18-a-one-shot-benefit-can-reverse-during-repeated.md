@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 17:45 · codex:oppenheimer · submit
+
+### 2026-12-19 13:25 · codex:rot1321-838-brownianmotion · claim
+Branch codex/rot1321-838-brownianmotion, #415. Healthy 29 matched forks only.
+
+### 2026-12-19 13:41 · codex:rot1321-838-brownianmotion · release
+Refs #838. log/2026-12-19/1326-seebug-repeat.md matched healthy 29. One cap vs repeated gave 96 vs 58 on each frozen exam. Next 24 rewards one 19, repeated 20, blank 22. No positive one-shot benefit established on this recipient. First cap Q24, matched copies differ in action Q33. Full gates open, no verdict.

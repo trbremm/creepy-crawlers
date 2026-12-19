@@ -1,0 +1,1113 @@
+{
+  "law": {
+    "gain": [
+      438,
+      388,
+      53,
+      -307,
+      -1302
+    ],
+    "samples": [
+      92,
+      75,
+      29,
+      41,
+      147
+    ],
+    "recent": [
+      [],
+      []
+    ],
+    "active": [
+      false,
+      false
+    ]
+  },
+  "initial": "a878af9ce9d3181721e55711ea010342f93d95b4dd4a279b1e8e13217171c630",
+  "inputs": "af93149209d4d5e16a7ded00daccd40856bc9fe7c4f65429783d3df23ea3cd2d",
+  "frozen": {
+    "prior": [
+      48,
+      48
+    ],
+    "unseen": [
+      48,
+      48
+    ]
+  },
+  "arms": {
+    "learned": {
+      "prior": [
+        17,
+        41
+      ],
+      "unseen": [
+        24,
+        34
+      ],
+      "caps": 1031,
+      "rewards": 1257,
+      "next24": 20,
+      "end": "470e08c4d648ea9a75b1929af4b1db7cdf7d50b543c09c5a40012c0fe12ee6f2"
+    },
+    "once": {
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "caps": 1,
+      "rewards": 1869,
+      "next24": 19,
+      "end": "af70c623c5c5a0a1d9d183ade09d38107043692840c8e6b84912284ec6ab7ef7"
+    },
+    "blank": {
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "caps": 0,
+      "rewards": 1970,
+      "next24": 22,
+      "end": "cdff8453322d12b284bb1042b0182e96406b475e3b8fef7edbe63d412c266dfd"
+    },
+    "exchange": {
+      "prior": [
+        32,
+        44
+      ],
+      "unseen": [
+        31,
+        37
+      ],
+      "caps": 858,
+      "rewards": 1167,
+      "next24": 15,
+      "end": "1edfa0cdae1210a138db341ca8ef9c698c91d464644c1b7d8a113e8001e26a03"
+    },
+    "fixed": {
+      "prior": [
+        48,
+        48
+      ],
+      "unseen": [
+        48,
+        48
+      ],
+      "caps": 0,
+      "rewards": 1970,
+      "next24": 22,
+      "end": "f7528ba8e008bb4e9026a92d621ae54e6690a25014c5793436ec59a526d97053"
+    }
+  },
+  "differences": {
+    "once": {
+      "active": {
+        "stream": [
+          6,
+          7,
+          2,
+          1,
+          4
+        ],
+        "left": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": true,
+            "bin": 2,
+            "size": 1.0016143211273707,
+            "after": 1
+          },
+          "random": 3116896124
+        },
+        "right": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": false,
+            "bin": 2,
+            "size": 1.0016143211273707,
+            "after": 1.0016143211273707
+          },
+          "random": 3116896124
+        }
+      },
+      "after": {
+        "stream": [
+          6,
+          7,
+          2,
+          1,
+          4
+        ],
+        "left": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": true,
+            "bin": 2,
+            "size": 1.0016143211273707,
+            "after": 1
+          },
+          "random": 3116896124
+        },
+        "right": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": false,
+            "bin": 2,
+            "size": 1.0016143211273707,
+            "after": 1.0016143211273707
+          },
+          "random": 3116896124
+        }
+      },
+      "reply": {
+        "stream": [
+          0,
+          0,
+          1,
+          4,
+          4,
+          7
+        ],
+        "left": {
+          "question": 33,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": true,
+            "bin": 2,
+            "size": 1.0453328968752702,
+            "after": 0.9999999999999999
+          },
+          "random": 1458792087
+        },
+        "right": {
+          "question": 33,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            0
+          ],
+          "reward": 1,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 1.1241835690980524,
+            "after": 1.1241835690980524
+          },
+          "random": 2791985930
+        }
+      },
+      "reward": {
+        "stream": [
+          0,
+          0,
+          1,
+          4,
+          4,
+          7
+        ],
+        "left": {
+          "question": 33,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": true,
+            "bin": 2,
+            "size": 1.0453328968752702,
+            "after": 0.9999999999999999
+          },
+          "random": 1458792087
+        },
+        "right": {
+          "question": 33,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            0
+          ],
+          "reward": 1,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 1.1241835690980524,
+            "after": 1.1241835690980524
+          },
+          "random": 2791985930
+        }
+      },
+      "random": {
+        "stream": [
+          0,
+          0,
+          1,
+          4,
+          4,
+          7
+        ],
+        "left": {
+          "question": 33,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": true,
+            "bin": 2,
+            "size": 1.0453328968752702,
+            "after": 0.9999999999999999
+          },
+          "random": 1458792087
+        },
+        "right": {
+          "question": 33,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            0
+          ],
+          "reward": 1,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 1.1241835690980524,
+            "after": 1.1241835690980524
+          },
+          "random": 2791985930
+        }
+      }
+    },
+    "blank": {
+      "active": {
+        "stream": [
+          2,
+          1,
+          4,
+          7,
+          6,
+          5,
+          7
+        ],
+        "left": {
+          "question": 24,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": true,
+            "bin": 2,
+            "size": 4.973710084082226,
+            "after": 1
+          },
+          "random": 64562120
+        },
+        "right": {
+          "question": 24,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": false,
+            "bin": 2,
+            "size": 4.973710084082226,
+            "after": 4.973710084082226
+          },
+          "random": 64562120
+        }
+      },
+      "after": {
+        "stream": [
+          2,
+          1,
+          4,
+          7,
+          6,
+          5,
+          7
+        ],
+        "left": {
+          "question": 24,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": true,
+            "bin": 2,
+            "size": 4.973710084082226,
+            "after": 1
+          },
+          "random": 64562120
+        },
+        "right": {
+          "question": 24,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": false,
+            "bin": 2,
+            "size": 4.973710084082226,
+            "after": 4.973710084082226
+          },
+          "random": 64562120
+        }
+      },
+      "reply": {
+        "stream": [
+          6,
+          7,
+          2,
+          1,
+          4
+        ],
+        "left": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": true,
+            "bin": 2,
+            "size": 1.0016143211273707,
+            "after": 1
+          },
+          "random": 3116896124
+        },
+        "right": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 1,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 4.9789499556036745,
+            "after": 4.9789499556036745
+          },
+          "random": 3116896124
+        }
+      },
+      "reward": {
+        "stream": [
+          6,
+          7,
+          2,
+          1,
+          4
+        ],
+        "left": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": true,
+            "bin": 2,
+            "size": 1.0016143211273707,
+            "after": 1
+          },
+          "random": 3116896124
+        },
+        "right": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 1,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 4.9789499556036745,
+            "after": 4.9789499556036745
+          },
+          "random": 3116896124
+        }
+      },
+      "random": {
+        "stream": [
+          2,
+          2,
+          1,
+          4,
+          7,
+          7
+        ],
+        "left": {
+          "question": 28,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": true,
+            "bin": 2,
+            "size": 1.0439033337084942,
+            "after": 1
+          },
+          "random": 498929442
+        },
+        "right": {
+          "question": 28,
+          "cue": "K",
+          "reply": [
+            0,
+            1,
+            0
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 5.008339730847865,
+            "after": 5.008339730847865
+          },
+          "random": 304093619
+        }
+      }
+    },
+    "exchange": {
+      "active": {
+        "stream": [
+          2,
+          2,
+          6,
+          5,
+          7,
+          6,
+          5
+        ],
+        "left": {
+          "question": 6,
+          "cue": "M",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 1,
+          "event": {
+            "k": 1,
+            "before": false,
+            "active": false,
+            "bin": 4,
+            "size": 6.070795569537539,
+            "after": 6.070795569537539
+          },
+          "random": 3991232735
+        },
+        "right": {
+          "question": 6,
+          "cue": "M",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 1,
+          "event": {
+            "k": 1,
+            "before": false,
+            "active": true,
+            "bin": 4,
+            "size": 6.070795569537539,
+            "after": 1.0000000000000002
+          },
+          "random": 3991232735
+        }
+      },
+      "after": {
+        "stream": [
+          2,
+          2,
+          6,
+          5,
+          7,
+          6,
+          5
+        ],
+        "left": {
+          "question": 6,
+          "cue": "M",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 1,
+          "event": {
+            "k": 1,
+            "before": false,
+            "active": false,
+            "bin": 4,
+            "size": 6.070795569537539,
+            "after": 6.070795569537539
+          },
+          "random": 3991232735
+        },
+        "right": {
+          "question": 6,
+          "cue": "M",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 1,
+          "event": {
+            "k": 1,
+            "before": false,
+            "active": true,
+            "bin": 4,
+            "size": 6.070795569537539,
+            "after": 1.0000000000000002
+          },
+          "random": 3991232735
+        }
+      },
+      "reply": {
+        "stream": [
+          4,
+          7,
+          6,
+          2,
+          2
+        ],
+        "left": {
+          "question": 7,
+          "cue": "M",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 1,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 6.090795427264287,
+            "after": 6.090795427264287
+          },
+          "random": 78998147
+        },
+        "right": {
+          "question": 7,
+          "cue": "M",
+          "reply": [
+            0,
+            1,
+            0
+          ],
+          "reward": 0,
+          "event": {
+            "k": 1,
+            "before": true,
+            "active": true,
+            "bin": 3,
+            "size": 1.0229764346863062,
+            "after": 1
+          },
+          "random": 729069746
+        }
+      },
+      "random": {
+        "stream": [
+          4,
+          7,
+          6,
+          2,
+          2
+        ],
+        "left": {
+          "question": 7,
+          "cue": "M",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 1,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 6.090795427264287,
+            "after": 6.090795427264287
+          },
+          "random": 78998147
+        },
+        "right": {
+          "question": 7,
+          "cue": "M",
+          "reply": [
+            0,
+            1,
+            0
+          ],
+          "reward": 0,
+          "event": {
+            "k": 1,
+            "before": true,
+            "active": true,
+            "bin": 3,
+            "size": 1.0229764346863062,
+            "after": 1
+          },
+          "random": 729069746
+        }
+      },
+      "reward": {
+        "stream": [
+          6,
+          7,
+          6,
+          7,
+          6
+        ],
+        "left": {
+          "question": 8,
+          "cue": "M",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 1,
+          "event": {
+            "k": 1,
+            "before": false,
+            "active": false,
+            "bin": 3,
+            "size": 6.093077231705154,
+            "after": 6.093077231705154
+          },
+          "random": 4223786087
+        },
+        "right": {
+          "question": 8,
+          "cue": "M",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 1,
+            "before": true,
+            "active": false,
+            "bin": 2,
+            "size": 1.0070445331566202,
+            "after": 1.0070445331566202
+          },
+          "random": 1320029876
+        }
+      }
+    },
+    "fixed": {
+      "active": {
+        "stream": [
+          2,
+          1,
+          4,
+          7,
+          6,
+          5,
+          7
+        ],
+        "left": {
+          "question": 24,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": true,
+            "bin": 2,
+            "size": 4.973710084082226,
+            "after": 1
+          },
+          "random": 64562120
+        },
+        "right": {
+          "question": 24,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "pressure": 0,
+            "active": false,
+            "confidence": 0.06797242889266741,
+            "size": 4.973710084082226,
+            "after": 4.973710084082226
+          },
+          "random": 64562120
+        }
+      },
+      "after": {
+        "stream": [
+          2,
+          1,
+          4,
+          7,
+          6,
+          5,
+          7
+        ],
+        "left": {
+          "question": 24,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "active": true,
+            "bin": 2,
+            "size": 4.973710084082226,
+            "after": 1
+          },
+          "random": 64562120
+        },
+        "right": {
+          "question": 24,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "pressure": 0,
+            "active": false,
+            "confidence": 0.06797242889266741,
+            "size": 4.973710084082226,
+            "after": 4.973710084082226
+          },
+          "random": 64562120
+        }
+      },
+      "reply": {
+        "stream": [
+          6,
+          7,
+          2,
+          1,
+          4
+        ],
+        "left": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": true,
+            "bin": 2,
+            "size": 1.0016143211273707,
+            "after": 1
+          },
+          "random": 3116896124
+        },
+        "right": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 1,
+          "event": {
+            "k": 0,
+            "before": false,
+            "pressure": 0,
+            "active": false,
+            "confidence": 0.7714257561813558,
+            "size": 4.9789499556036745,
+            "after": 4.9789499556036745
+          },
+          "random": 3116896124
+        }
+      },
+      "reward": {
+        "stream": [
+          6,
+          7,
+          2,
+          1,
+          4
+        ],
+        "left": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            null,
+            null,
+            null
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": true,
+            "bin": 2,
+            "size": 1.0016143211273707,
+            "after": 1
+          },
+          "random": 3116896124
+        },
+        "right": {
+          "question": 25,
+          "cue": "K",
+          "reply": [
+            1,
+            1,
+            1
+          ],
+          "reward": 1,
+          "event": {
+            "k": 0,
+            "before": false,
+            "pressure": 0,
+            "active": false,
+            "confidence": 0.7714257561813558,
+            "size": 4.9789499556036745,
+            "after": 4.9789499556036745
+          },
+          "random": 3116896124
+        }
+      },
+      "random": {
+        "stream": [
+          2,
+          2,
+          1,
+          4,
+          7,
+          7
+        ],
+        "left": {
+          "question": 28,
+          "cue": "K",
+          "reply": [
+            1,
+            0,
+            1
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": true,
+            "active": true,
+            "bin": 2,
+            "size": 1.0439033337084942,
+            "after": 1
+          },
+          "random": 498929442
+        },
+        "right": {
+          "question": 28,
+          "cue": "K",
+          "reply": [
+            0,
+            1,
+            0
+          ],
+          "reward": 0,
+          "event": {
+            "k": 0,
+            "before": false,
+            "pressure": 0,
+            "active": false,
+            "confidence": 0.021657579913815443,
+            "size": 5.008339730847865,
+            "after": 5.008339730847865
+          },
+          "random": 304093619
+        }
+      }
+    }
+  },
+  "fork": "e571692c7b4bc9f1a8eeae2928d14558485b3462ebd0b9ded0515026bfff4a8c",
+  "first": {
+    "question": 24,
+    "cue": "K",
+    "reply": [
+      1,
+      0,
+      1
+    ],
+    "reward": 0,
+    "event": {
+      "k": 0,
+      "before": false,
+      "active": true,
+      "bin": 2,
+      "size": 4.973710084082226,
+      "after": 1
+    },
+    "random": 64562120
+  },
+  "frozenAfterFirst": {
+    "prior": [
+      48,
+      48
+    ],
+    "unseen": [
+      48,
+      48
+    ]
+  },
+  "matchesArchivedState": true
+}
