@@ -10,7 +10,7 @@ from . import harvest, learning, neighbours, pupils
 
 class Practice(unittest.TestCase):
     def test_infer_and_reversal(self):
-        stream = [0, 4, 7, 3]
+        stream = [0, 4, 7, 2]
         rows = [(stream, "A", [1, 0, 1]), (stream, "B", [0, 0, 0])]
         self.assertEqual(pupils.infer("position", rows), {"A": 1, "B": 2})
         self.assertEqual(pupils.infer("position", [(s, "B" if c == "A" else "A", v)
@@ -18,6 +18,16 @@ class Practice(unittest.TestCase):
         for bad in (rows[:1], rows + [(stream, "A", [0,0,0])]):
             with self.assertRaises(ValueError):
                 pupils.infer("position", bad)
+
+    def test_query_checks_the_untouched_eye(self):
+        from pandora.seam_port import edit_stream
+        stream = edit_stream("00", ["E1", "W1", "E0"])
+        self.assertEqual(stream, [0, 4, 7, 2])
+        data = dict(snapshot="test", studies={"s":dict(examiner="position")},
+                    learning=dict(readers={"position":dict(rules={"AB":{"A":1,"B":2}})}))
+        self.assertEqual(pupils.recall(data, "s", "AB", "A", stream)["answer"], [1,0,1])
+        with self.assertRaisesRegex(ValueError, "untouched"):
+            pupils.recall(data, "s", "AB", "A", [0,4,7,3])
 
     def test_silence_repeats_and_cut(self):
         model = dict(zip("KMPR", pupils.TAGS))

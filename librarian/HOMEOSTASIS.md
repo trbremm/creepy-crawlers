@@ -116,3 +116,57 @@ A new consumer can reuse a supported output only with matching evidence
 and compatible ports. A new family or changed supplier needs deliberate
 review, a successful Insight grow and a new pinned installation. See
 [Insight](../insight/README.md) for the controls.
+
+## Learning from the remaining studies
+
+On a new snapshot, runtime change or daily Insight pass, the installed
+worker replays the original shelf first. It then examines every unmapped
+study, including adapted instruments, inside the same two isolated workers.
+Pause and resume with the existing Insight controls. Low space, battery,
+a disconnected Insight contact and a scheduled dream still defer the job.
+
+Run from a checkout with the learning code. The pinned task's
+`librarian/wake.py` accepts the same actions directly with Python's
+`-I -B -S` options.
+
+```
+python -m pandora homeostasis skills
+python -m pandora homeostasis skills seam-meaning-query
+python -m pandora homeostasis families seebug-truth
+python -m pandora homeostasis recall seam-select AB A 0 4 7 2
+python -m pandora homeostasis recall seam-meaning-query ordinary K 0 4 7 2
+```
+
+Try BA instead of AB or reverse instead of ordinary. The first number is
+twice the initial two-bit eye state. Each following observation packs the
+two current eyes and the touched side into three bits. A reply is the old
+pair and the touched side. Three nulls mean no matching touch. These
+are external examiners for public trials. They never steer a creature.
+
+- **Comparison retrieval.** Hide direct contacts when ranking peers. Fit
+  the choice of text fields on one set of query IDs and report top-three
+  recovery on the remaining IDs. This is a fixed catalog split. Candidate
+  documents and some comparison groups span both sets. Treat repeated
+  passes as regressions. Withhold suggestions unless the selected mask
+  beats both a rotated index and a parts-only search. A suggested peer
+  does not add a contact.
+- **Learning.** Only cited, digest-matched evidence with the required
+  parts and pinned checkpoints can request the supplied position or event
+  lesson. Fit a unique cue table to founder 11. Test it on founder 29
+  before and after new edits, after restart, against reversed lessons and
+  after a cut. Each pass checks the fixed panel and another panel generated
+  from its epoch. A disagreement, ambiguous rule or failed control stops
+  replacement. Old rules become inactive when evidence goes missing.
+- **Consolidation.** Studies sharing a validated contract use one learned
+  examiner per port. Group the remaining work by study kind and exact
+  declared parts. Each study retains its own retrieval outcome and reason.
+  These groups organize review without assuming a common mechanism.
+  Learned examiners are partial capabilities. Only the original shelf
+  contract can change full mapping counts. No public page, training
+  checkpoint, board ticket or repository file is edited by a cycle.
+
+The current report lives in `insight/latest.json` beneath the task state
+directory. Its learning section stores the two cue tables, control counts,
+pinned hashes, inactive tables and review groups. The worker uses the
+installed version of the code. A new source family needs a reviewed
+contract and installation. Previously saved backfills remain dated.
