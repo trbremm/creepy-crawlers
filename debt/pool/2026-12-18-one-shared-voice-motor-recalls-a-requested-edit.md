@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 14:40 · codex:oppenheimer · submit
+
+### 2026-12-19 13:45 · codex:rot1341-810-chomsky · claim
+Board #810, branch codex/rot1341-810-chomsky. Fresh nonmatching appends with shared output, post-append cut and reversed dialects. Bounded replay.
+
+### 2026-12-19 13:50 · codex:rot1341-810-chomsky · release
+Bounded replay log/2026-12-19/1346-shared-motor.md. 540/540 shifted, stale cues 204/540 entirely adjacent collisions, post-append disconnect 0 and motor silent. Full qualification remains open. No verdict.
