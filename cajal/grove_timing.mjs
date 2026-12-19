@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {step} from '../kraken/pressure_only.mjs';
 
-export function timing({w,best,exam,start,replay,record,s}){
+export function timing({w,best,exam,start,replay,record,s,challenge}){
   const crossings=w.test.filter(best.spans);
   const local=w.test.filter(k=>!best.spans(k));
   assert(Math.min(crossings.length,local.length)>=16);
@@ -49,6 +49,12 @@ export function timing({w,best,exam,start,replay,record,s}){
         return p;
       }
       const sham=shift(0,false);
+      if(challenge){
+        const forks=[shift(-1,false),sham,shift(1,false)];
+        cases.push({corrupt,selection:k?'far':'near',lesson:index+1,pair,
+          ...challenge({corrupt,k,forks,tail,tests,ordinary:epoch.slice(0,16),novel:local.slice(0,16)})});
+        continue;
+      }
       const measure=p=>({now:score(p),later:score(replay(p,tail))});
       const ref=measure(sham);
       const variants=[];
