@@ -23,6 +23,10 @@ function twin(stream,erode){
   const prefix=before===freeze(a) && before===freeze(b)
   a.observe(stream.at(-1));b.observe(stream.at(-1))
   const written=freeze(a), same=written===freeze(b)
+  // Fork before any post-edit reply so cut and intact probes start together.
+  const muted=develop(board,JSON.parse(JSON.stringify(a.save())))
+  const cutFirst=muted.recall(true,false,erode)
+  const cutStable=written===freeze(muted)
   const first=a.recall(false,false,erode), silent=b.recall()
   const stable=written===freeze(a)
   for(let i=0;i<17;i++)a.wait()
@@ -31,7 +35,7 @@ function twin(stream,erode){
   const cold=develop(board,JSON.parse(JSON.stringify(a.save())))
   const restart=cold.recall(false,false,erode)
   const intact=stable && after===written && freeze(cold)===written
-  return {prefix,same,intact,first,silent,again,restart,cut:cold.recall(true)}
+  return {prefix,same,intact,cutFirst,cutStable,first,silent,again,restart,cut:cold.recall(true)}
 }
 if(lessons){
   const blank=develop(board).save()

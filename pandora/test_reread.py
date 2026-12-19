@@ -42,6 +42,16 @@ class RepeatedRead(unittest.TestCase):
         after = session(self.gene, [dict(episode, count=1)], state)["saved"]
         self.assertNotEqual(before["field"], after["field"])
 
+    def test_cut_from_same_post_edit_field(self):
+        from .reread import dna, worker
+        row = split(11)[1][0]
+        pair, = worker(dict(board=dna.grow(self.gene), links=self.pupil["links"],
+                            protect=self.pupil["protect"], streams=[row["observations"]]))
+        for trial, protected in zip(pair, (True, False), strict=True):
+            self.assertEqual(trial["same"], protected)
+            self.assertEqual(trial["cutFirst"], [None] * 9)
+            self.assertEqual(trial["cutStable"], protected)
+
     def test_unknown_schedule(self):
         with self.assertRaises(ValueError):
             from .seam_school import dna
