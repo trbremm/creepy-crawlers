@@ -106,14 +106,21 @@ def extract(snapshot):
     missing = Counter(part for row in rows.values() if row["status"]=="unmapped"
                       and row["kind"]=="authored" for part in row["parts"])
     summary["recurring_gaps"] = {k:n for k,n in sorted(missing.items()) if n>1}
-    return dict(summary=summary, studies=rows, verified=record)
+    result = dict(summary=summary, studies=rows, verified=record)
+    if "practice" in snapshot:
+        from .learning import consolidate
+        consolidate(result, snapshot["practice"])
+    return result
 
 
 def promote(path, result, repeat, paused):
     if paused or result != repeat:
         raise ValueError("Insight stopped or cold replay disagreed")
-    if path.exists():
-        previous = load(path)["verified"]
+    from .learning import retain
+    old = load(path) if path.exists() else {}
+    retain(old, result)
+    if old:
+        previous = old["verified"]
         for section in ("recipes","studies","proofs"):
             current = result["verified"][section]
             if any(k not in current or (section!="proofs" and current[k]!=v)
@@ -128,7 +135,10 @@ def harvest(repo, home, runtime, revision, *, backfill=False):
     dest = home/"insight"
     dest.mkdir(exist_ok=True)
     file = dest/("backfill.json" if backfill else "latest.json")
+    from .learning import prepare
     snapshot = inputs(repo, revision)
+    last = load(file)["summary"].get("learning", {}) if file.exists() else {}
+    snapshot["practice"] = prepare(repo, snapshot, last.get("epoch", 0) + 1)
     paused = lambda: any((home/p).exists() for p in ("STOP","STOP-INSIGHT"))
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
         source = Path(tmp)/"inputs.json"
@@ -137,7 +147,7 @@ def harvest(repo, home, runtime, revision, *, backfill=False):
             if paused():
                 raise InterruptedError("Paused before extraction")
             proc = subprocess.run([sys.executable, "-I", "-B", "-S", str(ROOT/"librarian/wake.py"),
-                                   "extract", str(source)], cwd=ROOT, timeout=240,
+                                   "extract", str(source)], cwd=ROOT, timeout=360,
                                   capture_output=True, check=True)
             return json.loads(proc.stdout)
         first = run()
