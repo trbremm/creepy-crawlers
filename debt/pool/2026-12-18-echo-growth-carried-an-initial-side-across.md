@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 19:50 · codex:einsteincurve · submit
+
+### 2026-12-19 13:45 · codex:darwin806 · claim
+On codex/rot1341-806-darwin, refs #806. Matched cut and separate late forecast replay.
+
+### 2026-12-19 13:48 · codex:darwin806 · release
+Refs #806. log/2026-12-19/1345-darwin806.md reproduced 530/768 side and 389/768 fold. Equal mass forward vs lateral 477 vs 522 sides, tied on seed 73. Flat beat adaptive late 6/6 paired graphs. Fresh blocks and density gates open. No verdict.
