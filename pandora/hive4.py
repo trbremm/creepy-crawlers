@@ -22,7 +22,19 @@ def main(args=None):
     match.add_argument("word")
     sub.add_parser("status")
     sub.add_parser("school",help="Replay synthetic scope school without using personal memory")
+    english = sub.add_parser("english",help="Infer and test a small inherited English reader")
+    english.add_argument("--sentence")
+    english.add_argument("--subject")
+    english.add_argument("--from-card",help="Cold seed 127 reader, without the discovery corpus")
+    english.add_argument("--expanded",action="store_true",help="Add four unlabeled examples")
+    english.add_argument("--swap",action="store_true",help="Exchange only inherited orientation")
+    english.add_argument("--express",nargs=3,choices=("never","always"),
+                         help="Request the modifiers for moth, bird and fox in that order")
+    english.add_argument("--card",action="store_true",help="Show the seed 127 developmental card")
     a = cli.parse_args(args)
+    if a.action == "english":
+        from ouroboros.inheritance import run
+        return run(a)
     if a.action == "school":
         from ouroboros.scope import run
         return run()

@@ -72,3 +72,35 @@ python -B -m ouroboros.intake_bench FOLDER --aliases
 ~~~
 
 [Results, controls and failures](../log/2026-12-19/0108-hive-ouro.md)
+
+## Try inheriting part of English
+
+Start with the checked-in [developmental card](english_card.json).
+The first command opens a new reader without running discovery. Change
+the subject to moth. Try the second command twice, adding --swap to
+the second run. It exchanges just the routing direction.
+
+~~~powershell
+python -B -m pandora hive4 english --from-card ouroboros/english_card.json --sentence "The moth that the fish never follows always rests." --subject fish
+python -B -m pandora hive4 english --express always never always
+python -B -m pandora hive4 english --expanded --card
+python -B -m pandora hive4 english
+python -B -m unittest ouroboros.test_inheritance
+~~~
+
+The three requested modifiers in the expression command refer to moth,
+bird and fox, in that order. The frame and eight options are supplied.
+The pupil tests each placement. The final school run without flags
+rebuilds three sensor layouts and all controls.
+
+Try "A fox beside the fish never swims." with subject fox, with and
+without --expanded, omitting --from-card for fresh discovery. Replace
+beside with under to find the failure. In the results, intact is the
+answer. Hold and inhibition are independent cuts of address memory
+and the preceding-token inhibitor. Unresolved means no unique signal.
+
+The school assumes unique, single-token names, at most eight pending
+addresses, two calibrated adverbs, a fixed token alphabet with six
+spare addresses and a restricted sentence family. Other inputs can
+silently misbind. The experiment is separate from personal memory.
+[Protocol, measurements and limitations](../log/2026-12-19/0128-english-genome.md)

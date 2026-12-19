@@ -1,0 +1,186 @@
+{
+  "format": "ouro-english-1",
+  "founder": {
+    "format": "ouro-reflex-v1",
+    "sheet": {
+      "format": "ouro-meal-v1",
+      "founder": {
+        "format": "temporal-sheet-v1",
+        "founder": {
+          "format": "ear-voice-v1",
+          "founder": "spark",
+          "shape": [
+            5,
+            5,
+            7
+          ],
+          "substeps": 3,
+          "lateral": 0.075,
+          "axial": 0.29,
+          "damping": 0.87,
+          "restore": 0.025,
+          "plasticity": 0.045,
+          "fatigue": 6.0,
+          "coupling": 0.65,
+          "copy": 0.45,
+          "ears": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "taps": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "depth": 8,
+        "rate": 0.32,
+        "leak": 0.003,
+        "grow": 0.045,
+        "prune": 0.012,
+        "floor": 0.004
+      },
+      "width": 36,
+      "depth": 1
+    },
+    "ear": {
+      "format": "ear-voice-v1",
+      "founder": "spark",
+      "shape": [
+        5,
+        5,
+        7
+      ],
+      "substeps": 3,
+      "lateral": 0.075,
+      "axial": 0.29,
+      "damping": 0.87,
+      "restore": 0.025,
+      "plasticity": 0.045,
+      "fatigue": 6.0,
+      "coupling": 0.65,
+      "copy": 0.45,
+      "ears": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "taps": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "sample": 7,
+    "rate": 0.12,
+    "relaxation": 0.002,
+    "maximum": 3.0,
+    "decay": 0.92,
+    "persistence": 0.01
+  },
+  "layers": 8,
+  "inlet": 31,
+  "pair": [
+    27,
+    28
+  ],
+  "veto": 23,
+  "direction": 1,
+  "extra": {
+    "veto": 19,
+    "inlet": 5
+  }
+}
