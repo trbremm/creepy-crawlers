@@ -1,0 +1,13 @@
+{
+  "topic": "kraken-outlet-timing",
+  "intent": "Test whether learned outlets still steer under timing errors",
+  "intervention": "Cross the existing motor outlets in matched seven-pulse version 3 trials from b748fcc7.",
+  "observation": "238 of 240 first contacts reversed. Two ties. All 12 intact errors had 11 ticks shifted to 9 and conflict between the remaining blocks.",
+  "interpretation": "Routing matters even when the inferred side is wrong. The harmonic choice was supplied.",
+  "uncertainty": "The moved block index was coupled to background. Matched branches are related.",
+  "next_test": "Cross every perturbed block with every background while keeping early and late shifts separate.",
+  "source": "log/2026-12-19/0839-kraken-outlets.md",
+  "revision": "8547b42133824a1438254603fe26d92dfebcbeef",
+  "outcome": "supports",
+  "audience": "Kraken integration and timing studies"
+}
