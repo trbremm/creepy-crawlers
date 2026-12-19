@@ -634,3 +634,48 @@ class Practice(unittest.TestCase):
         with patch.dict(os.environ, PANDORA_NEEDS_DB=str(self.path.parent)), patch("builtins.print"):
             with patch.object(hive, "_consult", return_value="unchanged"):
                 self.assertEqual(hive.consult("secret role", "private prompt"), "unchanged")
+
+    def test_dream_timeline(self):
+        from .dream_genome import compile_genome, proposal, express
+        from .dream_dna import recipe
+        journal = '<article id="d2026-12-01"><p>Yang missed a forecast.</p></article>'
+        cave = "const stops=[\n [3,'Light','Lumen in dusk','url','try']\n]"
+        first = compile_genome(journal, "", [])
+        second = compile_genome(journal, cave, [], first)
+        self.assertEqual(second["history"][0]["head"], first["head"])
+        self.assertEqual(second, compile_genome(journal, cave, [], second))
+        self.assertEqual(len(second["genes"]), 2)
+        path = self.path.with_suffix(".json")
+        path.write_text(json.dumps(second))
+        saved = proposal("lumen_peer", 0, path)
+        self.assertEqual(express(saved, recipe(0))["mask"], 4)
+        self.assertIsNone(proposal("yin", 0, path))
+        updated = compile_genome(journal, cave.replace("dusk", "sand").replace("Light", "Floor"), [], second)
+        path.write_text(json.dumps(updated))
+        self.assertEqual(express(proposal("lumen_peer", 0, path), recipe(0))["mask"], 2)
+        self.assertEqual(express(saved, recipe(0))["mask"], 4)
+        self.assertEqual(updated["history"][-1]["retired"], [saved["gene"]])
+
+    def test_dream_retirement(self):
+        from .dream_genome import compile_genome, proposal
+        from .dream_dna import select
+        unrelated = '<article id="other"><p>A spider finds a wall.</p></article>'
+        study = dict(id="rolling", parts=["Aurora"], title="Escapes from corners",
+                     procedure="Yang predicts motion")
+        first = compile_genome("", "", [study])
+        same = compile_genome(unrelated, "", [study], first)
+        self.assertEqual(same["genes"], first["genes"])
+        self.assertEqual(len(first["genes"]), 1)
+        self.assertNotEqual(first["head"], same["head"])
+        retired = compile_genome(unrelated, "", [], same)
+        self.assertEqual(retired["genes"], [])
+        path = self.path.with_suffix(".json")
+        path.write_text(json.dumps(retired))
+        self.assertIsNone(proposal("aurora", 0, path))
+        retired["genes"] = first["genes"]
+        path.write_text(json.dumps(retired))
+        with self.assertRaises(ValueError):
+            proposal("aurora", 0, path)
+        rows = [dict(mask=0)] * 4
+        low, high = dict(rms=.1), dict(rms=.2)
+        self.assertEqual(select(rows, [high]*3+[low], [high]*4), 0)

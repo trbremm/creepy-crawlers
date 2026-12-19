@@ -12,14 +12,29 @@ from .dream_dna import run
 class PersonalDream(unittest.TestCase):
     def test_choice_replay_and_fixed(self):
         with TemporaryDirectory() as tmp, patch("pandora.dreamscape.plugged_in", return_value=True):
-            def lesson(name, *flags):
+            def lesson(name, *flags, research=False):
                 path = Path(tmp)/name
-                args = parser().parse_args(["dream", "yang", str(path), "--seed", "6141", *flags])
+                mode = [] if research else ["--no-research"]
+                args = parser().parse_args(["dream", "yang", str(path), "--seed", "6141", *mode, *flags])
                 self.assertEqual(run(args), 0)
                 return json.loads((path/"latest.json").read_bytes())
 
             first = lesson("auto")
             self.assertEqual(first, lesson("auto", "--verify"))
+            from .dream_genome import compile_genome, proposal
+            article = '<article id="example"><p>Yang missed a forecast.</p></article>'
+            path = Path(tmp)/"genes.json"
+            path.write_text(json.dumps(compile_genome(article, "", [])))
+            with patch("pandora.dream_genome.proposal", return_value=proposal("yang", 0, path)):
+                extra = lesson("extra", research=True)
+            with patch("pandora.dream_genome.proposal", side_effect=AssertionError("read new timeline")):
+                self.assertEqual(extra, lesson("extra", "--verify", research=True))
+            for field in ("training", "trials", "confirmation"):
+                self.assertEqual(extra["report"][field][:3], first["report"][field])
+            self.assertEqual(extra["report"]["winner"], 3)
+            self.assertTrue(extra["report"]["training"][3]["exposed"])
+            self.assertEqual(extra["report"]["heldout"][0], first["report"]["heldout"][0])
+            self.assertNotEqual(extra["report"]["end"], first["report"]["end"])
             fixed = lesson("fixed", "--fixed")
             a, b = first["report"], fixed["report"]
             self.assertEqual(a["training"], b["training"])

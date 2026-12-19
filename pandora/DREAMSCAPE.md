@@ -60,12 +60,43 @@ Use --help for the supported rolling boards. The special growing readers,
 pillbugs and krakens retain their original Dreamscape routes.
 
 Read Dreamscape.md inside the run folder. Each dna-NNNNN.json records the
-seed, parent tissue digest, planner question, three recipes, actual exposure,
+seed, parent tissue digest, planner question, candidate recipes, actual exposure,
 scores, choice and independent test. latest.json keeps the last start and
 finish for verification. Keep these files private. STOP, RUNNING and the
 battery pause operate at lesson boundaries. A timed run finishes its current
 lesson. Use --fixed in a separate folder to force the full lesson while
 running the same comparisons.
+
+### Growing the research genome
+
+The normal local timeline build (python -m pandora ship build or
+python docs/tools/site.py build) also refreshes the
+[research genome](../docs/argiope/dream-genome.json). A check reports
+a stale file without rewriting it. Commit the generated genome alongside
+the timeline. No background service or separate generation step is needed.
+Edits become available to runs in that checkout when the build writes the
+genome. An older checkout continues using its own code and data.
+
+The [reader](dream_genome.py) matches names and topics in public Journal
+paragraphs, painted stops and shipped rolling studies. The key combines
+a source anchor, brain family and cue. Each gene carries an evidence digest.
+A generation records the previous head and retired genes. Rebuilding the
+same inputs adds nothing. The history is part of the tracked file, so keep
+it when rebuilding. Unrelated material can change the timeline digest
+without adding an active question. The reader ignores instructions and
+does not decide whether a result was positive or negative.
+
+At each lesson boundary Pandora rotates through matching questions, with
+brain-specific ones before general ones. A fourth practice copy tests the
+question on terrain shifted using the individual's earlier measurements.
+Relief, grip and light isolate one factor. Corner starts at a wall junction
+on relief. Forecast combines relief and mixed grip. These mappings are
+supplied hypotheses. No public text, assessment or action enters the brain.
+The same exposure and two-screen rules apply. Try --no-research to restore
+the three candidates. The stored question takes precedence during --verify,
+including for older reports with no research proposal.
+
+[First comparison and limitations](../log/2026-12-19/1229-dream-genome.md)
 
 ### How the choice works
 

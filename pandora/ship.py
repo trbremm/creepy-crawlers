@@ -145,6 +145,12 @@ def deliver(root=ROOT):
     for record in records:
         record["output_sha256"] = sha256(files[record["play"]].encode()).hexdigest()
     files["argiope/catalog.json"] = encode(dict(version=1, expression=style, experiments=catalogue, pages=records))
+    if "journal/index.html" in files and "timeline/index.html" in files:
+        from .dream_genome import PATH, compile_genome
+        genome = compile_genome(files["journal/index.html"],
+                                (docs/"timeline/cave.js").read_text(encoding="utf8"), genes.values(),
+                                load(docs/PATH) if (docs/PATH).exists() else None)
+        files[PATH] = encode(genome)
     return files
 
 
@@ -176,7 +182,15 @@ def ship(check=False, root=ROOT):
         raise ValueError("stale delivery: " + ", ".join(p.name for p,_ in pending))
     for path, text in pending:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf8", newline="\n")
+        if path == docs/"argiope/dream-genome.json":
+            # A sleeping population may read this between two lessons.
+            from tempfile import NamedTemporaryFile
+            with NamedTemporaryFile("w", dir=path.parent, encoding="utf8",
+                                    newline="\n", delete=False) as tmp:
+                tmp.write(text)
+            Path(tmp.name).replace(path)
+        else:
+            path.write_text(text, encoding="utf8", newline="\n")
     return len(files)
 
 

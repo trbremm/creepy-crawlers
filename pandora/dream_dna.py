@@ -19,6 +19,7 @@ def arguments(p):
     duration = p.add_mutually_exclusive_group()
     duration.add_argument("--rounds", type=int, help="additional lessons, default one")
     duration.add_argument("--hours", type=float, help="continue until a time limit at a room boundary")
+    p.add_argument("--no-research", action="store_true", help="run just the original three lessons")
     p.add_argument("--fixed", action="store_true", help="disable selection, carry the standard full lesson")
     p.add_argument("--verify", action="store_true", help="rebuild the last choice and next state from its start")
 
@@ -72,7 +73,7 @@ def tissue(state):
     return dict(tick=tick, memory=state["memory"])
 
 
-def design(boards, prior, seed, parent, fixed):
+def design(boards, prior, seed, parent, fixed, research=None):
     from .hive_school import call, plan, worker_command
     cmd = worker_command(boards, "dna")
 
@@ -84,8 +85,12 @@ def design(boards, prior, seed, parent, fixed):
     rows = [r["row"] for r in forks]
     question = plan(rows[::-1])
     genes.append(generate(rows[0], question["next"], parent))
-    forks.append(practice(genes[-1]))
-    rows.append(forks[-1]["row"])
+    if research:
+        from .dream_genome import express
+        genes.append(express(research, genes[2]))
+    for dna in genes[2:]:
+        forks.append(practice(dna))
+        rows.append(forks[-1]["row"])
     for row in rows:
         row["exposed"] = exposed(row)
 
@@ -93,8 +98,8 @@ def design(boards, prior, seed, parent, fixed):
         return call(cmd, dict(boards=boards, seed=seed+delta, dna=recipe(7, offset),
                               priors=[tissue(forks[i]["state"]) for i in indices], exam=True))
 
-    trials = exam(range(3), 101, (.027, -.019))
-    confirmation = exam(range(3), 157, (-.016, -.026))
+    trials = exam(range(len(genes)), 101, (.027, -.019))
+    confirmation = exam(range(len(genes)), 157, (-.016, -.026))
     winner = select(rows, trials, confirmation, fixed)
     # Freeze before checking an unseen shift. No exam tissue is retained.
     dna = genes[winner]
@@ -104,6 +109,8 @@ def design(boards, prior, seed, parent, fixed):
     report = dict(seed=seed, start=digest(prior), question=question, genes=genes, training=rows,
                   trials=trials, confirmation=confirmation, winner=winner, dna=dna, heldout=check, end=digest(tissue(chosen)),
                   verdict="better" if b>a else "worse" if b<a else "tie")
+    if research:
+        report["research"] = research
     return chosen, report
 
 
@@ -115,7 +122,7 @@ def board_for(brain):
 
 
 def summary(report):
-    name = ["full terrain", "nursery", "hive variation"][report["winner"]]
+    name = ["full terrain", "nursery", "hive variation", "research variation"][report["winner"]]
     def show(row):
         if "rms" in row:
             return f"forecast RMS {row['rms']:.6g}"
@@ -140,10 +147,19 @@ def describe(brain, n, report, fixed):
              "Exposure checks measured slope, slipping and light variation in the practice room.",
              "", "Lesson | Mask | Cells | Stalls | Slip steps | Exposed | Screen A | Screen B",
              "---|---:|---:|---:|---:|---|---:|---:"]
-    for i, label in enumerate(("Full", "Nursery", "Hive variation")):
+    labels = ["Full", "Nursery", "Hive variation"]
+    if "research" in report:
+        labels.append("Research variation")
+    for i, label in enumerate(labels):
         row = rows[i]
         lines.append(f"{label} | {row['mask']} | {row['places']} | {row['stalls']} | {row['slip']} | "
                      f"{row['exposed']} | {metric(report['trials'][i])} | {metric(report['confirmation'][i])}")
+    if "research" in report:
+        research = report["research"]
+        gene = research["gene"]
+        lines += ["", f"Research question from {gene['source']} ({gene['cue']}). "
+                  f"Timeline revision {research['timeline'][:12]}. "
+                  "Only the proposed room came from this source."]
     row = rows[choice]
     lines += ["", f"Kept {sum(row['changed'].values())} changed memory stores and "
               f"{row['replayed']} rehearsals in the selected lesson.",
@@ -193,7 +209,8 @@ def run(args):
                     raise ValueError("Missing individual")
             n, parent = 0, None
         if args.verify:
-            out, report = design(boards, data["before"], args.seed+n-1, data["parent"], args.fixed)
+            out, report = design(boards, data["before"], args.seed+n-1, data["parent"], args.fixed,
+                                 data["report"].get("research"))
             if report != data["report"] or out != data["states"][args.brain]:
                 raise ValueError("Cold replay diverged")
             print("Matched DNA, measurements and complete state", n)
@@ -207,7 +224,9 @@ def run(args):
             if end and os.name == "nt":
                 import ctypes
                 ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
-            state, report = design(boards, prior, args.seed+n, parent, args.fixed)
+            from .dream_genome import proposal
+            research = None if args.no_research else proposal(args.brain, n)
+            state, report = design(boards, prior, args.seed+n, parent, args.fixed, research)
             n += 1
             data = dict(key=key, index=n, before=prior, parent=parent,
                         states={args.brain: state}, report=report)

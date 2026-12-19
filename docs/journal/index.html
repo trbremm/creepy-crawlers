@@ -92,6 +92,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-dream-genome">
+<h2>19 December 2026. Can a journal suggest a dream?</h2>
+<p>An earlier note about Yang’s forecast suggested a fourth practice room. On one new journey, the prediction error fell from 0.1032 to 0.0960. Would a fourth room picked at random help as much? <a href="../argiope/2026-12-18-0758-hive-school.html">Explore how Dreamscape chooses lessons</a>.</p>
+</article>
+
 <article class="day" id="d2026-12-18-seebug-arbitration"><h2>18 December 2026. What tips a second look?</h2><p>Two bugs see the same first clue. <a href="../argiope/seebug-arbitration.html">Which one spends a step checking its memory?</a></p></article>
 
 <article class="day" id="d2026-12-18-seebug-truth"><h2>18 December 2026. A familiar answer fails</h2><p>Seebug answered correctly eight times. Then the world changed. <a href="../argiope/seebug-truth.html">What convinced the bug to change its mind?</a></p></article>
