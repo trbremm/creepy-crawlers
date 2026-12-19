@@ -8,6 +8,10 @@ def write():
 
 
 def grow(card):
+    if card.get('format')=='compass-persistence-1' and card==persistence():
+        base=grow(card['parent'])
+        base['body']['ears']['returns'].update(card['read'])
+        return base
     if card.get('format')=='compass-tide-1' and card==tide():
         base=grow(card['parent'])
         base['body']['ears']['returns'].update(card['read'])
@@ -99,3 +103,9 @@ def returns():
 def tide():
     return dict(format='compass-tide-1',parent=returns(),
                 read=dict(residual=True,width=.0092,pitch=.013,threshold=.07,leak=1.,prior=.1))
+
+
+
+def persistence():
+    return dict(format='compass-persistence-1',parent=tide(),
+                read=dict(relative=True,prior=.0001,width=.011,pitch=.014))

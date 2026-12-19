@@ -23,6 +23,15 @@ export function returns(g,saved,cut={}){
       const credit=(a-b)/(a+b+g.regularizer);
       for(const [id,p] of s.pending){
         const c=s.sites[id]??=[0,0,0];
+        // Fit the correction to the most recent change by local
+        // least squares. Only a later roll can supply the numerator.
+        if(g.relative){
+          const d=older-last;
+          c[0]+=p*d*d;
+          c[1]+=p*d*(y-last);
+          c[2]+=p*d*d*credit;
+          continue;
+        }
         c[0]=g.leak*c[0]+p;
         c[1]=g.leak*c[1]+p*(g.residual?y-last:y);
         c[2]=g.leak*c[2]+p*credit;
@@ -33,7 +42,10 @@ export function returns(g,saved,cut={}){
     s.pending=null;
     let mass=g.prior??1,value=g.residual?0:y,utility=0;
     if(older!==undefined){
-      const now=pores(y),mid=pores(last),old=pores(cut.erase?last:older);
+      const past=cut.erase?last:older;
+      const [now,mid,old]=(g.relative?
+        [Math.abs(y-last),Math.abs(last-past),Math.abs(y-past)]:
+        [y,last,past]).map(pores);
       s.pending=[];
       for(const [i,x] of now)for(const [j,z] of mid)for(const [k,v] of old){
         const id=(i*g.size+j)*g.size+k;
@@ -46,7 +58,8 @@ export function returns(g,saved,cut={}){
     }
     // Read the three pressures through identical axial paths.
     const [m,f,u]=field.pulse([0,4,24],[1,value/mass,utility/mass],[25,29,49]);
-    return {forecast:(g.residual?y:0)+f/m,credit:u/m};
+    const correction=g.relative?(last??y)-y:1;
+    return {forecast:(g.residual?y:0)+correction*f/m,credit:u/m};
   }
   function gap(){s.recent=[];s.pending=null;}
   return {observe,gap,save:()=>structuredClone(s)};

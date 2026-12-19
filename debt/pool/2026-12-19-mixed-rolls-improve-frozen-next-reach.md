@@ -10,8 +10,12 @@ Parts: -
 ## Claim
 Tide cut next-roll squared error 5.30% and 12.22% on held levels against per-test fixed-rate oracles. See log/2026-12-19/0846-bolt-tide.md.
 
+The later relative field on matched slips won 9.17% and 11.83% pooled with continuous training. Restoring resets erased the gain. See the same log.
+
 ## Rerun
 At the commit adding this item run python -m pandora.return_probe --tide for seeds 331, 419 and 557. Compare pandora/results/tide.jsonl.
+
+Run python -m pandora.tide_match --relative --continuous with and without --reset at the follow-up commit containing tide_check.py.
 
 ## Unproven
 Density, independent reproduction, hardware transfer and closed-loop benefit remain open. Check slips of matched size with python -m pandora.tide_match.

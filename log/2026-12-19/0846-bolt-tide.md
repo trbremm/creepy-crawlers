@@ -61,3 +61,66 @@ All twelve field comparisons won. The oldest coordinate helped on familiar
 levels but slightly hurt on held levels. Held mean credit after a durable
 change versus a slip was +0.275 versus +0.016 for Yin and +0.481 versus
 -0.017 for Yang. These conditional means cannot prove identification at onset.
+
+## The ambiguous first roll
+
+Run python -m pandora.tide_match with the flags below. Each of 80 trials per
+seed and body branches after exactly eight familiar rolls and one changed roll.
+One branch stays, one reverts. The reader is frozen and restarted at each
+trial. Both receive the identical measured prefix. The script asserts
+identical outputs through that prefix. No predictor can identify the branch
+then. Score the next response after observations nine, ten and eleven. The
+pooled baseline picks one best rate over the three decisions per test.
+Individual rows also have their own stronger retrospective rate.
+
+- Default, seeds 641, 673, 709. Mixed training lost 26.10% and 64.52% pooled.
+- --retrain, seeds 811, 829, 857. Training on 500 ambiguous blocks still
+  lost 9.24% and 8.53%. Each block introduced a new baseline too.
+- --relative, seeds 911, 941, 971. With 220 blocks the three coordinates
+  now encode absolute pairwise differences. Each site accumulates the squared
+  change and its product with the following correction. Their ratio estimates
+  the fraction of a change that reverses. This local regression rule is given.
+  The coefficients are learned. After the second observation the field won
+  5.97% and 10.70%, after the third 11.97% and 15.46%. Every seed won both.
+  The first prediction cost enough to lose 2.37% and 2.59% pooled.
+  Add --control for the original residual reader on exactly the same data.
+  It lost 12.47% and 15.88% pooled.
+- --relative --continuous, seeds 1103, 1123, 1151. Carry the last physical
+  response level into the next training block. This removes extra permanent
+  changes at arbitrary block boundaries. Add --reset to put them back using
+  the same draws and test sequences.
+
+Continuous training won all six pooled tests. With 240 paired trials per
+body it cut error by 9.17% for Yin and 11.83% for Yang. Reset training lost
+2.33% and 1.27% on the same sequences. Duplicating the middle roll over
+the oldest during readout lost 20.42% and 28.86%. That intervention breaks
+the learned address, so it cannot rule out a separately trained shorter reader.
+The continuous first prediction still lost 2.76% and 5.18% against a rate
+chosen specifically for that moment. Second gains were 1.18% and 3.81%,
+third gains 2.77% and 8.12%. The pooled comparison rewards adapting across
+moments. Carrying the level also changes dwell times and the frequency of
+changes. This leaves the precise cause open. No autonomous discovery of a
+surface identity or general advantage over other adaptive methods is implied.
+
+## Moving bodies
+
+Run python -m pandora.tide_life. Use the first successful Tide card, without
+pretraining, in the small arena with a changing response every six seconds.
+Each hemisphere learns from its own completed movements. The exposure window
+here ends at feedback and can differ from the open-loop window. After 36
+simulated seconds and a normal dream, preserve all four learned fields,
+clear short histories and replay another 24 seconds in a separate process.
+The recorded summaries, active angles and first hemisphere readings matched
+the uninterrupted worker in all six cases. Then remove only learned sites at
+dawn and allow relearning. Four of six changed travel to four decimal places.
+Yin occupied 5, 4, 5 tiles in both conditions. Yang occupied 12, 6, 12 with
+the field and 14, 14, 9 after erasure. Maximum angle differences compare
+ordinal moving frames, which can get out of step. Two Yin runs differed by
+less than one degree. This isolates an influence on decisions. It cannot
+establish better navigation or a benefit of sleep over rest. The subsequent
+relative reader has only been tested on fixed roll sequences.
+
+Synthetic aggregate records are under pandora/results. Run python -m pandora.tide_check to audit counts and summarize them. The next check is
+to measure the relative reader during self-chosen turns against an erased
+twin, including slips near walls. Hardware and the ongoing long dream run
+remain unchanged.
