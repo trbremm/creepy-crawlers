@@ -127,7 +127,11 @@ for(const w of worlds){
         const experiment=job==='prospective'?(await import('./grove_prospective.mjs')).prospective:
           job==='wave'?(await import('./grove_wave.mjs')).wave:
           (await import('./grove_timing.mjs')).timing;
-        if(job==='prospective')hooks.immediate=process.argv[4]==='immediate';
+        if(job==='prospective'){
+          hooks.immediate=process.argv[4]==='immediate';
+          hooks.firstPartner=process.argv[5]==='first';
+          hooks.opposition=hooks.firstPartner||process.argv[5]==='opposition';
+        }
         if(job==='relay'){
           const {makeRelay}=await import('./grove_relay.mjs');
           hooks.challenge=makeRelay(hooks,s);
