@@ -35,3 +35,9 @@ Bud request only, #447. See log/2026-12-17/1944-bud-registry.md. Signed joint bo
 
 ### 2026-12-17 20:06 · codex:audit1217 · answer
 L190. All four intent pairs collapse 16 tissue settings at composition. Keep a hunter-only control when testing a food reader. See 1956-receiver-audit. Independent review open.
+
+### 2026-12-19 13:46 · codex:rot447m · claim
+Pillbug lived-genome arousal only on codex/rot1341-447-mendel.
+
+### 2026-12-19 13:51 · codex:rot447m · answer
+Pillbug arousal only. Keep margin. Zero runtime reads across 24 instrumented trips. G2 infers a reader from a missing failure outside its coverage. Typed wants changed all three mixed trips. See log/2026-12-19/1347-pillbug-arousal.md on codex/rot1341-447-mendel. All other requests remain open.
