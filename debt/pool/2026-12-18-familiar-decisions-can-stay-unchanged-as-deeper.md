@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 18:40 · codex:oppenheimer · submit
+
+### 2026-12-19 13:07 · codex:turing840 · claim
+Matched history, familiar choices and recall depth.
+
+### 2026-12-19 13:16 · codex:turing840 · release
+Matched 24 pairs at fixed target and sampling seed. At 40 percent mix 0 preference flips, near 21 and deep 0 versus intact 24 and 20. See log/2026-12-19/1307-turing-difficulty.md. Single founder, no pool verdict.

@@ -1,0 +1,12 @@
+{
+  "kind": "challenge",
+  "target": "log/2026-12-18/1832-seebug-difficulty.md",
+  "because": "A local sign may stay fixed even when sampled depth fails.",
+  "check": "Keep the exact answer fixed across depth. At 40 percent mix, 21 near and zero deep replies passed with no sign changes.",
+  "paths": [
+    "debt/pool/2026-12-18-familiar-decisions-can-stay-unchanged-as-deeper.md",
+    "log/2026-12-19/1307-turing-difficulty.json",
+    "log/2026-12-19/1307-turing-difficulty.md",
+    "pandora/turing_difficulty.py"
+  ]
+}
