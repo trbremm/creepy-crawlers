@@ -35,6 +35,19 @@ def check(browser,width):
         page.fill("#sketch input[type=range]",str(j))
         assert votes()[:2]==[r["vote"],r["other"]]
         print(j,votes())
+    c=page.locator("#scale canvas")
+    drawing,eye,drop=page.locator("#scale select").all()
+    for variant in ("outline","join","tips","waves","late","piece"):
+        row=json.loads((HOME/f"{variant}-29.json").read_bytes())["test"]
+        drawing.select_option(variant)
+        eye.select_option("join" if variant=="tips" else variant)
+        for i,record in enumerate([row["live"],*row["drops"]]):
+            drop.select_option(str(i))
+            assert votes()=={name:record[name] for name in ("coarse","close")},(variant,i,votes(),record,errors)
+        drop.select_option("0")
+        page.check("#scale input")
+        assert votes()=={name:row["shuffles"][0][name] for name in ("coarse","close")}
+        page.uncheck("#scale input")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1") and not errors,errors
     page.close()
 

@@ -108,6 +108,8 @@ and try the same change at the tip joint. A demonstration with supplied movement
 </article>
 
 <article class="day" id="d2026-12-19-pebble">
+<h2>Can a second eye see broken lines?</h2>
+<p>Mix the dots inside each camera cell. The broad view stays the same. <a href="../argiope/play.escher-paper.html#scale">Compare the votes</a> of readers that also see local neighbours. Try removing just one stroke.</p>
 <h2>How few strokes make a rock?</h2>
 <p>Escher practised on blank paper. Three readers saw only the marks. <a href="../argiope/play.escher-paper.html#sketch">Erase one stroke</a> and ask three fresh readers what they see. They learnt from complete pictures of the same four objects and blank paper.</p>
 <h2>A little rock in two lights</h2>
