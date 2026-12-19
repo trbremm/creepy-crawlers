@@ -572,8 +572,8 @@ class Brain {
     const old = this.hl || []; this.hl = Array.from({ length: 2 * ns }, (_, i) => old[i] || this.legL.state()); }
   reset() {}
   eyes(head, th, food) { return ringEyes(head, th, food, KS.N_EYE); }
-  step(eye, a, h) {
-    this.t++; this.eyeIn = eye; const s0 = this.seer.step(eye); const sseg = this.cord.step(this.s_prev); this.s_prev = [s0, 0];
+  step(eye, a, h, recall = 0) {
+    this.t++; this.eyeIn = eye; const s0 = this.seer.step(eye); const sseg = this.cord.step(this.s_prev); this.s_prev = [s0 + recall, 0];
     const c = this.clock.step(); const y = this.wave.step(this.c_prev); this.c_prev = [c, 0];
     this.s0 = s0; this.clockV = c; this.y = y; this.sseg = sseg; const act = [];
     for (let i = 0; i < 2 * this.ns; i++) { const k = i >> 1, x = [y[k], sseg[k], a[i] / KC().AMAX, 2 * h[i] - 1], R = i % 2 ? this.legR : this.legL; act.push(R.step(this.hl[i], [x, x])[KC().LEG_NSLICE - 1].slice(0, 2)); }
