@@ -41,7 +41,8 @@ def prepare(repo, snapshot, epoch):
 def contract(row, lesson, pins):
     if row["kind"] != "authored":
         return None, "instrument only"
-    if set(row["parts"]) != pupils.PARTS:
+    parts = row["bindings"] if row.get("status") == "verified" else row["parts"]
+    if set(parts) != pupils.PARTS:
         return None, "no supported reader for these parts"
     matches = [p for p in pupils.PORTS if pupils.anchors(p) <= set(lesson["anchors"])
                and pupils.evidence(p) <= pins.keys()]

@@ -77,7 +77,7 @@ class Practice(unittest.TestCase):
                                             ("other", list(pins), False),
                                             (goal, [], False)):
                 row = dict(status="verified", kind="authored", goal=actual,
-                           parts=sorted(pupils.PARTS))
+                           bindings=dict.fromkeys(pupils.PARTS))
                 result = dict(studies={"study": row}, summary={})
                 lesson = dict(words={}, peers=[], anchors=anchors)
                 with patch.object(pupils, "learn", return_value={"rules": {}}):

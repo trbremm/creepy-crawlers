@@ -1,7 +1,6 @@
 """Frozen Voice readers for two distinct queries about the same append."""
 from mendel.experiment import ROOT, load
 from pandora.recipe_hive import Supplier, execute
-from pandora.selective import dna, worker
 
 COMMON = {"mendel/return_seams.py", "volumes/selective.mjs", "pandora/selective.mjs"}
 FILES = COMMON | {"insight/selective.py", "volumes/voice.mjs", "volumes/return_seams.mjs",
@@ -25,6 +24,8 @@ def checkpoint(ctx):
 
 
 def board(ctx, state):
+    # Only the extraction subprocess loads the numerical runtime.
+    from pandora.selective import dna
     dna.grow(state["gene"])
     return state
 
@@ -39,6 +40,7 @@ def read(ctx, state, swap=False):
         jobs = dict(queries=[dict(packet, append=[5])])
     else:
         jobs = dict(trials=[dict(packet, extra=5, shifted=cues)])
+    from pandora.selective import worker
     result, = worker(state["gene"], saved=state, **jobs)
     return result
 
