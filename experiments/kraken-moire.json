@@ -46,9 +46,12 @@
     "kraken/results/k19/join.json",
     "log/2026-12-19/0340-kraken-value.md",
     "kraken/k19_value.mjs",
-    "kraken/k19_value.py"
+    "kraken/k19_value.py",
+    "log/2026-12-19/0410-kraken-motion.md",
+    "kraken/k19_motion.mjs",
+    "kraken/k19_motion.py"
   ],
-  "source_revision": "9a86439282936da444d509f9de463c71026d7aec",
+  "source_revision": "fd0b0682c5df9ebec6f448c66aed1a4f12ceb316",
   "claims": [
     [
       "Direction",
@@ -84,6 +87,11 @@
       "Two open sensors",
       "17 cancellations",
       "All 34 double openings included the useful signal. Half the time the other signal cancelled it. Across all 96 trials Kraken read 80 directions correctly against an average of 60.25 at identical cost."
+    ],
+    [
+      "After a turn",
+      "One swimmer of three",
+      "After a sideways push, two swimmers stayed closer to their original paths with live signals than with signals from the opposite push. After a turn, only the third swimmer did."
     ]
   ],
   "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
