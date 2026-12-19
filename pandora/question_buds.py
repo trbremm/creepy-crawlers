@@ -49,11 +49,13 @@ def score(rows, book):
                 forks=len(forks), chain=chain)
 
 
-def school(seed, shift, revisit=False):
+def school(seed, shift, revisit=False, *, ordered=None, audit=None):
     board = cajal.grow(cajal.branching(seed))
     book = [w[shift:]+w[:shift] for w in BOOK]
     if shift == -1:
         book = [BOOK[i][::-1].translate(str.maketrans('01','10')) for i in [3,0,6,2,7,5,1,4]]
+    if ordered is not None:
+        book = ordered
     state = batch(board, book, [dict(lessons=24000, repeat=revisit)])[0]['state']
     live, noisy, repeat, deaf, naive = batch(board, book, [
         dict(saved=state, repeat=revisit), dict(saved=state, repeat=revisit, noise=.03), dict(saved=state, repeat=True),
@@ -73,7 +75,9 @@ def school(seed, shift, revisit=False):
                      and book[j][a] == book[i][a] and book[j][b] != book[i][b]}
             assert len(other) == 1 and c not in other
             forced.append([a,b,other.pop()])
-        counter = batch(board, book, [dict(saved=state, schedules=forced)])[0]
+        counter = batch(board, book, [dict(saved=state, repeat=revisit, schedules=forced)])[0]
+        if audit is not None:
+            audit.update(substitution=counter['rows'])
         swapped = sum(i == report for i, (_, report) in enumerate(counter['rows']))
     return dict(swapped=swapped, crossed=sum(i == r for i, (_, r) in enumerate(crossed['rows'])),
                 seed=seed, shift=shift, revisit=revisit, checkpoint=digest(state), rows=rows,

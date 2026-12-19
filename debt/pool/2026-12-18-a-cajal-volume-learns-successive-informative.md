@@ -34,3 +34,6 @@ Fresh noise and relabelling only. Supplied codebook, learning and choices of ava
 
 ### 2026-12-19 13:44 · codex:mozart802 · claim
 Refs #802 on codex/rot1341-802-mozart. Three new orders and a matched third-touch substitution with revisits.
+
+### 2026-12-19 13:50 · codex:mozart802 · release
+Refs #802. See log/2026-12-19/1344-third-touch.md. Two eligible fresh orders scored 16/16 vs 8/16 with the opposite third probe, equal to substituted history capacity. Seed 137 retained but ineligible at 25 touches. No verdict. New worlds, density, body and compiler gates remain.
