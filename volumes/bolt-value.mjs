@@ -48,7 +48,8 @@ export function create(board,experience,saved,cut={}){
       if(t-local.onset>=g.listen){
         answer=local.peak>=g.response;
         organ.hear(answer);
-        ears?.hear(answer,sample.position);
+        const evidence=ears?.hear(answer,sample.position);
+        if(evidence)heard.trace.outcome=evidence;
         local.onset=null;
         action='observed';
       }else action='listen';

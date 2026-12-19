@@ -8,6 +8,15 @@ def write():
 
 
 def grow(card):
+    if card.get('format')=='compass-long-1' and card==prolonged():
+        base=grow(card['parent'])
+        base['body']['ears']['night']['long']=card['long']
+        return base
+    if card.get('format')=='compass-priority-1' and card==priority():
+        base=grow(card['parent'])
+        night=base['body']['ears']['night']
+        night['priority']=dict(card['plasticity'],mesh=dict(base['bridge'],ports=[],substeps=3))
+        return base
     if card.get('format')=='compass-lifetime-2' and card==lifetime():
         base=grow(card['parent'])
         gene=card['night']
@@ -44,3 +53,13 @@ def lifetime():
     return dict(format='compass-lifetime-2',parent=cord(),
                 night=dict(retention=.985,sensitivity=2.,rate=.16,cycles=8,
                            ports=[5*y+x for y in range(4) for x in range(4)]))
+
+
+def priority():
+    return dict(format='compass-priority-1',parent=lifetime(),
+                plasticity=dict(rate=.35,regularizer=.0001,sensitivity=4.,depth=.85))
+
+
+def prolonged():
+    return dict(format='compass-long-1',parent=priority(),
+                long=dict(period=40,ticks=18000,increment=.002,leak=.999985))

@@ -1,3 +1,4 @@
+import {settle,remember,blank,apertures} from './cord-priority.mjs';
 import {step as pressure} from '../kraken/pressure_only.mjs';
 import {upward,route} from '../docs/bolt/recall/curved.js';
 import tree from '../sphero/terrain-router.mjs';
@@ -18,6 +19,8 @@ export function motion(g,leaf,saved,cut={}){
     cells:Array.from({length:16},()=>({last:null,change:0,visits:0,
       conductance:sites.map(()=>vector?0:1)}))
   };
+  const plastic=g.night?.priority;
+  if(plastic&&!saved)for(const c of s.cells)c.credit=blank();
   if(g.night){
     if(!saved)s.pressure=g.night.sites.map(()=>0);
     if(s.pressure?.length!==g.night.sites.length||!s.pressure.every(Number.isFinite))
@@ -135,6 +138,7 @@ export function motion(g,leaf,saved,cut={}){
     s.pending=null;
     if(!pending)return;
     const cell=s.cells[pending.leaf];
+    let evidence;
     if(vector){
       const [x,y]=[Math.cos(s.heading),Math.sin(s.heading)];
       const [dx,dy]=position&&pending.position?
@@ -154,8 +158,17 @@ export function motion(g,leaf,saved,cut={}){
           .5*(v-g.night.retention*s.pressure[first+i])]);
         s.pressure=pressure(g.night,s.pressure,ports);
       }
+      let rate=g.motor.rate;
+      if(plastic){
+        // Compare both earlier forecasts before using this outcome to write.
+        evidence={address:pending.leaf,achieved,prior:cell.conductance.slice()};
+        settle(plastic,cell.credit,achieved);
+        remember(cell.credit.wake,cell.conductance,
+          achieved.map((v,k)=>cell.conductance[k]+rate*(v-cell.conductance[k])));
+        rate*=apertures(g.night,s.cells,'wake')[pending.leaf];
+      }
       achieved.forEach((value,i)=>{
-        cell.conductance[i]+=g.motor.rate*(value-cell.conductance[i]);
+        cell.conductance[i]+=rate*(value-cell.conductance[i]);
       });
     }else if(!cell||cut.write)return;
     else if(position&&pending.position){
@@ -171,6 +184,7 @@ export function motion(g,leaf,saved,cut={}){
       cell.change+=g.plasticity*(Number(cell.last!==answer)-cell.change);
     cell.last=answer;
     cell.visits++;
+    if(evidence)return {...evidence,written:cell.conductance.slice()};
   }
   function taps(ids){
     return ids.map((site,i)=>{

@@ -15,8 +15,9 @@ NAMES=('yin','yang')
 REFERENCE='f9ca8a84fed566bd57707be2925643b564ac6d32'
 
 
-def founder():
-    board=hemispheres.grow(hemispheres.lifetime())
+def founder(selective=False,long=False):
+    card=hemispheres.prolonged() if long else hemispheres.priority() if selective else hemispheres.lifetime()
+    board=hemispheres.grow(card)
     return dict(board=board,practice=[practice(board['body'],k) for k in NAMES])
 
 
@@ -73,7 +74,7 @@ def load(path,config,phase,number=None):
     return [d['bodies'][k] for k in NAMES]
 
 
-def day(call,seed,frames):
+def day(call,seed,frames,observe=None):
     arenas=[Arena(k,seed+100*i) for i,k in enumerate(NAMES)]
     commands=[dict(speed=0.,heading=0.) for _ in NAMES]
     lights=[None,None]
@@ -106,6 +107,8 @@ def day(call,seed,frames):
         for i,c in enumerate(call(samples=samples)):
             if c is None:
                 continue
+            if observe:
+                observe(i,c)
             commands[i]=c
             m=stats[i]
             if c['action']=='ask':
@@ -177,21 +180,38 @@ def inherit(config,folder):
         return w(save=True)
 
 
-def session(config,home,frames,reference=None):
+def specialize(config,source):
+    """Add empty paired contacts to the original simulated descendants."""
+    legacy=founder()
+    check=json.loads(encode(config))
+    check['board']['body']['ears']['night'].pop('priority')
+    if digest(check)!=digest(legacy):
+        raise ValueError('Incompatible anatomy')
+    twins=load(source,legacy,'dawn')
+    with worker(config) as w:
+        empty=w(save=True)
+    for twin,new in zip(twins,empty):
+        for side,base in zip(twin['brains'],new['brains']):
+            for cell,template in zip(side['ears']['cells'],base['ears']['cells']):
+                cell['credit']=template['credit']
+    return twins
+
+
+def session(config,home,frames,reference=None,source=None):
     """Append one simulated day. Interrupted sleep resumes from sealed dusk."""
     home.mkdir(parents=True,exist_ok=True)
     dawns=sorted(home.glob('dawn-*.json'))
     number=len(dawns)+1
     dusk=home/f'dusk-{number:06}.json'
     dawn=home/f'dawn-{number:06}.json'
-    if reference and (dawns or dusk.exists()):
+    if (reference or source) and (dawns or dusk.exists()):
         raise ValueError('Use a new folder for the preserved founders')
     if dawns and dawns[-1].name!=f'dawn-{number-1:06}.json':
         raise ValueError('Gap in the night sequence')
     stats=None
     if not dusk.exists():
         start=load(dawns[-1],config,'dawn',number-1) if dawns else (
-            inherit(config,reference) if reference else None)
+            specialize(config,source) if source else inherit(config,reference) if reference else None)
         with worker(config,start) as w:
             stats=day(w,901+number,frames)
             checkpoint(dusk,config,w(save=True),number,'dusk')
@@ -208,6 +228,8 @@ def main():
     modes=parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--compare',action='store_true')
     modes.add_argument('--home',type=Path,help='Append one simulated day outside the checkout')
+    parser.add_argument('--selective',action='store_true')
+    parser.add_argument('--from-dawn',type=Path,help='Branch an original simulated dawn into a new selective home')
     parser.add_argument('--reference',type=Path,help='Start a new home from preserved Cord states')
     parser.add_argument('--frames',type=int,default=320)
     args=parser.parse_args()
@@ -215,9 +237,11 @@ def main():
         parser.error('Use at least two ticks and keep comparison synthetic')
     if args.home and args.home.resolve().is_relative_to(ROOT.resolve()):
         parser.error('Keep living checkpoints outside Git')
-    c=founder()
+    if args.from_dawn and not args.selective or args.selective and (args.reference or args.compare):
+        parser.error('Use --selective --home NEW [--from-dawn OLD] for learned priority')
+    c=founder(args.selective)
     if args.home:
-        print(encode(session(c,args.home,args.frames,args.reference)).decode())
+        print(encode(session(c,args.home,args.frames,args.reference,args.from_dawn)).decode())
     if args.compare:
         with ThreadPoolExecutor(3) as pool:
             for row in pool.map(lambda seed:compare(c,seed,args.frames),(71,83,97)):
