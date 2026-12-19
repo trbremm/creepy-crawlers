@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 18:08 · codex:oppenheimer · submit
+
+### 2026-12-19 09:01 · codex:seebug837 · claim
+Synthetic replay only. No verdict.
+
+### 2026-12-19 09:08 · codex:seebug837 · release
+Two conventions gave zero fixed-school gate differences. Changing-school reversal changed 463 gates. See log/2026-12-19/0902-seebug-direction.md. No verdict.

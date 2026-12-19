@@ -1,0 +1,45 @@
+{
+  "title": "Can equal exams hide different memory decisions?",
+  "question": "Can equal exams hide different memory decisions?",
+  "mechanism": "Compare the same reader with original, reflected or pooled direction bins.",
+  "try": "Reverse the examiner convention from question one.",
+  "observe": "Count mismatches in gate and reward traces before looking at exam totals.",
+  "prediction": "The fixed school should preserve each gate decision on the weak stream.",
+  "control": "Repeat with the changing school to check sensitivity.",
+  "procedure": "Run python -B audit_837.py from the audit root with Node 22 and Python 3.13.",
+  "limits": "One synthetic reader stream. The schools also differ in examples, seeds and size.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-19-0902-seebug-direction",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "bug",
+    "relation": "compare",
+    "partner": "bug",
+    "alt": "Two Seebug readers see the same synthetic cues."
+  },
+  "source_revision": "4ab0f71b05e82c61f5544d059f97d1c46c046135",
+  "sources": [
+    "audit_837.py",
+    "log/2026-12-19/0902-seebug-direction.md"
+  ],
+  "related": [],
+  "parts": [
+    "Seebug",
+    "direction_control"
+  ],
+  "claims": [
+    [
+      "Fixed school",
+      "Zero gate differences",
+      "Two conventions, 2048 questions each"
+    ],
+    [
+      "Changing school",
+      "463 gates changed on reversal",
+      "Both exams tied at 96 of 96"
+    ]
+  ]
+}
