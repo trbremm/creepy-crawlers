@@ -1,8 +1,16 @@
-# Brain design · 18 December 2026
+# Brain design · 19 December 2026
 
 **Keep Aster as the integrated T1 reference. Let a candidate learn beside it before connecting that candidate to steering.** First check whether timing extra effort helps under drag. Test forecast-driven steering separately.
 
 This is a proposal for the next comparison. No genome, active memory or motor setting has changed. See the [research guide](STATE_OF_THE_ART.md) for other bodies and the [evidence log](log/2026-12-16/2348-brain-design.md) for the starting revisions.
+
+## 19 December · Does a clue repay the walk?
+
+**Keep the cost of reaching a sensor separate from the value of its return.** In Seebug, removing the second image while retaining the movement raised loss in all three informative schools. In Quill, the learned route worked at a fork with abstract movement. On three walking islands it produced one confirmed route meal, 44 total meals and four deaths. Disconnecting guidance gave 47 meals and three deaths. Keep the requested Quill default experimental. [Source checks and controls](log/2026-12-19/0900-brain-design.md).
+
+Before adding another motivational layer, fork the same hungry walking states on fresh islands. Compare ordinary food vision, the intact route and a route with the wind reading shuffled across matched islands. Preserve nearby food vision, ground, initial drive state, action budget and predator schedule. Pair the approach through first contact before exchanging the reading. Count every start, including trips interrupted before the ridge. Measure contact, correct lookout, food, effort and deaths separately.
+
+If few reach the ridge, examine traction and competing drives first. If contact succeeds but shuffling ties, test whether the clue matters at that site. Require an advantage in meals per unit effort against both controls without extra deaths or lost meals before recommending this route for another body. Keep the T1 effort comparison independent.
 
 ## 18 December · Can the diagnosis change the lesson in time?
 
