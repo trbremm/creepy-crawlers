@@ -50,11 +50,12 @@ function exam(order,saved,cut=false,fine=false){
           masks:rows.slice(0,fine?512:64).map(r=>r[4])}
 }
 
-function train(order,bank){
-  const start=newborn(bank),pupil=hatch(board,start),next=stream(order,true)
+function train(order,bank,timing,snapshots){
+  const start=newborn(bank),pupil=hatch(board,start,timing),next=stream(order,true)
   const trials=[]
   const cpu=process.cpuUsage()
   for(let j=0;j<12288;j++){
+    if(snapshots && (j===12032||j===12287))snapshots[j]=pupil.save()
     const [hit,n]=next(pupil,j)
     if(j%512===0)trials.push([j,0,0])
     trials.at(-1)[1]+=hit
@@ -81,7 +82,46 @@ function verify(row){
     cut.stats.slice(0,2),saved.cells.map(c=>c.order))
 }
 
-if(process.argv[3]==='verify'){
+function onset(){
+  const controls=read(path)
+  const out=[]
+  for(const order of [2,3]){
+    for(const [name,timing] of Object.entries({
+      staged:{stagedSlots:true}, immediate:{}, delayed:{minimumReturns:896}
+    })){
+      const snapshots={}
+      const {cpuMicros,...row}=train(order,true,timing,order===2?snapshots:null)
+      const earlier=Object.entries(snapshots).map(([age,saved])=>({
+        age:Number(age),orders:saved.cells.map(c=>c.order),
+        net:exam(order,saved).stats[2],fine:exam(order,saved,false,true).stats[2]
+      }))
+      if(name!=='delayed'){
+        const old=controls.find(r=>r.order===order && r.bank===(name==='immediate'))
+        for(const key of ['saved','trials','updates','intact','cut','endBytes'])
+          assert.deepEqual(row[key],old[key])
+      }
+      out.push({...row,name,earlier,fine:exam(order,row.saved,false,true)})
+    }
+  }
+  return out
+}
+
+if(process.argv[3]==='onset'||process.argv[3]==='onset-verify'){
+  const file='kraken/results/k19/onset'+i+'.json'
+  if(process.argv[3]==='onset'){
+    const rows=onset()
+    writeFileSync(file,JSON.stringify(rows)+'\n')
+  }
+  else{
+    const rows=read(file)
+    for(const row of rows){
+      assert.deepEqual(row.intact,exam(row.order,row.saved))
+      assert.deepEqual(row.fine,exam(row.order,row.saved,false,true))
+    }
+    assert.deepEqual(rows,onset())
+    console.log("onset restart and retraining verified",i)
+  }
+}else if(process.argv[3]==='verify'){
   const rows=read(path)
   assert.deepEqual(rows.map(r=>[r.order,r.bank]).sort(),
     [2,3,4].flatMap(o=>[[o,false],[o,true]]).sort())

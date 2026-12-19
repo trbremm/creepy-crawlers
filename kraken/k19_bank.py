@@ -6,7 +6,7 @@ from math import isclose
 ROOT = Path(__file__).parent / 'results' / 'k19'
 
 
-def metrics(row):
+def audit(row):
     saved = row['saved']
     purchases = sum(t[2] for t in row['trials'])
     updates = sum(t['age'] for c in saved['cells'] for t in c['trials'])
@@ -18,6 +18,11 @@ def metrics(row):
         correct,opened,net,_ = row[k]['stats']
         assert isclose(net,correct-.075*opened)
         assert 8*sum(m.bit_count() for m in row[k]['masks'])==opened
+    return purchases,updates
+
+
+def metrics(row):
+    purchases,updates = audit(row)
     hits,n,net,_ = row['intact']['stats']
     return [hits,n,net,row['cut']['stats'][2],purchases,updates,
             row['startBytes'],row['endBytes'],row['cpuMicros']/1e6]

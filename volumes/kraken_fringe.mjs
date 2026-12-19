@@ -4,7 +4,7 @@ import {tissue} from './voice.mjs'
 const mul=([a,b],[x,y])=>[a*x-b*y,a*y+b*x]
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)
 const zeros=n=>Array(n).fill(0)
-export function hatch(board,saved){
+export function hatch(board,saved,{stagedSlots=false,minimumReturns=800}={}){
   const {tissue:g,gene,receptors,sites,motors}=board
   const inlet=tissue({...g,substeps:gene.clock})
   const outlet=tissue({...g,substeps:gene.output_ticks})
@@ -57,13 +57,18 @@ export function hatch(board,saved){
             if(c.trials.length<4 && (!c.trials.length||c.trials.at(-1).age>=32))
               c.trials.push({age:0,p:[0,0]})
             let z=beat
+            // In the timing control, reserve the slots at birth but
+            // begin updating each on the original recruitment tick.
+            let previous
             for(const tip of c.trials){
+              if(stagedSlots && previous && previous.age<=32)break
+              previous=tip
               z=mul(z,frame.back)
               tip.age++
               tip.p=tip.p.map((p,k)=>p+e*z[k])
             }
           }
-          if(s.age%256===0&&c.trials.length===4&&c.trials.at(-1).age>=800){
+          if(s.age%256===0&&c.trials.length===4&&c.trials.at(-1).age>=minimumReturns){
             const power=c.trials.map(t=>dot(t.p,t.p)/t.age)
             const best=power.indexOf(Math.max(...power))
             if(power[best]>.35){
