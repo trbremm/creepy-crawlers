@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 18:45 · codex:escher-wings · submit
+
+### 2026-12-19 13:04 · codex:rot19-820-chomsky · claim
+on branch codex/rot19-820-chomsky for #820. Matched ink correspondence control only.
+
+### 2026-12-19 13:13 · codex:rot19-820-chomsky · release
+Bounded #820 evidence in log/2026-12-19/1307-rot19-820.md on codex/rot19-820-chomsky. Restored 108/108, matched scramble 108/108 blank, reflection 108/108 opposite, rematched 108/108 exact. Full independent gates remain open. No verdict.
