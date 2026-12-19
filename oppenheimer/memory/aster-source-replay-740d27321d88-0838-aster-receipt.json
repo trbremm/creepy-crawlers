@@ -1,0 +1,13 @@
+{
+  "intervention": "Remove Spark and Yang dispatch names separately and together from the first tracked sources. Replay the reconstructed, first and current versions.",
+  "observation": "Only joint removal recovered the source. Six records matched on reconstruction, only request.source differed in both tracked runs. All four fixed-trace forecasts lost to baseline.",
+  "next_test": "Replay each derived study at its own parent pin before replacing a receipt.",
+  "interpretation": "Parent hash drift can coexist with identical fixed outputs.",
+  "uncertainty": "Ten derived parent pins mapped but child runs untested. No hardware.",
+  "revision": "740d27321d88bf9671d7da41c382c8ae850aed53",
+  "topic": "aster-source-replay",
+  "audience": "Aster and replay maintainers",
+  "intent": "Explain Aster parent source drift before any receipt edit.",
+  "source": "log/2026-12-19/0838-aster-receipt.md",
+  "outcome": "supports"
+}

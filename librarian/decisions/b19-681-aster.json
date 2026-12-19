@@ -1,0 +1,12 @@
+{
+  "kind": "compare",
+  "target": "log/2026-12-16/1657-aster-consolidation.md",
+  "because": "Adding dispatch names can change shared source hashes while preserving all Aster outputs.",
+  "check": "Remove each name alone and together then compare each fresh result with the original archive.",
+  "paths": [
+    "aster_681.py",
+    "debt/tech/2026-12-17-reconcile-the-archived-aster-source-receipt.md",
+    "log/2026-12-19/0838-aster-receipt.md",
+    "oppenheimer/memory/aster-source-replay-740d27321d88-0838-aster-receipt.json"
+  ]
+}
