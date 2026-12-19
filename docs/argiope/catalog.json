@@ -3199,7 +3199,7 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Rotate both offers, move identical purchases between trials and compare the deadline with 25 ticks of follow-up."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Rotate offers and keep late contacts separate."
         }
       ],
       "sha256": {
@@ -3305,9 +3305,12 @@
           "kraken/moire_deadline.py",
           "log/2026-12-19/0242-kraken-offsets.md",
           "kraken/k19_offsets.mjs",
-          "kraken/k19_score.py"
+          "kraken/k19_score.py",
+          "log/2026-12-19/0311-kraken-join.md",
+          "kraken/k19_join.mjs",
+          "kraken/results/k19/join.json"
         ],
-        "source_revision": "f6b59c81dd76be7b82a065f4c88c4f21a9583d85",
+        "source_revision": "122b013d4ffeb9d61552f2eebf0449b77ba2faad",
         "claims": [
           [
             "Direction",
@@ -3333,6 +3336,11 @@
             "Rotated offers",
             "81 and 83 of 96",
             "Turning both offers together left 81 correct holds in one pose and 83 in the other. Only 29 of those 83 finished by tick 80. Moving the same purchases gave 50 and 52 full holds."
+          ],
+          [
+            "Fixed sensors",
+            "80 of 96",
+            "The best constant sensor choice scored 72. Giving the frozen pupils the right rhythm for each world reproduced all 4608 original choices. How a newborn could find it remains open."
           ]
         ],
         "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
@@ -3349,7 +3357,7 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Rotate both offers, move identical purchases between trials and compare the deadline with 25 ticks of follow-up."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Rotate offers and keep late contacts separate."
         },
         {
           "id": "kraken-read-location",
@@ -3375,6 +3383,9 @@
         "log/2026-12-19/0242-kraken-offsets.md": "4a7dad3c1f9fe9b99df4ee47fb9676854b1f487db63bb6f72b36e67c7eb3ea21",
         "kraken/k19_offsets.mjs": "42e9785778d90203c53cdf17b07f1a3b50a384649c4358ad6aac2d85c42c60b5",
         "kraken/k19_score.py": "e1e242373654cde6e4a85a8669b71c1737693a1c1e3e090374a229f50edb466b",
+        "log/2026-12-19/0311-kraken-join.md": "ed2c6e3044c02cada8aec7da7a9b1e8092fb65ef3dd4d5090f362ea8a2b41d89",
+        "kraken/k19_join.mjs": "0f6c5e33c54de3f0fd0ad106422c10e91cfe036f88a782712ad82a2e0babd7b3",
+        "kraken/results/k19/join.json": "6e798f0d46168857f5252a58596cdcdd97336d57d8e8276ebbcdda3dbbbda1f8",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
@@ -4418,7 +4429,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "c7e4f2b84a7c8aa676e6dcf55685bd6a36f90f7a29d2bfe2b8a4d9f72cdc58d6",
+        "argiope/research-body.json": "9d5d49e8993aa27b8075cd70fc32368d20926bd3240678e08ff59baf512fe41e",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -7434,7 +7445,7 @@
         },
         "title": "The kraken",
         "question": "What happens when all eight tentacles share a moving body?",
-        "mechanism": "Move one pulse to change a reach. Turn both targets and compare late reaches with changes in where the tissue listens.",
+        "mechanism": "Move one pulse to change a reach. Compare fixed sensors, learned rhythms and late catches.",
         "parts": [
           "Motion",
           "Creatures"
@@ -7532,11 +7543,11 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Rotate both offers, move identical purchases between trials and compare the deadline with 25 ticks of follow-up."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Rotate offers and keep late contacts separate."
         }
       ],
       "sha256": {
-        "experiments/site/site-kraken.json": "ece7a99473f96f97619dd3e5082e6b712116c9e910275a3c98621c567248262d",
+        "experiments/site/site-kraken.json": "8c7b952b4518541de9062c5978d0e4f9c61d0583e77df14203ba5cd7a62800da",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
@@ -21744,7 +21755,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "The kraken",
-          "blurb": "Move one pulse to change a reach. Turn both targets and compare late reaches with changes in where the tissue listens.",
+          "blurb": "Move one pulse to change a reach. Compare fixed sensors, learned rhythms and late catches.",
           "card": "style/cards/kraken.svg",
           "question": "What happens when all eight tentacles share a moving body?",
           "lab": "argiope/site-kraken.html"
@@ -21767,7 +21778,7 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
         "kraken/play.js": "cc7e58c5bfb070340de1e90738d69e390a551d301c64eb8504a2198d92883de3"
       },
-      "genome_sha256": "ece7a99473f96f97619dd3e5082e6b712116c9e910275a3c98621c567248262d",
+      "genome_sha256": "8c7b952b4518541de9062c5978d0e4f9c61d0583e77df14203ba5cd7a62800da",
       "instrument_sha256": "b7cf1386c9d1bfe520b550ef094e14816b447e277a2a675e9982c7a9fb0c2182",
       "study": "site-kraken",
       "output_sha256": "9853f812fdba2fe12b072a73363e49aef2f726b6ccc6a40eb41a5b6cb74177b4"
@@ -24908,8 +24919,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "6a7c964e4103944e8645887814c0ecdda41d8eed78f680c387eb421e4fa15009",
-      "instrument_sha256": "92b730fa0b8f6a4d05912caea095b3b5ad3644d6a8d6e9a1299ac13f8b5edd91",
-      "output_sha256": "769dfefa17cae030fc4466b08723e078b2ec39554321c840bd100a55aaf5c326"
+      "instrument_sha256": "5ff1ac7e7c69a6b5ca044b31ba8d462f7a8c093efea72b1c06487bac17472a17",
+      "output_sha256": "d7f3ce871b5f300551d5df8023a6433263756db06778406bb37c2c876ae88636"
     },
     {
       "id": "site-choosing",
@@ -26705,7 +26716,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "d2aaa1671d517a8b60fd74bbed23a2d901e4f66b168ba27540aa0d2c3391b221"
+      "output_sha256": "e68e2385984a07a71f35c02ab3da7bfaf3420bcd5cfbe6a7d73273f749144e03"
     },
     {
       "id": "site-material-local-arms",

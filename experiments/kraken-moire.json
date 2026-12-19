@@ -40,9 +40,12 @@
     "kraken/moire_deadline.py",
     "log/2026-12-19/0242-kraken-offsets.md",
     "kraken/k19_offsets.mjs",
-    "kraken/k19_score.py"
+    "kraken/k19_score.py",
+    "log/2026-12-19/0311-kraken-join.md",
+    "kraken/k19_join.mjs",
+    "kraken/results/k19/join.json"
   ],
-  "source_revision": "f6b59c81dd76be7b82a065f4c88c4f21a9583d85",
+  "source_revision": "122b013d4ffeb9d61552f2eebf0449b77ba2faad",
   "claims": [
     [
       "Direction",
@@ -68,6 +71,11 @@
       "Rotated offers",
       "81 and 83 of 96",
       "Turning both offers together left 81 correct holds in one pose and 83 in the other. Only 29 of those 83 finished by tick 80. Moving the same purchases gave 50 and 52 full holds."
+    ],
+    [
+      "Fixed sensors",
+      "80 of 96",
+      "The best constant sensor choice scored 72. Giving the frozen pupils the right rhythm for each world reproduced all 4608 original choices. How a newborn could find it remains open."
     ]
   ],
   "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
