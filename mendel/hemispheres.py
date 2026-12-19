@@ -8,6 +8,21 @@ def write():
 
 
 def grow(card):
+    if card.get('format')=='compass-lifetime-2' and card==lifetime():
+        base=grow(card['parent'])
+        gene=card['night']
+        # A local pressure valve underneath each of the 16 Chorus cells.
+        # Four outcome terminals and a release terminal per cell.
+        sites=[]
+        for i in range(16):
+            for k in range(5):
+                sites.append(dict(leak=gene['retention'],edges=[]))
+        for i in range(16):
+            for k in range(4):
+                sites.append(dict(leak=0,edges=[{'from':5*i+k,'gain':1,
+                    'gate':5*i+4,'sensitivity':gene['sensitivity']}]))
+        base['body']['ears']['night']=dict(gene,sites=sites)
+        return base
     if card==cord():
         base=grow(card['parent'])
         return dict(base,cord={k:v for k,v in card.items() if k!='parent'})
@@ -23,3 +38,9 @@ def cord():
     return dict(format='compass-cord-1',parent=write(),return_gain=.12,learn=.24,
                 contacts=[[1.2]*3+[.8]*3,[.8]*3+[1.2]*3],
                 choice=[0,12,24],motor=[0,24],sense=[0,4,10,14,20,24])
+
+
+def lifetime():
+    return dict(format='compass-lifetime-2',parent=cord(),
+                night=dict(retention=.985,sensitivity=2.,rate=.16,cycles=8,
+                           ports=[5*y+x for y in range(4) for x in range(4)]))

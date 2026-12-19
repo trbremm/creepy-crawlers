@@ -1,3 +1,4 @@
+import {step as pressure} from '../kraken/pressure_only.mjs';
 import {upward,route} from '../docs/bolt/recall/curved.js';
 import tree from '../sphero/terrain-router.mjs';
 import {tissue} from './voice.mjs';
@@ -17,6 +18,11 @@ export function motion(g,leaf,saved,cut={}){
     cells:Array.from({length:16},()=>({last:null,change:0,visits:0,
       conductance:sites.map(()=>vector?0:1)}))
   };
+  if(g.night){
+    if(!saved)s.pressure=g.night.sites.map(()=>0);
+    if(s.pressure?.length!==g.night.sites.length||!s.pressure.every(Number.isFinite))
+      throw Error('Invalid night pressure');
+  }
   if((vector&&(s.phase?.length!==2||!s.phase.every(Number.isFinite)))||
     s.clouds.length!==12||s.clouds.some(x=>x.length!==n||!x.every(Number.isFinite))||
     s.integral.length!==6||!s.integral.every(Number.isFinite)||s.cells.length!==16||
@@ -139,8 +145,17 @@ export function motion(g,leaf,saved,cut={}){
       s.phase=[x*Math.cos(turn)-y*Math.sin(turn),x*Math.sin(turn)+y*Math.cos(turn)];
       if(!cell||cut.write||!position||!pending.position)return;
       const length=Math.max(g.motor.travel,Math.hypot(dx,dy));
-      [dx,-dx,dy,-dy].forEach((v,i)=>{
-        cell.conductance[i]+=g.motor.rate*(gain*Math.max(0,v)/length-cell.conductance[i]);
+      const achieved=[dx,-dx,dy,-dy].map(v=>gain*Math.max(0,v)/length);
+      if(g.night){
+        // Commit only after hear returns to the pending address. The
+        // four terminals retain an exponentially weighted local trace.
+        const first=5*pending.leaf;
+        const ports=[...achieved,1].map((v,i)=>[first+i,
+          .5*(v-g.night.retention*s.pressure[first+i])]);
+        s.pressure=pressure(g.night,s.pressure,ports);
+      }
+      achieved.forEach((value,i)=>{
+        cell.conductance[i]+=g.motor.rate*(value-cell.conductance[i]);
       });
     }else if(!cell||cut.write)return;
     else if(position&&pending.position){
