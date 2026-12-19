@@ -14,7 +14,7 @@
 <figure class="ag-illustration"><a href="../argiope/illustrations/seam-meaning-query.svg"><img src="../argiope/illustrations/seam-meaning-query.svg" alt="Two waves meet as the reader compares successive touches." width="240" height="120" loading="lazy"></a><figcaption>Illustration by DaVinci and Escher. Open the full drawing.</figcaption></figure>
 <h2>Change one thing</h2><p>Follow the meaning instructions. Ask K and M about the same three touches and switch pupils. Then try two touches that changed nothing.</p><p>Changing only the learned cue weights changes which touch returns.</p>
 <div class="cc-note"><b>Control</b> Keep equal numbers of both kinds of touch. Append one more. Only the matching cue should change its answer. Compare with the best fixed position chosen in hindsight.</div>
-<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Still missing a recipe for Ouroboros, Voice tissue, Mendel, Pandora.</p><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
+<details class="cc-more-text ag-plan"><summary>What can Pandora trace?</summary><p>Insight traced these steps in build order. The map checks connections. It does not rerun the experiment.</p><ol><li><code>pandora/meaning.py</code> → relation-state</li><li><code>mendel/return_seams.py</code> → relation-board</li><li><code>volumes/selective.mjs</code> → relation-wave</li><li><code>pandora/selective.mjs</code> → relation</li></ol><p>A separate test of what the next part can read is still missing or incomplete.</p></details>
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>A touch updated the matching answer alone.</td><td>576 of 576 paired trials.</td><td>Equal frequencies before the new touch</td></tr><tr><td>Content helped more than a fixed rank.</td><td>1152 correct against 662 at the best fixed positions.</td><td>Balanced cue requests</td></tr><tr><td>The new school transferred to two bright eyes.</td><td>16 of 16 held questions per pupil with pair products alone.</td><td>Single events after feature selection</td></tr></tbody></table><p>Four supervised relations over two binary eyes. Practice taught the reader about changes. We supplied the order of search and a symmetry between dark and bright. The earlier reader had seen all eye pairs.</p><h2>Parts and connections</h2><p>Ouroboros · Voice tissue · Mendel · Pandora</p>
@@ -170,14 +170,26 @@
     &quot;sha256&quot;: &quot;7352ab693267b703963da34d68fc34a633571587ae55700f615226fd78a25b12&quot;
   },
   &quot;insight&quot;: {
-    &quot;status&quot;: &quot;unmapped&quot;,
-    &quot;steps&quot;: [],
-    &quot;missing&quot;: [
-      &quot;Ouroboros&quot;,
-      &quot;Voice tissue&quot;,
-      &quot;Mendel&quot;,
-      &quot;Pandora&quot;
+    &quot;status&quot;: &quot;mapped&quot;,
+    &quot;steps&quot;: [
+      {
+        &quot;source&quot;: &quot;pandora/meaning.py&quot;,
+        &quot;output&quot;: &quot;relation-state&quot;
+      },
+      {
+        &quot;source&quot;: &quot;mendel/return_seams.py&quot;,
+        &quot;output&quot;: &quot;relation-board&quot;
+      },
+      {
+        &quot;source&quot;: &quot;volumes/selective.mjs&quot;,
+        &quot;output&quot;: &quot;relation-wave&quot;
+      },
+      {
+        &quot;source&quot;: &quot;pandora/selective.mjs&quot;,
+        &quot;output&quot;: &quot;relation&quot;
+      }
     ],
+    &quot;missing&quot;: [],
     &quot;reader&quot;: &quot;unmapped&quot;
   },
   &quot;delivery&quot;: &quot;match&quot;
