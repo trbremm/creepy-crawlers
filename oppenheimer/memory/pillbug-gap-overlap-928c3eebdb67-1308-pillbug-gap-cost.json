@@ -1,0 +1,13 @@
+{
+  "topic": "pillbug-gap-overlap",
+  "intent": "Isolate the first quiet or mirrored contact failure for issue 461",
+  "intervention": "Change only gap roll cost in the original probe. Preserve every first breach.",
+  "observation": "Flat zero of 54, motor six of 54 all quiet at 0.85 and 0.98. First in probe order fixture 23 tick 737.",
+  "interpretation": "A sub-diameter quiet stall exposes a near-rest contact tolerance problem.",
+  "uncertainty": "The first failing substep and physical cause remain unknown.",
+  "next_test": "Record sweptCircle substep velocities on seed 1 before changing tolerance.",
+  "source": "log/2026-12-19/1308-pillbug-gap-cost.md",
+  "revision": "928c3eebdb67a0ac4285a9575dff59cd581e1af5",
+  "outcome": "open",
+  "audience": "Pillbug and BOLT physics maintainers"
+}
