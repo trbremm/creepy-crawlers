@@ -679,3 +679,25 @@ class Practice(unittest.TestCase):
         rows = [dict(mask=0)] * 4
         low, high = dict(rms=.1), dict(rms=.2)
         self.assertEqual(select(rows, [high]*3+[low], [high]*4), 0)
+
+    def test_more_dreams(self):
+        from .dream_genome import CHALLENGES, compile_genome, express
+        from .dream_dna import recipe
+        paper = ('<article id="d1"><p>Dreamscape crosswind gusts drag patches '
+                 'darkness reverse wall pressure</p></article>')
+        genes = compile_genome(paper, "", [])["genes"]
+        recipes = [express(dict(gene=g), recipe(0)) for g in genes if g["cue"] in CHALLENGES]
+        self.assertEqual(len(recipes), 7)
+        self.assertEqual({r["challenge"] for r in recipes}, set(CHALLENGES))
+
+    def test_missing_dream_exposure(self):
+        from .dream_dna import select
+        first = dict(mask=0, places=2, stalls=1)
+        better = dict(first, places=3, challenge="patches")
+        rows = [first, better]
+        self.assertEqual(select(rows, rows, rows), 0)
+        better["exposure"] = dict(passed=False)
+        self.assertEqual(select(rows, rows, rows), 0)
+        better["exposure"]["passed"] = True
+        self.assertEqual(select(rows, rows, rows), 1)
+        self.assertEqual(select(rows, rows, rows, fixed=True), 0)

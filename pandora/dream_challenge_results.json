@@ -1,0 +1,497 @@
+{
+  "6141": {
+    "full": {
+      "exposure": null,
+      "exposed": false,
+      "commands": "334087ca60473a11ac3d73779c502cccbc0b4420d3d20b834d6a5d7e0d09437e",
+      "screens": [
+        0.11015253643085242,
+        0.10105918156148061
+      ],
+      "fresh": 0.1088079893267708,
+      "selected": null
+    },
+    "nursery": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "b3159f5ed1411608ebad90baddfd09b6c4f7f9805e09a45d888c57cb826c7020",
+      "screens": [
+        0.09567534098980662,
+        0.09717838300662165
+      ],
+      "fresh": 0.10281540980598902,
+      "selected": null
+    },
+    "hive": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "56ae7730d8a0f0d6a9a7018dc8fb417dcc42bdbabf87013854f6ec0670f8d36b",
+      "screens": [
+        0.09468916158069571,
+        0.09332613538616695
+      ],
+      "fresh": 0.10319042712084701,
+      "selected": null
+    },
+    "forecast": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "7ada1448d2726e7087c76e5583728a4de77b4b7aeb7dc95c455825af29b7ed44",
+      "screens": [
+        0.09366068290299784,
+        0.088504501964034
+      ],
+      "fresh": 0.09597518468303892,
+      "selected": "forecast"
+    },
+    "crosswind": {
+      "exposure": {
+        "first": 95,
+        "second": 85,
+        "firstLabel": "positive x pushes",
+        "secondLabel": "negative x pushes",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "044da3f90f8571728520529ecacd3ceaee013fa826e06e5111c0575d18faee88",
+      "screens": [
+        0.08940119200553179,
+        0.10419494821575971
+      ],
+      "fresh": 0.10883946215257873,
+      "selected": "hive"
+    },
+    "gusts": {
+      "exposure": {
+        "first": 53,
+        "second": 127,
+        "firstLabel": "gust steps",
+        "secondLabel": "calm steps",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "cca70f54c50fc2609742cf275021a78f7c4c33d3d4310ea28d570eb3d20b4ed2",
+      "screens": [
+        0.10661701714649174,
+        0.13408409887794248
+      ],
+      "fresh": 0.13423548178718794,
+      "selected": "hive"
+    },
+    "drag": {
+      "exposure": {
+        "first": 179,
+        "second": 180,
+        "firstLabel": "moving steps under drag",
+        "secondLabel": "powered steps under drag",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "35dbc007e7e6843384407a16c4996e8e495c9a949fb0fba374af6a91cc7622be",
+      "screens": [
+        0.10182478719591986,
+        0.09517086839376591
+      ],
+      "fresh": 0.10000872771569992,
+      "selected": "hive"
+    },
+    "patches": {
+      "exposure": {
+        "first": 170,
+        "second": 9,
+        "firstLabel": "moving steps under drag",
+        "secondLabel": "moving steps on clear ground",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "c79072c220823caf797e615a0789d1139139e9b33e19a514e9c630f08564d30f",
+      "screens": [
+        0.09648279416464928,
+        0.09110094596930596
+      ],
+      "fresh": 0.09485904464655137,
+      "selected": "hive"
+    },
+    "blackout": {
+      "exposure": {
+        "first": 60,
+        "second": 60,
+        "firstLabel": "dark steps",
+        "secondLabel": "lit steps after return",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "ab64df11ab45fc6b9e870cab547f52cecafde0da1d4532afc8a130ec072b10af",
+      "screens": [
+        0.09287211652204935,
+        0.10405324389127207
+      ],
+      "fresh": 0.10874015647099469,
+      "selected": "hive"
+    },
+    "reversal": {
+      "exposure": {
+        "first": 89,
+        "second": 90,
+        "firstLabel": "forward lamp steps",
+        "secondLabel": "reverse lamp steps",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "2ab4aacbc847be1d38d202cc9030c6bf77605975c07ac33b017dc2bf4ffb9308",
+      "screens": [
+        0.09231413760199321,
+        0.10504939617746947
+      ],
+      "fresh": 0.11028043044510143,
+      "selected": "hive"
+    },
+    "pressure": {
+      "exposure": {
+        "first": 55,
+        "second": 120,
+        "firstLabel": "contact steps during push",
+        "secondLabel": "unforced steps after contact",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "cf0a4f91ee5b36c0925d7b1483b5996fc4635d6233a17561ba8097d8b0a805b0",
+      "screens": [
+        0.09136205489245483,
+        0.10930743105751896
+      ],
+      "fresh": 0.11258322775966659,
+      "selected": "hive"
+    }
+  },
+  "6142": {
+    "full": {
+      "exposure": null,
+      "exposed": false,
+      "commands": "5b008ecaad20ddd4c268636d98b95a918fa0af9591a9a3d1248d8911967357dc",
+      "screens": [
+        0.09174883906969297,
+        0.10361314614156909
+      ],
+      "fresh": 0.1077625301629378,
+      "selected": null
+    },
+    "nursery": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "2c4d766fc1f8dc6dd2407b39b8cfc48081b7d9d4556b7039968965d7b61ae994",
+      "screens": [
+        0.08267300714893679,
+        0.10965262578778122
+      ],
+      "fresh": 0.10864916473524497,
+      "selected": null
+    },
+    "hive": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "165316be8f9c44bc99e8dd2243396e1105d214930c7805d4ff9ad51887c7b42a",
+      "screens": [
+        0.0880207174951093,
+        0.10684369516481317
+      ],
+      "fresh": 0.10796685733203838,
+      "selected": null
+    },
+    "forecast": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "6c78b70878246029410494ab86a8681347a813acb1ec307635ea9dcc787763c0",
+      "screens": [
+        0.088952023362464,
+        0.10489128190018839
+      ],
+      "fresh": 0.10579984132629104,
+      "selected": "full"
+    },
+    "crosswind": {
+      "exposure": {
+        "first": 87,
+        "second": 93,
+        "firstLabel": "positive x pushes",
+        "secondLabel": "negative x pushes",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "e4f525e1f1e183cd02ce13eebddfad346fcf0a011c17559d4dada9630fe3b97e",
+      "screens": [
+        0.10050987788377141,
+        0.12838917371899808
+      ],
+      "fresh": 0.126029667904506,
+      "selected": "full"
+    },
+    "gusts": {
+      "exposure": {
+        "first": 59,
+        "second": 121,
+        "firstLabel": "gust steps",
+        "secondLabel": "calm steps",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "3e37484af643cec015bc37c6d6e8faf2fe199c8d36309d19e12eedc874741c5f",
+      "screens": [
+        0.11443541635430697,
+        0.1325042231294305
+      ],
+      "fresh": 0.12961381614024964,
+      "selected": "full"
+    },
+    "drag": {
+      "exposure": {
+        "first": 179,
+        "second": 180,
+        "firstLabel": "moving steps under drag",
+        "secondLabel": "powered steps under drag",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "831386501a53a871994fd4e74f4be33bda5555f0738a1baab15995dad3d07319",
+      "screens": [
+        0.08937435212494227,
+        0.10659644480070346
+      ],
+      "fresh": 0.10457625711171108,
+      "selected": "full"
+    },
+    "patches": {
+      "exposure": {
+        "first": 166,
+        "second": 13,
+        "firstLabel": "moving steps under drag",
+        "secondLabel": "moving steps on clear ground",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "a5a25725a027c80ad29dcf19b5c007f1c3bcf193adb2688a01ed4f48c0389f24",
+      "screens": [
+        0.08827608151754104,
+        0.10515138691202418
+      ],
+      "fresh": 0.10265853082092997,
+      "selected": "full"
+    },
+    "blackout": {
+      "exposure": {
+        "first": 60,
+        "second": 60,
+        "firstLabel": "dark steps",
+        "secondLabel": "lit steps after return",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "27e6ab3918dea8d7c5abf3faae35d0046d4fc6869ba5a821f9c5250d5726cbd7",
+      "screens": [
+        0.08582891136424962,
+        0.11252310688539859
+      ],
+      "fresh": 0.11071023838709373,
+      "selected": "full"
+    },
+    "reversal": {
+      "exposure": {
+        "first": 89,
+        "second": 90,
+        "firstLabel": "forward lamp steps",
+        "secondLabel": "reverse lamp steps",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "6815c9c94189374f8f9fce79363b3e3d3e912a3f1195d9bb1027e93f8aeea06f",
+      "screens": [
+        0.07893119103189038,
+        0.11424684894706842
+      ],
+      "fresh": 0.11276827166967132,
+      "selected": "full"
+    },
+    "pressure": {
+      "exposure": {
+        "first": 56,
+        "second": 120,
+        "firstLabel": "contact steps during push",
+        "secondLabel": "unforced steps after contact",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "b241f69fc49ad188d05745adbdb75c894665f9311af413992417d61cb551fe05",
+      "screens": [
+        0.08928754800610832,
+        0.1171381205570199
+      ],
+      "fresh": 0.11607019061756069,
+      "selected": "full"
+    }
+  },
+  "6143": {
+    "full": {
+      "exposure": null,
+      "exposed": false,
+      "commands": "f253ee917baa924d04edfbf3c01bcfb687b48fe6d7b8156f599babf9bb37f840",
+      "screens": [
+        0.10010381391957945,
+        0.0966599022644783
+      ],
+      "fresh": 0.10571029074240663,
+      "selected": null
+    },
+    "nursery": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "92b723ac07725352cd92943546673762f4c0da3ca680e27c5e7c434f0acb1233",
+      "screens": [
+        0.09931384166439462,
+        0.10511589744224423
+      ],
+      "fresh": 0.11540876812495182,
+      "selected": null
+    },
+    "hive": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "2bba62abb96a5c1200a05a167fdd42ae7150c59602ba7b065652d16080509782",
+      "screens": [
+        0.08923678024782555,
+        0.10402821500259264
+      ],
+      "fresh": 0.11137121763128216,
+      "selected": null
+    },
+    "forecast": {
+      "exposure": null,
+      "exposed": true,
+      "commands": "d7e3054505e243e3d351c079f2cde3843eca046ba58375dbdbea86991dff3824",
+      "screens": [
+        0.08877754130419307,
+        0.10158612238911169
+      ],
+      "fresh": 0.10578420100099221,
+      "selected": "full"
+    },
+    "crosswind": {
+      "exposure": {
+        "first": 95,
+        "second": 85,
+        "firstLabel": "positive x pushes",
+        "secondLabel": "negative x pushes",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "5979bb39a839138e8f70aaf2d96e81d48989efafad05fb9d0af3c9f2b90776c7",
+      "screens": [
+        0.09719337629576535,
+        0.1041921793604447
+      ],
+      "fresh": 0.11420972104043527,
+      "selected": "full"
+    },
+    "gusts": {
+      "exposure": {
+        "first": 59,
+        "second": 121,
+        "firstLabel": "gust steps",
+        "secondLabel": "calm steps",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "ee2dbb649d0560949e682ec598e1f04dab408c2317b29b1f2704901c351862a6",
+      "screens": [
+        0.12096773120663364,
+        0.11269304712599404
+      ],
+      "fresh": 0.12840917657990122,
+      "selected": "full"
+    },
+    "drag": {
+      "exposure": {
+        "first": 179,
+        "second": 180,
+        "firstLabel": "moving steps under drag",
+        "secondLabel": "powered steps under drag",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "87ef39822e7645715fdf1f1513dfd543a77e08825a7cc40584a4d93fa2a141db",
+      "screens": [
+        0.09999861939780193,
+        0.09853693756910042
+      ],
+      "fresh": 0.10518181828969693,
+      "selected": "full"
+    },
+    "patches": {
+      "exposure": {
+        "first": 172,
+        "second": 7,
+        "firstLabel": "moving steps under drag",
+        "secondLabel": "moving steps on clear ground",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "0beb11301385276bc8482762eae4086b85531ef7491c5c35e1fb544a81b8b66f",
+      "screens": [
+        0.09914015731010659,
+        0.10054058372922647
+      ],
+      "fresh": 0.10607159408798163,
+      "selected": "full"
+    },
+    "blackout": {
+      "exposure": {
+        "first": 60,
+        "second": 60,
+        "firstLabel": "dark steps",
+        "secondLabel": "lit steps after return",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "3c6228aabeb2d5d50596d131245165f94e728ee348fd3ffa3dbf96e289eafe32",
+      "screens": [
+        0.0962874430454418,
+        0.10756822146112537
+      ],
+      "fresh": 0.11928396361377784,
+      "selected": "full"
+    },
+    "reversal": {
+      "exposure": {
+        "first": 89,
+        "second": 90,
+        "firstLabel": "forward lamp steps",
+        "secondLabel": "reverse lamp steps",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "196a51367bcb9b3248a56e3d09813eed01ab32bf2090187e5d398ef9e4a2514c",
+      "screens": [
+        0.09250188832180506,
+        0.11140094577234858
+      ],
+      "fresh": 0.1163197892886638,
+      "selected": "full"
+    },
+    "pressure": {
+      "exposure": {
+        "first": 57,
+        "second": 120,
+        "firstLabel": "contact steps during push",
+        "secondLabel": "unforced steps after contact",
+        "passed": true
+      },
+      "exposed": true,
+      "commands": "540c25683cc328f879ae08ec9b4bf69239566fccea300c98482592aecc83cdee",
+      "screens": [
+        0.11174286890564145,
+        0.11292075192545441
+      ],
+      "fresh": 0.12138909248126596,
+      "selected": "full"
+    }
+  }
+}

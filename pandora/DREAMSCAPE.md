@@ -96,6 +96,28 @@ The same exposure and two-screen rules apply. Try --no-research to restore
 the three candidates. The stored question takes precedence during --verify,
 including for older reports with no research proposal.
 
+Seven further rooms bring the vocabulary to twelve. Crosswind changes
+direction continuously. Gusts alternate with calm. Drag adds resistance
+everywhere, while patches alternate clear and resistant ground. Blackout
+removes the lamp for six seconds. Reversal sends it back over the same
+path. Pressure pushes the ball toward a wall for six seconds and releases
+it. Contact followed by release does not establish escape.
+
+Pandora counts actual exposure outside the brain. For example, a stationary
+ball cannot qualify for patches, and a moving ball must sample both surfaces.
+A report records the two counts for the new condition. To try a particular
+fourth lesson for this invocation, use a fresh folder and run
+
+```sh
+python -m pandora dream yang spawn/local/wall --challenge pressure --seed 6141
+python -m pandora dream yang spawn/local/wall --seed 6141 --verify
+```
+
+This chooses the question. Selection still decides which memory survives.
+Omit the flag to resume timeline rotation. Run
+`python -m pandora.dream_challenges` for the matched Yang comparison
+without saving creature state. See the [challenge results](../log/2026-12-19/1251-dream-challenges.md).
+
 [First comparison and limitations](../log/2026-12-19/1229-dream-genome.md)
 
 ### How the choice works

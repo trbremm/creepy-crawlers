@@ -16,6 +16,16 @@ CUES = {
     "corner": r"corners?|walls?|stall\w*|block\w*|escape\w*",
     "forecast": r"predict\w*|forecast\w*|rehears\w*",
 }
+CHALLENGES = {
+    "crosswind": r"crosswinds?|wind|drift\w*",
+    "gusts": r"gusts?|buffeting|wind bursts?",
+    "drag": r"drag|resistance|thick sand",
+    "patches": r"patches|checkerboard|mixed surfaces?",
+    "blackout": r"blackouts?|darkness|lights? (?:vanish\w*|disappear\w*|goes out)",
+    "reversal": r"revers\w*|turns? back",
+    "pressure": r"wall pressure|blocked roll|pinned|pushed against",
+}
+CUES.update(CHALLENGES)
 NAMES = {"yang", "yin", "lumen", "aurora", "aster"}
 NAMES_TITLE = {name.title() for name in NAMES}
 BITS = {"relief": 1, "grip": 2, "light": 4, "corner": 1, "forecast": 3}
@@ -132,5 +142,10 @@ def express(proposal, variation):
     position = [.036, .036] if cue == "corner" else [.15, .115]
     # Keep one challenge in isolation, using the individual's measured phase.
     x, y = variation["offset"]
+    if cue in CHALLENGES:
+        if cue == "pressure":
+            position = [.04, .115]
+        mask = 4 if cue in ("blackout", "reversal") else 0
+        return dict(recipe(mask, [y, -x], position), challenge=cue)
     return recipe(BITS[cue], [y, -x], position,
                   variation["gripOffset"] if BITS[cue] & 2 else None)

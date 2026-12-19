@@ -92,6 +92,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-dream-challenges">
+<h2>19 December. When the light turns back</h2>
+<p>What happens when the same ball practises in different rooms? Dreamscape can try a crosswind, gusts, constant drag, patches of rough ground or wall pressure. It can also hide a moving lamp in darkness or make it reverse direction. <a href="../argiope/2026-12-18-0758-hive-school.html">Try the earlier school</a>.</p>
+</article>
+
 <article class="day" id="d2026-12-19-dream-genome">
 <h2>19 December 2026. Can a journal suggest a dream?</h2>
 <p>An earlier note about Yang’s forecast suggested a fourth practice room. On one new journey, the prediction error fell from 0.1032 to 0.0960. Would a fourth room picked at random help as much? <a href="../argiope/2026-12-18-0758-hive-school.html">Explore how Dreamscape chooses lessons</a>.</p>

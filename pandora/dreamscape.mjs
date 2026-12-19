@@ -17,7 +17,9 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
   let tx=prior?.tx??null,effortWrites=0,returns=0,emissions=0;
 
   const phase = seed * 2.39996323;
-  const room = rooms[index % rooms.length];
+  const challenge=lesson?.challenge;
+  const room = ({drag:'sand',patches:'checker',crosswind:'crosswind',gusts:'gusts'})[challenge]
+    ?? rooms[index % rooms.length];
   if(terrain && !board)throw Error('terrain requires audited packets');
   if(prior && !lesson && Boolean(prior.sample.imu)!==terrain)throw Error('sensor profile changed');
   if(lesson)assert(terrain&&!telemetry&&!start,'independent terrain lesson required');
@@ -40,7 +42,10 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
   for(let k=0;k<steps;k++,tick++){
     const {position:[x,y],velocity,acceleration}=sample;
     const a=phase+k/10;
-    const light=room==='dusk'? 5+500*Math.exp(-300*((x-.15-.1*cos(a))**2+(y-.115)**2)):35;
+    // A lamp retraces the first half of its path. Only light reaches the animal.
+    const lampPhase=challenge==='reversal'&&k>=90?phase+(178-k)/10:a;
+    const dark=challenge==='blackout'&&k>=60&&k<120;
+    const light=dark?0:room==='dusk'? 5+500*Math.exp(-300*((x-.15-.1*cos(lampPhase))**2+(y-.115)**2)):35;
     const input=board?packet(sample,tick/10,light,applied,world.config.radius,tx):
       {t:tick/10,velocity,light,ports:{velocity,acceleration,speed:[hypot(...velocity)],applied_roll:applied}};
     if(telemetry){
@@ -76,7 +81,8 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
     const heading=Math.round(intent.heading*180/PI)*PI/180;
     applied=[speed*cos(heading),speed*sin(heading)];
     const surfaceDrag=room==='sand'?4:room==='checker'&&sin(60*x)*cos(60*y)>0?6:0;
-    const surfaceAcceleration=room==='crosswind'?[.08*cos(a),.08*sin(a)]:
+    const surfaceAcceleration=challenge==='pressure'&&k<60?[-.22,0]:
+      room==='crosswind'?[.08*cos(a),.08*sin(a)]:
       room==='gusts'&&sin(2*a)>.55?[.22*cos(phase),.22*sin(phase)]:[0,0];
     const contacts=terrain?world.metrics.contacts:world.contactCount("wall");
     const move=[{speed,heading},{surfaceDrag,surfaceAcceleration},20];
@@ -84,6 +90,7 @@ function* life(brain, prior, seed, index, board=null, terrain=false, observe=nul
     const [u,v]=sample.position;
     const d=hypot(u-x,v-y);
     if(observe)observe({input,intent,speed,heading,position:[u,v],d,
+      ...(challenge?{surfaceDrag,surfaceAcceleration,lampPhase}:{}),
       contact:(terrain?world.metrics.contacts:world.contactCount("wall"))>contacts});
     distance+=d;
     if(speed && d<.001)stalled++;

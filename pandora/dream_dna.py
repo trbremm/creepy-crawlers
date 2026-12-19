@@ -19,7 +19,10 @@ def arguments(p):
     duration = p.add_mutually_exclusive_group()
     duration.add_argument("--rounds", type=int, help="additional lessons, default one")
     duration.add_argument("--hours", type=float, help="continue until a time limit at a room boundary")
-    p.add_argument("--no-research", action="store_true", help="run just the original three lessons")
+    from .dream_genome import CUES
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--challenge", choices=sorted(CUES), help="test a chosen fourth lesson instead of rotating")
+    mode.add_argument("--no-research", action="store_true", help="run just the original three lessons")
     p.add_argument("--fixed", action="store_true", help="disable selection, carry the standard full lesson")
     p.add_argument("--verify", action="store_true", help="rebuild the last choice and next state from its start")
 
@@ -46,6 +49,8 @@ def generate(row, proposed, previous):
 
 def exposed(row):
     m = row["mask"]
+    if "challenge" in row and not row.get("exposure", {}).get("passed"):
+        return False
     return (not m & 1 or row["grade"] > 0) and (not m & 2 or row["slip"] > 0) and (
             not m & 4 or row["lightLevels"] > 1)
 
@@ -160,6 +165,10 @@ def describe(brain, n, report, fixed):
         lines += ["", f"Research question from {gene['source']} ({gene['cue']}). "
                   f"Timeline revision {research['timeline'][:12]}. "
                   "Only the proposed room came from this source."]
+        if "exposure" in rows[-1]:
+            e = rows[-1]["exposure"]
+            lines += ["", f"Exposure for {gene['cue']} - {e['first']} {e['firstLabel']}, "
+                      f"{e['second']} {e['secondLabel']}."]
     row = rows[choice]
     lines += ["", f"Kept {sum(row['changed'].values())} changed memory stores and "
               f"{row['replayed']} rehearsals in the selected lesson.",
@@ -225,7 +234,10 @@ def run(args):
                 import ctypes
                 ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
             from .dream_genome import proposal
-            research = None if args.no_research else proposal(args.brain, n)
+            if args.challenge:
+                research = dict(timeline="manual", gene=dict(source="manual", cue=args.challenge, target=args.brain))
+            else:
+                research = None if args.no_research else proposal(args.brain, n)
             state, report = design(boards, prior, args.seed+n, parent, args.fixed, research)
             n += 1
             data = dict(key=key, index=n, before=prior, parent=parent,
