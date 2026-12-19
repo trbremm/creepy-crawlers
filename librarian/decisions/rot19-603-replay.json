@@ -1,0 +1,11 @@
+{
+  "kind": "compare",
+  "target": "log/2026-12-16/2325-overlapping-harmonics-do-not-hold-a-volume-at.md",
+  "because": "A changed spectrum order can coexist with trajectory drift.",
+  "check": "Match multiplicities and change CPU dispatch under fixed gain and feedback.",
+  "paths": [
+    "debt/research/2026-12-17-chorus-criticality-select-replay-differs-on.md",
+    "log/2026-12-19/1256-chorus-replay.md",
+    "pandora/chorus_replay_603.py"
+  ]
+}
