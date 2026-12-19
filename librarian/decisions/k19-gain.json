@@ -1,0 +1,18 @@
+{
+  "kind": "extend",
+  "target": "kraken-moire",
+  "because": "Distinguish a slower reach from a poorer pressure reading.",
+  "check": "Match every original trajectory and compare full hold losses and work across four gains.",
+  "paths": [
+    "LESSONS.md",
+    "debt/pool/2026-12-19-weaker-kraken-gain-advances-single-sensor.md",
+    "kraken/k19_gain.mjs",
+    "kraken/k19_gain.py",
+    "kraken/k19_gain_test.py",
+    "kraken/results/k19/gain0.jsonl",
+    "kraken/results/k19/gain1.jsonl",
+    "kraken/results/k19/gain2.jsonl",
+    "log/2026-12-19/0610-kraken-gain.md",
+    "oppenheimer/dependence/2026-12-19-0610.json"
+  ]
+}
