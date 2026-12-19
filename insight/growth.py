@@ -8,13 +8,14 @@ import sys
 
 from pandora.recipe_hive import compose, investigate
 from . import ROOT, Shelf, catalog, load, scan
-from . import events, suppliers as s
+from . import events, selective, suppliers as s
 
 GROWN = ROOT/"insight/grown.json"
 BASE = ROOT/"insight/shelf.json"
 
 # A vocabulary and a test contract per domain. No study IDs or recipe edges.
 DOMAINS = {
+    **selective.DOMAINS,
     "paired-events": events.CONTRACT,
     "gaps": ({s.PARITY}, {
         "Square grid": "grid", "Ring of cells": "ring", "Delayed link": "circuit",
@@ -30,6 +31,9 @@ DATA = {"paired-events": events.FILES, "player": {"insight/player.cjs", "volumes
                    "volumes/genome_foragers.cjs", "volumes/hive_ca/brains.json",
                    "volumes/results/genome_colonies.json", "erasure/examples.json", s.EVIDENCE},
         "gaps": {"volumes/artifacts.py"}}
+
+
+DATA.update({goal: selective.FILES for goal in selective.DOMAINS})
 
 
 def fingerprint(root, names):
@@ -87,6 +91,8 @@ def select(goal, suppliers, base, entries):
     if goal == "gaps":
         truth = {"8-0": 8, "8-1": 9}
         probe = s.clock
+    elif goal in selective.DOMAINS:
+        truth, probe = selective.TRUTH, selective.probe
     elif goal == "paired-events":
         truth = events.totals(load(ROOT/events.EVIDENCE)[:2])
         probe = events.probe
@@ -160,7 +166,7 @@ def grow():
             files.add(row["path"])
         if not targets:
             continue
-        ops = events.OPS if goal == "paired-events" else s.OPS
+        ops = selective.OPS.get(goal, events.OPS if goal == "paired-events" else s.OPS)
         plan, proof = select(goal, ops, base, entries)
         names, additions = compile_plan(plan, {**base["recipes"], **recipes})
         recipes.update(additions)
@@ -168,7 +174,9 @@ def grow():
         restored = replay(Shelf(entries, saved), goal, names[goal], ops)
         if restored != plan:
             raise ValueError("Round trip changed a supplier")
-        if goal == "paired-events":
+        if goal in selective.DOMAINS:
+            control = selective.probe(restored, fresh=True)
+        elif goal == "paired-events":
             control = events.probe(restored, fresh=True)
         else:
             control = s.verify_clock(restored) if goal == "gaps" else s.player(restored, fresh=True)
