@@ -325,8 +325,12 @@ if(['omission','silentLong','missingGrip','ghost'].includes(job)){
   const {run}=await import('../cajal/omission.mjs');
   run({id,school,sea,folder,job});
 }
-if(job==='waveWindows'){
+if(job==='waveWindows'||job==='waveBalance'){
   const {run}=await import('../cajal/grove_windows.mjs');
+  run({id,sea,folder,trial,balance:job==='waveBalance'});
+}
+if(job==='waveMotor'){
+  const {run}=await import('../cajal/grove_motor.mjs');
   run({id,sea,folder,trial});
 }
 if(job==='waveContact'){
