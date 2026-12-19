@@ -5,11 +5,13 @@ from mendel import curved_inquiry as genome
 from .curved_inquiry import run, SEEDS, BOOK, score, digest
 
 
-def trial(seed):
+def trial(seed, capture=None):
     specs = dict(fixed=genome.write(seed, 25, 80), pair=genome.reader(seed,'pair'),
                  direct=genome.reader(seed,'direct'))
     boards = {k:genome.grow(g) for k,g in specs.items()}
     trained = {k:run(b,[dict(lessons=24000)])[0]['state'] for k,b in boards.items()}
+    if capture is not None:
+        capture(boards["pair"], trained["pair"])
     rows = {}
     for kind, state in trained.items():
         modes = ['native']

@@ -16,12 +16,12 @@ function distance(a,b,flat){
 
 // Local rotary encoder. Three pads sense interference power. No leaf ID.
 // The encoder is supplied, using the current hinge displacement as input.
-export function readHead(angle,mode){
+export function readHead(angle,mode,shift){
   if(!mode || mode==='fixed') return 0;
   if(mode==='direct') return angle;
   const common=mode==='common'?1.73:0;
-  const a=16*angle+common;
-  const b=17*angle+common+(mode==='slip'?.2:0);
+  const a=16*angle+common+(shift?.[0]??0);
+  const b=17*angle+common+(mode==='slip'?.2:0)+(shift?.[1]??0);
   let best=-1, position=0;
   for(const pad of [0,-.2,.2]){
     const x=mode==='reverse'?b:a, y=mode==='reverse'?a:b;
@@ -46,7 +46,7 @@ export function geometry(nodes,c,cut={}){
   }
   for(const [i,n] of nodes.entries()){
     if(!n.children) continue;
-    const offset=readHead(cut.straight?0:n.angle,cut.reader??c.reader);
+    const offset=readHead(cut.straight?0:n.angle,cut.reader??c.reader,cut.phaseShift);
     links[i]=[1,-1].map(side=>{
       const socket=move(frames[i],side*c.angle+offset,c.reach,flat)[0];
       // Forward cone excludes the emitting parent and backward receivers.

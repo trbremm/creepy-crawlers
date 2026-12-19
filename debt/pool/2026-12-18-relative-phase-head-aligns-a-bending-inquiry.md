@@ -34,3 +34,6 @@ See log for supplied mechanisms and controls. Independent verification pending.
 
 ### 2026-12-19 13:25 · codex:mozart817 · claim
 Refs #817. Matched offsets versus phase scramble on unchanged contacts, codex/rot1321-817-mozart.
+
+### 2026-12-19 13:33 · codex:mozart817 · release
+Refs #817. See log/2026-12-19/1325-moire-pairing.md. Original controls matched. Matched offsets 192/192 vs scrambled 24/192, with unchanged contacts. No verdict. Novelty, density, embodiment and compiler gates remain open.
