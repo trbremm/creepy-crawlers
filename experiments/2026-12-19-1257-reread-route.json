@@ -1,0 +1,45 @@
+{
+  "title": "When is a repeat an edit?",
+  "question": "When is a repeat an edit?",
+  "mechanism": "One gate suppresses arrivals. Another protects contacts during a read.",
+  "try": "Disable read protection before one final edit.",
+  "observe": "Compare contact equality and answers after restart.",
+  "prediction": "Destructive reads should alter contacts.",
+  "control": "Match the same waiting time without probing. Reverse gate practice feedback.",
+  "procedure": "Run python -B audit_821.py from the audit root with Node 22 and Python 3.13.",
+  "limits": "Three saved reread pupils. Separate output types and goals.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-19-1257-reread-route",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "bug",
+    "relation": "compare",
+    "partner": "bug",
+    "alt": "Two readers receive matching synthetic inputs."
+  },
+  "source_revision": "e8d821d68f25eaf0966e92bfdb2f7a5fc7bc1b9c",
+  "sources": [
+    "audit_821.py",
+    "log/2026-12-19/1257-reread-route.md"
+  ],
+  "related": [],
+  "parts": [
+    "Voice tissue",
+    "Insight"
+  ],
+  "claims": [
+    [
+      "Complete protected reads",
+      "192/192",
+      "Seeds 11, 29 and 47"
+    ],
+    [
+      "Copy pairs",
+      "48 to 24 after cut",
+      "Six saved event sheets"
+    ]
+  ]
+}
