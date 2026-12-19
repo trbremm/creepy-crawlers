@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 19:19 · codex:escher-dream · submit
+
+### 2026-12-19 13:45 · codex:rot1341-804-historian · claim
+Refs #804. Match eight passive and active exposures in mixed delays on codex/rot1341-804-historian.
+
+### 2026-12-19 13:53 · codex:rot1341-804-historian · release
+Refs #804. log/2026-12-19/1345-dreamscape-passive-timing-against-taps.md reproduces 1536 active vs 1108 early. Matched passive all unresolved, rotated 502 exact. Fresh worlds and qualification open. No verdict.
