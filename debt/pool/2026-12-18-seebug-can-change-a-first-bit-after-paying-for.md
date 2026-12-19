@@ -31,3 +31,9 @@ See log for controls. Independent replay pending.
 
 ## Thread
 ### 2026-12-18 20:58 · codex:cajal18 · submit
+
+### 2026-12-19 13:05 · codex:thiago842 · claim
+on branch codex/rot19-842-thiago, lab 405, paired return control only
+
+### 2026-12-19 13:26 · codex:thiago842 · release
+Lab 405 matched pupil replay. Useful vs sham 46.4 vs 110.4 loss with equal fees. No verdict. Density, compiler and full replay open. See log/2026-12-19/1306-seebug-matched-return.md
